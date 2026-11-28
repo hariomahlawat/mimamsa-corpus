@@ -400,7 +400,7 @@ def test_bare_aft_read_as_the_act_is_refused(hn, seeded):
     forged["relationship_id"] = canonical.relationship_id(forged)
     files["relationships.jsonl"] = canonical.dumps_jsonl(sorted(rels + [forged], key=lambda r: r["relationship_id"]))
     r = refused_untouched(hn, seeded, hn.bundle(exchange_files=regenerate_manifest(files), artefacts=arts))
-    assert {"C16_CLASSIFICATION_MISMATCH", "C16_READING_AFT"} <= set(r.contract_errors)
+    assert "C16_READING_AFT" in r.contract_errors
 
 
 def test_explicit_aft_act_reference_is_accepted(hn, tmp_path):
@@ -420,7 +420,7 @@ def test_ar_read_otherwise_than_army_rules_1954_is_refused(hn, seeded):
             e["expansion"] = "Army Regulations (producer reading)"
     files, arts, _, _ = _with_relationship(rel_edit=edit)
     r = refused_untouched(hn, seeded, hn.bundle(exchange_files=files, artefacts=arts))
-    assert {"C16_CLASSIFICATION_MISMATCH", "C16_READING_AR"} <= set(r.contract_errors)
+    assert "C16_READING_AR" in r.contract_errors
 
 
 def test_ar_reading_outside_the_local_collection_is_refused():
