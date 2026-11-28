@@ -145,7 +145,8 @@ def project_relationships(subject_rows: list[dict], provision_rows: list[dict], 
                           else {"resolved": False, "node_id": None, "raw_reference": label,
                                 "unresolved": {"unresolved": "AMBIGUOUS_REFERENCE",
                                                "note": "instrument code is not in the Contract 2.1 registry"}})
-                reading={"AR":"Army Rules, 1954","AA":"Army Act, 1950"}.get(exp.get("abbreviation"),exp.get("reading"))
+                reading={"AR":"Army Rules, 1954 (owner decision for the local classified collection)",
+                         "AA":"Army Act, 1950"}.get(exp.get("abbreviation"),exp.get("reading"))
                 expansion = ({"abbreviation": exp.get("abbreviation"), "expansion": reading,
                               "lexicon_ref": "C16-ABBREVIATION-LEXICON/2.0",
                               "alternatives": exp.get("alternatives") or []} if exp else None)
