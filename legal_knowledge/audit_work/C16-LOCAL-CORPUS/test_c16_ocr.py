@@ -3,6 +3,20 @@ from pathlib import Path
 from PIL import Image
 sys.path.insert(0,str(Path(__file__).resolve().parent));import c16_ocr as o
 class Tests(unittest.TestCase):
+ def test_image_cache_record_must_bind_actual_job_identity(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td); image=root/"doc.docx"
+   import zipfile
+   with zipfile.ZipFile(image,"w") as z:z.writestr("word/media/a.png",b"payload")
+   digest=hashlib.sha256(b"payload").hexdigest();cfg={"configuration_sha256":"c"*64,"mode":"primary"}
+   job={"source_path":image,"source_sha256":"a"*64,"inventory_id":"i1","occurrence_id":"o1",
+        "archive_path":"word/media/a.png","image_sha256":digest}
+   record={"state":"COMPLETE","evidence_verified":True,"configuration_sha256":"c"*64,
+           "image_sha256":digest,"source_sha256":"z"*64,"inventory_id":"wrong","occurrence_id":"o1",
+           "processing_key":o.processing_key(digest,"c"*64),"unreadable":True,
+           "access_disposition":"HELD_UNREADABLE_OR_PROCESSING_ERROR","artifact_paths":{},"artifact_sha256":{},
+           "raw_text_path":None,"normalised_text_path":None,"word_boxes_path":None}
+   self.assertFalse(o.validate_cached_job(root,record,job,cfg))
  def test_tsv(self):
   v="level\tleft\ttop\twidth\theight\tconf\ttext\n5\t1\t2\t3\t4\t90\tArmy\n";r=o.parse_tsv(v);self.assertEqual(r["raw_text"],"Army");self.assertEqual(r["mean_confidence"],90)
  def test_plain_rejected(self):

@@ -36,8 +36,26 @@ def load_state_records(root):
     return [] if not state.exists() else [json.loads(p.read_text(encoding="utf-8")) for p in sorted(state.rglob("*.json"))]
 
 def load_attempt_records(root):
-    attempts=Path(root)/"attempts"
-    return [] if not attempts.exists() else [json.loads(p.read_text(encoding="utf-8")) for p in sorted(attempts.rglob("*.json"))]
+    paths=[]
+    for name in ("attempts","holds"):
+        base=Path(root)/name
+        if base.exists():paths.extend(sorted(base.rglob("*.json")))
+    records=[];seen=set()
+    for path in paths:
+        raw=path.read_bytes();digest=hashlib.sha256(raw).hexdigest()
+        if digest not in seen:records.append(json.loads(raw));seen.add(digest)
+    return records
+
+def validate_source_inventory(inventory,source):
+    source=Path(source)
+    for doc in inventory:
+        path=source/Path(doc["relative_path"])
+        if core.file_sha256(path)!=doc["sha256"]:raise ValueError(f"source inventory hash mismatch: {doc['inventory_id']}")
+        if doc.get("embedded_images"):
+            with zipfile.ZipFile(path) as archive:
+                for image in doc["embedded_images"]:
+                    if hashlib.sha256(archive.read(image["archive_path"])).hexdigest()!=image["image_sha256"]:
+                        raise ValueError(f"embedded image occurrence mismatch: {image.get('occurrence_id')}")
 
 def validate_record_artifacts(root,record):
     if record.get("state")!="COMPLETE":return False
@@ -278,12 +296,18 @@ def validate_cached_job(output,record,job,cfg):
     if not validate_record_artifacts(output,record):return False
     try:
         if cfg["mode"]=="pdf-pages":
+            if (record.get("page_key")!=job.get("page_key") or record.get("inventory_id")!=job.get("inventory_id") or
+                record.get("source_sha256")!=job.get("source_sha256") or record.get("physical_page")!=job.get("physical_page")):
+                return False
             snapshot=verified_pdf_snapshot(job)
             rendered=render_verified_pdf_page(snapshot,job["physical_page"],dpi=cfg["render_dpi"])
             return (record.get("verified_source_sha256")==snapshot["source_sha256"] and
                     record.get("render_sha256")==rendered["render_sha256"] and
                     record.get("processing_key")==pdf_processing_key(job["source_sha256"],job["physical_page"],cfg["configuration_sha256"],rendered["render_sha256"]))
-        return hashlib.sha256(read_job_payload(job)).hexdigest()==job["image_sha256"]
+        for field in ("image_sha256","source_sha256","inventory_id","occurrence_id"):
+            if job.get(field) is not None and field in record and record.get(field)!=job.get(field):return False
+        return (record.get("processing_key")==processing_key(job["image_sha256"],cfg["configuration_sha256"]) and
+                hashlib.sha256(read_job_payload(job)).hexdigest()==job["image_sha256"])
     except Exception:
         return False
 

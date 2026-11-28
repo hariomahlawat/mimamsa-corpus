@@ -3,6 +3,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import c16_exchange_v21 as x
+import pytest
 
 
 def test_relationship_projection_preserves_every_source_relationship():
@@ -166,3 +167,40 @@ def test_pdf_anchor_rejects_wrong_config_duplicate_page_and_tampered_artifact(tm
         raise AssertionError("duplicate page evidence must fail closed")
     artifact.write_text("tampered", encoding="utf-8")
     assert x.pdf_anchors([current], tmp_path, config, identities, Canonical) == []
+
+
+def test_stale_clean_access_cannot_override_recomputed_marked_evidence():
+    inventory=[{"inventory_id":"i1","sha256":"a"*64,"relative_path":"x.docx","restricted":False,
+                "embedded_images":[{"image_sha256":"b"*64,"occurrence_id":"o1"}],"ocr_required_pages":[]}]
+    supplied=[{"inventory_id":"i1","source_sha256":"a"*64,"relative_path":"x.docx",
+               "document_access_disposition":"SCREENED_NO_MARKING_DETECTED",
+               "derivative_access_disposition":"ELIGIBLE_AFTER_OTHER_GATES","hold_reasons":[]}]
+    marked=[{"image_sha256":"b"*64,"configuration_sha256":"c"*64,"state":"COMPLETE",
+             "evidence_verified":True,"unreadable":False,"access_disposition":"HELD_ACCESS_MARKING_REVIEW"}]
+    with pytest.raises(ValueError,match="access register does not match recomputed evidence"):
+        x.recompute_and_join_access(inventory,supplied,marked,[],{"c"*64},set())
+
+
+def test_native_restriction_cannot_be_overlaid_by_clean_access():
+    inventory=[{"inventory_id":"i1","sha256":"a"*64,"relative_path":"x.pdf","restricted":True,
+                "embedded_images":[],"ocr_required_pages":[]}]
+    supplied=[{"inventory_id":"i1","source_sha256":"a"*64,"relative_path":"x.pdf",
+               "document_access_disposition":"SCREENED_NO_MARKING_DETECTED",
+               "derivative_access_disposition":"ELIGIBLE_AFTER_OTHER_GATES","hold_reasons":[]}]
+    with pytest.raises(ValueError,match="access register does not match recomputed evidence"):
+        x.recompute_and_join_access(inventory,supplied,[],[],set(),set())
+
+
+def test_transfer_and_quarantine_roots_must_be_disjoint(tmp_path):
+    transfer=tmp_path/"transfer"
+    with pytest.raises(ValueError,match="disjoint"):
+        x.validate_output_roots(transfer,transfer/"quarantine")
+    with pytest.raises(ValueError,match="disjoint"):
+        x.validate_output_roots(transfer/"nested",transfer)
+
+
+def test_publish_replaces_stale_output_with_exact_staged_population(tmp_path):
+    output=tmp_path/"published";output.mkdir();(output/"stale-restricted.bin").write_bytes(b"secret")
+    staging=tmp_path/"staging";staging.mkdir();(staging/"allowed.txt").write_text("ok",encoding="utf-8")
+    x.publish_staged(staging,output,{"allowed.txt"})
+    assert sorted(p.name for p in output.iterdir())==["allowed.txt"]

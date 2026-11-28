@@ -10,6 +10,10 @@ import hashlib
 import json
 import subprocess
 import sys
+import os
+import shutil
+import tempfile
+from types import SimpleNamespace
 from pathlib import Path
 import c16_ocr
 
@@ -46,8 +50,40 @@ def join_access_decisions(inventory: list[dict], access_rows: list[dict]) -> lis
         decision = by_id[row["inventory_id"]]
         if decision.get("source_sha256") != row.get("sha256"):
             raise ValueError(f"access source hash mismatch: {row['inventory_id']}")
-        joined.append({**row, **decision})
+        allowed=("document_access_disposition","derivative_access_disposition","hold_reasons")
+        joined.append({**row, **{key:decision.get(key) for key in allowed}})
     return joined
+
+
+def recompute_and_join_access(inventory, supplied, image_records, pdf_records, image_configs, pdf_configs):
+    recomputed=c16_ocr.propagate_access_holds(inventory,image_records,pdf_records,image_configs,pdf_configs)
+    supplied_join=join_access_decisions(inventory,supplied)
+    recomputed_join=join_access_decisions(inventory,recomputed)
+    fields=("document_access_disposition","derivative_access_disposition","hold_reasons")
+    for stated,current in zip(supplied_join,recomputed_join):
+        if any(stated.get(field)!=current.get(field) for field in fields):
+            raise ValueError(f"access register does not match recomputed evidence: {stated['inventory_id']}")
+    return recomputed_join
+
+
+def validate_output_roots(transfer,quarantine):
+    transfer=Path(transfer).resolve();quarantine=Path(quarantine).resolve()
+    if transfer==quarantine or transfer in quarantine.parents or quarantine in transfer.parents:
+        raise ValueError("transfer and quarantine output roots must be disjoint")
+
+
+def publish_staged(staging,output,expected):
+    staging=Path(staging);output=Path(output)
+    actual={p.relative_to(staging).as_posix() for p in staging.rglob("*") if p.is_file()}
+    if actual!=set(expected):raise ValueError("staged output does not equal explicit allowlist")
+    backup=output.with_name(output.name+".previous")
+    if backup.exists():shutil.rmtree(backup)
+    if output.exists():os.replace(output,backup)
+    try:os.replace(staging,output)
+    except Exception:
+        if backup.exists() and not output.exists():os.replace(backup,output)
+        raise
+    if backup.exists():shutil.rmtree(backup)
 
 
 def partition_transferable(inventory: list[dict]) -> tuple[list[dict], list[dict]]:
@@ -88,6 +124,9 @@ def project_relationships(subject_rows: list[dict], provision_rows: list[dict], 
         combined[key] = raw
     for raw in combined.values():
             category = "associated_with_provision" if raw["target_node_id"].startswith("PROV:") else "classified_under_subject"
+            exp = raw.get("abbreviation_expansion") or {}
+            if category == "associated_with_provision" and exp.get("abbreviation") == "AFT":
+                continue
             inv = inventory_by_id.get(raw.get("inventory_id"))
             ident = identities_by_sha.get(raw.get("source_copy_sha256"))
             if inv is not None and ident is None and (inv.get("restricted") or inv.get("document_access_disposition") != "SCREENED_NO_MARKING_DETECTED"):
@@ -106,8 +145,8 @@ def project_relationships(subject_rows: list[dict], provision_rows: list[dict], 
                           else {"resolved": False, "node_id": None, "raw_reference": label,
                                 "unresolved": {"unresolved": "AMBIGUOUS_REFERENCE",
                                                "note": "instrument code is not in the Contract 2.1 registry"}})
-                exp = raw.get("abbreviation_expansion") or {}
-                expansion = ({"abbreviation": exp.get("abbreviation"), "expansion": exp.get("reading"),
+                reading={"AR":"Army Rules, 1954","AA":"Army Act, 1950"}.get(exp.get("abbreviation"),exp.get("reading"))
+                expansion = ({"abbreviation": exp.get("abbreviation"), "expansion": reading,
                               "lexicon_ref": "C16-ABBREVIATION-LEXICON/2.0",
                               "alternatives": exp.get("alternatives") or []} if exp else None)
                 uncertainty = "Provision association is an automated filename or folder candidate, not a legal finding."
@@ -302,6 +341,8 @@ def _sha(data: bytes) -> str:
 def checked_revision(root: Path, expected: str) -> str:
     actual=subprocess.run(["git","-C",str(root),"rev-parse","HEAD"],check=True,capture_output=True,text=True).stdout.strip()
     if actual!=expected:raise ValueError(f"revision mismatch at {root}: {actual} != {expected}")
+    dirty=subprocess.run(["git","-C",str(root),"status","--porcelain"],check=True,capture_output=True,text=True).stdout
+    if dirty:raise ValueError(f"checkout is dirty at {root}")
     return actual
 
 
@@ -318,7 +359,7 @@ def consumer_dry_run(exchange: Path, rules, accounting, contract_accounting) -> 
             "eligible":sum(bool(row.get("application_eligible")) for row in admissions),"issues":issues,"accepted":not issues}
 
 
-def build(args) -> dict:
+def _build_into(args) -> dict:
     contract_python = Path(args.contract_root) / "app" / "contract"
     sys.path.insert(0, str(contract_python))
     from mimamsa_contract.c16 import accounting as contract_accounting, adapters, canonical, rules
@@ -330,22 +371,34 @@ def build(args) -> dict:
     physical_inventory = load_jsonl(Path(args.inventory))
     if args.identity_assessment:
         assessed = {row["inventory_id"]: row for row in load_jsonl(Path(args.identity_assessment))}
-        physical_inventory = [{**row, **assessed.get(row["inventory_id"], {})} for row in physical_inventory]
+        protected={"inventory_id","sha256","relative_path","restricted","embedded_images","ocr_required_pages"}
+        physical_inventory = [{**row, **{k:v for k,v in assessed.get(row["inventory_id"], {}).items() if k not in protected}}
+                              for row in physical_inventory]
     if not args.access_register:
         raise ValueError("--access-register is required for a transferable package")
-    joined = join_access_decisions(physical_inventory, load_jsonl(Path(args.access_register)))
-    inventory, quarantine = partition_transferable(joined)
     source=Path(args.source)
+    c16_ocr.validate_source_inventory(physical_inventory,source)
     primary_valid=[];secondary_valid=[]
+    image_configs=set();pdf_configs=set();pdf_records=[];pdf_config=None
     if args.primary_image_register:
         jobs_by_hash,_=c16_ocr.image_jobs(physical_inventory,source);jobs=list(jobs_by_hash.values())
         primary_cfg=c16_ocr.load_verified_configuration(args.primary_image_root)
+        image_configs.add(primary_cfg["configuration_sha256"])
         primary_valid=c16_ocr.validate_evidence_population(args.primary_image_root,load_jsonl(Path(args.primary_image_register)),jobs,primary_cfg,"image_sha256",args.verification_workers)
         if args.secondary_image_register:
             secondary_cfg=c16_ocr.load_verified_configuration(args.secondary_image_root)
+            image_configs.add(secondary_cfg["configuration_sha256"])
             secondary_jobs=c16_ocr.second_pass_candidates(jobs_by_hash,primary_valid)
             secondary_valid=c16_ocr.validate_evidence_population(args.secondary_image_root,load_jsonl(Path(args.secondary_image_register)),secondary_jobs,secondary_cfg,"image_sha256",args.verification_workers)
-        enrich_image_ocr(inventory,primary_valid,secondary_valid,{primary_cfg["configuration_sha256"],*( [secondary_cfg["configuration_sha256"]] if args.secondary_image_register else [])})
+    if args.pdf_ocr_root:
+        pdf_root = Path(args.pdf_ocr_root)
+        pdf_config = c16_ocr.load_verified_configuration(pdf_root);pdf_configs.add(pdf_config["configuration_sha256"])
+        jobs=c16_ocr.pdf_page_jobs(physical_inventory,source)
+        pdf_records=c16_ocr.validate_evidence_population(pdf_root,load_jsonl(Path(args.pdf_register)),jobs,pdf_config,"page_key",args.verification_workers)
+    joined=recompute_and_join_access(physical_inventory,load_jsonl(Path(args.access_register)),
+                                     primary_valid+secondary_valid,pdf_records,image_configs,pdf_configs)
+    inventory, quarantine = partition_transferable(joined)
+    if primary_valid:enrich_image_ocr(inventory,primary_valid,secondary_valid,image_configs)
     projected = adapters.from_pr76_inventory(
         inventory, collection="local:owner-corpus-c16", corpus_generation_id=args.generation_id)
     identities_by_sha = {row["source_copy"]["sha256"]: row for row in projected["identities"]}
@@ -362,12 +415,8 @@ def build(args) -> dict:
     projected["anchors"] = []
     output = Path(args.output)
     if args.pdf_ocr_root:
-        pdf_root = Path(args.pdf_ocr_root)
-        config = c16_ocr.load_verified_configuration(pdf_root)
-        jobs=c16_ocr.pdf_page_jobs(physical_inventory,source)
-        pdf_records=c16_ocr.validate_evidence_population(pdf_root,load_jsonl(Path(args.pdf_register)),jobs,config,"page_key",args.verification_workers)
         pdf_records=[row for row in pdf_records if row.get("source_sha256") in identities_by_sha]
-        projected["anchors"] += pdf_anchors(pdf_records, pdf_root, config, identities_by_sha, canonical,
+        projected["anchors"] += pdf_anchors(pdf_records, pdf_root, pdf_config, identities_by_sha, canonical,
                                             output / "derivatives")
     projected["reviewed_records"] = []
 
@@ -466,6 +515,24 @@ def build(args) -> dict:
               "strict_valid": not issues and not schema_errors(accounting) and not contract_accounting.accounting_issues(accounting) and dry_run["accepted"]}
     (output / "PRODUCER_VALIDATION_REPORT.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     return report
+
+
+def build(args) -> dict:
+    output=Path(args.output);quarantine=Path(args.quarantine_output)
+    validate_output_roots(output,quarantine)
+    output.parent.mkdir(parents=True,exist_ok=True);quarantine.parent.mkdir(parents=True,exist_ok=True)
+    stage=Path(tempfile.mkdtemp(prefix=f".{output.name}.stage-",dir=output.parent))
+    qstage=Path(tempfile.mkdtemp(prefix=f".{quarantine.name}.stage-",dir=quarantine.parent))
+    staged=SimpleNamespace(**vars(args));staged.output=str(stage);staged.quarantine_output=str(qstage)
+    try:
+        report=_build_into(staged)
+        transfer_files={p.relative_to(stage).as_posix() for p in stage.rglob("*") if p.is_file()}
+        quarantine_files={p.relative_to(qstage).as_posix() for p in qstage.rglob("*") if p.is_file()}
+        publish_staged(stage,output,transfer_files);publish_staged(qstage,quarantine,quarantine_files)
+        return report
+    finally:
+        if stage.exists():shutil.rmtree(stage)
+        if qstage.exists():shutil.rmtree(qstage)
 
 
 def parse_args(argv=None):
