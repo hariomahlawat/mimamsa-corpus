@@ -171,14 +171,15 @@ def classification_issues(identities: list[dict], relationships: list[dict], tax
         if not cp:
             out.append(_e("C16_CLASSIFICATION_MISMATCH", "label-based relationship without classification provenance", s["doc_id"]))
             continue
-        groups.setdefault((s["doc_id"], s["source_copy_sha256"], s.get("graph_node_ref"), cp["collection"], cp["relative_path"],
+        groups.setdefault((s["doc_id"], s["source_copy_sha256"], canonical.canonical_bytes(s.get("graph_node_ref")), cp["collection"], cp["relative_path"],
                            cp.get("inventory_id")), []).append(r)
     for d in identities:
         for o in d["provenance"].get("observations") or []:
             if str(o.get("collection", "")).startswith("local:"):
-                groups.setdefault((d["doc_id"], d["source_copy"]["sha256"], d["work_identity"].get("graph_node_ref"), o["collection"],
+                groups.setdefault((d["doc_id"], d["source_copy"]["sha256"], canonical.canonical_bytes(d["work_identity"].get("graph_node_ref")), o["collection"],
                                    o["relative_path"], o.get("inventory_id")), [])
-    for (doc, sha, node, coll, path, inv), rs in sorted(groups.items(), key=lambda kv: [str(x) for x in kv[0]]):
+    for (doc, sha, node_bytes, coll, path, inv), rs in sorted(groups.items(), key=lambda kv: [str(x) for x in kv[0]]):
+        node=json.loads(node_bytes)
         want = adapters.classify_path(path, doc_id=doc, sha=sha, subject_node=node, collection=coll, inventory_id=inv)
         if sorted(canonical.canonical_bytes(x) for x in want) != sorted(canonical.canonical_bytes(x) for x in rs):
             out.append(_e("C16_CLASSIFICATION_MISMATCH", "folder or file-name classifications differ from the pinned adapter rules", doc))

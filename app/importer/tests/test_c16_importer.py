@@ -446,6 +446,20 @@ def test_missing_classification_for_an_observed_local_path_is_refused():
     assert "C16_CLASSIFICATION_MISMATCH" in {i.code for i in c16.classification_issues(list(ids.values()), rels, [])}
 
 
+def test_unresolved_graph_node_is_validated_without_unhashable_consumer_crash():
+    files, _, ids, _ = cc.exchange(CP)
+    rels = _jl(files["relationships.jsonl"])
+    unresolved={"unresolved":"NOT_DETERMINED"}
+    doc=next(rel["subject"]["doc_id"] for rel in rels if rel["evidentiary_basis"] in c16.LABEL_BASES)
+    identity=next(value for value in ids.values() if value["doc_id"]==doc)
+    identity["work_identity"]["graph_node_ref"]=unresolved
+    for rel in rels:
+        if rel["subject"]["doc_id"]==doc:
+            rel["subject"]["graph_node_ref"]=unresolved
+    issues=c16.classification_issues(list(ids.values()),rels,[])
+    assert all(issue.code!="C16_CLASSIFICATION_MISMATCH" for issue in issues)
+
+
 # ------------------------------------------------------------ SG-1 / I-5: no v1-compatibility bypass
 
 def _g_identity():
