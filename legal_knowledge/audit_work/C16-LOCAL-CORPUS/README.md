@@ -37,11 +37,13 @@ Successful hashes/page keys are skipped on restart. Empty OCR is always `HELD_UN
 
 After all three registers exist, generate the document/derivative access register with `--mode access-register`, supplying the primary image, second-pass image and PDF-page registers plus the accepted configuration hashes through repeatable `--image-config` and `--pdf-config` arguments. Clean evidence from any other configuration cannot release a document. Any missing, unreadable, failed or marked component holds the containing document and all derivatives; a positive marking in any attempt survives later clean attempts.
 
-Run `c16_exchange_v21.py` only after access propagation. It consumes the inventory, legal-identity assessment, v2 OCR evidence, access holds and taxonomy registers; emits canonical Contract 2.1 exchange populations, grouped OCR derivatives, per-source accounting, exact source/export candidate sets and the local hold register; and invokes the pinned strict validator. All admissions remain ineligible unless independent gate receipts and legal validation establish otherwise.
+Run `c16_exchange_v21.py` only after access propagation. It consumes the inventory, legal-identity assessment, v2 OCR evidence, access holds and taxonomy registers; emits canonical Contract 2.1 exchange populations, grouped OCR derivatives, per-source accounting and safe exact source/export candidate-set digests; and invokes the pinned strict validator plus a consumer held-only dry run. The full access register and quarantine evidence remain local. All admissions remain ineligible unless independent gate receipts and legal validation establish otherwise.
 
 Final v5 closure: PDF OCR is 3,522/3,522 with zero errors or pending pages; document access accounting is 1,822 clean, two access holds and 141 unreadable/incomplete holds across 1,965 documents. The final producer package passes strict Contract 2.1 validation and both source-accounting validations with zero issues.
 
 The Word conversion script is intentionally targeted. It verifies source hashes, disables macros and link updates, requires every embedded image to be cleared, preserves originals, and labels PDFs as locally reconstructed reference copies.
+
+Review-round-2 closure is recorded in `C16_R2_CLOSURE_REGISTER.md`. `C16_CLOUD_PRESERVATION_PLAN.md` defines the prepared, content-addressed cloud preservation unit, immutable remote reconciliation, expected storage, recovery test and post-upload verification. It is a plan and assurance record only: no cloud upload is authorised before independent acceptance and explicit external-storage eligibility.
 
 ## Governance boundaries
 
