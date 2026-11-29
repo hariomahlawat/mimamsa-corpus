@@ -45,6 +45,8 @@ The Word conversion script is intentionally targeted. It verifies source hashes,
 
 Review-round-2 closure is recorded in `C16_R2_CLOSURE_REGISTER.md`. `C16_CLOUD_PRESERVATION_PLAN.md` defines the prepared, content-addressed cloud preservation unit, immutable remote reconciliation, expected storage, recovery test and post-upload verification. It is a plan and assurance record only: no cloud upload is authorised before independent acceptance and explicit external-storage eligibility.
 
+Follow-up Review `6098863933` is closed in `C16_R2_FOLLOWUP_CLOSURE.md`. The producer now recomputes access from verified evidence before export, publishes from isolated exact staging roots, invokes the real pinned B01 consumer through `c16_b01_verify.py`, and creates the full local preservation inventory with `c16_preservation_inventory.py`. Dedicated CI is `.github/workflows/c16-producer-ci.yml`.
+
 ## Governance boundaries
 
 - No local document is uploaded, admitted, approved or promoted.

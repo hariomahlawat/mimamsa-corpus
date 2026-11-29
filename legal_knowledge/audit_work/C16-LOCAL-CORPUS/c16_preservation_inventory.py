@@ -10,7 +10,7 @@ def sha_file(path):
 
 def jsonl(path):return [json.loads(x) for x in Path(path).read_text(encoding="utf-8").splitlines() if x]
 
-def build(source,inventory,access,package,canonical_index,output):
+def build(source,inventory,access,package,canonical_index,output,artifact_roots=()):
     source=Path(source);package=Path(package);access_by={r["inventory_id"]:r for r in jsonl(access)}
     remote=json.loads(Path(canonical_index).read_text(encoding="utf-8"));remote_hashes=set(remote.get("typed_original_sha256",[]))
     rows=[]
@@ -25,6 +25,14 @@ def build(source,inventory,access,package,canonical_index,output):
         rel=path.relative_to(package).as_posix();kind="EXCHANGE" if rel.startswith("exchange/") else "DERIVATIVE" if rel.startswith("derivatives/") else "ASSURANCE"
         rows.append({"kind":kind,"sha256":sha_file(path),"bytes":path.stat().st_size,"logical_path":rel,
                      "preservation":"PENDING_INDEPENDENT_ACCEPTANCE","remote":"NOT_RECONCILED_AS_TYPED_OBJECT"})
+    for root in map(Path,artifact_roots):
+        for path in sorted(p for p in root.rglob("*") if p.is_file()):
+            name=path.name.lower();kind=("OCR_COORDINATES" if "word_boxes" in name else
+                                        "OCR_TEXT" if path.suffix.lower()==".txt" else
+                                        "PROCESSING_EVIDENCE")
+            rows.append({"kind":kind,"sha256":sha_file(path),"bytes":path.stat().st_size,
+                         "logical_path":f"{root.name}/{path.relative_to(root).as_posix()}",
+                         "preservation":"LOCAL_ONLY_UNASSESSED","remote":"NOT_ELIGIBLE_FOR_RECONCILIATION"})
     rows.sort(key=lambda r:(r["kind"],r.get("sha256",""),r.get("inventory_id",r.get("logical_path",""))))
     data=b"".join((json.dumps(r,sort_keys=True,separators=(",",":"))+"\n").encode() for r in rows)
     out=Path(output);out.parent.mkdir(parents=True,exist_ok=True);out.write_bytes(data)
@@ -37,5 +45,6 @@ def build(source,inventory,access,package,canonical_index,output):
 def main():
     p=argparse.ArgumentParser()
     for name in ("source","inventory","access","package","canonical-index","output"):p.add_argument("--"+name,required=True)
-    a=p.parse_args();print(json.dumps(build(a.source,a.inventory,a.access,a.package,a.canonical_index,a.output),indent=2));return 0
+    p.add_argument("--artifact-root",action="append",default=[])
+    a=p.parse_args();print(json.dumps(build(a.source,a.inventory,a.access,a.package,a.canonical_index,a.output,a.artifact_root),indent=2));return 0
 if __name__=="__main__":raise SystemExit(main())

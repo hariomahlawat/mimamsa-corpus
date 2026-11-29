@@ -39,9 +39,12 @@ def verify(package,b01_root,b01_revision,output):
                     "active_release_id":(active or {}).get("release_id"),"copies":len(copies),
                     "served":sum(bool(x.get("served")) for x in copies),
                     "held":sum(str(x.get("decision","")).startswith("HELD_") for x in copies),
+                    "rejected":sum(str(x.get("decision","")).startswith(("REJECTED_","EXCLUDED_")) for x in copies),
+                    "quarantined":sum(x.get("outcome")=="QUARANTINED" for x in copies),
                     "refused_reasons":result.refused_reasons,"contract_errors":result.contract_errors}
-        transcript["accepted_held_only"]=(transcript["activated"] and transcript["copies"]==transcript["held"]
-                                            and transcript["served"]==0 and not transcript["refused_reasons"])
+        transcript["accepted_held_only"]=(transcript["activated"] and transcript["served"]==0
+                                            and all(x.get("outcome")!="ELIGIBLE" for x in copies)
+                                            and not transcript["refused_reasons"] and not transcript["contract_errors"])
     Path(output).write_text(json.dumps(transcript,sort_keys=True,indent=2)+"\n",encoding="utf-8")
     return transcript
 
