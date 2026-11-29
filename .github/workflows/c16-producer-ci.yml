@@ -1,0 +1,21 @@
+name: Cycle 16 Producer Regression
+on:
+  pull_request:
+    paths:
+      - "legal_knowledge/audit_work/C16-LOCAL-CORPUS/**"
+      - ".github/workflows/c16-producer-ci.yml"
+  push:
+    paths:
+      - "legal_knowledge/audit_work/C16-LOCAL-CORPUS/**"
+      - ".github/workflows/c16-producer-ci.yml"
+jobs:
+  c16-producer-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pytest Pillow PyMuPDF
+      - run: python -m py_compile legal_knowledge/audit_work/C16-LOCAL-CORPUS/c16_exchange_v21.py legal_knowledge/audit_work/C16-LOCAL-CORPUS/c16_b01_verify.py legal_knowledge/audit_work/C16-LOCAL-CORPUS/c16_preservation_inventory.py legal_knowledge/audit_work/C16-LOCAL-CORPUS/c16_preservation_upload.py
+      - run: python -m pytest legal_knowledge/audit_work/C16-LOCAL-CORPUS -q

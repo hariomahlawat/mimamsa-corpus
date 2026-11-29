@@ -1,0 +1,77 @@
+{
+  "authority": {
+    "external_storage_eligibility_confirmed": false,
+    "independent_review": 6102944531,
+    "owner_authorised_objects": 0,
+    "originals_examined": 1965,
+    "originals_with_documented_permission": 0,
+    "originals_with_verified_public_source_provenance": 0,
+    "source_provenance_disposition": "OWNER_LOCAL_COLLECTION_EXTERNAL_SOURCE_UNVERIFIED",
+    "canonical_exact_duplicates": 1,
+    "canonical_duplicate_treated_as_permission": false
+  },
+  "b01": {
+    "accepted_held_only": true,
+    "active_release_verified": true,
+    "consumer_revision": "da0775b6bcf8ec930e0e9d4609f394a25e078d48",
+    "copy_identity_set_sha256": "a4bc3084480b7f7b84b960f9547c7af182732328daa1b9f0740f8f6278891caf",
+    "exact_copy_coverage": true,
+    "expected_copies": 1822,
+    "observed_copies": 1822,
+    "served": 0,
+    "transcript_sha256": "0008d80d97610a16b30fcf08ca8921b9d76ede6d17e5e72407e458e9cdf9567e"
+  },
+  "full_local_inventory": {
+    "bytes": 2246529722,
+    "manifest_sha256": "267a12aaf88bb12ddd46197b7d4ac81345ea9766f2759ef104ff22425f3ad87e",
+    "records": 45219,
+    "summary_sha256": "5efcb74fa4f14c57cfe3a0ea0cefefd43e96b10f5740c26fccb5f13f0c0b81cf"
+  },
+  "hugging_face_reconciliation": {
+    "authorised_objects_reconciled": 0,
+    "legacy_index_accepted_for_typed_deduplication": false,
+    "pinned_revision": "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9",
+    "remote_identical": 0,
+    "repository": "hariomahlawat/mimamsa-corpus",
+    "repository_reachable_via_connector": true,
+    "revision_api_status": "TRANSIENT_WINERROR_10054",
+    "typed_sha256_and_byte_matches": 0,
+    "upload_required": 0
+  },
+  "package": {
+    "files": 300,
+    "generation_manifest_sha256": "0712545f615c0a1d50b7751b34248d69c33f40f6ad2e55b104ddb500213edd61",
+    "payload_bytes": 32413560,
+    "producer_commit": "61256c561708e4abdaff9bd4fb76fc7ae0b8274e",
+    "transfer_inventory_sha256": "c8700429f5d551a7f9dfd5241b1bd0407c76c3fceac755899b8602ba21e2cdc8",
+    "verified_payload_entries": 298
+  },
+  "populations": {
+    "anchors": 3457,
+    "identities_and_admissions": 1822,
+    "local_quarantine": 143,
+    "physical_sources": 1965,
+    "provision_candidates_accounted": 669,
+    "relationships": 4925,
+    "taxonomy_nodes": 500,
+    "transferable_sources": 1822
+  },
+  "upload_plan": {
+    "batches": 0,
+    "bytes": 0,
+    "file_sha256": "8403a0e58fda12284f5ae7dc906d9265247a368e179b930cc206b2839d1c2113",
+    "objects": 0,
+    "plan_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "uploaded": 0
+  },
+  "execution_disposition": {
+    "cloud_write_authorised": false,
+    "closed_authorised_reference_set": 0,
+    "derivatives_authorised": 0,
+    "evidence_anchors_authorised": 0,
+    "ocr_and_coordinate_objects_authorised": 0,
+    "originals_authorised": 0,
+    "reason": "No digest-bound owner or data-authority allowlist, verified public-source acquisition record, licence, or explicit permission exists for any local source.",
+    "taxonomy_and_relationship_objects_authorised": 0
+  }
+}
