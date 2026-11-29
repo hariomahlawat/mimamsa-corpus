@@ -47,7 +47,7 @@ Review-round-2 closure is recorded in `C16_R2_CLOSURE_REGISTER.md`. `C16_CLOUD_P
 
 Follow-up Review `6098863933` is closed in `C16_R2_FOLLOWUP_CLOSURE.md`. The producer now recomputes access from verified evidence before export, publishes from isolated exact staging roots, invokes the real pinned B01 consumer through `c16_b01_verify.py`, and creates the full local preservation inventory with `c16_preservation_inventory.py`. Dedicated CI is `.github/workflows/c16-producer-ci.yml`.
 
-Final preservation Review `6101443779` is implemented in `C16_FINAL_PRESERVATION_REGISTER.md`, with machine-readable aggregate evidence in `C16_PRESERVATION_ASSURANCE_R5.json`. Relationship/taxonomy export is observation-bound, package publication is strict-validation and immutable-input gated, B01 verifies exact checksum/copy coverage, and `c16_preservation_upload.py` produces additive content-addressed batches only from an explicit external-authority allowlist. A clean access screen is never treated as storage authority.
+Final preservation Review `6101443779` is implemented in `C16_FINAL_PRESERVATION_REGISTER.md`, with machine-readable aggregate evidence in `C16_PRESERVATION_ASSURANCE_R6.json`. Relationship/taxonomy export is observation-bound, package publication is strict-validation and immutable-input gated, B01 verifies exact checksum/copy coverage, and `c16_preservation_upload.py` produces additive content-addressed batches only from an explicit external-authority allowlist. A clean access screen is never treated as storage authority.
 
 ## Governance boundaries
 

@@ -1,6 +1,6 @@
 # Cycle 16 final preservation register
 
-Authority: PR #76 independent Review `6101443779`. Safeguard implementation: `2a33b94f6e0518a729c20f935eeae8cc3f40b605`.
+Authority: PR #76 independent Review `6101443779`. Exact package producer: `61256c561708e4abdaff9bd4fb76fc7ae0b8274e`.
 
 ## Bounded safeguard closure
 
@@ -11,14 +11,14 @@ Authority: PR #76 independent Review `6101443779`. Safeguard implementation: `2a
 
 Adversarial coverage includes mismatched relationship SHA/path, held and clean observations sharing a node, failed strict validation, unexpected staged payload, mutable inputs, protected-root overlap, checksum tampering, unlisted package files, missing/extra B01 copies, inactive release, held/unassessed upload entries and typed remote byte/type mismatch.
 
-## Verified R5 package
+## Verified R6 package
 
 - Physical population: 1,965 = 1,822 transferable + 143 local quarantine.
 - Exchange: 1,822 identities/admissions, 3,457 anchors, 4,925 relationships, 500 taxonomy nodes and zero reviewed/promoted records.
 - Candidate provision associations accounted: 669.
 - Hash-covered payload entries: 298; physical package files: 300; bytes: 32,413,560.
-- Transfer inventory SHA-256: `4c6d593fd50ddfdbfe0f5c009ea9dfc34be6723ce57d690c5cb9094cd99087c5`.
-- Generation manifest SHA-256: `0034079d3fb81c96c95f3f804f733d75e24e27ea777cfd21682a6e3e45366b1e`.
+- Transfer inventory SHA-256: `c8700429f5d551a7f9dfd5241b1bd0407c76c3fceac755899b8602ba21e2cdc8`.
+- Generation manifest SHA-256: `0712545f615c0a1d50b7751b34248d69c33f40f6ad2e55b104ddb500213edd61`.
 - Strict schema, accounting, held-only dry-run and input-mutation checks: passed with zero issues.
 
 The real B01 workflow at `da0775b6bcf8ec930e0e9d4609f394a25e078d48` verified all 298 package checksums and exact coverage of 1,822 expected copies. It activated the development release with zero served, 1,785 held and 37 rejected copies; no refusal or contract error occurred.
@@ -38,7 +38,7 @@ The external local manifest contains 45,219 records and 2,246,529,722 recoverabl
 | Exchange records | 7 |
 | Assurance records | 7 |
 
-Native extracted-text identities record normalized textual identity only where no separate persisted byte artifact exists. They are not misrepresented as recoverable or uploadable files. Local manifest SHA-256: `552fa603de6bff6c8d539fd234cae94ac2c19e865f25f7535d337a063b6a36c1`.
+Native extracted-text identities record normalized textual identity only where no separate persisted byte artifact exists. They are not misrepresented as recoverable or uploadable files. Local manifest SHA-256: `267a12aaf88bb12ddd46197b7d4ac81345ea9766f2759ef104ff22425f3ad87e`.
 
 ## Authority and Hugging Face gate
 

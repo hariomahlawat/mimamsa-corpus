@@ -13,13 +13,13 @@
     "expected_copies": 1822,
     "observed_copies": 1822,
     "served": 0,
-    "transcript_sha256": "eab70547d42eb42a270e02dd8f3780c6484001626d327984014e5f5605878df0"
+    "transcript_sha256": "0008d80d97610a16b30fcf08ca8921b9d76ede6d17e5e72407e458e9cdf9567e"
   },
   "full_local_inventory": {
     "bytes": 2246529722,
-    "manifest_sha256": "552fa603de6bff6c8d539fd234cae94ac2c19e865f25f7535d337a063b6a36c1",
+    "manifest_sha256": "267a12aaf88bb12ddd46197b7d4ac81345ea9766f2759ef104ff22425f3ad87e",
     "records": 45219,
-    "summary_sha256": "6ded6d72c2f0c61d0b809e14b6df30a8616ef6fa674c9d3da5f9119c54fe7a9a"
+    "summary_sha256": "5efcb74fa4f14c57cfe3a0ea0cefefd43e96b10f5740c26fccb5f13f0c0b81cf"
   },
   "hugging_face_reconciliation": {
     "authorised_objects_reconciled": 0,
@@ -34,9 +34,10 @@
   },
   "package": {
     "files": 300,
-    "generation_manifest_sha256": "0034079d3fb81c96c95f3f804f733d75e24e27ea777cfd21682a6e3e45366b1e",
+    "generation_manifest_sha256": "0712545f615c0a1d50b7751b34248d69c33f40f6ad2e55b104ddb500213edd61",
     "payload_bytes": 32413560,
-    "transfer_inventory_sha256": "4c6d593fd50ddfdbfe0f5c009ea9dfc34be6723ce57d690c5cb9094cd99087c5",
+    "producer_commit": "61256c561708e4abdaff9bd4fb76fc7ae0b8274e",
+    "transfer_inventory_sha256": "c8700429f5d551a7f9dfd5241b1bd0407c76c3fceac755899b8602ba21e2cdc8",
     "verified_payload_entries": 298
   },
   "populations": {
@@ -52,6 +53,7 @@
   "upload_plan": {
     "batches": 0,
     "bytes": 0,
+    "file_sha256": "8403a0e58fda12284f5ae7dc906d9265247a368e179b930cc206b2839d1c2113",
     "objects": 0,
     "plan_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "uploaded": 0
