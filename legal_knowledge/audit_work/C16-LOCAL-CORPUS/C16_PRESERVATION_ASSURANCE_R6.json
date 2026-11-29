@@ -1,8 +1,14 @@
 {
   "authority": {
     "external_storage_eligibility_confirmed": false,
-    "independent_review": 6101443779,
-    "owner_authorised_objects": 0
+    "independent_review": 6102944531,
+    "owner_authorised_objects": 0,
+    "originals_examined": 1965,
+    "originals_with_documented_permission": 0,
+    "originals_with_verified_public_source_provenance": 0,
+    "source_provenance_disposition": "OWNER_LOCAL_COLLECTION_EXTERNAL_SOURCE_UNVERIFIED",
+    "canonical_exact_duplicates": 1,
+    "canonical_duplicate_treated_as_permission": false
   },
   "b01": {
     "accepted_held_only": true,
@@ -57,5 +63,15 @@
     "objects": 0,
     "plan_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "uploaded": 0
+  },
+  "execution_disposition": {
+    "cloud_write_authorised": false,
+    "closed_authorised_reference_set": 0,
+    "derivatives_authorised": 0,
+    "evidence_anchors_authorised": 0,
+    "ocr_and_coordinate_objects_authorised": 0,
+    "originals_authorised": 0,
+    "reason": "No digest-bound owner or data-authority allowlist, verified public-source acquisition record, licence, or explicit permission exists for any local source.",
+    "taxonomy_and_relationship_objects_authorised": 0
   }
 }

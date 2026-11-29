@@ -56,3 +56,22 @@ The private/gated Hugging Face repository is reachable through the connected int
 When an owner/data authority later supplies a sanitised allowlist, `c16_preservation_inventory.py` must re-read each exact local object, `reconcile_typed_remote` must require type + SHA-256 + byte equality at an immutable revision, and `c16_preservation_upload.py` will emit additive content-addressed batches. Each uploaded or reused object must then be read back from the resulting pinned revision and compared by byte length and SHA-256 before preservation acceptance.
 
 No upload, production admission, legal promotion, publication, operational activation or paid infrastructure occurred.
+
+## Post-acceptance authority execution
+
+Independent Review `6102944531` accepts R6 preservation readiness but expressly records that cloud preservation remains not authorised and not executed. The authority audit examined all 1,965 source records and found one uniform provenance statement: `owner local collection; external source unverified`. No record contains a verified public-source URL, acquisition receipt, licence, permission identifier or digest-bound owner/data-authority decision.
+
+One local source is byte-identical to an object already represented in the canonical corpus. That fact establishes binary duplication only; it is not treated as external-storage permission for the local observation or its derivatives.
+
+The resulting closed authorised set is therefore exact and empty:
+
+- originals: 0;
+- extracted or OCR text: 0;
+- coordinates and image evidence: 0;
+- evidence anchors: 0;
+- taxonomy and relationships: 0;
+- remote reused objects: 0;
+- new uploaded objects: 0; and
+- uploaded bytes: 0.
+
+No Hugging Face write was attempted. A nonzero preservation run now requires a competent owner/data authority to identify permitted source digests and permitted derivative/metadata classes in a digest-bound allowlist. This is an authority dependency, not a processing or engineering defect.
