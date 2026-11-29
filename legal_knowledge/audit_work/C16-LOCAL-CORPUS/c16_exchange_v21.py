@@ -79,7 +79,7 @@ def validate_output_roots(transfer,quarantine,protected=()):
             continue
         candidate=Path(candidate).resolve()
         if candidate.is_file():
-            if transfer == candidate or quarantine == candidate:
+            if _overlaps(transfer,candidate) or _overlaps(quarantine,candidate):
                 raise ValueError("output root overlaps protected input")
         elif _overlaps(transfer,candidate) or _overlaps(quarantine,candidate):
             raise ValueError(f"output root overlaps protected input: {candidate}")
@@ -617,8 +617,7 @@ def consumed_input_paths(args) -> dict[str, Path]:
 def build(args) -> dict:
     output=Path(args.output);quarantine=Path(args.quarantine_output)
     input_paths=consumed_input_paths(args)
-    protected=[input_paths[name] for name in ("source","primary_image_root","secondary_image_root","pdf_ocr_root")
-               if name in input_paths]
+    protected=list(input_paths.values())
     validate_output_roots(output,quarantine,protected)
     input_snapshot=snapshot_inputs(input_paths)
     output.parent.mkdir(parents=True,exist_ok=True);quarantine.parent.mkdir(parents=True,exist_ok=True)

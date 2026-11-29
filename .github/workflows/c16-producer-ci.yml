@@ -17,4 +17,5 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install pytest Pillow PyMuPDF
+      - run: python -m py_compile legal_knowledge/audit_work/C16-LOCAL-CORPUS/c16_exchange_v21.py legal_knowledge/audit_work/C16-LOCAL-CORPUS/c16_b01_verify.py legal_knowledge/audit_work/C16-LOCAL-CORPUS/c16_preservation_inventory.py legal_knowledge/audit_work/C16-LOCAL-CORPUS/c16_preservation_upload.py
       - run: python -m pytest legal_knowledge/audit_work/C16-LOCAL-CORPUS -q

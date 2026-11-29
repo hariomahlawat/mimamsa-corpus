@@ -270,3 +270,6 @@ def test_output_roots_cannot_overlap_source_or_evidence(tmp_path):
         x.validate_output_roots(source/"package",tmp_path/"quarantine",[source,evidence])
     with pytest.raises(ValueError,match="protected input"):
         x.validate_output_roots(tmp_path/"package",evidence/"quarantine",[source,evidence])
+    register=tmp_path/"input-root"/"inventory.jsonl";register.parent.mkdir();register.write_text("",encoding="utf-8")
+    with pytest.raises(ValueError,match="protected input"):
+        x.validate_output_roots(register.parent,tmp_path/"quarantine-2",[register])
