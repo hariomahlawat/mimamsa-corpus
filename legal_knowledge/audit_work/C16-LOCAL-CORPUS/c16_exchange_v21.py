@@ -66,10 +66,54 @@ def recompute_and_join_access(inventory, supplied, image_records, pdf_records, i
     return recomputed_join
 
 
-def validate_output_roots(transfer,quarantine):
+def _overlaps(left: Path, right: Path) -> bool:
+    return left == right or left in right.parents or right in left.parents
+
+
+def validate_output_roots(transfer,quarantine,protected=()):
     transfer=Path(transfer).resolve();quarantine=Path(quarantine).resolve()
-    if transfer==quarantine or transfer in quarantine.parents or quarantine in transfer.parents:
+    if _overlaps(transfer,quarantine):
         raise ValueError("transfer and quarantine output roots must be disjoint")
+    for candidate in protected:
+        if candidate is None:
+            continue
+        candidate=Path(candidate).resolve()
+        if candidate.is_file():
+            if transfer == candidate or quarantine == candidate:
+                raise ValueError("output root overlaps protected input")
+        elif _overlaps(transfer,candidate) or _overlaps(quarantine,candidate):
+            raise ValueError(f"output root overlaps protected input: {candidate}")
+
+
+def snapshot_inputs(paths: dict[str, Path]) -> dict[str, dict]:
+    snapshot={}
+    for name,raw in paths.items():
+        if raw is None:
+            continue
+        path=Path(raw).resolve()
+        if not path.exists():
+            raise ValueError(f"missing input: {name}: {path}")
+        files=[path] if path.is_file() else sorted(p for p in path.rglob("*") if p.is_file())
+        snapshot[name]={"root":str(path),"files":{
+            ("." if item==path else item.relative_to(path).as_posix()):
+                {"sha256":hashlib.sha256(item.read_bytes()).hexdigest(),"bytes":item.stat().st_size}
+            for item in files}}
+    return snapshot
+
+
+def verify_input_snapshot(snapshot: dict[str, dict]) -> None:
+    current=snapshot_inputs({name:Path(value["root"]) for name,value in snapshot.items()})
+    if current != snapshot:
+        changed=next((name for name in snapshot if current.get(name)!=snapshot[name]),"unknown")
+        raise ValueError(f"input changed during package build: {changed}")
+
+
+def validate_publication(staging,report,expected):
+    if not report.get("strict_valid"):
+        raise ValueError("strict validation failed; refusing publication")
+    actual={p.relative_to(Path(staging)).as_posix() for p in Path(staging).rglob("*") if p.is_file()}
+    if actual != set(expected):
+        raise ValueError("staged output does not equal explicit allowlist")
 
 
 def publish_staged(staging,output,expected):
@@ -77,13 +121,27 @@ def publish_staged(staging,output,expected):
     actual={p.relative_to(staging).as_posix() for p in staging.rglob("*") if p.is_file()}
     if actual!=set(expected):raise ValueError("staged output does not equal explicit allowlist")
     backup=output.with_name(output.name+".previous")
-    if backup.exists():shutil.rmtree(backup)
+    if backup.exists():raise ValueError(f"previous verified package already exists: {backup}")
     if output.exists():os.replace(output,backup)
     try:os.replace(staging,output)
     except Exception:
         if backup.exists() and not output.exists():os.replace(backup,output)
         raise
-    if backup.exists():shutil.rmtree(backup)
+
+
+def expected_transfer_files(staging: Path) -> set[str]:
+    expected={f"exchange/{name}" for name in RECORD_FILES}
+    expected.add("exchange/GENERATION.json")
+    expected.update({"registers/source_accounting.json","registers/exact_candidate_set.sha256",
+                     "registers/TYPED_GATE_RECEIPT_REGISTER.json","SAFE_INPUT_MANIFEST.json",
+                     "CONSUMER_DRY_RUN.json","TRANSFER_SHA256SUMS","PRODUCER_VALIDATION_REPORT.json"})
+    identities=load_jsonl(staging/"exchange"/"identities.jsonl")
+    for identity in identities:
+        for derivative in identity.get("text_derivatives") or []:
+            digest=derivative.get("derivative_text_sha256")
+            if digest:
+                expected.add(f"derivatives/{digest}.txt")
+    return expected
 
 
 def partition_transferable(inventory: list[dict]) -> tuple[list[dict], list[dict]]:
@@ -114,6 +172,26 @@ def contract_provision_id(node_id: str) -> str:
     return f"{head}:{prefix}.{number.split('(', 1)[0]}"
 
 
+def _normal_relative_path(value: str) -> str:
+    return str(value or "").replace("\\", "/")
+
+
+def transferable_relationship_rows(rows: list[dict], inventory_by_id: dict[str, dict],
+                                   transferable_ids: set[str]) -> list[dict]:
+    """Bind every raw relationship to one exact inventory observation before filtering holds."""
+    transferable = []
+    for row in rows:
+        inventory = inventory_by_id.get(row.get("inventory_id"))
+        if inventory is None:
+            raise ValueError(f"relationship lacks inventory observation: {row.get('relationship_id') or row.get('inventory_id')}")
+        if (row.get("source_copy_sha256") != inventory.get("sha256")
+                or _normal_relative_path(row.get("relative_path")) != _normal_relative_path(inventory.get("relative_path"))):
+            raise ValueError(f"relationship observation mismatch: {row.get('relationship_id') or row.get('inventory_id')}")
+        if row["inventory_id"] in transferable_ids:
+            transferable.append(row)
+    return transferable
+
+
 def project_relationships(subject_rows: list[dict], provision_rows: list[dict], inventory_by_id: dict[str, dict],
                           identities_by_sha: dict[str, dict], classification) -> list[dict]:
     """Project every v5 relationship; never infer legal effect from a folder."""
@@ -128,6 +206,9 @@ def project_relationships(subject_rows: list[dict], provision_rows: list[dict], 
             if category == "associated_with_provision" and exp.get("abbreviation") == "AFT":
                 continue
             inv = inventory_by_id.get(raw.get("inventory_id"))
+            if inv is not None and (raw.get("source_copy_sha256") != inv.get("sha256")
+                                    or _normal_relative_path(raw.get("relative_path")) != _normal_relative_path(inv.get("relative_path"))):
+                raise ValueError(f"relationship observation mismatch: {raw.get('relationship_id') or raw.get('inventory_id')}")
             ident = identities_by_sha.get(raw.get("source_copy_sha256"))
             if inv is not None and ident is None and (inv.get("restricted") or inv.get("document_access_disposition") != "SCREENED_NO_MARKING_DETECTED"):
                 continue
@@ -404,8 +485,11 @@ def _build_into(args) -> dict:
         inventory, collection="local:owner-corpus-c16", corpus_generation_id=args.generation_id)
     identities_by_sha = {row["source_copy"]["sha256"]: row for row in projected["identities"]}
     inventory_by_id = {row["inventory_id"]: row for row in joined}
-    subject_rows = load_jsonl(Path(args.subject_relationships))
-    provision_rows = load_jsonl(Path(args.provision_relationships))
+    all_subject_rows = load_jsonl(Path(args.subject_relationships))
+    all_provision_rows = load_jsonl(Path(args.provision_relationships))
+    transferable_ids = {row["inventory_id"] for row in inventory}
+    subject_rows = transferable_relationship_rows(all_subject_rows, inventory_by_id, transferable_ids)
+    provision_rows = transferable_relationship_rows(all_provision_rows, inventory_by_id, transferable_ids)
     projected["relationships"] = project_relationships(
         subject_rows, provision_rows,
         inventory_by_id, identities_by_sha, adapters._classification)
@@ -481,7 +565,9 @@ def _build_into(args) -> dict:
     (registers / "TYPED_GATE_RECEIPT_REGISTER.json").write_text(json.dumps(receipt_register, indent=2), encoding="utf-8")
     input_files={"inventory":Path(args.inventory),"access_register":Path(args.access_register),
                  "primary_image_register":Path(args.primary_image_register),"secondary_image_register":Path(args.secondary_image_register),
-                 "pdf_register":Path(args.pdf_register),"taxonomy":Path(args.legal_taxonomy)}
+                 "pdf_register":Path(args.pdf_register),"taxonomy":Path(args.legal_taxonomy),
+                 "identity_assessment":Path(args.identity_assessment),"subject_relationships":Path(args.subject_relationships),
+                 "provision_relationships":Path(args.provision_relationships)}
     safe_inputs={name:{"sha256":hashlib.sha256(path.read_bytes()).hexdigest(),"bytes":path.stat().st_size}
                  for name,path in input_files.items()}
     safe_manifest={"contract_commit":args.contract_commit,"producer_commit":args.producer_commit,"inputs":safe_inputs}
@@ -502,8 +588,8 @@ def _build_into(args) -> dict:
     (output/"TRANSFER_SHA256SUMS").write_bytes(sums)
     report = {"contract_commit": args.contract_commit, "population_counts": {k: len(v) for k, v in populations.items()},
               "relationship_accounting": {"folder_and_provision_classifications": len(projected["relationships"]),
-                                           "provision_candidates": len(provision_rows),
-                                           "withheld_restricted_relationships": len(subject_rows) - len(projected["relationships"])},
+                                           "provision_candidates": len(all_provision_rows),
+                                           "withheld_restricted_relationships": len(all_subject_rows) + len(all_provision_rows) - len(subject_rows) - len(provision_rows)},
               "candidate_set_sha256": _sha(candidates),
               "source_candidate_set_sha256": _sha(source_candidates),
               "physical_source_items": len(physical_inventory),
@@ -518,17 +604,34 @@ def _build_into(args) -> dict:
     return report
 
 
+def consumed_input_paths(args) -> dict[str, Path]:
+    values={"source":args.source,"inventory":args.inventory,"access_register":args.access_register,
+            "identity_assessment":args.identity_assessment,"subject_relationships":args.subject_relationships,
+            "provision_relationships":args.provision_relationships,"taxonomy":args.legal_taxonomy,
+            "primary_image_register":args.primary_image_register,"secondary_image_register":args.secondary_image_register,
+            "pdf_register":args.pdf_register,"primary_image_root":args.primary_image_root,
+            "secondary_image_root":args.secondary_image_root,"pdf_ocr_root":args.pdf_ocr_root}
+    return {name:Path(value) for name,value in values.items() if value}
+
+
 def build(args) -> dict:
     output=Path(args.output);quarantine=Path(args.quarantine_output)
-    validate_output_roots(output,quarantine)
+    input_paths=consumed_input_paths(args)
+    protected=[input_paths[name] for name in ("source","primary_image_root","secondary_image_root","pdf_ocr_root")
+               if name in input_paths]
+    validate_output_roots(output,quarantine,protected)
+    input_snapshot=snapshot_inputs(input_paths)
     output.parent.mkdir(parents=True,exist_ok=True);quarantine.parent.mkdir(parents=True,exist_ok=True)
     stage=Path(tempfile.mkdtemp(prefix=f".{output.name}.stage-",dir=output.parent))
     qstage=Path(tempfile.mkdtemp(prefix=f".{quarantine.name}.stage-",dir=quarantine.parent))
     staged=SimpleNamespace(**vars(args));staged.output=str(stage);staged.quarantine_output=str(qstage)
     try:
         report=_build_into(staged)
-        transfer_files={p.relative_to(stage).as_posix() for p in stage.rglob("*") if p.is_file()}
-        quarantine_files={p.relative_to(qstage).as_posix() for p in qstage.rglob("*") if p.is_file()}
+        verify_input_snapshot(input_snapshot)
+        transfer_files=expected_transfer_files(stage)
+        quarantine_files={"LOCAL_QUARANTINE_SUMMARY.json"}
+        validate_publication(stage,report,transfer_files)
+        validate_publication(qstage,{"strict_valid":True},quarantine_files)
         publish_staged(stage,output,transfer_files);publish_staged(qstage,quarantine,quarantine_files)
         return report
     finally:

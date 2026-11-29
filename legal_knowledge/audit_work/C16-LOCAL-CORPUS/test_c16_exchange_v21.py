@@ -47,6 +47,45 @@ def test_relationship_projection_fails_on_missing_identity_binding():
         raise AssertionError("unbound relationships must fail closed")
 
 
+@pytest.mark.parametrize("field,value", [
+    ("source_copy_sha256", "b" * 64),
+    ("relative_path", "other/place.pdf"),
+])
+def test_relationship_projection_rejects_mismatched_inventory_observation(field, value):
+    inventory = {"i1": {"inventory_id": "i1", "sha256": "a" * 64,
+                         "relative_path": "Army/example.pdf"}}
+    identities = {"a" * 64: {"doc_id": "local-a", "work_identity": {"graph_node_ref": "JUD:local-a"}}}
+    raw = {"inventory_id": "i1", "source_copy_sha256": "a" * 64,
+           "relative_path": "Army/example.pdf", "source_label": "Army",
+           "target_node_id": "SUBJ:local:army", "basis": "FOLDER_PATH"}
+    raw[field] = value
+    with pytest.raises(ValueError, match="observation mismatch"):
+        x.project_relationships([raw], [], inventory, identities, lambda *a, **k: {})
+
+
+def test_shared_taxonomy_node_uses_only_transferable_observation_provenance():
+    inventory = {
+        "clean": {"inventory_id": "clean", "sha256": "a" * 64, "relative_path": "Public/Army/clean.pdf"},
+        "held": {"inventory_id": "held", "sha256": "b" * 64, "relative_path": "Secret/Client/held.pdf"},
+    }
+    rows = [
+        {"inventory_id": "held", "source_copy_sha256": "b" * 64,
+         "relative_path": "Secret/Client/held.pdf", "source_label": "Army secret alias",
+         "target_node_id": "SUBJ:local:army", "basis": "FOLDER_PATH"},
+        {"inventory_id": "clean", "source_copy_sha256": "a" * 64,
+         "relative_path": "Public/Army/clean.pdf", "source_label": "Army",
+         "target_node_id": "SUBJ:local:army", "basis": "FOLDER_PATH"},
+    ]
+    transferable = x.transferable_relationship_rows(rows, inventory, {"clean"})
+    taxonomy = x.v5_subject_taxonomy(
+        [{"node_id": "SUBJ:local:army", "label": "Army", "parent_ids": []}], transferable)
+    encoded = x.json.dumps(taxonomy, sort_keys=True)
+    assert "Public/Army" in encoded
+    assert "Secret" not in encoded
+    assert "Client" not in encoded
+    assert "secret alias" not in encoded
+
+
 def test_jsonl_is_canonical_lf_with_no_terminal_blank_record():
     data = x.jsonl_bytes([{"b": 2, "a": 1}])
     assert data == b'{"a":1,"b":2}\n'
@@ -204,3 +243,30 @@ def test_publish_replaces_stale_output_with_exact_staged_population(tmp_path):
     staging=tmp_path/"staging";staging.mkdir();(staging/"allowed.txt").write_text("ok",encoding="utf-8")
     x.publish_staged(staging,output,{"allowed.txt"})
     assert sorted(p.name for p in output.iterdir())==["allowed.txt"]
+    assert (tmp_path/"published.previous"/"stale-restricted.bin").read_bytes()==b"secret"
+
+
+def test_publication_rejects_invalid_report_and_unexpected_payload(tmp_path):
+    stage=tmp_path/"stage";stage.mkdir();(stage/"allowed.txt").write_text("ok",encoding="utf-8")
+    with pytest.raises(ValueError,match="strict validation"):
+        x.validate_publication(stage,{"strict_valid":False},{"allowed.txt"})
+    (stage/"unexpected.bin").write_bytes(b"no")
+    with pytest.raises(ValueError,match="allowlist"):
+        x.validate_publication(stage,{"strict_valid":True},{"allowed.txt"})
+
+
+def test_input_snapshot_detects_mutation(tmp_path):
+    evidence=tmp_path/"inventory.jsonl";evidence.write_text("before",encoding="utf-8")
+    snapshot=x.snapshot_inputs({"inventory":evidence})
+    evidence.write_text("after",encoding="utf-8")
+    with pytest.raises(ValueError,match="changed during package build"):
+        x.verify_input_snapshot(snapshot)
+
+
+def test_output_roots_cannot_overlap_source_or_evidence(tmp_path):
+    source=tmp_path/"source";source.mkdir()
+    evidence=tmp_path/"ocr";evidence.mkdir()
+    with pytest.raises(ValueError,match="protected input"):
+        x.validate_output_roots(source/"package",tmp_path/"quarantine",[source,evidence])
+    with pytest.raises(ValueError,match="protected input"):
+        x.validate_output_roots(tmp_path/"package",evidence/"quarantine",[source,evidence])
