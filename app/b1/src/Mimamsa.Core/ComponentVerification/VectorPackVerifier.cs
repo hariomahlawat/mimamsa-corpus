@@ -33,12 +33,14 @@ public interface IPassageEmbedder
 public sealed record VectorPackParams(string ModelSha256, int Dim, int MaxTokens, string PassagePrefix, string QueryPrefix)
 {
     public const string Format = "mimamsa-vector-pack-params/2.1";
+    /// The only pooling a 2.1 pack may record (Parse refuses any other).
+    public const string Pooling = "mean";
 
     public static VectorPackParams Parse(byte[] json)
     {
         var o = JsonNode.Parse(json)!.AsObject();
         if ((string?)o["format"] != Format) throw new FormatException("vector pack params format");
-        if ((string?)o["pooling"] != "mean" || o["normalised"]?.GetValue<bool>() != true) throw new FormatException("vector pack params pooling");
+        if ((string?)o["pooling"] != Pooling || o["normalised"]?.GetValue<bool>() != true) throw new FormatException("vector pack params pooling");
         return new((string)o["model_sha256"]!, (int)o["dim"]!, (int)o["max_tokens"]!, (string)o["passage_prefix"]!, (string)o["query_prefix"]!);
     }
 

@@ -96,6 +96,15 @@ def cmd_run(a) -> int:
         if not os.environ.get(k):
             raise SystemExit(f"{k} is required")
     releases = build_releases(work)
+    acceptance = None
+    if a.acceptance:
+        # C16 S3 integrated acceptance (step 11, B01): the importer refusal matrix over the newest release (G4), with
+        # the older G2 for the stale case; asserted again row by row inside the C# journey
+        import c16_s3_acceptance as acc
+        refusals = acc.refusals(Path(releases["G4"]["bundle"]), Path(releases["G4"]["trust"]), work / "keys" / "release-dev.key",
+                                work / "refusals", Path(releases["G2"]["bundle"]), "FIXTURE")
+        acceptance = str(work / "importer-refusals.json")
+        Path(acceptance).write_text(json.dumps(refusals, indent=1, sort_keys=True), encoding="utf-8")
     import c16_cases as cc
     from mimamsa_contract.c16 import adapters
     context = {
@@ -104,6 +113,7 @@ def cmd_run(a) -> int:
         "contracts": str(REPO / "app" / "contract" / "fixtures" / "c16" / "v2_1" / "component_contracts"),
         "releases": releases, "admitted_doc": cc.DOC_A, "held_doc": cc.DOC_B, "c16_only_doc": adapters.local_doc_id(cc.h(cc.Corpus().e)),
         "admitted_query": "appellant relied on section 69",
+        "acceptance": bool(a.acceptance), "importer_refusals": acceptance,
     }
     ctx_path = work / "context.json"
     ctx_path.write_text(json.dumps(context, indent=1, sort_keys=True), encoding="utf-8")
@@ -115,7 +125,7 @@ def cmd_run(a) -> int:
     if p.returncode != 0:
         raise SystemExit("S3-C restore journey failed; see " + str(work / "journey.log") + "\n" + p.stdout[-6000:])
     res = json.loads(Path(context["results"]).read_text(encoding="utf-8"))
-    ev = {"acceptance_level": "FIXTURE (SG-5): S3-C real restore test on isolated development sites with development keys and "
+    ev = {"integrated_acceptance": bool(a.acceptance), "acceptance_level": "FIXTURE (SG-5): S3-C real restore test on isolated development sites with development keys and "
                               "test data; not the owner's offline Windows host (FG-REAL-RESTORE-TEST stays open: OG-8)",
           "releases": {k: {x: v[x] for x in ("release_id", "release_sequence", "expected_activation")} for k, v in releases.items()},
           "journey": res}
@@ -135,6 +145,7 @@ def main(argv=None) -> int:
     r.add_argument("--work", required=True)
     r.add_argument("--evidence")
     r.add_argument("--configuration", default="Debug")
+    r.add_argument("--acceptance", action="store_true", help="C16 S3 integrated acceptance phases (refusal matrix, every surface, live swap, vectors)")
     s = sub.add_parser("setup-site")
     s.add_argument("--site", required=True)
     i = sub.add_parser("import")

@@ -43,7 +43,11 @@ public static class ModelStaging
                                                     Func<string, IPassageEmbedder> load, IReadOnlyDictionary<string, JsonObject?> contracts,
                                                     Action<string>? log = null, Func<string, GenerationStore>? loadGeneration = null)
     {
-        loadGeneration ??= gen => GenerationStore.Load(site.Root, null, TextStoreOptions.Memory, null, gen);
+        // C16 S3 acceptance (S3-B x S3-C, as integration decision 2.2 for GenerationStaging): a vector pack is built
+        // centrally over the release AS SHIPPED, so it is verified against the release as shipped, withdrawn copies
+        // included (they are only marked locally_excluded; the response boundary keeps them out of service). Loading
+        // without them made every pack of a site with a local withdrawal "built for no generation" (lexical-only).
+        loadGeneration ??= gen => GenerationStore.Load(site.Root, null, TextStoreOptions.Memory, null, gen, includeLocallyExcluded: true);
         if (production)
             return Refuse("MODEL_TRUST_PURPOSE_NOT_AUTHORISED",
                 "intelligence releases are refused in production until the owner authorises the `model` signing purpose and its keys (FG-MODEL-TRUST-PURPOSE open) and the spot re-embed is calibrated (FG-CALIBRATED-SAMPLES open)");
