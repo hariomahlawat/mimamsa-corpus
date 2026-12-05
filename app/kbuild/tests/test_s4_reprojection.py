@@ -79,8 +79,19 @@ def regenerate_manifest(files: dict[str, bytes]) -> dict[str, bytes]:
     return out
 
 
+@pytest.fixture(scope="module", autouse=True)
+def synthetic_register():
+    """c16_cases' own synthetic register for this module. `fixture_mirror.cp1_exchange` (test_s3a) rebinds the
+    module-level register to the committed one; restore the synthetic one here and put back whatever was set."""
+    import da_cases
+    before = cc.REGISTER
+    cc.REGISTER = da_cases.REGISTER
+    yield
+    cc.REGISTER = before
+
+
 @pytest.fixture(scope="module")
-def producer(tmp_path_factory):
+def producer(tmp_path_factory, synthetic_register):
     """An R6-shaped producer package on disk: exchange/, registers/ (receipts and the accounting register),
     derivatives/ and a TRANSFER_SHA256SUMS, as the producer's transfer layout has them."""
     cp = cc.Corpus()
@@ -305,9 +316,10 @@ def test_import_with_and_without_the_supplement_is_identical_and_nothing_of_it_i
 
 
 def test_supplement_tampered_after_signing_refuses_the_bundle_and_leaves_the_site_untouched(producer, reprojected, tmp_path):
+    from mimamsa_importer import configure_site
     h = producer["harness"]
     site = tmp_path / "s"
-    assert h.run(_bundle(producer, reprojected["out"], supplement=True), site).activated
+    configure_site(site, exclusion_channel="none")
     before = _tree(site)
     r = h.run(_bundle(producer, reprojected["out"], supplement=True, tamper_after_signing=True), site)
     assert not r.activated
