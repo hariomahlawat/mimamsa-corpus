@@ -716,7 +716,8 @@ def run(*, bundle: Path, manifest: dict, sums: dict[str, str], site: Path, docs:
             res.codes[c] += 1
 
     # per-copy verdicts (I6, I7)
-    v1_by_key = {(d["doc_id"], d["source_copy"]["sha256"]): d for d in verified_docs.values()}
+    # keys only (C16 S4-02: verified_docs may be the importer's on-disk index; the records are read one at a time)
+    v1_by_key = {(d["doc_id"], d["source_copy"]["sha256"]) for d in verified_docs.values()}
     c16_keys = set(by_key)
     for key in sorted(by_key):
         d, a = by_key[key], eff.get(key)

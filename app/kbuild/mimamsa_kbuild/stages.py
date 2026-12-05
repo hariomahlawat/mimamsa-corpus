@@ -1087,6 +1087,15 @@ def s9_verify(ctx: BuildContext, work: Path) -> None:
         if got != want:
             diff = sorted(set(got.items()) ^ set(want.items()))[:20]
             _refuse("BUILD_DELTA_APPLY", "base + delta does not reproduce the full state", "S9", [{"path": p} for p, _ in diff])
+        # C16 S4-01: the site rebuilds the FULL-state manifest from the delta and its base (`delta.full_manifest`); it
+        # must be the build's own full-state KNOWLEDGE_RELEASE.json byte for byte, and must verify against the state
+        full_bytes = (full_dir / "KNOWLEDGE_RELEASE.json").read_bytes()
+        inv = deltamod.full_manifest(dm, base_m)
+        if deltamod.manifest_bytes(inv) != full_bytes:
+            _refuse("BUILD_DELTA_INVERSE", "the full-state manifest rebuilt from base + delta differs from the build's", "S9")
+        fi = deltamod.full_state_issues(tmp / "applied", inv, got)
+        if fi:
+            _refuse(fi[0]["code"], "the reconstructed state fails the full-state manifest: " + fi[0]["message"], "S9", fi)
         for c in dm["components"]:   # every shipped component's full-state digest, recomputed from the applied state
             fc = next(x for x in json.loads((full_dir / "KNOWLEDGE_RELEASE.json").read_text(encoding="utf-8"))["components"]
                       if x["kind"] == c["kind"])

@@ -33,13 +33,20 @@ import hashlib
 import json
 import os
 import re
+import shutil
+import stat
+import sys
+import tempfile
 import time
+from collections import OrderedDict
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from mimamsa_contract.bundle import validate_bundle
+from mimamsa_contract.recordstore import RecordStore
 
-from .streaming import BlobChanged, BlobIndex, PageCache, PathFiles, VerifiedFile, sha256_path
+from .streaming import CHUNK, BlobChanged, BlobIndex, PageCache, PathFiles, VerifiedFile, sha256_path
 
 _MARKER = re.compile(r"^\[\[page (\d+)\]\]\n", re.M)
 
@@ -169,18 +176,82 @@ def _split_pages(text: str) -> dict[int, str] | None:
     return pages
 
 
-def _jsonl(path: Path):
-    if not path.is_file():
-        return []
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-
-
-def _records(root: Path, manifest: dict, kind: str):
-    out = []
+def _records(store: RecordStore, manifest: dict, kind: str):
+    """C16 S4-02: the validated records of one manifest file kind, one at a time, in manifest file order and line order
+    (the reference read the bundle files again and held every parsed record): (record store id, parsed record)."""
     for f in manifest.get("files", []):
         if f.get("kind") == kind:
-            out += _jsonl(root / f["path"])
-    return out
+            for rec_id, raw in store.iter_file(f["path"]):
+                yield rec_id, json.loads(raw)
+
+
+class _VerifiedDocs(Mapping):
+    """doc_id -> verified v1 document record, kept as record-store ids on disk (a small LRU holds parsed records)."""
+
+    def __init__(self, store: RecordStore):
+        self._store, self._db = store, store.db
+        self._db.execute("CREATE TABLE vdoc (k TEXT PRIMARY KEY, rec INTEGER NOT NULL)")
+        self._lru: OrderedDict = OrderedDict()
+
+    def _put(self, doc_id, rec):
+        self._lru[doc_id] = rec
+        self._lru.move_to_end(doc_id)
+        if len(self._lru) > 256:
+            self._lru.popitem(last=False)
+
+    def add(self, doc_id: str, rec_id: int, rec: dict) -> None:
+        self._db.execute("INSERT OR REPLACE INTO vdoc (k, rec) VALUES (?, ?)", (json.dumps(doc_id), rec_id))
+        self._put(doc_id, rec)
+
+    def __getitem__(self, doc_id):
+        if doc_id in self._lru:
+            self._lru.move_to_end(doc_id)
+            return self._lru[doc_id]
+        row = self._db.execute("SELECT rec FROM vdoc WHERE k = ?", (json.dumps(doc_id),)).fetchone()
+        if row is None:
+            raise KeyError(doc_id)
+        rec = self._store.get(row[0])
+        self._put(doc_id, rec)
+        return rec
+
+    def __contains__(self, doc_id) -> bool:
+        return doc_id in self._lru or self._db.execute("SELECT 1 FROM vdoc WHERE k = ?", (json.dumps(doc_id),)).fetchone() is not None
+
+    def __iter__(self):
+        last = ""
+        while True:   # keyset pages: no cursor stays open across other statements
+            rows = self._db.execute("SELECT k FROM vdoc WHERE k > ? ORDER BY k LIMIT 1000", (last,)).fetchall()
+            if not rows:
+                return
+            for (k,) in rows:
+                yield json.loads(k)
+            last = rows[-1][0]
+
+    def __len__(self) -> int:
+        return self._db.execute("SELECT count(*) FROM vdoc").fetchone()[0]
+
+
+class _VerifiedDerivatives:
+    """(copy sha, pipeline name, pipeline version, text sha) -> verified derivative: record-store id and text path on
+    disk; its passages are re-read from the stored record through a small LRU."""
+
+    def __init__(self, store: RecordStore):
+        self._store, self._db = store, store.db
+        self._db.execute("CREATE TABLE vder (k TEXT PRIMARY KEY, rec INTEGER NOT NULL, text_path TEXT NOT NULL)")
+        self._passages = PageCache(self._load, capacity=64)
+
+    def add(self, key: tuple, rec_id: int, text_path: str) -> None:
+        self._db.execute("INSERT OR REPLACE INTO vder (k, rec, text_path) VALUES (?, ?, ?)", (json.dumps(list(key)), rec_id, text_path))
+
+    def get(self, key: tuple):
+        row = self._db.execute("SELECT rec, text_path FROM vder WHERE k = ?", (json.dumps(list(key)),)).fetchone()
+        return None if row is None else {"rec": row[0], "text_path": row[1]}
+
+    def _load(self, rec_id):
+        return {p["passage_id"]: p for p in self._store.get(rec_id)["passages"]}
+
+    def passages(self, dv: dict) -> dict:
+        return self._passages.get(dv["rec"])
 
 
 def _fsync_dir(path: Path):
@@ -299,24 +370,47 @@ def _research_files(bundle: Path, manifest: dict, register) -> tuple[dict[str, b
         rel = f.get("path", "")
         if f.get("kind") != "report" or not rel.startswith(RESEARCH_PREFIX) or not rel.endswith(".jsonl"):
             continue
-        data = (bundle / rel).read_bytes()
-        try:
-            lines = [json.loads(x) for x in data.decode("utf-8").splitlines() if x.strip()]
-        except (UnicodeDecodeError, ValueError):
+        # C16 S4-02: line by line (the reference decoded and parsed the whole file at once). Splitting the bytes on LF
+        # first and then applying str.splitlines to each piece gives exactly the reference's lines (UTF-8 never
+        # encodes LF inside a multi-byte character, and every other splitlines boundary lies inside one piece).
+        h, n, valid, hit = hashlib.sha256(), 0, True, False
+        with open(bundle / rel, "rb") as fh:
+            for raw in fh:
+                h.update(raw)
+                n += len(raw)
+                if not valid:
+                    continue
+                try:
+                    for x in raw.decode("utf-8").splitlines():
+                        if x.strip():
+                            hit = bool(reg.deep_match(json.loads(x))) or hit
+                except (UnicodeDecodeError, ValueError):
+                    valid = False
+        if not valid:
             rejected.append((rel, "research file is not valid UTF-8 JSONL"))
             continue
-        if reg.match(path=rel) or any(reg.deep_match(x) for x in lines):
+        if reg.match(path=rel) or hit:
             rejected.append((rel, "research file references restricted material"))
             continue
-        keep[rel] = data
+        keep[rel] = VerifiedFile(bundle / rel, h.hexdigest(), n)   # copied later by a re-hashing copy
     return keep, rejected
 
 
-def _materialize(gdir: Path, manifest: dict, docs, derived, cands, texts: dict, verified: dict, research: dict, extra=None):
+def _write_jsonl(path: Path, records) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "wb") as fh:
+        for r in records:
+            fh.write((json.dumps(r, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8"))
+        fh.flush()
+        os.fsync(fh.fileno())
+
+
+def _materialize(gdir: Path, manifest: dict, store: RecordStore, texts: dict, verified: dict, research: dict, extra=None):
     """Write the verified records and verified derivative text into the (temporary) generation directory, so that a
     serving process reads only importer-verified evidence from the ACTIVE generation (plus vault originals). Items
     that are UNRESOLVED are never written. Same fsync discipline as generation.json; the directory is renamed into
-    place as a whole, so a crash leaves either nothing or a complete generation."""
+    place as a whole, so a crash leaves either nothing or a complete generation. C16 S4-02: records are streamed from
+    the record store one at a time, in the bundle's order (the bytes equal the reference's)."""
     ok_docs = set(verified["documents"])
     ok_der = set(verified["derived_text"])
     ok_cand = set(verified["candidates"])
@@ -324,19 +418,17 @@ def _materialize(gdir: Path, manifest: dict, docs, derived, cands, texts: dict, 
     def did(t):
         return f"{t['doc_id']}@{t['pipeline']['name']}/{t['pipeline']['version']}"
 
-    out = {
-        "records/documents.jsonl": [d for d in docs if d["doc_id"] in ok_docs],
-        "records/derived_text.jsonl": [t for t in derived if did(t) in ok_der],
-        "records/candidates.jsonl": [c for c in cands if c["candidate_id"] in ok_cand],
-    }
-    files = {rel: "".join(json.dumps(r, sort_keys=True, ensure_ascii=False) + "\n" for r in recs).encode("utf-8")
-             for rel, recs in out.items()}
-    for t in out["records/derived_text.jsonl"]:   # streamed: re-hashed against the verified text_sha256 while copying
-        dst = gdir / f"derived/{t['text_sha256']}.txt"
-        if isinstance(texts, PathFiles):
-            texts.copy_to(t["text_path"], dst, t["text_sha256"])
-        else:
-            files[f"derived/{t['text_sha256']}.txt"] = texts[t["text_path"]]
+    _write_jsonl(gdir / "records/documents.jsonl", (d for _, d in _records(store, manifest, "documents_jsonl") if d["doc_id"] in ok_docs))
+
+    def derived():
+        for _, t in _records(store, manifest, "derived_text_jsonl"):
+            if did(t) in ok_der:
+                # streamed: re-hashed against the verified text_sha256 while copying
+                texts.copy_to(t["text_path"], gdir / f"derived/{t['text_sha256']}.txt", t["text_sha256"])
+                yield t
+    _write_jsonl(gdir / "records/derived_text.jsonl", derived())
+    _write_jsonl(gdir / "records/candidates.jsonl", (c for _, c in _records(store, manifest, "candidates_jsonl") if c["candidate_id"] in ok_cand))
+    files = {}
     files["release/RELEASE.json"] = json.dumps({k: manifest.get(k) for k in (
         "release_id", "release_sequence", "created_at", "pinned", "candidate_banner", "auth_ledger_version",
         "restricted_material", "schema_versions")}, indent=1, sort_keys=True).encode()
@@ -358,19 +450,68 @@ def _materialize(gdir: Path, manifest: dict, docs, derived, cands, texts: dict, 
         _fsync_dir(sub)
 
 
-def import_release(bundle: Path, site: Path, *, trust_list=None, trusted_public_key=None, mode="production",
-                   register=None, rollback=False, today=None, exclusions=None, stage_only=False) -> ImportResult:
-    """See `_import_release`. Bundle bytes that change after this import verified them (streaming re-checks) fail
-    closed as an ImporterError; nothing is activated and an unrenamed generation is quarantined by the next import."""
+def _declares_delta(bundle: Path) -> bool:
+    """Routing only (nothing is trusted from it): the bundle's KNOWLEDGE_RELEASE.json declares base.mode DELTA."""
     try:
-        return _import_release(bundle, site, trust_list=trust_list, trusted_public_key=trusted_public_key, mode=mode,
-                               register=register, rollback=rollback, today=today, exclusions=exclusions, stage_only=stage_only)
+        km = json.loads((Path(bundle) / "KNOWLEDGE_RELEASE.json").read_text(encoding="utf-8"))
+        return isinstance(km, dict) and isinstance(km.get("base"), dict) and km["base"].get("mode") == "DELTA"
+    except (OSError, ValueError):
+        return False
+
+
+def _rmtree(path: Path) -> None:
+    def retry(func, p, _exc):
+        try:
+            os.chmod(p, stat.S_IWRITE | stat.S_IREAD)
+            func(p)
+        except OSError:
+            pass
+    if Path(path).exists():
+        if sys.version_info >= (3, 12):
+            shutil.rmtree(path, onexc=retry)
+        else:
+            shutil.rmtree(path, onerror=retry)
+
+
+def import_release(bundle: Path, site: Path, *, trust_list=None, trusted_public_key=None, mode="production",
+                   register=None, rollback=False, today=None, exclusions=None, stage_only=False,
+                   base_bundle=None, delta_base="active", work_dir=None) -> ImportResult:
+    """See `_import_release`. Bundle bytes that change after this import verified them (streaming re-checks) fail
+    closed as an ImporterError; nothing is activated and an unrenamed generation is quarantined by the next import.
+
+    C16 Stage 4:
+      - S4-02: records are validated and processed one at a time through a bounded on-disk index (SQLite) in a private
+        work folder (`work_dir`, default the OS temporary folder), removed when the import ends, whatever the outcome.
+      - S4-01: a signed DELTA knowledge release is applied at the site against its base (`delta.py` here); the base
+        release media must be supplied as `base_bundle` (see `_delta_state`). `delta_base` is "active" (the
+        architecture's rule: the base must be the ACTIVE release) or "retained" (any intact generation on the site).
+    Test hook: MIMAMSA_IMPORTER_PARITY=1 also runs the frozen S3-A reference on a copy of the site and fails on any
+    difference (`parity.py`)."""
+    kw = dict(trust_list=trust_list, trusted_public_key=trusted_public_key, mode=mode, register=register, rollback=rollback,
+              today=today, exclusions=exclusions, stage_only=stage_only)
+    if os.environ.get("MIMAMSA_IMPORTER_PARITY") == "1" and base_bundle is None:
+        from . import parity
+        return parity.checked(lambda: _guarded(bundle, site, kw, None, delta_base, work_dir), bundle, site, kw)
+    return _guarded(bundle, site, kw, base_bundle, delta_base, work_dir)
+
+
+def _guarded(bundle, site, kw, base_bundle, delta_base, work_dir) -> ImportResult:
+    work = Path(tempfile.mkdtemp(prefix="mimamsa-import-", dir=work_dir))
+    store = None
+    try:
+        store = RecordStore(work / "records.sqlite")
+        return _import_release(bundle, site, store=store, work=work, base_bundle=base_bundle, delta_base=delta_base, **kw)
     except BlobChanged as exc:
         raise ImporterError(f"bundle bytes changed during import: {exc}") from exc
+    finally:
+        if store is not None:
+            store.close()
+        _rmtree(work)
 
 
-def _import_release(bundle: Path, site: Path, *, trust_list=None, trusted_public_key=None, mode="production",
-                    register=None, rollback=False, today=None, exclusions=None, stage_only=False) -> ImportResult:
+def _import_release(bundle: Path, site: Path, *, store: RecordStore, work: Path, trust_list=None, trusted_public_key=None,
+                    mode="production", register=None, rollback=False, today=None, exclusions=None, stage_only=False,
+                    base_bundle=None, delta_base="active") -> ImportResult:
     """exclusions: the site's current ExclusionState (optional). The C16 stage uses it for I-5 legacy establishment
     and to keep withdrawn or restricted copies out of service; serving still applies the current state per request."""
     bundle, site = Path(bundle), Path(site)
@@ -430,28 +571,49 @@ def _import_release(bundle: Path, site: Path, *, trust_list=None, trusted_public
         return res
     current = active["release_sequence"] if active else 0
 
-    # 1 contract
-    rep = validate_bundle(bundle, trust_list=trust_list, trusted_public_key=trusted_public_key, mode=mode,
-                          register=register, current_release_sequence=current, rollback=rollback, today=today)
+    # 1 contract (C16 S4-02: records streamed into the work folder's record store, same issues)
+    is_delta = _declares_delta(bundle)   # routing only: the delta manifest is re-read from verified bytes below
+    if is_delta:
+        with RecordStore(work / "delta-records.sqlite") as dstore:
+            rep = validate_bundle(bundle, trust_list=trust_list, trusted_public_key=trusted_public_key, mode=mode,
+                                  register=register, current_release_sequence=current, rollback=rollback, today=today,
+                                  record_store=dstore)
+    else:
+        rep = validate_bundle(bundle, trust_list=trust_list, trusted_public_key=trusted_public_key, mode=mode,
+                              register=register, current_release_sequence=current, rollback=rollback, today=today,
+                              record_store=store)
     if not rep.ok:
         res.contract_errors = sorted({i.code for i in rep.errors})
         res.refused_reasons.append("contract validation failed: " + ", ".join(res.contract_errors))
         return res
 
+    # C16 S4-01: a DELTA is applied against its base here; everything below runs on the reconstructed FULL state
+    from mimamsa_contract.bundle import parse_sums
+    root, delta_info = bundle, None
+    if is_delta:
+        from . import delta as deltamod
+        st = deltamod.full_state(bundle, site, work, store=store, active=active, base_bundle=base_bundle, policy=delta_base,
+                                 trust_list=trust_list, trusted_public_key=trusted_public_key, mode=mode, register=register, today=today)
+        if st.refusals:
+            res.contract_errors = sorted({i.code for i in st.refusals})
+            res.refused_reasons.append("DELTA refused: " + ", ".join(res.contract_errors))
+            return res
+        root, manifest, sums, delta_info = st.root, st.manifest, st.sums, st.info
+    else:
+        sums, _ = parse_sums((bundle / "SHA256SUMS").read_text(encoding="utf-8"))
+
     # C16 Stage 3 (S3-A): originals and derivative texts are held as verified PATHS and read one at a time (streaming
     # hash, re-verified on every later read or copy), so memory no longer grows with the corpus (streaming.py)
     # (validate_bundle above checked every listed sha256 against the signed SHA256SUMS and the bytes; not re-hashed here)
-    originals = BlobIndex(entries=[(bundle / f["path"], f["sha256"], f["bytes"]) for f in manifest.get("files", [])
+    originals = BlobIndex(entries=[(root / f["path"], f["sha256"], f["bytes"]) for f in manifest.get("files", [])
                                    if f.get("kind") == "original"])
-    texts = PathFiles(bundle, [f["path"] for f in manifest.get("files", []) if f.get("kind") == "text"])
-    docs = _records(bundle, manifest, "documents_jsonl")
-    derived = _records(bundle, manifest, "derived_text_jsonl")
-    cands = _records(bundle, manifest, "candidates_jsonl")
+    texts = PathFiles(root, [f["path"] for f in manifest.get("files", []) if f.get("kind") == "text"])
 
-    # 2 documents
+    # 2 documents (C16 S4-02: one record at a time; verified documents indexed on disk)
     copy_pages: dict[str, int] = {}
-    doc_by_id = {}
-    for d in docs:
+    doc_by_id = _VerifiedDocs(store)
+    verified_doc_items: dict[str, list] = {}
+    for rec_id, d in _records(store, manifest, "documents_jsonl"):
         sc = d["source_copy"]
         h, reasons = sc["sha256"], []
         data = originals.get(h)
@@ -477,15 +639,15 @@ def _import_release(bundle: Path, site: Path, *, trust_list=None, trusted_public
             res.unresolved.append({"kind": "document", "id": d["doc_id"], "reasons": reasons})
         else:
             res.verified["documents"].append(d["doc_id"])
-            doc_by_id[d["doc_id"]] = d
+            doc_by_id.add(d["doc_id"], rec_id, d)
+            verified_doc_items[d["doc_id"]] = [d["doc_id"], h]
     if res.refused_reasons:
         return res
 
-    # 3 derivatives
-    verified_derivs = {}
-    item_document = {"documents": {d: [d, doc_by_id[d]["source_copy"]["sha256"]] for d in doc_by_id},
-                     "derived_text": {}, "candidates": {}}
-    for t in derived:
+    # 3 derivatives (C16 S4-02: verified derivatives indexed on disk; their passages re-read on demand)
+    verified_derivs = _VerifiedDerivatives(store)
+    item_document = {"documents": verified_doc_items, "derived_text": {}, "candidates": {}}
+    for rec_id, t in _records(store, manifest, "derived_text_jsonl"):
         key = (t["source_copy_sha256"], t["pipeline"]["name"], t["pipeline"]["version"], t["text_sha256"])
         reasons = []
         doc = doc_by_id.get(t["doc_id"])
@@ -525,10 +687,10 @@ def _import_release(bundle: Path, site: Path, *, trust_list=None, trusted_public
             res.verified["derived_text"].append(did)
             item_document["derived_text"][did] = [t["doc_id"], t["source_copy_sha256"]]
             # pages are not kept for the whole corpus: an anchor check re-reads (and re-verifies) them through a small LRU
-            verified_derivs[key] = {"passages": {p["passage_id"]: p for p in t["passages"]}, "text_path": t["text_path"]}
+            verified_derivs.add(key, rec_id, t["text_path"])
 
     def _load_pages(k):
-        raw = texts[verified_derivs[k]["text_path"]]
+        raw = texts[verified_derivs.get(k)["text_path"]]
         if _sha(raw) != k[3]:
             raise BlobChanged("derivative text changed after verification")
         return _split_pages(raw.decode("utf-8"))
@@ -536,7 +698,7 @@ def _import_release(bundle: Path, site: Path, *, trust_list=None, trusted_public
 
     # 4 candidate anchors
     evidence = {}
-    for c in cands:
+    for _, c in _records(store, manifest, "candidates_jsonl"):
         reasons, served_anchors = [], []
         doc = doc_by_id.get(c["source_doc_id"])
         own = {doc["source_copy"]["sha256"], *doc.get("alternate_copy_sha256", [])} if doc else set()
@@ -562,7 +724,7 @@ def _import_release(bundle: Path, site: Path, *, trust_list=None, trusted_public
                 else:
                     lo, hi = 0, len(body)
                     if a.get("passage_id") is not None:
-                        p = dv["passages"].get(a["passage_id"])
+                        p = verified_derivs.passages(dv).get(a["passage_id"])
                         if p is None or p["page"] != a["page"]:
                             reasons.append("span passage not on this page of the derivative")
                         else:
@@ -589,12 +751,10 @@ def _import_release(bundle: Path, site: Path, *, trust_list=None, trusted_public
 
     # C16 (Tranche B B01): strict exchange, typed receipts, byte checks, label readings, I-5 legacy, accounting.
     # Runs before anything is written: a refusal leaves the site untouched.
-    from mimamsa_contract.bundle import parse_sums
     from mimamsa_contract.restricted import load_register
     from . import c16 as c16mod
     try:
-        sums, _ = parse_sums((bundle / "SHA256SUMS").read_text(encoding="utf-8"))
-        c16res = c16mod.run(bundle=bundle, manifest=manifest, sums=sums, site=site, docs=docs, verified_docs=doc_by_id,
+        c16res = c16mod.run(bundle=root, manifest=manifest, sums=sums, site=site, docs=None, verified_docs=doc_by_id,
                             originals=originals, copy_pages=copy_pages, register=register or load_register(),
                             exclusions=exclusions)
     except c16mod.C16SiteError as exc:
@@ -628,7 +788,8 @@ def _import_release(bundle: Path, site: Path, *, trust_list=None, trusted_public
                 "candidates": sorted(x for x in res.verified["candidates"] if item_document["candidates"][x][0] in lx_docs),
             }
             for k, ids in locally_excluded.items():
-                res.verified[k] = [x for x in res.verified[k] if x not in set(ids)]
+                drop = set(ids)
+                res.verified[k] = [x for x in res.verified[k] if x not in drop]
 
     # 5 vault (retained across generations), held-copies index, generation, atomic activation
     vault = site / "vault" / "sha256"
@@ -647,7 +808,7 @@ def _import_release(bundle: Path, site: Path, *, trust_list=None, trusted_public
         except OSError as exc:
             raise ImporterError(f"vault write failed: {type(exc).__name__}") from exc
         _crashpoint("after_vault_object")
-    research, research_rejected = _research_files(bundle, manifest, register)
+    research, research_rejected = _research_files(root, manifest, register)
     for rel, why in research_rejected:
         res.unresolved.append({"kind": "research_file", "id": rel, "reasons": [why]})
     generation = {"release_id": res.release_id, "release_sequence": manifest.get("release_sequence"),
@@ -661,6 +822,8 @@ def _import_release(bundle: Path, site: Path, *, trust_list=None, trusted_public
     generation["import_mode"] = "production" if mode == "production" else "development"
     if stage_only:
         generation["activation"] = ACTIVATION_JOURNAL
+    if delta_info is not None:   # C16 S4-01: what was imported (the signed DELTA) and the base it was applied to
+        generation["delta"] = delta_info
     c16files = None
     if c16res.active:
         c16out = c16mod.materialize(c16res)
@@ -677,7 +840,7 @@ def _import_release(bundle: Path, site: Path, *, trust_list=None, trusted_public
         gens.mkdir(parents=True, exist_ok=True)
         tmpdir = gens / f".tmp-{res.release_id}"
         tmpdir.mkdir()
-        _materialize(tmpdir, manifest, docs, derived, cands, texts,   # S3-C: locally excluded items are materialised as shipped
+        _materialize(tmpdir, manifest, store, texts,   # S3-C: locally excluded items are materialised as shipped
                      {k: list(v) + list((locally_excluded or {}).get(k, [])) for k, v in res.verified.items()}, research, extra=c16files)
         with open(tmpdir / "generation.json", "wb") as fh:
             fh.write(json.dumps(generation, indent=1, sort_keys=True).encode())

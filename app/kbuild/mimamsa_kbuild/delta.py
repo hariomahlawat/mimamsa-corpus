@@ -137,6 +137,109 @@ def write_delta_tree(full_dir: Path, delta_manifest: dict, release_json: dict, c
     (dst / KR).write_bytes(json.dumps(delta_manifest, indent=1, sort_keys=True, ensure_ascii=False).encode("utf-8"))
 
 
+SHIPPED_REASON = "shipped in this release"     # the FULL build's accounting reason for every shipped kind (S7)
+FULL_BASE = {"mode": "FULL", "base_release_id": None, "base_manifest_sha256": None}
+KIND_ORDER = ("ORIGINALS", "TEXT_DERIVATIVES", "RECORDS", "RESEARCH_AIDS", "INTEGRITY_REGISTER", "ADMISSION_REGISTER",
+              "KNOWLEDGE_ROWS", "GRAPH", "LEXICAL_INDEX", "TEXT_STORE", "VECTOR_PACK")   # contract KNOWLEDGE_KINDS order
+
+
+def _path_key(p: str) -> bytes:
+    return p.encode("utf-8")
+
+
+def full_manifest(delta_manifest: dict, base_manifest: dict) -> dict:
+    """The inverse of `make_delta` (C16 S4-01, site-side application): the FULL-state KNOWLEDGE_RELEASE.json a DELTA
+    stands for, rebuilt from the signed delta manifest and its verified FULL base manifest only.
+      - UNCHANGED_FROM_BASE kinds: the base component verbatim, and the base's accounting entry;
+      - DELTA-transport (add-only) kinds: base files plus shipped files, ordered by path bytes, transport FULL; the
+        full-state digest and count are the delta's own (a delta never changes what is verified);
+      - FULL-transport kinds: the shipped component; SHIPPED accounting entries read "shipped in this release".
+    S9 checks that this equals the build's own full-state manifest for every DELTA it signs (BUILD_DELTA_INVERSE)."""
+    m = json.loads(json.dumps(delta_manifest))
+    m["base"] = dict(FULL_BASE)
+    base_by_kind = {c["kind"]: c for c in base_manifest["components"]}
+    base_acc = {a["kind"]: a for a in base_manifest["capability"]["accounting"]}
+    comps = {}
+    for c in delta_manifest["components"]:
+        if c["transport"] == "DELTA":
+            files = {f["path"]: f for f in base_by_kind[c["kind"]]["files"]}
+            files.update({f["path"]: f for f in c["files"]})
+            comps[c["kind"]] = dict(json.loads(json.dumps(c)), transport="FULL",
+                                    files=[json.loads(json.dumps(files[p])) for p in sorted(files, key=_path_key)])
+        else:
+            comps[c["kind"]] = json.loads(json.dumps(c))
+    acc = []
+    for a in delta_manifest["capability"]["accounting"]:
+        if a["status"] == "UNCHANGED_FROM_BASE":
+            comps[a["kind"]] = json.loads(json.dumps(base_by_kind[a["kind"]]))
+            acc.append(json.loads(json.dumps(base_acc[a["kind"]])))
+        elif a["status"] == "SHIPPED":
+            acc.append({"kind": a["kind"], "status": "SHIPPED", "reason": SHIPPED_REASON})
+        else:
+            acc.append(json.loads(json.dumps(a)))
+    m["components"] = [comps[k] for k in sorted(comps, key=lambda k: KIND_ORDER.index(k) if k in KIND_ORDER else len(KIND_ORDER))]
+    m["capability"]["accounting"] = acc
+    return m
+
+
+def manifest_bytes(m: dict) -> bytes:
+    """KNOWLEDGE_RELEASE.json bytes exactly as S7 writes them."""
+    return json.dumps(m, indent=1, sort_keys=True, ensure_ascii=False).encode("utf-8")
+
+
+def full_release_files(delta_release: dict, base_release: dict, state: dict[str, str]) -> list[dict]:
+    """The v1 RELEASE.json `files` of the FULL state: one entry per reconstructed file (the delta's entry where the
+    delta ships it, else the base's), ordered by path; the manifest files themselves are not part of the state."""
+    by_path = {f["path"]: f for f in base_release.get("files", [])}
+    by_path.update({f["path"]: f for f in delta_release.get("files", [])})
+    out = []
+    for p in sorted(state, key=_path_key):
+        f = by_path.get(p)
+        if f is not None:
+            out.append(json.loads(json.dumps(f)))
+    return out
+
+
+def full_state_issues(root: Path, full_m: dict, state: dict[str, str]) -> list[dict]:
+    """Verify the reconstructed state against the FULL-state manifest: the state is exactly the components' files; every
+    file hashes to its manifest entry; every AUTHORITATIVE component's full-state result digest and count are
+    recomputed (arch section 5 definitions, `mimamsa_contract.c16.digests`); LEXICAL_INDEX and TEXT_STORE digests are the
+    store files' own sha256. Accelerator table digests (rows, graph) are re-derived by the site's B04 verification at
+    staging, exactly as for a FULL import."""
+    from mimamsa_contract.c16 import digests
+    out = []
+    listed = {f["path"]: f["sha256"] for c in full_m["components"] for f in c["files"]}
+    extra, missing = sorted(set(state) - set(listed)), sorted(set(listed) - set(state))
+    if extra or missing:
+        out.append({"code": "C16_DELTA_STATE_MISMATCH", "message": f"{len(extra)} file(s) outside the components, {len(missing)} component file(s) missing",
+                    "paths": (extra + missing)[:20]})
+    for p, sha in sorted(listed.items()):
+        if p in state and state[p] != sha:
+            out.append({"code": "KR_INVENTORY", "message": "reconstructed file does not hash to the full-state manifest", "paths": [p]})
+    for c in full_m["components"]:
+        files = [f["path"] for f in c["files"]]
+        if any(p not in state for p in files):
+            continue
+        digest = count = None
+        if c["kind"] in ("ORIGINALS", "TEXT_DERIVATIVES"):
+            digest, count = digests.hashset_digest([state[p] for p in files]), len(files)
+        elif c["authority"] == "AUTHORITATIVE":
+            h, count = hashlib.sha256(), 0
+            for p in sorted(files, key=_path_key):     # concat digest, streamed
+                with open(root / p, "rb") as fh:
+                    for line in fh:
+                        h.update(line)
+                        if p.endswith(".jsonl") and line.strip():
+                            count += 1
+            digest = h.hexdigest()
+        elif c["kind"] in ("LEXICAL_INDEX", "TEXT_STORE") and len(files) == 1:
+            digest, count = state[files[0]], c["result_count"]
+        if digest is not None and (digest, count) != (c["result_digest"], c["result_count"]):
+            out.append({"code": "KR_RESULT_DIGEST", "message": f"{c['kind']}: the reconstructed state does not match the declared full-state digest",
+                        "paths": files[:5]})
+    return out
+
+
 def apply(base_dir: Path, base_manifest: dict, delta_dir: Path, delta_manifest: dict, dst: Path) -> dict[str, str]:
     """Site-side application: base files, minus every FULL-replaced component's base files, plus every shipped file.
     Manifest files are not carried over. Returns {path: sha256} of the reconstructed state (written to `dst`)."""
