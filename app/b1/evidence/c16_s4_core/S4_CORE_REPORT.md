@@ -6,7 +6,7 @@
 | Base | `claude/c16-stage4` (cut from the consolidated review head `fa69e18b`, under review as #97) |
 | Draft PR | #100 |
 | Host | development machine shared with Codex OCR. Tests run under Budget B (`dotnet build -m:2`, below-normal priority). Benches run one at a time under the `shared_host` budget (job object capped at 16.66%, 4 GiB) |
-| Machine-readable | `S4_CORE_RESULTS.json`; J1 journey evidence `j1-fixture-local-windows.json` |
+| Machine-readable | `S4_CORE_RESULTS.json`; J1 journey evidence `j1-fixture-local-windows.json`; real delta `real-sample-290-350-delta.json` |
 
 Acceptance levels are kept apart (SG-5). **FIXTURE** means test fixtures and CI. **SYNTHETIC** means clones of the real 290 sample; it shows the mechanism and gives memory figures. **REAL-SAMPLE** means the real 290 build on this host only. Nothing here is a full-corpus claim, a production approval, contract acceptance or permission to merge.
 
@@ -71,7 +71,7 @@ The peak is not yet flat. The residual linear term comes from the items listed i
 - **Build side (kbuild S2 conversion, S4 bundle writing, the A2 page map): not streamed.** The build's Python peak is unchanged except where S9 now uses the streaming importer. The 4k and 10k build figures in the JSON come from the unchanged build code.
 - **No configured memory ceiling or clean hard stop in the importer** (plan task 6).
 - **`exchange_issues` is not streamed** (plan task 4 for the C16 exchange). Its population is zero in Stage 4 (plan S4-03).
-- **No 40k synthetic point:** disk constraint (section 4).
+- **No 40k synthetic point.** Deferred to a later item by the coordinator, as are the two bullets above on the build side and the memory ceiling.
 
 ## 2. S4-01: site-side DELTA application (B01/B05/B06)
 
@@ -102,16 +102,28 @@ Withdrawals stay enforced exactly as for a FULL import. The rebuilt state goes t
 
 ### Results
 
-- **FIXTURE, kbuild tests (`app/kbuild/tests/test_s4_delta.py`, 4 tests).**
+- **FIXTURE, kbuild tests (`app/kbuild/tests/test_s4_delta.py`, 11 tests).**
   - G1→G2→G3 applied at one site equals FULL imports at a second site.
   - The inverse is exact for both deltas.
   - The refusal matrix leaves the site unchanged.
-  - A withdrawn copy, whether added by the delta or carried from the base, is marked and not servable.
-- **FIXTURE, J1 (`c16_s3c_restore.py run --acceptance`, local Windows): 562/562 checks** (545 before; the 17 added are the delta checks).
+  - A withdrawn copy is marked and not servable, whether the delta physically ships its bytes (copy A, new in G2) or it is carried from the base.
+  - **Crash-point sweep** (7 points: `delta_after_apply`, `delta_after_state_verified`, `delta_after_state_validated`, `after_vault_object`, `after_c16_index`, `before_rename`, `before_active`). After each crash:
+    - the private work folder is gone;
+    - the base still serves;
+    - at the delta points the site is byte-identical to before;
+    - re-offering the same delta recovers (resumes at `before_active`, quarantines the residue at `before_rename`), and the result equals a FULL import of G2.
+- **FIXTURE, J1 (`c16_s3c_restore.py run --acceptance`, local Windows): 771/771 checks** (545 before this PR).
   - Site A imports G2 from the G1→G2 delta (policy `active`) and G3 from the G2→G3 delta (policy `retained`, because the journey stages every release before the journal activates any).
   - Each import is compared byte for byte with a FULL import on a copy of the site: identical, 49 generation files each.
   - Every later phase runs on the delta-applied G2 and G3: B03/B04 staging, journal activation, prune, rollback to G3, exclusions E1/E2 with the 45-route surface sweeps, backup, destroy, restore and the restored-site sweeps.
-  - CI `c16-s3c-install` runs the same journey on Linux and Windows.
+  - **Delta after withdrawal (owner-emphasised: no resurrection).** On the restored site B, both withdrawals are in force: E1 by doc id (the admitted copy) and E2 by copy hash (the statute).
+    - G5, a DELTA on the ACTIVE G4, arrives. Its full state carries both withdrawn copies again.
+    - It is applied (byte-identical to a FULL import of G5 on a copy of the site), staged with the production `stage` command (`ACTIVE_DEGRADED`), and activated through the journal as an in-process swap with reader loops (0 mixed responses).
+    - Two full 45-route surface sweeps then run: one on the running web after the swap, one on a freshly started web. Both cover 45 of 45 inventory routes with nothing missing.
+    - The wider-surface and per-document checks also run.
+    - Both copies stay withheld on every surface. In G5's `generation.json` both are `locally_excluded` and not `servable`.
+    - Scope: G5 is a delta on G4, which already holds both copies, so ORIGINALS and RECORDS are UNCHANGED_FROM_BASE. The withdrawn copies come back through the delta's full state, not as shipped bytes. The case where the delta physically ships a withdrawn copy's bytes is covered at FIXTURE level in Python (G2 ships copy A after A was withdrawn: kbuild test and the J1 delta refusal matrix row), without the C# sweep.
+  - CI `c16-s3c-install` runs the same journey, including the G5 phase, on Linux and Windows.
 
 **Delta refusal matrix** (FIXTURE; J1 rows asserted in C#; each row runs on a site holding the base, and the site state is identical before and after):
 
@@ -132,20 +144,39 @@ Withdrawals stay enforced exactly as for a FULL import. The rebuilt state goes t
 | older delta after a newer release is ACTIVE (downgrade) | `DOWNGRADE_OR_REPLAY` |
 | delta after the site withdrew a copy it adds and a carried copy | accepted; both copies `locally_excluded`, `servable()` false |
 
-**REAL-SAMPLE 290 → 350: BLOCKED ON DISK.**
+**REAL-SAMPLE 290 → 350** (`real-sample-290-350-delta.json`, local only)
 
-- The S3-A 350 delta build is no longer on the host. Per the coordinator's disk instruction, it was not rebuilt (a rebuild needs more than 3 GB).
-- The real 290 build was used read-only for the S4-02 memory measurement.
-- The real-sample DELTA comparison is ready to run (`c16_s4_delta.py real-sample`) once the coordinator allows the rebuild.
+- **The rebuild.** The 350 delta was rebuilt from the existing cache: S1 reused 1,052 cached files (589 MB), made **0 HF requests** and downloaded 0 bytes. No HF writes.
+- **S9.** It passed, including the new `BUILD_DELTA_INVERSE` check: 135 files (207.7 MB) shipped against 718 in the full state, the same as S3-A.
+- **Site X.** The real 290 was imported and activated (137.2 MB, 25.5 s), then the 350 DELTA was applied with `base_bundle` = the 290 media. It staged 350 documents, 350 derived texts and 4,628 candidates; peak 153.8 MB, 75.1 s.
+- **Site Y.** The real 290 was imported, then the FULL 350 state (the build's S7 full state, development-signed on a scratch copy exactly as S9 does). Peak 146.7 MB, 36.7 s.
+- **Comparison: byte-identical except provenance.** The 364 generation files, `generation.json` apart from `sums_sha256` and `delta`, the vault and the C16 decision index all match.
+  - Delta `base_manifest_sha256` = `97ed4472f1d38bc18198abfbe242509a2b238134de5382f8b59e45ffbb2d0f6e`.
+  - Rebuilt full manifest sha256 `0e343eef…`.
+  - Unchanged from base: KNOWLEDGE_ROWS, RESEARCH_AIDS.
+- **Real refusals.** Each ran on a site with the real 290 ACTIVE, and the site was unchanged after each:
+
+  | Case | Code |
+  | --- | --- |
+  | base media absent | `C16_DELTA_BASE_NOT_RETAINED` |
+  | the FULL 350 offered as base media | `C16_DELTA_BASE_MISMATCH` |
+  | `base_manifest_sha256` forged, re-signed | `C16_DELTA_BASE_MISMATCH` |
+  | tampered original | `CHECKSUM_MISMATCH` |
+  | forged RECORDS digest, re-signed | `KR_RESULT_DIGEST` |
+- **Cleanup.** The build tree (1.4 GB) and both scratch sites were deleted after measuring; the result JSON is kept.
 
 ### Not done in this PR (S4-01 remainder)
 
-- **The site does not keep release media itself.** The FULL base release media must be supplied (`base_bundle`), as the restore journey already does for re-imports. Keeping media on site, and keeping the base protected from prune while a delta on it is staged (plan task 6, C# retention), are not implemented.
+- **The site does not keep release media itself.** The FULL base release media must be supplied (`base_bundle`), as the restore journey already does for re-imports.
+- **C# retention protection (done in this PR).** `ActivationEngine.Protected` now keeps the base of any generation whose `generation.json` records `delta.base_release_id`, while that generation is staged (present, never activated) or activating (in flight), even beyond the retention limit. Once the delta has been activated, its base is ordinary history again. Tests in `InstalledRetentionTests`:
+  - `The_base_of_a_staged_delta_is_never_pruned`;
+  - `The_base_of_an_activating_delta_is_never_pruned_and_stays_protected_after_an_aborted_activation`;
+  - `The_base_of_an_activated_delta_is_ordinary_history`.
+
+  The existing rule is unchanged: a staged generation that was never activated is itself still prunable.
 - **Delta chains:** the base must be FULL-transport media, matching kbuild's rule. A site that holds only a base's delta media cannot apply the next delta.
 - **SG-1 bypass through a sidecar dropped in a later delta** is covered only by the unchanged C16 stage on the rebuilt state (the S3 tests `test_hold_survives_a_dropped_sidecar…` and `test_v7_candidate_relabelled…` exercise that stage). There is no delta-specific test.
-- **No crash-point sweep during delta application.** The pipeline after D5 is the FULL pipeline with its existing crash points and recovery. The delta work happens in a private work folder that nothing reads.
-- **The 45-route sweep after a delta that arrives after a withdrawal** is not a C# phase. The Python matrix row and the kbuild test cover marking and `servable()`. The J1 sweeps run on delta-applied generations with exclusions active.
-- **No synthetic 10k + 1k delta memory point** (disk).
+- **No synthetic 10k + 1k delta memory point.**
 
 ## 3. Proposed additive 2.1 items (for the package's 2.1 list; the review branch's package is not edited)
 
@@ -163,17 +194,21 @@ Withdrawals stay enforced exactly as for a FULL import. The rebuilt state goes t
 4. **`generation.json` import provenance for a delta.** `sums_sha256` is the digest of the imported delta's SHA256SUMS, and an additive `delta` section is added. These are the only differences from a FULL import's generation.
 5. **Streaming validation's extra `CHECKSUM_MISMATCH`** for bytes changed while records are read. It is stricter, and occurs only under a race.
 
-## 4. Disk constraint and what was not run
 
-E: has about 8 GB free and Codex shares it (coordinator instruction). E: later showed 36.5 GB free, after Codex's own activity. The instruction was still followed: it is the coordinator's to lift.
+## 4. Disk and what remains
 
-- All benches and journeys here ran on C: (scratch) and were deleted after measurement. E: was only read: the real 290 build, and the venv.
-- **The real 290→350 DELTA REAL-SAMPLE run is BLOCKED ON DISK.**
-  - The 350 delta build that S3-A produced is no longer on the host.
-  - Rebuilding it needs more than 3 GB: the S3-A delta build tree is about the 2.6 GB of the 290 build, plus the 350 full state and two S9 scratch sites.
-  - Per the coordinator, it was not rebuilt.
-  - The command is ready: `c16_s4_delta.py real-sample --base <290 S8/bundle> --delta-build <350 delta build> --key <release-dev.key> --work <dir>`. It imports 290 and then the 350 DELTA at one scratch site, and 290 and then the FULL 350 (S7 full state, dev-signed on a scratch copy as S9 does) at another, and compares them.
-- 40k synthetic and 10k + 1k synthetic delta: not run, for the same reason.
+- The synthetic benches ran on C: and were deleted after measurement.
+- The real 350 delta build (about 1.4 GB on E:, hard-linked to the cache) and its scratch sites were deleted after measurement. Peak scratch stayed under 8 GB.
+- **Remaining, deferred to a later item by the coordinator:**
+  - build-side streaming in kbuild (S2 conversion, S4 writing, A2 page map);
+  - the importer memory ceiling with a clean hard stop;
+  - the 40k synthetic point.
+- **Also remaining:**
+  - streaming `exchange_issues`, `generation.json` and the C16 report;
+  - the 10k + 1k synthetic delta memory point;
+  - keeping release media on the site;
+  - delta chains from delta-only base media;
+  - a C# 45-route sweep after a delta that physically ships a withdrawn copy's bytes (needs a site whose retained base lacks the copy).
 
 ## 5. Tests and CI
 
@@ -181,10 +216,12 @@ E: has about 8 GB free and Codex shares it (coordinator instruction). E: later s
 | --- | --- | --- |
 | importer (normal) | 280 passed | FIXTURE |
 | importer under the parity hook | 280 passed | FIXTURE |
-| kbuild | 82 passed, including 4 new in `test_s4_delta.py` and the S9 inverse check on every delta test | FIXTURE |
-| contract `test_bundle.py` + `test_s4_streaming.py` | all pass except the 9 pre-existing local Windows host failures (symlink privilege, NTFS path hazards, case collision, 8.3 alias), which fail identically on `fa69e18b` | FIXTURE |
-| J1 local Windows | 562/562 | FIXTURE |
+| kbuild | 82 passed earlier; `test_s4_delta.py` now has 11 tests (4 delta, 7 crash points), all passing | FIXTURE |
+| C# retention (`InstalledRetentionTests`) | 9 passed (3 new) | FIXTURE |
+| contract `test_bundle.py` + `test_s4_streaming.py` | all pass except the 9 pre-existing local Windows host failures (symlink privilege, NTFS path hazards, case collision, 8.3 alias), which also fail on `fa69e18b` | FIXTURE |
+| J1 local Windows | 771/771, including the G5 delta-after-withdrawal phase | FIXTURE |
+| Real 290 → 350 delta | byte-identical except provenance; 5/5 refusals | REAL-SAMPLE |
 
-**CI.** All workflows are green on `f9f9a767`: app-ci, app-windows-poc and c16-s3c-install (Linux and Windows). The run ids are in the PR. The final head's runs are listed in the hand-back.
+**CI.** Green on the earlier heads `f9f9a767` and `532f2bd2`: app-ci, app-windows-poc, and c16-s3c-install on Linux and Windows. The final head's run ids are in the PR and the hand-back.
 
-**Disposables.** No `c16s3c_*` or `c16s4core_*` databases or roles remain on the local cluster after the J1 run (checked).
+**Disposables.** No `c16s3c_*` or `c16s4core_*` databases or roles remain on the local cluster after the J1 runs (checked).

@@ -54,7 +54,23 @@
    "downgrade_older_delta": "DOWNGRADE_OR_REPLAY",
    "delta_resurrects_withdrawn_copy": "accepted; copies locally_excluded and not servable",
    "all_refused": true},
-  "real_sample_290_to_350": {"level": "REAL-SAMPLE", "status": "BLOCKED_ON_DISK",
-   "reason": "the S3-A 350 delta build is no longer on the host; a rebuild needs more than 3 GB, which the coordinator's disk instruction excludes"}
+  "real_sample_290_to_350": {"level": "REAL-SAMPLE", "evidence": "real-sample-290-350-delta.json",
+   "rebuild": {"hf_requests": 0, "downloaded_bytes": 0, "reused_files": 1052, "reused_bytes": 589453022, "shipped_files": 135, "full_state_files": 718,
+               "s9_inverse_check": "passed"},
+   "delta_import": {"staged": true, "peak_working_set_bytes": 153767936, "import_seconds": 75.1, "documents": 350, "candidates": 4628},
+   "full_import": {"staged": true, "peak_working_set_bytes": 146710528, "import_seconds": 36.7},
+   "byte_identical_except_provenance": true, "generation_files_compared": 364, "vault_identical": true, "decision_index_identical": true,
+   "base_manifest_sha256": "97ed4472f1d38bc18198abfbe242509a2b238134de5382f8b59e45ffbb2d0f6e",
+   "refusals": {"base_media_absent": "C16_DELTA_BASE_NOT_RETAINED", "wrong_base_media_full_350": "C16_DELTA_BASE_MISMATCH",
+                "base_manifest_sha256_mismatch": "C16_DELTA_BASE_MISMATCH", "tampered_original": "CHECKSUM_MISMATCH",
+                "forged_full_state_digest": "KR_RESULT_DIGEST", "all_refused": true}},
+  "j1_delta_after_withdrawal_G5": {"level": "FIXTURE", "checks_total": 771, "byte_identical_except_provenance": true,
+   "surface_sweeps": {"delta-G5-after-withdrawal": "45/45 routes", "delta-G5-after-withdrawal-fresh-web": "45/45 routes"},
+   "withdrawn_copies": "E1 (doc id) and E2 (copy hash) locally_excluded in G5, withheld on every surface"},
+  "crash_point_sweep": {"level": "FIXTURE", "points": ["delta_after_apply", "delta_after_state_verified", "delta_after_state_validated",
+   "after_vault_object", "after_c16_index", "before_rename", "before_active"], "passed": 7},
+  "retention_protection": {"level": "FIXTURE", "tests": ["The_base_of_a_staged_delta_is_never_pruned",
+   "The_base_of_an_activating_delta_is_never_pruned_and_stays_protected_after_an_aborted_activation",
+   "The_base_of_an_activated_delta_is_ordinary_history"], "passed": 3}
  }
 }

@@ -50,6 +50,12 @@ def _kdelta():
     return delta
 
 
+def _crash(name: str) -> None:
+    """The importer's crash-point hook (tests inject crashes here; a no-op in normal operation)."""
+    from . import importer
+    importer._crashpoint(name)
+
+
 def _sha(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
@@ -130,6 +136,7 @@ def full_state(bundle: Path, site: Path, work: Path, *, store: RecordStore, acti
     kd = _kdelta()
     root = work / "applied"
     state = kd.apply(base_bundle, base_km, bundle, km, root)
+    _crash("delta_after_apply")
     full_m = kd.full_manifest(km, base_km)
     fi = kd.full_state_issues(root, full_m, state)
     if fi:
@@ -141,11 +148,13 @@ def full_state(bundle: Path, site: Path, work: Path, *, store: RecordStore, acti
     entries = dict(state)
     entries[KR] = _sha(full_bytes)
     # D5 the state-level contract checks on the rebuilt state (records streamed into the import's record store)
+    _crash("delta_after_state_verified")
     rrep = validate_reconstructed(root, manifest, entries, register=register, record_store=store)
     if not rrep.ok:
         st.refusals.append(Issue("C16_DELTA_STATE_INVALID", "the rebuilt full state fails the contract checks", str(km.get("release_id"))))
         st.refusals += rrep.errors
         return st
+    _crash("delta_after_state_validated")
     st.root, st.manifest, st.sums = root, manifest, entries
     st.info = {"base_release_id": base_id, "base_manifest_sha256": bms, "delta_manifest_sha256": _sha(km_bytes),
                "full_manifest_sha256": _sha(full_bytes), "base_policy": policy,
