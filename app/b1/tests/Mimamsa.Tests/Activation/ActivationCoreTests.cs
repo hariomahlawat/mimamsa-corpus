@@ -296,7 +296,7 @@ public class ActivationJournalTests
         public IReadOnlySet<string>? PinnedGenerations(long lockEpoch) => inner.PinnedGenerations(lockEpoch);
     }
 
-    static ActivationEngine SlowEngine(FixtureSite site, ActivationParticipant p, string writer, TimeSpan delay, Action? during = null, long staleAfter = 2) =>
+    static ActivationEngine SlowEngine(FixtureSite site, ActivationParticipant p, string writer, TimeSpan delay, Action? during = null, long staleAfter = 4) =>
         new(new ActivationEngineOptions
         {
             Site = site.Layout, WriterId = writer, Database = site.Db, Exclusions = site.NewReader(),
@@ -307,12 +307,12 @@ public class ActivationJournalTests
     [Fact]
     public void A_prepare_longer_than_the_stale_interval_completes_for_the_live_writer()
     {
-        // StaleAfterSeconds = 2, PREPARE takes 5 s of real time: before MKR1-ACT-01 the writer fenced itself at BEGIN
+        // StaleAfterSeconds = 4 (beats every 1 s; the lease clock has whole-second resolution, so a 2 s limit leaves no margin on a slow runner), PREPARE takes 9 s of real time: before MKR1-ACT-01 the writer fenced itself at BEGIN
         var site = FixtureSite.Simple("keepalive-ok", "R1", "R2", "R3");
         using var _s = site;
         var p = new ActivationParticipant(new SiteInspector(site.Layout, site.NewReader()));
         p.LoadHead();
-        using var eng = SlowEngine(site, p, "activator-slow", TimeSpan.FromSeconds(5));
+        using var eng = SlowEngine(site, p, "activator-slow", TimeSpan.FromSeconds(9));
         eng.AcquireLock();
         var txn = eng.Transition("KNOWLEDGE", "R2");
         Assert.Equal("R2", site.Layout.ReadPointer("KNOWLEDGE"));
