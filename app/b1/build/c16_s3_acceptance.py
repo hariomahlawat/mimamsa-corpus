@@ -403,7 +403,7 @@ def main(argv=None) -> int:
     r.add_argument("--key", required=True)
     r.add_argument("--work", required=True)
     r.add_argument("--older")
-    r.add_argument("--level", default="FIXTURE", choices=["FIXTURE", "SYNTHETIC", "REAL-SAMPLE"])
+    r.add_argument("--level", default="FIXTURE", choices=["FIXTURE", "SYNTHETIC", "REAL-SAMPLE", "FULL-CORPUS"])
     r.add_argument("--out")
     s = sub.add_parser("real-sample")
     s.add_argument("--build", required=True)

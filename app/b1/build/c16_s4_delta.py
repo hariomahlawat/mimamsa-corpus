@@ -285,7 +285,7 @@ print(json.dumps({'staged': r.staged, 'activated': r.activated, 'refused': r.ref
     return json.loads(p.stdout.strip().splitlines()[-1])
 
 
-def _real_refusals(base: Path, delta: Path, full: Path, trust: dict, key: Path, work: Path) -> dict:
+def _real_refusals(base: Path, delta: Path, full: Path, trust: dict, key: Path, work: Path, level: str = "REAL-SAMPLE") -> dict:
     """The delta refusals on the real data: one site holding the real 290 as ACTIVE, the site state compared before and
     after each refused import."""
     s = work / "site-refusals"
@@ -307,7 +307,7 @@ def _real_refusals(base: Path, delta: Path, full: Path, trust: dict, key: Path, 
         hit = [c for c in expect if c in json.dumps(r, sort_keys=True)]
         rows.append({"id": vid, "expected_any": expect, "matched": hit, "contract_errors": r["contract_errors"],
                      "refused": not r["staged"] and not r["activated"] and bool(hit) and (_tree(s), acc._state(s)) == before,
-                     "acceptance_level": "REAL-SAMPLE"})
+                     "acceptance_level": level})
         if mutate is not None:
             _rm(tree)
     row("base_media_absent", ["C16_DELTA_BASE_NOT_RETAINED"], delta, None)
@@ -350,7 +350,8 @@ def cmd_real_sample(a) -> int:
     out["comparison"] = cmp
     _rm(sd)
     _rm(sf)
-    out["refusals"] = _real_refusals(Path(a.base), delta, full, json.loads(trust.read_text(encoding="utf-8")), Path(a.key), work)
+    out["refusals"] = _real_refusals(Path(a.base), delta, full, json.loads(trust.read_text(encoding="utf-8")), Path(a.key), work,
+                                    (a.level or "REAL-SAMPLE").split(":")[0])
     if not a.keep:
         _rm(work)
     out["ok"] = cmp["byte_identical_except_provenance"] and bool(out["delta_import"].get("staged")) and out["refusals"]["all_refused"]
