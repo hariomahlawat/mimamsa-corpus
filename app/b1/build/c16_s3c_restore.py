@@ -3,6 +3,7 @@
     python -I app/b1/build/c16_s3c_restore.py run --work <dir outside the repo> [--configuration Release] [--evidence <json>]
     python -I app/b1/build/c16_s3c_restore.py setup-site --site <dir>                              (called by the journey)
     python -I app/b1/build/c16_s3c_restore.py import --site <dir> --release <name> --context <json> [--stage-only]
+    python -I app/b1/build/c16_s3c_restore.py import-delta --site <dir> --release <name> --context <json> [--stage-only] [--policy active|retained]
     python -I app/b1/build/c16_s3c_restore.py exclude --site <dir> --sequence <n> [--doc D]... [--sha S]...
     python -I app/b1/build/c16_s3c_restore.py export-media --work <dir> --out <dir>                (C16 S4 offline test kit)
 
@@ -155,6 +156,37 @@ def import_one(site: Path, release: dict, stage_only: bool, *, releases: dict | 
     return {"ok": bool(ok), "release_id": r.release_id, "staged": r.staged, "activated": r.activated, "refused": r.refused_reasons}
 
 
+def import_delta(site: Path, releases: dict, name: str, stage_only: bool, work: Path, policy: str | None = None) -> dict:
+    """C16 MKR-1 (additive): apply release `name` FROM ITS DELTA at `site` WITHOUT the FULL comparison import on a site
+    copy that `import --prefer-delta` makes (at full-corpus scale that copy doubles disk and time; FULL-vs-DELTA
+    equivalence is measured separately by c16_s4_delta.py real-sample). The importer's private work folder (where the
+    full state is rebuilt) is placed under the journey's work directory, not the OS temporary folder."""
+    import time
+    from mimamsa_contract.restricted import register_from_bytes
+    from mimamsa_contract.trust import parse_trust_list
+    from mimamsa_importer import ImporterError, import_release
+    rel = releases[name]
+    d = rel["delta"]
+    pol = policy or d["policy"]
+    reg = register_from_bytes(cp1.REGISTER_PATH.read_bytes(), "config/restricted_material.json")
+    trust = parse_trust_list(json.loads(Path(rel["trust"]).read_text(encoding="utf-8")))
+    tmp = work / "import-work"
+    tmp.mkdir(parents=True, exist_ok=True)
+    t0 = time.perf_counter()
+    try:
+        r = import_release(Path(d["bundle"]), site, trust_list=trust, mode="development", register=reg,
+                           exclusions=cp1.exclusion_state(site), stage_only=stage_only,
+                           base_bundle=Path(releases[d["base"]]["bundle"]), delta_base=pol, work_dir=tmp)
+        out = {"release_id": r.release_id, "staged": r.staged, "activated": r.activated, "noop": r.noop,
+               "refused": [str(x)[:300] for x in r.refused_reasons], "contract_errors": list(r.contract_errors)}
+    except ImporterError as exc:
+        out = {"release_id": rel["release_id"], "staged": False, "activated": False, "noop": False,
+               "importer_error": str(exc)[:300], "refused": [], "contract_errors": []}
+    out["ms"] = int((time.perf_counter() - t0) * 1000)
+    ok = out["staged"] if stage_only else out["activated"]
+    return {"ok": bool(ok), "applied_from_delta": True, "delta_base": d["base"], "delta_policy": pol, **out}
+
+
 def cmd_run(a) -> int:
     work = Path(a.work).resolve()
     if REPO in work.parents or work == REPO:
@@ -235,6 +267,12 @@ def main(argv=None) -> int:
     i.add_argument("--context", required=True)
     i.add_argument("--stage-only", action="store_true")
     i.add_argument("--prefer-delta", action="store_true", help="C16 S4-01: import the release from its DELTA (compared with a FULL import)")
+    idl = sub.add_parser("import-delta", help="C16 MKR-1: apply a release from its DELTA, without the FULL comparison copy")
+    idl.add_argument("--site", required=True)
+    idl.add_argument("--release", required=True)
+    idl.add_argument("--context", required=True)
+    idl.add_argument("--stage-only", action="store_true")
+    idl.add_argument("--policy", choices=["active", "retained"], help="base policy (default: the context's delta.policy)")
     e = sub.add_parser("exclude")
     e.add_argument("--site", required=True)
     e.add_argument("--sequence", type=int, required=True)
@@ -259,6 +297,11 @@ def main(argv=None) -> int:
         ctx = json.loads(Path(a.context).read_text(encoding="utf-8"))
         res = import_one(Path(a.site), ctx["releases"][a.release], a.stage_only, releases=ctx["releases"], name=a.release,
                          prefer_delta=a.prefer_delta, work=Path(ctx["work"]))
+        print(json.dumps(res, sort_keys=True))
+        return 0 if res["ok"] else 2
+    if a.cmd == "import-delta":
+        ctx = json.loads(Path(a.context).read_text(encoding="utf-8"))
+        res = import_delta(Path(a.site), ctx["releases"], a.release, a.stage_only, Path(ctx["work"]), a.policy)
         print(json.dumps(res, sort_keys=True))
         return 0 if res["ok"] else 2
     ack = cp1.append_exclusion(Path(a.site), a.sequence, a.doc, a.sha)

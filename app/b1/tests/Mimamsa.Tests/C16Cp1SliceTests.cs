@@ -66,8 +66,11 @@ sealed class Cp1Web : IAsyncDisposable
     Process? _p;
     public string Base { get; private set; } = "";
 
-    public static async Task<Cp1Web> StartAsync(Dictionary<string, string> env)
+    // C16 MKR-1 (additive): `healthTimeout` lets the full-corpus operations journey wait longer for /health; the default
+    // (null) keeps the original 240 x 250 ms (60 s) wait for every existing caller.
+    public static async Task<Cp1Web> StartAsync(Dictionary<string, string> env, TimeSpan? healthTimeout = null)
     {
+        int attempts = healthTimeout is { } ht ? Math.Max(1, (int)Math.Ceiling(ht.TotalMilliseconds / 250)) : 240;
         var w = new Cp1Web();
         var l = new System.Net.Sockets.TcpListener(IPAddress.Loopback, 0); l.Start(); int port = ((IPEndPoint)l.LocalEndpoint).Port; l.Stop();
         w.Base = $"http://127.0.0.1:{port}";
@@ -79,7 +82,7 @@ sealed class Cp1Web : IAsyncDisposable
         w._p.ErrorDataReceived += (_, e) => { if (e.Data is not null) lock (w.Log) w.Log.Add(e.Data); };
         w._p.BeginOutputReadLine(); w._p.BeginErrorReadLine();
         using var h = new HttpClient();
-        for (int i = 0; i < 240; i++)
+        for (int i = 0; i < attempts; i++)
         {
             if (w._p.HasExited) throw new InvalidOperationException("service exited: " + string.Join("\n", w.Log));
             try { if ((await h.GetAsync(w.Base + "/health")).IsSuccessStatusCode) return w; } catch (HttpRequestException) { }
