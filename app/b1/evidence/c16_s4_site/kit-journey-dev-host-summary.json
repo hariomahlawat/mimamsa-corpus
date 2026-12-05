@@ -1,0 +1,24 @@
+{
+  "record_kind": "c16_s4_kit_journey_summary",
+  "level": "FIXTURE (dev host, development keys, test data; not an offline-host result)",
+  "kit_commit": "be64049e6334983eb18e1414def530eabe22b3a9",
+  "checks": 545,
+  "not_ok": 0,
+  "s4_08_checks": [
+    {
+      "check": "acc_vectors_fixture_refused stage_wrong_dimension",
+      "ok": true,
+      "detail": "MODEL_RELEASE_PACK_MODEL_MISMATCH: [dimension] vectors-0: pack dimension 16 differs from the model's 8; the whole model release is refused"
+    },
+    {
+      "check": "acc_vectors_fixture_refused stage_wrong_model",
+      "ok": true,
+      "detail": "MODEL_RELEASE_PACK_MODEL_MISMATCH: [params] vectors-0: params name model bbbbbbbbbbbb, the release's embedder is 2426b25b531b; the whole model release is refused"
+    },
+    {
+      "check": "acc_vectors_fixture_refused stage_wrong_pooling",
+      "ok": true,
+      "detail": "MODEL_RELEASE_PACK_MODEL_MISMATCH: [embedding] vectors-0: params record pooling 'cls', the 2.1 format admits only 'mean'; the whole model release is refused"
+    }
+  ]
+}

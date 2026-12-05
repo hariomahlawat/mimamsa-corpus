@@ -27,6 +27,9 @@ public interface IPassageEmbedder
     string ModelSha256 { get; }
     int Dim { get; }
     float[] EmbedOne(string input, int maxTokens);
+    /// How the embedder pools token states ("mean" unless it says otherwise). Consulted only with the off-by-default
+    /// pooling-extension proposal switch (VectorPackParams.PoolingExtensionSwitch); 2.1 behaviour never reads it.
+    string Pooling => VectorPackParams.Pooling;
 }
 
 /// The pack's parameters sidecar (accelerators/vectors/<model sha>.params.json), bound by the signed inventory.
@@ -36,18 +39,36 @@ public sealed record VectorPackParams(string ModelSha256, int Dim, int MaxTokens
     /// The only pooling a 2.1 pack may record (Parse refuses any other).
     public const string Pooling = "mean";
 
-    public static VectorPackParams Parse(byte[] json)
+    /// PROPOSAL ONLY (docs/architecture/c16/proposals/C21_POOLING_EXTENSION.md), not contract: configuration key of the
+    /// off-by-default switch that admits the additive pooling enumeration. Off (the default everywhere), behaviour is the
+    /// 2.1 behaviour byte for byte and every pooling other than "mean" is refused.
+    public const string PoolingExtensionSwitch = "Mimamsa:Contract:Proposals:PoolingExtension";
+
+    /// Pooling values the proposal admits AND an implemented site embedder can reproduce (Mimamsa.Hybrid.E5Embedder:
+    /// mean, cls). `last_token` is proposed but refused here until an embedder implements it (fail-closed).
+    public static readonly IReadOnlyList<string> ExtensionPoolings = ["mean", "cls"];
+
+    /// The pooling the pack records: always "mean" unless the pooling-extension proposal switch was on when it was parsed.
+    public string PoolingMode { get; init; } = Pooling;
+
+    public static bool PoolingAllowed(string? pooling, bool poolingExtension) =>
+        pooling is not null && (poolingExtension ? ExtensionPoolings.Contains(pooling, StringComparer.Ordinal) : pooling == Pooling);
+
+    public static VectorPackParams Parse(byte[] json) => Parse(json, poolingExtension: false);
+
+    public static VectorPackParams Parse(byte[] json, bool poolingExtension)
     {
         var o = JsonNode.Parse(json)!.AsObject();
         if ((string?)o["format"] != Format) throw new FormatException("vector pack params format");
-        if ((string?)o["pooling"] != Pooling || o["normalised"]?.GetValue<bool>() != true) throw new FormatException("vector pack params pooling");
-        return new((string)o["model_sha256"]!, (int)o["dim"]!, (int)o["max_tokens"]!, (string)o["passage_prefix"]!, (string)o["query_prefix"]!);
+        var pooling = (string?)o["pooling"];
+        if (!PoolingAllowed(pooling, poolingExtension) || o["normalised"]?.GetValue<bool>() != true) throw new FormatException("vector pack params pooling");
+        return new((string)o["model_sha256"]!, (int)o["dim"]!, (int)o["max_tokens"]!, (string)o["passage_prefix"]!, (string)o["query_prefix"]!) { PoolingMode = pooling! };
     }
 
     public JsonObject ToJson() => new()
     {
         ["dim"] = Dim, ["format"] = Format, ["max_tokens"] = MaxTokens, ["model_sha256"] = ModelSha256, ["normalised"] = true,
-        ["passage_prefix"] = PassagePrefix, ["pooling"] = "mean", ["query_prefix"] = QueryPrefix,
+        ["passage_prefix"] = PassagePrefix, ["pooling"] = PoolingMode, ["query_prefix"] = QueryPrefix,
     };
 }
 
@@ -61,6 +82,21 @@ public sealed class VectorPackFile
     public long Count { get; }
     readonly Dictionary<UInt128, long> _offsets;   // key -> record offset
     VectorPackFile(string path, int dim, long count, Dictionary<UInt128, long> offsets) { Path = path; Dim = dim; Count = count; _offsets = offsets; }
+
+    /// The dimension recorded in a MIMVEC01 header (12 bytes read; nothing else verified), or null when the file is not
+    /// one. Used by model staging to refuse a model release whose pack shape differs from its params before any copy.
+    public static int? HeaderDim(string path)
+    {
+        try
+        {
+            using var f = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+            var head = new byte[12];
+            if (f.Length < head.Length) return null;
+            f.ReadExactly(head);
+            return head.AsSpan(0, 8).SequenceEqual(Magic) ? BinaryPrimitives.ReadInt32LittleEndian(head.AsSpan(8)) : null;
+        }
+        catch (IOException) { return null; }
+    }
 
     public IReadOnlyCollection<UInt128> Keys => _offsets.Keys;
     public bool Contains(UInt128 k) => _offsets.ContainsKey(k);
@@ -199,17 +235,21 @@ public static class VectorPackVerifier
     /// `expectedModelSha256` is the release's model_sha256 for the pack (required_models); a different installed model or
     /// params model refuses (mismatched model and pack).
     public static ComponentEvidence Verify(GenerationStore g, string packPath, byte[] paramsJson, string expectedModelSha256, string declaredResultDigest,
-                                           string declaredSourceDigest, string releaseId, IPassageEmbedder? embedder, EffectiveSample? spot)
+                                           string declaredSourceDigest, string releaseId, IPassageEmbedder? embedder, EffectiveSample? spot,
+                                           bool poolingExtension = false)
     {
         var ev = new ComponentEvidence("VECTOR_PACK");
         var sw = Stopwatch.StartNew();
         VectorPackParams p;
-        try { p = VectorPackParams.Parse(paramsJson); }
+        try { p = VectorPackParams.Parse(paramsJson, poolingExtension); }
         catch (Exception e) when (e is FormatException or System.Text.Json.JsonException or InvalidOperationException or NullReferenceException)
         { ev.Fail("VECTOR_KEYS_RECOMPUTED", "vector pack params unreadable: " + e.Message); return ev; }
         if (p.ModelSha256 != expectedModelSha256) ev.Fail("VECTOR_KEYS_RECOMPUTED", "the pack's model is not the model the release requires");
         if (embedder is not null && (embedder.ModelSha256 != expectedModelSha256 || embedder.Dim != p.Dim))
             ev.Fail(Spot, "the installed model is not the pack's model (model and pack mismatch)");
+        // pooling-extension proposal (off by default): the re-embedding model must pool as the pack records
+        if (poolingExtension && embedder is not null && !string.Equals(embedder.Pooling, p.PoolingMode, StringComparison.Ordinal))
+            ev.Fail(Spot, $"the installed model pools '{embedder.Pooling}', the pack records '{p.PoolingMode}' (pooling mismatch)");
         var file = VectorPackFile.Open(packPath, out var why);
         ev.TimingsMs["trailer"] = sw.ElapsedMilliseconds;
         if (file is null) { ev.Fail("VECTOR_TRAILER", why!); ev.NotRun(Spot, "pack failed its trailer"); return ev; }

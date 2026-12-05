@@ -1,0 +1,43 @@
+{
+  "record_kind": "c16_s4_offline_kit_run",
+  "kit_format": "mimamsa-offline-test-kit/1",
+  "kit_commit": "be64049e6334983eb18e1414def530eabe22b3a9",
+  "level": "FIXTURE (development keys, test data)",
+  "host": {
+    "computer_label": "set by operator",
+    "os": "Microsoft Windows 11 Home Single Language",
+    "build": "10.0.26200.0",
+    "logical_cpus": 6,
+    "ram_gb": 15.8,
+    "is_target_host_og1": "operator to state"
+  },
+  "started_utc": "2026-12-05T09:40:09.6679662Z",
+  "phases": {
+    "Verify": {
+      "status": "PASS",
+      "seconds": 2.7,
+      "detail": {
+        "files": 1406,
+        "sha256sums_sha256": "8f96dab53b90165e1268e652b0b22f9278688adfc53332997804f3f0e99055ef"
+      }
+    },
+    "Journey": {
+      "status": "PASS",
+      "seconds": 78.6,
+      "detail": {
+        "checks": 545,
+        "evidence": "restore-evidence.json"
+      }
+    },
+    "VerifyAfter": {
+      "status": "PASS",
+      "seconds": 1.9,
+      "detail": {
+        "files": 1406,
+        "sha256sums_sha256": "8f96dab53b90165e1268e652b0b22f9278688adfc53332997804f3f0e99055ef"
+      }
+    }
+  },
+  "result": "PASS",
+  "finished_utc": "2026-12-05T09:41:32.9469686Z"
+}
