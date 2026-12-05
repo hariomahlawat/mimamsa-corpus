@@ -45,7 +45,10 @@ def build_releases(work: Path) -> dict:
     accel = build_accel(work / "tools")
     out = {}
     plan = [("G1", "positive", "cp1-fixture.spec.json", None), ("G2", "cp1", "cp1-slice.spec.json", None),
-            ("G3", "cp1", "cp1-slice.spec.json", 3), ("G4", "cp1", "cp1-slice.spec.json", 4)]
+            ("G3", "cp1", "cp1-slice.spec.json", 3), ("G4", "cp1", "cp1-slice.spec.json", 4),
+            # C16 S4-01: G5 (a DELTA on G4) arrives AFTER both withdrawals on the restored site; it is applied, staged and
+            # activated there, and the 45-route sweep must still withhold both withdrawn copies
+            ("G5", "cp1", "cp1-slice.spec.json", 5)]
     mirrors = {}
     for name, exchange, spec_file, seq in plan:
         mirror = mirrors.get(exchange)
@@ -64,6 +67,20 @@ def build_releases(work: Path) -> dict:
         out[name] = {"release_id": spec["release"]["release_id"], "release_sequence": spec["release"]["release_sequence"],
                      "bundle": str(root / "S8" / "bundle"), "trust": str(root / "S8" / "dev-trust" / "trust_list.json"),
                      "expected_activation": json.loads((root / "S9" / "VERIFY.json").read_text(encoding="utf-8"))["expected_activation"]}
+        # C16 S4-01: G2 and G3 are also built as DELTAs (G2 on G1, G3 on the FULL G2); site A imports them FROM the
+        # deltas (`import --prefer-delta`), so every later journey phase runs on delta-applied generations
+        base = {"G2": ("G1", "active"), "G3": ("G2", "retained"), "G5": ("G4", "active")}.get(name)
+        if base is not None:
+            dspec = json.loads(json.dumps(spec))
+            dspec["release"].update(base_mode="DELTA", base_release_id=out[base[0]]["release_id"])
+            dspec["build_id"] += "-delta"
+            dspec["output_dir"] += "-delta"
+            run_build(dspec, work / f"out-{name}d", mirror=mirror, dev_key=key, accel=accel, apply_budget=False,
+                      base_bundle=Path(out[base[0]]["bundle"]))
+            droot = work / f"out-{name}d" / dspec["output_dir"]
+            # base policy: G2's base G1 is ACTIVE when it is imported; G3's base G2 is staged but not yet activated
+            # (the journey imports every release before the journal activates any), so it is applied as "retained"
+            out[name]["delta"] = {"bundle": str(droot / "S8" / "bundle"), "base": base[0], "policy": base[1]}
     return out
 
 
@@ -75,7 +92,11 @@ def setup_site(site: Path) -> None:
     cp1.append_exclusion(site, 1, [])
 
 
-def import_one(site: Path, release: dict, stage_only: bool) -> dict:
+def import_one(site: Path, release: dict, stage_only: bool, *, releases: dict | None = None, name: str | None = None,
+               prefer_delta: bool = False, work: Path | None = None) -> dict:
+    if prefer_delta and release.get("delta"):
+        import c16_s4_delta as s4d
+        return s4d.import_compared(site, releases, name, stage_only, work)
     from mimamsa_contract.restricted import register_from_bytes
     from mimamsa_contract.trust import parse_trust_list
     from mimamsa_importer import import_release
@@ -105,6 +126,10 @@ def cmd_run(a) -> int:
                                 work / "refusals", Path(releases["G2"]["bundle"]), "FIXTURE")
         acceptance = str(work / "importer-refusals.json")
         Path(acceptance).write_text(json.dumps(refusals, indent=1, sort_keys=True), encoding="utf-8")
+        # C16 S4-01: the DELTA refusal matrix (asserted row by row in the C# journey)
+        import c16_s4_delta as s4d
+        dref = s4d.refusals(releases, work / "keys" / "release-dev.key", work / "delta-refusals", "FIXTURE")
+        (work / "delta-refusals.json").write_text(json.dumps(dref, indent=1, sort_keys=True), encoding="utf-8")
     import c16_cases as cc
     from mimamsa_contract.c16 import adapters
     context = {
@@ -114,6 +139,7 @@ def cmd_run(a) -> int:
         "releases": releases, "admitted_doc": cc.DOC_A, "held_doc": cc.DOC_B, "c16_only_doc": adapters.local_doc_id(cc.h(cc.Corpus().e)),
         "admitted_query": "appellant relied on section 69",
         "acceptance": bool(a.acceptance), "importer_refusals": acceptance,
+        "delta_refusals": str(work / "delta-refusals.json") if a.acceptance else None,
     }
     ctx_path = work / "context.json"
     ctx_path.write_text(json.dumps(context, indent=1, sort_keys=True), encoding="utf-8")
@@ -153,6 +179,7 @@ def main(argv=None) -> int:
     i.add_argument("--release", required=True)
     i.add_argument("--context", required=True)
     i.add_argument("--stage-only", action="store_true")
+    i.add_argument("--prefer-delta", action="store_true", help="C16 S4-01: import the release from its DELTA (compared with a FULL import)")
     e = sub.add_parser("exclude")
     e.add_argument("--site", required=True)
     e.add_argument("--sequence", type=int, required=True)
@@ -167,7 +194,8 @@ def main(argv=None) -> int:
         return 0
     if a.cmd == "import":
         ctx = json.loads(Path(a.context).read_text(encoding="utf-8"))
-        res = import_one(Path(a.site), ctx["releases"][a.release], a.stage_only)
+        res = import_one(Path(a.site), ctx["releases"][a.release], a.stage_only, releases=ctx["releases"], name=a.release,
+                         prefer_delta=a.prefer_delta, work=Path(ctx["work"]))
         print(json.dumps(res, sort_keys=True))
         return 0 if res["ok"] else 2
     ack = cp1.append_exclusion(Path(a.site), a.sequence, a.doc, a.sha)

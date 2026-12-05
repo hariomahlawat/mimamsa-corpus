@@ -79,6 +79,8 @@ public partial class S3cRestoreJourneyTests
         if (acc) { results["acceptance"] = accEv; accEv["surface_matrix"] = surfaces; }
         var pauseDir = Path.Combine(work, "pause");
         if (acc) accEv["importer_refusals"] = S3Acc.ImporterRefusals(S("importer_refusals"), "fixture", Check);
+        // C16 S4-01: the DELTA refusal matrix the driver ran (c16_s4_delta.refusals), asserted row by row
+        if (acc && (string?)ctx["delta_refusals"] is { Length: > 0 } drp) accEv["delta_refusals"] = S3Acc.ImporterRefusals(drp, "delta", Check);
 
         var r = S3cPg.Rand();
         string prefixA = $"c16s3c_{r}_", prefixB = $"c16s3c_{r}b_", src = prefixA + "src", dbA = prefixA + "a", dbB = prefixB + "b";
@@ -168,8 +170,21 @@ public partial class S3cRestoreJourneyTests
             {
                 (code, o) = Cli("release-check", "--dir", (string)rel[g]!["bundle"]!);
                 Check($"release_media_path_safe_{g}", code == 0, o.ToJsonString());
-                (pc, po) = g == "G1" ? Py("import", "--site", siteA.Root, "--release", g, "--context", ctxPath) : Py("import", "--site", siteA.Root, "--release", g, "--context", ctxPath, "--stage-only");
+                // C16 S4-01: G2 and G3 come FROM THEIR DELTAS (G2 on G1, G3 on G2), each compared byte for byte with a FULL
+                // import of the same release on a copy of the site; every later phase runs on the delta-applied generations
+                bool fromDelta = rel[g]!["delta"] is not null;
+                (pc, po) = g == "G1" ? Py("import", "--site", siteA.Root, "--release", g, "--context", ctxPath)
+                         : fromDelta ? Py("import", "--site", siteA.Root, "--release", g, "--context", ctxPath, "--stage-only", "--prefer-delta")
+                         : Py("import", "--site", siteA.Root, "--release", g, "--context", ctxPath, "--stage-only");
                 Check($"b01_import_{g}", pc == 0, po);
+                if (fromDelta)
+                {
+                    var di = JsonNode.Parse(po.Split('\n').Last(l => l.TrimStart().StartsWith('{')))!.AsObject();
+                    Check($"s4_delta_applied_at_site_{g}", (bool?)di["applied_from_delta"] == true && (bool?)di["staged"] == true, po);
+                    Check($"s4_delta_generation_byte_identical_to_full_import_{g}", (bool?)di["comparison"]?["byte_identical_except_provenance"] == true,
+                          di["comparison"]?.ToJsonString());
+                    (results["s4_delta_imports"] ??= new JsonObject()).AsObject()[g] = di.DeepClone();
+                }
                 (code, o) = Cli("stage", "--config", cfA, "--generation", Id(g), "--pg-env", ownerEnv, "--loader-env", loaderA, "--contracts", S("contracts"), "--development");
                 Check($"stage_command_{g}", code == 0 && (bool)o["staged"]! && (string?)o["outcome"]!["result"] == "ACTIVE_DEGRADED", o.ToJsonString());
                 if (acc)
@@ -599,6 +614,37 @@ public partial class S3cRestoreJourneyTests
                 await Swap(w3g2, "activate-g2-to-g4", Id("G2"), Id("G4"), ActB("activate", Id("G4")));
                 Check("acc_forward_activation_to_g4_after_rollbacks", code == 0 && (string?)o["knowledge"] == Id("G4"), o.ToJsonString());
                 await S3Acc.SurfaceMatrix(w3g2, "forward-G4", subj!, Check, surfaces);
+
+                // C16 S4-01 (owner-emphasised: no resurrection of withdrawn material): a DELTA arriving AFTER both
+                // withdrawals (E1 by doc id, E2 by copy hash). G5 is a delta on the ACTIVE G4 whose full state carries both
+                // withdrawn copies again; it is applied at this site (compared byte for byte with a FULL import of G5 on a
+                // copy of the site), staged, activated through the journal, and swept on all 45 routes: both copies stay
+                // withheld on every surface.
+                if (rel["G5"]?["delta"] is not null)
+                {
+                    Environment.SetEnvironmentVariable(ownerEnv, S3cPg.OwnerDsn("postgres"));
+                    (pc, po) = Py("import", "--site", siteB.Root, "--release", "G5", "--context", ctxPath, "--stage-only", "--prefer-delta");
+                    Check("s4_delta_after_withdrawal_import_G5", pc == 0, po);
+                    var d5 = JsonNode.Parse(po.Split('\n').Last(l => l.TrimStart().StartsWith('{')))!.AsObject();
+                    Check("s4_delta_after_withdrawal_applied_from_delta_G5", (bool?)d5["applied_from_delta"] == true && (bool?)d5["staged"] == true, po);
+                    Check("s4_delta_after_withdrawal_byte_identical_to_full_import_G5", (bool?)d5["comparison"]?["byte_identical_except_provenance"] == true,
+                          d5["comparison"]?.ToJsonString());
+                    (results["s4_delta_imports"] ??= new JsonObject()).AsObject()["G5"] = d5.DeepClone();
+                    var g5 = JsonNode.Parse(File.ReadAllText(Path.Combine(siteB.GenerationsDir, Id("G5"), "generation.json")))!;
+                    var lx5 = g5["locally_excluded"]?["documents"]?.AsArray().Select(x => (string)x!).ToHashSet() ?? [];
+                    var serv5 = g5["servable"]!["documents"]!.AsArray().Select(x => (string)x!).ToHashSet();
+                    Check("s4_delta_after_withdrawal_copies_marked_not_servable_G5", lx5.Contains(docA) && lx5.Contains(statute) && !serv5.Contains(docA) && !serv5.Contains(statute)
+                          && (string?)g5["delta"]?["base_release_id"] == Id("G4"), g5["locally_excluded"]?.ToJsonString());
+                    (code, o) = Cli("stage", "--config", cfB, "--generation", Id("G5"), "--pg-env", ownerEnv, "--loader-env", loaderB, "--contracts", S("contracts"), "--development");
+                    Check("s4_delta_after_withdrawal_staged_G5", code == 0 && (bool)o["staged"]! && (string?)o["outcome"]!["result"] == "ACTIVE_DEGRADED", o.ToJsonString());
+                    Environment.SetEnvironmentVariable(ownerEnv, S3cPg.OwnerDsn(dbB));
+                    await Swap(w3g2, "activate-g4-to-delta-g5", Id("G4"), Id("G5"), ActB("activate", Id("G5")));
+                    Check("s4_delta_after_withdrawal_activated_G5", code == 0 && (string?)o["knowledge"] == Id("G5"), o.ToJsonString());
+                    await S3Acc.SurfaceMatrix(w3g2, "delta-G5-after-withdrawal", subj!, Check, surfaces);
+                    await ExcludedOnWiderSurfaces(w3g2, "delta-g5-in-process");
+                    var w5 = await ExcludedStill("delta-g5");
+                    await S3Acc.SurfaceMatrix(w5, "delta-G5-after-withdrawal-fresh-web", subj!, Check, surfaces);
+                }
             }
 
             results["journal_steps_b"] = new JsonArray(ActivationJournal.Read(siteB.JournalPath).Entries.Select(e => (JsonNode)e.Step).ToArray());

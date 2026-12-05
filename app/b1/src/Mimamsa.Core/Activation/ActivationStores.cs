@@ -220,6 +220,26 @@ public sealed class GenerationCatalog
         DurableFile.WriteAtomic(Path.Combine(d, "MODEL_VERIFIED.json"), CanonicalJson.Bytes(new JsonObject { ["verified"] = verified, ["vectors_for"] = arr }));
     }
 
+    /// Every generation directory present on the site (renamed into place by the importer), staged or not.
+    public List<string> Present() =>
+        Directory.Exists(_s.GenerationsDir)
+            ? Directory.GetDirectories(_s.GenerationsDir).Select(Path.GetFileName).Select(x => x!)
+                .Where(g => !g.StartsWith('.') && File.Exists(Path.Combine(_s.GenerationsDir, g, "generation.json"))).Order(StringComparer.Ordinal).ToList()
+            : [];
+
+    /// C16 S4-01: the base release a DELTA-imported generation was applied to (generation.json `delta.base_release_id`,
+    /// written by the importer), or null for a FULL import. An unreadable record yields null here; the generation itself
+    /// then fails staging, so nothing relies on it.
+    public string? DeltaBase(string gen)
+    {
+        try
+        {
+            var b = DurableFile.ReadIfExists(Path.Combine(_s.GenerationsDir, SiteLayout.CheckId(gen), "generation.json"));
+            return b is null ? null : (string?)System.Text.Json.Nodes.JsonNode.Parse(b)?["delta"]?["base_release_id"];
+        }
+        catch (Exception) { return null; }
+    }
+
     /// Remove a generation: the marker goes first (it stops being "installed"), then the directory.
     public void Remove(string gen)
     {
