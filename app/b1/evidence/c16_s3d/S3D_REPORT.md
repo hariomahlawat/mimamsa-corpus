@@ -30,17 +30,18 @@ Responses under activation carry a content-free `X-Mimamsa-Generation` header (t
 ### Measured memory
 
 - Unit (`C16S3dSwapTests.TheSwappedOutGenerationIsReleasedAndItsMemoryIsMeasured`, memory text store and memory index on
-  purpose: the heaviest case; full blocking GCs in the shared test process): baseline 4.39 MB, one generation resident
-  4.67 MB, two resident 4.93 MB, after the switch with the old generation still pinned 4.95 MB, after its last pin went
-  4.68 MB. One SYN generation costs 0.28 MB and 0.27 MB came back; the old `GenerationStore` is **collected** (weak
+  purpose: the heaviest case; full blocking GCs in the shared test process): baseline 4.56 MB, one generation resident
+  4.85 MB, two resident 5.12 MB, after the switch with the old generation still pinned 5.12 MB, after its last pin went
+  4.84 MB. One SYN generation costs 0.29 MB and 0.27 MB came back; the old `GenerationStore` is **collected** (weak
   reference dead). File: `swap_memory.json`.
-- Web process (`C16S3dWebTests`, disk engines, `/api/diag/memory?gc=1`): GC heap 6.9 MB with one resident before the swap,
-  6.0 MB with two resident (old pinned by a paused request), 6.0 MB after release; working set 90.7 / 94.7 / 94.1 MB. With
+- Web process (`C16S3dWebTests`, disk engines, `/api/diag/memory?gc=1`): GC heap 6.6 MB with one resident before the swap,
+  6.3 MB with two resident (old pinned by a paused request), 6.3 MB after release; working set 87.3 / 92.9 / 91.8 MB. With
   the disk engines a SYN generation's resident footprint is below the GC noise; the release itself is shown by the log
   (`previous generation released` only after the paused request ended) and by the unit test's collected weak reference.
   File: `web_journey.json`.
 - These are fixture sizes. A real-corpus measurement (resident bytes per generation with disk engines, and the peak during
   PREPARE) belongs to the real-data runs (B09).
+- **Figure correction (C16 review package, 2026-12-05).** The figures above previously came from a local run that was never committed: unit 4.39 / 4.67 / 4.93 / 4.95 / 4.68 MB; web GC heap 6.9 / 6.0 / 6.0 MB and working set 90.7 / 94.7 / 94.1 MB; 195 of 231 switch-window 503s. They now give the committed evidence: `swap_memory.json` (`1d4eaa7f`) and `web_journey.json` (`6e59eb2b`, whose swap response counts and memory figures equal the raw file the test wrote on the development host at 2026-11-28 10:09). The weak-reference assertion and 0 mixed responses are unchanged. The absolute MB values are noisy because the test process is shared.
 
 ## 2. Every surface behind the response boundary
 
@@ -135,7 +136,7 @@ unit test covers single-document and multi-document probes.
 | `…AnAbandonedPreparedTargetDoesNotBlockTheNextTransition` | a superseded PREPARE target is released, not counted |
 | `…TheSwappedOutGenerationIsReleasedAndItsMemoryIsMeasured` | memory release, measured |
 | `…FacetsAndTotalsAreCountedExactlyOverTheSurvivingResults` (3) | facet recount |
-| `C16S3dWebTests.InProcessSwapAndTheBoundaryOnEverySurface` | real Kestrel process, real channel and signed exclusion store, SYN site copy: load failure keeps G1 serving (every request during the failed load 200); live swap with 4 reader loops (0 mixed of 231 responses; the 195 503s are the B06 ENTER_SWITCHING→OPEN window, all `activation_not_serving`); a request paused on G1 across the swap is answered wholly from G1; G1 released only after it; diag memory; then 22 routes and Range paused after their handler / first slice, a **doc-id** (judgment) and a **copy-hash** (statute copy) exclusion accepted, every paused response withheld or content-free and Range stopped after 256 of 3354 bytes (one 256-byte slice); afterwards every surface leaves both copies out (Studio shows the C15 form; export and notes content-free; audit row redacted; reinstate refused; withdraw-scope 404); counts and facets recounted; rollback swap to G1 where the doc-id exclusion holds and the copy-hash exclusion applies only to that copy (`web_journey.json`) |
+| `C16S3dWebTests.InProcessSwapAndTheBoundaryOnEverySurface` | real Kestrel process, real channel and signed exclusion store, SYN site copy: load failure keeps G1 serving (every request during the failed load 200); live swap with 4 reader loops (0 mixed of 239 responses; the 188 503s are the B06 ENTER_SWITCHING→OPEN window, all `activation_not_serving`); a request paused on G1 across the swap is answered wholly from G1; G1 released only after it; diag memory; then 22 routes and Range paused after their handler / first slice, a **doc-id** (judgment) and a **copy-hash** (statute copy) exclusion accepted, every paused response withheld or content-free and Range stopped after 256 of 3354 bytes (one 256-byte slice); afterwards every surface leaves both copies out (Studio shows the C15 form; export and notes content-free; audit row redacted; reinstate refused; withdraw-scope 404); counts and facets recounted; rollback swap to G1 where the doc-id exclusion holds and the copy-hash exclusion applies only to that copy (`web_journey.json`) |
 | `C16Cp1BoundaryTests.EverySurfaceIsBehindTheBoundaryAndOnlyUnknownRoutesAreRefused` | the new inventory; the bidirectional inventory test is unchanged |
 | `C16Cp1SliceTests` (CP-1 journey, updated) | disk index required; the old process now **swaps in process** to G2 (and releases G1) instead of failing closed; the restarted process still adopts the shipped text store; the surfaces CP-1 refused serve; six more routes in the paused-request linearisation set (statutes, library, relations, graph stats, PDF meta); post-acceptance checks for statutes, library, graph stats, Commander, Studio templates, PDF meta (both kinds), relations and admin overview; rollback is an in-process swap back to G1 |
 
@@ -198,7 +199,7 @@ The final head (this report) re-runs both workflows; its run ids are in the PR d
    supply it.
 2. ~~`/api/graph/path` with `from == to`~~ **Fixed (section 3a).**
 3. **Switching window.** The 503s during ENTER_SWITCHING→OPEN are the B06 protocol's journaled-effects window, not the
-   swap. In the journey's tight loops they were 195 of 231 responses, dominated by the fsyncs on this busy host. A real
+   swap. In the journey's tight loops they were 188 of 239 responses, dominated by the fsyncs on this busy host. A real
    host measurement belongs to B07/B09.
 4. **Memory is measured at fixture scale only** (SYN). The resident cost per generation and the PREPARE peak with disk
    engines on the real corpus remain for B09. With `Mimamsa:Hybrid:Enabled` under activation, PREPARE builds the

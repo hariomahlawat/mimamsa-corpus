@@ -168,6 +168,9 @@ public class C16S3dWebTests
                 ["Mimamsa__Search__Engine"] = "disk", ["Mimamsa__Search__IndexDir"] = Path.Combine(work, "index"),
                 ["Mimamsa__Test__PauseDir"] = pauseDir, ["Mimamsa__Diagnostics__Enabled"] = "true",
                 ["Mimamsa__Delivery__MaxRange"] = "4096", ["Mimamsa__Delivery__Slice"] = "256",
+                // INT-2.7b (211ac42c): non-default S3-E dense admission options. The start-up generation and every
+                // generation swapped in through LoadSlot must carry exactly these, never the default "floor"/10.
+                ["Mimamsa__Hybrid__Admission"] = "gate_rank", ["Mimamsa__Hybrid__AdmitK"] = "7",
             });
             // the writer lock is taken once the service is up (its heartbeat goes stale after 30 s)
             eng = new ActivationEngine(new ActivationEngineOptions { Site = layout, WriterId = "s3d-web", Database = fdb, Exclusions = reader, Production = false, Log = _ => { } });
@@ -184,6 +187,17 @@ public class C16S3dWebTests
             var s0 = await rc.GetAsync("/api/session");
             Check("serves_g1_at_start", s0.StatusCode == HttpStatusCode.OK && Gen(s0) == G1);
             async Task<JsonObject> Diag() => JsonNode.Parse(await (await rc.GetAsync("/api/diag/memory?gc=1")).Content.ReadAsStringAsync())!.AsObject();
+            // INT-2.7b: the serving generation's dense admission options, as its search service holds them
+            async Task<string> HybridOfServing()
+            {
+                var resp = await rc.GetAsync("/api/diag/memory");
+                var body = await resp.Content.ReadAsStringAsync();
+                if (resp.StatusCode != HttpStatusCode.OK) { lock (web.Log) return $"HTTP {(int)resp.StatusCode}: " + string.Join(" | ", web.Log.TakeLast(15)); }
+                return JsonNode.Parse(body)!["search_hybrid"]?.ToJsonString() ?? "null";
+            }
+            const string configuredHybrid = "{\"admission\":\"gate_rank\",\"admit_k\":7}";
+            var startUpHybrid = await HybridOfServing();
+            Check("hybrid_admission_at_start_up_is_the_configured_one", startUpHybrid == configuredHybrid, startUpHybrid);
 
             // ------------------------------------------------------------ swap 1: the target fails to load -> old keeps serving
             var gj = Path.Combine(site, "generations", G2, "generation.json");
@@ -233,6 +247,8 @@ public class C16S3dWebTests
             var afterSwap = await rc.GetAsync("/api/session");
             Check("swapped_in_process_to_g2", afterSwap.StatusCode == HttpStatusCode.OK && Gen(afterSwap) == G2
                   && web.Logged("target loaded and verified beside the serving generation"), txn);
+            var swappedHybrid = await HybridOfServing();
+            Check("hybrid_admission_of_g2_swapped_in_through_loadslot_equals_start_up", swappedHybrid == startUpHybrid, $"{swappedHybrid} vs {startUpHybrid}");
             await Task.Delay(300);
             stop.Cancel();
             await Task.WhenAll(loops);
@@ -472,6 +488,8 @@ public class C16S3dWebTests
             var rtxn = await Task.Run(() => eng.Transition("KNOWLEDGE", G1, "ROLLBACK"));
             var rb = await rc.GetAsync("/api/session");
             Check("rollback_swapped_in_process_to_g1", rb.StatusCode == HttpStatusCode.OK && Gen(rb) == G1, rtxn);
+            var rolledBackHybrid = await HybridOfServing();
+            Check("hybrid_admission_of_g1_reloaded_through_loadslot_equals_start_up", rolledBackHybrid == startUpHybrid, $"{rolledBackHybrid} vs {startUpHybrid}");
             Check("rollback_doc_id_exclusion_holds_on_g1", (await rc.GetAsync($"/api/documents/{DocA}")).StatusCode == HttpStatusCode.NotFound
                   && (await rc.GetAsync($"/api/graph/resolve?doc={DocA}")).StatusCode == HttpStatusCode.NotFound);
             var stG1 = (await rc.GetAsync($"/api/documents/{Statute}")).StatusCode;

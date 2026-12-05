@@ -563,11 +563,11 @@ public sealed class DiskTextStore : ITextStore, IDisposable
             if (full && (string?)m["file_sha256"] != FileSha(db)) return "store file SHA-256 differs from manifest";
             using var c = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = db, Mode = SqliteOpenMode.ReadOnly, Pooling = false }.ToString());
             c.Open();
-            if (full && (string?)new SqliteCommand("PRAGMA quick_check", c).ExecuteScalar() != "ok") return "SQLite quick_check failed";
-            string Meta(string k) => (string)new SqliteCommand($"SELECT value FROM meta WHERE key = '{k}'", c).ExecuteScalar()!;
+            if (full && (string?)SqliteScalar.Of(c, "PRAGMA quick_check") != "ok") return "SQLite quick_check failed";
+            string Meta(string k) => (string)SqliteScalar.Of(c, $"SELECT value FROM meta WHERE key = '{k}'")!;
             if (Meta("format") != FormatVersion || Meta("source_digest") != digest || Meta("generation") != generation) return "store metadata differs from manifest";
             foreach (var (k, table) in new[] { ("documents", "docs"), ("pages", "pages"), ("passages", "passages"), ("documents", "texts") })
-                if (Convert.ToInt64(new SqliteCommand($"SELECT count(*) FROM {table}", c).ExecuteScalar()) != (long?)m[k]) return $"{table} count differs from manifest";
+                if (Convert.ToInt64(SqliteScalar.Of(c, $"SELECT count(*) FROM {table}")) != (long?)m[k]) return $"{table} count differs from manifest";
             return null;
         }
         catch (Exception e) when (e is SqliteException or IOException or JsonException or InvalidOperationException or FormatException or InvalidCastException or NullReferenceException)
@@ -590,7 +590,7 @@ public sealed class DiskTextStore : ITextStore, IDisposable
         var list = new List<LoadedDoc>();
         var byDi = new Dictionary<long, LoadedDoc>();
         var seen = new HashSet<string>(StringComparer.Ordinal);
-        using (var r = new SqliteCommand("SELECT di, doc_id, derivative_id, text_sha256, pipeline_name, pipeline_version, quoting_permitted, bytes, assessment FROM docs ORDER BY di", c).ExecuteReader())
+        using (var rCmd = new SqliteCommand("SELECT di, doc_id, derivative_id, text_sha256, pipeline_name, pipeline_version, quoting_permitted, bytes, assessment FROM docs ORDER BY di", c)) using (var r = rCmd.ExecuteReader())
             while (r.Read())
             {
                 var id = r.GetString(1);
@@ -601,13 +601,13 @@ public sealed class DiskTextStore : ITextStore, IDisposable
                     new TextAssessment((string)a["language"]!, (string)a["reliability"]!, (string)a["basis"]!, (int)a["deva_words"]!, (double)a["ratio"]!), new(), new());
                 list.Add(ld); byDi[ld.Di] = ld;
             }
-        using (var r = new SqliteCommand("SELECT di, page, byte_start, byte_len, char_len, method, low_confidence, ocr_confidence FROM pages ORDER BY id", c).ExecuteReader())
+        using (var rCmd = new SqliteCommand("SELECT di, page, byte_start, byte_len, char_len, method, low_confidence, ocr_confidence FROM pages ORDER BY id", c)) using (var r = rCmd.ExecuteReader())
             while (r.Read())
             {
                 if (!byDi.TryGetValue(r.GetInt64(0), out var ld)) throw new TextIntegrityException("page row without a document");
                 ld.Pages.Add((r.GetInt32(1), r.GetInt64(2), r.GetInt32(3), r.GetInt32(4), r.GetString(5), r.GetInt64(6) != 0, r.IsDBNull(7) ? null : r.GetDouble(7)));
             }
-        using (var r = new SqliteCommand("SELECT di, passage_id, page, char_start, char_end, paragraph_label FROM passages ORDER BY id", c).ExecuteReader())
+        using (var rCmd = new SqliteCommand("SELECT di, passage_id, page, char_start, char_end, paragraph_label FROM passages ORDER BY id", c)) using (var r = rCmd.ExecuteReader())
             while (r.Read())
             {
                 if (!byDi.TryGetValue(r.GetInt64(0), out var ld)) throw new TextIntegrityException("passage row without a document");
@@ -624,7 +624,7 @@ public sealed class DiskTextStore : ITextStore, IDisposable
                     throw new TextIntegrityException($"passage anchor outside its page for {ld.Doc.DocId}");
         }
         var issues = new List<(string, int)>();
-        var raw = (string?)new SqliteCommand("SELECT value FROM meta WHERE key = 'issues'", c).ExecuteScalar() ?? "{}";
+        var raw = (string?)SqliteScalar.Of(c, "SELECT value FROM meta WHERE key = 'issues'") ?? "{}";
         foreach (var (k, v) in JsonNode.Parse(raw)!.AsObject()) issues.Add((k, (int)v!));
         return new Loaded(list, issues);
     }
@@ -718,9 +718,12 @@ public sealed class DiskTextStore : ITextStore, IDisposable
                     "CREATE TABLE passages(id INTEGER PRIMARY KEY, di INTEGER NOT NULL, passage_id TEXT NOT NULL, page INTEGER NOT NULL, char_start INTEGER NOT NULL," +
                     " char_end INTEGER NOT NULL, paragraph_label TEXT);");
             var tx = c.BeginTransaction();
+            // every command is disposed before the connection closes, also on failure (an undisposed command can keep the
+            // file open after Close until it is finalised: SqliteScalar, SqliteHandleReleaseTests)
+            using var cmds = new CommandSet();
             SqliteCommand Cmd(string sql, params string[] ps)
             {
-                var cmd = new SqliteCommand(sql, c, tx);
+                var cmd = cmds.Add(c, sql, tx);
                 foreach (var p in ps) cmd.Parameters.Add(new SqliteParameter(p, null));
                 return cmd;
             }

@@ -114,8 +114,14 @@ public sealed class ControlChannelServer : IAsyncDisposable
 
     readonly List<string> _rejections = [];
 
+    /// Test-only handshake point (null in production): called with the reason on the server's own thread just before a
+    /// rejection is recorded, so a test can hold the server inside the window where the client has already given up but
+    /// the rejection is not yet recorded (the CP-1 §7.8 race) without any sleep.
+    internal Action<string>? TestBeforeReject { get; set; }
+
     void Reject(string why)
     {
+        TestBeforeReject?.Invoke(why);
         lock (_rejections)
         {
             Interlocked.Increment(ref Rejected);

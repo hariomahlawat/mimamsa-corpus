@@ -303,6 +303,9 @@ log.LogInformation("start-up phases: generation load and re-hash {LoadMs} ms, in
 // Integration hardening: unauthenticated, so answered only to loopback callers (a LAN caller could otherwise force
 // blocking full GCs with ?gc=1); a warning is logged whenever it is enabled.
 Func<object?> textStats = () => generation.Text.Stats();   // C16 Stage 3: the current generation's under activation
+// C16 review (INT-2.7b): the dense admission options of the serving generation's search service (numbers and a rule name only)
+static object HybridStats(HybridOptions? o) => o is null ? null! : new { admission = o.Admission, admit_k = o.AdmitK };
+Func<object?> hybridStats = () => HybridStats(search?.Hybrid);
 if (conf.GetValue("Mimamsa:Diagnostics:Enabled", false))
 {
     app.Logger.LogWarning("diagnostics endpoint /api/diag/memory is enabled (loopback callers only; benchmarks only)");
@@ -324,7 +327,7 @@ if (conf.GetValue("Mimamsa:Diagnostics:Enabled", false))
             managed_heap_mb = Math.Round(GC.GetTotalMemory(false) / 1048576.0, 1), gc_heap_size_mb = Math.Round(gi.HeapSizeBytes / 1048576.0, 1),
             gc_committed_mb = Math.Round(gi.TotalCommittedBytes / 1048576.0, 1), gc_fragmented_mb = Math.Round(gi.FragmentedBytes / 1048576.0, 1),
             gc_server = System.Runtime.GCSettings.IsServerGC, gc_count_gen2 = GC.CollectionCount(2), cpu_s = Math.Round(p.TotalProcessorTime.TotalSeconds, 2),
-            threads = p.Threads.Count, text_store = textStats(),
+            threads = p.Threads.Count, text_store = textStats(), search_hybrid = hybridStats(),
         });
     });
 }
@@ -486,6 +489,7 @@ if (activationConf)
         participant.IsServing(), participant.SemanticSearchAvailable(), host.MaxResident);
     var h = host;
     textStats = () => h.Current?.Services?.Generation.Text.Stats();
+    hybridStats = () => HybridStats(h.Current?.Services?.Search.Hybrid);   // INT-2.7b: the serving generation's slot
     activationEnabled = true;
     app.Use(async (ctx, next) =>
     {

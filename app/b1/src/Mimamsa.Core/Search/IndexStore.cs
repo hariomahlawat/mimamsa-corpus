@@ -228,11 +228,11 @@ internal sealed class IndexStore(string root, SearchIndexOptions options, Action
             if (full && (string?)m["file_sha256"] != FileSha(db)) return "index file SHA-256 differs from manifest";
             using var c = new SqliteConnection(SqlitePostingTable.ReadOnlyConnectionString(db));
             c.Open();
-            if (full && (string?)new SqliteCommand("PRAGMA quick_check", c).ExecuteScalar() != "ok") return "SQLite quick_check failed";
-            string Meta(string k) => (string)new SqliteCommand($"SELECT value FROM meta WHERE key = '{k}'", c).ExecuteScalar()!;
+            if (full && (string?)SqliteScalar.Of(c, "PRAGMA quick_check") != "ok") return "SQLite quick_check failed";
+            string Meta(string k) => (string)SqliteScalar.Of(c, $"SELECT value FROM meta WHERE key = '{k}'")!;
             if (Meta("source_digest") != digest || Meta("generation") != generation) return "index metadata differs from manifest";
             foreach (var (k, table) in new[] { ("documents", "docs"), ("terms", "terms") })
-                if (Convert.ToInt64(new SqliteCommand($"SELECT count(*) FROM {table}", c).ExecuteScalar()) != (long?)m[k]) return $"{k} count differs from manifest";
+                if (Convert.ToInt64(SqliteScalar.Of(c, $"SELECT count(*) FROM {table}")) != (long?)m[k]) return $"{k} count differs from manifest";
             if (long.Parse(Meta("passages")) != (long?)m["passages"]) return "passages count differs from manifest";
             return null;
         }
@@ -257,7 +257,7 @@ internal sealed class IndexStore(string root, SearchIndexOptions options, Action
         foreach (var a in g.Abbreviations) ix.Abbrev.TryAdd(a.Code, a);
         using var c = new SqliteConnection(SqlitePostingTable.ReadOnlyConnectionString(dbPath));
         c.Open();
-        using var r = new SqliteCommand("SELECT di, doc_id, service, lens FROM docs ORDER BY di", c).ExecuteReader();
+        using var rCmd = new SqliteCommand("SELECT di, doc_id, service, lens FROM docs ORDER BY di", c); using var r = rCmd.ExecuteReader();
         int di = 0;
         while (r.Read())
         {
@@ -343,10 +343,10 @@ internal sealed class IndexStore(string root, SearchIndexOptions options, Action
             using var runs = new SqliteConnection(SqlitePostingTable.ReadOnlyConnectionString(runsPath));
             runs.Open();
             var tx = c.BeginTransaction();
-            var cmd = new SqliteCommand("INSERT INTO terms VALUES($o,$t,$d,$p)", c, tx);
+            using var cmd = new SqliteCommand("INSERT INTO terms VALUES($o,$t,$d,$p)", c, tx);
             var po = cmd.Parameters.Add("$o", SqliteType.Integer); var pt = cmd.Parameters.Add("$t", SqliteType.Text);
             var pd = cmd.Parameters.Add("$d", SqliteType.Integer); var pp = cmd.Parameters.Add("$p", SqliteType.Blob);
-            using (var r = new SqliteCommand("SELECT ord, last_p, blob FROM runs ORDER BY ord, chunk", runs).ExecuteReader())
+            using (var rCmd = new SqliteCommand("SELECT ord, last_p, blob FROM runs ORDER BY ord, chunk", runs)) using (var r = rCmd.ExecuteReader())
             {
                 var buf = new MemoryStream();
                 int cur = -1, prevLast = 0, written = 0;

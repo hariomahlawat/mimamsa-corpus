@@ -29,10 +29,10 @@ internal sealed class SqlitePostingTable : PostingTable
         var cs = ReadOnlyConnectionString(dbPath);
         using var c = new SqliteConnection(cs);
         c.Open();
-        int n = Convert.ToInt32(new SqliteCommand("SELECT count(*) FROM terms", c).ExecuteScalar());
+        int n = Convert.ToInt32(SqliteScalar.Of(c, "SELECT count(*) FROM terms"));
         var keys = new string[n];
         var vocab = new Dictionary<string, (int, int)>(n, StringComparer.Ordinal);
-        using (var r = new SqliteCommand("SELECT ord, term, df FROM terms ORDER BY ord", c).ExecuteReader())
+        using (var rCmd = new SqliteCommand("SELECT ord, term, df FROM terms ORDER BY ord", c)) using (var r = rCmd.ExecuteReader())
             while (r.Read())
             {
                 int ord = r.GetInt32(0);

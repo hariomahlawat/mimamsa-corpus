@@ -85,13 +85,15 @@ inputs).
 | Central pack (`KBuildVerify vectors`, 6 threads, below-normal) | 34,918 entries; **0 embedded** (all reused from the C15 central content-keyed cache; keys recomputed and spot-checked on site); `result_digest 7fc21d7b…`, `source_digest e3bc27c4…` (`central-vector-pack-summary.json`) |
 | Intelligence release (`build-model-release`) | 12 files, MKR-1 `INTELLIGENCE`, `signing_purpose: model`, contract rules clean, DEVELOPMENT key; dev trust list with purpose `model` (not v1-schema-valid by design) (`b10-model-release-SIGNING.json`) |
 | Production staging | **refused** `MODEL_TRUST_PURPOSE_NOT_AUTHORISED` before reading |
-| Development staging | OK in 40.5 s: signature, inventory, manifest, install, ONNX self-test (norm 1.0000000001), pack **VERIFIED** (trailer, 34,918 keys recomputed, source and result digests, spot re-embed 32 passages, **max abs difference 0**); **33 embed calls in total** (probe + 32), never the corpus |
+| Development staging | OK in 18.8 s (re-run after the SG fix, `0626ea72`; the first run at `6261199b` took 40.5 s on the busier host): signature, inventory, manifest, install, ONNX self-test (norm 1.0000000001), pack **VERIFIED** (trailer, 34,918 keys recomputed, source and result digests, spot re-embed 32 passages, **max abs difference 0**); **33 embed calls in total** (probe + 32), never the corpus |
 | `release`-purpose key | refused `MODEL_SIGNATURE` |
 | Journal | K1 before the model: `NO_MODEL`; MODELS (M1, M2 waived over lexical-only L1); KNOWLEDGE (K1 met); pin `semantic_search: true` |
-| Serving | `DenseIndex.FromVerifiedPack`: 37,558 passages loaded in 2.5 s, **0 embedded on site**; top-1 for a desertion query `act-air-force-1950` (0.894) |
-| B04 on the real sample (dev defaults) | LEXICAL_INDEX VERIFIED (64 of 285 docs, 33,934 terms re-derived, 32 queries; 13 s); GRAPH VERIFIED (64 of 290 docs, 4,656 edges and 3,720 nodes compared; 2.4 s) |
+| Serving | `DenseIndex.FromVerifiedPack`: 37,558 passages loaded in 1.4 s (1,390 ms, re-run; first run 2,486 ms), **0 embedded on site**; top-1 for a desertion query `act-air-force-1950` (0.894) |
+| B04 on the real sample (dev defaults) | LEXICAL_INDEX VERIFIED (64 of 285 docs, 33,934 terms re-derived, 32 queries; 6.3 s in the re-run: 221 + 4,605 + 1,449 ms; first run 13 s); GRAPH VERIFIED (64 of 290 docs, 4,656 edges and 3,720 nodes compared; 1.6 s in the re-run: 1,144 + 449 ms; first run 2.4 s) |
 | Outcome rule | development **ACTIVE_FULL** (uncalibrated in use: GRAPH, LEXICAL_INDEX, VECTOR_PACK); production **REFUSED `UNCALIBRATED_IN_PRODUCTION`** |
 | Mismatched model (e5-base installed for the e5-small pack) | **FAILED** (model and pack mismatch) |
+
+**Figure correction (C16 review package, 2026-12-05).** The step table above first recorded the run committed at `6261199b` (staging 40.5 s, serving load 2,486 ms, B04 13 s / 2.4 s). The real-model re-run after the SG fix (`0626ea72`) overwrote `b10-real-model-evidence.json` but left the table unchanged. The table now gives the committed JSON's values (`development.seconds` 18.8, `serving.load_ms` 1,390, `lexical_index.timings_ms`, `graph.timings_ms`), with the first run in brackets. The re-run also changed the pack-verification timings, which the table does not quote, and added the pack `result_digest` to the JSON. No other figure in this table differs between the two runs.
 | Missing pack | `MISSING` → lexical-only |
 
 KNOWLEDGE_ROWS and TEXT_STORE inputs in that outcome come from the CP-1 slice (B03 loader, `DiskTextStore.Bind`); a
