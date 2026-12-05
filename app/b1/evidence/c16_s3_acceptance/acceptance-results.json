@@ -1,0 +1,1761 @@
+{
+ "baseline_subjects": {
+  "FIXTURE": {
+   "domains": 6,
+   "identifier_chip_names_statute_before": false,
+   "node_a": true,
+   "node_s": true,
+   "path_from": true,
+   "section": "17",
+   "speller_probe_copy_hash": "section",
+   "speller_probe_doc_id": "section"
+  },
+  "REAL-SAMPLE": {
+   "domains": 6,
+   "identifier_chip_names_statute_before": true,
+   "node_a": true,
+   "node_s": true,
+   "path_from": true,
+   "section": "1",
+   "speller_probe_copy_hash": null,
+   "speller_probe_doc_id": null
+  }
+ },
+ "branch": "claude/c16-s3-acceptance",
+ "format": "mimamsa-c16-s3-acceptance-results/1",
+ "journeys": {
+  "J1_integrated_restore_acceptance": {
+   "level": "FIXTURE",
+   "local_windows": {
+    "failed": [],
+    "passed": 545,
+    "total": 545
+   },
+   "test": "Mimamsa.Tests.Install.S3cRestoreJourneyTests.S3cRealRestore (c16_s3c_restore.py run --acceptance)",
+   "timings_ms": {
+    "acc_baseline": 738,
+    "acc_surface_matrix_restored": 785,
+    "acc_vector_phase": 458,
+    "backup": 439,
+    "install_site_a": 3863,
+    "reimport_stage_recover": 6200,
+    "restore_command": 1809,
+    "restore_total": 8009
+   }
+  },
+  "J2_real_sample": {
+   "level": "REAL-SAMPLE",
+   "local_windows": {
+    "failed": [],
+    "passed": 122,
+    "total": 122
+   },
+   "release": {
+    "release_id": "R16-real-sample-290-20261128-291c8de3",
+    "release_sequence": 1
+   },
+   "subjects": {
+    "control": "hc-allahabad-2018-wria-12895-2018-uphc011047492018-1-2018-05-28",
+    "e1_doc_id": "hc-allahabad-2018-wria-10243-2018-uphc010750362018-1-2018-04-19",
+    "e2_statute": "act-air-force-1950"
+   },
+   "test": "Mimamsa.Tests.Install.S3cRestoreJourneyTests.S3AcceptanceRealSample (c16_s3_acceptance.py real-sample)",
+   "timings_ms": {
+    "baseline": 3089,
+    "install": 1875,
+    "journey_process": 88608,
+    "refusal_matrix": 113871,
+    "stage": 19716,
+    "streaming_import": 16960,
+    "surface_matrix": 943,
+    "vector_phase": 29565,
+    "web_start": 12113
+   }
+  }
+ },
+ "levels": {
+  "FIXTURE": "development-signed fixture releases built by kbuild (no corpus bytes)",
+  "FULL-CORPUS": "NOT AVAILABLE",
+  "REAL-SAMPLE": "the real 290-document kbuild build (S3-A), local host only",
+  "SYNTHETIC": "none produced in this run (S3-A SCALE_SYNTHETIC_*.json are referenced, not re-run)"
+ },
+ "refusal_matrix": [
+  {
+   "accepted": null,
+   "class": "tampered",
+   "code": "CHECKSUM_MISMATCH",
+   "id": "tampered_original",
+   "level": "FIXTURE",
+   "ms": 66,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": null,
+   "class": "tampered",
+   "code": "document syn-v-other: claimed original not present in the bundle (no bundled bytes with this SHA-256)",
+   "id": "tampered_original_resigned",
+   "level": "FIXTURE",
+   "ms": 117,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": null,
+   "class": "tampered",
+   "code": "CHECKSUM_MISMATCH",
+   "id": "tampered_text",
+   "level": "FIXTURE",
+   "ms": 58,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": null,
+   "class": "tampered",
+   "code": "KR_INVENTORY",
+   "id": "tampered_text_resigned",
+   "level": "FIXTURE",
+   "ms": 148,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": null,
+   "class": "tampered",
+   "code": "CHECKSUM_MISMATCH",
+   "id": "tampered_component",
+   "level": "FIXTURE",
+   "ms": 54,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": null,
+   "class": "tampered",
+   "code": "KR_INVENTORY",
+   "id": "tampered_component_resigned",
+   "level": "FIXTURE",
+   "ms": 151,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": null,
+   "class": "tampered",
+   "code": "SIGNATURE_INVALID",
+   "id": "tampered_signature",
+   "level": "FIXTURE",
+   "ms": 5,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": null,
+   "class": "tampered",
+   "code": "SIGNATURE_INVALID",
+   "id": "tampered_sums_not_resigned",
+   "level": "FIXTURE",
+   "ms": 9,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": null,
+   "class": "incomplete",
+   "code": "MISSING_FILE",
+   "id": "incomplete_missing_file",
+   "level": "FIXTURE",
+   "ms": 54,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": null,
+   "class": "incomplete",
+   "code": "KR_ACCOUNTING",
+   "id": "incomplete_missing_component",
+   "level": "FIXTURE",
+   "ms": 154,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": null,
+   "class": "incompatible",
+   "code": "INCOMPATIBLE_CONTRACT,SCHEMA",
+   "id": "incompatible_contract_major",
+   "level": "FIXTURE",
+   "ms": 128,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": true,
+   "class": "baseline",
+   "code": "",
+   "id": "stale_baseline_import",
+   "level": "FIXTURE",
+   "ms": 359,
+   "refused": false,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": null,
+   "class": "stale",
+   "code": "noop",
+   "id": "stale_replay_same_release",
+   "level": "FIXTURE",
+   "ms": 13,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": null,
+   "class": "stale",
+   "code": "DOWNGRADE_OR_REPLAY,SCHEMA",
+   "id": "stale_equal_sequence_new_release_id",
+   "level": "FIXTURE",
+   "ms": 115,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": null,
+   "class": "stale",
+   "code": "DOWNGRADE_OR_REPLAY",
+   "id": "stale_older_release",
+   "level": "FIXTURE",
+   "ms": 112,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": null,
+   "class": "tampered",
+   "code": "CHECKSUM_MISMATCH",
+   "id": "tampered_original",
+   "level": "REAL-SAMPLE",
+   "ms": 2050,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": null,
+   "class": "tampered",
+   "code": "document sc-2019-union-of-india-ors-2019insc1290: claimed original not present in the bundle (no bundled bytes with this",
+   "id": "tampered_original_resigned",
+   "level": "REAL-SAMPLE",
+   "ms": 11726,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": null,
+   "class": "tampered",
+   "code": "CHECKSUM_MISMATCH",
+   "id": "tampered_text",
+   "level": "REAL-SAMPLE",
+   "ms": 1583,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": null,
+   "class": "tampered",
+   "code": "KR_INVENTORY",
+   "id": "tampered_text_resigned",
+   "level": "REAL-SAMPLE",
+   "ms": 12843,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": null,
+   "class": "tampered",
+   "code": "CHECKSUM_MISMATCH",
+   "id": "tampered_component",
+   "level": "REAL-SAMPLE",
+   "ms": 1544,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": null,
+   "class": "tampered",
+   "code": "KR_INVENTORY",
+   "id": "tampered_component_resigned",
+   "level": "REAL-SAMPLE",
+   "ms": 12011,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": null,
+   "class": "tampered",
+   "code": "SIGNATURE_INVALID",
+   "id": "tampered_signature",
+   "level": "REAL-SAMPLE",
+   "ms": 10,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": null,
+   "class": "tampered",
+   "code": "SIGNATURE_INVALID",
+   "id": "tampered_sums_not_resigned",
+   "level": "REAL-SAMPLE",
+   "ms": 12,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": null,
+   "class": "incomplete",
+   "code": "MISSING_FILE",
+   "id": "incomplete_missing_file",
+   "level": "REAL-SAMPLE",
+   "ms": 1582,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": null,
+   "class": "incomplete",
+   "code": "KR_ACCOUNTING",
+   "id": "incomplete_missing_component",
+   "level": "REAL-SAMPLE",
+   "ms": 11973,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": null,
+   "class": "incompatible",
+   "code": "INCOMPATIBLE_CONTRACT,SCHEMA",
+   "id": "incompatible_contract_major",
+   "level": "REAL-SAMPLE",
+   "ms": 10318,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": true,
+   "class": "baseline",
+   "code": "",
+   "id": "stale_baseline_import",
+   "level": "REAL-SAMPLE",
+   "ms": 15462,
+   "refused": false,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": null,
+   "class": "stale",
+   "code": "noop",
+   "id": "stale_replay_same_release",
+   "level": "REAL-SAMPLE",
+   "ms": 31,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "accepted": null,
+   "class": "stale",
+   "code": "DOWNGRADE_OR_REPLAY,SCHEMA",
+   "id": "stale_equal_sequence_new_release_id",
+   "level": "REAL-SAMPLE",
+   "ms": 10323,
+   "refused": true,
+   "stage": "B01 import"
+  },
+  {
+   "class": "tampered",
+   "code": "STAGING_EVIDENCE_INVALID",
+   "id": "tampered_after_staging accelerators/graph/graph_edges.jsonl",
+   "journal_steps_added": [
+    "BEGIN",
+    "ABORTED"
+   ],
+   "level": "FIXTURE",
+   "refused": true,
+   "stage": "B06 activation"
+  },
+  {
+   "class": "tampered",
+   "code": "PARTICIPANT_NOT_PREPARED",
+   "id": "tampered_after_staging records/documents.jsonl",
+   "journal_steps_added": [],
+   "level": "FIXTURE",
+   "refused": true,
+   "stage": "B06 activation"
+  },
+  {
+   "class": "incomplete",
+   "code": "staged without vectors",
+   "id": "missing_component_vector_pack",
+   "level": "FIXTURE",
+   "refused": true,
+   "stage": "staging + serving"
+  },
+  {
+   "class": "incomplete",
+   "code": "installed model M-acc-ok: pack missing",
+   "id": "serve_missing_pack_after_staging",
+   "level": "FIXTURE",
+   "refused": true,
+   "stage": "serving (VerifiedVectors.Load)"
+  },
+  {
+   "class": "tampered",
+   "code": "installed model M-acc-ok: pack failed its trailer (SHA-256 trailer does not verify)",
+   "id": "serve_tampered_pack_after_staging",
+   "level": "FIXTURE",
+   "refused": true,
+   "stage": "serving (VerifiedVectors.Load)"
+  },
+  {
+   "class": "incompatible",
+   "code": "installed model M-acc-ok: model and pack mismatch",
+   "id": "serve_wrong_dimension",
+   "level": "FIXTURE",
+   "refused": true,
+   "stage": "serving (VerifiedVectors.Load)"
+  },
+  {
+   "class": "incompatible",
+   "code": "no verified vector pack for this generation and model",
+   "id": "serve_wrong_model",
+   "level": "FIXTURE",
+   "refused": true,
+   "stage": "serving (VerifiedVectors.Load)"
+  },
+  {
+   "class": "incompatible",
+   "code": "installed model M-acc-ok: QUERY_EMBEDDING_PARAMS_MISMATCH (passage_context)",
+   "id": "serve_wrong_passage_context",
+   "level": "FIXTURE",
+   "refused": true,
+   "stage": "serving (VerifiedVectors.Load)"
+  },
+  {
+   "class": "incompatible",
+   "code": "installed model M-acc-ok: QUERY_EMBEDDING_PARAMS_MISMATCH (passage_prefix)",
+   "id": "serve_wrong_passage_prefix",
+   "level": "FIXTURE",
+   "refused": true,
+   "stage": "serving (VerifiedVectors.Load)"
+  },
+  {
+   "class": "incompatible",
+   "code": "installed model M-acc-ok: QUERY_EMBEDDING_PARAMS_MISMATCH (pooling)",
+   "id": "serve_wrong_pooling",
+   "level": "FIXTURE",
+   "refused": true,
+   "stage": "serving (VerifiedVectors.Load)"
+  },
+  {
+   "class": "incompatible",
+   "code": "installed model M-acc-ok: QUERY_EMBEDDING_PARAMS_MISMATCH (query_prefix)",
+   "id": "serve_wrong_query_prefix",
+   "level": "FIXTURE",
+   "refused": true,
+   "stage": "serving (VerifiedVectors.Load)"
+  },
+  {
+   "class": "incomplete",
+   "code": "MODEL_INVENTORY: files differ from SHA256SUMS (missing or unlisted)",
+   "id": "stage_missing_file",
+   "level": "FIXTURE",
+   "refused": true,
+   "stage": "staging (ModelStaging.VerifyAndStage)"
+  },
+  {
+   "class": "incompatible",
+   "code": "MODEL_SELFTEST: the loaded model is not the pinned model or does not embed a probe to a finite unit vector",
+   "id": "stage_model_self_test_mismatch",
+   "level": "FIXTURE",
+   "refused": true,
+   "stage": "staging (ModelStaging.VerifyAndStage)"
+  },
+  {
+   "class": "tampered",
+   "code": "MODEL_SIGNATURE: no key trusted for purpose `model` verifies SHA256SUMS (a `release` key never signs models)",
+   "id": "stage_tampered_signature",
+   "level": "FIXTURE",
+   "refused": true,
+   "stage": "staging (ModelStaging.VerifyAndStage)"
+  },
+  {
+   "class": "tampered",
+   "code": "MODEL_INVENTORY: accelerators/vectors/g0/2426b25b531b1ef27ee1bad3907f241cb44d8d4eee96953e9d7e74c753e57ded.mimvec does not hash to SHA256SUMS",
+   "id": "stage_tampered_vector_pack",
+   "level": "FIXTURE",
+   "refused": true,
+   "stage": "staging (ModelStaging.VerifyAndStage)"
+  },
+  {
+   "class": "incompatible",
+   "code": "MODEL_VECTOR_PACK: the vector pack for R16-cp1-slice-20261128-00000004 does not verify (REFUSE_RELEASE): VECTOR_SPOT_REEMBED: the installed model is not the pack's model (model and pack mismatch)",
+   "id": "stage_wrong_dimension",
+   "level": "FIXTURE",
+   "refused": true,
+   "stage": "staging (ModelStaging.VerifyAndStage)"
+  },
+  {
+   "class": "incompatible",
+   "code": "staged without vectors",
+   "id": "stage_wrong_model",
+   "level": "FIXTURE",
+   "refused": true,
+   "stage": "staging (ModelStaging.VerifyAndStage)"
+  },
+  {
+   "class": "incompatible",
+   "code": "MODEL_VECTOR_PACK: vector pack params unreadable",
+   "id": "stage_wrong_pooling",
+   "level": "FIXTURE",
+   "refused": true,
+   "stage": "staging (ModelStaging.VerifyAndStage)"
+  },
+  {
+   "class": "incompatible",
+   "code": "MODEL_VECTOR_PACK: the vector pack for R16-cp1-slice-20261128-00000004 does not verify (REFUSE_RELEASE): VECTOR_SPOT_REEMBED: a sampled vector differs from a fresh embedding beyond the tolerance (max 4.754E-002)",
+   "id": "stage_wrong_vectors",
+   "level": "FIXTURE",
+   "refused": true,
+   "stage": "staging (ModelStaging.VerifyAndStage)"
+  },
+  {
+   "class": "incomplete",
+   "code": "staged without vectors",
+   "id": "missing_component_vector_pack",
+   "level": "REAL-SAMPLE (data; stand-in model)",
+   "refused": true,
+   "stage": "staging + serving"
+  },
+  {
+   "class": "incomplete",
+   "code": "installed model M-acc-ok: pack missing",
+   "id": "serve_missing_pack_after_staging",
+   "level": "REAL-SAMPLE (data; stand-in model)",
+   "refused": true,
+   "stage": "serving (VerifiedVectors.Load)"
+  },
+  {
+   "class": "tampered",
+   "code": "installed model M-acc-ok: pack failed its trailer (SHA-256 trailer does not verify)",
+   "id": "serve_tampered_pack_after_staging",
+   "level": "REAL-SAMPLE (data; stand-in model)",
+   "refused": true,
+   "stage": "serving (VerifiedVectors.Load)"
+  },
+  {
+   "class": "incompatible",
+   "code": "installed model M-acc-ok: model and pack mismatch",
+   "id": "serve_wrong_dimension",
+   "level": "REAL-SAMPLE (data; stand-in model)",
+   "refused": true,
+   "stage": "serving (VerifiedVectors.Load)"
+  },
+  {
+   "class": "incompatible",
+   "code": "no verified vector pack for this generation and model",
+   "id": "serve_wrong_model",
+   "level": "REAL-SAMPLE (data; stand-in model)",
+   "refused": true,
+   "stage": "serving (VerifiedVectors.Load)"
+  },
+  {
+   "class": "incompatible",
+   "code": "installed model M-acc-ok: QUERY_EMBEDDING_PARAMS_MISMATCH (passage_context)",
+   "id": "serve_wrong_passage_context",
+   "level": "REAL-SAMPLE (data; stand-in model)",
+   "refused": true,
+   "stage": "serving (VerifiedVectors.Load)"
+  },
+  {
+   "class": "incompatible",
+   "code": "installed model M-acc-ok: QUERY_EMBEDDING_PARAMS_MISMATCH (passage_prefix)",
+   "id": "serve_wrong_passage_prefix",
+   "level": "REAL-SAMPLE (data; stand-in model)",
+   "refused": true,
+   "stage": "serving (VerifiedVectors.Load)"
+  },
+  {
+   "class": "incompatible",
+   "code": "installed model M-acc-ok: QUERY_EMBEDDING_PARAMS_MISMATCH (pooling)",
+   "id": "serve_wrong_pooling",
+   "level": "REAL-SAMPLE (data; stand-in model)",
+   "refused": true,
+   "stage": "serving (VerifiedVectors.Load)"
+  },
+  {
+   "class": "incompatible",
+   "code": "installed model M-acc-ok: QUERY_EMBEDDING_PARAMS_MISMATCH (query_prefix)",
+   "id": "serve_wrong_query_prefix",
+   "level": "REAL-SAMPLE (data; stand-in model)",
+   "refused": true,
+   "stage": "serving (VerifiedVectors.Load)"
+  },
+  {
+   "class": "incomplete",
+   "code": "MODEL_INVENTORY: files differ from SHA256SUMS (missing or unlisted)",
+   "id": "stage_missing_file",
+   "level": "REAL-SAMPLE (data; stand-in model)",
+   "refused": true,
+   "stage": "staging (ModelStaging.VerifyAndStage)"
+  },
+  {
+   "class": "incompatible",
+   "code": "MODEL_SELFTEST: the loaded model is not the pinned model or does not embed a probe to a finite unit vector",
+   "id": "stage_model_self_test_mismatch",
+   "level": "REAL-SAMPLE (data; stand-in model)",
+   "refused": true,
+   "stage": "staging (ModelStaging.VerifyAndStage)"
+  },
+  {
+   "class": "tampered",
+   "code": "MODEL_SIGNATURE: no key trusted for purpose `model` verifies SHA256SUMS (a `release` key never signs models)",
+   "id": "stage_tampered_signature",
+   "level": "REAL-SAMPLE (data; stand-in model)",
+   "refused": true,
+   "stage": "staging (ModelStaging.VerifyAndStage)"
+  },
+  {
+   "class": "tampered",
+   "code": "MODEL_INVENTORY: accelerators/vectors/g0/2426b25b531b1ef27ee1bad3907f241cb44d8d4eee96953e9d7e74c753e57ded.mimvec does not hash to SHA256SUMS",
+   "id": "stage_tampered_vector_pack",
+   "level": "REAL-SAMPLE (data; stand-in model)",
+   "refused": true,
+   "stage": "staging (ModelStaging.VerifyAndStage)"
+  },
+  {
+   "class": "incompatible",
+   "code": "MODEL_VECTOR_PACK: the vector pack for R16-real-sample-290-20261128-291c8de3 does not verify (REFUSE_RELEASE): VECTOR_SPOT_REEMBED: the installed model is not the pack's model (model and pack mismatch)",
+   "id": "stage_wrong_dimension",
+   "level": "REAL-SAMPLE (data; stand-in model)",
+   "refused": true,
+   "stage": "staging (ModelStaging.VerifyAndStage)"
+  },
+  {
+   "class": "incompatible",
+   "code": "staged without vectors",
+   "id": "stage_wrong_model",
+   "level": "REAL-SAMPLE (data; stand-in model)",
+   "refused": true,
+   "stage": "staging (ModelStaging.VerifyAndStage)"
+  },
+  {
+   "class": "incompatible",
+   "code": "MODEL_VECTOR_PACK: vector pack params unreadable",
+   "id": "stage_wrong_pooling",
+   "level": "REAL-SAMPLE (data; stand-in model)",
+   "refused": true,
+   "stage": "staging (ModelStaging.VerifyAndStage)"
+  },
+  {
+   "class": "incompatible",
+   "code": "MODEL_VECTOR_PACK: the vector pack for R16-real-sample-290-20261128-291c8de3 does not verify (REFUSE_RELEASE): VECTOR_SPOT_REEMBED: a sampled vector differs from a fresh embedding beyond the tolerance (max 5.288E-002)",
+   "id": "stage_wrong_vectors",
+   "level": "REAL-SAMPLE (data; stand-in model)",
+   "refused": true,
+   "stage": "staging (ModelStaging.VerifyAndStage)"
+  }
+ ],
+ "staging": {
+  "FIXTURE": {
+   "G1": {
+    "inputs": {
+     "GRAPH": "VERIFIED",
+     "KNOWLEDGE_ROWS": "VERIFIED",
+     "LEXICAL_INDEX": "VERIFIED",
+     "TEXT_STORE": "VERIFIED",
+     "VECTOR_PACK": "MISSING"
+    },
+    "loaded_tables": [
+     "document_identities:10",
+     "evidence_anchors:8",
+     "corpus_relationships:12",
+     "taxonomy_nodes:10",
+     "corpus_admissions:11",
+     "graph_nodes:18",
+     "graph_edges:5"
+    ],
+    "outcome": "ACTIVE_DEGRADED",
+    "text_store_origin": "adopted"
+   },
+   "G2": {
+    "inputs": {
+     "GRAPH": "VERIFIED",
+     "KNOWLEDGE_ROWS": "VERIFIED",
+     "LEXICAL_INDEX": "VERIFIED",
+     "TEXT_STORE": "VERIFIED",
+     "VECTOR_PACK": "MISSING"
+    },
+    "loaded_tables": [
+     "document_identities:3",
+     "evidence_anchors:1",
+     "corpus_relationships:3",
+     "taxonomy_nodes:7",
+     "corpus_admissions:3",
+     "graph_nodes:19",
+     "graph_edges:5"
+    ],
+    "outcome": "ACTIVE_DEGRADED",
+    "text_store_origin": "adopted"
+   },
+   "G3": {
+    "inputs": {
+     "GRAPH": "VERIFIED",
+     "KNOWLEDGE_ROWS": "VERIFIED",
+     "LEXICAL_INDEX": "VERIFIED",
+     "TEXT_STORE": "VERIFIED",
+     "VECTOR_PACK": "MISSING"
+    },
+    "loaded_tables": [
+     "document_identities:3",
+     "evidence_anchors:1",
+     "corpus_relationships:3",
+     "taxonomy_nodes:7",
+     "corpus_admissions:3",
+     "graph_nodes:19",
+     "graph_edges:5"
+    ],
+    "outcome": "ACTIVE_DEGRADED",
+    "text_store_origin": "adopted"
+   },
+   "G4": {
+    "inputs": {
+     "GRAPH": "VERIFIED",
+     "KNOWLEDGE_ROWS": "VERIFIED",
+     "LEXICAL_INDEX": "VERIFIED",
+     "TEXT_STORE": "VERIFIED",
+     "VECTOR_PACK": "MISSING"
+    },
+    "loaded_tables": [
+     "document_identities:3",
+     "evidence_anchors:1",
+     "corpus_relationships:3",
+     "taxonomy_nodes:7",
+     "corpus_admissions:3",
+     "graph_nodes:19",
+     "graph_edges:5"
+    ],
+    "outcome": "ACTIVE_DEGRADED",
+    "text_store_origin": "adopted"
+   }
+  },
+  "REAL-SAMPLE": {
+   "inputs": {
+    "GRAPH": "VERIFIED",
+    "KNOWLEDGE_ROWS": "VERIFIED",
+    "LEXICAL_INDEX": "VERIFIED",
+    "TEXT_STORE": "VERIFIED",
+    "VECTOR_PACK": "MISSING"
+   },
+   "loaded_tables": [
+    "document_identities:0",
+    "evidence_anchors:0",
+    "corpus_relationships:0",
+    "taxonomy_nodes:0",
+    "corpus_admissions:0",
+    "graph_nodes:7529",
+    "graph_edges:9161"
+   ],
+   "outcome": "ACTIVE_DEGRADED",
+   "text_store_origin": "adopted"
+  }
+ },
+ "surface_matrix": {
+  "FIXTURE": {
+   "forward-G4": {
+    "FALLBACK": {
+     "content-free": "200 SPA shell carries no document content"
+    },
+    "GET /api/admin/accounts": {
+     "content-free": "200 served without either excluded copy"
+    },
+    "GET /api/admin/audit": {
+     "E1+E2": "200 audit rows naming an excluded copy lose object and detail"
+    },
+    "GET /api/admin/overview": {
+     "E1+E2": "200 served without either excluded copy",
+     "E1+E2 counts": "200 13 -> 11",
+     "non-admin": "403 a User is refused (admin-only)"
+    },
+    "GET /api/admin/withdraw-scope": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/cite": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/commander/domains": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/commander/domains/{id}": {
+     "E1+E2 administrative-action": "200 served without either excluded copy",
+     "E1+E2 court-of-inquiry": "200 served without either excluded copy",
+     "E1+E2 disciplinary": "200 served without either excluded copy",
+     "E1+E2 forms": "200 served without either excluded copy",
+     "E1+E2 service-pension": "200 served without either excluded copy",
+     "E1+E2 summary-of-evidence": "200 served without either excluded copy"
+    },
+    "GET /api/diag/memory": {
+     "content-free": "200 diagnostics carry no document content"
+    },
+    "GET /api/documents/{docId}": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/documents/{docId}/citation": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/documents/{docId}/relations": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/documents/{docId}/sections": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/documents/{docId}/text": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/graph/node": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/graph/path": {
+     "E1": "200 a path to the excluded node names nothing excluded",
+     "E1 self": "200 self path of an excluded node: not found",
+     "E2": "200 a path to the excluded node names nothing excluded",
+     "E2 self": "200 self path of an excluded node: not found"
+    },
+    "GET /api/graph/resolve": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control syn-j-allow": "200 control served, names no excluded copy"
+    },
+    "GET /api/graph/stats": {
+     "E1+E2": "200 served without either excluded copy",
+     "E1+E2 counts": "200 nodes 19 -> 13"
+    },
+    "GET /api/library": {
+     "E1+E2": "200 served without either excluded copy",
+     "E1+E2 counts": "200 13 -> 11"
+    },
+    "GET /api/policy": {
+     "content-free": "200 served without either excluded copy"
+    },
+    "GET /api/reasoning/assess": {
+     "E1": "404 not assessed, content-free",
+     "E2": "404 withheld (404, content-free)"
+    },
+    "GET /api/reasoning/rule-gate": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/search": {
+     "E1 speller": "200 term 'section' held only by the excluded copies is never suggested",
+     "E1+E2 counts": "200 totals 2->0 (exact, removed 2); type facets recounted over the survivors",
+     "E1+E2 hits/snippets/facets": "200 no excluded copy in hits, snippets, chips or facets",
+     "E2 legal-identifier chips": "200 no identifier/alias chip names the excluded instrument",
+     "E2 speller": "200 term 'section' held only by the excluded copies is never suggested"
+    },
+    "GET /api/session": {
+     "content-free": "200 served without either excluded copy"
+    },
+    "GET /api/statutes": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/studio/documents": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/studio/documents/{id}": {
+     "E1+E2 citations": "200 excluded citations in the C15 'source no longer available' form; control available"
+    },
+    "GET /api/studio/documents/{id}/export": {
+     "E1+E2 html": "200 export carries no excluded source text or id",
+     "E1+E2 md": "200 export carries no excluded source text or id"
+    },
+    "GET /api/studio/documents/{id}/versions": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/studio/notes": {
+     "E1": "200 note reference unavailable, content-free"
+    },
+    "GET /api/studio/templates": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/v2/documents/{docId}/copies/{sha}/range": {
+     "E1": "404 withheld before the first byte (404)",
+     "E2": "404 withheld before the first byte (404)",
+     "control": "206 control 206, 100 bytes"
+    },
+    "GET /api/v2/documents/{docId}/pdf-meta": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /health": {
+     "content-free": "200 served without either excluded copy"
+    },
+    "POST /api/admin/reinstate": {
+     "E1": "404 a local reinstatement never overrides the signed exclusion",
+     "E2": "404 a local reinstatement never overrides the signed exclusion"
+    },
+    "POST /api/admin/unlock": {
+     "content-free": "200 content-free"
+    },
+    "POST /api/admin/withdraw": {
+     "E1": "200 protective action; names only what the Admin asked about"
+    },
+    "POST /api/login": {
+     "content-free": "200 login succeeded (no document content)"
+    },
+    "POST /api/logout": {
+     "content-free": "200 content-free"
+    },
+    "POST /api/studio/documents": {
+     "E1+E2": "201 created, content-free"
+    },
+    "POST /api/studio/documents/{id}/append": {
+     "E2": "200 a citation of the excluded copy is appended only in the unavailable form"
+    },
+    "POST /api/studio/documents/{id}/delete": {
+     "E1+E2": "200 deleted, content-free"
+    },
+    "POST /api/studio/documents/{id}/save": {
+     "E1+E2": "200 saved; excluded citations stay unavailable"
+    },
+    "POST /api/studio/notes": {
+     "E2": "201 note stored, response content-free"
+    },
+    "POST /api/studio/notes/{id}/delete": {
+     "E2": "200 deleted, content-free"
+    },
+    "_coverage": {
+     "exercised": 45,
+     "inventory_routes": 45,
+     "missing": []
+    }
+   },
+   "restored-G4": {
+    "FALLBACK": {
+     "content-free": "200 SPA shell carries no document content"
+    },
+    "GET /api/admin/accounts": {
+     "content-free": "200 served without either excluded copy"
+    },
+    "GET /api/admin/audit": {
+     "E1+E2": "200 audit rows naming an excluded copy lose object and detail"
+    },
+    "GET /api/admin/overview": {
+     "E1+E2": "200 served without either excluded copy",
+     "E1+E2 counts": "200 13 -> 11",
+     "non-admin": "403 a User is refused (admin-only)"
+    },
+    "GET /api/admin/withdraw-scope": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/cite": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/commander/domains": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/commander/domains/{id}": {
+     "E1+E2 administrative-action": "200 served without either excluded copy",
+     "E1+E2 court-of-inquiry": "200 served without either excluded copy",
+     "E1+E2 disciplinary": "200 served without either excluded copy",
+     "E1+E2 forms": "200 served without either excluded copy",
+     "E1+E2 service-pension": "200 served without either excluded copy",
+     "E1+E2 summary-of-evidence": "200 served without either excluded copy"
+    },
+    "GET /api/diag/memory": {
+     "content-free": "200 diagnostics carry no document content"
+    },
+    "GET /api/documents/{docId}": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/documents/{docId}/citation": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/documents/{docId}/relations": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/documents/{docId}/sections": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/documents/{docId}/text": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/graph/node": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/graph/path": {
+     "E1": "200 a path to the excluded node names nothing excluded",
+     "E1 self": "200 self path of an excluded node: not found",
+     "E2": "200 a path to the excluded node names nothing excluded",
+     "E2 self": "200 self path of an excluded node: not found"
+    },
+    "GET /api/graph/resolve": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control syn-j-allow": "200 control served, names no excluded copy"
+    },
+    "GET /api/graph/stats": {
+     "E1+E2": "200 served without either excluded copy",
+     "E1+E2 counts": "200 nodes 19 -> 13"
+    },
+    "GET /api/library": {
+     "E1+E2": "200 served without either excluded copy",
+     "E1+E2 counts": "200 13 -> 11"
+    },
+    "GET /api/policy": {
+     "content-free": "200 served without either excluded copy"
+    },
+    "GET /api/reasoning/assess": {
+     "E1": "404 not assessed, content-free",
+     "E2": "404 withheld (404, content-free)"
+    },
+    "GET /api/reasoning/rule-gate": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/search": {
+     "E1 speller": "200 term 'section' held only by the excluded copies is never suggested",
+     "E1+E2 counts": "200 totals 2->0 (exact, removed 2); type facets recounted over the survivors",
+     "E1+E2 hits/snippets/facets": "200 no excluded copy in hits, snippets, chips or facets",
+     "E2 legal-identifier chips": "200 no identifier/alias chip names the excluded instrument",
+     "E2 speller": "200 term 'section' held only by the excluded copies is never suggested"
+    },
+    "GET /api/session": {
+     "content-free": "200 served without either excluded copy"
+    },
+    "GET /api/statutes": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/studio/documents": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/studio/documents/{id}": {
+     "E1+E2 citations": "200 excluded citations in the C15 'source no longer available' form; control available"
+    },
+    "GET /api/studio/documents/{id}/export": {
+     "E1+E2 html": "200 export carries no excluded source text or id",
+     "E1+E2 md": "200 export carries no excluded source text or id"
+    },
+    "GET /api/studio/documents/{id}/versions": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/studio/notes": {
+     "E1": "200 note reference unavailable, content-free"
+    },
+    "GET /api/studio/templates": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/v2/documents/{docId}/copies/{sha}/range": {
+     "E1": "404 withheld before the first byte (404)",
+     "E2": "404 withheld before the first byte (404)",
+     "control": "206 control 206, 100 bytes"
+    },
+    "GET /api/v2/documents/{docId}/pdf-meta": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /health": {
+     "content-free": "200 served without either excluded copy"
+    },
+    "POST /api/admin/reinstate": {
+     "E1": "404 a local reinstatement never overrides the signed exclusion",
+     "E2": "404 a local reinstatement never overrides the signed exclusion"
+    },
+    "POST /api/admin/unlock": {
+     "content-free": "200 content-free"
+    },
+    "POST /api/admin/withdraw": {
+     "E1": "200 protective action; names only what the Admin asked about"
+    },
+    "POST /api/login": {
+     "content-free": "200 login succeeded (no document content)"
+    },
+    "POST /api/logout": {
+     "content-free": "200 content-free"
+    },
+    "POST /api/studio/documents": {
+     "E1+E2": "201 created, content-free"
+    },
+    "POST /api/studio/documents/{id}/append": {
+     "E2": "200 a citation of the excluded copy is appended only in the unavailable form"
+    },
+    "POST /api/studio/documents/{id}/delete": {
+     "E1+E2": "200 deleted, content-free"
+    },
+    "POST /api/studio/documents/{id}/save": {
+     "E1+E2": "200 saved; excluded citations stay unavailable"
+    },
+    "POST /api/studio/notes": {
+     "E2": "201 note stored, response content-free"
+    },
+    "POST /api/studio/notes/{id}/delete": {
+     "E2": "200 deleted, content-free"
+    },
+    "_coverage": {
+     "exercised": 45,
+     "inventory_routes": 45,
+     "missing": []
+    }
+   },
+   "rollback-G2": {
+    "FALLBACK": {
+     "content-free": "200 SPA shell carries no document content"
+    },
+    "GET /api/admin/accounts": {
+     "content-free": "200 served without either excluded copy"
+    },
+    "GET /api/admin/audit": {
+     "E1+E2": "200 audit rows naming an excluded copy lose object and detail"
+    },
+    "GET /api/admin/overview": {
+     "E1+E2": "200 served without either excluded copy",
+     "E1+E2 counts": "200 13 -> 11",
+     "non-admin": "403 a User is refused (admin-only)"
+    },
+    "GET /api/admin/withdraw-scope": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/cite": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/commander/domains": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/commander/domains/{id}": {
+     "E1+E2 administrative-action": "200 served without either excluded copy",
+     "E1+E2 court-of-inquiry": "200 served without either excluded copy",
+     "E1+E2 disciplinary": "200 served without either excluded copy",
+     "E1+E2 forms": "200 served without either excluded copy",
+     "E1+E2 service-pension": "200 served without either excluded copy",
+     "E1+E2 summary-of-evidence": "200 served without either excluded copy"
+    },
+    "GET /api/diag/memory": {
+     "content-free": "200 diagnostics carry no document content"
+    },
+    "GET /api/documents/{docId}": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/documents/{docId}/citation": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/documents/{docId}/relations": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/documents/{docId}/sections": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/documents/{docId}/text": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/graph/node": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/graph/path": {
+     "E1": "200 a path to the excluded node names nothing excluded",
+     "E1 self": "200 self path of an excluded node: not found",
+     "E2": "200 a path to the excluded node names nothing excluded",
+     "E2 self": "200 self path of an excluded node: not found"
+    },
+    "GET /api/graph/resolve": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control syn-j-allow": "200 control served, names no excluded copy"
+    },
+    "GET /api/graph/stats": {
+     "E1+E2": "200 served without either excluded copy",
+     "E1+E2 counts": "200 nodes 19 -> 13"
+    },
+    "GET /api/library": {
+     "E1+E2": "200 served without either excluded copy",
+     "E1+E2 counts": "200 13 -> 11"
+    },
+    "GET /api/policy": {
+     "content-free": "200 served without either excluded copy"
+    },
+    "GET /api/reasoning/assess": {
+     "E1": "404 not assessed, content-free",
+     "E2": "404 withheld (404, content-free)"
+    },
+    "GET /api/reasoning/rule-gate": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/search": {
+     "E1 speller": "200 term 'section' held only by the excluded copies is never suggested",
+     "E1+E2 counts": "200 totals 2->0 (exact, removed 2); type facets recounted over the survivors",
+     "E1+E2 hits/snippets/facets": "200 no excluded copy in hits, snippets, chips or facets",
+     "E2 legal-identifier chips": "200 no identifier/alias chip names the excluded instrument",
+     "E2 speller": "200 term 'section' held only by the excluded copies is never suggested"
+    },
+    "GET /api/session": {
+     "content-free": "200 served without either excluded copy"
+    },
+    "GET /api/statutes": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/studio/documents": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/studio/documents/{id}": {
+     "E1+E2 citations": "200 excluded citations in the C15 'source no longer available' form; control available"
+    },
+    "GET /api/studio/documents/{id}/export": {
+     "E1+E2 html": "200 export carries no excluded source text or id",
+     "E1+E2 md": "200 export carries no excluded source text or id"
+    },
+    "GET /api/studio/documents/{id}/versions": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/studio/notes": {
+     "E1": "200 note reference unavailable, content-free"
+    },
+    "GET /api/studio/templates": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/v2/documents/{docId}/copies/{sha}/range": {
+     "E1": "404 withheld before the first byte (404)",
+     "E2": "404 withheld before the first byte (404)",
+     "control": "206 control 206, 100 bytes"
+    },
+    "GET /api/v2/documents/{docId}/pdf-meta": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /health": {
+     "content-free": "200 served without either excluded copy"
+    },
+    "POST /api/admin/reinstate": {
+     "E1": "404 a local reinstatement never overrides the signed exclusion",
+     "E2": "404 a local reinstatement never overrides the signed exclusion"
+    },
+    "POST /api/admin/unlock": {
+     "content-free": "200 content-free"
+    },
+    "POST /api/admin/withdraw": {
+     "E1": "200 protective action; names only what the Admin asked about"
+    },
+    "POST /api/login": {
+     "content-free": "200 login succeeded (no document content)"
+    },
+    "POST /api/logout": {
+     "content-free": "200 content-free"
+    },
+    "POST /api/studio/documents": {
+     "E1+E2": "201 created, content-free"
+    },
+    "POST /api/studio/documents/{id}/append": {
+     "E2": "200 a citation of the excluded copy is appended only in the unavailable form"
+    },
+    "POST /api/studio/documents/{id}/delete": {
+     "E1+E2": "200 deleted, content-free"
+    },
+    "POST /api/studio/documents/{id}/save": {
+     "E1+E2": "200 saved; excluded citations stay unavailable"
+    },
+    "POST /api/studio/notes": {
+     "E2": "201 note stored, response content-free"
+    },
+    "POST /api/studio/notes/{id}/delete": {
+     "E2": "200 deleted, content-free"
+    },
+    "_coverage": {
+     "exercised": 45,
+     "inventory_routes": 45,
+     "missing": []
+    }
+   },
+   "rollback-G3": {
+    "FALLBACK": {
+     "content-free": "200 SPA shell carries no document content"
+    },
+    "GET /api/admin/accounts": {
+     "content-free": "200 served without either excluded copy"
+    },
+    "GET /api/admin/audit": {
+     "E1+E2": "200 audit rows naming an excluded copy lose object and detail"
+    },
+    "GET /api/admin/overview": {
+     "E1+E2": "200 served without either excluded copy",
+     "E1+E2 counts": "200 13 -> 11",
+     "non-admin": "403 a User is refused (admin-only)"
+    },
+    "GET /api/admin/withdraw-scope": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/cite": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/commander/domains": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/commander/domains/{id}": {
+     "E1+E2 administrative-action": "200 served without either excluded copy",
+     "E1+E2 court-of-inquiry": "200 served without either excluded copy",
+     "E1+E2 disciplinary": "200 served without either excluded copy",
+     "E1+E2 forms": "200 served without either excluded copy",
+     "E1+E2 service-pension": "200 served without either excluded copy",
+     "E1+E2 summary-of-evidence": "200 served without either excluded copy"
+    },
+    "GET /api/diag/memory": {
+     "content-free": "200 diagnostics carry no document content"
+    },
+    "GET /api/documents/{docId}": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/documents/{docId}/citation": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/documents/{docId}/relations": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/documents/{docId}/sections": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/documents/{docId}/text": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/graph/node": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/graph/path": {
+     "E1": "200 a path to the excluded node names nothing excluded",
+     "E1 self": "200 self path of an excluded node: not found",
+     "E2": "200 a path to the excluded node names nothing excluded",
+     "E2 self": "200 self path of an excluded node: not found"
+    },
+    "GET /api/graph/resolve": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control syn-j-allow": "200 control served, names no excluded copy"
+    },
+    "GET /api/graph/stats": {
+     "E1+E2": "200 served without either excluded copy",
+     "E1+E2 counts": "200 nodes 19 -> 13"
+    },
+    "GET /api/library": {
+     "E1+E2": "200 served without either excluded copy",
+     "E1+E2 counts": "200 13 -> 11"
+    },
+    "GET /api/policy": {
+     "content-free": "200 served without either excluded copy"
+    },
+    "GET /api/reasoning/assess": {
+     "E1": "404 not assessed, content-free",
+     "E2": "404 withheld (404, content-free)"
+    },
+    "GET /api/reasoning/rule-gate": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/search": {
+     "E1 speller": "200 term 'section' held only by the excluded copies is never suggested",
+     "E1+E2 counts": "200 totals 2->0 (exact, removed 2); type facets recounted over the survivors",
+     "E1+E2 hits/snippets/facets": "200 no excluded copy in hits, snippets, chips or facets",
+     "E2 legal-identifier chips": "200 no identifier/alias chip names the excluded instrument",
+     "E2 speller": "200 term 'section' held only by the excluded copies is never suggested"
+    },
+    "GET /api/session": {
+     "content-free": "200 served without either excluded copy"
+    },
+    "GET /api/statutes": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/studio/documents": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/studio/documents/{id}": {
+     "E1+E2 citations": "200 excluded citations in the C15 'source no longer available' form; control available"
+    },
+    "GET /api/studio/documents/{id}/export": {
+     "E1+E2 html": "200 export carries no excluded source text or id",
+     "E1+E2 md": "200 export carries no excluded source text or id"
+    },
+    "GET /api/studio/documents/{id}/versions": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/studio/notes": {
+     "E1": "200 note reference unavailable, content-free"
+    },
+    "GET /api/studio/templates": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/v2/documents/{docId}/copies/{sha}/range": {
+     "E1": "404 withheld before the first byte (404)",
+     "E2": "404 withheld before the first byte (404)",
+     "control": "206 control 206, 100 bytes"
+    },
+    "GET /api/v2/documents/{docId}/pdf-meta": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /health": {
+     "content-free": "200 served without either excluded copy"
+    },
+    "POST /api/admin/reinstate": {
+     "E1": "404 a local reinstatement never overrides the signed exclusion",
+     "E2": "404 a local reinstatement never overrides the signed exclusion"
+    },
+    "POST /api/admin/unlock": {
+     "content-free": "200 content-free"
+    },
+    "POST /api/admin/withdraw": {
+     "E1": "200 protective action; names only what the Admin asked about"
+    },
+    "POST /api/login": {
+     "content-free": "200 login succeeded (no document content)"
+    },
+    "POST /api/logout": {
+     "content-free": "200 content-free"
+    },
+    "POST /api/studio/documents": {
+     "E1+E2": "201 created, content-free"
+    },
+    "POST /api/studio/documents/{id}/append": {
+     "E2": "200 a citation of the excluded copy is appended only in the unavailable form"
+    },
+    "POST /api/studio/documents/{id}/delete": {
+     "E1+E2": "200 deleted, content-free"
+    },
+    "POST /api/studio/documents/{id}/save": {
+     "E1+E2": "200 saved; excluded citations stay unavailable"
+    },
+    "POST /api/studio/notes": {
+     "E2": "201 note stored, response content-free"
+    },
+    "POST /api/studio/notes/{id}/delete": {
+     "E2": "200 deleted, content-free"
+    },
+    "_coverage": {
+     "exercised": 45,
+     "inventory_routes": 45,
+     "missing": []
+    }
+   }
+  },
+  "REAL-SAMPLE": {
+   "real": {
+    "FALLBACK": {
+     "content-free": "200 SPA shell carries no document content"
+    },
+    "GET /api/admin/accounts": {
+     "content-free": "200 served without either excluded copy"
+    },
+    "GET /api/admin/audit": {
+     "E1+E2": "200 audit rows naming an excluded copy lose object and detail"
+    },
+    "GET /api/admin/overview": {
+     "E1+E2": "200 served without either excluded copy",
+     "E1+E2 counts": "200 290 -> 288",
+     "non-admin": "403 a User is refused (admin-only)"
+    },
+    "GET /api/admin/withdraw-scope": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/cite": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/commander/domains": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/commander/domains/{id}": {
+     "E1+E2 administrative-action": "200 served without either excluded copy",
+     "E1+E2 court-of-inquiry": "200 served without either excluded copy",
+     "E1+E2 disciplinary": "200 served without either excluded copy",
+     "E1+E2 forms": "200 served without either excluded copy",
+     "E1+E2 service-pension": "200 served without either excluded copy",
+     "E1+E2 summary-of-evidence": "200 served without either excluded copy"
+    },
+    "GET /api/diag/memory": {
+     "content-free": "200 diagnostics carry no document content"
+    },
+    "GET /api/documents/{docId}": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/documents/{docId}/citation": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/documents/{docId}/relations": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/documents/{docId}/sections": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/documents/{docId}/text": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/graph/node": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/graph/path": {
+     "E1": "200 a path to the excluded node names nothing excluded",
+     "E1 self": "200 self path of an excluded node: not found",
+     "E2": "200 a path to the excluded node names nothing excluded",
+     "E2 self": "200 self path of an excluded node: not found"
+    },
+    "GET /api/graph/resolve": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control hc-allahabad-2018-wria-12895-2018-uphc011047492018-1-2018-05-28": "200 control served, names no excluded copy"
+    },
+    "GET /api/graph/stats": {
+     "E1+E2": "200 served without either excluded copy",
+     "E1+E2 counts": "200 nodes 7529 -> 7332"
+    },
+    "GET /api/library": {
+     "E1+E2": "200 served without either excluded copy",
+     "E1+E2 counts": "200 290 -> 288"
+    },
+    "GET /api/policy": {
+     "content-free": "200 served without either excluded copy"
+    },
+    "GET /api/reasoning/assess": {
+     "E1": "404 not assessed, content-free",
+     "E2": "404 withheld (404, content-free)"
+    },
+    "GET /api/reasoning/rule-gate": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/search": {
+     "E1 speller": "n/a: the fixture holds no speller term unique to this copy (recorded, not asserted)",
+     "E1+E2 counts": "200 totals 222->220 (page of 50: 1 excluded on the page, drop 2); type facets recounted over the survivors",
+     "E1+E2 hits/snippets/facets": "200 no excluded copy in hits, snippets, chips or facets",
+     "E2 legal-identifier chips": "200 no identifier/alias chip names the excluded instrument",
+     "E2 speller": "n/a: the fixture holds no speller term unique to this copy (recorded, not asserted)"
+    },
+    "GET /api/session": {
+     "content-free": "200 served without either excluded copy"
+    },
+    "GET /api/statutes": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/studio/documents": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/studio/documents/{id}": {
+     "E1+E2 citations": "200 excluded citations in the C15 'source no longer available' form; control available"
+    },
+    "GET /api/studio/documents/{id}/export": {
+     "E1+E2 html": "200 export carries no excluded source text or id",
+     "E1+E2 md": "200 export carries no excluded source text or id"
+    },
+    "GET /api/studio/documents/{id}/versions": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/studio/notes": {
+     "E1": "200 note reference unavailable, content-free"
+    },
+    "GET /api/studio/templates": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/v2/documents/{docId}/copies/{sha}/range": {
+     "E1": "404 withheld before the first byte (404)",
+     "E2": "404 withheld before the first byte (404)",
+     "control": "206 control 206, 100 bytes"
+    },
+    "GET /api/v2/documents/{docId}/pdf-meta": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /health": {
+     "content-free": "200 served without either excluded copy"
+    },
+    "POST /api/admin/reinstate": {
+     "E1": "404 a local reinstatement never overrides the signed exclusion",
+     "E2": "404 a local reinstatement never overrides the signed exclusion"
+    },
+    "POST /api/admin/unlock": {
+     "content-free": "200 content-free"
+    },
+    "POST /api/admin/withdraw": {
+     "E1": "200 protective action; names only what the Admin asked about"
+    },
+    "POST /api/login": {
+     "content-free": "200 login succeeded (no document content)"
+    },
+    "POST /api/logout": {
+     "content-free": "200 content-free"
+    },
+    "POST /api/studio/documents": {
+     "E1+E2": "201 created, content-free"
+    },
+    "POST /api/studio/documents/{id}/append": {
+     "E2": "200 a citation of the excluded copy is appended only in the unavailable form"
+    },
+    "POST /api/studio/documents/{id}/delete": {
+     "E1+E2": "200 deleted, content-free"
+    },
+    "POST /api/studio/documents/{id}/save": {
+     "E1+E2": "200 saved; excluded citations stay unavailable"
+    },
+    "POST /api/studio/notes": {
+     "E2": "201 note stored, response content-free"
+    },
+    "POST /api/studio/notes/{id}/delete": {
+     "E2": "200 deleted, content-free"
+    },
+    "_coverage": {
+     "exercised": 45,
+     "inventory_routes": 45,
+     "missing": []
+    }
+   }
+  }
+ },
+ "swaps": {
+  "activate-g2-to-g4": {
+   "from": "R16-cp1-slice-20261128-00000002",
+   "journal_steps": [
+    "BEGIN",
+    "DECIDED",
+    "OPEN"
+   ],
+   "mixed": 0,
+   "not_serving_503": 958,
+   "ok": 505,
+   "ok_from": 298,
+   "ok_to": 207,
+   "old_released_logged": true,
+   "responses": 1463,
+   "to": "R16-cp1-slice-20261128-00000004",
+   "transition_ms": 254
+  },
+  "rollback-g3-to-g2": {
+   "from": "R16-cp1-slice-20261128-00000003",
+   "journal_steps": [
+    "BEGIN",
+    "DECIDED",
+    "OPEN"
+   ],
+   "mixed": 0,
+   "not_serving_503": 1001,
+   "ok": 504,
+   "ok_from": 291,
+   "ok_to": 213,
+   "old_released_logged": true,
+   "responses": 1505,
+   "to": "R16-cp1-slice-20261128-00000002",
+   "transition_ms": 284
+  },
+  "rollback-g4-to-g3": {
+   "from": "R16-cp1-slice-20261128-00000004",
+   "journal_steps": [
+    "BEGIN",
+    "DECIDED",
+    "OPEN"
+   ],
+   "mixed": 0,
+   "not_serving_503": 917,
+   "ok": 536,
+   "ok_from": 330,
+   "ok_to": 206,
+   "old_released_logged": true,
+   "responses": 1453,
+   "to": "R16-cp1-slice-20261128-00000003",
+   "transition_ms": 391
+  }
+ },
+ "vectors": {
+  "FIXTURE": {
+   "load_ms": 8,
+   "passage_embeds_on_site": 0,
+   "passages": 22,
+   "query_embeds": 1,
+   "staging_ms": 125
+  },
+  "REAL-SAMPLE": {
+   "load_ms": 366,
+   "passage_embeds_on_site": 0,
+   "passages": 37558,
+   "query_embeds": 1,
+   "staging_ms": 13452
+  }
+ }
+}

@@ -12,7 +12,8 @@ Bundle level (refuse the whole bundle):
   - contract: 2.0 or 2.1 only; an unknown major or minor is refused (consumer section 4);
   - restricted material (site register or the exclusion state's restriction tombstones) in any C16 record;
   - label readings (D1, D2): every folder and file-name classification is recomputed with the pinned adapter
-    (`adapters.classify_path`) and must be byte-identical; explicit AR and AFT reading checks; taxonomy aliases;
+    (`adapters.classify_path`); its output is mandatory with identical semantics, anything else is refused with a
+    specific code (`classification_issues`); explicit AR and AFT reading checks; taxonomy aliases;
   - malformed receipt artefacts anywhere under `registers/` (path, inventory, hash, parse, schema, payload
     semantics, canonical form, revision chain);
   - KNOWLEDGE_RELEASE.json (when present): release-manifest rules and component inventory against SHA256SUMS;
@@ -46,6 +47,7 @@ from mimamsa_contract.c16.rules import component_inventory_issues, exchange_issu
 from mimamsa_contract.issues import Issue
 
 from . import safe_archive
+from .streaming import BlobIndex, VerifiedFile, read_verified, sha256_path
 
 C16_PREFIX = "corpus-v2/"
 REGISTERS_PREFIX = "registers/"
@@ -71,6 +73,11 @@ def _sha(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
 
+def _digest(v) -> str:
+    """sha256 of materialised content: bytes, or a streamed VerifiedFile (its verified hash)."""
+    return v.sha256 if isinstance(v, VerifiedFile) else _sha(v)
+
+
 def _e(code: str, msg: str, where: str = "") -> Issue:
     return Issue(code, msg, where)
 
@@ -89,11 +96,12 @@ class C16Result:
     search_docs: set = field(default_factory=set)           # allowed docs whose text may be indexed
     denied: list = field(default_factory=list)              # (doc_id, sha256) governed or checked and not served
     restricted_shas: set = field(default_factory=set)       # never written anywhere (vault, page counts, reports)
+    locally_excluded: set = field(default_factory=set)      # (doc_id, sha256) withdrawn/tombstoned by the SITE: materialised, not servable
     accounting: list = field(default_factory=list)          # the site's recomputed sources (RECOMPUTED_BY_SITE)
     declared_accounting: bytes | None = None                # the signed declaration, verbatim
     site_accounting: bytes | None = None                    # register_bytes of the site's recomputation
     knowledge_manifest: bytes | None = None                 # KNOWLEDGE_RELEASE.json (validated, in SHA256SUMS)
-    accelerator_files: dict = field(default_factory=dict)  # ACCELERATOR component files: path -> verified bytes
+    accelerator_files: dict = field(default_factory=dict)  # ACCELERATOR component files: path -> VerifiedFile (streamed)
     resolved_receipts: list = field(default_factory=list)
     receipt_files: dict = field(default_factory=dict)       # path -> bytes of artefacts resolved for served copies
     index_entries: list = field(default_factory=list)
@@ -162,13 +170,58 @@ def merged_index(site: Path, new_entries: list[dict]) -> bytes:
 
 # ----------------------------------------------------------------------------------------------- label readings (D1, D2)
 
+# The classification rules the pinned adapter implements (contract section 8.3; `adapters._classification` stamps
+# rule version 1.1). Producer requirement R8: a new reading is a new rule version, confirmed by the owner before
+# use. Contract 2.0/2.1 records no owner-confirmed rule version beyond these, so a label-based relationship under any
+# other rule id or version is refused (C16_CLASSIFICATION_UNAUTHORISED_RULE). A future one is an additive 2.1 item.
+PINNED_CLASSIFICATION_RULES = frozenset({("C16-FOLDER-SUBJECT", "1.1"), ("C16-FOLDER-PROVLIST", "1.1"),
+                                         ("C16-FN-PROVLIST", "1.1")})
+
+
+def _counterpart(extra: dict, missing: list[dict]) -> dict | None:
+    """The mandatory classification an extra one most plausibly stands in for: same category, basis, path and path
+    component, and the same target or the same matched text. Pairing only chooses the error code."""
+    ecp = extra.get("classification_provenance") or {}
+    for w in missing:
+        wcp = w["classification_provenance"]
+        if (w["category"], w["evidentiary_basis"], wcp["relative_path"], wcp["path_component"]) != (
+                extra.get("category"), extra.get("evidentiary_basis"), ecp.get("relative_path"), ecp.get("path_component")):
+            continue
+        if (canonical.canonical_bytes(w["target"]) == canonical.canonical_bytes(extra.get("target"))
+                or wcp["matched_text"] == ecp.get("matched_text")):
+            return w
+    return None
+
+
 def classification_issues(identities: list[dict], relationships: list[dict], taxonomy: list[dict]) -> list[Issue]:
     """Recompute every owner folder and file-name classification with the pinned adapter rules and refuse any
     difference; then check the owner decisions explicitly (defence in depth):
     D1 AR = Army Rules, 1954, only in the local classified collection, only as a CANDIDATE association;
-    D2 AFT = the Armed Forces Tribunal (no provision); only an explicit 'AFT Act' reference reads AFT-2007."""
+    D2 AFT = the Armed Forces Tribunal (no provision); only an explicit 'AFT Act' reference reads AFT-2007.
+
+    Per observation (doc, copy, subject node, collection, path, inventory id), the pinned adapter's output is
+    MANDATORY and must be present in canonical bytes: category, target, basis, rule id and version, the whole
+    classification provenance (path component, matched text, abbreviation reading), verification, flags,
+    uncertainty, producer. Contract 2.0/2.1 defines no way to admit further label-based classifications or other
+    content (R8 needs an owner-confirmed rule version, and none is recorded), so every relationship beyond the
+    mandatory set is refused. Codes, by cause:
+      C16_CLASSIFICATION_PROVENANCE          provenance is not an observation of the subject identity
+      C16_CLASSIFICATION_MISSING             a mandatory classification is absent
+      C16_CLASSIFICATION_ALTERED             a mandatory classification is present with changed content
+      C16_CLASSIFICATION_UNAUTHORISED_RULE   rule id or version outside PINNED_CLASSIFICATION_RULES
+      C16_CLASSIFICATION_FABRICATED          a pinned-rule classification the rules do not produce for this path
+    Every affected observation also carries the umbrella code C16_CLASSIFICATION_MISMATCH."""
     out: list[Issue] = []
     groups: dict[tuple, list[dict]] = {}
+    observed: set[tuple] = set()
+    for d in identities:
+        # graph_node_ref may be an unresolved object, which is unhashable: key on its canonical bytes
+        node = canonical.canonical_bytes(d["work_identity"].get("graph_node_ref"))
+        for o in d["provenance"].get("observations") or []:
+            key = (d["doc_id"], d["source_copy"]["sha256"], node, o.get("collection"), o.get("relative_path"), o.get("inventory_id"))
+            observed.add(key)
+            if str(o.get("collection", "")).startswith("local:"):
+                groups.setdefault(key, [])
     for r in relationships:
         if r["evidentiary_basis"] not in LABEL_BASES:
             continue
@@ -177,17 +230,40 @@ def classification_issues(identities: list[dict], relationships: list[dict], tax
         if not cp:
             out.append(_e("C16_CLASSIFICATION_MISMATCH", "label-based relationship without classification provenance", s["doc_id"]))
             continue
-        groups.setdefault((s["doc_id"], s["source_copy_sha256"], s.get("graph_node_ref"), cp["collection"], cp["relative_path"],
-                           cp.get("inventory_id")), []).append(r)
-    for d in identities:
-        for o in d["provenance"].get("observations") or []:
-            if str(o.get("collection", "")).startswith("local:"):
-                groups.setdefault((d["doc_id"], d["source_copy"]["sha256"], d["work_identity"].get("graph_node_ref"), o["collection"],
-                                   o["relative_path"], o.get("inventory_id")), [])
-    for (doc, sha, node, coll, path, inv), rs in sorted(groups.items(), key=lambda kv: [str(x) for x in kv[0]]):
-        want = adapters.classify_path(path, doc_id=doc, sha=sha, subject_node=node, collection=coll, inventory_id=inv)
-        if sorted(canonical.canonical_bytes(x) for x in want) != sorted(canonical.canonical_bytes(x) for x in rs):
+        groups.setdefault((s["doc_id"], s["source_copy_sha256"], canonical.canonical_bytes(s.get("graph_node_ref")), cp.get("collection"),
+                           cp.get("relative_path"), cp.get("inventory_id")), []).append(r)
+    for key, rs in sorted(groups.items(), key=lambda kv: [str(x) for x in kv[0]]):
+        doc, sha, node_bytes, coll, path, inv = key
+        codes: dict[str, str] = {}
+        if key not in observed:
+            codes["C16_CLASSIFICATION_PROVENANCE"] = ("classification provenance (collection, path, inventory id or subject node) "
+                                                      "is not an observation of the subject identity")
+        want = (adapters.classify_path(path, doc_id=doc, sha=sha, subject_node=json.loads(node_bytes), collection=coll, inventory_id=inv)
+                if isinstance(path, str) and isinstance(coll, str) else [])
+        missing, pending = list(want), []
+        for r in rs:
+            sem = canonical.canonical_bytes(r)
+            hit = next((w for w in missing if canonical.canonical_bytes(w) == sem), None)
+            if hit is None:
+                pending.append(r)
+            else:
+                missing.remove(hit)
+        for r in pending:
+            src = r.get("source") or {}
+            if (src.get("rule_id"), src.get("rule_version")) not in PINNED_CLASSIFICATION_RULES:
+                codes.setdefault("C16_CLASSIFICATION_UNAUTHORISED_RULE", "classification rule id or version is not a pinned adapter rule")
+                continue
+            w = _counterpart(r, missing)
+            if w is None:
+                codes.setdefault("C16_CLASSIFICATION_FABRICATED", "classification not produced by the pinned adapter rules for this path")
+            else:
+                missing.remove(w)
+                codes.setdefault("C16_CLASSIFICATION_ALTERED", "a mandatory classification is present with altered content")
+        if missing:
+            codes["C16_CLASSIFICATION_MISSING"] = "a classification the pinned adapter rules produce for this path is missing"
+        if codes:
             out.append(_e("C16_CLASSIFICATION_MISMATCH", "folder or file-name classifications differ from the pinned adapter rules", doc))
+            out += [_e(code, msg, doc) for code, msg in codes.items()]
     ar = adapters.ABBREVIATIONS["AR"]
     for r in relationships:
         if r["evidentiary_basis"] not in LABEL_BASES or not r.get("classification_provenance"):
@@ -413,6 +489,26 @@ def _excluded(exclusions, doc_id, sha) -> bool:
                 or doc_id in exclusions.restricted_tombstone_doc_ids or sha in exclusions.restricted_tombstone_shas)
 
 
+def _restricted_exclusion(exclusions, doc_id, sha) -> bool:
+    """The RESTRICTED part of the site's exclusion state (the store's register and restricted tombstones): restricted
+    material stays an import-time refusal (never materialised, never in the vault)."""
+    if exclusions is None:
+        return False
+    return bool(exclusions.register.is_restricted(sha256=sha, doc_id=doc_id)
+                or doc_id in exclusions.restricted_tombstone_doc_ids or sha in exclusions.restricted_tombstone_shas)
+
+
+def _locally_withdrawn(exclusions, doc_id, sha) -> bool:
+    """S3-C (coordinator decision on S3C-B01-B03-REIMPORT-AFTER-EXCLUSION): site-local withdrawals and tombstones are a
+    SITE-RUNTIME layer, not an import decision. The release is materialised exactly as shipped; such copies are only
+    MARKED (generation `locally_excluded`) and enforced at serving time (response boundary / Eligibility; the default-mode
+    loader still leaves them out, fail-closed)."""
+    if exclusions is None:
+        return False
+    return bool(doc_id in exclusions.withdrawn_doc_ids or sha in exclusions.withdrawn_shas
+                or doc_id in exclusions.tombstone_doc_ids or sha in exclusions.tombstone_shas)
+
+
 def _restricted(exclusions, register, doc_id, sha) -> bool:
     if register is not None and register.is_restricted(sha256=sha, doc_id=doc_id):
         return True
@@ -473,11 +569,15 @@ def run(*, bundle: Path, manifest: dict, sums: dict[str, str], site: Path, docs:
             if c["authority"] != "ACCELERATOR":
                 continue
             for f in c["files"]:
-                b = (bundle / f["path"]).read_bytes()
-                if _sha(b) != f["sha256"]:
+                # streamed (C16 Stage 3): hashed in chunks and copied later by a re-hashing copy, never held in memory
+                try:
+                    vf = VerifiedFile.of(bundle / f["path"])
+                except OSError:
+                    vf = None
+                if vf is None or vf.sha256 != f["sha256"]:
                     refuse(_e("KR_INVENTORY", "accelerator file does not hash to the signed component inventory", f["path"]))
                     return res
-                res.accelerator_files[f["path"]] = b
+                res.accelerator_files[f["path"]] = vf
 
     # per-source accounting register: required on a C16-aware import
     decl = None
@@ -546,20 +646,17 @@ def run(*, bundle: Path, manifest: dict, sums: dict[str, str], site: Path, docs:
                  and not p.startswith(CANDIDATE_SET_PREFIX) and p not in integrity_files}
     eff = _effective(adms)
     eligible_ids = {a["admission_id"] for a in eff.values() if a["application_eligible"]}
-    texts = {}
-    for p, f in listed.items():
-        if f.get("kind") == "text" and (bundle / p).is_file():
-            b = (bundle / p).read_bytes()
-            texts[_sha(b)] = b
+    # derivative texts by sha256, read on demand (streaming index; C16 Stage 3)
+    # (listed sha256 values were checked against SHA256SUMS and the bytes by the v1 validation; every read re-verifies)
+    texts = BlobIndex(entries=[(bundle / p, f["sha256"], f.get("bytes", 0)) for p, f in listed.items()
+                               if f.get("kind") == "text" and (bundle / p).is_file() and isinstance(f.get("sha256"), str)])
 
     def original_of(sha):
         if sha in originals:
             return originals[sha]
         v = Path(site) / "vault" / "sha256" / sha[:2] / sha
-        if v.is_file():
-            b = v.read_bytes()
-            if _sha(b) == sha:
-                return b
+        if v.is_file() and sha256_path(v)[0] == sha:
+            return read_verified(v, sha)
         return None
 
     by_key = {(d["doc_id"], d["source_copy"]["sha256"]): d for d in idents}
@@ -630,7 +727,10 @@ def run(*, bundle: Path, manifest: dict, sums: dict[str, str], site: Path, docs:
             gates = verification.get(a["admission_id"], {})
             outcome = "QUARANTINED" if codes else "ELIGIBLE"
         has_v1 = key in v1_by_key
-        excluded = _excluded(exclusions, *key)
+        excluded = _restricted_exclusion(exclusions, *key)          # restricted: still an import-time refusal
+        if _locally_withdrawn(exclusions, *key):                      # withdrawal/tombstone: marked, enforced at serving
+            res.locally_excluded.add(key)
+            codes.append("C16_LOCALLY_EXCLUDED_AT_SERVING")
         served = outcome == "ELIGIBLE" and has_v1 and not excluded
         if outcome == "ELIGIBLE" and not has_v1:
             codes.append("C16_ONLY_NOT_SERVABLE")
@@ -661,8 +761,9 @@ def run(*, bundle: Path, manifest: dict, sums: dict[str, str], site: Path, docs:
     candidate_shas = v7_shas | {k[1] for k in governed}
     excl = set()
     if exclusions is not None:
-        excl = set(exclusions.withdrawn_doc_ids | exclusions.withdrawn_shas | exclusions.tombstone_doc_ids | exclusions.tombstone_shas
-                   | exclusions.restricted_tombstone_doc_ids | exclusions.restricted_tombstone_shas)
+        # withdrawals/tombstones are a site-runtime layer (marked below, enforced at serving); only restricted
+        # tombstones still decide I-5 establishment at import
+        excl = set(exclusions.restricted_tombstone_doc_ids | exclusions.restricted_tombstone_shas)
     comp_restricted: dict[str, int] = {}
     for doc_id in sorted(verified_docs):
         doc = verified_docs[doc_id]
@@ -675,6 +776,8 @@ def run(*, bundle: Path, manifest: dict, sums: dict[str, str], site: Path, docs:
             res.codes["C16_RESTRICTED_OMITTED"] += 1
             comp_restricted[_v1_source(doc)] = comp_restricted.get(_v1_source(doc), 0) + 1
             continue
+        if _locally_withdrawn(exclusions, *key):
+            res.locally_excluded.add(key)
         li = legacy.legacy_issues(doc, c16_governed=governed, eligible_c16=eligible_c16, candidate_shas=candidate_shas, excluded=excl)
         ok = not li
         if ok:
@@ -776,7 +879,7 @@ def materialize(res: C16Result) -> dict:
         files[KNOWLEDGE_MANIFEST] = res.knowledge_manifest
         files.update(res.accelerator_files)
         knowledge = {"manifest_sha256": _sha(res.knowledge_manifest),
-                     "accelerators": {p: _sha(b) for p, b in sorted(res.accelerator_files.items())}}
+                     "accelerators": {p: _digest(b) for p, b in sorted(res.accelerator_files.items())}}
     section = {"contract": res.contract, "corpus_generation_id": res.corpus_generation_id,
                "served_copies": sorted([c["doc_id"], c["sha256"]] for c in res.copies if c["served"]),
                "governed": sorted([c["doc_id"], c["sha256"]] for c in res.copies),
@@ -784,6 +887,8 @@ def materialize(res: C16Result) -> dict:
                "accounting": {"declared_sha256": _sha(res.declared_accounting) if res.declared_accounting is not None else None,
                               "site_sha256": _sha(res.site_accounting) if res.site_accounting is not None else None},
                "knowledge_release": knowledge,
-               "files": {p: _sha(b) for p, b in sorted(files.items())}}
+               "files": {p: _digest(b) for p, b in sorted(files.items())}}
+    if res.locally_excluded:   # S3-C: only when the site had withdrawn copies of this release (keeps other generations byte-identical)
+        section["locally_excluded"] = sorted([k[0], k[1]] for k in res.locally_excluded)
     return {"files": files, "section": section,
             "materialized": {"dir": C16_PREFIX, "files": {n: _sha(b) for n, b in sorted(res.exchange_files.items())}}}

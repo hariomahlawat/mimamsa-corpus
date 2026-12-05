@@ -66,6 +66,38 @@ public class ControlChannelTests
         Assert.True(rig.P.IsServing());
     }
 
+    /// CP-1 §7.8 (7906efbe): the race between the client giving up on a refused connection and the server recording the
+    /// rejection. Deterministic: the server is held, by handshake, inside the window (connection refused, rejection not
+    /// yet recorded). There the old immediate assertion on LastRejectReason would see null; WaitForRejection must not
+    /// return early and must observe the rejection once the server records it. No sleeps; the timeouts are deadlines.
+    [Fact]
+    public async Task A_rejection_recorded_after_the_client_gave_up_is_observed_by_the_handshake()
+    {
+        await using var rig = new Rig();
+        using var reached = new ManualResetEventSlim();
+        using var go = new ManualResetEventSlim();
+        rig.Server.TestBeforeReject = why => { if (why == "BAD_MAC") { reached.Set(); go.Wait(TimeSpan.FromSeconds(120)); } };
+        using var bad = rig.Link(secret: new byte[32]);
+        using var eng = rig.Engine(bad);
+        eng.AcquireLock();
+        var transition = Task.Run(() => Assert.Throws<ActivationRefused>(() => eng.Transition("KNOWLEDGE", "R2")));
+        Assert.True(reached.Wait(TimeSpan.FromSeconds(60)), "the server never reached the rejection");
+        // inside the window: the rejection is not recorded yet (what the pre-7906efbe assertion raced against)
+        Assert.Null(rig.Server.LastRejectReason);
+        Assert.Equal(0, Volatile.Read(ref rig.Server.Rejected));
+        var waiter = Task.Run(() => rig.Server.WaitForRejection("BAD_MAC", TimeSpan.FromSeconds(60)));
+        Assert.False(waiter.IsCompleted);                          // cannot return before the server records the rejection
+        Assert.False(rig.Server.WaitForRejection("BAD_MAC", TimeSpan.Zero));   // nothing recorded yet: an expired wait is false
+        go.Set();
+        Assert.True(await waiter, "the handshake missed a rejection recorded after the wait began");
+        Assert.Equal("BAD_MAC", rig.Server.LastRejectReason);
+        Assert.False(rig.Server.WaitForRejection("STALE_EPOCH", TimeSpan.Zero));   // only the recorded reason satisfies it
+        var ex = await transition;
+        Assert.Equal("PARTICIPANT_UNAVAILABLE", ex.Code);
+        Assert.Empty(ActivationJournal.Read(rig.Site.Layout.JournalPath).Entries);
+        Assert.True(rig.P.IsServing());
+    }
+
     [Fact]
     public async Task Replayed_messages_are_refused_on_another_connection_and_on_the_same_one()
     {

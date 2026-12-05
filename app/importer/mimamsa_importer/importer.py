@@ -39,6 +39,8 @@ from pathlib import Path
 
 from mimamsa_contract.bundle import validate_bundle
 
+from .streaming import BlobChanged, BlobIndex, PageCache, PathFiles, VerifiedFile, sha256_path
+
 _MARKER = re.compile(r"^\[\[page (\d+)\]\]\n", re.M)
 
 
@@ -329,8 +331,12 @@ def _materialize(gdir: Path, manifest: dict, docs, derived, cands, texts: dict, 
     }
     files = {rel: "".join(json.dumps(r, sort_keys=True, ensure_ascii=False) + "\n" for r in recs).encode("utf-8")
              for rel, recs in out.items()}
-    for t in out["records/derived_text.jsonl"]:
-        files[f"derived/{t['text_sha256']}.txt"] = texts[t["text_path"]]
+    for t in out["records/derived_text.jsonl"]:   # streamed: re-hashed against the verified text_sha256 while copying
+        dst = gdir / f"derived/{t['text_sha256']}.txt"
+        if isinstance(texts, PathFiles):
+            texts.copy_to(t["text_path"], dst, t["text_sha256"])
+        else:
+            files[f"derived/{t['text_sha256']}.txt"] = texts[t["text_path"]]
     files["release/RELEASE.json"] = json.dumps({k: manifest.get(k) for k in (
         "release_id", "release_sequence", "created_at", "pinned", "candidate_banner", "auth_ledger_version",
         "restricted_material", "schema_versions")}, indent=1, sort_keys=True).encode()
@@ -341,6 +347,9 @@ def _materialize(gdir: Path, manifest: dict, docs, derived, cands, texts: dict, 
     for rel, data in files.items():
         p = gdir / rel
         p.parent.mkdir(parents=True, exist_ok=True)
+        if isinstance(data, VerifiedFile):   # accelerator files: streaming, re-hashing copy (never held in memory)
+            data.write_to(p)
+            continue
         with open(p, "wb") as fh:
             fh.write(data)
             fh.flush()
@@ -351,6 +360,17 @@ def _materialize(gdir: Path, manifest: dict, docs, derived, cands, texts: dict, 
 
 def import_release(bundle: Path, site: Path, *, trust_list=None, trusted_public_key=None, mode="production",
                    register=None, rollback=False, today=None, exclusions=None, stage_only=False) -> ImportResult:
+    """See `_import_release`. Bundle bytes that change after this import verified them (streaming re-checks) fail
+    closed as an ImporterError; nothing is activated and an unrenamed generation is quarantined by the next import."""
+    try:
+        return _import_release(bundle, site, trust_list=trust_list, trusted_public_key=trusted_public_key, mode=mode,
+                               register=register, rollback=rollback, today=today, exclusions=exclusions, stage_only=stage_only)
+    except BlobChanged as exc:
+        raise ImporterError(f"bundle bytes changed during import: {exc}") from exc
+
+
+def _import_release(bundle: Path, site: Path, *, trust_list=None, trusted_public_key=None, mode="production",
+                    register=None, rollback=False, today=None, exclusions=None, stage_only=False) -> ImportResult:
     """exclusions: the site's current ExclusionState (optional). The C16 stage uses it for I-5 legacy establishment
     and to keep withdrawn or restricted copies out of service; serving still applies the current state per request."""
     bundle, site = Path(bundle), Path(site)
@@ -418,13 +438,12 @@ def import_release(bundle: Path, site: Path, *, trust_list=None, trusted_public_
         res.refused_reasons.append("contract validation failed: " + ", ".join(res.contract_errors))
         return res
 
-    originals, texts = {}, {}
-    for f in manifest.get("files", []):
-        if f.get("kind") == "original":
-            data = (bundle / f["path"]).read_bytes()
-            originals.setdefault(_sha(data), data)
-        elif f.get("kind") == "text":
-            texts[f["path"]] = (bundle / f["path"]).read_bytes()
+    # C16 Stage 3 (S3-A): originals and derivative texts are held as verified PATHS and read one at a time (streaming
+    # hash, re-verified on every later read or copy), so memory no longer grows with the corpus (streaming.py)
+    # (validate_bundle above checked every listed sha256 against the signed SHA256SUMS and the bytes; not re-hashed here)
+    originals = BlobIndex(entries=[(bundle / f["path"], f["sha256"], f["bytes"]) for f in manifest.get("files", [])
+                                   if f.get("kind") == "original"])
+    texts = PathFiles(bundle, [f["path"] for f in manifest.get("files", []) if f.get("kind") == "text"])
     docs = _records(bundle, manifest, "documents_jsonl")
     derived = _records(bundle, manifest, "derived_text_jsonl")
     cands = _records(bundle, manifest, "candidates_jsonl")
@@ -505,7 +524,15 @@ def import_release(bundle: Path, site: Path, *, trust_list=None, trusted_public_
         else:
             res.verified["derived_text"].append(did)
             item_document["derived_text"][did] = [t["doc_id"], t["source_copy_sha256"]]
-            verified_derivs[key] = {"passages": {p["passage_id"]: p for p in t["passages"]}, "pages": pages_txt}
+            # pages are not kept for the whole corpus: an anchor check re-reads (and re-verifies) them through a small LRU
+            verified_derivs[key] = {"passages": {p["passage_id"]: p for p in t["passages"]}, "text_path": t["text_path"]}
+
+    def _load_pages(k):
+        raw = texts[verified_derivs[k]["text_path"]]
+        if _sha(raw) != k[3]:
+            raise BlobChanged("derivative text changed after verification")
+        return _split_pages(raw.decode("utf-8"))
+    page_cache = PageCache(_load_pages)
 
     # 4 candidate anchors
     evidence = {}
@@ -525,8 +552,9 @@ def import_release(bundle: Path, site: Path, *, trust_list=None, trusted_public_
             bound = all(a.get(k) for k in ("pipeline_name", "pipeline_version", "derivative_text_sha256"))
             served = {"source_copy_sha256": h, "page": a["page"], "page_only": True, "text_sha256": None}
             if bound:
-                dv = verified_derivs.get((h, a["pipeline_name"], a["pipeline_version"], a["derivative_text_sha256"]))
-                body = (dv or {}).get("pages", {}).get(a["page"]) if dv else None
+                dkey = (h, a["pipeline_name"], a["pipeline_version"], a["derivative_text_sha256"])
+                dv = verified_derivs.get(dkey)
+                body = page_cache.get(dkey).get(a["page"]) if dv else None
                 if dv is None:
                     reasons.append("span bound to an unverified or absent derivative")
                 elif body is None:
@@ -576,6 +604,7 @@ def import_release(bundle: Path, site: Path, *, trust_list=None, trusted_public_
         res.contract_errors = sorted({i.code for i in c16res.refusals})
         res.refused_reasons.append("C16 exchange refused: " + ", ".join(res.contract_errors))
         return res
+    locally_excluded = None
     if c16res.active:
         allowed, search = c16res.allowed_docs, c16res.search_docs
         res.verified["documents"] = [d for d in res.verified["documents"] if d in allowed]
@@ -588,19 +617,32 @@ def import_release(bundle: Path, site: Path, *, trust_list=None, trusted_public_
         evidence = {k: v for k, v in evidence.items() if k in item_document["candidates"]}
         # restricted copies are not written to the vault and not named in the generation (page counts by hash)
         copy_pages = {h: n for h, n in copy_pages.items() if h not in c16res.restricted_shas}
+        # S3-C: copies withdrawn/tombstoned by the SITE's exclusion state are materialised as shipped (records,
+        # derivatives, candidates, vault) but MARKED not servable: moved from `servable` to `locally_excluded`.
+        # Serving enforces the current state anyway (response boundary); B03 re-derivation reads the whole release.
+        lx_docs = {d for d, _ in c16res.locally_excluded} & set(res.verified["documents"])
+        if lx_docs:
+            locally_excluded = {
+                "documents": sorted(lx_docs),
+                "derived_text": sorted(d for d in res.verified["derived_text"] if item_document["derived_text"][d][0] in lx_docs),
+                "candidates": sorted(x for x in res.verified["candidates"] if item_document["candidates"][x][0] in lx_docs),
+            }
+            for k, ids in locally_excluded.items():
+                res.verified[k] = [x for x in res.verified[k] if x not in set(ids)]
 
     # 5 vault (retained across generations), held-copies index, generation, atomic activation
     vault = site / "vault" / "sha256"
     for h in copy_pages:
         target = vault / h[:2] / h
         if target.exists():
-            if _sha(target.read_bytes()) != h:
+            if sha256_path(target)[0] != h:
                 res.refused_reasons.append(f"vault object {h[:12]} exists with different bytes; halt")
                 return res
             continue
         try:
             target.parent.mkdir(parents=True, exist_ok=True)
-            _write_atomic(target, originals[h])
+            originals.copy_to(h, target)   # streaming, re-hashing, atomic (temporary file, fsync, rename)
+            _fsync_dir(target.parent)
             os.chmod(target, 0o444)
         except OSError as exc:
             raise ImporterError(f"vault write failed: {type(exc).__name__}") from exc
@@ -610,6 +652,7 @@ def import_release(bundle: Path, site: Path, *, trust_list=None, trusted_public_
         res.unresolved.append({"kind": "research_file", "id": rel, "reasons": [why]})
     generation = {"release_id": res.release_id, "release_sequence": manifest.get("release_sequence"),
                   "sums_sha256": sums_digest, "servable": res.verified, "quarantine": res.unresolved,
+                  **({"locally_excluded": locally_excluded} if locally_excluded else {}),
                   "item_document": item_document, "candidate_evidence": evidence,
                   "page_counts": copy_pages, "exclusion_channel": exclusion_mode,
                   "materialized": {"format": MATERIALIZED_FORMAT, "records": "records/",
@@ -634,7 +677,8 @@ def import_release(bundle: Path, site: Path, *, trust_list=None, trusted_public_
         gens.mkdir(parents=True, exist_ok=True)
         tmpdir = gens / f".tmp-{res.release_id}"
         tmpdir.mkdir()
-        _materialize(tmpdir, manifest, docs, derived, cands, texts, res.verified, research, extra=c16files)
+        _materialize(tmpdir, manifest, docs, derived, cands, texts,   # S3-C: locally excluded items are materialised as shipped
+                     {k: list(v) + list((locally_excluded or {}).get(k, [])) for k, v in res.verified.items()}, research, extra=c16files)
         with open(tmpdir / "generation.json", "wb") as fh:
             fh.write(json.dumps(generation, indent=1, sort_keys=True).encode())
             fh.flush()

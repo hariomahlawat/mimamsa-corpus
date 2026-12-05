@@ -29,10 +29,10 @@ internal sealed class SqlitePostingTable : PostingTable
         var cs = ReadOnlyConnectionString(dbPath);
         using var c = new SqliteConnection(cs);
         c.Open();
-        int n = Convert.ToInt32(new SqliteCommand("SELECT count(*) FROM terms", c).ExecuteScalar());
+        int n = Convert.ToInt32(SqliteScalar.Of(c, "SELECT count(*) FROM terms"));
         var keys = new string[n];
         var vocab = new Dictionary<string, (int, int)>(n, StringComparer.Ordinal);
-        using (var r = new SqliteCommand("SELECT ord, term, df FROM terms ORDER BY ord", c).ExecuteReader())
+        using (var rCmd = new SqliteCommand("SELECT ord, term, df FROM terms ORDER BY ord", c)) using (var r = rCmd.ExecuteReader())
             while (r.Read())
             {
                 int ord = r.GetInt32(0);
@@ -41,6 +41,14 @@ internal sealed class SqlitePostingTable : PostingTable
                 keys[ord] = t; vocab[t] = (ord, r.GetInt32(2));
             }
         return new SqlitePostingTable(cs, keys, vocab, cacheBytes);
+    }
+
+    /// C16 Stage 3: release the cache and the pooled connections of this file (the generation is no longer served).
+    public void Release()
+    {
+        lock (_lock) { _lru.Clear(); _cached.Clear(); _used = 0; }
+        using var c = new SqliteConnection(_cs);
+        SqliteConnection.ClearPool(c);
     }
 
     public override IEnumerable<string> Keys => _keys;

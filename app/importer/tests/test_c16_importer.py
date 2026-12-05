@@ -419,7 +419,7 @@ def test_bare_aft_read_as_the_act_is_refused(hn, seeded):
     forged["relationship_id"] = canonical.relationship_id(forged)
     files["relationships.jsonl"] = canonical.dumps_jsonl(sorted(rels + [forged], key=lambda r: r["relationship_id"]))
     r = refused_untouched(hn, seeded, hn.bundle(exchange_files=regenerate_manifest(files), artefacts=arts))
-    assert {"C16_CLASSIFICATION_MISMATCH", "C16_READING_AFT"} <= set(r.contract_errors)
+    assert {"C16_CLASSIFICATION_MISMATCH", "C16_CLASSIFICATION_FABRICATED", "C16_READING_AFT"} <= set(r.contract_errors)
 
 
 def test_explicit_aft_act_reference_is_accepted(hn, tmp_path):
@@ -439,7 +439,23 @@ def test_ar_read_otherwise_than_army_rules_1954_is_refused(hn, seeded):
             e["expansion"] = "Army Regulations (producer reading)"
     files, arts, _, _ = _with_relationship(rel_edit=edit)
     r = refused_untouched(hn, seeded, hn.bundle(exchange_files=files, artefacts=arts))
-    assert {"C16_CLASSIFICATION_MISMATCH", "C16_READING_AR"} <= set(r.contract_errors)
+    assert {"C16_CLASSIFICATION_MISMATCH", "C16_CLASSIFICATION_ALTERED", "C16_READING_AR"} <= set(r.contract_errors)
+
+
+def test_fabricated_classification_with_valid_taxonomy_refuses_the_bundle(hn, seeded):
+    """A plausible extra AR candidate (pinned rule, D1-conformant reading, taxonomy node present, honest id and
+    manifest) is refused at bundle level: the pinned rules do not produce it for the observed path."""
+    files, arts, _, _ = _with_relationship(extra_tax=[_tax_prov("AR-1954", "r", "99", None)[1]])
+    rels = _jl(files["relationships.jsonl"])
+    base = next(r for r in rels if r["target"].get("node_id") == "PROV:AR-1954:r.22")
+    extra = copy.deepcopy(base)
+    extra["target"]["node_id"] = "PROV:AR-1954:r.99"
+    extra["classification_provenance"]["matched_text"] = "AR 99"
+    extra["relationship_id"] = canonical.relationship_id(extra)
+    files["relationships.jsonl"] = canonical.dumps_jsonl(sorted(rels + [extra], key=lambda r: r["relationship_id"]))
+    r = refused_untouched(hn, seeded, hn.bundle(exchange_files=regenerate_manifest(files), artefacts=arts))
+    assert {"C16_CLASSIFICATION_MISMATCH", "C16_CLASSIFICATION_FABRICATED"} <= set(r.contract_errors)
+    assert "C16_READING_AR" not in r.contract_errors
 
 
 def test_ar_reading_outside_the_local_collection_is_refused():
@@ -463,6 +479,20 @@ def test_missing_classification_for_an_observed_local_path_is_refused():
     files, _, ids, _ = cc.exchange(CP)
     rels = [r for r in _jl(files["relationships.jsonl"]) if r["evidentiary_basis"] not in c16.LABEL_BASES]
     assert "C16_CLASSIFICATION_MISMATCH" in {i.code for i in c16.classification_issues(list(ids.values()), rels, [])}
+
+
+def test_unresolved_graph_node_is_validated_without_unhashable_consumer_crash():
+    files, _, ids, _ = cc.exchange(CP)
+    rels = _jl(files["relationships.jsonl"])
+    unresolved={"unresolved":"NOT_DETERMINED"}
+    doc=next(rel["subject"]["doc_id"] for rel in rels if rel["evidentiary_basis"] in c16.LABEL_BASES)
+    identity=next(value for value in ids.values() if value["doc_id"]==doc)
+    identity["work_identity"]["graph_node_ref"]=unresolved
+    for rel in rels:
+        if rel["subject"]["doc_id"]==doc:
+            rel["subject"]["graph_node_ref"]=unresolved
+    issues=c16.classification_issues(list(ids.values()),rels,[])
+    assert all(issue.code!="C16_CLASSIFICATION_MISMATCH" for issue in issues)
 
 
 # ------------------------------------------------------------ SG-1 / I-5: no v1-compatibility bypass
@@ -563,7 +593,26 @@ def test_withdrawn_c16_copy_is_not_served(hn, tmp_path):
     site = tmp_path / "s"
     r = hn.run(hn.bundle(), site, exclusions=_exclusions(withdrawn_doc_ids={cc.DOC_A}))
     a = next(c for c in r.c16["copies"] if c["doc_id"] == cc.DOC_A)
-    assert r.activated and not a["served"] and "C16_EXCLUDED" in a["codes"] and not sv(site, "documents", cc.DOC_A)
+    # S3-C (coordinator decision on S3C-B01-B03-REIMPORT-AFTER-EXCLUSION): a SITE withdrawal is a runtime layer, not an
+    # import decision. The release verdict is unchanged (served per the signed release) and the copy is materialised as
+    # shipped, but it is MARKED locally excluded and never served: not in `servable`, enforced again at serving time.
+    assert r.activated and a["served"] and "C16_LOCALLY_EXCLUDED_AT_SERVING" in a["codes"] and not sv(site, "documents", cc.DOC_A)
+    gen = json.loads((site / "generations" / r.release_id / "generation.json").read_text(encoding="utf-8"))
+    assert cc.DOC_A in gen["locally_excluded"]["documents"] and cc.DOC_A not in gen["servable"]["documents"]
+    assert [cc.DOC_A, a["sha256"]] in gen["c16"]["locally_excluded"]
+    recs = (site / "generations" / r.release_id / "records" / "documents.jsonl").read_text(encoding="utf-8")
+    assert f'"doc_id": "{cc.DOC_A}"' in recs                       # materialised as shipped (B03 re-derivation input)
+
+
+def test_withdrawn_copy_not_served_even_without_a_current_state(hn, tmp_path):
+    """Fail-closed: a copy withdrawn BEFORE import is never served, even when a later serving call is given a state
+    that no longer names it (the import-time mark keeps it out of `servable`)."""
+    site = tmp_path / "s"
+    r = hn.run(hn.bundle(), site, exclusions=_exclusions(withdrawn_doc_ids={cc.DOC_A}))
+    assert r.activated
+    assert not servable(site, "documents", cc.DOC_A, exclusions=_exclusions())
+    other = next(d for d in json.loads((site / "generations" / r.release_id / "generation.json").read_text(encoding="utf-8"))["servable"]["documents"])
+    assert servable(site, "documents", other, exclusions=_exclusions())
 
 
 # ------------------------------------------------------------ per-source accounting (signed register)

@@ -31,7 +31,7 @@ internal sealed class ForwardCache : IDisposable
                 c.Open();
                 Exec(c, "PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL;" +
                         "CREATE TABLE IF NOT EXISTS fwd(doc_id TEXT NOT NULL, derivative_id TEXT NOT NULL, format TEXT NOT NULL, tokens BLOB NOT NULL, PRIMARY KEY(doc_id, derivative_id));");
-                if ((string?)new SqliteCommand("PRAGMA quick_check", c).ExecuteScalar() != "ok") throw new InvalidDataException("forward cache quick_check failed");
+                if ((string?)SqliteScalar.Of(c, "PRAGMA quick_check") != "ok") throw new InvalidDataException("forward cache quick_check failed");
                 return new ForwardCache(c);
             }
             catch (Exception e) when (attempt == 0 && e is SqliteException or InvalidDataException)
@@ -74,7 +74,7 @@ internal sealed class ForwardCache : IDisposable
     {
         Commit();
         var stale = new List<(string, string)>();
-        using (var r = new SqliteCommand("SELECT doc_id, derivative_id FROM fwd", _c).ExecuteReader())
+        using (var rCmd = new SqliteCommand("SELECT doc_id, derivative_id FROM fwd", _c)) using (var r = rCmd.ExecuteReader())
             while (r.Read()) { var k = (r.GetString(0), r.GetString(1)); if (!_used.Contains(k)) stale.Add(k); }
         using var tx = _c.BeginTransaction();
         foreach (var (d, v) in stale)
