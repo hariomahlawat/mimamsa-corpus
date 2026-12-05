@@ -79,6 +79,16 @@ public sealed class WriterLease : IDisposable
 
     public static long CurrentEpoch(SiteLayout site) => ReadRecord(site)?.Epoch ?? 0;
 
+    /// C16 S3-C (additive): after a restore the journal carries lock epochs of the destroyed site; the next writer's
+    /// epoch must exceed them (a lower epoch can never append). Raises the recorded epoch (not held) to at least `epoch`.
+    public static void RaiseEpochFloor(SiteLayout site, long epoch) => UnderGuard(site, () =>
+    {
+        var r = ReadRecord(site);
+        if (r is { Held: true }) throw new ActivationRefused("LOCK_CONTENDED", "a writer holds the activation lock");
+        if ((r?.Epoch ?? 0) < epoch) WriteRecord(site, new LockRecord(null, 0, null, epoch, 0, false));
+        return 0;
+    });
+
     /// True when the process holding `epoch` is still alive (its OS lease lock cannot be taken).
     static bool LeaseAlive(SiteLayout site, long epoch)
     {

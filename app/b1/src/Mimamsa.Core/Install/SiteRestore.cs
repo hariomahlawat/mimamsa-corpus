@@ -363,6 +363,7 @@ public static class SiteRestore
 
             // ---- 4/5: pointers follow the JOURNAL HEAD; the site stays RECOVERING until `recover` (after re-import)
             var journal = ActivationJournal.Read(site.JournalPath);
+            WriterLease.RaiseEpochFloor(site, journal.MaxEpoch);   // the restored journal's epochs: the next writer must exceed them
             var (initK, initM) = site.ReadInit();
             string headK = journal.HeadBegin("KNOWLEDGE")?.To ?? initK;
             var headMBegin = journal.HeadBegin("MODELS");
