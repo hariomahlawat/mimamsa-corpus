@@ -12,7 +12,8 @@ Bundle level (refuse the whole bundle):
   - contract: 2.0 or 2.1 only; an unknown major or minor is refused (consumer section 4);
   - restricted material (site register or the exclusion state's restriction tombstones) in any C16 record;
   - label readings (D1, D2): every folder and file-name classification is recomputed with the pinned adapter
-    (`adapters.classify_path`) and must be byte-identical; explicit AR and AFT reading checks; taxonomy aliases;
+    (`adapters.classify_path`); its output is mandatory with identical semantics, anything else is refused with a
+    specific code (`classification_issues`); explicit AR and AFT reading checks; taxonomy aliases;
   - malformed receipt artefacts anywhere under `registers/` (path, inventory, hash, parse, schema, payload
     semantics, canonical form, revision chain);
   - KNOWLEDGE_RELEASE.json (when present): release-manifest rules and component inventory against SHA256SUMS;
@@ -169,13 +170,58 @@ def merged_index(site: Path, new_entries: list[dict]) -> bytes:
 
 # ----------------------------------------------------------------------------------------------- label readings (D1, D2)
 
+# The classification rules the pinned adapter implements (contract section 8.3; `adapters._classification` stamps
+# rule version 1.1). Producer requirement R8: a new reading is a new rule version, confirmed by the owner before
+# use. Contract 2.0/2.1 records no owner-confirmed rule version beyond these, so a label-based relationship under any
+# other rule id or version is refused (C16_CLASSIFICATION_UNAUTHORISED_RULE). A future one is an additive 2.1 item.
+PINNED_CLASSIFICATION_RULES = frozenset({("C16-FOLDER-SUBJECT", "1.1"), ("C16-FOLDER-PROVLIST", "1.1"),
+                                         ("C16-FN-PROVLIST", "1.1")})
+
+
+def _counterpart(extra: dict, missing: list[dict]) -> dict | None:
+    """The mandatory classification an extra one most plausibly stands in for: same category, basis, path and path
+    component, and the same target or the same matched text. Pairing only chooses the error code."""
+    ecp = extra.get("classification_provenance") or {}
+    for w in missing:
+        wcp = w["classification_provenance"]
+        if (w["category"], w["evidentiary_basis"], wcp["relative_path"], wcp["path_component"]) != (
+                extra.get("category"), extra.get("evidentiary_basis"), ecp.get("relative_path"), ecp.get("path_component")):
+            continue
+        if (canonical.canonical_bytes(w["target"]) == canonical.canonical_bytes(extra.get("target"))
+                or wcp["matched_text"] == ecp.get("matched_text")):
+            return w
+    return None
+
+
 def classification_issues(identities: list[dict], relationships: list[dict], taxonomy: list[dict]) -> list[Issue]:
     """Recompute every owner folder and file-name classification with the pinned adapter rules and refuse any
     difference; then check the owner decisions explicitly (defence in depth):
     D1 AR = Army Rules, 1954, only in the local classified collection, only as a CANDIDATE association;
-    D2 AFT = the Armed Forces Tribunal (no provision); only an explicit 'AFT Act' reference reads AFT-2007."""
+    D2 AFT = the Armed Forces Tribunal (no provision); only an explicit 'AFT Act' reference reads AFT-2007.
+
+    Per observation (doc, copy, subject node, collection, path, inventory id), the pinned adapter's output is
+    MANDATORY and must be present in canonical bytes: category, target, basis, rule id and version, the whole
+    classification provenance (path component, matched text, abbreviation reading), verification, flags,
+    uncertainty, producer. Contract 2.0/2.1 defines no way to admit further label-based classifications or other
+    content (R8 needs an owner-confirmed rule version, and none is recorded), so every relationship beyond the
+    mandatory set is refused. Codes, by cause:
+      C16_CLASSIFICATION_PROVENANCE          provenance is not an observation of the subject identity
+      C16_CLASSIFICATION_MISSING             a mandatory classification is absent
+      C16_CLASSIFICATION_ALTERED             a mandatory classification is present with changed content
+      C16_CLASSIFICATION_UNAUTHORISED_RULE   rule id or version outside PINNED_CLASSIFICATION_RULES
+      C16_CLASSIFICATION_FABRICATED          a pinned-rule classification the rules do not produce for this path
+    Every affected observation also carries the umbrella code C16_CLASSIFICATION_MISMATCH."""
     out: list[Issue] = []
     groups: dict[tuple, list[dict]] = {}
+    observed: set[tuple] = set()
+    for d in identities:
+        # graph_node_ref may be an unresolved object, which is unhashable: key on its canonical bytes
+        node = canonical.canonical_bytes(d["work_identity"].get("graph_node_ref"))
+        for o in d["provenance"].get("observations") or []:
+            key = (d["doc_id"], d["source_copy"]["sha256"], node, o.get("collection"), o.get("relative_path"), o.get("inventory_id"))
+            observed.add(key)
+            if str(o.get("collection", "")).startswith("local:"):
+                groups.setdefault(key, [])
     for r in relationships:
         if r["evidentiary_basis"] not in LABEL_BASES:
             continue
@@ -184,18 +230,40 @@ def classification_issues(identities: list[dict], relationships: list[dict], tax
         if not cp:
             out.append(_e("C16_CLASSIFICATION_MISMATCH", "label-based relationship without classification provenance", s["doc_id"]))
             continue
-        groups.setdefault((s["doc_id"], s["source_copy_sha256"], canonical.canonical_bytes(s.get("graph_node_ref")), cp["collection"], cp["relative_path"],
-                           cp.get("inventory_id")), []).append(r)
-    for d in identities:
-        for o in d["provenance"].get("observations") or []:
-            if str(o.get("collection", "")).startswith("local:"):
-                groups.setdefault((d["doc_id"], d["source_copy"]["sha256"], canonical.canonical_bytes(d["work_identity"].get("graph_node_ref")), o["collection"],
-                                   o["relative_path"], o.get("inventory_id")), [])
-    for (doc, sha, node_bytes, coll, path, inv), rs in sorted(groups.items(), key=lambda kv: [str(x) for x in kv[0]]):
-        node=json.loads(node_bytes)
-        want = adapters.classify_path(path, doc_id=doc, sha=sha, subject_node=node, collection=coll, inventory_id=inv)
-        if sorted(canonical.canonical_bytes(x) for x in want) != sorted(canonical.canonical_bytes(x) for x in rs):
+        groups.setdefault((s["doc_id"], s["source_copy_sha256"], canonical.canonical_bytes(s.get("graph_node_ref")), cp.get("collection"),
+                           cp.get("relative_path"), cp.get("inventory_id")), []).append(r)
+    for key, rs in sorted(groups.items(), key=lambda kv: [str(x) for x in kv[0]]):
+        doc, sha, node_bytes, coll, path, inv = key
+        codes: dict[str, str] = {}
+        if key not in observed:
+            codes["C16_CLASSIFICATION_PROVENANCE"] = ("classification provenance (collection, path, inventory id or subject node) "
+                                                      "is not an observation of the subject identity")
+        want = (adapters.classify_path(path, doc_id=doc, sha=sha, subject_node=json.loads(node_bytes), collection=coll, inventory_id=inv)
+                if isinstance(path, str) and isinstance(coll, str) else [])
+        missing, pending = list(want), []
+        for r in rs:
+            sem = canonical.canonical_bytes(r)
+            hit = next((w for w in missing if canonical.canonical_bytes(w) == sem), None)
+            if hit is None:
+                pending.append(r)
+            else:
+                missing.remove(hit)
+        for r in pending:
+            src = r.get("source") or {}
+            if (src.get("rule_id"), src.get("rule_version")) not in PINNED_CLASSIFICATION_RULES:
+                codes.setdefault("C16_CLASSIFICATION_UNAUTHORISED_RULE", "classification rule id or version is not a pinned adapter rule")
+                continue
+            w = _counterpart(r, missing)
+            if w is None:
+                codes.setdefault("C16_CLASSIFICATION_FABRICATED", "classification not produced by the pinned adapter rules for this path")
+            else:
+                missing.remove(w)
+                codes.setdefault("C16_CLASSIFICATION_ALTERED", "a mandatory classification is present with altered content")
+        if missing:
+            codes["C16_CLASSIFICATION_MISSING"] = "a classification the pinned adapter rules produce for this path is missing"
+        if codes:
             out.append(_e("C16_CLASSIFICATION_MISMATCH", "folder or file-name classifications differ from the pinned adapter rules", doc))
+            out += [_e(code, msg, doc) for code, msg in codes.items()]
     ar = adapters.ABBREVIATIONS["AR"]
     for r in relationships:
         if r["evidentiary_basis"] not in LABEL_BASES or not r.get("classification_provenance"):

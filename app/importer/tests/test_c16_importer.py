@@ -419,7 +419,7 @@ def test_bare_aft_read_as_the_act_is_refused(hn, seeded):
     forged["relationship_id"] = canonical.relationship_id(forged)
     files["relationships.jsonl"] = canonical.dumps_jsonl(sorted(rels + [forged], key=lambda r: r["relationship_id"]))
     r = refused_untouched(hn, seeded, hn.bundle(exchange_files=regenerate_manifest(files), artefacts=arts))
-    assert {"C16_CLASSIFICATION_MISMATCH", "C16_READING_AFT"} <= set(r.contract_errors)
+    assert {"C16_CLASSIFICATION_MISMATCH", "C16_CLASSIFICATION_FABRICATED", "C16_READING_AFT"} <= set(r.contract_errors)
 
 
 def test_explicit_aft_act_reference_is_accepted(hn, tmp_path):
@@ -439,7 +439,23 @@ def test_ar_read_otherwise_than_army_rules_1954_is_refused(hn, seeded):
             e["expansion"] = "Army Regulations (producer reading)"
     files, arts, _, _ = _with_relationship(rel_edit=edit)
     r = refused_untouched(hn, seeded, hn.bundle(exchange_files=files, artefacts=arts))
-    assert {"C16_CLASSIFICATION_MISMATCH", "C16_READING_AR"} <= set(r.contract_errors)
+    assert {"C16_CLASSIFICATION_MISMATCH", "C16_CLASSIFICATION_ALTERED", "C16_READING_AR"} <= set(r.contract_errors)
+
+
+def test_fabricated_classification_with_valid_taxonomy_refuses_the_bundle(hn, seeded):
+    """A plausible extra AR candidate (pinned rule, D1-conformant reading, taxonomy node present, honest id and
+    manifest) is refused at bundle level: the pinned rules do not produce it for the observed path."""
+    files, arts, _, _ = _with_relationship(extra_tax=[_tax_prov("AR-1954", "r", "99", None)[1]])
+    rels = _jl(files["relationships.jsonl"])
+    base = next(r for r in rels if r["target"].get("node_id") == "PROV:AR-1954:r.22")
+    extra = copy.deepcopy(base)
+    extra["target"]["node_id"] = "PROV:AR-1954:r.99"
+    extra["classification_provenance"]["matched_text"] = "AR 99"
+    extra["relationship_id"] = canonical.relationship_id(extra)
+    files["relationships.jsonl"] = canonical.dumps_jsonl(sorted(rels + [extra], key=lambda r: r["relationship_id"]))
+    r = refused_untouched(hn, seeded, hn.bundle(exchange_files=regenerate_manifest(files), artefacts=arts))
+    assert {"C16_CLASSIFICATION_MISMATCH", "C16_CLASSIFICATION_FABRICATED"} <= set(r.contract_errors)
+    assert "C16_READING_AR" not in r.contract_errors
 
 
 def test_ar_reading_outside_the_local_collection_is_refused():
