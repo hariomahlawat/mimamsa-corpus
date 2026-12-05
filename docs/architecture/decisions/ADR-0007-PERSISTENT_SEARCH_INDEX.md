@@ -2,6 +2,14 @@
 
 - **Status:** Technically accepted with conditions alongside ADR-0008 (PR #80 closeout, comment 7220574432; C16 WP05 evaluator made the 10k p95 target on synthetic data). The engine is selectable; **the operational default stays `memory`**. Making `disk` the default, or any full-corpus deployment, needs owner authorisation and the carried-forward gates in `app/b1/evidence/c16_integration/C16A_COMPLETION_REPORT.md` §4.
 - **Date:** 2026-11-27.
+- **Status note (2026-12-05, C16 MKR-1; no decision change):**
+  - **Run.** First FULL-CORPUS measurement: MKR-1, 4,302 served documents, 266,832 lexical passages. Same harness as the REAL-SAMPLE load test, on the shared development host (6 below-normal CPUs).
+  - **Search p95, disk engine:** 28 / 98 / 267 ms at 1 / 10 / 25 users, working set ≤ 1.75 GB.
+  - **Search p95, memory engine:** 35 / 155 / 514 ms, working set up to 4.2 GB.
+  - **Errors:** 0 errors and 0 pool errors throughout.
+  - **Target.** The disk engine **meets the p95 ≤ 300 ms at 10 readers target** at full corpus. It was not met on synthetic data.
+  - **Status unchanged.** The operational default stays `memory`. Making `disk` the default still needs owner authorisation and target-host evidence.
+  - **Evidence:** `app/b1/evidence/c16_mkr1/load-test-full-corpus-{disk,memory}.json` and `MKR1_REPORT.md` §4.
 - **Context:** C14 S4 measured about 6.5 KB of live heap per passage with the B1 in-process index. That projects to roughly 12 GB at the full corpus, which does not fit a 16 GB host with PostgreSQL. Search p95 was 2.25 s at 10 readers on 10,000 documents. WP1 asks for a disk-backed index with bounded memory, incremental indexing, atomic publication and rollback, crash recovery and integrity verification. It must keep identifier priority and exact citations, enforce withdrawal, run natively on Windows, port to Linux, and need no external service.
 
 ## Options considered

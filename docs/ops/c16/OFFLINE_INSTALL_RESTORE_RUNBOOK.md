@@ -165,3 +165,27 @@ generations resident. Do not record credentials, document text or any operationa
 - FG-REAL-RESTORE-TEST is closed **only by the owner**, on review of FULL-CORPUS evidence from the OG-1 target host.
 - The development host result (kit built and verified, journey run from the kit) is evidence that the kit is
   self-contained, not an installation result.
+
+## 8. FULL-CORPUS planning figures (MKR-1, measured on the development host; not target-host figures)
+
+These figures come from the isolated full-corpus runs of 2026-12-05. Evidence is in `app/b1/evidence/c16_mkr1/`: `MKR1_REPORT.md`, `OPS_JOURNEY*.json`, `SERVING_SITE.json` and `DELTA_EQUIVALENCE.json`. Use them to size an offline site and plan maintenance windows. Re-measure on the OG-1 target host before relying on them.
+
+| Item | Size or time |
+| --- | --- |
+| MKR-1 FULL release media (signed bundle) | 2.19 GB, 8,325 files |
+| DELTA media adding 602 judgments | 605 MB, 1,206 files |
+| Site vault (originals) | 1.58 GB |
+| One knowledge generation on the site | ≈ 0.5–0.56 GB |
+| Site with two generations (active + previous) | ≈ 2.64 GB, plus the PostgreSQL databases |
+| Encrypted backup media | ≈ 1.59 GB (includes the vault) |
+| Streaming FULL import of MKR-1 | ≈ 3.5–4 min, peak ≈ 180 MB |
+| DELTA application (602 judgments) | ≈ 6.5–9 min. Slower than a FULL import, because the full state is reconstructed and re-verified |
+| PostgreSQL staging of a generation | ≈ 1.5–2 min |
+| Web start (load, re-hash, index) | ≈ 35–66 s, depending on engine |
+| Live switch between generations | ≈ 36–57 s, of which only ≈ 4–5 s with admission stopped. The old generation serves during PREPARE |
+| Peak web memory during a switch | ≈ 2.2–2.4 GB, because both generations are resident |
+| Backup / verify-backup | ≈ 35 s / 6 s |
+| Restore into a fresh install, end to end | ≈ 12 min: restore ≈ 1.5 min, then re-import and staging of both retained generations from release media ≈ 10 min, recover ≈ 6 s |
+| Rollback to the previous generation | ≈ 48 s |
+
+**Restore needs the release media.** The site does not keep release media itself (S4-01 remainder). Restoring requires the FULL media of every retained generation, plus the DELTA media of any generation that was applied from a DELTA. Keep them with the backup set.
