@@ -12,6 +12,9 @@
     python -m mimamsa_kbuild build-model-release --pack <dir> --model-dir <dir> --release-id <id> --release-sequence <n>
                                    --out <dir> --dev-key <file> [--model-manifest <json>] [--model-id <label>]
                                    DEVELOPMENT intelligence release signed under purpose "model" (B10; production refuses it)
+    python -m mimamsa_kbuild real-corpus --dry-run --hf-cache <dir> [--revision <40-hex>] --out-json <f> [--out-md <f>]
+                                   S4-03 step 1: population counts at the canonical head (metadata only, read-only;
+                                   the revision is recorded, never pinned)
 
 Outputs go under --out-root (never into the repository). Exit codes: 0 built, 2 refused, 1 usage or internal error.
 """
@@ -190,6 +193,28 @@ def stage_import(bundle: Path, trust: Path, site: Path) -> dict:
             "seconds": round(time.perf_counter() - t0, 1)}
 
 
+def _real_corpus(a) -> int:
+    if not a.dry_run:
+        print(json.dumps({"outcome": "REFUSED", "code": "DRY_RUN_ONLY",
+                          "message": "real-corpus implements --dry-run only; a real build runs `build --spec` on a pinned revision"}), file=sys.stderr)
+        return 2
+    from datetime import datetime, timezone
+
+    from .population import dry_run, render_markdown
+    try:
+        res = dry_run(cache_root=a.hf_cache.resolve(), revision=a.revision,
+                      now=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    except BuildRefused as exc:
+        print(json.dumps({"outcome": "REFUSED", **exc.as_dict()}, indent=1), file=sys.stderr)
+        return 2
+    a.out_json.write_text(json.dumps(res, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    if a.out_md:
+        a.out_md.write_text(render_markdown(res), encoding="utf-8", newline="\n")
+    print(json.dumps({"outcome": "DRY_RUN", "revision": res["revision"]["commit"], "canonical": res["canonical"]["documents"],
+                      "eligible": res["eligible"]["documents"]}, indent=1))
+    return 0
+
+
 def _areas(files):
     areas: dict[str, int] = {}
     for f in files:
@@ -241,7 +266,15 @@ def main(argv=None) -> int:
     si.add_argument("--bundle", type=Path, required=True)
     si.add_argument("--trust", type=Path, required=True, help="the build's development trust list (S8/dev-trust/trust_list.json)")
     si.add_argument("--site", type=Path, required=True, help="a NEW, isolated site directory (never an operational site)")
+    rc = sub.add_parser("real-corpus", help="S4-03 population dry run (metadata only; records the revision, never pins it)")
+    rc.add_argument("--dry-run", action="store_true", help="required: only the dry run is implemented here (a build uses `build --spec`)")
+    rc.add_argument("--hf-cache", type=Path, required=True)
+    rc.add_argument("--revision", help="a 40-hex commit id; default: resolve the dataset's main branch once and record it")
+    rc.add_argument("--out-json", type=Path, required=True)
+    rc.add_argument("--out-md", type=Path)
     a = ap.parse_args(argv)
+    if a.cmd == "real-corpus":
+        return _real_corpus(a)
     if a.cmd == "stage-import":
         print(json.dumps(stage_import(a.bundle, a.trust, a.site), indent=1, sort_keys=True))
         return 0

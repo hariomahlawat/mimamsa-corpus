@@ -1,5 +1,26 @@
 # Progress
 
+## 2026-12-06 — C16 Tranche B completion: Stage 4 integration and MKR-1 full-corpus release (development)
+
+- **Stage 4 integration.**
+  - Branch `claude/c16-s4-integration` merges #98, #99 and #100 (draft PR #101). CI is green on Linux and Windows.
+  - The one semantic conflict is fixed: offline-kit media now carry the DELTA bundles.
+- **MKR-1 build.**
+  - `R16-real-full-f8a46dfa-20261205-d4b30c9c`, built from the pinned HF revision `f8a46dfa`.
+  - All 4,314 selected documents are accounted for: 4,302 served, and 12 truncated preserved originals excluded.
+  - An independent clean rebuild is byte-identical.
+- **Commissioning.** 124/124 on an isolated development install.
+- **Performance.** Load tests at 1/10/25 users, 0 errors. The disk engine meets ADR-0007's search target at full corpus.
+- **DELTA at scale.** Byte-identical to a FULL import except provenance; 5/5 refusals.
+- **Operations at scale.** Switch, backup, restore, rollback: 376/376.
+- **P1 defect fixed (MKR1-ACT-01).** The live switch fenced its own writer at full scale; fixed with a writer keep-alive. **Independent review required.**
+- **Package.** `docs/architecture/c16/CYCLE16_COMPLETION_REPORT.md`, `CYCLE16_COMPLETION.json` and `CYCLE16_CORRECTIVE_ACTION_REGISTER.md`.
+- **Not done.** Independent acceptance, legal approval, target-host commissioning and merging are all outstanding. No HF writes. Every FG gate stays OPEN.
+- **Next.**
+  - Independent reviews: #97, OG-6, MKR1-ACT-01.
+  - Owner decisions: re-acquire the 12 truncated originals; the disk-engine default; designate the target host.
+  - Then the controlled offline commissioning milestone, and the Codex handover (plan prepared, not started).
+
 ## 2026-11-27 — C16 Tranche B Stage 2, B02: build pipeline skeleton
 
 - `python -m mimamsa_kbuild build --spec <spec>` (app/kbuild): stages S0-S9 with chained stage manifests, the

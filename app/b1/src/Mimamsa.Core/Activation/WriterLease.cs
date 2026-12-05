@@ -168,6 +168,45 @@ public sealed class WriterLease : IDisposable
         WriteRecord(_site, rec with { Heartbeat = _clock() });
     });
 
+    /// C16 MKR-1 (MKR1-ACT-01): keep this live writer's heartbeat fresh while it waits on a bounded call made OUTSIDE the
+    /// guard (participant PREPARE, staging-evidence re-validation). At full-corpus scale those calls exceed
+    /// StaleAfterSeconds, after which the writer fenced itself (NOT_LOCK_HOLDER) although it never stopped holding the
+    /// lock. Every beat is the ordinary authorised Heartbeat(): holder, session, epoch and freshness are re-checked under
+    /// the guard, so a keep-alive can never revive a lease that is already stale or taken over. The first refused beat
+    /// stops it and the next fenced step refuses exactly as before. A dead process cannot beat, so takeover of a dead
+    /// writer is unchanged. Brief guard sections inside the scope are fine (a coinciding beat waits up to GuardTimeout);
+    /// a guard section longer than GuardTimeout makes that beat LOCK_CONTENDED, which stops the keep-alive (fails closed).
+    public IDisposable KeepAlive(TimeSpan? period = null)
+    {
+        var every = period ?? TimeSpan.FromSeconds(Math.Max(1, _staleAfter / 3));
+        return new KeepAliveScope(this, every);
+    }
+
+    sealed class KeepAliveScope : IDisposable
+    {
+        readonly CancellationTokenSource _stop = new();
+        readonly Thread _t;
+        public KeepAliveScope(WriterLease lease, TimeSpan every)
+        {
+            lease.Heartbeat();   // beat now (refused, i.e. fenced, if this writer is no longer the fresh holder)
+            _t = new Thread(() =>
+            {
+                while (!_stop.Token.WaitHandle.WaitOne(every))
+                {
+                    try { lease.Heartbeat(); }
+                    catch (ActivationRefused) { return; }   // lost or stale: stop; the next fenced step refuses
+                }
+            }) { IsBackground = true, Name = "activation-writer-keepalive" };
+            _t.Start();
+        }
+        public void Dispose()
+        {
+            _stop.Cancel();
+            _t.Join();
+            _stop.Dispose();
+        }
+    }
+
     public void Release()
     {
         try

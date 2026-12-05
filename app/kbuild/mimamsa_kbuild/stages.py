@@ -1087,6 +1087,15 @@ def s9_verify(ctx: BuildContext, work: Path) -> None:
         if got != want:
             diff = sorted(set(got.items()) ^ set(want.items()))[:20]
             _refuse("BUILD_DELTA_APPLY", "base + delta does not reproduce the full state", "S9", [{"path": p} for p, _ in diff])
+        # C16 S4-01: the site rebuilds the FULL-state manifest from the delta and its base (`delta.full_manifest`); it
+        # must be the build's own full-state KNOWLEDGE_RELEASE.json byte for byte, and must verify against the state
+        full_bytes = (full_dir / "KNOWLEDGE_RELEASE.json").read_bytes()
+        inv = deltamod.full_manifest(dm, base_m)
+        if deltamod.manifest_bytes(inv) != full_bytes:
+            _refuse("BUILD_DELTA_INVERSE", "the full-state manifest rebuilt from base + delta differs from the build's", "S9")
+        fi = deltamod.full_state_issues(tmp / "applied", inv, got)
+        if fi:
+            _refuse(fi[0]["code"], "the reconstructed state fails the full-state manifest: " + fi[0]["message"], "S9", fi)
         for c in dm["components"]:   # every shipped component's full-state digest, recomputed from the applied state
             fc = next(x for x in json.loads((full_dir / "KNOWLEDGE_RELEASE.json").read_text(encoding="utf-8"))["components"]
                       if x["kind"] == c["kind"])
@@ -1108,8 +1117,9 @@ def s9_verify(ctx: BuildContext, work: Path) -> None:
         rmtree(tmp)
     full["checks"] = {**checks, **{f"full_state.{k}": v for k, v in full["checks"].items()}}
     full.update(release_id=dm["release_id"], base=dm["base"], declared_service_level=dm["capability"]["declared_service_level"],
-                note="the site importer (B01) does not apply deltas yet (Stage 4); the full state reconstructed from base + delta "
-                     "was imported and verified instead")
+                note="S9 imports and verifies the full state reconstructed from base + delta, and checks that the site's rebuilt "
+                     "full-state manifest (delta.full_manifest) equals the build's; the site-side application itself (B01, C16 S4-01) "
+                     "is proven by app/kbuild/tests/test_s4_delta.py and the J1 journey")
     write_bytes(work / "VERIFY.json", json_pretty(full))
 
 

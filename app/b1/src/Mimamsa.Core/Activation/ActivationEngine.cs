@@ -163,6 +163,20 @@ public sealed class ActivationEngine : IDisposable
         }
         p.UnionWith(pinned);
         if (_o.RecoveryTarget is { } rt && _cat.Installed().Contains(rt)) p.Add(rt);
+        // C16 S4-01 (arch 8.4, D6): the base of a DELTA-imported generation that is staged (never activated) or activating
+        // stays protected: the delta was bound to it, and a rollback or re-import may need it until the delta is active.
+        var activated = new HashSet<string>(StringComparer.Ordinal) { _s.ReadInit().knowledge };
+        var activating = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var t in j.Transactions)
+        {
+            var b = j.Begin(t);
+            if (b.Target != "KNOWLEDGE") continue;
+            if (j.Has(t, "DECIDED")) activated.Add(b.To!);
+            if (!j.Has(t, "OPEN") && !j.Has(t, "ABORTED")) activating.Add(b.To!);
+        }
+        foreach (var g in _cat.Present())
+            if ((!activated.Contains(g) || activating.Contains(g)) && _cat.DeltaBase(g) is { } baseGen)
+                p.Add(baseGen);
         return p;
     }
 
@@ -251,6 +265,15 @@ public sealed class ActivationEngine : IDisposable
         // C16 Stage 3: the participant loads and verifies the target's services beside the serving ones first. A failure
         // (or an exceeded residency budget) refuses the transition here: nothing is journaled, admission never stopped,
         // and the old generation keeps serving.
+        // MKR1-ACT-01: PREPARE, ENTER_SWITCHING and the evidence re-validation can together outlast StaleAfterSeconds at
+        // full-corpus scale. ONE keep-alive scope spans them (an earlier per-call scope left an unbeaten gap between the
+        // calls), beats once immediately, and ends before DECIDED. Every beat is the authorised Heartbeat(), so fencing is
+        // unchanged; the BEGIN step inside the span holds the guard for milliseconds (a coinciding beat just waits).
+        var keep = Lease.KeepAlive();
+        bool keeping = true;
+        void EndKeepAlive() { if (keeping) { keeping = false; keep.Dispose(); } }
+        try
+        {
         PrepareAck prep;
         try { prep = _o.Participant.Prepare(txn, target, to, Lease.Epoch); }
         catch (ParticipantUnavailableException e) { throw new ActivationRefused("PARTICIPANT_UNAVAILABLE", "no PREPARED: " + e.Message); }
@@ -284,7 +307,9 @@ public sealed class ActivationEngine : IDisposable
             Step("BEGIN");
             // C16-CP1-02: the staging evidence is re-validated (every bound file re-hashed, staged rows re-digested in the
             // database, production mode) immediately before DECIDED; a failure aborts the transaction, nothing changes.
-            if (target == "KNOWLEDGE" && EvidenceProblem(to) is { } why)
+            string? why = target == "KNOWLEDGE" ? EvidenceProblem(to) : null;
+            EndKeepAlive();
+            if (why is not null)
             {
                 Lease.Authorised(() =>
                 {
@@ -301,6 +326,8 @@ public sealed class ActivationEngine : IDisposable
             Lease.Authorised(() => _s.WriteMarker(SiteState.OPEN));
         }
         finally { SiteInspector.Exit(_s.Root); }
+        }
+        finally { EndKeepAlive(); }
         TryOpenParticipant(txn);
         Log($"OPEN {txn} {target} -> {to}");
         return txn;

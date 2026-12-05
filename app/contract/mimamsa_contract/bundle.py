@@ -129,10 +129,14 @@ def validate_bundle(root: Path | str, *, trust_list: TrustList | None = None, tr
                     mode: str = "production", allow_unsigned_dev: bool = False,
                     register: RestrictedRegister | None = None, app_version: str | None = None,
                     current_release_sequence: int | None = None, rollback: bool = False,
-                    trusted_ledger_head: str | None = None, today=None) -> ValidationReport:
+                    trusted_ledger_head: str | None = None, today=None, record_store=None) -> ValidationReport:
     """current_release_sequence is mandatory in production (0 for a first installation) unless rollback=True.
     today is the site's trusted date for key validity. Importers should copy the bundle into a private, ACL'd folder
-    before calling this, so the verified bytes cannot change underneath."""
+    before calling this, so the verified bytes cannot change underneath.
+
+    record_store (C16 S4-02): a `recordstore.RecordStore`. Step 5 then streams the record files one line at a time and
+    keeps the validated lines on disk instead of in memory; the issue list is identical (tests/test_s4_streaming.py runs
+    both on every fixture). Without it, this function is the unchanged in-memory reference."""
     root = Path(root)
     report = ValidationReport()
     if mode not in ("production", "development"):
@@ -268,6 +272,9 @@ def validate_bundle(root: Path | str, *, trust_list: TrustList | None = None, tr
     banner = manifest.get("candidate_banner") or {}
     if ledger == 0 and banner.get("required") is not True:
         report.add(Issue("BANNER_REQUIRED", "candidate banner must be required while AUTH-LEDGER is at version 0", MANIFEST))
+    if record_store is not None:   # C16 S4-02: the same checks, the same issues in the same order, bounded memory
+        records_streaming(root, listed, entries, manifest, ledger, reg, report, record_store)
+        return report
     by_kind: dict[str, list[tuple[str, dict]]] = {k: [] for k in LOAD_ORDER}
     total = 0
     for rel, f in sorted(listed.items()):
@@ -336,6 +343,176 @@ def validate_bundle(root: Path | str, *, trust_list: TrustList | None = None, tr
                     if a.get("source_copy_sha256") not in ctx.copy_shas:
                         report.add(Issue("DANGLING_ANCHOR", "anchor refers to a source copy not in this bundle", where))
     return report
+
+
+def validate_reconstructed(root: Path | str, manifest: dict, entries: dict[str, str], *, register: RestrictedRegister | None = None,
+                           record_store=None) -> ValidationReport:
+    """C16 S4-01: the state-level checks of `validate_bundle` (steps 2, 4 and 5, and the manifest/checksum agreement of
+    step 3) on a FULL state the site rebuilt from a signature-verified base release and a signature-verified DELTA.
+    `entries` is the rebuilt state's path -> sha256 (computed while rebuilding); `manifest` the rebuilt v1 manifest.
+    The transport-level checks (signature, signer identity, compatibility, sequence) ran on the signed delta itself."""
+    root = Path(root)
+    report = ValidationReport()
+    try:
+        reg = register or load_register()
+    except RestrictedConfigError as exc:
+        report.add(Issue("RESTRICTED_CONFIG_MISSING", str(exc)))
+        return report
+    on_disk = set()
+    for p in root.rglob("*"):
+        rel = p.relative_to(root).as_posix()
+        if is_link_or_reparse(p):
+            report.add(Issue("SYMLINK_IN_BUNDLE", "symbolic links, junctions and reparse points are not allowed", rel))
+            continue
+        if p.is_file():
+            on_disk.add(rel)
+    for rel in sorted(set(entries) | on_disk):
+        reason = path_hazard(rel)
+        if reason:
+            report.add(Issue("PATH_HAZARD", f"unsafe path ({reason})", rel))
+        if rel.casefold().startswith("sessions/"):
+            report.add(Issue("WORKING_DOCUMENT_IN_BUNDLE", "working-session files (layer 9) are never exchanged", rel))
+        if rel.casefold().startswith(RESERVED_PATH_PREFIXES):
+            report.add(Issue("RESERVED_NAMESPACE", "path is in a reserved site-only namespace (agent/private/workflow/claim/policy state)", rel))
+    for a, b in case_collisions(sorted(set(entries) | on_disk)):
+        report.add(Issue("CASE_COLLISION", "paths differ only by case (alias on NTFS)", f"{a} | {b}"))
+    for rel in sorted(on_disk - set(entries)):
+        report.add(Issue("UNLISTED_FILE", "file present but not in the rebuilt state", rel))
+    for rel, digest in sorted(entries.items()):
+        fp = root / rel
+        if path_hazard(rel) or not fp.is_file():
+            if not path_hazard(rel):
+                report.add(Issue("MISSING_FILE", "rebuilt state lists a file that is absent", rel))
+            continue
+        report.checked_files += 1
+        if sha256_file(fp) != digest:
+            report.add(Issue("CHECKSUM_MISMATCH", "sha256 differs from the rebuilt state", rel))
+    if report.errors:
+        return report
+    listed = {}
+    for f in manifest.get("files", []):
+        rel = f.get("path", "")
+        listed[rel] = f
+        if entries.get(rel) and entries[rel] != f.get("sha256"):
+            report.add(Issue("MANIFEST_SUMS_DISAGREE", "manifest sha256 differs from the rebuilt state", rel))
+        if rel not in entries:
+            report.add(Issue("MANIFEST_FILE_NOT_IN_SUMS", "manifest lists a file outside the rebuilt state", rel))
+    rm = manifest.get("restricted_material") or {}
+    if rm.get("config_sha256") != reg.config_sha256:
+        report.add(Issue("RESTRICTED_CONFIG_DRIFT", "bundle was built against a different restricted-material register", MANIFEST))
+    missing_ids = reg.restriction_ids - set(rm.get("restriction_ids_applied", []))
+    if missing_ids:
+        report.add(Issue("RESTRICTED_IDS_NOT_APPLIED", f"register entries not applied: {sorted(missing_ids)}", MANIFEST))
+    for rel, digest in entries.items():
+        reason = reg.match(sha256=digest, path=rel)
+        if reason:
+            report.add(Issue("RESTRICTED_MATERIAL", f"bundle file must be excluded ({reason})", rel))
+    hit = reg.deep_match(manifest)
+    if hit:
+        report.add(Issue("RESTRICTED_MATERIAL", f"manifest field {hit[0]} refers to restricted material", MANIFEST))
+    ledger = manifest.get("auth_ledger_version")
+    banner = manifest.get("candidate_banner") or {}
+    if ledger == 0 and banner.get("required") is not True:
+        report.add(Issue("BANNER_REQUIRED", "candidate banner must be required while AUTH-LEDGER is at version 0", MANIFEST))
+    if record_store is None:
+        from .recordstore import RecordStore
+        import tempfile
+        with tempfile.TemporaryDirectory(prefix="mimamsa-records-") as d:
+            with RecordStore(Path(d) / "records.sqlite") as store:
+                records_streaming(root, listed, entries, manifest, ledger, reg, report, store)
+    else:
+        records_streaming(root, listed, entries, manifest, ledger, reg, report, record_store)
+    return report
+
+
+def _ctx_add(ctx: BundleContext, kind: str, rec: dict) -> None:
+    """Pass-1 context, record by record. The reference builds the same context kind by kind; every member is a set or
+    a last-wins mapping within one kind, read only by membership or lookup, so the result is the same."""
+    if kind == "appointment_record":
+        ctx.appointments[rec.get("appointment_id")] = rec
+    elif kind == "approval_record":
+        ctx.approvals[rec.get("approval_record_id")] = rec
+    elif kind == "reviewed_record":
+        ctx.reviews[rec.get("review_record_id")] = rec
+    elif kind == "document":
+        ctx.doc_ids.add(rec.get("doc_id"))
+        ctx.copy_shas.add((rec.get("source_copy") or {}).get("sha256"))
+        gitc = ((rec.get("provenance") or {}).get("git") or {}).get("commit")
+        if gitc:
+            for k in (rec.get("doc_id"), (rec.get("source_copy") or {}).get("sha256")):
+                ctx.subject_commits.setdefault(k, set()).add(gitc)
+    elif kind == "derived_text":
+        ctx.derivatives.add((rec.get("source_copy_sha256"), (rec.get("pipeline") or {}).get("name"),
+                             (rec.get("pipeline") or {}).get("version"), rec.get("text_sha256")))
+    elif kind == "candidate":
+        cid = rec.get("candidate_id")
+        ctx.candidate_ids.add(cid)
+        ex = rec.get("extractor") or {}
+        ctx.subject_commits.setdefault(cid, set()).add(ex.get("artefact_commit"))
+        if ex.get("author_id"):
+            ctx.subject_authors[cid] = ex["author_id"]
+
+
+def records_streaming(root: Path, listed: dict, entries: dict, manifest: dict, ledger, reg, report: ValidationReport, store) -> None:
+    """Step 5 of `validate_bundle` with bounded memory. Pass 1 reads each record file line by line (hashing the file as
+    it goes: bytes that changed since step 2 are a CHECKSUM_MISMATCH, never silently used), reports the same
+    line-level issues in the same order, stores each parsed line in `store` and builds the cross-record context. Pass 2
+    replays the stored records in LOAD_ORDER, one at a time, through the same record rules."""
+    ctx = BundleContext(ledger_version=ledger if isinstance(ledger, int) else None)
+    total = 0
+    for rel, f in sorted(listed.items()):
+        kind = KIND_FOR_FILE.get(f.get("kind"))
+        if not kind or not (root / rel).is_file() or path_hazard(rel):
+            continue
+        h, complete = hashlib.sha256(), True
+        with (root / rel).open("rb") as fh:
+            for n, raw in enumerate(fh, 1):
+                h.update(raw)
+                where = f"{rel}:{n}"
+                if len(raw) > MAX_LINE_BYTES:
+                    report.add(Issue("RECORD_TOO_LARGE", "JSONL line exceeds size cap", where))
+                    continue
+                if not raw.strip():
+                    continue
+                total += 1
+                if total > MAX_RECORDS:
+                    report.add(Issue("TOO_MANY_RECORDS", "record count cap exceeded", rel))
+                    complete = False
+                    break
+                try:
+                    rec = strict_loads(raw.decode("utf-8"))
+                except (UnicodeDecodeError, json.JSONDecodeError, DuplicateKeyError) as exc:
+                    report.add(Issue("JSONL_MALFORMED", str(exc)[:200], where))
+                    continue
+                key = rec.get("doc_id") if kind == "document" and isinstance(rec, dict) and isinstance(rec.get("doc_id"), str) else None
+                store.add(kind, rel, n, raw, key)
+                if isinstance(rec, dict):
+                    _ctx_add(ctx, kind, rec)
+                elif kind != "publication_record":   # the reference's context step fails on a non-object line the same way
+                    raise AttributeError(f"'{type(rec).__name__}' object has no attribute 'get'")
+        if complete and entries.get(rel) and h.hexdigest() != entries[rel]:
+            report.add(Issue("CHECKSUM_MISMATCH", "sha256 differs from SHA256SUMS (changed while records were read)", rel))
+    store.seal()
+    pinned = manifest.get("pinned") or {}
+    ctx.release_commits = {c for c in [pinned.get("tools_commit"), *(pinned.get("artefact_commits") or {}).values()] if c}
+    seen_docs: set = set()
+    for kind in LOAD_ORDER:
+        for file, line, raw in store.iter_kind(kind):
+            where = f"{file}:{line}"
+            rec = strict_loads(raw.decode("utf-8"))
+            report.checked_records += 1
+            report.extend(record_issues(kind, rec, reg, where, ctx.ledger_version, ctx))
+            if kind == "document":
+                did = rec.get("doc_id")
+                if did in seen_docs:
+                    report.add(Issue("DUPLICATE_DOC_ID", f"{did} appears twice", where))
+                seen_docs.add(did)
+            elif kind == "candidate":
+                if rec.get("source_doc_id") not in ctx.doc_ids:
+                    report.add(Issue("DANGLING_CANDIDATE", "candidate refers to a document not in this bundle", where))
+                for a in rec.get("anchors", []):
+                    if a.get("source_copy_sha256") not in ctx.copy_shas:
+                        report.add(Issue("DANGLING_ANCHOR", "anchor refers to a source copy not in this bundle", where))
 
 
 def _ver(v: str) -> tuple[int, int, int]:

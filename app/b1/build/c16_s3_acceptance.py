@@ -7,6 +7,8 @@ locally against the real 290 build (REAL-SAMPLE level; never in CI, never in git
         --work <dir outside the repo> [--older <older bundle>] [--level FIXTURE|REAL-SAMPLE] [--out <json>]
     python -I app/b1/build/c16_s3_acceptance.py real-sample --build <kbuild build dir> --key <dev key file> --work <dir>
         [--configuration Release] [--evidence <json>]
+    python -I app/b1/build/c16_s3_acceptance.py mkr1-ops --base-build <FULL build dir> --delta-build <DELTA build dir>
+        --key <dev key file> --work <dir> [--configuration Release] [--evidence <json>] [--level <label>]
 
 Every variant is made in a fresh directory under --work. Files are HARD-LINKED from the bundle (no copy of the corpus)
 and a file that a variant changes is first UNLINKED and then written anew, so the source bundle is never modified
@@ -282,7 +284,7 @@ def cmd_real_sample(a) -> int:
     build = Path(a.build).resolve()
     bundle, trust = build / "S8" / "bundle", build / "S8" / "dev-trust" / "trust_list.json"
     t0 = time.perf_counter()
-    ref = refusals(bundle, trust, Path(a.key), work / "refusals", None, "REAL-SAMPLE") if not a.skip_refusals else None
+    ref = refusals(bundle, trust, Path(a.key), work / "refusals", None, (a.level or "REAL-SAMPLE").split(":")[0]) if not a.skip_refusals else None
     ref_ms = int((time.perf_counter() - t0) * 1000)
     verify = json.loads((build / "S9" / "VERIFY.json").read_text(encoding="utf-8"))
     rel = json.loads((bundle / "RELEASE.json").read_text(encoding="utf-8"))
@@ -291,6 +293,8 @@ def cmd_real_sample(a) -> int:
            "contracts": str(REPO / "app" / "contract" / "fixtures" / "c16" / "v2_1" / "component_contracts"),
            "releases": {"R": {"release_id": rel["release_id"], "release_sequence": rel["release_sequence"], "bundle": str(bundle), "trust": str(trust),
                              "expected_activation": verify.get("expected_activation")}}}
+    level = a.level or "REAL-SAMPLE: the real 290-document kbuild build (development-signed, S3-A), local host only; not full-corpus"
+    ctx["acceptance_level"] = level
     (work / "context.json").write_text(json.dumps(ctx, indent=1, sort_keys=True), encoding="utf-8")
     env = dict(os.environ, MIMAMSA_S3ACC_REAL_CONTEXT=str(work / "context.json"))
     cmd = ["dotnet", "test", str(REPO / "app" / "b1" / "tests" / "Mimamsa.Tests"), "-c", a.configuration, "--no-build", "-nologo",
@@ -300,7 +304,7 @@ def cmd_real_sample(a) -> int:
     (work / "real-sample-journey.log").write_text(p.stdout + p.stderr, encoding="utf-8")
     journey_ms = int((time.perf_counter() - t1) * 1000)
     res = json.loads(Path(ctx["results"]).read_text(encoding="utf-8")) if Path(ctx["results"]).is_file() else {}
-    ev = {"acceptance_level": "REAL-SAMPLE: the real 290-document kbuild build (development-signed, S3-A), local host only; not full-corpus",
+    ev = {"acceptance_level": level,
           "release": {k: ctx["releases"]["R"][k] for k in ("release_id", "release_sequence")},
           "refusals": ref, "timings_ms": {"refusal_matrix": ref_ms, "journey_process": journey_ms}, "journey": res,
           "journey_exit_code": p.returncode}
@@ -320,6 +324,76 @@ def cmd_real_sample(a) -> int:
     return 0 if ok else 2
 
 
+# ------------------------------------------------------------------------------------------------ MKR-1 operations
+
+def _release_entry(build: Path) -> dict:
+    bundle, trust = build / "S8" / "bundle", build / "S8" / "dev-trust" / "trust_list.json"
+    rel = json.loads((bundle / "RELEASE.json").read_text(encoding="utf-8"))
+    verify = build / "S9" / "VERIFY.json"
+    expected = json.loads(verify.read_text(encoding="utf-8")).get("expected_activation") if verify.is_file() else None
+    return {"release_id": rel["release_id"], "release_sequence": rel["release_sequence"], "bundle": str(bundle), "trust": str(trust),
+            "expected_activation": expected}
+
+
+def cmd_mkr1_ops(a) -> int:
+    """C16 MKR-1: release activation/switching, DELTA application, backup, restore, withdrawal and rollback measured at
+    FULL-CORPUS scale on an ISOLATED development install, through the C# journey S3cRestoreJourneyTests.Mkr1ScaleOperations.
+    B = the FULL base build, D = the DELTA build on B (its S8/bundle IS the delta bundle; no FULL D bundle is needed).
+    Local only; disposable c16s3c_* databases and roles; development keys; nothing published."""
+    work = Path(a.work).resolve()
+    if REPO in work.parents or work == REPO:
+        raise SystemExit("--work must be outside the repository")
+    work.mkdir(parents=True, exist_ok=True)
+    for k in ("MIMAMSA_TEST_DB", "MIMAMSA_PG_BIN"):
+        if not os.environ.get(k):
+            raise SystemExit(f"{k} is required")
+    if not Path(a.key).is_file():
+        raise SystemExit("--key must name the development release key file")
+    base_build, delta_build = Path(a.base_build).resolve(), Path(a.delta_build).resolve()
+    b, d = _release_entry(base_build), _release_entry(delta_build)
+    dk = json.loads((Path(d["bundle"]) / "KNOWLEDGE_RELEASE.json").read_text(encoding="utf-8")) \
+        if (Path(d["bundle"]) / "KNOWLEDGE_RELEASE.json").is_file() else {}
+    base_id = (dk.get("base") or {}).get("base_release_id")
+    if base_id != b["release_id"]:
+        raise SystemExit(f"--delta-build is not a DELTA on --base-build (base_release_id {base_id!r})")
+    d["delta"] = {"bundle": d["bundle"], "base": "B", "policy": "active"}
+    level = a.level or "FULL-CORPUS: MKR-1 operations (activation/switch, DELTA, backup, restore, withdrawal, rollback) on an isolated development install; development-signed; not the owner's offline host"
+    ctx = {"work": str(work), "results": str(work / "mkr1-ops-results.json"), "python": sys.executable,
+           "driver": str(Path(__file__).resolve().parent / "c16_s3c_restore.py"), "register": str(REGISTER_PATH),
+           "contracts": str(REPO / "app" / "contract" / "fixtures" / "c16" / "v2_1" / "component_contracts"),
+           "releases": {"B": b, "D": d}, "acceptance_level": level}
+    (work / "context.json").write_text(json.dumps(ctx, indent=1, sort_keys=True), encoding="utf-8")
+    env = dict(os.environ, MIMAMSA_MKR1_OPS_CONTEXT=str(work / "context.json"))
+    cmd = ["dotnet", "test", str(REPO / "app" / "b1" / "tests" / "Mimamsa.Tests"), "-c", a.configuration, "--no-build", "-nologo",
+           "--filter", "FullyQualifiedName~S3cRestoreJourneyTests.Mkr1ScaleOperations", "--logger", "console;verbosity=normal"]
+    t1 = time.perf_counter()
+    try:
+        p = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=4 * 3600)
+        rc, out = p.returncode, p.stdout + p.stderr
+    except subprocess.TimeoutExpired as exc:
+        rc, out = -1, f"journey timed out after {exc.timeout} s\n" + ((exc.stdout or b"").decode("utf-8", "replace") if isinstance(exc.stdout, bytes) else (exc.stdout or ""))
+    (work / "mkr1-ops-journey.log").write_text(out, encoding="utf-8")
+    journey_ms = int((time.perf_counter() - t1) * 1000)
+    res = json.loads(Path(ctx["results"]).read_text(encoding="utf-8")) if Path(ctx["results"]).is_file() else {}
+    ev = {"acceptance_level": level,
+          "releases": {k: {x: v[x] for x in ("release_id", "release_sequence", "expected_activation")} for k, v in ctx["releases"].items()},
+          "delta": {"base": "B", "policy": "active", "applied_without_comparison_copy": True},
+          "timings_ms": {"journey_process": journey_ms}, "journey": res, "journey_exit_code": rc}
+    text = json.dumps(ev, indent=1, sort_keys=True)
+    (work / "mkr1-ops-evidence.json").write_text(text, encoding="utf-8")
+    if a.evidence:
+        Path(a.evidence).parent.mkdir(parents=True, exist_ok=True)
+        clean = text
+        for s in (str(work), str(base_build), str(delta_build), str(REPO)):
+            clean = clean.replace(s.replace("\\", "\\\\"), "<path>").replace(s, "<path>")
+        Path(a.evidence).write_text(clean + "\n", encoding="utf-8")
+    ok = rc == 0
+    print(json.dumps({"ok": ok, "journey_exit": rc, "checks": len(res.get("checks", {}))}))
+    if not ok:
+        print(out[-6000:])
+    return 0 if ok else 2
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -329,7 +403,7 @@ def main(argv=None) -> int:
     r.add_argument("--key", required=True)
     r.add_argument("--work", required=True)
     r.add_argument("--older")
-    r.add_argument("--level", default="FIXTURE", choices=["FIXTURE", "SYNTHETIC", "REAL-SAMPLE"])
+    r.add_argument("--level", default="FIXTURE", choices=["FIXTURE", "SYNTHETIC", "REAL-SAMPLE", "FULL-CORPUS"])
     r.add_argument("--out")
     s = sub.add_parser("real-sample")
     s.add_argument("--build", required=True)
@@ -338,7 +412,18 @@ def main(argv=None) -> int:
     s.add_argument("--configuration", default="Release")
     s.add_argument("--evidence")
     s.add_argument("--skip-refusals", action="store_true")
+    s.add_argument("--level", help="evidence level label, e.g. FULL-CORPUS (default: the REAL-SAMPLE 290 label)")
+    m = sub.add_parser("mkr1-ops", help="C16 MKR-1: full-corpus activation/DELTA/backup/restore/withdrawal/rollback journey")
+    m.add_argument("--base-build", required=True, help="kbuild build dir of the FULL base release B")
+    m.add_argument("--delta-build", required=True, help="kbuild build dir of the DELTA release D on B")
+    m.add_argument("--key", required=True, help="development release key file (checked to exist; never printed)")
+    m.add_argument("--work", required=True)
+    m.add_argument("--configuration", default="Release")
+    m.add_argument("--evidence")
+    m.add_argument("--level", help="evidence level label (default: FULL-CORPUS)")
     a = ap.parse_args(argv)
+    if a.cmd == "mkr1-ops":
+        return cmd_mkr1_ops(a)
     return cmd_refusals(a) if a.cmd == "refusals" else cmd_real_sample(a)
 
 

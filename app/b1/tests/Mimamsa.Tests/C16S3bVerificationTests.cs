@@ -17,15 +17,17 @@ namespace Mimamsa.Tests;
 
 /// Deterministic stand-in for an embedding model (tests only): a unit vector from SHA-256 of the input. Counts calls so
 /// tests can prove the verifier embeds only the sample, never the corpus.
-public sealed class HashEmbedder(string modelSha256, int dim = 8, double noise = 0) : IPassageEmbedder
+public sealed class HashEmbedder(string modelSha256, int dim = 8, double noise = 0, string pooling = "mean") : IPassageEmbedder
 {
     public string ModelSha256 => modelSha256;
     public int Dim => dim;
+    /// C16 S4 pooling-extension proposal tests: a non-mean pooling gives different vectors (mean is unchanged).
+    public string Pooling => pooling;
     public int Calls;
     public float[] EmbedOne(string input, int maxTokens)
     {
         Interlocked.Increment(ref Calls);
-        var h = SHA256.HashData(Encoding.UTF8.GetBytes(modelSha256 + "|" + input));
+        var h = SHA256.HashData(Encoding.UTF8.GetBytes(modelSha256 + "|" + (pooling == "mean" ? "" : pooling + "|") + input));
         var v = new float[dim];
         for (int i = 0; i < dim; i++) v[i] = h[i % 32] - 127.5f + (float)(noise * i);
         var n = (float)Math.Sqrt(v.Sum(x => (double)x * x));
