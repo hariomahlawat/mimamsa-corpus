@@ -28,6 +28,31 @@ the outcome rule refuses with `UNCALIBRATED_IN_PRODUCTION` — the 2.1 rule is u
 seconds at this scale. Switching GRAPH to the sampled check alone (to avoid the full GraphBuilder run at scale) is an
 owner decision that depends on the calibration (see the study). The sampled check runs in addition today.
 
+## 1a. Owner safeguard SG: no silent site embedding (follow-up)
+
+- With activation enabled, the web service gets passage vectors **only** through `VerifiedVectors.Load` ->
+  `DenseIndex.FromVerifiedPack`. That applies at start-up and in S3-D's `LoadSlot` (the in-process swap's PREPARE path);
+  `origin/claude/c16-s3d-runtime` @ `6e59eb2b` is merged.
+- The sources, in order:
+  - the generation's own VECTOR_PACK, where the staging marker says `state:VECTOR_PACK = VERIFIED`;
+  - an installed, verified model whose `vectors_for` covers the generation (`models/<id>/vectors/<gen>.mimvec` plus params, with the digest recorded at staging).
+- At load, these checks run again: trailer, model identity, result digest, and a vector for every indexed passage. A
+  missing, tampered or mismatched pack gives **lexical-only** service with a content-free log line. A passage is never
+  embedded.
+- **Start-up refusal.** Activation plus hybrid plus `Mimamsa:Hybrid:CacheDir` (the C15 embed-missing cache) gives
+  `SITE_EMBEDDING_REFUSED`.
+- Query embedding of the user's query stays: one call, gated per request by the pin's semantic-search availability
+  (`SearchService.SemanticAllowed`, M1/M2/K1).
+- Default mode (activation off) is unchanged. The C15 `DenseIndex.Build` path is the only remaining builder, a development
+  path. `DenseIndex` now embeds queries through `IPassageEmbedder.EmbedOne(QueryPrefix + q, 128)`, which is the same call as
+  `EmbedQuery`.
+- Tests (`C16S3bServingTests`, 4):
+  - a verified pack loads with **0 passage embeds** (the call count is asserted); the query alone is embedded, and not at all when the pin disallows it;
+  - a missing pack gives lexical-only with 0 embeds;
+  - a pack with a flipped byte (trailer), a valid pack with other vectors (digest) or a mismatched model is refused;
+  - the start-up guard, and `Program.cs` keeps exactly one `DenseIndex.Build`, on the default-mode path.
+- The real model, re-run: `FromVerifiedPack` loads 37,558 passages in 1.4 s with 0 embedded.
+
 ## 2. Shared files touched (small, listed)
 
 | File | Change |
@@ -37,7 +62,8 @@ owner decision that depends on the calibration (see the study). The sampled chec
 | `Mimamsa.Core/Search/IndexStore.cs`, `SearchIndex.cs` | `AdoptShipped` option and `Origin`; `LoadFile` / `OpenForVerification` / `WithPostings` internal hooks |
 | `Mimamsa.Core/Mimamsa.Core.csproj` | `InternalsVisibleTo C16Calibration` (bench) |
 | `Mimamsa.Hybrid/E5Embedder.cs`, `DenseIndex.cs` | `IPassageEmbedder.EmbedOne`; `FromVerifiedPack` |
-| `Mimamsa.Web/Program.cs` | one line: `AdoptShipped = conf["Mimamsa:Search:AdoptShipped"]` (default null) |
+| `Mimamsa.Web/Program.cs` | `AdoptShipped = conf["Mimamsa:Search:AdoptShipped"]` (default null); SG: `RefuseSiteEmbedding` guard, `VerifiedScorer` at start-up and in `LoadSlot` under activation |
+| `Mimamsa.Hybrid/VerifiedVectors.cs` (new), `DenseIndex.cs` | SG: verified-pack loader; query embedding through `IPassageEmbedder` |
 | `app/kbuild/mimamsa_kbuild/stages.py` | S9 calls `verify.central_b04`; two code-digest inputs (KBuildVerify, Hybrid) |
 | `app/kbuild/mimamsa_kbuild/cli.py` | `build-accel` also builds KBuildVerify; `build-vectors`, `build-model-release` |
 | `app/contract/fixtures/c16/build_fixtures_2_1.py` | writes `component_verification/golden.json` |
@@ -94,6 +120,7 @@ built here: the vectors ship in the intelligence release (arch §6 "model change
 | B1 `C16S3bRealModelTests` (real model; local only) | 1 passed |
 | CP-1 slice (CI) | green with the new `s3b_b04_*` journey checks |
 
+CI for the SG fix (code head `fcf0fb96`, all jobs green): Linux 47482018207 (pull_request), 47482015049 (push); Windows 47482018257 (pull_request), 47482015061 (push). B1 had 452 tests passing in default and in disk mode. Default-mode oracle 10/14, the unchanged baseline with hybrid off.
 CI (code head `ec86aa4c`, all jobs green): Linux 47481045403 (pull_request), 47481043856 (push); Windows 47481045482 (pull_request), 47481043817 (push). Earlier green: Linux 46106429052, Windows 46106429110 (`bf16cb54`).
 
 ## 5. Open gates

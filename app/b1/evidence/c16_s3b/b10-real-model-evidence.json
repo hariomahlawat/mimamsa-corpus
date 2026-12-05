@@ -8,7 +8,7 @@
   "development": {
     "ok": true,
     "issues": [],
-    "seconds": 40.5,
+    "seconds": 18.8,
     "model_id": "R01-c16s3b-dev-e5small-20261128-0a5b3b10",
     "model_sha256": "ca456c06b3a9505ddfd9131408916dd79290368331e7d76bb621f1cba6bc8665",
     "vectors_for": [
@@ -36,6 +36,7 @@
       "vector_packs": [
         {
           "generation": "R13-b1-sample-20261126-4b31855f",
+          "result_digest": "7fc21d7b885235ca3b793f177d670d1382fc5adea99d899c247157c24e076d6b",
           "evidence": {
             "kind": "VECTOR_PACK",
             "status": "VERIFIED",
@@ -61,9 +62,9 @@
             },
             "issues": [],
             "timings_ms": {
-              "keys_and_digests": 1997,
-              "spot_reembed": 11176,
-              "trailer": 453
+              "keys_and_digests": 762,
+              "spot_reembed": 2664,
+              "trailer": 236
             },
             "facts": {
               "keys": 34918,
@@ -97,7 +98,7 @@
   "serving": {
     "passages": 37558,
     "embedded_on_site": 0,
-    "load_ms": 2486,
+    "load_ms": 1390,
     "top1_doc": "act-air-force-1950",
     "top1_score": 0.8942
   },
@@ -136,9 +137,9 @@
     },
     "issues": [],
     "timings_ms": {
-      "manifest_and_quick_check": 250,
-      "postings": 9508,
-      "queries": 3288
+      "manifest_and_quick_check": 221,
+      "postings": 4605,
+      "queries": 1449
     },
     "facts": {
       "documents": 285,
@@ -170,8 +171,8 @@
     },
     "issues": [],
     "timings_ms": {
-      "sampled_rebuild": 1783,
-      "structural": 655
+      "sampled_rebuild": 1144,
+      "structural": 449
     },
     "facts": {
       "structural_issues": 0,
