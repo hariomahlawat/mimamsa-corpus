@@ -18,7 +18,9 @@ travels, never what is verified). `base.base_manifest_sha256` is the sha256 of t
 (the bytes its SHA256SUMS and signature cover); FLAGGED: the contract does not yet fix this definition.
 
 `apply` is the site-side application (S9 reconstructs base + delta and compares it with the full state byte for byte).
-The site importer (B01) does not import deltas yet (Stage 4, B05/B06): S9 imports the reconstructed full state.
+C16 Stage 4 (S4-01): the site importer applies a DELTA with this `apply` and rebuilds the full-state manifest with
+`full_manifest` (the exact inverse of `make_delta`; S9 refuses BUILD_DELTA_INVERSE otherwise), then verifies the state
+with `full_state_issues` (`mimamsa_importer/delta.py`).
 """
 from __future__ import annotations
 

@@ -1117,8 +1117,9 @@ def s9_verify(ctx: BuildContext, work: Path) -> None:
         rmtree(tmp)
     full["checks"] = {**checks, **{f"full_state.{k}": v for k, v in full["checks"].items()}}
     full.update(release_id=dm["release_id"], base=dm["base"], declared_service_level=dm["capability"]["declared_service_level"],
-                note="the site importer (B01) does not apply deltas yet (Stage 4); the full state reconstructed from base + delta "
-                     "was imported and verified instead")
+                note="S9 imports and verifies the full state reconstructed from base + delta, and checks that the site's rebuilt "
+                     "full-state manifest (delta.full_manifest) equals the build's; the site-side application itself (B01, C16 S4-01) "
+                     "is proven by app/kbuild/tests/test_s4_delta.py and the J1 journey")
     write_bytes(work / "VERIFY.json", json_pretty(full))
 
 
