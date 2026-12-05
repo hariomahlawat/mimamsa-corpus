@@ -1,0 +1,38 @@
+{
+ "built_on": {
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "3.13.14"
+ },
+ "commit": "be64049e6334983eb18e1414def530eabe22b3a9",
+ "configuration": "Release",
+ "contents": {
+  "Invoke-MimamsaOfflineKit.ps1": "host-side runner",
+  "bin/activation": "Mimamsa.Activation publish (win-x64, framework-dependent)",
+  "bin/web": "Mimamsa.Web publish (win-x64, framework-dependent)",
+  "media/releases": "G1..G4 development-signed releases and development trust lists (releases.json)",
+  "media/syn": "SYN fixture site (site/, fixture_map.json)",
+  "source": "git archive be64049e6334 of app, config/restricted_material.json, docs/ops/c16 (excluding app/b1/evidence, app/poc, app/design) + prebuilt source/app/b1/tests/Mimamsa.Tests/bin/Release/net10.0",
+  "wheels": "not included"
+ },
+ "created_utc": "2026-12-05T09:39:49+00:00",
+ "format": "mimamsa-offline-test-kit/1",
+ "keys": "development seed only (public test value used by the test suites); no production key",
+ "level": "FIXTURE (development keys, test data); a run on the OG-1 target host is labelled as such by the operator",
+ "never_on_the_development_host": [
+  "power-loss drill",
+  "destructive drills",
+  "installer phases (services, virtual accounts, firewall)",
+  "filled-volume VHDX preflight"
+ ],
+ "prerequisites_not_included": [
+  ".NET 10 SDK (offline installer; needed for `dotnet test` of the prebuilt test assembly)",
+  ".NET 10 ASP.NET Core runtime (part of the SDK)",
+  "PostgreSQL 18 server and client tools (offline installer; same major as pg_dump/pg_restore)",
+  "Python 3.12 (offline installer)",
+  "Python wheels for app/importer/requirements.txt unless wheels/ is present (prepare on the connected media machine: pip download --only-binary=:all: --platform win_amd64 --python-version 3.12 -r app/importer/requirements.txt -d wheels)",
+  "any production key, operational trust list, operational database, real corpus or restricted material"
+ ],
+ "purpose": "S4-05 isolated offline Windows host rehearsal: S3-C restore journey + C16 S3 integrated acceptance (J1), development installer under virtual service accounts, ACL/DB probe matrices, filled-volume preflight",
+ "record_kind": "c16_s4_offline_test_kit",
+ "runbook": "source/docs/ops/c16/OFFLINE_INSTALL_RESTORE_RUNBOOK.md"
+}

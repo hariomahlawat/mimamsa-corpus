@@ -591,9 +591,9 @@ internal static class S3Acc
             Stage("stage_tampered_signature", "tampered", "one byte flipped in SHA256SUMS.sig", t2, "MODEL_SIGNATURE");
             var t3 = W("mfile"); File.Delete(Path.Combine(t3, paramsRel));
             Stage("stage_missing_file", "incomplete", "the pack's params.json deleted after signing", t3, "MODEL_INVENTORY");
-            Stage("stage_wrong_model", "incompatible", "pack keyed by another model inside this model's release: matches no installed generation, never used", W("wmodel", new HashEmbedder(S3b.ModelB)), "NOT_USED");
+            Stage("stage_wrong_model", "incompatible", "pack keyed by another model inside this model's release (S4-08: the whole release is refused, no longer staged and silently unused)", W("wmodel", new HashEmbedder(S3b.ModelB)), ModelStaging.PackModelMismatch);
             Stage("stage_wrong_vectors", "incompatible", "vectors of another model labelled with this model (keys match, vectors differ)", W("wvec", new HashEmbedder(ModelReleaseBuilder.ModelSha, 8, noise: 1.0)), "MODEL_VECTOR_PACK");
-            Stage("stage_wrong_dimension", "incompatible", "pack of dimension 16 for an 8-dimension model", W("wdim", new HashEmbedder(ModelReleaseBuilder.ModelSha, 16)), "MODEL_VECTOR_PACK");
+            Stage("stage_wrong_dimension", "incompatible", "pack of dimension 16 for an 8-dimension model", W("wdim", new HashEmbedder(ModelReleaseBuilder.ModelSha, 16)), ModelStaging.PackModelMismatch);
             Stage("stage_wrong_pooling", "incompatible", "params.json records pooling 'cls' (validly signed)", W("wpool", before: dir =>
             {
                 var pp = Path.Combine(dir, paramsRel.Replace('/', Path.DirectorySeparatorChar));
@@ -602,7 +602,7 @@ internal static class S3Acc
                 var km = Path.Combine(dir, "KNOWLEDGE_RELEASE.json"); var m = JsonNode.Parse(File.ReadAllText(km))!.AsObject();
                 foreach (var c in m["components"]!.AsArray()) foreach (var f in c!["files"]!.AsArray()) if ((string?)f!["path"] == paramsRel) f["sha256"] = Sha(b);
                 File.WriteAllText(km, m.ToJsonString());
-            }), "MODEL_VECTOR_PACK");
+            }), ModelStaging.PackModelMismatch);
             Stage("stage_model_self_test_mismatch", "incompatible", "the installed model file is not the pinned one", W("self"), "MODEL_SELFTEST", _ => new HashEmbedder(S3b.ModelB));
             // a release that ships NO vector pack for the generation: staged, but the generation has no verified vectors
             var nov = W("novec", gens: []);
