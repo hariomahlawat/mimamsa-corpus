@@ -16,7 +16,7 @@ Base: `origin/claude/c16-cp1` @ `4ba059fa`. All merges are `--no-ff` (no rebase)
 | 3 | S3-C install, backup, restore | #88 | `claude/c16-s3c-install` @ `55f0636a` | `35d436f7` |
 | 4 | S3-A real-corpus kbuild, streaming import | #91 | `claude/c16-s3a-build` @ `548c205d` | `b0bd4cff` |
 
-Follow-up integration commits (cross-stream fixes, each explained below): `996e7492`, `211ac42c`, `0251b08d`, then the report (`ba9d0e75`) and the invariant-evidence commit that follows it.
+Follow-up integration commits (cross-stream fixes, each explained below): `996e7492`, `211ac42c`, `0251b08d`, then the report (`ba9d0e75`) and the invariant-evidence tests (`7d2c36d1`, section 3a).
 
 ## 2. Conflicts and how they were resolved
 
@@ -127,7 +127,7 @@ head (section 5). "Local" means this host (Windows 11).
 
 ## 4. Test counts
 
-CI is at head `0251b08d`. Locally, Windows 11 on the shared host, with the budget in section 7. Local evidence is in this
+CI is at head `7d2c36d1`. Locally, Windows 11 on the shared host, with the budget in section 7. Local evidence is in this
 folder: `restore-evidence-local-windows.json`, and `oracle/` (default and disk, off and on, with the oracle blob identity).
 
 | Suite | Local Windows | CI Linux | CI Windows |
@@ -140,7 +140,7 @@ folder: `restore-evidence-local-windows.json`, and `oracle/` (default and disk, 
 | of which S3-B serving / verification / model | 4 / 15 / 4 | included | included |
 | of which S3-D swap / web, CP-1 boundary, hybrid | 11 / 2, 3, 24 | included | included |
 | S3-C install tests (`Mimamsa.Tests.Install`) | 72 (in the slnx run) | 72 passed | 72 passed |
-| S3-C real restore journey | 129/129 checks ok (final head) | see section 5 | see section 5 |
+| S3-C real restore journey | 129/129 checks ok | 129/129 ok | 129/129 ok |
 | CP-1 vertical slice (and its default-mode oracle) | ok | ok | ok |
 | Playwright journeys, `--workers=1` | default 32 passed, disk 32 passed | 32 + 32 passed | 32 passed |
 | Retrieval oracle, hybrid off | 10/14 default, 10/14 disk | 10/14 default and disk | 10/14 |
@@ -152,18 +152,20 @@ improvement on it, so the expected 10/14 (off) and 12/14 (on) are the bar.
 
 ## 5. CI runs
 
-All green at `0251b08d`, on both push and pull_request events:
+**Final evidence head `7d2c36d1`**: all green on push and pull_request (the S3-C journey is 129/129 on Linux and
+Windows; b1 is 526 in default and disk modes on Linux, 526 on Windows; the oracle is 10/14; Playwright is 32/32):
 
 | Workflow | push run | pull_request run |
 | --- | --- | --- |
-| App contract and design checks (`app-ci`: contract, importer, kbuild, cp1-slice, design-tokens, b1) | 47486537629 | 47486539846 |
-| App Windows PoC (`app-windows-poc`: b1-windows, cp1-slice-windows, windows-services) | 47486537721 | 47486539802 |
-| C16 S3-C install (`c16-s3c-install`: s3c-linux, s3c-windows) | 47486537661 | 47486539761 |
+| App contract and design checks (`app-ci`: contract, importer, kbuild, cp1-slice, design-tokens, b1) | 47487834593 | 47487836060 |
+| App Windows PoC (`app-windows-poc`: b1-windows, cp1-slice-windows, windows-services) | 47487834591 | 47487836560 |
+| C16 S3-C install (`c16-s3c-install`: s3c-linux, s3c-windows) | 47487834580 | 47487836101 |
 
-Earlier failing runs: 47485654068 and 47485671593 (`c16-s3c-install` at `b0bd4cff`: the restore journey's web refused to
-start under S3-D's disk rule; fixed in `996e7492`). Runs at intermediate heads were cancelled by newer pushes
-(concurrency groups). S3-C's `c16-s3c-install` at `211ac42c` (47486129935, 47486131993) was already green. There were no
-legacy windows-services flakes in these runs.
+The commit that records these ids touches only this report, so CI re-runs on it; its run ids are in the PR hand-back.
+Earlier green head `0251b08d` (113/113 journey checks): 47486537629 / 47486539846, 47486537721 / 47486539802,
+47486537661 / 47486539761. Earlier failing runs: 47485654068 and 47485671593 (`c16-s3c-install` at `b0bd4cff`: the
+restore journey's web refused to start under S3-D's disk rule; fixed in `996e7492`). Runs at intermediate heads were
+cancelled by newer pushes (concurrency groups). There were no legacy windows-services flakes; nothing was rerun.
 
 ## 6. Open gaps carried forward
 
