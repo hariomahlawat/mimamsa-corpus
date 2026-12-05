@@ -265,10 +265,17 @@ public sealed class ActivationEngine : IDisposable
         // C16 Stage 3: the participant loads and verifies the target's services beside the serving ones first. A failure
         // (or an exceeded residency budget) refuses the transition here: nothing is journaled, admission never stopped,
         // and the old generation keeps serving.
-        // MKR1-ACT-01: PREPARE (and, below, the evidence re-validation) can outlast StaleAfterSeconds at full-corpus
-        // scale; the live writer keeps its own heartbeat fresh meanwhile (WriterLease.KeepAlive; fencing unchanged).
+        // MKR1-ACT-01: PREPARE, ENTER_SWITCHING and the evidence re-validation can together outlast StaleAfterSeconds at
+        // full-corpus scale. ONE keep-alive scope spans them (an earlier per-call scope left an unbeaten gap between the
+        // calls), beats once immediately, and ends before DECIDED. Every beat is the authorised Heartbeat(), so fencing is
+        // unchanged; the BEGIN step inside the span holds the guard for milliseconds (a coinciding beat just waits).
+        var keep = Lease.KeepAlive();
+        bool keeping = true;
+        void EndKeepAlive() { if (keeping) { keeping = false; keep.Dispose(); } }
+        try
+        {
         PrepareAck prep;
-        try { using (Lease.KeepAlive()) prep = _o.Participant.Prepare(txn, target, to, Lease.Epoch); }
+        try { prep = _o.Participant.Prepare(txn, target, to, Lease.Epoch); }
         catch (ParticipantUnavailableException e) { throw new ActivationRefused("PARTICIPANT_UNAVAILABLE", "no PREPARED: " + e.Message); }
         if (!prep.Prepared || prep.TxnId != txn) throw new ActivationRefused("PARTICIPANT_NOT_PREPARED", "participant could not load the target: " + (prep.Reason ?? "unknown"));
 
@@ -300,8 +307,8 @@ public sealed class ActivationEngine : IDisposable
             Step("BEGIN");
             // C16-CP1-02: the staging evidence is re-validated (every bound file re-hashed, staged rows re-digested in the
             // database, production mode) immediately before DECIDED; a failure aborts the transaction, nothing changes.
-            string? why = null;
-            if (target == "KNOWLEDGE") using (Lease.KeepAlive()) why = EvidenceProblem(to);
+            string? why = target == "KNOWLEDGE" ? EvidenceProblem(to) : null;
+            EndKeepAlive();
             if (why is not null)
             {
                 Lease.Authorised(() =>
@@ -319,6 +326,8 @@ public sealed class ActivationEngine : IDisposable
             Lease.Authorised(() => _s.WriteMarker(SiteState.OPEN));
         }
         finally { SiteInspector.Exit(_s.Root); }
+        }
+        finally { EndKeepAlive(); }
         TryOpenParticipant(txn);
         Log($"OPEN {txn} {target} -> {to}");
         return txn;

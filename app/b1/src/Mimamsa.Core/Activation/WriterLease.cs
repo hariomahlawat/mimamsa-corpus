@@ -174,7 +174,8 @@ public sealed class WriterLease : IDisposable
     /// lock. Every beat is the ordinary authorised Heartbeat(): holder, session, epoch and freshness are re-checked under
     /// the guard, so a keep-alive can never revive a lease that is already stale or taken over. The first refused beat
     /// stops it and the next fenced step refuses exactly as before. A dead process cannot beat, so takeover of a dead
-    /// writer is unchanged. Never use it around code that runs under the guard (the beat would contend for it).
+    /// writer is unchanged. Brief guard sections inside the scope are fine (a coinciding beat waits up to GuardTimeout);
+    /// a guard section longer than GuardTimeout makes that beat LOCK_CONTENDED, which stops the keep-alive (fails closed).
     public IDisposable KeepAlive(TimeSpan? period = null)
     {
         var every = period ?? TimeSpan.FromSeconds(Math.Max(1, _staleAfter / 3));
@@ -187,6 +188,7 @@ public sealed class WriterLease : IDisposable
         readonly Thread _t;
         public KeepAliveScope(WriterLease lease, TimeSpan every)
         {
+            lease.Heartbeat();   // beat now (refused, i.e. fenced, if this writer is no longer the fresh holder)
             _t = new Thread(() =>
             {
                 while (!_stop.Token.WaitHandle.WaitOne(every))
