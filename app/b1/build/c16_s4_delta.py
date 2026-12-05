@@ -339,7 +339,7 @@ def cmd_real_sample(a) -> int:
     sk, _ = load_dev_key(Path(a.key))
     (full / SIG).write_bytes(sk.sign((full / SUMS).read_bytes()))
     rid = json.loads((delta / "RELEASE.json").read_text(encoding="utf-8"))["release_id"]
-    out = {"acceptance_level": "REAL-SAMPLE: the real 290 -> 350 DELTA (S3-A specs, development-signed), local host only; not full-corpus",
+    out = {"acceptance_level": a.level or "REAL-SAMPLE: the real 290 -> 350 DELTA (S3-A specs, development-signed), local host only; not full-corpus",
            "release_id": rid}
     sd, sf = work / "site-delta", work / "site-full"
     out["base_import_delta_site"] = _peak_import(Path(a.base), sd, trust)
@@ -371,6 +371,7 @@ def main(argv=None) -> int:
     r.add_argument("--work", required=True)
     r.add_argument("--evidence")
     r.add_argument("--keep", action="store_true")
+    r.add_argument("--level", help="evidence level label (default: the REAL-SAMPLE 290 -> 350 label)")
     a = ap.parse_args(argv)
     return cmd_real_sample(a)
 
