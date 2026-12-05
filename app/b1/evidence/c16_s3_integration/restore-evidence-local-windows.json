@@ -1,0 +1,573 @@
+{
+ "acceptance_level": "FIXTURE (SG-5): S3-C real restore test on isolated development sites with development keys and test data; not the owner's offline Windows host (FG-REAL-RESTORE-TEST stays open: OG-8)",
+ "journey": {
+  "acceptance_level": "FIXTURE (SG-5) S3-C real restore test on isolated development sites; development keys, test data; not the owner's offline host (OG-8)",
+  "backup": {
+   "appendonly_entries": 10,
+   "site_entries": 19
+  },
+  "checks": {
+   "a_admitted_copy_withdrawn_before_backup": true,
+   "a_statute_served_before_backup": true,
+   "activate_G2": {
+    "detail": "{\"state\":\"OPEN\",\"journal_steps\":[\"BEGIN\",\"DECIDED\",\"OPEN\"],\"in_flight\":null,\"torn_tail\":false,\"knowledge\":\"R16-cp1-slice-20261128-00000002\",\"models\":null,\"views\":\"R16-cp1-fixture-20261127-00000001\",\"publication_rows\":0,\"log_length\":1,\"exclusion_reader\":\"HEALTHY\",\"store_seq\":1,\"lock_epoch\":1,\"temp_empty\":true,\"installed\":[\"R16-cp1-fixture-20261127-00000001\",\"R16-cp1-slice-20261128-00000002\",\"R16-cp1-slice-20261128-00000003\",\"R16-cp1-slice-20261128-00000004\"],\"txn_id\":\"TX-00000001-cf1b84ae925f\",\"ok\":true,\"code\":\"OK\",\"message\":\"open\"}",
+    "ok": true
+   },
+   "activate_G3": {
+    "detail": "{\"state\":\"OPEN\",\"journal_steps\":[\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\"],\"in_flight\":null,\"torn_tail\":false,\"knowledge\":\"R16-cp1-slice-20261128-00000003\",\"models\":null,\"views\":\"R16-cp1-fixture-20261127-00000001\",\"publication_rows\":0,\"log_length\":2,\"exclusion_reader\":\"HEALTHY\",\"store_seq\":1,\"lock_epoch\":2,\"temp_empty\":true,\"installed\":[\"R16-cp1-fixture-20261127-00000001\",\"R16-cp1-slice-20261128-00000002\",\"R16-cp1-slice-20261128-00000003\",\"R16-cp1-slice-20261128-00000004\"],\"txn_id\":\"TX-00000002-704858185c9f\",\"ok\":true,\"code\":\"OK\",\"message\":\"open\"}",
+    "ok": true
+   },
+   "activate_G4": {
+    "detail": "{\"state\":\"OPEN\",\"journal_steps\":[\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\"],\"in_flight\":null,\"torn_tail\":false,\"knowledge\":\"R16-cp1-slice-20261128-00000004\",\"models\":null,\"views\":\"R16-cp1-fixture-20261127-00000001\",\"publication_rows\":0,\"log_length\":3,\"exclusion_reader\":\"HEALTHY\",\"store_seq\":1,\"lock_epoch\":3,\"temp_empty\":true,\"installed\":[\"R16-cp1-fixture-20261127-00000001\",\"R16-cp1-slice-20261128-00000002\",\"R16-cp1-slice-20261128-00000003\",\"R16-cp1-slice-20261128-00000004\"],\"txn_id\":\"TX-00000003-055d7187acfc\",\"ok\":true,\"code\":\"OK\",\"message\":\"open\"}",
+    "ok": true
+   },
+   "activate_g4_after_backup": {
+    "detail": "{\"state\":\"OPEN\",\"journal_steps\":[\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\"],\"in_flight\":null,\"torn_tail\":false,\"knowledge\":\"R16-cp1-slice-20261128-00000004\",\"models\":null,\"views\":\"R16-cp1-fixture-20261127-00000001\",\"publication_rows\":0,\"log_length\":5,\"exclusion_reader\":\"HEALTHY\",\"store_seq\":2,\"lock_epoch\":7,\"temp_empty\":true,\"installed\":[\"R16-cp1-slice-20261128-00000002\",\"R16-cp1-slice-20261128-00000003\",\"R16-cp1-slice-20261128-00000004\"],\"txn_id\":\"TX-00000005-dc28f0641d1d\",\"ok\":true,\"code\":\"OK\",\"message\":\"open\"",
+    "ok": true
+   },
+   "applied_exclusions_latest": true,
+   "b01_import_G1": {
+    "detail": "{\"activated\": true, \"ok\": true, \"refused\": [], \"release_id\": \"R16-cp1-fixture-20261127-00000001\", \"staged\": false}\r\n",
+    "ok": true
+   },
+   "b01_import_G2": {
+    "detail": "{\"activated\": false, \"ok\": true, \"refused\": [], \"release_id\": \"R16-cp1-slice-20261128-00000002\", \"staged\": true}\r\n",
+    "ok": true
+   },
+   "b01_import_G3": {
+    "detail": "{\"activated\": false, \"ok\": true, \"refused\": [], \"release_id\": \"R16-cp1-slice-20261128-00000003\", \"staged\": true}\r\n",
+    "ok": true
+   },
+   "b01_import_G4": {
+    "detail": "{\"activated\": false, \"ok\": true, \"refused\": [], \"release_id\": \"R16-cp1-slice-20261128-00000004\", \"staged\": true}\r\n",
+    "ok": true
+   },
+   "db_setup_hardening_probe_matrix_A": {
+    "detail": "{\"database\":\"c16s3c_d88c59b3_a\",\"roles\":[\"c16s3c_d88c59b3_web\",\"c16s3c_d88c59b3_backup\",\"c16s3c_d88c59b3_kr_loader\"],\"probe\":{\"all_ok\":true,\"probes\":[{\"probe\":\"c16s3c_d88c59b3_web: CREATE on schema public\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_d88c59b3_web: TEMPORARY on database\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_d88c59b3_web: CREATE on database\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_d88c59b3_backup: CREATE on schema public\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_d88c59b3_backup: TEMPORARY on database\",\"",
+    "ok": true
+   },
+   "db_setup_site_b_fresh_roles": {
+    "detail": "{\"database\":\"c16s3c_d88c59b3b_b\",\"roles\":[\"c16s3c_d88c59b3b_web\",\"c16s3c_d88c59b3b_backup\",\"c16s3c_d88c59b3b_kr_loader\"],\"probe\":{\"all_ok\":true,\"probes\":[{\"probe\":\"c16s3c_d88c59b3b_web: CREATE on schema public\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_d88c59b3b_web: TEMPORARY on database\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_d88c59b3b_web: CREATE on database\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_d88c59b3b_backup: CREATE on schema public\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_d88c59b3b_backup: TEMPORARY on da",
+    "ok": true
+   },
+   "default_mode_loader_leaves_locally_excluded_out_fail_closed": true,
+   "drill_refused_appendonly_missing": {
+    "detail": "{\"ok\":false,\"code\":\"APPENDONLY_MISSING\",\"message\":\"APPENDONLY_MISSING: no journal at least as new as the database backup: target site: journal missing\"}",
+    "ok": true
+   },
+   "drill_refused_partial_site_part_missing": {
+    "detail": "{\"ok\":false,\"code\":\"BACKUP_PARTIAL\",\"message\":\"BACKUP_PARTIAL: site.mbk missing in E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\offline-media\\\\drill-partial\"}",
+    "ok": true
+   },
+   "drill_refused_stale_appendonly_older_than_database": {
+    "detail": "{\"ok\":false,\"code\":\"APPENDONLY_OLDER_THAN_DATABASE\",\"message\":\"APPENDONLY_OLDER_THAN_DATABASE: no journal at least as new as the database backup: offline copy BK-20261205T055727Z-f8484c8e: journal older than the database dump or diverged from it; target site: journal missing\"}",
+    "ok": true
+   },
+   "drill_refused_tampered": {
+    "detail": "{\"ok\":false,\"code\":\"BACKUP_AUTH_FAILED\",\"message\":\"BACKUP_AUTH_FAILED: frame 0 failed authentication (tampered, reordered or wrong key)\"}",
+    "ok": true
+   },
+   "drill_refused_truncated": {
+    "detail": "{\"ok\":false,\"code\":\"BACKUP_TRUNCATED\",\"message\":\"BACKUP_TRUNCATED: frame body\"}",
+    "ok": true
+   },
+   "drill_refused_wrong_key": {
+    "detail": "{\"ok\":false,\"code\":\"BACKUP_WRONG_KEY\",\"message\":\"BACKUP_WRONG_KEY: the backup was encrypted under a different key\"}",
+    "ok": true
+   },
+   "drill_target_untouched_appendonly_missing": true,
+   "drill_target_untouched_partial_site_part_missing": true,
+   "drill_target_untouched_stale_appendonly_older_than_database": true,
+   "drill_target_untouched_tampered": true,
+   "drill_target_untouched_truncated": true,
+   "drill_target_untouched_wrong_key": true,
+   "encrypted_backup_written_verified_and_copied_to_media": {
+    "detail": "{\"ok\":true,\"backup_id\":\"BK-20261205T055727Z-f8484c8e\",\"path\":\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteA\\\\backup\\\\BK-20261205T055727Z-f8484c8e\",\"site\":{\"part\":\"site\",\"entries\":19,\"plaintext_bytes\":70903},\"appendonly\":{\"part\":\"appendonly\",\"entries\":10,\"plaintext_bytes\":12994},\"appendonly_heads_at_db_time\":{\"journal_bytes\":4511,\"journal_prefix_sha256\":\"780ff0896280f8b83d95b33991087864623ac8a66ee9764aa578f11686bad0e4\",\"log_bytes\":1030,\"log_prefix_sha256\":\"47b218dd752318ea23d9cc89e2c5db2921e1beab26b5f4c269b9236119edd25b\",\"exclusion_sequence\":2,\"exclusion_digest\":\"863b64758b759c3f31eb83d5283f82",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g2 /api/commander/domains": {
+    "detail": "200",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g2 /api/documents/sc-2020-b01-eligible-ca0101/relations": {
+    "detail": "404",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g2 /api/documents/syn-s-act/relations": {
+    "detail": "404",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g2 /api/graph/resolve?doc=sc-2020-b01-eligible-ca0101": {
+    "detail": "404",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g2 /api/graph/resolve?doc=syn-s-act": {
+    "detail": "404",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g2 /api/graph/stats": {
+    "detail": "200",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g2 /api/library": {
+    "detail": "200",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g2 /api/statutes": {
+    "detail": "200",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g2 /api/v2/documents/sc-2020-b01-eligible-ca0101/pdf-meta": {
+    "detail": "404",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g2 /api/v2/documents/syn-s-act/pdf-meta": {
+    "detail": "404",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g3 /api/commander/domains": {
+    "detail": "200",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g3 /api/documents/sc-2020-b01-eligible-ca0101/relations": {
+    "detail": "404",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g3 /api/documents/syn-s-act/relations": {
+    "detail": "404",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g3 /api/graph/resolve?doc=sc-2020-b01-eligible-ca0101": {
+    "detail": "404",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g3 /api/graph/resolve?doc=syn-s-act": {
+    "detail": "404",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g3 /api/graph/stats": {
+    "detail": "200",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g3 /api/library": {
+    "detail": "200",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g3 /api/statutes": {
+    "detail": "200",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g3 /api/v2/documents/sc-2020-b01-eligible-ca0101/pdf-meta": {
+    "detail": "404",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g3 /api/v2/documents/syn-s-act/pdf-meta": {
+    "detail": "404",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface restored /api/commander/domains": {
+    "detail": "200",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface restored /api/documents/sc-2020-b01-eligible-ca0101/relations": {
+    "detail": "404",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface restored /api/documents/syn-s-act/relations": {
+    "detail": "404",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface restored /api/graph/resolve?doc=sc-2020-b01-eligible-ca0101": {
+    "detail": "404",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface restored /api/graph/resolve?doc=syn-s-act": {
+    "detail": "404",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface restored /api/graph/stats": {
+    "detail": "200",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface restored /api/library": {
+    "detail": "200",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface restored /api/statutes": {
+    "detail": "200",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface restored /api/v2/documents/sc-2020-b01-eligible-ca0101/pdf-meta": {
+    "detail": "404",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface restored /api/v2/documents/syn-s-act/pdf-meta": {
+    "detail": "404",
+    "ok": true
+   },
+   "exclusion_e1_intact_after_restore": true,
+   "exclusion_e2_intact_after_restore": true,
+   "i3_migration_on_clone_with_rollback_demonstrated": {
+    "detail": "{\"ok\":true,\"clone_of\":\"c16s3c_d88c59b3_src\",\"migration\":\"c16-b03-site-v1\",\"kind\":\"COPY_AND_VERIFY\",\"old_schema_unchanged\":true,\"rollback_demonstrated\":true,\"steps\":[{\"step\":\"forward\",\"tables\":13,\"all_verified\":true},{\"step\":\"rollback\",\"status_after\":\"NOT_APPLIED\",\"public_unchanged\":true},{\"step\":\"forward_again\",\"tables\":13,\"public_unchanged\":true}],\"tables\":[{\"table\":\"app_sessions\",\"rows\":1,\"digest\":\"6588ff222d6f5e6cabd1c4f48a05024f65509978c5a38e633f2e2d1de1e837ff\"},{\"table\":\"app_users\",\"rows\":2,\"digest\":\"d2643a26614c1b5dbcdd71511ca883f625228b9b4954c01d9214b9699f96672e\"},{\"table\":\"audit_log\",\"",
+    "ok": true
+   },
+   "install_layout_with_measured_preflight": {
+    "detail": "{\"record\":{\"format\":\"mimamsa-dev-install-record/1\",\"mode\":\"test\",\"config_sha256\":\"40f405c5e2ff3e238e1875461a4a5e065e854bdc152b62945f28969842b5463d\",\"tool_version\":\"1.0.0\\u002B211ac42cd3e7141a17d619e5fe1d706fa95f0321\",\"recorded_at\":\"2026-12-05T05:56:55Z\",\"releases\":{\"application\":[\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteA\\\\application\"],\"knowledge\":[\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteA\\\\site\\\\vault\",\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteA\\\\site\\\\generations\",\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteA\\\\text-store\",\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteA\\\\sea",
+    "ok": true
+   },
+   "install_site_b": {
+    "detail": "{\"record\":{\"format\":\"mimamsa-dev-install-record/1\",\"mode\":\"test\",\"config_sha256\":\"f51ad564f9157416e167ca8f5c9c56ab6a45ed3919ce1f4bab77f66c0028307e\",\"tool_version\":\"1.0.0\\u002B211ac42cd3e7141a17d619e5fe1d706fa95f0321\",\"recorded_at\":\"2026-12-05T05:57:35Z\",\"releases\":{\"application\":[\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteB\\\\application\"],\"knowledge\":[\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteB\\\\site\\\\vault\",\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteB\\\\site\\\\generations\",\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteB\\\\text-store\",\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteB\\\\sea",
+    "ok": true
+   },
+   "journal_init_on_g1": {
+    "detail": "{\"ok\":true,\"code\":\"OK\",\"message\":\"initialised\"}",
+    "ok": true
+   },
+   "late_backup": {
+    "detail": "{\"ok\":true,\"backup_id\":\"BK-20261205T055733Z-3300c4ec\",\"path\":\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteA\\\\backup\\\\BK-20261205T055733Z-3300c4ec\",\"site\":{\"part\":\"site\",\"entries\":19,\"plaintext_bytes\":71223},\"appendonly\":{\"part\":\"appendonly\",\"entries\":12,\"plaintext_bytes\":17999},\"appendonly_heads_at_db_time\":{\"journal_bytes\":5656,\"journal_prefix_sha256\":\"240bde9f9ee24c761f6ec7fa9a181e88208658049ec7e28a801815a3a1efbb9b\",\"log_bytes\":1303,\"log_prefix_sha256\":\"05f883effba127a849618c320c93cd538cb89f284ae29d4b32b1f469c5f75bee\",\"exclusion_sequence\":3,\"exclusion_digest\":\"e3523883a6d88036062f07ba9812b2",
+    "ok": true
+   },
+   "late_state_differs_from_backup_state": true,
+   "legacy_copies_still_served": true,
+   "loader_has_no_create_on_staging_and_probe_matrix_holds": {
+    "detail": "{\"database\":\"c16s3c_d88c59b3_a\",\"roles\":[\"c16s3c_d88c59b3_web\",\"c16s3c_d88c59b3_backup\",\"c16s3c_d88c59b3_kr_loader\"],\"probe\":{\"all_ok\":true,\"probes\":[{\"probe\":\"c16s3c_d88c59b3_web: CREATE on schema public\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_d88c59b3_web: TEMPORARY on database\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_d88c59b3_web: CREATE on database\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_d88c59b3_backup: CREATE on schema public\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_d88c59b3_backup: TEMPORARY on database\",\"",
+    "ok": true
+   },
+   "nothing_serves_before_recovery": true,
+   "prune_after_rollback_keeps_active_and_previous_distinct": {
+    "detail": "{\"removed\":[],\"ok\":true,\"code\":\"OK\",\"message\":\"pruned\"}",
+    "ok": true
+   },
+   "publication_rows_reconciled_from_journal": {
+    "detail": "5 rows, 5 committed; head R16-cp1-slice-20261128-00000004",
+    "ok": true
+   },
+   "recover_reconciles_views_publication_rows_and_exclusions": {
+    "detail": "{\"state\":\"OPEN\",\"journal_steps\":[\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\"],\"in_flight\":null,\"torn_tail\":false,\"knowledge\":\"R16-cp1-slice-20261128-00000004\",\"models\":null,\"views\":null,\"publication_rows\":0,\"log_length\":5,\"exclusion_reader\":\"HEALTHY\",\"store_seq\":3,\"lock_epoch\":8,\"temp_empty\":true,\"installed\":[\"R16-cp1-slice-20261128-00000002\",\"R16-cp1-slice-20261128-00000003\",\"R16-cp1-slice-20261128-00000004\"],\"ok\":true,\"code\":\"OK\",\"message\":\"recovered\"}",
+    "ok": true
+   },
+   "reimport_after_exclusions_stages_without_rederive_mismatch": {
+    "detail": "{\"generation\":\"R16-cp1-slice-20261128-00000004\",\"release_sequence\":4,\"staged\":true,\"issues\":[],\"components\":{\"GRAPH\":\"VERIFIED\",\"KNOWLEDGE_ROWS\":\"VERIFIED\",\"LEXICAL_INDEX\":\"VERIFIED\",\"TEXT_STORE\":\"VERIFIED\",\"VECTOR_PACK\":\"NOT_USED\"},\"inputs\":{\"LEXICAL_INDEX\":\"VERIFIED\",\"VECTOR_PACK\":\"MISSING\",\"KNOWLEDGE_ROWS\":\"VERIFIED\",\"GRAPH\":\"VERIFIED\",\"TEXT_STORE\":\"VERIFIED\"},\"loaded_tables\":[\"document_identities:3\",\"evidence_anchors:1\",\"corpus_relationships:3\",\"taxonomy_nodes:7\",\"corpus_admissions:3\",\"graph_nodes:19\",\"graph_edges:5\"],\"text_store_origin\":\"adopted\",\"declared_service_level\":\"DEGRADED_LEXICAL",
+    "ok": true
+   },
+   "reimport_head_from_media_stage_only": {
+    "detail": "{\"activated\": false, \"ok\": true, \"refused\": [], \"release_id\": \"R16-cp1-slice-20261128-00000004\", \"staged\": true}\r\n",
+    "ok": true
+   },
+   "reimport_of_older_release_refused_downgrade_or_replay": {
+    "detail": "{\"activated\": false, \"ok\": false, \"refused\": [\"contract validation failed: DOWNGRADE_OR_REPLAY\"], \"release_id\": \"R16-cp1-fixture-20261127-00000001\", \"staged\": false}\r\n",
+    "ok": true
+   },
+   "reimport_retained_G2_from_media": {
+    "detail": "{\"activated\": false, \"ok\": true, \"refused\": [], \"release_id\": \"R16-cp1-slice-20261128-00000002\", \"staged\": true}\r\n",
+    "ok": true
+   },
+   "reimport_retained_G3_from_media": {
+    "detail": "{\"activated\": false, \"ok\": true, \"refused\": [], \"release_id\": \"R16-cp1-slice-20261128-00000003\", \"staged\": true}\r\n",
+    "ok": true
+   },
+   "release_media_path_safe_G1": {
+    "detail": "{\"files\":58,\"issues\":[],\"ok\":true,\"code\":\"OK\",\"message\":\"release-check\"}",
+    "ok": true
+   },
+   "release_media_path_safe_G2": {
+    "detail": "{\"files\":79,\"issues\":[],\"ok\":true,\"code\":\"OK\",\"message\":\"release-check\"}",
+    "ok": true
+   },
+   "release_media_path_safe_G3": {
+    "detail": "{\"files\":79,\"issues\":[],\"ok\":true,\"code\":\"OK\",\"message\":\"release-check\"}",
+    "ok": true
+   },
+   "release_media_path_safe_G4": {
+    "detail": "{\"files\":79,\"issues\":[],\"ok\":true,\"code\":\"OK\",\"message\":\"release-check\"}",
+    "ok": true
+   },
+   "restore_follows_journal_head_not_backup": {
+    "detail": "{\"journal_from\":\"offline copy BK-20261205T055733Z-3300c4ec\",\"journal_bytes\":5656,\"activation_log_from\":\"offline copy BK-20261205T055733Z-3300c4ec\",\"exclusions_from\":\"offline copy BK-20261205T055733Z-3300c4ec\",\"exclusion_sequence\":3,\"high_water\":3,\"database_time_heads\":{\"journal_bytes\":4511,\"journal_prefix_sha256\":\"780ff0896280f8b83d95b33991087864623ac8a66ee9764aa578f11686bad0e4\",\"log_bytes\":1030,\"log_prefix_sha256\":\"47b218dd752318ea23d9cc89e2c5db2921e1beab26b5f4c269b9236119edd25b\",\"exclusion_sequence\":2,\"exclusion_digest\":\"863b64758b759c3f31eb83d5283f82e887364eaece08a15321e88b15b4b9f102\"},\"not",
+    "ok": true
+   },
+   "restore_latest_exclusions_win": true,
+   "restore_probe_matrix_holds_on_b": true,
+   "restore_reimports_head_and_previous_distinct": {
+    "detail": "{\"ok\":true,\"backup_id\":\"BK-20261205T055727Z-f8484c8e\",\"verified\":{\"site\":112640,\"appendonly\":36864,\"appendonly_from\":[46080]},\"db\":{\"schemas\":[\"public\",\"site\"],\"restored\":true},\"vault_objects\":13,\"uploads\":1,\"config_files\":2,\"conflicts_set_aside\":[\"config/INSTALL_RECORD.json\"],\"appendonly\":{\"journal_from\":\"offline copy BK-20261205T055733Z-3300c4ec\",\"journal_bytes\":5656,\"activation_log_from\":\"offline copy BK-20261205T055733Z-3300c4ec\",\"exclusions_from\":\"offline copy BK-20261205T055733Z-3300c4ec\",\"exclusion_sequence\":3,\"high_water\":3,\"database_time_heads\":{\"journal_bytes\":4511,\"journal_prefix_sh",
+    "ok": true
+   },
+   "restore_succeeds": {
+    "detail": "{\"ok\":true,\"backup_id\":\"BK-20261205T055727Z-f8484c8e\",\"verified\":{\"site\":112640,\"appendonly\":36864,\"appendonly_from\":[46080]},\"db\":{\"schemas\":[\"public\",\"site\"],\"restored\":true},\"vault_objects\":13,\"uploads\":1,\"config_files\":2,\"conflicts_set_aside\":[\"config/INSTALL_RECORD.json\"],\"appendonly\":{\"journal_from\":\"offline copy BK-20261205T055733Z-3300c4ec\",\"journal_bytes\":5656,\"activation_log_from\":\"offline copy BK-20261205T055733Z-3300c4ec\",\"exclusions_from\":\"offline copy BK-20261205T055733Z-3300c4ec\",\"exclusion_sequence\":3,\"high_water\":3,\"database_time_heads\":{\"journal_bytes\":4511,\"journal_prefix_sh",
+    "ok": true
+   },
+   "restored_exclusions_equal_destroyed_site": true,
+   "restored_journal_equals_destroyed_site_journal": true,
+   "restored_local_upload_and_config": true,
+   "restored_site_data_equals_backup_ordered_dumps": true,
+   "restored_site_serves_identically": {
+    "detail": "",
+    "ok": true
+   },
+   "retention_prunes_only_beyond_active_plus_two_previous_distinct": {
+    "detail": "{\"removed\":[\"R16-cp1-fixture-20261127-00000001\"],\"ok\":true,\"code\":\"OK\",\"message\":\"pruned\"} installed=R16-cp1-slice-20261128-00000002,R16-cp1-slice-20261128-00000003,R16-cp1-slice-20261128-00000004",
+    "ok": true
+   },
+   "rollback_after_restore_to_retained_previous_g2": {
+    "detail": "{\"state\":\"OPEN\",\"journal_steps\":[\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\"],\"in_flight\":null,\"torn_tail\":false,\"knowledge\":\"R16-cp1-slice-20261128-00000002\",\"models\":null,\"views\":null,\"publication_rows\":0,\"log_length\":7,\"exclusion_reader\":\"HEALTHY\",\"store_seq\":3,\"lock_epoch\":11,\"temp_empty\":true,\"installed\":[\"R16-cp1-slice-20261128-00000002\",\"R16-cp1-slice-20261128-00000003\",\"R16-cp1-slice-20261128-00000004\"],\"txn_id\":\"TX-00000007-648f6380d5ab\",\"ok\":true,\"code\":\"",
+    "ok": true
+   },
+   "rollback_cannot_resurrect_excluded_items g2 /api/documents/sc-2020-b01-eligible-ca0101": {
+    "detail": "404",
+    "ok": true
+   },
+   "rollback_cannot_resurrect_excluded_items g2 /api/documents/sc-2020-b01-eligible-ca0101/text": {
+    "detail": "404",
+    "ok": true
+   },
+   "rollback_cannot_resurrect_excluded_items g2 /api/documents/syn-s-act": {
+    "detail": "404",
+    "ok": true
+   },
+   "rollback_cannot_resurrect_excluded_items g2 /api/documents/syn-s-act/text": {
+    "detail": "404",
+    "ok": true
+   },
+   "rollback_cannot_resurrect_excluded_items g3 /api/documents/sc-2020-b01-eligible-ca0101": {
+    "detail": "404",
+    "ok": true
+   },
+   "rollback_cannot_resurrect_excluded_items g3 /api/documents/sc-2020-b01-eligible-ca0101/text": {
+    "detail": "404",
+    "ok": true
+   },
+   "rollback_cannot_resurrect_excluded_items g3 /api/documents/syn-s-act": {
+    "detail": "404",
+    "ok": true
+   },
+   "rollback_cannot_resurrect_excluded_items g3 /api/documents/syn-s-act/text": {
+    "detail": "404",
+    "ok": true
+   },
+   "rollback_to_g3": {
+    "detail": "{\"state\":\"OPEN\",\"journal_steps\":[\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\"],\"in_flight\":null,\"torn_tail\":false,\"knowledge\":\"R16-cp1-slice-20261128-00000003\",\"models\":null,\"views\":\"R16-cp1-fixture-20261127-00000001\",\"publication_rows\":0,\"log_length\":4,\"exclusion_reader\":\"HEALTHY\",\"store_seq\":1,\"lock_epoch\":5,\"temp_empty\":true,\"installed\":[\"R16-cp1-slice-20261128-00000002\",\"R16-cp1-slice-20261128-00000003\",\"R16-cp1-slice-20261128-00000004\"],\"txn_id\":\"TX-00000004-072c1c6de253\",\"ok\":true,\"code\":\"OK\",\"message\":\"open\"}",
+    "ok": true
+   },
+   "rollback_to_release_not_retained_refused": {
+    "detail": "{\"ok\":false,\"code\":\"NOT_STAGED\",\"message\":\"NOT_STAGED: target generation is not staged and verified\"}",
+    "ok": true
+   },
+   "rollback_to_retained_g3_after_restore": {
+    "detail": "{\"state\":\"OPEN\",\"journal_steps\":[\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\"],\"in_flight\":null,\"torn_tail\":false,\"knowledge\":\"R16-cp1-slice-20261128-00000003\",\"models\":null,\"views\":null,\"publication_rows\":0,\"log_length\":6,\"exclusion_reader\":\"HEALTHY\",\"store_seq\":3,\"lock_epoch\":9,\"temp_empty\":true,\"installed\":[\"R16-cp1-slice-20261128-00000002\",\"R16-cp1-slice-20261128-00000003\",\"R16-cp1-slice-20261128-00000004\"],\"txn_id\":\"TX-00000006-fed46f5ac332\",\"ok\":true,\"code\":\"OK\",\"message\":\"open\"}",
+    "ok": true
+   },
+   "site_a_destroyed": true,
+   "site_a_signed_exclusion_channel": {
+    "detail": "{\"ok\": true}\r\n",
+    "ok": true
+   },
+   "stage_command_G1": {
+    "detail": "{\"generation\":\"R16-cp1-fixture-20261127-00000001\",\"release_sequence\":1,\"staged\":true,\"issues\":[],\"components\":{\"GRAPH\":\"VERIFIED\",\"KNOWLEDGE_ROWS\":\"VERIFIED\",\"LEXICAL_INDEX\":\"VERIFIED\",\"TEXT_STORE\":\"VERIFIED\",\"VECTOR_PACK\":\"NOT_USED\"},\"inputs\":{\"LEXICAL_INDEX\":\"VERIFIED\",\"VECTOR_PACK\":\"MISSING\",\"KNOWLEDGE_ROWS\":\"VERIFIED\",\"GRAPH\":\"VERIFIED\",\"TEXT_STORE\":\"VERIFIED\"},\"loaded_tables\":[\"document_identities:10\",\"evidence_anchors:8\",\"corpus_relationships:12\",\"taxonomy_nodes:10\",\"corpus_admissions:11\",\"graph_nodes:18\",\"graph_edges:5\"],\"text_store_origin\":\"adopted\",\"declared_service_level\":\"DEGRADED_L",
+    "ok": true
+   },
+   "stage_command_G2": {
+    "detail": "{\"generation\":\"R16-cp1-slice-20261128-00000002\",\"release_sequence\":2,\"staged\":true,\"issues\":[],\"components\":{\"GRAPH\":\"VERIFIED\",\"KNOWLEDGE_ROWS\":\"VERIFIED\",\"LEXICAL_INDEX\":\"VERIFIED\",\"TEXT_STORE\":\"VERIFIED\",\"VECTOR_PACK\":\"NOT_USED\"},\"inputs\":{\"LEXICAL_INDEX\":\"VERIFIED\",\"VECTOR_PACK\":\"MISSING\",\"KNOWLEDGE_ROWS\":\"VERIFIED\",\"GRAPH\":\"VERIFIED\",\"TEXT_STORE\":\"VERIFIED\"},\"loaded_tables\":[\"document_identities:3\",\"evidence_anchors:1\",\"corpus_relationships:3\",\"taxonomy_nodes:7\",\"corpus_admissions:3\",\"graph_nodes:19\",\"graph_edges:5\"],\"text_store_origin\":\"adopted\",\"declared_service_level\":\"DEGRADED_LEXICAL",
+    "ok": true
+   },
+   "stage_command_G3": {
+    "detail": "{\"generation\":\"R16-cp1-slice-20261128-00000003\",\"release_sequence\":3,\"staged\":true,\"issues\":[],\"components\":{\"GRAPH\":\"VERIFIED\",\"KNOWLEDGE_ROWS\":\"VERIFIED\",\"LEXICAL_INDEX\":\"VERIFIED\",\"TEXT_STORE\":\"VERIFIED\",\"VECTOR_PACK\":\"NOT_USED\"},\"inputs\":{\"LEXICAL_INDEX\":\"VERIFIED\",\"VECTOR_PACK\":\"MISSING\",\"KNOWLEDGE_ROWS\":\"VERIFIED\",\"GRAPH\":\"VERIFIED\",\"TEXT_STORE\":\"VERIFIED\"},\"loaded_tables\":[\"document_identities:3\",\"evidence_anchors:1\",\"corpus_relationships:3\",\"taxonomy_nodes:7\",\"corpus_admissions:3\",\"graph_nodes:19\",\"graph_edges:5\"],\"text_store_origin\":\"adopted\",\"declared_service_level\":\"DEGRADED_LEXICAL",
+    "ok": true
+   },
+   "stage_command_G4": {
+    "detail": "{\"generation\":\"R16-cp1-slice-20261128-00000004\",\"release_sequence\":4,\"staged\":true,\"issues\":[],\"components\":{\"GRAPH\":\"VERIFIED\",\"KNOWLEDGE_ROWS\":\"VERIFIED\",\"LEXICAL_INDEX\":\"VERIFIED\",\"TEXT_STORE\":\"VERIFIED\",\"VECTOR_PACK\":\"NOT_USED\"},\"inputs\":{\"LEXICAL_INDEX\":\"VERIFIED\",\"VECTOR_PACK\":\"MISSING\",\"KNOWLEDGE_ROWS\":\"VERIFIED\",\"GRAPH\":\"VERIFIED\",\"TEXT_STORE\":\"VERIFIED\"},\"loaded_tables\":[\"document_identities:3\",\"evidence_anchors:1\",\"corpus_relationships:3\",\"taxonomy_nodes:7\",\"corpus_admissions:3\",\"graph_nodes:19\",\"graph_edges:5\"],\"text_store_origin\":\"adopted\",\"declared_service_level\":\"DEGRADED_LEXICAL",
+    "ok": true
+   },
+   "stage_retained_G2_on_b": {
+    "detail": "{\"generation\":\"R16-cp1-slice-20261128-00000002\",\"release_sequence\":2,\"staged\":true,\"issues\":[],\"components\":{\"GRAPH\":\"VERIFIED\",\"KNOWLEDGE_ROWS\":\"VERIFIED\",\"LEXICAL_INDEX\":\"VERIFIED\",\"TEXT_STORE\":\"VERIFIED\",\"VECTOR_PACK\":\"NOT_USED\"},\"inputs\":{\"LEXICAL_INDEX\":\"VERIFIED\",\"VECTOR_PACK\":\"MISSING\",\"KNOWLEDGE_ROWS\":\"VERIFIED\",\"GRAPH\":\"VERIFIED\",\"TEXT_STORE\":\"VERIFIED\"},\"loaded_tables\":[\"document_identities:3\",\"evidence_anchors:1\",\"corpus_relationships:3\",\"taxonomy_nodes:7\",\"corpus_admissions:3\",\"graph_nodes:19\",\"graph_edges:5\"],\"text_store_origin\":\"adopted\",\"declared_service_level\":\"DEGRADED_LEXICAL",
+    "ok": true
+   },
+   "stage_retained_G3_on_b": {
+    "detail": "{\"generation\":\"R16-cp1-slice-20261128-00000003\",\"release_sequence\":3,\"staged\":true,\"issues\":[],\"components\":{\"GRAPH\":\"VERIFIED\",\"KNOWLEDGE_ROWS\":\"VERIFIED\",\"LEXICAL_INDEX\":\"VERIFIED\",\"TEXT_STORE\":\"VERIFIED\",\"VECTOR_PACK\":\"NOT_USED\"},\"inputs\":{\"LEXICAL_INDEX\":\"VERIFIED\",\"VECTOR_PACK\":\"MISSING\",\"KNOWLEDGE_ROWS\":\"VERIFIED\",\"GRAPH\":\"VERIFIED\",\"TEXT_STORE\":\"VERIFIED\"},\"loaded_tables\":[\"document_identities:3\",\"evidence_anchors:1\",\"corpus_relationships:3\",\"taxonomy_nodes:7\",\"corpus_admissions:3\",\"graph_nodes:19\",\"graph_edges:5\"],\"text_store_origin\":\"adopted\",\"declared_service_level\":\"DEGRADED_LEXICAL",
+    "ok": true
+   },
+   "test_backup_key": true,
+   "withdrawn_copies_marked_not_servable_and_materialised": {
+    "detail": "{\"candidates\":[],\"derived_text\":[\"sc-2020-b01-eligible-ca0101@mimamsa-corpus-text/1.0.0\",\"syn-s-act@syn-fixture-text/1.0.0\"],\"documents\":[\"sc-2020-b01-eligible-ca0101\",\"syn-s-act\"]}",
+    "ok": true
+   }
+  },
+  "journal_steps_b": [
+   "BEGIN",
+   "DECIDED",
+   "OPEN",
+   "BEGIN",
+   "DECIDED",
+   "OPEN",
+   "BEGIN",
+   "DECIDED",
+   "OPEN",
+   "BEGIN",
+   "DECIDED",
+   "OPEN",
+   "BEGIN",
+   "DECIDED",
+   "OPEN",
+   "BEGIN",
+   "DECIDED",
+   "OPEN",
+   "BEGIN",
+   "DECIDED",
+   "OPEN"
+  ],
+  "probe_matrix_rows": 50,
+  "served_requests_compared": 49,
+  "timings_ms": {
+   "backup": 460,
+   "install_site_a": 4479,
+   "reimport_stage_recover": 7534,
+   "restore_command": 2529,
+   "restore_total": 10063
+  }
+ },
+ "releases": {
+  "G1": {
+   "expected_activation": {
+    "components": {
+     "GRAPH": {
+      "state": "VERIFIED"
+     },
+     "KNOWLEDGE_ROWS": {
+      "state": "VERIFIED"
+     },
+     "LEXICAL_INDEX": {
+      "state": "VERIFIED"
+     },
+     "TEXT_STORE": {
+      "state": "VERIFIED"
+     },
+     "VECTOR_PACK": {
+      "input_state": "MISSING",
+      "state": "NOT_USED"
+     }
+    },
+    "reasons": [
+     "vectors missing or failed: lexical-only service, no site embedding",
+     "uncalibrated sampled checks (development only): GRAPH, LEXICAL_INDEX"
+    ],
+    "refusal": null,
+    "result": "ACTIVE_DEGRADED",
+    "service_level": "DEGRADED_LEXICAL_ONLY",
+    "site_embedding": "NEVER",
+    "uncalibrated_in_use": [
+     "GRAPH",
+     "LEXICAL_INDEX"
+    ]
+   },
+   "release_id": "R16-cp1-fixture-20261127-00000001",
+   "release_sequence": 1
+  },
+  "G2": {
+   "expected_activation": {
+    "components": {
+     "GRAPH": {
+      "state": "VERIFIED"
+     },
+     "KNOWLEDGE_ROWS": {
+      "state": "VERIFIED"
+     },
+     "LEXICAL_INDEX": {
+      "state": "VERIFIED"
+     },
+     "TEXT_STORE": {
+      "state": "VERIFIED"
+     },
+     "VECTOR_PACK": {
+      "input_state": "MISSING",
+      "state": "NOT_USED"
+     }
+    },
+    "reasons": [
+     "vectors missing or failed: lexical-only service, no site embedding",
+     "uncalibrated sampled checks (development only): GRAPH, LEXICAL_INDEX"
+    ],
+    "refusal": null,
+    "result": "ACTIVE_DEGRADED",
+    "service_level": "DEGRADED_LEXICAL_ONLY",
+    "site_embedding": "NEVER",
+    "uncalibrated_in_use": [
+     "GRAPH",
+     "LEXICAL_INDEX"
+    ]
+   },
+   "release_id": "R16-cp1-slice-20261128-00000002",
+   "release_sequence": 2
+  },
+  "G3": {
+   "expected_activation": {
+    "components": {
+     "GRAPH": {
+      "state": "VERIFIED"
+     },
+     "KNOWLEDGE_ROWS": {
+      "state": "VERIFIED"
+     },
+     "LEXICAL_INDEX": {
+      "state": "VERIFIED"
+     },
+     "TEXT_STORE": {
+      "state": "VERIFIED"
+     },
+     "VECTOR_PACK": {
+      "input_state": "MISSING",
+      "state": "NOT_USED"
+     }
+    },
+    "reasons": [
+     "vectors missing or failed: lexical-only service, no site embedding",
+     "uncalibrated sampled checks (development only): GRAPH, LEXICAL_INDEX"
+    ],
+    "refusal": null,
+    "result": "ACTIVE_DEGRADED",
+    "service_level": "DEGRADED_LEXICAL_ONLY",
+    "site_embedding": "NEVER",
+    "uncalibrated_in_use": [
+     "GRAPH",
+     "LEXICAL_INDEX"
+    ]
+   },
+   "release_id": "R16-cp1-slice-20261128-00000003",
+   "release_sequence": 3
+  },
+  "G4": {
+   "expected_activation": {
+    "components": {
+     "GRAPH": {
+      "state": "VERIFIED"
+     },
+     "KNOWLEDGE_ROWS": {
+      "state": "VERIFIED"
+     },
+     "LEXICAL_INDEX": {
+      "state": "VERIFIED"
+     },
+     "TEXT_STORE": {
+      "state": "VERIFIED"
+     },
+     "VECTOR_PACK": {
+      "input_state": "MISSING",
+      "state": "NOT_USED"
+     }
+    },
+    "reasons": [
+     "vectors missing or failed: lexical-only service, no site embedding",
+     "uncalibrated sampled checks (development only): GRAPH, LEXICAL_INDEX"
+    ],
+    "refusal": null,
+    "result": "ACTIVE_DEGRADED",
+    "service_level": "DEGRADED_LEXICAL_ONLY",
+    "site_embedding": "NEVER",
+    "uncalibrated_in_use": [
+     "GRAPH",
+     "LEXICAL_INDEX"
+    ]
+   },
+   "release_id": "R16-cp1-slice-20261128-00000004",
+   "release_sequence": 4
+  }
+ }
+}
