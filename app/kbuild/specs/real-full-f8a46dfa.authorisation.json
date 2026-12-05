@@ -1,0 +1,50 @@
+{
+ "record_kind": "owner_build_authorisation",
+ "applies_to": {
+  "pin": "app/kbuild/specs/real-full-f8a46dfa.pin.json",
+  "spec": "app/kbuild/specs/real-full-f8a46dfa.spec.json",
+  "fetch_plan": "app/kbuild/specs/real-full-f8a46dfa.fetch.json",
+  "fetch_plan_config_sha256": "d4b30c9cdecaf0714386e089f8c8e236deec7bac6735f4562b7ad629ed276a10",
+  "repo": "hariomahlawat/mimamsa-corpus",
+  "revision": "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9"
+ },
+ "decided_by": "owner",
+ "decided_on": "2026-12-05",
+ "decision_ref": "Cycle 16 completion direction; STAGE4_EXECUTION_PLAN.md section 4.2 (C2-C6)",
+ "note_on_pin": "The pin, spec and fetch plan are left byte-unchanged so their recorded hashes stay valid; their 'not_authorised' and 'undecided' texts are superseded by this record, not edited.",
+ "resolves_pin_undecided": {
+  "additions_only_documents": "EXCLUDED from MKR-1 (18 documents, UNRESOLVED_ADDITION_NOT_READ_BY_ADAPTER); not in the fetch plan; no enlargement of the fetch population",
+  "page_marker_rederivation": "PERMITTED (OD-S4-03 (b)): deterministic page-marker reconstruction from existing verified text only, via the pinned mimamsa_kbuild.page_rederive; no fresh OCR"
+ },
+ "population": {
+  "canonical": 4345,
+  "selected": 4314,
+  "judgments": 4247,
+  "other_legal_documents": 67,
+  "expected_physical_pages": 85314,
+  "basis": "dry-run figures; the final build reconciles every selected document through an explicit outcome register"
+ },
+ "disk": {
+  "owner_figure_free_on_E": "about 36.4 GB",
+  "measured_free_on_E_bytes_at_record": null,
+  "measured_note": "measured 35.1 GB free on E: when this record was written (PowerShell Get-PSDrive, 2026-12-05); the binding figure is the measured preflight in app/b1/evidence/c16_mkr1/PREFLIGHT.json taken immediately before the build",
+  "estimate": "about 24.4-26 GB for the fetch cache and two reproducibility build trees",
+  "floors_unchanged": {"fetch_cache_volume_free_floor": "10 GiB", "build_volume_free_floor": "5 GiB (MIMAMSA_KBUILD_MIN_FREE_BYTES default)"}
+ },
+ "build_authorised_when_all_hold": [
+  "Stage 4 integration CI is green (Windows and Linux)",
+  "a measured disk preflight passes",
+  "the build window and resource budget are recorded",
+  "intensive competing processing is suspended"
+ ],
+ "resource_ceiling": "up to half the available CPU and memory (B02 shared-host maximum); the spec's own limits (max_workers 2, 4 GiB, 32 GiB build tree, below-normal CPU, low I/O) are the binding hard limits unless a re-pinned spec is recorded",
+ "reproducibility": "independent clean rebuild; sequential builds with verified, bounded cleanup between them preferred; retain checksums and signature bytes of both",
+ "not_authorised": [
+  "Hugging Face uploads (OD-S4-11)",
+  "production activation, production trust or signing-key changes (OD-S4-12)",
+  "merges to staging or production",
+  "AUTH-LEDGER changes or legal promotion",
+  "deletion of original documents, Codex artefacts, evidence registers or verified releases"
+ ],
+ "not": "not production approval, full-corpus acceptance, contract acceptance or merge permission"
+}

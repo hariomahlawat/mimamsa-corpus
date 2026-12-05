@@ -100,6 +100,11 @@ def export_media(work: Path, out: Path) -> dict:
         shutil.copy2(r["trust"], out / name / "dev-trust" / "trust_list.json")
         index[name] = {**{k: r[k] for k in ("release_id", "release_sequence", "expected_activation")},
                        "bundle": f"{name}/bundle", "trust": f"{name}/dev-trust/trust_list.json"}
+        # S4 integration (#98 offline kit x #100 DELTA): carry the DELTA bundle too, otherwise `run --media` would
+        # silently fall back to FULL imports and the journey would stop exercising delta-applied generations
+        if r.get("delta"):
+            shutil.copytree(r["delta"]["bundle"], out / name / "delta-bundle", dirs_exist_ok=False)
+            index[name]["delta"] = {"bundle": f"{name}/delta-bundle", "base": r["delta"]["base"], "policy": r["delta"]["policy"]}
     (out / "releases.json").write_text(json.dumps(index, indent=1, sort_keys=True), encoding="utf-8")
     return index
 
@@ -111,7 +116,16 @@ def load_media(media: Path, work: Path) -> dict:
     key.parent.mkdir(parents=True, exist_ok=True)
     key.write_text(cp1.DEV_RELEASE_SEED + "\n", encoding="ascii")
     index = json.loads((media / "releases.json").read_text(encoding="utf-8"))
-    return {name: {**r, "bundle": str((media / r["bundle"]).resolve()), "trust": str((media / r["trust"]).resolve())} for name, r in index.items()}
+    out = {}
+    for name, r in index.items():
+        out[name] = {**r, "bundle": str((media / r["bundle"]).resolve()), "trust": str((media / r["trust"]).resolve())}
+        if r.get("delta"):
+            out[name]["delta"] = {**r["delta"], "bundle": str((media / r["delta"]["bundle"]).resolve())}
+    # G2 and G3 must arrive with their DELTA bundles (S4-01); media exported before the integration lacks them
+    missing = [n for n in ("G2", "G3") if n in out and not out[n].get("delta")]
+    if missing:
+        raise SystemExit(f"release media lacks DELTA bundles for {missing}; re-run export-media with this build")
+    return out
 
 
 def setup_site(site: Path) -> None:
