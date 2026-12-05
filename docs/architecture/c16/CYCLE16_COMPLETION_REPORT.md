@@ -1,6 +1,6 @@
 # Cycle 16 completion package: executive report
 
-**Status: DRAFT.** The full-scale operations journey (`Mkr1ScaleOperations`, run 3) is in progress. §5 is completed when it ends.
+**Status: COMPLETE for this cycle's development scope (2026-12-06).** Independent review, legal approval, target-host commissioning and merge remain outstanding (§1, §7).
 
 | | |
 | --- | --- |
@@ -20,7 +20,7 @@ The five categories are kept separate. Nothing in a later column is implied by a
 | Commissioning on an isolated development install | Yes | FULL-CORPUS, 124/124, shared development host | **No** | n/a | **No.** Isolated development only; not the target host |
 | Performance (import, load 1/10/25) | Measured | FULL-CORPUS on a shared non-target host | **No** | n/a | **No** |
 | DELTA (site-side) at scale | Yes | FULL-CORPUS isolated dev pair; equivalence and refusals | **No** | n/a | **No** |
-| Switch, backup, restore, rollback at scale | Yes (journey) | In progress (run 3). Live switch completed in run 2 | **No** | n/a | **No** |
+| Switch, backup, restore, rollback at scale | Yes (journey) | FULL-CORPUS isolated installs: 376/376 (runs 3 and 4) | **No** | n/a | **No** |
 | MKR1-ACT-01 fix (writer keep-alive) | Yes | FIXTURE regression tests; FULL-CORPUS switch | **No. Review required** (safety mechanism) | n/a | **No** |
 | Offline installation package | FIXTURE kit (#98) only | FIXTURE | **No** | n/a | **No.** Target host not tested |
 
@@ -35,10 +35,10 @@ The five categories are kept separate. Nothing in a later column is implied by a
 | 3 | Final MKR-1 population and disposition register | `OUTCOME_REGISTER.md` / `.json`; `UNOPENABLE_ORIGINALS.json` | Done: 4,297 served + 5 served without lexical passages + 12 excluded (source defect) = 4,314 |
 | 4 | Full-corpus build and reproducibility evidence | `RUN_build1.json`, `RUN_build2.json`, `REPRODUCIBILITY.json` | Done: byte-identical, 8,325 files, signature bytes equal |
 | 5 | Application integration evidence | `COMMISSION_JOURNEY.json` | Done: 124/124 |
-| 6 | Performance and resource measurements | `MKR1_REPORT.md` §2, §4, §6; `SERVING_SITE.json`; `load-test-*.json` | Done, except the switch/backup/restore figures (run 3) |
+| 6 | Performance and resource measurements | `MKR1_REPORT.md` §2, §4, §6, §7; `SERVING_SITE.json`; `load-test-*.json`; `OPS_JOURNEY.json` | Done |
 | 7 | FULL and DELTA acceptance evidence | `DELTA_EQUIVALENCE.json`, `REFUSAL_MATRIX.json` | Done (development; not acceptance) |
 | 8 | Offline installation package | `app/b1/build/c16_s4_offline_kit.py`; `docs/ops/c16/OFFLINE_INSTALL_RESTORE_RUNBOOK.md` | FIXTURE media only. A FULL-CORPUS kit variant is **not built** |
-| 9 | Backup, restoration and rollback evidence | `OPS_JOURNEY.json` | Run 3 in progress |
+| 9 | Backup, restoration and rollback evidence | `OPS_JOURNEY.json` (run 4), `OPS_JOURNEY_run3_aa17f9c9.json` | Done: 376/376 (development host) |
 | 10 | Security and integrity verification | S9 `VERIFY.json`; `REFUSAL_MATRIX.json`; `DELTA_EQUIVALENCE.json`; `COMMISSION_JOURNEY.json` | Done (development keys) |
 | 11 | Independent review and corrective-action registers | `docs/architecture/c16/CYCLE16_CORRECTIVE_ACTION_REGISTER.md` | 7 self-identified findings closed in implementation; independent findings pending |
 | 12 | Updated architecture and operational documentation | `STAGE4_EXECUTION_PLAN.md` §4.2; this package | Partial (§6 below) |
@@ -74,7 +74,7 @@ The five categories are kept separate. Nothing in a later column is implied by a
 
 **Refusal matrix.** 13/13 on the MKR-1 bundle.
 
-**Live switch** (run 2): 57.5 s with readers active; peak working set 2.16 GB against 1.0 GB before.
+**Operations** (run 4, 376/376): live switch 68.7 s with admission stopped ≈ 5.2 s and 0 mixed responses; peak 2.10 GB. Encrypted backup 35 s. Restore 761 s end to end. Rollback 45 s. Withdrawals persist through restore and rollback; user data preserved.
 
 ## 4. Defects found and fixed this cycle
 
@@ -92,14 +92,23 @@ See the corrective-action register for full rows.
 
 ## 5. Switch, backup, restore and rollback at full scale
 
-*To be completed from run 3:*
-- switch duration and peak memory;
-- backup time and size;
-- verify-backup;
-- restore and recover time;
-- rollback and re-activation;
-- exclusions persisting and user data preserved;
-- retention.
+Run 4 used the final code `293a166e`: **376/376 checks** (`OPS_JOURNEY.json`; details in `MKR1_REPORT.md` §7).
+
+| Measure | Result |
+| --- | --- |
+| Live switch with readers | 68.7 s; admission stopped ≈ 5.2 s; 0 mixed responses |
+| Peak memory during the switch | 2.10 GB |
+| Encrypted backup | 35 s; 1.59 GB media; verify 5.9 s |
+| Restore into a fresh install | 761 s end to end; recover 5.8 s |
+| Rollback | 45.2 s |
+| Re-activation | 36.0 s |
+
+**Verified after restore and rollback:**
+- Withdrawals persist; rollback does not resurrect excluded material.
+- User data is preserved.
+- Retention keeps the active and the previous generation.
+
+Run 3, on the first keep-alive version, also passed 376/376.
 
 ## 6. Documentation updated this cycle
 
@@ -108,7 +117,7 @@ See the corrective-action register for full rows.
 - `app/b1/evidence/c16_s4_integration/`: Stage 4 integration report and results.
 - `app/b1/evidence/c16_mkr1/MKR1_REPORT.md`: the full-corpus evidence report.
 - `docs/architecture/c16/CYCLE16_CORRECTIVE_ACTION_REGISTER.md`, `docs/architecture/c16/CODEX_HANDOVER_PLAN.md`.
-- **Not yet updated:** `docs/ops/c16/OFFLINE_INSTALL_RESTORE_RUNBOOK.md` for FULL-CORPUS media and timings; the ADR-0007 status note on the disk-engine results.
+- `docs/ops/c16/OFFLINE_INSTALL_RESTORE_RUNBOOK.md` §8: FULL-CORPUS planning figures.
 
 ## 7. Outstanding gates and owner decisions
 
@@ -120,7 +129,7 @@ See the corrective-action register for full rows.
 | FG-ROW-LOADER | Commissioning staging, KNOWLEDGE_ROWS VERIFIED | Same |
 | FG-JOURNAL-DURABILITY | Live switch at scale; the MKR1-ACT-01 fix | Review of MKR1-ACT-01; no power-loss testing on this host (OD-S4-07) |
 | FG-CALIBRATED-SAMPLES | S9 runs the sampled checks at full population, but they are not a calibration | OG-5: full-scale *and* target-host calibration required |
-| FG-REAL-RESTORE-TEST | Run 3 restore (development host) | The designated offline target host is not tested |
+| FG-REAL-RESTORE-TEST | FULL-CORPUS restore, run 4 (development host) | The designated offline target host is not tested |
 | FG-DISK-PREFLIGHT | Measured preflight PASS | Target-host preflight |
 | FG-RECEIPTS, FG-MODEL-TRUST-PURPOSE | Not exercised (no producer generations; lexical-only) | Out of MKR-1 scope |
 

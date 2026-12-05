@@ -183,6 +183,52 @@ The per-row labels in this file read "REAL-SAMPLE", as recorded: they came from 
 
 **Finding: DELTA trades transport for site time.** Applying the DELTA took about 2.4× the FULL import time (529 s against 221 s), because the site reconstructs and fully re-verifies the target state. That trade is right for constrained transport; DELTA should not be described as faster to install. Any optimisation must keep the full re-verification.
 
-## 7. To be completed in this report
+## 7. Switch, backup, restore, rollback and retention at full scale (`OPS_JOURNEY.json`)
 
-- Generation switch duration and peak memory during switching, backup, verify, restore, rollback, withdrawal persistence, user-data preservation and retention at full scale (`Mkr1ScaleOperations`).
+**Setup.** The opt-in journey `S3cRestoreJourneyTests.Mkr1ScaleOperations` was driven by `c16_s3_acceptance.py mkr1-ops` (local helper `c16_mkr1_ops.ps1`).
+- It ran on isolated installs from the dev pair: devbase (FULL) → devdelta (DELTA, 4,302 served).
+- Disposable `c16s3c_mk*` databases and roles were used, all dropped afterwards.
+- Development keys and test data only.
+
+**Result: run 4, on the final code `293a166e` (CI 26/26): 376/376 checks.** Run 3, on the first keep-alive version (`aa17f9c9`), also passed 376/376 and is kept as `OPS_JOURNEY_run3_aa17f9c9.json`.
+
+| Step | Run 4 | Run 3 |
+| --- | ---: | ---: |
+| Streaming import of B / stage B | 205 s / 109 s | 205 s / 109 s |
+| D applied from its DELTA (stage-only) / stage D | 389 s / 88 s | 381 s / 88 s |
+| Web start (activation mode) | 33.2 s | 38.8 s |
+| **Live switch B→D with concurrent readers** | **68.7 s** | 52.1 s |
+| Admission stopped (journal BEGIN → OPEN) | **5.2 s** | 4.3 s |
+| Mixed responses during the switch | **0** | 0 |
+| Peak web working set during the switch | **2.10 GB** (from ≈ 1.0 GB serving B) | 2.44 GB |
+| Withdrawal (D-only judgment by id; B statute by copy hash), signed channel | 1.8 s; full surface matrix enforced | same |
+| Encrypted backup / verify-backup | 35.0 s / 5.9 s; media 1.59 GB | 34.2 s / 5.9 s |
+| Restore into a fresh database and site, end to end | 761 s | 708 s |
+| — of which the restore command | 88 s | 86 s |
+| — re-import and staging of B and D from release media | ≈ 640 s | 623 s |
+| — recover | 5.8 s | 5.7 s |
+| Rollback D→B (live) | 45.2 s | 48.1 s |
+| Re-activation B→D (live) | 36.0 s | 36.0 s |
+| Retention (`prune --keep-previous 2`) | keeps active D and previous B | same |
+
+**What run 4 checked:**
+- The restored journal and exclusion store are byte-equal to the originals.
+- User rows equal the backup. The user's Studio document and note, the local Admin upload and the site config file are all present.
+- Both withdrawn copies are marked not servable on the restored site.
+- The restored library equals D minus the 2 withdrawn documents.
+- After rollback to B, both withdrawn copies are still withheld on every route checked, both in process and after a fresh web start. Rollback does not resurrect excluded material.
+- Re-activation of D re-passes the surface matrix.
+
+**Defect found by this journey: MKR1-ACT-01 (P1).**
+- The first full-scale switch fenced its own writer: the lease went stale during PREPARE. It failed safe, with nothing journaled.
+- Fixed by a scoped, authorised writer keep-alive, `90cf8dea`. The follow-up `293a166e` closed a gap between scopes found on the Windows runner.
+- **Independent review is required.** See the corrective-action register.
+
+**Interpretation.**
+- The 503 counts are large, about 65–75k per switch, because closed-loop readers without think time re-send immediately.
+- The journal bounds the period with admission stopped at about 4–5 s. For the rest of the switch the old generation served normally.
+- Restore is dominated by re-importing and staging the retained generations from release media, so that media must be kept with the backup set.
+
+## 8. What this report is not
+
+It is not target-host evidence, production approval, legal approval, contract 2.1 acceptance, gate closure or merge permission. Every FG gate stays OPEN.
