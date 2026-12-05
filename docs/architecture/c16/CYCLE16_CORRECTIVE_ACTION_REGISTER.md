@@ -28,6 +28,7 @@ Severity scale:
 | --- | --- | --- |
 | #97 (consolidated Stages 1–3, head `fa69e18b`) | ChatGPT independent review requested by the owner | **Awaiting findings.** Stage 4 integration and MKR-1 continued in parallel, as authorised. Any material defect affecting the full build suspends the affected path; it is then corrected and the relevant evidence revalidated |
 | OG-6: contract 2.1 additions (B04 §6 item 11, B06 PREPARE, `C16_LOCALLY_EXCLUDED_AT_SERVING`, `base_manifest_sha256` and fetch-plan field, C21 pooling extension proposal) | Independent review before final acceptance | **Awaiting review** |
+| #101 (Stage 4 integration and MKR-1; diff from `fa69e18b`), including MKR1-ACT-01 | Independent review; brief: `PR101_INDEPENDENT_REVIEW_BRIEF.md` | **Brief prepared; awaiting review** |
 
 ## 3. What this register is not
 
