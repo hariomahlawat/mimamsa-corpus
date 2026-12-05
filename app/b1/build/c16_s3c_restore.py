@@ -4,6 +4,12 @@
     python -I app/b1/build/c16_s3c_restore.py setup-site --site <dir>                              (called by the journey)
     python -I app/b1/build/c16_s3c_restore.py import --site <dir> --release <name> --context <json> [--stage-only]
     python -I app/b1/build/c16_s3c_restore.py exclude --site <dir> --sequence <n> [--doc D]... [--sha S]...
+    python -I app/b1/build/c16_s3c_restore.py export-media --work <dir> --out <dir>                (C16 S4 offline test kit)
+
+C16 S4 (offline test kit, S4-05): `run --media <dir>` uses release media exported earlier by `export-media` (the four
+development-signed releases and their development trust lists, with releases.json) instead of building them, so the
+journey runs on an offline host without the kbuild build tools; `run --tests <Mimamsa.Tests.dll>` runs the prebuilt
+test assembly instead of the test project. Without these options the behaviour is unchanged.
 
 Environment (never printed): MIMAMSA_TEST_DB (Npgsql DSN of the application role, owner of the disposable c16s3c_*
 databases), MIMAMSA_TEST_PG_ADMIN (role administrator), MIMAMSA_PG_BIN (pg_dump/pg_restore), MIMAMSA_TEST_SITE (a SYN
@@ -67,6 +73,33 @@ def build_releases(work: Path) -> dict:
     return out
 
 
+def export_media(work: Path, out: Path) -> dict:
+    """C16 S4: build the four releases and copy them, with their development trust lists, under `out` (relative paths in
+    releases.json). Development keys and test data only."""
+    import shutil
+    releases = build_releases(work)
+    out.mkdir(parents=True, exist_ok=True)
+    index = {}
+    for name, r in releases.items():
+        shutil.copytree(r["bundle"], out / name / "bundle", dirs_exist_ok=False)
+        (out / name / "dev-trust").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(r["trust"], out / name / "dev-trust" / "trust_list.json")
+        index[name] = {**{k: r[k] for k in ("release_id", "release_sequence", "expected_activation")},
+                       "bundle": f"{name}/bundle", "trust": f"{name}/dev-trust/trust_list.json"}
+    (out / "releases.json").write_text(json.dumps(index, indent=1, sort_keys=True), encoding="utf-8")
+    return index
+
+
+def load_media(media: Path, work: Path) -> dict:
+    """C16 S4: release media exported by `export-media` (paths made absolute); writes the development release key the
+    acceptance refusal matrix re-signs with, as build_releases does."""
+    key = work / "keys" / "release-dev.key"
+    key.parent.mkdir(parents=True, exist_ok=True)
+    key.write_text(cp1.DEV_RELEASE_SEED + "\n", encoding="ascii")
+    index = json.loads((media / "releases.json").read_text(encoding="utf-8"))
+    return {name: {**r, "bundle": str((media / r["bundle"]).resolve()), "trust": str((media / r["trust"]).resolve())} for name, r in index.items()}
+
+
 def setup_site(site: Path) -> None:
     from mimamsa_importer import configure_site
     configure_site(site, exclusion_channel="signed")
@@ -95,7 +128,7 @@ def cmd_run(a) -> int:
     for k in ("MIMAMSA_TEST_DB", "MIMAMSA_PG_BIN", "MIMAMSA_TEST_SITE"):
         if not os.environ.get(k):
             raise SystemExit(f"{k} is required")
-    releases = build_releases(work)
+    releases = load_media(Path(a.media), work) if a.media else build_releases(work)
     acceptance = None
     if a.acceptance:
         # C16 S3 integrated acceptance (step 11, B01): the importer refusal matrix over the newest release (G4), with
@@ -118,8 +151,11 @@ def cmd_run(a) -> int:
     ctx_path = work / "context.json"
     ctx_path.write_text(json.dumps(context, indent=1, sort_keys=True), encoding="utf-8")
     env = dict(os.environ, MIMAMSA_S3C_CONTEXT=str(ctx_path))
-    cmd = ["dotnet", "test", str(REPO / "app" / "b1" / "tests" / "Mimamsa.Tests"), "-c", a.configuration, "--no-build", "-nologo",
-           "--filter", "FullyQualifiedName~S3cRestoreJourneyTests", "--logger", "console;verbosity=normal"]
+    if a.tests and a.tests.endswith(".dll"):   # C16 S4 offline kit: the prebuilt test assembly (no project, no build)
+        cmd = ["dotnet", "test", str(Path(a.tests).resolve()), "--filter", "FullyQualifiedName~S3cRestoreJourneyTests", "--logger", "console;verbosity=normal"]
+    else:
+        cmd = ["dotnet", "test", a.tests or str(REPO / "app" / "b1" / "tests" / "Mimamsa.Tests"), "-c", a.configuration, "--no-build", "-nologo",
+               "--filter", "FullyQualifiedName~S3cRestoreJourneyTests", "--logger", "console;verbosity=normal"]
     p = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=3600)
     (work / "journey.log").write_text(p.stdout + p.stderr, encoding="utf-8")
     if p.returncode != 0:
@@ -146,6 +182,11 @@ def main(argv=None) -> int:
     r.add_argument("--evidence")
     r.add_argument("--configuration", default="Debug")
     r.add_argument("--acceptance", action="store_true", help="C16 S3 integrated acceptance phases (refusal matrix, every surface, live swap, vectors)")
+    r.add_argument("--media", help="C16 S4: release media from export-media (no release build)")
+    r.add_argument("--tests", help="C16 S4: Mimamsa.Tests.dll (prebuilt) or test project path")
+    m = sub.add_parser("export-media")
+    m.add_argument("--work", required=True)
+    m.add_argument("--out", required=True)
     s = sub.add_parser("setup-site")
     s.add_argument("--site", required=True)
     i = sub.add_parser("import")
@@ -161,6 +202,14 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if a.cmd == "run":
         return cmd_run(a)
+    if a.cmd == "export-media":
+        work, out = Path(a.work).resolve(), Path(a.out).resolve()
+        for d in (work, out):
+            if REPO in d.parents or d == REPO:
+                raise SystemExit("--work and --out must be outside the repository")
+        work.mkdir(parents=True, exist_ok=True)
+        print(json.dumps({"ok": True, "releases": sorted(export_media(work, out))}))
+        return 0
     if a.cmd == "setup-site":
         setup_site(Path(a.site))
         print(json.dumps({"ok": True}))
