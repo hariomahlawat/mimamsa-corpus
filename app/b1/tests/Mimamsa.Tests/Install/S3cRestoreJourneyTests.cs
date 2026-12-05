@@ -426,15 +426,15 @@ public partial class S3cRestoreJourneyTests
             await ExcludedStill("g3");
             (code, o) = Cli(ActB("rollback", Id("G1")));
             Check("rollback_to_release_not_retained_refused", code == 2 && new GenerationCatalog(siteB).Installed().All(g => g != Id("G1")), o.ToJsonString());
+            // an OLDER release cannot be brought back by re-import: the importer's anti-replay check refuses it (correct;
+            // never weakened). Rollback uses only the retained previous verified releases through the journal.
             Environment.SetEnvironmentVariable(ownerEnv, S3cPg.OwnerDsn("postgres"));
             (pc, po) = Py("import", "--site", siteB.Root, "--release", "G1", "--context", ctxPath, "--stage-only");
-            Check("reimport_g1_from_media", pc == 0, po);
-            (code, o) = Cli("stage", "--config", cfB, "--generation", Id("G1"), "--pg-env", ownerEnv, "--loader-env", loaderB, "--contracts", S("contracts"), "--development");
-            Check("stage_g1_on_b", code == 0, o.ToJsonString());
+            Check("reimport_of_older_release_refused_downgrade_or_replay", pc != 0 && po.Contains("DOWNGRADE_OR_REPLAY"), po);
             Environment.SetEnvironmentVariable(ownerEnv, S3cPg.OwnerDsn(dbB));
-            (code, o) = Cli(ActB("rollback", Id("G1")));
-            Check("rollback_after_reimport", code == 0 && (string?)o["knowledge"] == Id("G1"), o.ToJsonString());
-            await ExcludedStill("g1");
+            (code, o) = Cli(ActB("rollback", Id("G2")));
+            Check("rollback_after_restore_to_retained_previous_g2", code == 0 && (string?)o["knowledge"] == Id("G2"), o.ToJsonString());
+            await ExcludedStill("g2");
 
             results["journal_steps_b"] = new JsonArray(ActivationJournal.Read(siteB.JournalPath).Entries.Select(e => (JsonNode)e.Step).ToArray());
             File.WriteAllText(S("results"), results.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
