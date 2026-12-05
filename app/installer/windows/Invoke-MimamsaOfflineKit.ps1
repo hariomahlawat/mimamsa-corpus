@@ -31,6 +31,10 @@ param(
     [switch] $IsolatedHost
 )
 $ErrorActionPreference = 'Stop'
+# `pwsh -File ... -Phases Verify,Journey` passes one string: accept comma-separated values as well as an array
+$Phases = @($Phases | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+$known = 'Verify', 'Python', 'Journey', 'Install', 'Preflight', 'Uninstall'
+foreach ($p in $Phases) { if ($p -notin $known) { throw "unknown phase '$p' (known: $($known -join ', '))" } }
 $Kit = (Resolve-Path $Kit).Path
 New-Item -ItemType Directory -Force $Work, $Evidence | Out-Null
 $Work = (Resolve-Path $Work).Path; $Evidence = (Resolve-Path $Evidence).Path
@@ -73,10 +77,10 @@ $cfg = $manifest.configuration
 if ('Python' -in $Phases) {
     Invoke-Phase 'Python' {
         $venv = Join-Path $Work 'venv'
-        & $Python -m venv $venv; if ($LASTEXITCODE) { throw 'venv creation failed' }
+        & $Python -m venv $venv | Out-Host; if ($LASTEXITCODE) { throw 'venv creation failed' }
         $script:Python = Join-Path $venv 'Scripts\python.exe'
         if (-not (Test-Path (Join-Path $Kit 'wheels'))) { throw 'the kit has no wheels/ folder: prepare the wheelhouse on the media machine (runbook section 3)' }
-        & $script:Python -m pip install --no-index --find-links (Join-Path $Kit 'wheels') -r (Join-Path $src 'app\importer\requirements.txt'); if ($LASTEXITCODE) { throw 'offline pip install failed' }
+        & $script:Python -m pip install --no-index --find-links (Join-Path $Kit 'wheels') -r (Join-Path $src 'app\importer\requirements.txt') | Out-Host; if ($LASTEXITCODE) { throw 'offline pip install failed' }
         [ordered]@{ python = (& $script:Python --version) }
     }
 }
@@ -89,7 +93,7 @@ if ('Journey' -in $Phases) {
         $env:MIMAMSA_S3C_DIR = Join-Path $Work 's3c'; $env:MIMAMSA_C16B06_DIR = Join-Path $Work 's3c-b06'
         $dll = Join-Path $src "app\b1\tests\Mimamsa.Tests\bin\$cfg\net10.0\Mimamsa.Tests.dll"
         & $Python -I (Join-Path $src 'app\b1\build\c16_s3c_restore.py') run --work (Join-Path $Work 's3c-restore') --acceptance `
-            --media (Join-Path $Kit 'media\releases') --tests $dll --evidence (Join-Path $Evidence 'restore-evidence.json')
+            --media (Join-Path $Kit 'media\releases') --tests $dll --evidence (Join-Path $Evidence 'restore-evidence.json') | Out-Host
         if ($LASTEXITCODE) { throw "restore journey failed (see $Work\s3c-restore\journey.log)" }
         $ev = Get-Content (Join-Path $Evidence 'restore-evidence.json') -Raw | ConvertFrom-Json
         [ordered]@{ checks = @($ev.journey.checks.PSObject.Properties).Count; evidence = 'restore-evidence.json' }
@@ -106,8 +110,8 @@ if ('Install' -in $Phases) {
     if (-not $IsolatedHost) { throw 'Install creates services, virtual accounts, ACLs and a firewall rule: run only on the isolated test host with -IsolatedHost' }
     Invoke-Phase 'Install' {
         $inst = Join-Path $src 'app\installer\windows'
-        & (Join-Path $inst 'Install-MimamsaDev.ps1') -Config $installJson -WebPublish (Join-Path $Kit 'bin\web') -ActivationPublish (Join-Path $Kit 'bin\activation') -Evidence (Join-Path $Evidence 'install')
-        & (Join-Path $inst 'Test-MimamsaDevInstall.ps1') -Config $installJson -WebPublish (Join-Path $Kit 'bin\web') -ActivationPublish (Join-Path $Kit 'bin\activation') -Out (Join-Path $Evidence 'install-acceptance')
+        & (Join-Path $inst 'Install-MimamsaDev.ps1') -Config $installJson -WebPublish (Join-Path $Kit 'bin\web') -ActivationPublish (Join-Path $Kit 'bin\activation') -Evidence (Join-Path $Evidence 'install') | Out-Host
+        & (Join-Path $inst 'Test-MimamsaDevInstall.ps1') -Config $installJson -WebPublish (Join-Path $Kit 'bin\web') -ActivationPublish (Join-Path $Kit 'bin\activation') -Out (Join-Path $Evidence 'install-acceptance') | Out-Host
         foreach ($s in 'MimamsaWeb', 'MimamsaActivation') { & sc.exe qc $s | Out-File -Append -Encoding UTF8 (Join-Path $Evidence 'sc-qc.txt') }
         Get-NetFirewallRule -DisplayName 'Mimamsa*' -ErrorAction SilentlyContinue | Format-List | Out-File -Encoding UTF8 (Join-Path $Evidence 'firewall.txt')
         [ordered]@{ evidence = 'install, install-acceptance, sc-qc.txt, firewall.txt' }
@@ -116,13 +120,13 @@ if ('Install' -in $Phases) {
 if ('Preflight' -in $Phases) {
     if (-not $IsolatedHost) { throw 'Preflight creates a VHDX with diskpart: run only on the isolated test host with -IsolatedHost' }
     Invoke-Phase 'Preflight' {
-        & (Join-Path $src 'app\installer\windows\Test-FilledVolumePreflight.ps1') -ActivationPublish (Join-Path $Kit 'bin\activation') -Work (Join-Path $Work 'fill') -Out (Join-Path $Evidence 'filled-volume')
+        & (Join-Path $src 'app\installer\windows\Test-FilledVolumePreflight.ps1') -ActivationPublish (Join-Path $Kit 'bin\activation') -Work (Join-Path $Work 'fill') -Out (Join-Path $Evidence 'filled-volume') | Out-Host
         [ordered]@{ evidence = 'filled-volume' }
     }
 }
 if ('Uninstall' -in $Phases) {
     Invoke-Phase 'Uninstall' {
-        & (Join-Path $src 'app\installer\windows\Uninstall-MimamsaDev.ps1') -Config $installJson
+        & (Join-Path $src 'app\installer\windows\Uninstall-MimamsaDev.ps1') -Config $installJson | Out-Host
         [ordered]@{ note = 'services, virtual accounts, firewall rule and binaries removed; site data roots under the install base preserved by design (remove the test folders manually after evidence capture)' }
     }
 }
