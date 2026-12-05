@@ -17,7 +17,7 @@ Evidence levels follow SG-5: **FIXTURE** (fixtures and CI), **SYNTHETIC**, **REA
 | #97 | `fa69e18b` | base `claude/c16-stage4` = `fa69e18b` | none |
 | #98 | `ed23f96b` | `ed23f96b` | none |
 | #99 | `72156611` | `72156611` | none |
-| #100 | `f9f9a767` | `532f2bd2` | one later commit: S4 core evidence (report, results, J1 FIXTURE journey). Kept as a valid later commit |
+| #100 | `f9f9a767` | `33b035c5` | three later commits, kept as valid: `532f2bd2` S4 core evidence; `4704730b` prune protection for a staged/activating delta's base, crash points inside delta application, G5 delta after withdrawal; `33b035c5` REAL-SAMPLE 290→350 delta and J1 771/771. First merged at `532f2bd2`, re-merged at `33b035c5` |
 
 Each PR was cut from `claude/c16-stage4` (9, 3 and 3 commits ahead respectively). Merge order: #98, #99, #100, using `--no-ff`. The merge commits record each head.
 
@@ -31,6 +31,7 @@ Each PR was cut from `claude/c16-stage4` (9, 3 and 3 commits ahead respectively)
 - The exported media held only the FULL bundles. `import_one` therefore saw no `delta` key and fell back to a FULL import without any error. The offline-kit journey would have stopped exercising delta-applied generations.
 - **Fix.** `export_media` copies each DELTA bundle (`<G>/delta-bundle`) and records its base and policy. `load_media` resolves it, and refuses media that lacks DELTA bundles for G2 and G3.
 - **Regression test.** `app/kbuild/tests/test_s4_integration_media.py`: media with deltas resolves them, and media without deltas is refused.
+- **Follow-up after the re-merge.** #100's `4704730b` added G5, a DELTA on G4 applied after withdrawal. The media check now requires G5's delta too, and the test covers it.
 
 ## 3. Preserved properties (where each is enforced and tested)
 

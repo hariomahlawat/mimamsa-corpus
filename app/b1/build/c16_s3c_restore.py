@@ -91,7 +91,7 @@ def build_releases(work: Path) -> dict:
 
 
 def export_media(work: Path, out: Path) -> dict:
-    """C16 S4: build the four releases and copy them, with their development trust lists, under `out` (relative paths in
+    """C16 S4: build the releases (G1-G5) and copy them, with their development trust lists, under `out` (relative paths in
     releases.json). Development keys and test data only."""
     import shutil
     releases = build_releases(work)
@@ -124,8 +124,8 @@ def load_media(media: Path, work: Path) -> dict:
         out[name] = {**r, "bundle": str((media / r["bundle"]).resolve()), "trust": str((media / r["trust"]).resolve())}
         if r.get("delta"):
             out[name]["delta"] = {**r["delta"], "bundle": str((media / r["delta"]["bundle"]).resolve())}
-    # G2 and G3 must arrive with their DELTA bundles (S4-01); media exported before the integration lacks them
-    missing = [n for n in ("G2", "G3") if n in out and not out[n].get("delta")]
+    # G2, G3 and G5 must arrive with their DELTA bundles (S4-01); media exported before the integration lacks them
+    missing = [n for n in ("G2", "G3", "G5") if n in out and not out[n].get("delta")]
     if missing:
         raise SystemExit(f"release media lacks DELTA bundles for {missing}; re-run export-media with this build")
     return out
