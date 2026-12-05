@@ -198,19 +198,28 @@ public partial class S3cRestoreJourneyTests
             {
                 // step 11 (tampered after staging): a byte flipped in a file the staging marker binds refuses activation
                 // before anything is journaled; the bytes put back, the same activation then proceeds below
-                var bound = Path.Combine(siteA.GenerationsDir, Id("G2"), "records", "documents.jsonl");
-                var orig = File.ReadAllBytes(bound);
-                var bad = (byte[])orig.Clone(); bad[bad.Length / 2] ^= 0x01;
-                var attrs = File.GetAttributes(bound);
-                File.SetAttributes(bound, FileAttributes.Normal);
-                File.WriteAllBytes(bound, bad);
-                int before = ActivationJournal.Read(siteA.JournalPath).Entries.Count;
-                var (tc, to) = Cli(ActA("activate", Id("G2")));
-                bool refused = tc != 0 && ActivationJournal.Read(siteA.JournalPath).Entries.Count == before && siteA.ReadPointer("KNOWLEDGE") == Id("G1");
-                File.WriteAllBytes(bound, orig);
-                File.SetAttributes(bound, attrs);
-                accEv["marker_tamper_refusal"] = new JsonObject { ["code"] = tc, ["result"] = to.DeepClone(), ["refused"] = refused };
-                Check("acc_refused tampered_after_staging_marker_check", refused, to.ToJsonString());
+                var mt = new JsonObject();
+                accEv["marker_tamper_refusals"] = mt;
+                foreach (var rel0 in new[] { "records/documents.jsonl", "accelerators/graph/graph_edges.jsonl" })
+                {
+                    var bound = Path.Combine(siteA.GenerationsDir, Id("G2"), rel0.Replace('/', Path.DirectorySeparatorChar));
+                    var orig = File.ReadAllBytes(bound);
+                    var bad = (byte[])orig.Clone(); bad[bad.Length / 2] ^= 0x01;
+                    var attrs = File.GetAttributes(bound);
+                    File.SetAttributes(bound, FileAttributes.Normal);
+                    File.WriteAllBytes(bound, bad);
+                    int before = ActivationJournal.Read(siteA.JournalPath).Entries.Count;
+                    var (tc, to) = Cli(ActA("activate", Id("G2")));
+                    // refused before BEGIN (participant PREPARE) or journaled BEGIN then ABORTED by the marker re-validation
+                    // before DECIDED (C16-CP1-02): never DECIDED, never OPEN, the pointer unchanged
+                    var added = ActivationJournal.Read(siteA.JournalPath).Entries.Skip(before).Select(e => e.Step).ToList();
+                    bool refused = tc != 0 && siteA.ReadPointer("KNOWLEDGE") == Id("G1") && !added.Contains("DECIDED") && !added.Contains("OPEN")
+                                   && (added.Count == 0 || added.SequenceEqual(["BEGIN", "ABORTED"]));
+                    File.WriteAllBytes(bound, orig);
+                    File.SetAttributes(bound, attrs);
+                    mt[rel0] = new JsonObject { ["code"] = tc, ["result"] = to.DeepClone(), ["journal_steps_added"] = new JsonArray(added.Select(x => (JsonNode)x).ToArray()), ["refused"] = refused };
+                    Check($"acc_refused tampered_after_staging {rel0}", refused, to.ToJsonString());
+                }
             }
             foreach (var g in new[] { "G2", "G3", "G4" })
             {
@@ -308,7 +317,7 @@ public partial class S3cRestoreJourneyTests
                 var shaS0 = (string)JsonNode.Parse(await cBase.GetStringAsync($"/api/documents/{statute}/text"))!["copy_sha256"]!;
                 string ShaOf(string d) => (string)docs.First(x => (string)x["doc_id"]! == d)["source_copy"]!["sha256"]!;
                 subj = await S3Acc.CaptureBaseline(w, docA, ShaOf(docA), statute, shaS0, legacy[0], ShaOf(legacy[0]),
-                                                   (string?)docs.First(x => (string)x["doc_id"]! == statute)["title"], Check, "site-a");
+                                                   (string?)docs.First(x => (string)x["doc_id"]! == statute)["title"], Check, "site-a", served);
                 accEv["baseline_subjects"] = subj.Baseline["subjects"]!.DeepClone();
                 accEv["subjects"] = new JsonObject { ["e1_doc_id"] = docA, ["e2_copy_hash_of"] = statute, ["control"] = legacy[0] };
                 timings["acc_baseline"] = ms(swAcc);
@@ -516,9 +525,12 @@ public partial class S3cRestoreJourneyTests
                 timings["acc_vector_phase"] = ms(swAcc);
                 // stale (journal-managed site): the same release offered again is refused; nothing is rewritten
                 Environment.SetEnvironmentVariable(ownerEnv, S3cPg.OwnerDsn("postgres"));
+                var genBefore = Snap(Path.Combine(siteB.GenerationsDir, Id("G4")));
                 var (rpc, rpo) = Py("import", "--site", siteB.Root, "--release", "G4", "--context", ctxPath, "--stage-only");
                 Environment.SetEnvironmentVariable(ownerEnv, S3cPg.OwnerDsn(dbB));
-                Check("acc_refused stale_replay_same_release_on_journal_site", rpc != 0 && rpo.Contains("already exists"), rpo);
+                var genAfter = Snap(Path.Combine(siteB.GenerationsDir, Id("G4")));
+                Check("acc_refused stale_replay_same_release_on_journal_site", rpc != 0 && !rpo.Contains("\"staged\": true") && !rpo.Contains("\"activated\": true")
+                      && genAfter.Count == genBefore.Count && genAfter.All(kv => genBefore.TryGetValue(kv.Key, out var v) && v == kv.Value), rpo);
             }
 
             // ---- rollback after restore: to a RETAINED (re-imported) release, then to one that was not retained

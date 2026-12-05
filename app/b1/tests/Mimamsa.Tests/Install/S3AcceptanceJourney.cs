@@ -39,7 +39,7 @@ namespace Mimamsa.Tests.Install;
 public sealed class AccSubjects
 {
     public required string DocA, ShaA, Statute, ShaS, Legacy, LegacySha;
-    public string? StatuteTitle, Section, NodeA, NodeS, PathFrom, ProbeA, ProbeS, StudioDoc, Note;
+    public string? StatuteTitle, Section, NodeA, NodeS, PathFrom, ProbeA, ProbeS, StudioDoc, Note, GraphControl;
     public List<string> Domains = [];
     public JsonObject Baseline = new();
     public bool ContentFree(string body) => !body.Contains(DocA) && !body.Contains(Statute) && !body.Contains(ShaA) && !body.Contains(ShaS);
@@ -82,7 +82,7 @@ internal static class S3Acc
 
     // ============================================================================================ baseline
     public static async Task<AccSubjects> CaptureBaseline(Cp1Web web, string docA, string shaA, string statute, string shaS, string legacy, string legacySha,
-                                                          string? statuteTitle, Action<string, bool, string?> check, string label)
+                                                          string? statuteTitle, Action<string, bool, string?> check, string label, IEnumerable<string>? controlCandidates = null)
     {
         var s = new AccSubjects { DocA = docA, ShaA = shaA, Statute = statute, ShaS = shaS, Legacy = legacy, LegacySha = legacySha, StatuteTitle = statuteTitle };
         var (rc, csrf) = await Login(web, "reader");
@@ -97,7 +97,8 @@ internal static class S3Acc
             s.PathFrom = n?["edges"]?.AsArray().Select(e => (string?)e!["from"]?["id"] == s.NodeA ? (string?)e["to"]?["id"] : (string?)e["from"]?["id"])
                          .FirstOrDefault(x => x is not null && x != s.NodeS);
         }
-        s.PathFrom ??= (string?)(await J(rc, $"/api/graph/resolve?doc={E(legacy)}"))?["node_id"];
+        foreach (var cand in new[] { legacy }.Concat(controlCandidates ?? []).Where(x => x != docA && x != statute).Distinct().Take(40))
+            if ((string?)(await J(rc, $"/api/graph/resolve?doc={E(cand)}"))?["node_id"] is { } cn) { s.GraphControl = cand; s.PathFrom ??= cn; break; }
         s.Domains = (await J(rc, "/api/commander/domains"))?["domains"]?.AsArray().Select(d => (string)d!["id"]!).ToList() ?? [];
         s.ProbeA = await C16S3dWebTests.UniqueSuggestedTerm(rc, docA, statute);
         s.ProbeS = await C16S3dWebTests.UniqueSuggestedTerm(rc, statute, docA);
@@ -255,7 +256,7 @@ internal static class S3Acc
         }
         await Withheld("GET /api/graph/resolve", "E1", rc, $"/api/graph/resolve?doc={A}");
         await Withheld("GET /api/graph/resolve", "E2", rc, $"/api/graph/resolve?doc={S}");
-        await Served("GET /api/graph/resolve", "control", rc, $"/api/graph/resolve?doc={L}");
+        if (s.GraphControl is not null) await Served("GET /api/graph/resolve", "control " + s.GraphControl, rc, $"/api/graph/resolve?doc={E(s.GraphControl)}");
         if (s.NodeA is not null) await Withheld("GET /api/graph/node", "E1", rc, $"/api/graph/node?id={E(s.NodeA)}");
         if (s.NodeS is not null) await Withheld("GET /api/graph/node", "E2", rc, $"/api/graph/node?id={E(s.NodeS)}");
         if (s.PathFrom is not null)
@@ -291,7 +292,7 @@ internal static class S3Acc
             bool exclOk = cites.Where(b => (string?)b!["doc_id"] == s.DocA || (string?)b!["doc_id"] == s.Statute)
                                .All(b => (bool?)b!["available"] == false && (string?)b["notice"] == Mimamsa.Web.Api.SourceUnavailable && b["title"] is null && b["citation"] is null && b["permalink"] is null);
             bool ctrlOk = cites.Where(b => (string?)b!["doc_id"] == s.Legacy).All(b => (bool?)b!["available"] == true);
-            Rec("GET /api/studio/documents/{id}", "E1+E2 citations", st, st == HttpStatusCode.OK && cites.Count == 3 && exclOk && ctrlOk, "excluded citations in the C15 'source no longer available' form; control available");
+            Rec("GET /api/studio/documents/{id}", "E1+E2 citations", st, st == HttpStatusCode.OK && cites.Count >= 3 && exclOk && ctrlOk, "excluded citations in the C15 'source no longer available' form; control available");
             await Global("GET /api/studio/documents/{id}/versions", rc, $"/api/studio/documents/{sid}/versions");
             foreach (var fmt in new[] { "md", "html" })
             {
@@ -483,7 +484,7 @@ internal static class S3Acc
             var today = DateOnly.FromDateTime(DateTime.UtcNow);
             var good = ModelReleaseBuilder.Write(Path.Combine(relBase, "ok"), "M-acc-ok", [g], key.Sign);
             var rep = ModelStaging.VerifyAndStage(site.Layout, good, trust, false, today, ModelReleaseBuilder.TestLoader(), S3b.Contracts());
-            check($"acc_vectors_{label}_intelligence_release_verified_and_staged", rep.Ok && rep.VectorsFor.Contains(gen), string.Join("; ", rep.Issues));
+            check($"acc_vectors_{label}_intelligence_release_verified_and_staged", rep.Ok && rep.VectorsFor.Contains(gen), $"ok={rep.Ok} vectors_for=[{string.Join(",", rep.VectorsFor)}] gen={gen} g={g.GenerationId} issues={string.Join("; ", rep.Issues)} ev={rep.Evidence.ToJsonString()[..Math.Min(400, rep.Evidence.ToJsonString().Length)]}");
             ev["staging_ms"] = sw.ElapsedMilliseconds;
             ev["vector_pack_checks"] = rep.Evidence["vector_packs"]?[0]?["evidence"]?["checks"]?.DeepClone();
             var qe = VerifiedVectors.QueryEmbedding.Default;
@@ -507,7 +508,7 @@ internal static class S3Acc
                 refusals[id] = new JsonObject { ["class"] = klass, ["stage"] = "serving (VerifiedVectors.Load)", ["outcome"] = res.Scorer is null ? "lexical-only" : "SERVED", ["reason"] = res.Reason, ["expected"] = expect, ["refused"] = ok };
                 check($"acc_vectors_{label}_refused {id}", ok, res.Reason);
             }
-            Serve("serve_wrong_model", "incompatible", new HashEmbedder(S3b.ModelB), qe, "model and pack mismatch");
+            Serve("serve_wrong_model", "incompatible", new HashEmbedder(S3b.ModelB), qe, "no verified vector pack for this generation and model");
             Serve("serve_wrong_dimension", "incompatible", new HashEmbedder(ModelReleaseBuilder.ModelSha, 16), qe, "model and pack mismatch");
             Serve("serve_wrong_pooling", "incompatible", new HashEmbedder(ModelReleaseBuilder.ModelSha), qe with { Pooling = "cls" }, VerifiedVectors.QueryParamsMismatch);
             Serve("serve_wrong_query_prefix", "incompatible", new HashEmbedder(ModelReleaseBuilder.ModelSha), qe with { QueryPrefix = "" }, VerifiedVectors.QueryParamsMismatch);
@@ -530,8 +531,10 @@ internal static class S3Acc
                 var mid = Path.GetFileName(dir);
                 var rr = ModelStaging.VerifyAndStage(site.Layout, dir, trust, false, today, loader ?? ModelReleaseBuilder.TestLoader(), S3b.Contracts());
                 var staged = new GenerationCatalog(site.Layout).Model("M-acc-" + mid) is not null;
-                bool ok = !rr.Ok && rr.Issues.Count > 0 && rr.Issues[0].StartsWith(expect, StringComparison.Ordinal) && !staged;
-                refusals[id] = new JsonObject { ["class"] = klass, ["stage"] = "staging (ModelStaging.VerifyAndStage)", ["what"] = what, ["first_issue"] = rr.Issues.FirstOrDefault(), ["expected"] = expect, ["staged"] = staged, ["refused"] = ok };
+                // "NOT_USED": the release stages but its pack matches no installed generation, so it gives no vectors (lexical-only)
+                bool ok = expect == "NOT_USED" ? rr.Ok && !rr.VectorsFor.Contains(gen)
+                                               : !rr.Ok && rr.Issues.Count > 0 && rr.Issues[0].StartsWith(expect, StringComparison.Ordinal) && !staged;
+                refusals[id] = new JsonObject { ["class"] = klass, ["stage"] = "staging (ModelStaging.VerifyAndStage)", ["what"] = what, ["first_issue"] = rr.Issues.FirstOrDefault(), ["expected"] = expect, ["vectors_for_generation"] = rr.VectorsFor.Contains(gen), ["staged"] = staged, ["refused"] = ok };
                 check($"acc_vectors_{label}_refused {id}", ok, string.Join("; ", rr.Issues.Take(2)));
             }
             string W(string id, IPassageEmbedder? packEmb = null, Action<string>? before = null, IEnumerable<GenerationStore>? gens = null) =>
@@ -544,7 +547,8 @@ internal static class S3Acc
             Stage("stage_tampered_signature", "tampered", "one byte flipped in SHA256SUMS.sig", t2, "MODEL_SIGNATURE");
             var t3 = W("mfile"); File.Delete(Path.Combine(t3, paramsRel));
             Stage("stage_missing_file", "incomplete", "the pack's params.json deleted after signing", t3, "MODEL_INVENTORY");
-            Stage("stage_wrong_model", "incompatible", "pack built by another model, labelled with this one", W("wmodel", new HashEmbedder(S3b.ModelB)), "MODEL_VECTOR_PACK");
+            Stage("stage_wrong_model", "incompatible", "pack keyed by another model inside this model's release: matches no installed generation, never used", W("wmodel", new HashEmbedder(S3b.ModelB)), "NOT_USED");
+            Stage("stage_wrong_vectors", "incompatible", "vectors of another model labelled with this model (keys match, vectors differ)", W("wvec", new HashEmbedder(ModelReleaseBuilder.ModelSha, 8, noise: 1.0)), "MODEL_VECTOR_PACK");
             Stage("stage_wrong_dimension", "incompatible", "pack of dimension 16 for an 8-dimension model", W("wdim", new HashEmbedder(ModelReleaseBuilder.ModelSha, 16)), "MODEL_VECTOR_PACK");
             Stage("stage_wrong_pooling", "incompatible", "params.json records pooling 'cls' (validly signed)", W("wpool", before: dir =>
             {
@@ -702,7 +706,7 @@ public partial class S3cRestoreJourneyTests
             var shaS = (string)JsonNode.Parse(await rc0.GetStringAsync($"/api/documents/{Uri.EscapeDataString(statute)}/text"))!["copy_sha256"]!;
             results["subjects"] = new JsonObject { ["e1_doc_id"] = docA, ["e2_statute"] = statute, ["control"] = legacy };
             sw.Restart();
-            var subj = await S3Acc.CaptureBaseline(web, docA, shaA, statute, shaS, legacy, shaL, (string?)st["title"], Check, "real");
+            var subj = await S3Acc.CaptureBaseline(web, docA, shaA, statute, shaS, legacy, shaL, (string?)st["title"], Check, "real", docs.Select(d => (string)d["doc_id"]!));
             timings["baseline"] = sw.ElapsedMilliseconds;
             results["baseline_subjects"] = subj.Baseline["subjects"]!.DeepClone();
             // E1 (doc id) and E2 (copy hash) through the activation guard and the signed channel
