@@ -746,7 +746,7 @@ public partial class S3cRestoreJourneyTests
             sw.Restart();
             web = await Cp1Web.StartAsync(env);
             timings["web_start"] = sw.ElapsedMilliseconds;
-            Check("real_web_adopted_shipped_lexical_index_b04", web.Logged($"search index: adopted the shipped index for {id}"), string.Join("\n", web.Log.Where(l => l.Contains("search index") || l.Contains("text store")).Take(5)));
+            Check("real_web_adopted_shipped_lexical_index_b04", web.Logged($"search index: adopted the shipped index for {id}"), string.Join("\n", web.LogSnapshot().Where(l => l.Contains("search index") || l.Contains("text store")).Take(5)));
             Check("real_route_inventory_startup_self_check", web.Logged("route inventory complete"), null);
             // subjects: a served judgment (E1 doc id), a served statute (E2 copy hash), another served judgment (control)
             var gdir = Path.Combine(site.GenerationsDir, id);

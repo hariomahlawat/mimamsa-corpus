@@ -235,7 +235,7 @@ public partial class S3cRestoreJourneyTests
             var pipeA = "mimamsa-s3mk-a-" + r;
             var w = await Web(cfgA, dbA, pipeA, "web_start");
             Check("mk_web_adopted_shipped_lexical_index_B", w.Logged($"search index: adopted the shipped index for {idB}"),
-                  string.Join("\n", w.Log.Where(l => l.Contains("search index") || l.Contains("text store")).Take(5)));
+                  string.Join("\n", w.LogSnapshot().Where(l => l.Contains("search index") || l.Contains("text store")).Take(5)));
             var gB = GenJson(siteA, idB);
             var servB = Servable(gB);
             var docsB = File.ReadLines(Path.Combine(siteA.GenerationsDir, idB, "records", "documents.jsonl")).Where(l => l.Trim().Length > 0)
@@ -267,7 +267,9 @@ public partial class S3cRestoreJourneyTests
             using (var dh = new HttpClient { BaseAddress = new Uri(w.Base), Timeout = TimeSpan.FromSeconds(60) }) memory["serving_B_after_gc"] = MemPick(await Diag(dh, true));
 
             // ================================================================ 3 site/user data that must survive
-            var (ucli, ucsrf) = await S3Acc.Login(w, "reader");
+            // owned by Admin, not the reader: the surface matrix asserts that EVERY reader note references withdrawn
+            // material after the withdrawals; a preserved note citing a still-served document must not be the reader's
+            var (ucli, ucsrf) = await S3Acc.Login(w, "admin");
             var sd = JsonNode.Parse(await (await S3Acc.Post(ucli, ucsrf, "/api/studio/documents", new { title = "MKR-1 preserved brief", template = "blank" })).Content.ReadAsStringAsync())!;
             var userDoc = (string)sd["id"]!;
             var shaL = (string)docsB.First(d => (string)d["doc_id"]! == legacy)["source_copy"]!["sha256"]!;
@@ -444,9 +446,10 @@ public partial class S3cRestoreJourneyTests
             Check("mk_restored_serves_D", sess.StatusCode == HttpStatusCode.OK && sess.Headers.TryGetValues("X-Mimamsa-Generation", out var gv) && gv.Single() == idD, $"{(int)sess.StatusCode}");
             var libR = (await J(rcB, "/api/library"))!;
             Check("mk_restored_served_documents_D_minus_withdrawn", (int)libR["documents"]! == servD.Count - 2, $"library {libR["documents"]}, servable D {servD.Count}");
-            var udoc = await J(rcB, $"/api/studio/documents/{userDoc}");
+            var acB = await wb.LoginAsync("admin");   // Studio data is per user (own-session access): read it back as its owner
+            var udoc = await J(acB, $"/api/studio/documents/{userDoc}");
             Check("mk_restored_user_studio_document_present", (string?)udoc?["title"] == "MKR-1 preserved brief", udoc?["title"]?.ToJsonString());
-            var notes = await J(rcB, "/api/studio/notes");
+            var notes = await J(acB, "/api/studio/notes");
             Check("mk_restored_user_note_present", notes?["notes"]?.AsArray().Any(n => (string?)n!["id"] == userNote) == true);
             sw.Restart();
             await S3Acc.SurfaceMatrix(wb, "restored-D", subj, Check, matrix);

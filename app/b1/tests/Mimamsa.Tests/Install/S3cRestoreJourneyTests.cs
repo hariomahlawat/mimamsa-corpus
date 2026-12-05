@@ -531,7 +531,7 @@ public partial class S3cRestoreJourneyTests
             {
                 // step 6: the restored site adopted the centrally built lexical index after the B04 checks (no rebuild)
                 Check("acc_b04_lexical_index_adopted_on_restored_site", wb.Logged($"search index: adopted the shipped index for {Id("G4")}"),
-                      string.Join(" | ", wb.Log.Where(x => x.Contains("search index")).Take(4)));
+                      string.Join(" | ", wb.LogSnapshot().Where(x => x.Contains("search index")).Take(4)));
                 var swAcc = Stopwatch.StartNew();
                 await S3Acc.SurfaceMatrix(wb, "restored-G4", subj!, Check, surfaces);
                 timings["acc_surface_matrix_restored"] = ms(swAcc);
