@@ -215,23 +215,33 @@ public class C16S4PoolingExtensionTests
     {
         Assert.Equal("Mimamsa:Contract:Proposals:PoolingExtension", VectorPackParams.PoolingExtensionSwitch);
         var root = TestDirs.RepoFile();
-        var env = "Mimamsa__Contract__Proposals__PoolingExtension";
-        var hits = new List<string>();
-        foreach (var sub in new[] { "app", ".github", "docs", "scripts", "config" })
+        // where a deployment or a run could set it: app settings, workflows, installer and ops scripts, build/bench drivers
+        var places = new (string Dir, string[] Ext)[]
         {
-            var d = Path.Combine(root, sub);
+            (Path.Combine("app", "b1", "src"), [".json"]), (".github", [".yml", ".yaml"]), (Path.Combine("app", "installer"), [".ps1", ".psm1", ".sh", ".json"]),
+            (Path.Combine("app", "b1", "build"), [".py", ".json"]), (Path.Combine("app", "b1", "bench"), [".py", ".ps1", ".json"]),
+            (Path.Combine("app", "b1", "tests"), [".py", ".json", ".runsettings"]), ("config", [".json"]),
+        };
+        // key-value forms only: "PoolingExtension": true | PoolingExtension=true | ...__PoolingExtension: "true" | ...PoolingExtension=1
+        var set = new System.Text.RegularExpressions.Regex(@"Proposals(:|__)PoolingExtension[""']?\s*[:=]\s*[""']?(true|1)\b|""PoolingExtension""\s*:\s*(true|""true"")",
+                                                           System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        var hits = new List<string>();
+        foreach (var (dir, exts) in places)
+        {
+            var d = Path.Combine(root, dir);
             if (!Directory.Exists(d)) continue;
             foreach (var f in Directory.EnumerateFiles(d, "*", SearchOption.AllDirectories))
             {
-                var ext = Path.GetExtension(f);
-                if (ext is not (".json" or ".yml" or ".yaml" or ".ps1" or ".psm1" or ".py" or ".config" or ".xml" or ".cmd" or ".bat" or ".env")) continue;
-                if (f.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}") || f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}")) continue;
-                var t = File.ReadAllText(f);
-                if ((t.Contains("PoolingExtension", StringComparison.Ordinal) || t.Contains(env, StringComparison.Ordinal))
-                    && System.Text.RegularExpressions.Regex.IsMatch(t, @"PoolingExtension[""'\s:=]*[""']?\s*[:=]?\s*[""']?true", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
-                    hits.Add(Path.GetRelativePath(root, f));
+                var parts = Path.GetRelativePath(root, f).Split(Path.DirectorySeparatorChar);
+                if (!exts.Contains(Path.GetExtension(f)) || parts.Any(p => p is "bin" or "obj" or "TestResults" or "node_modules")) continue;
+                if (set.IsMatch(File.ReadAllText(f))) hits.Add(Path.GetRelativePath(root, f));
             }
         }
-        Assert.Empty(hits);
+        Assert.True(hits.Count == 0, "the pooling-extension proposal switch is set in: " + string.Join(", ", hits));
+        // the matcher itself recognises the forms it guards against
+        Assert.Matches(set, """{"Mimamsa": {"Contract": {"Proposals": {"PoolingExtension": true}}}}""");
+        Assert.Matches(set, "Mimamsa__Contract__Proposals__PoolingExtension=true");
+        Assert.Matches(set, "Mimamsa:Contract:Proposals:PoolingExtension: \"true\"");
+        Assert.DoesNotMatch(set, "Mimamsa:Contract:Proposals:PoolingExtension=false");
     }
 }
