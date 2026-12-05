@@ -335,7 +335,8 @@ public partial class S3cRestoreJourneyTests
             Check("restore_succeeds", code == 0, o.ToJsonString());
             Check("restore_follows_journal_head_not_backup", (string?)o["journal_head"]!["knowledge"] == Id("G4") && ((string?)o["appendonly"]!["journal_from"])!.StartsWith("offline copy"), o["appendonly"]!.ToJsonString());
             Check("restore_latest_exclusions_win", ((string?)o["appendonly"]!["exclusions_from"])!.StartsWith("offline copy"));
-            Check("restore_reimport_required_head_only", o["reimport_required"]!.AsArray().Select(x => (string)x!).SequenceEqual([Id("G4")]));
+            var o2Retained = o["retained_set"]!.AsArray().Select(x => (string)x!).ToList();
+            Check("restore_reimports_head_and_previous_distinct", o2Retained.SequenceEqual([Id("G4"), Id("G3"), Id("G2")]) && o["reimport_required"]!.AsArray().Select(x => (string)x!).SequenceEqual(o2Retained), o.ToJsonString());
             Check("restore_probe_matrix_holds_on_b", (bool)o["probe"]!["all_ok"]!);
             Check("restored_journal_equals_destroyed_site_journal", File.ReadAllBytes(siteB.JournalPath).SequenceEqual(journalA));
             Check("restored_exclusions_equal_destroyed_site", File.ReadAllBytes(Path.Combine(siteB.ExclusionsDir, "ACCEPTED.json")).SequenceEqual(exclA));
@@ -365,6 +366,15 @@ public partial class S3cRestoreJourneyTests
             var shippedLoad = Mimamsa.Core.Generation.GenerationStore.Load(siteB.Root, null, Mimamsa.Core.Generation.TextStoreOptions.Memory, null, Id("G4"), includeLocallyExcluded: true);
             Check("default_mode_loader_leaves_locally_excluded_out_fail_closed", !defaultLoad.Documents.ContainsKey(docA) && !defaultLoad.Documents.ContainsKey(statute)
                   && shippedLoad.Documents.ContainsKey(docA) && shippedLoad.Documents.ContainsKey(statute));
+            // the rest of the retained set (previous distinct releases): same rollback targets and held-copies provenance
+            foreach (var g in o2Retained.Skip(1))
+            {
+                var gname = rel.First(kv => (string)kv.Value!["release_id"]! == g).Key;
+                (pc, po) = Py("import", "--site", siteB.Root, "--release", gname, "--context", ctxPath, "--stage-only");
+                Check($"reimport_retained_{gname}_from_media", pc == 0, po);
+                var (sc2, so2) = Cli("stage", "--config", cfB, "--generation", g, "--pg-env", ownerEnv, "--loader-env", loaderB, "--contracts", S("contracts"), "--development");
+                Check($"stage_retained_{gname}_on_b", sc2 == 0 && (bool)so2["staged"]!, so2.ToJsonString());
+            }
             Environment.SetEnvironmentVariable(ownerEnv, S3cPg.OwnerDsn(dbB));
             (code, o) = Cli("recover", "--site", siteB.Root, "--pg-env", ownerEnv, "--knowledge-rows", "--development");
             timings["reimport_stage_recover"] = ms(swRe);
@@ -396,24 +406,35 @@ public partial class S3cRestoreJourneyTests
             Check("legacy_copies_still_served", legacy.All(d => sRestored[$"/api/documents/{d}"]!.ToString().StartsWith("200")));
             results["served_requests_compared"] = sRestored.Count;
 
-            // ---- a release that is not retained: refused, then re-imported from media and rolled back to
+            // ---- rollback after restore: to a RETAINED (re-imported) release, then to one that was not retained
             string[] ActB(string cmd, string to) => [cmd, "--site", siteB.Root, "--to", to, "--pg-env", ownerEnv, "--knowledge-rows", "--development", "--pipe", pipeB,
                                                      "--key", siteB.ChannelKeyPath, "--keep-previous", cfgB.KeepPrevious.ToString()];
+            async Task ExcludedStill(string label)
+            {
+                await StopAll();
+                var w3 = await Web(cfgB, dbB, pipeB, label);
+                var cB = await w3.LoginAsync("reader");
+                foreach (var u in new[] { $"/api/documents/{docA}", $"/api/documents/{docA}/text", $"/api/documents/{statute}", $"/api/documents/{statute}/text" })
+                {
+                    var resp = await cB.GetAsync(u);
+                    var body = await resp.Content.ReadAsStringAsync();
+                    Check($"rollback_cannot_resurrect_excluded_items {label} {u}", resp.StatusCode == HttpStatusCode.NotFound && !body.Contains(docA) && !body.Contains(statute), $"{(int)resp.StatusCode}");
+                }
+            }
             (code, o) = Cli(ActB("rollback", Id("G3")));
-            Check("rollback_to_release_not_retained_refused", code == 2, o.ToJsonString());
+            Check("rollback_to_retained_g3_after_restore", code == 0 && (string?)o["knowledge"] == Id("G3"), o.ToJsonString());
+            await ExcludedStill("g3");
+            (code, o) = Cli(ActB("rollback", Id("G1")));
+            Check("rollback_to_release_not_retained_refused", code == 2 && new GenerationCatalog(siteB).Installed().All(g => g != Id("G1")), o.ToJsonString());
             Environment.SetEnvironmentVariable(ownerEnv, S3cPg.OwnerDsn("postgres"));
-            (pc, po) = Py("import", "--site", siteB.Root, "--release", "G3", "--context", ctxPath, "--stage-only");
-            Check("reimport_g3_from_media", pc == 0, po);
-            (code, o) = Cli("stage", "--config", cfB, "--generation", Id("G3"), "--pg-env", ownerEnv, "--loader-env", loaderB, "--contracts", S("contracts"), "--development");
-            Check("stage_g3_on_b", code == 0, o.ToJsonString());
+            (pc, po) = Py("import", "--site", siteB.Root, "--release", "G1", "--context", ctxPath, "--stage-only");
+            Check("reimport_g1_from_media", pc == 0, po);
+            (code, o) = Cli("stage", "--config", cfB, "--generation", Id("G1"), "--pg-env", ownerEnv, "--loader-env", loaderB, "--contracts", S("contracts"), "--development");
+            Check("stage_g1_on_b", code == 0, o.ToJsonString());
             Environment.SetEnvironmentVariable(ownerEnv, S3cPg.OwnerDsn(dbB));
-            (code, o) = Cli(ActB("rollback", Id("G3")));
-            Check("rollback_after_reimport", code == 0 && (string?)o["knowledge"] == Id("G3"), o.ToJsonString());
-            await StopAll();
-            var wb2 = await Web(cfgB, dbB, pipeB, "rolled-back");
-            var cB = await wb2.LoginAsync("reader");
-            Check("rollback_cannot_resurrect_excluded_items",
-                  (await cB.GetAsync($"/api/documents/{docA}")).StatusCode == HttpStatusCode.NotFound && (await cB.GetAsync($"/api/documents/{statute}")).StatusCode == HttpStatusCode.NotFound);
+            (code, o) = Cli(ActB("rollback", Id("G1")));
+            Check("rollback_after_reimport", code == 0 && (string?)o["knowledge"] == Id("G1"), o.ToJsonString());
+            await ExcludedStill("g1");
 
             results["journal_steps_b"] = new JsonArray(ActivationJournal.Read(siteB.JournalPath).Entries.Select(e => (JsonNode)e.Step).ToArray());
             File.WriteAllText(S("results"), results.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));

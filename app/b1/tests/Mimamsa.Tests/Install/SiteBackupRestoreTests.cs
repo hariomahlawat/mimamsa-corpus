@@ -140,7 +140,7 @@ public class SiteBackupRestoreTests : IClassFixture<BackupFixture>
         Assert.Null(ts.ReadPointer("KNOWLEDGE"));                       // derived pointer: absent until recovery (head not installed)
         Assert.Equal("G3", (string?)r["journal_head"]!["knowledge"]);
         Assert.Equal(SiteState.RECOVERING, ts.ReadMarker());
-        Assert.Equal(["G3"], r["reimport_required"]!.AsArray().Select(x => (string)x!));
+        Assert.Equal(["G3", "G2", "G1"], r["reimport_required"]!.AsArray().Select(x => (string)x!));   // head + previous distinct (keep 2)
         Assert.Equal("a local Admin upload", File.ReadAllText(Path.Combine(t.Root("uploads"), "admin", "local-upload.txt")));
         Assert.True(File.Exists(Path.Combine(ts.Root, "vault", "sha256", F.VaultSha[..2], F.VaultSha)));
         Assert.False(Directory.Exists(Path.Combine(t.Root("config"), "secrets")) && File.Exists(Path.Combine(t.Root("config"), "secrets", "c16s3c_web.pw")));

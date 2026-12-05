@@ -371,6 +371,18 @@ public static class SiteRestore
             // it stays absent (the importer must not see a pointer to a generation that is not there) and `recover`
             // derives it from the journal head after the release is re-imported and staged
             var installed = new GenerationCatalog(site).Installed();
+            // the retained set to rebuild from release media: the journal head, then the previous DISTINCT releases the
+            // journal names (rollback targets, D4: configurable keep_previous), most recent first. Re-importing them gives
+            // the restored site the same rollback targets and the same held-copies provenance as the destroyed one.
+            var history = new List<string> { initK };
+            foreach (var t in journal.Transactions)
+            {
+                var b = journal.Begin(t);
+                if (b.Target == "KNOWLEDGE" && journal.Has(t, "DECIDED") && history[^1] != b.To) history.Add(b.To!);
+            }
+            var retained = new List<string> { headK };
+            for (int i = history.Count - 1; i >= 0 && retained.Count <= cfg.KeepPrevious; i--)
+                if (!retained.Contains(history[i])) retained.Add(history[i]);
             if (installed.Contains(headK)) DurableFile.WriteAtomic(site.ActivePointer, Encoding.UTF8.GetBytes(headK));
             else if (File.Exists(site.ActivePointer)) File.Delete(site.ActivePointer);
             site.WritePointer("MODELS", headM);
@@ -389,7 +401,8 @@ public static class SiteRestore
                 },
                 ["journal_head"] = new JsonObject { ["knowledge"] = headK, ["models"] = headM },
                 ["state"] = "RECOVERING",
-                ["reimport_required"] = new JsonArray(installed.Contains(headK) ? [] : [(JsonNode)headK]),
+                ["reimport_required"] = new JsonArray(retained.Where(g => !installed.Contains(g)).Select(g => (JsonNode)g).ToArray()),
+                ["retained_set"] = new JsonArray(retained.Select(g => (JsonNode)g).ToArray()),
                 ["next_steps"] = "re-import the journal-head release from media (stage-only), `stage` it, then `recover`; the site serves only after recovery",
                 ["elapsed_ms"] = sw.ElapsedMilliseconds,
             };
