@@ -183,10 +183,33 @@ def test_committed_dry_run_evidence_is_consistent():
     """The committed result: aggregates add up, the revision is a commit id, nothing restricted is named."""
     ev = KBUILD.parents[0] / "b1" / "evidence" / "c16_s4_corpus"
     r = json.loads((ev / "DRY_RUN_POPULATION.json").read_text(encoding="utf-8"))
-    assert population.HEX40.match(r["revision"]["commit"]) and "NOT PINNED" in r["revision"]["status"]
+    assert population.HEX40.match(r["revision"]["commit"])
     assert r["eligible"]["documents"] + sum(v["documents"] for v in r["not_served"].values()) == r["canonical"]["documents"]
     assert len(r["eligible_doc_ids"]) == r["eligible"]["documents"]
     assert hashlib.sha256("".join(i + "\n" for i in r["eligible_doc_ids"]).encode()).hexdigest() == r["eligible"]["doc_ids_sha256"]
     assert r["not_served"].get("EXCLUDED_RESTRICTED", {}).get("doc_ids") is None
     assert r["not_served"].get("HELD_PRINTED_ACCESS_MARKING", {}).get("doc_ids") is None
     assert r["network"]["hf_writes"] == 0 and r["codex_material"]["in_first_release_population"] == 0
+
+
+def test_owner_pin_is_recorded_in_the_evidence_spec_and_fetch_plan():
+    """Owner, 2026-12-05: "Pin f8a46dfa" for the first full candidate release. The spec pins the fetch plan by
+    config_sha256; the plan selects exactly the dry run's eligible ids at that revision; the pin is not build
+    authorisation and leaves the additions-only documents and the page-marker question undecided."""
+    from mimamsa_kbuild import real_corpus
+    from mimamsa_contract.c16 import build_spec as bs
+    rev = "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9"
+    specs = KBUILD / "specs"
+    ev = json.loads((KBUILD.parents[0] / "b1" / "evidence" / "c16_s4_corpus" / "DRY_RUN_POPULATION.json").read_text(encoding="utf-8"))
+    pin = json.loads((specs / "real-full-f8a46dfa.pin.json").read_text(encoding="utf-8"))
+    spec = json.loads((specs / "real-full-f8a46dfa.spec.json").read_text(encoding="utf-8"))
+    assert ev["revision_status"] == pin["revision_status"] == "pinned_by_owner"
+    assert ev["revision"]["commit"] == pin["revision"] == rev and pin["decided_on"] == "2026-12-05"
+    assert "NOT authorisation to start the build" in pin["not_authorised"] and len(pin["undecided"]) == 2
+    assert bs.spec_issues(spec) == []
+    assert spec["inputs"]["hf"][0]["revision"] == rev
+    plan, data = real_corpus.load_plan(specs / "real-full-f8a46dfa.fetch.json", spec)
+    assert hashlib.sha256(data).hexdigest() == real_corpus.plan_pin(spec) == ev["owner_pin"]["fetch_plan_sha256"]
+    assert plan["canonical"]["revision"] == rev and plan["canonical"]["doc_ids"] == ev["eligible_doc_ids"]
+    assert plan["canonical"]["pin_record"] == pin
+    assert not set(plan["canonical"]["doc_ids"]) & set(ev["not_served"]["UNRESOLVED_ADDITION_NOT_READ_BY_ADAPTER"]["doc_ids"])

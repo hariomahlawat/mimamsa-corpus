@@ -2,11 +2,24 @@
 
 **DRY RUN, for owner review before revision pinning. Not a build, not acceptance, not a pinned revision.**
 
+## 0. Owner pin (2026-12-05)
+
+| | |
+| --- | --- |
+| Revision | `f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9` (`hariomahlawat/mimamsa-corpus`) |
+| Status | `pinned_by_owner`, decided by the owner on 2026-12-05 ("Pin f8a46dfa"); OD-S4-02 |
+| Scope | the first full candidate release (MKR-1), built from independently eligible canonical documents at this revision (4,314 of 4,345 here) |
+| Build inputs | spec `app/kbuild/specs/real-full-f8a46dfa.spec.json`; fetch plan `app/kbuild/specs/real-full-f8a46dfa.fetch.json` (sha256 `d4b30c9cdecaf0714386e089f8c8e236deec7bac6735f4562b7ad629ed276a10`, the spec's `mimamsa_kbuild.fetch_plan` `config_sha256`); pin record `app/kbuild/specs/real-full-f8a46dfa.pin.json` |
+| **Not authorised** | The pin is **not** authorisation to start the build. The build waits for a scheduled, bounded build window (OD-S4-01) **and** for the disk blocker to be resolved: about 24–26 GB is needed with the reproducibility rebuild (§4), and E: has about 8 GB free (2026-12-05). No HF writes. |
+| **Still undecided** | (1) the 18 additions-only documents (`UNRESOLVED_ADDITION_NOT_READ_BY_ADAPTER`): adapter extension or exclusion; they are not in the fetch plan. (2) Whether page-marker re-derivation of existing text counts as reprocessing (OD-S4-03). |
+
+This is not production approval, full-corpus acceptance, contract acceptance or merge permission.
+
 | | |
 | --- | --- |
 | Dataset | `hariomahlawat/mimamsa-corpus` (private, read-only) |
 | Revision counted | `f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9` (resolved from `refs/heads/main`) |
-| Revision status | NOT PINNED: recorded so the owner can fix it; no spec or fetch plan pins it |
+| Revision status | **`pinned_by_owner`**: pinned by the owner on 2026-12-05 ("Pin f8a46dfa", OD-S4-02); see §0. The counts below were computed before the pin |
 | Computed | 2026-12-05T09:26:15Z |
 | Network | metadata only (manifests, additions, data/meta, OCR-overlay meta, v7 records.jsonl); 0 files downloaded (0.0 MB), 4,389 reused from the verified cache, 1 restricted path(s) skipped before download, HF writes 0. Reused files were fetched earlier through the same `PinnedRepo` path at the same commit (metadata only); a cold run downloads them |
 | Tool | `python -m mimamsa_kbuild real-corpus --dry-run` (`app/kbuild/mimamsa_kbuild/population.py`) |
@@ -140,6 +153,6 @@ Also outside the population (not attributed to Codex): other preserved packages 
 
 ## 7. What the owner is asked to do
 
-1. Review these counts. 2. Fix (or replace) the revision `f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9` for the first full candidate release; this tool does not pin it. 3. Then the full fetch plan and spec are generated from `eligible_doc_ids` at that revision, the spec-level dry run is run, and the build is scheduled in the agreed window (OD-S4-01).
+Done: the owner pinned the revision on 2026-12-05 (§0). Original request: 1. Review these counts. 2. Fix (or replace) the revision `f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9` for the first full candidate release; this tool does not pin it. 3. Then the full fetch plan and spec are generated from `eligible_doc_ids` at that revision, the spec-level dry run is run, and the build is scheduled in the agreed window (OD-S4-01).
 
 Open points for the owner: the additions-only documents (`UNRESOLVED_ADDITION_NOT_READ_BY_ADAPTER`) need either a small adapter extension to read `data/manifest_additions/` and the C13 OCR overlays (existing OCR text, no new OCR) or stay out of the first release; items `NEEDS_OCR_NOT_SERVED` stay out under OD-S4-03.

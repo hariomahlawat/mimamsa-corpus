@@ -4532,7 +4532,7 @@
   },
   "label": "ESTIMATE by linear extrapolation of S3-A measurements; not a measurement and not a FULL-CORPUS figure"
  },
- "label": "DRY RUN, for owner review before revision pinning. Not a build, not acceptance, not a pinned revision.",
+ "label": "DRY RUN, computed for owner review before revision pinning; the owner pinned this revision on 2026-12-05. Not a build, not acceptance, not build authorisation.",
  "network": {
   "downloaded_bytes": 0,
   "downloaded_files": 0,
@@ -4609,13 +4609,35 @@
    "with_c13_ocr_overlay": 12
   }
  },
+ "owner_pin": {
+  "decided_by": "owner",
+  "decided_on": "2026-12-05",
+  "decision_ref": "OD-S4-02",
+  "decision_text": "Pin f8a46dfa",
+  "fetch_plan": "app/kbuild/specs/real-full-f8a46dfa.fetch.json",
+  "fetch_plan_sha256": "d4b30c9cdecaf0714386e089f8c8e236deec7bac6735f4562b7ad629ed276a10",
+  "not": "not production approval, full-corpus acceptance, contract acceptance or merge permission",
+  "not_authorised": "The pin is NOT authorisation to start the build. The build waits for (1) a scheduled, bounded build window (OD-S4-01) and (2) resolution of the disk blocker: the full build needs about 24-26 GB with its reproducibility rebuild, and E: has about 8 GB free (2026-12-05). No HF writes.",
+  "population_ref": "app/b1/evidence/c16_s4_corpus/DRY_RUN_POPULATION.json (4,314 eligible of 4,345 canonical)",
+  "record_kind": "owner_revision_pin",
+  "repo": "hariomahlawat/mimamsa-corpus",
+  "revision": "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9",
+  "revision_status": "pinned_by_owner",
+  "scope": "first full candidate release (MKR-1), built from independently eligible canonical documents at this revision",
+  "spec": "app/kbuild/specs/real-full-f8a46dfa.spec.json",
+  "undecided": [
+   "the 18 additions-only documents (UNRESOLVED_ADDITION_NOT_READ_BY_ADAPTER; 12 with C13 OCR overlays): adapter extension or exclusion from the first release",
+   "whether page-marker re-derivation of existing text counts as reprocessing (OD-S4-03)"
+  ]
+ },
  "record_kind": "kbuild_population_dry_run",
  "revision": {
   "commit": "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9",
   "repo": "hariomahlawat/mimamsa-corpus",
   "resolved_from": "refs/heads/main",
-  "status": "NOT PINNED: recorded so the owner can fix it; no spec or fetch plan pins it"
+  "status": "PINNED BY THE OWNER on 2026-12-05 (\"Pin f8a46dfa\", OD-S4-02) for the first full candidate release from independently eligible canonical documents. The dry-run tool computed these counts before the pin and did not pin it."
  },
+ "revision_status": "pinned_by_owner",
  "rules": {
   "basis": "real_corpus.convert_canonical and build_sample.document_record (v1 path), SG-1/I-5 v7 relabel rule, S4-03 population rule, OD-S4-03",
   "deferred_evidence": "the 290 and 350 real samples converted with 0 drops on these checks (S3-A §1-§2)",
