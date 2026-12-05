@@ -1,0 +1,266 @@
+{
+ "record_kind": "c16_s4_development_load_test",
+ "level": "FULL-CORPUS",
+ "label": "DEVELOPMENT LOAD TEST - not acceptance, not a capacity claim for any production host",
+ "generated_utc": "2026-12-05T15:01:56+00:00",
+ "host": {
+  "logical_cpus": 12,
+  "platform": "win32",
+  "note": ""
+ },
+ "mix_weights": {
+  "search": 40,
+  "text": 20,
+  "citation": 15,
+  "graph": 10,
+  "statutes": 10,
+  "sign_in": 5
+ },
+ "closed_loop": true,
+ "catalogue": {
+  "hits": 140,
+  "documents": 100,
+  "statutes": 64,
+  "graph_nodes": 50
+ },
+ "profiles": [
+  {
+   "users": 1,
+   "seconds": 60.0,
+   "warmup_s": 10.0,
+   "think_ms": 0,
+   "requests": 5677,
+   "throughput_rps": 94.6,
+   "overall": {
+    "ok": 5677,
+    "p50_ms": 2.3,
+    "p95_ms": 38.5,
+    "p99_ms": 46.1,
+    "max_ms": 215.0
+   },
+   "errors": 0,
+   "error_rate": 0.0,
+   "pool_error_responses": 0,
+   "operations": {
+    "search": {
+     "ok": 2272,
+     "p50_ms": 22.1,
+     "p95_ms": 34.5,
+     "p99_ms": 47.3,
+     "max_ms": 215.0,
+     "errors": {}
+    },
+    "text": {
+     "ok": 1141,
+     "p50_ms": 1.1,
+     "p95_ms": 1.6,
+     "p99_ms": 2.0,
+     "max_ms": 18.4,
+     "errors": {}
+    },
+    "citation": {
+     "ok": 872,
+     "p50_ms": 1.1,
+     "p95_ms": 1.5,
+     "p99_ms": 1.7,
+     "max_ms": 19.0,
+     "errors": {}
+    },
+    "graph": {
+     "ok": 574,
+     "p50_ms": 5.8,
+     "p95_ms": 25.8,
+     "p99_ms": 30.3,
+     "max_ms": 38.8,
+     "errors": {}
+    },
+    "statutes": {
+     "ok": 538,
+     "p50_ms": 1.5,
+     "p95_ms": 3.1,
+     "p99_ms": 4.3,
+     "max_ms": 6.4,
+     "errors": {}
+    },
+    "sign_in": {
+     "ok": 280,
+     "p50_ms": 39.9,
+     "p95_ms": 50.9,
+     "p99_ms": 65.7,
+     "max_ms": 90.9,
+     "errors": {}
+    }
+   },
+   "memory_mb": {
+    "before_profile_working_set": 2520.1,
+    "working_set_max": 3176.9,
+    "working_set_mean": 2838.4,
+    "private_max": 3234.9,
+    "managed_heap_max": 3013.2,
+    "samples": 30,
+    "gc_gen2_during": 14,
+    "threads_max": 34
+   }
+  },
+  {
+   "users": 10,
+   "seconds": 60.0,
+   "warmup_s": 10.0,
+   "think_ms": 0,
+   "requests": 16753,
+   "throughput_rps": 279.2,
+   "overall": {
+    "ok": 16753,
+    "p50_ms": 14.6,
+    "p95_ms": 116.9,
+    "p99_ms": 264.3,
+    "max_ms": 650.2
+   },
+   "errors": 0,
+   "error_rate": 0.0,
+   "pool_error_responses": 0,
+   "operations": {
+    "search": {
+     "ok": 6645,
+     "p50_ms": 53.9,
+     "p95_ms": 154.6,
+     "p99_ms": 384.7,
+     "max_ms": 650.2,
+     "errors": {}
+    },
+    "text": {
+     "ok": 3368,
+     "p50_ms": 5.6,
+     "p95_ms": 21.7,
+     "p99_ms": 32.7,
+     "max_ms": 72.4,
+     "errors": {}
+    },
+    "citation": {
+     "ok": 2489,
+     "p50_ms": 5.1,
+     "p95_ms": 21.1,
+     "p99_ms": 30.7,
+     "max_ms": 353.6,
+     "errors": {}
+    },
+    "graph": {
+     "ok": 1737,
+     "p50_ms": 19.7,
+     "p95_ms": 56.0,
+     "p99_ms": 70.4,
+     "max_ms": 324.5,
+     "errors": {}
+    },
+    "statutes": {
+     "ok": 1695,
+     "p50_ms": 7.0,
+     "p95_ms": 23.0,
+     "p99_ms": 34.3,
+     "max_ms": 89.6,
+     "errors": {}
+    },
+    "sign_in": {
+     "ok": 819,
+     "p50_ms": 97.3,
+     "p95_ms": 149.9,
+     "p99_ms": 182.2,
+     "max_ms": 354.3,
+     "errors": {}
+    }
+   },
+   "memory_mb": {
+    "before_profile_working_set": 2997.8,
+    "working_set_max": 3847.6,
+    "working_set_mean": 3300.7,
+    "private_max": 3971.1,
+    "managed_heap_max": 3741.3,
+    "samples": 30,
+    "gc_gen2_during": 19,
+    "threads_max": 42
+   }
+  },
+  {
+   "users": 25,
+   "seconds": 60.0,
+   "warmup_s": 10.0,
+   "think_ms": 0,
+   "requests": 17045,
+   "throughput_rps": 284.0,
+   "overall": {
+    "ok": 17045,
+    "p50_ms": 27.1,
+    "p95_ms": 370.7,
+    "p99_ms": 671.5,
+    "max_ms": 1822.8
+   },
+   "errors": 0,
+   "error_rate": 0.0,
+   "pool_error_responses": 0,
+   "operations": {
+    "search": {
+     "ok": 6845,
+     "p50_ms": 109.4,
+     "p95_ms": 514.3,
+     "p99_ms": 814.2,
+     "max_ms": 1822.8,
+     "errors": {}
+    },
+    "text": {
+     "ok": 3441,
+     "p50_ms": 12.9,
+     "p95_ms": 45.0,
+     "p99_ms": 92.1,
+     "max_ms": 453.8,
+     "errors": {}
+    },
+    "citation": {
+     "ok": 2538,
+     "p50_ms": 12.6,
+     "p95_ms": 43.9,
+     "p99_ms": 91.3,
+     "max_ms": 405.0,
+     "errors": {}
+    },
+    "graph": {
+     "ok": 1676,
+     "p50_ms": 32.6,
+     "p95_ms": 113.4,
+     "p99_ms": 198.6,
+     "max_ms": 447.3,
+     "errors": {}
+    },
+    "statutes": {
+     "ok": 1707,
+     "p50_ms": 14.4,
+     "p95_ms": 54.2,
+     "p99_ms": 117.9,
+     "max_ms": 508.5,
+     "errors": {}
+    },
+    "sign_in": {
+     "ok": 838,
+     "p50_ms": 164.9,
+     "p95_ms": 403.5,
+     "p99_ms": 532.0,
+     "max_ms": 579.2,
+     "errors": {}
+    }
+   },
+   "memory_mb": {
+    "before_profile_working_set": 3938.3,
+    "working_set_max": 4216.3,
+    "working_set_mean": 3510.5,
+    "private_max": 4334.7,
+    "managed_heap_max": 4062.2,
+    "samples": 29,
+    "gc_gen2_during": 16,
+    "threads_max": 55
+   }
+  }
+ ],
+ "service_log": {
+  "pool_error_lines": 0,
+  "error_or_exception_lines": 0
+ }
+}
