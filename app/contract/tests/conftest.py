@@ -72,3 +72,40 @@ def load_example(name: str) -> dict:
 @pytest.fixture
 def example():
     return lambda name: copy.deepcopy(load_example(name))
+
+
+# ---------------------------------------------------------------- C16 S4-02 differential check (always on)
+def _issues(rep):
+    return [(i.code, i.message, i.where, i.severity) for i in rep.issues], rep.checked_records, rep.checked_files, rep.signature_verified
+
+
+def streaming_differential(real):
+    """validate_bundle run twice: the in-memory reference and the streaming record path (record store on disk). The
+    issue lists (code, message, location, severity, order) and the counters must be identical; the reference report is
+    returned, so every existing assertion still tests the reference."""
+    import tempfile
+
+    from mimamsa_contract.recordstore import RecordStore
+
+    def both(root, **kw):
+        ref = real(root, **kw)
+        if kw.get("record_store") is None:
+            with tempfile.TemporaryDirectory(prefix="mimamsa-s4-") as d:
+                with RecordStore(Path(d) / "records.sqlite") as store:
+                    new = real(root, record_store=store, **kw)
+            assert _issues(new) == _issues(ref), "streaming validation differs from the in-memory reference"
+            STREAMING_COMPARED.append(str(root))
+        return ref
+    return both
+
+
+STREAMING_COMPARED: list[str] = []
+
+
+@pytest.fixture(autouse=True)
+def _streaming_differential(request, monkeypatch):
+    mod = request.module
+    if request.node.name in ("test_sums_read_once",):   # counts SHA256SUMS reads: one call only
+        return
+    if getattr(mod, "validate_bundle", None) is not None and getattr(mod.validate_bundle, "__name__", "") == "validate_bundle":
+        monkeypatch.setattr(mod, "validate_bundle", streaming_differential(mod.validate_bundle))

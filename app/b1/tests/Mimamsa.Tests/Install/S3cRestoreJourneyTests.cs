@@ -79,6 +79,8 @@ public partial class S3cRestoreJourneyTests
         if (acc) { results["acceptance"] = accEv; accEv["surface_matrix"] = surfaces; }
         var pauseDir = Path.Combine(work, "pause");
         if (acc) accEv["importer_refusals"] = S3Acc.ImporterRefusals(S("importer_refusals"), "fixture", Check);
+        // C16 S4-01: the DELTA refusal matrix the driver ran (c16_s4_delta.refusals), asserted row by row
+        if (acc && (string?)ctx["delta_refusals"] is { Length: > 0 } drp) accEv["delta_refusals"] = S3Acc.ImporterRefusals(drp, "delta", Check);
 
         var r = S3cPg.Rand();
         string prefixA = $"c16s3c_{r}_", prefixB = $"c16s3c_{r}b_", src = prefixA + "src", dbA = prefixA + "a", dbB = prefixB + "b";
@@ -168,8 +170,21 @@ public partial class S3cRestoreJourneyTests
             {
                 (code, o) = Cli("release-check", "--dir", (string)rel[g]!["bundle"]!);
                 Check($"release_media_path_safe_{g}", code == 0, o.ToJsonString());
-                (pc, po) = g == "G1" ? Py("import", "--site", siteA.Root, "--release", g, "--context", ctxPath) : Py("import", "--site", siteA.Root, "--release", g, "--context", ctxPath, "--stage-only");
+                // C16 S4-01: G2 and G3 come FROM THEIR DELTAS (G2 on G1, G3 on G2), each compared byte for byte with a FULL
+                // import of the same release on a copy of the site; every later phase runs on the delta-applied generations
+                bool fromDelta = rel[g]!["delta"] is not null;
+                (pc, po) = g == "G1" ? Py("import", "--site", siteA.Root, "--release", g, "--context", ctxPath)
+                         : fromDelta ? Py("import", "--site", siteA.Root, "--release", g, "--context", ctxPath, "--stage-only", "--prefer-delta")
+                         : Py("import", "--site", siteA.Root, "--release", g, "--context", ctxPath, "--stage-only");
                 Check($"b01_import_{g}", pc == 0, po);
+                if (fromDelta)
+                {
+                    var di = JsonNode.Parse(po.Split('\n').Last(l => l.TrimStart().StartsWith('{')))!.AsObject();
+                    Check($"s4_delta_applied_at_site_{g}", (bool?)di["applied_from_delta"] == true && (bool?)di["staged"] == true, po);
+                    Check($"s4_delta_generation_byte_identical_to_full_import_{g}", (bool?)di["comparison"]?["byte_identical_except_provenance"] == true,
+                          di["comparison"]?.ToJsonString());
+                    (results["s4_delta_imports"] ??= new JsonObject()).AsObject()[g] = di.DeepClone();
+                }
                 (code, o) = Cli("stage", "--config", cfA, "--generation", Id(g), "--pg-env", ownerEnv, "--loader-env", loaderA, "--contracts", S("contracts"), "--development");
                 Check($"stage_command_{g}", code == 0 && (bool)o["staged"]! && (string?)o["outcome"]!["result"] == "ACTIVE_DEGRADED", o.ToJsonString());
                 if (acc)
