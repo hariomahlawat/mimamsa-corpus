@@ -1,0 +1,60 @@
+{
+ "branch": "claude/c16-s4-core",
+ "base": "claude/c16-stage4 (fa69e18b)",
+ "s4_02_import_memory": [
+  {"level": "SYNTHETIC", "n": 4000, "bundle": "scale_bench --max-bytes 600000 (pool 220, originals 765,399,121 bytes)",
+   "s3a_importer": {"peak_working_set_bytes": 281026560, "import_seconds": 99.3},
+   "s4_importer": {"peak_working_set_bytes": 87494656, "import_seconds": 106.8},
+   "site_trees_identical": true, "files_compared": 4242,
+   "s3a_report_reference": {"peak_bytes": "225 MB", "seconds": 52.4, "note": "different bundle (pool 167, 452 MB originals)"}},
+  {"level": "SYNTHETIC", "n": 10000, "bundle": "scale_bench --max-bytes 300000 (pool 167, originals 1,129,111,705 bytes; same parameters as S3-A)",
+   "s3a_importer": {"peak_working_set_bytes": 480403456, "import_seconds": 479.7, "note": "run inside the bench right after the build"},
+   "s4_importer": {"peak_working_set_bytes": 121171968, "import_seconds": 291.2},
+   "site_trees_identical": true, "files_compared": 10190,
+   "s3a_report_reference": {"peak_bytes": "480 MB", "seconds": 218.0}},
+  {"level": "REAL-SAMPLE", "n": 290, "bundle": "E:/Mimamsa-Data/c16s3a/out B-20261128-real-sample-290 S8/bundle (read only)",
+   "s3a_importer": {"peak_working_set_bytes": 177635328, "import_seconds": 29.4},
+   "s4_importer": {"peak_working_set_bytes": 137121792, "import_seconds": 23.2},
+   "site_trees_identical": true, "files_compared": 594, "candidates": 3262,
+   "s3a_report_reference": {"peak_bytes": "178 MB", "seconds": 173}}
+ ],
+ "s4_02_build_memory_unchanged_code": [
+  {"level": "SYNTHETIC", "n": 4000, "python_peak_working_set_bytes": 373063680, "tree_peak_rss_bytes": 1758793728, "build_seconds": 1202.8},
+  {"level": "SYNTHETIC", "n": 10000, "python_peak_working_set_bytes": 704614400, "tree_peak_rss_bytes": 2130067456, "build_seconds": 4222.4,
+   "note": "build side not streamed in this PR; benches built with the base (fa69e18b) code; trees deleted after measurement"}
+ ],
+ "s4_02_parity": {
+  "level": "FIXTURE",
+  "importer_suite_under_parity_hook": {"passed": 280, "failed": 0},
+  "importer_suite_normal": {"passed": 280, "failed": 0},
+  "contract_test_bundle_differential": "every validate_bundle call compared (reference vs streaming); 9 local Windows host failures pre-existing and identical on fa69e18b (symlink privilege, NTFS path hazards, case collision, 8.3 alias)",
+  "kbuild_suite": {"passed": 82, "failed": 0}
+ },
+ "s4_01_delta": {
+  "level_fixture_kbuild": {"tests": "app/kbuild/tests/test_s4_delta.py", "passed": 4},
+  "level_fixture_j1_local_windows": {"checks": 562, "passed": 562, "evidence": "j1-fixture-local-windows.json",
+   "imports_from_delta": {
+    "G2": {"base": "G1", "policy": "active", "byte_identical_except_provenance": true, "generation_files": 49, "vault_identical": true, "decision_index_identical": true},
+    "G3": {"base": "G2", "policy": "retained", "byte_identical_except_provenance": true, "generation_files": 49, "vault_identical": true, "decision_index_identical": true}}},
+  "golden_base_manifest_sha256": {
+   "FIXTURE G1 R16-cp1-fixture-20261127-00000001": "20a6ce8c8d4dbe8f8d1c3f207e2a31395a30d58ff64700927a2eba214402fec5",
+   "FIXTURE G2 R16-cp1-slice-20261128-00000002 (full manifest rebuilt at the site from the G1->G2 delta = the FULL G2 manifest)": "ad6a7c369d28d7594c7f45a509ff2bead51cc0d4fb20c1940e34c564df054ad2",
+   "REAL-SAMPLE 290 (S3-A report)": "97ed4472..."},
+  "refusal_matrix_fixture": {
+   "base_media_absent": "C16_DELTA_BASE_NOT_RETAINED",
+   "base_generation_not_retained": "C16_DELTA_BASE_NOT_RETAINED",
+   "wrong_base_media": "C16_DELTA_BASE_MISMATCH",
+   "base_manifest_sha256_mismatch": "C16_DELTA_BASE_MISMATCH",
+   "base_not_active": "C16_DELTA_BASE_NOT_ACTIVE",
+   "tampered_delta": "CHECKSUM_MISMATCH",
+   "tampered_delta_signature": "SIGNATURE_INVALID",
+   "tampered_text_resigned": "KR_INVENTORY",
+   "forged_full_state_digest": "KR_RESULT_DIGEST",
+   "replay_same_delta": "no-op",
+   "downgrade_older_delta": "DOWNGRADE_OR_REPLAY",
+   "delta_resurrects_withdrawn_copy": "accepted; copies locally_excluded and not servable",
+   "all_refused": true},
+  "real_sample_290_to_350": {"level": "REAL-SAMPLE", "status": "BLOCKED_ON_DISK",
+   "reason": "the S3-A 350 delta build is no longer on the host; a rebuild needs more than 3 GB, which the coordinator's disk instruction excludes"}
+ }
+}
