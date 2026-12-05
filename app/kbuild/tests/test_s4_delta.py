@@ -277,3 +277,44 @@ def test_delta_never_resurrects_a_withdrawn_copy(releases, tmp_path):
     assert {new_doc, carried} <= set(gen["locally_excluded"]["documents"])
     assert new_doc not in gen["servable"]["documents"] and carried not in gen["servable"]["documents"]
     assert not servable(site, "documents", new_doc, exclusions=st) and not servable(site, "documents", carried, exclusions=st)
+
+
+DELTA_CRASH_POINTS = ["delta_after_apply", "delta_after_state_verified", "delta_after_state_validated",
+                      "after_vault_object", "after_c16_index", "before_rename", "before_active"]
+
+
+@pytest.mark.parametrize("point", DELTA_CRASH_POINTS)
+def test_crash_during_delta_application_leaves_the_site_unchanged_or_recoverable(releases, tmp_path, monkeypatch, point):
+    """A crash at each point while the G2 delta is applied. Before anything is written (the delta points) the site is
+    byte-identical to before and the private work folder is gone. After a write (vault, decision index, rename) nothing
+    is served from the new generation, and re-offering the same delta recovers: the result equals a FULL import."""
+    from mimamsa_importer import importer as imp
+    site, work = _site(tmp_path / "site"), tmp_path / "work"
+    work.mkdir()
+    assert _imp(releases, "G1", site).activated
+    before = _tree(site)
+
+    class Crash(RuntimeError):
+        pass
+
+    def boom(name):
+        if name == point:
+            raise Crash(name)
+    monkeypatch.setattr(imp, "_crashpoint", boom)
+    with pytest.raises(Crash):
+        _imp(releases, "G2d", site, base_bundle=releases["G1"], work_dir=work)
+    assert list(work.iterdir()) == []                                     # the work folder is always removed
+    assert active_generation(site)["release_id"] == _rid(releases["G1"])  # the base still serves
+    if point.startswith("delta_"):
+        assert _tree(site) == before                                     # nothing written
+    monkeypatch.setattr(imp, "_crashpoint", lambda name: None)
+    r = _imp(releases, "G2d", site, base_bundle=releases["G1"], work_dir=work)
+    assert (r.activated or r.resumed) and not r.refused_reasons, r.refused_reasons
+    full = _site(tmp_path / "full")
+    assert _imp(releases, "G1", full).activated and _imp(releases, "G2", full).activated
+    d, f = _tree(site / "generations" / _rid(releases["G2"])), _tree(full / "generations" / _rid(releases["G2"]))
+    gd, gf = json.loads(d.pop("generation.json")), json.loads(f.pop("generation.json"))
+    assert d == f and _tree(site / "vault") == _tree(full / "vault")
+    for k in ("sums_sha256", "delta"):
+        gd.pop(k, None), gf.pop(k, None)
+    assert gd == gf

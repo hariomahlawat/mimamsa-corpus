@@ -163,6 +163,20 @@ public sealed class ActivationEngine : IDisposable
         }
         p.UnionWith(pinned);
         if (_o.RecoveryTarget is { } rt && _cat.Installed().Contains(rt)) p.Add(rt);
+        // C16 S4-01 (arch 8.4, D6): the base of a DELTA-imported generation that is staged (never activated) or activating
+        // stays protected: the delta was bound to it, and a rollback or re-import may need it until the delta is active.
+        var activated = new HashSet<string>(StringComparer.Ordinal) { _s.ReadInit().knowledge };
+        var activating = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var t in j.Transactions)
+        {
+            var b = j.Begin(t);
+            if (b.Target != "KNOWLEDGE") continue;
+            if (j.Has(t, "DECIDED")) activated.Add(b.To!);
+            if (!j.Has(t, "OPEN") && !j.Has(t, "ABORTED")) activating.Add(b.To!);
+        }
+        foreach (var g in _cat.Present())
+            if ((!activated.Contains(g) || activating.Contains(g)) && _cat.DeltaBase(g) is { } baseGen)
+                p.Add(baseGen);
         return p;
     }
 

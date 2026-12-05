@@ -45,7 +45,10 @@ def build_releases(work: Path) -> dict:
     accel = build_accel(work / "tools")
     out = {}
     plan = [("G1", "positive", "cp1-fixture.spec.json", None), ("G2", "cp1", "cp1-slice.spec.json", None),
-            ("G3", "cp1", "cp1-slice.spec.json", 3), ("G4", "cp1", "cp1-slice.spec.json", 4)]
+            ("G3", "cp1", "cp1-slice.spec.json", 3), ("G4", "cp1", "cp1-slice.spec.json", 4),
+            # C16 S4-01: G5 (a DELTA on G4) arrives AFTER both withdrawals on the restored site; it is applied, staged and
+            # activated there, and the 45-route sweep must still withhold both withdrawn copies
+            ("G5", "cp1", "cp1-slice.spec.json", 5)]
     mirrors = {}
     for name, exchange, spec_file, seq in plan:
         mirror = mirrors.get(exchange)
@@ -66,7 +69,7 @@ def build_releases(work: Path) -> dict:
                      "expected_activation": json.loads((root / "S9" / "VERIFY.json").read_text(encoding="utf-8"))["expected_activation"]}
         # C16 S4-01: G2 and G3 are also built as DELTAs (G2 on G1, G3 on the FULL G2); site A imports them FROM the
         # deltas (`import --prefer-delta`), so every later journey phase runs on delta-applied generations
-        base = {"G2": ("G1", "active"), "G3": ("G2", "retained")}.get(name)
+        base = {"G2": ("G1", "active"), "G3": ("G2", "retained"), "G5": ("G4", "active")}.get(name)
         if base is not None:
             dspec = json.loads(json.dumps(spec))
             dspec["release"].update(base_mode="DELTA", base_release_id=out[base[0]]["release_id"])

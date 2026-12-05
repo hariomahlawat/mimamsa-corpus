@@ -285,6 +285,41 @@ print(json.dumps({'staged': r.staged, 'activated': r.activated, 'refused': r.ref
     return json.loads(p.stdout.strip().splitlines()[-1])
 
 
+def _real_refusals(base: Path, delta: Path, full: Path, trust: dict, key: Path, work: Path) -> dict:
+    """The delta refusals on the real data: one site holding the real 290 as ACTIVE, the site state compared before and
+    after each refused import."""
+    s = work / "site-refusals"
+    s.mkdir(parents=True)
+    acc._setup(s)
+    b = import_one(base, s, trust, stage_only=False)
+    rows = []
+
+    def row(vid, expect, bundle, base_bundle, mutate=None, resign=False):
+        tree = bundle
+        if mutate is not None:
+            tree = work / f"variant-{vid}"
+            acc._link_tree(bundle, tree)
+            mutate(tree)
+            if resign:
+                acc._resign(tree, key)
+        before = (_tree(s), acc._state(s))
+        r = import_one(tree, s, trust, stage_only=True, base_bundle=base_bundle)
+        hit = [c for c in expect if c in json.dumps(r, sort_keys=True)]
+        rows.append({"id": vid, "expected_any": expect, "matched": hit, "contract_errors": r["contract_errors"],
+                     "refused": not r["staged"] and not r["activated"] and bool(hit) and (_tree(s), acc._state(s)) == before,
+                     "acceptance_level": "REAL-SAMPLE"})
+        if mutate is not None:
+            _rm(tree)
+    row("base_media_absent", ["C16_DELTA_BASE_NOT_RETAINED"], delta, None)
+    row("wrong_base_media_full_350", ["C16_DELTA_BASE_MISMATCH", "C16_DELTA_BASE_NOT_FULL"], delta, full)
+    row("base_manifest_sha256_mismatch", ["C16_DELTA_BASE_MISMATCH"], delta, base,
+        mutate=_edit_km(lambda km: km["base"].update(base_manifest_sha256="0" * 64)), resign=True)
+    row("tampered_original", ["CHECKSUM_MISMATCH"], delta, base, mutate=lambda t: acc._flip(acc._first(t, "originals")))
+    row("forged_full_state_digest", ["KR_RESULT_DIGEST"], delta, base, mutate=_forge_records, resign=True)
+    _rm(s)
+    return {"base_import_activated": bool(b["activated"]), "rows": rows, "all_refused": all(r["refused"] for r in rows)}
+
+
 def cmd_real_sample(a) -> int:
     """REAL-SAMPLE: the real 290 FULL release active at a scratch site, the real 350 DELTA applied there; a second
     scratch site imports the FULL 350 state (the build's S7 full state, development-signed on a scratch copy exactly as
@@ -313,9 +348,12 @@ def cmd_real_sample(a) -> int:
     out["full_import"] = _peak_import(full, sf, trust, stage=True)
     cmp = compare_generations(sd, sf, rid)
     out["comparison"] = cmp
+    _rm(sd)
+    _rm(sf)
+    out["refusals"] = _real_refusals(Path(a.base), delta, full, json.loads(trust.read_text(encoding="utf-8")), Path(a.key), work)
     if not a.keep:
         _rm(work)
-    out["ok"] = cmp["byte_identical_except_provenance"] and bool(out["delta_import"].get("staged"))
+    out["ok"] = cmp["byte_identical_except_provenance"] and bool(out["delta_import"].get("staged")) and out["refusals"]["all_refused"]
     text = json.dumps(out, indent=1, sort_keys=True)
     if a.evidence:
         Path(a.evidence).write_text(text.replace(str(work), "<work>").replace(str(work).replace("\\", "\\\\"), "<work>") + "\n", encoding="utf-8")
