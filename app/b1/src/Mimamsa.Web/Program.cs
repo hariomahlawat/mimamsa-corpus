@@ -163,6 +163,14 @@ if (conf.GetValue("Mimamsa:Hybrid:Reranker:Enabled", false))
         conf["Mimamsa:Hybrid:Reranker:OnnxFile"] ?? "onnx/model.onnx",
         conf["Mimamsa:Hybrid:Reranker:Sha256"] ?? throw new InvalidOperationException("Mimamsa:Hybrid:Reranker:Sha256 is required when the reranker is enabled"),
         conf.GetValue("Mimamsa:Hybrid:Threads", 0)) { MaxTokens = conf.GetValue("Mimamsa:Hybrid:Reranker:MaxTokens", 256) };
+// The hybrid options of every generation's search service (start-up and every in-process swap: one definition).
+HybridOptions HybridOpts() =>
+    new(conf.GetValue("Mimamsa:Hybrid:LexicalDepth", 200), conf.GetValue("Mimamsa:Hybrid:DenseDepth", 100), conf.GetValue("Mimamsa:Hybrid:RrfK", 60),
+        conf.GetValue("Mimamsa:Hybrid:MinSimilarity", 0.0), conf.GetValue("Mimamsa:Hybrid:Reranker:Pool", 30), conf.GetValue("Mimamsa:Hybrid:Reranker:Admit", 0.0))
+    {
+        // C16 S3-E: dense admission rule ("floor" = unchanged default) and the rank depth used by "gate_rank".
+        Admission = conf["Mimamsa:Hybrid:Admission"] ?? "floor", AdmitK = conf.GetValue("Mimamsa:Hybrid:AdmitK", 10),
+    };
 var search = new SearchService(index, HiddenVia(appBox))
 {
     Semantic = semantic,
@@ -171,12 +179,7 @@ var search = new SearchService(index, HiddenVia(appBox))
     Headings = conf.GetValue("Mimamsa:Search:ProvisionHeadings", true) ? ProvisionHeadings.Build(index) : null,
     // MinSimilarity: a passage enters through the dense layer only at or above this cosine similarity. The value is
     // calibrated on the C14 walkthrough queries over the real sample (HybridBench calibrate), never on oracle data.
-    Hybrid = new HybridOptions(conf.GetValue("Mimamsa:Hybrid:LexicalDepth", 200), conf.GetValue("Mimamsa:Hybrid:DenseDepth", 100), conf.GetValue("Mimamsa:Hybrid:RrfK", 60),
-                               conf.GetValue("Mimamsa:Hybrid:MinSimilarity", 0.0), conf.GetValue("Mimamsa:Hybrid:Reranker:Pool", 30), conf.GetValue("Mimamsa:Hybrid:Reranker:Admit", 0.0))
-    {
-        // C16 S3-E: dense admission rule ("floor" = unchanged default) and the rank depth used by "gate_rank".
-        Admission = conf["Mimamsa:Hybrid:Admission"] ?? "floor", AdmitK = conf.GetValue("Mimamsa:Hybrid:AdmitK", 10),
-    },
+    Hybrid = HybridOpts(),
 };
 var app0 = new AppServices
 {
@@ -425,8 +428,9 @@ if (activationConf)
             {
                 Semantic = sem, Reranker = reranker,
                 Headings = conf.GetValue("Mimamsa:Search:ProvisionHeadings", true) ? ProvisionHeadings.Build(ix) : null,
-                Hybrid = new HybridOptions(conf.GetValue("Mimamsa:Hybrid:LexicalDepth", 200), conf.GetValue("Mimamsa:Hybrid:DenseDepth", 100), conf.GetValue("Mimamsa:Hybrid:RrfK", 60),
-                                           conf.GetValue("Mimamsa:Hybrid:MinSimilarity", 0.0), conf.GetValue("Mimamsa:Hybrid:Reranker:Pool", 30), conf.GetValue("Mimamsa:Hybrid:Reranker:Admit", 0.0)),
+                // C16 integration (S3-D x S3-E): the same options as at start-up, including S3-E's Admission/AdmitK
+                // (previously a swapped-in generation silently fell back to the "floor" rule)
+                Hybrid = HybridOpts(),
             };
             var svc = box.Value = new AppServices
             {
