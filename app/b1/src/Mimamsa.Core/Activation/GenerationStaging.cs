@@ -138,8 +138,10 @@ public static class GenerationStaging
             return new(generation, seq, false, ["DEVELOPMENT_RELEASE_IN_PRODUCTION: the generation was imported in development mode (development-signed)"],
                        inputs, tables, null, level) { LexicalOnly = lexicalOnly };
 
-        // C16 S3-B: the verified generation (memory text) that every B04 check compares against
-        var g = GenerationStore.Load(site.Root, null, TextStoreOptions.Memory, null, generation);
+        // C16 S3-B: the verified generation (memory text) that every B04 check compares against.
+        // C16 S3-C (integration): loaded as shipped, including copies the site marked `locally_excluded`, so the B03/B04
+        // re-derivations compare against the release the central build signed (local exclusion is a serving decision).
+        var g = GenerationStore.Load(site.Root, null, TextStoreOptions.Memory, null, generation, includeLocallyExcluded: true);
         var releaseId = (string)km["release_id"]!;
         bool Accept(ComponentEvidence ev, string[] required, params string[] sampledChecks) =>
             ev.Verified(required.Where(r => !(sampledChecks.Contains(r) && ev.Checks.GetValueOrDefault(r) == "NOT_RUN" && production)));
@@ -209,7 +211,7 @@ public static class GenerationStaging
         inputs["TEXT_STORE"] = Comp("TEXT_STORE") is null ? "MISSING" : "FAILED";
         try
         {
-            var tg = GenerationStore.Load(site.Root, null, new TextStoreOptions { Store = "disk", Dir = textRoot }, log, generation);
+            var tg = GenerationStore.Load(site.Root, null, new TextStoreOptions { Store = "disk", Dir = textRoot }, log, generation, includeLocallyExcluded: true);
             var store = tg.Text as DiskTextStore;
             origin = store?.Origin;
             bool same = tg.Documents.Count == g.Documents.Count

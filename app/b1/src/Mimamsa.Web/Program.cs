@@ -66,7 +66,9 @@ bool activationConf = conf.GetValue("Mimamsa:Activation:Enabled", false);
 if (activationConf && (textOptions.Store != "disk" || (conf["Mimamsa:Search:Engine"] ?? "memory") != "disk"))
     throw new InvalidOperationException("Mimamsa:Activation:Enabled requires Mimamsa:Text:Store=disk and Mimamsa:Search:Engine=disk (in-process generation swap with at most two generations resident)");
 var loadSw = System.Diagnostics.Stopwatch.StartNew();
-var generation = GenerationStore.Load(site, vault, textOptions, Console.WriteLine);
+// C16 S3-C: under activation the response boundary enforces the CURRENT exclusion state on every surface, so the
+// generation is loaded exactly as shipped (locally excluded copies included, never served); default mode leaves them out.
+var generation = GenerationStore.Load(site, vault, textOptions, Console.WriteLine, includeLocallyExcluded: conf.GetValue("Mimamsa:Activation:Enabled", false));
 var generationLoadMs = loadSw.ElapsedMilliseconds;
 var state = new ServingState();
 var policy = new PolicyStore(dataSource);
@@ -405,7 +407,10 @@ if (activationConf)
     // failure throws: the host keeps no slot and the participant refuses (fail closed).
     GenerationSlot LoadSlot(string genId)
     {
-        var g = GenerationStore.Load(site, vault, textOptions, Console.WriteLine, generationId: genId);
+        // C16 integration (S3-C x S3-D): a swapped-in generation is loaded exactly like the start-up one under activation:
+        // as shipped, including copies marked `locally_excluded`; this slot's ActivationBoundary enforces the CURRENT
+        // exclusion state on every surface (and the verified vector pack covers the release as shipped).
+        var g = GenerationStore.Load(site, vault, textOptions, Console.WriteLine, generationId: genId, includeLocallyExcluded: true);
         SearchIndex? ix = null;
         try
         {
