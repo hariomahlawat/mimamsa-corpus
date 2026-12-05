@@ -207,6 +207,30 @@ public partial class S3cRestoreJourneyTests
             string docA = S("admitted_doc");
             var statute = docs.Where(d => (string?)d["doc_type"] == "act" && served.Contains((string)d["doc_id"]!) && (string)d["doc_id"]! != docA).Select(d => (string)d["doc_id"]!).Order(StringComparer.Ordinal).First();
             var legacy = served.Where(d => d != docA && d != statute).Take(2).ToList();
+            static IEnumerable<string> WiderPerDoc(IEnumerable<string> ids) => ids.SelectMany(d => new[]
+            {
+                $"/api/documents/{Uri.EscapeDataString(d)}/relations", $"/api/v2/documents/{Uri.EscapeDataString(d)}/pdf-meta",
+                $"/api/graph/resolve?doc={Uri.EscapeDataString(d)}",
+            });
+            string[] WiderGlobal = ["/api/library", "/api/statutes", "/api/graph/stats", "/api/commander/domains"];
+            // E1 (doc id) and E2 (copy hash) on the wider surfaces: per-document routes content-free 404, and no global
+            // surface names either excluded document
+            async Task ExcludedOnWiderSurfaces(Cp1Web web, string label)
+            {
+                var c = await web.LoginAsync("reader");
+                foreach (var u in WiderPerDoc([docA, statute]))
+                {
+                    var resp = await c.GetAsync(u);
+                    var body = await resp.Content.ReadAsStringAsync();
+                    Check($"exclusion_e1_e2_wider_surface {label} {u}", resp.StatusCode == HttpStatusCode.NotFound && !body.Contains(docA) && !body.Contains(statute), $"{(int)resp.StatusCode}");
+                }
+                foreach (var u in WiderGlobal)
+                {
+                    var resp = await c.GetAsync(u);
+                    var body = await resp.Content.ReadAsStringAsync();
+                    Check($"exclusion_e1_e2_wider_surface {label} {u}", resp.StatusCode == HttpStatusCode.OK && !body.Contains(docA) && !body.Contains(statute), $"{(int)resp.StatusCode}");
+                }
+            }
             async Task<JsonObject> Serve(Cp1Web web)
             {
                 var c = await web.LoginAsync("reader");
@@ -220,6 +244,10 @@ public partial class S3cRestoreJourneyTests
                         urls.Add($"/api/cite?doc={Uri.EscapeDataString(d)}&sha={(string)sh!}&page=1");
                 foreach (var q in new[] { S("admitted_query"), "Synthetic held writ petition", "court martial", "disability pension", "Army Act" })
                     urls.Add("/api/search?q=" + Uri.EscapeDataString(q));
+                // C16 integration: the wider S3-D surface set behind the response boundary (graph, relations, PDF meta,
+                // library, statutes, Commander), so the restored site is compared - and E1/E2 checked - on it too
+                urls.AddRange(WiderPerDoc(legacy.Append(statute).Append(docA)));
+                urls.AddRange(WiderGlobal);
                 foreach (var u in urls)
                 {
                     var resp = await c.GetAsync(u);
@@ -407,6 +435,7 @@ public partial class S3cRestoreJourneyTests
             Check("exclusion_e1_intact_after_restore", sRestored[$"/api/documents/{docA}"]!.ToString().StartsWith("404") && sRestored[$"/api/documents/{docA}/text"]!.ToString().StartsWith("404"));
             Check("exclusion_e2_intact_after_restore", sRestored[$"/api/documents/{statute}"]!.ToString().StartsWith("404"));
             Check("legacy_copies_still_served", legacy.All(d => sRestored[$"/api/documents/{d}"]!.ToString().StartsWith("200")));
+            await ExcludedOnWiderSurfaces(wb, "restored");
             results["served_requests_compared"] = sRestored.Count;
 
             // ---- rollback after restore: to a RETAINED (re-imported) release, then to one that was not retained
@@ -423,6 +452,7 @@ public partial class S3cRestoreJourneyTests
                     var body = await resp.Content.ReadAsStringAsync();
                     Check($"rollback_cannot_resurrect_excluded_items {label} {u}", resp.StatusCode == HttpStatusCode.NotFound && !body.Contains(docA) && !body.Contains(statute), $"{(int)resp.StatusCode}");
                 }
+                await ExcludedOnWiderSurfaces(w3, label);
             }
             (code, o) = Cli(ActB("rollback", Id("G3")));
             Check("rollback_to_retained_g3_after_restore", code == 0 && (string?)o["knowledge"] == Id("G3"), o.ToJsonString());
