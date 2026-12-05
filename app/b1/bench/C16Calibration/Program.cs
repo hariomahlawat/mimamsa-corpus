@@ -30,7 +30,7 @@ int IntOpt(string n, int d) => Opt(n) is { } s ? int.Parse(s, CultureInfo.Invari
 void Log(string m) => Console.Error.WriteLine($"[{DateTime.Now:HH:mm:ss}] {m}");
 try { Process.GetCurrentProcess().PriorityClass = ProcessPriorityClass.BelowNormal; } catch (Exception) { }
 var work = Path.GetFullPath(Opt("--work")!); Directory.CreateDirectory(work);
-int instances = IntOpt("--instances", 20), seeds = IntOpt("--seeds", 100), threads = IntOpt("--threads", Math.Max(1, Environment.ProcessorCount / 2));
+int instances = IntOpt("--instances", 20), seeds = IntOpt("--seeds", 100), reps = IntOpt("--reps", 20), threads = IntOpt("--threads", Math.Max(1, Environment.ProcessorCount / 2));
 var g = GenerationStore.Load(Opt("--site")!, null, TextStoreOptions.Memory, null);
 var docs = SearchIndex.IndexedDocuments(g);
 var outp = new JsonObject
@@ -176,19 +176,19 @@ var lex = new JsonObject();
 // false rejects and cost on the clean index
 {
     var fr = new JsonArray(); var cost = new JsonArray();
-    foreach (var s in new[] { 1, 4, 16, 64, 128, bigN })
+    foreach (var s in new[] { 1, 4, 16, 64, bigN })
     {
         int fails = 0; var ms = new List<double>();
-        int reps = s == bigN ? 3 : Math.Min(seeds, 20);
-        for (int r = 0; r < reps; r++)
+        int nRuns = s == bigN ? 2 : reps;
+        for (int r = 0; r < nRuns; r++)
         {
             var sw = Stopwatch.StartNew();
             var ev = VerifyLex(ixDir, $"study-{r}", s, 32);
             ms.Add(sw.Elapsed.TotalMilliseconds);
             if (!ev.Verified(LexicalIndexVerifier.Required)) fails++;
         }
-        fr.Add(new JsonObject { ["sample_docs"] = s == bigN ? "ALL" : s, ["query_sample"] = 32, ["runs"] = reps, ["false_rejects"] = fails });
-        cost.Add(new JsonObject { ["sample_docs"] = s == bigN ? "ALL" : s, ["median_ms"] = Math.Round(Median(ms)), ["runs"] = reps });
+        fr.Add(new JsonObject { ["sample_docs"] = s == bigN ? "ALL" : s, ["query_sample"] = 32, ["runs"] = nRuns, ["false_rejects"] = fails });
+        cost.Add(new JsonObject { ["sample_docs"] = s == bigN ? "ALL" : s, ["median_ms"] = Math.Round(Median(ms)), ["runs"] = nRuns });
         Log($"lexical clean s={s}: {fails} false rejects, {Median(ms):0} ms");
     }
     lex["false_rejects_clean"] = fr; lex["cost_ms_by_sample"] = cost;
@@ -249,15 +249,15 @@ ComponentEvidence VerifyGraph(byte[] n, byte[] e, string rid, int s)
     var fr = new JsonArray(); var cost = new JsonArray();
     foreach (var s in new[] { 1, 4, 16, 64, 128, g.Documents.Count + 1 })
     {
-        int fails = 0; var ms = new List<double>(); int reps = s > g.Documents.Count ? 3 : Math.Min(seeds, 20);
-        for (int r = 0; r < reps; r++)
+        int fails = 0; var ms = new List<double>(); int nRuns = s > g.Documents.Count ? 2 : reps;
+        for (int r = 0; r < nRuns; r++)
         {
             var sw = Stopwatch.StartNew();
             if (!VerifyGraph(nodes, edges, $"study-{r}", s).Verified(GraphVerifier.Required)) fails++;
             ms.Add(sw.Elapsed.TotalMilliseconds);
         }
-        fr.Add(new JsonObject { ["sample_docs"] = s > g.Documents.Count ? "ALL" : s, ["runs"] = reps, ["false_rejects"] = fails });
-        cost.Add(new JsonObject { ["sample_docs"] = s > g.Documents.Count ? "ALL" : s, ["median_ms"] = Math.Round(Median(ms)), ["runs"] = reps });
+        fr.Add(new JsonObject { ["sample_docs"] = s > g.Documents.Count ? "ALL" : s, ["runs"] = nRuns, ["false_rejects"] = fails });
+        cost.Add(new JsonObject { ["sample_docs"] = s > g.Documents.Count ? "ALL" : s, ["median_ms"] = Math.Round(Median(ms)), ["runs"] = nRuns });
         Log($"graph clean s={s}: {fails} false rejects, {Median(ms):0} ms");
     }
     var fsw = Stopwatch.StartNew();

@@ -5,6 +5,8 @@
 //       summary.json with result_digest and the 2.1 source digest). Vectors already in --cache (content-keyed, same model
 //       and max tokens) are reused; the rest are embedded in batches with at most --threads intra-op threads at
 //       below-normal priority. This is the ONLY place the corpus is embedded; the site never does.
+//       Quantised (int8) models are batch-dependent (S3-E, PR #92): build their packs with --batch 1, or pin the batch
+//       composition; full-precision multilingual-e5-small is batch-invariant (measured: max abs difference 0).
 //   KBuildVerify verify-vectors --site <site> [--generation <id>] --pack <file> --params <file> --model-dir <dir>
 //                --model-sha <sha> --release-id <id> --result-digest <hex> --source-digest <hex> --sample <n>
 //                --tolerance <t> --out <evidence.json> [--threads N]
@@ -69,6 +71,10 @@ switch (args[0])
             ["passages"] = inputs.Count, ["entries"] = file.Count, ["embedded"] = missing.Count, ["reused"] = want.Count - missing.Count,
             ["result_digest"] = file.ResultDigest(), ["source_digest"] = VectorPackVerifier.SourceDigest(emb.ModelSha256, maxTokens, want.Keys),
             ["threads"] = threads, ["batch"] = batch, ["seconds"] = Math.Round(sw.Elapsed.TotalSeconds, 1),
+            // S3-E (PR #92): int8 embedders are batch-dependent and differ between ONNX runtimes, so the spot tolerance is
+            // calibrated per model AND runtime, and the site must pin the same runtime as this build (recorded here).
+            ["onnxruntime"] = typeof(Microsoft.ML.OnnxRuntime.InferenceSession).Assembly.GetName().Version?.ToString(),
+            ["runtime"] = System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription,
         };
         File.WriteAllText(Path.Combine(outDir, "summary.json"), summary.ToJsonString(json));
         return 0;

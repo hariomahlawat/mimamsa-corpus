@@ -72,6 +72,18 @@ KNOWLEDGE_ROWS and TEXT_STORE inputs in that outcome come from the CP-1 slice (B
 real-corpus knowledge release is S3-A's. The FULL knowledge release with a VECTOR_PACK assembled by B02 S6/S7 is not
 built here: the vectors ship in the intelligence release (arch §6 "model change").
 
+## 3a. Calibration (summary of CALIBRATION_STUDY.md; proposals only, nothing applied)
+
+- Postings re-derivation and graph rebuild parity detected 8/8 of every injected corruption whose unit was sampled.
+  Query parity (32 queries) is weak (0/8, except passage lengths 7/8). There were 0 false rejects in all EXACT checks.
+- Inclusion follows the hypergeometric law at 285 to 290,000 documents. **S = 460** gives P ≥ 0.99 against a 1%
+  systematic corruption at any N. Single-unit tampering outside the sample is a residual risk, which the signed inventory
+  covers.
+- e5-small (fp32, C# ONNX Runtime 1.31.1): the central batch vectors differ from single site re-embeds by exactly 0, so
+  there are 0 false rejects at every tolerance. **Proposed tolerance 1e-5.** int8 models and other runtimes are excluded
+  (S3-E: batch- and runtime-dependent) and need their own calibration.
+- Cost: lexical about 0.17 s/doc (460 docs about 80 s here); graph about 1 s; spot re-embed 67 ms/passage (460 about 31 s).
+
 ## 4. Tests
 
 | Suite | Result (local Windows host) |
