@@ -1,0 +1,70 @@
+{
+ "label": "SYNTHETIC scale bench (clones of the real 290 sample; not real-corpus acceptance)",
+ "n": 4000,
+ "mirror": {
+  "base_pool": 167,
+  "originals_bytes": 451773782,
+  "documents": 4000,
+  "mirror_seconds": 25.1
+ },
+ "build": {
+  "seconds": 1607.1,
+  "sampled_peak_tree_rss_bytes": 873009152,
+  "python_peak_working_set_bytes": 315379712,
+  "stage_seconds": {
+   "S0": 0.048,
+   "S1": 289.823,
+   "S2": 202.408,
+   "S3": 98.622,
+   "S4": 122.898,
+   "S5": 562.741,
+   "S6": 18.517,
+   "S7": 101.724,
+   "S8": 14.715,
+   "S9": 166.048
+  },
+  "build_tree_bytes": 2736141250,
+  "budget": {
+   "assigned": true,
+   "cpu_rate_hard_cap_percent": 16.66,
+   "error": null,
+   "job_memory_limit_bytes": 4294967296,
+   "priority_class": "BELOW_NORMAL",
+   "set_cpu_rate": true,
+   "set_limits": true
+  }
+ },
+ "stage_only_import": {
+  "staged": true,
+  "refused": [],
+  "verified": {
+   "documents": 4000,
+   "derived_text": 4000,
+   "candidates": 0
+  },
+  "import_seconds": 52.4,
+  "peak_working_set_bytes": 225091584,
+  "sampled_peak_rss_bytes": 213155840,
+  "wall_seconds": 52.9
+ },
+ "marker_revalidation": {
+  "bound_files": 17,
+  "bound_bytes": 84381771,
+  "first_full_rehash_seconds": 0.29,
+  "second_full_rehash_seconds": 0.22,
+  "size_only_check_seconds": 0.0004
+ },
+ "old_importer_import": {
+  "staged": true,
+  "refused": [],
+  "verified": {
+   "documents": 4000,
+   "derived_text": 4000,
+   "candidates": 0
+  },
+  "import_seconds": 38.8,
+  "peak_working_set_bytes": 825184256,
+  "sampled_peak_rss_bytes": 813109248,
+  "wall_seconds": 39.2
+ }
+}
