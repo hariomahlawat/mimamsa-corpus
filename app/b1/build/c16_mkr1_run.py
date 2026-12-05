@@ -91,7 +91,11 @@ def main(argv=None) -> int:
     ap.add_argument("--dev-key", type=Path, required=True)
     ap.add_argument("--evidence", type=Path, required=True)
     ap.add_argument("--from", dest="from_stage")
+    ap.add_argument("--spec", type=Path, default=SPEC, help="kbuild spec (default: the pinned MKR-1 spec)")
+    ap.add_argument("--fetch-plan", type=Path, default=PLAN)
+    ap.add_argument("--base-bundle", type=Path, help="DELTA: the signed FULL base release (its S8/bundle)")
     a = ap.parse_args(argv)
+    spec_path, plan_path = a.spec.resolve(), a.fetch_plan.resolve()
     for d in (a.out_root, a.hf_cache):
         if REPO == d.resolve() or REPO in d.resolve().parents:
             raise SystemExit("build outputs must be outside the repository")
@@ -99,10 +103,12 @@ def main(argv=None) -> int:
     a.hf_cache.mkdir(parents=True, exist_ok=True)
     log = a.out_root / f"{a.name}.log"
     # -P: no implicit script/cwd directory on sys.path; the repository packages come only from the explicit PYTHONPATH
-    cmd = [sys.executable, "-P", "-m", "mimamsa_kbuild", "build", "--spec", str(SPEC), "--fetch-plan", str(PLAN),
+    cmd = [sys.executable, "-P", "-m", "mimamsa_kbuild", "build", "--spec", str(spec_path), "--fetch-plan", str(plan_path),
            "--out-root", str(a.out_root), "--hf-cache", str(a.hf_cache), "--dev-key", str(a.dev_key)]
     if a.from_stage:
         cmd += ["--from", a.from_stage]
+    if a.base_bundle:
+        cmd += ["--base-bundle", str(a.base_bundle)]
     env = dict(os.environ, PYTHONPATH=os.pathsep.join(str(REPO / "app" / p) for p in ("kbuild", "contract", "importer")))
     commit = subprocess.run(["git", "-C", str(REPO), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
     started = dt.datetime.now(dt.timezone.utc)
@@ -120,12 +126,12 @@ def main(argv=None) -> int:
         outcome = json.loads(out.decode("utf-8")) if out else None
     except json.JSONDecodeError:
         outcome = {"unparsed_stdout_tail": out.decode("utf-8", "replace")[-2000:]}
-    spec = json.loads(SPEC.read_text(encoding="utf-8"))
+    spec = json.loads(spec_path.read_text(encoding="utf-8"))
     rec_path = a.out_root / spec["output_dir"] / "BUILD_RECORD.json"
     rec = json.loads(rec_path.read_text(encoding="utf-8")) if rec_path.is_file() else None
     res = {
         "record_kind": "c16_mkr1_build_run", "level": "FULL-CORPUS (development build; not acceptance)",
-        "name": a.name, "git_commit": commit, "python": sys.version.split()[0], "spec": str(SPEC.relative_to(REPO)),
+        "name": a.name, "git_commit": commit, "python": sys.version.split()[0], "spec": str(spec_path.relative_to(REPO)), "base_bundle": str(a.base_bundle) if a.base_bundle else None,
         "started_at": started.isoformat(timespec="seconds"),
         "ended_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "wall_seconds": seconds, "exit_code": p.returncode,
