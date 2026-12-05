@@ -75,9 +75,9 @@ jobs:
           mkdir -p out/s3c
           dotnet test -c Release --no-build app/b1/tests/Mimamsa.Tests --filter "FullyQualifiedName~Mimamsa.Tests.Install" \
             --logger "trx;LogFileName=s3c-linux.trx" --logger "console;verbosity=normal" --results-directory out/s3c
-      - name: Real restore test (install, activate, back up, destroy, restore, verify)
+      - name: Real restore test + C16 S3 integrated acceptance journeys (build, verify, install, import, stage, adopt, swap, withdraw, back up, restore, roll back, refuse)
         run: |
-          python -I app/b1/build/c16_s3c_restore.py run --work "$RUNNER_TEMP/s3c-restore" --configuration Release \
+          python -I app/b1/build/c16_s3c_restore.py run --work "$RUNNER_TEMP/s3c-restore" --configuration Release --acceptance \
             --evidence out/s3c/restore-evidence-linux.json
       - name: Filled-volume preflight (tmpfs)
         run: bash app/installer/linux/test-filled-volume.sh app/b1/src/Mimamsa.Activation/bin/Release/net10.0/Mimamsa.Activation.dll "$RUNNER_TEMP/s3c-fill" out/s3c/filled-linux
@@ -144,9 +144,9 @@ jobs:
           dotnet test -c Release --no-build app/b1/tests/Mimamsa.Tests --filter "FullyQualifiedName~Mimamsa.Tests.Install" `
             --logger "trx;LogFileName=s3c-windows.trx" --logger "console;verbosity=normal" --results-directory out\s3c
           if ($LASTEXITCODE) { throw "S3-C tests failed on Windows" }
-      - name: Real restore test on Windows (install, activate, back up, destroy, restore, verify)
+      - name: Real restore test + C16 S3 integrated acceptance journeys on Windows
         run: |
-          python -I app/b1/build/c16_s3c_restore.py run --work "$env:RUNNER_TEMP\s3c-restore" --configuration Release `
+          python -I app/b1/build/c16_s3c_restore.py run --work "$env:RUNNER_TEMP\s3c-restore" --configuration Release --acceptance `
             --evidence out\s3c\restore-evidence-windows.json
           if ($LASTEXITCODE) { throw "S3-C restore journey failed on Windows" }
       - name: Publish the application release (web + activation tool, win-x64)
