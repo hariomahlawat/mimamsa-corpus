@@ -43,11 +43,11 @@
     "ok": true
    },
    "db_setup_hardening_probe_matrix_A": {
-    "detail": "{\"database\":\"c16s3c_d88c59b3_a\",\"roles\":[\"c16s3c_d88c59b3_web\",\"c16s3c_d88c59b3_backup\",\"c16s3c_d88c59b3_kr_loader\"],\"probe\":{\"all_ok\":true,\"probes\":[{\"probe\":\"c16s3c_d88c59b3_web: CREATE on schema public\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_d88c59b3_web: TEMPORARY on database\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_d88c59b3_web: CREATE on database\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_d88c59b3_backup: CREATE on schema public\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_d88c59b3_backup: TEMPORARY on database\",\"",
+    "detail": "{\"database\":\"c16s3c_c3659637_a\",\"roles\":[\"c16s3c_c3659637_web\",\"c16s3c_c3659637_backup\",\"c16s3c_c3659637_kr_loader\"],\"probe\":{\"all_ok\":true,\"probes\":[{\"probe\":\"c16s3c_c3659637_web: CREATE on schema public\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_c3659637_web: TEMPORARY on database\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_c3659637_web: CREATE on database\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_c3659637_backup: CREATE on schema public\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_c3659637_backup: TEMPORARY on database\",\"",
     "ok": true
    },
    "db_setup_site_b_fresh_roles": {
-    "detail": "{\"database\":\"c16s3c_d88c59b3b_b\",\"roles\":[\"c16s3c_d88c59b3b_web\",\"c16s3c_d88c59b3b_backup\",\"c16s3c_d88c59b3b_kr_loader\"],\"probe\":{\"all_ok\":true,\"probes\":[{\"probe\":\"c16s3c_d88c59b3b_web: CREATE on schema public\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_d88c59b3b_web: TEMPORARY on database\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_d88c59b3b_web: CREATE on database\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_d88c59b3b_backup: CREATE on schema public\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_d88c59b3b_backup: TEMPORARY on da",
+    "detail": "{\"database\":\"c16s3c_c3659637b_b\",\"roles\":[\"c16s3c_c3659637b_web\",\"c16s3c_c3659637b_backup\",\"c16s3c_c3659637b_kr_loader\"],\"probe\":{\"all_ok\":true,\"probes\":[{\"probe\":\"c16s3c_c3659637b_web: CREATE on schema public\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_c3659637b_web: TEMPORARY on database\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_c3659637b_web: CREATE on database\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_c3659637b_backup: CREATE on schema public\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_c3659637b_backup: TEMPORARY on da",
     "ok": true
    },
    "default_mode_loader_leaves_locally_excluded_out_fail_closed": true,
@@ -60,7 +60,7 @@
     "ok": true
    },
    "drill_refused_stale_appendonly_older_than_database": {
-    "detail": "{\"ok\":false,\"code\":\"APPENDONLY_OLDER_THAN_DATABASE\",\"message\":\"APPENDONLY_OLDER_THAN_DATABASE: no journal at least as new as the database backup: offline copy BK-20261205T055727Z-f8484c8e: journal older than the database dump or diverged from it; target site: journal missing\"}",
+    "detail": "{\"ok\":false,\"code\":\"APPENDONLY_OLDER_THAN_DATABASE\",\"message\":\"APPENDONLY_OLDER_THAN_DATABASE: no journal at least as new as the database backup: offline copy BK-20261205T061101Z-40ae1f5b: journal older than the database dump or diverged from it; target site: journal missing\"}",
     "ok": true
    },
    "drill_refused_tampered": {
@@ -82,7 +82,7 @@
    "drill_target_untouched_truncated": true,
    "drill_target_untouched_wrong_key": true,
    "encrypted_backup_written_verified_and_copied_to_media": {
-    "detail": "{\"ok\":true,\"backup_id\":\"BK-20261205T055727Z-f8484c8e\",\"path\":\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteA\\\\backup\\\\BK-20261205T055727Z-f8484c8e\",\"site\":{\"part\":\"site\",\"entries\":19,\"plaintext_bytes\":70903},\"appendonly\":{\"part\":\"appendonly\",\"entries\":10,\"plaintext_bytes\":12994},\"appendonly_heads_at_db_time\":{\"journal_bytes\":4511,\"journal_prefix_sha256\":\"780ff0896280f8b83d95b33991087864623ac8a66ee9764aa578f11686bad0e4\",\"log_bytes\":1030,\"log_prefix_sha256\":\"47b218dd752318ea23d9cc89e2c5db2921e1beab26b5f4c269b9236119edd25b\",\"exclusion_sequence\":2,\"exclusion_digest\":\"863b64758b759c3f31eb83d5283f82",
+    "detail": "{\"ok\":true,\"backup_id\":\"BK-20261205T061101Z-40ae1f5b\",\"path\":\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteA\\\\backup\\\\BK-20261205T061101Z-40ae1f5b\",\"site\":{\"part\":\"site\",\"entries\":19,\"plaintext_bytes\":70892},\"appendonly\":{\"part\":\"appendonly\",\"entries\":10,\"plaintext_bytes\":12994},\"appendonly_heads_at_db_time\":{\"journal_bytes\":4511,\"journal_prefix_sha256\":\"989916e85e6bff8c7dd43364cc2004889380434d4aeb95147a5b511835011b22\",\"log_bytes\":1030,\"log_prefix_sha256\":\"3c4006ba1dca449e634a69c10e804d13b3d148186601fe87912e692ea6fb7323\",\"exclusion_sequence\":2,\"exclusion_digest\":\"863b64758b759c3f31eb83d5283f82",
     "ok": true
    },
    "exclusion_e1_e2_wider_surface g2 /api/commander/domains": {
@@ -165,6 +165,46 @@
     "detail": "404",
     "ok": true
    },
+   "exclusion_e1_e2_wider_surface g3-in-process /api/commander/domains": {
+    "detail": "200",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g3-in-process /api/documents/sc-2020-b01-eligible-ca0101/relations": {
+    "detail": "404",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g3-in-process /api/documents/syn-s-act/relations": {
+    "detail": "404",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g3-in-process /api/graph/resolve?doc=sc-2020-b01-eligible-ca0101": {
+    "detail": "404",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g3-in-process /api/graph/resolve?doc=syn-s-act": {
+    "detail": "404",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g3-in-process /api/graph/stats": {
+    "detail": "200",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g3-in-process /api/library": {
+    "detail": "200",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g3-in-process /api/statutes": {
+    "detail": "200",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g3-in-process /api/v2/documents/sc-2020-b01-eligible-ca0101/pdf-meta": {
+    "detail": "404",
+    "ok": true
+   },
+   "exclusion_e1_e2_wider_surface g3-in-process /api/v2/documents/syn-s-act/pdf-meta": {
+    "detail": "404",
+    "ok": true
+   },
    "exclusion_e1_e2_wider_surface restored /api/commander/domains": {
     "detail": "200",
     "ok": true
@@ -208,15 +248,31 @@
    "exclusion_e1_intact_after_restore": true,
    "exclusion_e2_intact_after_restore": true,
    "i3_migration_on_clone_with_rollback_demonstrated": {
-    "detail": "{\"ok\":true,\"clone_of\":\"c16s3c_d88c59b3_src\",\"migration\":\"c16-b03-site-v1\",\"kind\":\"COPY_AND_VERIFY\",\"old_schema_unchanged\":true,\"rollback_demonstrated\":true,\"steps\":[{\"step\":\"forward\",\"tables\":13,\"all_verified\":true},{\"step\":\"rollback\",\"status_after\":\"NOT_APPLIED\",\"public_unchanged\":true},{\"step\":\"forward_again\",\"tables\":13,\"public_unchanged\":true}],\"tables\":[{\"table\":\"app_sessions\",\"rows\":1,\"digest\":\"6588ff222d6f5e6cabd1c4f48a05024f65509978c5a38e633f2e2d1de1e837ff\"},{\"table\":\"app_users\",\"rows\":2,\"digest\":\"d2643a26614c1b5dbcdd71511ca883f625228b9b4954c01d9214b9699f96672e\"},{\"table\":\"audit_log\",\"",
+    "detail": "{\"ok\":true,\"clone_of\":\"c16s3c_c3659637_src\",\"migration\":\"c16-b03-site-v1\",\"kind\":\"COPY_AND_VERIFY\",\"old_schema_unchanged\":true,\"rollback_demonstrated\":true,\"steps\":[{\"step\":\"forward\",\"tables\":13,\"all_verified\":true},{\"step\":\"rollback\",\"status_after\":\"NOT_APPLIED\",\"public_unchanged\":true},{\"step\":\"forward_again\",\"tables\":13,\"public_unchanged\":true}],\"tables\":[{\"table\":\"app_sessions\",\"rows\":1,\"digest\":\"4829924d6b7049541da029b54488aa253c4e458276106585bb227feaf440cf40\"},{\"table\":\"app_users\",\"rows\":2,\"digest\":\"70a114b26bb30468621f2181b0b87254df99711634f22efbbc86e6a0815cd281\"},{\"table\":\"audit_log\",\"",
+    "ok": true
+   },
+   "in_process_swap_to_g3_after_restore_serves_g3": {
+    "detail": "200",
+    "ok": true
+   },
+   "in_process_swap_to_g3_excluded /api/documents/sc-2020-b01-eligible-ca0101": {
+    "detail": "404",
+    "ok": true
+   },
+   "in_process_swap_to_g3_excluded /api/documents/syn-s-act": {
+    "detail": "404",
+    "ok": true
+   },
+   "in_process_swap_to_g3_legacy_copy_served": {
+    "detail": "200",
     "ok": true
    },
    "install_layout_with_measured_preflight": {
-    "detail": "{\"record\":{\"format\":\"mimamsa-dev-install-record/1\",\"mode\":\"test\",\"config_sha256\":\"40f405c5e2ff3e238e1875461a4a5e065e854bdc152b62945f28969842b5463d\",\"tool_version\":\"1.0.0\\u002B211ac42cd3e7141a17d619e5fe1d706fa95f0321\",\"recorded_at\":\"2026-12-05T05:56:55Z\",\"releases\":{\"application\":[\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteA\\\\application\"],\"knowledge\":[\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteA\\\\site\\\\vault\",\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteA\\\\site\\\\generations\",\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteA\\\\text-store\",\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteA\\\\sea",
+    "detail": "{\"record\":{\"format\":\"mimamsa-dev-install-record/1\",\"mode\":\"test\",\"config_sha256\":\"ac698406b5bf65b7a2f8601bc13208bfda55af2033585d0f3c83037bfc3bef65\",\"tool_version\":\"1.0.0\\u002Bba9d0e75ebb1bcee0ff5b148d230afd3b2bafe0a\",\"recorded_at\":\"2026-12-05T06:10:32Z\",\"releases\":{\"application\":[\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteA\\\\application\"],\"knowledge\":[\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteA\\\\site\\\\vault\",\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteA\\\\site\\\\generations\",\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteA\\\\text-store\",\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteA\\\\sea",
     "ok": true
    },
    "install_site_b": {
-    "detail": "{\"record\":{\"format\":\"mimamsa-dev-install-record/1\",\"mode\":\"test\",\"config_sha256\":\"f51ad564f9157416e167ca8f5c9c56ab6a45ed3919ce1f4bab77f66c0028307e\",\"tool_version\":\"1.0.0\\u002B211ac42cd3e7141a17d619e5fe1d706fa95f0321\",\"recorded_at\":\"2026-12-05T05:57:35Z\",\"releases\":{\"application\":[\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteB\\\\application\"],\"knowledge\":[\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteB\\\\site\\\\vault\",\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteB\\\\site\\\\generations\",\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteB\\\\text-store\",\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteB\\\\sea",
+    "detail": "{\"record\":{\"format\":\"mimamsa-dev-install-record/1\",\"mode\":\"test\",\"config_sha256\":\"97ed60a2cda4483fb749fae2d0b73b6f1ffed092462e3bfc59f00aef7dd9c511\",\"tool_version\":\"1.0.0\\u002Bba9d0e75ebb1bcee0ff5b148d230afd3b2bafe0a\",\"recorded_at\":\"2026-12-05T06:11:08Z\",\"releases\":{\"application\":[\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteB\\\\application\"],\"knowledge\":[\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteB\\\\site\\\\vault\",\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteB\\\\site\\\\generations\",\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteB\\\\text-store\",\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteB\\\\sea",
     "ok": true
    },
    "journal_init_on_g1": {
@@ -224,13 +280,13 @@
     "ok": true
    },
    "late_backup": {
-    "detail": "{\"ok\":true,\"backup_id\":\"BK-20261205T055733Z-3300c4ec\",\"path\":\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteA\\\\backup\\\\BK-20261205T055733Z-3300c4ec\",\"site\":{\"part\":\"site\",\"entries\":19,\"plaintext_bytes\":71223},\"appendonly\":{\"part\":\"appendonly\",\"entries\":12,\"plaintext_bytes\":17999},\"appendonly_heads_at_db_time\":{\"journal_bytes\":5656,\"journal_prefix_sha256\":\"240bde9f9ee24c761f6ec7fa9a181e88208658049ec7e28a801815a3a1efbb9b\",\"log_bytes\":1303,\"log_prefix_sha256\":\"05f883effba127a849618c320c93cd538cb89f284ae29d4b32b1f469c5f75bee\",\"exclusion_sequence\":3,\"exclusion_digest\":\"e3523883a6d88036062f07ba9812b2",
+    "detail": "{\"ok\":true,\"backup_id\":\"BK-20261205T061106Z-ecf54d26\",\"path\":\"E:\\\\Mimamsa-Data\\\\c16s3int\\\\s3c-restore\\\\siteA\\\\backup\\\\BK-20261205T061106Z-ecf54d26\",\"site\":{\"part\":\"site\",\"entries\":19,\"plaintext_bytes\":71221},\"appendonly\":{\"part\":\"appendonly\",\"entries\":12,\"plaintext_bytes\":17999},\"appendonly_heads_at_db_time\":{\"journal_bytes\":5656,\"journal_prefix_sha256\":\"788f383df69b4bd0b63987a71a8d47c8c910fb4a36612ccc9e2f8251ea689fb4\",\"log_bytes\":1303,\"log_prefix_sha256\":\"d8c20e503aefad84d9c76bf33d4d37ba26a9b4aa64fb58ba3eceae332e85d326\",\"exclusion_sequence\":3,\"exclusion_digest\":\"e3523883a6d88036062f07ba9812b2",
     "ok": true
    },
    "late_state_differs_from_backup_state": true,
    "legacy_copies_still_served": true,
    "loader_has_no_create_on_staging_and_probe_matrix_holds": {
-    "detail": "{\"database\":\"c16s3c_d88c59b3_a\",\"roles\":[\"c16s3c_d88c59b3_web\",\"c16s3c_d88c59b3_backup\",\"c16s3c_d88c59b3_kr_loader\"],\"probe\":{\"all_ok\":true,\"probes\":[{\"probe\":\"c16s3c_d88c59b3_web: CREATE on schema public\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_d88c59b3_web: TEMPORARY on database\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_d88c59b3_web: CREATE on database\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_d88c59b3_backup: CREATE on schema public\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_d88c59b3_backup: TEMPORARY on database\",\"",
+    "detail": "{\"database\":\"c16s3c_c3659637_a\",\"roles\":[\"c16s3c_c3659637_web\",\"c16s3c_c3659637_backup\",\"c16s3c_c3659637_kr_loader\"],\"probe\":{\"all_ok\":true,\"probes\":[{\"probe\":\"c16s3c_c3659637_web: CREATE on schema public\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_c3659637_web: TEMPORARY on database\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_c3659637_web: CREATE on database\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_c3659637_backup: CREATE on schema public\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_c3659637_backup: TEMPORARY on database\",\"",
     "ok": true
    },
    "nothing_serves_before_recovery": true,
@@ -244,6 +300,10 @@
    },
    "recover_reconciles_views_publication_rows_and_exclusions": {
     "detail": "{\"state\":\"OPEN\",\"journal_steps\":[\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\",\"BEGIN\",\"DECIDED\",\"OPEN\"],\"in_flight\":null,\"torn_tail\":false,\"knowledge\":\"R16-cp1-slice-20261128-00000004\",\"models\":null,\"views\":null,\"publication_rows\":0,\"log_length\":5,\"exclusion_reader\":\"HEALTHY\",\"store_seq\":3,\"lock_epoch\":8,\"temp_empty\":true,\"installed\":[\"R16-cp1-slice-20261128-00000002\",\"R16-cp1-slice-20261128-00000003\",\"R16-cp1-slice-20261128-00000004\"],\"ok\":true,\"code\":\"OK\",\"message\":\"recovered\"}",
+    "ok": true
+   },
+   "reimport_after_exclusions_release_as_shipped_verified": {
+    "detail": "{\"LEXICAL_INDEX\":\"VERIFIED\",\"VECTOR_PACK\":\"MISSING\",\"KNOWLEDGE_ROWS\":\"VERIFIED\",\"GRAPH\":\"VERIFIED\",\"TEXT_STORE\":\"VERIFIED\"}",
     "ok": true
    },
    "reimport_after_exclusions_stages_without_rederive_mismatch": {
@@ -283,17 +343,17 @@
     "ok": true
    },
    "restore_follows_journal_head_not_backup": {
-    "detail": "{\"journal_from\":\"offline copy BK-20261205T055733Z-3300c4ec\",\"journal_bytes\":5656,\"activation_log_from\":\"offline copy BK-20261205T055733Z-3300c4ec\",\"exclusions_from\":\"offline copy BK-20261205T055733Z-3300c4ec\",\"exclusion_sequence\":3,\"high_water\":3,\"database_time_heads\":{\"journal_bytes\":4511,\"journal_prefix_sha256\":\"780ff0896280f8b83d95b33991087864623ac8a66ee9764aa578f11686bad0e4\",\"log_bytes\":1030,\"log_prefix_sha256\":\"47b218dd752318ea23d9cc89e2c5db2921e1beab26b5f4c269b9236119edd25b\",\"exclusion_sequence\":2,\"exclusion_digest\":\"863b64758b759c3f31eb83d5283f82e887364eaece08a15321e88b15b4b9f102\"},\"not",
+    "detail": "{\"journal_from\":\"offline copy BK-20261205T061106Z-ecf54d26\",\"journal_bytes\":5656,\"activation_log_from\":\"offline copy BK-20261205T061106Z-ecf54d26\",\"exclusions_from\":\"offline copy BK-20261205T061106Z-ecf54d26\",\"exclusion_sequence\":3,\"high_water\":3,\"database_time_heads\":{\"journal_bytes\":4511,\"journal_prefix_sha256\":\"989916e85e6bff8c7dd43364cc2004889380434d4aeb95147a5b511835011b22\",\"log_bytes\":1030,\"log_prefix_sha256\":\"3c4006ba1dca449e634a69c10e804d13b3d148186601fe87912e692ea6fb7323\",\"exclusion_sequence\":2,\"exclusion_digest\":\"863b64758b759c3f31eb83d5283f82e887364eaece08a15321e88b15b4b9f102\"},\"not",
     "ok": true
    },
    "restore_latest_exclusions_win": true,
    "restore_probe_matrix_holds_on_b": true,
    "restore_reimports_head_and_previous_distinct": {
-    "detail": "{\"ok\":true,\"backup_id\":\"BK-20261205T055727Z-f8484c8e\",\"verified\":{\"site\":112640,\"appendonly\":36864,\"appendonly_from\":[46080]},\"db\":{\"schemas\":[\"public\",\"site\"],\"restored\":true},\"vault_objects\":13,\"uploads\":1,\"config_files\":2,\"conflicts_set_aside\":[\"config/INSTALL_RECORD.json\"],\"appendonly\":{\"journal_from\":\"offline copy BK-20261205T055733Z-3300c4ec\",\"journal_bytes\":5656,\"activation_log_from\":\"offline copy BK-20261205T055733Z-3300c4ec\",\"exclusions_from\":\"offline copy BK-20261205T055733Z-3300c4ec\",\"exclusion_sequence\":3,\"high_water\":3,\"database_time_heads\":{\"journal_bytes\":4511,\"journal_prefix_sh",
+    "detail": "{\"ok\":true,\"backup_id\":\"BK-20261205T061101Z-40ae1f5b\",\"verified\":{\"site\":112640,\"appendonly\":36864,\"appendonly_from\":[46080]},\"db\":{\"schemas\":[\"public\",\"site\"],\"restored\":true},\"vault_objects\":13,\"uploads\":1,\"config_files\":2,\"conflicts_set_aside\":[\"config/INSTALL_RECORD.json\"],\"appendonly\":{\"journal_from\":\"offline copy BK-20261205T061106Z-ecf54d26\",\"journal_bytes\":5656,\"activation_log_from\":\"offline copy BK-20261205T061106Z-ecf54d26\",\"exclusions_from\":\"offline copy BK-20261205T061106Z-ecf54d26\",\"exclusion_sequence\":3,\"high_water\":3,\"database_time_heads\":{\"journal_bytes\":4511,\"journal_prefix_sh",
     "ok": true
    },
    "restore_succeeds": {
-    "detail": "{\"ok\":true,\"backup_id\":\"BK-20261205T055727Z-f8484c8e\",\"verified\":{\"site\":112640,\"appendonly\":36864,\"appendonly_from\":[46080]},\"db\":{\"schemas\":[\"public\",\"site\"],\"restored\":true},\"vault_objects\":13,\"uploads\":1,\"config_files\":2,\"conflicts_set_aside\":[\"config/INSTALL_RECORD.json\"],\"appendonly\":{\"journal_from\":\"offline copy BK-20261205T055733Z-3300c4ec\",\"journal_bytes\":5656,\"activation_log_from\":\"offline copy BK-20261205T055733Z-3300c4ec\",\"exclusions_from\":\"offline copy BK-20261205T055733Z-3300c4ec\",\"exclusion_sequence\":3,\"high_water\":3,\"database_time_heads\":{\"journal_bytes\":4511,\"journal_prefix_sh",
+    "detail": "{\"ok\":true,\"backup_id\":\"BK-20261205T061101Z-40ae1f5b\",\"verified\":{\"site\":112640,\"appendonly\":36864,\"appendonly_from\":[46080]},\"db\":{\"schemas\":[\"public\",\"site\"],\"restored\":true},\"vault_objects\":13,\"uploads\":1,\"config_files\":2,\"conflicts_set_aside\":[\"config/INSTALL_RECORD.json\"],\"appendonly\":{\"journal_from\":\"offline copy BK-20261205T061106Z-ecf54d26\",\"journal_bytes\":5656,\"activation_log_from\":\"offline copy BK-20261205T061106Z-ecf54d26\",\"exclusions_from\":\"offline copy BK-20261205T061106Z-ecf54d26\",\"exclusion_sequence\":3,\"high_water\":3,\"database_time_heads\":{\"journal_bytes\":4511,\"journal_prefix_sh",
     "ok": true
    },
    "restored_exclusions_equal_destroyed_site": true,
@@ -389,6 +449,10 @@
    "withdrawn_copies_marked_not_servable_and_materialised": {
     "detail": "{\"candidates\":[],\"derived_text\":[\"sc-2020-b01-eligible-ca0101@mimamsa-corpus-text/1.0.0\",\"syn-s-act@syn-fixture-text/1.0.0\"],\"documents\":[\"sc-2020-b01-eligible-ca0101\",\"syn-s-act\"]}",
     "ok": true
+   },
+   "withdrawn_copies_originals_streamed_into_vault": {
+    "detail": "b52e9f0436ca,fd451ee7e74d",
+    "ok": true
    }
   },
   "journal_steps_b": [
@@ -417,11 +481,11 @@
   "probe_matrix_rows": 50,
   "served_requests_compared": 49,
   "timings_ms": {
-   "backup": 460,
-   "install_site_a": 4479,
-   "reimport_stage_recover": 7534,
-   "restore_command": 2529,
-   "restore_total": 10063
+   "backup": 558,
+   "install_site_a": 4348,
+   "reimport_stage_recover": 7423,
+   "restore_command": 2532,
+   "restore_total": 9955
   }
  },
  "releases": {

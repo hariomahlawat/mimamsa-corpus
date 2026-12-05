@@ -388,6 +388,16 @@ public partial class S3cRestoreJourneyTests
             // exactly as shipped; copies withdrawn by the site (E1 by doc id, E2 by copy hash) are only MARKED
             // `locally_excluded`, so B03/B04 re-derivation from the materialised release equals the shipped rows.
             Check("reimport_after_exclusions_stages_without_rederive_mismatch", code == 0 && (bool)o["staged"]! && !stageIssues.Any(i => i.StartsWith("KR_ROWS_REDERIVE_MISMATCH")), o.ToJsonString());
+            // C16 integration (S3-B x S3-C): the release-as-shipped verification covers every shipped component, the
+            // S3-B kind-specific B04 checks (LEXICAL_INDEX, VECTOR_PACK) included, with the withdrawn copies present:
+            // no input FAILED, and LEXICAL_INDEX (shipped by every cp1-slice release) VERIFIED
+            var inputsB = o["inputs"]?.AsObject() ?? new JsonObject();
+            Check("reimport_after_exclusions_release_as_shipped_verified", inputsB.All(kv => (string?)kv.Value != "FAILED")
+                  && (string?)inputsB["LEXICAL_INDEX"] == "VERIFIED", inputsB.ToJsonString());
+            // mark-not-drop under the streaming importer (S3-A x S3-C): the withdrawn copies' originals are in the vault
+            var vaultShas = docs.Where(d => (string)d["doc_id"]! == docA || (string)d["doc_id"]! == statute).Select(d => (string)d["source_copy"]!["sha256"]!).ToList();
+            Check("withdrawn_copies_originals_streamed_into_vault", vaultShas.Count == 2
+                  && vaultShas.All(h => File.Exists(Path.Combine(siteB.Root, "vault", "sha256", h[..2], h))), string.Join(",", vaultShas.Select(h => h[..12])));
             var gB = JsonNode.Parse(File.ReadAllText(Path.Combine(siteB.GenerationsDir, Id("G4"), "generation.json")))!;
             var lxDocs = gB["locally_excluded"]?["documents"]?.AsArray().Select(x => (string)x!).ToHashSet() ?? [];
             var servB = gB["servable"]!["documents"]!.AsArray().Select(x => (string)x!).ToHashSet();
@@ -456,6 +466,23 @@ public partial class S3cRestoreJourneyTests
             }
             (code, o) = Cli(ActB("rollback", Id("G3")));
             Check("rollback_to_retained_g3_after_restore", code == 0 && (string?)o["knowledge"] == Id("G3"), o.ToJsonString());
+            // C16 integration (S3-C x S3-D): the RUNNING restored web swapped G3 in IN PROCESS (LoadSlot, which loads the
+            // release as shipped, withdrawn copies included); its boundary still withholds both excluded copies on every
+            // surface, while a legacy copy is served from G3
+            {
+                var cw = await wb.LoginAsync("reader");
+                var lib = await cw.GetAsync("/api/library");
+                var libBody = await lib.Content.ReadAsStringAsync();
+                Check("in_process_swap_to_g3_after_restore_serves_g3", lib.StatusCode == HttpStatusCode.OK && libBody.Contains(Id("G3")), $"{(int)lib.StatusCode}");
+                var leg = await cw.GetAsync($"/api/documents/{Uri.EscapeDataString(legacy[0])}");
+                Check("in_process_swap_to_g3_legacy_copy_served", leg.StatusCode == HttpStatusCode.OK, $"{(int)leg.StatusCode}");
+                await ExcludedOnWiderSurfaces(wb, "g3-in-process");
+                foreach (var u in new[] { $"/api/documents/{docA}", $"/api/documents/{statute}" })
+                {
+                    var resp = await cw.GetAsync(u);
+                    Check($"in_process_swap_to_g3_excluded {u}", resp.StatusCode == HttpStatusCode.NotFound, $"{(int)resp.StatusCode}");
+                }
+            }
             await ExcludedStill("g3");
             (code, o) = Cli(ActB("rollback", Id("G1")));
             Check("rollback_to_release_not_retained_refused", code == 2 && new GenerationCatalog(siteB).Installed().All(g => g != Id("G1")), o.ToJsonString());

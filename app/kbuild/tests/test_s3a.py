@@ -533,6 +533,9 @@ def test_delta_release_has_kind_specific_transport_and_full_state_digests(delta_
     verify = json.loads((root / "S9" / "VERIFY.json").read_text(encoding="utf-8"))
     assert verify["checks"]["delta"]["base_plus_delta_equals_full_state"] is True
     assert verify["expected_activation"]["result"] == "ACTIVE_DEGRADED"
+    # C16 integration (S3-A x S3-B): the full state reconstructed from base + delta also passes the central B04 checks
+    b04 = verify["checks"]["full_state.b04_central"]
+    assert b04["status"] == "VERIFIED" and b04["GRAPH"]["status"] == "VERIFIED" and b04["LEXICAL_INDEX"]["status"] == "VERIFIED"
 
 
 def test_delta_apply_reproduces_the_full_state(delta_build, tmp_path):
