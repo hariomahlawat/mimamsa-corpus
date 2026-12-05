@@ -1,0 +1,87 @@
+{
+ "causes": {
+  "graph_node_ref_unresolved": 654,
+  "identities": 1822,
+  "local_observations": 1822,
+  "observations_byte_identical_to_adapter": 0,
+  "provision.adapter_relationships": 366,
+  "provision.adapter_resolved_targets_producer_lacks": 11,
+  "provision.adapter_unresolved_candidates": 263,
+  "provision.expansion_differs.AA": 389,
+  "provision.expansion_differs.AR": 0,
+  "provision.lexicon_ref_differs": 580,
+  "provision.matched_text_not_in_adapter_form": 475,
+  "provision.producer_relationships": 580,
+  "provision.producer_resolved_targets_adapter_does_not_read": 488,
+  "provision.resolved_targets_in_both": 92,
+  "provision.rule_id.C16-PROVISION-NAVIGATION": 580,
+  "relationships": 4925,
+  "relationships_not_bound_to_an_observation": 0,
+  "subject.adapter_relationships": 1822,
+  "subject.observations_missing_contract_leaf_node": 1634,
+  "subject.observations_with_one_relationship_per_folder_level": 1822,
+  "subject.producer_node_ids_equal_hyphen_joined_folder_slugs": 4345,
+  "subject.producer_node_ids_not_contract_ids": 2523,
+  "subject.producer_relationships": 4345,
+  "subject.uncertainty_text_differs": 4345
+ },
+ "codes": {
+  "by_code": {
+   "C16_CLASSIFICATION_ALTERED": 1822,
+   "C16_CLASSIFICATION_FABRICATED": 1634,
+   "C16_CLASSIFICATION_MISMATCH": 1822,
+   "C16_CLASSIFICATION_MISSING": 342,
+   "C16_CLASSIFICATION_UNAUTHORISED_RULE": 551
+  },
+  "documents_refused": 1822
+ },
+ "import_strict": {
+  "activated": false,
+  "active_release_id": null,
+  "contract_errors": [
+   "C16_CLASSIFICATION_ALTERED",
+   "C16_CLASSIFICATION_FABRICATED",
+   "C16_CLASSIFICATION_MISMATCH",
+   "C16_CLASSIFICATION_MISSING",
+   "C16_CLASSIFICATION_UNAUTHORISED_RULE"
+  ],
+  "copies": 0,
+  "copy_identity_set_sha256": "a4bc3084480b7f7b84b960f9547c7af182732328daa1b9f0740f8f6278891caf",
+  "exact_copy_coverage": false,
+  "held": 0,
+  "rejected": 0,
+  "served": 0
+ },
+ "import_without_classification_check": {
+  "activated": true,
+  "active_release_id": "R16-c16-v5-20261128-61256c56",
+  "contract_errors": [],
+  "copies": 1822,
+  "copy_identity_set_sha256": "a4bc3084480b7f7b84b960f9547c7af182732328daa1b9f0740f8f6278891caf",
+  "exact_copy_coverage": true,
+  "held": 1785,
+  "rejected": 37,
+  "served": 0
+ },
+ "package": {
+  "generation_manifest_sha256": "0712545f615c0a1d50b7751b34248d69c33f40f6ad2e55b104ddb500213edd61",
+  "transfer_inventory_sha256": "c8700429f5d551a7f9dfd5241b1bd0407c76c3fceac755899b8602ba21e2cdc8"
+ },
+ "reprojected_strict": {
+  "activated": true,
+  "active_release_id": "R16-c16-v5-20261128-61256c56",
+  "contract_errors": [],
+  "copies": 1822,
+  "copy_identity_set_sha256": "a4bc3084480b7f7b84b960f9547c7af182732328daa1b9f0740f8f6278891caf",
+  "exact_copy_coverage": true,
+  "held": 1785,
+  "rejected": 37,
+  "served": 0
+ },
+ "reprojection": {
+  "provision_relationships": 366,
+  "provision_unresolved_candidates": 263,
+  "relationships": 2188,
+  "taxonomy_nodes": 389
+ }
+}
