@@ -46,6 +46,7 @@ from mimamsa_contract.c16.rules import component_inventory_issues, exchange_issu
 from mimamsa_contract.issues import Issue
 
 from . import safe_archive
+from .streaming import BlobIndex, VerifiedFile, read_verified, sha256_path
 
 C16_PREFIX = "corpus-v2/"
 REGISTERS_PREFIX = "registers/"
@@ -71,6 +72,11 @@ def _sha(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
 
+def _digest(v) -> str:
+    """sha256 of materialised content: bytes, or a streamed VerifiedFile (its verified hash)."""
+    return v.sha256 if isinstance(v, VerifiedFile) else _sha(v)
+
+
 def _e(code: str, msg: str, where: str = "") -> Issue:
     return Issue(code, msg, where)
 
@@ -89,11 +95,12 @@ class C16Result:
     search_docs: set = field(default_factory=set)           # allowed docs whose text may be indexed
     denied: list = field(default_factory=list)              # (doc_id, sha256) governed or checked and not served
     restricted_shas: set = field(default_factory=set)       # never written anywhere (vault, page counts, reports)
+    locally_excluded: set = field(default_factory=set)      # (doc_id, sha256) withdrawn/tombstoned by the SITE: materialised, not servable
     accounting: list = field(default_factory=list)          # the site's recomputed sources (RECOMPUTED_BY_SITE)
     declared_accounting: bytes | None = None                # the signed declaration, verbatim
     site_accounting: bytes | None = None                    # register_bytes of the site's recomputation
     knowledge_manifest: bytes | None = None                 # KNOWLEDGE_RELEASE.json (validated, in SHA256SUMS)
-    accelerator_files: dict = field(default_factory=dict)  # ACCELERATOR component files: path -> verified bytes
+    accelerator_files: dict = field(default_factory=dict)  # ACCELERATOR component files: path -> VerifiedFile (streamed)
     resolved_receipts: list = field(default_factory=list)
     receipt_files: dict = field(default_factory=dict)       # path -> bytes of artefacts resolved for served copies
     index_entries: list = field(default_factory=list)
@@ -413,6 +420,26 @@ def _excluded(exclusions, doc_id, sha) -> bool:
                 or doc_id in exclusions.restricted_tombstone_doc_ids or sha in exclusions.restricted_tombstone_shas)
 
 
+def _restricted_exclusion(exclusions, doc_id, sha) -> bool:
+    """The RESTRICTED part of the site's exclusion state (the store's register and restricted tombstones): restricted
+    material stays an import-time refusal (never materialised, never in the vault)."""
+    if exclusions is None:
+        return False
+    return bool(exclusions.register.is_restricted(sha256=sha, doc_id=doc_id)
+                or doc_id in exclusions.restricted_tombstone_doc_ids or sha in exclusions.restricted_tombstone_shas)
+
+
+def _locally_withdrawn(exclusions, doc_id, sha) -> bool:
+    """S3-C (coordinator decision on S3C-B01-B03-REIMPORT-AFTER-EXCLUSION): site-local withdrawals and tombstones are a
+    SITE-RUNTIME layer, not an import decision. The release is materialised exactly as shipped; such copies are only
+    MARKED (generation `locally_excluded`) and enforced at serving time (response boundary / Eligibility; the default-mode
+    loader still leaves them out, fail-closed)."""
+    if exclusions is None:
+        return False
+    return bool(doc_id in exclusions.withdrawn_doc_ids or sha in exclusions.withdrawn_shas
+                or doc_id in exclusions.tombstone_doc_ids or sha in exclusions.tombstone_shas)
+
+
 def _restricted(exclusions, register, doc_id, sha) -> bool:
     if register is not None and register.is_restricted(sha256=sha, doc_id=doc_id):
         return True
@@ -473,11 +500,15 @@ def run(*, bundle: Path, manifest: dict, sums: dict[str, str], site: Path, docs:
             if c["authority"] != "ACCELERATOR":
                 continue
             for f in c["files"]:
-                b = (bundle / f["path"]).read_bytes()
-                if _sha(b) != f["sha256"]:
+                # streamed (C16 Stage 3): hashed in chunks and copied later by a re-hashing copy, never held in memory
+                try:
+                    vf = VerifiedFile.of(bundle / f["path"])
+                except OSError:
+                    vf = None
+                if vf is None or vf.sha256 != f["sha256"]:
                     refuse(_e("KR_INVENTORY", "accelerator file does not hash to the signed component inventory", f["path"]))
                     return res
-                res.accelerator_files[f["path"]] = b
+                res.accelerator_files[f["path"]] = vf
 
     # per-source accounting register: required on a C16-aware import
     decl = None
@@ -546,20 +577,17 @@ def run(*, bundle: Path, manifest: dict, sums: dict[str, str], site: Path, docs:
                  and not p.startswith(CANDIDATE_SET_PREFIX) and p not in integrity_files}
     eff = _effective(adms)
     eligible_ids = {a["admission_id"] for a in eff.values() if a["application_eligible"]}
-    texts = {}
-    for p, f in listed.items():
-        if f.get("kind") == "text" and (bundle / p).is_file():
-            b = (bundle / p).read_bytes()
-            texts[_sha(b)] = b
+    # derivative texts by sha256, read on demand (streaming index; C16 Stage 3)
+    # (listed sha256 values were checked against SHA256SUMS and the bytes by the v1 validation; every read re-verifies)
+    texts = BlobIndex(entries=[(bundle / p, f["sha256"], f.get("bytes", 0)) for p, f in listed.items()
+                               if f.get("kind") == "text" and (bundle / p).is_file() and isinstance(f.get("sha256"), str)])
 
     def original_of(sha):
         if sha in originals:
             return originals[sha]
         v = Path(site) / "vault" / "sha256" / sha[:2] / sha
-        if v.is_file():
-            b = v.read_bytes()
-            if _sha(b) == sha:
-                return b
+        if v.is_file() and sha256_path(v)[0] == sha:
+            return read_verified(v, sha)
         return None
 
     by_key = {(d["doc_id"], d["source_copy"]["sha256"]): d for d in idents}
@@ -630,7 +658,10 @@ def run(*, bundle: Path, manifest: dict, sums: dict[str, str], site: Path, docs:
             gates = verification.get(a["admission_id"], {})
             outcome = "QUARANTINED" if codes else "ELIGIBLE"
         has_v1 = key in v1_by_key
-        excluded = _excluded(exclusions, *key)
+        excluded = _restricted_exclusion(exclusions, *key)          # restricted: still an import-time refusal
+        if _locally_withdrawn(exclusions, *key):                      # withdrawal/tombstone: marked, enforced at serving
+            res.locally_excluded.add(key)
+            codes.append("C16_LOCALLY_EXCLUDED_AT_SERVING")
         served = outcome == "ELIGIBLE" and has_v1 and not excluded
         if outcome == "ELIGIBLE" and not has_v1:
             codes.append("C16_ONLY_NOT_SERVABLE")
@@ -661,8 +692,9 @@ def run(*, bundle: Path, manifest: dict, sums: dict[str, str], site: Path, docs:
     candidate_shas = v7_shas | {k[1] for k in governed}
     excl = set()
     if exclusions is not None:
-        excl = set(exclusions.withdrawn_doc_ids | exclusions.withdrawn_shas | exclusions.tombstone_doc_ids | exclusions.tombstone_shas
-                   | exclusions.restricted_tombstone_doc_ids | exclusions.restricted_tombstone_shas)
+        # withdrawals/tombstones are a site-runtime layer (marked below, enforced at serving); only restricted
+        # tombstones still decide I-5 establishment at import
+        excl = set(exclusions.restricted_tombstone_doc_ids | exclusions.restricted_tombstone_shas)
     comp_restricted: dict[str, int] = {}
     for doc_id in sorted(verified_docs):
         doc = verified_docs[doc_id]
@@ -675,6 +707,8 @@ def run(*, bundle: Path, manifest: dict, sums: dict[str, str], site: Path, docs:
             res.codes["C16_RESTRICTED_OMITTED"] += 1
             comp_restricted[_v1_source(doc)] = comp_restricted.get(_v1_source(doc), 0) + 1
             continue
+        if _locally_withdrawn(exclusions, *key):
+            res.locally_excluded.add(key)
         li = legacy.legacy_issues(doc, c16_governed=governed, eligible_c16=eligible_c16, candidate_shas=candidate_shas, excluded=excl)
         ok = not li
         if ok:
@@ -776,7 +810,7 @@ def materialize(res: C16Result) -> dict:
         files[KNOWLEDGE_MANIFEST] = res.knowledge_manifest
         files.update(res.accelerator_files)
         knowledge = {"manifest_sha256": _sha(res.knowledge_manifest),
-                     "accelerators": {p: _sha(b) for p, b in sorted(res.accelerator_files.items())}}
+                     "accelerators": {p: _digest(b) for p, b in sorted(res.accelerator_files.items())}}
     section = {"contract": res.contract, "corpus_generation_id": res.corpus_generation_id,
                "served_copies": sorted([c["doc_id"], c["sha256"]] for c in res.copies if c["served"]),
                "governed": sorted([c["doc_id"], c["sha256"]] for c in res.copies),
@@ -784,6 +818,8 @@ def materialize(res: C16Result) -> dict:
                "accounting": {"declared_sha256": _sha(res.declared_accounting) if res.declared_accounting is not None else None,
                               "site_sha256": _sha(res.site_accounting) if res.site_accounting is not None else None},
                "knowledge_release": knowledge,
-               "files": {p: _sha(b) for p, b in sorted(files.items())}}
+               "files": {p: _digest(b) for p, b in sorted(files.items())}}
+    if res.locally_excluded:   # S3-C: only when the site had withdrawn copies of this release (keeps other generations byte-identical)
+        section["locally_excluded"] = sorted([k[0], k[1]] for k in res.locally_excluded)
     return {"files": files, "section": section,
             "materialized": {"dir": C16_PREFIX, "files": {n: _sha(b) for n, b in sorted(res.exchange_files.items())}}}

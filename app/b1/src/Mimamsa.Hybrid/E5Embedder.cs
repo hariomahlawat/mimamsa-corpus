@@ -8,7 +8,7 @@ using Microsoft.ML.Tokenizers;
 
 namespace Mimamsa.Hybrid;
 
-public sealed class E5Embedder : IDisposable
+public sealed class E5Embedder : IDisposable, Mimamsa.Core.ComponentVerification.IPassageEmbedder
 {
     /// Output width read from the model (384 for multilingual-e5-small, 768 for -base). C15: no longer fixed.
     public int Dim { get; }
@@ -26,13 +26,23 @@ public sealed class E5Embedder : IDisposable
     // XLM-R (fairseq) vocabulary = SentencePiece ids shifted by one, with <s>=0, <pad>=1, </s>=2, <unk>=3.
     internal const long Bos = 0, Pad = 1, Eos = 2, Unk = 3;
 
-    public E5Embedder(string modelDir, int threads = 0, bool tryCuda = false, string? expectedModelSha256 = null, bool tryDirectMl = false)
+    /// C16 S3-E: "mean" (E5 family, default) or "cls" (first-token pooling: bge-m3). Same XLM-R vocabulary either way.
+    public string Pooling { get; init; } = "mean";
+
+    public E5Embedder(string modelDir, int threads = 0, bool tryCuda = false, string? expectedModelSha256 = null, bool tryDirectMl = false,
+                      string onnxFile = "onnx/model.onnx", string? sentencePieceModel = null)
     {
-        var onnx = Path.Combine(modelDir, "onnx", "model.onnx");
+        var onnx = Path.Combine(modelDir, onnxFile);
         ModelSha256 = Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(onnx)));
         if (expectedModelSha256 is not null && !string.Equals(ModelSha256, expectedModelSha256, StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("Hybrid model file does not match the pinned SHA-256 (app/b1/hybrid/MODEL_MANIFEST.json).");
-        using (var spm = File.OpenRead(Path.Combine(modelDir, "onnx", "sentencepiece.bpe.model")))
+        // C16 S3-E: the SentencePiece model sits in onnx/ (intfloat repos) or at the repository root (Xenova conversions)
+        var spmPath = Path.Combine(modelDir, "onnx", "sentencepiece.bpe.model");
+        if (!File.Exists(spmPath)) spmPath = Path.Combine(modelDir, "sentencepiece.bpe.model");
+        // snowflake-arctic-embed-m-v2.0 ships only tokenizer.json; its vocabulary is XLM-R's (ids verified identical on
+        // 3,000 real passages, app/b1/evidence/c16_s3e), so the pinned XLM-R SentencePiece model may be named explicitly.
+        if (sentencePieceModel is not null) spmPath = sentencePieceModel;
+        using (var spm = File.OpenRead(spmPath))
             _tok = SentencePieceTokenizer.Create(spm, false, false, null);
         var so = new SessionOptions { GraphOptimizationLevel = GraphOptimizationLevel.ORT_ENABLE_ALL };
         if (threads > 0) so.IntraOpNumThreads = threads;
@@ -71,6 +81,10 @@ public sealed class E5Embedder : IDisposable
 
     public float[] EmbedQuery(string q) => Embed(new[] { QueryPrefix + q }, 128)[0];
 
+    /// C16 S3-B (B04 VECTOR_SPOT_REEMBED, B10 self-test): exactly ONE input (prefix included) per call; the verifier never
+    /// embeds the corpus.
+    public float[] EmbedOne(string input, int maxTokens) => Embed(new[] { input }, maxTokens)[0];
+
     public float[][] Embed(IReadOnlyList<string> texts, int maxTokens)
     {
         var enc = texts.Select(t => Encode(t, maxTokens)).ToArray();
@@ -93,7 +107,7 @@ public sealed class E5Embedder : IDisposable
         for (int i = 0; i < b; i++)
         {
             var v = new float[Dim];
-            int n = enc[i].Length;
+            int n = Pooling == "cls" ? 1 : enc[i].Length;   // C16 S3-E: CLS pooling = the first token only
             for (int j = 0; j < n; j++)
                 for (int k = 0; k < Dim; k++) v[k] += h[i, j, k];
             double norm = 0;
