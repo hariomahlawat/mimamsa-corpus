@@ -17,6 +17,30 @@ public static class VerifiedVectors
 {
     public sealed record Result(DenseIndex? Scorer, string Reason, string? Source);
 
+    /// C16 S3 acceptance (fail-closed fix): how the site would embed the user's query and how it believes passages were
+    /// embedded (the S3-E settings Pooling, QueryPrefix, PassagePrefix, PassageContext), taken from the constructed
+    /// embedder and the configuration. A verified pack records its own parameters (params.json: pooling, prefixes; its
+    /// keys are prefix + passage text, i.e. PassageContext "none"). If any of these differ, the query vectors would not
+    /// live in the pack's space: the generation is served lexical-only (QUERY_EMBEDDING_PARAMS_MISMATCH), never silently
+    /// mismatched. The defaults equal the C15/C16 pack parameters, so default behaviour is unchanged.
+    public sealed record QueryEmbedding(string Pooling, string QueryPrefix, string PassagePrefix, string PassageContext)
+    {
+        public static readonly QueryEmbedding Default = new(VectorPackParams.Pooling, "query: ", "passage: ", "none");
+
+        /// Content-free list of the parameters that differ from the pack's (empty when compatible).
+        public List<string> Mismatches(VectorPackParams p)
+        {
+            var m = new List<string>();
+            if (!string.Equals(Pooling, VectorPackParams.Pooling, StringComparison.Ordinal)) m.Add("pooling");
+            if (!string.Equals(QueryPrefix, p.QueryPrefix, StringComparison.Ordinal)) m.Add("query_prefix");
+            if (!string.Equals(PassagePrefix, p.PassagePrefix, StringComparison.Ordinal)) m.Add("passage_prefix");
+            if (!string.Equals(PassageContext, "none", StringComparison.Ordinal)) m.Add("passage_context");
+            return m;
+        }
+    }
+
+    public const string QueryParamsMismatch = "QUERY_EMBEDDING_PARAMS_MISMATCH";
+
     /// Start-up guard: refuses any configuration that would embed passages on an activation site. The C15 vector cache
     /// (Mimamsa:Hybrid:CacheDir) exists only to embed missing passages, so it is refused with activation enabled.
     public static void RefuseSiteEmbedding(bool activationEnabled, bool hybridEnabled, string? cacheDir)
@@ -28,8 +52,9 @@ public static class VerifiedVectors
     static string? S(JsonNode? n) => n is JsonValue v && v.TryGetValue<string>(out var s) ? s : null;
 
     /// The verified pack for generation g and the embedder's model, as a scorer; or none, with why (content-free).
-    public static Result Load(string siteRoot, GenerationStore g, SearchIndex ix, IPassageEmbedder emb, string modelLabel)
+    public static Result Load(string siteRoot, GenerationStore g, SearchIndex ix, IPassageEmbedder emb, string modelLabel, QueryEmbedding query)
     {
+        ArgumentNullException.ThrowIfNull(query);
         var site = new SiteLayout(siteRoot);
         var cat = new GenerationCatalog(site);
         var tried = new List<string>();
@@ -45,7 +70,7 @@ public static class VerifiedVectors
             var prm = files.FirstOrDefault(f => f!.EndsWith(".params.json", StringComparison.Ordinal));
             if (vp is not null && pack is not null && prm is not null)
             {
-                var r = Try(ix, emb, Path.Combine(gdir, pack), Path.Combine(gdir, prm), S(vp["model_sha256"]), S(vp["result_digest"]), modelLabel, "generation pack");
+                var r = Try(ix, emb, query, Path.Combine(gdir, pack), Path.Combine(gdir, prm), S(vp["model_sha256"]), S(vp["result_digest"]), modelLabel, "generation pack");
                 if (r.Scorer is not null) return r;
                 tried.Add(r.Reason);
             }
@@ -61,7 +86,7 @@ public static class VerifiedVectors
                 try { ev = JsonNode.Parse(File.ReadAllBytes(evPath))!.AsObject(); } catch (System.Text.Json.JsonException) { tried.Add("model evidence unreadable"); continue; }
                 if (S(ev["model_sha256"]) != emb.ModelSha256) continue;
                 var digest = (ev["vector_packs"] as JsonArray)?.Select(p => p as JsonObject).FirstOrDefault(p => S(p?["generation"]) == g.GenerationId) is { } pe ? S(pe["result_digest"]) : null;
-                var r = Try(ix, emb, Path.Combine(d, "vectors", g.GenerationId + ".mimvec"), Path.Combine(d, "vectors", g.GenerationId + ".params.json"),
+                var r = Try(ix, emb, query, Path.Combine(d, "vectors", g.GenerationId + ".mimvec"), Path.Combine(d, "vectors", g.GenerationId + ".params.json"),
                             S(ev["model_sha256"]), digest, modelLabel, "installed model " + id);
                 if (r.Scorer is not null) return r;
                 tried.Add(r.Reason);
@@ -71,7 +96,7 @@ public static class VerifiedVectors
 
     /// The deterministic checks again at load (the pack bytes may have changed since staging): trailer, model identity,
     /// result digest, and a vector for every indexed passage. Never embeds a passage.
-    static Result Try(SearchIndex ix, IPassageEmbedder emb, string packPath, string paramsPath, string? declaredModel, string? declaredDigest, string label, string source)
+    static Result Try(SearchIndex ix, IPassageEmbedder emb, QueryEmbedding query, string packPath, string paramsPath, string? declaredModel, string? declaredDigest, string label, string source)
     {
         if (!File.Exists(packPath) || !File.Exists(paramsPath)) return new(null, $"{source}: pack missing", null);
         VectorPackParams p;
@@ -79,6 +104,9 @@ public static class VerifiedVectors
         catch (Exception e) when (e is FormatException or System.Text.Json.JsonException or InvalidOperationException or NullReferenceException) { return new(null, $"{source}: params unreadable", null); }
         if (declaredModel is null || p.ModelSha256 != declaredModel || emb.ModelSha256 != declaredModel || emb.Dim != p.Dim)
             return new(null, $"{source}: model and pack mismatch", null);
+        // the query must be embedded exactly as the pack's passages were (pooling, prefixes, passage context)
+        if (query.Mismatches(p) is { Count: > 0 } mm)
+            return new(null, $"{source}: {QueryParamsMismatch} ({string.Join(", ", mm)})", null);
         var file = VectorPackFile.Open(packPath, out var why);
         if (file is null) return new(null, $"{source}: pack failed its trailer ({why})", null);
         if (declaredDigest is null || file.ResultDigest() != declaredDigest) return new(null, $"{source}: pack differs from the verified digest", null);

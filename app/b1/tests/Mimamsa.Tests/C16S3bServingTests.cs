@@ -14,6 +14,8 @@ namespace Mimamsa.Tests;
 
 public class C16S3bServingTests
 {
+    static readonly VerifiedVectors.QueryEmbedding QE = VerifiedVectors.QueryEmbedding.Default;
+
     sealed record Ctx(FixtureSite Site, string Gen, GenerationStore G, SearchIndex Ix, string ModelId, string Release) : IDisposable
     {
         public string PackPath => Path.Combine(Site.Layout.ModelsDir, ModelId, "vectors", Gen + ".mimvec");
@@ -47,7 +49,7 @@ public class C16S3bServingTests
     {
         using var c = Staged("serve-ok");
         var emb = new HashEmbedder(ModelReleaseBuilder.ModelSha);
-        var r = VerifiedVectors.Load(c.Site.Root, c.G, c.Ix, emb, "test");
+        var r = VerifiedVectors.Load(c.Site.Root, c.G, c.Ix, emb, "test", QE);
         Assert.NotNull(r.Scorer);
         Assert.Equal(0, emb.Calls);                       // loading embedded no passage
         Assert.Equal(0, r.Scorer!.Embedded);
@@ -69,7 +71,7 @@ public class C16S3bServingTests
         using var c = Staged("serve-missing");
         File.Delete(c.PackPath);
         var emb = new HashEmbedder(ModelReleaseBuilder.ModelSha);
-        var r = VerifiedVectors.Load(c.Site.Root, c.G, c.Ix, emb, "test");
+        var r = VerifiedVectors.Load(c.Site.Root, c.G, c.Ix, emb, "test", QE);
         Assert.Null(r.Scorer);
         Assert.Contains("pack missing", r.Reason);
         Assert.Equal(0, emb.Calls);
@@ -81,23 +83,62 @@ public class C16S3bServingTests
         using var c = Staged("serve-bad");
         // mismatched model
         var other = new HashEmbedder(S3b.ModelB);
-        Assert.Null(VerifiedVectors.Load(c.Site.Root, c.G, c.Ix, other, "test").Scorer);
+        Assert.Null(VerifiedVectors.Load(c.Site.Root, c.G, c.Ix, other, "test", QE).Scorer);
         Assert.Equal(0, other.Calls);
         var emb = new HashEmbedder(ModelReleaseBuilder.ModelSha);
         // a byte flipped after staging: trailer fails
         var orig = File.ReadAllBytes(c.PackPath);
         var b = (byte[])orig.Clone(); b[100] ^= 1; File.WriteAllBytes(c.PackPath, b);
-        var r1 = VerifiedVectors.Load(c.Site.Root, c.G, c.Ix, emb, "test");
+        var r1 = VerifiedVectors.Load(c.Site.Root, c.G, c.Ix, emb, "test", QE);
         Assert.Null(r1.Scorer); Assert.Contains("trailer", r1.Reason);
         // a well-formed pack with other vectors (valid trailer, same keys): differs from the verified digest
         var file = VectorPackFile.Open(Path.Combine(c.Release, "accelerators", "vectors", "g0", ModelReleaseBuilder.ModelSha + ".mimvec"), out _)!;
         var noisy = new HashEmbedder(ModelReleaseBuilder.ModelSha, 8, noise: 1.0);
         VectorPackFile.Write(c.PackPath, 8, file.Keys.Select(k => (k, noisy.EmbedOne(k.ToString(), 256))));
-        var r2 = VerifiedVectors.Load(c.Site.Root, c.G, c.Ix, emb, "test");
+        var r2 = VerifiedVectors.Load(c.Site.Root, c.G, c.Ix, emb, "test", QE);
         Assert.Null(r2.Scorer); Assert.Contains("verified digest", r2.Reason);
         Assert.Equal(0, emb.Calls);
         File.WriteAllBytes(c.PackPath, orig);
-        Assert.NotNull(VerifiedVectors.Load(c.Site.Root, c.G, c.Ix, emb, "test").Scorer);   // restored: verified again
+        Assert.NotNull(VerifiedVectors.Load(c.Site.Root, c.G, c.Ix, emb, "test", QE).Scorer);   // restored: verified again
+    }
+
+    // C16 S3 acceptance fail-closed fix: query embedding parameters that differ from the pack's recorded params
+    // (S3-E Pooling, query and passage prefixes, PassageContext) refuse hybrid for that generation: lexical-only, 0 embeds.
+    public static TheoryData<string, string, string, string, string> QueryParamMismatches => new()
+    {
+        { "cls", "query: ", "passage: ", "none", "pooling" },
+        { "mean", "", "passage: ", "none", "query_prefix" },
+        { "mean", "query:", "passage: ", "none", "query_prefix" },
+        { "mean", "query: ", "", "none", "passage_prefix" },
+        { "mean", "query: ", "passage: ", "title", "passage_context" },
+        { "cls", "", "", "title", "pooling, query_prefix, passage_prefix, passage_context" },
+    };
+
+    [Theory]
+    [MemberData(nameof(QueryParamMismatches))]
+    public void QueryEmbeddingParamsThatDifferFromThePacksAreRefusedAndServedLexicalOnly(string pooling, string qp, string pp, string ctx, string named)
+    {
+        using var c = Staged("serve-qp");
+        var emb = new HashEmbedder(ModelReleaseBuilder.ModelSha);
+        var r = VerifiedVectors.Load(c.Site.Root, c.G, c.Ix, emb, "test", new VerifiedVectors.QueryEmbedding(pooling, qp, pp, ctx));
+        Assert.Null(r.Scorer);
+        Assert.Contains(VerifiedVectors.QueryParamsMismatch, r.Reason);
+        Assert.Contains($"({named})", r.Reason);
+        Assert.Equal(0, emb.Calls);                       // nothing embedded: neither passages nor a probe query
+        // the same generation and pack with the pack's own params loads (the refusal is about the params only)
+        Assert.NotNull(VerifiedVectors.Load(c.Site.Root, c.G, c.Ix, emb, "test", QE).Scorer);
+    }
+
+    [Fact]
+    public void TheDefaultQueryEmbeddingEqualsThePackParametersSoDefaultsAreUnchanged()
+    {
+        var p = new VectorPackParams("m", 8, 256, "passage: ", "query: ");
+        Assert.Empty(QE.Mismatches(p));
+        Assert.Equal(new VerifiedVectors.QueryEmbedding("mean", "query: ", "passage: ", "none"), QE);
+        // the web derives the parameters from the constructed embedder and the configuration, for start-up and LoadSlot
+        var program = File.ReadAllText(TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Program.cs"));
+        Assert.Contains("new Mimamsa.Hybrid.VerifiedVectors.QueryEmbedding(e.Pooling, e.QueryPrefix, e.PassagePrefix, conf[\"Mimamsa:Hybrid:PassageContext\"] ?? \"none\")", program);
+        Assert.Equal(1, program.Split("VerifiedVectors.Load(").Length - 1);   // one loader, used by start-up and the in-process swap
     }
 
     [Fact]
