@@ -40,9 +40,31 @@ public sealed class AccSubjects
 {
     public required string DocA, ShaA, Statute, ShaS, Legacy, LegacySha;
     public string? StatuteTitle, Section, NodeA, NodeS, PathFrom, ProbeA, ProbeS, StudioDoc, Note, GraphControl;
+    public string SearchQuery = S3Acc.Query;
     public List<string> Domains = [];
     public JsonObject Baseline = new();
-    public bool ContentFree(string body) => !body.Contains(DocA) && !body.Contains(Statute) && !body.Contains(ShaA) && !body.Contains(ShaS);
+    // an excluded id or hash as a whole token (real corpora have ids that extend another, e.g. act-air-force-1950-hi)
+    static int Find(string body, string tok)
+    {
+        for (int i = body.IndexOf(tok, StringComparison.Ordinal); i >= 0; i = body.IndexOf(tok, i + 1, StringComparison.Ordinal))
+        {
+            static bool IdChar(char c) => char.IsAsciiLetterOrDigit(c) || c is '-' or '_';
+            bool before = i == 0 || !IdChar(body[i - 1]), after = i + tok.Length >= body.Length || !IdChar(body[i + tok.Length]);
+            if (before && after) return i;
+        }
+        return -1;
+    }
+    public bool ContentFree(string body) => Find(body, DocA) < 0 && Find(body, Statute) < 0 && Find(body, ShaA) < 0 && Find(body, ShaS) < 0;
+    /// Where an excluded id or hash occurs in a body (diagnostics only).
+    public string Leak(string body)
+    {
+        foreach (var tok in new[] { DocA, Statute, ShaA, ShaS })
+        {
+            int i = Find(body, tok);
+            if (i >= 0) return $" LEAK {tok[..Math.Min(16, tok.Length)]}: ...{body[Math.Max(0, i - 160)..Math.Min(body.Length, i + tok.Length + 80)]}...";
+        }
+        return "";
+    }
 }
 
 internal static class S3Acc
@@ -103,7 +125,19 @@ internal static class S3Acc
         s.ProbeA = await C16S3dWebTests.UniqueSuggestedTerm(rc, docA, statute);
         s.ProbeS = await C16S3dWebTests.UniqueSuggestedTerm(rc, statute, docA);
         var b = s.Baseline;
-        var search = (await J(rc, "/api/search?q=" + E(Query) + "&page_size=50"))!;
+        // the search probe: a query whose baseline hits include the excluded copies, so the recount is not vacuous
+        JsonNode? search = null;
+        foreach (var q in new[] { s.ProbeA, statuteTitle, "section", "appellant relied on section 69", Query, "army act" }.Where(x => !string.IsNullOrWhiteSpace(x)).Distinct())
+        {
+            var res = (await J(rc, "/api/search?q=" + E(q!) + "&page_size=50"))!;
+            var hits = res["documents"]?.AsObject().Select(kv => kv.Key).ToHashSet() ?? [];
+            int n = (hits.Contains(docA) ? 1 : 0) + (hits.Contains(statute) ? 1 : 0);
+            if (search is null || n > 0) { search = res; s.SearchQuery = q!; }
+            if (n == 2) break;
+        }
+        var hit0 = search!["documents"]?.AsObject().Select(kv => kv.Key).ToHashSet() ?? [];
+        check($"acc_baseline_search_probe_hits_an_excluded_copy {label}", hit0.Contains(docA) || hit0.Contains(statute), s.SearchQuery);
+        b["search_query"] = s.SearchQuery;
         b["search"] = search.DeepClone();
         b["library_documents"] = (int)(await J(rc, "/api/library"))!["documents"]!;
         b["admin_verified_documents"] = (int)(await J(ac, "/api/admin/overview"))!["verified"]!["documents"]!;
@@ -173,17 +207,17 @@ internal static class S3Acc
         async Task Withheld(string route, string subject, HttpClient c, string url)
         {
             var (st, body) = await Get(c, url);
-            Rec(route, subject, st, st == HttpStatusCode.NotFound && s.ContentFree(body), "withheld (404, content-free)");
+            Rec(route, subject, st, st == HttpStatusCode.NotFound && s.ContentFree(body), "withheld (404, content-free)" + s.Leak(body));
         }
         async Task Served(string route, string subject, HttpClient c, string url)
         {
             var (st, body) = await Get(c, url);
-            Rec(route, subject, st, (int)st is >= 200 and < 300 && s.ContentFree(body), "control served, names no excluded copy");
+            Rec(route, subject, st, (int)st is >= 200 and < 300 && s.ContentFree(body), "control served, names no excluded copy" + s.Leak(body));
         }
         async Task Global(string route, HttpClient c, string url, string subject = "E1+E2")
         {
             var (st, body) = await Get(c, url);
-            Rec(route, subject, st, st == HttpStatusCode.OK && s.ContentFree(body), "served without either excluded copy");
+            Rec(route, subject, st, st == HttpStatusCode.OK && s.ContentFree(body), "served without either excluded copy" + s.Leak(body));
         }
         string A = E(s.DocA), S = E(s.Statute), L = E(s.Legacy);
 
@@ -216,18 +250,28 @@ internal static class S3Acc
         }
 
         // ---- search: hits, totals, facets, snippets, suggestions (spelling, legal identifier)
-        var (sst, sbody) = await Get(rc, "/api/search?q=" + E(Query) + "&page_size=50");
+        var (sst, sbody) = await Get(rc, "/api/search?q=" + E(s.SearchQuery) + "&page_size=50");
         var s1 = JsonNode.Parse(sbody)!;
         Rec("GET /api/search", "E1+E2 hits/snippets/facets", sst, sst == HttpStatusCode.OK && s.ContentFree(sbody) && s1["facets"] is JsonObject, "no excluded copy in hits, snippets, chips or facets");
         if (countsComparable && s.Baseline["search"] is JsonNode s0)
         {
+            // The page holds at most 50 documents. When the baseline page holds every hit the recount must be exact (as
+            // S3-D's facet test); on a larger corpus the excluded copies may match beyond the page, so the totals must
+            // drop by at least the excluded copies seen on the page and at most by both, and every type facet must drop
+            // by exactly its share of that same total drop (facets are counted over the surviving results only).
             var hit0 = s0["documents"]!.AsObject().Select(kv => kv.Key).ToHashSet();
-            int removed = new[] { s.DocA, s.Statute }.Count(hit0.Contains);
+            int t0 = (int)s0["total_documents"]!, t1 = (int)s1["total_documents"]!;
+            bool wholePage = hit0.Count >= t0;
+            int seen = new[] { s.DocA, s.Statute }.Count(hit0.Contains);
             var typeOf = s0["documents"]!.AsObject().ToDictionary(kv => kv.Key, kv => (string?)kv.Value!["type"]);
             var types = s0["facets"]?["type"]?.AsArray().Select(v => (string)v!["value"]!).ToList() ?? [];
-            bool totals = (int)s1["total_documents"]! == (int)s0["total_documents"]! - removed;
-            bool facets = types.All(t => Facet(s1, "type", t) == Facet(s0, "type", t) - new[] { s.DocA, s.Statute }.Count(d => hit0.Contains(d) && typeOf[d] == t));
-            Rec("GET /api/search", "E1+E2 counts", sst, totals && facets, $"totals {s0["total_documents"]}->{s1["total_documents"]} (removed {removed}); type facets recounted exactly");
+            bool totals = wholePage ? t1 == t0 - seen : t1 <= t0 - seen && t1 >= t0 - 2;
+            bool facets = wholePage
+                ? types.All(t => Facet(s1, "type", t) == Facet(s0, "type", t) - new[] { s.DocA, s.Statute }.Count(d => hit0.Contains(d) && typeOf[d] == t))
+                : types.All(t => Facet(s1, "type", t) <= Facet(s0, "type", t) && Facet(s1, "type", t) >= Facet(s0, "type", t) - 2)
+                  && types.Sum(t => Facet(s0, "type", t) - Facet(s1, "type", t)) == t0 - t1;
+            Rec("GET /api/search", "E1+E2 counts", sst, totals && facets && (wholePage ? seen > 0 : t0 - t1 > 0),
+                $"totals {t0}->{t1} ({(wholePage ? $"exact, removed {seen}" : $"page of {hit0.Count}: {seen} excluded on the page, drop {t0 - t1}")}); type facets recounted over the survivors");
         }
         foreach (var (subject, probe) in new[] { ("E1 speller", s.ProbeA), ("E2 speller", s.ProbeS) })
         {
