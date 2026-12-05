@@ -62,6 +62,21 @@ public sealed class VectorPackFile
     readonly Dictionary<UInt128, long> _offsets;   // key -> record offset
     VectorPackFile(string path, int dim, long count, Dictionary<UInt128, long> offsets) { Path = path; Dim = dim; Count = count; _offsets = offsets; }
 
+    /// The dimension recorded in a MIMVEC01 header (12 bytes read; nothing else verified), or null when the file is not
+    /// one. Used by model staging to refuse a model release whose pack shape differs from its params before any copy.
+    public static int? HeaderDim(string path)
+    {
+        try
+        {
+            using var f = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+            var head = new byte[12];
+            if (f.Length < head.Length) return null;
+            f.ReadExactly(head);
+            return head.AsSpan(0, 8).SequenceEqual(Magic) ? BinaryPrimitives.ReadInt32LittleEndian(head.AsSpan(8)) : null;
+        }
+        catch (IOException) { return null; }
+    }
+
     public IReadOnlyCollection<UInt128> Keys => _offsets.Keys;
     public bool Contains(UInt128 k) => _offsets.ContainsKey(k);
 

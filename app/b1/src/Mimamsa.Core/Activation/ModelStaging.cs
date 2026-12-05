@@ -11,6 +11,12 @@
 //   2. inventory: every file listed hashes as listed, nothing unlisted, safe relative paths;
 //   3. manifest: release_class INTELLIGENCE, signing_purpose model, one MODEL_FILE embedder whose model.onnx sha256 is the
 //      declared model_sha256 and a required EMBEDDER model with that sha;
+//   3a. (S4-08) every VECTOR_PACK is compatible with the release's model, or the WHOLE release is refused with
+//      MODEL_RELEASE_PACK_MODEL_MISMATCH before anything is written: component model, file naming, params model,
+//      2.1 embedding params (pooling, normalisation, one configuration per release), header dimension, keys built by
+//      the release's model; after the self-test, dimension against the model; in step 6, a pack built over an installed
+//      generation without its locally excluded copies (not the generation as shipped). Vector files are copied only
+//      once every pack has passed;
 //   4. install: the model files are copied under models/<release id>/ and hashed again;
 //   5. ONNX load self-test: the model loads, reports the pinned sha, and embeds a probe query to a finite unit vector;
 //   6. vector packs: each pack whose 2.1 source digest equals an installed generation's is verified against it
@@ -38,10 +44,65 @@ public static class ModelStaging
     static ModelStagingReport Refuse(string code, string why, JsonObject? ev = null) =>
         new(false, null, null, [$"{code}: {why}"], [], ev ?? new JsonObject { ["refusal"] = code });
 
+    /// C16 S4-08 (ACC-a; owner decision 2026-12-05): a model release that carries ANY incompatible model-keyed vector pack
+    /// is refused as a whole (REFUSE_RELEASE, fail-closed). Before S4-08 such a pack staged and was silently unused.
+    public const string PackModelMismatch = "MODEL_RELEASE_PACK_MODEL_MISMATCH";
+
+    static string Short(string? sha) => sha is { Length: >= 12 } ? sha[..12] : sha ?? "(none)";
+
+    /// The release-level conditions that need no installed model and no generation (dimension against the model and the
+    /// generation target are checked later in VerifyAndStage). Returns (condition, content-free reason) or null when the
+    /// pack is compatible; `p` is null when the params are unreadable for another reason (MODEL_VECTOR_PACK).
+    ///   component  the VECTOR_PACK component declares another model than the release's embedder;
+    ///   file_name  the pack files are not named for the release's model (accelerators/vectors/.../<model sha>.*: B04 §6);
+    ///   params     params.json names another model;
+    ///   embedding  params violate the release's embedding parameters: the 2.1 format's pooling "mean" and normalised
+    ///              vectors, and ONE configuration per model release (every pack of the release records the same
+    ///              max_tokens and prefixes; a model embeds one way);
+    ///   dimension  the pack header's dimension differs from params;
+    ///   (trailer)  the pack file is not a verifying MIMVEC01 store: refused as MODEL_VECTOR_PACK, not as a mismatch;
+    ///   keys       the declared source digest is not the digest of the pack's OWN keys under the release's model (keys
+    ///              computed with another model, or a digest that does not describe the pack).
+    static (string Condition, string Why)? PackMismatch(string releaseDir, JsonObject vp, string packRel, string prmRel, string modelSha,
+                                                        VectorPackParams? first, out byte[]? prmBytes, out VectorPackParams? p)
+    {
+        prmBytes = null; p = null;
+        var vpModel = (string?)vp["model_sha256"];
+        if (vpModel != modelSha) return ("component", $"the component declares model {Short(vpModel)}, the release's embedder is {Short(modelSha)}");
+        if (Path.GetFileName(packRel) != modelSha + ".mimvec" || Path.GetFileName(prmRel) != modelSha + ".params.json")
+            return ("file_name", "the pack files are not keyed by the release's model sha");
+        prmBytes = File.ReadAllBytes(Path.Combine(releaseDir, prmRel));
+        JsonObject raw;
+        try { raw = JsonNode.Parse(prmBytes)!.AsObject(); }
+        catch (Exception e) when (e is System.Text.Json.JsonException or InvalidOperationException or NullReferenceException) { return null; }
+        if ((string?)raw["format"] == VectorPackParams.Format)
+        {
+            string? pooling = raw["pooling"] is JsonValue pv && pv.TryGetValue<string>(out var ps) ? ps : null;
+            bool? normalised = raw["normalised"] is JsonValue nv && nv.TryGetValue<bool>(out var nb) ? nb : null;
+            if (pooling != VectorPackParams.Pooling) return ("embedding", $"params record pooling '{pooling}', the 2.1 format admits only '{VectorPackParams.Pooling}'");
+            if (normalised != true) return ("embedding", "params do not record normalised vectors");
+        }
+        try { p = VectorPackParams.Parse(prmBytes); }
+        catch (Exception e) when (e is FormatException or System.Text.Json.JsonException or InvalidOperationException or NullReferenceException) { p = null; return null; }
+        if (p.ModelSha256 != modelSha) return ("params", $"params name model {Short(p.ModelSha256)}, the release's embedder is {Short(modelSha)}");
+        if (first is not null && (first.MaxTokens != p.MaxTokens || first.PassagePrefix != p.PassagePrefix || first.QueryPrefix != p.QueryPrefix || first.Dim != p.Dim))
+            return ("embedding", "packs of one model release record different embedding parameters (max_tokens, prefixes or dimension)");
+        var packPath = Path.Combine(releaseDir, packRel);
+        var hdim = VectorPackFile.HeaderDim(packPath);
+        if (hdim is null) return ("trailer", "not a MIMVEC01 vector store");
+        if (hdim != p.Dim) return ("dimension", $"pack header dimension {hdim} differs from params dimension {p.Dim}");
+        var file = VectorPackFile.Open(packPath, out var why);
+        if (file is null) return ("trailer", why ?? "the pack does not verify");
+        if (VectorPackVerifier.SourceDigest(modelSha, p.MaxTokens, file.Keys) != (string?)vp["source_digest"])
+            return ("keys", "the declared source digest is not the digest of the pack's own keys under the release's model (keys built by another model)");
+        return null;
+    }
+
     /// `load(modelDir)` opens the installed model (Mimamsa.Hybrid.E5Embedder in the service; a test embedder in tests).
     public static ModelStagingReport VerifyAndStage(SiteLayout site, string releaseDir, TrustList trust, bool production, DateOnly today,
                                                     Func<string, IPassageEmbedder> load, IReadOnlyDictionary<string, JsonObject?> contracts,
-                                                    Action<string>? log = null, Func<string, GenerationStore>? loadGeneration = null)
+                                                    Action<string>? log = null, Func<string, GenerationStore>? loadGeneration = null,
+                                                    Func<string, GenerationStore>? loadFilteredGeneration = null)
     {
         // C16 S3 acceptance (S3-B x S3-C, as integration decision 2.2 for GenerationStaging): a vector pack is built
         // centrally over the release AS SHIPPED, so it is verified against the release as shipped, withdrawn copies
@@ -97,6 +158,20 @@ public static class ModelStaging
         var root = onnxPath[..^"/onnx/model.onnx".Length];
         if (mfiles.Any(f => !((string)f["path"]!).StartsWith(root + "/", StringComparison.Ordinal))) return Refuse("MODEL_MANIFEST", "model files outside the embedder directory");
         ev["release_id"] = id; ev["model_sha256"] = modelSha;
+        // 3a. release-level compatibility of every model-keyed pack (S4-08, ACC-a; before anything is written)
+        var vpacks = new List<(JsonObject Vp, string PackRel, byte[] PrmBytes, VectorPackParams P)>();
+        foreach (var vp in comps.Where(c => (string?)c["kind"] == "VECTOR_PACK"))
+        {
+            var vfiles = vp["files"]!.AsArray().Select(f => f!.AsObject()).ToList();
+            var pack = vfiles.FirstOrDefault(f => ((string?)f["path"])?.EndsWith(".mimvec", StringComparison.Ordinal) == true);
+            var prm = vfiles.FirstOrDefault(f => ((string?)f["path"])?.EndsWith(".params.json", StringComparison.Ordinal) == true);
+            if (pack is null || prm is null) return Refuse("MODEL_VECTOR_PACK", "a vector pack lacks its .mimvec or its params");
+            var bad = PackMismatch(releaseDir, vp, (string)pack["path"]!, (string)prm["path"]!, modelSha, vpacks.Count > 0 ? vpacks[0].P : null, out var prmBytes, out var p);
+            if (bad is { Condition: "trailer" }) return Refuse("MODEL_VECTOR_PACK", $"{(string?)vp["component_id"]}: {bad.Value.Why}");
+            if (bad is not null) return Refuse(PackModelMismatch, $"[{bad.Value.Condition}] {(string?)vp["component_id"]}: {bad.Value.Why}; the whole model release is refused");
+            if (p is null) return Refuse("MODEL_VECTOR_PACK", "vector pack params unreadable");
+            vpacks.Add((vp, (string)pack["path"]!, prmBytes!, p));
+        }
         // 4. install (copy, hash again)
         var cat = new GenerationCatalog(site);
         var mdir = Path.Combine(site.ModelsDir, id);
@@ -124,18 +199,21 @@ public static class ModelStaging
         if (emb.ModelSha256 != modelSha || probe.Length != emb.Dim || probe.Any(x => !float.IsFinite(x)) || Math.Abs(norm - 1) > 1e-3)
             return Refuse("MODEL_SELFTEST", "the loaded model is not the pinned model or does not embed a probe to a finite unit vector");
         ev["self_test"] = new JsonObject { ["dim"] = emb.Dim, ["norm"] = norm };
+        // 3a (continued): every pack's dimension is the installed model's (needs the self-tested model)
+        foreach (var (vp, _, _, p) in vpacks)
+            if (p.Dim != emb.Dim)
+            {
+                (emb as IDisposable)?.Dispose();
+                return Refuse(PackModelMismatch, $"[dimension] {(string?)vp["component_id"]}: pack dimension {p.Dim} differs from the model's {emb.Dim}; the whole model release is refused");
+            }
         // 6. vector packs for installed generations
         var vectorsFor = new List<string>();
         var packs = new JsonArray();
-        foreach (var vp in comps.Where(c => (string?)c["kind"] == "VECTOR_PACK"))
+        var copies = new List<(string Gen, string Src, byte[] Params)>();
+        loadFilteredGeneration ??= gen => GenerationStore.Load(site.Root, null, TextStoreOptions.Memory, null, gen, includeLocallyExcluded: false);
+        foreach (var (vp, packRel, prmBytes, p) in vpacks)
         {
-            var vfiles = vp["files"]!.AsArray().Select(f => f!.AsObject()).ToList();
-            var pack = vfiles.FirstOrDefault(f => ((string?)f["path"])?.EndsWith(".mimvec", StringComparison.Ordinal) == true);
-            var prm = vfiles.FirstOrDefault(f => ((string?)f["path"])?.EndsWith(".params.json", StringComparison.Ordinal) == true);
-            if (pack is null || prm is null || (string?)vp["model_sha256"] != modelSha) return Refuse("MODEL_VECTOR_PACK", "a vector pack is not for this release's model or lacks its params");
-            var prmBytes = File.ReadAllBytes(Path.Combine(releaseDir, (string)prm["path"]!));
-            VectorPackParams p;
-            try { p = VectorPackParams.Parse(prmBytes); } catch (Exception e) when (e is FormatException or System.Text.Json.JsonException or InvalidOperationException or NullReferenceException) { return Refuse("MODEL_VECTOR_PACK", "vector pack params unreadable"); }
+            var pack = new JsonObject { ["path"] = packRel };
             string? target = null;
             foreach (var gen in cat.Installed())
             {
@@ -152,16 +230,36 @@ public static class ModelStaging
                 packs.Add(new JsonObject { ["generation"] = gen, ["result_digest"] = (string)vp["result_digest"]!, ["evidence"] = vev.ToJson(VectorPackVerifier.Required) });
                 if (!vev.Verified(VectorPackVerifier.Required))
                     return Refuse("MODEL_VECTOR_PACK", $"the vector pack for {gen} does not verify (REFUSE_RELEASE): {string.Join("; ", vev.Issues.Take(3))}", ev);
-                var dst = Path.Combine(mdir, "vectors", gen + ".mimvec");
-                Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
-                File.Copy(Path.Combine(releaseDir, (string)pack["path"]!), dst, overwrite: true);
-                File.WriteAllBytes(Path.Combine(mdir, "vectors", gen + ".params.json"), prmBytes);   // for VerifiedVectors (serving)
-                vectorsFor.Add(gen);
+                copies.Add((gen, Path.Combine(releaseDir, (string)pack["path"]!), prmBytes));   // written only once every pack passed
+                if (!vectorsFor.Contains(gen, StringComparer.Ordinal)) vectorsFor.Add(gen);
                 break;
             }
+            // a pack built over an installed generation WITHOUT its locally excluded copies targets a generation that is
+            // not the release as shipped: refuse (it would otherwise be silently unused)
+            if (target is null)
+                foreach (var gen in cat.Installed())
+                {
+                    GenerationStore g;
+                    try { g = loadFilteredGeneration(gen); }
+                    catch (Exception e) when (e is GenerationLoadException or IOException or UnauthorizedAccessException or System.Text.Json.JsonException or InvalidOperationException or NullReferenceException)
+                    { continue; }
+                    var keys = VectorPackVerifier.Inputs(g, p).Select(x => VectorPackVerifier.Key(modelSha, p.MaxTokens, x.Input));
+                    if (VectorPackVerifier.SourceDigest(modelSha, p.MaxTokens, keys) == (string?)vp["source_digest"])
+                    {
+                        (emb as IDisposable)?.Dispose();
+                        return Refuse(PackModelMismatch, $"[generation] {(string?)vp["component_id"]}: built over generation {gen} without its locally excluded copies, not over the generation as shipped; the whole model release is refused");
+                    }
+                }
             if (target is null) packs.Add(new JsonObject { ["component_id"] = (string?)vp["component_id"], ["generation"] = null, ["note"] = "built for no generation installed on this site; not used" });
         }
         (emb as IDisposable)?.Dispose();
+        foreach (var (gen, src, prmBytes) in copies)
+        {
+            var dst = Path.Combine(mdir, "vectors", gen + ".mimvec");
+            Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
+            File.Copy(src, dst, overwrite: true);
+            File.WriteAllBytes(Path.Combine(mdir, "vectors", gen + ".params.json"), prmBytes);   // for VerifiedVectors (serving)
+        }
         ev["vector_packs"] = packs;
         ev["vectors_for"] = new JsonArray(vectorsFor.Select(v => (JsonNode)v).ToArray());
         // 7. evidence, then the verified record the activation engine consults (M1/M2/K1)
