@@ -34,12 +34,26 @@ RESEARCH = [{"path": "legal_knowledge/reference_data/abbreviations/v1.0/army_abb
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True)
-    ap.add_argument("--sample", type=Path, required=True, help="a committed sample manifest listing doc_ids (documents[].doc_id)")
+    ap.add_argument("--sample", type=Path, help="a committed sample manifest listing doc_ids (documents[].doc_id)")
+    ap.add_argument("--population", type=Path, help="a committed population dry run (kbuild_population_dry_run): its eligible_doc_ids")
+    ap.add_argument("--revision", help="canonical revision (40-hex); default the B1 sample revision")
+    ap.add_argument("--pin-record", type=Path, help="JSON object recorded verbatim in the plan as canonical.pin_record")
     ap.add_argument("--extra-doc-ids", type=Path, help="optional file, one doc_id per line, added to the selection")
     ap.add_argument("--manifest-sha256", nargs=2, action="append", metavar=("PATH", "SHA256"), default=[])
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
-    ids = {d["doc_id"] for d in json.loads(a.sample.read_text(encoding="utf-8"))["documents"]}
+    if bool(a.sample) == bool(a.population):
+        raise SystemExit("give exactly one of --sample or --population")
+    revision = a.revision or CANONICAL_REVISION
+    if a.sample:
+        ids = {d["doc_id"] for d in json.loads(a.sample.read_text(encoding="utf-8"))["documents"]}
+        basis_src = a.sample
+    else:
+        pop = json.loads(a.population.read_text(encoding="utf-8"))
+        if pop.get("record_kind") != "kbuild_population_dry_run" or pop["revision"]["commit"] != revision:
+            raise SystemExit("the population dry run was not computed at --revision")
+        ids = set(pop["eligible_doc_ids"])
+        basis_src = a.population
     if a.extra_doc_ids:
         ids |= {x.strip() for x in a.extra_doc_ids.read_text(encoding="utf-8").splitlines() if x.strip()}
     receipt = json.loads(subprocess.run(["git", "-C", str(REPO), "show", f"{V7['receipt']['git_commit']}:{V7['receipt']['path']}"],
@@ -51,12 +65,14 @@ def main() -> int:
     man.update({p: s for p, s in a.manifest_sha256})
     plan = {
         "record_kind": "kbuild_fetch_plan", "format": "mimamsa-kbuild-fetch-plan/1", "name": a.name,
-        "canonical": {"repo": HF_REPO, "revision": CANONICAL_REVISION, "layout": "HF_CANONICAL_V1",
+        "canonical": {"repo": HF_REPO, "revision": revision, "layout": "HF_CANONICAL_V1",
                       "manifests": dict(sorted(man.items())), "doc_ids": sorted(ids), "research": RESEARCH,
-                      "selection_basis": f"doc_ids of {a.sample.as_posix()}" + (f" plus {a.extra_doc_ids.as_posix()}" if a.extra_doc_ids else "")},
+                      "selection_basis": f"{'doc_ids' if a.sample else 'eligible_doc_ids'} of {basis_src.as_posix()}" + (f" plus {a.extra_doc_ids.as_posix()}" if a.extra_doc_ids else "")},
         "v7": [v7],
         "transfer": {"max_workers": 2, "max_bytes_per_second": 8388608, "min_free_disk_bytes": 10737418240, "retries": 4, "timeout_seconds": 120},
     }
+    if a.pin_record:
+        plan["canonical"]["pin_record"] = json.loads(a.pin_record.read_text(encoding="utf-8"))
     a.out.write_bytes((json.dumps(plan, indent=1, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8"))
     print(a.out, len(ids))
     return 0
