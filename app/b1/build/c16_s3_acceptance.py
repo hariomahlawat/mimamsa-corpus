@@ -282,7 +282,7 @@ def cmd_real_sample(a) -> int:
     build = Path(a.build).resolve()
     bundle, trust = build / "S8" / "bundle", build / "S8" / "dev-trust" / "trust_list.json"
     t0 = time.perf_counter()
-    ref = refusals(bundle, trust, Path(a.key), work / "refusals", None, "REAL-SAMPLE") if not a.skip_refusals else None
+    ref = refusals(bundle, trust, Path(a.key), work / "refusals", None, (a.level or "REAL-SAMPLE").split(":")[0]) if not a.skip_refusals else None
     ref_ms = int((time.perf_counter() - t0) * 1000)
     verify = json.loads((build / "S9" / "VERIFY.json").read_text(encoding="utf-8"))
     rel = json.loads((bundle / "RELEASE.json").read_text(encoding="utf-8"))
@@ -291,6 +291,8 @@ def cmd_real_sample(a) -> int:
            "contracts": str(REPO / "app" / "contract" / "fixtures" / "c16" / "v2_1" / "component_contracts"),
            "releases": {"R": {"release_id": rel["release_id"], "release_sequence": rel["release_sequence"], "bundle": str(bundle), "trust": str(trust),
                              "expected_activation": verify.get("expected_activation")}}}
+    level = a.level or "REAL-SAMPLE: the real 290-document kbuild build (development-signed, S3-A), local host only; not full-corpus"
+    ctx["acceptance_level"] = level
     (work / "context.json").write_text(json.dumps(ctx, indent=1, sort_keys=True), encoding="utf-8")
     env = dict(os.environ, MIMAMSA_S3ACC_REAL_CONTEXT=str(work / "context.json"))
     cmd = ["dotnet", "test", str(REPO / "app" / "b1" / "tests" / "Mimamsa.Tests"), "-c", a.configuration, "--no-build", "-nologo",
@@ -300,7 +302,7 @@ def cmd_real_sample(a) -> int:
     (work / "real-sample-journey.log").write_text(p.stdout + p.stderr, encoding="utf-8")
     journey_ms = int((time.perf_counter() - t1) * 1000)
     res = json.loads(Path(ctx["results"]).read_text(encoding="utf-8")) if Path(ctx["results"]).is_file() else {}
-    ev = {"acceptance_level": "REAL-SAMPLE: the real 290-document kbuild build (development-signed, S3-A), local host only; not full-corpus",
+    ev = {"acceptance_level": level,
           "release": {k: ctx["releases"]["R"][k] for k in ("release_id", "release_sequence")},
           "refusals": ref, "timings_ms": {"refusal_matrix": ref_ms, "journey_process": journey_ms}, "journey": res,
           "journey_exit_code": p.returncode}
@@ -338,6 +340,7 @@ def main(argv=None) -> int:
     s.add_argument("--configuration", default="Release")
     s.add_argument("--evidence")
     s.add_argument("--skip-refusals", action="store_true")
+    s.add_argument("--level", help="evidence level label, e.g. FULL-CORPUS (default: the REAL-SAMPLE 290 label)")
     a = ap.parse_args(argv)
     return cmd_refusals(a) if a.cmd == "refusals" else cmd_real_sample(a)
 

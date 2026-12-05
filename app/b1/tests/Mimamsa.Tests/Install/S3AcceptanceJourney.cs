@@ -39,7 +39,7 @@ namespace Mimamsa.Tests.Install;
 public sealed class AccSubjects
 {
     public required string DocA, ShaA, Statute, ShaS, Legacy, LegacySha;
-    public string? StatuteTitle, Section, NodeA, NodeS, PathFrom, ProbeA, ProbeS, StudioDoc, Note, GraphControl;
+    public string? StatuteTitle, Section, NodeA, NodeS, PathFrom, ProbeA, ProbeS, StudioDoc, Note, GraphControl, SoleNeighbourA;
     public string SearchQuery = S3Acc.Query;
     public List<string> Domains = [];
     public JsonObject Baseline = new();
@@ -116,8 +116,21 @@ internal static class S3Acc
         if (s.NodeA is not null)
         {
             var n = await J(rc, $"/api/graph/node?id={E(s.NodeA)}");
-            s.PathFrom = n?["edges"]?.AsArray().Select(e => (string?)e!["from"]?["id"] == s.NodeA ? (string?)e["to"]?["id"] : (string?)e["from"]?["id"])
-                         .FirstOrDefault(x => x is not null && x != s.NodeS);
+            var neighbours = n?["edges"]?.AsArray().Select(e => (string?)e!["from"]?["id"] == s.NodeA ? (string?)e["to"]?["id"] : (string?)e["from"]?["id"])
+                             .Where(x => x is not null && x != s.NodeS).Select(x => x!).Distinct().ToList() ?? [];
+            // C16 MKR-1: the control node must stay attested after E1 and E2 are withdrawn, so pick a neighbour that is
+            // also connected to some node other than E1's and E2's. A neighbour connected ONLY to them is evidence of E1
+            // alone; withdrawal must withhold it too, so it becomes an extra Withheld subject (E1-only neighbour). At the
+            // 290-document scale the first neighbour happened to be shared; at full scale it need not be.
+            foreach (var cand in neighbours.Take(25))
+            {
+                var cn = await J(rc, $"/api/graph/node?id={E(cand)}");
+                bool shared = cn?["edges"]?.AsArray().Any(e => (string?)e!["from"]?["id"] is { } f && (string?)e["to"]?["id"] is { } t
+                                                           && f != s.NodeA && t != s.NodeA && f != s.NodeS && t != s.NodeS) ?? false;
+                if (shared) s.PathFrom ??= cand;
+                else s.SoleNeighbourA ??= cand;
+                if (s.PathFrom is not null && s.SoleNeighbourA is not null) break;
+            }
         }
         foreach (var cand in new[] { legacy }.Concat(controlCandidates ?? []).Where(x => x != docA && x != statute).Distinct().Take(40))
             if ((string?)(await J(rc, $"/api/graph/resolve?doc={E(cand)}"))?["node_id"] is { } cn) { s.GraphControl = cand; s.PathFrom ??= cn; break; }
@@ -303,6 +316,8 @@ internal static class S3Acc
         if (s.GraphControl is not null) await Served("GET /api/graph/resolve", "control " + s.GraphControl, rc, $"/api/graph/resolve?doc={E(s.GraphControl)}");
         if (s.NodeA is not null) await Withheld("GET /api/graph/node", "E1", rc, $"/api/graph/node?id={E(s.NodeA)}");
         if (s.NodeS is not null) await Withheld("GET /api/graph/node", "E2", rc, $"/api/graph/node?id={E(s.NodeS)}");
+        // C16 MKR-1: a node attested only through E1 must be withheld once E1 is withdrawn (no evidence remains)
+        if (s.SoleNeighbourA is not null) await Withheld("GET /api/graph/node", "E1-only neighbour", rc, $"/api/graph/node?id={E(s.SoleNeighbourA)}");
         if (s.PathFrom is not null)
         {
             await Served("GET /api/graph/node", "control", rc, $"/api/graph/node?id={E(s.PathFrom)}");
@@ -657,7 +672,9 @@ public partial class S3cRestoreJourneyTests
             checks[name] = detail is null ? ok : new JsonObject { ["ok"] = ok, ["detail"] = detail.Length > 600 ? detail[..600] : detail };
             Assert.True(ok, name + (detail is null ? "" : ": " + detail));
         }
-        var results = new JsonObject { ["acceptance_level"] = "REAL-SAMPLE: real 290-document build (development-signed, S3-A); local host only; not full-corpus", ["checks"] = checks, ["timings_ms"] = timings };
+        // C16 MKR-1: the driver may name the evidence level (e.g. FULL-CORPUS); the journey itself is scale-independent
+        string level = (string?)ctx["acceptance_level"] ?? "REAL-SAMPLE: real 290-document build (development-signed, S3-A); local host only; not full-corpus";
+        var results = new JsonObject { ["acceptance_level"] = level, ["checks"] = checks, ["timings_ms"] = timings };
         var r = S3cPg.Rand();
         string prefix = $"c16s3c_acc{r}_", db = prefix + "real";
         var roles = SiteRoles.For(prefix);
