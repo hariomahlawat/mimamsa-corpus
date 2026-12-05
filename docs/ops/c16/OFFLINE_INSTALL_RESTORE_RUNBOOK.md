@@ -80,6 +80,9 @@ credentials for this host only.)
 5. **Filled-volume preflight** (isolated host only): `-Phases Verify,Preflight -IsolatedHost` (diskpart VHDX).
 6. **Uninstall** the kit installation after evidence capture: `-Phases Verify,Uninstall`.
 
+After any phase other than Verify the runner verifies the kit again (`VerifyAfter`): the kit is media and must be
+unchanged by the run (the journey runs on a copy of `source\` under `-Work`).
+
 ### What the journey covers (activate, withdraw, back up, restore, roll back)
 
 | Step | Where (in the journey) | Expected |

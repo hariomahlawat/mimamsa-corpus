@@ -15,6 +15,8 @@ Phases (each records PASS/FAIL and its duration in <Evidence>\kit-run.json; a fa
              reinstall, uninstall keeps data) - creates services, virtual accounts, ACLs and a firewall rule
   Preflight  filled-volume preflight on a diskpart VHDX (creates and removes a small virtual disk)
   Uninstall  removes the kit's services, firewall rule and binaries (site data roots preserved, as designed)
+  VerifyAfter  automatic after any other phase: the kit must be unchanged by the run (the journey works on a copy of
+             source\ under <Work>)
 
 NOT here, by design: power-loss drills (OD-S4-07, owner consent, dedicated host only) and any destructive drill on a host
 that holds other data. This script refuses to run the Install and Preflight phases unless -IsolatedHost is given.
@@ -57,7 +59,7 @@ function Invoke-Phase([string]$Name, [scriptblock]$Body) {
 }
 
 # ---- Verify (always first)
-Invoke-Phase 'Verify' {
+$verifyKit = {
     $lines = Get-Content (Join-Path $Kit 'SHA256SUMS')
     $listed = @{}
     foreach ($l in $lines) {
@@ -71,6 +73,7 @@ Invoke-Phase 'Verify' {
     if ($missing.Count -or $extra.Count -or $bad.Count) { throw "kit does not verify: missing $($missing.Count), unlisted $($extra.Count), mismatched $($bad.Count)" }
     [ordered]@{ files = $listed.Count; sha256sums_sha256 = (Get-FileHash -Algorithm SHA256 (Join-Path $Kit 'SHA256SUMS')).Hash.ToLowerInvariant() }
 }
+Invoke-Phase 'Verify' $verifyKit
 
 $src = Join-Path $Kit 'source'
 $cfg = $manifest.configuration
@@ -91,8 +94,14 @@ if ('Journey' -in $Phases) {
         $env:MIMAMSA_PG_BIN = $PgBin
         $env:MIMAMSA_TEST_SITE = Join-Path $Kit 'media\syn\site'; $env:MIMAMSA_TEST_MAP = Join-Path $Kit 'media\syn\fixture_map.json'
         $env:MIMAMSA_S3C_DIR = Join-Path $Work 's3c'; $env:MIMAMSA_C16B06_DIR = Join-Path $Work 's3c-b06'
-        $dll = Join-Path $src "app\b1\tests\Mimamsa.Tests\bin\$cfg\net10.0\Mimamsa.Tests.dll"
-        & $Python -I (Join-Path $src 'app\b1\build\c16_s3c_restore.py') run --work (Join-Path $Work 's3c-restore') --acceptance `
+        # the kit is read-only media: the journey runs from a working copy of source\ (Python writes bytecode caches and
+        # the drivers resolve the repository root from their own location), so a later Verify of the kit still passes
+        $runSrc = Join-Path $Work 'source'
+        if (Test-Path $runSrc) { Remove-Item -Recurse -Force $runSrc }
+        Copy-Item -Recurse $src $runSrc
+        $env:PYTHONDONTWRITEBYTECODE = '1'
+        $dll = Join-Path $runSrc "app\b1\tests\Mimamsa.Tests\bin\$cfg\net10.0\Mimamsa.Tests.dll"
+        & $Python -I (Join-Path $runSrc 'app\b1\build\c16_s3c_restore.py') run --work (Join-Path $Work 's3c-restore') --acceptance `
             --media (Join-Path $Kit 'media\releases') --tests $dll --evidence (Join-Path $Evidence 'restore-evidence.json') | Out-Host
         if ($LASTEXITCODE) { throw "restore journey failed (see $Work\s3c-restore\journey.log)" }
         $ev = Get-Content (Join-Path $Evidence 'restore-evidence.json') -Raw | ConvertFrom-Json
@@ -130,6 +139,8 @@ if ('Uninstall' -in $Phases) {
         [ordered]@{ note = 'services, virtual accounts, firewall rule and binaries removed; site data roots under the install base preserved by design (remove the test folders manually after evidence capture)' }
     }
 }
+# the kit must be unchanged by the run (it is media; the journey works on a copy)
+if (@($Phases | Where-Object { $_ -ne 'Verify' }).Count) { Invoke-Phase 'VerifyAfter' $verifyKit }
 $run.result = if (@($run.phases.Values | Where-Object { $_.status -ne 'PASS' }).Count) { 'FAIL' } else { 'PASS' }
 $run.finished_utc = (Get-Date).ToUniversalTime().ToString('o')
 Save-Run
