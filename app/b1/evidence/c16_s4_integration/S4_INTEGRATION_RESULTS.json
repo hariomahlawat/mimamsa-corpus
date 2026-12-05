@@ -1,0 +1,43 @@
+{
+ "record_kind": "c16_s4_integration_results",
+ "level": "FIXTURE",
+ "branch": "claude/c16-s4-integration",
+ "base": {"ref": "claude/c16-stage4", "commit": "fa69e18b", "is_pr97_head": true},
+ "merged": [
+  {"pr": 98, "head": "ed23f96b", "checkpoint": "ed23f96b"},
+  {"pr": 99, "head": "72156611", "checkpoint": "72156611"},
+  {"pr": 100, "head": "532f2bd2", "checkpoint": "f9f9a767", "later_commits": ["532f2bd2 S4 core evidence: report, machine-readable results, J1 FIXTURE journey"]}
+ ],
+ "conflicts": {
+  "textual": [],
+  "semantic": [
+   {"id": "S4-INT-01", "files": ["app/b1/build/c16_s3c_restore.py"], "between": [98, 100],
+    "defect": "offline-kit media (export-media / run --media) carried FULL bundles only; G2/G3 delta imports silently fell back to FULL",
+    "fix_commit": "f77c56c1", "regression_test": "app/kbuild/tests/test_s4_integration_media.py"}
+  ]
+ },
+ "ci": {
+  "pr": 101,
+  "tested_commit": "f77c56c1",
+  "checks_passing": 26, "checks_failing": 0,
+  "linux_jobs": ["contract (3.11)", "contract (3.12)", "contract (3.13)", "importer", "kbuild", "b1", "cp1-slice", "design-tokens", "s3c-linux"],
+  "windows_jobs": ["b1-windows", "cp1-slice-windows", "windows-services", "s3c-windows"],
+  "github_job_link_ids": [47514897115, 47514897136, 47514897384, 47514901575, 47514901638, 47514901661],
+  "note": "Each workflow ran twice (push and pull_request events); all 26 check runs succeeded. Later commits on the branch add documentation and a measurement-only preflight tool."
+ },
+ "local": {
+  "host": "Windows 11, Python 3.12 venv (session scratch), pinned app/importer/requirements.txt",
+  "importer": {"passed": 288, "failed": 0},
+  "kbuild": {"passed": 110, "failed": 0, "includes_stage4": 32},
+  "contract": {"passed": 539, "failed": 9,
+   "failures_explained": "Windows path-hazard and case-collision fixtures in test_bundle.py cannot be created on NTFS; unchanged by this branch; the contract CI job runs on Linux and passes"}
+ },
+ "dry_run": {
+  "network": "none", "writes": "nothing",
+  "spec_sha256": "17b3baf788048d5726592bdf11dd5acb38ab056f3885adc5a785a67958bfe04a",
+  "spec_issues": 0, "canonical_documents": 4314, "canonical_files_max": 12945,
+  "v7_reference_files_max": 4, "stages": ["S0","S1","S2","S3","S4","S5","S6","S7","S8","S9"],
+  "budget": {"workers": 2, "memory_bytes": 4294967296, "tree_bytes": 34359738368, "cpu_priority": "BELOW_NORMAL", "io_priority": "LOW"}
+ },
+ "not": "not merged; not full-corpus, target-host, production, legal or contract 2.1 acceptance; every FG gate stays OPEN"
+}

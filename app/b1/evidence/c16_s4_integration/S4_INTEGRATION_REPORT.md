@@ -75,6 +75,10 @@ Each PR was cut from `claude/c16-stage4` (9, 3 and 3 commits ahead respectively)
 
 See `S4_INTEGRATION_RESULTS.json` for counts and CI run references.
 
+**CI (#101, commit `f77c56c1`): 26 of 26 check runs green.**
+- Linux: contract on 3.11, 3.12 and 3.13; importer (including the parity-hook pass); kbuild; b1; cp1-slice; design-tokens; s3c-linux.
+- Windows: b1-windows, cp1-slice-windows, windows-services, s3c-windows.
+
 **Local (Windows 11, Python 3.12 venv in session scratch):**
 - importer: 288 passed
 - kbuild: 110 passed (including the 32 Stage 4 tests)
