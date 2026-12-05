@@ -72,6 +72,13 @@ public partial class S3cRestoreJourneyTests
             ["acceptance_level"] = "FIXTURE (SG-5) S3-C real restore test on isolated development sites; development keys, test data; not the owner's offline host (OG-8)",
             ["checks"] = checks, ["timings_ms"] = timings,
         };
+        // C16 S3 integrated acceptance phases (S3AcceptanceJourney.cs): only ADD checks to this journey
+        bool acc = (bool?)ctx["acceptance"] == true;
+        var accEv = new JsonObject();
+        var surfaces = new JsonObject();
+        if (acc) { results["acceptance"] = accEv; accEv["surface_matrix"] = surfaces; }
+        var pauseDir = Path.Combine(work, "pause");
+        if (acc) accEv["importer_refusals"] = S3Acc.ImporterRefusals(S("importer_refusals"), "fixture", Check);
 
         var r = S3cPg.Rand();
         string prefixA = $"c16s3c_{r}_", prefixB = $"c16s3c_{r}b_", src = prefixA + "src", dbA = prefixA + "a", dbB = prefixB + "b";
@@ -110,7 +117,13 @@ public partial class S3cRestoreJourneyTests
             Env("loader_" + db, S3cPg.RoleDsn(db, roles.Loader, File.ReadAllText(Path.Combine(secrets, roles.Loader + ".pw")).Trim()));
         long ms(Stopwatch sw) => sw.ElapsedMilliseconds;
 
-        Dictionary<string, string> WebEnv(InstallConfig cfg, string db, string pipe, string tag) => new()
+        Dictionary<string, string> WebEnv(InstallConfig cfg, string db, string pipe, string tag)
+        {
+            var e = WebEnvBase(cfg, db, pipe, tag);
+            if (acc) S3Acc.AddWebEnv(e, pauseDir);
+            return e;
+        }
+        Dictionary<string, string> WebEnvBase(InstallConfig cfg, string db, string pipe, string tag) => new()
         {
             ["Mimamsa__Site"] = cfg.Root("site"), ["Mimamsa__Db"] = new NpgsqlConnectionStringBuilder(S3cPg.OwnerDsn(db)) { MaxPoolSize = 8 }.ConnectionString,
             ["Mimamsa__Test__Enabled"] = "true", ["Mimamsa__Test__Users__0"] = "reader:User:reader-password-1", ["Mimamsa__RestrictedRegister"] = S("register"),
@@ -159,6 +172,16 @@ public partial class S3cRestoreJourneyTests
                 Check($"b01_import_{g}", pc == 0, po);
                 (code, o) = Cli("stage", "--config", cfA, "--generation", Id(g), "--pg-env", ownerEnv, "--loader-env", loaderA, "--contracts", S("contracts"), "--development");
                 Check($"stage_command_{g}", code == 0 && (bool)o["staged"]! && (string?)o["outcome"]!["result"] == "ACTIVE_DEGRADED", o.ToJsonString());
+                if (acc)
+                {
+                    // step 5: B03 knowledge rows loaded and VERIFIED, every shipped accelerator verified, bound staging marker
+                    var inp = o["inputs"]?.AsObject() ?? new JsonObject();
+                    Check($"acc_stage_b03_rows_and_b04_components_{g}", (string?)inp["KNOWLEDGE_ROWS"] == "VERIFIED" && (string?)inp["LEXICAL_INDEX"] == "VERIFIED"
+                          && (string?)inp["TEXT_STORE"] == "VERIFIED" && (string?)inp["GRAPH"] == "VERIFIED" && (o["loaded_tables"]?.AsArray().Count ?? 0) > 0, o.ToJsonString());
+                    Check($"acc_staging_marker_bound_{g}", new GenerationCatalog(siteA).MarkerProblem(Id(g), full: true) is null);
+                    (accEv["staging"] ??= new JsonObject()).AsObject()[g] = new JsonObject { ["inputs"] = inp.DeepClone(), ["loaded_tables"] = o["loaded_tables"]?.DeepClone(),
+                                                                                           ["outcome"] = o["outcome"]?["result"]?.DeepClone(), ["text_store_origin"] = o["text_store_origin"]?.DeepClone() };
+                }
             }
             (code, o) = Cli("db-probe", "--config", cfA, "--owner-env", ownerEnv, "--secrets", secretsA, "--staging-schema", KnowledgeAllowlist.StagingSchema(Seq("G2")));
             Check("loader_has_no_create_on_staging_and_probe_matrix_holds", code == 0 && o["probe"]!["probes"]!.AsArray().Any(p => ((string?)p!["probe"])!.Contains("CREATE on kr_")), o.ToJsonString());
@@ -171,6 +194,24 @@ public partial class S3cRestoreJourneyTests
                                                      "--key", siteA.ChannelKeyPath, "--keep-previous", cfgA.KeepPrevious.ToString(), "--headroom", "0.1"];
             Environment.SetEnvironmentVariable(ownerEnv, S3cPg.OwnerDsn(dbA));   // the activation CLI reads the full DSN
             var w = await Web(cfgA, dbA, pipeA, "1");
+            if (acc)
+            {
+                // step 11 (tampered after staging): a byte flipped in a file the staging marker binds refuses activation
+                // before anything is journaled; the bytes put back, the same activation then proceeds below
+                var bound = Path.Combine(siteA.GenerationsDir, Id("G2"), "records", "documents.jsonl");
+                var orig = File.ReadAllBytes(bound);
+                var bad = (byte[])orig.Clone(); bad[bad.Length / 2] ^= 0x01;
+                var attrs = File.GetAttributes(bound);
+                File.SetAttributes(bound, FileAttributes.Normal);
+                File.WriteAllBytes(bound, bad);
+                int before = ActivationJournal.Read(siteA.JournalPath).Entries.Count;
+                var (tc, to) = Cli(ActA("activate", Id("G2")));
+                bool refused = tc != 0 && ActivationJournal.Read(siteA.JournalPath).Entries.Count == before && siteA.ReadPointer("KNOWLEDGE") == Id("G1");
+                File.WriteAllBytes(bound, orig);
+                File.SetAttributes(bound, attrs);
+                accEv["marker_tamper_refusal"] = new JsonObject { ["code"] = tc, ["result"] = to.DeepClone(), ["refused"] = refused };
+                Check("acc_refused tampered_after_staging_marker_check", refused, to.ToJsonString());
+            }
             foreach (var g in new[] { "G2", "G3", "G4" })
             {
                 (code, o) = Cli(ActA("activate", Id(g)));
@@ -198,7 +239,8 @@ public partial class S3cRestoreJourneyTests
                     if (c != 0) throw new InvalidOperationException("exclusion append failed: " + outp);
                 });
             }
-            Exclude(siteA, readerA, ["--doc", S("admitted_doc")]);
+            // (exclusion E1 is accepted below, once the documents of interest are known: C16 S3 acceptance takes its
+            // baseline of every surface before any exclusion; nothing read here depends on the exclusion state)
 
             // what is served: documents and queries chosen from the active generation's records
             var gdir = Path.Combine(siteA.GenerationsDir, Id("G4"));
@@ -258,6 +300,20 @@ public partial class S3cRestoreJourneyTests
                 }
                 return snap;
             }
+            AccSubjects? subj = null;
+            if (acc)
+            {
+                var swAcc = Stopwatch.StartNew();
+                var cBase = await w.LoginAsync("reader");
+                var shaS0 = (string)JsonNode.Parse(await cBase.GetStringAsync($"/api/documents/{statute}/text"))!["copy_sha256"]!;
+                string ShaOf(string d) => (string)docs.First(x => (string)x["doc_id"]! == d)["source_copy"]!["sha256"]!;
+                subj = await S3Acc.CaptureBaseline(w, docA, ShaOf(docA), statute, shaS0, legacy[0], ShaOf(legacy[0]),
+                                                   (string?)docs.First(x => (string)x["doc_id"]! == statute)["title"], Check, "site-a");
+                accEv["baseline_subjects"] = subj.Baseline["subjects"]!.DeepClone();
+                accEv["subjects"] = new JsonObject { ["e1_doc_id"] = docA, ["e2_copy_hash_of"] = statute, ["control"] = legacy[0] };
+                timings["acc_baseline"] = ms(swAcc);
+            }
+            Exclude(siteA, readerA, ["--doc", S("admitted_doc")]);
             var sBackup = await Serve(w);
             Check("a_admitted_copy_withdrawn_before_backup", sBackup[$"/api/documents/{docA}"]!.ToString().StartsWith("404"));
             Check("a_statute_served_before_backup", sBackup[$"/api/documents/{statute}"]!.ToString().StartsWith("200"));
@@ -447,11 +503,28 @@ public partial class S3cRestoreJourneyTests
             Check("legacy_copies_still_served", legacy.All(d => sRestored[$"/api/documents/{d}"]!.ToString().StartsWith("200")));
             await ExcludedOnWiderSurfaces(wb, "restored");
             results["served_requests_compared"] = sRestored.Count;
+            if (acc)
+            {
+                // step 6: the restored site adopted the centrally built lexical index after the B04 checks (no rebuild)
+                Check("acc_b04_lexical_index_adopted_on_restored_site", wb.Logged($"search index: adopted the shipped index for {Id("G4")}"),
+                      string.Join(" | ", wb.Log.Where(x => x.Contains("search index")).Take(4)));
+                var swAcc = Stopwatch.StartNew();
+                await S3Acc.SurfaceMatrix(wb, "restored-G4", subj!, Check, surfaces);
+                timings["acc_surface_matrix_restored"] = ms(swAcc);
+                swAcc.Restart();
+                accEv["vectors"] = S3Acc.VectorPhase(siteB.Root, Id("G4"), "fixture", Check);
+                timings["acc_vector_phase"] = ms(swAcc);
+                // stale (journal-managed site): the same release offered again is refused; nothing is rewritten
+                Environment.SetEnvironmentVariable(ownerEnv, S3cPg.OwnerDsn("postgres"));
+                var (rpc, rpo) = Py("import", "--site", siteB.Root, "--release", "G4", "--context", ctxPath, "--stage-only");
+                Environment.SetEnvironmentVariable(ownerEnv, S3cPg.OwnerDsn(dbB));
+                Check("acc_refused stale_replay_same_release_on_journal_site", rpc != 0 && rpo.Contains("already exists"), rpo);
+            }
 
             // ---- rollback after restore: to a RETAINED (re-imported) release, then to one that was not retained
             string[] ActB(string cmd, string to) => [cmd, "--site", siteB.Root, "--to", to, "--pg-env", ownerEnv, "--knowledge-rows", "--development", "--pipe", pipeB,
                                                      "--key", siteB.ChannelKeyPath, "--keep-previous", cfgB.KeepPrevious.ToString()];
-            async Task ExcludedStill(string label)
+            async Task<Cp1Web> ExcludedStill(string label)
             {
                 await StopAll();
                 var w3 = await Web(cfgB, dbB, pipeB, label);
@@ -463,8 +536,18 @@ public partial class S3cRestoreJourneyTests
                     Check($"rollback_cannot_resurrect_excluded_items {label} {u}", resp.StatusCode == HttpStatusCode.NotFound && !body.Contains(docA) && !body.Contains(statute), $"{(int)resp.StatusCode}");
                 }
                 await ExcludedOnWiderSurfaces(w3, label);
+                return w3;
             }
-            (code, o) = Cli(ActB("rollback", Id("G3")));
+            async Task Swap(Cp1Web web, string label, string from, string to, string[] args)
+            {
+                (int, JsonObject) res = default;
+                var ev = await S3Acc.SwapWithReaders(web, pauseDir, label, from, to, () => res = Cli(args), siteB.JournalPath, Check);
+                (code, o) = res;
+                (accEv["swaps"] ??= new JsonObject()).AsObject()[label] = ev;
+            }
+            // step 7 (acceptance): reader loops and a request paused across the in-process swap
+            if (acc) await Swap(wb, "rollback-g4-to-g3", Id("G4"), Id("G3"), ActB("rollback", Id("G3")));
+            else (code, o) = Cli(ActB("rollback", Id("G3")));
             Check("rollback_to_retained_g3_after_restore", code == 0 && (string?)o["knowledge"] == Id("G3"), o.ToJsonString());
             // C16 integration (S3-C x S3-D): the RUNNING restored web swapped G3 in IN PROCESS (LoadSlot, which loads the
             // release as shipped, withdrawn copies included); its boundary still withholds both excluded copies on every
@@ -483,7 +566,8 @@ public partial class S3cRestoreJourneyTests
                     Check($"in_process_swap_to_g3_excluded {u}", resp.StatusCode == HttpStatusCode.NotFound, $"{(int)resp.StatusCode}");
                 }
             }
-            await ExcludedStill("g3");
+            var w3g3 = await ExcludedStill("g3");
+            if (acc) await S3Acc.SurfaceMatrix(w3g3, "rollback-G3", subj!, Check, surfaces);
             (code, o) = Cli(ActB("rollback", Id("G1")));
             Check("rollback_to_release_not_retained_refused", code == 2 && new GenerationCatalog(siteB).Installed().All(g => g != Id("G1")), o.ToJsonString());
             // an OLDER release cannot be brought back by re-import: the importer's anti-replay check refuses it (correct;
@@ -492,9 +576,18 @@ public partial class S3cRestoreJourneyTests
             (pc, po) = Py("import", "--site", siteB.Root, "--release", "G1", "--context", ctxPath, "--stage-only");
             Check("reimport_of_older_release_refused_downgrade_or_replay", pc != 0 && po.Contains("DOWNGRADE_OR_REPLAY"), po);
             Environment.SetEnvironmentVariable(ownerEnv, S3cPg.OwnerDsn(dbB));
-            (code, o) = Cli(ActB("rollback", Id("G2")));
+            if (acc) await Swap(w3g3, "rollback-g3-to-g2", Id("G3"), Id("G2"), ActB("rollback", Id("G2")));
+            else (code, o) = Cli(ActB("rollback", Id("G2")));
             Check("rollback_after_restore_to_retained_previous_g2", code == 0 && (string?)o["knowledge"] == Id("G2"), o.ToJsonString());
-            await ExcludedStill("g2");
+            var w3g2 = await ExcludedStill("g2");
+            if (acc)
+            {
+                await S3Acc.SurfaceMatrix(w3g2, "rollback-G2", subj!, Check, surfaces);
+                // forward again, in process, to the retained head G4: every current exclusion still holds
+                await Swap(w3g2, "activate-g2-to-g4", Id("G2"), Id("G4"), ActB("activate", Id("G4")));
+                Check("acc_forward_activation_to_g4_after_rollbacks", code == 0 && (string?)o["knowledge"] == Id("G4"), o.ToJsonString());
+                await S3Acc.SurfaceMatrix(w3g2, "forward-G4", subj!, Check, surfaces);
+            }
 
             results["journal_steps_b"] = new JsonArray(ActivationJournal.Read(siteB.JournalPath).Entries.Select(e => (JsonNode)e.Step).ToArray());
             File.WriteAllText(S("results"), results.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));

@@ -127,7 +127,10 @@ string HybridLabel() => conf["Mimamsa:Hybrid:ModelLabel"] ?? "multilingual-e5-sm
 // Activation: passage vectors only from a staged, verified vector pack (DenseIndex.FromVerifiedPack); otherwise lexical-only.
 ISemanticScorer? VerifiedScorer(GenerationStore g, SearchIndex ix, Mimamsa.Hybrid.E5Embedder e)
 {
-    var r = Mimamsa.Hybrid.VerifiedVectors.Load(site, g, ix, e, HybridLabel());
+    // C16 S3 acceptance: the query embedding parameters actually in use (the embedder's pooling and prefixes, and the
+    // configured passage context) must equal the pack's; otherwise lexical-only (QUERY_EMBEDDING_PARAMS_MISMATCH).
+    var q = new Mimamsa.Hybrid.VerifiedVectors.QueryEmbedding(e.Pooling, e.QueryPrefix, e.PassagePrefix, conf["Mimamsa:Hybrid:PassageContext"] ?? "none");
+    var r = Mimamsa.Hybrid.VerifiedVectors.Load(site, g, ix, e, HybridLabel(), q);
     Console.WriteLine(r.Scorer is null ? $"hybrid: no verified vector pack for {g.GenerationId}: lexical-only (DEGRADED_LEXICAL_ONLY); passages are never embedded on site ({r.Reason})"
                                        : $"hybrid: verified vector pack loaded for {g.GenerationId} ({r.Source}); 0 passages embedded on site");
     return r.Scorer;
