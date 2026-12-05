@@ -12,7 +12,9 @@ namespace Mimamsa.Hybrid;
 
 public sealed class DenseIndex : ISemanticScorer, IDisposable
 {
-    readonly E5Embedder _emb;
+    readonly Mimamsa.Core.ComponentVerification.IPassageEmbedder _emb;   // query embedding only (one input per query)
+    readonly string _queryPrefix;
+    readonly bool _ownsEmbedder;
     readonly float[] _vec;   // N * Dim, in passage-index order of the active generation
     readonly int _dim;
     public int Count { get; }
@@ -23,9 +25,13 @@ public sealed class DenseIndex : ISemanticScorer, IDisposable
     public string? StoreIssue { get; }
 
     DenseIndex(E5Embedder emb, float[] vec, int n, TimeSpan t, string modelLabel, int reused, int embedded, string? issue)
+        : this(emb, emb.QueryPrefix, $"{modelLabel} ({emb.Device})", true, vec, n, t, reused, embedded, issue) { }
+
+    DenseIndex(Mimamsa.Core.ComponentVerification.IPassageEmbedder emb, string queryPrefix, string description, bool owns, float[] vec, int n, TimeSpan t,
+               int reused, int embedded, string? issue)
     {
-        _emb = emb; _vec = vec; _dim = emb.Dim; Count = n; BuildTime = t; Reused = reused; Embedded = embedded; StoreIssue = issue;
-        Description = $"{modelLabel} ({emb.Device})";
+        _emb = emb; _queryPrefix = queryPrefix; _ownsEmbedder = owns; _vec = vec; _dim = emb.Dim; Count = n; BuildTime = t; Reused = reused; Embedded = embedded; StoreIssue = issue;
+        Description = description;
     }
 
     public static string StorePath(string cacheDir, E5Embedder emb) => Path.Combine(cacheDir, $"{emb.ModelSha256[..12]}.mvs");
@@ -84,7 +90,7 @@ public sealed class DenseIndex : ISemanticScorer, IDisposable
     /// C16 S3-B (B10): a scorer over a centrally built vector pack that the site has VERIFIED (B04 VECTOR_PACK). It never
     /// embeds a passage: if any indexed passage has no vector in the pack it throws and the caller serves lexical-only
     /// (site_embedding NEVER). Only the user's query is embedded, at query time.
-    public static DenseIndex FromVerifiedPack(SearchIndex ix, E5Embedder emb, Mimamsa.Core.ComponentVerification.VectorPackFile pack,
+    public static DenseIndex FromVerifiedPack(SearchIndex ix, Mimamsa.Core.ComponentVerification.IPassageEmbedder emb, Mimamsa.Core.ComponentVerification.VectorPackFile pack,
                                               Mimamsa.Core.ComponentVerification.VectorPackParams p, string modelLabel)
     {
         var sw = Stopwatch.StartNew();
@@ -98,7 +104,7 @@ public sealed class DenseIndex : ISemanticScorer, IDisposable
         }
         var vec = new float[(long)n * d <= int.MaxValue ? n * d : throw new InvalidOperationException("vector set too large for one array")];
         pack.ReadInto(keys, vec);
-        return new DenseIndex(emb, vec, n, sw.Elapsed, modelLabel, n, 0, null);
+        return new DenseIndex(emb, p.QueryPrefix, $"{modelLabel} (verified vector pack)", false, vec, n, sw.Elapsed, n, 0, null);
     }
 
     static IEnumerable<UInt128> StoreKeysNotIn(VectorStore s, HashSet<UInt128> keep) => s.Keys().Where(k => !keep.Contains(k));
@@ -109,7 +115,7 @@ public sealed class DenseIndex : ISemanticScorer, IDisposable
     public IReadOnlyList<(int Passage, double Score)> TopK(string query, int k, Func<int, bool>? include)
     {
         if (string.IsNullOrWhiteSpace(query) || Count == 0 || k <= 0) return Array.Empty<(int, double)>();
-        var q = _emb.EmbedQuery(query);
+        var q = _emb.EmbedOne(_queryPrefix + query, 128);   // = E5Embedder.EmbedQuery
         int d = _dim;
         var scores = new float[Count];
         Parallel.For(0, Count, i =>
@@ -133,5 +139,5 @@ public sealed class DenseIndex : ISemanticScorer, IDisposable
         return Convert.ToHexStringLower(h.GetHashAndReset());
     }
 
-    public void Dispose() => _emb.Dispose();
+    public void Dispose() { if (_ownsEmbedder) (_emb as IDisposable)?.Dispose(); }
 }

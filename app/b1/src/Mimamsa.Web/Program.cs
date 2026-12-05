@@ -119,14 +119,26 @@ static Func<string, bool> HiddenVia(System.Runtime.CompilerServices.StrongBox<Ap
 ISemanticScorer? semantic = null;
 Mimamsa.Hybrid.E5Embedder? embedder = null;   // C16 Stage 3: shared by the generations of an in-process swap
 long hybridMs = 0;
+// C16 S3-B (owner safeguard SG): with activation enabled no configuration may embed passages on site.
+Mimamsa.Hybrid.VerifiedVectors.RefuseSiteEmbedding(activationConf, conf.GetValue("Mimamsa:Hybrid:Enabled", false), conf["Mimamsa:Hybrid:CacheDir"]);
+string HybridLabel() => conf["Mimamsa:Hybrid:ModelLabel"] ?? "multilingual-e5-small@614241f6";
+// Activation: passage vectors only from a staged, verified vector pack (DenseIndex.FromVerifiedPack); otherwise lexical-only.
+ISemanticScorer? VerifiedScorer(GenerationStore g, SearchIndex ix, Mimamsa.Hybrid.E5Embedder e)
+{
+    var r = Mimamsa.Hybrid.VerifiedVectors.Load(site, g, ix, e, HybridLabel());
+    Console.WriteLine(r.Scorer is null ? $"hybrid: no verified vector pack for {g.GenerationId}: lexical-only (DEGRADED_LEXICAL_ONLY); passages are never embedded on site ({r.Reason})"
+                                       : $"hybrid: verified vector pack loaded for {g.GenerationId} ({r.Source}); 0 passages embedded on site");
+    return r.Scorer;
+}
 if (conf.GetValue("Mimamsa:Hybrid:Enabled", false))
 {
     phase.Restart();
     var emb = embedder = new Mimamsa.Hybrid.E5Embedder(conf["Mimamsa:Hybrid:ModelDir"] ?? throw new InvalidOperationException("Mimamsa:Hybrid:ModelDir is required when hybrid is enabled"),
         conf.GetValue("Mimamsa:Hybrid:Threads", 0), conf.GetValue("Mimamsa:Hybrid:Cuda", false),
         conf["Mimamsa:Hybrid:ModelSha256"] ?? throw new InvalidOperationException("Mimamsa:Hybrid:ModelSha256 is required when hybrid is enabled"));
-    semantic = Mimamsa.Hybrid.DenseIndex.Build(index, generation.GenerationId, emb, conf["Mimamsa:Hybrid:CacheDir"], conf["Mimamsa:Hybrid:ModelLabel"] ?? "multilingual-e5-small@614241f6",
-        conf.GetValue("Mimamsa:Hybrid:PassageTokens", 256), log: Console.WriteLine);
+    semantic = activationConf ? VerifiedScorer(generation, index, emb)
+        : Mimamsa.Hybrid.DenseIndex.Build(index, generation.GenerationId, emb, conf["Mimamsa:Hybrid:CacheDir"], conf["Mimamsa:Hybrid:ModelLabel"] ?? "multilingual-e5-small@614241f6",
+            conf.GetValue("Mimamsa:Hybrid:PassageTokens", 256), log: Console.WriteLine);   // C15 development path (activation off) only
     hybridMs = phase.ElapsedMilliseconds;
 }
 // C15 WP2: optional cross-encoder rerank stage (off unless Mimamsa:Hybrid:Reranker:Enabled=true; pinned SHA-256 required).
@@ -385,8 +397,8 @@ if (activationConf)
             var reg = allowNoRegister ? RestrictedRegister.Empty : RestrictedRegister.LoadRequired(conf["Mimamsa:RestrictedRegister"], g.Release.RegisterSha256);
             var elig = new Eligibility(g, state, reg, vault);
             ix = OpenIndex(g);
-            ISemanticScorer? sem = embedder is null ? null : Mimamsa.Hybrid.DenseIndex.Build(ix, g.GenerationId, embedder, conf["Mimamsa:Hybrid:CacheDir"],
-                conf["Mimamsa:Hybrid:ModelLabel"] ?? "multilingual-e5-small@614241f6", conf.GetValue("Mimamsa:Hybrid:PassageTokens", 256), log: Console.WriteLine);
+            // S3-B: only a verified vector pack; never passage embedding (lexical-only otherwise)
+            ISemanticScorer? sem = embedder is null ? null : VerifiedScorer(g, ix, embedder);
             var box = new System.Runtime.CompilerServices.StrongBox<AppServices?>();
             var ss = new SearchService(ix, HiddenVia(box))
             {

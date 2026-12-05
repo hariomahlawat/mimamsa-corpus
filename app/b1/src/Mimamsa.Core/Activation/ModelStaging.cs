@@ -145,12 +145,13 @@ public static class ModelStaging
                 var spot = B04Sampling.Effective(contracts.GetValueOrDefault("VECTOR_PACK"), VectorPackVerifier.Spot, production: false);
                 var vev = VectorPackVerifier.Verify(g, Path.Combine(releaseDir, (string)pack["path"]!), prmBytes, modelSha, (string)vp["result_digest"]!,
                     (string)vp["source_digest"]!, id, emb, spot);
-                packs.Add(new JsonObject { ["generation"] = gen, ["evidence"] = vev.ToJson(VectorPackVerifier.Required) });
+                packs.Add(new JsonObject { ["generation"] = gen, ["result_digest"] = (string)vp["result_digest"]!, ["evidence"] = vev.ToJson(VectorPackVerifier.Required) });
                 if (!vev.Verified(VectorPackVerifier.Required))
                     return Refuse("MODEL_VECTOR_PACK", $"the vector pack for {gen} does not verify (REFUSE_RELEASE): {string.Join("; ", vev.Issues.Take(3))}", ev);
                 var dst = Path.Combine(mdir, "vectors", gen + ".mimvec");
                 Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
                 File.Copy(Path.Combine(releaseDir, (string)pack["path"]!), dst, overwrite: true);
+                File.WriteAllBytes(Path.Combine(mdir, "vectors", gen + ".params.json"), prmBytes);   // for VerifiedVectors (serving)
                 vectorsFor.Add(gen);
                 break;
             }
