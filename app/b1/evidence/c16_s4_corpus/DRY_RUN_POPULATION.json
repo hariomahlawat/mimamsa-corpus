@@ -4617,7 +4617,7 @@
   "fetch_plan": "app/kbuild/specs/real-full-f8a46dfa.fetch.json",
   "fetch_plan_sha256": "d4b30c9cdecaf0714386e089f8c8e236deec7bac6735f4562b7ad629ed276a10",
   "not": "not production approval, full-corpus acceptance, contract acceptance or merge permission",
-  "not_authorised": "The pin is NOT authorisation to start the build. The build waits for (1) a scheduled, bounded build window (OD-S4-01) and (2) resolution of the disk blocker: the full build needs about 24-26 GB with its reproducibility rebuild, and E: had about 8 GB free (earlier 2026-12-05). Superseded later on 2026-12-05: 35.1 GB measured free on E: (owner figure about 36.4 GB); build authorised subject to green Stage 4 integration CI, a measured disk preflight, a recorded build window and suspended competing processing (STAGE4_EXECUTION_PLAN 4.2). No HF writes.",
+  "not_authorised": "The pin is NOT authorisation to start the build. The build waits for (1) a scheduled, bounded build window (OD-S4-01) and (2) resolution of the disk blocker: the full build needs about 24-26 GB with its reproducibility rebuild, and E: had about 8 GB free (earlier 2026-12-05). Superseded later on 2026-12-05: 35.1 GiB (37.7 GB) measured free on E: (owner figure about 36.4 GB); build authorised subject to green Stage 4 integration CI, a measured disk preflight, a recorded build window and suspended competing processing (STAGE4_EXECUTION_PLAN 4.2). No HF writes.",
   "population_ref": "app/b1/evidence/c16_s4_corpus/DRY_RUN_POPULATION.json (4,314 eligible of 4,345 canonical)",
   "record_kind": "owner_revision_pin",
   "repo": "hariomahlawat/mimamsa-corpus",

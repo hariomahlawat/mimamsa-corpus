@@ -27,7 +27,7 @@
  "disk": {
   "owner_figure_free_on_E": "about 36.4 GB",
   "measured_free_on_E_bytes_at_record": null,
-  "measured_note": "measured 35.1 GB free on E: when this record was written (PowerShell Get-PSDrive, 2026-12-05); the binding figure is the measured preflight in app/b1/evidence/c16_mkr1/PREFLIGHT.json taken immediately before the build",
+  "measured_note": "measured 35.1 GiB (37.7 GB) free on E: when this record was written (PowerShell Get-PSDrive, 2026-12-05); the binding figure is the measured preflight in app/b1/evidence/c16_mkr1/PREFLIGHT.json taken immediately before the build",
   "estimate": "about 24.4-26 GB for the fetch cache and two reproducibility build trees",
   "floors_unchanged": {"fetch_cache_volume_free_floor": "10 GiB", "build_volume_free_floor": "5 GiB (MIMAMSA_KBUILD_MIN_FREE_BYTES default)"}
  },
