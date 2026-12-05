@@ -58,85 +58,43 @@ The core library is `app/b1/src/Mimamsa.Core/Install/`. The commands are served 
 - `Uninstall-MimamsaDev.ps1` removes the services, binaries and firewall rule, and **keeps all site data**.
 - `Test-MimamsaDevInstall.ps1` runs the acceptance checks (§3).
 
-## 2. The real restore test (CI, Linux and Windows)
+## 2. The real restore test (CI, Linux and Windows): passes end to end
 
-The driver builds four development-signed releases with B02. G1 is `cp1-fixture`; G2, G3 and G4 are the `cp1-slice` content under distinct release ids and sequences. The journey then:
+The driver builds four development-signed releases with B02: G1 = `cp1-fixture`; G2, G3, G4 = the `cp1-slice` content under distinct release ids and sequences. The journey (83 checks per platform, all passing on head `bd2313dc`) then:
 
-1. **Install site A.**
-   - Layout with the measured preflight over the four bundles.
-   - Seed a source database and run the I-3 migration on a clone (with rollback).
-   - db-setup with the probe matrix.
-2. **Import and stage.** Each release passes `release-check` and is imported with B01 (stage-only after G1), then staged with the production `stage` command. Staging covers the B03 loader, the B04 text store and lexical index, and the reference outcome rule (ACTIVE_DEGRADED). The loader has no CREATE on `kr_2_staging`.
-3. **Activate and roll back.**
-   - Activate G2, G3 and G4 through the activation CLI (`--knowledge-rows`), with the web process as the authenticated pipe participant.
-   - **Prune** removes only G1 (active plus two previous distinct releases).
-   - **Rollback** to G3; a second prune removes nothing.
-   - Exclusion **E1** withdraws the admitted copy.
-4. **Back up.** Encrypted backup as the backup role, copied to media and verified.
-5. **Continue after the backup.** Activate G4 and apply exclusion **E2** (the statute, by copy hash). Take a second backup to media and keep its append-only part separately.
-6. **Destroy site A.** Stop the web process, drop the databases and delete every root.
-7. **Prepare fresh site B.** New roots, a new database and **new roles**.
-8. **Negative drills, all refused with site B untouched** (no tables, identical tree):
+1. **Install site A.** Layout with the measured preflight over the four bundles; source database seeded; I-3 migration on a clone (with rollback); db-setup with the probe matrix.
+2. **Import and stage.** Each release passes `release-check`, is imported by B01 (stage-only after G1) and staged with the production `stage` command (B03 loader, B04 text store and lexical index, reference outcome rule: ACTIVE_DEGRADED). The loader has no CREATE on `kr_2_staging`.
+3. **Activate, prune, roll back.** G2, G3, G4 activated through the activation CLI (`--knowledge-rows`) with the web process as the authenticated pipe participant. **Prune** removes only G1 (active plus two previous distinct). **Rollback** to G3, then a prune that removes nothing. Exclusion **E1** withdraws the admitted copy (by doc id).
+4. **Back up.** Encrypted backup taken as the backup role, copied to media and verified.
+5. **Continue after the backup.** Activate G4; exclusion **E2** withdraws the statute (by copy hash); a second backup to media whose append-only part is kept separately.
+6. **Destroy site A.** Web stopped, databases dropped, every root deleted.
+7. **Fresh site B.** New roots, new database, new roles.
+8. **Negative drills, all refused with site B untouched** (no tables, identical tree): wrong key `BACKUP_WRONG_KEY`; tampered `BACKUP_AUTH_FAILED`; truncated `BACKUP_TRUNCATED`; site part missing `BACKUP_PARTIAL`; append-only missing `APPENDONLY_MISSING`; newer site part with older append-only stores `APPENDONLY_OLDER_THAN_DATABASE`.
+9. **Restore** the OLDER backup's site part plus the separately kept NEWER append-only stores:
+   - journal and exclusions taken from the offline copy; **the journal head is followed (G4, not the backup's G3)**;
+   - restored journal and exclusions byte-identical to the destroyed site's; site data identical to the backup by ordered dumps; uploads and config restored; probe matrix holds on B; the writer-lease epoch is raised above the restored journal's epochs;
+   - `ACTIVE` stays absent and the site RECOVERING (nothing serves) until recovery.
+10. **Rebuild the retained set from release media**: the journal head G4 plus the previous distinct releases G3, G2 (`retained_set`, keep_previous 2), each imported stage-only and staged. **Re-import after E1/E2 stages without `KR_ROWS_REDERIVE_MISMATCH`**; the withdrawn copies are materialised and marked `locally_excluded`, absent from `servable`; the default-mode loader leaves them out (fail-closed) while the release-as-shipped load includes them.
+11. **Recover**: OPEN on G4, views on `kr_4`, publication rows reconciled from the journal (one per committed transaction), latest exclusion sequence applied, exclusion reader healthy.
+12. **Serve and compare**: the restored site serves **exactly** what the destroyed site last served: 33 requests (document, text, sections, citation and permalink of two legacy documents, the statute and the admitted copy, the held and C16-only copies, and five searches) with identical status codes and normalised bodies. **E1 (doc id) and E2 (copy hash) are enforced** on document, text, sections, citation, permalink and search after the restore.
+13. **Rollback after restore**: to the retained G3 (works; E1/E2 still content-free 404), a rollback to G1 (not retained) is refused, **re-importing the older G1 is refused `DOWNGRADE_OR_REPLAY`** (anti-replay, deliberately not weakened), and a rollback to the retained G2 works with E1/E2 still withheld.
 
-   | Drill | Refusal code |
-   | --- | --- |
-   | wrong key | `BACKUP_WRONG_KEY` |
-   | tampered site part | `BACKUP_AUTH_FAILED` |
-   | truncated site part | `BACKUP_TRUNCATED` |
-   | partial (site part missing) | `BACKUP_PARTIAL` |
-   | append-only part missing | `APPENDONLY_MISSING` |
-   | newer site part with older append-only stores | `APPENDONLY_OLDER_THAN_DATABASE` |
-9. **Restore.** The older backup's site part plus the separately kept **newer** append-only stores.
-   - Journal and exclusions are taken from the offline copy.
-   - **The journal head is followed: G4, not the backup's G3.**
-   - The restored journal and exclusions are byte-identical to the destroyed site's.
-   - Site data is identical to the backup by ordered dumps (accelerator tables excluded).
-   - Local uploads and config are restored; the probe matrix holds on B.
-   - The site is RECOVERING and serves nothing.
-10. **Re-import the journal-head release (G4) from media** (stage-only).
-
-**Result: everything above passes on both platforms**, 59 journey checks per platform.
-
-**Cross-stream blocker found (S3C-B01-B03-REIMPORT-AFTER-EXCLUSION). It needs an owner or cross-stream decision.** Staging the re-imported G4 on site B fails:
-- `KR_ROWS_REDERIVE_MISMATCH [graph_nodes]` and `[graph_edges]`;
-- `OUTCOME_REFUSED REBUILD_REQUIRED` (GRAPH, KNOWLEDGE_ROWS).
-
-The cause is an interaction between two other streams:
-- The **B01 importer narrows the servable set using the site's current exclusion state at import time**. E1 and E2 withdraw copies of G4, so those copies are dropped from the generation.
-- The **shipped GRAPH and KNOWLEDGE_ROWS were built centrally without site exclusions**.
-- B03's re-derivation over the narrowed generation therefore differs, and staging refuses.
-
-Any release imported or re-imported after an exclusion that touches it fails the same way, and in a disaster restore that is always the case. The site behaves correctly: it **fails closed** (recovery refuses with `KR_NOT_LOADED`, and the site never serves an unverified generation). The journey asserts both the blocker and the fail-closed state.
-
-Fix options are for the B01/B03/B04 owners:
-- (a) exclusion-independent re-derivation over the release's verified records;
-- (b) B01 keeps withdrawn copies materialised but not servable, with exclusions enforced at the response boundary as the architecture specifies;
-- (c) the architecture's site rebuild path for cheap accelerators (ACTIVE_AFTER_LOCAL_REBUILD).
-
-**Not demonstrated because of this blocker:**
-- serving after restore: identical responses, E1 and E2 enforced at the response boundary after restore, and rollback after a re-import.
-
-The journey code for those checks is present and runs unchanged once staging succeeds:
-- `restored_site_serves_identically` (normalised bodies of 33 requests);
-- `exclusion_e1_intact_after_restore` and `exclusion_e2_intact_after_restore`;
-- `rollback_to_release_not_retained_refused`;
-- `rollback_after_reimport`;
-- `rollback_cannot_resurrect_excluded_items`.
-
-The file-level suite (`SiteBackupRestoreTests`, B06 fixture site) does demonstrate the full path:
-- restore, then recover, giving the journal-head views;
-- publication rows reconciled;
-- the latest exclusion sequence applied;
-- rollback to a release that is not retained is refused.
+**Blocker S3C-B01-B03-REIMPORT-AFTER-EXCLUSION: resolved** (coordinator decision, option 2). Site-local withdrawals and tombstones are a site-runtime layer, not an import decision:
+- B01 materialises the release exactly as shipped (records, derivatives, candidates, vault) and only **marks** copies withdrawn by the site's current exclusion state: generation `locally_excluded` (and `c16.locally_excluded`), removed from `servable`. Never deleted.
+- Unchanged and still import-time: C16 admission decisions (held, rejected, ineligible), receipts, I-5 legacy establishment, and restricted material (register, restricted tombstones), which still never enters the vault.
+- B03 re-derivation reads the materialised release (`GenerationStore.Load(..., includeLocallyExcluded: true)` in `GenerationStaging`), so the knowledge and graph rows are a pure function of the signed release; nothing in B03 reads site exclusion state.
+- Serving: under activation the web loads the release as shipped and the response boundary enforces the CURRENT exclusion state on every surface; default mode (no journal, no ExclusionStore boundary) loads without locally excluded copies, so an exclusion accepted before import is never served (fail-closed). The Python `servable()`/`cite()` paths keep applying the current state at serving time.
+- **I-5/I7 interface (B01 §5a) flag:** a clarification, not a 2.0 change: withdrawals and tombstones are a site-runtime layer; the release verdict (`copies[].served`) is the signed release's, and site withdrawals appear as code `C16_LOCALLY_EXCLUDED_AT_SERVING`.
 
 **Timings (ms; CI; fixture scale; no target is set):**
 
 | Step | Linux | Windows |
 | --- | --- | --- |
-| install site A | 1340 | 2849 |
-| backup | 94 | 417 |
-| restore command | 358 | 1239 |
-| re-import, stage attempt and recover attempt | 865 | 1233 |
+| install site A | 1703 | 3349 |
+| backup | 117 | 147 |
+| restore command | 451 | 1168 |
+| re-import and stage of 3 releases, recover | 4027 | 2779 |
+| restore total | 4479 | 3947 |
 
 ## 3. Probe matrices
 
@@ -168,68 +126,67 @@ The file-level suite (`SiteBackupRestoreTests`, B06 fixture site) does demonstra
 - Results are in the `s3c-windows` CI artifact.
 
 ## 4. Test counts
+## 4. Test counts
 
-- **CI, `Mimamsa.Tests.Install`:** 72/72 passed on Linux and 72/72 on Windows. Breakdown:
+- **CI, `Mimamsa.Tests.Install`:** 72/72 on Linux and 72/72 on Windows (PathSafety 36, BackupCrypto 11, SiteBackupRestore 10, InstallLayout 6, InstalledRetention 6, SiteDatabaseInstall 2, journey 1).
+- **Restore journey:** 83 checks per platform, all passing.
+- **Importer (`app/importer/tests`, run in `app-ci` importer):** all pass, including the updated `test_withdrawn_c16_copy_is_not_served` and the new `test_withdrawn_copy_not_served_even_without_a_current_state`; the committed e2e fixture site is byte-identical (the new keys appear only when a site has withdrawn copies of the release).
+- **Existing suites on CI:** b1 and b1-windows (full suite, including the new tests), cp1-slice and cp1-slice-windows, contract, kbuild, design-tokens: all pass.
 
-  | Suite | Tests | What it covers |
-  | --- | --- | --- |
-  | PathSafety | 36 | 29 theory cases + 7 facts |
-  | InstallLayout | 6 | |
-  | BackupCrypto | 11 | |
-  | SiteBackupRestore | 10 | file-level restore with the B06 journal and ExclusionStore |
-  | InstalledRetention | 6 | configured limits 1, 2 and 3; pinned, recovery-target, sole and in-flight releases |
-  | SiteDatabaseInstall | 2 | |
-  | S3cRestoreJourney | 1 | gated; it runs inside the driver step |
+## 5. Shared-file edits (minimal; please integrate)
 
-  `Site_schema_backup_and_restore_onto_a_fresh_hardened_database` runs only where `MIMAMSA_PG_BIN` is set: the S3-C jobs, not app-ci.
-- **Restore journey:** 59 checks per platform.
-- **Local (Windows development host, bounded):** the Install suite and the database tests pass against disposable `c16s3c_` objects on the local cluster.
-- **Existing suites on CI:**
-  - `b1`: the full suite passes and includes the new tests.
-  - `b1-windows`: 487 tests in the run on `a0e79fae`.
-  - `cp1-slice` and `cp1-slice-windows`: pass.
+| File | Stream | Change |
+| --- | --- | --- |
+| `app/importer/mimamsa_importer/c16.py` | B01 (S3-A also edits the importer) | `_restricted_exclusion` / `_locally_withdrawn` split; withdrawn/tombstoned copies MARKED (`locally_excluded`), no longer dropped; I-5 uses only restricted tombstones at import; `section["locally_excluded"]` only when non-empty |
+| `app/importer/mimamsa_importer/importer.py` | B01 | `locally_excluded` items moved out of `servable` into `generation["locally_excluded"]` (only when non-empty) and still materialised |
+| `app/importer/tests/test_c16_importer.py` | B01 | one test updated to the decided semantics, one fail-closed test added |
+| `app/b1/src/Mimamsa.Core/Generation/GenerationStore.cs` | B1 core | `Load(..., includeLocallyExcluded = false)` (additive) |
+| `app/b1/src/Mimamsa.Core/Activation/GenerationStaging.cs` | CP-1/B07 | both loads use `includeLocallyExcluded: true` |
+| `app/b1/src/Mimamsa.Web/Program.cs` | web (S3-D edits it too) | one line: `includeLocallyExcluded` = `Mimamsa:Activation:Enabled` |
+| `app/b1/src/Mimamsa.Core/Activation/ActivationCli.cs` | B06 | additive `--knowledge-rows`; journal-head fallback when `ACTIVE` is absent |
+| `app/b1/src/Mimamsa.Core/Activation/WriterLease.cs` | B06 | additive `RaiseEpochFloor` (used by restore) |
+| `app/b1/src/Mimamsa.Activation/Program.cs`, `.csproj` | B06/B07 | installer commands, `service-job`, ServiceController package |
 
-## 5. Shared-file edits (minimal)
-
-- `app/b1/src/Mimamsa.Core/Activation/ActivationCli.cs`, additive only:
-  - a `--knowledge-rows` flag that selects `KnowledgeActivationDatabase` (kr_<n> promotion and `knowledge` views; the release sequence is read from `generation.json`);
-  - when `ACTIVE` is absent after a restore, the CLI names the journal head (else the initial generation) for EnsureSchema, and `recover()` rewrites `ACTIVE`.
-
-  Default behaviour is unchanged.
-- `app/b1/src/Mimamsa.Activation/Program.cs`: routes the installer commands and `service-job`.
-- `app/b1/src/Mimamsa.Activation/Mimamsa.Activation.csproj`: adds package `System.ServiceProcess.ServiceController` 10.0.15.
-- No existing workflow, oracle, contract fixture or other stream's code was edited.
+No existing workflow, oracle or contract fixture was edited. The B01 branch commits `11c8e3c7` and `da0775b6` are not from this stream.
 
 ## 6. CI
 
-| Workflow | Run id | Head | Result |
-| --- | --- | --- | --- |
-| (filled in on the final head; see the PR #88 body) | | | |
+**Final head `bd2313dc`: all green.**
+
+| Workflow | Run | Jobs |
+| --- | --- | --- |
+| c16-s3c-install (new) | 47482574056 | s3c-linux, s3c-windows (unit tests, restore journey, publish, installer under virtual accounts, ACL probe matrix as each account, reinstall/uninstall, filled-volume preflight) |
+| app-ci | 47482574087 | contract 3.11/3.12/3.13, importer, kbuild, design-tokens, b1, cp1-slice |
+| app-windows-poc | 47482574011 | windows-services, b1-windows, cp1-slice-windows |
 
 Earlier runs and the root-cause fixes they drove:
 
 | Run | Failure | Fix |
 | --- | --- | --- |
 | 46104282119 | `runner` context in job env | moved to a step |
-| 46104393359 | the journey's stale drill read the destroyed site's backup root | late backup kept on media |
-| 46104845947 | client and server version mismatch (`transaction_timeout`) | refused up front; Linux server set to postgres:18 |
+| 46104393359 | the stale drill read the destroyed site's backup root | late backup kept on media |
+| 46104845947 | pg client/server major mismatch (`transaction_timeout`) | refused up front; Linux server postgres:18 |
 | 46104845947 | `CREATE SCHEMA public` already exists | pg_restore use-list |
-| 46105222591 | the importer read a dangling `ACTIVE` | `ACTIVE` left absent until recover |
-| 46106150016 | the B01×B03 blocker above | recorded and asserted |
-| 46107341206 | PowerShell `$r` shadowed `$R` (names are case-insensitive) | renamed |
+| 46105222591 | importer read a dangling `ACTIVE` | `ACTIVE` absent until recover |
+| 46106150016 | B01xB03 re-derivation after exclusions | resolved by the decision above (`72537ec5`) |
+| 46107341206 | PowerShell `$r` shadowed `$R` | renamed |
+| 46108103488 | acceptance expected the activation identity to write uploads | expectation fixed |
+| 46110584495 | legacy permalinks differed (`first_release`: only the head was re-imported) | restore rebuilds the whole retained set |
+| 47481152329 | rollback after restore `NOT_LOCK_HOLDER` (fresh lease epoch below the restored journal's) | `RaiseEpochFloor` on restore |
+| (23a372a5) | the journey re-imported the older G1: `DOWNGRADE_OR_REPLAY` | journey rolls back only to retained releases; the refusal is now asserted |
 
 ## 7. Open gates
 
 | Gate | Scope |
 | --- | --- |
-| **S3C-B01-B03-REIMPORT-AFTER-EXCLUSION** (§2) | Blocks serving after a real restore and any import after an overlapping exclusion. Cross-stream decision needed. |
-| OG-8 / FG-REAL-RESTORE-TEST | The restore on the owner's actual offline Windows host, and power-loss drills. |
-| OG-1 | Target hardware and edition. The CI runner is Windows Server 2025, so the `windows-latest` results do not stand for Windows 11 Home. |
-| OG-2 | Production keys and the Authenticode certificate. |
-| OG-3 | Operational migration, backup media custody and policy. |
-| Web role not in use | The web process still connects as the database **owner**, because the application runs DDL at start-up. The `<p>web` grants are probed but not yet used by the process. |
-| Legacy tables in backups | During the I-3 compatibility window, backups also include the legacy `public` site tables (accelerators excluded), because the application still runs on `public`. |
-| Prune and `kr_` schemas | Prune removes generations but not their `kr_<n>` schemas. |
-| Preflight scope | The activation-time preflight (B06 `DriveDiskProbe`) measures only the site-root volume. The install preflight is per volume. |
-| Relocation | Directories derived from the site root (vault, generations, journal, exclusions, ...) cannot yet be relocated separately. |
-| Hard links | Not detected by the path checks. Symlinks, junctions and other reparse points are. |
+| OG-8 / FG-REAL-RESTORE-TEST | the restore on the owner's actual offline Windows host; power-loss drills |
+| OG-1 | target hardware and edition (the CI runner is Windows Server 2025) |
+| OG-2 | production keys, Authenticode certificate |
+| OG-3 | operational migration, backup media custody and policy |
+| Web role not in use | the web process still connects as the database owner (the app runs DDL at start-up) |
+| Legacy tables in backups | during the I-3 window backups also include the legacy `public` site tables (accelerators excluded) |
+| Prune and `kr_` schemas | prune removes generations, not their `kr_<n>` schemas |
+| Preflight scope | the activation-time preflight measures only the site-root volume (the install preflight is per volume) |
+| Relocation | site-derived directories cannot yet be relocated separately |
+| Hard links | not detected by the path checks |
+| Surfaces | serving after restore was compared on document, text, sections, citation, permalink and search (the CP-1 boundary set on this base); the wider S3-D surface set (#89) applies once integrated |
