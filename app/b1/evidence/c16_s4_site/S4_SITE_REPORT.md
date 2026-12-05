@@ -140,7 +140,24 @@ and validates phases, runs the journey on a copy of `source\` under `-Work`, and
 
 ## 6. CI
 
-CI_PLACEHOLDER
+All three workflows green on Linux and Windows at `70fadbca` (the code and kit head; later commits touch this report
+only), push and pull_request events:
+
+| Workflow | push | pull_request |
+| --- | --- | --- |
+| App contract and design checks (app-ci) | 47505600679 success | 47505604186 success |
+| App Windows PoC (app-windows-poc) | 47505600543 success | 47505604288 success |
+| C16 S3-C install (c16-s3c-install, Linux + Windows) | 47505600592 success | 47505604239 success |
+
+One failure on the way, fixed at the root: at `828b1e56` the first version of
+`TheSwitchIsEnabledNowhereInTheRepository` scanned every config-like file under `app/` and matched a file generated
+during the CI disk-configuration step (run 47503441302). The test now scans only deployment and run configuration for
+key-value forms that set the switch, skips generated folders and names any hit (green since `b7f00a5d`). No legacy
+flake rerun was needed.
+
+Disk (coordinator note, E: about 8 GB free, shared with Codex): the kit was built with fixture media only (339 MB on
+disk, under the 1 GB limit, not committed); its work folders, the journey working copy and the SYN fixture build were
+deleted after use. The 10k SYNTHETIC load test is **blocked on disk**: it would need a new 10k site.
 
 ## 7. Host budget and hygiene
 
