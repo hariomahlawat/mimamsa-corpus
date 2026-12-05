@@ -181,12 +181,8 @@ def classification_issues(identities: list[dict], relationships: list[dict], tax
     for (doc, sha, node_bytes, coll, path, inv), rs in sorted(groups.items(), key=lambda kv: [str(x) for x in kv[0]]):
         node=json.loads(node_bytes)
         want = adapters.classify_path(path, doc_id=doc, sha=sha, subject_node=node, collection=coll, inventory_id=inv)
-        def semantic(r):
-            cp=r["classification_provenance"]
-            return (r["category"],canonical.canonical_bytes(r["target"]),r["evidentiary_basis"],
-                    cp.get("path_component"),cp.get("matched_text"),canonical.canonical_bytes(cp.get("abbreviation_expansion")))
-        if not rs:
-            out.append(_e("C16_CLASSIFICATION_MISMATCH", "observed local path has no classification relationship", doc))
+        if sorted(canonical.canonical_bytes(x) for x in want) != sorted(canonical.canonical_bytes(x) for x in rs):
+            out.append(_e("C16_CLASSIFICATION_MISMATCH", "folder or file-name classifications differ from the pinned adapter rules", doc))
     ar = adapters.ABBREVIATIONS["AR"]
     for r in relationships:
         if r["evidentiary_basis"] not in LABEL_BASES or not r.get("classification_provenance"):
