@@ -123,6 +123,13 @@ Mimamsa.Hybrid.E5Embedder? embedder = null;   // C16 Stage 3: shared by the gene
 long hybridMs = 0;
 // C16 S3-B (owner safeguard SG): with activation enabled no configuration may embed passages on site.
 Mimamsa.Hybrid.VerifiedVectors.RefuseSiteEmbedding(activationConf, conf.GetValue("Mimamsa:Hybrid:Enabled", false), conf["Mimamsa:Hybrid:CacheDir"]);
+// C16 S4 PROPOSAL ONLY: the pooling-extension switch is a development aid for independent review; never with production trust.
+if (conf.GetValue(Mimamsa.Core.ComponentVerification.VectorPackParams.PoolingExtensionSwitch, false))
+{
+    if (activationConf && !conf.GetValue("Mimamsa:Activation:DevelopmentTrust", false))
+        throw new InvalidOperationException($"PROPOSAL_SWITCH_REFUSED: {Mimamsa.Core.ComponentVerification.VectorPackParams.PoolingExtensionSwitch} is an unreviewed proposal; it is refused under production trust");
+    Console.WriteLine($"WARNING: {Mimamsa.Core.ComponentVerification.VectorPackParams.PoolingExtensionSwitch}=true (C21 pooling-extension PROPOSAL, development only; not contract)");
+}
 string HybridLabel() => conf["Mimamsa:Hybrid:ModelLabel"] ?? "multilingual-e5-small@614241f6";
 // Activation: passage vectors only from a staged, verified vector pack (DenseIndex.FromVerifiedPack); otherwise lexical-only.
 ISemanticScorer? VerifiedScorer(GenerationStore g, SearchIndex ix, Mimamsa.Hybrid.E5Embedder e)
@@ -130,7 +137,9 @@ ISemanticScorer? VerifiedScorer(GenerationStore g, SearchIndex ix, Mimamsa.Hybri
     // C16 S3 acceptance: the query embedding parameters actually in use (the embedder's pooling and prefixes, and the
     // configured passage context) must equal the pack's; otherwise lexical-only (QUERY_EMBEDDING_PARAMS_MISMATCH).
     var q = new Mimamsa.Hybrid.VerifiedVectors.QueryEmbedding(e.Pooling, e.QueryPrefix, e.PassagePrefix, conf["Mimamsa:Hybrid:PassageContext"] ?? "none");
-    var r = Mimamsa.Hybrid.VerifiedVectors.Load(site, g, ix, e, HybridLabel(), q);
+    // C16 S4 PROPOSAL ONLY (C21_POOLING_EXTENSION.md): off by default; off = the 2.1 behaviour (only "mean" packs).
+    var r = Mimamsa.Hybrid.VerifiedVectors.Load(site, g, ix, e, HybridLabel(), q,
+        poolingExtension: conf.GetValue(Mimamsa.Core.ComponentVerification.VectorPackParams.PoolingExtensionSwitch, false));
     Console.WriteLine(r.Scorer is null ? $"hybrid: no verified vector pack for {g.GenerationId}: lexical-only (DEGRADED_LEXICAL_ONLY); passages are never embedded on site ({r.Reason})"
                                        : $"hybrid: verified vector pack loaded for {g.GenerationId} ({r.Source}); 0 passages embedded on site");
     return r.Scorer;

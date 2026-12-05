@@ -31,7 +31,8 @@ public static class VerifiedVectors
         public List<string> Mismatches(VectorPackParams p)
         {
             var m = new List<string>();
-            if (!string.Equals(Pooling, VectorPackParams.Pooling, StringComparison.Ordinal)) m.Add("pooling");
+            // p.PoolingMode is always "mean" unless the off-by-default pooling-extension proposal switch admitted another
+            if (!string.Equals(Pooling, p.PoolingMode, StringComparison.Ordinal)) m.Add("pooling");
             if (!string.Equals(QueryPrefix, p.QueryPrefix, StringComparison.Ordinal)) m.Add("query_prefix");
             if (!string.Equals(PassagePrefix, p.PassagePrefix, StringComparison.Ordinal)) m.Add("passage_prefix");
             if (!string.Equals(PassageContext, "none", StringComparison.Ordinal)) m.Add("passage_context");
@@ -52,7 +53,8 @@ public static class VerifiedVectors
     static string? S(JsonNode? n) => n is JsonValue v && v.TryGetValue<string>(out var s) ? s : null;
 
     /// The verified pack for generation g and the embedder's model, as a scorer; or none, with why (content-free).
-    public static Result Load(string siteRoot, GenerationStore g, SearchIndex ix, IPassageEmbedder emb, string modelLabel, QueryEmbedding query)
+    public static Result Load(string siteRoot, GenerationStore g, SearchIndex ix, IPassageEmbedder emb, string modelLabel, QueryEmbedding query,
+                              bool poolingExtension = false)
     {
         ArgumentNullException.ThrowIfNull(query);
         var site = new SiteLayout(siteRoot);
@@ -70,7 +72,7 @@ public static class VerifiedVectors
             var prm = files.FirstOrDefault(f => f!.EndsWith(".params.json", StringComparison.Ordinal));
             if (vp is not null && pack is not null && prm is not null)
             {
-                var r = Try(ix, emb, query, Path.Combine(gdir, pack), Path.Combine(gdir, prm), S(vp["model_sha256"]), S(vp["result_digest"]), modelLabel, "generation pack");
+                var r = Try(ix, emb, query, Path.Combine(gdir, pack), Path.Combine(gdir, prm), S(vp["model_sha256"]), S(vp["result_digest"]), modelLabel, "generation pack", poolingExtension);
                 if (r.Scorer is not null) return r;
                 tried.Add(r.Reason);
             }
@@ -87,7 +89,7 @@ public static class VerifiedVectors
                 if (S(ev["model_sha256"]) != emb.ModelSha256) continue;
                 var digest = (ev["vector_packs"] as JsonArray)?.Select(p => p as JsonObject).FirstOrDefault(p => S(p?["generation"]) == g.GenerationId) is { } pe ? S(pe["result_digest"]) : null;
                 var r = Try(ix, emb, query, Path.Combine(d, "vectors", g.GenerationId + ".mimvec"), Path.Combine(d, "vectors", g.GenerationId + ".params.json"),
-                            S(ev["model_sha256"]), digest, modelLabel, "installed model " + id);
+                            S(ev["model_sha256"]), digest, modelLabel, "installed model " + id, poolingExtension);
                 if (r.Scorer is not null) return r;
                 tried.Add(r.Reason);
             }
@@ -96,11 +98,12 @@ public static class VerifiedVectors
 
     /// The deterministic checks again at load (the pack bytes may have changed since staging): trailer, model identity,
     /// result digest, and a vector for every indexed passage. Never embeds a passage.
-    static Result Try(SearchIndex ix, IPassageEmbedder emb, QueryEmbedding query, string packPath, string paramsPath, string? declaredModel, string? declaredDigest, string label, string source)
+    static Result Try(SearchIndex ix, IPassageEmbedder emb, QueryEmbedding query, string packPath, string paramsPath, string? declaredModel, string? declaredDigest, string label, string source,
+                      bool poolingExtension)
     {
         if (!File.Exists(packPath) || !File.Exists(paramsPath)) return new(null, $"{source}: pack missing", null);
         VectorPackParams p;
-        try { p = VectorPackParams.Parse(File.ReadAllBytes(paramsPath)); }
+        try { p = VectorPackParams.Parse(File.ReadAllBytes(paramsPath), poolingExtension); }
         catch (Exception e) when (e is FormatException or System.Text.Json.JsonException or InvalidOperationException or NullReferenceException) { return new(null, $"{source}: params unreadable", null); }
         if (declaredModel is null || p.ModelSha256 != declaredModel || emb.ModelSha256 != declaredModel || emb.Dim != p.Dim)
             return new(null, $"{source}: model and pack mismatch", null);

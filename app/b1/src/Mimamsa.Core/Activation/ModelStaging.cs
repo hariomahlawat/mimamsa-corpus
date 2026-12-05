@@ -64,7 +64,7 @@ public static class ModelStaging
     ///   keys       the declared source digest is not the digest of the pack's OWN keys under the release's model (keys
     ///              computed with another model, or a digest that does not describe the pack).
     static (string Condition, string Why)? PackMismatch(string releaseDir, JsonObject vp, string packRel, string prmRel, string modelSha,
-                                                        VectorPackParams? first, out byte[]? prmBytes, out VectorPackParams? p)
+                                                        VectorPackParams? first, bool poolingExtension, out byte[]? prmBytes, out VectorPackParams? p)
     {
         prmBytes = null; p = null;
         var vpModel = (string?)vp["model_sha256"];
@@ -79,13 +79,16 @@ public static class ModelStaging
         {
             string? pooling = raw["pooling"] is JsonValue pv && pv.TryGetValue<string>(out var ps) ? ps : null;
             bool? normalised = raw["normalised"] is JsonValue nv && nv.TryGetValue<bool>(out var nb) ? nb : null;
-            if (pooling != VectorPackParams.Pooling) return ("embedding", $"params record pooling '{pooling}', the 2.1 format admits only '{VectorPackParams.Pooling}'");
+            if (!VectorPackParams.PoolingAllowed(pooling, poolingExtension))
+                return ("embedding", poolingExtension ? $"params record pooling '{pooling}', which the pooling-extension proposal does not admit"
+                                                      : $"params record pooling '{pooling}', the 2.1 format admits only '{VectorPackParams.Pooling}'");
             if (normalised != true) return ("embedding", "params do not record normalised vectors");
         }
-        try { p = VectorPackParams.Parse(prmBytes); }
+        try { p = VectorPackParams.Parse(prmBytes, poolingExtension); }
         catch (Exception e) when (e is FormatException or System.Text.Json.JsonException or InvalidOperationException or NullReferenceException) { p = null; return null; }
         if (p.ModelSha256 != modelSha) return ("params", $"params name model {Short(p.ModelSha256)}, the release's embedder is {Short(modelSha)}");
-        if (first is not null && (first.MaxTokens != p.MaxTokens || first.PassagePrefix != p.PassagePrefix || first.QueryPrefix != p.QueryPrefix || first.Dim != p.Dim))
+        if (first is not null && (first.MaxTokens != p.MaxTokens || first.PassagePrefix != p.PassagePrefix || first.QueryPrefix != p.QueryPrefix || first.Dim != p.Dim
+                                  || first.PoolingMode != p.PoolingMode))
             return ("embedding", "packs of one model release record different embedding parameters (max_tokens, prefixes or dimension)");
         var packPath = Path.Combine(releaseDir, packRel);
         var hdim = VectorPackFile.HeaderDim(packPath);
@@ -102,7 +105,7 @@ public static class ModelStaging
     public static ModelStagingReport VerifyAndStage(SiteLayout site, string releaseDir, TrustList trust, bool production, DateOnly today,
                                                     Func<string, IPassageEmbedder> load, IReadOnlyDictionary<string, JsonObject?> contracts,
                                                     Action<string>? log = null, Func<string, GenerationStore>? loadGeneration = null,
-                                                    Func<string, GenerationStore>? loadFilteredGeneration = null)
+                                                    Func<string, GenerationStore>? loadFilteredGeneration = null, bool poolingExtension = false)
     {
         // C16 S3 acceptance (S3-B x S3-C, as integration decision 2.2 for GenerationStaging): a vector pack is built
         // centrally over the release AS SHIPPED, so it is verified against the release as shipped, withdrawn copies
@@ -166,7 +169,7 @@ public static class ModelStaging
             var pack = vfiles.FirstOrDefault(f => ((string?)f["path"])?.EndsWith(".mimvec", StringComparison.Ordinal) == true);
             var prm = vfiles.FirstOrDefault(f => ((string?)f["path"])?.EndsWith(".params.json", StringComparison.Ordinal) == true);
             if (pack is null || prm is null) return Refuse("MODEL_VECTOR_PACK", "a vector pack lacks its .mimvec or its params");
-            var bad = PackMismatch(releaseDir, vp, (string)pack["path"]!, (string)prm["path"]!, modelSha, vpacks.Count > 0 ? vpacks[0].P : null, out var prmBytes, out var p);
+            var bad = PackMismatch(releaseDir, vp, (string)pack["path"]!, (string)prm["path"]!, modelSha, vpacks.Count > 0 ? vpacks[0].P : null, poolingExtension, out var prmBytes, out var p);
             if (bad is { Condition: "trailer" }) return Refuse("MODEL_VECTOR_PACK", $"{(string?)vp["component_id"]}: {bad.Value.Why}");
             if (bad is not null) return Refuse(PackModelMismatch, $"[{bad.Value.Condition}] {(string?)vp["component_id"]}: {bad.Value.Why}; the whole model release is refused");
             if (p is null) return Refuse("MODEL_VECTOR_PACK", "vector pack params unreadable");
@@ -226,7 +229,7 @@ public static class ModelStaging
                 target = gen;
                 var spot = B04Sampling.Effective(contracts.GetValueOrDefault("VECTOR_PACK"), VectorPackVerifier.Spot, production: false);
                 var vev = VectorPackVerifier.Verify(g, Path.Combine(releaseDir, (string)pack["path"]!), prmBytes, modelSha, (string)vp["result_digest"]!,
-                    (string)vp["source_digest"]!, id, emb, spot);
+                    (string)vp["source_digest"]!, id, emb, spot, poolingExtension);
                 packs.Add(new JsonObject { ["generation"] = gen, ["result_digest"] = (string)vp["result_digest"]!, ["evidence"] = vev.ToJson(VectorPackVerifier.Required) });
                 if (!vev.Verified(VectorPackVerifier.Required))
                     return Refuse("MODEL_VECTOR_PACK", $"the vector pack for {gen} does not verify (REFUSE_RELEASE): {string.Join("; ", vev.Issues.Take(3))}", ev);
