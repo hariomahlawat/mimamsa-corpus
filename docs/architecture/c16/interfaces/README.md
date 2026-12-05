@@ -30,6 +30,7 @@ Every interface here is an **additive contract 2.1** item:
 | 9. v7 candidate-set files (CP-1 gap 1) | [B01 §5a](B01_PRODUCER_CONSUMER_INTERFACE.md) | none (plain-text file; bound by `candidate_set_sha256`) | `accounting.candidate_set_issues` | `accounting/registers/candidate_sets/`, `accounting/candidate_set_negative/CS01–CS13` |
 | 10. Lexical-only releases and model compatibility (CP-1 gap 2) | [B06](B06_ACTIVATION_JOURNAL.md), [B04 §2](B04_COMPONENT_VERIFICATION.md) | `ACTIVATION_SCENARIO_SCHEMA.json`, `ACTIVATION_SCENARIO_OUTCOMES_SCHEMA.json` (both widened additively) | `activation.Site.model_gate`, `semantic_search_enabled`; `scenarios.py` | `activation_scenarios/SC26–SC31` |
 | 11. Kind-specific verifier reference (Stage 3 S3-B; flagged additive) | [B04 §6](B04_COMPONENT_VERIFICATION.md) | none (no schema changes; contracts unchanged and UNCALIBRATED) | `verification.py` (seeded samples, vector key and source digest, MIMVEC01, params sidecar, graph structural recheck, effective sample) | `component_verification/golden.json` |
+| 12. **Proposed, under independent review:** consumer re-projection and the producer classification supplement (OD-C16-B01-CLS-01, Stage 4) | [C21_PRODUCER_REPROJECTION_SUPPLEMENT.md](C21_PRODUCER_REPROJECTION_SUPPLEMENT.md) | `app/kbuild/schemas/PRODUCER_CLASSIFICATION_SUPPLEMENT_SCHEMA.json` | `app/kbuild/mimamsa_kbuild/reprojection.py` (consumer side; no contract code changed) | none (tests: `app/kbuild/tests/test_s4_reprojection.py`) |
 
 ## Where 2.1 governs over frozen 2.0 prose (PR #82)
 
