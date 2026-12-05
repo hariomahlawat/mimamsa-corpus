@@ -94,7 +94,7 @@ built here: the vectors ship in the intelligence release (arch §6 "model change
 | B1 `C16S3bRealModelTests` (real model; local only) | 1 passed |
 | CP-1 slice (CI) | green with the new `s3b_b04_*` journey checks |
 
-CI ids: see the PR (recorded in the final report).
+CI (code head `ec86aa4c`, all jobs green): Linux 47481045403 (pull_request), 47481043856 (push); Windows 47481045482 (pull_request), 47481043817 (push). Earlier green: Linux 46106429052, Windows 46106429110 (`bf16cb54`).
 
 ## 5. Open gates
 
