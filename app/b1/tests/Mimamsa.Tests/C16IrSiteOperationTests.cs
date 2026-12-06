@@ -71,12 +71,17 @@ public class C16IrSiteOperationTests
 
     sealed class ChildHolder(System.Diagnostics.Process p) : IDisposable
     {
-        public void Dispose()
+        bool _done;
+        public void Dispose()   // idempotent (a test may release the lock early inside its using block)
         {
-            if (p.HasExited) return;
-            p.StandardInput.WriteLine();
-            p.StandardInput.Flush();
-            p.WaitForExit(10_000);
+            if (_done) return;
+            _done = true;
+            if (!p.HasExited)
+            {
+                p.StandardInput.WriteLine();
+                p.StandardInput.Flush();
+                p.WaitForExit(10_000);
+            }
             p.Dispose();
         }
     }
