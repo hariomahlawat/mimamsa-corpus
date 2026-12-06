@@ -41,7 +41,8 @@ public class C16IrRr04ModelIdentityTests
         public void Dispose() { Ix.Release(); Site.Dispose(); TestDirs.Delete(RelDir); }
     }
 
-    /// Three releases of the SAME model.onnx: M1 (the default tokenizer), M1t (another tokenizer), M1x (with ONNX external data).
+    /// Two releases of the SAME model.onnx: M1 (the default tokenizer), M1t (another tokenizer). C16 round 3 (R3-04): a
+    /// release with ONNX external data (M1x) is refused at staging, so it is no longer part of the rig.
     static Rig NewRig(string label)
     {
         var (site, g) = C16S3bModelTests.Site(label);
@@ -50,7 +51,7 @@ public class C16IrRr04ModelIdentityTests
         var trust = TrustList.Parse(DevRegisterKey.TrustList((key, ["model"], false)));
         var gen = GenerationStore.Load(site.Root, null, TextStoreOptions.Memory, null, g);
         foreach (var (id, tok, extra) in new (string, byte[]?, Dictionary<string, byte[]>?)[]
-                 { (M1, null, null), (M1t, OtherTokenizer, null), (M1x, null, new() { ["onnx/model.onnx_data"] = ExternalData }) })
+                 { (M1, null, null), (M1t, OtherTokenizer, null) })
         {
             var rel = ModelReleaseBuilder.Write(Path.Combine(rig.RelDir, id), id, [gen], key.Sign, tokenizerBytes: tok, extraModelFiles: extra);
             var rep = ModelStaging.VerifyAndStage(site.Layout, rel, trust, false, Today, ModelReleaseBuilder.TestLoader(), S3b.Contracts());
@@ -80,7 +81,6 @@ public class C16IrRr04ModelIdentityTests
         Assert.Equal("query: ", (string?)emb["query_prefix"]);
         Assert.Equal("passage: ", (string?)emb["passage_prefix"]);
         Assert.Equal(128, (int)emb["query_max_tokens"]!);
-        Assert.Equal(Sha(ExternalData), (string?)rig.Reports[M1x].Evidence["embedder_identity"]!["onnx_external_data"]!["model.onnx_data"]);
         // and it is what is installed
         var installed = JsonNode.Parse(File.ReadAllBytes(Path.Combine(rig.Site.Layout.ModelsDir, M1t, ModelStaging.EvidenceFile)))!;
         Assert.Equal(Sha(OtherTokenizer), (string?)installed["embedder_identity"]!["tokenizer"]!["sha256"]);
@@ -132,12 +132,52 @@ public class C16IrRr04ModelIdentityTests
     public void RR04_onnx_external_data_is_part_of_the_identity()
     {
         using var rig = NewRig("rr04-extdata");
-        NotServable(rig, new HashEmbedder(ModelReleaseBuilder.ModelSha), M1x);                 // the process loads no external data
-        NotServable(rig, new HashEmbedder(ModelReleaseBuilder.ModelSha) { OnnxExternalDataSha256 = new Dictionary<string, string> { ["model.onnx_data"] = Sha("other"u8.ToArray()) } }, M1x);
         NotServable(rig, new HashEmbedder(ModelReleaseBuilder.ModelSha) { OnnxExternalDataSha256 = new Dictionary<string, string> { ["model.onnx_data"] = Sha(ExternalData) } }, M1);
-        NotServable(rig, new HashEmbedder(ModelReleaseBuilder.ModelSha) { OnnxExternalDataSha256 = null }, M1x);   // undeclared
-        var matching = new HashEmbedder(ModelReleaseBuilder.ModelSha) { OnnxExternalDataSha256 = new Dictionary<string, string> { ["model.onnx_data"] = Sha(ExternalData) } };
-        Assert.Equal("installed model " + M1x, rig.Scorer(matching, M1x).Source);
+        NotServable(rig, new HashEmbedder(ModelReleaseBuilder.ModelSha) { OnnxExternalDataSha256 = null }, M1);   // undeclared
+    }
+
+    [Fact]
+    public void R3_04_a_model_release_with_onnx_external_data_is_refused_at_staging()
+    {
+        // C16 round 3 (R3-04, pre-semantic blocker): external-data graphs are refused until their tensor references are
+        // parsed, constrained and the exact bytes loaded are bound. Nothing is installed.
+        var (site, g) = C16S3bModelTests.Site("r3-04-ext");
+        using var _ = site;
+        var key = new DevRegisterKey();
+        var gen = GenerationStore.Load(site.Root, null, TextStoreOptions.Memory, null, g);
+        var relDir = Path.Combine(site.Root, "..", Path.GetFileName(site.Root) + "-mrel");
+        try
+        {
+            var rel = ModelReleaseBuilder.Write(relDir, M1x, [gen], key.Sign, extraModelFiles: new Dictionary<string, byte[]> { ["onnx/model.onnx_data"] = ExternalData });
+            var trust = TrustList.Parse(DevRegisterKey.TrustList((key, ["model"], false)));
+            var rep = ModelStaging.VerifyAndStage(site.Layout, rel, trust, false, Today, ModelReleaseBuilder.TestLoader(), S3b.Contracts());
+            Assert.False(rep.Ok);
+            Assert.StartsWith("MODEL_EXTERNAL_DATA_UNSUPPORTED", rep.Issues[0]);
+            Assert.False(Directory.Exists(Path.Combine(site.Layout.ModelsDir, M1x)));
+            // and a loaded model that reports external data is refused even for a release without any
+            var plain = ModelReleaseBuilder.Write(Path.Combine(relDir, "plain"), M1, [gen], key.Sign);
+            var rep2 = ModelStaging.VerifyAndStage(site.Layout, plain, trust, false, Today,
+                _ => new HashEmbedder(ModelReleaseBuilder.ModelSha) { OnnxExternalDataSha256 = new Dictionary<string, string> { ["model.onnx_data"] = Sha(ExternalData) } }, S3b.Contracts());
+            Assert.False(rep2.Ok);
+            Assert.StartsWith("MODEL_SELFTEST", rep2.Issues[0]);
+        }
+        finally { TestDirs.Delete(relDir); }
+    }
+
+    [Fact]
+    public void R3_04_an_installed_identity_that_records_external_data_is_never_servable()
+    {
+        // A release staged before round 3 may record ONNX external data in its identity: serving refuses it even for a
+        // process embedder that reports exactly that external data.
+        using var rig = NewRig("r3-04-serve");
+        var evPath = Path.Combine(rig.Site.Layout.ModelsDir, M1, ModelStaging.EvidenceFile);
+        var ev = JsonNode.Parse(File.ReadAllBytes(evPath))!.AsObject();
+        ev["embedder_identity"]!["onnx_external_data"] = new JsonObject { ["model.onnx_data"] = Sha(ExternalData) };
+        File.WriteAllText(evPath, ev.ToJsonString());
+        var emb = new HashEmbedder(ModelReleaseBuilder.ModelSha) { OnnxExternalDataSha256 = new Dictionary<string, string> { ["model.onnx_data"] = Sha(ExternalData) } };
+        var ex = Assert.Throws<ModelNotServableException>(() => rig.Scorer(emb, M1));
+        Assert.Contains("external data", ex.Message);
+        Assert.Contains("refused", ex.Message);
     }
 
     [Fact]

@@ -260,4 +260,34 @@ public class C16IrRr01ModelStagingRaceTests
         Assert.Contains(c.G, cat.Model(id)!.VectorsFor);
         ActivatesAndServesSemantically(c.Site, id, c.G);
     }
+
+    // ---- C16 round 3 (R3-04): the manifest that is parsed is the exact, hash-verified signed snapshot.
+
+    [Fact]
+    public void R3_04_a_manifest_swapped_after_the_inventory_check_cannot_stage_under_the_original_signature()
+    {
+        // A valid signed model release. Between the inventory pass (every listed file hashed) and the manifest parse,
+        // the manifest on the medium is replaced by one that differs only in an unused field (the release id). The
+        // original signature must not stage the alternate id: the bytes parsed are the bytes whose hash the signed
+        // inventory lists, or staging is refused (MODEL_MANIFEST) and nothing is installed.
+        using var c = New("r3-04");
+        const string id = "M-r3-04", alt = "M-r3-04-alt";
+        var rel = c.Rel("rel", id);
+        var manifest = Path.Combine(rel, ModelStaging.Manifest);
+        var swapped = JsonNode.Parse(File.ReadAllBytes(manifest))!.AsObject();
+        swapped["release_id"] = alt;
+        int fired = 0;
+        ModelStaging.TestHook = (point, root) =>
+        {
+            if (root != c.Site.Root || point != "manifest:before-read" || Interlocked.Exchange(ref fired, 1) == 1) return;
+            File.WriteAllText(manifest, swapped.ToJsonString());
+        };
+        var rep = c.Stage(rel);
+        Assert.Equal(1, fired);
+        Assert.False(rep.Ok);
+        Assert.StartsWith("MODEL_MANIFEST", rep.Issues[0]);
+        Assert.False(Directory.Exists(Path.Combine(c.Site.Layout.ModelsDir, alt)));
+        Assert.False(Directory.Exists(Path.Combine(c.Site.Layout.ModelsDir, id)));
+        Assert.Null(new GenerationCatalog(c.Site.Layout).Model(alt));
+    }
 }

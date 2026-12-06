@@ -169,8 +169,17 @@ public static class ModelStaging
             if (Sha(Path.Combine(releaseDir, rel)) != sha) return Refuse("MODEL_INVENTORY", $"{rel} does not hash to SHA256SUMS");
         // 3. manifest
         Hook(site, "manifest:before-read");
+        // C16 round 3 (R3-04): the manifest is read ONCE; those exact bytes must hash to the signed inventory's entry and
+        // are the bytes parsed. A manifest changed on the medium after the inventory pass is refused, never used.
         JsonObject m;
-        try { m = JsonNode.Parse(File.ReadAllBytes(Path.Combine(releaseDir, Manifest)))!.AsObject(); }
+        try
+        {
+            var manifestBytes = File.ReadAllBytes(Path.Combine(releaseDir, Manifest));
+            if (!listed.TryGetValue(Manifest, out var signedManifest)) return Refuse("MODEL_MANIFEST", "the signed inventory does not list the manifest");
+            if (Convert.ToHexStringLower(SHA256.HashData(manifestBytes)) != signedManifest)
+                return Refuse("MODEL_MANIFEST", "the manifest read is not the manifest the signed inventory lists (changed after verification)");
+            m = JsonNode.Parse(manifestBytes)!.AsObject();
+        }
         catch (Exception e) when (e is System.Text.Json.JsonException or InvalidOperationException or IOException) { return Refuse("MODEL_MANIFEST", "manifest unreadable"); }
         if ((string?)m["release_class"] != "INTELLIGENCE" || (string?)m["signing_purpose"] != Purpose)
             return Refuse("MODEL_MANIFEST", "not an intelligence release signed under the `model` purpose");
@@ -274,6 +283,10 @@ public static class ModelStaging
             // C16-RR-04: the release's full embedder identity (tokenizer, ONNX external data, embedding configuration). The
             // loaded model must be using exactly the release's tokenizer and external data when it declares them.
             var identity = Identity(expectedFiles, modelSha, emb.Dim, vpacks.Count > 0 ? vpacks[0].P : null);
+            // C16 round 3 (R3-04, pre-semantic blocker): ONNX external-data graphs are refused until their tensor references
+            // are parsed and constrained and the exact bytes loaded are bound; file-name enumeration does not bind them.
+            if (identity["onnx_external_data"] is JsonObject { Count: > 0 })
+                return Refuse("MODEL_EXTERNAL_DATA_UNSUPPORTED", "the release ships ONNX external data (model.onnx*); external-data graphs are not supported for staging");
             if (LoadedIdentityProblem(identity, emb) is { } idWhy) return Refuse("MODEL_SELFTEST", "the loaded model " + idWhy);
             if (identicalRestage)
             {
@@ -496,6 +509,7 @@ public static class ModelStaging
         var tok = (string?)identity["tokenizer"]?["sha256"];
         if (emb.TokenizerSha256 is { } t && t != tok) return "uses a tokenizer that is not the release's signed tokenizer";
         if (emb.OnnxExternalDataSha256 is { } x && !SameMap(x, identity["onnx_external_data"] as JsonObject)) return "loads ONNX external data that is not the release's";
+        if (emb.OnnxExternalDataSha256 is { Count: > 0 }) return "loads ONNX external data; external-data graphs are refused (C16 round 3, R3-04)";
         return null;
     }
 
@@ -532,6 +546,10 @@ public static class ModelStaging
             if (emb.TokenizerSha256 != tok) return "the process embedder's tokenizer is not the release's tokenizer";
             if (emb.OnnxExternalDataSha256 is null) return "the process embedder does not declare its ONNX external data";
             if (!SameMap(emb.OnnxExternalDataSha256, identity["onnx_external_data"] as JsonObject)) return "the process embedder's ONNX external data is not the release's";
+            // C16 round 3 (R3-04, pre-semantic blocker): never serve an external-data graph (an identity recorded before
+            // round 3 may carry one).
+            if (emb.OnnxExternalDataSha256.Count > 0 || identity["onnx_external_data"] is JsonObject { Count: > 0 })
+                return "the release or the process embedder uses ONNX external data; external-data graphs are refused until their references are bound";
             if (identity["embedding"] is not JsonObject e) return "the release records no embedding configuration";
             if ((int?)e["dim"] != emb.Dim) return "embedding dimension differs";
             if (emb.QueryMaxTokens is null || emb.QueryPrefix is null || emb.PassagePrefix is null)
