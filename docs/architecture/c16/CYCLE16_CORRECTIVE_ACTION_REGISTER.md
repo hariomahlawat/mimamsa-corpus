@@ -63,7 +63,7 @@ Independent re-review is a separate column. It is never inferred.
   - The third failure is the `C16S3dSwapTests` rollback GC/WeakReference test. It also fails in Debug on the pre-fix code, and passes in Release (22/22 with the site-operation tests).
 - Python:
   - importer: 302 passed after the c16_b01 fixture regeneration;
-  - kbuild: 23/23 on the DELTA suites, including the new tests;
+  - kbuild: 129 passed (full suite, including the new DELTA tests);
   - contract: unchanged (only the known Windows NTFS path-hazard tests fail).
 - CI on push is the authoritative cross-platform run.
 
