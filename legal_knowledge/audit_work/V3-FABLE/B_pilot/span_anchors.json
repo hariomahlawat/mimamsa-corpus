@@ -1,0 +1,486 @@
+{
+ "note": "Anchors authored by reading the corpus text. resolve_spans.py turns each into an exact locator and hash. occ = which occurrence of the start phrase (1-based).",
+ "sources": {
+  "PD": {
+   "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+   "text_sha256": "ced12a384d78d549d5fa61d19acb8109c08e988e1bd1489c37f9062aab76f597"
+  },
+  "SKS": {
+   "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+   "text_sha256": "0037ca9954ca6d4c9e681de9e7badc081e342e1f50fa66ad8c2942f8653e4e2e"
+  },
+  "BR": {
+   "doc_id": "sc-2020-balkrishna-ram-2020insc26",
+   "text_sha256": "67c0af27ff7793311ec113f8a45f70d4b3fefc844e17306f9cb886250b679783"
+  },
+  "SNM": {
+   "doc_id": "sc-1990-s-n-mukherjee-1990insc257",
+   "text_sha256": "033cef8a3cb3bea368159dd3c12d14e33f612a79d830109ffe3bb02bbb056c3f"
+  },
+  "AFT": {
+   "doc_id": "act-armed-forces-tribunal-2007",
+   "text_sha256": "9d128ae7bede5fdea1e2dfa32d6cf2ee56b53398a0618fd64984b54ada1da6d1"
+  }
+ },
+ "spans": [
+  {
+   "id": "PD-BENCH",
+   "src": "PD",
+   "start": "[SANJAY KISHAN KAUL, B. V. NAGARATHNA",
+   "end": "AND ABHAY S. OKA, JJ.]",
+   "para": null,
+   "role": "BENCH_LINE",
+   "speaker": "reporter"
+  },
+  {
+   "id": "PD-HN1",
+   "src": "PD",
+   "start": "Held: The judgment in Major General Shri Kant Sharma",
+   "end": "Constitution by the High Court",
+   "para": null,
+   "role": "EDITORIAL_HEADNOTE",
+   "speaker": "reporter"
+  },
+  {
+   "id": "PD-TBL",
+   "src": "PD",
+   "start": "Union of India Ors. v. Major General Shri Kant Sharma",
+   "end": "not correct law.",
+   "para": null,
+   "role": "EDITORIAL_TREATMENT_TABLE",
+   "speaker": "reporter"
+  },
+  {
+   "id": "PD-ISSUE",
+   "src": "PD",
+   "start": "is whether the order passed by the Armed Forces Tribunal would be",
+   "end": "Constitution of India before any High Court.",
+   "para": "3",
+   "role": "COURT_ISSUE",
+   "speaker": "court"
+  },
+  {
+   "id": "PD-S6",
+   "src": "PD",
+   "start": "6. It was further submitted that the exclusion of judicial review",
+   "end": "because of lack of any viable alternative appeal mechanism.",
+   "para": "6",
+   "role": "PARTY_SUBMISSION",
+   "speaker": "private parties"
+  },
+  {
+   "id": "PD-S7",
+   "src": "PD",
+   "start": "legislature was conscious of the seminality of the jurisdiction under Article",
+   "end": "Article 227 of the Constitution.",
+   "para": "7",
+   "role": "PARTY_SUBMISSION",
+   "speaker": "private parties"
+  },
+  {
+   "id": "PD-S11",
+   "src": "PD",
+   "start": "In any case,",
+   "end": "court of second appeal.",
+   "para": "11",
+   "role": "PARTY_SUBMISSION",
+   "speaker": "private parties"
+  },
+  {
+   "id": "PD-S13",
+   "src": "PD",
+   "start": "judgment sought to create a complete bar to the High Court",
+   "end": "226 of the Constitution of India.",
+   "para": "13",
+   "role": "PARTY_SUBMISSION",
+   "speaker": "private parties"
+  },
+  {
+   "id": "PD-Q79",
+   "src": "PD",
+   "start": "“79. We also hold that the power vested in the High Courts to",
+   "end": "basic structure of the Constitution.",
+   "para": "14",
+   "role": "QUOTED_AUTHORITY",
+   "speaker": "L. Chandra Kumar (1997), para 79, as quoted"
+  },
+  {
+   "id": "PD-Q215",
+   "src": "PD",
+   "start": "“215. It is hence clear post L. Chandra Kumar that writ jurisdiction",
+   "end": "exercised by the High Court under Article 226.”",
+   "para": "15",
+   "role": "QUOTED_AUTHORITY",
+   "speaker": "Rojer Mathew (2019), para 215, as quoted"
+  },
+  {
+   "id": "PD-U20",
+   "src": "PD",
+   "start": "20. Learned counsel sought embargo from the High Court",
+   "end": "Discipline;",
+   "para": "20",
+   "role": "PARTY_SUBMISSION",
+   "speaker": "Union of India"
+  },
+  {
+   "id": "PD-U21",
+   "src": "PD",
+   "start": "21. The submission was that all disciplinary cases, including courts-",
+   "end": "second criminal appeal.",
+   "para": "21",
+   "role": "PARTY_SUBMISSION",
+   "speaker": "Union of India"
+  },
+  {
+   "id": "PD-C24",
+   "src": "PD",
+   "start": "The Armed Forces have their own rules and procedures,",
+   "end": "of the role performed by the Armed Forces.",
+   "para": "24",
+   "role": "COURT_REASONING",
+   "speaker": "court"
+  },
+  {
+   "id": "PD-C25",
+   "src": "PD",
+   "start": "restraint of the High Court under Article 226 of the Constitution is distinct",
+   "end": "arising from an order of the Tribunal.",
+   "para": "25",
+   "role": "COURT_REASONING",
+   "speaker": "court"
+  },
+  {
+   "id": "PD-C26a",
+   "src": "PD",
+   "start": "In our view, this should have put",
+   "end": "doubted the proposition.",
+   "para": "26",
+   "role": "COURT_REASONING",
+   "speaker": "court"
+  },
+  {
+   "id": "PD-C26b",
+   "src": "PD",
+   "start": "superintendence and control under Article 227 of the Constitution are",
+   "end": "of the Constitution.",
+   "occ": 1,
+   "para": "26",
+   "role": "COURT_REASONING",
+   "speaker": "court"
+  },
+  {
+   "id": "PD-C27",
+   "src": "PD",
+   "start": "Section 31 of the said Act is",
+   "end": "point of law of general public importance.",
+   "para": "27",
+   "role": "COURT_REASONING",
+   "speaker": "court"
+  },
+  {
+   "id": "PD-C28",
+   "src": "PD",
+   "start": "To deny the High Court to correct any",
+   "end": "would be against the constitutional scheme.",
+   "occ": 2,
+   "para": "28",
+   "role": "COURT_REASONING",
+   "speaker": "court"
+  },
+  {
+   "id": "PD-C29",
+   "src": "PD",
+   "start": "29. We believe that there is no necessity to carve out certain",
+   "end": "by the learned Additional Solicitor General.",
+   "para": "29",
+   "role": "COURT_REASONING",
+   "speaker": "court"
+  },
+  {
+   "id": "PD-C30a",
+   "src": "PD",
+   "start": "irrespective of the nature of the matter, if there is",
+   "end": "High Court can exercise its jurisdiction.",
+   "occ": 2,
+   "para": "30",
+   "role": "COURT_REASONING",
+   "speaker": "court"
+  },
+  {
+   "id": "PD-C30b",
+   "src": "PD",
+   "start": "We believe that the High",
+   "end": "by this Court.",
+   "para": "30",
+   "role": "COURT_REASONING",
+   "speaker": "court"
+  },
+  {
+   "id": "PD-C32a",
+   "src": "PD",
+   "start": "32. We have, thus, no hesitation in concluding that the judgment in",
+   "end": "the correct law",
+   "para": "32",
+   "role": "COURT_CONCLUSION",
+   "speaker": "court"
+  },
+  {
+   "id": "PD-C32b",
+   "src": "PD",
+   "start": "power under Article 226 of the Constitution by the High Court. However,",
+   "end": "enunciated.",
+   "para": "32",
+   "role": "COURT_CONCLUSION",
+   "speaker": "court"
+  },
+  {
+   "id": "PD-O33",
+   "src": "PD",
+   "start": "are not matters raising points of law of general public",
+   "end": "Courts for a decision on merits.",
+   "para": "33",
+   "role": "OPERATIVE_ORDER",
+   "speaker": "court"
+  },
+  {
+   "id": "PD-O33III",
+   "src": "PD",
+   "start": "As petitions filed under",
+   "end": "Forces Tribunal are held to be maintainable,",
+   "para": "33",
+   "role": "OPERATIVE_ORDER",
+   "speaker": "court"
+  },
+  {
+   "id": "SKS-BENCH",
+   "src": "SKS",
+   "start": "[SUDHANSU JYOTI MUKHOPADHAYA AND",
+   "end": "N.V. RAMANA, JJ.]",
+   "para": null,
+   "role": "BENCH_LINE",
+   "speaker": "reporter"
+  },
+  {
+   "id": "SKS-HN",
+   "src": "SKS",
+   "start": "Held: Right of appeal uls.30 against an order of",
+   "end": "Art.226 regarding matters related to Armed Forces",
+   "para": null,
+   "role": "EDITORIAL_HEADNOTE",
+   "speaker": "reporter"
+  },
+  {
+   "id": "SKS-C20",
+   "src": "SKS",
+   "start": "Thus, we find that there is a constitutional bar not only",
+   "end": "law relating to Armed Forces.",
+   "para": "20",
+   "role": "COURT_REASONING",
+   "speaker": "court"
+  },
+  {
+   "id": "SKS-C34i",
+   "src": "SKS",
+   "start": "(i) The power of judicial review vested in the High Court",
+   "end": "S.N. Mukherjee).",
+   "occ": 1,
+   "para": "34",
+   "role": "COURT_REASONING",
+   "speaker": "court"
+  },
+  {
+   "id": "SKS-C34iii",
+   "src": "SKS",
+   "start": "(iii) When a statutory forum is created by law for redressal",
+   "end": "ignoring the statutory dispensation.",
+   "occ": 1,
+   "para": "34",
+   "role": "COURT_REASONING",
+   "speaker": "court"
+  },
+  {
+   "id": "SKS-C34iv",
+   "src": "SKS",
+   "start": "(iv) The High Court will not entertain a petition under Article",
+   "end": "itself contains a mechanism for redressal of grievance.",
+   "occ": 1,
+   "para": "34",
+   "role": "COURT_REASONING",
+   "speaker": "court"
+  },
+  {
+   "id": "SKS-C37",
+   "src": "SKS",
+   "start": "Therefore, it is always desirable for",
+   "end": "as referred to above, which is binding on the High Court under",
+   "para": "37",
+   "role": "COURT_REASONING",
+   "speaker": "court"
+  },
+  {
+   "id": "SKS-C38",
+   "src": "SKS",
+   "start": "we are of the view that Delhi High Court was not",
+   "end": "justified in entertaining the petition under Article 226 of the",
+   "para": "38",
+   "role": "COURT_CONCLUSION",
+   "speaker": "court"
+  },
+  {
+   "id": "SKS-O39",
+   "src": "SKS",
+   "start": "persons are given liberty to avail the remedy under Section",
+   "end": "31 of the Act",
+   "para": "39",
+   "role": "OPERATIVE_ORDER",
+   "speaker": "court"
+  },
+  {
+   "id": "BR-BENCH",
+   "src": "BR",
+   "start": "[DEEPAK GUPTA AND ANIRUDDHA BOSE, JJ.]",
+   "end": "JJ.]",
+   "para": null,
+   "role": "BENCH_LINE",
+   "speaker": "reporter"
+  },
+  {
+   "id": "BR-HN-ISSUE",
+   "src": "BR",
+   "start": "ss. 14(1) and 34 – Transfer of pending cases to Armed forces",
+   "end": "can be transferred to the Armed Forces",
+   "para": null,
+   "role": "EDITORIAL_HEADNOTE",
+   "speaker": "reporter"
+  },
+  {
+   "id": "BR-HN10",
+   "src": "BR",
+   "start": "may and can exercise its extraordinary writ jurisdiction even",
+   "end": "against the orders of AFT.",
+   "para": null,
+   "role": "EDITORIAL_HEADNOTE",
+   "speaker": "reporter"
+  },
+  {
+   "id": "BR-S9",
+   "src": "BR",
+   "start": "She contends",
+   "end": "the AFT exercises all the powers of the High Court.",
+   "para": "9",
+   "role": "PARTY_SUBMISSION",
+   "speaker": "appellant"
+  },
+  {
+   "id": "BR-C10open",
+   "src": "BR",
+   "start": "We are not going into",
+   "end": "jurisdiction of a High Court under Article 227 of the Constitution",
+   "para": "10",
+   "role": "COURT_RESERVATION",
+   "speaker": "court"
+  },
+  {
+   "id": "BR-C10a",
+   "src": "BR",
+   "start": "there can be no manner of doubt that the High Court can exercise its",
+   "end": "writ jurisdiction even in respect of orders passed by the AFT.",
+   "para": "10",
+   "role": "COURT_REASONING",
+   "speaker": "court"
+  },
+  {
+   "id": "BR-C10slip",
+   "src": "BR",
+   "start": "a given circumstance, the High Court may and can exercise its",
+   "end": "extraordinary writ jurisdiction even against the orders of the High Court.",
+   "para": "10",
+   "role": "COURT_REASONING",
+   "speaker": "court"
+  },
+  {
+   "id": "BR-C13a",
+   "src": "BR",
+   "start": "This is a judgment by two judges and obviously it cannot overrule the",
+   "end": "judgment of the Constitution Bench in L. Chandra Kumar (supra).",
+   "para": "13",
+   "role": "COURT_REASONING",
+   "speaker": "court"
+  },
+  {
+   "id": "BR-Q36",
+   "src": "BR",
+   "start": "“36. The aforesaid decisions rendered by this Court can be",
+   "end": "summarised as follows:",
+   "para": "13",
+   "role": "QUOTED_AUTHORITY",
+   "speaker": "Shri Kant Sharma (2015), as quoted"
+  },
+  {
+   "id": "BR-C13b",
+   "src": "BR",
+   "start": "We have our doubt, with",
+   "end": "Constitution Bench.",
+   "para": "13",
+   "role": "COURT_REASONING",
+   "speaker": "court"
+  },
+  {
+   "id": "BR-C14a",
+   "src": "BR",
+   "start": "The rule of alternative remedy is a",
+   "end": "rule of discretion and not a rule of jurisdiction.",
+   "occ": 2,
+   "para": "14",
+   "role": "COURT_REASONING",
+   "speaker": "court"
+  },
+  {
+   "id": "BR-C14b",
+   "src": "BR",
+   "start": "There may be cases where the High Court would be",
+   "end": "committed by the AFT.",
+   "occ": 2,
+   "para": "14",
+   "role": "COURT_REASONING",
+   "speaker": "court"
+  },
+  {
+   "id": "BR-C14c",
+   "src": "BR",
+   "start": "There cannot",
+   "end": "entertain such writ petitions",
+   "occ": 2,
+   "para": "14",
+   "role": "COURT_REASONING",
+   "speaker": "court"
+  },
+  {
+   "id": "SNM-C",
+   "src": "SNM",
+   "start": "can grant appropriate relief if the said proceedings have resulted",
+   "end": "or any error of law apparent on the face of the record.",
+   "para": null,
+   "role": "COURT_REASONING",
+   "speaker": "court"
+  },
+  {
+   "id": "AFT-14",
+   "src": "AFT",
+   "start": "14. Jurisdiction, powers and authority in service matters.—(1) Save as otherwise expressly",
+   "end": "in relation to all\nservice matters.",
+   "para": "s.14(1)",
+   "role": "STATUTE_TEXT",
+   "speaker": "Parliament"
+  },
+  {
+   "id": "AFT-31",
+   "src": "AFT",
+   "start": "31. Leave to appeal.—(1) An appeal to the Supreme Court shall lie with the leave of the Tribunal;",
+   "end": "which ought to be considered by that Court.",
+   "para": "s.31(1)",
+   "role": "STATUTE_TEXT",
+   "speaker": "Parliament"
+  }
+ ]
+}

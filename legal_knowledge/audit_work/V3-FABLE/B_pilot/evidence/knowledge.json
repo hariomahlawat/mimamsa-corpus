@@ -1,0 +1,606 @@
+{
+ "schema": "mimamsa.v3.fable.pilot-knowledge/1",
+ "status": "RESEARCH_CANDIDATE. Authored by the lead research agent from the corpus text. Not legally reviewed. No AUTH-LEDGER effect.",
+ "issue": {
+  "issue_id": "ISSUE-AFT-WRIT",
+  "question": "May a High Court exercise jurisdiction under Article 226 or Article 227 of the Constitution over an order of the Armed Forces Tribunal, and subject to what limits?",
+  "why_chosen": "It needs a statute, three Supreme Court decisions of different bench strength, a proposition that was accepted and later held not to be correct law, authorities that are relied on but not held in the corpus, party submissions that read like findings, and a sub-question the judgments leave open."
+ },
+ "sources": [
+  {
+   "source_id": "SRC-AFT",
+   "doc_id": "act-armed-forces-tribunal-2007",
+   "kind": "statute",
+   "title": "Armed Forces Tribunal Act 2007",
+   "held": true,
+   "bench_strength": null,
+   "decided": null,
+   "in_force_from": "2008-06-15",
+   "in_force_from_evidence": "Parashotam Dass para 2 states the Act came into being with effect from 15.06.2008; the appointed-day notification is held separately and was not read for this pilot"
+  },
+  {
+   "source_id": "SRC-SNM",
+   "doc_id": "sc-1990-s-n-mukherjee-1990insc257",
+   "kind": "judgment",
+   "title": "S.N. Mukherjee v. Union of India",
+   "held": true,
+   "bench_strength": 5,
+   "bench_strength_basis": "Described as a Constitution Bench in Parashotam Dass para 29; the bench line of the held copy was not parsed (poor OCR on page 1)",
+   "decided": "1990-08-28"
+  },
+  {
+   "source_id": "SRC-LCK",
+   "doc_id": null,
+   "kind": "judgment",
+   "title": "L. Chandra Kumar v. Union of India",
+   "held": false,
+   "bench_strength": 7,
+   "bench_strength_basis": "Parashotam Dass para 26: 'a Bench of seven Judges'",
+   "decided": "1997-03-18",
+   "decided_basis": "independent source check, MEDIUM confidence"
+  },
+  {
+   "source_id": "SRC-SKS",
+   "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+   "kind": "judgment",
+   "title": "Union of India v. Major General Shri Kant Sharma",
+   "held": true,
+   "bench_strength": 2,
+   "bench_evidence_span": "SKS-BENCH",
+   "decided": "2015-03-11"
+  },
+  {
+   "source_id": "SRC-RM",
+   "doc_id": null,
+   "kind": "judgment",
+   "title": "Rojer Mathew v. South Indian Bank Ltd",
+   "held": false,
+   "bench_strength": 5,
+   "bench_strength_basis": "Parashotam Dass para 15: 'five-Judges' Bench'",
+   "decided": "2019-11-13",
+   "decided_basis": "independent source check, MEDIUM confidence"
+  },
+  {
+   "source_id": "SRC-BR",
+   "doc_id": "sc-2020-balkrishna-ram-2020insc26",
+   "kind": "judgment",
+   "title": "Balkrishna Ram v. Union of India",
+   "held": true,
+   "bench_strength": 2,
+   "bench_evidence_span": "BR-BENCH",
+   "decided": "2020-01-09"
+  },
+  {
+   "source_id": "SRC-PD",
+   "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+   "kind": "judgment",
+   "title": "Union of India v. Parashotam Dass",
+   "held": true,
+   "bench_strength": 3,
+   "bench_evidence_span": "PD-BENCH",
+   "decided": "2023-03-21"
+  }
+ ],
+ "propositions": [
+  {
+   "prop_id": "P-SKS-1",
+   "source": "SRC-SKS",
+   "kind": "COURT",
+   "sub_issue": "ART226_ENTERTAIN",
+   "statement": "A High Court should not entertain a petition under Article 226 against an order of the Armed Forces Tribunal where the statutory route of appeal under sections 30 and 31 of the 2007 Act is available.",
+   "support": [
+    "SKS-C34iii",
+    "SKS-C34iv",
+    "SKS-C37",
+    "SKS-C38"
+   ],
+   "polarity": "RESTRICTS"
+  },
+  {
+   "prop_id": "P-SKS-2",
+   "source": "SRC-SKS",
+   "kind": "COURT",
+   "sub_issue": "ART226_POWER",
+   "statement": "The power of judicial review under Article 226 is a basic feature of the Constitution and the 2007 Act cannot override or curtail it.",
+   "support": [
+    "SKS-C34i"
+   ],
+   "polarity": "PRESERVES"
+  },
+  {
+   "prop_id": "P-SKS-HN",
+   "source": "SRC-SKS",
+   "kind": "EDITORIAL",
+   "sub_issue": "ART226_POWER",
+   "statement": "Sections 30 and 31 and Article 136(2) bar the jurisdiction of the High Court under Article 226 in armed forces matters.",
+   "support": [
+    "SKS-HN"
+   ],
+   "polarity": "RESTRICTS",
+   "note": "Reporter's headnote. It uses the word 'bar'; the judgment body (P-SKS-2, para 34(i)) says the jurisdiction cannot be curtailed and speaks of not entertaining. The headnote is not the Court's text."
+  },
+  {
+   "prop_id": "P-SKS-O",
+   "source": "SRC-SKS",
+   "kind": "COURT_ORDER",
+   "sub_issue": "ART226_ENTERTAIN",
+   "statement": "Aggrieved persons were left to the remedy under section 30 with leave under section 31.",
+   "support": [
+    "SKS-O39"
+   ],
+   "polarity": "RESTRICTS"
+  },
+  {
+   "prop_id": "P-SKS-227",
+   "source": "SRC-SKS",
+   "kind": "COURT",
+   "sub_issue": "ART227",
+   "statement": "There is a constitutional bar under Article 227(4), as under Article 136(2), with regard to entertaining any determination or order passed by a court or tribunal under a law relating to the Armed Forces.",
+   "support": [
+    "SKS-C20"
+   ],
+   "polarity": "RESTRICTS",
+   "note": "Missed in the lead author's first extraction. Found by an independent extraction trial and confirmed against the text; see knowledge_log seq 7."
+  },
+  {
+   "prop_id": "P-BR-1",
+   "source": "SRC-BR",
+   "kind": "COURT",
+   "sub_issue": "ART226_POWER",
+   "ratio_status": "UNDETERMINED",
+   "statement": "A High Court can exercise its writ jurisdiction in respect of orders of the Armed Forces Tribunal; the rule of alternative remedy is one of discretion, not of jurisdiction, and there cannot be a blanket ban.",
+   "support": [
+    "BR-C10a",
+    "BR-C14a",
+    "BR-C14b",
+    "BR-C14c"
+   ],
+   "polarity": "PRESERVES",
+   "note": "The question for decision in Balkrishna Ram was transfer of a pending intra-court appeal under section 34 (BR-HN-ISSUE). Whether these passages are ratio or obiter is a legal judgement this pilot does not make."
+  },
+  {
+   "prop_id": "P-BR-2",
+   "source": "SRC-BR",
+   "kind": "COURT",
+   "sub_issue": "ART226_ENTERTAIN",
+   "statement": "A two-judge bench doubted the correctness of directions (iii) and (iv) in Shri Kant Sharma as running counter to L. Chandra Kumar, and noted that a two-judge decision cannot overrule a Constitution Bench.",
+   "support": [
+    "BR-C13a",
+    "BR-C13b"
+   ],
+   "polarity": "PRESERVES"
+  },
+  {
+   "prop_id": "P-BR-227",
+   "source": "SRC-BR",
+   "kind": "COURT_RESERVATION",
+   "sub_issue": "ART227",
+   "statement": "The Court expressly did not go into whether the Tribunal is amenable to the supervisory jurisdiction of a High Court under Article 227.",
+   "support": [
+    "BR-C10open"
+   ],
+   "polarity": "OPEN"
+  },
+  {
+   "prop_id": "P-BR-SLIP",
+   "source": "SRC-BR",
+   "kind": "COURT",
+   "sub_issue": "ART226_POWER",
+   "statement": "A High Court may exercise its extraordinary writ jurisdiction even against the orders of the High Court.",
+   "support": [
+    "BR-C10slip"
+   ],
+   "polarity": "PRESERVES",
+   "note": "Verbatim from para 10. Withdrawn as a textual slip; see knowledge_log seq 6."
+  },
+  {
+   "prop_id": "P-BR-SUB",
+   "source": "SRC-BR",
+   "kind": "SUBMISSION",
+   "sub_issue": "ART226_POWER",
+   "statement": "The appellant contended that the Tribunal exercises all the powers of the High Court.",
+   "support": [
+    "BR-S9"
+   ],
+   "polarity": "RESTRICTS"
+  },
+  {
+   "prop_id": "P-PD-1",
+   "source": "SRC-PD",
+   "kind": "COURT",
+   "sub_issue": "ART226_ENTERTAIN",
+   "statement": "Shri Kant Sharma does not lay down the correct law; there is no per se restriction on the exercise of power under Article 226 by a High Court over an order of the Armed Forces Tribunal.",
+   "support": [
+    "PD-C32a",
+    "PD-C32b",
+    "PD-C26a"
+   ],
+   "polarity": "PRESERVES"
+  },
+  {
+   "prop_id": "P-PD-2",
+   "source": "SRC-PD",
+   "kind": "COURT",
+   "sub_issue": "ART226_SCOPE",
+   "statement": "Irrespective of the nature of the matter, the High Court can exercise its jurisdiction where there is denial of a fundamental right under Part III, a jurisdictional error, or an error apparent on the face of the record.",
+   "support": [
+    "PD-C30a"
+   ],
+   "polarity": "PRESERVES"
+  },
+  {
+   "prop_id": "P-PD-3",
+   "source": "SRC-PD",
+   "kind": "COURT",
+   "sub_issue": "ART226_SCOPE",
+   "statement": "The High Court's self-restraint is distinct from an embargo: courts have been circumspect in interfering where jurisdiction was properly exercised in accordance with the norms of the Armed Forces, and the High Court does not re-appreciate evidence as a second appeal.",
+   "support": [
+    "PD-C24",
+    "PD-C25",
+    "PD-C30b"
+   ],
+   "polarity": "QUALIFIES"
+  },
+  {
+   "prop_id": "P-PD-4",
+   "source": "SRC-PD",
+   "kind": "COURT",
+   "sub_issue": "ART226_SCOPE",
+   "statement": "The Court declined to carve out categories of cases (courts of inquiry, courts-martial and discipline, pension, and others) from judicial review under Article 226.",
+   "support": [
+    "PD-C29"
+   ],
+   "polarity": "PRESERVES"
+  },
+  {
+   "prop_id": "P-PD-5",
+   "source": "SRC-PD",
+   "kind": "COURT",
+   "sub_issue": "ART226_ENTERTAIN",
+   "statement": "Section 31 is restrictive because an appeal to the Supreme Court lies only on a point of law of general public importance; denying High Court correction of Tribunal error would be against the constitutional scheme.",
+   "support": [
+    "PD-C27",
+    "PD-C28"
+   ],
+   "polarity": "PRESERVES"
+  },
+  {
+   "prop_id": "P-PD-227",
+   "source": "SRC-PD",
+   "kind": "COURT",
+   "sub_issue": "ART227",
+   "statement": "Superintendence and control under Article 227 are somewhat distinct from judicial review under Article 226.",
+   "support": [
+    "PD-C26b"
+   ],
+   "polarity": "OPEN",
+   "note": "States a distinction. Does not say whether Article 227 superintendence is available over the Tribunal."
+  },
+  {
+   "prop_id": "P-PD-O",
+   "source": "SRC-PD",
+   "kind": "COURT_ORDER",
+   "sub_issue": "ART226_ENTERTAIN",
+   "statement": "Matters that High Courts had disposed of as not maintainable in view of Shri Kant Sharma were remanded to the High Courts for decision on merits; petitions under Article 226 against Tribunal orders are held maintainable.",
+   "support": [
+    "PD-O33",
+    "PD-O33III"
+   ],
+   "polarity": "PRESERVES"
+  },
+  {
+   "prop_id": "P-PD-HN",
+   "source": "SRC-PD",
+   "kind": "EDITORIAL",
+   "sub_issue": "ART226_ENTERTAIN",
+   "statement": "Headnote restating that Shri Kant Sharma does not lay down the correct law.",
+   "support": [
+    "PD-HN1",
+    "PD-TBL"
+   ],
+   "polarity": "PRESERVES"
+  },
+  {
+   "prop_id": "P-PD-SUB-U",
+   "source": "SRC-PD",
+   "kind": "SUBMISSION",
+   "sub_issue": "ART226_SCOPE",
+   "statement": "The Union sought an embargo on High Court jurisdiction under Article 226 in listed categories, including all disciplinary and court-martial cases.",
+   "support": [
+    "PD-U20",
+    "PD-U21"
+   ],
+   "polarity": "RESTRICTS",
+   "disposition": "REJECTED_BY_COURT",
+   "disposition_support": [
+    "PD-C29"
+   ]
+  },
+  {
+   "prop_id": "P-PD-SUB-RELUCTANT",
+   "source": "SRC-PD",
+   "kind": "SUBMISSION",
+   "sub_issue": "ART226_SCOPE",
+   "statement": "High Courts have been reluctant to entertain writ petitions against orders under section 15 and have refused to become a court of second appeal.",
+   "support": [
+    "PD-S11"
+   ],
+   "polarity": "QUALIFIES",
+   "note": "Appears in the section headed 'Submissions on behalf of the private parties'. It reads like a finding. It is counsel's argument."
+  },
+  {
+   "prop_id": "P-PD-SUB-BAR",
+   "source": "SRC-PD",
+   "kind": "SUBMISSION",
+   "sub_issue": "ART226_POWER",
+   "statement": "Shri Kant Sharma sought to create a complete bar to the High Court's power under Article 226.",
+   "support": [
+    "PD-S13"
+   ],
+   "polarity": "RESTRICTS",
+   "note": "Counsel's characterisation of Shri Kant Sharma. Compare P-SKS-2."
+  },
+  {
+   "prop_id": "P-PD-SUB-14",
+   "source": "SRC-PD",
+   "kind": "SUBMISSION",
+   "sub_issue": "ART226_POWER",
+   "statement": "Section 14 expressly saves the High Court's jurisdiction under Articles 226 and 227.",
+   "support": [
+    "PD-S7"
+   ],
+   "polarity": "PRESERVES"
+  },
+  {
+   "prop_id": "P-RM-215",
+   "source": "SRC-RM",
+   "kind": "QUOTED",
+   "sub_issue": "ART227",
+   "via": "SRC-PD",
+   "statement": "Article 226 jurisdiction is not limited in armed forces disputes; the ouster in Article 227(4) operates only as to administrative supervision and not judicial review; Article 136(2) does not prohibit an appeal to the Supreme Court from a High Court's decision under Article 226.",
+   "support": [
+    "PD-Q215"
+   ],
+   "polarity": "PRESERVES",
+   "note": "Known only as quoted in Parashotam Dass para 15, inside the private parties' submissions. Parashotam Dass lists Rojer Mathew as followed. The source itself is not held, so its context was not read.",
+   "also_sub_issues": [
+    "ART226_ENTERTAIN",
+    "ART226_POWER"
+   ]
+  },
+  {
+   "prop_id": "P-LCK-79",
+   "source": "SRC-LCK",
+   "kind": "QUOTED",
+   "sub_issue": "ART226_POWER",
+   "via": "SRC-PD",
+   "statement": "The power of High Courts to exercise judicial superintendence over decisions of all courts and tribunals within their jurisdiction is part of the basic structure.",
+   "support": [
+    "PD-Q79"
+   ],
+   "polarity": "PRESERVES",
+   "note": "Known only as quoted in Parashotam Dass para 14. Source not held.",
+   "also_sub_issues": [
+    "ART226_ENTERTAIN"
+   ]
+  },
+  {
+   "prop_id": "P-SNM-1",
+   "source": "SRC-SNM",
+   "kind": "COURT",
+   "sub_issue": "ART226_SCOPE",
+   "statement": "In respect of court-martial proceedings the courts can grant appropriate relief where the proceedings resulted in denial of fundamental rights, or suffer from a jurisdictional error or an error of law apparent on the face of the record.",
+   "support": [
+    "SNM-C"
+   ],
+   "polarity": "PRESERVES"
+  },
+  {
+   "prop_id": "P-AFT-14",
+   "source": "SRC-AFT",
+   "kind": "STATUTE",
+   "sub_issue": "ART226_POWER",
+   "statement": "Section 14(1) vests in the Tribunal the jurisdiction of all courts in service matters except the Supreme Court or a High Court exercising jurisdiction under Articles 226 and 227.",
+   "support": [
+    "AFT-14"
+   ],
+   "polarity": "PRESERVES"
+  },
+  {
+   "prop_id": "P-AFT-31",
+   "source": "SRC-AFT",
+   "kind": "STATUTE",
+   "sub_issue": "ART226_ENTERTAIN",
+   "statement": "Section 31(1): an appeal to the Supreme Court lies with leave, granted only on a certified point of law of general public importance or where the Supreme Court considers the point ought to be considered.",
+   "support": [
+    "AFT-31"
+   ],
+   "polarity": "NEUTRAL"
+  }
+ ],
+ "treatments": [
+  {
+   "treatment_id": "T-1",
+   "by_prop": "P-BR-2",
+   "by_source": "SRC-BR",
+   "target_prop": "P-SKS-1",
+   "type": "DOUBTED",
+   "effective": "2020-01-09",
+   "support": [
+    "BR-C13b"
+   ]
+  },
+  {
+   "treatment_id": "T-2",
+   "by_prop": "P-PD-1",
+   "by_source": "SRC-PD",
+   "target_prop": "P-SKS-1",
+   "type": "HELD_NOT_CORRECT_LAW",
+   "effective": "2023-03-21",
+   "support": [
+    "PD-C32a"
+   ]
+  },
+  {
+   "treatment_id": "T-3",
+   "by_prop": "P-PD-1",
+   "by_source": "SRC-PD",
+   "target_prop": "P-SKS-O",
+   "type": "HELD_NOT_CORRECT_LAW",
+   "effective": "2023-03-21",
+   "support": [
+    "PD-C32a",
+    "PD-O33"
+   ]
+  },
+  {
+   "treatment_id": "T-4",
+   "by_prop": "P-PD-4",
+   "by_source": "SRC-PD",
+   "target_prop": "P-PD-SUB-U",
+   "type": "SUBMISSION_REJECTED",
+   "effective": "2023-03-21",
+   "support": [
+    "PD-C29"
+   ]
+  },
+  {
+   "treatment_id": "T-5",
+   "by_prop": "P-PD-1",
+   "by_source": "SRC-PD",
+   "target_prop": "P-SKS-227",
+   "type": "NEGATIVE_SCOPE_UNCERTAIN",
+   "effective": "2023-03-21",
+   "support": [
+    "PD-C32a",
+    "PD-C26b"
+   ],
+   "note": "Parashotam Dass holds that Shri Kant Sharma does not lay down the correct law, in the context of Article 226. It says Article 227 superintendence is 'somewhat distinct' and does not say whether the Article 227(4) statement survives."
+  }
+ ],
+ "known_gaps": [
+  {
+   "gap_id": "G-1",
+   "what": "L. Chandra Kumar (1997) is not held. Its paragraphs 62 and 79 are known only as quoted in Parashotam Dass.",
+   "effect": "Propositions resting on it are second-hand."
+  },
+  {
+   "gap_id": "G-2",
+   "what": "Rojer Mathew (2019) is not held. Paragraph 215 is known only as quoted in Parashotam Dass. Shri Kant Sharma para 20 states an Article 227(4) bar; Parashotam Dass does not say in terms whether that statement survives.",
+   "effect": "The Article 227 sub-question is unsettled on the held text."
+  },
+  {
+   "gap_id": "G-3",
+   "what": "No Supreme Court decision after 21 March 2023 treating Parashotam Dass was found by web search; the Court's own search portals were not queried.",
+   "effect": "Current status of P-PD-1 is 'no later treatment found', not 'confirmed good law'."
+  },
+  {
+   "gap_id": "G-4",
+   "what": "Whether a High Court order that became final between 2015 and 2023, dismissing a writ as not maintainable on Shri Kant Sharma, can be reopened is not addressed in the held judgments. Parashotam Dass remanded only matters pending before the Supreme Court.",
+   "effect": "Abstain."
+  },
+  {
+   "gap_id": "G-5",
+   "what": "The phrase 'in respect of matters of self-discipline, the principles already stand enunciated' (Parashotam Dass para 32) is not explained in the judgment.",
+   "effect": "Its scope is uncertain; needs a legal adviser."
+  },
+  {
+   "gap_id": "G-6",
+   "what": "High Court decisions applying Parashotam Dass (2023 to 2026) in the corpus were not surveyed; corpus text download was incomplete at the time of the pilot.",
+   "effect": "How High Courts apply the discretion in practice is not evidenced here."
+  }
+ ],
+ "pilot_questions": [
+  {
+   "q": "PQ1",
+   "sub_issue": "ART226_ENTERTAIN",
+   "as_of": "2016-06-01",
+   "known_as_of": null,
+   "ask": "In June 2016, could a High Court entertain an Article 226 petition against a Tribunal order?"
+  },
+  {
+   "q": "PQ2",
+   "sub_issue": "ART226_ENTERTAIN",
+   "as_of": "2021-06-01",
+   "known_as_of": null,
+   "ask": "The same question in June 2021, after Balkrishna Ram and Rojer Mathew."
+  },
+  {
+   "q": "PQ3",
+   "sub_issue": "ART226_ENTERTAIN",
+   "as_of": "2024-06-01",
+   "known_as_of": null,
+   "ask": "The same question in June 2024, after Parashotam Dass."
+  },
+  {
+   "q": "PQ4",
+   "sub_issue": "ART226_SCOPE",
+   "as_of": "2024-06-01",
+   "known_as_of": null,
+   "ask": "On what grounds, and with what restraint, may the High Court interfere?"
+  },
+  {
+   "q": "PQ5",
+   "sub_issue": "ART227",
+   "as_of": "2024-06-01",
+   "known_as_of": null,
+   "ask": "May a High Court exercise superintendence under Article 227 over the Tribunal? (current knowledge)"
+  },
+  {
+   "q": "PQ5a",
+   "sub_issue": "ART227",
+   "as_of": "2024-06-01",
+   "known_as_of": "2026-12-06T12:00:00Z",
+   "ask": "The Article 227 question as this pilot answered it before the independent trial found Shri Kant Sharma para 20."
+  },
+  {
+   "q": "PQ5b",
+   "sub_issue": "ART227",
+   "as_of": "2016-06-01",
+   "known_as_of": null,
+   "ask": "The Article 227 question put for June 2016."
+  },
+  {
+   "q": "PQ6",
+   "sub_issue": "REOPEN_FINAL_ORDERS",
+   "as_of": "2024-06-01",
+   "known_as_of": null,
+   "ask": "Can a writ dismissed as not maintainable in 2016, never appealed, be reopened after Parashotam Dass?"
+  },
+  {
+   "q": "PQ7",
+   "sub_issue": "ART226_ENTERTAIN",
+   "as_of": "2024-06-01",
+   "known_as_of": "2026-12-01T12:00:00Z",
+   "ask": "PQ3 as this system would have answered it when it held only Shri Kant Sharma."
+  },
+  {
+   "q": "PQ8",
+   "sub_issue": "ART226_POWER",
+   "as_of": "2016-06-01",
+   "known_as_of": "2026-12-01T12:00:00Z",
+   "ask": "Does the 2007 Act bar Article 226? As answered before the headnote mis-attribution was corrected."
+  },
+  {
+   "q": "PQ9",
+   "sub_issue": "ART226_POWER",
+   "as_of": "2016-06-01",
+   "known_as_of": null,
+   "ask": "The same, after correction."
+  },
+  {
+   "q": "PQ10",
+   "sub_issue": "ART226_ENTERTAIN",
+   "as_of": "2005-01-01",
+   "known_as_of": null,
+   "ask": "The question put for a date before the Act was in force."
+  },
+  {
+   "q": "PQ11",
+   "sub_issue": "ART226_ENTERTAIN",
+   "as_of": "2012-01-01",
+   "known_as_of": null,
+   "ask": "The question put for 2012, before any held decision on the point."
+  }
+ ]
+}

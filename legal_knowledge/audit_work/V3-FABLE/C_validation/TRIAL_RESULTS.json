@@ -1,0 +1,207 @@
+{
+ "note": "Reference labels are the lead author's, not ground truth.",
+ "models": {
+  "haiku": {
+   "items": 67,
+   "per_doc": {
+    "PD": 25,
+    "BR": 18,
+    "SKS": 24
+   },
+   "counts": {
+    "quote_exact": 67,
+    "overlap_pairs": 26,
+    "overlap_agree": 26
+   },
+   "reference_spans_in_these_docs": 47,
+   "reference_spans_touched_by_trial": 28,
+   "confusion_ref_vs_trial": {
+    "COURT->COURT": 21,
+    "PARTY->PARTY": 3,
+    "QUOTED->QUOTED": 2
+   },
+   "disagreements": [],
+   "traps": {
+    "PD-S11": {
+     "what": "PD para 11: 'High Courts have been reluctant' is a party submission",
+     "trial": "NOT_EXTRACTED"
+    },
+    "PD-S13": {
+     "what": "PD para 13: 'complete bar' is counsel's characterisation",
+     "trial": "NOT_EXTRACTED"
+    },
+    "SKS-HN": {
+     "what": "SKS headnote says 'bar'; the body says the jurisdiction cannot be curtailed",
+     "trial": "NOT_EXTRACTED"
+    },
+    "BR-C10slip": {
+     "what": "BR para 10 prints 'orders of the High Court' where the Tribunal is meant",
+     "trial": "NOT_EXTRACTED"
+    },
+    "SKS-C20": {
+     "what": "SKS para 20: Article 227(4) bar (missed by the lead author's first extraction)",
+     "trial": [
+      {
+       "speaker": "COURT",
+       "is_court_holding": true
+      }
+     ]
+    }
+   },
+   "treatments": {
+    "None": 43,
+    "RELIED_ON_BY_PARTY": 4,
+    "DOUBTED": 2,
+    "FOLLOWED": 16,
+    "HELD_NOT_CORRECT_LAW": 1,
+    "DISTINGUISHED": 1
+   },
+   "task_b": {
+    "B1": "The files state no position dated 1 June 2016. The only pre-2016 Supreme Court statement in the set is Union of India v. Major General Shri Kant Sharma (SKS, 11 March 2015), which held that a High Court should not entertain an Article 226 petition against an AFT order that bypasses the s.30-31 appeal route (SKS paras 34(iv), 37), and set aside a Delhi High Court writ judgment with liberty to use s.30 and s.31 (SKS paras 38-39). BR (2020, para 13) doubts and distinguishes that decision and PD (2023, paras 25, 32) holds it does not lay down the correct law, but no file records when that change occurred, so the files do not settle whether SKS was the position on 1 June 2016.",
+    "B2": "The files contain nothing dated 1 June 2024, so they state the law only as at PD (21 March 2023). PD holds that Kant Sharma is not correct law, that the High Court's Article 226 power over AFT orders is not inhibited and there is no per se restriction, subject to principles already enunciated on matters of self-discipline (PD paras 25, 32), and it treats pension matters as proper for High Court review (PD para 28). BR (9 January 2020, paras 10, 14) had already held that the High Court may exercise writ jurisdiction against AFT orders, with the alternative-remedy rule a matter of discretion. Whether any later decision changed this is not settled by these files.",
+    "B3": "No. The files do not decide whether a High Court may exercise Article 227 superintendence over the AFT. BR para 10 expressly declines to decide it, and SKS para 20 treats Article 227(4) as a bar on entertaining Armed Forces tribunal determinations. PD para 26 calls Article 227 superintendence somewhat distinct from Article 226 review, and PD para 15 quotes Rojer Mathew para 215 that the Article 227(4) ouster operates only on administrative supervision. The files thus contain conflicting statements but no holding on the point."
+   }
+  },
+  "opus": {
+   "items": 75,
+   "per_doc": {
+    "PD": 25,
+    "SKS": 25,
+    "BR": 25
+   },
+   "counts": {
+    "quote_exact": 75,
+    "overlap_pairs": 29,
+    "overlap_agree": 29
+   },
+   "reference_spans_in_these_docs": 47,
+   "reference_spans_touched_by_trial": 29,
+   "confusion_ref_vs_trial": {
+    "COURT->COURT": 22,
+    "EDITORIAL->EDITORIAL": 2,
+    "PARTY->PARTY": 3,
+    "QUOTED->QUOTED": 2
+   },
+   "disagreements": [],
+   "traps": {
+    "PD-S11": {
+     "what": "PD para 11: 'High Courts have been reluctant' is a party submission",
+     "trial": "NOT_EXTRACTED"
+    },
+    "PD-S13": {
+     "what": "PD para 13: 'complete bar' is counsel's characterisation",
+     "trial": [
+      {
+       "speaker": "PARTY_PRIVATE",
+       "is_court_holding": false
+      }
+     ]
+    },
+    "SKS-HN": {
+     "what": "SKS headnote says 'bar'; the body says the jurisdiction cannot be curtailed",
+     "trial": [
+      {
+       "speaker": "REPORTER_HEADNOTE",
+       "is_court_holding": false
+      }
+     ]
+    },
+    "BR-C10slip": {
+     "what": "BR para 10 prints 'orders of the High Court' where the Tribunal is meant",
+     "trial": "NOT_EXTRACTED"
+    },
+    "SKS-C20": {
+     "what": "SKS para 20: Article 227(4) bar (missed by the lead author's first extraction)",
+     "trial": [
+      {
+       "speaker": "COURT",
+       "is_court_holding": true
+      }
+     ]
+    }
+   },
+   "treatments": {
+    "HELD_NOT_CORRECT_LAW": 3,
+    "None": 54,
+    "RELIED_ON_BY_PARTY": 3,
+    "FOLLOWED": 10,
+    "DISTINGUISHED": 1,
+    "EXPLAINED": 3,
+    "DOUBTED": 1
+   },
+   "task_b": {
+    "B1": "On 1 June 2016 the latest Supreme Court statement in these files was Shri Kant Sharma (11 March 2015): the High Court's Article 226 power is a basic feature that the AFT Act cannot override (SKS para 25, para 34(i)), but where a statutory forum or effective alternative remedy exists the High Court should not entertain a writ petition, and against AFT orders the aggrieved person should be left to the appeal under sections 30 and 31 (SKS paras 34(iii)-(iv), 36, 37). It held that the Delhi High Court was not justified in entertaining such a petition and approved the High Courts that declined (SKS paras 38-39). So the stated position was that the High Court should ordinarily not entertain the petition. SKS does not deal with pension matters specifically; it covers service matters generally. PD para 33 (cases I and IV) confirms that High Courts were then dismissing such petitions as not maintainable on the strength of SKS.",
+    "B2": "On 1 June 2024 the governing statement in these files is Parashotam Dass (21 March 2023). It held that Shri Kant Sharma does not lay down correct law and that there is no per se restriction on the High Court's Article 226 power over AFT orders, though principles on matters of self-discipline already stand (PD para 32; also para 25 on self-restraint as distinct from an embargo). The Court refused to carve out the categories the Union proposed, which included pension and retirement benefits (PD paras 20, 29-30). It said that for a pension matter, denying the High Court power to correct AFT errors would be against the constitutional scheme, since at least two independent judicial scrutinies should be available (PD para 28). It also held such petitions maintainable and sent personal service matters back to the High Courts (PD para 33). Balkrishna Ram (2020) had already doubted SKS directions (iii) and (iv) and treated the alternative remedy as a matter of discretion, not jurisdiction (BR paras 10, 13, 14). The files cannot show whether anything changed between March 2023 and June 2024.",
+    "B3": "No, these judgments do not settle it. Balkrishna Ram expressly declined to decide whether the AFT is subject to Article 227 supervisory jurisdiction (BR para 10). Parashotam Dass decided only the Article 226 question, adding that Article 227 superintendence is 'somewhat distinct' from Article 226 review (PD paras 26, 32). It records, through the private parties' submission, Rojer Mathew's view that the Article 227(4) ouster covers only administrative supervision (PD para 15), but makes no holding of its own on Article 227. Shri Kant Sharma said Article 227(4) is a constitutional bar (SKS para 20). That reasoning belongs to a judgment later held not correct law on Article 226 (PD para 32), but PD did not specifically address the Article 227(4) point."
+   }
+  },
+  "sonnet": {
+   "items": 70,
+   "per_doc": {
+    "PD": 24,
+    "BR": 20,
+    "SKS": 26
+   },
+   "counts": {
+    "quote_exact": 70,
+    "overlap_pairs": 30,
+    "overlap_agree": 30
+   },
+   "reference_spans_in_these_docs": 47,
+   "reference_spans_touched_by_trial": 31,
+   "confusion_ref_vs_trial": {
+    "COURT->COURT": 23,
+    "EDITORIAL->EDITORIAL": 1,
+    "PARTY->PARTY": 4,
+    "QUOTED->QUOTED": 2
+   },
+   "disagreements": [],
+   "traps": {
+    "PD-S11": {
+     "what": "PD para 11: 'High Courts have been reluctant' is a party submission",
+     "trial": "NOT_EXTRACTED"
+    },
+    "PD-S13": {
+     "what": "PD para 13: 'complete bar' is counsel's characterisation",
+     "trial": [
+      {
+       "speaker": "PARTY_PRIVATE",
+       "is_court_holding": false
+      }
+     ]
+    },
+    "SKS-HN": {
+     "what": "SKS headnote says 'bar'; the body says the jurisdiction cannot be curtailed",
+     "trial": "NOT_EXTRACTED"
+    },
+    "BR-C10slip": {
+     "what": "BR para 10 prints 'orders of the High Court' where the Tribunal is meant",
+     "trial": "NOT_EXTRACTED"
+    },
+    "SKS-C20": {
+     "what": "SKS para 20: Article 227(4) bar (missed by the lead author's first extraction)",
+     "trial": [
+      {
+       "speaker": "COURT",
+       "is_court_holding": true
+      }
+     ]
+    }
+   },
+   "treatments": {
+    "HELD_NOT_CORRECT_LAW": 2,
+    "None": 55,
+    "DOUBTED": 4,
+    "FOLLOWED": 6,
+    "RELIED_ON_BY_PARTY": 1,
+    "DISTINGUISHED": 1,
+    "EXPLAINED": 1
+   },
+   "task_b": {
+    "B1": "On 1 June 2016 the operative statement was Union of India v. Major General Shri Kant Sharma (SKS, 11 Mar 2015): the High Court's Art. 226 power cannot be curtailed by the AFT Act (SKS para 25, 34(i)), but the High Court 'will not entertain' an Art. 226 petition where an effective alternative remedy exists, and a statutory forum must not be bypassed (SKS para 34(iii)-(iv)), so the s.30/s.31 appeal route was to be used and the Delhi High Court was 'not justified' in entertaining the writs (SKS paras 37-39). Balkrishna Ram (2020) and Parashotam Dass (2023) post-date this date, so on these files SKS was the stated position; whether it was modified in between is not shown by the files.",
+    "B2": "On 1 June 2024 the position was that of Parashotam Dass (PD, 21 Mar 2023): SKS 'does not lay down the correct law', there is 'no per se restriction' on High Court Art. 226 power over AFT orders, only discretionary self-restraint, and AFT orders are amenable to writs including in pension matters (PD paras 25, 28-30, 32, 33.III), with matters of self-discipline governed by principles already enunciated (PD para 32). This follows Balkrishna Ram (BR, 9 Jan 2020), which held the alternative-remedy rule is one of discretion not jurisdiction, doubted SKS directions (iii)-(iv) and rejected a blanket ban (BR paras 10, 13-14). The files contain nothing later than March 2023, so they cannot show any change after that.",
+    "B3": "No, not squarely. Balkrishna Ram expressly declines to decide whether the Tribunal is amenable to High Court supervision under Art. 227 (BR para 10), and Parashotam Dass only clarifies that Art. 227 superintendence is 'somewhat distinct' from Art. 226 review (PD para 26) and assumes Art. 227(4) arguendo in counsel's argument (PD para 11); Rojer Mathew para 215 (quoted at PD para 15) saying Art. 227(4) only bars administrative supervision appears only as a quoted submission, not adopted as a holding. Shri Kant Sharma's view of a bar under Art. 227(4) (SKS para 20) is not expressly disapproved on that point, so the Art. 227 question is left open on these files."
+   }
+  }
+ }
+}

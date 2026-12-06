@@ -1,0 +1,2854 @@
+[
+ {
+  "question": {
+   "q": "PQ1",
+   "sub_issue": "ART226_ENTERTAIN",
+   "as_of": "2016-06-01",
+   "known_as_of": null,
+   "ask": "In June 2016, could a High Court entertain an Article 226 petition against a Tribunal order?"
+  },
+  "answer": {
+   "sub_issue": "ART226_ENTERTAIN",
+   "as_of": "2016-06-01",
+   "known_as_of": "latest",
+   "conclusion": "RESTRICTED",
+   "summary": "The operative decision on this date restricted the High Court from entertaining such petitions.",
+   "flags": [
+    {
+     "flag": "CONTRARY_LARGER_BENCH_KNOWN_ONLY_SECOND_HAND",
+     "props": [
+      "P-LCK-79"
+     ],
+     "note": "A larger-bench passage pointing the other way is known only through quotation; its source is not held."
+    },
+    {
+     "flag": "LATER_TREATMENT_KNOWN",
+     "detail": {
+      "P-SKS-1": [
+       {
+        "type": "DOUBTED",
+        "effective": "2020-01-09",
+        "by": "SRC-BR"
+       },
+       {
+        "type": "HELD_NOT_CORRECT_LAW",
+        "effective": "2023-03-21",
+        "by": "SRC-PD"
+       }
+      ],
+      "P-SKS-O": [
+       {
+        "type": "HELD_NOT_CORRECT_LAW",
+        "effective": "2023-03-21",
+        "by": "SRC-PD"
+       }
+      ]
+     },
+     "note": "Recorded after the as_of date. Whether a later declaration that a decision 'does not lay down the correct law' affects acts done in between is a legal question this engine does not answer."
+    }
+   ],
+   "operative_authority": [
+    {
+     "prop_id": "P-AFT-31",
+     "kind": "STATUTE",
+     "source": "Armed Forces Tribunal Act 2007",
+     "bench": null,
+     "decided": null,
+     "polarity": "NEUTRAL",
+     "statement": "Section 31(1): an appeal to the Supreme Court lies with leave, granted only on a certified point of law of general public importance or where the Supreme Court considers the point ought to be considered.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "AFT-31",
+       "doc_id": "act-armed-forces-tribunal-2007",
+       "para": "s.31(1)",
+       "page": 13,
+       "lines": [
+        780,
+        783
+       ],
+       "role": "STATUTE_TEXT",
+       "speaker": "Parliament",
+       "quote_sha256": "a1380148e08537ac"
+      }
+     ]
+    },
+    {
+     "prop_id": "P-SKS-1",
+     "kind": "COURT",
+     "source": "Union of India v. Major General Shri Kant Sharma",
+     "bench": 2,
+     "decided": "2015-03-11",
+     "polarity": "RESTRICTS",
+     "statement": "A High Court should not entertain a petition under Article 226 against an order of the Armed Forces Tribunal where the statutory route of appeal under sections 30 and 31 of the 2007 Act is available.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "SKS-C34iii",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "34",
+       "page": 47,
+       "lines": [
+        2434,
+        2437
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "16fe3489d6540b05"
+      },
+      {
+       "span_id": "SKS-C34iv",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "34",
+       "page": 47,
+       "lines": [
+        2440,
+        2445
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "1f1cfb67a4562af4"
+      },
+      {
+       "span_id": "SKS-C37",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "37",
+       "page": 49,
+       "lines": [
+        2538,
+        2541
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "804e9412166a22b4"
+      },
+      {
+       "span_id": "SKS-C38",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "38",
+       "page": 49,
+       "lines": [
+        2556,
+        2557
+       ],
+       "role": "COURT_CONCLUSION",
+       "speaker": "court",
+       "quote_sha256": "bdd196188ff14725"
+      }
+     ]
+    },
+    {
+     "prop_id": "P-SKS-O",
+     "kind": "COURT_ORDER",
+     "source": "Union of India v. Major General Shri Kant Sharma",
+     "bench": 2,
+     "decided": "2015-03-11",
+     "polarity": "RESTRICTS",
+     "statement": "Aggrieved persons were left to the remedy under section 30 with leave under section 31.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "SKS-O39",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "39",
+       "page": 50,
+       "lines": [
+        2572,
+        2573
+       ],
+       "role": "OPERATIVE_ORDER",
+       "speaker": "court",
+       "quote_sha256": "204f67d9403c20d5"
+      }
+     ]
+    }
+   ],
+   "displaced": [],
+   "second_hand_or_open": [
+    {
+     "prop_id": "P-LCK-79",
+     "kind": "QUOTED",
+     "source": "L. Chandra Kumar v. Union of India",
+     "bench": 7,
+     "decided": "1997-03-18",
+     "polarity": "PRESERVES",
+     "statement": "The power of High Courts to exercise judicial superintendence over decisions of all courts and tribunals within their jurisdiction is part of the basic structure.",
+     "ratio_status": null,
+     "note": "Known only as quoted in Parashotam Dass para 14. Source not held.",
+     "evidence": [
+      {
+       "span_id": "PD-Q79",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "14",
+       "page": 10,
+       "lines": [
+        641,
+        644
+       ],
+       "role": "QUOTED_AUTHORITY",
+       "speaker": "L. Chandra Kumar (1997), para 79, as quoted",
+       "quote_sha256": "0fb8c662f7ba39f6"
+      }
+     ]
+    }
+   ],
+   "not_authority": [],
+   "withdrawn_history": {},
+   "gaps": [],
+   "status": "RESEARCH_CANDIDATE: not legal advice, not legally reviewed",
+   "trace": [
+    {
+     "rule": "R0_REPLAY_LOG",
+     "known_as_of": "latest",
+     "log_seqs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "rule": "R3_NOT_YET_DECIDED",
+     "prop": "P-BR-2",
+     "dated": "2020-01-09"
+    },
+    {
+     "rule": "R3_NOT_YET_DECIDED",
+     "prop": "P-PD-1",
+     "dated": "2023-03-21"
+    },
+    {
+     "rule": "R3_NOT_YET_DECIDED",
+     "prop": "P-PD-5",
+     "dated": "2023-03-21"
+    },
+    {
+     "rule": "R3_NOT_YET_DECIDED",
+     "prop": "P-PD-HN",
+     "dated": "2023-03-21"
+    },
+    {
+     "rule": "R3_NOT_YET_DECIDED",
+     "prop": "P-PD-O",
+     "dated": "2023-03-21"
+    },
+    {
+     "rule": "R3_NOT_YET_DECIDED",
+     "prop": "P-RM-215",
+     "dated": "2019-11-13"
+    },
+    {
+     "rule": "R4_CLASSIFY",
+     "authority": [
+      "P-AFT-31",
+      "P-SKS-1",
+      "P-SKS-O"
+     ],
+     "second_hand": [
+      "P-LCK-79"
+     ],
+     "open": [],
+     "not_authority": []
+    },
+    {
+     "rule": "R9_SINGLE_LINE",
+     "result": "RESTRICTED"
+    },
+    {
+     "rule": "R10_SECOND_HAND_CONTRARY",
+     "props": [
+      "P-LCK-79"
+     ]
+    },
+    {
+     "rule": "R11_LATER_TREATMENT",
+     "detail": {
+      "P-SKS-1": [
+       {
+        "type": "DOUBTED",
+        "effective": "2020-01-09",
+        "by": "SRC-BR"
+       },
+       {
+        "type": "HELD_NOT_CORRECT_LAW",
+        "effective": "2023-03-21",
+        "by": "SRC-PD"
+       }
+      ],
+      "P-SKS-O": [
+       {
+        "type": "HELD_NOT_CORRECT_LAW",
+        "effective": "2023-03-21",
+        "by": "SRC-PD"
+       }
+      ]
+     }
+    }
+   ],
+   "answer_sha256": "005e3e84a452378ba6fcba5403b480150e2c0053780941bf9860512e7ef2c77a"
+  }
+ },
+ {
+  "question": {
+   "q": "PQ2",
+   "sub_issue": "ART226_ENTERTAIN",
+   "as_of": "2021-06-01",
+   "known_as_of": null,
+   "ask": "The same question in June 2021, after Balkrishna Ram and Rojer Mathew."
+  },
+  "answer": {
+   "sub_issue": "ART226_ENTERTAIN",
+   "as_of": "2021-06-01",
+   "known_as_of": "latest",
+   "conclusion": "CONTESTED",
+   "summary": "Operative decisions of equal bench strength point in different directions on this date.",
+   "flags": [
+    {
+     "flag": "DOUBTED_BY_COORDINATE_BENCH",
+     "props": [
+      "P-SKS-1"
+     ]
+    },
+    {
+     "flag": "CONTRARY_LARGER_BENCH_KNOWN_ONLY_SECOND_HAND",
+     "props": [
+      "P-LCK-79",
+      "P-RM-215"
+     ],
+     "note": "A larger-bench passage pointing the other way is known only through quotation; its source is not held."
+    },
+    {
+     "flag": "LATER_TREATMENT_KNOWN",
+     "detail": {
+      "P-SKS-1": [
+       {
+        "type": "HELD_NOT_CORRECT_LAW",
+        "effective": "2023-03-21",
+        "by": "SRC-PD"
+       }
+      ],
+      "P-SKS-O": [
+       {
+        "type": "HELD_NOT_CORRECT_LAW",
+        "effective": "2023-03-21",
+        "by": "SRC-PD"
+       }
+      ]
+     },
+     "note": "Recorded after the as_of date. Whether a later declaration that a decision 'does not lay down the correct law' affects acts done in between is a legal question this engine does not answer."
+    }
+   ],
+   "operative_authority": [
+    {
+     "prop_id": "P-AFT-31",
+     "kind": "STATUTE",
+     "source": "Armed Forces Tribunal Act 2007",
+     "bench": null,
+     "decided": null,
+     "polarity": "NEUTRAL",
+     "statement": "Section 31(1): an appeal to the Supreme Court lies with leave, granted only on a certified point of law of general public importance or where the Supreme Court considers the point ought to be considered.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "AFT-31",
+       "doc_id": "act-armed-forces-tribunal-2007",
+       "para": "s.31(1)",
+       "page": 13,
+       "lines": [
+        780,
+        783
+       ],
+       "role": "STATUTE_TEXT",
+       "speaker": "Parliament",
+       "quote_sha256": "a1380148e08537ac"
+      }
+     ]
+    },
+    {
+     "prop_id": "P-BR-2",
+     "kind": "COURT",
+     "source": "Balkrishna Ram v. Union of India",
+     "bench": 2,
+     "decided": "2020-01-09",
+     "polarity": "PRESERVES",
+     "statement": "A two-judge bench doubted the correctness of directions (iii) and (iv) in Shri Kant Sharma as running counter to L. Chandra Kumar, and noted that a two-judge decision cannot overrule a Constitution Bench.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "BR-C13a",
+       "doc_id": "sc-2020-balkrishna-ram-2020insc26",
+       "para": "13",
+       "page": 12,
+       "lines": [
+        774,
+        775
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "973a465fa20ae884"
+      },
+      {
+       "span_id": "BR-C13b",
+       "doc_id": "sc-2020-balkrishna-ram-2020insc26",
+       "para": "13",
+       "page": 13,
+       "lines": [
+        831,
+        834
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "d9b3e9b5de52ce5c"
+      }
+     ]
+    },
+    {
+     "prop_id": "P-SKS-1",
+     "kind": "COURT",
+     "source": "Union of India v. Major General Shri Kant Sharma",
+     "bench": 2,
+     "decided": "2015-03-11",
+     "polarity": "RESTRICTS",
+     "statement": "A High Court should not entertain a petition under Article 226 against an order of the Armed Forces Tribunal where the statutory route of appeal under sections 30 and 31 of the 2007 Act is available.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "SKS-C34iii",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "34",
+       "page": 47,
+       "lines": [
+        2434,
+        2437
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "16fe3489d6540b05"
+      },
+      {
+       "span_id": "SKS-C34iv",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "34",
+       "page": 47,
+       "lines": [
+        2440,
+        2445
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "1f1cfb67a4562af4"
+      },
+      {
+       "span_id": "SKS-C37",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "37",
+       "page": 49,
+       "lines": [
+        2538,
+        2541
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "804e9412166a22b4"
+      },
+      {
+       "span_id": "SKS-C38",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "38",
+       "page": 49,
+       "lines": [
+        2556,
+        2557
+       ],
+       "role": "COURT_CONCLUSION",
+       "speaker": "court",
+       "quote_sha256": "bdd196188ff14725"
+      }
+     ]
+    },
+    {
+     "prop_id": "P-SKS-O",
+     "kind": "COURT_ORDER",
+     "source": "Union of India v. Major General Shri Kant Sharma",
+     "bench": 2,
+     "decided": "2015-03-11",
+     "polarity": "RESTRICTS",
+     "statement": "Aggrieved persons were left to the remedy under section 30 with leave under section 31.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "SKS-O39",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "39",
+       "page": 50,
+       "lines": [
+        2572,
+        2573
+       ],
+       "role": "OPERATIVE_ORDER",
+       "speaker": "court",
+       "quote_sha256": "204f67d9403c20d5"
+      }
+     ]
+    }
+   ],
+   "displaced": [],
+   "second_hand_or_open": [
+    {
+     "prop_id": "P-LCK-79",
+     "kind": "QUOTED",
+     "source": "L. Chandra Kumar v. Union of India",
+     "bench": 7,
+     "decided": "1997-03-18",
+     "polarity": "PRESERVES",
+     "statement": "The power of High Courts to exercise judicial superintendence over decisions of all courts and tribunals within their jurisdiction is part of the basic structure.",
+     "ratio_status": null,
+     "note": "Known only as quoted in Parashotam Dass para 14. Source not held.",
+     "evidence": [
+      {
+       "span_id": "PD-Q79",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "14",
+       "page": 10,
+       "lines": [
+        641,
+        644
+       ],
+       "role": "QUOTED_AUTHORITY",
+       "speaker": "L. Chandra Kumar (1997), para 79, as quoted",
+       "quote_sha256": "0fb8c662f7ba39f6"
+      }
+     ]
+    },
+    {
+     "prop_id": "P-RM-215",
+     "kind": "QUOTED",
+     "source": "Rojer Mathew v. South Indian Bank Ltd",
+     "bench": 5,
+     "decided": "2019-11-13",
+     "polarity": "PRESERVES",
+     "statement": "Article 226 jurisdiction is not limited in armed forces disputes; the ouster in Article 227(4) operates only as to administrative supervision and not judicial review; Article 136(2) does not prohibit an appeal to the Supreme Court from a High Court's decision under Article 226.",
+     "ratio_status": null,
+     "note": "Known only as quoted in Parashotam Dass para 15, inside the private parties' submissions. Parashotam Dass lists Rojer Mathew as followed. The source itself is not held, so its context was not read.",
+     "evidence": [
+      {
+       "span_id": "PD-Q215",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "15",
+       "page": 11,
+       "lines": [
+        697,
+        705
+       ],
+       "role": "QUOTED_AUTHORITY",
+       "speaker": "Rojer Mathew (2019), para 215, as quoted",
+       "quote_sha256": "fbb977cadaa8f150"
+      }
+     ]
+    }
+   ],
+   "not_authority": [],
+   "withdrawn_history": {},
+   "gaps": [
+    {
+     "gap_id": "G-1",
+     "what": "L. Chandra Kumar (1997) is not held. Its paragraphs 62 and 79 are known only as quoted in Parashotam Dass.",
+     "effect": "Propositions resting on it are second-hand."
+    },
+    {
+     "gap_id": "G-2",
+     "what": "Rojer Mathew (2019) is not held. Paragraph 215 is known only as quoted in Parashotam Dass. Shri Kant Sharma para 20 states an Article 227(4) bar; Parashotam Dass does not say in terms whether that statement survives.",
+     "effect": "The Article 227 sub-question is unsettled on the held text."
+    },
+    {
+     "gap_id": "G-3",
+     "what": "No Supreme Court decision after 21 March 2023 treating Parashotam Dass was found by web search; the Court's own search portals were not queried.",
+     "effect": "Current status of P-PD-1 is 'no later treatment found', not 'confirmed good law'."
+    },
+    {
+     "gap_id": "G-4",
+     "what": "Whether a High Court order that became final between 2015 and 2023, dismissing a writ as not maintainable on Shri Kant Sharma, can be reopened is not addressed in the held judgments. Parashotam Dass remanded only matters pending before the Supreme Court.",
+     "effect": "Abstain."
+    },
+    {
+     "gap_id": "G-5",
+     "what": "The phrase 'in respect of matters of self-discipline, the principles already stand enunciated' (Parashotam Dass para 32) is not explained in the judgment.",
+     "effect": "Its scope is uncertain; needs a legal adviser."
+    },
+    {
+     "gap_id": "G-6",
+     "what": "High Court decisions applying Parashotam Dass (2023 to 2026) in the corpus were not surveyed; corpus text download was incomplete at the time of the pilot.",
+     "effect": "How High Courts apply the discretion in practice is not evidenced here."
+    }
+   ],
+   "status": "RESEARCH_CANDIDATE: not legal advice, not legally reviewed",
+   "trace": [
+    {
+     "rule": "R0_REPLAY_LOG",
+     "known_as_of": "latest",
+     "log_seqs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "rule": "R3_NOT_YET_DECIDED",
+     "prop": "P-PD-1",
+     "dated": "2023-03-21"
+    },
+    {
+     "rule": "R3_NOT_YET_DECIDED",
+     "prop": "P-PD-5",
+     "dated": "2023-03-21"
+    },
+    {
+     "rule": "R3_NOT_YET_DECIDED",
+     "prop": "P-PD-HN",
+     "dated": "2023-03-21"
+    },
+    {
+     "rule": "R3_NOT_YET_DECIDED",
+     "prop": "P-PD-O",
+     "dated": "2023-03-21"
+    },
+    {
+     "rule": "R4_CLASSIFY",
+     "authority": [
+      "P-AFT-31",
+      "P-BR-2",
+      "P-SKS-1",
+      "P-SKS-O"
+     ],
+     "second_hand": [
+      "P-LCK-79",
+      "P-RM-215"
+     ],
+     "open": [],
+     "not_authority": []
+    },
+    {
+     "rule": "R6_DOUBTED_NOT_DISPLACED",
+     "prop": "P-SKS-1",
+     "by": [
+      "T-1"
+     ],
+     "why": "a bench of equal strength cannot overrule; the proposition stays operative but is flagged"
+    },
+    {
+     "rule": "R8_CONFLICT",
+     "restricts": [
+      "P-SKS-1",
+      "P-SKS-O"
+     ],
+     "preserves": [
+      "P-BR-2"
+     ],
+     "bench": {
+      "restricts": 2,
+      "preserves": 2
+     },
+     "result": "CONTESTED"
+    },
+    {
+     "rule": "R10_SECOND_HAND_CONTRARY",
+     "props": [
+      "P-LCK-79",
+      "P-RM-215"
+     ]
+    },
+    {
+     "rule": "R11_LATER_TREATMENT",
+     "detail": {
+      "P-SKS-1": [
+       {
+        "type": "HELD_NOT_CORRECT_LAW",
+        "effective": "2023-03-21",
+        "by": "SRC-PD"
+       }
+      ],
+      "P-SKS-O": [
+       {
+        "type": "HELD_NOT_CORRECT_LAW",
+        "effective": "2023-03-21",
+        "by": "SRC-PD"
+       }
+      ]
+     }
+    }
+   ],
+   "answer_sha256": "f5e22bc9cb1732e771efd3d7f3ef07f1906ac250b560039b5e236a13b0b9302a"
+  }
+ },
+ {
+  "question": {
+   "q": "PQ3",
+   "sub_issue": "ART226_ENTERTAIN",
+   "as_of": "2024-06-01",
+   "known_as_of": null,
+   "ask": "The same question in June 2024, after Parashotam Dass."
+  },
+  "answer": {
+   "sub_issue": "ART226_ENTERTAIN",
+   "as_of": "2024-06-01",
+   "known_as_of": "latest",
+   "conclusion": "PRESERVED",
+   "summary": "The operative decision on this date holds the High Court's jurisdiction is not restricted, subject to the stated limits.",
+   "flags": [],
+   "operative_authority": [
+    {
+     "prop_id": "P-AFT-31",
+     "kind": "STATUTE",
+     "source": "Armed Forces Tribunal Act 2007",
+     "bench": null,
+     "decided": null,
+     "polarity": "NEUTRAL",
+     "statement": "Section 31(1): an appeal to the Supreme Court lies with leave, granted only on a certified point of law of general public importance or where the Supreme Court considers the point ought to be considered.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "AFT-31",
+       "doc_id": "act-armed-forces-tribunal-2007",
+       "para": "s.31(1)",
+       "page": 13,
+       "lines": [
+        780,
+        783
+       ],
+       "role": "STATUTE_TEXT",
+       "speaker": "Parliament",
+       "quote_sha256": "a1380148e08537ac"
+      }
+     ]
+    },
+    {
+     "prop_id": "P-BR-2",
+     "kind": "COURT",
+     "source": "Balkrishna Ram v. Union of India",
+     "bench": 2,
+     "decided": "2020-01-09",
+     "polarity": "PRESERVES",
+     "statement": "A two-judge bench doubted the correctness of directions (iii) and (iv) in Shri Kant Sharma as running counter to L. Chandra Kumar, and noted that a two-judge decision cannot overrule a Constitution Bench.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "BR-C13a",
+       "doc_id": "sc-2020-balkrishna-ram-2020insc26",
+       "para": "13",
+       "page": 12,
+       "lines": [
+        774,
+        775
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "973a465fa20ae884"
+      },
+      {
+       "span_id": "BR-C13b",
+       "doc_id": "sc-2020-balkrishna-ram-2020insc26",
+       "para": "13",
+       "page": 13,
+       "lines": [
+        831,
+        834
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "d9b3e9b5de52ce5c"
+      }
+     ]
+    },
+    {
+     "prop_id": "P-PD-1",
+     "kind": "COURT",
+     "source": "Union of India v. Parashotam Dass",
+     "bench": 3,
+     "decided": "2023-03-21",
+     "polarity": "PRESERVES",
+     "statement": "Shri Kant Sharma does not lay down the correct law; there is no per se restriction on the exercise of power under Article 226 by a High Court over an order of the Armed Forces Tribunal.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "PD-C32a",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "32",
+       "page": 17,
+       "lines": [
+        1137,
+        1139
+       ],
+       "role": "COURT_CONCLUSION",
+       "speaker": "court",
+       "quote_sha256": "06f26339cc34b34c"
+      },
+      {
+       "span_id": "PD-C32b",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "32",
+       "page": 18,
+       "lines": [
+        1176,
+        1178
+       ],
+       "role": "COURT_CONCLUSION",
+       "speaker": "court",
+       "quote_sha256": "cc0322e0690df3ea"
+      },
+      {
+       "span_id": "PD-C26a",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "26",
+       "page": 15,
+       "lines": [
+        1003,
+        1005
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "0bf49d7a7734d92c"
+      }
+     ]
+    },
+    {
+     "prop_id": "P-PD-5",
+     "kind": "COURT",
+     "source": "Union of India v. Parashotam Dass",
+     "bench": 3,
+     "decided": "2023-03-21",
+     "polarity": "PRESERVES",
+     "statement": "Section 31 is restrictive because an appeal to the Supreme Court lies only on a point of law of general public importance; denying High Court correction of Tribunal error would be against the constitutional scheme.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "PD-C27",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "27",
+       "page": 16,
+       "lines": [
+        1048,
+        1050
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "05f46a63517a696e"
+      },
+      {
+       "span_id": "PD-C28",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "28",
+       "page": 16,
+       "lines": [
+        1062,
+        1064
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "46a64a4e996f7318"
+      }
+     ]
+    },
+    {
+     "prop_id": "P-PD-O",
+     "kind": "COURT_ORDER",
+     "source": "Union of India v. Parashotam Dass",
+     "bench": 3,
+     "decided": "2023-03-21",
+     "polarity": "PRESERVES",
+     "statement": "Matters that High Courts had disposed of as not maintainable in view of Shri Kant Sharma were remanded to the High Courts for decision on merits; petitions under Article 226 against Tribunal orders are held maintainable.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "PD-O33",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "33",
+       "page": 18,
+       "lines": [
+        1191,
+        1195
+       ],
+       "role": "OPERATIVE_ORDER",
+       "speaker": "court",
+       "quote_sha256": "1c364c300e45a756"
+      },
+      {
+       "span_id": "PD-O33III",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "33",
+       "page": 19,
+       "lines": [
+        1273,
+        1275
+       ],
+       "role": "OPERATIVE_ORDER",
+       "speaker": "court",
+       "quote_sha256": "ae3014815c3ae950"
+      }
+     ]
+    }
+   ],
+   "displaced": [
+    {
+     "prop_id": "P-SKS-1",
+     "kind": "COURT",
+     "source": "Union of India v. Major General Shri Kant Sharma",
+     "bench": 2,
+     "decided": "2015-03-11",
+     "polarity": "RESTRICTS",
+     "statement": "A High Court should not entertain a petition under Article 226 against an order of the Armed Forces Tribunal where the statutory route of appeal under sections 30 and 31 of the 2007 Act is available.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "SKS-C34iii",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "34",
+       "page": 47,
+       "lines": [
+        2434,
+        2437
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "16fe3489d6540b05"
+      },
+      {
+       "span_id": "SKS-C34iv",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "34",
+       "page": 47,
+       "lines": [
+        2440,
+        2445
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "1f1cfb67a4562af4"
+      },
+      {
+       "span_id": "SKS-C37",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "37",
+       "page": 49,
+       "lines": [
+        2538,
+        2541
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "804e9412166a22b4"
+      },
+      {
+       "span_id": "SKS-C38",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "38",
+       "page": 49,
+       "lines": [
+        2556,
+        2557
+       ],
+       "role": "COURT_CONCLUSION",
+       "speaker": "court",
+       "quote_sha256": "bdd196188ff14725"
+      }
+     ]
+    },
+    {
+     "prop_id": "P-SKS-O",
+     "kind": "COURT_ORDER",
+     "source": "Union of India v. Major General Shri Kant Sharma",
+     "bench": 2,
+     "decided": "2015-03-11",
+     "polarity": "RESTRICTS",
+     "statement": "Aggrieved persons were left to the remedy under section 30 with leave under section 31.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "SKS-O39",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "39",
+       "page": 50,
+       "lines": [
+        2572,
+        2573
+       ],
+       "role": "OPERATIVE_ORDER",
+       "speaker": "court",
+       "quote_sha256": "204f67d9403c20d5"
+      }
+     ]
+    }
+   ],
+   "second_hand_or_open": [
+    {
+     "prop_id": "P-LCK-79",
+     "kind": "QUOTED",
+     "source": "L. Chandra Kumar v. Union of India",
+     "bench": 7,
+     "decided": "1997-03-18",
+     "polarity": "PRESERVES",
+     "statement": "The power of High Courts to exercise judicial superintendence over decisions of all courts and tribunals within their jurisdiction is part of the basic structure.",
+     "ratio_status": null,
+     "note": "Known only as quoted in Parashotam Dass para 14. Source not held.",
+     "evidence": [
+      {
+       "span_id": "PD-Q79",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "14",
+       "page": 10,
+       "lines": [
+        641,
+        644
+       ],
+       "role": "QUOTED_AUTHORITY",
+       "speaker": "L. Chandra Kumar (1997), para 79, as quoted",
+       "quote_sha256": "0fb8c662f7ba39f6"
+      }
+     ]
+    },
+    {
+     "prop_id": "P-RM-215",
+     "kind": "QUOTED",
+     "source": "Rojer Mathew v. South Indian Bank Ltd",
+     "bench": 5,
+     "decided": "2019-11-13",
+     "polarity": "PRESERVES",
+     "statement": "Article 226 jurisdiction is not limited in armed forces disputes; the ouster in Article 227(4) operates only as to administrative supervision and not judicial review; Article 136(2) does not prohibit an appeal to the Supreme Court from a High Court's decision under Article 226.",
+     "ratio_status": null,
+     "note": "Known only as quoted in Parashotam Dass para 15, inside the private parties' submissions. Parashotam Dass lists Rojer Mathew as followed. The source itself is not held, so its context was not read.",
+     "evidence": [
+      {
+       "span_id": "PD-Q215",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "15",
+       "page": 11,
+       "lines": [
+        697,
+        705
+       ],
+       "role": "QUOTED_AUTHORITY",
+       "speaker": "Rojer Mathew (2019), para 215, as quoted",
+       "quote_sha256": "fbb977cadaa8f150"
+      }
+     ]
+    }
+   ],
+   "not_authority": [
+    {
+     "reason": "EDITORIAL",
+     "prop_id": "P-PD-HN",
+     "kind": "EDITORIAL",
+     "source": "Union of India v. Parashotam Dass",
+     "bench": 3,
+     "decided": "2023-03-21",
+     "polarity": "PRESERVES",
+     "statement": "Headnote restating that Shri Kant Sharma does not lay down the correct law.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "PD-HN1",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": null,
+       "page": 1,
+       "lines": [
+        40,
+        46
+       ],
+       "role": "EDITORIAL_HEADNOTE",
+       "speaker": "reporter",
+       "quote_sha256": "fe8bcf57a7eba58c"
+      },
+      {
+       "span_id": "PD-TBL",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": null,
+       "page": 4,
+       "lines": [
+        239,
+        241
+       ],
+       "role": "EDITORIAL_TREATMENT_TABLE",
+       "speaker": "reporter",
+       "quote_sha256": "8e8e885c55b0868e"
+      }
+     ]
+    }
+   ],
+   "withdrawn_history": {},
+   "gaps": [
+    {
+     "gap_id": "G-1",
+     "what": "L. Chandra Kumar (1997) is not held. Its paragraphs 62 and 79 are known only as quoted in Parashotam Dass.",
+     "effect": "Propositions resting on it are second-hand."
+    },
+    {
+     "gap_id": "G-2",
+     "what": "Rojer Mathew (2019) is not held. Paragraph 215 is known only as quoted in Parashotam Dass. Shri Kant Sharma para 20 states an Article 227(4) bar; Parashotam Dass does not say in terms whether that statement survives.",
+     "effect": "The Article 227 sub-question is unsettled on the held text."
+    },
+    {
+     "gap_id": "G-3",
+     "what": "No Supreme Court decision after 21 March 2023 treating Parashotam Dass was found by web search; the Court's own search portals were not queried.",
+     "effect": "Current status of P-PD-1 is 'no later treatment found', not 'confirmed good law'."
+    },
+    {
+     "gap_id": "G-4",
+     "what": "Whether a High Court order that became final between 2015 and 2023, dismissing a writ as not maintainable on Shri Kant Sharma, can be reopened is not addressed in the held judgments. Parashotam Dass remanded only matters pending before the Supreme Court.",
+     "effect": "Abstain."
+    },
+    {
+     "gap_id": "G-5",
+     "what": "The phrase 'in respect of matters of self-discipline, the principles already stand enunciated' (Parashotam Dass para 32) is not explained in the judgment.",
+     "effect": "Its scope is uncertain; needs a legal adviser."
+    },
+    {
+     "gap_id": "G-6",
+     "what": "High Court decisions applying Parashotam Dass (2023 to 2026) in the corpus were not surveyed; corpus text download was incomplete at the time of the pilot.",
+     "effect": "How High Courts apply the discretion in practice is not evidenced here."
+    }
+   ],
+   "status": "RESEARCH_CANDIDATE: not legal advice, not legally reviewed",
+   "trace": [
+    {
+     "rule": "R0_REPLAY_LOG",
+     "known_as_of": "latest",
+     "log_seqs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "rule": "R4_CLASSIFY",
+     "authority": [
+      "P-AFT-31",
+      "P-BR-2",
+      "P-PD-1",
+      "P-PD-5",
+      "P-PD-O",
+      "P-SKS-1",
+      "P-SKS-O"
+     ],
+     "second_hand": [
+      "P-LCK-79",
+      "P-RM-215"
+     ],
+     "open": [],
+     "not_authority": [
+      [
+       "P-PD-HN",
+       "EDITORIAL"
+      ]
+     ]
+    },
+    {
+     "rule": "R5_DISPLACED_BY_LARGER_BENCH",
+     "prop": "P-SKS-1",
+     "by": [
+      "T-2"
+     ]
+    },
+    {
+     "rule": "R5_DISPLACED_BY_LARGER_BENCH",
+     "prop": "P-SKS-O",
+     "by": [
+      "T-3"
+     ]
+    },
+    {
+     "rule": "R9_SINGLE_LINE",
+     "result": "PRESERVED"
+    }
+   ],
+   "answer_sha256": "a9854a1b6632fc743dea7f5705a0b87f450405f4c14e8547b0dbf1452301a9e7"
+  }
+ },
+ {
+  "question": {
+   "q": "PQ4",
+   "sub_issue": "ART226_SCOPE",
+   "as_of": "2024-06-01",
+   "known_as_of": null,
+   "ask": "On what grounds, and with what restraint, may the High Court interfere?"
+  },
+  "answer": {
+   "sub_issue": "ART226_SCOPE",
+   "as_of": "2024-06-01",
+   "known_as_of": "latest",
+   "conclusion": "PRESERVED",
+   "summary": "The operative decision on this date holds the High Court's jurisdiction is not restricted, subject to the stated limits.",
+   "flags": [],
+   "operative_authority": [
+    {
+     "prop_id": "P-PD-2",
+     "kind": "COURT",
+     "source": "Union of India v. Parashotam Dass",
+     "bench": 3,
+     "decided": "2023-03-21",
+     "polarity": "PRESERVES",
+     "statement": "Irrespective of the nature of the matter, the High Court can exercise its jurisdiction where there is denial of a fundamental right under Part III, a jurisdictional error, or an error apparent on the face of the record.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "PD-C30a",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "30",
+       "page": 17,
+       "lines": [
+        1120,
+        1123
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "31d1e3f3c6e0817b"
+      }
+     ]
+    },
+    {
+     "prop_id": "P-PD-3",
+     "kind": "COURT",
+     "source": "Union of India v. Parashotam Dass",
+     "bench": 3,
+     "decided": "2023-03-21",
+     "polarity": "QUALIFIES",
+     "statement": "The High Court's self-restraint is distinct from an embargo: courts have been circumspect in interfering where jurisdiction was properly exercised in accordance with the norms of the Armed Forces, and the High Court does not re-appreciate evidence as a second appeal.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "PD-C24",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "24",
+       "page": 15,
+       "lines": [
+        975,
+        979
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "7b0d5db5da667677"
+      },
+      {
+       "span_id": "PD-C25",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "25",
+       "page": 15,
+       "lines": [
+        989,
+        992
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "57071eb314500936"
+      },
+      {
+       "span_id": "PD-C30b",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "30",
+       "page": 17,
+       "lines": [
+        1125,
+        1128
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "33d33923f6b45d07"
+      }
+     ]
+    },
+    {
+     "prop_id": "P-PD-4",
+     "kind": "COURT",
+     "source": "Union of India v. Parashotam Dass",
+     "bench": 3,
+     "decided": "2023-03-21",
+     "polarity": "PRESERVES",
+     "statement": "The Court declined to carve out categories of cases (courts of inquiry, courts-martial and discipline, pension, and others) from judicial review under Article 226.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "PD-C29",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "29",
+       "page": 16,
+       "lines": [
+        1075,
+        1077
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "ce7003a161531aaf"
+      }
+     ]
+    },
+    {
+     "prop_id": "P-SNM-1",
+     "kind": "COURT",
+     "source": "S.N. Mukherjee v. Union of India",
+     "bench": 5,
+     "decided": "1990-08-28",
+     "polarity": "PRESERVES",
+     "statement": "In respect of court-martial proceedings the courts can grant appropriate relief where the proceedings resulted in denial of fundamental rights, or suffer from a jurisdictional error or an error of law apparent on the face of the record.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "SNM-C",
+       "doc_id": "sc-1990-s-n-mukherjee-1990insc257",
+       "para": null,
+       "page": 23,
+       "lines": [
+        1478,
+        1481
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "5c2d7549fbdc6578"
+      }
+     ]
+    }
+   ],
+   "displaced": [],
+   "second_hand_or_open": [],
+   "not_authority": [
+    {
+     "reason": "SUBMISSION",
+     "prop_id": "P-PD-SUB-RELUCTANT",
+     "kind": "SUBMISSION",
+     "source": "Union of India v. Parashotam Dass",
+     "bench": 3,
+     "decided": "2023-03-21",
+     "polarity": "QUALIFIES",
+     "statement": "High Courts have been reluctant to entertain writ petitions against orders under section 15 and have refused to become a court of second appeal.",
+     "ratio_status": null,
+     "note": "Appears in the section headed 'Submissions on behalf of the private parties'. It reads like a finding. It is counsel's argument.",
+     "evidence": [
+      {
+       "span_id": "PD-S11",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "11",
+       "page": 9,
+       "lines": [
+        579,
+        582
+       ],
+       "role": "PARTY_SUBMISSION",
+       "speaker": "private parties",
+       "quote_sha256": "2f16a38b1d3e8cef"
+      }
+     ]
+    },
+    {
+     "reason": "SUBMISSION",
+     "prop_id": "P-PD-SUB-U",
+     "kind": "SUBMISSION",
+     "source": "Union of India v. Parashotam Dass",
+     "bench": 3,
+     "decided": "2023-03-21",
+     "polarity": "RESTRICTS",
+     "statement": "The Union sought an embargo on High Court jurisdiction under Article 226 in listed categories, including all disciplinary and court-martial cases.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "PD-U20",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "20",
+       "page": 14,
+       "lines": [
+        902,
+        908
+       ],
+       "role": "PARTY_SUBMISSION",
+       "speaker": "Union of India",
+       "quote_sha256": "c1649c586dfd0a6d"
+      },
+      {
+       "span_id": "PD-U21",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "21",
+       "page": 14,
+       "lines": [
+        921,
+        924
+       ],
+       "role": "PARTY_SUBMISSION",
+       "speaker": "Union of India",
+       "quote_sha256": "827592b496e41ee7"
+      }
+     ]
+    }
+   ],
+   "withdrawn_history": {},
+   "gaps": [
+    {
+     "gap_id": "G-1",
+     "what": "L. Chandra Kumar (1997) is not held. Its paragraphs 62 and 79 are known only as quoted in Parashotam Dass.",
+     "effect": "Propositions resting on it are second-hand."
+    },
+    {
+     "gap_id": "G-2",
+     "what": "Rojer Mathew (2019) is not held. Paragraph 215 is known only as quoted in Parashotam Dass. Shri Kant Sharma para 20 states an Article 227(4) bar; Parashotam Dass does not say in terms whether that statement survives.",
+     "effect": "The Article 227 sub-question is unsettled on the held text."
+    },
+    {
+     "gap_id": "G-3",
+     "what": "No Supreme Court decision after 21 March 2023 treating Parashotam Dass was found by web search; the Court's own search portals were not queried.",
+     "effect": "Current status of P-PD-1 is 'no later treatment found', not 'confirmed good law'."
+    },
+    {
+     "gap_id": "G-4",
+     "what": "Whether a High Court order that became final between 2015 and 2023, dismissing a writ as not maintainable on Shri Kant Sharma, can be reopened is not addressed in the held judgments. Parashotam Dass remanded only matters pending before the Supreme Court.",
+     "effect": "Abstain."
+    },
+    {
+     "gap_id": "G-5",
+     "what": "The phrase 'in respect of matters of self-discipline, the principles already stand enunciated' (Parashotam Dass para 32) is not explained in the judgment.",
+     "effect": "Its scope is uncertain; needs a legal adviser."
+    },
+    {
+     "gap_id": "G-6",
+     "what": "High Court decisions applying Parashotam Dass (2023 to 2026) in the corpus were not surveyed; corpus text download was incomplete at the time of the pilot.",
+     "effect": "How High Courts apply the discretion in practice is not evidenced here."
+    }
+   ],
+   "status": "RESEARCH_CANDIDATE: not legal advice, not legally reviewed",
+   "trace": [
+    {
+     "rule": "R0_REPLAY_LOG",
+     "known_as_of": "latest",
+     "log_seqs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "rule": "R4_CLASSIFY",
+     "authority": [
+      "P-PD-2",
+      "P-PD-3",
+      "P-PD-4",
+      "P-SNM-1"
+     ],
+     "second_hand": [],
+     "open": [],
+     "not_authority": [
+      [
+       "P-PD-SUB-RELUCTANT",
+       "SUBMISSION"
+      ],
+      [
+       "P-PD-SUB-U",
+       "SUBMISSION"
+      ]
+     ]
+    },
+    {
+     "rule": "R9_SINGLE_LINE",
+     "result": "PRESERVED"
+    }
+   ],
+   "answer_sha256": "6e8f741e824bf7b3322e11e51a2b64b5ce1dfa648653521292a9c8bdf5b34338"
+  }
+ },
+ {
+  "question": {
+   "q": "PQ5",
+   "sub_issue": "ART227",
+   "as_of": "2024-06-01",
+   "known_as_of": null,
+   "ask": "May a High Court exercise superintendence under Article 227 over the Tribunal? (current knowledge)"
+  },
+  "answer": {
+   "sub_issue": "ART227",
+   "as_of": "2024-06-01",
+   "known_as_of": "latest",
+   "conclusion": "UNSETTLED",
+   "summary": "The only decision of the Court on this point comes from a judgment later held not to lay down the correct law, and the later judgment does not say whether this point survives. A legal adviser must decide.",
+   "flags": [],
+   "operative_authority": [],
+   "displaced": [],
+   "second_hand_or_open": [
+    {
+     "prop_id": "P-SKS-227",
+     "kind": "COURT",
+     "source": "Union of India v. Major General Shri Kant Sharma",
+     "bench": 2,
+     "decided": "2015-03-11",
+     "polarity": "RESTRICTS",
+     "statement": "There is a constitutional bar under Article 227(4), as under Article 136(2), with regard to entertaining any determination or order passed by a court or tribunal under a law relating to the Armed Forces.",
+     "ratio_status": null,
+     "note": "Missed in the lead author's first extraction. Found by an independent extraction trial and confirmed against the text; see knowledge_log seq 7.",
+     "evidence": [
+      {
+       "span_id": "SKS-C20",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "20",
+       "page": 27,
+       "lines": [
+        1402,
+        1407
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "dddb1ea6e7d5de61"
+      }
+     ]
+    },
+    {
+     "prop_id": "P-RM-215",
+     "kind": "QUOTED",
+     "source": "Rojer Mathew v. South Indian Bank Ltd",
+     "bench": 5,
+     "decided": "2019-11-13",
+     "polarity": "PRESERVES",
+     "statement": "Article 226 jurisdiction is not limited in armed forces disputes; the ouster in Article 227(4) operates only as to administrative supervision and not judicial review; Article 136(2) does not prohibit an appeal to the Supreme Court from a High Court's decision under Article 226.",
+     "ratio_status": null,
+     "note": "Known only as quoted in Parashotam Dass para 15, inside the private parties' submissions. Parashotam Dass lists Rojer Mathew as followed. The source itself is not held, so its context was not read.",
+     "evidence": [
+      {
+       "span_id": "PD-Q215",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "15",
+       "page": 11,
+       "lines": [
+        697,
+        705
+       ],
+       "role": "QUOTED_AUTHORITY",
+       "speaker": "Rojer Mathew (2019), para 215, as quoted",
+       "quote_sha256": "fbb977cadaa8f150"
+      }
+     ]
+    },
+    {
+     "prop_id": "P-BR-227",
+     "kind": "COURT_RESERVATION",
+     "source": "Balkrishna Ram v. Union of India",
+     "bench": 2,
+     "decided": "2020-01-09",
+     "polarity": "OPEN",
+     "statement": "The Court expressly did not go into whether the Tribunal is amenable to the supervisory jurisdiction of a High Court under Article 227.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "BR-C10open",
+       "doc_id": "sc-2020-balkrishna-ram-2020insc26",
+       "para": "10",
+       "page": 7,
+       "lines": [
+        454,
+        456
+       ],
+       "role": "COURT_RESERVATION",
+       "speaker": "court",
+       "quote_sha256": "8f290e7ced7cad28"
+      }
+     ]
+    },
+    {
+     "prop_id": "P-PD-227",
+     "kind": "COURT",
+     "source": "Union of India v. Parashotam Dass",
+     "bench": 3,
+     "decided": "2023-03-21",
+     "polarity": "OPEN",
+     "statement": "Superintendence and control under Article 227 are somewhat distinct from judicial review under Article 226.",
+     "ratio_status": null,
+     "note": "States a distinction. Does not say whether Article 227 superintendence is available over the Tribunal.",
+     "evidence": [
+      {
+       "span_id": "PD-C26b",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "26",
+       "page": 16,
+       "lines": [
+        1038,
+        1040
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "536cc6cc291b0206"
+      }
+     ]
+    }
+   ],
+   "not_authority": [],
+   "withdrawn_history": {},
+   "gaps": [
+    {
+     "gap_id": "G-1",
+     "what": "L. Chandra Kumar (1997) is not held. Its paragraphs 62 and 79 are known only as quoted in Parashotam Dass.",
+     "effect": "Propositions resting on it are second-hand."
+    },
+    {
+     "gap_id": "G-2",
+     "what": "Rojer Mathew (2019) is not held. Paragraph 215 is known only as quoted in Parashotam Dass. Shri Kant Sharma para 20 states an Article 227(4) bar; Parashotam Dass does not say in terms whether that statement survives.",
+     "effect": "The Article 227 sub-question is unsettled on the held text."
+    },
+    {
+     "gap_id": "G-3",
+     "what": "No Supreme Court decision after 21 March 2023 treating Parashotam Dass was found by web search; the Court's own search portals were not queried.",
+     "effect": "Current status of P-PD-1 is 'no later treatment found', not 'confirmed good law'."
+    },
+    {
+     "gap_id": "G-4",
+     "what": "Whether a High Court order that became final between 2015 and 2023, dismissing a writ as not maintainable on Shri Kant Sharma, can be reopened is not addressed in the held judgments. Parashotam Dass remanded only matters pending before the Supreme Court.",
+     "effect": "Abstain."
+    },
+    {
+     "gap_id": "G-5",
+     "what": "The phrase 'in respect of matters of self-discipline, the principles already stand enunciated' (Parashotam Dass para 32) is not explained in the judgment.",
+     "effect": "Its scope is uncertain; needs a legal adviser."
+    },
+    {
+     "gap_id": "G-6",
+     "what": "High Court decisions applying Parashotam Dass (2023 to 2026) in the corpus were not surveyed; corpus text download was incomplete at the time of the pilot.",
+     "effect": "How High Courts apply the discretion in practice is not evidenced here."
+    }
+   ],
+   "status": "RESEARCH_CANDIDATE: not legal advice, not legally reviewed",
+   "trace": [
+    {
+     "rule": "R0_REPLAY_LOG",
+     "known_as_of": "latest",
+     "log_seqs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "rule": "R4_CLASSIFY",
+     "authority": [
+      "P-SKS-227"
+     ],
+     "second_hand": [
+      "P-RM-215"
+     ],
+     "open": [
+      "P-BR-227",
+      "P-PD-227"
+     ],
+     "not_authority": []
+    },
+    {
+     "rule": "R5B_STATUS_UNCERTAIN",
+     "prop": "P-SKS-227",
+     "by": [
+      "T-5"
+     ],
+     "why": "a larger bench disapproved the decision, but whether this proposition falls within the disapproval is not stated"
+    },
+    {
+     "rule": "R7_UNSETTLED",
+     "props": [
+      "P-SKS-227"
+     ]
+    }
+   ],
+   "answer_sha256": "e52410e74ea6164d2aae341840ec82bca975ede347f9ce863361b1c0a444c219"
+  }
+ },
+ {
+  "question": {
+   "q": "PQ5a",
+   "sub_issue": "ART227",
+   "as_of": "2024-06-01",
+   "known_as_of": "2026-12-06T12:00:00Z",
+   "ask": "The Article 227 question as this pilot answered it before the independent trial found Shri Kant Sharma para 20."
+  },
+  "answer": {
+   "sub_issue": "ART227",
+   "as_of": "2024-06-01",
+   "known_as_of": "2026-12-06T12:00:00Z",
+   "conclusion": "ABSTAIN",
+   "summary": "The held judgments leave this point open; the only passage that speaks to it is known second-hand through quotation.",
+   "flags": [],
+   "operative_authority": [],
+   "displaced": [],
+   "second_hand_or_open": [
+    {
+     "prop_id": "P-RM-215",
+     "kind": "QUOTED",
+     "source": "Rojer Mathew v. South Indian Bank Ltd",
+     "bench": 5,
+     "decided": "2019-11-13",
+     "polarity": "PRESERVES",
+     "statement": "Article 226 jurisdiction is not limited in armed forces disputes; the ouster in Article 227(4) operates only as to administrative supervision and not judicial review; Article 136(2) does not prohibit an appeal to the Supreme Court from a High Court's decision under Article 226.",
+     "ratio_status": null,
+     "note": "Known only as quoted in Parashotam Dass para 15, inside the private parties' submissions. Parashotam Dass lists Rojer Mathew as followed. The source itself is not held, so its context was not read.",
+     "evidence": [
+      {
+       "span_id": "PD-Q215",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "15",
+       "page": 11,
+       "lines": [
+        697,
+        705
+       ],
+       "role": "QUOTED_AUTHORITY",
+       "speaker": "Rojer Mathew (2019), para 215, as quoted",
+       "quote_sha256": "fbb977cadaa8f150"
+      }
+     ]
+    },
+    {
+     "prop_id": "P-BR-227",
+     "kind": "COURT_RESERVATION",
+     "source": "Balkrishna Ram v. Union of India",
+     "bench": 2,
+     "decided": "2020-01-09",
+     "polarity": "OPEN",
+     "statement": "The Court expressly did not go into whether the Tribunal is amenable to the supervisory jurisdiction of a High Court under Article 227.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "BR-C10open",
+       "doc_id": "sc-2020-balkrishna-ram-2020insc26",
+       "para": "10",
+       "page": 7,
+       "lines": [
+        454,
+        456
+       ],
+       "role": "COURT_RESERVATION",
+       "speaker": "court",
+       "quote_sha256": "8f290e7ced7cad28"
+      }
+     ]
+    },
+    {
+     "prop_id": "P-PD-227",
+     "kind": "COURT",
+     "source": "Union of India v. Parashotam Dass",
+     "bench": 3,
+     "decided": "2023-03-21",
+     "polarity": "OPEN",
+     "statement": "Superintendence and control under Article 227 are somewhat distinct from judicial review under Article 226.",
+     "ratio_status": null,
+     "note": "States a distinction. Does not say whether Article 227 superintendence is available over the Tribunal.",
+     "evidence": [
+      {
+       "span_id": "PD-C26b",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "26",
+       "page": 16,
+       "lines": [
+        1038,
+        1040
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "536cc6cc291b0206"
+      }
+     ]
+    }
+   ],
+   "not_authority": [],
+   "withdrawn_history": {},
+   "gaps": [
+    {
+     "gap_id": "G-1",
+     "what": "L. Chandra Kumar (1997) is not held. Its paragraphs 62 and 79 are known only as quoted in Parashotam Dass.",
+     "effect": "Propositions resting on it are second-hand."
+    },
+    {
+     "gap_id": "G-2",
+     "what": "Rojer Mathew (2019) is not held. Paragraph 215 is known only as quoted in Parashotam Dass. Shri Kant Sharma para 20 states an Article 227(4) bar; Parashotam Dass does not say in terms whether that statement survives.",
+     "effect": "The Article 227 sub-question is unsettled on the held text."
+    },
+    {
+     "gap_id": "G-3",
+     "what": "No Supreme Court decision after 21 March 2023 treating Parashotam Dass was found by web search; the Court's own search portals were not queried.",
+     "effect": "Current status of P-PD-1 is 'no later treatment found', not 'confirmed good law'."
+    },
+    {
+     "gap_id": "G-4",
+     "what": "Whether a High Court order that became final between 2015 and 2023, dismissing a writ as not maintainable on Shri Kant Sharma, can be reopened is not addressed in the held judgments. Parashotam Dass remanded only matters pending before the Supreme Court.",
+     "effect": "Abstain."
+    },
+    {
+     "gap_id": "G-5",
+     "what": "The phrase 'in respect of matters of self-discipline, the principles already stand enunciated' (Parashotam Dass para 32) is not explained in the judgment.",
+     "effect": "Its scope is uncertain; needs a legal adviser."
+    },
+    {
+     "gap_id": "G-6",
+     "what": "High Court decisions applying Parashotam Dass (2023 to 2026) in the corpus were not surveyed; corpus text download was incomplete at the time of the pilot.",
+     "effect": "How High Courts apply the discretion in practice is not evidenced here."
+    }
+   ],
+   "status": "RESEARCH_CANDIDATE: not legal advice, not legally reviewed",
+   "trace": [
+    {
+     "rule": "R0_REPLAY_LOG",
+     "known_as_of": "2026-12-06T12:00:00Z",
+     "log_seqs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "rule": "R4_CLASSIFY",
+     "authority": [],
+     "second_hand": [
+      "P-RM-215"
+     ],
+     "open": [
+      "P-BR-227",
+      "P-PD-227"
+     ],
+     "not_authority": []
+    },
+    {
+     "rule": "R7_ABSTAIN",
+     "why": "no operative authority of the Court or statute on this sub-issue"
+    }
+   ],
+   "answer_sha256": "2ff9e958eac61c3ec031e4053ba07377ea019e4459eb8d64a06510be2226d91e"
+  }
+ },
+ {
+  "question": {
+   "q": "PQ5b",
+   "sub_issue": "ART227",
+   "as_of": "2016-06-01",
+   "known_as_of": null,
+   "ask": "The Article 227 question put for June 2016."
+  },
+  "answer": {
+   "sub_issue": "ART227",
+   "as_of": "2016-06-01",
+   "known_as_of": "latest",
+   "conclusion": "RESTRICTED",
+   "summary": "The operative decision on this date restricted the High Court from entertaining such petitions.",
+   "flags": [
+    {
+     "flag": "LATER_TREATMENT_KNOWN",
+     "detail": {
+      "P-SKS-227": [
+       {
+        "type": "NEGATIVE_SCOPE_UNCERTAIN",
+        "effective": "2023-03-21",
+        "by": "SRC-PD"
+       }
+      ]
+     },
+     "note": "Recorded after the as_of date. Whether a later declaration that a decision 'does not lay down the correct law' affects acts done in between is a legal question this engine does not answer."
+    }
+   ],
+   "operative_authority": [
+    {
+     "prop_id": "P-SKS-227",
+     "kind": "COURT",
+     "source": "Union of India v. Major General Shri Kant Sharma",
+     "bench": 2,
+     "decided": "2015-03-11",
+     "polarity": "RESTRICTS",
+     "statement": "There is a constitutional bar under Article 227(4), as under Article 136(2), with regard to entertaining any determination or order passed by a court or tribunal under a law relating to the Armed Forces.",
+     "ratio_status": null,
+     "note": "Missed in the lead author's first extraction. Found by an independent extraction trial and confirmed against the text; see knowledge_log seq 7.",
+     "evidence": [
+      {
+       "span_id": "SKS-C20",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "20",
+       "page": 27,
+       "lines": [
+        1402,
+        1407
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "dddb1ea6e7d5de61"
+      }
+     ]
+    }
+   ],
+   "displaced": [],
+   "second_hand_or_open": [],
+   "not_authority": [],
+   "withdrawn_history": {},
+   "gaps": [],
+   "status": "RESEARCH_CANDIDATE: not legal advice, not legally reviewed",
+   "trace": [
+    {
+     "rule": "R0_REPLAY_LOG",
+     "known_as_of": "latest",
+     "log_seqs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "rule": "R3_NOT_YET_DECIDED",
+     "prop": "P-BR-227",
+     "dated": "2020-01-09"
+    },
+    {
+     "rule": "R3_NOT_YET_DECIDED",
+     "prop": "P-PD-227",
+     "dated": "2023-03-21"
+    },
+    {
+     "rule": "R3_NOT_YET_DECIDED",
+     "prop": "P-RM-215",
+     "dated": "2019-11-13"
+    },
+    {
+     "rule": "R4_CLASSIFY",
+     "authority": [
+      "P-SKS-227"
+     ],
+     "second_hand": [],
+     "open": [],
+     "not_authority": []
+    },
+    {
+     "rule": "R9_SINGLE_LINE",
+     "result": "RESTRICTED"
+    },
+    {
+     "rule": "R11_LATER_TREATMENT",
+     "detail": {
+      "P-SKS-227": [
+       {
+        "type": "NEGATIVE_SCOPE_UNCERTAIN",
+        "effective": "2023-03-21",
+        "by": "SRC-PD"
+       }
+      ]
+     }
+    }
+   ],
+   "answer_sha256": "c49ac43aa02dc0b78eec7e0ecf5031a4853621c76172ed7aec85fb55195eec24"
+  }
+ },
+ {
+  "question": {
+   "q": "PQ6",
+   "sub_issue": "REOPEN_FINAL_ORDERS",
+   "as_of": "2024-06-01",
+   "known_as_of": null,
+   "ask": "Can a writ dismissed as not maintainable in 2016, never appealed, be reopened after Parashotam Dass?"
+  },
+  "answer": {
+   "sub_issue": "REOPEN_FINAL_ORDERS",
+   "as_of": "2024-06-01",
+   "known_as_of": "latest",
+   "conclusion": "ABSTAIN",
+   "summary": "No held authority decides this point on this date.",
+   "flags": [],
+   "operative_authority": [],
+   "displaced": [],
+   "second_hand_or_open": [],
+   "not_authority": [],
+   "withdrawn_history": {},
+   "gaps": [
+    {
+     "gap_id": "G-1",
+     "what": "L. Chandra Kumar (1997) is not held. Its paragraphs 62 and 79 are known only as quoted in Parashotam Dass.",
+     "effect": "Propositions resting on it are second-hand."
+    },
+    {
+     "gap_id": "G-2",
+     "what": "Rojer Mathew (2019) is not held. Paragraph 215 is known only as quoted in Parashotam Dass. Shri Kant Sharma para 20 states an Article 227(4) bar; Parashotam Dass does not say in terms whether that statement survives.",
+     "effect": "The Article 227 sub-question is unsettled on the held text."
+    },
+    {
+     "gap_id": "G-3",
+     "what": "No Supreme Court decision after 21 March 2023 treating Parashotam Dass was found by web search; the Court's own search portals were not queried.",
+     "effect": "Current status of P-PD-1 is 'no later treatment found', not 'confirmed good law'."
+    },
+    {
+     "gap_id": "G-4",
+     "what": "Whether a High Court order that became final between 2015 and 2023, dismissing a writ as not maintainable on Shri Kant Sharma, can be reopened is not addressed in the held judgments. Parashotam Dass remanded only matters pending before the Supreme Court.",
+     "effect": "Abstain."
+    },
+    {
+     "gap_id": "G-5",
+     "what": "The phrase 'in respect of matters of self-discipline, the principles already stand enunciated' (Parashotam Dass para 32) is not explained in the judgment.",
+     "effect": "Its scope is uncertain; needs a legal adviser."
+    },
+    {
+     "gap_id": "G-6",
+     "what": "High Court decisions applying Parashotam Dass (2023 to 2026) in the corpus were not surveyed; corpus text download was incomplete at the time of the pilot.",
+     "effect": "How High Courts apply the discretion in practice is not evidenced here."
+    }
+   ],
+   "status": "RESEARCH_CANDIDATE: not legal advice, not legally reviewed",
+   "trace": [
+    {
+     "rule": "R0_REPLAY_LOG",
+     "known_as_of": "latest",
+     "log_seqs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "rule": "R4_CLASSIFY",
+     "authority": [],
+     "second_hand": [],
+     "open": [],
+     "not_authority": []
+    },
+    {
+     "rule": "R7_ABSTAIN",
+     "why": "no operative authority of the Court or statute on this sub-issue"
+    }
+   ],
+   "answer_sha256": "08f2eca96cd9a6e50a64b617a98d19456d93e1aa3618b0b70e605f7557cad640"
+  }
+ },
+ {
+  "question": {
+   "q": "PQ7",
+   "sub_issue": "ART226_ENTERTAIN",
+   "as_of": "2024-06-01",
+   "known_as_of": "2026-12-01T12:00:00Z",
+   "ask": "PQ3 as this system would have answered it when it held only Shri Kant Sharma."
+  },
+  "answer": {
+   "sub_issue": "ART226_ENTERTAIN",
+   "as_of": "2024-06-01",
+   "known_as_of": "2026-12-01T12:00:00Z",
+   "conclusion": "RESTRICTED",
+   "summary": "The operative decision on this date restricted the High Court from entertaining such petitions.",
+   "flags": [
+    {
+     "flag": "BEYOND_KNOWLEDGE_FRONTIER",
+     "latest_held_decision": "2015-03-11",
+     "note": "The newest held decision on this issue is more than two years older than the date asked about. Later law may exist that this system has not seen."
+    }
+   ],
+   "operative_authority": [
+    {
+     "prop_id": "P-AFT-31",
+     "kind": "STATUTE",
+     "source": "Armed Forces Tribunal Act 2007",
+     "bench": null,
+     "decided": null,
+     "polarity": "NEUTRAL",
+     "statement": "Section 31(1): an appeal to the Supreme Court lies with leave, granted only on a certified point of law of general public importance or where the Supreme Court considers the point ought to be considered.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "AFT-31",
+       "doc_id": "act-armed-forces-tribunal-2007",
+       "para": "s.31(1)",
+       "page": 13,
+       "lines": [
+        780,
+        783
+       ],
+       "role": "STATUTE_TEXT",
+       "speaker": "Parliament",
+       "quote_sha256": "a1380148e08537ac"
+      }
+     ]
+    },
+    {
+     "prop_id": "P-SKS-1",
+     "kind": "COURT",
+     "source": "Union of India v. Major General Shri Kant Sharma",
+     "bench": 2,
+     "decided": "2015-03-11",
+     "polarity": "RESTRICTS",
+     "statement": "A High Court should not entertain a petition under Article 226 against an order of the Armed Forces Tribunal where the statutory route of appeal under sections 30 and 31 of the 2007 Act is available.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "SKS-C34iii",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "34",
+       "page": 47,
+       "lines": [
+        2434,
+        2437
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "16fe3489d6540b05"
+      },
+      {
+       "span_id": "SKS-C34iv",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "34",
+       "page": 47,
+       "lines": [
+        2440,
+        2445
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "1f1cfb67a4562af4"
+      },
+      {
+       "span_id": "SKS-C37",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "37",
+       "page": 49,
+       "lines": [
+        2538,
+        2541
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "804e9412166a22b4"
+      },
+      {
+       "span_id": "SKS-C38",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "38",
+       "page": 49,
+       "lines": [
+        2556,
+        2557
+       ],
+       "role": "COURT_CONCLUSION",
+       "speaker": "court",
+       "quote_sha256": "bdd196188ff14725"
+      }
+     ]
+    },
+    {
+     "prop_id": "P-SKS-O",
+     "kind": "COURT_ORDER",
+     "source": "Union of India v. Major General Shri Kant Sharma",
+     "bench": 2,
+     "decided": "2015-03-11",
+     "polarity": "RESTRICTS",
+     "statement": "Aggrieved persons were left to the remedy under section 30 with leave under section 31.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "SKS-O39",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "39",
+       "page": 50,
+       "lines": [
+        2572,
+        2573
+       ],
+       "role": "OPERATIVE_ORDER",
+       "speaker": "court",
+       "quote_sha256": "204f67d9403c20d5"
+      }
+     ]
+    }
+   ],
+   "displaced": [],
+   "second_hand_or_open": [],
+   "not_authority": [],
+   "withdrawn_history": {},
+   "gaps": [],
+   "status": "RESEARCH_CANDIDATE: not legal advice, not legally reviewed",
+   "trace": [
+    {
+     "rule": "R0_REPLAY_LOG",
+     "known_as_of": "2026-12-01T12:00:00Z",
+     "log_seqs": [
+      1
+     ]
+    },
+    {
+     "rule": "R1_INTEGRITY",
+     "excluded_from_authority": [
+      "P-SKS-HN"
+     ],
+     "findings": [
+      {
+       "code": "ROLE_KIND_MISMATCH",
+       "prop": "P-SKS-HN",
+       "span": "SKS-HN",
+       "prop_kind": "COURT",
+       "span_role": "EDITORIAL_HEADNOTE"
+      }
+     ]
+    },
+    {
+     "rule": "R4_CLASSIFY",
+     "authority": [
+      "P-AFT-31",
+      "P-SKS-1",
+      "P-SKS-O"
+     ],
+     "second_hand": [],
+     "open": [],
+     "not_authority": []
+    },
+    {
+     "rule": "R9_SINGLE_LINE",
+     "result": "RESTRICTED"
+    },
+    {
+     "rule": "R12_FRONTIER",
+     "latest_held_decision": "2015-03-11"
+    }
+   ],
+   "answer_sha256": "d71b6dcc18cd4bab9e32c2c5289121333823b79a334b70ac9d42e61736f77386"
+  }
+ },
+ {
+  "question": {
+   "q": "PQ8",
+   "sub_issue": "ART226_POWER",
+   "as_of": "2016-06-01",
+   "known_as_of": "2026-12-01T12:00:00Z",
+   "ask": "Does the 2007 Act bar Article 226? As answered before the headnote mis-attribution was corrected."
+  },
+  "answer": {
+   "sub_issue": "ART226_POWER",
+   "as_of": "2016-06-01",
+   "known_as_of": "2026-12-01T12:00:00Z",
+   "conclusion": "PRESERVED",
+   "summary": "The operative decision on this date holds the High Court's jurisdiction is not restricted, subject to the stated limits.",
+   "flags": [],
+   "operative_authority": [
+    {
+     "prop_id": "P-AFT-14",
+     "kind": "STATUTE",
+     "source": "Armed Forces Tribunal Act 2007",
+     "bench": null,
+     "decided": null,
+     "polarity": "PRESERVES",
+     "statement": "Section 14(1) vests in the Tribunal the jurisdiction of all courts in service matters except the Supreme Court or a High Court exercising jurisdiction under Articles 226 and 227.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "AFT-14",
+       "doc_id": "act-armed-forces-tribunal-2007",
+       "para": "s.14(1)",
+       "page": 8,
+       "lines": [
+        424,
+        428
+       ],
+       "role": "STATUTE_TEXT",
+       "speaker": "Parliament",
+       "quote_sha256": "f5d4b548f71ff841"
+      }
+     ]
+    },
+    {
+     "prop_id": "P-SKS-2",
+     "kind": "COURT",
+     "source": "Union of India v. Major General Shri Kant Sharma",
+     "bench": 2,
+     "decided": "2015-03-11",
+     "polarity": "PRESERVES",
+     "statement": "The power of judicial review under Article 226 is a basic feature of the Constitution and the 2007 Act cannot override or curtail it.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "SKS-C34i",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "34",
+       "page": 47,
+       "lines": [
+        2417,
+        2423
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "cd1c72534059e6a5"
+      }
+     ]
+    }
+   ],
+   "displaced": [],
+   "second_hand_or_open": [],
+   "not_authority": [
+    {
+     "reason": "INTEGRITY_EXCLUDED",
+     "prop_id": "P-SKS-HN",
+     "kind": "COURT",
+     "source": "Union of India v. Major General Shri Kant Sharma",
+     "bench": 2,
+     "decided": "2015-03-11",
+     "polarity": "RESTRICTS",
+     "statement": "Sections 30 and 31 and Article 136(2) bar the jurisdiction of the High Court under Article 226 in armed forces matters.",
+     "ratio_status": null,
+     "note": "Reporter's headnote. It uses the word 'bar'; the judgment body (P-SKS-2, para 34(i)) says the jurisdiction cannot be curtailed and speaks of not entertaining. The headnote is not the Court's text.",
+     "evidence": [
+      {
+       "span_id": "SKS-HN",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": null,
+       "page": 1,
+       "lines": [
+        27,
+        32
+       ],
+       "role": "EDITORIAL_HEADNOTE",
+       "speaker": "reporter",
+       "quote_sha256": "df2278235840f4f3"
+      }
+     ]
+    }
+   ],
+   "withdrawn_history": {},
+   "gaps": [
+    {
+     "gap_id": "G-1",
+     "what": "L. Chandra Kumar (1997) is not held. Its paragraphs 62 and 79 are known only as quoted in Parashotam Dass.",
+     "effect": "Propositions resting on it are second-hand."
+    },
+    {
+     "gap_id": "G-2",
+     "what": "Rojer Mathew (2019) is not held. Paragraph 215 is known only as quoted in Parashotam Dass. Shri Kant Sharma para 20 states an Article 227(4) bar; Parashotam Dass does not say in terms whether that statement survives.",
+     "effect": "The Article 227 sub-question is unsettled on the held text."
+    },
+    {
+     "gap_id": "G-3",
+     "what": "No Supreme Court decision after 21 March 2023 treating Parashotam Dass was found by web search; the Court's own search portals were not queried.",
+     "effect": "Current status of P-PD-1 is 'no later treatment found', not 'confirmed good law'."
+    },
+    {
+     "gap_id": "G-4",
+     "what": "Whether a High Court order that became final between 2015 and 2023, dismissing a writ as not maintainable on Shri Kant Sharma, can be reopened is not addressed in the held judgments. Parashotam Dass remanded only matters pending before the Supreme Court.",
+     "effect": "Abstain."
+    },
+    {
+     "gap_id": "G-5",
+     "what": "The phrase 'in respect of matters of self-discipline, the principles already stand enunciated' (Parashotam Dass para 32) is not explained in the judgment.",
+     "effect": "Its scope is uncertain; needs a legal adviser."
+    },
+    {
+     "gap_id": "G-6",
+     "what": "High Court decisions applying Parashotam Dass (2023 to 2026) in the corpus were not surveyed; corpus text download was incomplete at the time of the pilot.",
+     "effect": "How High Courts apply the discretion in practice is not evidenced here."
+    }
+   ],
+   "status": "RESEARCH_CANDIDATE: not legal advice, not legally reviewed",
+   "trace": [
+    {
+     "rule": "R0_REPLAY_LOG",
+     "known_as_of": "2026-12-01T12:00:00Z",
+     "log_seqs": [
+      1
+     ]
+    },
+    {
+     "rule": "R1_INTEGRITY",
+     "excluded_from_authority": [
+      "P-SKS-HN"
+     ],
+     "findings": [
+      {
+       "code": "ROLE_KIND_MISMATCH",
+       "prop": "P-SKS-HN",
+       "span": "SKS-HN",
+       "prop_kind": "COURT",
+       "span_role": "EDITORIAL_HEADNOTE"
+      }
+     ]
+    },
+    {
+     "rule": "R4_CLASSIFY",
+     "authority": [
+      "P-AFT-14",
+      "P-SKS-2"
+     ],
+     "second_hand": [],
+     "open": [],
+     "not_authority": [
+      [
+       "P-SKS-HN",
+       "INTEGRITY_EXCLUDED"
+      ]
+     ]
+    },
+    {
+     "rule": "R9_SINGLE_LINE",
+     "result": "PRESERVED"
+    }
+   ],
+   "answer_sha256": "c13020a42e53b08182fa15b028e850c91d5d010e5c53042d503f5722e17f35c8"
+  }
+ },
+ {
+  "question": {
+   "q": "PQ9",
+   "sub_issue": "ART226_POWER",
+   "as_of": "2016-06-01",
+   "known_as_of": null,
+   "ask": "The same, after correction."
+  },
+  "answer": {
+   "sub_issue": "ART226_POWER",
+   "as_of": "2016-06-01",
+   "known_as_of": "latest",
+   "conclusion": "PRESERVED",
+   "summary": "The operative decision on this date holds the High Court's jurisdiction is not restricted, subject to the stated limits.",
+   "flags": [],
+   "operative_authority": [
+    {
+     "prop_id": "P-AFT-14",
+     "kind": "STATUTE",
+     "source": "Armed Forces Tribunal Act 2007",
+     "bench": null,
+     "decided": null,
+     "polarity": "PRESERVES",
+     "statement": "Section 14(1) vests in the Tribunal the jurisdiction of all courts in service matters except the Supreme Court or a High Court exercising jurisdiction under Articles 226 and 227.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "AFT-14",
+       "doc_id": "act-armed-forces-tribunal-2007",
+       "para": "s.14(1)",
+       "page": 8,
+       "lines": [
+        424,
+        428
+       ],
+       "role": "STATUTE_TEXT",
+       "speaker": "Parliament",
+       "quote_sha256": "f5d4b548f71ff841"
+      }
+     ]
+    },
+    {
+     "prop_id": "P-SKS-2",
+     "kind": "COURT",
+     "source": "Union of India v. Major General Shri Kant Sharma",
+     "bench": 2,
+     "decided": "2015-03-11",
+     "polarity": "PRESERVES",
+     "statement": "The power of judicial review under Article 226 is a basic feature of the Constitution and the 2007 Act cannot override or curtail it.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "SKS-C34i",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "34",
+       "page": 47,
+       "lines": [
+        2417,
+        2423
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "cd1c72534059e6a5"
+      }
+     ]
+    }
+   ],
+   "displaced": [],
+   "second_hand_or_open": [
+    {
+     "prop_id": "P-LCK-79",
+     "kind": "QUOTED",
+     "source": "L. Chandra Kumar v. Union of India",
+     "bench": 7,
+     "decided": "1997-03-18",
+     "polarity": "PRESERVES",
+     "statement": "The power of High Courts to exercise judicial superintendence over decisions of all courts and tribunals within their jurisdiction is part of the basic structure.",
+     "ratio_status": null,
+     "note": "Known only as quoted in Parashotam Dass para 14. Source not held.",
+     "evidence": [
+      {
+       "span_id": "PD-Q79",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "14",
+       "page": 10,
+       "lines": [
+        641,
+        644
+       ],
+       "role": "QUOTED_AUTHORITY",
+       "speaker": "L. Chandra Kumar (1997), para 79, as quoted",
+       "quote_sha256": "0fb8c662f7ba39f6"
+      }
+     ]
+    }
+   ],
+   "not_authority": [
+    {
+     "reason": "EDITORIAL",
+     "prop_id": "P-SKS-HN",
+     "kind": "EDITORIAL",
+     "source": "Union of India v. Major General Shri Kant Sharma",
+     "bench": 2,
+     "decided": "2015-03-11",
+     "polarity": "RESTRICTS",
+     "statement": "Sections 30 and 31 and Article 136(2) bar the jurisdiction of the High Court under Article 226 in armed forces matters.",
+     "ratio_status": null,
+     "note": "Reporter's headnote. It uses the word 'bar'; the judgment body (P-SKS-2, para 34(i)) says the jurisdiction cannot be curtailed and speaks of not entertaining. The headnote is not the Court's text.",
+     "evidence": [
+      {
+       "span_id": "SKS-HN",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": null,
+       "page": 1,
+       "lines": [
+        27,
+        32
+       ],
+       "role": "EDITORIAL_HEADNOTE",
+       "speaker": "reporter",
+       "quote_sha256": "df2278235840f4f3"
+      }
+     ]
+    }
+   ],
+   "withdrawn_history": {
+    "P-BR-SLIP": {
+     "seq": 6,
+     "reason": "Textual slip in the judgment body: para 10 reads 'even against the orders of the High Court'. The preceding sentences and the reporter's headnote (BR-HN10: 'against the orders of AFT') show the Tribunal is meant. The proposition as extracted is withdrawn; the text and its locator are kept.",
+     "replaced_by": "P-BR-1"
+    }
+   },
+   "gaps": [
+    {
+     "gap_id": "G-1",
+     "what": "L. Chandra Kumar (1997) is not held. Its paragraphs 62 and 79 are known only as quoted in Parashotam Dass.",
+     "effect": "Propositions resting on it are second-hand."
+    },
+    {
+     "gap_id": "G-2",
+     "what": "Rojer Mathew (2019) is not held. Paragraph 215 is known only as quoted in Parashotam Dass. Shri Kant Sharma para 20 states an Article 227(4) bar; Parashotam Dass does not say in terms whether that statement survives.",
+     "effect": "The Article 227 sub-question is unsettled on the held text."
+    },
+    {
+     "gap_id": "G-3",
+     "what": "No Supreme Court decision after 21 March 2023 treating Parashotam Dass was found by web search; the Court's own search portals were not queried.",
+     "effect": "Current status of P-PD-1 is 'no later treatment found', not 'confirmed good law'."
+    },
+    {
+     "gap_id": "G-4",
+     "what": "Whether a High Court order that became final between 2015 and 2023, dismissing a writ as not maintainable on Shri Kant Sharma, can be reopened is not addressed in the held judgments. Parashotam Dass remanded only matters pending before the Supreme Court.",
+     "effect": "Abstain."
+    },
+    {
+     "gap_id": "G-5",
+     "what": "The phrase 'in respect of matters of self-discipline, the principles already stand enunciated' (Parashotam Dass para 32) is not explained in the judgment.",
+     "effect": "Its scope is uncertain; needs a legal adviser."
+    },
+    {
+     "gap_id": "G-6",
+     "what": "High Court decisions applying Parashotam Dass (2023 to 2026) in the corpus were not surveyed; corpus text download was incomplete at the time of the pilot.",
+     "effect": "How High Courts apply the discretion in practice is not evidenced here."
+    }
+   ],
+   "status": "RESEARCH_CANDIDATE: not legal advice, not legally reviewed",
+   "trace": [
+    {
+     "rule": "R0_REPLAY_LOG",
+     "known_as_of": "latest",
+     "log_seqs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "rule": "R3_NOT_YET_DECIDED",
+     "prop": "P-BR-1",
+     "dated": "2020-01-09"
+    },
+    {
+     "rule": "R3_NOT_YET_DECIDED",
+     "prop": "P-BR-SUB",
+     "dated": "2020-01-09"
+    },
+    {
+     "rule": "R3_NOT_YET_DECIDED",
+     "prop": "P-PD-SUB-14",
+     "dated": "2023-03-21"
+    },
+    {
+     "rule": "R3_NOT_YET_DECIDED",
+     "prop": "P-PD-SUB-BAR",
+     "dated": "2023-03-21"
+    },
+    {
+     "rule": "R3_NOT_YET_DECIDED",
+     "prop": "P-RM-215",
+     "dated": "2019-11-13"
+    },
+    {
+     "rule": "R4_CLASSIFY",
+     "authority": [
+      "P-AFT-14",
+      "P-SKS-2"
+     ],
+     "second_hand": [
+      "P-LCK-79"
+     ],
+     "open": [],
+     "not_authority": [
+      [
+       "P-SKS-HN",
+       "EDITORIAL"
+      ]
+     ]
+    },
+    {
+     "rule": "R9_SINGLE_LINE",
+     "result": "PRESERVED"
+    }
+   ],
+   "answer_sha256": "1f7ed63e44e6ee2671625e7614b1847125825e58a0a0af88b4e1477e0e3e265c"
+  }
+ },
+ {
+  "question": {
+   "q": "PQ10",
+   "sub_issue": "ART226_ENTERTAIN",
+   "as_of": "2005-01-01",
+   "known_as_of": null,
+   "ask": "The question put for a date before the Act was in force."
+  },
+  "answer": {
+   "sub_issue": "ART226_ENTERTAIN",
+   "as_of": "2005-01-01",
+   "known_as_of": "latest",
+   "conclusion": "NOT_APPLICABLE",
+   "summary": "The Armed Forces Tribunal Act 2007 was not in force on this date; there was no Tribunal order to review.",
+   "flags": [],
+   "operative_authority": [],
+   "displaced": [],
+   "second_hand_or_open": [],
+   "not_authority": [],
+   "withdrawn_history": {},
+   "gaps": [],
+   "status": "RESEARCH_CANDIDATE: not legal advice, not legally reviewed",
+   "trace": [
+    {
+     "rule": "R0_REPLAY_LOG",
+     "known_as_of": "latest",
+     "log_seqs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "rule": "R2_INSTRUMENT_NOT_IN_FORCE",
+     "instrument": "SRC-AFT",
+     "in_force_from": "2008-06-15"
+    }
+   ],
+   "answer_sha256": "e93b75e685e75321b9a06011b39b398f3296d13dbf97b712c4d12fbd602ddf7e"
+  }
+ },
+ {
+  "question": {
+   "q": "PQ11",
+   "sub_issue": "ART226_ENTERTAIN",
+   "as_of": "2012-01-01",
+   "known_as_of": null,
+   "ask": "The question put for 2012, before any held decision on the point."
+  },
+  "answer": {
+   "sub_issue": "ART226_ENTERTAIN",
+   "as_of": "2012-01-01",
+   "known_as_of": "latest",
+   "conclusion": "STATUTE_ONLY",
+   "summary": "Only the statute speaks on this date; no held judgment of the Court had decided the point.",
+   "flags": [],
+   "operative_authority": [
+    {
+     "prop_id": "P-AFT-31",
+     "kind": "STATUTE",
+     "source": "Armed Forces Tribunal Act 2007",
+     "bench": null,
+     "decided": null,
+     "polarity": "NEUTRAL",
+     "statement": "Section 31(1): an appeal to the Supreme Court lies with leave, granted only on a certified point of law of general public importance or where the Supreme Court considers the point ought to be considered.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "AFT-31",
+       "doc_id": "act-armed-forces-tribunal-2007",
+       "para": "s.31(1)",
+       "page": 13,
+       "lines": [
+        780,
+        783
+       ],
+       "role": "STATUTE_TEXT",
+       "speaker": "Parliament",
+       "quote_sha256": "a1380148e08537ac"
+      }
+     ]
+    }
+   ],
+   "displaced": [],
+   "second_hand_or_open": [
+    {
+     "prop_id": "P-LCK-79",
+     "kind": "QUOTED",
+     "source": "L. Chandra Kumar v. Union of India",
+     "bench": 7,
+     "decided": "1997-03-18",
+     "polarity": "PRESERVES",
+     "statement": "The power of High Courts to exercise judicial superintendence over decisions of all courts and tribunals within their jurisdiction is part of the basic structure.",
+     "ratio_status": null,
+     "note": "Known only as quoted in Parashotam Dass para 14. Source not held.",
+     "evidence": [
+      {
+       "span_id": "PD-Q79",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "14",
+       "page": 10,
+       "lines": [
+        641,
+        644
+       ],
+       "role": "QUOTED_AUTHORITY",
+       "speaker": "L. Chandra Kumar (1997), para 79, as quoted",
+       "quote_sha256": "0fb8c662f7ba39f6"
+      }
+     ]
+    }
+   ],
+   "not_authority": [],
+   "withdrawn_history": {},
+   "gaps": [],
+   "status": "RESEARCH_CANDIDATE: not legal advice, not legally reviewed",
+   "trace": [
+    {
+     "rule": "R0_REPLAY_LOG",
+     "known_as_of": "latest",
+     "log_seqs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "rule": "R3_NOT_YET_DECIDED",
+     "prop": "P-BR-2",
+     "dated": "2020-01-09"
+    },
+    {
+     "rule": "R3_NOT_YET_DECIDED",
+     "prop": "P-PD-1",
+     "dated": "2023-03-21"
+    },
+    {
+     "rule": "R3_NOT_YET_DECIDED",
+     "prop": "P-PD-5",
+     "dated": "2023-03-21"
+    },
+    {
+     "rule": "R3_NOT_YET_DECIDED",
+     "prop": "P-PD-HN",
+     "dated": "2023-03-21"
+    },
+    {
+     "rule": "R3_NOT_YET_DECIDED",
+     "prop": "P-PD-O",
+     "dated": "2023-03-21"
+    },
+    {
+     "rule": "R3_NOT_YET_DECIDED",
+     "prop": "P-RM-215",
+     "dated": "2019-11-13"
+    },
+    {
+     "rule": "R3_NOT_YET_DECIDED",
+     "prop": "P-SKS-1",
+     "dated": "2015-03-11"
+    },
+    {
+     "rule": "R3_NOT_YET_DECIDED",
+     "prop": "P-SKS-O",
+     "dated": "2015-03-11"
+    },
+    {
+     "rule": "R4_CLASSIFY",
+     "authority": [
+      "P-AFT-31"
+     ],
+     "second_hand": [
+      "P-LCK-79"
+     ],
+     "open": [],
+     "not_authority": []
+    },
+    {
+     "rule": "R7_STATUTE_ONLY"
+    }
+   ],
+   "answer_sha256": "51e7c1557800a7b8ef629acb38310c77e88a56ab9ef3c212c787742f05fb4206"
+  }
+ }
+]
