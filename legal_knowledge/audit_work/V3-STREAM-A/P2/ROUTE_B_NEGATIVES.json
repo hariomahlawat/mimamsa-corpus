@@ -1,7 +1,7 @@
 {
  "record_kind": "v3_streamA_route_b_negatives",
- "target_admission": "ADM-006236e0ba8ed6858fd2bd0c",
- "eligible_keys": 496,
+ "target_admission": "ADM-003e1101224a8d77c745023b",
+ "eligible_keys": 589,
  "cases": [
   {
    "case": "baseline: real eligible admission resolves",
@@ -103,6 +103,22 @@
    "refused": true,
    "codes": [
     "C16_LEGACY_NOT_ESTABLISHED"
+   ],
+   "as_expected": true
+  },
+  {
+   "case": "rejected-as-non-relevant copy relabelled eligible",
+   "refused": true,
+   "codes": [
+    "SCHEMA"
+   ],
+   "as_expected": true
+  },
+  {
+   "case": "borderline copy given an eligible revision without receipts",
+   "refused": true,
+   "codes": [
+    "SCHEMA"
    ],
    "as_expected": true
   }

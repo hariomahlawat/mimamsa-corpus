@@ -1,31 +1,38 @@
 {
- "admissions": 2383,
+ "admissions": 3288,
  "by_decision": {
   "ADMITTED_AS_PRIMARY": 496,
   "HELD_IDENTITY_UNRESOLVED": 1,
   "HELD_OCR_REQUIRED": 924,
-  "HELD_RELEVANCE_UNRESOLVED": 962
+  "HELD_RELEVANCE_UNRESOLVED": 962,
+  "final:ADMITTED_AS_PRIMARY": 589,
+  "final:HELD_IDENTITY_UNRESOLVED": 1,
+  "final:HELD_OCR_REQUIRED": 613,
+  "final:HELD_RELEVANCE_UNRESOLVED": 470,
+  "final:REJECTED_NON_RELEVANT": 710
  },
- "config_sha256": "6113b8db7d9fb65673baeff92aaedf11c685230443e9955930bfa0c70c2e0386",
- "corpus_generation_id": "CG-20261206-streama-c14-412cb9f2",
- "eligible": 496,
+ "config_sha256": "e1b665038a8435347436c924a1b5feccdd71813282ada04dce39a7ccf86d9982",
+ "corpus_generation_id": "CG-20261206-streama-c14-623479cf",
+ "eligible": 589,
  "exchange_issues": [],
- "generation_manifest_sha256": "e34ce8e75a53c646059f73d4f7915e34016841b6fc8a94193fd5bd54e12c182c",
+ "generation_manifest_sha256": "da3750ca5b6f9c79e8138f64f175f0596473356495cf4321a91652618bf7fd99",
  "identities": 2383,
  "inputs": {
   "page_rederive_config_sha256": "b596db980e70fcfd45d063da323a54798bde07e18babeae40b5bb1a932baf209",
   "pinned_index_sha256": "cc18311b38088ac803bde196fbf7fb0377c81a778cd713cf0d1f93075d5074d8",
+  "relevance_decisions": 1698,
+  "relevance_decisions_sha256": "86611e783518e282310ee154b88c37d1f7bbb11553d5abfa26dcbdcb570b7097",
   "restricted_register_sha256": "fc7ea07e62e7e41f348639973f19187540593e7b3237933758f64e865b95b2b6",
   "v7_pages_sha256": "929c58b49574f1fdfa5c4b38aab8ce5a9780a7395ea02a56c7faa479a47aac9f",
   "v7_records_sha256": "f4f1e4c3e91a50e0a87185c499382c6871281093bb96378d4805fab816ea87e2"
  },
  "population": 2383,
- "producer_commit": "0c57414d4ad0e9b2bb2f6d7bd5c32be9150c3739",
- "receipt_artefacts": 4464,
+ "producer_commit": "b6860372286b9200c6fb3b64ed452f5eface855c",
+ "receipt_artefacts": 5301,
  "receipt_issues": [],
  "receipt_verification": {
-  "ASSERTED_BOUND": 1488,
-  "SITE_VERIFIED": 2976
+  "ASSERTED_BOUND": 1767,
+  "SITE_VERIFIED": 3534
  },
  "record_kind": "v3_streamA_route_b_report",
  "strict_valid": true

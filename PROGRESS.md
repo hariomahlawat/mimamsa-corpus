@@ -1,5 +1,25 @@
 # Progress
 
+## 2026-12-06 — Stream A P2-3: item-level relevance review; embedded nomenclature preserved
+
+- **Relevance review (owner: "review each item").**
+  - All 1,698 HC/SC route B copies were reviewed item by item against `P2/RELEVANCE_REVIEW_CRITERIA.md`, with a second pass and conservative reconciliation.
+  - Result: 195 RELEVANT, 710 NOT_RELEVANT, 793 BORDERLINE (`P2/RELEVANCE_DECISIONS.jsonl`). These are operator research-scope decisions, not legal findings.
+- **Route B regenerated.**
+  - `CG-20261206-streama-c14-623479cf` (`build_route_b.py` at `b6860372`). It supersedes `412cb9f2`.
+  - Decisions enter as admission revision 2 with PRODUCER_OPERATOR G08 receipts; revision 1 is unchanged.
+  - **Eligible 589** (496 AFT, 66 Delhi HC, 17 P&H HC, 9 Allahabad HC, 1 SC). 710 REJECTED_NON_RELEVANT. Held: 613 images, 470 relevance, 1 identity.
+  - Strict exchange 0 issues; receipts 0 issues; `--check` byte-identical; negatives 15/15 as expected, including 2 new review-path cases.
+- **Embedded legal intelligence (owner requirement).**
+  - `P2/nomenclature/`: parser for the local collection's folder hierarchy and filenames, union-of-classifications reconciliation across copies, 28 regression tests, and the completeness report.
+  - Of 1,965 files: 1,821 fully parsed, 9 partly, 135 unresolved (18 truncated names, 117 with no case identity in the name).
+  - Documents with a resolved provision: 1,189 (taxonomy-v2 had 635). 2,011 associations were recovered through duplicate reconciliation. 158 folder classifications are queued for legal review.
+  - Per-document records stay local. Every edge is a research candidate with no legal effect.
+- **Owner review needed.**
+  - 470 BORDERLINE items held for relevance. 356 have unreadable text (mostly P&H font encoding) and need cover-page re-extraction first.
+  - The folder review queue: 23 section folders with no determinable instrument, and 119 inferred instruments.
+- **Next.** v1 records for the 589 (cover-page metadata) and route A's 43 C13 judgments; targeted image accounting; P2-6 HF branch write.
+
 ## 2026-12-06 — Stream A P2-2/P2-5: route B C14 producer generation (strict 2.1, typed receipts)
 
 - **Generation.**
@@ -18,7 +38,7 @@
   - The P2-3 relevance register.
   - Image accounting.
   - The P2-6 HF branch write.
-- **Owner decision needed.** Whether the brief's HC/SC keyword rule counts as an owner relevance decision.
+- **Owner decision needed.** Whether the brief's HC/SC keyword rule counts as an owner relevance decision. (Settled: the owner ruled "review each item"; see the entry above.)
 
 ## 2026-12-06 — Stream A P2: route A records, SG-1 build alignment, Hindi rectification
 
