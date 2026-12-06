@@ -1,0 +1,62 @@
+// Pre-fix reproduction of C16-IR97-01 using only the API present at a6dba5e1 (the slot loader mirrors the pre-fix
+// Program.LoadSlot: slot keyed by knowledge id, scorer = VerifiedVectors.Load with the process embedder). Not committed as
+// a test; its output is the reproduction evidence.
+using System.Text;
+using Mimamsa.Core.Activation;
+using Mimamsa.Core.Generation;
+using Mimamsa.Core.Search;
+using Mimamsa.Hybrid;
+using Mimamsa.Tests.Activation;
+using Mimamsa.Web;
+
+namespace Mimamsa.Tests;
+
+public class PreFixModelBindingRepro
+{
+    static readonly byte[] ModelB = Encoding.ASCII.GetBytes("mimamsa ir97-01 second test model (distinguishable from M1)");
+
+    [Theory]
+    [InlineData("M-ir-bind-2")]    // another model
+    [InlineData("M-ir-bind-1b")]   // another release of the same model
+    public void IR97_01_model_only_transition_keeps_scoring_with_M1(string target)
+    {
+        var (site, g) = C16S3bModelTests.Site("pre-ir97-01-" + target[^2..]);
+        using var _ = site;
+        var relDir = Path.Combine(site.Root, "..", Path.GetFileName(site.Root) + "-mrel");
+        var key = new DevRegisterKey();
+        var trust = TrustList.Parse(DevRegisterKey.TrustList((key, ["model"], false)));
+        var gen = GenerationStore.Load(site.Root, null, TextStoreOptions.Memory, null, g);
+        foreach (var (id, bytes) in new[] { ("M-ir-bind-1", ModelReleaseBuilder.ModelBytes), ("M-ir-bind-1b", ModelReleaseBuilder.ModelBytes), ("M-ir-bind-2", ModelB) })
+            Assert.True(ModelStaging.VerifyAndStage(site.Layout, ModelReleaseBuilder.Write(Path.Combine(relDir, id), id, [gen], key.Sign, modelBytes: bytes), trust, false,
+                DateOnly.FromDateTime(DateTime.UtcNow), ModelReleaseBuilder.TestLoader(), S3b.Contracts()).Ok);
+        var emb = new HashEmbedder(ModelReleaseBuilder.ModelSha);   // the process-start embedder (M1's model)
+        GenerationSlot Load(string k)
+        {
+            if (k != g) return new GenerationSlot { Id = k };
+            var gs = GenerationStore.Load(site.Root, null, TextStoreOptions.Memory, null, k, includeLocallyExcluded: true);
+            var ix = SearchIndex.Build(gs);
+            return new GenerationSlot { Id = k, Payload = VerifiedVectors.Load(site.Root, gs, ix, emb, "test", VerifiedVectors.QueryEmbedding.Default) };
+        }
+        var p = new ActivationParticipant(new SiteInspector(site.Layout, site.NewReader()));
+        var host = new GenerationHost(Load);
+        host.Install(Load(site.Layout.ReadPointer("KNOWLEDGE")!));
+        host.AttachTo(p);
+        p.LoadHead();
+        using var eng = new ActivationEngine(new ActivationEngineOptions
+        {
+            Site = site.Layout, WriterId = "pre-ir97-01", Database = site.Db, Exclusions = site.NewReader(), Production = false,
+            Participant = new DirectParticipantLink(p), Disk = new FixedDiskProbe(1L << 40),
+        });
+        eng.AcquireLock();
+        eng.Transition("MODELS", "M-ir-bind-1");
+        eng.Transition("KNOWLEDGE", g);
+        var outcome = "";
+        try { eng.Transition("MODELS", target); outcome = "OPEN"; } catch (ActivationRefused e) { outcome = e.Code; }
+        var pin = p.Pin();
+        var slot = host.Acquire(pin.Knowledge)!;
+        var source = (slot.Payload as VerifiedVectors.Result)?.Source;
+        TestDirs.Delete(relDir);
+        Assert.True(outcome != "OPEN" || source == "installed model " + pin.Models,
+            $"transition to {target}: {outcome}; pin.Models={pin.Models}, pin.SemanticSearch={pin.SemanticSearch}; requests are scored by: {source}");
+    }
+}

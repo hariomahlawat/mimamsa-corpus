@@ -138,7 +138,13 @@ public class C16S3bServingTests
         // the web derives the parameters from the constructed embedder and the configuration, for start-up and LoadSlot
         var program = File.ReadAllText(TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Program.cs"));
         Assert.Contains("new Mimamsa.Hybrid.VerifiedVectors.QueryEmbedding(e.Pooling, e.QueryPrefix, e.PassagePrefix, conf[\"Mimamsa:Hybrid:PassageContext\"] ?? \"none\")", program);
-        Assert.Equal(1, program.Split("VerifiedVectors.Load(").Length - 1);   // one loader, used by start-up and the in-process swap
+        // one loader, used by start-up and the in-process swap: Program -> SlotModelBinding.Scorer -> VerifiedVectors.Load
+        // bound to the slot's model release (C16-IR97-01)
+        Assert.Equal(0, program.Split("VerifiedVectors.Load(").Length - 1);
+        Assert.Equal(1, program.Split("SlotModelBinding.Scorer(").Length - 1);
+        var binding = File.ReadAllText(TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "SlotModelBinding.cs"));
+        Assert.Equal(1, binding.Split("VerifiedVectors.Load(").Length - 1);
+        Assert.Contains("modelRelease: bind", binding);
     }
 
     [Fact]
@@ -153,7 +159,8 @@ public class C16S3bServingTests
         var program = File.ReadAllText(TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Program.cs"));
         Assert.Contains("VerifiedVectors.RefuseSiteEmbedding(activationConf", program);
         Assert.Equal(1, program.Split("DenseIndex.Build(").Length - 1);      // only the default-mode (activation off) path builds and embeds
-        Assert.Contains("activationConf ? VerifiedScorer(generation, index, emb)", program);
-        Assert.Contains("embedder is null ? null : VerifiedScorer(g, ix, embedder)", program);   // S3-D LoadSlot (in-process swap)
+        Assert.Contains("activationConf ? InitialBoundScorer(emb)", program);                         // start-up (C16-IR97-01: bound)
+        Assert.Contains("try { return VerifiedScorer(generation, index, e, initialModels); }", program);
+        Assert.Contains("embedder is null ? null : VerifiedScorer(g, ix, embedder, models)", program);   // S3-D LoadSlot (in-process swap)
     }
 }

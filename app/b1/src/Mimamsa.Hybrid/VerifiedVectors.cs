@@ -53,13 +53,36 @@ public static class VerifiedVectors
     static string? S(JsonNode? n) => n is JsonValue v && v.TryGetValue<string>(out var s) ? s : null;
 
     /// The verified pack for generation g and the embedder's model, as a scorer; or none, with why (content-free).
+    /// The model sha of an installed, verified model release (MODEL_EVIDENCE.json), or null.
+    public static string? InstalledModelSha(SiteLayout site, string modelRelease)
+    {
+        try
+        {
+            if (new GenerationCatalog(site).Model(modelRelease) is not { Verified: true }) return null;
+            var ev = JsonNode.Parse(File.ReadAllBytes(Path.Combine(site.ModelsDir, SiteLayout.CheckId(modelRelease), ModelStaging.EvidenceFile)))!.AsObject();
+            return S(ev["model_sha256"]);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Text.Json.JsonException or InvalidOperationException or NullReferenceException or ArgumentException or FormatException)
+        { return null; }
+    }
+
+    /// `modelRelease` (C16-IR97-01): when given, the scorer is built ONLY from vectors bound to that model release (its
+    /// installed verified vectors, or the generation's own pack built for that release's model), and only when that
+    /// release's model is `emb`'s model; otherwise null (never another installed model's vectors).
     public static Result Load(string siteRoot, GenerationStore g, SearchIndex ix, IPassageEmbedder emb, string modelLabel, QueryEmbedding query,
-                              bool poolingExtension = false)
+                              bool poolingExtension = false, string? modelRelease = null)
     {
         ArgumentNullException.ThrowIfNull(query);
         var site = new SiteLayout(siteRoot);
         var cat = new GenerationCatalog(site);
         var tried = new List<string>();
+        string? boundSha = null;
+        if (modelRelease is not null)
+        {
+            boundSha = InstalledModelSha(site, modelRelease);
+            if (boundSha is null || boundSha != emb.ModelSha256)
+                return new Result(null, $"model release {modelRelease} is not installed and verified for the embedder's model", null);
+        }
         // A. the generation's own VECTOR_PACK, staged VERIFIED (bound by the staging marker)
         var gdir = Path.Combine(site.GenerationsDir, g.GenerationId);
         if (cat.MarkerProblem(g.GenerationId, full: false, out var marker) is null && S(marker?["components"]?["state:VECTOR_PACK"]) == "VERIFIED"
@@ -70,7 +93,7 @@ public static class VerifiedVectors
             var files = vp?["files"]?.AsArray().Select(f => S(f?["path"])).Where(f => f is not null).ToList() ?? [];
             var pack = files.FirstOrDefault(f => f!.EndsWith(".mimvec", StringComparison.Ordinal));
             var prm = files.FirstOrDefault(f => f!.EndsWith(".params.json", StringComparison.Ordinal));
-            if (vp is not null && pack is not null && prm is not null)
+            if (vp is not null && pack is not null && prm is not null && (boundSha is null || S(vp["model_sha256"]) == boundSha))
             {
                 var r = Try(ix, emb, query, Path.Combine(gdir, pack), Path.Combine(gdir, prm), S(vp["model_sha256"]), S(vp["result_digest"]), modelLabel, "generation pack", poolingExtension);
                 if (r.Scorer is not null) return r;
@@ -82,6 +105,7 @@ public static class VerifiedVectors
             foreach (var d in Directory.GetDirectories(site.ModelsDir).Order(StringComparer.Ordinal))
             {
                 var id = Path.GetFileName(d);
+                if (modelRelease is not null && id != modelRelease) continue;   // C16-IR97-01: only the bound release
                 var evPath = Path.Combine(d, ModelStaging.EvidenceFile);
                 if (!File.Exists(evPath) || cat.Model(id) is not { Verified: true } m || !m.VectorsFor.Contains(g.GenerationId)) continue;
                 JsonObject ev;
