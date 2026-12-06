@@ -103,7 +103,7 @@ Further results:
 **Host.** Windows 11, 12 logical CPUs, 15.8 GB RAM. Service and load generator both ran below-normal with affinity 6 of 12 CPUs. Disposable databases.
 
 **Import and revalidation (`SERVING_SITE.json`).**
-- Streaming FULL import of 4,302 documents: 227 s, peak working set **182 MB**. The REAL-SAMPLE 290 figure was 137 MB, so memory stays bounded.
+- Streaming FULL import of 4,302 documents: 227 s, peak working set **182 MB**. The REAL-SAMPLE 290 figure was 137 MB. *Corrected 2026-12-06 (C16-IR101-06):* record payloads are streamed, but memory is not O(1); identifier and cross-record indexes grow at roughly 11 KB per document on these two points (measurements unchanged).
 - Full marker revalidation (17 bound files, 466 MB re-hashed): 1.2 s.
 
 **Load test (1, 10 and 25 users).** Closed loop with no think time. Same harness, mix and settings as the REAL-SAMPLE `LOAD_TEST.md`. Files: `load-test-full-corpus-memory.json`, `load-test-full-corpus-disk.json`. **0 errors and 0 pool errors in every profile.**

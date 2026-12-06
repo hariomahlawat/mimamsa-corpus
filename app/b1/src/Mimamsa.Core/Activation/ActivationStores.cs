@@ -234,17 +234,32 @@ public sealed class GenerationCatalog
             : [];
 
     /// C16 S4-01: the base release a DELTA-imported generation was applied to (generation.json `delta.base_release_id`,
-    /// written by the importer), or null for a FULL import. An unreadable record yields null here; the generation itself
-    /// then fails staging, so nothing relies on it.
-    public string? DeltaBase(string gen)
+    /// written by the importer). C16-IR101-03: fail closed. Known=true with Base=null is a FULL import (a readable
+    /// record without a `delta` section); a record that is missing (except for the file-less generations of a B06
+    /// simulation site), unreadable, not an object, or whose `delta` section is malformed is Known=false, and retention
+    /// then removes nothing (it can no longer tell which base it protects).
+    public (bool Known, string? Base) DeltaBase(string gen)
     {
         try
         {
             var b = DurableFile.ReadIfExists(Path.Combine(_s.GenerationsDir, SiteLayout.CheckId(gen), "generation.json"));
-            return b is null ? null : (string?)System.Text.Json.Nodes.JsonNode.Parse(b)?["delta"]?["base_release_id"];
+            if (b is null) return (SimulationSite, null);   // B06 simulation harness generations carry no files (FULL)
+            if (System.Text.Json.Nodes.JsonNode.Parse(b) is not System.Text.Json.Nodes.JsonObject o) return (false, null);
+            if (!o.TryGetPropertyValue("delta", out var d) || d is null) return (true, null);
+            if (d is System.Text.Json.Nodes.JsonObject dobj && dobj["base_release_id"] is System.Text.Json.Nodes.JsonValue v
+                && v.TryGetValue<string>(out var baseId))
+                return (true, SiteLayout.CheckId(baseId));
+            return (false, null);
         }
-        catch (Exception) { return null; }
+        catch (Exception) { return (false, null); }
     }
+
+    /// Every non-hidden generation directory, with or without a generation record (C16-IR101-03: retention's delta-base
+    /// classification does not skip a directory whose record is missing; it is unknown, and nothing is pruned).
+    public List<string> Directories() =>
+        Directory.Exists(_s.GenerationsDir)
+            ? Directory.GetDirectories(_s.GenerationsDir).Select(Path.GetFileName).Select(x => x!).Where(g => !g.StartsWith('.')).Order(StringComparer.Ordinal).ToList()
+            : [];
 
     /// Remove a generation: the marker goes first (it stops being "installed"), then the directory.
     public void Remove(string gen)

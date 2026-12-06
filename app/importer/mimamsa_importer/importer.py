@@ -52,6 +52,7 @@ from mimamsa_contract.bundle import validate_bundle
 from mimamsa_contract.issues import MediaChanged, ValidatedSnapshot
 from mimamsa_contract.recordstore import RecordStore
 
+from . import siteops
 from .streaming import CHUNK, BlobChanged, BlobIndex, PageCache, PathFiles, VerifiedFile, sha256_path
 
 _MARKER = re.compile(r"^\[\[page (\d+)\]\]\n", re.M)
@@ -112,6 +113,7 @@ def configure_site(site: Path, *, exclusion_channel: str):
         raise ImporterError("site is latched to exclusion-store mode; it can never be downgraded to 'none'")
     Path(site).mkdir(parents=True, exist_ok=True)
     _write_atomic(Path(site) / SITE_CONFIG, json.dumps({"exclusion_channel": exclusion_channel}).encode())
+    (Path(site) / siteops.LOCK_FILE).touch(exist_ok=True)   # C16-IR101-03: the site-operation lock file (siteops.py)
 
 
 def _site_channel(site: Path) -> str:
@@ -486,6 +488,39 @@ def _declares_delta_signed(bundle: Path, snap: ValidatedSnapshot) -> bool:
     return isinstance(km, dict) and isinstance(km.get("base"), dict) and km["base"].get("mode") == "DELTA"
 
 
+def _delta_base_still_valid(site: Path, info: dict) -> tuple[str, str] | None:
+    """C16-IR101-03: the D1/D2 base conditions, re-checked under the site-operation lock immediately before the publish
+    rename (a prune or a pointer switch may have happened while the delta was applied). None when they still hold."""
+    base_id, bms = info["base_release_id"], info["base_manifest_sha256"]
+    gdir = Path(site) / "generations" / str(base_id)
+    try:
+        gen = json.loads((gdir / "generation.json").read_text(encoding="utf-8"))
+        held = (gdir / "KNOWLEDGE_RELEASE.json").read_bytes()
+        gen_km = ((gen.get("c16") or {}).get("knowledge_release") or {}).get("manifest_sha256")
+    except (OSError, ValueError, AttributeError):
+        return ("C16_DELTA_BASE_NOT_RETAINED", f"the base {base_id} is no longer retained on this site")
+    if _sha(held) != bms or gen_km != bms:
+        return ("C16_DELTA_BASE_MISMATCH", f"the base {base_id} the site holds is no longer the bound base")
+    if info.get("base_policy") == "active":
+        try:
+            active = (Path(site) / "ACTIVE").read_text(encoding="utf-8").strip()
+        except OSError:
+            active = None
+        if active != base_id:
+            return ("C16_DELTA_BASE_NOT_ACTIVE", f"the base {base_id} is no longer the ACTIVE release")
+    return None
+
+
+def _refuse_publish(res: "ImportResult", site: Path, tmpdir: Path, code: str, msg: str) -> "ImportResult":
+    """Refuse at the publish step: the unpublished generation is quarantined (never deleted, never served)."""
+    q = Path(site) / "quarantine" / "generations"
+    q.mkdir(parents=True, exist_ok=True)
+    os.replace(tmpdir, q / f"{tmpdir.name.lstrip('.')}-{time.time_ns()}")
+    res.contract_errors = [code]
+    res.refused_reasons.append(f"DELTA refused at publish: {code}: {msg}")
+    return res
+
+
 def _rmtree(path: Path) -> None:
     def retry(func, p, _exc):
         try:
@@ -523,22 +558,25 @@ def import_release(bundle: Path, site: Path, *, trust_list=None, trusted_public_
 
 
 def _guarded(bundle, site, kw, base_bundle, delta_base, work_dir) -> ImportResult:
+    ops: list = []   # C16-IR101-03: site-operation holds (import reservations), always released below
     work = Path(tempfile.mkdtemp(prefix="mimamsa-import-", dir=work_dir))
     store = None
     try:
         store = RecordStore(work / "records.sqlite")
-        return _import_release(bundle, site, store=store, work=work, base_bundle=base_bundle, delta_base=delta_base, **kw)
+        return _import_release(bundle, site, store=store, work=work, base_bundle=base_bundle, delta_base=delta_base, ops=ops, **kw)
     except (BlobChanged, MediaChanged) as exc:
         raise ImporterError(f"bundle bytes changed during import: {exc}") from exc
     finally:
         if store is not None:
             store.close()
+        for op in ops:
+            op.release()
         _rmtree(work)
 
 
 def _import_release(bundle: Path, site: Path, *, store: RecordStore, work: Path, trust_list=None, trusted_public_key=None,
                     mode="production", register=None, rollback=False, today=None, exclusions=None, stage_only=False,
-                    base_bundle=None, delta_base="active") -> ImportResult:
+                    base_bundle=None, delta_base="active", ops: list | None = None) -> ImportResult:
     """exclusions: the site's current ExclusionState (optional). The C16 stage uses it for I-5 legacy establishment
     and to keep withdrawn or restricted copies out of service; serving still applies the current state per request."""
     bundle, site = Path(bundle), Path(site)
@@ -635,6 +673,21 @@ def _import_release(bundle: Path, site: Path, *, store: RecordStore, work: Path,
     root, delta_info = bundle, None
     if is_delta:
         from . import delta as deltamod
+        # C16-IR101-03: a durable import reservation of the base, written under the site-operation lock BEFORE the base
+        # is checked or read (D1-D3): from here until the publish (or any refusal) the activation tool's Prune keeps it
+        try:
+            km = json.loads(snap.read(bundle, "KNOWLEDGE_RELEASE.json").decode("utf-8"))
+            base_id = km["base"]["base_release_id"]
+        except (KeyError, TypeError, ValueError):
+            base_id = None
+        if base_id is not None:
+            try:
+                reservation = siteops.Reservation(site, res.release_id, base_id).acquire()
+            except siteops.SiteOperationContended as exc:
+                res.refused_reasons.append(f"SITE_OPERATION_CONTENDED: {exc}")
+                return res
+            if ops is not None:
+                ops.append(reservation)
         st = deltamod.full_state(bundle, site, work, store=store, active=active, base_bundle=base_bundle, policy=delta_base,
                                  snapshot=snap, **vkw)
         if st.refusals:
@@ -646,7 +699,9 @@ def _import_release(bundle: Path, site: Path, *, store: RecordStore, work: Path,
         sums = dict(snap.entries)
 
     # C16 Stage 3 (S3-A): originals and derivative texts are held as verified PATHS and read one at a time (streaming
-    # hash, re-verified on every later read or copy), so memory no longer grows with the corpus (streaming.py)
+    # hash, re-verified on every later read or copy), so the bytes of originals and texts are never all held in memory
+    # (streaming.py); per-document indexes still grow
+    # linearly with the corpus (C16-IR101-06, recordstore.py "Scale")
     # (validate_bundle above checked every listed sha256 against the signed SHA256SUMS and the bytes; not re-hashed here)
     originals = BlobIndex(entries=[(root / f["path"], f["sha256"], f["bytes"]) for f in manifest.get("files", [])
                                    if f.get("kind") == "original"])
@@ -893,8 +948,25 @@ def _import_release(bundle: Path, site: Path, *, store: RecordStore, work: Path,
             os.fsync(fh.fileno())
         _fsync_dir(tmpdir)
         _crashpoint("before_rename")
-        os.replace(tmpdir, gdir)
-        _fsync_dir(gens)
+        if delta_info is None:
+            os.replace(tmpdir, gdir)
+            _fsync_dir(gens)
+        else:
+            # C16-IR101-03: re-check the base and publish as one site operation (Prune runs under the same lock), then
+            # release the reservation: from the rename on, the staged generation's delta record protects the base
+            try:
+                lock = siteops.site_lock(site)
+            except siteops.SiteOperationContended as exc:
+                return _refuse_publish(res, site, tmpdir, "SITE_OPERATION_CONTENDED", str(exc))
+            with lock:
+                _crashpoint("delta_publish_locked")
+                why = _delta_base_still_valid(site, delta_info)
+                if why is not None:
+                    return _refuse_publish(res, site, tmpdir, *why)
+                os.replace(tmpdir, gdir)
+                _fsync_dir(gens)
+                for op in ops or []:
+                    op.release()
         if stage_only:   # C16 CP-1: the activation journal (B06), not the importer, switches ACTIVE
             res.staged = True
             return res

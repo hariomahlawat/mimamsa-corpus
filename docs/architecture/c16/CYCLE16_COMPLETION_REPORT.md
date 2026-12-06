@@ -63,7 +63,7 @@ The five categories are kept separate. Nothing in a later column is implied by a
 - Withdrawal through the signed channel is enforced on every route.
 - The application keeps the legal-authority labels: `T0_RESEARCH_ONLY`, `NOT_ESTABLISHED`.
 
-**Import.** Streaming FULL import took 227 s with a **182 MB** peak; memory stays bounded. Marker revalidation took 1.2 s.
+**Import.** Streaming FULL import took 227 s with a **182 MB** peak (137 MB at 290 documents). Marker revalidation took 1.2 s. *Corrected (C16-IR101-06):* record payloads are streamed, but memory is not O(1). In-memory identifier and cross-record indexes grow linearly, at roughly 11 KB per document on these two measurements. A 100,000-document estimate of about 1.3 GB is an extrapolation, not a measured bound.
 
 **Load (1/10/25 users)**, 0 errors in every profile:
 - Disk engine: search p95 28 / 98 / 267 ms, ≤ 1.75 GB.

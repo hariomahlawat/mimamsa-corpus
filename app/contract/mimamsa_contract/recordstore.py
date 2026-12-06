@@ -3,7 +3,15 @@
 `validate_bundle(..., record_store=RecordStore(path))` reads every v1 JSONL record file ONE LINE AT A TIME, checks it
 exactly as the in-memory reference does, and keeps the validated line bytes here (SQLite in a private work folder)
 instead of holding every parsed record in memory. Later passes and the importer read records back from this store,
-one at a time, so peak memory is bounded by the largest record and SQLite's page cache, not by the record count.
+one at a time, so record PAYLOADS are never all held in memory: the payload part of peak memory is bounded by the
+largest record and SQLite's page cache, not by the record count.
+
+Scale (C16-IR101-06): this is not O(1) memory. Cross-record indexes stay in memory and grow linearly with the population:
+the parsed RELEASE.json file list and SHA256SUMS entries, BundleContext (document ids, copy hashes, candidate ids,
+derivative tuples, subject commits and authors, and the review, approval and appointment records themselves), and in the
+importer the per-document maps and the generation record's id lists. Measured streaming FULL imports: 137 MB peak working
+set at 290 documents, 182 MB at 4,302 (MKR-1), i.e. roughly 134 MB fixed plus about 11 KB per document. That two-point
+linear estimate (about 1.3 GB at 100,000 documents) is an extrapolation, not a measured or guaranteed bound.
 
 The store holds the bytes that were validated: a bundle file changed after validation is never re-read as records.
 Nothing here decides anything; it only stores and returns lines in the order they were read.
@@ -14,7 +22,7 @@ import json
 import sqlite3
 from pathlib import Path
 
-CACHE_KIB = 8 * 1024          # SQLite page cache bound (KiB): memory does not grow with the record count
+CACHE_KIB = 8 * 1024          # SQLite page cache bound (KiB): the cache does not grow with the record count (indexes do; see above)
 
 
 class RecordStore:

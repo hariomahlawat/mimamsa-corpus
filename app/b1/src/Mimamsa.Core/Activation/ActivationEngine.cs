@@ -127,7 +127,8 @@ public sealed class ActivationEngine : IDisposable
     // ------------------------------------------------------------------ preflight and retention
     public PreflightResult Preflight(string target, string to)
     {
-        var keep = Protected(_o.Participant?.PinnedGenerations(Lease.Epoch) ?? new HashSet<string>(), ReadJournal());
+        var keep = Protected(_o.Participant?.PinnedGenerations(Lease.Epoch) ?? new HashSet<string>(), ReadJournal(), out _);
+        keep.UnionWith(SiteOperations.ReadReservations(_s, recover: false).ProtectedBases);
         if (target == "KNOWLEDGE") keep.Add(to);
         long size = target == "KNOWLEDGE" ? _cat.MeasuredBytes(to) : 0;
         long need = (long)(size * (1 + _o.HeadroomFraction));
@@ -156,8 +157,9 @@ public sealed class ActivationEngine : IDisposable
         return outl.Take(_o.KeepPrevious).ToList();
     }
 
-    HashSet<string> Protected(IReadOnlySet<string> pinned, JournalState j)
+    HashSet<string> Protected(IReadOnlySet<string> pinned, JournalState j, out string? unknown)
     {
+        unknown = null;
         var p = new HashSet<string>(StringComparer.Ordinal);
         if (_s.ReadPointer("KNOWLEDGE") is { } a) p.Add(a);
         p.UnionWith(PreviousDistinct(j));
@@ -179,9 +181,15 @@ public sealed class ActivationEngine : IDisposable
             if (j.Has(t, "DECIDED")) activated.Add(b.To!);
             if (!j.Has(t, "OPEN") && !j.Has(t, "ABORTED")) activating.Add(b.To!);
         }
-        foreach (var g in _cat.Present())
-            if ((!activated.Contains(g) || activating.Contains(g)) && _cat.DeltaBase(g) is { } baseGen)
-                p.Add(baseGen);
+        // C16-IR101-03: fail closed. A generation whose record cannot be classified (DeltaBase unknown) may be a staged
+        // delta whose base must be kept; the caller then removes nothing.
+        foreach (var g in _cat.Directories())
+        {
+            if (activated.Contains(g) && !activating.Contains(g)) continue;
+            var (known, baseGen) = _cat.DeltaBase(g);
+            if (!known) unknown ??= g;
+            else if (baseGen is not null) p.Add(baseGen);
+        }
         return p;
     }
 
@@ -196,7 +204,17 @@ public sealed class ActivationEngine : IDisposable
             if (_s.ReadMarker() != SiteState.OPEN || j.InFlight is not null) return new List<string>();
             var pinned = _o.Participant is null ? new HashSet<string>() : _o.Participant.PinnedGenerations(Lease.Epoch);
             if (pinned is null) { Log("prune skipped: participant pins unavailable"); return new List<string>(); }
-            var keep = Protected(pinned, j);
+            // C16-IR101-03: decided and applied under the site-operation lock, which an importer holds while it reserves
+            // a base and while it re-checks the base and publishes (SiteOperations); live import reservations protect
+            // their bases, abandoned ones are recovered to quarantine; anything unclassifiable removes nothing.
+            using var op = SiteOperations.TryAcquire(_s);
+            if (op is null) { Log("prune skipped: another site operation holds the site-operation lock"); return new List<string>(); }
+            var res = SiteOperations.ReadReservations(_s, recover: true);
+            foreach (var r in res.Recovered) Log("prune: abandoned import reservation recovered to quarantine: " + r);
+            if (res.Unknown is { } ur) { Log("prune skipped: " + ur); return new List<string>(); }
+            var keep = Protected(pinned, j, out var unknown);
+            if (unknown is not null) { Log($"prune skipped: the generation record of {unknown} cannot be classified (delta base unknown)"); return new List<string>(); }
+            keep.UnionWith(res.ProtectedBases);
             var installed = _cat.Installed();
             var removed = installed.Where(g => !keep.Contains(g)).ToList();
             if (installed.Count - removed.Count < 1) return new List<string>();

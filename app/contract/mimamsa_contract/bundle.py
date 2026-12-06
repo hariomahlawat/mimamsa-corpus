@@ -288,7 +288,7 @@ def validate_bundle(root: Path | str, *, trust_list: TrustList | None = None, tr
     banner = manifest.get("candidate_banner") or {}
     if ledger == 0 and banner.get("required") is not True:
         report.add(Issue("BANNER_REQUIRED", "candidate banner must be required while AUTH-LEDGER is at version 0", MANIFEST))
-    if record_store is not None:   # C16 S4-02: the same checks, the same issues in the same order, bounded memory
+    if record_store is not None:   # C16 S4-02: the same checks, the same issues in the same order, record payloads streamed (IR101-06: indexes still grow)
         records_streaming(root, listed, entries, manifest, ledger, reg, report, record_store)
         return _sealed(report, sums_bytes, manifest_bytes, sig_bytes, signer, entries)
     by_kind: dict[str, list[tuple[str, dict]]] = {k: [] for k in LOAD_ORDER}
@@ -482,7 +482,8 @@ def _ctx_add(ctx: BundleContext, kind: str, rec: dict) -> None:
 
 
 def records_streaming(root: Path, listed: dict, entries: dict, manifest: dict, ledger, reg, report: ValidationReport, store) -> None:
-    """Step 5 of `validate_bundle` with bounded memory. Pass 1 reads each record file line by line (hashing the file as
+    """Step 5 of `validate_bundle` without holding record payloads in memory (the cross-record BundleContext indexes do
+    grow linearly with the population; recordstore.py "Scale"). Pass 1 reads each record file line by line (hashing the file as
     it goes: bytes that changed since step 2 are a CHECKSUM_MISMATCH, never silently used), reports the same
     line-level issues in the same order, stores each parsed line in `store` and builds the cross-record context. Pass 2
     replays the stored records in LOAD_ORDER, one at a time, through the same record rules."""

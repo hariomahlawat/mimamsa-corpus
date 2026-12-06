@@ -162,7 +162,7 @@ at once (the .NET default), so every scenario trace is byte-identical.
 | 1 | HELLO (no `protocol` field), ENTER_SWITCHING, OPEN, PING, QUERY_PINS | C16 Stages 1–2 |
 | 2 | adds `protocol: 2` and `capabilities: ["PREPARE"]` in HELLO; PREPARE / PREPARED; **ENTER_SWITCHING only for the transaction most recently PREPARED** | C16 Stage 3 onward |
 
-| Tool \ web participant | Protocol 1 web | Protocol 2 web |
+| Tool / web participant | Protocol 1 web | Protocol 2 web |
 | --- | --- | --- |
 | **Protocol 1 tool** | works (Stage 1–2 behaviour) | **refused**: the participant answers ENTER_SWITCHING with `PARTICIPANT_NOT_PREPARED` (the tool reports `PARTICIPANT_UNAVAILABLE`); before BEGIN, so nothing is journaled and admission never stops |
 | **Protocol 2 tool** | **refused**: the tool reads HELLO, finds no protocol 2, and refuses with `PARTICIPANT_PROTOCOL_MISMATCH` before sending any message; nothing is journaled | works |
@@ -176,3 +176,17 @@ negotiation down to protocol 1: PREPARE is never skipped, by the tool or by an i
 `An_in_process_participant_never_accepts_a_skipped_PREPARE`).
 
 **What the model does not prove.** It proves the protocol. Real fsync, PostgreSQL transactions, process kills and concurrent requests remain FG-JOURNAL-DURABILITY for the .NET implementation (B06), which runs these same files.
+
+## Site-operation protocol: DELTA import, retention and activation (C16-IR101-03)
+
+The Python importer and the activation tool share one site. Their coordination is defined in `Mimamsa.Core.Activation.SiteOperations` and `mimamsa_importer/siteops.py`. Both must use the same file names and the same lock offset; a test enforces that.
+
+| Element | Rule |
+|---|---|
+| `SITE_OPERATION.lock` | OS byte-range lock at offset 2^30. The importer holds it while it reserves a base, and while it re-checks the base and publishes (the rename into `generations/`). Prune holds it for its whole decision and removal. Waits are bounded: under contention the importer refuses (`SITE_OPERATION_CONTENDED`, unpublished generation quarantined) and Prune removes nothing. |
+| `import-reservations/<release_id>.json` | `{record_kind: import_reservation, release_id, base_release_id, pid, created_at}`. Written under the site lock before the base is checked or read. The owner holds a byte-range lock on the file at 2^30 for the life of the import. Prune keeps the base of every live reservation. |
+| Abandoned reservation | A reservation whose lock can be taken. Prune or the next import moves it to `quarantine/import-reservations/` under the site lock; it is never deleted. |
+| Publish re-check | Under the site lock, immediately before the rename: the base is retained, its manifest equals `base_manifest_sha256`, and under policy `active` it is still ACTIVE. Otherwise the import is refused and nothing is published. |
+| Fail closed | An unclassifiable generation record (delta base unknown) or an unreadable live reservation: Prune removes nothing and logs why. |
+
+**Linearisation.** A prune falls wholly before a publish (the re-check refuses the import) or wholly after it (the staged generation's delta record protects the base). An activation pointer switch between the re-check and the rename is equivalent to one immediately after the publish, which is permitted.
