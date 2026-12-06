@@ -34,8 +34,8 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from mimamsa_contract.bundle import parse_sums, validate_bundle, validate_reconstructed
-from mimamsa_contract.issues import Issue
+from mimamsa_contract.bundle import validate_bundle, validate_reconstructed
+from mimamsa_contract.issues import Issue, ValidatedSnapshot
 from mimamsa_contract.recordstore import RecordStore
 
 KR = "KNOWLEDGE_RELEASE.json"
@@ -75,7 +75,10 @@ def _refuse(st: DeltaState, code: str, msg: str, where: str = "") -> DeltaState:
 
 
 def full_state(bundle: Path, site: Path, work: Path, *, store: RecordStore, active: dict | None, base_bundle, policy: str,
-               trust_list, trusted_public_key, mode, register, today) -> DeltaState:
+               trust_list, trusted_public_key, mode, register, today, snapshot: ValidatedSnapshot) -> DeltaState:
+    """`snapshot` is the delta's own validated snapshot (C16-IR101-05): its RELEASE.json, SHA256SUMS entries and
+    KNOWLEDGE_RELEASE.json (read through it, so checked against the signed sums at the moment of use) are the only
+    delta inputs. The base media are bound the same way through the snapshot their own validation returns."""
     from mimamsa_contract.c16.rules import component_inventory_issues, record_issues
     from mimamsa_contract.restricted import load_register
     if policy not in POLICIES:
@@ -83,12 +86,12 @@ def full_state(bundle: Path, site: Path, work: Path, *, store: RecordStore, acti
     st = DeltaState()
     bundle, site = Path(bundle), Path(site)
     reg = register or load_register()
-    rel = json.loads((bundle / "RELEASE.json").read_text(encoding="utf-8"))
-    sums, _ = parse_sums((bundle / "SHA256SUMS").read_text(encoding="utf-8"))
-    # D0 the delta manifest (verified bytes: validate_bundle checked every file against the signed SHA256SUMS)
-    km_bytes = (bundle / KR).read_bytes()
-    if sums.get(KR) != _sha(km_bytes):
+    rel = snapshot.manifest()
+    sums = dict(snapshot.entries)
+    # D0 the delta manifest: the signed bytes (MediaChanged if the media no longer carry them)
+    if KR not in sums:
         return _refuse(st, "KR_INVENTORY", "KNOWLEDGE_RELEASE.json is not the signed one", KR)
+    km_bytes = snapshot.read(bundle, KR)
     try:
         km = json.loads(km_bytes.decode("utf-8"))
     except (UnicodeDecodeError, ValueError):
@@ -125,13 +128,14 @@ def full_state(bundle: Path, site: Path, work: Path, *, store: RecordStore, acti
     if not brep.ok:
         codes = sorted({i.code for i in brep.errors})
         return _refuse(st, "C16_DELTA_BASE_INVALID", "the base release media fail signed validation: " + ", ".join(codes), str(base_id))
-    base_km_bytes = (base_bundle / KR).read_bytes() if (base_bundle / KR).is_file() else b""
+    bsnap = brep.snapshot   # the base's validated snapshot: its RELEASE.json and KNOWLEDGE_RELEASE.json, never re-read
+    base_km_bytes = bsnap.read(base_bundle, KR) if KR in bsnap.entries else b""
     if _sha(base_km_bytes) != bms:
         return _refuse(st, "C16_DELTA_BASE_MISMATCH", "the base release media are not the bound base release", str(base_id))
     base_km = json.loads(base_km_bytes.decode("utf-8"))
     if (base_km.get("base") or {}).get("mode") != "FULL" or base_km.get("release_id") != base_id:
         return _refuse(st, "C16_DELTA_BASE_NOT_FULL", "the base release media must be the FULL-transport base release", str(base_id))
-    base_rel = json.loads((base_bundle / "RELEASE.json").read_text(encoding="utf-8"))
+    base_rel = bsnap.manifest()
     # D4 apply (the reference function) and verify the state against the rebuilt full-state manifest
     kd = _kdelta()
     root = work / "applied"
