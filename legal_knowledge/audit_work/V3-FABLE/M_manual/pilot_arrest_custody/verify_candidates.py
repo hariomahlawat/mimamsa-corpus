@@ -31,9 +31,8 @@ RULE_MARK = {"r.27": "Delay reports.", "r.33": "Rights of accused to prepare def
 
 
 def rule_region(p):
-    i = rules.find("27. Delay reports.") if p == "r.27" else rules.find("33. Rights of accused to prepare defence")
-    if i < 0:
-        i = rules.find(RULE_MARK[p])
+    marks = {"r.27": "27. Delay reports.", "r.33": "33. Rights of accused to prepare defence", "r.36": "36. Suspension of rules"}
+    i = rules.find(marks[p])
     return rules[i:i + 9000] if i >= 0 else ""
 
 
@@ -47,7 +46,8 @@ VERDICTS = {"CONFIRMED_BY_STATUTE", "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
             "CONFIRMED_BY_STATUTE_AND_JUDGMENT_PART_I_PREDATES", "FOLLOWS_FROM_RULE_TEXT", "MANUAL_INTERPRETATION_STATUTE_SILENT",
             "MANUAL_INTERPRETATION_CONSISTENT_WITH_DEFINITION", "MANUAL_ONLY", "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE",
             "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND", "MANUAL_WIDER_THAN_CITED_AUTHORITY", "SOURCES_DIFFER_ON_INSTRUMENT",
-            "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL", "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED", "REGULATION_NOT_HELD"}
+            "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL", "FOLLOWS_FROM_STATUTE_TEXT", "STATUTE_RULE_DIFFERENCE", "MANUAL_DIFFERS_FROM_STATUTE",
+            "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE", "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED", "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED", "REGULATION_NOT_HELD"}
 jcache = {}
 rows, fails = [], []
 sect_meta = {}

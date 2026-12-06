@@ -1,0 +1,316 @@
+{
+ "findings": [
+  {
+   "id": "R1",
+   "candidate": "AC-36",
+   "category": "A",
+   "severity": "HIGH",
+   "finding": "Statement generalises to 'a person under arrest is generally not to perform duties'. The cited manual passage does not say that. Para 8 restricts duties for (i) an officer, JCO or WO under arrest and (ii) an NCO under arrest or a sepoy under CLOSE arrest, and limb (ii) is expressly 'except on active service'. Para 7 says the opposite for a person below NCO rank in OPEN arrest: he attends parades and may be ordered to perform all duties. The candidate also drops the bar on bearing arms (with its emergency / line-of-march exception). As written it would tell a commander that a sepoy in open arrest should not be put on duty, which contradicts the source.",
+   "evidence": "mml:p1:chIII:para8 (both sub-paragraphs); mml:p1:chIII:para7 last sentence",
+   "suggested_fix": "Split into three candidates by class (officer/JCO/WO; NCO or sepoy in close arrest, not on active service, incl. arms restriction; person below NCO in open arrest performs duties and attends parades). Keep the 'error does not condone' point but scope it to the class para 8 attaches it to. Add para 7 as an anchor."
+  },
+  {
+   "id": "R2",
+   "candidate": "AC-37",
+   "category": "A",
+   "severity": "HIGH",
+   "finding": "Understatement that reverses the practical effect. Para 5 says release may be ordered by the imposing officer or the superior to whom it was reported, BUT as a rule (save obvious error) not without the sanction of the highest authority to whom the case has been referred. The candidate omits that restriction, so a commander could read it as a free power to release after the case has gone up. It also widens 'an officer' (para 5; extended to JCO/WO/NCO by para 6) to 'a person'. The second anchor (r.27 note 6) is about releasing without prejudice to re-arrest when trial cannot be convened within 2 or 3 months; that content is not in the statement.",
+   "evidence": "mml:p1:chIII:para5 (cites Regs Army para 394); mml:p1:chIII:para6; mml:ar:r27:n6 first sentence",
+   "suggested_fix": "Add the sanction-of-highest-authority limb and the 'obvious error' exception; scope to officers and (via para 6) JCO/WO/NCO; make r.27 note 6 a separate candidate (release without prejudice to re-arrest where 2/3-month limit cannot be met)."
+  },
+  {
+   "id": "R3",
+   "candidate": null,
+   "category": "F",
+   "severity": "HIGH",
+   "finding": "Civil-authority arrest is entirely unextracted, and the manual's own summary of it (para 1(d),(e)) differs from the statute in ways a commander must know. (1) s.104 is a mandatory duty on the magistrate/police to AID in apprehension and DELIVERY TO MILITARY CUSTODY on a written application SIGNED BY THE CO, for a person accused of an offence under the Act; the manual para turns this into a permissive 'may arrest' and merges it with desertion. (2) s.105(1) puts a positive duty on the CO of the corps/department/detachment to GIVE WRITTEN INFORMATION of a desertion to civil authorities; the authorities then act as if a magistrate's warrant had issued and deliver the deserter to military custody. Para 1(d) cites s.105(1) but does not state the CO's duty. (3) s.105(2): police may arrest without warrant a person reasonably believed subject to the Act and a deserter or travelling without authority, and MUST bring him without delay before the nearest magistrate to be dealt with according to law; para 1(e) omits the magistrate step. None of this is a candidate, although AC-38 relies on 'civil custody'.",
+   "evidence": "Army Act s.104, s.105(1), s.105(2) (sections/act-army-1950/s104.json, s105.json); mml:p1:chIII:para1 items (d),(e); mml:aa:s104 note; mml:aa:s105 notes 1,2,4",
+   "suggested_fix": "Add at least four candidates: s.104 duty of civil authorities on CO's signed written application; s.105(1) CO's duty to inform civil authorities of desertion; s.105(2) police arrest without warrant plus production before magistrate; manual-vs-statute difference record for para 1(d)/(e). Add s.105 note 4 (sub-s.(2) does not make desertion a civil offence) and the s.106 court of inquiry link (30 days' absence) as related records."
+  },
+  {
+   "id": "R4",
+   "candidate": "AC-15",
+   "category": "E",
+   "severity": "MEDIUM",
+   "finding": "End-point of the eight-day reports differs between statute, rule and manual, and the author did not record it. s.103: reports continue until a court-martial 'is assembled' or the person is released. Rule 27(1): until a court-martial 'is ordered to assemble', or a s.80 punishment is awarded, or release. The manual note anchored by the candidate (s.103 note 4, second para) uses the rule's end-point (ordered to assemble), not the statute's. The candidate states the statutory end-point but anchors a manual note that says something different, and AC-16 mentions only the s.80 limb. The Supreme Court's paraphrase uses a third word ('convened').",
+   "evidence": "Army Act s.103 (s103.json); held Army Rules r.27(1) (rules-army-rules-1954.txt lines 2051-2059); mml:aa:s103:n4; 1993 INSC 280 lines 571-572",
+   "suggested_fix": "Record a STATUTE_RULE_DIFFERENCE: trigger and stop conditions per source. Do not mark AC-15 simply CONFIRMED_BY_STATUTE while anchoring a manual note that states the rule's narrower end-point; raise an open question on which controls once a convening order is issued but the court has not assembled."
+  },
+  {
+   "id": "R5",
+   "candidate": "AC-25",
+   "category": "B",
+   "severity": "MEDIUM",
+   "finding": "Over-broad. The statement drops the two conditions on which rule 27(3) operates: person not on active service, and no court-martial yet ordered to assemble (the author's own AC-23 says the sanctions fall away after a convening order). The judgment's holding is confined to 'the established facts and circumstances of the case' and rests on a High Court finding that the respondents did not challenge (judgment lines 537-540), so 'HOLDS' as a general rule is stronger than the text. The manual anchor (r.27 note 6) also covers the two-month stage, which the candidate omits.",
+   "evidence": "held r.27(3)(i)-(ii); 1993 INSC 280 lines 537-540, 633-637; mml:ar:r27:n6",
+   "suggested_fix": "Rewrite: 'Where r.27(3) applies (not on active service; no court-martial ordered to assemble), custody beyond three months without Central Government approval is illegal.' Record effect as HOLDS_ON_UNCONTESTED_FINDING. Add a separate manual-only candidate for the two-month stage (see R6)."
+  },
+  {
+   "id": "R6",
+   "candidate": null,
+   "category": "D",
+   "severity": "MEDIUM",
+   "finding": "Not extracted: the manual's statement that custody beyond TWO months without the COAS/authorised officer's sanction is itself illegal (not only beyond three months), and that sanction should be sought well in advance. AC-25 covers only three months; AC-26 covers only after-the-event sanction. The Supreme Court did not examine the two-to-three month stage at all (it treated illegality as starting on 29 June 1989, three months after 28 March 1989), so this limb is manual-only. Also unextracted from s.103 note 4: rule 27(3) is made under s.102(4) and its stated purpose is to render such detention unlawful.",
+   "evidence": "mml:ar:r27:n6; mml:aa:s103:n4 second para; mml:aa:s50:n2; 1993 INSC 280 lines 586-590, 620-622",
+   "suggested_fix": "Add candidate (CONSEQUENCE, MANUAL_ONLY, statute/rule silent on consequence at two months; judgment decided only the three-month limb). Add a RELATIONSHIP record: r.27(3) made under s.102(4); r.27(1) is the 'manner prescribed' for s.103."
+  },
+  {
+   "id": "R7",
+   "candidate": "AC-12",
+   "category": "B",
+   "severity": "MEDIUM",
+   "finding": "Ambiguity across the pilot about which '48 hours' has the Sunday/holiday exclusion. s.102(3) excludes them only for 'the period of forty-eight hours specified in sub-section (1)'. The pilot has a second 48-hour limit: s.50(b) (written account of the offence, AC-31). AC-12 says 'the forty-eight hours' and AC-13 lists only punishment and pay as non-excluded periods, so a reader could wrongly apply the exclusion to the s.50(b) deadline, or to the 8-day, 48-day, 2-month and 3-month periods. On AC-13 the verdict 'STATUTE_SILENT' is not accurate: the statute's own words limit the exclusion to sub-s.(1); only the manual's examples (punishment, pay) are commentary.",
+   "evidence": "Army Act s.102(3), s.50(b); mml:aa:s102:n4",
+   "suggested_fix": "AC-12: say 'the forty-eight hours in s.102(1)'. AC-13: change verdict to FOLLOWS_FROM_STATUTE_TEXT for the limitation, MANUAL_ONLY for the examples, and state expressly that the s.50(b) 48 hours and the r.27 / s.103 periods run without exclusion."
+  },
+  {
+   "id": "R8",
+   "candidate": "AC-31",
+   "category": "A",
+   "severity": "MEDIUM",
+   "finding": "Wrong anchor and an unextracted legal point. The anchor (s.50 note 4) does not state the duty; it says (i) a guard commander who wilfully or without reasonable excuse refuses to receive a person committed commits an offence under s.49(a), and (ii) the absence of the written account, at committal or within 48 hours, does NOT entitle the guard commander to refuse custody or to release the person. Neither point is a candidate. The duty itself is in s.50(b) as reproduced. The statement also omits 'without reasonable cause' and that s.50(b) is a penal provision (up to two years on conviction by court-martial); the quote covers the account but not the timing or recipient.",
+   "evidence": "mml:aa:s50:n4; mml:aa:s50 reproduced text cl.(b); Army Act s.50(b) (s50.json)",
+   "suggested_fix": "Re-anchor AC-31 to the reproduced s.50(b) text; add 'without reasonable cause' and the penalty; extend the quote to include the 48-hour words. Add a new candidate for note 4 (no refusal/release for want of the account; s.49(a) offence) with verdict MANUAL_INTERPRETATION (s.49 not checked here)."
+  },
+  {
+   "id": "R9",
+   "candidate": "AC-10",
+   "category": "E",
+   "severity": "MEDIUM",
+   "finding": "Scope of the 48-hour report differs between statute and manual and is not flagged. s.102(2) covers 'every person being detained in custody beyond forty-eight hours' with 'the reason thereof' - on its face whether or not investigation has begun. s.102 note 3 (AC-11) frames the report as reasons for detention 'without investigation' (narrower). Part I para 10 frames it as reasons for delay 'in disposing of the case', addressed to 'superior authority', and cites AR 27(1) (an eight-day provision) for a 48-hour duty. The Supreme Court's own restatement follows the wide statutory reading and is not cited under AC-10.",
+   "evidence": "Army Act s.102(2); mml:aa:s102:n3; mml:p1:chIII:para10 last sentence; 1993 INSC 280 lines 559-563",
+   "suggested_fix": "Add a difference note to AC-10/AC-11; add the judgment passage (lines 559-563) as RESTATES on AC-10; add para 10's mis-citation of AR 27(1) to OQ-AC-4."
+  },
+  {
+   "id": "R10",
+   "candidate": "AC-23",
+   "category": "C",
+   "severity": "MEDIUM",
+   "finding": "AC-23 is marked FOLLOWS_FROM_RULE_TEXT with no judicial entry, but the only Supreme Court description of r.27(3) in the corpus says the two-month sanction applies where a court-martial 'has been ordered to assemble (before the commencement of the trial)' - the opposite condition. The author treats this as a slip under AC-20/OQ-AC-6 only. If it is not a slip, AC-23 is contradicted; either way AC-23 must carry the conflict. The court also treated the illegal period as running to 25 July 1989, the date the DCM was 'convened', without saying whether that is the convening order or the assembly; this bears on when the r.27(3) clock stops. AC-23 also does not say that after a convening order custody is still bounded by s.103 reports (statute: until assembled), s.50(a) and Article 21.",
+   "evidence": "1993 INSC 280 lines 576-581, 586-590; held r.27(3)(i); Army Act s.103, s.50(a)",
+   "suggested_fix": "Attach the judgment passage to AC-23 with effect IN_TENSION_POSSIBLE_SLIP and link OQ-AC-6; add a note that only the rule's sanction condition falls away on a convening order, and that the manual note is also printed in the held Army Rules text (note 5)."
+  },
+  {
+   "id": "R11",
+   "candidate": "AC-33",
+   "category": "F",
+   "severity": "MEDIUM",
+   "finding": "Incomplete against ss.83-85 and 26-27. (1) Election exists only under s.84(a), which reaches an officer BELOW THE RANK OF LIEUTENANT-COLONEL, a JCO or a WO; the statement (following para 9) says 'an officer'. (2) It arises only where the s.84 authority (area commander or equivalent, officer empowered to convene a GCM, or officer specified by COAS with Central Government consent) proposes forfeiture of seniority, or forfeiture of service for promotion (only for those whose promotion depends on length of service, max twelve months), and must be exercised 'previous to the award'. (3) s.83 (brigade-level; officers below field rank, JCOs, WOs) and s.85 (JCOs) carry no election and no forfeiture punishment. (4) The second half of para 9's first paragraph is not extracted: a person who deems himself wronged by the arrest has his remedy by complaint - s.26 for persons other than officers (to the company/troop commander or the officer under whom he serves; next superior if that officer is the one complained of), s.27 for officers (to the Central Government, only after due application to the CO fails). (5) 'No general right to demand a court-martial' has no statutory quote; it is the manual's inference from silence. s.80 was not read.",
+   "evidence": "Army Act ss.83, 84, 85, 26, 27 (section JSONs); mml:p1:chIII:para9; cf. mml:p1:chIII:para21, para24",
+   "suggested_fix": "Restate with rank limit, authority, timing ('before the award') and the twelve-month/length-of-service qualifier; split the 'no right to demand' limb as MANUAL_INTERPRETATION_STATUTE_SILENT; add a separate RIGHT candidate for redress of wrongful arrest under ss.26/27 with the officer/non-officer split."
+  },
+  {
+   "id": "R12",
+   "candidate": "AC-06",
+   "category": "D",
+   "severity": "MEDIUM",
+   "finding": "AC-06 presents arrest as discretionary on four factors, but the same chapter contains directive counter-statements that are not extracted: para 3 - a CO will not as a rule arrest an officer without first investigating the complaint, yet should ALWAYS arrest an officer against whom he decides to prefer a charge; para 6 - a JCO, WO or NCO charged with a serious offence is as a rule arrested forthwith, arrest may be delayed where commission of the offence is doubtful, and the officers' custody rules apply to these ranks. Factor (d) in para 1 includes arrest to make an example of the offender; the candidate softens it to 'needs of discipline'. The actor is given as 'commanding officer' though para 1 is not limited to the CO. The held Delhi HC judgment quotes Regulation 392(b) (officer/JCO/WO not ordinarily arrested by anyone but his CO; not kept under arrest unless CO satisfied on investigation that the case must proceed and be reported up), which bears on AC-06 and AC-14 and is unused.",
+   "evidence": "mml:p1:chIII:para1 (closing list), para3, para6; hc-delhi-2020 W.P.(C) 9332/2020 text lines 232-243",
+   "suggested_fix": "Add candidates for para 3 (both limbs) and para 6; correct actor; state factor (d) faithfully; record Reg 392(b) as a secondary quotation relevant to AC-06 and OQ-AC-4."
+  },
+  {
+   "id": "R13",
+   "candidate": "AC-34",
+   "category": "C",
+   "severity": "MEDIUM",
+   "finding": "The only authority shown is a Delhi High Court quotation of Regulation 392(a), which concerns the POWER to place in custody, not the nature of arrest or written notice of it. It does not support the statement at all (the author labels it QUOTES_REGULATION, but it is attached to the wrong proposition). Anchor para 4 is about how an arrest is ordered (direct or through adjutant/staff officer; verbal or written, written preferred save where the offence is committed in the superior's presence; removal of sword) - none of that is in the statement. Not extracted from para 2: guard/piquet custody if required; conditions of close arrest (escort of same rank, confined to quarters save medically advised exercise); conditions of open arrest (limits, dress, no places of public resort); a person under arrest may be ordered or allowed to attend as a witness or leave station for a special purpose. Para 6 (same rules for JCO/WO/NCO) is not reflected.",
+   "evidence": "mml:p1:chIII:para2, para4, para6; hc-delhi-2020 W.P.(C) 9332/2020 lines 232-235",
+   "suggested_fix": "Remove the DHC entry from AC-34 or move it to AC-03. Add separate candidates for para 4 (mode of ordering arrest) and for the close/open arrest conditions; note para 6 extension."
+  },
+  {
+   "id": "R14",
+   "candidate": "AC-07",
+   "category": "B",
+   "severity": "MEDIUM",
+   "finding": "CONFIRMED_BY_STATUTE but the quote covers only the proviso; the power itself (s.107(3): 'who commits, or is charged with, an offence') is not quoted and the statement drops that condition. Also unextracted: who counts as a provost-marshal (s.3(xx): deputies, assistants, anyone legally exercising authority under him; s.107(4): Navy/Air Force provost-marshals) - stated in para 1(c); and s.107 note 5: the power extends to persons superior in rank, and although any Military Police member can legally arrest a JCO, a JCO should be arrested only under orders of an officer or a JCO of the Corps (manual advice). s.107 note 3 (s.42(f) offence of impeding/refusing to assist) also unextracted.",
+   "evidence": "Army Act s.107(3),(4), s.3(xx); mml:p1:chIII:para1(c); mml:aa:s107:n1, n3, n5",
+   "suggested_fix": "Add the main-limb quote and the 'commits or is charged' condition; add anchors mml:aa:s107:n5; add candidates for the extended definition and for the JCO-arrest advice (MANUAL_ONLY)."
+  },
+  {
+   "id": "R15",
+   "candidate": "AC-17",
+   "category": "D",
+   "severity": "MEDIUM",
+   "finding": "Scope of the active-service carve-out is under-described. (1) r.27 note 2 points to s.3(i) AND s.9: 'active service' includes service declared as such under s.9, so the exemption turns on notifications, not only on operations against an enemy. s.9 and any current notifications were not examined by the author (or by me). (2) The carve-out applies to s.103 / r.27 reports and to the r.27(3) sanctions, but NOT to the s.102 48-hour duty, the s.50 offences, or r.33(6); no candidate says so. A commander on active service could read AC-17 as relaxing more than it does.",
+   "evidence": "mml:ar:r27:n2; Army Act s.3(i), s.103, s.102, s.50; held r.27(1),(3)",
+   "suggested_fix": "Add a DEFINITION candidate for 'active service' (s.3(i) + s.9, with an open question on current s.9 notifications) and an explicit statement of which duties have no active-service exception."
+  },
+  {
+   "id": "R16",
+   "candidate": "AC-32",
+   "category": "B",
+   "severity": "MEDIUM",
+   "finding": "Right stated without its qualification. r.33 note 1 and held rule 36 show that rule 33 is one of the rules a convening officer or senior officer on the spot may suspend by signed declaration for military exigencies or necessities of discipline (subject to the proviso preserving full opportunity of defence). Not mentioned. Also: the rule says 'under arrest' and 'application' to the DJAG/AJAG 'of the command within which he for the time being is'; the manual note (r.27 n7) says 'custody' and 'petition' and 'command concerned' - a wording difference not recorded. The quote covers the right to apply but not the 48-day or liberty-to-prepare conditions. Held text prints sub-rule numbers as '6.' and '7.' (not '(6)') and has typos ('longer that', 'with out').",
+   "evidence": "held Army Rules r.33(6) (lines 2481-2485), r.36 (lines 2682-2695); mml:ar:r33:n1; mml:ar:r27:n7",
+   "suggested_fix": "Add the r.36 qualification; extend the quote to the 48-day words; record the manual/rule wording difference."
+  },
+  {
+   "id": "R17",
+   "candidate": null,
+   "category": "E",
+   "severity": "MEDIUM",
+   "finding": "Provenance of the 'held official' Army Rules text. The held rules-army-rules-1954.txt prints explanatory NOTES after rule 27 and rule 33 that are near-verbatim the manual's notes (notes 1-8 to r.27), plus a 1987 COAS order signed by name. It is therefore itself an annotated edition, not bare rule text, and appears to be an EARLIER state of the same annotations (GOC-in-C not mentioned in notes 3 and 5; 1987 order instead of the 1998 letter). Consequences the author only partly drew: (a) agreement between the manual and the held notes is not independent confirmation; (b) AC-24, AC-26 and AC-32 are marked MANUAL_ONLY / no held authority although the same note text is in the held document (AC-18 does cite the held note - inconsistent treatment); (c) 'CONFIRMED_BY_RULE_TEXT' rests on one annotated copy of unknown edition.",
+   "evidence": "rules-army-rules-1954.txt lines 2046-2150 (rule 27, ORDER, NOTES 1-8); mml:ar:r27 notes 1-8",
+   "suggested_fix": "Add a source caution on AR: 'annotated edition; notes are commentary of unknown edition'. For AC-24/26/32/18/23 record 'same note also printed in held annotated Rules text (not independent)'."
+  },
+  {
+   "id": "R18",
+   "candidate": "AC-20",
+   "category": "E",
+   "severity": "MEDIUM",
+   "finding": "Differences between the manual's r.27 notes and the held text that the author did not list (only the 1987-order / 1998-letter point is in OQ-AC-5): (i) note 3 - manual has a three-part note whose part (ii) names GOC-in-C and cites the 1998 letter; held note 3 has no such part. (ii) note 4 - manual: beyond 2 months needs COAS sanction, beyond 3 months Central Government 'sanction'; held note 4 is garbled ('requires the sanction of the sanction of the Central Government') and, read literally, says two months needs Central Government sanction. Both notes say 'sanction' at three months where the rule says 'approval', and manual note 4 omits the authorised-officer alternative. (iii) note 5 - manual adds GOC-in-C to the authorities whose sanction falls away; held says COAS or Central Government only. (iv) note 7 - 'DYJAG' vs 'DJAG'. (v) rule text - held has 'longer that', 'awarded him', 'authorised'; manual 'longer than', 'awarded to him', 'authorized'. (vi) held ORDER says 'clause (i) of sub rule 27' and 'to sanction in military custody' (words missing). (vii) the manual does not reproduce the ORDER. The candidate also omits that sanction is for 'a specific period' extendable from time to time.",
+   "evidence": "rules-army-rules-1954.txt lines 2051-2145; mml:ar:r27:text, n3, n4, n5, n7",
+   "suggested_fix": "Add a difference table to the pilot; put the garbled held note 4 into the review queue as a held-text defect; add 'specific period, extendable' to AC-20."
+  },
+  {
+   "id": "R19",
+   "candidate": null,
+   "category": "D",
+   "severity": "MEDIUM",
+   "finding": "Not extracted from para 9 (second paragraph): suspension from duty. An officer whose character or conduct is impugned, or who is charged or arraigned before a civil criminal court, may be suspended from duty, is then under the same restrictions as open arrest, and may be allowed plain clothes (cited to a Regulation not held). This is a distinct pre-trial measure a commander may confuse with arrest; whether suspension counts as 'military custody' for ss.102-103, r.27 and s.169A is an obvious open question.",
+   "evidence": "mml:p1:chIII:para9 second paragraph",
+   "suggested_fix": "Add candidate (POWER, REGULATION_NOT_HELD) and an open question on whether suspension with open-arrest restrictions triggers delay reports / set-off."
+  },
+  {
+   "id": "R20",
+   "candidate": null,
+   "category": "D",
+   "severity": "MEDIUM",
+   "finding": "Not extracted: s.101 note 3 second paragraph - in s.101 'military custody' is confined to custody of persons charged with offences and does not cover persons in custody undergoing sentence. This limits AC-01/AC-02/AC-18 and the reach of ss.102-103 and r.27, and matters for AC-38 (set-off counts only pre-sentence custody).",
+   "evidence": "mml:aa:s101:n3",
+   "suggested_fix": "Add as a scope candidate (MANUAL_INTERPRETATION) attached to AC-01."
+  },
+  {
+   "id": "R21",
+   "candidate": "AC-14",
+   "category": "A",
+   "severity": "LOW",
+   "finding": "Modality understated relative to the source: para 3 speaks of the CO's 'duty' to report each arrest of an officer; the candidate records SHOULD. The modality field is being used for the author's verdict rather than the source's own force. The held Delhi HC quotation of Regulation 392(b) (CO to be satisfied on investigation that the case must proceed and be reported to superior authority) is a lead for OQ-AC-4 that was not used. s.50(b)'s written account is a different report (to the custodian) and should be distinguished.",
+   "evidence": "mml:p1:chIII:para3; hc-delhi-2020 W.P.(C) 9332/2020 lines 236-243",
+   "suggested_fix": "Record source_modality (MUST) separately from assessed status; add the Reg 392(b) lead to OQ-AC-4."
+  },
+  {
+   "id": "R22",
+   "candidate": "AC-08",
+   "category": "A",
+   "severity": "LOW",
+   "finding": "Two small points. (1) The statutory test is subjective ('seems to him to be impracticable'); the statement makes it objective. (2) Anchor para 10 does not say what the statement says: para 10 opens with a duty to investigate 'without unnecessary delay' attributed to s.102(1) (words not in the section) and states the 48 hours as a duty to BEGIN investigation; that is AC-09's proposition. s.102 note 2 also says the sub-section applies to officers as well as JCOs/WOs/OR - not extracted. Note 1's pointer to the definition of commanding officer (s.3(v)) - who the duty-holder is - not extracted; I did not read s.3(v).",
+   "evidence": "Army Act s.102(1); mml:p1:chIII:para10; mml:aa:s102:n1, n2",
+   "suggested_fix": "Insert 'seems to him'; anchor AC-08 to the reproduced s.102(1); record para 10's 'without unnecessary delay' as a manual-vs-statute difference; add a duty-holder definition candidate."
+  },
+  {
+   "id": "R23",
+   "candidate": "AC-03",
+   "category": "B",
+   "severity": "LOW",
+   "finding": "s.3(xxiii) is quoted only in part: it also includes, as regards persons placed under his orders, an officer, warrant officer, petty officer and NCO of the Navy or Air Force. The definition is inclusive, not exhaustive; the statement could be read as if any JCO/WO/NCO may arrest anyone. s.101 note 6 (offence under s.42(a) in relation to sub-s.(3)) and note 1 (cross-reference to ARs 22-27 and Regulations) are unextracted. The Supreme Court's own remark that the method of arrest is informal (line 548) is unused.",
+   "evidence": "Army Act s.3(xxiii); mml:aa:s101:n1, n6; 1993 INSC 280 lines 546-548",
+   "suggested_fix": "Complete the quote; add 'superior in relation to the person arrested'; add s.42(a) link (s.42 not checked)."
+  },
+  {
+   "id": "R24",
+   "candidate": "AC-16",
+   "category": "B",
+   "severity": "LOW",
+   "finding": "Statement says the reports 'also stop' on a s.80 punishment but does not state the rule's main difference from s.103 (ordered to assemble vs assembled; see R4) nor that the s.80 limb is also part of the TRIGGER (no report if a s.80 punishment was awarded within eight days). Summary awards under ss.83-85 are not mentioned by the rule; effect for officers/JCOs/WOs unaddressed. 'Appendix III Part IV' comes from the manual note only; the rule says 'Appendix III'; I did not check the Appendix. The Supreme Court's statement that the form is prescribed by rule 27 (lines 573-576) is unused.",
+   "evidence": "held r.27(1); mml:aa:s103:n4; 1993 INSC 280 lines 573-576",
+   "suggested_fix": "Restate trigger and stop conditions exactly; mark 'Part IV' as manual-sourced."
+  },
+  {
+   "id": "R25",
+   "candidate": "AC-21",
+   "category": "B",
+   "severity": "LOW",
+   "finding": "Verdict inconsistency: AC-19, AC-20, AC-32 carry VERSION_UNRESOLVED for the same held rule text; AC-21 does not. The judgment confirms r.27(3)(ii) as it stood in 1989, not the current version. Judicial quote at line 634 is the court's own words (not headnote) but is only the lead-in clause; the operative words are at 635-637.",
+   "evidence": "candidates.json AC-19/20/21; 1993 INSC 280 lines 633-637",
+   "suggested_fix": "Use CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_AS_AT_1989_VERSION_UNRESOLVED."
+  },
+  {
+   "id": "R26",
+   "candidate": "AC-22",
+   "category": "B",
+   "severity": "LOW",
+   "finding": "Statement is in the present tense as a fact. Both sources are dated instruments (1987 order; 1998 letter) of unknown current status; the authorisation is expressly 'subject to' r.27(3) (i.e. up to three months only) and expressly includes officers and JCOs. Anchor mml:ar:r27:n3 is a three-part note; AC-22 means part (ii) and AC-18 means part (iii).",
+   "evidence": "mml:ar:r27:n3 (ii); rules-army-rules-1954.txt lines 2081-2096",
+   "suggested_fix": "Add 'as at 1987/1998; current status unknown; limited to the two-to-three month window'. Use sub-anchors n3(ii) / n3(iii)."
+  },
+  {
+   "id": "R27",
+   "candidate": "AC-27",
+   "category": "C",
+   "severity": "LOW",
+   "finding": "Quotes are from the court's own reasoning and support the statement. Two qualifications in the judgment are not carried: the court stressed the DCM was validly convened and its proceedings strictly complied with the Act and Rules, and that no mala fides was alleged. Separately, r.33 note 2 (in both the manual and the held text) says failure to give full opportunity to prepare the defence may invalidate proceedings - so custody conditions that impair defence preparation are a different matter. Quote at line 709 reproduces the report's spelling 'effect' (sic).",
+   "evidence": "1993 INSC 280 lines 670-711, 641-645; mml:ar:r33:n2",
+   "suggested_fix": "Add the qualifications and a cross-reference to r.33."
+  },
+  {
+   "id": "R28",
+   "candidate": "AC-28",
+   "category": "C",
+   "severity": "LOW",
+   "finding": "Supported, but 'a court' is too wide: the judgment speaks of the Supreme Court under Art.32 and High Courts under Art.226 (public-law compensation; Nilabati Behera). Nothing is said about other forums. Not extracted: compensation was awarded although no mala fides was shown (negligence sufficed); the High Court's Rs.1,000 was held grossly inadequate; the court's direction that those depriving liberty must 'strictly and scrupulously' observe the law. First quote is cut mid-word at a line-break hyphen ('compensa').",
+   "evidence": "1993 INSC 280 lines 641-650, 713-722, 800-811",
+   "suggested_fix": "Say 'the Supreme Court or a High Court in writ jurisdiction'; add the no-mala-fides point."
+  },
+  {
+   "id": "R29",
+   "candidate": "AC-29",
+   "category": "B",
+   "severity": "LOW",
+   "finding": "Accurate but omits the penalty (up to two years' imprisonment or less punishment, on conviction by court-martial) and that s.50(a) contains two distinct offences (so described in s.50 note 1). s.50 note 1's pointers to the definition of 'proper authority' (AR 2(d)) and a Regulation, and note 5's cross-references, are unextracted. AC-30 is a fair paraphrase of note 1.",
+   "evidence": "Army Act s.50; mml:aa:s50:n1, n5",
+   "suggested_fix": "Add penalty and the 'proper authority' definition pointer."
+  },
+  {
+   "id": "R30",
+   "candidate": "AC-38",
+   "category": "C",
+   "severity": "LOW",
+   "finding": "Supported. Omitted qualifiers from s.169A: custody 'of the same case', 'before the date of order of such sentence', and not imprisonment in default of fine. 'After the 1992 amendment' is imprecise: the court says 'came into force in 1992'; the commencement date of Act 37 of 1992 is not established in the pilot. The section heading quoted in the judgment differs from the held heading. The court's prior step (Ajmer Singh: s.428 CrPC does not apply to court-martial sentences) is not recorded. Interaction with AC-18 (does open arrest count for set-off?) is an unlisted open question.",
+   "evidence": "Army Act s.169A (s169A.json); 1993 INSC 280 lines 813-858",
+   "suggested_fix": "Add qualifiers; add commencement-date open question; add Ajmer Singh as cited-not-held."
+  },
+  {
+   "id": "R31",
+   "candidate": "AC-35",
+   "category": "D",
+   "severity": "LOW",
+   "finding": "Faithful as far as it goes. Not extracted from para 7: what close arrest means for this class (confinement under guard etc.); that a person in open arrest stays within unit lines save on duty or with permission until disposal, attends parades and may be put on all duties (see R1). Para 25's statement that a person in open arrest (and a JCO/WO/NCO in arrest, not confinement) incurs no pay forfeiture under s.91(b) lies outside the cited passages but bears directly on the open/close choice.",
+   "evidence": "mml:p1:chIII:para7; mml:p1:chIII:para25",
+   "suggested_fix": "Add the open-arrest incidents as a candidate."
+  },
+  {
+   "id": "R32",
+   "candidate": null,
+   "category": "E",
+   "severity": "LOW",
+   "finding": "Minor reproduction differences between manual and held Act text, none recorded: s.103 manual 'and is not on active service' vs held 'and as is not' (AC-17's quote uses the held form); s.107(3) held 'may act any time' (held typo) vs manual 'at any time'; s.107(4) held 'Government of the Navy' vs manual 'governance'; manual prints '4.' for '(4)'; s.101(3) and s.102(1),(2), s.50(b) comma differences; para 1 gives the s.3(xiii) definition without the naval/air force custody limb; para 1(c) cites s.107(4) for the definition and s.107(3) for the power.",
+   "evidence": "section JSONs s101, s102, s103, s50, s107; provision_units s.101-s.107; mml:p1:chIII:para1",
+   "suggested_fix": "Record in a reproduction-difference log; flag the held s.107(3) typo for corpus QA."
+  },
+  {
+   "id": "R33",
+   "candidate": null,
+   "category": "C",
+   "severity": "LOW",
+   "finding": "Judgment-use check overall: all twelve cited lines (549-856) are in the court's own reasoning, after the headnote; none is a party submission or the High Court's quoted passage (the High Court quote is at lines 598-606 and is not used). Missed or mis-stated: (i) the court's s.103 paraphrase drops 'not on active service' and says 'convened'; (ii) its r.27(3) paraphrase also drops 'not on active service', besides the 'has been' slip; (iii) object of ss.101-103 / r.27 (expedition; minimising pre-trial detention) - a purposive statement not extracted; (iv) computation actually applied: custody from 28 March 1989, illegal from 29 June 1989 (calendar months from committal); (v) the illegality finding was unchallenged by the Union.",
+   "evidence": "1993 INSC 280 lines 537-540, 566-590, 598-606",
+   "suggested_fix": "Add (iii) and (iv) as candidates/notes; annotate AC-15 and AC-20 judicial entries with the dropped words."
+  }
+ ],
+ "candidates_with_no_issue_found": [
+  "AC-01 (scope note only, see R20)",
+  "AC-02",
+  "AC-04",
+  "AC-05",
+  "AC-09",
+  "AC-11",
+  "AC-13 (verdict label only, see R7)",
+  "AC-18",
+  "AC-19",
+  "AC-24 (apart from provenance note R17)",
+  "AC-26 (apart from provenance note R17)",
+  "AC-30"
+ ],
+ "limits": "No web or external source used. Not verified: current amendment state of Army Act ss.84/85/101-107 or Army Rules 27/33/36 beyond the held copies; Regulations for the Army (not held) - all REGULATION_NOT_HELD candidates checked for fidelity to the manual only; Appendix III form; Army Act s.3(v), s.9, s.42, s.49, s.80, s.91 (not read); the 1987 order and 1998 letter beyond what the two texts print; commencement date of Act 37 of 1992; the certified copy of 1993 INSC 280 (only the held OCR text, lines 530-873, was read; the headnote part was not relied on); the Delhi HC judgment was read only at lines 150-420 and the edition of the Regulations it quotes is unknown; the other held judgments the author says were searched were not re-searched, so the 'no held authority found' claims in AC-05, AC-09 and AC-26 are unverified; VERIFICATION.json and verify_candidates.py were not audited (quote presence was checked by eye for the twelve judgment lines and the statute sections read, not mechanically for every quote). Manual units were read from the derived private JSON, not from the PDF, so OCR errors in the units would carry into this review. Severity ratings are a reviewer's judgment, not legal advice."
+}

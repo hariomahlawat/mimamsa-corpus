@@ -1,45 +1,49 @@
 {
  "note": "Deterministic checks only. A pass means the cited evidence exists at the stated place; it is not a finding of legal correctness.",
- "candidates": 38,
- "passed": 38,
+ "candidates": 55,
+ "passed": 55,
  "failures": [],
  "by_verdict": {
-  "CONFIRMED_BY_STATUTE": 12,
+  "CONFIRMED_BY_STATUTE": 16,
+  "REGULATION_NOT_HELD": 8,
+  "MANUAL_ONLY": 5,
+  "MANUAL_INTERPRETATION_STATUTE_SILENT": 4,
   "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED": 4,
-  "REGULATION_NOT_HELD": 4,
-  "MANUAL_INTERPRETATION_STATUTE_SILENT": 3,
-  "MANUAL_ONLY": 3,
+  "FOLLOWS_FROM_STATUTE_TEXT": 2,
+  "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND": 2,
   "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL": 2,
   "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE": 1,
   "MANUAL_WIDER_THAN_CITED_AUTHORITY": 1,
   "MANUAL_INTERPRETATION_CONSISTENT_WITH_DEFINITION": 1,
-  "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT": 1,
+  "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED": 1,
   "SOURCES_DIFFER_ON_INSTRUMENT": 1,
   "FOLLOWS_FROM_RULE_TEXT": 1,
   "CONFIRMED_BY_JUDGMENT": 1,
-  "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND": 1,
   "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED": 1,
-  "CONFIRMED_BY_STATUTE_AND_JUDGMENT_PART_I_PREDATES": 1
+  "CONFIRMED_BY_STATUTE_AND_JUDGMENT_PART_I_PREDATES": 1,
+  "MANUAL_DIFFERS_FROM_STATUTE": 1,
+  "STATUTE_RULE_DIFFERENCE": 1,
+  "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE": 1
  },
  "by_modality_basis": {
-  "STATUTE": 13,
-  "MANUAL_COMMENTARY": 7,
+  "STATUTE": 19,
+  "MANUAL_COMMENTARY": 12,
+  "CUSTOM_OR_UNAUTHENTICATED_REGULATION": 8,
+  "MANUAL_ADVICE": 6,
   "RULE": 6,
-  "MANUAL_ADVICE": 4,
-  "CUSTOM_OR_UNAUTHENTICATED_REGULATION": 4,
   "JUDGMENT": 3,
   "ADMINISTRATIVE_ORDER_UNDER_RULE": 1
  },
  "by_kind": {
-  "CONDITION": 9,
-  "DUTY": 7,
-  "CONSEQUENCE": 6,
-  "PROCEDURE_STEP": 4,
-  "POWER": 3,
-  "EXCEPTION": 3,
-  "DEFINITION": 2,
-  "RIGHT": 2,
-  "RELATIONSHIP": 1,
+  "CONDITION": 13,
+  "DUTY": 9,
+  "CONSEQUENCE": 7,
+  "PROCEDURE_STEP": 6,
+  "POWER": 5,
+  "EXCEPTION": 4,
+  "RELATIONSHIP": 4,
+  "DEFINITION": 3,
+  "RIGHT": 3,
   "EVIDENCE_REQUIREMENT": 1
  },
  "held_sections_used": {
@@ -82,6 +86,26 @@
    "status": "amended",
    "amendment_events": 1,
    "text_sha256_16": "9b656f2527dbec66"
+  },
+  "s.104": {
+   "status": "in_force",
+   "amendment_events": 0,
+   "text_sha256_16": "ca8ea8224893ccde"
+  },
+  "s.105": {
+   "status": "in_force",
+   "amendment_events": 0,
+   "text_sha256_16": "a2f15d4d5979dcf5"
+  },
+  "s.26": {
+   "status": "amended",
+   "amendment_events": 1,
+   "text_sha256_16": "1b03aa00d935a8f7"
+  },
+  "s.27": {
+   "status": "in_force",
+   "amendment_events": 0,
+   "text_sha256_16": "335e8b5a496e94aa"
   }
  },
  "held_rules_document_sha256_16": "94b464018d4c36fd",
@@ -143,7 +167,7 @@
    "verdict": "CONFIRMED_BY_STATUTE",
    "checks": {
     "Q_quotes": "2/2",
-    "J_judgment_quotes": "0/0",
+    "J_judgment_quotes": "1/1",
     "M_manual_anchors": "2/2",
     "D_modality_discipline": true,
     "V_verdict_vocabulary": true
@@ -240,7 +264,7 @@
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "checks": {
-    "Q_quotes": "1/1",
+    "Q_quotes": "2/2",
     "J_judgment_quotes": "0/0",
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
@@ -264,18 +288,23 @@
    "checks": {
     "Q_quotes": "1/1",
     "J_judgment_quotes": "1/1",
-    "M_manual_anchors": "2/2",
+    "M_manual_anchors": "3/3",
     "D_modality_discipline": true,
     "V_verdict_vocabulary": true
    },
    "manual_locators": [
     {
-     "unit": "mml:p1:chIII:para10",
-     "locator": "MML 1.doc L00110",
-     "unit_sha256_16": "897eac00c824aff2"
+     "unit": "mml:aa:s102:text",
+     "locator": "MML 2.pdf PDF p.79",
+     "unit_sha256_16": "dc05d58a9a340bff"
     },
     {
      "unit": "mml:aa:s102:n1",
+     "locator": "MML 2.pdf PDF p.79 (note block)",
+     "note_block_sha256_16": "f3a0eef0328ae480"
+    },
+    {
+     "unit": "mml:aa:s102:n2",
      "locator": "MML 2.pdf PDF p.79 (note block)",
      "note_block_sha256_16": "f3a0eef0328ae480"
     }
@@ -317,7 +346,7 @@
    "verdict": "CONFIRMED_BY_STATUTE",
    "checks": {
     "Q_quotes": "1/1",
-    "J_judgment_quotes": "0/0",
+    "J_judgment_quotes": "1/1",
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
     "V_verdict_vocabulary": true
@@ -380,7 +409,7 @@
    "kind": "EXCEPTION",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
-   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "verdict": "FOLLOWS_FROM_STATUTE_TEXT",
    "checks": {
     "Q_quotes": "1/1",
     "J_judgment_quotes": "0/0",
@@ -586,10 +615,10 @@
    "kind": "CONDITION",
    "modality": "MUST",
    "modality_basis": "RULE",
-   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
    "checks": {
     "Q_quotes": "1/1",
-    "J_judgment_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
     "M_manual_anchors": "2/2",
     "D_modality_discipline": true,
     "V_verdict_vocabulary": true
@@ -638,7 +667,7 @@
    "verdict": "FOLLOWS_FROM_RULE_TEXT",
    "checks": {
     "Q_quotes": "1/1",
-    "J_judgment_quotes": "0/0",
+    "J_judgment_quotes": "1/1",
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
     "V_verdict_vocabulary": true
@@ -757,7 +786,7 @@
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "checks": {
-    "Q_quotes": "1/1",
+    "Q_quotes": "2/2",
     "J_judgment_quotes": "0/0",
     "M_manual_anchors": "3/3",
     "D_modality_discipline": true,
@@ -811,7 +840,7 @@
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "checks": {
-    "Q_quotes": "1/1",
+    "Q_quotes": "2/2",
     "J_judgment_quotes": "0/0",
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
@@ -819,9 +848,9 @@
    },
    "manual_locators": [
     {
-     "unit": "mml:aa:s50:n4",
-     "locator": "MML 2.pdf PDF p.41 (note block)",
-     "note_block_sha256_16": "4c1512d238c29fa1"
+     "unit": "mml:aa:s50:text",
+     "locator": "MML 2.pdf PDF p.41",
+     "unit_sha256_16": "660dfa05086ee69a"
     }
    ],
    "pass": true
@@ -833,7 +862,7 @@
    "modality_basis": "RULE",
    "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
    "checks": {
-    "Q_quotes": "1/1",
+    "Q_quotes": "2/2",
     "J_judgment_quotes": "0/0",
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
@@ -855,7 +884,7 @@
    "modality_basis": "MANUAL_COMMENTARY",
    "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
    "checks": {
-    "Q_quotes": "1/1",
+    "Q_quotes": "2/2",
     "J_judgment_quotes": "0/0",
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
@@ -878,8 +907,8 @@
    "verdict": "REGULATION_NOT_HELD",
    "checks": {
     "Q_quotes": "0/0",
-    "J_judgment_quotes": "1/1",
-    "M_manual_anchors": "2/2",
+    "J_judgment_quotes": "0/0",
+    "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
     "V_verdict_vocabulary": true
    },
@@ -888,11 +917,6 @@
      "unit": "mml:p1:chIII:para2",
      "locator": "MML 1.doc L00089",
      "unit_sha256_16": "bf0fac592360cf6c"
-    },
-    {
-     "unit": "mml:p1:chIII:para4",
-     "locator": "MML 1.doc L00093",
-     "unit_sha256_16": "5d36208021a8d06b"
     }
    ],
    "pass": true
@@ -961,9 +985,9 @@
      "unit_sha256_16": "afadeba9517f53b7"
     },
     {
-     "unit": "mml:ar:r27:n6",
-     "locator": "MML 2.pdf PDF p.154 (note block)",
-     "note_block_sha256_16": "c3eceade214790ad"
+     "unit": "mml:p1:chIII:para6",
+     "locator": "MML 1.doc L00097",
+     "unit_sha256_16": "55bc49c42a8e8f9f"
     }
    ],
    "pass": true
@@ -982,6 +1006,395 @@
     "V_verdict_vocabulary": true
    },
    "manual_locators": [],
+   "pass": true
+  },
+  {
+   "id": "AC-36B",
+   "kind": "CONDITION",
+   "modality": "SHOULD",
+   "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
+   "verdict": "REGULATION_NOT_HELD",
+   "checks": {
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true
+   },
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIII:para8",
+     "locator": "MML 1.doc L00102",
+     "unit_sha256_16": "b8436b35f89aa91b"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "AC-36C",
+   "kind": "CONDITION",
+   "modality": "SHOULD",
+   "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
+   "verdict": "REGULATION_NOT_HELD",
+   "checks": {
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true
+   },
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIII:para7",
+     "locator": "MML 1.doc L00100",
+     "unit_sha256_16": "9cff7cd7bad3877e"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "AC-39",
+   "kind": "PROCEDURE_STEP",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY",
+   "checks": {
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true
+   },
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r27:n6",
+     "locator": "MML 2.pdf PDF p.154 (note block)",
+     "note_block_sha256_16": "c3eceade214790ad"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "AC-40",
+   "kind": "DUTY",
+   "modality": "MUST",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true
+   },
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIII:para1",
+     "locator": "MML 1.doc L00077",
+     "unit_sha256_16": "51bce738ba55a6e3"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "AC-41",
+   "kind": "DUTY",
+   "modality": "MUST",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true
+   },
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIII:para1",
+     "locator": "MML 1.doc L00077",
+     "unit_sha256_16": "51bce738ba55a6e3"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "AC-42",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true
+   },
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIII:para1",
+     "locator": "MML 1.doc L00077",
+     "unit_sha256_16": "51bce738ba55a6e3"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "AC-43",
+   "kind": "RELATIONSHIP",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_DIFFERS_FROM_STATUTE",
+   "checks": {
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true
+   },
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIII:para1",
+     "locator": "MML 1.doc L00077",
+     "unit_sha256_16": "51bce738ba55a6e3"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "AC-44",
+   "kind": "RELATIONSHIP",
+   "modality": "INTERPRETS",
+   "modality_basis": "STATUTE",
+   "verdict": "STATUTE_RULE_DIFFERENCE",
+   "checks": {
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true
+   },
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s103:n4",
+     "locator": "MML 2.pdf PDF p.80 (note block)",
+     "note_block_sha256_16": "0839e8ef97995b76"
+    },
+    {
+     "unit": "mml:ar:r27:text",
+     "locator": "MML 2.pdf PDF p.154",
+     "unit_sha256_16": "50fd04dab580bee2"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "AC-45",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true
+   },
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r27:n6",
+     "locator": "MML 2.pdf PDF p.154 (note block)",
+     "note_block_sha256_16": "c3eceade214790ad"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "AC-45B",
+   "kind": "RELATIONSHIP",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "checks": {
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true
+   },
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s103:n4",
+     "locator": "MML 2.pdf PDF p.80 (note block)",
+     "note_block_sha256_16": "0839e8ef97995b76"
+    },
+    {
+     "unit": "mml:aa:s102:n5",
+     "locator": "MML 2.pdf PDF p.79 (note block)",
+     "note_block_sha256_16": "f3a0eef0328ae480"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "AC-46",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "checks": {
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true
+   },
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s50:n4",
+     "locator": "MML 2.pdf PDF p.41 (note block)",
+     "note_block_sha256_16": "4c1512d238c29fa1"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "AC-47",
+   "kind": "RIGHT",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true
+   },
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIII:para9",
+     "locator": "MML 1.doc L00105",
+     "unit_sha256_16": "ca057f2d44b40943"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "AC-48",
+   "kind": "CONDITION",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY",
+   "checks": {
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "1/1",
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true
+   },
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIII:para3",
+     "locator": "MML 1.doc L00091",
+     "unit_sha256_16": "1f68229a11e8f922"
+    },
+    {
+     "unit": "mml:p1:chIII:para6",
+     "locator": "MML 1.doc L00097",
+     "unit_sha256_16": "55bc49c42a8e8f9f"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "AC-34B",
+   "kind": "PROCEDURE_STEP",
+   "modality": "SHOULD",
+   "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
+   "verdict": "REGULATION_NOT_HELD",
+   "checks": {
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true
+   },
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIII:para4",
+     "locator": "MML 1.doc L00093",
+     "unit_sha256_16": "5d36208021a8d06b"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "AC-49",
+   "kind": "EXCEPTION",
+   "modality": "INTERPRETS",
+   "modality_basis": "STATUTE",
+   "verdict": "FOLLOWS_FROM_STATUTE_TEXT",
+   "checks": {
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true
+   },
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r27:n2",
+     "locator": "MML 2.pdf PDF p.154 (note block)",
+     "note_block_sha256_16": "c3eceade214790ad"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "AC-50",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
+   "verdict": "REGULATION_NOT_HELD",
+   "checks": {
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true
+   },
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIII:para9",
+     "locator": "MML 1.doc L00105",
+     "unit_sha256_16": "ca057f2d44b40943"
+    }
+   ],
+   "pass": true
+  },
+  {
+   "id": "AC-51",
+   "kind": "DEFINITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "checks": {
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true
+   },
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s101:n3",
+     "locator": "MML 2.pdf PDF p.79 (note block)",
+     "note_block_sha256_16": "a32d5ace0e31b426"
+    }
+   ],
    "pass": true
   }
  ]

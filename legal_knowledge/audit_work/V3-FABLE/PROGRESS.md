@@ -11,7 +11,8 @@ Branch `claude/mimamsa-v3-legal-reasoning-395718`. Research only. Start with `MO
 | 3 | B pilot with deterministic demonstrator; C extraction trial scorer | `b41dc9e7` |
 | 4 | Adversarial review applied to the pilot; trial results; validation methodology; ten-family plan and treatment scan; D graph and taxonomy design | `2b30bb0e` |
 | 5 | A2 retrieval framework, developer queries, baseline; A3 protected evaluation design (package outside Git); E feedback framework; I recommendations; J engineering instructions; dossier; morning report | `42750bcd` |
-| 6 | M Manual of Military Law: eight originals examined read-only (hashes 8 of 8); strategy; directive for Opus; demonstrations | this commit |
+| 6 | M Manual of Military Law: eight originals examined read-only (hashes 8 of 8); strategy; directive for Opus; demonstrations | `bd4b911f` |
+| 7 | M refinements after owner review: access-marking evidence; knowledge model with evidence axes and duty basis; measured provision discovery and record selection (36 questions); arrest and custody knowledge pilot (55 candidates, deterministic checks, independent review, timeline); consolidated roadmap for Opus | `eae768dc` and the commit after it |
 
 ## Folder map
 
@@ -28,6 +29,7 @@ Branch `claude/mimamsa-v3-legal-reasoning-395718`. Research only. Start with `MO
 | `J_instructions/` | Engineering instructions for Claude |
 | `dossier/` | Research dossier, source verification report |
 | `M_manual/` | Manual of Military Law: incorporation strategy, directive for Opus, structure profile, overlap with curated records and taxonomy, twelve unit-level demonstrations. Locators, counts and states only; no manual wording |
+| `ROADMAP/` | The single prioritised engineering roadmap for Opus (supersedes the ordering in `J_instructions/` and the manual directive) |
 | `tools/` | Read-only fetch and local materialisation helpers |
 
 ## To reproduce
@@ -53,7 +55,12 @@ The extraction trial outputs and the curated taxonomy files are local and not in
 5. Owner decisions on the manuals: access marking, text display, restricted register, edition evidence, Regulations edition (see `M_manual/OPUS_DIRECTIVE_MANUAL_INCORPORATION.md` section 12).
 6. Army Rules rule-level statute records: the first dependency for the manual layer.
 
+7. Experiments that decide the shape of search: a local model on question rewriting and on provision selection (roadmap S6, S8).
+8. Next manual stages for candidate extraction: hearing of charge and summary of evidence; summary powers; court of inquiry; summary court-martial; administrative discharge; limitation and jurisdiction.
+
 ## Not done
+
+- Manual knowledge candidates for any stage other than arrest and custody. Seeded-error test of the AI reviewer. Local-model retrieval experiments. Parsing of the manual's general index.
 
 - Manual: no full read of all files, no page-image checks in this pass, no legal review; note counts are lower bounds.
 

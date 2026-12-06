@@ -28,7 +28,9 @@ Nothing is excluded from the research programme. Earlier "do not build yet" item
 | Graph expansion over manual cross-references | Lowers top-10 recall in every configuration | same |
 | Curated records by shared provision | 23% directly useful in top 8; 33 to 35% after question rerank | same |
 | Provisions wrongly describable as "no recorded issue" because no record exists | 186 of 410 | `M_manual/PROVISION_EVIDENCE_STATES.json` |
-| Manual knowledge candidates on one stage | 38, all passing deterministic evidence checks; verdict spread in the pilot report | `M_manual/pilot_arrest_custody/` |
+| Manual knowledge candidates on one stage | 55 after independent review (38 before); 28 supported by quoted law, 27 not; all pass deterministic evidence checks | `M_manual/pilot_arrest_custody/` |
+| Independent review of those candidates | 33 findings, 3 high, on candidates that had already passed every deterministic check | same |
+| Held India Code Army Rules text | Is itself annotated: 85% of the manual's notes on the Rules appear in it; the two sets of notes differ in places | `M_manual/ACCESS_MARKING_EVIDENCE.md`, pilot report §4 |
 | Extraction trials: three models agreeing while all missing the same passage | Observed | `C_validation/` |
 | Pilot engine, one family | 22 tests pass; conclusions change correctly with date and knowledge date | `B_pilot/` |
 
@@ -74,7 +76,7 @@ Finding to respect: once the query is in legal vocabulary, adding semantic or gr
 
 | # | Tier | Item | Acceptance |
 | --- | --- | --- | --- |
-| K1 | A | Tables for candidates, authority quotes, judicial quotes, verdicts and open questions as in `M_manual/MANUAL_KNOWLEDGE_MODEL.md` §2 to §4; append-only | The 38 pilot candidates load and re-verify |
+| K1 | A | Tables for candidates, authority quotes, judicial quotes, verdicts and open questions as in `M_manual/MANUAL_KNOWLEDGE_MODEL.md` §2 to §4; append-only | The 55 pilot candidates load and re-verify |
 | K2 | A | **Quote verifier** as a service: any stored quote must be found in the held text at the stated provision or line | Reproduces the pilot's verification file |
 | K3 | A | Modality discipline as a database constraint: MUST only on statute, rule or authenticated regulation with a verified quote | A manual-only MUST is rejected |
 | K4 | B | **Candidate extraction from manual stages by a local model**, steps 1 to 5 of the method, for the priority stages: hearing of charge and summary of evidence; summary powers; court of inquiry; summary court-martial; administrative discharge; limitation and jurisdiction. Experiment: compare with the research candidates on arrest and custody (omissions, wrong verdicts, failed quotes) | Promote per stage when failed-quote rate is zero after verification and omissions against the reference are listed |

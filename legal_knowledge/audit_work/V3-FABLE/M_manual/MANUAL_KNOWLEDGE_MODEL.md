@@ -41,13 +41,14 @@ One candidate is one checkable statement. Fields (the pilot file `pilot_arrest_c
 | `MANUAL_INTERPRETATION_CONSISTENT_WITH_DEFINITION` | As above, and consistent with a definition | No |
 | `MANUAL_ONLY` / `..._CONSISTENT_WITH_PERMISSIVE_STATUTE` / `..._NO_HELD_AUTHORITY_FOUND` | Advice or a proposition with no located legal source | No. Advice |
 | `MANUAL_WIDER_THAN_CITED_AUTHORITY` | The manual states more than the provisions it cites support | No. Flagged |
-| `MANUAL_DIFFERS_FROM_STATUTE` | The manual contradicts held text | No. Blocked; fidelity or currency finding |
+| `MANUAL_DIFFERS_FROM_STATUTE` | The manual contradicts or misdescribes held text | No. Blocked; fidelity or currency finding |
+| `STATUTE_RULE_DIFFERENCE` | The Act and the Rules say different things on the same point | Both shown; open question |
 | `SOURCES_DIFFER_ON_INSTRUMENT` | Two sources name different instruments or dates for the same thing | No. Open question |
 | `JUDICIAL_QUALIFICATION_NOT_IN_MANUAL` | A judgment adds or limits something the manual is silent on | The judgment may be; the manual is marked incomplete |
 | `REGULATION_NOT_HELD` | Rests on a regulation of which no edition is held | No |
 | `PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED` | Part confirmed; the "only" or "no other" part unchecked | Only the confirmed part |
 
-The pilot produced every row of this table except `MANUAL_DIFFERS_FROM_STATUTE` from thirty-eight candidates on one stage. That spread is the argument for the model: a manual passage is not one kind of thing.
+The pilot produced every row of this table from fifty-five candidates on one stage. That spread is the argument for the model: a manual passage is not one kind of thing.
 
 ## 4. Where a duty's force comes from
 
@@ -115,7 +116,7 @@ An example of why the axes matter: rules 25 and 172 to 176 were omitted in 1993.
 
 Steps 1 to 7 were run for the arrest and custody stage. Step 8 has not happened for anything.
 
-What the pilot showed about this method is in `pilot_arrest_custody/PILOT_ARREST_CUSTODY.md`. In brief: the program caught two misquotes and three wrong line numbers of mine before review; the independent reviewer's findings are recorded there.
+What the pilot showed about this method is in `pilot_arrest_custody/PILOT_ARREST_CUSTODY.md`. In brief: the program caught two misquotes and three wrong line numbers of mine before review; the independent reviewer then made 33 findings, 3 of high severity, including two paraphrases that changed the manual's practical effect and one whole topic (civil arrest) I had omitted. All 38 original candidates had passed the deterministic checks before that review. The checks show the evidence is where it is said to be, not that the statement is right or complete.
 
 ## 7. What the manual contributes that the statute does not
 
@@ -131,7 +132,7 @@ And what it lacks: everything decided by courts (in the pilot stage, that illega
 
 ## 8. Scale
 
-The pilot stage produced 38 candidates from 12 Part I paragraphs and the notes to 5 provisions. Part I has 352 paragraphs and the annotated volume at least 1,285 notes. A rough projection is some thousands of candidates. That is an estimate from one stage, not a measurement, and stages differ.
+The pilot stage produced 55 candidates from 12 Part I paragraphs and the notes to 5 provisions. Part I has 352 paragraphs and the annotated volume at least 1,285 notes. A rough projection is some thousands of candidates. That is an estimate from one stage, not a measurement, and stages differ.
 
 The limiting step is legal review, not extraction. The model therefore ranks candidates for review: `MANUAL_WIDER`, `SOURCES_DIFFER`, `MANUAL_INTERPRETATION` and anything with a time limit first; `CONFIRMED_BY_STATUTE` last, since the statute speaks for itself.
 
