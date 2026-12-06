@@ -234,10 +234,10 @@ Pins: dataset commit `f8a46dfa`, coverage interface `ae651e75`.
 | ID | Tier | Source | Identity | Why essential |
 | --- | --- | --- | --- | --- |
 | GS-0134 | P1 | Code of Criminal Procedure 1973, 475 (as on 2024-06-30) | RECALLED_UNVERIFIED: act-crpc-1973 | Delivery to commanding officers of persons liable to court-martial (old law) |
-| GS-0135 | P1 | Bharatiya Nagarik Suraksha Sanhita 2023, 520 (as on 2024-07-01) | RECALLED_UNVERIFIED: act-bnss-2023 | Successor to CrPC s.475 (number per official comparison table; confirm against the Act) |
-| GS-0136 | P1 | Bharatiya Nyaya Sanhita 2023, 358 (as on 2024-07-01) | RECALLED_UNVERIFIED: act-bns-2023 | Repeal and savings (number recalled; confirm against the Act) |
-| GS-0137 | P1 | Bharatiya Nagarik Suraksha Sanhita 2023, 531 (as on 2024-07-01) | RECALLED_UNVERIFIED: act-bnss-2023 | Repeal and savings: pending trials and investigations (number recalled; confirm) |
-| GS-0138 | P1 | Bharatiya Sakshya Adhiniyam 2023, 170 (as on 2024-07-01) | RECALLED_UNVERIFIED: act-bsa-2023 | Repeal and savings (number recalled; confirm) |
+| GS-0135 | P1 | Bharatiya Nagarik Suraksha Sanhita 2023, 521 (as on 2024-07-01) | RECALLED_UNVERIFIED: act-bnss-2023 | Delivery to commanding officers of persons liable to be tried by court-martial (successor to CrPC s.475; heading confirmed from the held section record) |
+| GS-0136 | P1 | Bharatiya Nyaya Sanhita 2023, 358 (as on 2024-07-01) | RECALLED_UNVERIFIED: act-bns-2023 | Repeal and savings (heading confirmed from the held section record) |
+| GS-0137 | P1 | Bharatiya Nagarik Suraksha Sanhita 2023, 531 (as on 2024-07-01) | RECALLED_UNVERIFIED: act-bnss-2023 | Repeal and savings: pending trials and investigations (heading confirmed from the held section record) |
+| GS-0138 | P1 | Bharatiya Sakshya Adhiniyam 2023, 170 (as on 2024-07-01) | RECALLED_UNVERIFIED: act-bsa-2023 | Repeal and savings (heading confirmed from the held section record) |
 
 ## GS-J-AFTWRIT: Family: High Court review of AFT orders
 
@@ -249,8 +249,8 @@ Pins: dataset commit `f8a46dfa`, coverage interface `ae651e75`.
 | GS-0142 | P1 | Rojer Mathew v. South Indian Bank Ltd (2019) | RECALLED_UNVERIFIED: none | Constitution Bench (5): comments on Shri Kant Sharma; writ jurisdiction cannot be ousted |
 | GS-0143 | P1 | Balkrishna Ram v. Union of India (2020) | CORPUS_METADATA: sc-2020-balkrishna-ram-2020insc26 | Two judges: applies L. Chandra Kumar and Rojer Mathew to the AFT |
 | GS-0144 | P1 | Union of India v. Parashotam Dass (2023) | CORPUS_METADATA: sc-2023-union-of-india-ors-2023insc265 | Three judges: Shri Kant Sharma does not lay down the correct law; Art 226 not inhibited |
-| GS-0145 | P2 | Union of India v. Brigadier P.S. Gill (2012) | RECALLED_UNVERIFIED: none | Scope of appeal under ss.30-31 AFT Act (point of law of general public importance) |
-| GS-0146 | P2 | Union of India v. Thomas Vaidyan M. (2019) | RECALLED_UNVERIFIED: none | Appeals under s.30/31 where no point of general public importance |
+| GS-0145 | P2 | Union of India v. Brigadier P.S. Gill (2012) | CORPUS_METADATA: sc-2012-union-of-india-and-ors-2012insc146 | Scope of appeal under ss.30-31 AFT Act (point of law of general public importance) |
+| GS-0146 | P2 | Union of India v. Thomas Vaidyan M. (CA 5327/2015) (2023) | RECALLED_UNVERIFIED: none | Disposed within Parashotam Dass (para 33(III)); no separate reported decision was found. Listed so that searches for it resolve to Parashotam Dass |
 | GS-0147 | P2 | Madras Bar Association v. Union of India (2014) (2014) | CORPUS_METADATA: sc-2014-madras-bar-association-2014insc685 | Tribunalisation limits |
 | GS-0148 | P2 | Union of India v. R. Gandhi, President, Madras Bar Association (2010) | CORPUS_METADATA: sc-2010-union-of-india-2010insc305 | Tribunal independence standards |
 | GS-0149 | P2 | Madras Bar Association v. Union of India (2021) (2021) | CORPUS_METADATA: sc-2021-madras-bar-association-2021insc332 | Tribunals Reforms Ordinance/Act challenge |
@@ -262,15 +262,15 @@ Pins: dataset commit `f8a46dfa`, coverage interface `ae651e75`.
 | GS-0150 | P1 | Ranjit Thakur v. Union of India (1987) | CORPUS_METADATA: sc-1987-ranjit-thakur-1987insc285 | Bias (s.130), proportionality of sentence |
 | GS-0151 | P1 | Lt Col Prithi Pal Singh Bedi v. Union of India (1982) | CORPUS_METADATA: sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65 | Art 33; AR 22-25; composition of court-martial |
 | GS-0152 | P1 | Union of India v. Himmat Singh Chahar (1999) | CORPUS_METADATA: sc-1999-union-of-india-1999insc242 | Limits of High Court review of court-martial findings |
-| GS-0153 | P1 | Union of India v. Major A. Hussain (1997) | RECALLED_UNVERIFIED: none | Court-martial proceedings not to be compared with civil trials; restraint in review |
+| GS-0153 | P1 | Union of India v. Major A. Hussain (1997) | CORPUS_METADATA: sc-1997-union-of-india-and-others-1997insc793 | Court-martial proceedings not to be compared with civil trials; restraint in review |
 | GS-0154 | P1 | Som Datt Datta v. Union of India (1968) | CORPUS_METADATA: sc-1968-som-datt-datta-1968insc246 | ss.125-126; no general duty to give reasons on confirmation (pre-S.N. Mukherjee) |
 | GS-0155 | P1 | Captain Harish Uppal v. Union of India (1972) | CORPUS_METADATA: sc-1972-captain-harish-uppal-1972insc286 | Revision of sentence; confirming authority; hearing |
-| GS-0156 | P1 | Union of India v. Charanjit S. Gill (2000) | RECALLED_UNVERIFIED: none | Judge Advocate's rank relative to accused; prospective operation |
+| GS-0156 | P1 | Union of India v. Charanjit S. Gill (2000) | CORPUS_METADATA: sc-2000-union-of-india-and-anr-2000insc231 | Judge Advocate's rank relative to accused; prospective operation |
 | GS-0157 | P2 | Charanjit Lamba v. Commanding Officer, Southern Command (2010) | CORPUS_METADATA: sc-2010-charanjit-lamba-2010insc364 | Proportionality of punishment |
 | GS-0158 | P2 | Union of India v. Bodupalli Gopalaswami (2011) | CORPUS_METADATA: sc-2011-union-of-india-ors-2011insc672 | Court-martial procedure and review |
 | GS-0159 | P2 | Major G.S. Sodhi v. Union of India (1991) | RECALLED_UNVERIFIED: none | AR 22-24 compliance; prejudice |
 | GS-0160 | P2 | Major General Inder Jit Kumar v. Union of India (1997) | RECALLED_UNVERIFIED: none | AR 22, AR 37, convening |
-| GS-0161 | P2 | Union of India v. Ex Flt Lt G.S. Bajwa (2003) | RECALLED_UNVERIFIED: none | Art 33 and fair-trial arguments under Air Force Act |
+| GS-0161 | P2 | Union of India v. Ex Flt Lt G.S. Bajwa (2003) | CORPUS_METADATA: sc-2003-union-of-india-and-ors-2003insc274 | Art 33 and fair-trial arguments under Air Force Act |
 | GS-0162 | P2 | Chandra Kumar Chopra v. Union of India (2012) | CORPUS_METADATA: sc-2012-chandra-kumar-chopra-2012insc231 | Bias and court-martial review |
 | GS-0163 | P2 | Ajmer Singh v. Union of India (1987) | CORPUS_METADATA: sc-1987-ajmer-singh-etc-etc-1987insc142 | s.428 CrPC set-off not available to court-martial sentences (pre-s.169A): a proposition later changed by amendment |
 
@@ -298,7 +298,7 @@ Pins: dataset commit `f8a46dfa`, coverage interface `ae651e75`.
 | GS-0176 | P1 | Union of India v. Harjeet Singh Sandhu (2001) | CORPUS_METADATA: sc-2001-union-of-india-and-ors-2001insc202 | s.19 with AR 14 after court-martial is time-barred |
 | GS-0177 | P1 | Chief of the Army Staff v. Major Dharam Pal Kukrety (1985) | CORPUS_METADATA: sc-1985-chief-of-the-army-staff-and-ot-1985insc65 | Administrative action after non-confirmed court-martial finding |
 | GS-0178 | P2 | Union of India v. S.K. Rao (1971) | CORPUS_METADATA: sc-1971-union-of-india-1971insc320 | AR 14 validity |
-| GS-0179 | P2 | Rajiv Arora v. Union of India (2008) | RECALLED_UNVERIFIED: none | s.122 knowledge point |
+| GS-0179 | P2 | Rajiv Arora v. Union of India (2008) | CORPUS_METADATA: sc-2008-rajiv-arora-2008insc990 | s.122 knowledge point |
 
 ## GS-J-SCM: Family: summary court-martial
 
@@ -337,7 +337,7 @@ Pins: dataset commit `f8a46dfa`, coverage interface `ae651e75`.
 | ID | Tier | Source | Identity | Why essential |
 | --- | --- | --- | --- | --- |
 | GS-0192 | P1 | Dharamvir Singh v. Union of India (2013) | CORPUS_METADATA: sc-2013-dharamvir-singh-2013insc408 | Presumption of sound health on entry under 1982 Entitlement Rules; onus on employer |
-| GS-0193 | P1 | Union of India v. Rajbir Singh (2015) | RECALLED_UNVERIFIED: none | Follows and extends Dharamvir Singh |
+| GS-0193 | P1 | Union of India v. Rajbir Singh (2015) | CORPUS_METADATA: sc-2015-union-of-india-anr-2015insc114 | Follows and extends Dharamvir Singh |
 | GS-0194 | P1 | Sukhvinder Singh v. Union of India (2014) | CORPUS_METADATA: sc-2014-sukhvinder-singh-2014insc421 | Invalidment implies disability above 20% |
 | GS-0195 | P1 | Union of India v. Angad Singh Titaria (2015) | CORPUS_METADATA: sc-2015-union-of-india-ors-2015insc150 | Medical board must give reasons |
 | GS-0196 | P1 | Veer Pal Singh v. Secretary, Ministry of Defence (2013) | CORPUS_METADATA: sc-2013-veer-pal-singh-2013insc404 | Review medical board; psychiatric conditions |
@@ -349,17 +349,17 @@ Pins: dataset commit `f8a46dfa`, coverage interface `ae651e75`.
 | GS-0202 | P1 | Bijender Singh v. Union of India (2025) | CORPUS_METADATA: sc-2025-bijender-singh-2025insc549 | Recent restatement of onus and reasons |
 | GS-0203 | P1 | Union of India v. Ram Avtar (2014) | RECALLED_UNVERIFIED: none | Rounding off of disability element extends beyond invalided personnel |
 | GS-0204 | P1 | K.J.S. Buttar v. Union of India (2011) | CORPUS_METADATA: sc-2011-k-j-s-buttar-2011insc249 | Rounding off; cut-off dates |
-| GS-0205 | P1 | Supreme Court ruling of September 2026 on the 2008 Entitlement Rules (named in the project brief) (2026) | RECALLED_UNVERIFIED: none | The project brief records this as qualifying the Dharamvir Singh line; it post-dates the author's knowledge and is NOT identified. Must be located from sci.gov.in |
+| GS-0205 | P1 | Union of India v. Col. NC Isaac (Retd.) (2026) | OFFICIAL_SOURCE_READ_BY_SUBAGENT: 2026 INSC 993 | 15 Sept 2026: 2008 Entitlement Rules; onus stays on employer; proviso to rule 7 shifts onus for claims made over 15 years after discharge. Identity read on the official judgment by an independent subagent; pages 7-75 unread |
 
 ## GS-J-PENSION: Family: pension generally
 
 | ID | Tier | Source | Identity | Why essential |
 | --- | --- | --- | --- | --- |
-| GS-0206 | P1 | Union of India v. Tarsem Singh (2008) | RECALLED_UNVERIFIED: none | Continuing wrong; arrears limited to three years |
+| GS-0206 | P1 | Union of India v. Tarsem Singh (2008) | CORPUS_METADATA: sc-2008-union-of-india-ors-2008insc930 | Continuing wrong; arrears limited to three years |
 | GS-0207 | P1 | D.S. Nakara v. Union of India (1982) | RECALLED_UNVERIFIED: none | Constitution Bench: pensioners as one class |
 | GS-0208 | P2 | Union of India v. SPS Vains (2008) | RECALLED_UNVERIFIED: none | Parity among pensioners of same rank |
 | GS-0209 | P2 | Indian Ex-Servicemen Movement v. Union of India (2022) | RECALLED_UNVERIFIED: none | One Rank One Pension policy upheld |
-| GS-0210 | P2 | Union of India v. Lt Col P.K. Dutta (1994) | RECALLED_UNVERIFIED: none | s.71(h)-(k) forfeiture and Pension Regulations |
+| GS-0210 | P2 | Union of India v. Brig P.K. Dutta (Retd) (1994) | CORPUS_METADATA: sc-1994-union-of-india-and-ors-1994insc583 | s.71(h)-(k) forfeiture and Pension Regulations |
 | GS-0211 | P2 | Major (Retd) Hari Chand Pahwa v. Union of India (1994) | RECALLED_UNVERIFIED: none | Forfeiture of pension under regulation 16(a) |
 | GS-0212 | P2 | Shish Ram v. Union of India (2011) | CORPUS_METADATA: sc-2011-shish-ram-2011insc817 | Pension eligibility |
 

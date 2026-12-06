@@ -17,7 +17,8 @@
   "act-bsa-2023",
   "act-crpc-1973",
   "act-evidence-1872",
-  "act-ipc-1860"
+  "act-ipc-1860",
+  "act-navy-1957"
  ],
  "note": "Record presence and version reachability only. Not a statement of law.",
  "rows": [
@@ -565,9 +566,9 @@
    "doc_id": "act-bnss-2023",
    "note": "record status=in_force; amendments recorded=0",
    "question_id": "GS-SEC-CRIM",
-   "raw": "Bharatiya Nagarik Suraksha Sanhita 2023, 520 (as on 2024-07-01)",
+   "raw": "Bharatiya Nagarik Suraksha Sanhita 2023, 521 (as on 2024-07-01)",
    "required_as_of": "2024-07-01",
-   "section": "520",
+   "section": "521",
    "status": "NO_RECORDED_AMENDMENT"
   },
   {

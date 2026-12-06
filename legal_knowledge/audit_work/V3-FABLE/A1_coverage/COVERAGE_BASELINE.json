@@ -1,8 +1,8 @@
 {
  "by_status": {
-  "INSUFFICIENT_IDENTIFIER": 42,
-  "NOT_FOUND": 36,
-  "PRESENT_SERVED": 144
+  "INSUFFICIENT_IDENTIFIER": 33,
+  "NOT_FOUND": 37,
+  "PRESENT_SERVED": 152
  },
  "citations": 222,
  "note": "Source presence only. Not an evaluation of answers or legal reasoning; no legal validation implied.",
@@ -10,7 +10,7 @@
   "GS-J-AFSPA": "COVERED_NOW",
   "GS-J-AFTWRIT": "NEEDS_REVIEW",
   "GS-J-ART33": "COVERED_NOW",
-  "GS-J-CMREVIEW": "NEEDS_REVIEW",
+  "GS-J-CMREVIEW": "COVERED_NOW",
   "GS-J-DISABILITY": "NEEDS_REVIEW",
   "GS-J-DISCHARGE": "COVERED_NOW",
   "GS-J-JURIS125": "NEEDS_REVIEW",
@@ -41,9 +41,9 @@
  },
  "purpose": "CORPUS_COVERAGE",
  "question_coverage": {
-  "COVERED_NOW": 13,
+  "COVERED_NOW": 14,
   "GAP": 7,
-  "NEEDS_REVIEW": 11
+  "NEEDS_REVIEW": 10
  },
  "questions": 31,
  "rows": [
@@ -1567,7 +1567,7 @@
     "MKR-1:act-bnss-2023"
    ],
    "question_id": "GS-SEC-CRIM",
-   "raw": "Bharatiya Nagarik Suraksha Sanhita 2023, 520 (as on 2024-07-01)",
+   "raw": "Bharatiya Nagarik Suraksha Sanhita 2023, 521 (as on 2024-07-01)",
    "section_level": "INSTRUMENT_ONLY",
    "status": "PRESENT_SERVED"
   },
@@ -1678,12 +1678,14 @@
   {
    "citation_type": "judgment",
    "essential": false,
-   "matched_by": "none",
-   "matches": [],
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2012-union-of-india-and-ors-2012insc146"
+   ],
    "question_id": "GS-J-AFTWRIT",
    "raw": "Union of India v. Brigadier P.S. Gill (2012)",
    "section_level": null,
-   "status": "INSUFFICIENT_IDENTIFIER"
+   "status": "PRESENT_SERVED"
   },
   {
    "citation_type": "judgment",
@@ -1691,7 +1693,7 @@
    "matched_by": "none",
    "matches": [],
    "question_id": "GS-J-AFTWRIT",
-   "raw": "Union of India v. Thomas Vaidyan M. (2019)",
+   "raw": "Union of India v. Thomas Vaidyan M. (CA 5327/2015) (2023)",
    "section_level": null,
    "status": "INSUFFICIENT_IDENTIFIER"
   },
@@ -1770,12 +1772,14 @@
   {
    "citation_type": "judgment",
    "essential": true,
-   "matched_by": "none",
-   "matches": [],
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-1997-union-of-india-and-others-1997insc793"
+   ],
    "question_id": "GS-J-CMREVIEW",
    "raw": "Union of India v. Major A. Hussain (1997)",
    "section_level": null,
-   "status": "INSUFFICIENT_IDENTIFIER"
+   "status": "PRESENT_SERVED"
   },
   {
    "citation_type": "judgment",
@@ -1804,12 +1808,14 @@
   {
    "citation_type": "judgment",
    "essential": true,
-   "matched_by": "none",
-   "matches": [],
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2000-union-of-india-and-anr-2000insc231"
+   ],
    "question_id": "GS-J-CMREVIEW",
    "raw": "Union of India v. Charanjit S. Gill (2000)",
    "section_level": null,
-   "status": "INSUFFICIENT_IDENTIFIER"
+   "status": "PRESENT_SERVED"
   },
   {
    "citation_type": "judgment",
@@ -1858,12 +1864,14 @@
   {
    "citation_type": "judgment",
    "essential": false,
-   "matched_by": "none",
-   "matches": [],
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2003-union-of-india-and-ors-2003insc274"
+   ],
    "question_id": "GS-J-CMREVIEW",
    "raw": "Union of India v. Ex Flt Lt G.S. Bajwa (2003)",
    "section_level": null,
-   "status": "INSUFFICIENT_IDENTIFIER"
+   "status": "PRESENT_SERVED"
   },
   {
    "citation_type": "judgment",
@@ -2062,12 +2070,14 @@
   {
    "citation_type": "judgment",
    "essential": false,
-   "matched_by": "none",
-   "matches": [],
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2008-rajiv-arora-2008insc990"
+   ],
    "question_id": "GS-J-LIMIT122",
    "raw": "Rajiv Arora v. Union of India (2008)",
    "section_level": null,
-   "status": "INSUFFICIENT_IDENTIFIER"
+   "status": "PRESENT_SERVED"
   },
   {
    "citation_type": "judgment",
@@ -2226,12 +2236,14 @@
   {
    "citation_type": "judgment",
    "essential": true,
-   "matched_by": "none",
-   "matches": [],
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2015-union-of-india-anr-2015insc114"
+   ],
    "question_id": "GS-J-DISABILITY",
    "raw": "Union of India v. Rajbir Singh (2015)",
    "section_level": null,
-   "status": "INSUFFICIENT_IDENTIFIER"
+   "status": "PRESENT_SERVED"
   },
   {
    "citation_type": "judgment",
@@ -2366,22 +2378,24 @@
   {
    "citation_type": "judgment",
    "essential": true,
-   "matched_by": "none",
+   "matched_by": "neutral_citation",
    "matches": [],
    "question_id": "GS-J-DISABILITY",
-   "raw": "Supreme Court ruling of September 2026 on the 2008 Entitlement Rules (named in the project brief) (2026)",
+   "raw": "Union of India v. Col. NC Isaac (Retd.) (2026)",
    "section_level": null,
-   "status": "INSUFFICIENT_IDENTIFIER"
+   "status": "NOT_FOUND"
   },
   {
    "citation_type": "judgment",
    "essential": true,
-   "matched_by": "none",
-   "matches": [],
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2008-union-of-india-ors-2008insc930"
+   ],
    "question_id": "GS-J-PENSION",
    "raw": "Union of India v. Tarsem Singh (2008)",
    "section_level": null,
-   "status": "INSUFFICIENT_IDENTIFIER"
+   "status": "PRESENT_SERVED"
   },
   {
    "citation_type": "judgment",
@@ -2416,12 +2430,14 @@
   {
    "citation_type": "judgment",
    "essential": false,
-   "matched_by": "none",
-   "matches": [],
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-1994-union-of-india-and-ors-1994insc583"
+   ],
    "question_id": "GS-J-PENSION",
-   "raw": "Union of India v. Lt Col P.K. Dutta (1994)",
+   "raw": "Union of India v. Brig P.K. Dutta (Retd) (1994)",
    "section_level": null,
-   "status": "INSUFFICIENT_IDENTIFIER"
+   "status": "PRESENT_SERVED"
   },
   {
    "citation_type": "judgment",

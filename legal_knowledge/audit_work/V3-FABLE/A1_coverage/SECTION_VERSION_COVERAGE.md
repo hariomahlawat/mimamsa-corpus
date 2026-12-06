@@ -66,7 +66,7 @@ By status: CURRENT_TEXT_APPLIES 1, HISTORICAL_TEXT_NOT_HELD 1, INSTRUMENT_NOT_SP
 | GS-SEC-AFT | Armed Forces Tribunal Act 2007, 31 | - | SECTION_PRESENT | record status=in_force; amendments recorded=0 |
 | GS-SEC-AFT | Armed Forces Tribunal Act 2007, 34 | - | SECTION_PRESENT | record status=in_force; amendments recorded=0 |
 | GS-SEC-CRIM | Code of Criminal Procedure 1973, 475 (as on 2024-06-30) | 2024-06-30 | NO_RECORDED_AMENDMENT | record status=repealed; amendments recorded=0 |
-| GS-SEC-CRIM | Bharatiya Nagarik Suraksha Sanhita 2023, 520 (as on 2024-07-01) | 2024-07-01 | NO_RECORDED_AMENDMENT | record status=in_force; amendments recorded=0 |
+| GS-SEC-CRIM | Bharatiya Nagarik Suraksha Sanhita 2023, 521 (as on 2024-07-01) | 2024-07-01 | NO_RECORDED_AMENDMENT | record status=in_force; amendments recorded=0 |
 | GS-SEC-CRIM | Bharatiya Nyaya Sanhita 2023, 358 (as on 2024-07-01) | 2024-07-01 | NO_RECORDED_AMENDMENT | record status=in_force; amendments recorded=0 |
 | GS-SEC-CRIM | Bharatiya Nagarik Suraksha Sanhita 2023, 531 (as on 2024-07-01) | 2024-07-01 | NO_RECORDED_AMENDMENT | record status=in_force; amendments recorded=0 |
 | GS-SEC-CRIM | Bharatiya Sakshya Adhiniyam 2023, 170 (as on 2024-07-01) | 2024-07-01 | NO_RECORDED_AMENDMENT | record status=in_force; amendments recorded=0 |

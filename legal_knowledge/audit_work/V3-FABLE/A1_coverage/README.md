@@ -23,18 +23,20 @@
 - **Identity basis.** `CORPUS_METADATA` means the neutral citation and doc_id were read from the corpus metadata at dataset commit `f8a46dfa`. `RECALLED_UNVERIFIED` means the source was named from recall: case name, court and year only. No neutral citation is given for these, and any reported citation is stored only as an acquisition lead.
 - **Versions.** 15 provision entries carry `required_as_of`, chosen where the answer differs by date (sections 75, 127 and 169A of the Army Act around 1992; Army Rule 22; the 1 July 2024 criminal-law change).
 
-Counts: 74 instruments, 64 provisions, 84 judgments. Of the judgments, 54 are identified in the corpus and 30 are recalled.
+Counts: 74 instruments, 64 provisions, 84 judgments. Of the judgments, 62 are identified in the corpus, one was read on the official site by an independent subagent, and 21 are recalled.
+
+**Correction in v1.0 (same night).** The first build listed 54 judgments as held. Eight more were in the corpus and had been missed because the author's lookup showed only the first three matches per name, and High Court rows sorted first. The independent source check supplied neutral citations that exposed the miss. The lookup now filters to Supreme Court rows.
 
 ## Baseline result (Stream A's tool, MKR-1 plus C13 and SA-F1 registers)
 
 | Measure | Result |
 | --- | --- |
 | Citations | 222 |
-| `PRESENT_SERVED` | 144 |
-| `NOT_FOUND` | 36 |
-| `INSUFFICIENT_IDENTIFIER` | 42 |
-| Bundles `COVERED_NOW` | 13 of 31 |
-| Bundles `NEEDS_REVIEW` | 11 |
+| `PRESENT_SERVED` | 152 |
+| `NOT_FOUND` | 37 |
+| `INSUFFICIENT_IDENTIFIER` | 33 |
+| Bundles `COVERED_NOW` | 14 of 31 |
+| Bundles `NEEDS_REVIEW` | 10 |
 | Bundles `GAP` | 7 |
 
 The cached C15 records were not supplied to the run, so a source held only there would show as not found.
@@ -46,9 +48,9 @@ The cached C15 records were not supplied to the run, so a source held only there
 - **Inter-services:** the Inter-Services Organisations (Command, Control and Discipline) Act 2023 and its Rules.
 - **Pension:** Pension Regulations for the Army 1961 and 2008; Entitlement Rules 1982 and 2008; Guide to Medical Officers.
 - **Cross-cutting:** the Constitution; General Clauses Act 1897; both AFSPA statutes; the commencement notifications for the 2023 criminal laws; Army Act section 9 active-service notifications; the Manual of Military Law.
-- **Judgments:** 14 P1 judgments, including two of the six in the pilot family (L. Chandra Kumar, Rojer Mathew). They are absent because the collection kept only judgments matching armed-forces keywords; constitutional authorities that military-law judgments rest on were filtered out.
+- **Judgments:** 10 P1 judgments, including two of the six in the pilot family (L. Chandra Kumar, Rojer Mathew). They are absent because the collection kept only judgments matching armed-forces keywords; constitutional authorities that military-law judgments rest on were filtered out.
 
-The disability-pension family cannot be closed: the September 2026 Supreme Court ruling named in the project brief could not be identified from the corpus and is listed without an identifier.
+The disability-pension family is open: the September 2026 ruling named in the project brief is *Union of India v. Col. NC Isaac (Retd.)*, 2026 INSC 993 (15 September 2026), identified on the official site by the independent check. It is not in the corpus.
 
 ## Section and version result (new check)
 
@@ -67,7 +69,7 @@ Each is small and keeps the tool's "never decide identity from a title" rule.
 | # | Change | Why (observed) |
 | --- | --- | --- |
 | 1 | Add an instrument alias table (`Bharatiya Nyaya Sanhita 2023` → `act-bns-2023`, `Army Rules 1954` → `rules-army-rules-1954`) | Slug matching returned `NOT_FOUND` for five held instruments until a doc_id was supplied |
-| 2 | Add status `NOT_HELD_CANDIDATE_BY_PARTY_YEAR` for judgments with court, year and party tokens but no neutral citation; list candidates, never choose | 30 judgments report `INSUFFICIENT_IDENTIFIER`, which hides the difference between "cannot tell" and "looked, nothing plausible" |
+| 2 | Add status `NOT_HELD_CANDIDATE_BY_PARTY_YEAR` for judgments with court, year and party tokens but no neutral citation; list candidates, never choose | 21 judgments report `INSUFFICIENT_IDENTIFIER`, which hides the difference between "cannot tell" and "looked, nothing plausible" |
 | 3 | Collapse duplicate identities that share one neutral citation and one original sha256 | The corpus holds pairs such as `sc-1987-ranjit-thakur-1987insc285` and `sc-1988-ranjit-thakur-1987insc285`; a neutral-citation match alone would report `AMBIGUOUS` |
 | 4 | Adopt `section_temporal_check.py` (or its statuses) for the planned section and `required_as_of` checks | Section presence and version reachability are separate questions from instrument presence |
 | 5 | Add optional fields `tier` and `family` to the citation schema | Lets the report rank gaps and show whether a judicial family is complete; today they live only in the JSONL |
@@ -77,5 +79,5 @@ Each is small and keeps the tool's "never decide identity from a title" rule.
 
 - The register reflects one author's view of what is essential. It needs review by a serving legal officer; expect additions in service-specific areas (Navy, Air Force, Territorial Army).
 - Recalled entries may carry wrong years or reporter references. An independent source check was commissioned; its results are in the research dossier.
-- Provision numbers for the 2023 criminal laws (BNSS 520, 531; BNS 358; BSA 170) are recalled and marked for confirmation.
+- Provision numbers for the 2023 criminal laws were checked against the held section records: BNSS 521 (delivery to commanding officers; the author's recalled "520" was wrong), BNSS 531, BNS 358 and BSA 170 (repeal and savings).
 - Schema conformance was checked by field inspection and by the tool accepting the file; no JSON Schema validator was available in the system Python.

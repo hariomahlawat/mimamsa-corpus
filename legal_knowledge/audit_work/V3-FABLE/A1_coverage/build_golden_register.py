@@ -8,6 +8,7 @@ This file IS the register source. Running it writes:
 Rules followed
 - A neutral citation or doc_id is given ONLY where it was read from the corpus metadata at the pinned dataset commit
   (identity_basis = CORPUS_METADATA). Nothing else carries an exact identifier.
+- OFFICIAL_SOURCE_READ_BY_SUBAGENT: identity read on the official judgment by an independent verification subagent; not in the corpus.
 - Sources not found in the corpus metadata are listed from the author's recall of the law
   (identity_basis = RECALLED_UNVERIFIED): case name, court and year only. Their reported citations and dates are
   leads for acquisition and MUST be confirmed against an official copy before use. They are not evidence.
@@ -22,7 +23,7 @@ import json
 from pathlib import Path
 
 PIN = {"hf_dataset_commit": "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9", "coverage_interface_commit": "ae651e75"}
-C, R = "CORPUS_METADATA", "RECALLED_UNVERIFIED"
+C, R, O = "CORPUS_METADATA", "RECALLED_UNVERIFIED", "OFFICIAL_SOURCE_READ_BY_SUBAGENT"
 
 # ---------------------------------------------------------------------------------------------------------------
 # Instruments. (bundle, tier, citation_type, raw, instrument, doc_id | None, audience, why)
@@ -180,10 +181,10 @@ PROVISIONS = [
     ("GS-SEC-AFT", "P1", "Armed Forces Tribunal Act 2007", "31", None, "Leave to appeal"),
     ("GS-SEC-AFT", "P1", "Armed Forces Tribunal Act 2007", "34", None, "Transfer of pending cases"),
     ("GS-SEC-CRIM", "P1", "Code of Criminal Procedure 1973", "475", "2024-06-30", "Delivery to commanding officers of persons liable to court-martial (old law)"),
-    ("GS-SEC-CRIM", "P1", "Bharatiya Nagarik Suraksha Sanhita 2023", "520", "2024-07-01", "Successor to CrPC s.475 (number per official comparison table; confirm against the Act)"),
-    ("GS-SEC-CRIM", "P1", "Bharatiya Nyaya Sanhita 2023", "358", "2024-07-01", "Repeal and savings (number recalled; confirm against the Act)"),
-    ("GS-SEC-CRIM", "P1", "Bharatiya Nagarik Suraksha Sanhita 2023", "531", "2024-07-01", "Repeal and savings: pending trials and investigations (number recalled; confirm)"),
-    ("GS-SEC-CRIM", "P1", "Bharatiya Sakshya Adhiniyam 2023", "170", "2024-07-01", "Repeal and savings (number recalled; confirm)"),
+    ("GS-SEC-CRIM", "P1", "Bharatiya Nagarik Suraksha Sanhita 2023", "521", "2024-07-01", "Delivery to commanding officers of persons liable to be tried by court-martial (successor to CrPC s.475; heading confirmed from the held section record)"),
+    ("GS-SEC-CRIM", "P1", "Bharatiya Nyaya Sanhita 2023", "358", "2024-07-01", "Repeal and savings (heading confirmed from the held section record)"),
+    ("GS-SEC-CRIM", "P1", "Bharatiya Nagarik Suraksha Sanhita 2023", "531", "2024-07-01", "Repeal and savings: pending trials and investigations (heading confirmed from the held section record)"),
+    ("GS-SEC-CRIM", "P1", "Bharatiya Sakshya Adhiniyam 2023", "170", "2024-07-01", "Repeal and savings (heading confirmed from the held section record)"),
 ]
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -199,8 +200,8 @@ JUDGMENTS = [
     ("GS-J-AFTWRIT", "P1", "Rojer Mathew v. South Indian Bank Ltd", SC, 2019, None, None, R, "(2020) 6 SCC 1", "Constitution Bench (5): comments on Shri Kant Sharma; writ jurisdiction cannot be ousted"),
     ("GS-J-AFTWRIT", "P1", "Balkrishna Ram v. Union of India", SC, 2020, "2020 INSC 26", "sc-2020-balkrishna-ram-2020insc26", C, None, "Two judges: applies L. Chandra Kumar and Rojer Mathew to the AFT"),
     ("GS-J-AFTWRIT", "P1", "Union of India v. Parashotam Dass", SC, 2023, "2023 INSC 265", "sc-2023-union-of-india-ors-2023insc265", C, None, "Three judges: Shri Kant Sharma does not lay down the correct law; Art 226 not inhibited"),
-    ("GS-J-AFTWRIT", "P2", "Union of India v. Brigadier P.S. Gill", SC, 2012, None, None, R, "(2012) 4 SCC 463", "Scope of appeal under ss.30-31 AFT Act (point of law of general public importance)"),
-    ("GS-J-AFTWRIT", "P2", "Union of India v. Thomas Vaidyan M.", SC, 2019, None, None, R, None, "Appeals under s.30/31 where no point of general public importance"),
+    ("GS-J-AFTWRIT", "P2", "Union of India v. Brigadier P.S. Gill", SC, 2012, "2012 INSC 146", "sc-2012-union-of-india-and-ors-2012insc146", C, None, "Scope of appeal under ss.30-31 AFT Act (point of law of general public importance)"),
+    ("GS-J-AFTWRIT", "P2", "Union of India v. Thomas Vaidyan M. (CA 5327/2015)", SC, 2023, None, None, R, None, "Disposed within Parashotam Dass (para 33(III)); no separate reported decision was found. Listed so that searches for it resolve to Parashotam Dass"),
     ("GS-J-AFTWRIT", "P2", "Madras Bar Association v. Union of India (2014)", SC, 2014, "2014 INSC 685", "sc-2014-madras-bar-association-2014insc685", C, None, "Tribunalisation limits"),
     ("GS-J-AFTWRIT", "P2", "Union of India v. R. Gandhi, President, Madras Bar Association", SC, 2010, "2010 INSC 305", "sc-2010-union-of-india-2010insc305", C, None, "Tribunal independence standards"),
     ("GS-J-AFTWRIT", "P2", "Madras Bar Association v. Union of India (2021)", SC, 2021, "2021 INSC 332", "sc-2021-madras-bar-association-2021insc332", C, None, "Tribunals Reforms Ordinance/Act challenge"),
@@ -208,15 +209,15 @@ JUDGMENTS = [
     ("GS-J-CMREVIEW", "P1", "Ranjit Thakur v. Union of India", SC, 1987, "1987 INSC 285", "sc-1987-ranjit-thakur-1987insc285", C, None, "Bias (s.130), proportionality of sentence"),
     ("GS-J-CMREVIEW", "P1", "Lt Col Prithi Pal Singh Bedi v. Union of India", SC, 1982, "1982 INSC 65", "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65", C, None, "Art 33; AR 22-25; composition of court-martial"),
     ("GS-J-CMREVIEW", "P1", "Union of India v. Himmat Singh Chahar", SC, 1999, "1999 INSC 242", "sc-1999-union-of-india-1999insc242", C, None, "Limits of High Court review of court-martial findings"),
-    ("GS-J-CMREVIEW", "P1", "Union of India v. Major A. Hussain", SC, 1997, None, None, R, "(1998) 1 SCC 537", "Court-martial proceedings not to be compared with civil trials; restraint in review"),
+    ("GS-J-CMREVIEW", "P1", "Union of India v. Major A. Hussain", SC, 1997, "1997 INSC 793", "sc-1997-union-of-india-and-others-1997insc793", C, None, "Court-martial proceedings not to be compared with civil trials; restraint in review"),
     ("GS-J-CMREVIEW", "P1", "Som Datt Datta v. Union of India", SC, 1968, "1968 INSC 246", "sc-1968-som-datt-datta-1968insc246", C, None, "ss.125-126; no general duty to give reasons on confirmation (pre-S.N. Mukherjee)"),
     ("GS-J-CMREVIEW", "P1", "Captain Harish Uppal v. Union of India", SC, 1972, "1972 INSC 286", "sc-1972-captain-harish-uppal-1972insc286", C, None, "Revision of sentence; confirming authority; hearing"),
-    ("GS-J-CMREVIEW", "P1", "Union of India v. Charanjit S. Gill", SC, 2000, None, None, R, "(2000) 5 SCC 742", "Judge Advocate's rank relative to accused; prospective operation"),
+    ("GS-J-CMREVIEW", "P1", "Union of India v. Charanjit S. Gill", SC, 2000, "2000 INSC 231", "sc-2000-union-of-india-and-anr-2000insc231", C, None, "Judge Advocate's rank relative to accused; prospective operation"),
     ("GS-J-CMREVIEW", "P2", "Charanjit Lamba v. Commanding Officer, Southern Command", SC, 2010, "2010 INSC 364", "sc-2010-charanjit-lamba-2010insc364", C, None, "Proportionality of punishment"),
     ("GS-J-CMREVIEW", "P2", "Union of India v. Bodupalli Gopalaswami", SC, 2011, "2011 INSC 672", "sc-2011-union-of-india-ors-2011insc672", C, None, "Court-martial procedure and review"),
     ("GS-J-CMREVIEW", "P2", "Major G.S. Sodhi v. Union of India", SC, 1991, None, None, R, "(1991) 2 SCC 382", "AR 22-24 compliance; prejudice"),
     ("GS-J-CMREVIEW", "P2", "Major General Inder Jit Kumar v. Union of India", SC, 1997, None, None, R, "(1997) 9 SCC 1", "AR 22, AR 37, convening"),
-    ("GS-J-CMREVIEW", "P2", "Union of India v. Ex Flt Lt G.S. Bajwa", SC, 2003, None, None, R, "(2003) 9 SCC 630", "Art 33 and fair-trial arguments under Air Force Act"),
+    ("GS-J-CMREVIEW", "P2", "Union of India v. Ex Flt Lt G.S. Bajwa", SC, 2003, "2003 INSC 274", "sc-2003-union-of-india-and-ors-2003insc274", C, None, "Art 33 and fair-trial arguments under Air Force Act"),
     ("GS-J-CMREVIEW", "P2", "Chandra Kumar Chopra v. Union of India", SC, 2012, "2012 INSC 231", "sc-2012-chandra-kumar-chopra-2012insc231", C, None, "Bias and court-martial review"),
     ("GS-J-CMREVIEW", "P2", "Ajmer Singh v. Union of India", SC, 1987, "1987 INSC 142", "sc-1987-ajmer-singh-etc-etc-1987insc142", C, None, "s.428 CrPC set-off not available to court-martial sentences (pre-s.169A): a proposition later changed by amendment"),
     # Family: choice of forum, ss.125-126 and criminal courts
@@ -236,7 +237,7 @@ JUDGMENTS = [
     ("GS-J-LIMIT122", "P1", "Union of India v. Harjeet Singh Sandhu", SC, 2001, "2001 INSC 202", "sc-2001-union-of-india-and-ors-2001insc202", C, None, "s.19 with AR 14 after court-martial is time-barred"),
     ("GS-J-LIMIT122", "P1", "Chief of the Army Staff v. Major Dharam Pal Kukrety", SC, 1985, "1985 INSC 65", "sc-1985-chief-of-the-army-staff-and-ot-1985insc65", C, None, "Administrative action after non-confirmed court-martial finding"),
     ("GS-J-LIMIT122", "P2", "Union of India v. S.K. Rao", SC, 1971, "1971 INSC 320", "sc-1971-union-of-india-1971insc320", C, None, "AR 14 validity"),
-    ("GS-J-LIMIT122", "P2", "Rajiv Arora v. Union of India", SC, 2008, None, None, R, None, "s.122 knowledge point"),
+    ("GS-J-LIMIT122", "P2", "Rajiv Arora v. Union of India", SC, 2008, "2008 INSC 990", "sc-2008-rajiv-arora-2008insc990", C, None, "s.122 knowledge point"),
     # Family: summary court-martial and summary disposal
     ("GS-J-SCM", "P1", "Union of India v. Vishav Priya Singh", SC, 2016, "2016 INSC 495", "sc-2016-union-of-india-ors-2016insc495", C, None, "SCM is an exception; who may convene; immediacy"),
     ("GS-J-SCM", "P1", "Union of India v. Dinesh Kumar", SC, 2010, "2010 INSC 99", "sc-2010-union-of-india-anr-2010insc99", C, None, "SCM: reasons not required"),
@@ -255,7 +256,7 @@ JUDGMENTS = [
     ("GS-J-AFSPA", "P1", "Extra Judicial Execution Victim Families Association v. Union of India", SC, 2016, "2016 INSC 527", "sc-2016-extra-judicial-execution-victi-2016insc527", C, None, "Use of force and accountability under AFSPA"),
     # Family: disability pension, attributability and onus
     ("GS-J-DISABILITY", "P1", "Dharamvir Singh v. Union of India", SC, 2013, "2013 INSC 408", "sc-2013-dharamvir-singh-2013insc408", C, None, "Presumption of sound health on entry under 1982 Entitlement Rules; onus on employer"),
-    ("GS-J-DISABILITY", "P1", "Union of India v. Rajbir Singh", SC, 2015, None, None, R, "(2015) 12 SCC 264", "Follows and extends Dharamvir Singh"),
+    ("GS-J-DISABILITY", "P1", "Union of India v. Rajbir Singh", SC, 2015, "2015 INSC 114", "sc-2015-union-of-india-anr-2015insc114", C, None, "Follows and extends Dharamvir Singh"),
     ("GS-J-DISABILITY", "P1", "Sukhvinder Singh v. Union of India", SC, 2014, "2014 INSC 421", "sc-2014-sukhvinder-singh-2014insc421", C, None, "Invalidment implies disability above 20%"),
     ("GS-J-DISABILITY", "P1", "Union of India v. Angad Singh Titaria", SC, 2015, "2015 INSC 150", "sc-2015-union-of-india-ors-2015insc150", C, None, "Medical board must give reasons"),
     ("GS-J-DISABILITY", "P1", "Veer Pal Singh v. Secretary, Ministry of Defence", SC, 2013, "2013 INSC 404", "sc-2013-veer-pal-singh-2013insc404", C, None, "Review medical board; psychiatric conditions"),
@@ -267,13 +268,13 @@ JUDGMENTS = [
     ("GS-J-DISABILITY", "P1", "Bijender Singh v. Union of India", SC, 2025, "2025 INSC 549", "sc-2025-bijender-singh-2025insc549", C, None, "Recent restatement of onus and reasons"),
     ("GS-J-DISABILITY", "P1", "Union of India v. Ram Avtar", SC, 2014, None, None, R, None, "Rounding off of disability element extends beyond invalided personnel"),
     ("GS-J-DISABILITY", "P1", "K.J.S. Buttar v. Union of India", SC, 2011, "2011 INSC 249", "sc-2011-k-j-s-buttar-2011insc249", C, None, "Rounding off; cut-off dates"),
-    ("GS-J-DISABILITY", "P1", "Supreme Court ruling of September 2026 on the 2008 Entitlement Rules (named in the project brief)", SC, 2026, None, None, R, None, "The project brief records this as qualifying the Dharamvir Singh line; it post-dates the author's knowledge and is NOT identified. Must be located from sci.gov.in"),
+    ("GS-J-DISABILITY", "P1", "Union of India v. Col. NC Isaac (Retd.)", SC, 2026, "2026 INSC 993", None, O, None, "15 Sept 2026: 2008 Entitlement Rules; onus stays on employer; proviso to rule 7 shifts onus for claims made over 15 years after discharge. Identity read on the official judgment by an independent subagent; pages 7-75 unread"),
     # Family: pension generally, arrears and equality
-    ("GS-J-PENSION", "P1", "Union of India v. Tarsem Singh", SC, 2008, None, None, R, "(2008) 8 SCC 648", "Continuing wrong; arrears limited to three years"),
+    ("GS-J-PENSION", "P1", "Union of India v. Tarsem Singh", SC, 2008, "2008 INSC 930", "sc-2008-union-of-india-ors-2008insc930", C, None, "Continuing wrong; arrears limited to three years"),
     ("GS-J-PENSION", "P1", "D.S. Nakara v. Union of India", SC, 1982, None, None, R, "(1983) 1 SCC 305", "Constitution Bench: pensioners as one class"),
     ("GS-J-PENSION", "P2", "Union of India v. SPS Vains", SC, 2008, None, None, R, "(2008) 9 SCC 125", "Parity among pensioners of same rank"),
     ("GS-J-PENSION", "P2", "Indian Ex-Servicemen Movement v. Union of India", SC, 2022, None, None, R, None, "One Rank One Pension policy upheld"),
-    ("GS-J-PENSION", "P2", "Union of India v. Lt Col P.K. Dutta", SC, 1994, None, None, R, "1995 Supp (2) SCC 29", "s.71(h)-(k) forfeiture and Pension Regulations"),
+    ("GS-J-PENSION", "P2", "Union of India v. Brig P.K. Dutta (Retd)", SC, 1994, "1994 INSC 583", "sc-1994-union-of-india-and-ors-1994insc583", C, None, "s.71(h)-(k) forfeiture and Pension Regulations"),
     ("GS-J-PENSION", "P2", "Major (Retd) Hari Chand Pahwa v. Union of India", SC, 1994, None, None, R, "1995 Supp (1) SCC 221", "Forfeiture of pension under regulation 16(a)"),
     ("GS-J-PENSION", "P2", "Shish Ram v. Union of India", SC, 2011, "2011 INSC 817", "sc-2011-shish-ram-2011insc817", C, None, "Pension eligibility"),
     # Family: women officers, permanent commission
@@ -320,7 +321,7 @@ def build() -> tuple[list[dict], dict]:
                 "identity_basis": R}, cit)
     for b, tier, name, court, year, nc, doc_id, basis, lead, role in JUDGMENTS:
         cit = {"citation_type": "judgment", "raw": f"{name} ({year})", "court": court, "essential": tier == "P1"}
-        if nc and basis == C:
+        if nc and basis in (C, O):
             cit["neutral_citation"] = nc
         if doc_id and basis == C:
             cit["doc_id"] = doc_id
