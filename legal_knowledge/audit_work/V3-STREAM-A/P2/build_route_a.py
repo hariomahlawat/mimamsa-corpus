@@ -59,7 +59,19 @@ def main() -> int:
     ap.add_argument("--tree", required=True)
     ap.add_argument("--stage", required=True)
     ap.add_argument("--register", required=True)
+    ap.add_argument("--identity-checks", help="P2/ROUTE_A_IDENTITY_CHECKS.json (reviewed identity confirmations)")
+    ap.add_argument("--page-ocr-index", help="image_ocr.py pages index (page_index.jsonl) for copies without a text layer")
+    ap.add_argument("--page-ocr-dir", help="directory of the content-addressed page OCR texts")
     a = ap.parse_args()
+    idchecks = {}
+    if a.identity_checks:
+        for c in json.loads(Path(a.identity_checks).read_text(encoding="utf-8"))["checks"]:
+            idchecks[c["sha256"]] = c
+    pocr = {}
+    if a.page_ocr_index:
+        for line in open(a.page_ocr_index, encoding="utf-8"):
+            d = json.loads(line)
+            pocr[d["copy_sha256"]] = d
     repo = Path(a.repo)
     sys.path.insert(0, str(repo))
     import pymupdf
@@ -175,7 +187,16 @@ def main() -> int:
             if c3["access_eligibility"].startswith("HOLD"):
                 holds.append("C13_HOLD_MARKING_TERM_FOUND")
             if c3["integrity"].startswith("PIN_MISMATCH"):
-                holds.append("C13_DOWNLOAD_PIN_MISMATCH_IDENTITY_CHECK_OUTSTANDING")
+                ic = idchecks.get(h)
+                if ic and ic["disposition"] == "IDENTITY_CONFIRMED_GAZETTE_ISSUE":
+                    title, number, issue, authority = ic["title_as_printed"], ic["number"], ic["issue_date"], ic["issuing_authority"]
+                    prov.update(title="llm", number="llm", issue_date="llm")
+                    note[:] = [x for x in note if not x.startswith("title from the C13 acquisition register")]
+                    note.append(f"identity confirmed by review (ROUTE_A_IDENTITY_CHECKS.json): printed Gazette id "
+                                f"{ic['printed_gazette_id']} equals the locator; the C13 md5/size pin mismatch is a different "
+                                f"rendition of the same issue. Title, number and date as printed. {ic['register_title_correction']}")
+                else:
+                    holds.append("C13_DOWNLOAD_PIN_MISMATCH_IDENTITY_CHECK_OUTSTANDING")
         if not url:
             holds.append("NO_EXACT_SOURCE_URL")
         # ---- text (pipeline rules)
@@ -187,6 +208,22 @@ def main() -> int:
         marking = MARKING.search("\n".join(pages[:2]))
         if marking:
             holds.append("PRINTED_ACCESS_MARKING")
+        ocr_doc = pocr.get(h) if needs_ocr else None
+        ocr_pages_text = None
+        if ocr_doc:
+            otext = (Path(a.page_ocr_dir) / ocr_doc["page_ocr_sha256"][:2] / f"{ocr_doc['page_ocr_sha256']}.txt").read_bytes()
+            if sha(otext) != ocr_doc["page_ocr_sha256"] or ocr_doc["pages"] != n or ocr_doc["failed_pages"]:
+                raise SystemExit(f"{h}: page OCR does not re-hash, cover every page, or has failed pages")
+            ocr_pages_text = re.split(r"^\[\[page \d+\]\]\n", otext.decode("utf-8"), flags=re.M)[1:]
+            if not marking:
+                marking = MARKING.search("\n".join(ocr_pages_text[:2]))
+                if marking:
+                    holds.append("PRINTED_ACCESS_MARKING")
+            if ocr_doc["low_confidence_pages"]:
+                holds.append("OCR_LOW_CONFIDENCE_REVIEW")
+            note.append(f"text by targeted page OCR (image_ocr.py pages; configuration in IMAGE_OCR_SUMMARY.json): no usable "
+                        f"text layer on {len(empty)} of {n} pages; mean confidence {ocr_doc['mean_page_confidence']}")
+            needs_ocr = False
         if needs_ocr:
             holds.append("NEEDS_OCR_NOT_SERVED")
         jf = None
@@ -215,7 +252,7 @@ def main() -> int:
         did = base if base not in used_ids else f"{base}-{h[:8]}"
         used_ids.add(did)
         raw_path = f"data/raw/{source}/{year}/{h}.pdf"
-        text = "\n".join(f"[[page {i + 1}]]\n{t}\n" for i, t in enumerate(pages))
+        text = "\n".join(f"[[page {i + 1}]]\n{t}\n" for i, t in enumerate(ocr_pages_text if ocr_pages_text is not None else pages))
         meta = {
             "schema_version": "0.2.0", "doc_id": did, "doc_type": doc_type, "title": title or "(untitled; see curation_note)",
             "number": number, "issuing_authority": authority, "issue_date": issue, "effective_date": None,
@@ -223,7 +260,9 @@ def main() -> int:
             "source_aliases": [], "retrieved_at": retrieved or "2026-11-24T00:00:00+00:00", "sha256": h,
             "raw_path": raw_path, "mime_type": "application/pdf", "page_count": n,
             "access_marking": marking.group(1) if marking else None,
-            "text_method": None if needs_ocr else "pdf_text", "ocr_confidence": None, "ocr_low_confidence_pages": [],
+            "text_method": None if needs_ocr else ("ocr" if ocr_doc else "pdf_text"),
+            "ocr_confidence": ocr_doc["mean_page_confidence"] if ocr_doc else None,
+            "ocr_low_confidence_pages": ocr_doc["low_confidence_pages"] if ocr_doc else [],
             "text_path": None if needs_ocr else f"data/text/{did}.txt", "text_quality": None if needs_ocr else "ok",
             "needs_ocr": needs_ocr, "pages_without_text": empty, "relations": [],
             "field_provenance": {k: v for k, v in prov.items() if k in ("title", "number", "issue_date")},

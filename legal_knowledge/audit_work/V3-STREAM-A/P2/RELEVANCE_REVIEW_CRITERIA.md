@@ -43,6 +43,35 @@
 - **B3.** The text is insufficient or garbled, so the subject cannot be determined.
 - **B4.** Any other case where R1/R2 and N1–N3 cannot be cleanly separated.
 
+## P2-7 addendum: independent reassessment of BORDERLINE items (2026-12-06)
+
+**Authority.** The owner's overnight directive of 2026-12-06 does three things relevant here:
+- it delegates research-scope relevance and classification decisions within the established policies;
+- it asks for an independent reassessment of the borderline decisions;
+- it asks that recovery of relevant legal material be maximised.
+
+The addendum resolves the two policy categories (B1 and B2) by rule. It also gives every B3 item readable text: page OCR where the text layer is garbled, and image OCR where the copy is a scan. These remain corpus-scope decisions by a PRODUCER_OPERATOR. They are reversible and have no legal effect.
+
+**New codes:**
+- **R3 (RELEVANT).** The dispute concerns a right, benefit or status conferred on a person because of service in the Army, Navy or Air Force. Examples:
+  - ex-servicemen reservation or re-employment benefits;
+  - ECHS or other veterans' medical entitlement;
+  - Sainik, gallantry or war-disability grants;
+  - land or allotment schemes for ex-servicemen or their families.
+
+  Formerly B2. Mere ex-servicemen status in an unrelated dispute is still N1.
+- **N4 (NOT_RELEVANT).** The matter concerns a central armed police force or the Assam Rifles under that force's own Act or rules, and none of the R2 instruments is applied. Formerly B1. If the Army Act or an R2 instrument is applied (for example, Army personnel serving with the Assam Rifles), the item is R2.
+
+**B3 after OCR.** Decide from the readable text. If that text is still insufficient (for example, very low-confidence OCR, or a cover page only), the item stays B3 and remains in the review queue.
+
+**B4.** Decide when the fuller evidence (more of the cover, the operative last page, more passages) separates R from N. Otherwise B4 stays in the queue.
+
+**Second pass.** Every RELEVANT or NOT_RELEVANT outcome is checked by a separate reviewer:
+- agreement confirms the decision;
+- disagreement makes the item BORDERLINE (B4) and sends it to the queue.
+
+The rule never turns doubt into RELEVANT.
+
 **Rationale.** Each decision records:
 - the criterion code;
 - a rationale of at most 300 characters stating the concrete fact from the item's text, such as who the parties are, what is sought, and which statute applies;
