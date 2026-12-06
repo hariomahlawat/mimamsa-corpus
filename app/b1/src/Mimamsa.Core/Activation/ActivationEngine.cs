@@ -30,7 +30,10 @@ public sealed class ActivationCrash(string point) : Exception("crash injected af
     public string Point { get; } = point;
 }
 
-public sealed class ParticipantUnavailableException(string message) : Exception(message);
+public class ParticipantUnavailableException(string message) : Exception(message);
+/// C16-IR97-03: the participant speaks an older B06 channel protocol (no PREPARE). The activation tool and the web
+/// application must come from the same application release (atomic upgrade); nothing is attempted against an older peer.
+public sealed class ParticipantProtocolMismatchException(string message) : ParticipantUnavailableException(message);
 
 public sealed record SwitchAck(string TxnId, bool AdmittedStopped, int Pinned);
 
@@ -280,6 +283,7 @@ public sealed class ActivationEngine : IDisposable
         {
         PrepareAck prep;
         try { prep = _o.Participant.Prepare(txn, target, to, Lease.Epoch); }
+        catch (ParticipantProtocolMismatchException e) { throw new ActivationRefused("PARTICIPANT_PROTOCOL_MISMATCH", e.Message); }
         catch (ParticipantUnavailableException e) { throw new ActivationRefused("PARTICIPANT_UNAVAILABLE", "no PREPARED: " + e.Message); }
         if (!prep.Prepared || prep.TxnId != txn) throw new ActivationRefused("PARTICIPANT_NOT_PREPARED", "participant could not load the target: " + (prep.Reason ?? "unknown"));
 

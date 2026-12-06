@@ -85,8 +85,13 @@ public sealed class ActivationParticipant
             m = target == "MODELS" ? to : (LoadedKnowledge is not null ? LoadedModels : _site.Site.ReadPointer("MODELS"));
             if (k.Length == 0) return new PrepareAck(txn, false, "NO_KNOWLEDGE");
         }
-        return EnsurePrepared(k, m) ? new PrepareAck(txn, true, null) : new PrepareAck(txn, false, "PREPARE_FAILED");
+        if (!EnsurePrepared(k, m)) return new PrepareAck(txn, false, "PREPARE_FAILED");
+        lock (_gate) _preparedTxn = txn;
+        return new PrepareAck(txn, true, null);
     }
+
+    /// C16-IR97-03: the transaction most recently PREPARED (ENTER_SWITCHING is accepted only for it).
+    string? _preparedTxn;
 
     /// Pins currently held on one generation (the host releases a generation's services only at zero).
     public int PinsOf(string generation) { lock (_gate) return _pins.GetValueOrDefault(generation); }
@@ -115,6 +120,11 @@ public sealed class ActivationParticipant
         lock (_gate)
         {
             CheckEpoch(epoch);
+            // C16-IR97-03: PREPARE is never skipped. A tool that does not send PREPARE (a protocol-1 tool, or any other
+            // path) is refused here, before BEGIN: nothing is journaled and admission never stops.
+            if (_preparedTxn != txn)
+                throw new ActivationRefused("PARTICIPANT_NOT_PREPARED", "ENTER_SWITCHING for a transaction this participant has not prepared (B06 protocol 2 requires PREPARE first)");
+            _preparedTxn = null;
             _switching = true; _switchTxn = txn;
             return new SwitchAck(txn, true, _pins.Values.Sum());
         }

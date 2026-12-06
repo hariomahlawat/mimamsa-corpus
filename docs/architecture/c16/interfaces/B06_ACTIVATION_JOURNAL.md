@@ -136,9 +136,10 @@ The reference `model_gate` checks K1's "verified" explicitly from 2.1 (fix to ma
 
 ## In-process generation swap: PREPARE (2.1 addition, C16 Stage 3 S3-D)
 
-**Flag.** Additive to the section 3 channel; 2.0 is unchanged. The reference model and SC01–SC31 are unaffected: a
-participant without an in-process swap has nothing to prepare and answers PREPARED at once (the .NET default), so every
-scenario trace is byte-identical.
+**Flag.** Additive to the journal *records* (2.0 records are unchanged). It is **not** wire-compatible across mixed
+versions of the tool and the web (independent review C16-IR97-03): see "Channel protocol versions" below. The reference
+model and SC01–SC31 are unaffected: a participant without an in-process swap has nothing to prepare and answers PREPARED
+at once (the .NET default), so every scenario trace is byte-identical.
 
 | Message | From → to | Meaning |
 | --- | --- | --- |
@@ -153,5 +154,25 @@ scenario trace is byte-identical.
   last pin is released.
 - At most two generations are resident (serving plus one more); a third waits for the old one to drain, up to a bounded
   time, and is then refused. This bound requires the disk text store and the disk index in activation mode.
+
+### Channel protocol versions and the upgrade requirement (C16-IR97-03)
+
+| Protocol | Messages | Shipped in |
+| --- | --- | --- |
+| 1 | HELLO (no `protocol` field), ENTER_SWITCHING, OPEN, PING, QUERY_PINS | C16 Stages 1–2 |
+| 2 | adds `protocol: 2` and `capabilities: ["PREPARE"]` in HELLO; PREPARE / PREPARED; **ENTER_SWITCHING only for the transaction most recently PREPARED** | C16 Stage 3 onward |
+
+| Tool \ web participant | Protocol 1 web | Protocol 2 web |
+| --- | --- | --- |
+| **Protocol 1 tool** | works (Stage 1–2 behaviour) | **refused**: the participant answers ENTER_SWITCHING with `PARTICIPANT_NOT_PREPARED` (the tool reports `PARTICIPANT_UNAVAILABLE`); before BEGIN, so nothing is journaled and admission never stops |
+| **Protocol 2 tool** | **refused**: the tool reads HELLO, finds no protocol 2, and refuses with `PARTICIPANT_PROTOCOL_MISMATCH` before sending any message; nothing is journaled | works |
+
+**Upgrade requirement.** The activation tool (`Mimamsa.Activation`) and the web application are one application release
+and are upgraded together while no transition is in progress (the site OPEN, no writer holding the lock). There is no
+negotiation down to protocol 1: PREPARE is never skipped, by the tool or by an in-process participant
+(`DirectParticipantLink` reaches the same participant rule). Tests: `ControlChannelTests`
+(`A_protocol_2_tool_refuses_a_protocol_1_participant_before_anything_is_journaled`,
+`A_protocol_1_tool_that_never_sends_PREPARE_is_refused_by_the_participant_before_BEGIN`,
+`An_in_process_participant_never_accepts_a_skipped_PREPARE`).
 
 **What the model does not prove.** It proves the protocol. Real fsync, PostgreSQL transactions, process kills and concurrent requests remain FG-JOURNAL-DURABILITY for the .NET implementation (B06), which runs these same files.

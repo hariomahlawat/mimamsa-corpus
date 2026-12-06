@@ -30,6 +30,16 @@ public sealed class ControlChannelOptions
     public IReadOnlyList<string>? AllowedSids { get; init; }
     /// Windows: require the connecting process to be the lock holder recorded in LOCK.json.
     public bool RequirePeerIsLockHolder { get; init; } = true;
+    /// C16-IR97-03 test seam only: the server behaves as a pre-PREPARE (protocol 1) participant: its HELLO carries no
+    /// protocol version and PREPARE is an unknown message type. Used to test the mixed-version matrix.
+    internal bool EmulateProtocol1 { get; init; }
+
+    /// C16-IR97-03: the B06 channel protocol version. 1 = Stage 1-2 (ENTER_SWITCHING / OPEN / PING / QUERY_PINS);
+    /// 2 = Stage 3 (adds PREPARE, required before ENTER_SWITCHING). The server announces it in HELLO; the tool refuses
+    /// a participant below Protocol (PARTICIPANT_PROTOCOL_MISMATCH) and the participant refuses ENTER_SWITCHING for a
+    /// transaction it never prepared (a protocol-1 tool). Mixed versions are therefore refused in both directions,
+    /// before anything is journaled: the tool and the web application are upgraded together (B06 section 8).
+    public const int Protocol = 2;
 
     public static byte[] LoadSecret(string path)
     {
@@ -160,7 +170,9 @@ public sealed class ControlChannelServer : IAsyncDisposable
         var nonce = Convert.ToHexString(RandomNumberGenerator.GetBytes(32)).ToLowerInvariant();
         var w = new StreamWriter(pipe, new UTF8Encoding(false)) { NewLine = "\n", AutoFlush = true };
         var r = new StreamReader(pipe, new UTF8Encoding(false));
-        await w.WriteLineAsync(new JsonObject { ["type"] = "HELLO", ["session"] = nonce, ["channel"] = "mimamsa-activation/1" }.ToJsonString());
+        var hello = new JsonObject { ["type"] = "HELLO", ["session"] = nonce, ["channel"] = "mimamsa-activation/1" };
+        if (!_o.EmulateProtocol1) { hello["protocol"] = ControlChannelOptions.Protocol; hello["capabilities"] = new JsonArray("PREPARE"); }
+        await w.WriteLineAsync(hello.ToJsonString());
         long inCounter = 0, outCounter = 0;
         bool switchingHere = false;
         try
@@ -191,7 +203,7 @@ public sealed class ControlChannelServer : IAsyncDisposable
                             type = "ACK_OPEN";
                             reply = new JsonObject { ["txn_id"] = (string)body["txn_id"]!, ["serving"] = serving };
                             break;
-                        case "PREPARE":
+                        case "PREPARE" when !_o.EmulateProtocol1:
                             var prep = _p.Prepare((string)body["txn_id"]!, (string)body["target"]!, (string)body["to"]!, epoch);
                             type = "PREPARED";
                             reply = new JsonObject { ["txn_id"] = prep.TxnId, ["prepared"] = prep.Prepared, ["reason"] = prep.Reason };
@@ -256,6 +268,13 @@ public sealed class PipeParticipantLink : IParticipantLink, IDisposable
         var hello = ReadLine() ?? throw new ParticipantUnavailableException("no HELLO");
         var h = JsonNode.Parse(hello)!.AsObject();
         if ((string?)h["type"] != "HELLO" || (string?)h["session"] is not { Length: 64 } s) throw new ParticipantUnavailableException("bad HELLO");
+        // C16-IR97-03: an older participant (no protocol version, or below this tool's) is refused before any message
+        int peer = h["protocol"] is JsonValue pv && pv.TryGetValue<int>(out var n) ? n : 1;
+        if (peer < ControlChannelOptions.Protocol)
+        {
+            Close();
+            throw new ParticipantProtocolMismatchException($"PARTICIPANT_PROTOCOL_MISMATCH: the participant speaks B06 channel protocol {peer}, this tool requires {ControlChannelOptions.Protocol} (PREPARE); upgrade the web application and the activation tool together");
+        }
         _session = s; _out = 0; _in = 0;
     }
 
