@@ -84,6 +84,14 @@ def prep(png: bytes) -> bytes:
 
 
 def do_copy(h: str, doc_id: str, cas: list[str], decorative: set[str], exe: str, tessdata: str, work: str) -> list[dict]:
+    """Per-copy wrapper: an exception that escapes is reported as plain text (pymupdf exceptions may not pickle)."""
+    try:
+        return _do_copy(h, doc_id, cas, decorative, exe, tessdata, work)
+    except Exception as exc:   # noqa: BLE001
+        raise RuntimeError(f"{type(exc).__name__}: {exc}"[:500]) from None
+
+
+def _do_copy(h: str, doc_id: str, cas: list[str], decorative: set[str], exe: str, tessdata: str, work: str) -> list[dict]:
     import pymupdf
     src = next(Path(c) / h[:2] / h for c in cas if (Path(c) / h[:2] / h).is_file())
     out = []
@@ -106,16 +114,20 @@ def do_copy(h: str, doc_id: str, cas: list[str], decorative: set[str], exe: str,
                 continue
             page_mode = len(content) == 1 and content[0][3] > 0.6
             for sq, s, xref, share in content:
-                if page_mode:
-                    png = pg.get_pixmap(dpi=DPI).tobytes("png")
-                    basis = "PAGE_RENDER_300DPI"
-                else:
-                    pix = pymupdf.Pixmap(pdf, xref)
-                    if pix.alpha or (pix.colorspace and pix.colorspace.n not in (1, 3)):
-                        pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
-                    png = pix.tobytes("png")
-                    basis = "IMAGE_PIXELS"
+                basis = "PAGE_RENDER_300DPI" if page_mode else "IMAGE_PIXELS"
                 try:
+                    if page_mode:
+                        png = pg.get_pixmap(dpi=DPI).tobytes("png")
+                    else:
+                        try:
+                            pix = pymupdf.Pixmap(pdf, xref)
+                            if pix.alpha or (pix.colorspace and pix.colorspace.n not in (1, 3)):
+                                pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
+                            png = pix.tobytes("png")
+                        except Exception:   # noqa: BLE001 - undecodable image pixels: render the image's area instead
+                            rect = max(pg.get_image_rects(xref), key=lambda rc: abs(rc & pg.rect))
+                            png = pg.get_pixmap(dpi=DPI, clip=rect & pg.rect).tobytes("png")
+                            basis = "IMAGE_AREA_RENDER_300DPI"
                     text, conf, words = tess(prep(png), exe, tessdata)
                     tb = text.encode("utf-8")
                     osha = sha(tb)
@@ -171,6 +183,9 @@ def run(a) -> int:
             done.add(json.loads(l)["copy_sha256"])
         for l in open(work / "copies_done.txt", encoding="utf-8") if (work / "copies_done.txt").exists() else []:
             done.add(l.strip())
+    if a.redo_failed and idx.exists():       # copies with a FAILED image are redone; the report keeps the latest row
+        failed = {json.loads(l)["copy_sha256"] for l in open(idx, encoding="utf-8") if json.loads(l)["error"]}
+        done -= failed
     todo = [r for r in sel if r["sha256"] not in done]
     print(json.dumps({"selected": len(sel), "already_done": len(sel) - len(todo), "todo": len(todo)}), flush=True)
     with ProcessPoolExecutor(max_workers=a.jobs) as ex, open(idx, "a", encoding="utf-8") as fh, \
@@ -179,7 +194,14 @@ def run(a) -> int:
                 for r in todo}
         for n, f in enumerate(as_completed(futs), 1):
             r = futs[f]
-            for row in f.result():
+            try:
+                res = f.result()
+            except Exception as exc:   # noqa: BLE001 - logged; the copy is not marked done and stays unread
+                with open(work / "copy_errors.jsonl", "a", encoding="utf-8") as eh:
+                    eh.write(json.dumps({"copy_sha256": r["sha256"], "doc_id": r["doc_id"], "error": str(exc)[:500]}) + "\n")
+                print(json.dumps({"copy_error": r["doc_id"], "error": str(exc)[:200]}), flush=True)
+                continue
+            for row in res:
                 fh.write(json.dumps(row) + "\n")
             dfh.write(r["sha256"] + "\n")
             fh.flush()
@@ -187,6 +209,25 @@ def run(a) -> int:
             if n % 10 == 0:
                 print(json.dumps({"done": n, "of": len(todo)}), flush=True)
     return 0
+
+
+REVIEW_RULE = (
+    "OK: mean word confidence >= threshold. FAILED: OCR error (the image stays unread). HOLD_LOW_CONFIDENCE_TEXT: below "
+    "threshold and either a page render (a scanned page) or >= 5 recognised words, so wrong text could be kept; the "
+    "copy stays HELD_OCR_REQUIRED and the image is listed for review. REVIEW_NO_LEGIBLE_TEXT: below threshold, an "
+    "embedded image (not a page scan) in which OCR recognised < 5 words: court-emblem watermarks, signature-verification "
+    "badges and neutral-citation QR stamps on the sample checked visually (2026-12-06: 8 small images and 3 pages with large ones). OCR was run (DONE); no "
+    "body text is at stake, so the copy is not held; the image is listed in the review queue.")
+
+
+def review_class(d: dict) -> str:
+    if d["error"]:
+        return "FAILED"
+    if not d["low_confidence"]:
+        return "OK"
+    if d["ocr_basis"] == "PAGE_RENDER_300DPI" or d["words"] >= 5:
+        return "HOLD_LOW_CONFIDENCE_TEXT"
+    return "REVIEW_NO_LEGIBLE_TEXT"
 
 
 def report(a) -> int:
@@ -197,6 +238,8 @@ def report(a) -> int:
         d = json.loads(l)
         rows[(d["copy_sha256"], d["image_sequence"])] = d
     rows = [rows[k] for k in sorted(rows)]
+    for d in rows:
+        d["review_class"] = review_class(d)
     for d in rows:                                         # every derivative re-hashes
         if d["ocr_derivative_sha256"]:
             p = work / "image_ocr" / d["ocr_derivative_sha256"][:2] / f"{d['ocr_derivative_sha256']}.txt"
@@ -211,6 +254,14 @@ def report(a) -> int:
          "low_confidence_images": sum(1 for d in rows if d["low_confidence"]),
          "copies_with_low_confidence": sum(1 for v in copies.values() if any(d["low_confidence"] for d in v)),
          "empty_text_images": sum(1 for d in rows if not d["chars"]),
+         "review_class_rule": REVIEW_RULE,
+         "fallback_rule": "IMAGE_AREA_RENDER_300DPI: where an embedded image's pixels cannot be decoded, the image's "
+                          "area of the page is rendered at 300 dpi and OCR'd with the same configuration",
+         "review_classes": {c: sum(1 for d in rows if d["review_class"] == c) for c in sorted({d["review_class"] for d in rows})},
+         "copies_held_low_confidence_text": sum(1 for v in copies.values()
+                                                if any(d["review_class"] == "HOLD_LOW_CONFIDENCE_TEXT" for d in v)),
+         "copies_with_review_queue_images": sum(1 for v in copies.values()
+                                                if any(d["review_class"] == "REVIEW_NO_LEGIBLE_TEXT" for d in v)),
          "by_basis": {b: sum(1 for d in rows if d["ocr_basis"] == b) for b in sorted({d["ocr_basis"] for d in rows})},
          "register_sha256": sha(Path(a.out).read_bytes())}
     Path(a.summary).write_text(json.dumps(s, indent=1) + "\n", encoding="utf-8")
@@ -290,6 +341,7 @@ def main(argv=None) -> int:
         ap.add_argument(f"--{k}", required=True)
     ap.add_argument("--cas", action="append", required=True)
     ap.add_argument("--jobs", type=int, default=6)
+    ap.add_argument("--redo-failed", action="store_true")
     return run(ap.parse_args(argv))
 
 
