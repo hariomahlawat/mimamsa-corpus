@@ -19,11 +19,15 @@ def main() -> int:
     for k in ("repo", "stage", "cas", "out"):
         ap.add_argument(f"--{k}", required=True)
     ap.add_argument("--decorative-images", help="the decorative-image register the generation was built with")
+    ap.add_argument("--image-ocr", help="the image-OCR register the generation was built with")
+    ap.add_argument("--image-ocr-summary")
+    ap.add_argument("--image-ocr-dir")
     a = ap.parse_args()
     repo, stage = Path(a.repo), Path(a.stage)
     sys.path[:0] = [str(repo / "app/contract"), str(repo / "app/kbuild"), str(Path(__file__).resolve().parent)]
-    from build_route_b import load_decorative, site_occurrences
+    from build_route_b import load_decorative, load_image_ocr, site_occurrences
     decorative, _ = load_decorative(a.decorative_images)
+    ocr = load_image_ocr(a.image_ocr, a.image_ocr_summary, a.image_ocr_dir)[0] if a.image_ocr else None
     from mimamsa_contract.c16 import canonical, receipts, rules
     from mimamsa_contract.restricted import register_from_bytes
     from mimamsa_kbuild.release import eligible_c16_keys, legacy_issues
@@ -51,7 +55,7 @@ def main() -> int:
             orig = (cas / h[:2] / h).read_bytes()
             for k, v in receipts.recompute_site_facts(original=orig, derivative=d.read_bytes() if d.is_file() else None,
                                                       register_matches=0, identity_issues=0, exchange_issues=n_issues,
-                                                      occurrences=site_occurrences(orig, decorative)).items():
+                                                      occurrences=site_occurrences(orig, decorative, ocr)).items():
                 f[(h, k)] = v
         return f
 
@@ -120,7 +124,10 @@ def main() -> int:
     i8["text_derivatives"][0]["coverage"]["images_total"] = 1
     case("eligible admission with an unread embedded image", exchange_with(new_idents=[i8 if x is ident else x for x in idents]))
     # 9 a held admission's copy relabelled as a servable v1 record (SG-1, build side)
-    held = next(x for x in adms if not x["application_eligible"])
+    # a copy that is held in its latest state (a revision-1 hold superseded by an eligible revision 2 is not held)
+    ekeys = set(eligible_c16_keys(adms))
+    held = next(x for x in adms if not x["application_eligible"]
+                and (x["subject"]["doc_id"], x["subject"]["source_copy_sha256"]) not in ekeys)
     hk = (held["subject"]["doc_id"], held["subject"]["source_copy_sha256"])
     pin = ("hariomahlawat/mimamsa-corpus", "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9")
     v1doc = {"doc_id": hk[0], "source_copy": {"sha256": hk[1]}, "provenance": {"hf": {"repo": pin[0], "revision": pin[1]}},

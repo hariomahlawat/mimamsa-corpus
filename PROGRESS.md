@@ -1,5 +1,63 @@
 # Progress
 
+## 2026-12-07 — Stream A: P2-7 reassessment, page OCR, route B e4732b81 (1,069 eligible)
+
+- **Image OCR, HC/SC.** 3,766 images in 504 OCR-held copies; 0 failed (3 recovered by an image-area render fallback).
+  - Review classes: 2,268 OK. 20 images in 7 copies are HOLD_LOW_CONFIDENCE_TEXT and keep the copy held. 1,478 are REVIEW_NO_LEGIBLE_TEXT, small images with under 5 words such as QR stamps and signature badges; these are queued for review but do not hold the copy.
+  - Registers: `P2/IMAGE_OCR_REGISTER.jsonl`, `P2/IMAGE_OCR_SUMMARY.json`.
+- **Unreadable text rectified.** Whole-copy page OCR covered 794 copies and 2,990 pages; 18 pages in 8 copies are low-confidence and 0 failed (`P2/PAGE_OCR_*`).
+  - A page-OCR derivative is added where the native layer is unreadable, meaning vocabulary overlap with the page OCR is below 0.5; the measured distribution is bimodal.
+  - 113 eligible copies now read from page OCR.
+- **P2-7 borderline reassessment** of the 793 P2-3 BORDERLINE items. Two blind passes by different models; only agreement decides. Round 2 re-reviewed 383 items on page OCR.
+  - RELEVANT 196, NOT_RELEVANT 151, BORDERLINE 446 (B3 311, B4 135), which stay in the review queue.
+  - These are research-scope decisions, not legal findings (`P2/P27_RECONCILIATION.json`).
+- **Route B regenerated: `CG-20261206-streama-c14-e4732b81`** (builder at `8c5b237b`). It supersedes `5be469e2`.
+  - **Eligible 1,069**, up from 628: AFT 682, Delhi HC 202, P&H HC 168, Allahabad 11, J&K&L 3, SC 2, CDA 1.
+  - REJECTED 861. Held: relevance 442, OCR 10, identity 1.
+  - Strict-valid; 10,028 receipts; `--check` byte-identical; negatives 19/19 as expected (`P2/ROUTE_B_NEGATIVES.json`).
+  - The SG-1 "held copy relabelled" case now picks a copy held in its latest state. It had picked a revision-1 hold that P2-7 later made eligible, and the check correctly accepted that copy.
+- **AFT image holds:** 186 of 189 copies resolved; 3 stay held for low OCR confidence.
+- **v1 records:** 1,069, 0 invalid (pdf_text 763, ocr 306). The rebuild is byte-identical. `check_route_b_v1` reports all_ok, and the superseded generation is refused for 441.
+- **Route A:** 94 records, 88 ready. 6 held: 5 have no exact source URL (finding one would be new acquisition), and 1 is S.R.O. 8(E)/2003, held for low OCR confidence.
+- **Roadmap preparation (owner direction of 2026-12-07).** Fable's roadmap at `e9c5777f` was accepted. Isolated sessions were started, each in its own worktree and branch, with no corpus or HF writes:
+  - C1, Army Rules rule-level records;
+  - S1–S3, retrieval baseline and exact matching;
+  - C2/K1/K2/E1, evidence states, quote verifier and candidate interfaces;
+  - C4/M1, the manual private store;
+  - C3, golden coverage.
+  - Stream A continues here.
+- **Next:**
+  - second verified HF batch for `e4732b81` and the v1 records;
+  - nomenclature validation;
+  - build memory streaming;
+  - P3 capacity pilot;
+  - MKR-2 construction;
+  - H-G1/H-G2 evidence packages.
+
+## 2026-12-06 (overnight) — Stream A: P2-6 verified, legacy paths reconciled, targeted OCR under way
+
+Under the owner's autonomous overnight directive of 2026-12-06.
+- **P2-6 HF branch write: verified.**
+  - HF was reached with a process-scoped IPv4 workaround and the saved credential (never read or logged).
+  - Five additive commits went to the private `stream-a-mkr2` branch from parent `f8a46dfa`; the final revision is `7575e44c`.
+  - Re-download verification passed: all 10,226 files match the git-held manifest by sha256 and size, no parent path changed, the added paths equal the manifest, and main is unchanged.
+  - The attributes file gained only 117 LFS rules for uploaded paths.
+  - Records: `P2/HF_WRITE_RECORD.json`, plus the build pin `P2/MKR2_BUILD_INPUTS.json`.
+- **Legacy path-only identities.**
+  - All 1,650 `data/raw` git-blob paths at `f8a46dfa` are BYTE_VERIFIED: the sha256 equals the file name, the git blob id equals the tree's, and the size matches. Register: `P2/LEGACY_PATH_RECONCILIATION.*`.
+  - The handover figure was 1,631; the population rule here (every blob-stored raw path) finds 1,650.
+  - 6 HC paths are absent from the canonical raw manifest; none disagree with it.
+- **Route A identity holds.** The two C13 pin mismatches are confirmed as Navy Act S.R.O. 24(E)/2022 and S.R.O. 9(E)/2022: the printed Gazette id equals the locator. The register's "Army Rules amendment" title is corrected (`P2/ROUTE_A_IDENTITY_CHECKS.json`).
+- **AFT image holds (189 copies, 1,542 images).** Targeted Tesseract OCR with a pinned, hashed configuration (`P2/image_ocr.py`) is done; 3 images are below the confidence threshold of 60. The decision is recorded in `P2/IMAGE_HOLDS_AFT.md`.
+- **In progress:**
+  - image OCR of the HC/SC OCR-held copies;
+  - page OCR of the 410 garbled-text borderline items;
+  - then the P2-7 independent borderline reassessment (criteria addendum R3/N4, with a second pass);
+  - then route B regeneration, v1 records, and a second HF batch.
+- **Statutory holds that stay:**
+  - 5 copies with no exact source URL: the Air Force and Army Laws (Amendment) Act 1975 (No. 13 of 1975), plus 4 C14-only copies. Finding a source would be new acquisition.
+  - S.R.O. 8(E)/2003: page OCR mean 64.9, with page 1 below threshold, so it is queued for review.
+
 ## 2026-12-06 — Stream A P2: route A C13 judgments, shared eCourts index rule, image-hold sizing
 
 - **Shared rule.** `cover_metadata.ecourts_index_fields` is now the single parser for HC/SC index fields (case number, parties, CNR, bench, object-key date). It is used by route A and by the route B v1 builder. It accepts hyphenated case types (`RA-CW/353/2026`). Tests: 10/10.
