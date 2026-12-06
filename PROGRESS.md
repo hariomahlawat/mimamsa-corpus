@@ -1,5 +1,26 @@
 # Progress
 
+## 2026-12-06 — C16 round-3 re-review (#101 review 6209434212): R3-01..R3-06 corrected, pending re-review
+
+- **Disposition received.** REVISE BEFORE ACCEPTANCE (bounded scope). All dispositions and findings are in the register, §2.3.
+- **Method.** Test seams only first (`1151a829`, no behaviour change). Then reproductions that fail on that baseline, committed before the fixes (`a337ba9f`); the model and importer reproductions were run on the unmodified files. Interleavings are barrier-controlled; no sleeps. Redacted outputs are in `app/b1/evidence/c16_ir/R3_*`.
+- **Commits on `claude/c16-s4-integration`:**
+
+  | Commit | Findings | Correction |
+  |---|---|---|
+  | `0022e3af` | R3-01, R3-02, R3-03, R3-06 | Keep-alive gate around beats and BEGIN; recovery's pointer repair under the site lock; preparation bound to the connection session and PREPARE generation; poisoned writer always `WRITER_POISONED` (exit 4) |
+  | `8df87b38` | R3-04 | Manifest read once and hash-bound to the signed inventory; external-data graphs refused at staging and serving (pre-semantic blocker) |
+  | `47467e53` | R3-05 | Importer creates the site root and takes the importer lock first; no classic-lock fallback (`SITE_LOCK_UNSUPPORTED`) |
+  | `bdb7a773` | MKR1-GRAPH-01 condition | Post-commit refresh failure and retry test |
+
+- **Re-run at the corrected head.**
+  - Full-corpus operations journey: 376 of 376 (`fe544c04`).
+  - C# suite (Release, private PostgreSQL 18): 646 of 646 (`bdb7a773`).
+  - Importer: 302 of 302, normal and parity; kbuild: 138 of 138 (`fe544c04`).
+  - Parity harness: ignores the empty `SITE_OPERATION.lock` a new-site import now creates (`fe544c04`, R3-05).
+- **MKR-1 release of record.** Preserved, no rebuild. Semantic serving stays disabled.
+- **Next.** Independent re-review of round 3; owner decision on lexical development acceptance (`docs/architecture/c16/RR_FINAL_ACCEPTANCE_BRIEF.md`). Version 3.0 work follows that acceptance.
+
 ## 2026-12-06 — C16 independent re-review (#101 review 6208360108): RR-01..05 and residual conditions corrected, pending re-review
 
 - **Disposition received.** The re-review of head `37d3e401` gave 1 accepted, 6 accepted with conditions, 3 not resolved, plus new findings RR-01..RR-05. All are now in the register, §2.2.

@@ -1,0 +1,6 @@
+C16 round 3 — full C# suite (Release, private PG18 test cluster, MIMAMSA_TEST_DB/_XFER/_PG_ADMIN/_SITE/_MAP set) at the corrected head bdb7a773.
+
+Test run for <REPO>\app\b1\tests\Mimamsa.Tests\bin\Release\net10.0\Mimamsa.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   646, Skipped:     0, Total:   646, Duration: 1 m 13 s - Mimamsa.Tests.dll (net10.0)
