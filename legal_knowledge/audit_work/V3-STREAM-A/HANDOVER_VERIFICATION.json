@@ -1,0 +1,201 @@
+{
+ "all_ok": false,
+ "checks": {
+  "V0_package_integrity": {
+   "artefacts": [
+    {
+     "artefact": "C16_CORPUS_ENGINEERING_HANDOVER.json",
+     "ok": true
+    },
+    {
+     "artefact": "C16_CORPUS_ENGINEERING_HANDOVER.md",
+     "ok": true
+    },
+    {
+     "artefact": "C16_CORPUS_ENGINEERING_HANDOVER_CERTIFICATE.md",
+     "ok": true
+    },
+    {
+     "artefact": "build_c16_corpus_handover.py",
+     "ok": true
+    },
+    {
+     "artefact": "test_c16_corpus_handover.py",
+     "ok": true
+    },
+    {
+     "artefact": "2026-12-06-corpus-engineering-handover.md",
+     "ok": true
+    }
+   ],
+   "note": "SHA256SUMS has CRLF line endings; verified with CR stripped",
+   "ok": true
+  },
+  "V1_manifest_consistency": {
+   "distinct_sha256": 8422,
+   "malformed_sha256": 0,
+   "manifest_sha256_matches_certificate": true,
+   "memberships": {
+    "C13_PUBLIC_SOURCE_ACQUISITION": 63,
+    "C14_PRESERVATION": 2387,
+    "C15_V7_CANDIDATE": 2383,
+    "LOCAL_ORIGINAL_COLLECTION": 1965,
+    "MKR1_EXCLUDED_SOURCE_DEFECT": 12,
+    "MKR1_SELECTED": 4007,
+    "MKR1_SERVED_ORIGINAL": 3995
+   },
+   "ok": true,
+   "records": 8422,
+   "records_without_membership": 0,
+   "status_membership_incoherent": 0,
+   "statuses": {
+    "ADDITIONAL_UNIQUE_ORIGINAL": 4415,
+    "ALREADY_INCORPORATED_IN_MKR1": 4007,
+    "COMPLETED_DERIVATIVES_AVAILABLE_FOR_REUSE": 8268,
+    "FURTHER_PROCESSING_REQUIRED": 153,
+    "HELD_OR_RESTRICTED": 155,
+    "UNRESOLVED_IDENTITY_OR_PROVENANCE": 4352
+   }
+  },
+  "V2_mkr1_membership": {
+   "excluded_distinct_sha256": 12,
+   "excluded_doc_ids_match_unopenable_register": true,
+   "excluded_equal": true,
+   "null_digest_only_on_exclusions": true,
+   "ok": true,
+   "outcome_register_documents": 4314,
+   "outcomes": {
+    "EXCLUDED_SOURCE_DEFECT": 12,
+    "SERVED": 4297,
+    "SERVED_NO_LEXICAL_PASSAGES": 5
+   },
+   "selected_distinct_sha256": 4007,
+   "selected_equal": true,
+   "served_distinct_sha256": 3995,
+   "served_equal": true,
+   "served_records_sharing_a_binary": 307
+  },
+  "V3_c14_vs_pinned_tree": {
+   "by_collection": {
+    "c14_aft_guwahati": 685,
+    "c14_curated_sc": 2,
+    "c14_phhc_recovery": 489,
+    "c14_statutory": 5,
+    "c14_tier1_extension": 1206
+   },
+   "equal": true,
+   "ok": true,
+   "tree_c14_originals": 2387
+  },
+  "V3a_tree_path_identity": {
+   "binaries": {
+    "git_blob_not_in_local_cache": 1692,
+    "lfs_digest_equals_path": 813
+   },
+   "note": "git-blob entries not in the local cache are identified by their content-addressed path only (no download made)",
+   "ok": true,
+   "path_or_cache_mismatch": 0
+  },
+  "V4_c15_vs_cached_register": {
+   "c14_only": 4,
+   "c15_subset_of_c14": true,
+   "equal": true,
+   "ok": true,
+   "records_distinct_sha256": 2383,
+   "register_sha256_ok": true
+  },
+  "V5_c13_vs_pinned_tree": {
+   "equal": true,
+   "ok": true,
+   "only_in_manifest": 0,
+   "only_in_tree": 0,
+   "tree_c13_binaries": 63
+  },
+  "V6_unnamed_preservation_sets": {
+   "ok": false,
+   "sets": {
+    "c12_acquired_not_ingested": {
+     "binaries": 7,
+     "in_handover_union": 0,
+     "in_mkr1_selected": 0,
+     "outside_union": 7
+    },
+    "c5_working_store": {
+     "binaries": 48,
+     "in_handover_union": 1,
+     "in_mkr1_selected": 0,
+     "outside_union": 47
+    }
+   }
+  },
+  "V7_local_rehash": {
+   "bytes_expected": 1889520054,
+   "bytes_verified": 1889520054,
+   "inventory_equal": true,
+   "inventory_identities": 1965,
+   "local_identities": 1965,
+   "ok": true,
+   "rehashed": true,
+   "verdicts": {
+    "OK": 1965
+   }
+  },
+  "V8_additional_vs_mkr1": {
+   "additional": 4415,
+   "by_population": {
+    "C13": 63,
+    "C14": 2387,
+    "LOCAL": 1965
+   },
+   "dispositions(population | disposition | derivative_access)": {
+    "C13 | - | -": 63,
+    "C14 | PRESERVED_NOT_APPLICATION_PROMOTED | -": 2387,
+    "LOCAL | EXACT_DUPLICATE | ELIGIBLE_AFTER_OTHER_GATES": 1,
+    "LOCAL | IDENTITY_UNRESOLVED | ELIGIBLE_AFTER_OTHER_GATES": 698,
+    "LOCAL | IDENTITY_UNRESOLVED | WITHHOLD_ALL_DERIVATIVES": 64,
+    "LOCAL | NEW_DOCUMENT | ELIGIBLE_AFTER_OTHER_GATES": 932,
+    "LOCAL | NEW_DOCUMENT | WITHHOLD_ALL_DERIVATIVES": 72,
+    "LOCAL | NON_RELEVANT | ELIGIBLE_AFTER_OTHER_GATES": 159,
+    "LOCAL | NON_RELEVANT | WITHHOLD_ALL_DERIVATIVES": 7,
+    "LOCAL | RELEVANCE_UNRESOLVED | ELIGIBLE_AFTER_OTHER_GATES": 32
+   },
+   "doc_ids_shared_with_mkr1": 0,
+   "exact_binary_overlap_with_mkr1_selected": 0,
+   "formats(population | format)": {
+    "C13 | application/pdf": 63,
+    "C14 | application/pdf": 2387,
+    "LOCAL | DOCX": 1233,
+    "LOCAL | PDF": 732
+   },
+   "local_candidate_flags": {
+    "canonical_exact=False,canonical_text_match=False,historical_recovery_hash_match=False": 1964,
+    "canonical_exact=True,canonical_text_match=False,historical_recovery_hash_match=False": 1
+   },
+   "local_items_with_any_candidate_link": 1,
+   "ok": true,
+   "statuses_of_additional": {
+    "ADDITIONAL_UNIQUE_ORIGINAL": 4415,
+    "COMPLETED_DERIVATIVES_AVAILABLE_FOR_REUSE": 4273,
+    "FURTHER_PROCESSING_REQUIRED": 141,
+    "HELD_OR_RESTRICTED": 143,
+    "UNRESOLVED_IDENTITY_OR_PROVENANCE": 4352
+   }
+  }
+ },
+ "handover_manifest_sha256": "a9567b957e0508b738d749eb1f7a7f9d97cd7acd27e34aa1520a595899fcd36f",
+ "mode": "READ_ONLY",
+ "named_exceptions": [
+  {
+   "count": 7,
+   "id": "UNNAMED_PRESERVATION_SET:c12_acquired_not_ingested",
+   "note": "binaries in the pinned canonical tree's preservation area that are not in the 8,422 union"
+  },
+  {
+   "count": 47,
+   "id": "UNNAMED_PRESERVATION_SET:c5_working_store",
+   "note": "binaries in the pinned canonical tree's preservation area that are not in the 8,422 union"
+  }
+ ],
+ "schema": "mimamsa.v3.streamA.handover-verification/1",
+ "verdict": "VERIFIED_WITH_NAMED_EXCEPTIONS"
+}

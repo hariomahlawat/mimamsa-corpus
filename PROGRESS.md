@@ -1,5 +1,31 @@
 # Progress
 
+## 2026-12-06 — Version 3.0 Stream A: preparatory work (read-only), branch `claude/v3-streamA-prep`
+
+- **Scope.** Preparatory only, from the preserved Cycle 16 head `88dfcc5d`. Nothing built, admitted, reprocessed, OCR'd, uploaded, moved or deleted. Codex's package and worktrees were only read. Execution waits for the owner's acceptance of the lexical development baseline.
+- **Handover verified.**
+  - Independent verifier `legal_knowledge/audit_work/V3-STREAM-A/verify_codex_handover.py`; summary `HANDOVER_VERIFICATION.json`.
+  - Package checksums: 6 of 6.
+  - Manifest: 8,422 distinct identities.
+  - MKR-1 (4,007 selected / 3,995 served), C14 (2,387), C15 (2,383, a subset of C14) and C13 (63) each match their primary sources.
+  - All 1,965 local originals re-hashed in place (1,889,520,054 bytes).
+  - The 4,415 additional originals have 0 exact overlap with MKR-1.
+  - Verdict: VERIFIED_WITH_NAMED_EXCEPTIONS.
+- **Findings.**
+  - SA-F1: 54 preserved binaries (C5 working store, C12 not-ingested) are outside the union.
+  - SA-F2: a later, more conservative local disposition generation is not used by the handover (301 records differ).
+  - SA-F3: stale top-level OCR configuration.
+  - SA-F4: 1,692 git-blob preservation files are identified by path only.
+  - SA-F5: the MKR-1 outcome register has null digests for its 12 exclusions.
+  - SA-F6 and SA-F7: copy and rendition candidates.
+- **Plan.** `legal_knowledge/audit_work/V3-STREAM-A/STREAM_A_PREPARATORY_REPORT.md`:
+  - proposed MKR-2 = C14 core + C13 + Hindi-gap diagnosis;
+  - MKR-3 = truncated-DHC repair, SA-F1 sets, additions-only;
+  - MKR-4+ = authorised local items;
+  - admission requirements, gaps, phases P0–P7 against H-G1–H-G5.
+- **Constraints found.** E: has about 6 GiB above the 10 GiB floor (MKR-1 needed 13.1 GiB). MKR-1 build memory peaked at 3.47 of 4 GiB.
+- **Next.** Owner decisions (report §8), Codex confirmation on SA-F1/SA-F2, then P0/P1 after baseline acceptance.
+
 ## 2026-12-06 — C16 round-3 re-review (#101 review 6209434212): R3-01..R3-06 corrected, pending re-review
 
 - **Disposition received.** REVISE BEFORE ACCEPTANCE (bounded scope). All dispositions and findings are in the register, §2.3.
