@@ -148,8 +148,13 @@ public sealed class WriterLease : IDisposable
             throw new ActivationRefused("NOT_LOCK_HOLDER", "this writer does not hold the activation lock");
         if (_clock() - rec.Heartbeat >= _staleAfter)
             throw new ActivationRefused("NOT_LOCK_HOLDER", "this writer's heartbeat is stale (it may have been taken over)");
-        try { _external?.Verify(); }
+        if (_external is null) return;
+        try { _external.Verify(); }
         catch (Exception e) when (e is not ActivationRefused) { throw new ActivationRefused("LOCK_LOST", "the database advisory lock was lost: " + e.GetType().Name); }
+        // C16-IR101-02: the external check can take time; freshness is re-checked after it, so an action (or a heartbeat
+        // write) never relies on a freshness verdict that expired while the external lock was being verified.
+        if (_clock() - rec.Heartbeat >= _staleAfter)
+            throw new ActivationRefused("NOT_LOCK_HOLDER", "this writer's heartbeat went stale while the external lock was verified");
     }
 
     public bool IsHolder()
@@ -162,48 +167,84 @@ public sealed class WriterLease : IDisposable
     public T Authorised<T>(Func<T> body) => UnderGuard(_site, () => { EnsureHolderUnderGuard(); return body(); });
     public void Authorised(Action body) => Authorised(() => { body(); return 0; });
 
+    /// Test seam only (C16-IR101-02 fault injection): runs under the guard, after the holder check, before the write.
+    internal Action? HeartbeatWriteHook;
+
     public void Heartbeat() => Authorised(() =>
     {
+        HeartbeatWriteHook?.Invoke();
         var rec = ReadRecord(_site)!;
         WriteRecord(_site, rec with { Heartbeat = _clock() });
     });
 
-    /// C16 MKR-1 (MKR1-ACT-01): keep this live writer's heartbeat fresh while it waits on a bounded call made OUTSIDE the
+    /// C16 MKR-1 (MKR1-ACT-01): keep this live writer's heartbeat fresh while it waits on bounded calls made OUTSIDE the
     /// guard (participant PREPARE, staging-evidence re-validation). At full-corpus scale those calls exceed
     /// StaleAfterSeconds, after which the writer fenced itself (NOT_LOCK_HOLDER) although it never stopped holding the
     /// lock. Every beat is the ordinary authorised Heartbeat(): holder, session, epoch and freshness are re-checked under
-    /// the guard, so a keep-alive can never revive a lease that is already stale or taken over. The first refused beat
-    /// stops it and the next fenced step refuses exactly as before. A dead process cannot beat, so takeover of a dead
-    /// writer is unchanged. Brief guard sections inside the scope are fine (a coinciding beat waits up to GuardTimeout);
-    /// a guard section longer than GuardTimeout makes that beat LOCK_CONTENDED, which stops the keep-alive (fails closed).
-    public IDisposable KeepAlive(TimeSpan? period = null)
+    /// the guard, so a keep-alive can never revive a lease that is already stale or taken over. A dead process cannot
+    /// beat, so takeover of a dead writer is unchanged.
+    ///
+    /// Failure policy (C16-IR101-01/02): the FIRST failed beat of any kind (refused: NOT_LOCK_HOLDER, LOCK_CONTENDED,
+    /// LOCK_LOST; or a fault: I/O, parse, external-lock error) stops the keep-alive and is LATCHED on the handle. Nothing
+    /// escapes the background thread. The owner of the scope must call ThrowIfFailed() before each commitment it makes
+    /// inside or right after the scope; a latched failure means the commitment is not made (fail closed), even when the
+    /// lease would still pass a holder check, i.e. transient guard contention is NOT tolerated. Dispose is bounded: if
+    /// the beat thread does not stop within `joinTimeout` (a beat stalled in I/O or in external-lock verification), the
+    /// handle latches KEEPALIVE_STUCK and returns; the stalled beat keeps the guard (so later authorised actions fail
+    /// LOCK_CONTENDED) and can only ever write a heartbeat for a lease that is still this writer's and fresh.
+    public KeepAliveScope KeepAlive(TimeSpan? period = null, TimeSpan? joinTimeout = null)
     {
         var every = period ?? TimeSpan.FromSeconds(Math.Max(1, _staleAfter / 3));
-        return new KeepAliveScope(this, every);
+        return new KeepAliveScope(this, every, joinTimeout ?? GuardTimeout + every + TimeSpan.FromSeconds(10));
     }
 
-    sealed class KeepAliveScope : IDisposable
+    static ActivationRefused AsRefusal(Exception e) => e as ActivationRefused
+        ?? new ActivationRefused("KEEPALIVE_FAULT", "the writer heartbeat failed: " + e.GetType().Name);
+
+    public sealed class KeepAliveScope : IDisposable
     {
         readonly CancellationTokenSource _stop = new();
         readonly Thread _t;
-        public KeepAliveScope(WriterLease lease, TimeSpan every)
+        readonly TimeSpan _joinTimeout;
+        ActivationRefused? _failure;
+        bool _disposed;
+
+        internal KeepAliveScope(WriterLease lease, TimeSpan every, TimeSpan joinTimeout)
         {
-            lease.Heartbeat();   // beat now (refused, i.e. fenced, if this writer is no longer the fresh holder)
+            _joinTimeout = joinTimeout;
+            // beat now: refused (fenced) if this writer is no longer the fresh holder; a fault is a refusal too
+            try { lease.Heartbeat(); }
+            catch (Exception e) { _stop.Dispose(); throw AsRefusal(e); }
+            var token = _stop.Token;
             _t = new Thread(() =>
             {
-                while (!_stop.Token.WaitHandle.WaitOne(every))
+                try
                 {
-                    try { lease.Heartbeat(); }
-                    catch (ActivationRefused) { return; }   // lost or stale: stop; the next fenced step refuses
+                    while (!token.WaitHandle.WaitOne(every))
+                        lease.Heartbeat();
                 }
+                catch (Exception e) { Latch(AsRefusal(e)); }   // first failure stops the keep-alive; never escapes
             }) { IsBackground = true, Name = "activation-writer-keepalive" };
             _t.Start();
         }
+
+        void Latch(ActivationRefused f) => Interlocked.CompareExchange(ref _failure, f, null);
+
+        /// The first failure, or null. Readable after Dispose.
+        public ActivationRefused? Failure => Volatile.Read(ref _failure);
+
+        public void ThrowIfFailed()
+        {
+            if (Failure is { } f) throw new ActivationRefused("KEEPALIVE_FAILED", $"the writer keep-alive failed ({f.Code}): {f.Message}");
+        }
+
         public void Dispose()
         {
+            if (_disposed) return;
+            _disposed = true;
             _stop.Cancel();
-            _t.Join();
-            _stop.Dispose();
+            if (_t.Join(_joinTimeout)) _stop.Dispose();
+            else Latch(new ActivationRefused("KEEPALIVE_STUCK", "a writer heartbeat did not finish within " + _joinTimeout.TotalSeconds + " s"));
         }
     }
 

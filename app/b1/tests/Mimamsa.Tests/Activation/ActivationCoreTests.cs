@@ -374,6 +374,167 @@ public class ActivationJournalTests
         Assert.False(eng1.Lease.IsHolder());
     }
 
+    // ---- C16-IR101-01 / IR101-02: a failed keep-alive beat is latched and fails the transition closed; nothing escapes
+    // the beat thread; Dispose is bounded; freshness is re-checked after external-lock verification.
+
+    static ActivationEngine KeepAliveEngine(FixtureSite site, ActivationParticipant p, TimeSpan prepare, Action? during,
+        long staleAfter, TimeSpan? period = null, IExternalWriterLock? external = null, Func<long>? clock = null) =>
+        new(new ActivationEngineOptions
+        {
+            Site = site.Layout, WriterId = "activator-ka", Database = site.Db, Exclusions = site.NewReader(),
+            Participant = new SlowPrepareLink(new DirectParticipantLink(p), prepare, during), Disk = new FixedDiskProbe(1L << 40),
+            StaleAfterSeconds = staleAfter, KeepAlivePeriod = period, ExternalLock = external,
+            Clock = clock ?? (() => DateTimeOffset.UtcNow.ToUnixTimeSeconds()),
+        });
+
+    /// Hold the journal guard on another thread for `hold` and wait for it (as a long guard section of another writer
+    /// would). `hold` exceeds GuardTimeout, so a beat that starts waiting meanwhile is refused LOCK_CONTENDED.
+    static void HoldGuard(SiteLayout layout, TimeSpan hold)
+    {
+        var t = new Thread(() => WriterLease.UnderGuard(layout, () => { Thread.Sleep(hold); return 0; }));
+        t.Start();
+        t.Join();
+    }
+
+    static byte[] JournalBytes(FixtureSite site) => File.Exists(site.Layout.JournalPath) ? File.ReadAllBytes(site.Layout.JournalPath) : [];
+
+    [Fact]
+    public void A_beat_refused_by_guard_contention_fails_the_transition_although_the_lease_is_still_fresh()
+    {
+        // Reviewer's counterexample: a beat is refused LOCK_CONTENDED, the guard frees, and the writer's heartbeat is still
+        // fresh (StaleAfterSeconds 30). Before the fix the transition went on and committed BEGIN/DECIDED.
+        var site = FixtureSite.Simple("keepalive-contend-fresh", "R1", "R2", "R3");
+        using var _s = site;
+        var p = new ActivationParticipant(new SiteInspector(site.Layout, site.NewReader()));
+        p.LoadHead();
+        var hold = WriterLease.GuardTimeout + TimeSpan.FromSeconds(2);
+        using var eng = KeepAliveEngine(site, p, TimeSpan.FromSeconds(2), () => HoldGuard(site.Layout, hold), staleAfter: 30, period: TimeSpan.FromSeconds(1));
+        eng.AcquireLock();
+        var before = JournalBytes(site);
+        var ex = Assert.Throws<ActivationRefused>(() => eng.Transition("KNOWLEDGE", "R2"));
+        Assert.Equal("KEEPALIVE_FAILED", ex.Code);
+        Assert.Contains("LOCK_CONTENDED", ex.Message);
+        Assert.Equal(before, JournalBytes(site));                 // refused before BEGIN: nothing journaled
+        Assert.Equal("R1", site.Layout.ReadPointer("KNOWLEDGE"));
+        Assert.Equal(SiteState.OPEN, site.Layout.ReadMarker());
+        Assert.True(eng.Lease.IsHolder());                          // the lease WAS still fresh: the refusal is the latch
+    }
+
+    [Fact]
+    public void A_beat_refused_by_guard_contention_with_expired_freshness_also_changes_nothing()
+    {
+        var site = FixtureSite.Simple("keepalive-contend-stale", "R1", "R2", "R3");
+        using var _s = site;
+        var p = new ActivationParticipant(new SiteInspector(site.Layout, site.NewReader()));
+        p.LoadHead();
+        var hold = WriterLease.GuardTimeout + TimeSpan.FromSeconds(2);
+        using var eng = KeepAliveEngine(site, p, TimeSpan.FromSeconds(2), () => HoldGuard(site.Layout, hold), staleAfter: 4, period: TimeSpan.FromSeconds(1));
+        eng.AcquireLock();
+        var before = JournalBytes(site);
+        Assert.Contains(Assert.Throws<ActivationRefused>(() => eng.Transition("KNOWLEDGE", "R2")).Code, new[] { "KEEPALIVE_FAILED", "NOT_LOCK_HOLDER" });
+        Assert.Equal(before, JournalBytes(site));
+        Assert.Equal("R1", site.Layout.ReadPointer("KNOWLEDGE"));
+        Assert.False(eng.Lease.IsHolder());
+    }
+
+    [Fact]
+    public void A_beat_failing_after_BEGIN_aborts_the_transaction_instead_of_deciding()
+    {
+        // The latch is checked again before DECIDED: a beat that fails during the evidence re-validation window (after
+        // BEGIN) aborts the transaction (ABORTED journaled, pointer unchanged, site OPEN).
+        var site = FixtureSite.Simple("keepalive-after-begin", "R1", "R2", "R3");
+        using var _s = site;
+        var p = new ActivationParticipant(new SiteInspector(site.Layout, site.NewReader()));
+        p.LoadHead();
+        using var eng = KeepAliveEngine(site, p, TimeSpan.Zero, null, staleAfter: 30, period: TimeSpan.FromMilliseconds(100));
+        eng.AcquireLock();
+        int beats = 0;
+        bool armed = false;
+        eng.Options.StepHook = step => { if (step == "BEGIN") { Volatile.Write(ref armed, true); Thread.Sleep(600); } };
+        eng.Lease.HeartbeatWriteHook = () => { if (Volatile.Read(ref armed) && Interlocked.Increment(ref beats) == 1) throw new IOException("injected heartbeat write fault"); };
+        var ex = Assert.Throws<ActivationRefused>(() => eng.Transition("KNOWLEDGE", "R2"));
+        Assert.Equal("KEEPALIVE_FAILED", ex.Code);
+        Assert.Contains("KEEPALIVE_FAULT", ex.Message);
+        var j = ActivationJournal.Read(site.Layout.JournalPath);
+        Assert.Contains(j.Entries, e => e.Step == "ABORTED");
+        Assert.DoesNotContain(j.Entries, e => e.Step == "DECIDED");
+        Assert.Equal("R1", site.Layout.ReadPointer("KNOWLEDGE"));
+        Assert.Equal(SiteState.OPEN, site.Layout.ReadMarker());
+    }
+
+    [Fact]
+    public void A_heartbeat_write_fault_is_latched_and_never_escapes_the_beat_thread()
+    {
+        // Before the fix an I/O fault in a background beat was unhandled: it terminated the process.
+        var site = FixtureSite.Simple("keepalive-io-fault", "R1", "R2", "R3");
+        using var _s = site;
+        var p = new ActivationParticipant(new SiteInspector(site.Layout, site.NewReader()));
+        p.LoadHead();
+        bool armed = false;   // armed inside PREPARE, so the fault hits a background beat (not the scope's first beat)
+        using var eng = KeepAliveEngine(site, p, TimeSpan.FromSeconds(1), () => Volatile.Write(ref armed, true), staleAfter: 30, period: TimeSpan.FromMilliseconds(100));
+        eng.AcquireLock();
+        int calls = 0;
+        eng.Lease.HeartbeatWriteHook = () => { if (Volatile.Read(ref armed) && Interlocked.Increment(ref calls) == 1) throw new IOException("injected heartbeat write fault"); };
+        var before = JournalBytes(site);
+        var ex = Assert.Throws<ActivationRefused>(() => eng.Transition("KNOWLEDGE", "R2"));
+        Assert.Equal("KEEPALIVE_FAILED", ex.Code);
+        Assert.Contains("KEEPALIVE_FAULT", ex.Message);
+        Assert.Equal(before, JournalBytes(site));
+        Assert.Equal("R1", site.Layout.ReadPointer("KNOWLEDGE"));
+    }
+
+    /// An external writer lock whose Verify can be made to stall (a blocked database round trip) or to take time.
+    sealed class ControllableExternalLock : IExternalWriterLock
+    {
+        public readonly ManualResetEventSlim Release = new(true);
+        public Action? OnVerify;
+        public bool TryAcquire(bool takeover) => true;
+        public void Verify() { OnVerify?.Invoke(); Release.Wait(); }
+        public void Dispose() { Release.Set(); }
+    }
+
+    [Fact]
+    public void Dispose_of_a_keepalive_is_bounded_when_a_beat_stalls_in_external_lock_verification()
+    {
+        var site = FixtureSite.Simple("keepalive-stall", "R1", "R2", "R3");
+        using var _s = site;
+        var p = new ActivationParticipant(new SiteInspector(site.Layout, site.NewReader()));
+        p.LoadHead();
+        var ext = new ControllableExternalLock();
+        using var eng = KeepAliveEngine(site, p, TimeSpan.Zero, null, staleAfter: 30, external: ext);
+        eng.AcquireLock();
+        var scope = eng.Lease.KeepAlive(TimeSpan.FromMilliseconds(100), joinTimeout: TimeSpan.FromMilliseconds(500));
+        ext.Release.Reset();                      // the next beat blocks inside Verify, holding the guard
+        Thread.Sleep(300);
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        scope.Dispose();
+        Assert.True(sw.Elapsed < TimeSpan.FromSeconds(3), "Dispose did not return within its bound: " + sw.Elapsed);
+        Assert.Equal("KEEPALIVE_STUCK", scope.Failure?.Code);
+        Assert.Equal("KEEPALIVE_FAILED", Assert.Throws<ActivationRefused>(scope.ThrowIfFailed).Code);
+        ext.Release.Set();                        // the stalled beat completes; it can only beat for this fresh holder
+        Thread.Sleep(200);
+        Assert.True(eng.Lease.IsHolder());
+    }
+
+    [Fact]
+    public void Freshness_is_rechecked_after_a_slow_external_lock_verification()
+    {
+        // The heartbeat is fresh at the first check, but verification of the external lock outlasts the stale interval:
+        // the authorised action (here, a heartbeat write) must not proceed on the expired verdict.
+        var site = FixtureSite.Simple("keepalive-slow-verify", "R1", "R2", "R3");
+        using var _s = site;
+        var p = new ActivationParticipant(new SiteInspector(site.Layout, site.NewReader()));
+        p.LoadHead();
+        long now = 1_000_000;
+        var ext = new ControllableExternalLock();
+        using var eng = KeepAliveEngine(site, p, TimeSpan.Zero, null, staleAfter: 30, external: ext, clock: () => now);
+        eng.AcquireLock();
+        var rec = WriterLease.ReadRecord(site.Layout)!;
+        ext.OnVerify = () => now += 31;           // the verification round trip takes longer than StaleAfterSeconds
+        Assert.Equal("NOT_LOCK_HOLDER", Assert.Throws<ActivationRefused>(eng.Lease.Heartbeat).Code);
+        Assert.Equal(rec, WriterLease.ReadRecord(site.Layout));   // no heartbeat was written on the expired verdict
+    }
+
     [Fact]
     public void Transition_refused_towards_unstaged_or_unverified_targets_and_while_recovering()
     {

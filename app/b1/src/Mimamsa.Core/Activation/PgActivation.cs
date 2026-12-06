@@ -58,6 +58,7 @@ public sealed class PgAdvisoryLock : IExternalWriterLock
         using var c = new NpgsqlCommand("SELECT count(*) FROM pg_locks WHERE locktype = 'advisory' AND granted AND pid = pg_backend_pid() " +
                                         "AND ((classid::bigint << 32) | objid::bigint) = @k", _conn);
         c.Parameters.AddWithValue("k", _key);
+        c.CommandTimeout = 5;   // C16-IR101-02: bounded (it runs under the journal guard, also from the writer keep-alive)
         if ((long)c.ExecuteScalar()! < 1) throw new InvalidOperationException("advisory lock not held");
     }
 

@@ -30,6 +30,35 @@ Severity scale:
 | OG-6: contract 2.1 additions (B04 §6 item 11, B06 PREPARE, `C16_LOCALLY_EXCLUDED_AT_SERVING`, `base_manifest_sha256` and fetch-plan field, C21 pooling extension proposal) | Independent review before final acceptance | **Awaiting review** |
 | #101 (Stage 4 integration and MKR-1; diff from `fa69e18b`), including MKR1-ACT-01 | Independent review; brief: `PR101_INDEPENDENT_REVIEW_BRIEF.md` | **Brief prepared; awaiting review** |
 
+### 2.1 Findings from the independent reviews of #97 and #101 (posted 2026-12-06)
+
+The reviews are [#97 review 6207859027](https://github.com/hariomahlawat/mimamsa-corpus/pull/97#pullrequestreview-6207859027) (static review of `fa69e18b`) and [#101 review 6207859265](https://github.com/hariomahlawat/mimamsa-corpus/pull/101#pullrequestreview-6207859265) (static review of `a6dba5e1` relative to `fa69e18b`).
+
+**Disposition: REVISE BEFORE ACCEPTANCE.** The findings do not invalidate the MKR-1 development build, which is lexical-only (IR97-01 does not apply to it). The fixes for #97 findings are made on the #101 branch, because that branch contains #97.
+
+**Status values:**
+- OPEN: registered, not yet reproduced.
+- REPRODUCED: confirmed by an executable test against the pre-fix code.
+- DISPUTED: with source-code and executable evidence.
+- FIXED: committed, with a regression test that fails before the fix and passes after, and affected suites re-run.
+
+Independent re-review is a separate column. It is never inferred.
+
+| ID | Sev. | Component | Finding (summary) | Reproduction | Root cause | Correction (commit) | Regression test | Evidence | Status | Independent re-review |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| C16-IR97-01 | P1 | Model activation and request pin: `GenerationHost.cs`, `Program.cs` LoadSlot, `VerifiedVectors.cs`, `SiteInspector.cs` | Slots are keyed by knowledge id only. `AttachTo` discards the model, and LoadSlot captures the process-start embedder. A MODELS transition M1→M2 can report OPEN and a semantic M2 pin while still scoring with M1 | pending | pending | pending | pending | pending | OPEN | Required |
+| C16-IR97-02 | P1 cand. | Signed input snapshot: `importer.py` | RELEASE.json and SHA256SUMS are read before `validate_bundle`, and those first-read values reach the generation metadata. Nothing proves they are bound to the validated signed snapshot if the media change | pending | pending | pending | pending | pending | OPEN | Required |
+| C16-IR97-03 | P2 | B06 wire protocol: `ControlChannel.cs`, `ActivationEngine.Transition`, `B06_ACTIVATION_JOURNAL.md` | The client always sends PREPARE, with no version negotiation. A peer that predates PREPARE answers UNKNOWN_TYPE, so additive records are not the same as mixed-version wire interoperability | pending | pending | pending | pending | pending | OPEN | Required |
+| C16-IR97-04 | P2 | Model restaging: `ModelStaging.cs` | Restaging an existing release id mutates installed files and markers before all validation passes. Same root as IR101-04 | pending | pending | pending | pending | pending | OPEN | Required |
+| C16-IR101-01 | P2 | Keep-alive failure propagation: `WriterLease.cs`, `ActivationEngine.cs` | A refused beat stops the thread silently. The transition can still commit BEGIN or DECIDED while the heartbeat is fresh, so "fail closed on any refused beat" (brief claim 6) is false | pending | pending | pending | pending | pending | OPEN | Required |
+| C16-IR101-02 | P2 | Keep-alive bounded termination: `WriterLease.cs` | Only ActivationRefused is caught. An I/O or parse fault escapes the background thread and can crash the process, and Dispose joins with no time limit | pending | pending | pending | pending | pending | OPEN | Required |
+| C16-IR101-03 | P2 | DELTA import, prune and activation serialisation: `delta.py`, `importer.py`, `ActivationEngine.cs`, `ActivationStores.cs` | The delta base is protected only once the target generation is visible. A prune that interleaves can remove the base of a delta being staged. `DeltaBase` returns null on any exception (fails open) | pending | pending | pending | pending | pending | OPEN | Required |
+| C16-IR101-04 | P1 (dev. intelligence path) | Model release staging: `ModelStaging.cs` | Dimension, spot re-embed and filtered-generation checks run after the installed model files and markers have been deleted or overwritten. A refused restage can leave a valid prior model unverified or changed | pending | pending | pending | pending | pending | OPEN | Required |
+| C16-IR101-05 | P2 | DELTA and streaming snapshot binding: `delta.py`, `importer.py` | RELEASE.json and SHA256SUMS are reopened after validation. The verify-to-use binding must cover the envelope, the inventory and the signature snapshot. Cross-reference IR97-02 | pending | pending | pending | pending | pending | OPEN | Required |
+| C16-IR101-06 | P3 | Streaming scalability documentation: `bundle.py`, `recordstore.py` | BundleContext indexes grow with the population. The documentation must separate bounded record payload from O(1) memory | pending | pending | pending | pending | pending | OPEN | Required |
+
+**Compatibility disposition (reviewer):** OG-6 remains OPEN. The PREPARE step is not wire-compatible across versions unless the upgrade is coordinated or the protocol is negotiated.
+
 ## 3. What this register is not
 
 It does not record legal approval, production approval, gate closure or merge authorisation. Every FG gate in `app/kbuild/config/GATE_STATUS.json` stays OPEN.

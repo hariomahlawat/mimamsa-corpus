@@ -63,6 +63,8 @@ public sealed class ActivationEngineOptions
     public IParticipantLink? Participant { get; set; }
     public Func<long> Clock { get; init; } = () => DateTimeOffset.UtcNow.ToUnixTimeSeconds();
     public long StaleAfterSeconds { get; init; } = 30;
+    /// MKR1-ACT-01 keep-alive period (default StaleAfterSeconds / 3). Tests shorten it to provoke a failed beat.
+    public TimeSpan? KeepAlivePeriod { get; init; }
     public int KeepPrevious { get; init; } = 2;
     public double HeadroomFraction { get; init; } = 0.1;
     public string? RecoveryTarget { get; init; }
@@ -269,7 +271,9 @@ public sealed class ActivationEngine : IDisposable
         // full-corpus scale. ONE keep-alive scope spans them (an earlier per-call scope left an unbeaten gap between the
         // calls), beats once immediately, and ends before DECIDED. Every beat is the authorised Heartbeat(), so fencing is
         // unchanged; the BEGIN step inside the span holds the guard for milliseconds (a coinciding beat just waits).
-        var keep = Lease.KeepAlive();
+        // C16-IR101-01: a failed beat is latched and checked before every commitment (stopping admission, BEGIN,
+        // DECIDED): any failed beat makes the transition refuse (before BEGIN) or abort (after BEGIN), never commit.
+        var keep = Lease.KeepAlive(_o.KeepAlivePeriod);
         bool keeping = true;
         void EndKeepAlive() { if (keeping) { keeping = false; keep.Dispose(); } }
         try
@@ -279,6 +283,7 @@ public sealed class ActivationEngine : IDisposable
         catch (ParticipantUnavailableException e) { throw new ActivationRefused("PARTICIPANT_UNAVAILABLE", "no PREPARED: " + e.Message); }
         if (!prep.Prepared || prep.TxnId != txn) throw new ActivationRefused("PARTICIPANT_NOT_PREPARED", "participant could not load the target: " + (prep.Reason ?? "unknown"));
 
+        keep.ThrowIfFailed();
         SwitchAck ack;
         try { ack = _o.Participant.EnterSwitching(txn, Lease.Epoch); }
         catch (ParticipantUnavailableException e) { throw new ActivationRefused("PARTICIPANT_UNAVAILABLE", "no ACK_SWITCHING: " + e.Message); }
@@ -289,6 +294,7 @@ public sealed class ActivationEngine : IDisposable
         {
             try
             {
+                keep.ThrowIfFailed();
                 Lease.Authorised(() =>
                 {
                     _s.WriteMarker(SiteState.SWITCHING);
@@ -309,6 +315,8 @@ public sealed class ActivationEngine : IDisposable
             // database, production mode) immediately before DECIDED; a failure aborts the transaction, nothing changes.
             string? why = target == "KNOWLEDGE" ? EvidenceProblem(to) : null;
             EndKeepAlive();
+            string abortCode = "STAGING_EVIDENCE_INVALID";
+            if (keep.Failure is { } kf) { why = $"the writer keep-alive failed ({kf.Code}): {kf.Message}"; abortCode = "KEEPALIVE_FAILED"; }
             if (why is not null)
             {
                 Lease.Authorised(() =>
@@ -318,7 +326,7 @@ public sealed class ActivationEngine : IDisposable
                     _s.WriteMarker(SiteState.OPEN);
                 });
                 TryOpenParticipant(txn);
-                throw new ActivationRefused("STAGING_EVIDENCE_INVALID", why);
+                throw new ActivationRefused(abortCode, why);
             }
             Lease.Authorised(() => ActivationJournal.Append(_s.JournalPath, ActivationJournal.Read(_s.JournalPath), txn, "DECIDED", Lease.WriterId, Lease.Epoch));
             Step("DECIDED");
