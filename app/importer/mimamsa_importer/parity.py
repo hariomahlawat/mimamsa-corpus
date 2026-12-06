@@ -69,6 +69,12 @@ def checked(run_new, bundle, site, kw):
             diff = sorted(k for k in a if a[k] != b.get(k))
             raise ParityError(f"ImportResult differs in {diff}: reference {[a[k] for k in diff]!r:.600} streaming {[b[k] for k in diff]!r:.600}")
         ta, tb = _tree(ref_site), _tree(site)
+        # C16 round 3 (R3-05): the streaming importer creates the site root and its (empty) site-operation lock file
+        # before importing into a new site; the frozen S3-A reference predates the lock protocol. That coordination
+        # file alone is not compared, and only while it is empty (it never carries content).
+        for t in (ta, tb):
+            if t.get("SITE_OPERATION.lock") == b"":
+                del t["SITE_OPERATION.lock"]
         if ta != tb:
             keys = sorted(k for k in set(ta) | set(tb) if ta.get(k) != tb.get(k))
             raise ParityError(f"site trees differ: {keys[:10]}")
