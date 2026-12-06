@@ -39,17 +39,56 @@ public class C16IrSiteOperationTests
         public void Dispose() { try { Eng.ReleaseLock(); } catch { } Eng.Dispose(); Fx.Dispose(); }
     }
 
-    /// A reservation written exactly as siteops.py writes it; the returned handle holds its owner lock (null: abandoned).
-    static FileStream? Reserve(SiteLayout s, string release, string? baseRelease, bool alive, string? rawBody = null)
+    /// Holds the protocol lock on `path` from ANOTHER holder than this test's Prune, as the importer does in production.
+    /// Windows: a second handle (byte-range locks are per handle). POSIX: record locks belong to the whole process, so a
+    /// handle of the test process would never conflict with the Prune running in it; the lock is held by a child
+    /// process (python3, with the same OFD lock siteops.py takes). Null when no python3 is available on a POSIX host.
+    static IDisposable? Hold(string path)
+    {
+        if (OperatingSystem.IsWindows())
+        {
+            var f = new FileStream(path, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.ReadWrite | FileShare.Delete);
+            f.Lock(SiteOperations.LockOffset, 1);
+            return f;
+        }
+        const string holder = "import fcntl, struct, sys\n" +
+            "fh = open(sys.argv[1], 'a+b')\n" +
+            "arg = struct.pack('hhxxxxqqixxxx', fcntl.F_WRLCK, 0, 1 << 30, 1, 0)\n" +
+            "fcntl.fcntl(fh.fileno(), getattr(fcntl, 'F_OFD_SETLK', fcntl.F_SETLK), arg)\n" +
+            "print('locked', flush=True)\n" +
+            "sys.stdin.readline()\n";
+        System.Diagnostics.Process proc;
+        try
+        {
+            var psi = new System.Diagnostics.ProcessStartInfo("python3") { RedirectStandardInput = true, RedirectStandardOutput = true, UseShellExecute = false };
+            foreach (var a in new[] { "-I", "-c", holder, path }) psi.ArgumentList.Add(a);
+            proc = System.Diagnostics.Process.Start(psi)!;
+        }
+        catch (System.ComponentModel.Win32Exception) { return null; }
+        Assert.Equal("locked", proc.StandardOutput.ReadLine());
+        return new ChildHolder(proc);
+    }
+
+    sealed class ChildHolder(System.Diagnostics.Process p) : IDisposable
+    {
+        public void Dispose()
+        {
+            if (p.HasExited) return;
+            p.StandardInput.WriteLine();
+            p.StandardInput.Flush();
+            p.WaitForExit(10_000);
+            p.Dispose();
+        }
+    }
+
+    /// A reservation written exactly as siteops.py writes it; `alive`: its owner lock is held (by Hold).
+    static string ReservationFile(SiteLayout s, string release, string? baseRelease, string? rawBody = null)
     {
         var dir = SiteOperations.ReservationsPath(s);
         Directory.CreateDirectory(dir);
         var path = Path.Combine(dir, release + ".json");
         File.WriteAllText(path, rawBody ?? $"{{\"base_release_id\": \"{baseRelease}\", \"created_at\": \"2026-12-06T00:00:00Z\", \"pid\": 1, \"record_kind\": \"import_reservation\", \"release_id\": \"{release}\"}}");
-        if (!alive) return null;
-        var f = new FileStream(path, FileMode.Open, FileAccess.ReadWrite, FileShare.ReadWrite | FileShare.Delete);
-        f.Lock(SiteOperations.LockOffset, 1);
-        return f;
+        return path;
     }
 
     public static TheoryData<string> Malformed => new()
@@ -80,7 +119,9 @@ public class C16IrSiteOperationTests
     public void A_live_import_reservation_protects_its_base_and_an_abandoned_one_is_recovered_to_quarantine()
     {
         using var r = new Rig();
-        using (Reserve(r.Fx.Layout, "R9", "R1", alive: true))
+        var held = Hold(ReservationFile(r.Fx.Layout, "R9", "R1"));
+        if (held is null) return;   // POSIX host without python3: no second process to hold the lock
+        using (held)
         {
             Assert.Equal(["R2", "R5"], r.Eng.Prune().Order(StringComparer.Ordinal));   // R1 is being read by an import
             Assert.Contains("R1", r.Installed());
@@ -96,7 +137,9 @@ public class C16IrSiteOperationTests
     public void An_unreadable_live_import_reservation_makes_prune_remove_nothing()
     {
         using var r = new Rig();
-        using (Reserve(r.Fx.Layout, "R9", null, alive: true, rawBody: "{\"record_kind\": \"import_reservation\""))
+        var held = Hold(ReservationFile(r.Fx.Layout, "R9", null, rawBody: "{\"record_kind\": \"import_reservation\""));
+        if (held is null) return;
+        using (held)
         {
             Assert.Empty(r.Eng.Prune());
             Assert.Contains(r.Log, m => m.Contains("unreadable live import reservation"));
@@ -111,11 +154,11 @@ public class C16IrSiteOperationTests
         SiteOperations.Timeout = TimeSpan.FromMilliseconds(300);
         try
         {
-            using var held = new FileStream(SiteOperations.LockPath(r.Fx.Layout), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.ReadWrite | FileShare.Delete);
-            held.Lock(SiteOperations.LockOffset, 1);       // as siteops.py holds it while it re-checks the base and publishes
+            var held = Hold(SiteOperations.LockPath(r.Fx.Layout));   // as siteops.py holds it while it re-checks and publishes
+            if (held is null) return;
             Assert.Empty(r.Eng.Prune());
             Assert.Contains(r.Log, m => m.Contains("site-operation lock"));
-            held.Unlock(SiteOperations.LockOffset, 1);
+            held.Dispose();
             Assert.Equal(["R1", "R2", "R5"], r.Eng.Prune().Order(StringComparer.Ordinal));
         }
         finally { SiteOperations.Timeout = saved; }
@@ -129,10 +172,11 @@ public class C16IrSiteOperationTests
         foreach (var pruneFirst in new[] { true, false })
         {
             using var r = new Rig();
-            using var reservation = Reserve(r.Fx.Layout, "R9", "R1", alive: true);
+            var reservation = Hold(ReservationFile(r.Fx.Layout, "R9", "R1"));
+            if (reservation is null) return;
             List<string>? pruned = null;
             if (pruneFirst) pruned = r.Eng.Prune();         // during the base read: the reservation protects R1
-            using (var op = SiteOperations.TryAcquire(r.Fx.Layout))
+            using (var op = Hold(SiteOperations.LockPath(r.Fx.Layout)))   // the importer's publish step
             {
                 Assert.NotNull(op);
                 var t = Task.Run(() => r.Eng.Prune());
@@ -140,7 +184,6 @@ public class C16IrSiteOperationTests
                 Assert.Contains("R1", r.Installed());      // the importer's re-check under the lock: base retained
                 Directory.CreateDirectory(Path.Combine(r.Fx.Layout.GenerationsDir, "R9"));
                 File.WriteAllText(r.Gen("R9"), "{\"release_id\": \"R9\", \"delta\": {\"base_release_id\": \"R1\", \"base_policy\": \"retained\"}}");
-                reservation!.Unlock(SiteOperations.LockOffset, 1);
                 reservation.Dispose();
                 File.Delete(Path.Combine(SiteOperations.ReservationsPath(r.Fx.Layout), "R9.json"));
                 op!.Dispose();

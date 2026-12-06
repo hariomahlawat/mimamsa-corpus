@@ -110,6 +110,9 @@ def test_pre_release_json_swap_does_not_reach_generation_metadata(hn, seeded, mo
 def test_inside_validator_release_json_swap_cannot_bypass_downgrade(hn, tmp_path, monkeypatch):
     """Replay of an OLDER signed release: RELEASE.json is checksummed (genuine, sequence 1), then swapped to claim
     sequence 99 before the validator parses it, then restored. DOWNGRADE_OR_REPLAY must still refuse."""
+    # Not run under MIMAMSA_IMPORTER_PARITY: the frozen S3-A reference contains the C16-IR97-02 defect this test
+    # proves fixed, so parity would report the correction itself as a difference (the reference re-parses the swapped bytes; the fix refuses on the checked ones).
+    monkeypatch.delenv("MIMAMSA_IMPORTER_PARITY", raising=False)
     site = tmp_path / "site"
     old, new = hn.bundle(), hn.bundle()                  # sequences 1 and 2
     assert hn.run(new, site).activated
@@ -275,6 +278,9 @@ class _Crash(Exception):
 def test_resume_requires_the_signed_bundle(hn, seeded, monkeypatch):
     """Crash after the rename, before ACTIVE. A retry with a directory that only copies the pending release's
     RELEASE.json and SHA256SUMS (no signature, no files) must not switch ACTIVE."""
+    # Not run under MIMAMSA_IMPORTER_PARITY: the frozen S3-A reference contains the C16-IR97-02 defect this test
+    # proves fixed, so parity would report the correction itself as a difference (the reference resumes without validating the media).
+    monkeypatch.delenv("MIMAMSA_IMPORTER_PARITY", raising=False)
     b2 = hn.bundle()
 
     def crash(name):

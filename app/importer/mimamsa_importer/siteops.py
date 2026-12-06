@@ -34,6 +34,22 @@ class SiteOperationContended(RuntimeError):
     """Another site operation (or an import of the same release) holds the lock: refuse, never proceed."""
 
 
+def _posix_lock(fh, lock: bool) -> None:
+    """POSIX: an open-file-description (OFD) lock where available (Linux). A classic fcntl/lockf lock belongs to the
+    whole process and is silently dropped when the process closes ANY descriptor of that file (e.g. a read of the
+    reservation record); an OFD lock belongs to this descriptor only. OFD and classic locks conflict with each other
+    across processes, so other holders (the .NET activation tool, lockf users) still see it."""
+    import fcntl
+    import struct
+    ofd = getattr(fcntl, "F_OFD_SETLK", None)
+    if ofd is None:   # no OFD locks on this platform: classic lock (callers must not reopen the file)
+        fcntl.lockf(fh.fileno(), (fcntl.LOCK_EX | fcntl.LOCK_NB) if lock else fcntl.LOCK_UN, 1, LOCK_OFFSET)
+        return
+    # struct flock: l_type, l_whence, l_start, l_len, l_pid (0 for OFD locks)
+    arg = struct.pack("hhxxxxqqixxxx", fcntl.F_WRLCK if lock else fcntl.F_UNLCK, 0, LOCK_OFFSET, 1, 0)
+    fcntl.fcntl(fh.fileno(), ofd, arg)
+
+
 def _try_lock(fh) -> bool:
     fh.seek(LOCK_OFFSET)
     try:
@@ -41,8 +57,7 @@ def _try_lock(fh) -> bool:
             import msvcrt
             msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
         else:
-            import fcntl
-            fcntl.lockf(fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB, 1, LOCK_OFFSET)
+            _posix_lock(fh, True)
         return True
     except OSError:
         return False
@@ -55,8 +70,7 @@ def _unlock(fh) -> None:
             import msvcrt
             msvcrt.locking(fh.fileno(), msvcrt.LK_UNLCK, 1)
         else:
-            import fcntl
-            fcntl.lockf(fh.fileno(), fcntl.LOCK_UN, 1, LOCK_OFFSET)
+            _posix_lock(fh, False)
     except OSError:
         pass
 
