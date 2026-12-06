@@ -28,7 +28,7 @@ from . import VERSION
 from .errors import BuildRefused
 from .fsutil import files_under, json_pretty, rmtree, sha256_file, write_atomic
 from .netguard import no_network
-from .resources import Budget, check_disk
+from .resources import Budget, check_disk, memory_snapshot
 
 STAGE_FILE = "STAGE.json"
 STAGE_IDS = [s for s, _ in bs.STAGES]
@@ -177,7 +177,8 @@ def run(ctx: BuildContext, stages: dict, fresh_checks: dict, *, from_stage: str 
                 stages[sid](ctx, work)
         manifests[sid] = _publish_stage(ctx, sid, work, previous)
         ran.append(sid)
-        timings[sid] = {"seconds": round(time.perf_counter() - t0, 3), **check_disk(ctx.budget, ctx.build_root, sid)}
+        timings[sid] = {"seconds": round(time.perf_counter() - t0, 3), **check_disk(ctx.budget, ctx.build_root, sid),
+                        "memory": memory_snapshot()}   # V3 Stream A: committed memory (BUILD_RECORD only)
     reused = [s for s in STAGE_IDS if s not in ran]
     chain_ok = all(not bs.stage_manifest_issues(manifests[s], ctx.spec, manifests.get(STAGE_IDS[i - 1]) if i else None)
                    for i, s in enumerate(STAGE_IDS))

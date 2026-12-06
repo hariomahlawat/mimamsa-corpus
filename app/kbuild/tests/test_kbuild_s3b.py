@@ -32,7 +32,8 @@ def test_s9_records_the_central_b04_checks(built):
 
 
 def _ctx(built, tmp_path):
-    return SimpleNamespace(accel_tool=built["res"]["context"].accel_tool, build_root=tmp_path)
+    c = built["res"]["context"]   # V3 Stream A: the central verifier now runs under the build's budget (spec + budget)
+    return SimpleNamespace(accel_tool=c.accel_tool, build_root=tmp_path, spec=c.spec, budget=c.budget)
 
 
 def test_the_untampered_bundle_verifies_on_the_reference_site(built, tmp_path):

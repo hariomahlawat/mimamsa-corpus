@@ -254,3 +254,51 @@ def check_disk(budget: Budget, build_root: Path, stage: str) -> dict:
     if free < floor:
         raise BuildRefused("BUILD_DISK_FLOOR", f"free space {free} below the co-tenant floor {floor}", stage)
     return {"build_tree_bytes": used, "volume_free_bytes": free}
+
+
+def memory_snapshot() -> dict:
+    """V3 Stream A (memory instrumentation): committed memory, which is what the Windows job object enforces.
+
+    * `job_peak_committed_bytes`: PeakJobMemoryUsed of the build's job (this process and every child, e.g. KBuildAccel and
+      KBuildVerify); monotone over the build. Recorded at the end of each stage, the stage at which it rises is the stage
+      that set the new peak.
+    * `process_peak_committed_bytes` / `process_committed_bytes`: this Python process alone (PeakPagefileUsage /
+      PagefileUsage), so the children's share at the peak can be bounded from below.
+    BUILD_RECORD only (not part of the release; not deterministic). Elsewhere, or without a job, the fields are null."""
+    out: dict = {"job_peak_committed_bytes": None, "process_peak_committed_bytes": None, "process_committed_bytes": None}
+    if not IS_WINDOWS:
+        return out
+    import ctypes
+    from ctypes import wintypes
+
+    class PMC(ctypes.Structure):
+        _fields_ = [("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD)] + \
+                   [(n, ctypes.c_size_t) for n in ("PeakWorkingSetSize", "WorkingSetSize", "QuotaPeakPagedPoolUsage", "QuotaPagedPoolUsage",
+                                                  "QuotaPeakNonPagedPoolUsage", "QuotaNonPagedPoolUsage", "PagefileUsage", "PeakPagefileUsage")]
+
+    class BASIC(ctypes.Structure):
+        _fields_ = [("PerProcessUserTimeLimit", ctypes.c_int64), ("PerJobUserTimeLimit", ctypes.c_int64), ("LimitFlags", wintypes.DWORD),
+                    ("MinimumWorkingSetSize", ctypes.c_size_t), ("MaximumWorkingSetSize", ctypes.c_size_t), ("ActiveProcessLimit", wintypes.DWORD),
+                    ("Affinity", ctypes.c_size_t), ("PriorityClass", wintypes.DWORD), ("SchedulingClass", wintypes.DWORD)]
+
+    class EXT(ctypes.Structure):
+        _fields_ = [("Basic", BASIC), ("Io", ctypes.c_ulonglong * 6), ("ProcessMemoryLimit", ctypes.c_size_t),
+                    ("JobMemoryLimit", ctypes.c_size_t), ("PeakProcessMemoryUsed", ctypes.c_size_t), ("PeakJobMemoryUsed", ctypes.c_size_t)]
+    try:
+        k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        psapi = ctypes.WinDLL("psapi", use_last_error=True)
+        k32.GetCurrentProcess.restype = wintypes.HANDLE
+        k32.QueryInformationJobObject.argtypes = [wintypes.HANDLE, ctypes.c_int, ctypes.c_void_p, wintypes.DWORD, ctypes.c_void_p]
+        psapi.GetProcessMemoryInfo.argtypes = [wintypes.HANDLE, ctypes.c_void_p, wintypes.DWORD]
+        pmc = PMC()
+        pmc.cb = ctypes.sizeof(PMC)
+        if psapi.GetProcessMemoryInfo(k32.GetCurrentProcess(), ctypes.byref(pmc), pmc.cb):
+            out["process_peak_committed_bytes"] = int(pmc.PeakPagefileUsage)
+            out["process_committed_bytes"] = int(pmc.PagefileUsage)
+        if _JOB:
+            ext = EXT()
+            if k32.QueryInformationJobObject(_JOB, 9, ctypes.byref(ext), ctypes.sizeof(ext), None):
+                out["job_peak_committed_bytes"] = int(ext.PeakJobMemoryUsed)
+    except (OSError, AttributeError):
+        pass
+    return out

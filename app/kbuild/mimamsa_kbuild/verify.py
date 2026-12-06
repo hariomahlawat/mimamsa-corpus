@@ -27,6 +27,7 @@ from .devkeys import dev_key_id, load_dev_key
 from .errors import BuildRefused
 from .fsutil import copy_file, files_under, json_pretty, rmtree, sha256_bytes, sha256_file, write_bytes
 from .release import SIG, SUMS, sums_bytes
+from .resources import child_creationflags, child_env, stage_workers
 
 _BELOW_NORMAL = 0x4000
 
@@ -55,13 +56,22 @@ def verify_tool_for(accel_tool: Path | None) -> Path | None:
     return p if p is not None and p.is_file() else None
 
 
-def _run(tool: Path, args: list[str], threads: int | None = None, timeout: int = 7200) -> subprocess.CompletedProcess:
-    env = dict(os.environ)
+def _run(tool: Path, args: list[str], threads: int | None = None, timeout: int = 7200, env: dict | None = None,
+         creationflags: int | None = None) -> subprocess.CompletedProcess:
+    env = dict(os.environ) if env is None else dict(env)
     if threads:
         env["DOTNET_PROCESSOR_COUNT"] = str(threads)
         env["OMP_NUM_THREADS"] = str(threads)
-    flags = _BELOW_NORMAL if os.name == "nt" else 0
+    flags = creationflags if creationflags is not None else (_BELOW_NORMAL if os.name == "nt" else 0)
     return subprocess.run(["dotnet", str(tool), *args], env=env, creationflags=flags, capture_output=True, text=True, timeout=timeout)
+
+
+def b04_child(ctx, sid: str) -> tuple[dict, int]:
+    """V3 Stream A (memory): the central B04 verifier runs under the same bounds as KBuildAccel (processor count, GC heap
+    hard limit = half the build's memory budget, never server GC, the budget's priority). Before this it inherited the
+    plain environment, so its heap was bounded only by the job object."""
+    workers = stage_workers(ctx.spec, sid, ctx.budget)
+    return child_env(ctx.budget, workers), child_creationflags(ctx.budget)
 
 
 def central_b04(ctx, site: Path, bundle: Path, sid: str) -> dict:
@@ -70,7 +80,14 @@ def central_b04(ctx, site: Path, bundle: Path, sid: str) -> dict:
     if tool is None:
         return {"status": "NOT_RUN", "why": "KBuildVerify not built next to KBuildAccel (python -m mimamsa_kbuild build-accel builds both)"}
     out = ctx.build_root / f".tmp-{sid}-b04.json"
-    p = _run(tool, ["verify-accel", "--site", str(site), "--bundle", str(bundle), "--out", str(out)])
+    text_dir = ctx.build_root / f".tmp-{sid}-b04-text"   # the verifier's own disk text store, rebuilt from the site's records
+    rmtree(text_dir)
+    env, flags = b04_child(ctx, sid)
+    try:
+        p = _run(tool, ["verify-accel", "--site", str(site), "--bundle", str(bundle), "--out", str(out),
+                        "--text-store", "disk", "--text-dir", str(text_dir)], env=env, creationflags=flags)
+    finally:
+        rmtree(text_dir)
     if p.returncode not in (0, 2) or not out.is_file():
         raise BuildRefused("BUILD_TOOL_FAILED", f"KBuildVerify verify-accel exited {p.returncode}: {(p.stderr or '')[-400:]}", sid)
     ev = json.loads(out.read_text(encoding="utf-8"))

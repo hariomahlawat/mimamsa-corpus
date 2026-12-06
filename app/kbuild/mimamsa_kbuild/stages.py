@@ -13,6 +13,7 @@ into its own work directory. Nothing reads the wall clock, the host name or an a
 """
 from __future__ import annotations
 
+import gc
 import json
 import subprocess
 from pathlib import Path
@@ -833,6 +834,10 @@ def build_accelerators(ctx: BuildContext, site: Path, out: Path, sid: str, pop: 
             _refuse(issues[0].code, f"{t['table']}: {issues[0].message}", sid, _issue_list(issues))
         write_bytes(out / "accelerators" / "rows" / f"{t['table']}.jsonl", data)
         tables.append({"table": t["table"], "row_count": len(derived[t["table"]]), "rows_sha256": knowledge_rows.rows_sha256(data)})
+    # V3 Stream A (memory): the derived rows are written; release them before the .NET child starts (it shares the job's
+    # memory limit with this process). Nothing below reads them.
+    derived = data = None
+    gc.collect()
     tmp = ctx.build_root / f".tmp-{sid}-accel"
     rmtree(tmp)
     tmp.mkdir(parents=True)
@@ -1186,6 +1191,11 @@ def _verify_full(ctx: BuildContext, inp: "Inputs", bundle: Path, trust, sid: str
         if issues or sum(1 for x in data.split(b"\n") if x) != t["row_count"]:
             _refuse("KR_ROWS_REDERIVE_MISMATCH", f"{t['table']} rows fail verification", "S9", _issue_list(issues))
     checks["knowledge_rows"] = "row_file_issues, ROW_COUNTS and ROWS_REDERIVE_COMPARE pass"
+    # V3 Stream A (memory): the shipped corpus-v2 bytes, documents, receipts, accounting and candidate sets are checked
+    # above and read by nothing below; release them before the scratch import and the two .NET children (KBuildVerify,
+    # KBuildAccel), which share the job's memory limit with this process. `pop` is still needed by the rebuild.
+    ex = docs = shipped = rr = acct = decl = cs_files = cs_union = None
+    gc.collect()
     # a fresh scratch site imports the signed bundle; its own cheap rebuild of every accelerator must equal the shipped
     # bytes (full parity, stronger than the sampled checks; SOURCE_DIGEST_EQUALS_SITE included)
     scratch = ctx.build_root / ".tmp-S9-site"

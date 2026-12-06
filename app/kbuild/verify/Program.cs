@@ -32,7 +32,17 @@ void Log(string m) => Console.Error.WriteLine(m);
 try { Process.GetCurrentProcess().PriorityClass = ProcessPriorityClass.BelowNormal; } catch (Exception) { /* not permitted: the kbuild job object still caps us */ }
 var json = new JsonSerializerOptions { WriteIndented = true };
 if (args.Length == 0) { Log("usage: KBuildVerify vectors|verify-vectors|verify-accel ..."); return 1; }
-var gen = GenerationStore.Load(Arg("--site"), null, TextStoreOptions.Memory, Log, Opt("--generation"));
+// V3 Stream A (memory): `--text-store disk --text-dir <dir>` reads page and passage text on demand from the
+// generation's verified disk store (the same strings as the memory store, WP04) instead of holding the whole corpus
+// text in the GC heap. The store is always rebuilt from the site's verified records (never adopted from the bundle
+// under test) with a pinned build time. Default: memory (unchanged).
+TextStoreOptions TextOptions() => Opt("--text-store") switch
+{
+    null or "memory" => TextStoreOptions.Memory,
+    "disk" => new TextStoreOptions { Store = "disk", Dir = Arg("--text-dir"), AdoptShipped = false, BuildTimeUtc = DateTimeOffset.UnixEpoch },
+    var s => throw new ArgumentException($"--text-store must be memory or disk, not {s}"),
+};
+var gen = GenerationStore.Load(Arg("--site"), null, TextOptions(), Log, Opt("--generation"));
 int threads = IntOpt("--threads", Math.Max(1, Environment.ProcessorCount / 2));
 
 switch (args[0])
@@ -115,6 +125,7 @@ switch (args[0])
         }
         outp["status"] = ok ? "VERIFIED" : "FAILED";
         File.WriteAllText(Arg("--out"), outp.ToJsonString(json));
+        (gen.Text as IDisposable)?.Dispose();
         Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
         return ok ? 0 : 2;
     }
