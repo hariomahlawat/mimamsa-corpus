@@ -66,6 +66,22 @@ public static class VerifiedVectors
         { return null; }
     }
 
+    /// C16-RR-04: null when the installed, verified model release `modelRelease` may be scored with `emb`: its recorded
+    /// full embedder identity (MODEL_EVIDENCE.json `embedder_identity`: model, tokenizer bytes, ONNX external data,
+    /// dimension, query truncation, pooling, prefixes) equals the embedder's. Otherwise a content-free reason.
+    public static string? ReleaseIdentityProblem(SiteLayout site, string modelRelease, IPassageEmbedder emb)
+    {
+        JsonObject ev;
+        try
+        {
+            if (new GenerationCatalog(site).Model(modelRelease) is not { Verified: true }) return "the model release is not installed and verified";
+            ev = JsonNode.Parse(File.ReadAllBytes(Path.Combine(site.ModelsDir, SiteLayout.CheckId(modelRelease), ModelStaging.EvidenceFile)))!.AsObject();
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Text.Json.JsonException or InvalidOperationException or NullReferenceException or ArgumentException or FormatException or ActivationRefused)
+        { return "the model release's record or evidence is unreadable"; }
+        return ModelStaging.ServingIdentityProblem(ev[ModelStaging.IdentityKey] as JsonObject, emb);
+    }
+
     /// `modelRelease` (C16-IR97-01): when given, the scorer is built ONLY from vectors bound to that model release (its
     /// installed verified vectors, or the generation's own pack built for that release's model), and only when that
     /// release's model is `emb`'s model; otherwise null (never another installed model's vectors).
@@ -82,6 +98,9 @@ public static class VerifiedVectors
             boundSha = InstalledModelSha(site, modelRelease);
             if (boundSha is null || boundSha != emb.ModelSha256)
                 return new Result(null, $"model release {modelRelease} is not installed and verified for the embedder's model", null);
+            // C16-RR-04: and for the embedder's tokenizer, external data and query configuration
+            if (ReleaseIdentityProblem(site, modelRelease, emb) is { } why)
+                return new Result(null, $"model release {modelRelease}: {why}", null);
         }
         // A. the generation's own VECTOR_PACK, staged VERIFIED (bound by the staging marker)
         var gdir = Path.Combine(site.GenerationsDir, g.GenerationId);

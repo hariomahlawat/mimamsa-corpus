@@ -188,6 +188,25 @@ public class C16IrRr01ModelStagingRaceTests
     }
 
     [Fact]
+    public void RR01_a_crash_after_setting_aside_a_never_verified_attempt_publishes_nothing_and_leaves_nothing_behind()
+    {
+        using var c = New("rr01-aside");
+        const string id = "M-rr01-aside";
+        new GenerationCatalog(c.Site.Layout).StageModel(id, false, []);    // a never-verified attempt under the id
+        var rel = c.Rel("a", id);
+        var root = c.Site.Layout.Root;
+        ModelStaging.TestHook = (point, r) => { if (r == root && point == "new:prior-set-aside") throw new IOException("simulated crash between set-aside and publication"); };
+        Assert.Throws<IOException>(() => c.Stage(rel));
+        ModelStaging.TestHook = null;
+        Assert.Null(new GenerationCatalog(c.Site.Layout).Model(id));        // nothing verified was ever visible
+        var ok = c.Stage(rel);
+        Assert.True(ok.Ok, string.Join("; ", ok.Issues));
+        Assert.Empty(Directory.GetDirectories(ModelStaging.StagingRoot(c.Site.Layout)));   // the set-aside copy was removed under the lease
+        Assert.False(Directory.Exists(Path.Combine(c.Site.Layout.ScratchDir, "model-staging")));   // never in the journal's scratch/
+        ActivatesAndServesSemantically(c.Site, id, c.G);
+    }
+
+    [Fact]
     public void RR01_an_identical_restage_with_different_params_for_an_installed_generation_is_refused_and_changes_nothing()
     {
         using var c = New("rr01-params");

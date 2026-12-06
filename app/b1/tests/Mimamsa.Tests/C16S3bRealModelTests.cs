@@ -30,6 +30,9 @@ public class C16S3bRealModelTests
         public int Calls;
         public string ModelSha256 => inner.ModelSha256;
         public int Dim => inner.Dim;
+        // C16-RR-04: the wrapped embedder's identity, so staging checks the real tokenizer and external data it loaded
+        public string? TokenizerSha256 => inner.TokenizerSha256;
+        public IReadOnlyDictionary<string, string>? OnnxExternalDataSha256 => inner.OnnxExternalDataSha256;
         public float[] EmbedOne(string input, int maxTokens) { Interlocked.Increment(ref Calls); return inner.EmbedOne(input, maxTokens); }
         public void Dispose() => inner.Dispose();
     }

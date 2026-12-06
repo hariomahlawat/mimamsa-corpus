@@ -12,7 +12,9 @@
 //   - a slot whose (K, M) is semantic-enabled but whose model release is not the model this process embeds queries with
 //     cannot be served: its load throws MODEL_NOT_SERVABLE, so PREPARE refuses the transition (the old pair keeps
 //     serving) and a process restarted onto such a pair does not serve (fail closed) rather than score with another model;
-//   - a request uses the semantic path only when its pin allows it AND its slot carries a scorer bound to the pin's model.
+//   - a request uses the semantic path only when its pin allows it AND its slot carries a scorer bound to the pin's model;
+//   - (C16-RR-04) "the model" is the FULL embedder identity the release recorded at staging: model.onnx, tokenizer bytes,
+//     ONNX external data, dimension, query truncation, pooling and prefixes; any difference is MODEL_NOT_SERVABLE.
 using Mimamsa.Core.Activation;
 using Mimamsa.Core.ComponentVerification;
 using Mimamsa.Core.Generation;
@@ -48,6 +50,12 @@ public static class SlotModelBinding
         if (sha is null || sha != emb.ModelSha256)
             throw new ModelNotServableException(
                 $"MODEL_NOT_SERVABLE: the model release {models} (model {Short(sha)}) is not the model this process embeds queries with ({Short(emb.ModelSha256)}); it is never scored with another model");
+        // C16-RR-04: the ONNX sha alone is not the embedder. The release's recorded tokenizer bytes, ONNX external data and
+        // embedding configuration must be the process embedder's too (an identical model.onnx with another tokenizer, a
+        // wrong tokenizer override or another query configuration would embed queries outside the release's vector space).
+        if (VerifiedVectors.ReleaseIdentityProblem(site, models, emb) is { } why)
+            throw new ModelNotServableException(
+                $"MODEL_NOT_SERVABLE: the model release {models} cannot be scored by this process's embedder ({why}); it is never scored with another tokenizer or configuration");
         return models;
     }
 
