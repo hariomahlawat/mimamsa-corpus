@@ -1,0 +1,1769 @@
+{
+  "label": "baseline",
+  "record_kind": "v3_s1_retrieval_measurement",
+  "note": "Development query files only (not protected). Small sets written by one author; figures are counts on these queries, not accuracy rates. Relevance lists are known items only.",
+  "code_commit": "5bdc8e68abf564f7a1c1765f0319d4f4e90738ab",
+  "flags": [],
+  "configuration": {
+    "provision_headings": true,
+    "semantic": false,
+    "reranker": false,
+    "service_preference": null
+  },
+  "index": {
+    "engine": "memory",
+    "release_id": "R16-real-full-f8a46dfa-20261205-d4b30c9c",
+    "generation_id": "R16-real-full-f8a46dfa-20261205-d4b30c9c",
+    "documents_loaded": 4302,
+    "documents_indexed": 4297,
+    "passages": 266832,
+    "vocabulary": 126704,
+    "load_ms": 23814,
+    "index_build_ms": 30032,
+    "extras_build_ms": 1325,
+    "provision_units": null
+  },
+  "query_files": {
+    "judgment_queries_sha256": "8e1b61f6844197d1e3ca5742bc3f1625141dba62c813d055bc0ca4a0cf868560",
+    "provision_questions_sha256": "bfd29e9154eff2607a8e276cff78531cf489bab5d3b32df6f92215afede141a3"
+  },
+  "latency_note": "In-process SearchService.Search wall time, 3 timed repeats per query after one warm-up call; no HTTP, no paging. Shared development host; indicative only.",
+  "judgments": {
+    "summary": {
+      "situation": {
+        "queries": 30,
+        "first_relevant_at_1": 2,
+        "any_relevant_in_top_10": 21,
+        "any_relevant_in_top_20": 25,
+        "none_in_top_100": 2,
+        "mean_recall_at_10": 0.556,
+        "mean_recall_at_20": 0.739,
+        "mrr": 0.269
+      },
+      "name": {
+        "queries": 8,
+        "first_relevant_at_1": 7,
+        "any_relevant_in_top_10": 8,
+        "any_relevant_in_top_20": 8,
+        "none_in_top_100": 0,
+        "mean_recall_at_10": 1,
+        "mean_recall_at_20": 1,
+        "mrr": 0.906
+      }
+    },
+    "latency_ms": {
+      "p50": 48.79,
+      "p95": 146.13,
+      "max": 2961.39
+    },
+    "rows": [
+      {
+        "id": "RD01",
+        "class": "situation",
+        "ranks": {
+          "sc-2023-union-of-india-ors-2023insc265": 6,
+          "sc-2020-balkrishna-ram-2020insc26": null,
+          "sc-2015-union-of-india-ors-2015insc206": 2
+        },
+        "first_relevant_rank": 2,
+        "recall_at_10": 0.667,
+        "recall_at_20": 0.667,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "hc-ph-2015-cwp-6958-2012-phhc010887172012-1-2015-05-18",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 146.13,
+        "superseded_ranked_above_current": true
+      },
+      {
+        "id": "RD02",
+        "class": "situation",
+        "ranks": {
+          "sc-2012-union-of-india-and-ors-2012insc146": 3
+        },
+        "first_relevant_rank": 3,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2019-ex-lac-yogesh-pathania-2019insc33",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 161.84
+      },
+      {
+        "id": "RD03",
+        "class": "situation",
+        "ranks": {
+          "sc-1990-s-n-mukherjee-1990insc257": 3,
+          "sc-1968-som-datt-datta-1968insc246": 31
+        },
+        "first_relevant_rank": 3,
+        "recall_at_10": 0.5,
+        "recall_at_20": 0.5,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "act-army-1950",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 59.05
+      },
+      {
+        "id": "RD04",
+        "class": "situation",
+        "ranks": {
+          "sc-1987-ranjit-thakur-1987insc285": 4,
+          "sc-2012-chandra-kumar-chopra-2012insc231": 9
+        },
+        "first_relevant_rank": 4,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2003-union-of-india-and-ors-2003insc254",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 94.05
+      },
+      {
+        "id": "RD05",
+        "class": "situation",
+        "ranks": {
+          "sc-1999-union-of-india-1999insc242": 20,
+          "sc-1997-union-of-india-and-others-1997insc793": 10
+        },
+        "first_relevant_rank": 10,
+        "recall_at_10": 0.5,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2004-union-of-india-and-ors-2004insc205",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 82.97
+      },
+      {
+        "id": "RD06",
+        "class": "situation",
+        "ranks": {
+          "sc-2000-union-of-india-and-anr-2000insc231": 2
+        },
+        "first_relevant_rank": 2,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2024-union-of-india-ors-2024insc672",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 53.35
+      },
+      {
+        "id": "RD07",
+        "class": "situation",
+        "ranks": {
+          "sc-1987-ajmer-singh-etc-etc-1987insc142": 9
+        },
+        "first_relevant_rank": 9,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "act-bnss-2023|act-bnss-2023-alt-60d145",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 61.28
+      },
+      {
+        "id": "RD08",
+        "class": "situation",
+        "ranks": {
+          "sc-1968-som-datt-datta-1968insc246": 14,
+          "sc-1972-delhi-special-police-establish-1972insc187": 10,
+          "sc-2012-general-officer-commanding-2012insc196": 22
+        },
+        "first_relevant_rank": 10,
+        "recall_at_10": 0.333,
+        "recall_at_20": 0.667,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "hc-delhi-2009-crl-rev-p-482-2007-dlhc010838732007-1-2009-04-28",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 58.23
+      },
+      {
+        "id": "RD09",
+        "class": "situation",
+        "ranks": {
+          "sc-2010-union-of-india-ors-2010insc201": 10,
+          "sc-2010-j-s-sekhon-2010insc492": 5,
+          "sc-2008-rajiv-arora-2008insc990": 39
+        },
+        "first_relevant_rank": 5,
+        "recall_at_10": 0.667,
+        "recall_at_20": 0.667,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2018-ex-sig-man-kanhaiya-kumar-2018insc13",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 65.69
+      },
+      {
+        "id": "RD10",
+        "class": "situation",
+        "ranks": {
+          "sc-2001-union-of-india-and-ors-2001insc202": 2,
+          "sc-1985-chief-of-the-army-staff-and-ot-1985insc65": 18
+        },
+        "first_relevant_rank": 2,
+        "recall_at_10": 0.5,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2010-j-s-sekhon-2010insc492",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 47.19
+      },
+      {
+        "id": "RD11",
+        "class": "situation",
+        "ranks": {
+          "sc-1996-union-of-india-and-ors-1996insc425": 8
+        },
+        "first_relevant_rank": 8,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2003-union-of-india-and-ors-2003insc254",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 42.97
+      },
+      {
+        "id": "RD12",
+        "class": "situation",
+        "ranks": {
+          "sc-2016-union-of-india-ors-2016insc495": 3
+        },
+        "first_relevant_rank": 3,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2012-union-of-india-ors-2012insc497",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 44.88
+      },
+      {
+        "id": "RD13",
+        "class": "situation",
+        "ranks": {
+          "sc-2010-union-of-india-anr-2010insc99": 31
+        },
+        "first_relevant_rank": 31,
+        "recall_at_10": 0,
+        "recall_at_20": 0,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "act-army-1950",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 69.39
+      },
+      {
+        "id": "RD14",
+        "class": "situation",
+        "ranks": {
+          "sc-2015-veerendra-kumar-dubey-2015insc797": 2
+        },
+        "first_relevant_rank": 2,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2019-narain-singh-2019insc1064",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 32.31
+      },
+      {
+        "id": "RD15",
+        "class": "situation",
+        "ranks": {
+          "sc-2023-ex-sepoy-madan-prasad-2023insc656": 11,
+          "sc-1988-vidya-prakash-1988insc39": null
+        },
+        "first_relevant_rank": 11,
+        "recall_at_10": 0,
+        "recall_at_20": 0.5,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2017-union-of-india-and-ors-2017insc732",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 16.1
+      },
+      {
+        "id": "RD16",
+        "class": "situation",
+        "ranks": {
+          "sc-2019-amit-kumar-roy-2019insc720": 10
+        },
+        "first_relevant_rank": 10,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "rules-army-rules-1954",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 52.83
+      },
+      {
+        "id": "RD17",
+        "class": "situation",
+        "ranks": {
+          "sc-1983-r-viswan-others-1983insc60": 7,
+          "sc-1975-ous-kutilingal-achudan-nair-an-1975insc286": 22,
+          "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65": 5
+        },
+        "first_relevant_rank": 5,
+        "recall_at_10": 0.667,
+        "recall_at_20": 0.667,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "hc-ph-2024-cwp-17048-2018-phhc010877112018-1-2024-03-13",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 34.71
+      },
+      {
+        "id": "RD18",
+        "class": "situation",
+        "ranks": {
+          "sc-1997-naga-people-s-movement-of-huma-1997insc763": 2,
+          "sc-2016-extra-judicial-execution-victi-2016insc527": 1,
+          "sc-2012-general-officer-commanding-2012insc196": 3
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2016-extra-judicial-execution-victi-2016insc527",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 26.06
+      },
+      {
+        "id": "RD19",
+        "class": "situation",
+        "ranks": {
+          "sc-2013-dharamvir-singh-2013insc408": null,
+          "sc-2015-union-of-india-anr-2015insc114": null,
+          "sc-2025-bijender-singh-2025insc549": null
+        },
+        "first_relevant_rank": null,
+        "recall_at_10": 0,
+        "recall_at_20": 0,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "hc-ph-2025-cwp-25953-2025-phhc011227432025-1-2025-09-02",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 139.88
+      },
+      {
+        "id": "RD20",
+        "class": "situation",
+        "ranks": {
+          "sc-2009-secretary-ministry-of-defence-2009insc1059": 70,
+          "sc-2007-union-of-india-and-ors-2007insc446": null,
+          "sc-2005-controller-of-defence-accounts-2005insc515": null
+        },
+        "first_relevant_rank": 70,
+        "recall_at_10": 0,
+        "recall_at_20": 0,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "hc-ph-2011-lpa-57-2011-phhc010977242011-1-2011-02-03",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 114.02
+      },
+      {
+        "id": "RD21",
+        "class": "situation",
+        "ranks": {
+          "sc-2014-sukhvinder-singh-2014insc421": 12
+        },
+        "first_relevant_rank": 12,
+        "recall_at_10": 0,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "regs-the-navy-pension-regulations-1964",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 67.19
+      },
+      {
+        "id": "RD22",
+        "class": "situation",
+        "ranks": {
+          "sc-2013-veer-pal-singh-2013insc404": 13
+        },
+        "first_relevant_rank": 13,
+        "recall_at_10": 0,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2007-union-of-india-and-ors-2007insc446",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 35.04
+      },
+      {
+        "id": "RD23",
+        "class": "situation",
+        "ranks": {
+          "sc-2019-no-1466828m-ex-cfn-narsingh-ya-2019insc1121": 3,
+          "sc-2022-union-of-india-ors-2022insc731": null
+        },
+        "first_relevant_rank": 3,
+        "recall_at_10": 0.5,
+        "recall_at_20": 0.5,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "hc-ph-2013-cwp-6014-2012-phhc010876722012-1-2013-01-25",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 64.53
+      },
+      {
+        "id": "RD24",
+        "class": "situation",
+        "ranks": {
+          "sc-2008-union-of-india-ors-2008insc930": 13
+        },
+        "first_relevant_rank": 13,
+        "recall_at_10": 0,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "hc-delhi-2025-w-p-c-6466-2019-dlhc010261742019-1-2025-05-19",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 47.06
+      },
+      {
+        "id": "RD25",
+        "class": "situation",
+        "ranks": {
+          "sc-1994-union-of-india-and-ors-1994insc583": 2
+        },
+        "first_relevant_rank": 2,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2011-union-of-india-ors-2011insc672",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 83.27
+      },
+      {
+        "id": "RD26",
+        "class": "situation",
+        "ranks": {
+          "sc-2020-the-secretary-ministry-of-defe-2020insc198": 7,
+          "sc-2020-union-of-india-ors-2020insc300": 12,
+          "sc-2021-lt-col-nitisha-ors-2021insc210": 14
+        },
+        "first_relevant_rank": 7,
+        "recall_at_10": 0.333,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "hc-delhi-2018-w-p-c-10498-2015-dlhc015368942015-1-2018-01-05",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 66.1
+      },
+      {
+        "id": "RD27",
+        "class": "situation",
+        "ranks": {
+          "sc-2021-lt-col-nitisha-ors-2021insc210": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2021-lt-col-nitisha-ors-2021insc210",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 53.42
+      },
+      {
+        "id": "RD28",
+        "class": "situation",
+        "ranks": {
+          "sc-2019-air-commodore-naveen-jain-2019insc1120": 35,
+          "sc-2019-lt-gen-ravi-dastane-avsm-vsm-2019insc301": null
+        },
+        "first_relevant_rank": 35,
+        "recall_at_10": 0,
+        "recall_at_20": 0,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "hc-delhi-2023-w-p-c-11613-2023-dlhc010345032023-1-2023-09-22",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 27.87
+      },
+      {
+        "id": "RD29",
+        "class": "situation",
+        "ranks": {
+          "sc-2002-union-of-india-and-ors-2002insc224": 2
+        },
+        "first_relevant_rank": 2,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2022-vijay-madanlal-choudhary-ors-2022insc757",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 53.18
+      },
+      {
+        "id": "RD30",
+        "class": "situation",
+        "ranks": {
+          "sc-2011-k-j-s-buttar-2011insc249": null
+        },
+        "first_relevant_rank": null,
+        "recall_at_10": 0,
+        "recall_at_20": 0,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2007-p-k-kapur-2007insc89",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 49.36
+      },
+      {
+        "id": "RN01",
+        "class": "name",
+        "ranks": {
+          "sc-2023-union-of-india-ors-2023insc265": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "identifier",
+        "top1": "sc-2023-union-of-india-ors-2023insc265",
+        "tier_of_first_hit": "case_name",
+        "median_ms": 1.35
+      },
+      {
+        "id": "RN02",
+        "class": "name",
+        "ranks": {
+          "sc-2015-union-of-india-ors-2015insc206": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "identifier",
+        "top1": "sc-2015-union-of-india-ors-2015insc206",
+        "tier_of_first_hit": "case_name",
+        "median_ms": 12.84
+      },
+      {
+        "id": "RN03",
+        "class": "name",
+        "ranks": {
+          "sc-2013-dharamvir-singh-2013insc408": 4
+        },
+        "first_relevant_rank": 4,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "identifier",
+        "top1": "hc-delhi-2026-w-p-c-1181-2025-dlhc011038082024-1-2026-04-20",
+        "tier_of_first_hit": "case_name",
+        "median_ms": 38.48
+      },
+      {
+        "id": "RN04",
+        "class": "name",
+        "ranks": {
+          "sc-1987-ranjit-thakur-1987insc285": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "identifier",
+        "top1": "sc-1987-ranjit-thakur-1987insc285",
+        "tier_of_first_hit": "case_name",
+        "median_ms": 2.29
+      },
+      {
+        "id": "RN05",
+        "class": "name",
+        "ranks": {
+          "sc-2016-union-of-india-ors-2016insc495": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "identifier",
+        "top1": "sc-2016-union-of-india-ors-2016insc495",
+        "tier_of_first_hit": "case_name",
+        "median_ms": 19.06
+      },
+      {
+        "id": "RN06",
+        "class": "name",
+        "ranks": {
+          "sc-2015-veerendra-kumar-dubey-2015insc797": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "identifier",
+        "top1": "sc-2015-veerendra-kumar-dubey-2015insc797",
+        "tier_of_first_hit": "case_name",
+        "median_ms": 10.13
+      },
+      {
+        "id": "RN07",
+        "class": "name",
+        "ranks": {
+          "sc-2020-the-secretary-ministry-of-defe-2020insc198": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "identifier",
+        "top1": "sc-2020-the-secretary-ministry-of-defe-2020insc198",
+        "tier_of_first_hit": "case_name",
+        "median_ms": 0.93
+      },
+      {
+        "id": "RN08",
+        "class": "name",
+        "ranks": {
+          "sc-1996-union-of-india-and-ors-1996insc425": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "identifier",
+        "top1": "sc-1996-union-of-india-and-ors-1996insc425",
+        "tier_of_first_hit": "case_name",
+        "median_ms": 2.72
+      }
+    ]
+  },
+  "provisions": {
+    "unit_note": "passages_type_filter: the application's passage results with the type filter act+rules; each Army Act / Army Rules passage is attributed to every provision it overlaps (ProvisionSegmenter), in hit order. provision_index (S3): the provision result list; _army_only drops units of other instruments.",
+    "summary": {
+      "passages_type_filter": {
+        "questions": 36,
+        "gold_elements": 122,
+        "gold_found_at_5": 29,
+        "gold_found_at_10": 43,
+        "gold_found_at_20": 57,
+        "first_gold_at_1": 12,
+        "no_gold_in_top_20": 9,
+        "mean_recall_at_5": 0.266,
+        "mean_recall_at_10": 0.354,
+        "mean_recall_at_20": 0.468,
+        "mrr": 0.466
+      }
+    },
+    "latency_ms": {
+      "p50": 24.56,
+      "p95": 67.36,
+      "max": 163.26
+    },
+    "rows": [
+      {
+        "id": "MQ01",
+        "area": "summary_powers",
+        "gold": [
+          "s.39",
+          "s.80",
+          "s.82",
+          "r.22",
+          "s.91",
+          "s.92",
+          "s.97",
+          "r.195"
+        ],
+        "median_ms": 20.69,
+        "unfiltered_first_gold_passage_rank": 29,
+        "passages_type_filter": {
+          "ranks": {
+            "s.39": 2,
+            "s.80": 25,
+            "s.82": 82,
+            "r.22": 29,
+            "s.91": 6,
+            "s.92": null,
+            "s.97": null,
+            "r.195": 3
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 2,
+          "found_at_10": 3,
+          "found_at_20": 3,
+          "top5": [
+            "s.143",
+            "s.39",
+            "r.195",
+            "r.192",
+            "r.193"
+          ]
+        }
+      },
+      {
+        "id": "MQ02",
+        "area": "court_of_inquiry",
+        "gold": [
+          "s.38",
+          "s.39",
+          "s.106",
+          "r.183",
+          "s.104",
+          "s.105",
+          "s.142"
+        ],
+        "median_ms": 11.92,
+        "unfiltered_first_gold_passage_rank": 9,
+        "passages_type_filter": {
+          "ranks": {
+            "s.38": 24,
+            "s.39": 3,
+            "s.106": 7,
+            "r.183": 2,
+            "s.104": null,
+            "s.105": 6,
+            "s.142": 29
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 2,
+          "found_at_10": 4,
+          "found_at_20": 4,
+          "top5": [
+            "r.195",
+            "r.183",
+            "s.39",
+            "s.138",
+            "s.139"
+          ]
+        }
+      },
+      {
+        "id": "MQ03",
+        "area": "arrest_custody",
+        "gold": [
+          "s.101",
+          "s.102",
+          "s.103",
+          "r.27"
+        ],
+        "median_ms": 17.03,
+        "unfiltered_first_gold_passage_rank": 218,
+        "passages_type_filter": {
+          "ranks": {
+            "s.101": 68,
+            "s.102": null,
+            "s.103": null,
+            "r.27": 12
+          },
+          "first_gold_rank": 12,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 1,
+          "top5": [
+            "r.79",
+            "r.30",
+            "r.122",
+            "r.123",
+            "r.56"
+          ]
+        }
+      },
+      {
+        "id": "MQ04",
+        "area": "summary_powers",
+        "gold": [
+          "s.41",
+          "s.84",
+          "s.85",
+          "r.26",
+          "s.87",
+          "s.88"
+        ],
+        "median_ms": 11.46,
+        "unfiltered_first_gold_passage_rank": 1,
+        "passages_type_filter": {
+          "ranks": {
+            "s.41": null,
+            "s.84": 20,
+            "s.85": 21,
+            "r.26": 1,
+            "s.87": null,
+            "s.88": null
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 2,
+          "top5": [
+            "r.26",
+            "s.45",
+            "s.46",
+            "s.120",
+            "s.119"
+          ]
+        }
+      },
+      {
+        "id": "MQ05",
+        "area": "hearing_summary_of_evidence",
+        "gold": [
+          "r.23",
+          "r.24",
+          "r.22"
+        ],
+        "median_ms": 44.94,
+        "unfiltered_first_gold_passage_rank": 1,
+        "passages_type_filter": {
+          "ranks": {
+            "r.23": 1,
+            "r.24": 12,
+            "r.22": 11
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 3,
+          "top5": [
+            "r.23",
+            "r.54",
+            "r.37",
+            "r.116",
+            "r.26"
+          ]
+        }
+      },
+      {
+        "id": "MQ06",
+        "area": "court_of_inquiry",
+        "gold": [
+          "s.89",
+          "r.186",
+          "s.54",
+          "s.106"
+        ],
+        "median_ms": 5.44,
+        "unfiltered_first_gold_passage_rank": 1,
+        "passages_type_filter": {
+          "ranks": {
+            "s.89": 4,
+            "r.186": 2,
+            "s.54": null,
+            "s.106": null
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 2,
+          "found_at_10": 2,
+          "found_at_20": 2,
+          "top5": [
+            "r.185",
+            "r.186",
+            "s.88",
+            "s.89",
+            "r.184"
+          ]
+        }
+      },
+      {
+        "id": "MQ07",
+        "area": "limitation_jurisdiction",
+        "gold": [
+          "s.69",
+          "s.70",
+          "s.125",
+          "s.126",
+          "s.104",
+          "s.105"
+        ],
+        "median_ms": 16.34,
+        "unfiltered_first_gold_passage_rank": 4,
+        "passages_type_filter": {
+          "ranks": {
+            "s.69": null,
+            "s.70": null,
+            "s.125": null,
+            "s.126": null,
+            "s.104": 1,
+            "s.105": 2
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 2,
+          "found_at_10": 2,
+          "found_at_20": 2,
+          "top5": [
+            "s.104",
+            "s.105",
+            "r.30",
+            "r.185",
+            "r.186"
+          ]
+        }
+      },
+      {
+        "id": "MQ08",
+        "area": "summary_powers",
+        "gold": [
+          "s.75",
+          "s.76",
+          "s.77",
+          "s.80",
+          "r.172"
+        ],
+        "median_ms": 63.5,
+        "unfiltered_first_gold_passage_rank": 12,
+        "passages_type_filter": {
+          "ranks": {
+            "s.75": 8,
+            "s.76": 9,
+            "s.77": 10,
+            "s.80": 19,
+            "r.172": null
+          },
+          "first_gold_rank": 8,
+          "found_at_5": 0,
+          "found_at_10": 3,
+          "found_at_20": 4,
+          "top5": [
+            "r.192",
+            "r.193",
+            "r.27",
+            "r.124",
+            "s.87"
+          ]
+        }
+      },
+      {
+        "id": "MQ09",
+        "area": "summary_court_martial",
+        "gold": [
+          "s.40",
+          "s.116",
+          "s.120",
+          "r.22",
+          "r.106",
+          "r.130"
+        ],
+        "median_ms": 42.59,
+        "unfiltered_first_gold_passage_rank": 3,
+        "passages_type_filter": {
+          "ranks": {
+            "s.40": null,
+            "s.116": 10,
+            "s.120": 1,
+            "r.22": 11,
+            "r.106": 35,
+            "r.130": 54
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 2,
+          "found_at_20": 3,
+          "top5": [
+            "s.120",
+            "r.39",
+            "r.200",
+            "r.201",
+            "s.161"
+          ]
+        }
+      },
+      {
+        "id": "MQ10",
+        "area": "court_of_inquiry",
+        "gold": [
+          "r.177",
+          "r.179",
+          "r.180",
+          "r.182",
+          "r.184"
+        ],
+        "median_ms": 76.41,
+        "unfiltered_first_gold_passage_rank": 158,
+        "passages_type_filter": {
+          "ranks": {
+            "r.177": 18,
+            "r.179": 17,
+            "r.180": 3,
+            "r.182": 2,
+            "r.184": 9
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 2,
+          "found_at_10": 3,
+          "found_at_20": 5,
+          "top5": [
+            "r.181",
+            "r.182",
+            "r.180",
+            "r.40",
+            "r.41"
+          ]
+        }
+      },
+      {
+        "id": "MQ11",
+        "area": "administrative_discharge",
+        "gold": [
+          "r.13",
+          "r.17",
+          "s.20",
+          "s.22",
+          "s.23"
+        ],
+        "median_ms": 66.15,
+        "unfiltered_first_gold_passage_rank": 252,
+        "passages_type_filter": {
+          "ranks": {
+            "r.13": 1,
+            "r.17": 29,
+            "s.20": 37,
+            "s.22": null,
+            "s.23": 7
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 2,
+          "found_at_20": 2,
+          "top5": [
+            "r.13",
+            "s.35",
+            "r.14",
+            "r.22",
+            "r.23"
+          ]
+        }
+      },
+      {
+        "id": "MQ12",
+        "area": "limitation_jurisdiction",
+        "gold": [
+          "s.122",
+          "s.123"
+        ],
+        "median_ms": 43.56,
+        "unfiltered_first_gold_passage_rank": null,
+        "passages_type_filter": {
+          "ranks": {
+            "s.122": 30,
+            "s.123": 44
+          },
+          "first_gold_rank": 30,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "s.119",
+            "s.120",
+            "s.42",
+            "s.43",
+            "r.35"
+          ]
+        }
+      },
+      {
+        "id": "MQ13",
+        "area": "summary_powers",
+        "gold": [
+          "s.48",
+          "s.80",
+          "s.81",
+          "r.22"
+        ],
+        "median_ms": 24.23,
+        "unfiltered_first_gold_passage_rank": 52,
+        "passages_type_filter": {
+          "ranks": {
+            "s.48": 6,
+            "s.80": 30,
+            "s.81": null,
+            "r.22": 65
+          },
+          "first_gold_rank": 6,
+          "found_at_5": 0,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.200",
+            "r.201",
+            "s.27",
+            "s.28",
+            "r.13"
+          ]
+        }
+      },
+      {
+        "id": "MQ14",
+        "area": "summary_powers",
+        "gold": [
+          "s.26",
+          "s.47"
+        ],
+        "median_ms": 24.89,
+        "unfiltered_first_gold_passage_rank": null,
+        "passages_type_filter": {
+          "ranks": {
+            "s.26": 25,
+            "s.47": null
+          },
+          "first_gold_rank": 25,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "s.83",
+            "s.84",
+            "r.39",
+            "r.13",
+            "r.46"
+          ]
+        }
+      },
+      {
+        "id": "MQ15",
+        "area": "summary_powers",
+        "gold": [
+          "s.91",
+          "s.94",
+          "s.54",
+          "s.25",
+          "r.205"
+        ],
+        "median_ms": 33.71,
+        "unfiltered_first_gold_passage_rank": 4,
+        "passages_type_filter": {
+          "ranks": {
+            "s.91": 1,
+            "s.94": 22,
+            "s.54": null,
+            "s.25": 79,
+            "r.205": 26
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "s.91",
+            "s.90",
+            "r.183",
+            "s.80",
+            "r.56"
+          ]
+        }
+      },
+      {
+        "id": "MQ16",
+        "area": "summary_court_martial",
+        "gold": [
+          "r.129"
+        ],
+        "median_ms": 21.64,
+        "unfiltered_first_gold_passage_rank": 1,
+        "passages_type_filter": {
+          "ranks": {
+            "r.129": 3
+          },
+          "first_gold_rank": 3,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.127",
+            "r.128",
+            "r.129",
+            "r.164",
+            "s.117"
+          ]
+        }
+      },
+      {
+        "id": "MQ17",
+        "area": "summary_court_martial",
+        "gold": [
+          "s.116",
+          "r.109"
+        ],
+        "median_ms": 30.23,
+        "unfiltered_first_gold_passage_rank": 5,
+        "passages_type_filter": {
+          "ranks": {
+            "s.116": 3,
+            "r.109": 15
+          },
+          "first_gold_rank": 3,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 2,
+          "top5": [
+            "s.114",
+            "s.115",
+            "s.116",
+            "r.107",
+            "r.22"
+          ]
+        }
+      },
+      {
+        "id": "MQ18",
+        "area": "summary_court_martial",
+        "gold": [
+          "r.115",
+          "r.116"
+        ],
+        "median_ms": 45.53,
+        "unfiltered_first_gold_passage_rank": 456,
+        "passages_type_filter": {
+          "ranks": {
+            "r.115": 47,
+            "r.116": 87
+          },
+          "first_gold_rank": 47,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "s.139",
+            "s.132",
+            "s.133",
+            "s.138",
+            "s.59"
+          ]
+        }
+      },
+      {
+        "id": "MQ19",
+        "area": "summary_court_martial",
+        "gold": [
+          "s.120",
+          "s.161",
+          "s.162",
+          "r.133"
+        ],
+        "median_ms": 20.04,
+        "unfiltered_first_gold_passage_rank": 1,
+        "passages_type_filter": {
+          "ranks": {
+            "s.120": 7,
+            "s.161": 1,
+            "s.162": 2,
+            "r.133": 9
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 2,
+          "found_at_10": 4,
+          "found_at_20": 4,
+          "top5": [
+            "s.161",
+            "s.162",
+            "s.132",
+            "s.133",
+            "r.145"
+          ]
+        }
+      },
+      {
+        "id": "MQ20",
+        "area": "summary_court_martial",
+        "gold": [
+          "s.164",
+          "s.162",
+          "s.163"
+        ],
+        "median_ms": 19.91,
+        "unfiltered_first_gold_passage_rank": 1,
+        "passages_type_filter": {
+          "ranks": {
+            "s.164": 26,
+            "s.162": 2,
+            "s.163": 57
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "s.161",
+            "s.162",
+            "r.131",
+            "r.132",
+            "s.182"
+          ]
+        }
+      },
+      {
+        "id": "MQ21",
+        "area": "court_of_inquiry",
+        "gold": [
+          "r.181",
+          "r.182"
+        ],
+        "median_ms": 37.54,
+        "unfiltered_first_gold_passage_rank": 1,
+        "passages_type_filter": {
+          "ranks": {
+            "r.181": 1,
+            "r.182": 2
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 2,
+          "found_at_10": 2,
+          "found_at_20": 2,
+          "top5": [
+            "r.181",
+            "r.182",
+            "s.131",
+            "r.58",
+            "r.21"
+          ]
+        }
+      },
+      {
+        "id": "MQ22",
+        "area": "court_of_inquiry",
+        "gold": [
+          "r.177",
+          "r.178"
+        ],
+        "median_ms": 44,
+        "unfiltered_first_gold_passage_rank": 2,
+        "passages_type_filter": {
+          "ranks": {
+            "r.177": 1,
+            "r.178": 2
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 2,
+          "found_at_10": 2,
+          "found_at_20": 2,
+          "top5": [
+            "r.177",
+            "r.178",
+            "r.151",
+            "r.152",
+            "r.153"
+          ]
+        }
+      },
+      {
+        "id": "MQ23",
+        "area": "limitation_jurisdiction",
+        "gold": [
+          "s.105",
+          "s.38",
+          "s.122",
+          "s.106"
+        ],
+        "median_ms": 15.63,
+        "unfiltered_first_gold_passage_rank": null,
+        "passages_type_filter": {
+          "ranks": {
+            "s.105": 39,
+            "s.38": 28,
+            "s.122": null,
+            "s.106": 58
+          },
+          "first_gold_rank": 28,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "s.54",
+            "r.187",
+            "s.55",
+            "r.16A",
+            "r.111"
+          ]
+        }
+      },
+      {
+        "id": "MQ24",
+        "area": "arrest_custody",
+        "gold": [
+          "s.103",
+          "r.27",
+          "s.102"
+        ],
+        "median_ms": 19.98,
+        "unfiltered_first_gold_passage_rank": 6,
+        "passages_type_filter": {
+          "ranks": {
+            "s.103": null,
+            "r.27": 1,
+            "s.102": null
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.27",
+            "r.89",
+            "r.54",
+            "r.37",
+            "r.77"
+          ]
+        }
+      },
+      {
+        "id": "MQ25",
+        "area": "arrest_custody",
+        "gold": [
+          "s.101"
+        ],
+        "median_ms": 20.34,
+        "unfiltered_first_gold_passage_rank": null,
+        "passages_type_filter": {
+          "ranks": {
+            "s.101": 59
+          },
+          "first_gold_rank": 59,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "r.13",
+            "s.3",
+            "r.107",
+            "r.142",
+            "s.83"
+          ]
+        }
+      },
+      {
+        "id": "MQ26",
+        "area": "arrest_custody",
+        "gold": [
+          "s.49",
+          "s.51"
+        ],
+        "median_ms": 14.52,
+        "unfiltered_first_gold_passage_rank": 96,
+        "passages_type_filter": {
+          "ranks": {
+            "s.49": 10,
+            "s.51": 96
+          },
+          "first_gold_rank": 10,
+          "found_at_5": 0,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "s.34",
+            "s.35",
+            "s.36",
+            "s.177",
+            "s.178"
+          ]
+        }
+      },
+      {
+        "id": "MQ27",
+        "area": "hearing_summary_of_evidence",
+        "gold": [
+          "r.22"
+        ],
+        "median_ms": 18.77,
+        "unfiltered_first_gold_passage_rank": 17,
+        "passages_type_filter": {
+          "ranks": {
+            "r.22": 2
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.21",
+            "r.22",
+            "r.179",
+            "r.33",
+            "r.56"
+          ]
+        }
+      },
+      {
+        "id": "MQ28",
+        "area": "hearing_summary_of_evidence",
+        "gold": [
+          "r.24",
+          "r.23",
+          "r.22"
+        ],
+        "median_ms": 30.07,
+        "unfiltered_first_gold_passage_rank": 6,
+        "passages_type_filter": {
+          "ranks": {
+            "r.24": 48,
+            "r.23": 1,
+            "r.22": 10
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 2,
+          "found_at_20": 2,
+          "top5": [
+            "r.23",
+            "r.33",
+            "r.58",
+            "r.26",
+            "r.183"
+          ]
+        }
+      },
+      {
+        "id": "MQ29",
+        "area": "hearing_summary_of_evidence",
+        "gold": [
+          "r.28",
+          "r.29",
+          "r.30",
+          "r.31"
+        ],
+        "median_ms": 18.32,
+        "unfiltered_first_gold_passage_rank": 6,
+        "passages_type_filter": {
+          "ranks": {
+            "r.28": 1,
+            "r.29": 88,
+            "r.30": 12,
+            "r.31": 78
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 2,
+          "top5": [
+            "r.28",
+            "s.56",
+            "s.141",
+            "s.142",
+            "r.137"
+          ]
+        }
+      },
+      {
+        "id": "MQ30",
+        "area": "administrative_discharge",
+        "gold": [
+          "s.20",
+          "r.17"
+        ],
+        "median_ms": 33.84,
+        "unfiltered_first_gold_passage_rank": 21,
+        "passages_type_filter": {
+          "ranks": {
+            "s.20": null,
+            "r.17": 3
+          },
+          "first_gold_rank": 3,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.14",
+            "s.91",
+            "r.17",
+            "r.16C",
+            "s.123"
+          ]
+        }
+      },
+      {
+        "id": "MQ31",
+        "area": "administrative_discharge",
+        "gold": [
+          "s.43",
+          "s.44"
+        ],
+        "median_ms": 11.95,
+        "unfiltered_first_gold_passage_rank": null,
+        "passages_type_filter": {
+          "ranks": {
+            "s.43": null,
+            "s.44": null
+          },
+          "first_gold_rank": null,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "r.7",
+            "r.187",
+            "r.13",
+            "r.18",
+            "r.14"
+          ]
+        }
+      },
+      {
+        "id": "MQ32",
+        "area": "administrative_discharge",
+        "gold": [
+          "s.23",
+          "r.12",
+          "r.11"
+        ],
+        "median_ms": 56.25,
+        "unfiltered_first_gold_passage_rank": null,
+        "passages_type_filter": {
+          "ranks": {
+            "s.23": 88,
+            "r.12": null,
+            "r.11": null
+          },
+          "first_gold_rank": 88,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "r.33",
+            "r.79",
+            "r.14",
+            "r.145",
+            "r.48"
+          ]
+        }
+      },
+      {
+        "id": "MQ33",
+        "area": "limitation_jurisdiction",
+        "gold": [
+          "s.123",
+          "s.122"
+        ],
+        "median_ms": 26.66,
+        "unfiltered_first_gold_passage_rank": null,
+        "passages_type_filter": {
+          "ranks": {
+            "s.123": 20,
+            "s.122": 46
+          },
+          "first_gold_rank": 20,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 1,
+          "top5": [
+            "r.27",
+            "r.109",
+            "s.1",
+            "s.2",
+            "r.9"
+          ]
+        }
+      },
+      {
+        "id": "MQ34",
+        "area": "limitation_jurisdiction",
+        "gold": [
+          "s.121",
+          "r.53"
+        ],
+        "median_ms": 31.47,
+        "unfiltered_first_gold_passage_rank": null,
+        "passages_type_filter": {
+          "ranks": {
+            "s.121": null,
+            "r.53": null
+          },
+          "first_gold_rank": null,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "s.7",
+            "s.8",
+            "s.6",
+            "s.123",
+            "s.124"
+          ]
+        }
+      },
+      {
+        "id": "MQ35",
+        "area": "limitation_jurisdiction",
+        "gold": [
+          "s.70",
+          "s.69",
+          "s.125"
+        ],
+        "median_ms": 6.53,
+        "unfiltered_first_gold_passage_rank": 140,
+        "passages_type_filter": {
+          "ranks": {
+            "s.70": 14,
+            "s.69": 13,
+            "s.125": 20
+          },
+          "first_gold_rank": 13,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 3,
+          "top5": [
+            "s.117",
+            "s.118",
+            "r.109",
+            "r.110",
+            "r.45"
+          ]
+        }
+      },
+      {
+        "id": "MQ36",
+        "area": "limitation_jurisdiction",
+        "gold": [
+          "s.125",
+          "s.126"
+        ],
+        "median_ms": 44.08,
+        "unfiltered_first_gold_passage_rank": null,
+        "passages_type_filter": {
+          "ranks": {
+            "s.125": 82,
+            "s.126": 97
+          },
+          "first_gold_rank": 82,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "s.104",
+            "s.105",
+            "s.88",
+            "s.89",
+            "r.200"
+          ]
+        }
+      }
+    ]
+  },
+  "segmentation": {
+    "act-army-1950": {
+      "units": 196,
+      "omitted_units": 5,
+      "highest_number": 194,
+      "numbers_not_found": [],
+      "units_with_notes": 0
+    },
+    "rules-army-rules-1954": {
+      "units": 215,
+      "omitted_units": 0,
+      "highest_number": 205,
+      "numbers_not_found": [],
+      "units_with_notes": 158
+    }
+  }
+}
