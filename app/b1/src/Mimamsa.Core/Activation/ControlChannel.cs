@@ -268,9 +268,10 @@ public sealed class PipeParticipantLink : IParticipantLink, IDisposable
         var hello = ReadLine() ?? throw new ParticipantUnavailableException("no HELLO");
         var h = JsonNode.Parse(hello)!.AsObject();
         if ((string?)h["type"] != "HELLO" || (string?)h["session"] is not { Length: 64 } s) throw new ParticipantUnavailableException("bad HELLO");
-        // C16-IR97-03: an older participant (no protocol version, or below this tool's) is refused before any message
+        // C16-IR97-03: a participant speaking any other protocol version is refused before any message: an older one
+        // (no version, or below this tool's) and, since no compatibility is negotiated, a newer one too (re-review (b)).
         int peer = h["protocol"] is JsonValue pv && pv.TryGetValue<int>(out var n) ? n : 1;
-        if (peer < ControlChannelOptions.Protocol)
+        if (peer != ControlChannelOptions.Protocol)
         {
             Close();
             throw new ParticipantProtocolMismatchException($"PARTICIPANT_PROTOCOL_MISMATCH: the participant speaks B06 channel protocol {peer}, this tool requires {ControlChannelOptions.Protocol} (PREPARE); upgrade the web application and the activation tool together");

@@ -26,6 +26,17 @@ The **activation tool** is the only journal writer. Exclusion acceptance takes t
 - **Contention.** A live holder blocks other writers (`LOCK_CONTENDED`).
 - **Takeover.** A dead holder, or one whose heartbeat is older than `lock_stale_after_seconds` (configurable), is taken over with epoch + 1.
 - **After takeover.** The new writer must `recover()` before any transition. The old writer's transitions are refused (`NOT_LOCK_HOLDER`).
+- **A writer that loses the lock mid-transaction** (C16-IR101-01, re-review (b)). After BEGIN, a writer that can no longer journal ABORTED or DECIDED does not report the transaction as aborted: it refuses with `RECOVERY_REQUIRED` ("left in flight"). The journal holds BEGIN only and the site is not OPEN; the next lock holder's `recover()` rolls the transaction back.
+- **Keep-alive.** While the tool waits on PREPARE, ENTER_SWITCHING and the evidence re-validation, a keep-alive thread beats the heartbeat; every beat is an ordinary authorised heartbeat. The first failed beat is latched. A failure latched before BEGIN prevents BEGIN: it is re-checked inside the guard that writes BEGIN. A failure latched after BEGIN aborts the transaction.
+- **Writer poisoned (stuck heartbeat)** (C16-IR101-02, re-review). A beat that does not return within its bound (the first beat included) leaves the writer **poisoned**. Typically such a beat is blocked in database lock verification or in I/O while holding `LOCK.guard`. Threads are never aborted, so the stuck beat may keep `LOCK.guard` and the database session.
+  - From then on the writer makes no authorised action; it fails with `WRITER_POISONED` without waiting on the guard. It writes no further heartbeat, so its record goes stale, and it never disposes its database lock or lease file under the running beat.
+  - The activation tool reports `WRITER_POISONED` and exits with **exit code 4**. The process is the unit of recovery.
+  - **Operator procedure:**
+    1. Make sure the tool process has ended. If it has not exited (for example, it is hung in the OS), terminate it: `Stop-Process` / `kill -9`.
+    2. The OS releases `LOCK.guard`, the lease file and the database session.
+    3. Run the tool again (`status`, then `recover`). It takes the lock over once the old heartbeat is older than `lock_stale_after_seconds`, and recovers any transaction left in flight.
+    4. Nothing else needs repair. Do not delete lock files by hand.
+  - Process-level test: `C16RrActivationTests.IR101_02e_…` (a host process with a stuck beat blocks the site until it is killed; another writer then takes over, recovers and activates).
 
 ## 3. Local authenticated control channel (activation tool ↔ web service)
 
@@ -160,12 +171,20 @@ at once (the .NET default), so every scenario trace is byte-identical.
 | Protocol | Messages | Shipped in |
 | --- | --- | --- |
 | 1 | HELLO (no `protocol` field), ENTER_SWITCHING, OPEN, PING, QUERY_PINS | C16 Stages 1–2 |
-| 2 | adds `protocol: 2` and `capabilities: ["PREPARE"]` in HELLO; PREPARE / PREPARED; **ENTER_SWITCHING only for the transaction most recently PREPARED** | C16 Stage 3 onward |
+| 2 | adds `protocol: 2` and `capabilities: ["PREPARE"]` in HELLO; PREPARE / PREPARED; **ENTER_SWITCHING only for the transaction most recently PREPARED, under the same lock epoch** (C16-RR-05) | C16 Stage 3 onward |
 
 | Tool / web participant | Protocol 1 web | Protocol 2 web |
 | --- | --- | --- |
 | **Protocol 1 tool** | works (Stage 1–2 behaviour) | **refused**: the participant answers ENTER_SWITCHING with `PARTICIPANT_NOT_PREPARED` (the tool reports `PARTICIPANT_UNAVAILABLE`); before BEGIN, so nothing is journaled and admission never stops |
 | **Protocol 2 tool** | **refused**: the tool reads HELLO, finds no protocol 2, and refuses with `PARTICIPANT_PROTOCOL_MISMATCH` before sending any message; nothing is journaled | works |
+
+**Future versions** (C16-IR97-03, re-review (b)). The tool accepts exactly its own protocol version. A participant that announces any other version is refused with `PARTICIPANT_PROTOCOL_MISMATCH` before any message is sent. This applies to a newer version too, because no compatibility is negotiated.
+
+**Preparation binding** (C16-RR-05). The participant keeps at most one preparation, bound to the lock epoch, the transaction, the target pair and the serving head at PREPARE time.
+- After the (possibly slow) load, the epoch is re-checked. A PREPARE whose epoch was superseded meanwhile is refused (`STALE_EPOCH`) and replaces nothing.
+- ENTER_SWITCHING is accepted only for the same epoch and transaction, with the serving head unchanged.
+- The preparation is used once. It is cleared by a newer PREPARE, a lock-epoch advance, OPEN, a reload and a lost channel.
+- A request for another transaction does not consume it.
 
 **Upgrade requirement.** The activation tool (`Mimamsa.Activation`) and the web application are one application release
 and are upgraded together while no transition is in progress (the site OPEN, no writer holding the lock). There is no

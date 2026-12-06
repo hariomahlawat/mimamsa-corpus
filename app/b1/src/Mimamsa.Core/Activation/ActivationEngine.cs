@@ -271,6 +271,7 @@ public sealed class ActivationEngine : IDisposable
         if (target is not ("KNOWLEDGE" or "MODELS")) throw new ActivationRefused("INVALID_TARGET", "target must be KNOWLEDGE or MODELS");
         if (action is not ("ACTIVATE" or "ROLLBACK" or "RESTORE")) throw new ActivationRefused("INVALID_ACTION", "action");
         SiteLayout.CheckId(to);
+        Lease.ThrowIfPoisoned();
         if (!Lease.IsHolder()) throw new ActivationRefused("NOT_LOCK_HOLDER", "this writer does not hold the activation lock");
         var j = ReadJournal();
         HealthyExclusions();
@@ -317,8 +318,13 @@ public sealed class ActivationEngine : IDisposable
             try
             {
                 keep.ThrowIfFailed();
+                Step("PRE_BEGIN");
                 Lease.Authorised(() =>
                 {
+                    // C16-IR101-01 (re-review (a)): checked again INSIDE the guard that writes BEGIN. A beat that failed
+                    // after the check above is latched before this point (a beat runs under this same guard), so a
+                    // failure latched before BEGIN always prevents BEGIN; one latched after BEGIN aborts below.
+                    keep.ThrowIfFailed();
                     _s.WriteMarker(SiteState.SWITCHING);
                     Step("BEGIN:marker");
                     var jj = ActivationJournal.Read(_s.JournalPath);
@@ -341,16 +347,27 @@ public sealed class ActivationEngine : IDisposable
             if (keep.Failure is { } kf) { why = $"the writer keep-alive failed ({kf.Code}): {kf.Message}"; abortCode = "KEEPALIVE_FAILED"; }
             if (why is not null)
             {
-                Lease.Authorised(() =>
+                try
                 {
-                    ActivationJournal.Append(_s.JournalPath, ActivationJournal.Read(_s.JournalPath), txn, "ABORTED", Lease.WriterId, Lease.Epoch);
-                    CleanupScratch(txn);
-                    _s.WriteMarker(SiteState.OPEN);
-                });
+                    Lease.Authorised(() =>
+                    {
+                        ActivationJournal.Append(_s.JournalPath, ActivationJournal.Read(_s.JournalPath), txn, "ABORTED", Lease.WriterId, Lease.Epoch);
+                        CleanupScratch(txn);
+                        _s.WriteMarker(SiteState.OPEN);
+                    });
+                }
+                catch (ActivationRefused ar)
+                {
+                    // C16-IR101-01 (re-review (b)): a writer that has lost the lock (or is poisoned) cannot journal ABORTED.
+                    // The transaction is NOT aborted: it stays in flight (BEGIN only, site not OPEN) and the next lock
+                    // holder recovers it (rolls it back: no DECIDED). Reported as such, never as aborted.
+                    throw InFlight(txn, ar, "ABORTED");
+                }
                 TryOpenParticipant(txn);
                 throw new ActivationRefused(abortCode, why);
             }
-            Lease.Authorised(() => ActivationJournal.Append(_s.JournalPath, ActivationJournal.Read(_s.JournalPath), txn, "DECIDED", Lease.WriterId, Lease.Epoch));
+            try { Lease.Authorised(() => ActivationJournal.Append(_s.JournalPath, ActivationJournal.Read(_s.JournalPath), txn, "DECIDED", Lease.WriterId, Lease.Epoch)); }
+            catch (ActivationRefused ar) { throw InFlight(txn, ar, "DECIDED"); }
             Step("DECIDED");
             RollForward(txn, "");
             Lease.Authorised(() => _s.WriteMarker(SiteState.OPEN));
@@ -362,6 +379,10 @@ public sealed class ActivationEngine : IDisposable
         Log($"OPEN {txn} {target} -> {to}");
         return txn;
     }
+
+    static ActivationRefused InFlight(string txn, ActivationRefused cause, string step) =>
+        new(cause.Code == "WRITER_POISONED" ? "WRITER_POISONED" : "RECOVERY_REQUIRED",
+            $"transaction {txn} is left in flight: this writer could not journal {step} ({cause.Code}: {cause.Message}); the next lock holder must recover it");
 
     void TryOpenParticipant(string txn)
     {

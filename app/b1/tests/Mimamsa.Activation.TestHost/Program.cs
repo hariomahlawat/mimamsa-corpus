@@ -5,7 +5,29 @@
 //   participant-host --site <dir> --pipe <name> [--key <file>] [--development]
 //       a stand-in web process: ActivationParticipant + ControlChannelServer; prints READY, then answers stdin lines
 //       ("status", "reload"); exits when stdin closes.
+//   stuck-heartbeat --site <dir>
+//       C16-IR101-02 (re-review (e)): acquire the activation lock with an external lock whose verification then blocks
+//       for ever, so a keep-alive beat is stuck holding LOCK.guard; prints "STUCK <code> <refusal>" and blocks until
+//       killed. The test kills the process (no thread is ever aborted) and recovers the site from another writer.
 using Mimamsa.Core.Activation;
+
+if (args.Length > 0 && args[0] == "stuck-heartbeat")
+{
+    var a = new ActivationCli.Args(args);
+    var site = new SiteLayout(a.Req("site"));
+    var ext = new BlockingExternalLock();
+    var lease = new WriterLease(site, "stuck-writer", () => DateTimeOffset.UtcNow.ToUnixTimeSeconds(), 30, ext);
+    lease.Acquire(() => site.WriteMarker(SiteState.RECOVERING));
+    var scope = lease.KeepAlive(TimeSpan.FromMilliseconds(100), TimeSpan.FromMilliseconds(500));
+    ext.Block.Reset();
+    ext.InVerify.Wait();
+    scope.Dispose();
+    string refusal;
+    try { lease.Authorised(() => { }); refusal = "none"; } catch (ActivationRefused e) { refusal = e.Code; }
+    Console.WriteLine($"STUCK {scope.Failure?.Code} {refusal}");
+    Console.Out.Flush();
+    Thread.Sleep(Timeout.Infinite);
+}
 
 if (args.Length > 0 && args[0] == "participant-host")
 {
@@ -50,3 +72,12 @@ void Hook(string step)
     }
 }
 return ActivationCli.Run(args, Console.Out, Hook, m => Console.Error.WriteLine(m));
+
+sealed class BlockingExternalLock : IExternalWriterLock
+{
+    public readonly ManualResetEventSlim Block = new(true);
+    public readonly ManualResetEventSlim InVerify = new(false);
+    public bool TryAcquire(bool takeover) => true;
+    public void Verify() { if (!Block.IsSet) InVerify.Set(); Block.Wait(); }
+    public void Dispose() { }
+}

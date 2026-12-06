@@ -104,6 +104,7 @@ public sealed class WriterLease : IDisposable
     public bool Acquire(Action onMustRecover)
     {
         if (Dead) throw new ActivationRefused("NOT_LOCK_HOLDER", "this writer process is dead");
+        ThrowIfPoisoned();
         return UnderGuard(_site, () =>
         {
             var rec = ReadRecord(_site);
@@ -143,6 +144,7 @@ public sealed class WriterLease : IDisposable
     /// heartbeat is fresh and the external lock (if any) is still held.
     public void EnsureHolderUnderGuard()
     {
+        ThrowIfPoisoned();
         var rec = ReadRecord(_site);
         if (Dead || _live is null || rec is null || !rec.Held || rec.Session != Session || rec.Epoch != Epoch)
             throw new ActivationRefused("NOT_LOCK_HOLDER", "this writer does not hold the activation lock");
@@ -155,6 +157,23 @@ public sealed class WriterLease : IDisposable
         // write) never relies on a freshness verdict that expired while the external lock was being verified.
         if (_clock() - rec.Heartbeat >= _staleAfter)
             throw new ActivationRefused("NOT_LOCK_HOLDER", "this writer's heartbeat went stale while the external lock was verified");
+        ThrowIfPoisoned();   // a beat that was stuck in Verify and returns after the writer was poisoned writes nothing
+    }
+
+    // C16-IR101-02 (re-review): a writer whose heartbeat got STUCK (a beat that did not return within its bound, e.g.
+    // blocked in external-lock verification or in I/O while holding LOCK.guard) is POISONED for the rest of its life.
+    // Threads are never aborted, so the stuck beat may still hold LOCK.guard and the external lock; the process is the
+    // unit of recovery: the activation tool exits (exit code 4, WRITER_POISONED), the OS releases the guard, the lease
+    // file and the database session, and the next writer takes over once the heartbeat is stale and recovers the journal
+    // (B06 runbook: "writer poisoned"). Until then a poisoned writer makes no authorised action (it does not even queue
+    // on the guard), writes no heartbeat (so its record goes stale), and never disposes its external lock or lease file
+    // while the stuck beat may still be using them.
+    volatile bool _poisoned;
+    public bool Poisoned => _poisoned;
+    internal void Poison() => _poisoned = true;
+    public void ThrowIfPoisoned()
+    {
+        if (_poisoned) throw new ActivationRefused("WRITER_POISONED", "this writer's heartbeat is stuck; the process must exit so the lock can be recovered (exit code 4)");
     }
 
     public bool IsHolder()
@@ -164,7 +183,7 @@ public sealed class WriterLease : IDisposable
     }
 
     /// Run an authorised action: holder check and action atomically under the guard.
-    public T Authorised<T>(Func<T> body) => UnderGuard(_site, () => { EnsureHolderUnderGuard(); return body(); });
+    public T Authorised<T>(Func<T> body) { ThrowIfPoisoned(); return UnderGuard(_site, () => { EnsureHolderUnderGuard(); return body(); }); }
     public void Authorised(Action body) => Authorised(() => { body(); return 0; });
 
     /// Test seam only (C16-IR101-02 fault injection): runs under the guard, after the holder check, before the write.
@@ -192,6 +211,9 @@ public sealed class WriterLease : IDisposable
     /// the beat thread does not stop within `joinTimeout` (a beat stalled in I/O or in external-lock verification), the
     /// handle latches KEEPALIVE_STUCK and returns; the stalled beat keeps the guard (so later authorised actions fail
     /// LOCK_CONTENDED) and can only ever write a heartbeat for a lease that is still this writer's and fresh.
+    /// C16-IR101-02 (re-review): the FIRST beat runs on the beat thread as well and the constructor waits for it at most
+    /// `joinTimeout`: a first beat that does not return in time poisons the writer and throws KEEPALIVE_STUCK. A stuck
+    /// beat (first or later) holds LOCK.guard until the process exits; see Poison().
     public KeepAliveScope KeepAlive(TimeSpan? period = null, TimeSpan? joinTimeout = null)
     {
         var every = period ?? TimeSpan.FromSeconds(Math.Max(1, _staleAfter / 3));
@@ -206,18 +228,24 @@ public sealed class WriterLease : IDisposable
         readonly CancellationTokenSource _stop = new();
         readonly Thread _t;
         readonly TimeSpan _joinTimeout;
+        readonly WriterLease _lease;
         ActivationRefused? _failure;
         bool _disposed;
 
         internal KeepAliveScope(WriterLease lease, TimeSpan every, TimeSpan joinTimeout)
         {
+            _lease = lease;
             _joinTimeout = joinTimeout;
-            // beat now: refused (fenced) if this writer is no longer the fresh holder; a fault is a refusal too
-            try { lease.Heartbeat(); }
-            catch (Exception e) { _stop.Dispose(); throw AsRefusal(e); }
+            lease.ThrowIfPoisoned();
             var token = _stop.Token;
+            var first = new ManualResetEventSlim();
+            Exception? firstError = null;
             _t = new Thread(() =>
             {
+                // beat now: refused (fenced) if this writer is no longer the fresh holder; a fault is a refusal too
+                try { lease.Heartbeat(); }
+                catch (Exception e) { firstError = e; first.Set(); return; }
+                first.Set();
                 try
                 {
                     while (!token.WaitHandle.WaitOne(every))
@@ -226,6 +254,20 @@ public sealed class WriterLease : IDisposable
                 catch (Exception e) { Latch(AsRefusal(e)); }   // first failure stops the keep-alive; never escapes
             }) { IsBackground = true, Name = "activation-writer-keepalive" };
             _t.Start();
+            if (!first.Wait(joinTimeout))
+            {
+                _disposed = true;
+                _stop.Cancel();
+                lease.Poison();
+                throw new ActivationRefused("KEEPALIVE_STUCK", "the first writer heartbeat did not finish within " + joinTimeout.TotalSeconds + " s; the writer is poisoned");
+            }
+            if (firstError is { } fe)
+            {
+                _disposed = true;
+                _t.Join();      // the thread has returned
+                _stop.Dispose();
+                throw AsRefusal(fe);
+            }
         }
 
         void Latch(ActivationRefused f) => Interlocked.CompareExchange(ref _failure, f, null);
@@ -244,12 +286,17 @@ public sealed class WriterLease : IDisposable
             _disposed = true;
             _stop.Cancel();
             if (_t.Join(_joinTimeout)) _stop.Dispose();
-            else Latch(new ActivationRefused("KEEPALIVE_STUCK", "a writer heartbeat did not finish within " + _joinTimeout.TotalSeconds + " s"));
+            else
+            {
+                _lease.Poison();
+                Latch(new ActivationRefused("KEEPALIVE_STUCK", "a writer heartbeat did not finish within " + _joinTimeout.TotalSeconds + " s; the writer is poisoned"));
+            }
         }
     }
 
     public void Release()
     {
+        if (_poisoned) return;   // see Poison(): nothing is touched under a possibly running stuck beat; process exit releases
         try
         {
             UnderGuard(_site, () =>
@@ -265,5 +312,9 @@ public sealed class WriterLease : IDisposable
     /// Test harness only (scenario op process_die): the process is gone; the OS releases its lease lock, nothing else.
     public void SimulateDeath() { Dead = true; _live?.Dispose(); _live = null; _external?.Dispose(); }
 
-    public void Dispose() { _live?.Dispose(); _live = null; _external?.Dispose(); }
+    public void Dispose()
+    {
+        if (_poisoned) return;   // see Poison()
+        _live?.Dispose(); _live = null; _external?.Dispose();
+    }
 }

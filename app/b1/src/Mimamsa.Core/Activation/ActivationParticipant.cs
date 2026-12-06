@@ -51,7 +51,7 @@ public sealed class ActivationParticipant
         string? k, m;
         lock (_gate)
         {
-            _switching = false; _switchTxn = null;
+            _switching = false; _switchTxn = null; _prepared = null;
             if (_site.State() != SiteState.OPEN) { LoadedKnowledge = null; LoadedModels = null; return false; }
             k = _site.Site.ReadPointer("KNOWLEDGE"); m = _site.Site.ReadPointer("MODELS");
             if (k is null) return false;
@@ -76,22 +76,36 @@ public sealed class ActivationParticipant
     /// target's services beside the serving ones while the current generation keeps serving.
     public PrepareAck Prepare(string txn, string target, string to, long epoch)
     {
-        string k; string? m;
+        string k; string? m; string? headK, headM;
         lock (_gate)
         {
             CheckEpoch(epoch);
+            _prepared = null;   // a new PREPARE supersedes any earlier one, whatever its outcome
             if (target is not ("KNOWLEDGE" or "MODELS")) return new PrepareAck(txn, false, "INVALID_TARGET");
             k = target == "KNOWLEDGE" ? to : (LoadedKnowledge ?? _site.Site.ReadPointer("KNOWLEDGE") ?? "");
             m = target == "MODELS" ? to : (LoadedKnowledge is not null ? LoadedModels : _site.Site.ReadPointer("MODELS"));
             if (k.Length == 0) return new PrepareAck(txn, false, "NO_KNOWLEDGE");
+            headK = LoadedKnowledge; headM = LoadedModels;
         }
         if (!EnsurePrepared(k, m)) return new PrepareAck(txn, false, "PREPARE_FAILED");
-        lock (_gate) _preparedTxn = txn;
+        lock (_gate)
+        {
+            // C16-RR-05: loading took time OUTSIDE the lock. If the lock epoch advanced meanwhile (a takeover) this
+            // PREPARE is stale: it is refused and must not replace the newer writer's preparation.
+            CheckEpoch(epoch);
+            if (LoadedKnowledge != headK || LoadedModels != headM || _switching)
+                return new PrepareAck(txn, false, "HEAD_CHANGED_DURING_PREPARE");
+            _prepared = new Preparation(epoch, txn, target, to, k, m, headK, headM);
+        }
         return new PrepareAck(txn, true, null);
     }
 
-    /// C16-IR97-03: the transaction most recently PREPARED (ENTER_SWITCHING is accepted only for it).
-    string? _preparedTxn;
+    /// C16-IR97-03 / C16-RR-05: the one current preparation, bound to the lock epoch, the transaction, the target pair
+    /// and the head that was serving when it was made. ENTER_SWITCHING is accepted only for that exact epoch and
+    /// transaction, while the serving head is unchanged. It is cleared by any newer PREPARE, by an epoch advance, by
+    /// ENTER_SWITCHING, OPEN, a reload and a lost channel; it is never reused.
+    sealed record Preparation(long Epoch, string Txn, string Target, string To, string Knowledge, string? Models, string? HeadKnowledge, string? HeadModels);
+    Preparation? _prepared;
 
     /// Pins currently held on one generation (the host releases a generation's services only at zero).
     public int PinsOf(string generation) { lock (_gate) return _pins.GetValueOrDefault(generation); }
@@ -112,6 +126,7 @@ public sealed class ActivationParticipant
     {
         if (epoch < _maxEpoch) throw new ActivationRefused("STALE_EPOCH", "control message from a lower lock epoch");
         if (epoch != WriterLease.CurrentEpoch(_site.Site)) throw new ActivationRefused("STALE_EPOCH", "control message epoch is not the lock record's epoch");
+        if (epoch > _maxEpoch && _prepared is { } pr && pr.Epoch != epoch) _prepared = null;   // C16-RR-05: a takeover voids it
         _maxEpoch = epoch;
     }
 
@@ -122,9 +137,12 @@ public sealed class ActivationParticipant
             CheckEpoch(epoch);
             // C16-IR97-03: PREPARE is never skipped. A tool that does not send PREPARE (a protocol-1 tool, or any other
             // path) is refused here, before BEGIN: nothing is journaled and admission never stops.
-            if (_preparedTxn != txn)
-                throw new ActivationRefused("PARTICIPANT_NOT_PREPARED", "ENTER_SWITCHING for a transaction this participant has not prepared (B06 protocol 2 requires PREPARE first)");
-            _preparedTxn = null;
+            var pr = _prepared;
+            if (pr is null || pr.Txn != txn || pr.Epoch != epoch)   // another transaction's request does not consume it
+                throw new ActivationRefused("PARTICIPANT_NOT_PREPARED", "ENTER_SWITCHING for a transaction this participant has not prepared under this lock epoch (B06 protocol 2 requires PREPARE first)");
+            _prepared = null;   // consumed: single use
+            if (LoadedKnowledge != pr.HeadKnowledge || LoadedModels != pr.HeadModels)
+                throw new ActivationRefused("PARTICIPANT_NOT_PREPARED", "the serving head changed after PREPARE; prepare again");
             _switching = true; _switchTxn = txn;
             return new SwitchAck(txn, true, _pins.Values.Sum());
         }
@@ -136,7 +154,7 @@ public sealed class ActivationParticipant
         lock (_gate)
         {
             CheckEpoch(epoch);
-            _switching = false; _switchTxn = null;
+            _switching = false; _switchTxn = null; _prepared = null;
             if (_site.State() != SiteState.OPEN) return false;
             if (_site.Site.ReadPointer("KNOWLEDGE") != knowledge || _site.Site.ReadPointer("MODELS") != models) return false;
             // Already prepared (the normal path, or no OnPrepare): switch now, atomically under the lock.
@@ -159,6 +177,7 @@ public sealed class ActivationParticipant
     {
         lock (_gate)
         {
+            _prepared = null;   // C16-RR-05: a preparation never outlives the channel that requested it
             if (!_switching) return;
             _switching = false; _switchTxn = null;
         }

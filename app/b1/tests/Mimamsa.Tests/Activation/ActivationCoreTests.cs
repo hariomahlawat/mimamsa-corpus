@@ -511,9 +511,14 @@ public class ActivationJournalTests
         Assert.True(sw.Elapsed < TimeSpan.FromSeconds(3), "Dispose did not return within its bound: " + sw.Elapsed);
         Assert.Equal("KEEPALIVE_STUCK", scope.Failure?.Code);
         Assert.Equal("KEEPALIVE_FAILED", Assert.Throws<ActivationRefused>(scope.ThrowIfFailed).Code);
-        ext.Release.Set();                        // the stalled beat completes; it can only beat for this fresh holder
+        // C16-IR101-02 (re-review): the stuck beat poisoned the writer. When the stalled beat completes it writes nothing,
+        // and the writer stays refused (the process must exit; the next writer recovers after takeover).
+        var rec = WriterLease.ReadRecord(site.Layout);
+        ext.Release.Set();
         Thread.Sleep(200);
-        Assert.True(eng.Lease.IsHolder());
+        Assert.True(eng.Lease.Poisoned);
+        Assert.False(eng.Lease.IsHolder());
+        Assert.Equal(rec, WriterLease.ReadRecord(site.Layout));
     }
 
     [Fact]
