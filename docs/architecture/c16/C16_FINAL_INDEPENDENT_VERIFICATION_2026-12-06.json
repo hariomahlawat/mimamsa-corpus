@@ -1,0 +1,23 @@
+{
+  "schema": "mimamsa.c16.final-independent-verification/1",
+  "date": "2026-12-06",
+  "corrected_head": "88dfcc5d53c0a6d362fd71461b31f247dd3d9e75",
+  "baseline_reproduction_head": "a337ba9f",
+  "baseline_reproduction": {"executed": 6, "passed": 1, "failed": 5, "skipped": 0},
+  "corrected_activation_control": {"executed": 10, "passed": 10, "failed": 0, "skipped": 0},
+  "corrected_model_and_rr04": {"executed": 14, "passed": 14, "failed": 0, "skipped": 0},
+  "signed_snapshot_and_r3_05": {"executed": 24, "passed": 24, "failed": 0, "skipped": 0, "signed_snapshot_cases": 21, "r3_05_cases": 3},
+  "graph_and_advisory_session": {"executed": 7, "passed": 7, "failed": 0, "skipped": 0},
+  "committed_ops_receipt": {"inspected_checks": 376, "successful": 376},
+  "fresh_full_corpus_ops": {
+    "executed_checks": 376,
+    "successful": 376,
+    "journey_exit": 0,
+    "evidence_sha256": "3dd5fa658feb4c0a7fd2ee0b928962735b579ab545bd73b687e57ee196f559de",
+    "evidence_bytes": 214937
+  },
+  "sa_f1": {"c5_physical": 48, "c5_already_in_union": 1, "c5_omitted_unique": 47, "c12_omitted_unique": 7, "total_omitted_unique": 54},
+  "sa_f2": {"differences": 301, "keep_held": 79, "restoration_candidates": 222, "automatic_restorations": 0},
+  "recommendation": "ACCEPT_WITH_SPECIFIED_CONDITIONS",
+  "material_defects_found": 0
+}
