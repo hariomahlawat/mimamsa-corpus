@@ -1,5 +1,24 @@
 # Progress
 
+## 2026-12-06 — Stream A P0 (read-only) after the owner's six decisions (#101 comment 7456050942)
+
+- **Scope.** P0 only. WP-0 formal acceptance is pending Codex's execution report. No build, admission, reprocessing, OCR, fetch or upload.
+- **Addendum.** `legal_knowledge/audit_work/V3-STREAM-A/STREAM_A_P0_ADDENDUM.md`.
+- **Local generations.** All 301 differences come from access state: the 28 Nov assessment followed the *interim* screening. 79 are still held under r2. 222 were cleared by r2 and are candidates, needing reviewer decisions, to recover their 27 Nov disposition. The 28 Nov state stays binding provisionally. Script: `reconcile_local_generations.py`.
+- **SA-F1 (54).** All are matched to registers and given draft dispositions (`SA_F1_DRAFT_DISPOSITIONS.json`).
+  - C5 holds the 1954 Army Rules Gazette (42 anchors), about 25 Army Rules amendment S.R.O.s, Army Act amendment Acts including 37/1992, and Dharamvir Singh.
+  - The C5 statutory subset is recommended for MKR-2 (needs the owner's scope word).
+- **Build memory.** About 2.2 GB of the 3.47 GB peak was in .NET children. KBuildVerify runs without a heap cap and keeps text in memory.
+  - MKR-2 on the current code is estimated at 4.4–5.4 GB, over the 4 GiB cap.
+  - Streaming changes 1–2 are a hard prerequisite for MKR-2. Each needs byte-identical output.
+- **Coverage.**
+  - MKR-1 has no AFT judgments; MKR-2 adds Guwahati only, so 10 of 11 benches are missing.
+  - The golden test set is not in the repository.
+  - The 2026 Entitlement Rules ruling, Entitlement Rules 1982/2008 and Regulations for the Army 1987 are missing.
+  - C14-D01 comes from a non-official host.
+  - The 5 Hindi gaps are confirmed as the Hindi military Acts.
+- **Next.** Codex: execution report and SA-F1/SA-F2. Owner: golden set; C5 subset scope; later AFT and pension-layer acquisition. After WP-0: P1 per addendum §7.
+
 ## 2026-12-06 — Version 3.0 Stream A: preparatory work (read-only), branch `claude/v3-streamA-prep`
 
 - **Scope.** Preparatory only, from the preserved Cycle 16 head `88dfcc5d`. Nothing built, admitted, reprocessed, OCR'd, uploaded, moved or deleted. Codex's package and worktrees were only read. Execution waits for the owner's acceptance of the lexical development baseline.
