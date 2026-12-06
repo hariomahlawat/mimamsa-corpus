@@ -1,0 +1,222 @@
+{
+ "note": "Single source of truth for which modality a candidate may carry on which basis, and what evidence each basis requires. Read by verify_candidates.py, sanitise_candidates.py and custody_timeline.py; quoted by MANUAL_KNOWLEDGE_MODEL.md section 4 and the roadmap (K1). Change it here only. These are engineering rules for research candidates; they are not a statement of what binds in law.",
+ "version": 2,
+ "modalities": [
+  "MUST",
+  "MUST_NOT",
+  "MAY",
+  "SHOULD",
+  "DEFINES",
+  "EXEMPTS",
+  "INTERPRETS",
+  "CONSEQUENCE"
+ ],
+ "bases": {
+  "STATUTE": {
+   "allowed_modalities": [
+    "MUST",
+    "MUST_NOT",
+    "MAY",
+    "DEFINES",
+    "EXEMPTS",
+    "CONSEQUENCE",
+    "INTERPRETS"
+   ],
+   "requires": {
+    "authority_src": "AA",
+    "min_verified_quotes": 1
+   },
+   "display_label": "Required or permitted by the Act",
+   "public_statement": true
+  },
+  "RULE": {
+   "allowed_modalities": [
+    "MUST",
+    "MUST_NOT",
+    "MAY",
+    "DEFINES",
+    "EXEMPTS",
+    "CONSEQUENCE",
+    "INTERPRETS"
+   ],
+   "requires": {
+    "authority_src": "AR",
+    "min_verified_quotes": 1
+   },
+   "display_label": "Required or permitted by the Rules (amendment state unresolved)",
+   "public_statement": true
+  },
+  "BINDING_REGULATION_AUTHENTICATED": {
+   "allowed_modalities": [
+    "MUST",
+    "MUST_NOT",
+    "MAY",
+    "DEFINES",
+    "EXEMPTS",
+    "CONSEQUENCE",
+    "INTERPRETS"
+   ],
+   "requires": {
+    "authority_src": "REG",
+    "min_verified_quotes": 1,
+    "authentication_record": true
+   },
+   "display_label": "Required by Regulations",
+   "public_statement": true,
+   "available": false,
+   "why_unavailable": "No edition of any regulation is held and authenticated. The checker rejects every candidate on this basis until an authentication record exists."
+  },
+  "ADMINISTRATIVE_ORDER_UNDER_RULE": {
+   "allowed_modalities": [
+    "MAY",
+    "DEFINES",
+    "CONSEQUENCE"
+   ],
+   "requires": {
+    "min_verified_quotes": 0
+   },
+   "display_label": "Order made under the Rules",
+   "public_statement": true
+  },
+  "ADMINISTRATIVE_DIRECTION": {
+   "allowed_modalities": [
+    "SHOULD",
+    "MAY"
+   ],
+   "requires": {
+    "min_verified_quotes": 0
+   },
+   "display_label": "Administrative direction (binding character not established)",
+   "public_statement": false
+  },
+  "JUDGMENT": {
+   "allowed_modalities": [
+    "CONSEQUENCE",
+    "INTERPRETS"
+   ],
+   "requires": {
+    "min_verified_judicial_quotes": 1
+   },
+   "display_label": "Held by the court",
+   "public_statement": true,
+   "why_no_must": "A decision is shown in the court's words with its date and bench. Turning a holding into a standing MUST for all cases is a legal judgment on ratio and current status, which is a review item, not an extraction step."
+  },
+  "MANUAL_COMMENTARY": {
+   "allowed_modalities": [
+    "INTERPRETS"
+   ],
+   "requires": {
+    "min_manual_anchors": 1
+   },
+   "display_label": "The manual's reading",
+   "public_statement": false
+  },
+  "MANUAL_ADVICE": {
+   "allowed_modalities": [
+    "SHOULD",
+    "MAY"
+   ],
+   "requires": {
+    "min_manual_anchors": 1
+   },
+   "display_label": "The manual advises",
+   "public_statement": false
+  },
+  "CUSTOM_OR_UNAUTHENTICATED_REGULATION": {
+   "allowed_modalities": [
+    "SHOULD",
+    "MAY"
+   ],
+   "requires": {
+    "min_manual_anchors": 1
+   },
+   "display_label": "Service practice (source not held)",
+   "public_statement": false
+  }
+ },
+ "obligation_words": {
+  "note": "A MUST or MUST_NOT needs at least one verified quote from the basis instrument that itself contains an obligation word. A quote that only says 'may' cannot carry a MUST. MUST_NOT also needs a word of prohibition in a quote.",
+  "MUST": [
+   "shall",
+   "must",
+   "required"
+  ]
+ },
+ "verdicts": {
+  "confirmed": [
+   "CONFIRMED_BY_STATUTE",
+   "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT",
+   "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+   "CONFIRMED_BY_JUDGMENT",
+   "CONFIRMED_BY_STATUTE_AND_JUDGMENT_PART_I_PREDATES",
+   "FOLLOWS_FROM_STATUTE_TEXT",
+   "FOLLOWS_FROM_RULE_TEXT",
+   "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "LAW_LATER_THAN_MANUAL",
+   "STATUTE_RULE_DIFFERENCE"
+  ],
+  "not_confirmed": [
+   "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "MANUAL_INTERPRETATION_CONSISTENT_WITH_DEFINITION",
+   "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "MANUAL_ONLY",
+   "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE",
+   "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "MANUAL_WIDER_THAN_CITED_AUTHORITY",
+   "MANUAL_DIFFERS_FROM_STATUTE",
+   "MANUAL_DIFFERS_FROM_RULE",
+   "SOURCES_DIFFER_ON_INSTRUMENT",
+   "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "REGULATION_NOT_HELD"
+  ]
+ },
+ "basis_verdict_consistency": {
+  "note": "A basis that claims the force of law needs a verdict that says the law was found. Otherwise the candidate is mislabelled.",
+  "STATUTE": [
+   "CONFIRMED_BY_STATUTE",
+   "CONFIRMED_BY_STATUTE_AND_JUDGMENT_PART_I_PREDATES",
+   "FOLLOWS_FROM_STATUTE_TEXT",
+   "LAW_LATER_THAN_MANUAL",
+   "STATUTE_RULE_DIFFERENCE",
+   "MANUAL_DIFFERS_FROM_STATUTE",
+   "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL"
+  ],
+  "RULE": [
+   "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT",
+   "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+   "FOLLOWS_FROM_RULE_TEXT",
+   "LAW_LATER_THAN_MANUAL",
+   "STATUTE_RULE_DIFFERENCE",
+   "MANUAL_DIFFERS_FROM_RULE",
+   "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL"
+  ],
+  "JUDGMENT": [
+   "CONFIRMED_BY_JUDGMENT",
+   "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "CONFIRMED_BY_STATUTE_AND_JUDGMENT_PART_I_PREDATES",
+   "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT",
+   "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+  ]
+ },
+ "disclosure": {
+  "note": "Which statements may stay in Git. Owner decision of 7 December 2026: manual-only statements and substantive manual-derived paraphrases move to the private store.",
+  "public_iff": "basis has public_statement true AND the candidate has no manual-derived content flag AND verdict is in verdicts.confirmed",
+  "always_private_fields": [
+   "note",
+   "searched",
+   "open_question_text_if_manual_derived"
+  ]
+ },
+ "interprets_on_law_basis_needs_verdict": [
+  "FOLLOWS_FROM_STATUTE_TEXT",
+  "FOLLOWS_FROM_RULE_TEXT",
+  "STATUTE_RULE_DIFFERENCE",
+  "MANUAL_DIFFERS_FROM_STATUTE",
+  "MANUAL_DIFFERS_FROM_RULE",
+  "LAW_LATER_THAN_MANUAL"
+ ]
+}

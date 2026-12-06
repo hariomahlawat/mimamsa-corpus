@@ -1,1249 +1,1767 @@
 {
- "note": "RESEARCH CANDIDATES. Not legal advice, not legally reviewed, not authoritative. Statements are the author's own short wording, not manual text. Quotes are from held public statute, rule or judgment text only and are machine-checked. Manual material is cited by unit and locator only.",
+ "note": "RESEARCH CANDIDATES, Git copy. Not legal advice, not legally reviewed, not authoritative. Statements appear only where they restate quoted public law; all manual-derived statements, notes and review-item wording are held in the private store and represented here by topic label and hash.",
  "stage": "ARREST_CUSTODY (procedure step PX-01)",
- "sources": {
-  "AA": {
-   "doc_id": "act-army-1950",
-   "kind": "STATUTE",
-   "holding": "INSTRUMENT_HELD_SPLIT"
-  },
-  "AR": {
-   "doc_id": "rules-army-rules-1954",
-   "kind": "RULE",
-   "holding": "INSTRUMENT_HELD_UNSPLIT",
-   "caution": "Held as one India Code document without rule-level records. It is itself an ANNOTATED edition: it prints explanatory notes after many rules, near-identical to the manual's notes and apparently an earlier state of them. Agreement between a manual note and a note in this document is therefore NOT independent confirmation. Only the rule text counts as rule authority. Amendment state of each rule not resolved."
-  },
-  "RA": {
-   "doc_id": null,
-   "kind": "REGULATION",
-   "holding": "INSTRUMENT_NOT_HELD",
-   "caution": "Regulations for the Army: no edition held or authenticated."
-  },
-  "BS": {
-   "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
-   "kind": "JUDGMENT",
-   "court": "Supreme Court",
-   "date": "1993-09-01"
-  },
-  "DHC": {
-   "doc_id": "hc-delhi-2020-w-p-c-9332-2020-dlhc010051892020-1-2020-11-24",
-   "kind": "JUDGMENT",
-   "court": "Delhi High Court",
-   "date": "2020-11-24"
-  }
- },
+ "format": 2,
+ "revision": 3,
+ "private_file_sha256_16": "4e43ee987f9c566b",
  "candidates": [
   {
    "id": "AC-01",
    "kind": "DEFINITION",
-   "statement": "Military custody means arrest or confinement according to the usages of the service, and includes naval or air force custody.",
+   "topic": "Meaning of military custody",
    "modality": "DEFINES",
    "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Military custody means arrest or confinement according to the usages of the service, and includes naval or air force custody.",
+   "statement_sha256_16": "009f85f546d9bf2c",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:p1:chIII:para1",
     "mml:aa:s101:n3"
    ],
-   "verdict": "CONFIRMED_BY_STATUTE",
    "authority": [
     {
      "src": "AA",
-     "provision": "s.3",
+     "unit": "s.3",
      "quote": "\"military custody\" means the arrest or confinement of a person according to the usages of the service and includes naval or air force custody"
     }
-   ]
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false
   },
   {
    "id": "AC-02",
    "kind": "POWER",
-   "statement": "A person subject to the Act who is charged with an offence may be taken into military custody.",
-   "actor": "superior officer",
+   "topic": "Power to take a charged person into custody",
    "modality": "MAY",
    "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "A person subject to the Act who is charged with an offence may be taken into military custody.",
+   "statement_sha256_16": "952d3a2ffe99d5fa",
+   "actor": "superior officer",
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:p1:chIII:para1"
    ],
-   "verdict": "CONFIRMED_BY_STATUTE",
    "authority": [
     {
      "src": "AA",
-     "provision": "s.101",
+     "unit": "s.101",
      "quote": "Any person subject to this Act who is charged with an offence may be taken into military custody."
     }
-   ]
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false
   },
   {
    "id": "AC-03",
    "kind": "POWER",
-   "statement": "Any officer superior to the person concerned may order him into military custody; 'superior officer' includes a JCO, warrant officer and NCO and, for persons placed under their orders, certain Navy and Air Force ranks. The definition is inclusive.",
-   "actor": "superior officer",
+   "topic": "Who may order custody",
    "modality": "MAY",
    "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Any officer superior to the person concerned may order him into military custody; 'superior officer' includes a JCO, warrant officer and NCO and, for persons placed under their orders, certain Navy and Air Force ranks. The definition is inclusive.",
+   "statement_sha256_16": "774e57b271e281eb",
+   "actor": "superior officer",
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:p1:chIII:para1",
     "mml:aa:s101:n4"
    ],
-   "verdict": "CONFIRMED_BY_STATUTE",
    "authority": [
     {
      "src": "AA",
-     "provision": "s.101",
+     "unit": "s.101",
      "quote": "Any such person may be ordered into military custody by any superior officer."
     },
     {
      "src": "AA",
-     "provision": "s.3",
+     "unit": "s.3",
      "quote": "includes a junior commissioned officer, warrant officer and a non-commissioned officer"
     }
    ],
    "judicial": [
     {
-     "src": "DHC",
+     "doc_id": "hc-delhi-2020-w-p-c-9332-2020-dlhc010051892020-1-2020-11-24",
      "line": 232,
      "quote": "The power of an officer, JCO, WO or NCO",
-     "effect": "QUOTES_REGULATION",
-     "note": "The High Court reproduces part of Regulation 392; a secondary quotation, not the regulation itself."
+     "effect": "QUOTES_REGULATION"
     }
    ],
-   "note": "The Supreme Court remarks that the method of arrest is informal (1993 INSC 280, line 547)."
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true
   },
   {
    "id": "AC-04",
    "kind": "EXCEPTION",
-   "statement": "An officer may order into custody another officer, even one of higher rank, who is engaged in a quarrel, affray or disorder.",
-   "actor": "officer",
+   "topic": "Custody of an officer in a quarrel or disorder",
    "modality": "MAY",
    "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "An officer may order into custody another officer, even one of higher rank, who is engaged in a quarrel, affray or disorder.",
+   "statement_sha256_16": "d73f9e0a12668f87",
+   "actor": "officer",
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:p1:chIII:para1",
     "mml:aa:s101:n5"
    ],
-   "verdict": "CONFIRMED_BY_STATUTE",
    "authority": [
     {
      "src": "AA",
-     "provision": "s.101",
+     "unit": "s.101",
      "quote": "An officer may order into military custody any officer, though he may be of a higher rank, engaged in a quarrel, affray or disorder."
     }
-   ]
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false
   },
   {
    "id": "AC-05",
    "kind": "DEFINITION",
-   "statement": "'Charged with an offence' in section 101 refers to the accusation that starts the preliminary investigation, not the formal written charge prepared for trial.",
+   "topic": "Meaning of 'charged with an offence'",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "d6d58b3305eb9c4b",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:aa:s101:n2"
    ],
-   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
    "authority": [],
-   "searched": "Held judgments naming Army Act ss.101-103 (7 files): no passage deciding the point was found.",
-   "open_question": "OQ-AC-1"
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-1",
+   "has_private_note": true
   },
   {
    "id": "AC-06",
    "kind": "CONDITION",
-   "statement": "Arrest is not obligatory. A minor offence may be dealt with without arrest. Arrest is guided by four considerations: risk of absconding, risk of self-harm, risk of interference with evidence or witnesses, and the seriousness of the offence or needs of discipline.",
-   "actor": "commanding officer",
+   "topic": "When arrest is appropriate",
    "modality": "SHOULD",
    "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "f2cafc43ca67f3e0",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:p1:chIII:para1"
    ],
-   "verdict": "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE",
    "authority": [
     {
      "src": "AA",
-     "provision": "s.101",
-     "quote": "may be taken into military custody",
-     "role": "shows the power is permissive; does not state the four considerations"
+     "unit": "s.101",
+     "quote": "may be taken into military custody"
     }
    ],
-   "open_question": "OQ-AC-2",
-   "note": "Read with AC-48: the same chapter contains directive statements on arrest of officers, JCOs, warrant officers and NCOs."
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-2",
+   "has_private_note": true
   },
   {
    "id": "AC-07",
    "kind": "POWER",
-   "statement": "A provost-marshal may arrest and detain for trial a person subject to the Act who commits, or is charged with, an offence; but an officer may be arrested only on the order of another officer.",
-   "actor": "provost-marshal",
+   "topic": "Provost-marshal's power of arrest",
    "modality": "MAY",
    "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "A provost-marshal has power to arrest and hold for trial anyone subject to the Act who commits or is charged with an offence. An officer can be arrested in this way only if another officer orders it.",
+   "statement_sha256_16": "88e9481e0f02e77f",
+   "actor": "provost-marshal",
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:p1:chIII:para1"
    ],
-   "verdict": "CONFIRMED_BY_STATUTE",
    "authority": [
     {
      "src": "AA",
-     "provision": "s.107",
+     "unit": "s.107",
      "quote": "arrest and detain for trial any person subject to this Act who commits, or is charged with, an offence"
     },
     {
      "src": "AA",
-     "provision": "s.107",
+     "unit": "s.107",
      "quote": "Provided that no officer shall be so arrested or detained otherwise than on the order of another officer."
     }
    ],
-   "note": "The extended meaning of provost-marshal (section 107(4)) and the manual's advice on arrest of JCOs were not extracted."
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true
   },
   {
    "id": "AC-08",
    "kind": "DUTY",
-   "statement": "The commanding officer must see that a person under his command who is charged with an offence is not kept in custody for more than forty-eight hours after the committal is reported to him without the charge being investigated, unless investigation within that time seems to him impracticable having regard to the public service.",
-   "actor": "commanding officer",
+   "topic": "Investigation within forty-eight hours",
    "modality": "MUST",
    "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The commanding officer must see that a person under his command who is charged with an offence is not kept in custody for more than forty-eight hours after the committal is reported to him without the charge being investigated, unless investigation within that time seems to him impracticable having regard to the public service.",
+   "statement_sha256_16": "cab1e21618cf7762",
+   "actor": "commanding officer",
    "time_limit": "48 hours",
+   "form": null,
    "manual": [
     "mml:aa:s102:text",
     "mml:aa:s102:n1",
     "mml:aa:s102:n2"
    ],
-   "verdict": "CONFIRMED_BY_STATUTE",
    "authority": [
     {
      "src": "AA",
-     "provision": "s.102",
+     "unit": "s.102",
+     "quote": "It shall be the duty of every commanding officer to take care that a person under his command when charged with an offence"
+    },
+    {
+     "src": "AA",
+     "unit": "s.102",
      "quote": "is not detained in custody for more than forty-eight hours after the committal of such person into custody is reported to him, without the charge being investigated"
     }
    ],
    "judicial": [
     {
-     "src": "BS",
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
      "line": 549,
      "quote": "Section 102 of the Act provides that a Commanding Officer shall ensure that such a person is not detained",
      "effect": "RESTATES"
     }
    ],
-   "note": "Part I para 10 adds 'without unnecessary delay', words not in the section, and states the duty as one to begin investigation (AC-09). The manual notes the sub-section applies to officers as well as other ranks."
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true
   },
   {
    "id": "AC-09",
    "kind": "CONDITION",
-   "statement": "The forty-eight hour duty is met if the investigation is begun within that time; it need not be finished within it.",
+   "topic": "What satisfies the forty-eight hour duty",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
-   "time_limit": "48 hours",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "01747432d5e4d451",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:p1:chIII:para10",
     "mml:aa:s102:n2"
    ],
-   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
    "authority": [
     {
      "src": "AA",
-     "provision": "s.102",
-     "quote": "without the charge being investigated",
-     "role": "the words interpreted; they do not say 'begun'"
+     "unit": "s.102",
+     "quote": "without the charge being investigated"
     }
    ],
-   "searched": "Held judgments naming ss.101-103: the Supreme Court restates the section without deciding whether beginning suffices.",
-   "open_question": "OQ-AC-3"
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-3",
+   "has_private_note": true
   },
   {
    "id": "AC-10",
    "kind": "DUTY",
-   "statement": "Every case of detention beyond forty-eight hours, with the reason, must be reported by the commanding officer to the officer to whom application would be made to convene a general or district court-martial.",
-   "actor": "commanding officer",
+   "topic": "Report of detention beyond forty-eight hours",
    "modality": "MUST",
    "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Every case of detention beyond forty-eight hours, with the reason, must be reported by the commanding officer to the officer to whom application would be made to convene a general or district court-martial.",
+   "statement_sha256_16": "7116508d3698a7b5",
+   "actor": "commanding officer",
    "time_limit": "48 hours",
+   "form": null,
    "manual": [
     "mml:p1:chIII:para10"
    ],
-   "verdict": "CONFIRMED_BY_STATUTE",
    "authority": [
     {
      "src": "AA",
-     "provision": "s.102",
+     "unit": "s.102",
      "quote": "and the reason thereof, shall be reported by the commanding officer to the general or other officer to whom application would be made to convene a general or district"
     }
    ],
    "judicial": [
     {
-     "src": "BS",
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
      "line": 560,
      "quote": "Section 102(2) of the Act enjoins that the reasons thereof shall",
      "effect": "RESTATES"
     }
    ],
-   "note": "The Act requires the report for every person held beyond 48 hours, whether or not investigation has begun. The manual's note frames it as reasons for detention without investigation, and Part I para 10 cites rule 27(1), an eight-day provision, for it. See OQ-AC-4."
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true
   },
   {
    "id": "AC-11",
    "kind": "PROCEDURE_STEP",
-   "statement": "The forty-eight hour report should be a letter specific to the case giving the reasons; absence of an important witness may justify delay, or the accused may be returned to duty and told the case will be taken up when the witness is available.",
-   "actor": "commanding officer",
+   "topic": "Form and content of the forty-eight hour report",
    "modality": "SHOULD",
    "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "18fbb35d043e91b4",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:aa:s102:n3"
    ],
-   "verdict": "MANUAL_ONLY",
    "authority": [],
-   "open_question": "OQ-AC-2"
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-2",
+   "has_private_note": false
   },
   {
    "id": "AC-12",
    "kind": "CONDITION",
-   "statement": "Sundays and other public holidays are left out in counting the forty-eight hours of section 102(1).",
+   "topic": "Sundays and holidays in the forty-eight hours",
    "modality": "MUST",
    "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Sundays and other public holidays are left out in counting the forty-eight hours of section 102(1).",
+   "statement_sha256_16": "a7f01de6aeb46e15",
+   "actor": null,
    "time_limit": "48 hours",
+   "form": null,
    "manual": [
     "mml:aa:s102:n4"
    ],
-   "verdict": "CONFIRMED_BY_STATUTE",
    "authority": [
     {
      "src": "AA",
-     "provision": "s.102",
+     "unit": "s.102",
      "quote": "In reckoning the period of forty-eight hours specified in sub-section (1), Sundays and other public holidays shall be excluded."
     }
    ],
    "judicial": [
     {
-     "src": "BS",
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
      "line": 565,
      "quote": "In calculating the period of 48 hours, Sundays",
      "effect": "RESTATES"
     }
-   ]
+   ],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false
   },
   {
    "id": "AC-13",
    "kind": "EXCEPTION",
-   "statement": "That exclusion applies only to the forty-eight hours of section 102(1). It does not apply to the separate forty-eight hours for the written account under section 50(b), nor to the eight-day, forty-eight-day, two-month or three-month periods. The manual adds that it does not apply to periods of punishment or pay deduction.",
+   "topic": "Scope of the holiday exclusion",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "FOLLOWS_FROM_STATUTE_TEXT",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "103e057e8976a9ed",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:aa:s102:n4"
    ],
-   "verdict": "FOLLOWS_FROM_STATUTE_TEXT",
    "authority": [
     {
      "src": "AA",
-     "provision": "s.102",
-     "quote": "In reckoning the period of forty-eight hours specified in sub-section (1)",
-     "role": "exclusion is tied to this period; statute does not speak of other periods"
+     "unit": "s.102",
+     "quote": "In reckoning the period of forty-eight hours specified in sub-section (1)"
     }
    ],
-   "open_question": "OQ-AC-3",
-   "note": "The limitation follows from the words quoted; the manual's examples (punishment, pay) are manual-only."
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-3",
+   "has_private_note": true
   },
   {
    "id": "AC-14",
    "kind": "DUTY",
-   "statement": "A commanding officer who places an officer under arrest should report every such arrest to superior authority without unnecessary delay.",
-   "actor": "commanding officer",
+   "topic": "Reporting the arrest of an officer",
    "modality": "SHOULD",
    "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_WIDER_THAN_CITED_AUTHORITY",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "8c7a362f7c86a717",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:p1:chIII:para3"
    ],
-   "verdict": "MANUAL_WIDER_THAN_CITED_AUTHORITY",
    "authority": [
     {
      "src": "AA",
-     "provision": "s.102",
-     "quote": "The case of every person being detained in custody beyond a period of forty-eight hours",
-     "role": "the statutory report arises only after forty-eight hours"
+     "unit": "s.102",
+     "quote": "The case of every person being detained in custody beyond a period of forty-eight hours"
     },
     {
      "src": "AR",
-     "provision": "r.27",
-     "quote": "is in military custody for a period longer",
-     "role": "the rule's report arises only after eight days"
+     "unit": "r.27(1)",
+     "quote": "is in military custody for a period longer"
     }
    ],
-   "open_question": "OQ-AC-4",
-   "source_modality": "MUST (the manual calls it a duty)",
-   "note": "Assessed as SHOULD because the cited provisions do not support a duty to report every arrest. The High Court's quotation of Regulation 392(b) is a lead. The section 50(b) written account is a different document, to the custodian."
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-4",
+   "has_private_note": true
   },
   {
    "id": "AC-15",
    "kind": "DUTY",
-   "statement": "Where a person not on active service stays in custody more than eight days without a court-martial being ordered to assemble, the commanding officer must make a special report giving reasons, and repeat it every eight days until a court-martial is assembled or the person is released.",
-   "actor": "commanding officer",
+   "topic": "Eight-day reports under the Act",
    "modality": "MUST",
    "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Where a person not on active service stays in custody more than eight days without a court-martial being ordered to assemble, the commanding officer must make a special report giving reasons, and repeat it every eight days until a court-martial is assembled or the person is released.",
+   "statement_sha256_16": "2e2838fe4c9afad7",
+   "actor": "commanding officer",
    "time_limit": "8 days, recurring",
+   "form": null,
    "manual": [
     "mml:aa:s103:n4",
     "mml:p1:chIII:para10"
    ],
-   "verdict": "CONFIRMED_BY_STATUTE",
    "authority": [
     {
      "src": "AA",
-     "provision": "s.103",
+     "unit": "s.103",
      "quote": "a special report giving reasons for the delay shall be made by his commanding officer in the manner prescribed, and a similar report shall be forwarded at intervals of every eight days"
     }
    ],
    "judicial": [
     {
-     "src": "BS",
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
      "line": 570,
      "quote": "a special report giving reasons for the delay shall be made",
      "effect": "RESTATES"
     }
    ],
-   "note": "End-point differs between Act and rule: see AC-44. The manual note anchored here states the rule's end-point."
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true
   },
   {
    "id": "AC-16",
    "kind": "PROCEDURE_STEP",
-   "statement": "Under the rule the eight-day report is made in the form in Appendix III to the officer empowered to convene a general or district court-martial. It is not required if a section 80 punishment has been awarded, and stops when a court-martial is ordered to assemble, such a punishment is awarded, or the person is released.",
-   "actor": "commanding officer",
+   "topic": "Eight-day delay report under the Rules",
    "modality": "MUST",
    "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Under the rule the eight-day report is made in the form in Appendix III to the officer empowered to convene a general or district court-martial. It is not required if a section 80 punishment has been awarded, and stops when a court-martial is ordered to assemble, such a punishment is awarded, or the person is released.",
+   "statement_sha256_16": "354a09ddde87c8df",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": "Appendix III Part IV (annotated volume PDF p.304)",
    "manual": [
     "mml:ar:r27:text",
     "mml:aa:s103:n4"
    ],
-   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
-   "form": "Appendix III Part IV (annotated volume PDF p.304)",
    "authority": [
     {
      "src": "AR",
-     "provision": "r.27",
+     "unit": "r.27(1)",
      "quote": "the commanding officer shall make a report in the form specified in Appendix III"
     },
     {
      "src": "AR",
-     "provision": "r.27",
+     "unit": "r.27(1)",
      "quote": "or a punishment is awarded"
     }
    ],
-   "note": "'Part IV' of Appendix III comes from the manual's note; the rule says 'Appendix III'. Summary awards under ss.83 to 85 are not mentioned by the rule."
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true
   },
   {
    "id": "AC-17",
    "kind": "EXCEPTION",
-   "statement": "The eight-day reports are not required where the accused is on active service.",
+   "topic": "Eight-day reports and active service",
    "modality": "EXEMPTS",
    "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The eight-day reports are not required where the accused is on active service.",
+   "statement_sha256_16": "29d5aec581b3aba8",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:aa:s103:n2",
     "mml:ar:r27:n2"
    ],
-   "verdict": "CONFIRMED_BY_STATUTE",
    "authority": [
     {
      "src": "AA",
-     "provision": "s.103",
+     "unit": "s.103",
      "quote": "and as is not on active service"
     }
-   ]
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false
   },
   {
    "id": "AC-18",
    "kind": "CONDITION",
-   "statement": "Open arrest counts as military custody as much as close arrest, so the reporting and time limits apply to both.",
+   "topic": "Open arrest as custody",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_DEFINITION",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "15740b1ae118df17",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:aa:s103:n3",
     "mml:ar:r27:n3"
    ],
-   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_DEFINITION",
    "authority": [
     {
      "src": "AA",
-     "provision": "s.3",
-     "quote": "means the arrest or confinement of a person",
-     "role": "definition covers arrest without distinguishing open from close"
-    },
-    {
-     "src": "AR",
-     "provision": "r.27",
-     "quote": "Arrest whether open or close amounts to military custody.",
-     "role": "the same note is printed in the held India Code text; a note, not rule text"
+     "unit": "s.3",
+     "quote": "means the arrest or confinement of a person"
     }
    ],
-   "open_question": "OQ-AC-3",
-   "note": "The same note is printed in the held annotated India Code Rules text. That is not independent confirmation: both are commentary."
+   "judicial": [],
+   "editorial_notes_cited": [
+    {
+     "rule": "r.27",
+     "status": "COMMENTARY_NOT_LAW",
+     "quote_sha256_16": "7c7f656ea142ee33"
+    }
+   ],
+   "review_item": "OQ-AC-3",
+   "has_private_note": true
   },
   {
    "id": "AC-19",
    "kind": "DUTY",
-   "statement": "A copy of every such report made on or after the forty-eighth day of custody must go direct from the commanding officer to the Deputy Judge Advocate General of the command.",
-   "actor": "commanding officer",
+   "topic": "Copy of delay report after the forty-eighth day",
    "modality": "MUST",
    "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "A copy of every such report made on or after the forty-eighth day of custody must go direct from the commanding officer to the Deputy Judge Advocate General of the command.",
+   "statement_sha256_16": "f13623dd9e45ba1b",
+   "actor": "commanding officer",
    "time_limit": "48th day",
+   "form": null,
    "manual": [
     "mml:ar:r27:text"
    ],
-   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
    "authority": [
     {
      "src": "AR",
-     "provision": "r.27",
+     "unit": "r.27(2)",
      "quote": "shall be sent by the commanding officer direct to the Deputy Judge Advocate General of the"
     }
-   ]
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false
   },
   {
    "id": "AC-20",
    "kind": "CONDITION",
-   "statement": "Custody beyond two months, where the person is not on active service and no court-martial has been ordered to assemble, needs the sanction of the Chief of the Army Staff or an officer he has authorised with Central Government approval; he may sanction further custody for a specific period, extendable, up to three months in all.",
-   "actor": "commanding officer; sanctioning authority",
+   "topic": "Custody beyond two months",
    "modality": "MUST",
    "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Custody beyond two months, where the person is not on active service and no court-martial has been ordered to assemble, needs the sanction of the Chief of the Army Staff or an officer he has authorised with Central Government approval; he may sanction further custody for a specific period, extendable, up to three months in all.",
+   "statement_sha256_16": "3c96304237f6820b",
+   "actor": "commanding officer; sanctioning authority",
    "time_limit": "2 months; 3 months total",
+   "form": null,
    "manual": [
     "mml:ar:r27:text",
     "mml:ar:r27:n4",
     "mml:aa:s50:n2"
    ],
-   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
    "authority": [
     {
      "src": "AR",
-     "provision": "r.27",
+     "unit": "r.27(3)(i)",
      "quote": "been ordered to assemble, shall require the sanction of the Chief of the Army Staff"
     },
     {
      "src": "AR",
-     "provision": "r.27",
+     "unit": "r.27(3)(i)",
      "quote": "subject to a total period of detention of three"
     }
    ],
    "judicial": [
     {
-     "src": "BS",
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
      "line": 576,
      "quote": "Sub-Rule 3 of Rule 27 lays down that the detention in military",
-     "effect": "RESTATES_WITH_TEXTUAL_SLIP",
-     "note": "The judgment's description reads 'has been ordered to assemble'; the rule reads 'has not been ordered to assemble'. See OQ-AC-6."
+     "effect": "RESTATES_WITH_TEXTUAL_SLIP"
     }
    ],
-   "note": "The manual's notes on rule 27 and the notes printed in the held text differ: see the difference table in the pilot report."
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true
   },
   {
    "id": "AC-21",
    "kind": "CONDITION",
-   "statement": "Custody beyond three months in those circumstances needs the approval of the Central Government.",
+   "topic": "Custody beyond three months",
    "modality": "MUST",
    "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Custody beyond three months in those circumstances needs the approval of the Central Government.",
+   "statement_sha256_16": "95d5b3fabedec364",
+   "actor": null,
    "time_limit": "3 months",
+   "form": null,
    "manual": [
     "mml:ar:r27:text",
     "mml:ar:r27:n4"
    ],
-   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
    "authority": [
     {
      "src": "AR",
-     "provision": "r.27",
+     "unit": "r.27(3)(ii)",
      "quote": "Any such detention beyond a period of three months shall require the"
     }
    ],
    "judicial": [
     {
-     "src": "BS",
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
      "line": 635,
      "quote": "the pre-trial detention of the appellant for a period beyond three months",
      "effect": "APPLIES"
     },
     {
-     "src": "BS",
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
      "line": 637,
      "quote": "27(3)(ii) of the Rules was illegal",
      "effect": "APPLIES"
     }
    ],
-   "note": "The judgment applies the rule as it stood in 1989."
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true
   },
   {
    "id": "AC-22",
    "kind": "RELATIONSHIP",
-   "statement": "As at the dated instruments printed (1987 order; 1998 letter), the officers authorised to sanction custody beyond two months, up to the three-month limit, were the General Officers Commanding-in-Chief of the commands, including for officers and JCOs. Current status unknown.",
+   "topic": "Officers authorised to sanction custody beyond two months",
    "modality": "DEFINES",
    "modality_basis": "ADMINISTRATIVE_ORDER_UNDER_RULE",
+   "verdict": "SOURCES_DIFFER_ON_INSTRUMENT",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "082b9f53c386ad11",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:ar:r27:n3"
    ],
-   "verdict": "SOURCES_DIFFER_ON_INSTRUMENT",
    "authority": [
     {
-     "src": "AR",
-     "provision": "r.27",
-     "quote": "hereby authorizes the General Officer Commanding-in-",
-     "role": "order printed in held India Code text"
+     "src": "ORD",
+     "unit": "r.27",
+     "quote": "hereby authorizes the General Officer Commanding-in-"
     },
     {
-     "src": "AR",
-     "provision": "r.27",
-     "quote": "Signed at New Delhi on this Seventeenth day of December 1987.",
-     "role": "date of that order"
+     "src": "ORD",
+     "unit": "r.27",
+     "quote": "Signed at New Delhi on this Seventeenth day of December 1987."
     }
    ],
-   "open_question": "OQ-AC-5"
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-5",
+   "has_private_note": false
   },
   {
    "id": "AC-23",
    "kind": "CONDITION",
-   "statement": "Once a court-martial has been ordered to assemble, the two and three month sanctions are no longer required.",
+   "topic": "Sanctions after a court-martial is ordered",
    "modality": "INTERPRETS",
    "modality_basis": "RULE",
+   "verdict": "FOLLOWS_FROM_RULE_TEXT",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Once a court-martial has been ordered to assemble, the two and three month sanctions are no longer required.",
+   "statement_sha256_16": "e08e1742fcbae751",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:ar:r27:n5"
    ],
-   "verdict": "FOLLOWS_FROM_RULE_TEXT",
    "authority": [
     {
      "src": "AR",
-     "provision": "r.27",
-     "quote": "who is not on active service and in whose case a court-martial for trial has not",
-     "role": "the sanction requirement is conditioned on no court-martial having been ordered"
+     "unit": "r.27(3)(i)",
+     "quote": "who is not on active service and in whose case a court-martial for trial has not"
     }
    ],
-   "open_question": "OQ-AC-6",
    "judicial": [
     {
-     "src": "BS",
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
      "line": 579,
      "quote": "been ordered to assemble (before the commencement of the trial), would",
-     "effect": "IN_TENSION_POSSIBLE_SLIP",
-     "note": "The Court's description states the opposite condition from the rule text. If not a slip, this candidate is contradicted. See OQ-AC-6."
+     "effect": "IN_TENSION_POSSIBLE_SLIP"
     }
    ],
-   "note": "Only the rule's sanction condition falls away on a convening order. The same note is printed in the held annotated India Code Rules text. That is not independent confirmation: both are commentary."
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-6",
+   "has_private_note": true
   },
   {
    "id": "AC-24",
    "kind": "DUTY",
-   "statement": "The sanction requirement should not be avoided by issuing a convening order long before the intended trial date.",
-   "actor": "convening authority",
+   "topic": "Early convening orders and the sanction requirement",
    "modality": "SHOULD",
    "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "88cf451bf5234e6b",
+   "actor": "convening authority",
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:ar:r27:n5"
    ],
-   "verdict": "MANUAL_ONLY",
    "authority": [],
-   "open_question": "OQ-AC-2",
-   "note": "The same note is printed in the held annotated India Code Rules text. That is not independent confirmation: both are commentary."
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-2",
+   "has_private_note": true
   },
   {
    "id": "AC-25",
    "kind": "CONSEQUENCE",
-   "statement": "Where rule 27(3) applies (person not on active service; no court-martial ordered to assemble), custody beyond three months without Central Government approval is illegal detention.",
+   "topic": "Legality of custody beyond three months without approval",
    "modality": "CONSEQUENCE",
    "modality_basis": "JUDGMENT",
+   "verdict": "CONFIRMED_BY_JUDGMENT",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Where rule 27(3) applies (person not on active service; no court-martial ordered to assemble), custody beyond three months without Central Government approval is illegal detention.",
+   "statement_sha256_16": "532c11cc868bc105",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:ar:r27:n6"
    ],
-   "verdict": "CONFIRMED_BY_JUDGMENT",
    "authority": [],
    "judicial": [
     {
-     "src": "BS",
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
      "line": 635,
      "quote": "the pre-trial detention of the appellant for a period beyond three months",
      "effect": "HOLDS_ON_UNCONTESTED_FINDING"
     },
     {
-     "src": "BS",
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
      "line": 637,
      "quote": "27(3)(ii) of the Rules was illegal",
      "effect": "HOLDS_ON_UNCONTESTED_FINDING"
     }
    ],
-   "note": "The Supreme Court agreed with a High Court finding that the respondents did not contest, 'in the established facts and circumstances of the case'. Rule as it stood in 1989."
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true
   },
   {
    "id": "AC-26",
    "kind": "CONSEQUENCE",
-   "statement": "A sanction obtained after the event does not make the earlier unsanctioned custody lawful; custody should not continue in anticipation of sanction.",
+   "topic": "Sanction obtained after the event",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "9dc43109796a5bfc",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:ar:r27:n6"
    ],
-   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
    "authority": [],
-   "searched": "Held judgments naming Army Rule 27 or ss.101-103: none addresses after-the-event sanction.",
-   "open_question": "OQ-AC-7",
-   "note": "The same note is printed in the held annotated India Code Rules text. That is not independent confirmation: both are commentary."
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-7",
+   "has_private_note": true
   },
   {
    "id": "AC-27",
    "kind": "CONSEQUENCE",
-   "statement": "Illegal pre-trial custody does not by itself invalidate a validly convened court-martial, its jurisdiction, the conviction or the sentence.",
+   "topic": "Effect of illegal custody on the trial",
    "modality": "CONSEQUENCE",
    "modality_basis": "JUDGMENT",
-   "manual": [],
    "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Illegal pre-trial custody does not by itself invalidate a validly convened court-martial, its jurisdiction, the conviction or the sentence.",
+   "statement_sha256_16": "d8a5a85b0407ddc0",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
+   "manual": [],
    "authority": [],
    "judicial": [
     {
-     "src": "BS",
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
      "line": 705,
      "quote": "would not vitiate his trial",
      "effect": "HOLDS"
     },
     {
-     "src": "BS",
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
      "line": 709,
      "quote": "illegal detention does not effect the jurisdiction of the DCM",
      "effect": "HOLDS"
     }
    ],
-   "note": "The Court stressed that the court-martial was validly convened and its proceedings complied with the Act and Rules, and that no bad faith was alleged. Custody conditions that impair preparation of the defence are a separate matter (rule 33)."
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true
   },
   {
    "id": "AC-28",
    "kind": "CONSEQUENCE",
-   "statement": "The Supreme Court, or a High Court in writ jurisdiction, may award compensation against the State for illegal pre-trial military custody as a breach of personal liberty under Article 21. In the decided case negligence sufficed; no bad faith was shown.",
+   "topic": "Compensation for illegal custody",
    "modality": "CONSEQUENCE",
    "modality_basis": "JUDGMENT",
-   "manual": [],
    "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The Supreme Court, or a High Court in writ jurisdiction, may award compensation against the State for illegal pre-trial military custody as a breach of personal liberty under Article 21. In the decided case negligence sufficed; no bad faith was shown.",
+   "statement_sha256_16": "20809d6960e038c2",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
+   "manual": [],
    "authority": [],
    "judicial": [
     {
-     "src": "BS",
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
      "line": 810,
      "quote": "appellant shall be entitled to a sum of Rs. 30,000 as compensation for his",
      "effect": "HOLDS"
     },
     {
-     "src": "BS",
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
      "line": 812,
      "quote": "illegal pre-trial detention and we make an order accordingly",
      "effect": "HOLDS"
     }
-   ]
+   ],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false
   },
   {
    "id": "AC-29",
    "kind": "CONSEQUENCE",
-   "statement": "Unnecessarily keeping a person in arrest or confinement without bringing him to trial, or failing to bring his case before the proper authority for investigation, is an offence triable by court-martial, punishable with imprisonment up to two years or less punishment.",
-   "actor": "any person subject to the Act",
-   "modality": "MUST_NOT",
+   "topic": "Offence of unnecessary detention",
+   "modality": "CONSEQUENCE",
    "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Unnecessarily keeping a person in arrest or confinement without bringing him to trial, or failing to bring his case before the proper authority for investigation, is an offence triable by court-martial, punishable with imprisonment up to two years or less punishment.",
+   "statement_sha256_16": "a06867dbff847ea7",
+   "actor": "any person subject to the Act",
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:aa:s102:n1",
     "mml:ar:r27:n8",
     "mml:aa:s50:n1"
    ],
-   "verdict": "CONFIRMED_BY_STATUTE",
    "authority": [
     {
      "src": "AA",
-     "provision": "s.50",
+     "unit": "s.50",
      "quote": "unnecessarily detains a person in arrest or confinement without bringing him to trial, or fails to bring his case before the proper authority for investigation"
     },
     {
      "src": "AA",
-     "provision": "s.50",
+     "unit": "s.50",
      "quote": "be liable to suffer imprisonment for a term which may extend to two years"
     }
-   ]
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false
   },
   {
    "id": "AC-30",
    "kind": "EVIDENCE_REQUIREMENT",
-   "statement": "To prove that offence the prosecution shows facts from which it appears the accused could have brought the person to trial or before the proper authority; the court may then infer the detention was unnecessary unless explained.",
+   "topic": "Proof of the unnecessary detention offence",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_ONLY",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "180b3f3a51e7afbf",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:aa:s50:n1"
    ],
-   "verdict": "MANUAL_ONLY",
    "authority": [],
-   "open_question": "OQ-AC-3"
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-3",
+   "has_private_note": false
   },
   {
    "id": "AC-31",
-   "kind": "DUTY",
-   "statement": "Whoever commits a person to military custody must, unless he has reasonable cause, give the person receiving him a signed written account of the offence charged, at the time or as soon as practicable, and in any case within forty-eight hours. Failure is an offence.",
-   "actor": "person ordering custody",
-   "modality": "MUST",
+   "kind": "CONSEQUENCE",
+   "topic": "Written account on committal to custody",
+   "modality": "CONSEQUENCE",
    "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "A person who commits another to military custody commits an offence if, without reasonable cause, he fails to hand to the person receiving the prisoner a signed written account of the offence charged, at the time or as soon as practicable and in any case within forty-eight hours. The Act creates the offence; it does not state the duty in separate words.",
+   "statement_sha256_16": "2554779fe950491f",
+   "actor": "person ordering custody",
    "time_limit": "48 hours",
+   "form": null,
    "manual": [
     "mml:aa:s50:text"
    ],
-   "verdict": "CONFIRMED_BY_STATUTE",
    "authority": [
     {
      "src": "AA",
-     "provision": "s.50",
+     "unit": "s.50",
      "quote": "fails without reasonable cause to deliver at the time of such committal, or as soon as practicable, and in any case within forty-eight hours"
     },
     {
      "src": "AA",
-     "provision": "s.50",
+     "unit": "s.50",
      "quote": "an account in writing signed by himself of the offence with which the person so committed is charged"
     }
-   ]
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false
   },
   {
    "id": "AC-32",
    "kind": "RIGHT",
-   "statement": "An accused kept under arrest longer than forty-eight days without being brought to trial, or not given full liberty to prepare his defence, has the right to apply to the Deputy or Assistant Judge Advocate General of the command he is in. Rule 33 is among the rules a convening officer or senior officer on the spot may suspend by signed declaration for military exigencies or necessities of discipline.",
-   "actor": "accused",
+   "topic": "Accused's application after forty-eight days",
    "modality": "MAY",
    "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "An accused kept under arrest longer than forty-eight days without being brought to trial, or not given full liberty to prepare his defence, has the right to apply to the Deputy or Assistant Judge Advocate General of the command he is in. Rule 33 is among the rules a convening officer or senior officer on the spot may suspend by signed declaration for military exigencies or necessities of discipline.",
+   "statement_sha256_16": "471127dbefb9244c",
+   "actor": "accused",
    "time_limit": "48 days",
+   "form": null,
    "manual": [
     "mml:ar:r27:n7"
    ],
-   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
    "authority": [
     {
      "src": "AR",
-     "provision": "r.33",
+     "unit": "r.33(6)",
      "quote": "The accused person shall have the right to address an application to the Deputy or"
     },
     {
      "src": "AR",
-     "provision": "r.36",
+     "unit": "r.36",
      "quote": "render it impossible or inexpedient to observe any of the rules 23, 24, 33 and 34"
     }
    ],
-   "note": "Manual note says 'custody' and 'petition'; the rule says 'under arrest' and 'application'. The same note is printed in the held annotated India Code Rules text. That is not independent confirmation: both are commentary."
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true
   },
   {
    "id": "AC-33",
    "kind": "RIGHT",
-   "statement": "There is no general right to demand a court-martial. The Act gives an election only under section 84(a): an officer below the rank of lieutenant-colonel, a JCO or a warrant officer, before an award of forfeiture of seniority or of service for promotion, may elect trial by court-martial. Sections 83 and 85 as held give no election.",
-   "actor": "accused",
+   "topic": "Right to demand a court-martial",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "5ec373db114861f2",
+   "actor": "accused",
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:p1:chIII:para9"
    ],
-   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
    "authority": [
     {
      "src": "AA",
-     "provision": "s.84",
+     "unit": "s.84",
      "quote": "proceed against an officer below the rank of lieutenant-colonel, a junior commissioned officer or a warrant officer"
     },
     {
      "src": "AA",
-     "provision": "s.84",
+     "unit": "s.84",
      "quote": "subject to the right of the accused previous to the award to elect to be tried by a court-martial"
     }
    ],
-   "open_question": "OQ-AC-8",
-   "note": "'No general right' is the manual's statement; the Act is silent. Section 80 and the Rules were not compared."
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-8",
+   "has_private_note": true
   },
   {
    "id": "AC-34",
    "kind": "PROCEDURE_STEP",
-   "statement": "An officer's custody is open or close arrest as directed by the officer ordering it; he should be told in writing which, and of any change.",
+   "topic": "Form of an officer's arrest",
    "modality": "SHOULD",
    "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
+   "verdict": "REGULATION_NOT_HELD",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "7c4eddf3d593106f",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:p1:chIII:para2"
    ],
-   "verdict": "REGULATION_NOT_HELD",
    "authority": [],
-   "open_question": "OQ-AC-9",
-   "note": "No held authority. The High Court quotation of Regulation 392(a) concerns the power to arrest and is attached to AC-03."
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-9",
+   "has_private_note": true
   },
   {
    "id": "AC-35",
    "kind": "CONDITION",
-   "statement": "A soldier below NCO rank is put in close arrest only where confinement is needed for safe custody or discipline; for minor offences open arrest is used.",
+   "topic": "Close arrest of soldiers below NCO rank",
    "modality": "SHOULD",
    "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
+   "verdict": "REGULATION_NOT_HELD",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "fd55e574311d258d",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:p1:chIII:para7"
    ],
-   "verdict": "REGULATION_NOT_HELD",
    "authority": [],
-   "open_question": "OQ-AC-9"
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-9",
+   "has_private_note": false
   },
   {
    "id": "AC-36",
    "kind": "CONDITION",
-   "statement": "An officer, JCO or warrant officer under arrest does no duty other than personal routine and handing over charge of cash, stores, accounts or office.",
+   "topic": "Duties and restrictions of officers under arrest",
    "modality": "SHOULD",
    "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
+   "verdict": "REGULATION_NOT_HELD",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "45d071ae11ba5c02",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:p1:chIII:para8"
    ],
-   "verdict": "REGULATION_NOT_HELD",
    "authority": [],
-   "open_question": "OQ-AC-9"
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-9",
+   "has_private_note": false
   },
   {
    "id": "AC-37",
    "kind": "PROCEDURE_STEP",
-   "statement": "An officer's release from arrest may be ordered by the officer who imposed it or the superior to whom it was reported; but as a rule, except for obvious error, not without the sanction of the highest authority to whom the case has been referred. An officer released is not re-arrested on the same charge unless released without prejudice to re-arrest or new circumstances arise. The same applies to JCOs, warrant officers and NCOs.",
+   "topic": "Release of an officer from arrest",
    "modality": "SHOULD",
    "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
+   "verdict": "REGULATION_NOT_HELD",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "674c75d69cf360f9",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:p1:chIII:para5",
     "mml:p1:chIII:para6"
    ],
-   "verdict": "REGULATION_NOT_HELD",
    "authority": [],
-   "open_question": "OQ-AC-9"
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-9",
+   "has_private_note": false
   },
   {
    "id": "AC-38",
    "kind": "CONSEQUENCE",
-   "statement": "Time spent in civil or military custody during investigation, inquiry or trial of the same case, before the date of the sentence, is set off against a court-martial sentence of imprisonment (other than imprisonment in default of fine). The provision was inserted in 1992 and did not benefit a person sentenced before it came into force.",
+   "topic": "Set-off of pre-trial custody against sentence",
    "modality": "CONSEQUENCE",
    "modality_basis": "STATUTE",
-   "temporal": "section 169A inserted by Act 37 of 1992",
-   "manual": [],
    "verdict": "CONFIRMED_BY_STATUTE_AND_JUDGMENT_PART_I_PREDATES",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Time spent in civil or military custody during investigation, inquiry or trial of the same case, before the date of the sentence, is set off against a court-martial sentence of imprisonment (other than imprisonment in default of fine). The provision was inserted in 1992 and did not benefit a person sentenced before it came into force.",
+   "statement_sha256_16": "5c93d548a46fad65",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
+   "manual": [],
    "authority": [
     {
      "src": "AA",
-     "provision": "s.169A",
+     "unit": "s.169A",
      "quote": "shall be set off against the term of imprisonment imposed upon him"
     }
    ],
    "judicial": [
     {
-     "src": "BS",
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
      "line": 856,
      "quote": "the benefit of this provision is not available to the appellant",
      "effect": "APPLIES"
     }
    ],
-   "note": "Commencement date of Act 37 of 1992 not established here. The Court relied on Ajmer Singh (1987) for the point that section 428 CrPC does not apply; that decision was not read."
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true
   },
   {
    "id": "AC-36B",
    "kind": "CONDITION",
-   "manual": [
-    "mml:p1:chIII:para8"
-   ],
+   "topic": "Duties of NCOs and sepoys under arrest",
    "modality": "SHOULD",
    "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
    "verdict": "REGULATION_NOT_HELD",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "0eddb9cd88118940",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para8"
+   ],
    "authority": [],
-   "open_question": "OQ-AC-9",
-   "statement": "Except on active service, an NCO under arrest or a sepoy under close arrest does no duty other than personal routine and handing over charge, and does not bear arms except in an emergency on the commanding officer's order or on the line of march. Being put on duty by mistake does not condone the offence."
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-9",
+   "has_private_note": false
   },
   {
    "id": "AC-36C",
    "kind": "CONDITION",
-   "manual": [
-    "mml:p1:chIII:para7"
-   ],
+   "topic": "Restrictions on soldiers in open arrest",
    "modality": "SHOULD",
    "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
    "verdict": "REGULATION_NOT_HELD",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "2feee30ae8e09fe7",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para7"
+   ],
    "authority": [],
-   "open_question": "OQ-AC-9",
-   "statement": "A soldier below NCO rank in open arrest stays within unit lines except on duty or with permission until his case is disposed of, but attends parades and may be ordered to perform all duties."
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-9",
+   "has_private_note": false
   },
   {
    "id": "AC-39",
    "kind": "PROCEDURE_STEP",
+   "topic": "Release where trial cannot be convened in time",
    "modality": "SHOULD",
    "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "47b809ea4b3d0ce2",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:ar:r27:n6"
    ],
-   "verdict": "MANUAL_ONLY",
    "authority": [],
-   "note": "The same note is printed in the held annotated India Code Rules text. That is not independent confirmation: both are commentary.",
-   "open_question": "OQ-AC-2",
-   "statement": "Where trial cannot be convened within the two or three month limit, the accused may be released from arrest without prejudice to re-arrest; if longer custody is needed, sanction should be sought well in advance."
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-2",
+   "has_private_note": true
   },
   {
    "id": "AC-40",
    "kind": "DUTY",
-   "actor": "magistrate or police officer; commanding officer applies",
+   "topic": "Civil authorities' aid in apprehension",
    "modality": "MUST",
    "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "On a written application signed by the commanding officer, a magistrate or police officer within whose jurisdiction a person accused of an offence under the Act is found must aid in his apprehension and delivery to military custody.",
+   "statement_sha256_16": "3e3d2ec6c05d20b1",
+   "actor": "magistrate or police officer; commanding officer applies",
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:p1:chIII:para1"
    ],
-   "verdict": "CONFIRMED_BY_STATUTE",
-   "statement": "On a written application signed by the commanding officer, a magistrate or police officer within whose jurisdiction a person accused of an offence under the Act is found must aid in his apprehension and delivery to military custody.",
    "authority": [
     {
      "src": "AA",
-     "provision": "s.104",
+     "unit": "s.104",
      "quote": "such magistrate or police officer shall aid in the apprehension and delivery to military custody of such person upon receipt of a written application to that effect signed by his commanding officer"
     }
-   ]
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false
   },
   {
    "id": "AC-41",
    "kind": "DUTY",
-   "actor": "commanding officer",
+   "topic": "Information to civil authorities on desertion",
    "modality": "MUST",
    "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "When a person deserts, his commanding officer must give written information of the desertion to the civil authorities able to help capture him; they must then act as if a warrant had issued and deliver him into military custody.",
+   "statement_sha256_16": "d29d18c8b547aa2d",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:p1:chIII:para1"
    ],
-   "verdict": "CONFIRMED_BY_STATUTE",
-   "statement": "When a person deserts, his commanding officer must give written information of the desertion to the civil authorities able to help capture him; they must then act as if a warrant had issued and deliver him into military custody.",
    "authority": [
     {
      "src": "AA",
-     "provision": "s.105",
+     "unit": "s.105",
      "quote": "shall give written information of the desertion to such civil authorities as, in his opinion, may be able to afford assistance towards the capture of the deserter"
     }
-   ]
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false
   },
   {
    "id": "AC-42",
    "kind": "POWER",
-   "actor": "police officer",
+   "topic": "Police arrest of a suspected deserter",
    "modality": "MAY",
    "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The police may, without a warrant, arrest someone they reasonably believe to be subject to the Act and to be a deserter or travelling without authority. They must then take him before the nearest magistrate without delay.",
+   "statement_sha256_16": "0ea7585f30ef97d3",
+   "actor": "police officer",
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:p1:chIII:para1"
    ],
-   "verdict": "CONFIRMED_BY_STATUTE",
-   "statement": "A police officer may arrest without warrant a person reasonably believed to be subject to the Act and a deserter or travelling without authority, and must bring him without delay before the nearest magistrate.",
    "authority": [
     {
      "src": "AA",
-     "provision": "s.105",
+     "unit": "s.105",
      "quote": "and shall bring him without delay before the nearest magistrate, to be dealt with according to law"
     }
-   ]
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false
   },
   {
    "id": "AC-43",
    "kind": "RELATIONSHIP",
+   "topic": "Part I summary of civil arrest compared with the Act",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_DIFFERS_FROM_STATUTE",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "d636cfc82898e5fb",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:p1:chIII:para1"
    ],
-   "verdict": "MANUAL_DIFFERS_FROM_STATUTE",
-   "open_question": "OQ-AC-12",
-   "statement": "The Part I summary of civil arrest differs from the Act: it states the section 104 duty of civil authorities as a permission to arrest and merges it with desertion, does not state the commanding officer's own duty to inform civil authorities of a desertion, and omits production before the nearest magistrate.",
    "authority": [
     {
      "src": "AA",
-     "provision": "s.104",
+     "unit": "s.104",
      "quote": "shall aid in the apprehension and delivery to military custody"
     },
     {
      "src": "AA",
-     "provision": "s.105",
+     "unit": "s.105",
      "quote": "shall bring him without delay before the nearest magistrate"
     }
-   ]
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-12",
+   "has_private_note": false
   },
   {
    "id": "AC-44",
    "kind": "RELATIONSHIP",
+   "topic": "End-point of the eight-day reports: Act and Rules",
    "modality": "INTERPRETS",
    "modality_basis": "STATUTE",
+   "verdict": "STATUTE_RULE_DIFFERENCE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The Act and the Rules state different end-points for the eight-day reports: the Act says until a court-martial is assembled; the rule says until one is ordered to assemble, or a section 80 punishment is awarded. The manual's note follows the rule.",
+   "statement_sha256_16": "012bf0d7ba86d8bf",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:aa:s103:n4",
     "mml:ar:r27:text"
    ],
-   "verdict": "STATUTE_RULE_DIFFERENCE",
-   "open_question": "OQ-AC-11",
-   "statement": "The Act and the Rules state different end-points for the eight-day reports: the Act says until a court-martial is assembled; the rule says until one is ordered to assemble, or a section 80 punishment is awarded. The manual's note follows the rule.",
    "authority": [
     {
      "src": "AA",
-     "provision": "s.103",
+     "unit": "s.103",
      "quote": "is assembled or such person is released from custody"
     },
     {
      "src": "AR",
-     "provision": "r.27",
+     "unit": "r.27(1)",
      "quote": "every eight days until a court-martial is ordered to assemble"
     }
-   ]
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-11",
+   "has_private_note": false
   },
   {
    "id": "AC-45",
    "kind": "CONSEQUENCE",
+   "topic": "Custody beyond two months without sanction",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "571f1fb9b15a1ca5",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:ar:r27:n6"
    ],
-   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
    "authority": [],
-   "open_question": "OQ-AC-7",
-   "statement": "Custody beyond two months without the sanction required at that stage is itself illegal.",
-   "searched": "The Supreme Court decision examined only the period beyond three months."
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-7",
+   "has_private_note": true
   },
   {
    "id": "AC-45B",
    "kind": "RELATIONSHIP",
+   "topic": "Statutory source of rule 27",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "fe45c79a5fbc2f8e",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:aa:s103:n4",
     "mml:aa:s102:n5"
    ],
-   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
-   "statement": "Rule 27(3) is made under section 102(4); rule 27(1) supplies the 'manner prescribed' for the section 103 report.",
    "authority": [
     {
      "src": "AA",
-     "provision": "s.102",
+     "unit": "s.102",
      "quote": "the Central Government may make rules providing for the manner in which and the period for which any person subject to this Act may be taken into and detained in military custody"
     },
     {
      "src": "AA",
-     "provision": "s.103",
+     "unit": "s.103",
      "quote": "in the manner prescribed"
     }
-   ]
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false
   },
   {
    "id": "AC-46",
    "kind": "CONDITION",
+   "topic": "Guard commander's duty to receive a prisoner",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "77075b15430ec077",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:aa:s50:n4"
    ],
-   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
    "authority": [],
-   "open_question": "OQ-AC-3",
-   "statement": "A guard commander may not refuse to receive a person committed to him, nor release him, because the written account has not been given; wilful refusal without reasonable excuse is itself an offence.",
-   "note": "The manual cites section 49(a); that section was not compared."
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-3",
+   "has_private_note": true
   },
   {
    "id": "AC-47",
    "kind": "RIGHT",
-   "actor": "person arrested",
+   "topic": "Complaint by a person aggrieved by arrest",
    "modality": "MAY",
    "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "A person who considers himself wronged by his arrest may use the statutory complaint: a person other than an officer complains to the officer under whom he serves or his company commander; an officer, after applying to his commanding officer without redress, may complain to the Central Government.",
+   "statement_sha256_16": "291f46dd60ce7028",
+   "actor": "person arrested",
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:p1:chIII:para9"
    ],
-   "verdict": "CONFIRMED_BY_STATUTE",
-   "statement": "A person who considers himself wronged by his arrest may use the statutory complaint: a person other than an officer complains to the officer under whom he serves or his company commander; an officer, after applying to his commanding officer without redress, may complain to the Central Government.",
    "authority": [
     {
      "src": "AA",
-     "provision": "s.26",
+     "unit": "s.26",
      "quote": "who deems himself wronged by any superior or other officer may"
     },
     {
      "src": "AA",
-     "provision": "s.27",
+     "unit": "s.27",
      "quote": "Any officer who deems himself wronged by his commanding officer or any superior officer"
     }
    ],
-   "note": "That these sections are the remedy for wrongful arrest is the manual's application of them."
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true
   },
   {
    "id": "AC-48",
    "kind": "CONDITION",
-   "actor": "commanding officer",
+   "topic": "Guidance on whom to arrest and when",
    "modality": "SHOULD",
    "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "82297cdb044c6838",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:p1:chIII:para3",
     "mml:p1:chIII:para6"
    ],
-   "verdict": "MANUAL_ONLY",
    "authority": [],
-   "open_question": "OQ-AC-2",
-   "statement": "The manual also gives directive guidance on when to arrest: an officer is not as a rule arrested before the complaint is investigated, but should always be arrested once the commanding officer decides to prefer a charge; a JCO, warrant officer or NCO charged with a serious offence is as a rule arrested at once, though arrest may wait where the offence is in doubt.",
    "judicial": [
     {
-     "src": "DHC",
+     "doc_id": "hc-delhi-2020-w-p-c-9332-2020-dlhc010051892020-1-2020-11-24",
      "line": 239,
      "quote": "but he will not ordinarily be placed under arrest by an authority other than",
-     "effect": "QUOTES_REGULATION",
-     "note": "High Court's reproduction of Regulation 392(b); a secondary quotation."
+     "effect": "QUOTES_REGULATION"
     }
-   ]
+   ],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-2",
+   "has_private_note": false
   },
   {
    "id": "AC-34B",
    "kind": "PROCEDURE_STEP",
-   "manual": [
-    "mml:p1:chIII:para4"
-   ],
+   "topic": "How an officer is placed in arrest",
    "modality": "SHOULD",
    "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
    "verdict": "REGULATION_NOT_HELD",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "e6470cc61ecb5961",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para4"
+   ],
    "authority": [],
-   "open_question": "OQ-AC-9",
-   "statement": "An officer is put in arrest directly by the officer ordering it or through a subordinate such as the adjutant or a staff officer; the order may be verbal or written, written being preferred except where the offence was committed in the superior's presence."
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-9",
+   "has_private_note": false
   },
   {
    "id": "AC-49",
    "kind": "EXCEPTION",
+   "topic": "Extent of the active-service exception",
    "modality": "INTERPRETS",
    "modality_basis": "STATUTE",
+   "verdict": "FOLLOWS_FROM_STATUTE_TEXT",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The active-service exception is written into section 103 and rule 27 only. Sections 102 and 50 as held contain no such exception, so the forty-eight hour duties run on active service too. Whether a person is on active service can depend on a declaration under section 9.",
+   "statement_sha256_16": "c3bbf7b8a9c32bdf",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:ar:r27:n2"
    ],
-   "verdict": "FOLLOWS_FROM_STATUTE_TEXT",
-   "open_question": "OQ-AC-13",
-   "statement": "The active-service exception is written into section 103 and rule 27 only. Sections 102 and 50 as held contain no such exception, so the forty-eight hour duties run on active service too. Whether a person is on active service can depend on a declaration under section 9.",
    "authority": [
     {
      "src": "AA",
-     "provision": "s.103",
+     "unit": "s.103",
      "quote": "and as is not on active service"
     },
     {
      "src": "AR",
-     "provision": "r.27",
+     "unit": "r.27(1)",
      "quote": "who is not on active service"
     }
    ],
-   "note": "Sections 3(i) and 9 and any current notifications were not examined."
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-13",
+   "has_private_note": true
   },
   {
    "id": "AC-50",
    "kind": "POWER",
+   "topic": "Suspension from duty of an officer",
    "modality": "MAY",
    "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
+   "verdict": "REGULATION_NOT_HELD",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "06c6d636428a0dce",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:p1:chIII:para9"
    ],
-   "verdict": "REGULATION_NOT_HELD",
    "authority": [],
-   "open_question": "OQ-AC-14",
-   "statement": "An officer whose conduct is impugned, or who is charged before a civil criminal court, may be suspended from duty and is then under the same restrictions as open arrest."
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-14",
+   "has_private_note": false
   },
   {
    "id": "AC-51",
    "kind": "DEFINITION",
+   "topic": "Scope of 'military custody' in section 101",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "2f6e5b2d3075bb01",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
    "manual": [
     "mml:aa:s101:n3"
    ],
-   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
    "authority": [],
-   "open_question": "OQ-AC-3",
-   "statement": "In section 101 'military custody' is confined to custody of persons charged with offences; it does not cover custody while undergoing sentence."
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-3",
+   "has_private_note": false
   }
  ],
- "open_questions": {
-  "OQ-AC-1": "Is the manual's reading of 'charged with an offence' in s.101 (accusation, not formal charge) supported by any decision or by the Regulations?",
-  "OQ-AC-2": "Manual advice with no located legal source (factors for arrest; form of the 48-hour report; early convening orders). May it be shown as advice, and is any of it now contradicted by current orders?",
-  "OQ-AC-3": "Interpretive glosses (investigation 'begun' within 48 hours; holiday exclusion limited to the 48 hours; open arrest counted; proof of the s.50(a) offence). Are these correct statements of present law?",
-  "OQ-AC-4": "Part I para 3 states a duty to report every arrest of an officer, citing s.102(2) and r.27(1), which arise only after 48 hours and eight days. Does the wider duty rest on the Regulations for the Army or on custom? Para 10 also cites rule 27(1) for the 48-hour report. Lead: the Delhi High Court's quotation of Regulation 392(b).",
-  "OQ-AC-5": "Authority for GOC-in-C sanction: the held India Code text prints an order of 17 December 1987 (superseding 12 September 1983); the manual's note cites an Army Headquarters letter of 11 January 1998. Which is operative, and has either been replaced? The held text's note 4 on rule 27 is garbled and omits the Chief of the Army Staff: a defect in the held document to be checked against the source PDF.",
-  "OQ-AC-6": "1993 INSC 280 describes r.27(3) as applying where a court-martial 'has been ordered to assemble'; the rule says 'has not'. Treat as a slip in the report? Compare with the certified copy.",
-  "OQ-AC-7": "Does an after-the-event sanction cure custody beyond two or three months? Manual says no; no held authority found.",
-  "OQ-AC-8": "Completeness of the statement on election of court-martial: ss.83 and 85 and any later amendment not compared.",
-  "OQ-AC-9": "Regulations for the Army paras 391 to 397, 401, 402 are cited throughout but no edition is held. Which edition do the numbers refer to, and may an authenticated copy be admitted?",
-  "OQ-AC-10": "Has Army Rule 27 been amended since the held India Code text? The rule-level amendment chain is not resolved.",
-  "OQ-AC-11": "The Act says the eight-day reports continue until a court-martial 'is assembled'; rule 27(1) says until one 'is ordered to assemble'. After a convening order and before assembly, are reports still required by the Act?",
-  "OQ-AC-12": "Part I para 1 summarises ss.104 and 105 differently from the Act (permission instead of duty; magistrate step omitted). Confirm the Act controls and whether current practice instructions add anything.",
-  "OQ-AC-13": "Which section 9 declarations of active service are currently in force? The eight-day reports and rule 27(3) sanctions turn on this.",
-  "OQ-AC-14": "Does suspension from duty with open-arrest restrictions count as military custody for ss.102 and 103, rule 27 and s.169A?"
- },
- "revision": 2,
+ "review_items": [
+  {
+   "id": "OQ-AC-1",
+   "status": "OPEN_FOR_COMPETENT_HUMAN_VALIDATION",
+   "text_sha256_16": "ffee8e69589b9b72",
+   "candidates": [
+    "AC-05"
+   ]
+  },
+  {
+   "id": "OQ-AC-2",
+   "status": "OPEN_FOR_COMPETENT_HUMAN_VALIDATION",
+   "text_sha256_16": "2d487baf2bf06a86",
+   "candidates": [
+    "AC-06",
+    "AC-11",
+    "AC-24",
+    "AC-39",
+    "AC-48"
+   ]
+  },
+  {
+   "id": "OQ-AC-3",
+   "status": "OPEN_FOR_COMPETENT_HUMAN_VALIDATION",
+   "text_sha256_16": "e1378d987b8f9f93",
+   "candidates": [
+    "AC-09",
+    "AC-13",
+    "AC-18",
+    "AC-30",
+    "AC-46",
+    "AC-51"
+   ]
+  },
+  {
+   "id": "OQ-AC-4",
+   "status": "OPEN_FOR_COMPETENT_HUMAN_VALIDATION",
+   "text_sha256_16": "5bdde9a2766f7f87",
+   "candidates": [
+    "AC-14"
+   ]
+  },
+  {
+   "id": "OQ-AC-5",
+   "status": "OPEN_FOR_COMPETENT_HUMAN_VALIDATION",
+   "text_sha256_16": "c9be285186caadf6",
+   "candidates": [
+    "AC-22"
+   ]
+  },
+  {
+   "id": "OQ-AC-6",
+   "status": "OPEN_FOR_COMPETENT_HUMAN_VALIDATION",
+   "text_sha256_16": "d10b77a8e67ac0ee",
+   "candidates": [
+    "AC-23"
+   ]
+  },
+  {
+   "id": "OQ-AC-7",
+   "status": "OPEN_FOR_COMPETENT_HUMAN_VALIDATION",
+   "text_sha256_16": "7904706d3f622df4",
+   "candidates": [
+    "AC-26",
+    "AC-45"
+   ]
+  },
+  {
+   "id": "OQ-AC-8",
+   "status": "OPEN_FOR_COMPETENT_HUMAN_VALIDATION",
+   "text_sha256_16": "c4e22e38c9e4f445",
+   "candidates": [
+    "AC-33"
+   ]
+  },
+  {
+   "id": "OQ-AC-9",
+   "status": "OPEN_FOR_COMPETENT_HUMAN_VALIDATION",
+   "text_sha256_16": "69166da8906badbb",
+   "candidates": [
+    "AC-34",
+    "AC-35",
+    "AC-36",
+    "AC-37",
+    "AC-36B",
+    "AC-36C",
+    "AC-34B"
+   ]
+  },
+  {
+   "id": "OQ-AC-10",
+   "status": "OPEN_FOR_COMPETENT_HUMAN_VALIDATION",
+   "text_sha256_16": "bc297540b800f9f0",
+   "candidates": []
+  },
+  {
+   "id": "OQ-AC-11",
+   "status": "OPEN_FOR_COMPETENT_HUMAN_VALIDATION",
+   "text_sha256_16": "a531870065a658df",
+   "candidates": [
+    "AC-44"
+   ]
+  },
+  {
+   "id": "OQ-AC-12",
+   "status": "OPEN_FOR_COMPETENT_HUMAN_VALIDATION",
+   "text_sha256_16": "4e3ba63aec7561ca",
+   "candidates": [
+    "AC-43"
+   ]
+  },
+  {
+   "id": "OQ-AC-13",
+   "status": "OPEN_FOR_COMPETENT_HUMAN_VALIDATION",
+   "text_sha256_16": "dbdfbc98977f0612",
+   "candidates": [
+    "AC-49"
+   ]
+  },
+  {
+   "id": "OQ-AC-14",
+   "status": "OPEN_FOR_COMPETENT_HUMAN_VALIDATION",
+   "text_sha256_16": "fba77313e72704b4",
+   "candidates": [
+    "AC-50"
+   ]
+  }
+ ],
  "revision_log": [
   {
    "candidate": "AC-36",
@@ -1588,6 +2106,106 @@
     "note",
     "statement"
    ]
+  },
+  {
+   "revision": 3,
+   "changed": "format 2: topic labels; rule quotes resolved to exact units; statements moved to the private store"
+  },
+  {
+   "revision": 3,
+   "candidate": "AC-07",
+   "changed": [
+    "statement"
+   ],
+   "why": "W: statement ran close to manual wording; reworded"
+  },
+  {
+   "revision": 3,
+   "candidate": "AC-42",
+   "changed": [
+    "statement"
+   ],
+   "why": "W: statement ran close to manual wording; reworded"
+  },
+  {
+   "revision": 3,
+   "candidate": "AC-37",
+   "changed": [
+    "statement"
+   ],
+   "why": "W: statement ran close to manual wording; reworded"
+  },
+  {
+   "revision": 3,
+   "candidate": "AC-36B",
+   "changed": [
+    "statement"
+   ],
+   "why": "W: statement ran close to manual wording; reworded"
+  },
+  {
+   "revision": 3,
+   "candidate": "AC-36C",
+   "changed": [
+    "statement"
+   ],
+   "why": "W: statement ran close to manual wording; reworded"
+  },
+  {
+   "revision": 3,
+   "candidate": "AC-50",
+   "changed": [
+    "statement"
+   ],
+   "why": "W: statement ran close to manual wording; reworded"
+  },
+  {
+   "revision": 3,
+   "candidate": "AC-29",
+   "changed": [
+    "kind",
+    "modality"
+   ],
+   "why": "D: section 50 creates an offence; it contains no words of prohibition addressed as a duty. MUST_NOT replaced by CONSEQUENCE"
+  },
+  {
+   "revision": 3,
+   "candidate": "AC-31",
+   "changed": [
+    "kind",
+    "modality",
+    "statement"
+   ],
+   "why": "D: section 50(b) creates an offence for failing to deliver the account; the Act does not state the duty in separate words. MUST replaced by CONSEQUENCE and the statement recast"
+  },
+  {
+   "revision": 3,
+   "candidate": "AC-08",
+   "changed": [
+    "authority"
+   ],
+   "why": "D: the quote relied on did not itself contain the words of obligation; the opening words of section 102(1) added"
+  },
+  {
+   "revision": 3,
+   "candidate": "AC-22",
+   "changed": [
+    "authority"
+   ],
+   "why": "Q: quotes are from the ORDER printed after rule 27, not from rule text; re-sourced as a printed order (src ORD)"
+  },
+  {
+   "revision": 3,
+   "candidate": "AC-18",
+   "changed": [
+    "authority"
+   ],
+   "why": "Q: one quote was from an editorial NOTE printed after rule 27, which the earlier broad window accepted as rule text; removed from authority and recorded as commentary"
   }
- ]
+ ],
+ "counts": {
+  "candidates": 55,
+  "public_law_statements": 28,
+  "private_manual_derived": 27
+ }
 }

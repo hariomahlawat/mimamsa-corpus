@@ -1,0 +1,5262 @@
+{
+ "note": "Runs of 9+ consecutive words shared with private manual text and absent from held public law text. Locations and hashes only.",
+ "rev": "e9c5777fdca07cbc716a3775794ed139f46736ef",
+ "files_scanned": 3028,
+ "files_skipped_binary_or_large": 290,
+ "manual_only_9grams": 326132,
+ "files_with_runs": 316,
+ "by_top_folder": {
+  "legal_knowledge/audit_work/PILOT-01": 36,
+  "legal_knowledge/audit_work/C12-CONSOLIDATION": 30,
+  "legal_knowledge/audit_work/C8-EVIDENCE": 23,
+  "legal_knowledge/audit_work/C9-LEGAL-EVIDENCE": 18,
+  "legal_knowledge/audit_work/V3-FABLE": 18,
+  "legal_knowledge/audit_work/C13-A6-FORMS": 14,
+  "legal_knowledge/audit_work/CALIBRATION-02": 13,
+  "legal_knowledge/audit_work/C10-RECONCILIATION": 13,
+  "legal_knowledge/audit_work/WS-C-MML": 12,
+  "legal_knowledge/audit_work/C8-SOURCES": 11,
+  "app/b1/evidence": 10,
+  "legal_knowledge/audit_work/SOURCE-LIBRARY-C5": 9,
+  "legal_knowledge/audit_work/C11-JUDICIAL-QUALITY": 8,
+  "legal_knowledge/audit_work/C13-A4-STATUTORY": 8,
+  "legal_knowledge/audit_work/WS-A-STATUTORY": 8,
+  "legal_knowledge/audit_work/C13-A1-OCR": 8,
+  "legal_knowledge/audit_work/C13-A3-HOLDINGS": 6,
+  "legal_knowledge/audit_work/C10-HF-JUDGMENTS": 6,
+  "legal_knowledge/audit_work/COORDINATION": 5,
+  "legal_knowledge/audit_work/R23-VERIFY-01": 5,
+  "app/b1/tests": 4,
+  "legal_knowledge/audit_work/C13-A7-ACQUISITION": 4,
+  "legal_knowledge/audit_work/SOURCE-CONFLICTS-01": 4,
+  "legal_knowledge/audit_work/WS-B-JUDGMENTS": 4,
+  "legal_knowledge/audit_work/AUTH-LEDGER": 3,
+  "legal_knowledge/audit_work/C13-A8-ADVISER": 3,
+  "legal_knowledge/audit_work/ACQ-01": 3,
+  "legal_knowledge/audit_work/C6-01-PROVENANCE": 2,
+  "legal_knowledge/audit_work/C13-A5-GRAPH": 2,
+  "legal_knowledge/verification_batches/v2.8": 2,
+  "app/b1/hybrid": 2,
+  "docs/architecture/poc": 2,
+  "data/correspondence/bns-ipc.jsonl": 1,
+  "data/correspondence/bsa-iea.jsonl": 1,
+  "data/correspondence/bnss-crpc.jsonl": 1,
+  "legal_knowledge/verification_batches/v2.5": 1,
+  "legal_knowledge/audit_work/C6-PREP": 1,
+  "legal_knowledge/audit_work/ARMY-RULES-CHAIN-01": 1,
+  "app/b1/sample": 1,
+  "legal_knowledge/audit_work/ACQ-02": 1,
+  "legal_knowledge/audit_work/WS-D-QUALITY": 1,
+  "reports/split_results.json": 1,
+  "docs/architecture/b1": 1,
+  "config/sources.yaml": 1,
+  "CLAUDE.md": 1,
+  "legal_knowledge/audit_work/PILOT-01-PROPOSAL": 1,
+  "legal_knowledge/curated_originals/knowledge_base": 1,
+  "legal_knowledge/reconciliation/v2.3": 1,
+  "tests/test_legal_audit_provenance_controls.py": 1,
+  "tests/test_legal_audit_register_semantics.py": 1,
+  "tests/test_pipeline.py": 1,
+  "tools/legal_audit/check_provenance.py": 1
+ },
+ "files": [
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/statutory_citations/outputs/PRIORITY_VERIFICATION.csv",
+   "runs": 1136,
+   "longest_run_words": 26,
+   "words_in_runs": 17053,
+   "file_words": 257376,
+   "run_hashes": [
+    "a1962b3fd697",
+    "4b33f648547f",
+    "898c41fe47ba",
+    "5c1d9dfb52e9",
+    "052aa1b9a865",
+    "6d63ea7c828e",
+    "a2b9b7685821",
+    "5c1d9dfb52e9",
+    "052aa1b9a865",
+    "6d63ea7c828e",
+    "a2b9b7685821",
+    "8bfff9d53fc2",
+    "1e91ecb90408",
+    "751935bcf4dc",
+    "6d63ea7c828e",
+    "a2b9b7685821",
+    "f168fd5baf0c",
+    "4c703042f706",
+    "5d671394edae",
+    "85e3fb529fc3",
+    "f168fd5baf0c",
+    "4c703042f706",
+    "5d671394edae",
+    "e3e5daa326c7",
+    "a40bf6f8df5b",
+    "e3e5daa326c7",
+    "a40bf6f8df5b",
+    "f431901b35ed",
+    "fada4981fd64",
+    "e3e5daa326c7",
+    "e3e5daa326c7",
+    "a40bf6f8df5b",
+    "5967832d4dbc",
+    "e3e5daa326c7",
+    "e3e5daa326c7",
+    "09b39bc2eb52",
+    "6cd78edb6b26",
+    "69eed0c0eb97",
+    "2eb882d03594",
+    "d1de7b52e63e"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/outputs/ORACLE_CASES.jsonl",
+   "runs": 576,
+   "longest_run_words": 70,
+   "words_in_runs": 10284,
+   "file_words": 50509,
+   "run_hashes": [
+    "bd85c1f2bc1a",
+    "482f0619d6c7",
+    "7b56bf3950c6",
+    "7c243533cddf",
+    "97a2e4253d40",
+    "182e42412ffe",
+    "3aa0b24de358",
+    "bd85c1f2bc1a",
+    "482f0619d6c7",
+    "7b56bf3950c6",
+    "7c243533cddf",
+    "97a2e4253d40",
+    "bd85c1f2bc1a",
+    "482f0619d6c7",
+    "7b56bf3950c6",
+    "7c243533cddf",
+    "97a2e4253d40",
+    "182e42412ffe",
+    "3aa0b24de358",
+    "bd85c1f2bc1a",
+    "482f0619d6c7",
+    "7b56bf3950c6",
+    "7c243533cddf",
+    "97a2e4253d40",
+    "182e42412ffe",
+    "3aa0b24de358",
+    "bd85c1f2bc1a",
+    "482f0619d6c7",
+    "7b56bf3950c6",
+    "7c243533cddf",
+    "bd85c1f2bc1a",
+    "482f0619d6c7",
+    "7b56bf3950c6",
+    "7c243533cddf",
+    "97a2e4253d40",
+    "9c6b33e3ae72",
+    "55e6077f1000",
+    "78908e461592",
+    "182e42412ffe",
+    "3aa0b24de358"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/forms_registry/outputs/FORM_DISCOVERY_REGISTER.csv",
+   "runs": 511,
+   "longest_run_words": 45,
+   "words_in_runs": 8646,
+   "file_words": 96969,
+   "run_hashes": [
+    "182e42412ffe",
+    "7c61c4bb1c82",
+    "182e42412ffe",
+    "7c61c4bb1c82",
+    "182e42412ffe",
+    "898edf4b17b8",
+    "182e42412ffe",
+    "5b2ce486f5dd",
+    "182e42412ffe",
+    "898edf4b17b8",
+    "4d9a78387fc1",
+    "182e42412ffe",
+    "5b2ce486f5dd",
+    "182e42412ffe",
+    "898edf4b17b8",
+    "182e42412ffe",
+    "5b2ce486f5dd",
+    "182e42412ffe",
+    "387ec44ea76f",
+    "182e42412ffe",
+    "4d9a78387fc1",
+    "387ec44ea76f",
+    "182e42412ffe",
+    "387ec44ea76f",
+    "182e42412ffe",
+    "f8f8f4eaceb7",
+    "182e42412ffe",
+    "182e42412ffe",
+    "4d9a78387fc1",
+    "e6e0f9627e47",
+    "f8f8f4eaceb7",
+    "182e42412ffe",
+    "182e42412ffe",
+    "e6e0f9627e47",
+    "f8f8f4eaceb7",
+    "182e42412ffe",
+    "182e42412ffe",
+    "182e42412ffe",
+    "182e42412ffe",
+    "4d9a78387fc1"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/outputs/R04_COMPARISON.csv",
+   "runs": 284,
+   "longest_run_words": 71,
+   "words_in_runs": 4935,
+   "file_words": 48986,
+   "run_hashes": [
+    "56c409d5a6aa",
+    "ab543c48cb2b",
+    "d79d9d895320",
+    "ace87bdeaea0",
+    "56c409d5a6aa",
+    "8883a7076829",
+    "0c2525bef8c6",
+    "d79d9d895320",
+    "ace87bdeaea0",
+    "cda6600a00b5",
+    "f8384b90889b",
+    "cda6600a00b5",
+    "f8384b90889b",
+    "cda6600a00b5",
+    "f8384b90889b",
+    "cda6600a00b5",
+    "2b917706090a",
+    "650a69812836",
+    "b2332fa943b0",
+    "cda6600a00b5",
+    "cda6600a00b5",
+    "cda6600a00b5",
+    "cda6600a00b5",
+    "cda6600a00b5",
+    "cda6600a00b5",
+    "96f0bccb5b9a",
+    "3729fe914dd1",
+    "60c9443f6d25",
+    "56c409d5a6aa",
+    "8883a7076829",
+    "d79d9d895320",
+    "ace87bdeaea0",
+    "cda6600a00b5",
+    "f8384b90889b",
+    "cda6600a00b5",
+    "5ca80b4bb2e9",
+    "cda6600a00b5",
+    "f70ef0026b2e",
+    "cecf62e143d0",
+    "cda6600a00b5"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/outputs/FORM_FIELDS_C13_v2.csv",
+   "runs": 282,
+   "longest_run_words": 71,
+   "words_in_runs": 4908,
+   "file_words": 90605,
+   "run_hashes": [
+    "56c409d5a6aa",
+    "8883a7076829",
+    "0c2525bef8c6",
+    "d79d9d895320",
+    "ace87bdeaea0",
+    "cda6600a00b5",
+    "f8384b90889b",
+    "cda6600a00b5",
+    "f8384b90889b",
+    "cda6600a00b5",
+    "f8384b90889b",
+    "cda6600a00b5",
+    "2b917706090a",
+    "650a69812836",
+    "b2332fa943b0",
+    "cda6600a00b5",
+    "cda6600a00b5",
+    "cda6600a00b5",
+    "cda6600a00b5",
+    "cda6600a00b5",
+    "cda6600a00b5",
+    "96f0bccb5b9a",
+    "3729fe914dd1",
+    "60c9443f6d25",
+    "56c409d5a6aa",
+    "8883a7076829",
+    "d79d9d895320",
+    "ace87bdeaea0",
+    "cda6600a00b5",
+    "f8384b90889b",
+    "cda6600a00b5",
+    "5ca80b4bb2e9",
+    "cda6600a00b5",
+    "f70ef0026b2e",
+    "cecf62e143d0",
+    "cda6600a00b5",
+    "f8384b90889b",
+    "cda6600a00b5",
+    "7b4ca0e55379",
+    "cda6600a00b5"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/outputs/OFFICIAL_TRANSCRIPTIONS.csv",
+   "runs": 245,
+   "longest_run_words": 71,
+   "words_in_runs": 4465,
+   "file_words": 60726,
+   "run_hashes": [
+    "ca7621ab7608",
+    "ec2fe9248776",
+    "d7660d28c4bb",
+    "46c694a7cb8a",
+    "b7c74a220d0c",
+    "393a4a4327a0",
+    "55e6077f1000",
+    "d040ced6771b",
+    "b65bce77f591",
+    "3331f03f9771",
+    "919f9e30dcc4",
+    "fd9083f3b99a",
+    "e8d5285d7983",
+    "2fc3657b2d8e",
+    "c2a9875f4c14",
+    "4e5ad67c53ce",
+    "a3e57f9603b7",
+    "0aaefd9cf822",
+    "5ad04d4d0df6",
+    "90bdace197eb",
+    "87db95a86ad7",
+    "8b0b69d5e13d",
+    "35d0da2ec443",
+    "c15576054c1c",
+    "5297dc5602d0",
+    "2cd7c8da4d1f",
+    "177a996886c7",
+    "c2195dbdf114",
+    "457d0fb51108",
+    "3c968d34b216",
+    "a4920e051351",
+    "a3e57f9603b7",
+    "1c312bf6c056",
+    "5ad04d4d0df6",
+    "90bdace197eb",
+    "87db95a86ad7",
+    "5fe69769b5e7",
+    "9f8d48573408",
+    "c15576054c1c",
+    "5297dc5602d0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/tools/spec_transcriptions.py",
+   "runs": 244,
+   "longest_run_words": 71,
+   "words_in_runs": 4458,
+   "file_words": 18703,
+   "run_hashes": [
+    "ca7621ab7608",
+    "ec2fe9248776",
+    "d7660d28c4bb",
+    "46c694a7cb8a",
+    "b7c74a220d0c",
+    "393a4a4327a0",
+    "55e6077f1000",
+    "d040ced6771b",
+    "b65bce77f591",
+    "3331f03f9771",
+    "919f9e30dcc4",
+    "1d8feb4ca272",
+    "e8d5285d7983",
+    "2fc3657b2d8e",
+    "c2a9875f4c14",
+    "4e5ad67c53ce",
+    "7f5003ad2d0c",
+    "0aaefd9cf822",
+    "5ad04d4d0df6",
+    "90bdace197eb",
+    "87db95a86ad7",
+    "8b0b69d5e13d",
+    "35d0da2ec443",
+    "c15576054c1c",
+    "5297dc5602d0",
+    "2cd7c8da4d1f",
+    "177a996886c7",
+    "c2195dbdf114",
+    "457d0fb51108",
+    "3c968d34b216",
+    "a4920e051351",
+    "7f5003ad2d0c",
+    "1c312bf6c056",
+    "5ad04d4d0df6",
+    "90bdace197eb",
+    "87db95a86ad7",
+    "5fe69769b5e7",
+    "9f8d48573408",
+    "c15576054c1c",
+    "5297dc5602d0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C11-JUDICIAL-QUALITY/relations/outputs/STATUTE_JUDGMENT_LINKS.csv",
+   "runs": 369,
+   "longest_run_words": 46,
+   "words_in_runs": 4206,
+   "file_words": 1104669,
+   "run_hashes": [
+    "2fb3fb3a2ea3",
+    "3025d05c3b69",
+    "35f760ac3611",
+    "2fb3fb3a2ea3",
+    "3025d05c3b69",
+    "35f760ac3611",
+    "32abd262d211",
+    "f2bfe9ec4666",
+    "16923951e73c",
+    "c571210c1832",
+    "6c87846e10e4",
+    "7c6ac834d93d",
+    "e3f3451a2a68",
+    "ab6eab14a857",
+    "e3f3451a2a68",
+    "ab6eab14a857",
+    "35f760ac3611",
+    "35f760ac3611",
+    "6cafa69128d7",
+    "40622d2ee10e",
+    "40622d2ee10e",
+    "832849e87c0e",
+    "2e198971ed33",
+    "0a8c44d254b6",
+    "54c2c7f067a7",
+    "3431dbbe7c38",
+    "cc326023f83b",
+    "6da4f4f4422b",
+    "35f760ac3611",
+    "cc326023f83b",
+    "6da4f4f4422b",
+    "20b8d00446dd",
+    "20b8d00446dd",
+    "6100108e80d3",
+    "8dce964b7aca",
+    "e04512bc37cf",
+    "d4c423e5d9cb",
+    "ab4496ec1925",
+    "cc326023f83b",
+    "f60465b5d2ad"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/forms_registry/tools/spec_forms.py",
+   "runs": 202,
+   "longest_run_words": 45,
+   "words_in_runs": 2943,
+   "file_words": 18022,
+   "run_hashes": [
+    "182e42412ffe",
+    "7c61c4bb1c82",
+    "56c409d5a6aa",
+    "ab543c48cb2b",
+    "d79d9d895320",
+    "ace87bdeaea0",
+    "47c786644e43",
+    "fe00c917145a",
+    "898edf4b17b8",
+    "5b2ce486f5dd",
+    "3730f808e5d7",
+    "982e858cd677",
+    "387ec44ea76f",
+    "f8f8f4eaceb7",
+    "e6e0f9627e47",
+    "e6e0f9627e47",
+    "e6e0f9627e47",
+    "beb6114716c2",
+    "12f356510316",
+    "6f146dce6b4c",
+    "60bebc925323",
+    "15bc4791aae6",
+    "e0b0b3e32c78",
+    "e0b0b3e32c78",
+    "54fff47e8d55",
+    "0fd832ec4347",
+    "85a98af7471b",
+    "3229893c90bd",
+    "ba0e122b39b6",
+    "a3aafb74f03b",
+    "0fd832ec4347",
+    "84e123e47871",
+    "b8c3053e0f9d",
+    "606166677338",
+    "0ccdf96ed4e6",
+    "eb6423e4f618",
+    "56ecfeeb2d0a",
+    "56ecfeeb2d0a",
+    "8339dae8009a",
+    "8339dae8009a"
+   ]
+  },
+  {
+   "path": "data/correspondence/bns-ipc.jsonl",
+   "runs": 229,
+   "longest_run_words": 28,
+   "words_in_runs": 2829,
+   "file_words": 36436,
+   "run_hashes": [
+    "ec46f0ed0400",
+    "612bab191116",
+    "0cb540598dcf",
+    "9c9f2ed681a5",
+    "309ee1f56aa0",
+    "4b0fdebb59a4",
+    "f06229137d95",
+    "ec21943b0e2a",
+    "4eedfa3a6be9",
+    "857d40bdba5c",
+    "bcfd12568d43",
+    "1b241694b574",
+    "6e65aafd67fe",
+    "7f5dc039bb74",
+    "31e7e2be90ea",
+    "f7e747709b24",
+    "615a17d03ef0",
+    "9bd468a255f7",
+    "3535a874ebfe",
+    "e37a296008c6",
+    "1a0cb3f54c9f",
+    "94c4b5d57a2b",
+    "b74ab1f64a1f",
+    "935954e73620",
+    "d89f73337e8e",
+    "cc71e68c867c",
+    "14b890198b20",
+    "e2ec617ca576",
+    "9a8986c22dce",
+    "6922154713a5",
+    "313ae81f98a4",
+    "9a8986c22dce",
+    "6922154713a5",
+    "b27dee91ebf4",
+    "6431cf9d10d6",
+    "a63945ec2de8",
+    "86774f58da49",
+    "6252c543b12f",
+    "1d78d8f5b930",
+    "6b6a2729cfa4"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/outputs/FORM_REGISTER_C13.csv",
+   "runs": 129,
+   "longest_run_words": 45,
+   "words_in_runs": 2302,
+   "file_words": 34049,
+   "run_hashes": [
+    "7c61c4bb1c82",
+    "182e42412ffe",
+    "182e42412ffe",
+    "898edf4b17b8",
+    "182e42412ffe",
+    "5b2ce486f5dd",
+    "182e42412ffe",
+    "387ec44ea76f",
+    "182e42412ffe",
+    "f8f8f4eaceb7",
+    "182e42412ffe",
+    "182e42412ffe",
+    "182e42412ffe",
+    "182e42412ffe",
+    "b8c3053e0f9d",
+    "182e42412ffe",
+    "606166677338",
+    "0ccdf96ed4e6",
+    "182e42412ffe",
+    "e0b0b3e32c78",
+    "182e42412ffe",
+    "c93450bb7f17",
+    "182e42412ffe",
+    "182e42412ffe",
+    "cca905f7fa8a",
+    "54fff47e8d55",
+    "182e42412ffe",
+    "0fd832ec4347",
+    "85a98af7471b",
+    "182e42412ffe",
+    "56ecfeeb2d0a",
+    "182e42412ffe",
+    "182e42412ffe",
+    "f5a077262ff9",
+    "182e42412ffe",
+    "fa0fffbf6fd3",
+    "182e42412ffe",
+    "f0ed3ee9f694",
+    "182e42412ffe",
+    "182e42412ffe"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A4-STATUTORY/outputs/VERIFICATION_CHANGED_ITEMS_C13.csv",
+   "runs": 118,
+   "longest_run_words": 24,
+   "words_in_runs": 1695,
+   "file_words": 51305,
+   "run_hashes": [
+    "b8742dc65fa8",
+    "b8742dc65fa8",
+    "846d4b874d18",
+    "24ea1bdd8e97",
+    "846d4b874d18",
+    "24ea1bdd8e97",
+    "846d4b874d18",
+    "24ea1bdd8e97",
+    "846d4b874d18",
+    "24ea1bdd8e97",
+    "5feea02d5070",
+    "fee19e4836cb",
+    "fee19e4836cb",
+    "fee19e4836cb",
+    "fee19e4836cb",
+    "5258e402a210",
+    "f79aee73e683",
+    "8545f3339d58",
+    "f79aee73e683",
+    "8545f3339d58",
+    "85f7efd59dc9",
+    "4c17bf587b6a",
+    "85f7efd59dc9",
+    "4c17bf587b6a",
+    "4c17bf587b6a",
+    "4c17bf587b6a",
+    "4c17bf587b6a",
+    "4c17bf587b6a",
+    "85f7efd59dc9",
+    "4c17bf587b6a",
+    "85f7efd59dc9",
+    "b8742dc65fa8",
+    "b8742dc65fa8",
+    "f168fd5baf0c",
+    "4c703042f706",
+    "5d671394edae",
+    "85e3fb529fc3",
+    "f168fd5baf0c",
+    "4c703042f706",
+    "5d671394edae"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A3-HOLDINGS/outputs/HOLDINGS_C13.jsonl",
+   "runs": 97,
+   "longest_run_words": 71,
+   "words_in_runs": 1430,
+   "file_words": 697178,
+   "run_hashes": [
+    "3091f5c1c033",
+    "3091f5c1c033",
+    "e6db71e96234",
+    "e6db71e96234",
+    "6ac566556c06",
+    "6ac566556c06",
+    "6ac566556c06",
+    "600a30ce4715",
+    "600a30ce4715",
+    "2758295cc75a",
+    "2758295cc75a",
+    "9911234c2e26",
+    "9911234c2e26",
+    "dbad8d3d39dc",
+    "a9c3adce675c",
+    "a9c3adce675c",
+    "a9c3adce675c",
+    "dbd295d14342",
+    "dbd295d14342",
+    "74037fa86048",
+    "6e3378295481",
+    "cf9f20d4d065",
+    "880c6d104df2",
+    "6e3378295481",
+    "498ec37999fe",
+    "880c6d104df2",
+    "0b3dcbd3a8f1",
+    "0b3dcbd3a8f1",
+    "f4f2b45bfad2",
+    "f4f2b45bfad2",
+    "96f6694fc797",
+    "96f6694fc797",
+    "46ab3013ad60",
+    "46ab3013ad60",
+    "a6d4247f1eb9",
+    "a6d4247f1eb9",
+    "a6d4247f1eb9",
+    "6db376e6730f",
+    "40bf0f168fe2",
+    "cfe35bff0651"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/holdings_eval/predictions/HOLDINGS_C12.jsonl",
+   "runs": 90,
+   "longest_run_words": 71,
+   "words_in_runs": 1325,
+   "file_words": 347784,
+   "run_hashes": [
+    "2f6fe075007e",
+    "2f6fe075007e",
+    "d7741b2a71a8",
+    "d7741b2a71a8",
+    "5569516f6ace",
+    "5569516f6ace",
+    "01503b0feeb2",
+    "c1e85dbd11b6",
+    "6e3378295481",
+    "cf9f20d4d065",
+    "880c6d104df2",
+    "6e3378295481",
+    "498ec37999fe",
+    "880c6d104df2",
+    "0b3dcbd3a8f1",
+    "0b3dcbd3a8f1",
+    "46ab3013ad60",
+    "46ab3013ad60",
+    "47458d2e74e0",
+    "47458d2e74e0",
+    "a68dfc046708",
+    "a68dfc046708",
+    "5be7a5d81896",
+    "146bbde8afa4",
+    "54a69f9077e3",
+    "02f94ae8affb",
+    "5be7a5d81896",
+    "146bbde8afa4",
+    "54a69f9077e3",
+    "02f94ae8affb",
+    "65d2fdfbfcb0",
+    "65d2fdfbfcb0",
+    "bb3d3af34118",
+    "bb3d3af34118",
+    "13c817fadb4c",
+    "3c170967a458",
+    "13c817fadb4c",
+    "3c170967a458",
+    "90b043713370",
+    "90b043713370"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-C-MML/mml1_para_index.csv",
+   "runs": 110,
+   "longest_run_words": 18,
+   "words_in_runs": 1215,
+   "file_words": 8255,
+   "run_hashes": [
+    "37413c256e91",
+    "1a45b934fd15",
+    "c5dbce82d1af",
+    "c291f00da10e",
+    "bd69abe69bd4",
+    "3e32798c43c2",
+    "f1d79c87f180",
+    "a15e200e222c",
+    "b5edd72a8d95",
+    "ba921c7e30d5",
+    "f345343b3f80",
+    "f345343b3f80",
+    "f345343b3f80",
+    "f345343b3f80",
+    "f345343b3f80",
+    "f345343b3f80",
+    "f345343b3f80",
+    "f345343b3f80",
+    "9dd735c52b99",
+    "50a4359e4adb",
+    "1ff50b716349",
+    "57ad0b8e8d62",
+    "f6f06749a163",
+    "e2a943099982",
+    "5568864a3d7b",
+    "e83652cac98d",
+    "6ed3906e3810",
+    "70e193a99f67",
+    "ae9337fcf295",
+    "5090fcf30b28",
+    "1c2d772e45f1",
+    "e28c09941622",
+    "b52367d03ec7",
+    "6e603bc91032",
+    "ec72acf7b973",
+    "44e5cbb83550",
+    "179026a72ac3",
+    "fc56810712e7",
+    "86ffdc9b4af2",
+    "67bfa0ed3965"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/forms_registry/outputs/FORM_FIELDS.csv",
+   "runs": 76,
+   "longest_run_words": 20,
+   "words_in_runs": 917,
+   "file_words": 58945,
+   "run_hashes": [
+    "56c409d5a6aa",
+    "ab543c48cb2b",
+    "d79d9d895320",
+    "ace87bdeaea0",
+    "3730f808e5d7",
+    "982e858cd677",
+    "e6e0f9627e47",
+    "eb6423e4f618",
+    "e0b0b3e32c78",
+    "beb6114716c2",
+    "12f356510316",
+    "6f146dce6b4c",
+    "60bebc925323",
+    "15bc4791aae6",
+    "3229893c90bd",
+    "ba0e122b39b6",
+    "a3aafb74f03b",
+    "0fd832ec4347",
+    "05a6eb4b2d3a",
+    "3543a1109dba",
+    "9f3dc1c858e5",
+    "d23bac70e0eb",
+    "b63da5c44ba6",
+    "d59c2086433b",
+    "74e5f18e8312",
+    "ca846c655c7a",
+    "d0d7c1c3fbe6",
+    "a28c28cd15f9",
+    "0341f191119e",
+    "fd9083f3b99a",
+    "35f245f4112f",
+    "0341f191119e",
+    "b872374173e8",
+    "b840f64a394d",
+    "26f5f9d00d2b",
+    "64b46eaec99b",
+    "ce7ac7aae291",
+    "042de0838d9a",
+    "fdf4d65d61ce",
+    "3543c3df47da"
+   ]
+  },
+  {
+   "path": "data/correspondence/bsa-iea.jsonl",
+   "runs": 73,
+   "longest_run_words": 47,
+   "words_in_runs": 886,
+   "file_words": 12500,
+   "run_hashes": [
+    "b1c03c8934a0",
+    "cc32f7ee4ae0",
+    "7cc4ed41099e",
+    "b1449eb5c45b",
+    "1d3cd462e734",
+    "b2a100044568",
+    "149fd5f5c6ba",
+    "cea7282457ee",
+    "d57005ebc273",
+    "003e62c416e5",
+    "8dfb00f9cf04",
+    "73647e546338",
+    "33fcae3530cf",
+    "426d616fa15a",
+    "21f0453631be",
+    "f3931d55c0b7",
+    "5e63e908b43b",
+    "bdfb41f6ff95",
+    "4f660732f8c1",
+    "1ec83fd50385",
+    "9179ee75d103",
+    "110b841bd148",
+    "b420b9e51297",
+    "19cb4112909f",
+    "50eeceb8fe4e",
+    "9b940beea0a1",
+    "39a14654a99a",
+    "18c9a6cb85b6",
+    "4ea9166afa4f",
+    "a96b01983b51",
+    "3042690c9726",
+    "06a8f5cf8aaa",
+    "983a061dd693",
+    "7b46471ed309",
+    "4fe5abb99e1e",
+    "14489a583c6f",
+    "0ded24903d4d",
+    "4767833510b9",
+    "7d82df3331ed",
+    "8b24091a24da"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/holdings_eval/predictions/PAGE_TEXT_PYMUPDF.jsonl",
+   "runs": 81,
+   "longest_run_words": 15,
+   "words_in_runs": 803,
+   "file_words": 267687,
+   "run_hashes": [
+    "0b3d7ba17f5b",
+    "3d0af5bbc943",
+    "0b3d7ba17f5b",
+    "63aa0270f86b",
+    "63aa0270f86b",
+    "b27909f5475c",
+    "dc9557c00242",
+    "0deb1d1ae178",
+    "7b37868cd63c",
+    "e25570e34171",
+    "c784c7d0af0d",
+    "996f21e012e0",
+    "6cd6ef838770",
+    "5ffe985fa269",
+    "7bc57f1008f7",
+    "14b260e1a91a",
+    "b4ef8a7cfa4f",
+    "f9b64887522e",
+    "0b3dcbd3a8f1",
+    "2becdb982244",
+    "fea36bb32028",
+    "c41994680732",
+    "9f969cc2014d",
+    "46ab3013ad60",
+    "c92f554fa34a",
+    "82fb0f261189",
+    "e27ca6233001",
+    "1a0089e6c7ac",
+    "dcbd2da2b775",
+    "9926ea34a061",
+    "c4525245a9e3",
+    "f233b423ff9a",
+    "3393a7f6ef19",
+    "c3b21aadf6d8",
+    "edef3df059f1",
+    "bcc4c772a2fc",
+    "2099df3e3b8d",
+    "31a376072e35",
+    "21bd4cb6838a",
+    "d76e0803d714"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/page_image_checks_c8.csv",
+   "runs": 66,
+   "longest_run_words": 18,
+   "words_in_runs": 734,
+   "file_words": 10352,
+   "run_hashes": [
+    "6725545f7509",
+    "1eeff06bc717",
+    "517d81155c91",
+    "6725545f7509",
+    "45708b143843",
+    "ac5c42f8f6cf",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c",
+    "88630efb4c82",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c",
+    "6725545f7509",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c",
+    "88630efb4c82",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c",
+    "1eeff06bc717"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/tools/readings_notes.txt",
+   "runs": 66,
+   "longest_run_words": 18,
+   "words_in_runs": 734,
+   "file_words": 5513,
+   "run_hashes": [
+    "6725545f7509",
+    "1eeff06bc717",
+    "517d81155c91",
+    "6725545f7509",
+    "45708b143843",
+    "ac5c42f8f6cf",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c",
+    "1eeff06bc717",
+    "d041322d088c",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c",
+    "6725545f7509",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c",
+    "88630efb4c82",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c",
+    "6725545f7509",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c",
+    "88630efb4c82",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c",
+    "1eeff06bc717"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A3-HOLDINGS/dev_eval/pred_c12_reference/HOLDINGS_C13.jsonl",
+   "runs": 32,
+   "longest_run_words": 71,
+   "words_in_runs": 601,
+   "file_words": 109731,
+   "run_hashes": [
+    "6e3378295481",
+    "cf9f20d4d065",
+    "880c6d104df2",
+    "6e3378295481",
+    "498ec37999fe",
+    "880c6d104df2",
+    "46ab3013ad60",
+    "46ab3013ad60",
+    "7916d8d308d2",
+    "7916d8d308d2",
+    "a5f4850a728e",
+    "a5f4850a728e",
+    "a65bbf0dc5fd",
+    "a65bbf0dc5fd",
+    "a65bbf0dc5fd",
+    "a5f4850a728e",
+    "a5f4850a728e",
+    "a7b9750515f7",
+    "a7b9750515f7",
+    "5be7a5d81896",
+    "146bbde8afa4",
+    "54a69f9077e3",
+    "02f94ae8affb",
+    "5be7a5d81896",
+    "146bbde8afa4",
+    "54a69f9077e3",
+    "02f94ae8affb",
+    "d547a4f7bbbf",
+    "bb3d3af34118",
+    "bb3d3af34118",
+    "0b3dcbd3a8f1",
+    "0b3dcbd3a8f1"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/holdings_eval/predictions/ADJUDICATION_CONTEXT.txt",
+   "runs": 47,
+   "longest_run_words": 40,
+   "words_in_runs": 599,
+   "file_words": 75951,
+   "run_hashes": [
+    "d7741b2a71a8",
+    "0deb1d1ae178",
+    "6e3378295481",
+    "cf9f20d4d065",
+    "880c6d104df2",
+    "0b3dcbd3a8f1",
+    "c8600ac8d39e",
+    "32d3b4176b4a",
+    "bb3d3af34118",
+    "13c817fadb4c",
+    "3c170967a458",
+    "90b043713370",
+    "5040c4d2d604",
+    "7fe9b283a7f9",
+    "3f6432b6c2c2",
+    "ac99cb3929df",
+    "bb3d3af34118",
+    "13c817fadb4c",
+    "3c170967a458",
+    "90b043713370",
+    "5040c4d2d604",
+    "7fe9b283a7f9",
+    "3f6432b6c2c2",
+    "ac99cb3929df",
+    "a5f4850a728e",
+    "680708b315d0",
+    "b76a76b6b8ef",
+    "2db69d5119ea",
+    "d89f8cc2d7be",
+    "a5f4850a728e",
+    "a7b9750515f7",
+    "a7b9750515f7",
+    "a7b9750515f7",
+    "a7b9750515f7",
+    "a7b9750515f7",
+    "2f6fe075007e",
+    "12a81820e595",
+    "e328585bbb42",
+    "fdf12bd8d9a5",
+    "cd0ddac4d3e8"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/hf_verification_c12/MARKING_HITS.csv",
+   "runs": 33,
+   "longest_run_words": 29,
+   "words_in_runs": 570,
+   "file_words": 28272,
+   "run_hashes": [
+    "343ef86d2c3f",
+    "ae97e234e2db",
+    "343ef86d2c3f",
+    "ae97e234e2db",
+    "ae97e234e2db",
+    "343ef86d2c3f",
+    "ae97e234e2db",
+    "79ad3c2a2960",
+    "b1a7825be065",
+    "0d93d8c60035",
+    "04845e909e23",
+    "ea0ac1d5b46e",
+    "04845e909e23",
+    "73660f0cae59",
+    "79ad3c2a2960",
+    "79ad3c2a2960",
+    "5b3416ca638e",
+    "343ef86d2c3f",
+    "343ef86d2c3f",
+    "343ef86d2c3f",
+    "017a18dfc7ac",
+    "ae97e234e2db",
+    "ae97e234e2db",
+    "e1e49ae50581",
+    "c21b14be1472",
+    "fb0abe00bf19",
+    "dc7560a71df9",
+    "d8da6199a308",
+    "cc7e4c6e6003",
+    "22c996508ad6",
+    "ec0a2a716e5b",
+    "396c0597b2c6",
+    "343ef86d2c3f"
+   ]
+  },
+  {
+   "path": "app/b1/evidence/c14_search/search_raw_s1.json",
+   "runs": 31,
+   "longest_run_words": 45,
+   "words_in_runs": 562,
+   "file_words": 14972,
+   "run_hashes": [
+    "1e6478787d5a",
+    "deb6a4013c1a",
+    "238e69ede62f",
+    "cf49985d6e81",
+    "632a3057cf28",
+    "38a1aa0157ae",
+    "450df1a5fc29",
+    "49a5075363b6",
+    "720a94398d2a",
+    "ebce7328afaa",
+    "cc3d06e4278c",
+    "31327c330920",
+    "052aa1b9a865",
+    "5c1d9dfb52e9",
+    "3e1451d6c249",
+    "75fa8cf1de8e",
+    "ecfa735b5663",
+    "28acf81e99c5",
+    "024c9a3d318e",
+    "c33d31563184",
+    "fef350b5cf5b",
+    "f4d38d4e6080",
+    "12387a8f4056",
+    "cec794514e36",
+    "18c9a6cb85b6",
+    "a0eee5465307",
+    "2437bdfbc55e",
+    "deb6a4013c1a",
+    "8df6a35a3403",
+    "cf49985d6e81",
+    "632a3057cf28"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-A-STATUTORY/identity_transcription_register.csv",
+   "runs": 35,
+   "longest_run_words": 50,
+   "words_in_runs": 536,
+   "file_words": 11026,
+   "run_hashes": [
+    "8df024e95a94",
+    "1eeff06bc717",
+    "d041322d088c",
+    "88630efb4c82",
+    "221182512ccd",
+    "85e3fb529fc3",
+    "a462cd954199",
+    "85f7efd59dc9",
+    "4c17bf587b6a",
+    "e0b930d7d07d",
+    "7502b876305c",
+    "98ec3a7534db",
+    "f8801419570c",
+    "e0b930d7d07d",
+    "3ba5f80b19b9",
+    "47e50afcd23d",
+    "b9fc027343e3",
+    "f7c5348fbc13",
+    "e05357135aef",
+    "4cab43602ca1",
+    "ce52072186b9",
+    "bb9ed18a790e",
+    "ade4052c784c",
+    "205fcbe6c0a6",
+    "49f0e5bce23e",
+    "9c0f0ed0f01f",
+    "a12f2fea1c7f",
+    "f12714f08e91",
+    "1ed81522d3a5",
+    "22ded52aa9b2",
+    "e2271bda51ed",
+    "02240f3962e4",
+    "9d38a7a2669c",
+    "fa7cb79f7b78",
+    "01227302da85"
+   ]
+  },
+  {
+   "path": "app/b1/evidence/c15_hybrid/runs/lexical_headings_on.json",
+   "runs": 33,
+   "longest_run_words": 45,
+   "words_in_runs": 524,
+   "file_words": 14059,
+   "run_hashes": [
+    "6540c89ef171",
+    "50c668dbd840",
+    "c2716ad2cfde",
+    "1e6478787d5a",
+    "deb6a4013c1a",
+    "238e69ede62f",
+    "cf49985d6e81",
+    "632a3057cf28",
+    "38a1aa0157ae",
+    "450df1a5fc29",
+    "49a5075363b6",
+    "720a94398d2a",
+    "0252e6d23a63",
+    "a6b23ccd50f9",
+    "ebce7328afaa",
+    "cc3d06e4278c",
+    "31327c330920",
+    "052aa1b9a865",
+    "5c1d9dfb52e9",
+    "3e1451d6c249",
+    "75fa8cf1de8e",
+    "ecfa735b5663",
+    "28acf81e99c5",
+    "024c9a3d318e",
+    "c33d31563184",
+    "fef350b5cf5b",
+    "f4d38d4e6080",
+    "12387a8f4056",
+    "cec794514e36",
+    "18c9a6cb85b6",
+    "a0eee5465307",
+    "2437bdfbc55e",
+    "deb6a4013c1a"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-C-MML/page_image_checks_wsc.csv",
+   "runs": 40,
+   "longest_run_words": 21,
+   "words_in_runs": 519,
+   "file_words": 5631,
+   "run_hashes": [
+    "19eeca54b088",
+    "16b4aec245ed",
+    "6b459e72755c",
+    "d2b0508881e9",
+    "791d164f3596",
+    "e7a37fdd9edf",
+    "2aed41fbcdfa",
+    "028b2ebc752d",
+    "791d164f3596",
+    "e0b930d7d07d",
+    "893b35c817ff",
+    "2aed41fbcdfa",
+    "cbcd13f7a3ff",
+    "51ba04ff4ee9",
+    "82caec072f57",
+    "760787172d75",
+    "248f413f7b7a",
+    "bef05dbd8c81",
+    "76c650e73a4d",
+    "3a199c52f673",
+    "a6a3903f06cf",
+    "08ad667e6fd6",
+    "8a5a9446d774",
+    "234ad29f9365",
+    "bef05dbd8c81",
+    "4740ff86ac82",
+    "5d566cbdd550",
+    "aa6288bba7e8",
+    "497cacd25729",
+    "84a9536a0921",
+    "37e3d34ea3dc",
+    "f5637b8c026a",
+    "eb97468377b2",
+    "41207d347816",
+    "41207d347816",
+    "28b61aeccbba",
+    "4fc1e940e630",
+    "1caea42db5b9",
+    "babcd52b4e73",
+    "08cd3cda48f1"
+   ]
+  },
+  {
+   "path": "app/b1/evidence/c15_hybrid/runs/hybrid_headings_on.json",
+   "runs": 34,
+   "longest_run_words": 37,
+   "words_in_runs": 491,
+   "file_words": 14733,
+   "run_hashes": [
+    "6540c89ef171",
+    "50c668dbd840",
+    "c2716ad2cfde",
+    "1e6478787d5a",
+    "deb6a4013c1a",
+    "238e69ede62f",
+    "e82cd1787aaa",
+    "86232e1aa233",
+    "2e54c1d1c16f",
+    "a25c7e0f7aec",
+    "450df1a5fc29",
+    "49a5075363b6",
+    "720a94398d2a",
+    "0252e6d23a63",
+    "a6b23ccd50f9",
+    "ebce7328afaa",
+    "cc3d06e4278c",
+    "31327c330920",
+    "052aa1b9a865",
+    "5c1d9dfb52e9",
+    "3e1451d6c249",
+    "75fa8cf1de8e",
+    "ecfa735b5663",
+    "28acf81e99c5",
+    "024c9a3d318e",
+    "c33d31563184",
+    "fef350b5cf5b",
+    "f4d38d4e6080",
+    "12387a8f4056",
+    "cec794514e36",
+    "18c9a6cb85b6",
+    "a0eee5465307",
+    "2437bdfbc55e",
+    "deb6a4013c1a"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/holdings_eval/EVALUATION_ROWS.csv",
+   "runs": 37,
+   "longest_run_words": 26,
+   "words_in_runs": 483,
+   "file_words": 77197,
+   "run_hashes": [
+    "46ab3013ad60",
+    "a7b9750515f7",
+    "37478cf6e76e",
+    "2f6fe075007e",
+    "d7741b2a71a8",
+    "c1e85dbd11b6",
+    "6e3378295481",
+    "498ec37999fe",
+    "0b3dcbd3a8f1",
+    "46ab3013ad60",
+    "47458d2e74e0",
+    "a68dfc046708",
+    "5be7a5d81896",
+    "bb3d3af34118",
+    "13c817fadb4c",
+    "90b043713370",
+    "5fccf812b6ce",
+    "7916d8d308d2",
+    "a5f4850a728e",
+    "a65bbf0dc5fd",
+    "27ab7337859f",
+    "9d08a08fe49a",
+    "31b15762c4e0",
+    "2963ce116438",
+    "d88b803e967c",
+    "5135f370cddd",
+    "83edf969e820",
+    "a6e684837fd8",
+    "22f29477f2c2",
+    "844b0e8cbff7",
+    "680708b315d0",
+    "9975efddd274",
+    "8b49e2bda085",
+    "a7b9750515f7",
+    "a5f4850a728e",
+    "90b043713370",
+    "a7b9750515f7"
+   ]
+  },
+  {
+   "path": "app/b1/evidence/c15_hybrid/runs/lexical_headings_off.json",
+   "runs": 28,
+   "longest_run_words": 45,
+   "words_in_runs": 462,
+   "file_words": 13844,
+   "run_hashes": [
+    "1e6478787d5a",
+    "deb6a4013c1a",
+    "238e69ede62f",
+    "cf49985d6e81",
+    "632a3057cf28",
+    "38a1aa0157ae",
+    "450df1a5fc29",
+    "49a5075363b6",
+    "720a94398d2a",
+    "ebce7328afaa",
+    "cc3d06e4278c",
+    "31327c330920",
+    "052aa1b9a865",
+    "5c1d9dfb52e9",
+    "3e1451d6c249",
+    "75fa8cf1de8e",
+    "ecfa735b5663",
+    "28acf81e99c5",
+    "024c9a3d318e",
+    "c33d31563184",
+    "fef350b5cf5b",
+    "f4d38d4e6080",
+    "12387a8f4056",
+    "cec794514e36",
+    "18c9a6cb85b6",
+    "a0eee5465307",
+    "2437bdfbc55e",
+    "deb6a4013c1a"
+   ]
+  },
+  {
+   "path": "app/b1/evidence/c15_hybrid/runs/hybrid_headings_off.json",
+   "runs": 29,
+   "longest_run_words": 37,
+   "words_in_runs": 429,
+   "file_words": 14643,
+   "run_hashes": [
+    "1e6478787d5a",
+    "deb6a4013c1a",
+    "238e69ede62f",
+    "e82cd1787aaa",
+    "86232e1aa233",
+    "2e54c1d1c16f",
+    "a25c7e0f7aec",
+    "450df1a5fc29",
+    "49a5075363b6",
+    "720a94398d2a",
+    "ebce7328afaa",
+    "cc3d06e4278c",
+    "31327c330920",
+    "052aa1b9a865",
+    "5c1d9dfb52e9",
+    "3e1451d6c249",
+    "75fa8cf1de8e",
+    "ecfa735b5663",
+    "28acf81e99c5",
+    "024c9a3d318e",
+    "c33d31563184",
+    "fef350b5cf5b",
+    "f4d38d4e6080",
+    "12387a8f4056",
+    "cec794514e36",
+    "18c9a6cb85b6",
+    "a0eee5465307",
+    "2437bdfbc55e",
+    "deb6a4013c1a"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/statutory_citations/tools/page_evidence_c12.csv",
+   "runs": 28,
+   "longest_run_words": 24,
+   "words_in_runs": 415,
+   "file_words": 6357,
+   "run_hashes": [
+    "6d63ea7c828e",
+    "565497ddaab8",
+    "8bfff9d53fc2",
+    "1e91ecb90408",
+    "751935bcf4dc",
+    "f431901b35ed",
+    "fada4981fd64",
+    "e3e5daa326c7",
+    "7ed6dbf4818a",
+    "a2b9b7685821",
+    "221182512ccd",
+    "85e3fb529fc3",
+    "e3e5daa326c7",
+    "a40bf6f8df5b",
+    "03bb5b781738",
+    "79a2e8b2dc71",
+    "e7ea7ce898f3",
+    "3496a7ff9ffb",
+    "f168fd5baf0c",
+    "4c703042f706",
+    "5d671394edae",
+    "08699bce75e1",
+    "5ae6c3c9cce2",
+    "f76c2d689fae",
+    "7c1d7c702d92",
+    "c4c45792e967",
+    "63d744502257",
+    "4f78eb2a4ad2"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-C-MML/mml_provision_crosswalk.csv",
+   "runs": 37,
+   "longest_run_words": 14,
+   "words_in_runs": 405,
+   "file_words": 50069,
+   "run_hashes": [
+    "9f225eff8f36",
+    "7be14fbe240e",
+    "b5edd72a8d95",
+    "43d9dd0496ef",
+    "02bcf6099ba2",
+    "173d9df2f63c",
+    "9dd735c52b99",
+    "e83652cac98d",
+    "b52367d03ec7",
+    "179026a72ac3",
+    "b5a13d4c7d8c",
+    "49c522a2c3b6",
+    "67bfa0ed3965",
+    "f1d79c87f180",
+    "3e32798c43c2",
+    "43d9dd0496ef",
+    "f6f06749a163",
+    "e2a943099982",
+    "e83652cac98d",
+    "6ed3906e3810",
+    "ae9337fcf295",
+    "427ed2379f51",
+    "d778adfc21d5",
+    "427ed2379f51",
+    "d778adfc21d5",
+    "e28c09941622",
+    "57ad0b8e8d62",
+    "d7e1898a95c7",
+    "d7e1898a95c7",
+    "d7e1898a95c7",
+    "d7e1898a95c7",
+    "d7e1898a95c7",
+    "427ed2379f51",
+    "d778adfc21d5",
+    "bc30df85f7c1",
+    "02bcf6099ba2",
+    "49c522a2c3b6"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-C-MML/mml_provision_crosswalk_v2_cycle3.csv",
+   "runs": 37,
+   "longest_run_words": 14,
+   "words_in_runs": 405,
+   "file_words": 55762,
+   "run_hashes": [
+    "9f225eff8f36",
+    "7be14fbe240e",
+    "b5edd72a8d95",
+    "43d9dd0496ef",
+    "02bcf6099ba2",
+    "173d9df2f63c",
+    "9dd735c52b99",
+    "e83652cac98d",
+    "b52367d03ec7",
+    "179026a72ac3",
+    "b5a13d4c7d8c",
+    "49c522a2c3b6",
+    "67bfa0ed3965",
+    "f1d79c87f180",
+    "3e32798c43c2",
+    "43d9dd0496ef",
+    "f6f06749a163",
+    "e2a943099982",
+    "e83652cac98d",
+    "6ed3906e3810",
+    "ae9337fcf295",
+    "427ed2379f51",
+    "d778adfc21d5",
+    "427ed2379f51",
+    "d778adfc21d5",
+    "e28c09941622",
+    "57ad0b8e8d62",
+    "d7e1898a95c7",
+    "d7e1898a95c7",
+    "d7e1898a95c7",
+    "d7e1898a95c7",
+    "d7e1898a95c7",
+    "427ed2379f51",
+    "d778adfc21d5",
+    "bc30df85f7c1",
+    "02bcf6099ba2",
+    "49c522a2c3b6"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/SOURCE-LIBRARY-C5/registers/provision_amendment_chain.csv",
+   "runs": 18,
+   "longest_run_words": 50,
+   "words_in_runs": 304,
+   "file_words": 16399,
+   "run_hashes": [
+    "221182512ccd",
+    "85e3fb529fc3",
+    "85f7efd59dc9",
+    "4c17bf587b6a",
+    "dceef2c4a417",
+    "e0b930d7d07d",
+    "3ba5f80b19b9",
+    "dceef2c4a417",
+    "e0b930d7d07d",
+    "2aed41fbcdfa",
+    "dceef2c4a417",
+    "a4459aec84ae",
+    "49f0e5bce23e",
+    "61474f3ba5a4",
+    "a12f2fea1c7f",
+    "59f4be62be2b",
+    "f12714f08e91",
+    "1ed81522d3a5"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-A-STATUTORY/provision_change_log.csv",
+   "runs": 18,
+   "longest_run_words": 50,
+   "words_in_runs": 304,
+   "file_words": 17000,
+   "run_hashes": [
+    "221182512ccd",
+    "85e3fb529fc3",
+    "85f7efd59dc9",
+    "4c17bf587b6a",
+    "dceef2c4a417",
+    "e0b930d7d07d",
+    "3ba5f80b19b9",
+    "dceef2c4a417",
+    "e0b930d7d07d",
+    "2aed41fbcdfa",
+    "dceef2c4a417",
+    "a4459aec84ae",
+    "49f0e5bce23e",
+    "61474f3ba5a4",
+    "a12f2fea1c7f",
+    "59f4be62be2b",
+    "f12714f08e91",
+    "1ed81522d3a5"
+   ]
+  },
+  {
+   "path": "app/b1/evidence/c14_scale/sample_walkthrough_queries_hybrid_off.json",
+   "runs": 21,
+   "longest_run_words": 45,
+   "words_in_runs": 300,
+   "file_words": 13637,
+   "run_hashes": [
+    "1e6478787d5a",
+    "deb6a4013c1a",
+    "238e69ede62f",
+    "cf49985d6e81",
+    "632a3057cf28",
+    "38a1aa0157ae",
+    "450df1a5fc29",
+    "49a5075363b6",
+    "720a94398d2a",
+    "ebce7328afaa",
+    "31327c330920",
+    "052aa1b9a865",
+    "5c1d9dfb52e9",
+    "75fa8cf1de8e",
+    "ecfa735b5663",
+    "28acf81e99c5",
+    "c06e75857938",
+    "18c9a6cb85b6",
+    "a0eee5465307",
+    "2437bdfbc55e",
+    "deb6a4013c1a"
+   ]
+  },
+  {
+   "path": "app/b1/evidence/c14_scale/sample_walkthrough_queries_hybrid_on.json",
+   "runs": 23,
+   "longest_run_words": 23,
+   "words_in_runs": 278,
+   "file_words": 14442,
+   "run_hashes": [
+    "1e6478787d5a",
+    "deb6a4013c1a",
+    "238e69ede62f",
+    "e82cd1787aaa",
+    "86232e1aa233",
+    "2e54c1d1c16f",
+    "a25c7e0f7aec",
+    "450df1a5fc29",
+    "49a5075363b6",
+    "720a94398d2a",
+    "ebce7328afaa",
+    "31327c330920",
+    "052aa1b9a865",
+    "5c1d9dfb52e9",
+    "75fa8cf1de8e",
+    "ecfa735b5663",
+    "28acf81e99c5",
+    "c06e75857938",
+    "18c9a6cb85b6",
+    "a0eee5465307",
+    "2437bdfbc55e",
+    "deb6a4013c1a",
+    "429935bf861d"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A4-STATUTORY/records/PROVISION_VERSIONS_C13.jsonl",
+   "runs": 18,
+   "longest_run_words": 36,
+   "words_in_runs": 255,
+   "file_words": 222027,
+   "run_hashes": [
+    "98a36dbaced9",
+    "85f7efd59dc9",
+    "49f0e5bce23e",
+    "61474f3ba5a4",
+    "4c17bf587b6a",
+    "f12714f08e91",
+    "59f4be62be2b",
+    "a12f2fea1c7f",
+    "dceef2c4a417",
+    "e0b930d7d07d",
+    "2aed41fbcdfa",
+    "dceef2c4a417",
+    "221182512ccd",
+    "85e3fb529fc3",
+    "4bd4e4649de0",
+    "4bd4e4649de0",
+    "4bd4e4649de0",
+    "4bd4e4649de0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C9-LEGAL-EVIDENCE/STATUTORY/tools/inputs/c9_page_readings.csv",
+   "runs": 17,
+   "longest_run_words": 18,
+   "words_in_runs": 189,
+   "file_words": 7089,
+   "run_hashes": [
+    "6deabcc86adb",
+    "b7fa75b392ca",
+    "c4b704e68b54",
+    "e576582aab67",
+    "f2de6d518ea2",
+    "22adec7d26d1",
+    "22adec7d26d1",
+    "d3793ed1dce6",
+    "e267c632277c",
+    "cd3fcf6a60df",
+    "03a6299f2009",
+    "277e1eb6ea53",
+    "2799da9282ff",
+    "93f01727d881",
+    "c7069f7f9dd1",
+    "e0124bed49a1",
+    "ee60a4e5c2f9"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/ADVISOR_REVIEW_PACKET.md",
+   "runs": 17,
+   "longest_run_words": 13,
+   "words_in_runs": 189,
+   "file_words": 16482,
+   "run_hashes": [
+    "565497ddaab8",
+    "565497ddaab8",
+    "79ec64bb25d7",
+    "96f6694fc797",
+    "bbb5c79bf45c",
+    "a37c581b5419",
+    "49698378ecca",
+    "0d6d09b62e5b",
+    "626afe206458",
+    "bbb5c79bf45c",
+    "d9c9396ec341",
+    "96f6694fc797",
+    "92725f04cc73",
+    "bbb5c79bf45c",
+    "f0910768200b",
+    "2ff92558c980",
+    "2ff92558c980"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/AUTH-LEDGER/evidence/copy_facts.csv",
+   "runs": 17,
+   "longest_run_words": 14,
+   "words_in_runs": 174,
+   "file_words": 3044,
+   "run_hashes": [
+    "6725545f7509",
+    "1eeff06bc717",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C6-01-PROVENANCE/inputs/held_copy_facts.csv",
+   "runs": 17,
+   "longest_run_words": 14,
+   "words_in_runs": 174,
+   "file_words": 3044,
+   "run_hashes": [
+    "6725545f7509",
+    "1eeff06bc717",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/gazette_evidence_register.csv",
+   "runs": 17,
+   "longest_run_words": 10,
+   "words_in_runs": 170,
+   "file_words": 13683,
+   "run_hashes": [
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509",
+    "6725545f7509"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/AUTH-LEDGER/tranches/T1-GAZETTE/evidence_verification_matrix.csv",
+   "runs": 10,
+   "longest_run_words": 36,
+   "words_in_runs": 157,
+   "file_words": 10299,
+   "run_hashes": [
+    "49f0e5bce23e",
+    "9c0f0ed0f01f",
+    "a12f2fea1c7f",
+    "e2271bda51ed",
+    "02240f3962e4",
+    "b59fad2d2963",
+    "9d38a7a2669c",
+    "fa7cb79f7b78",
+    "01227302da85",
+    "dceef2c4a417"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A3-HOLDINGS/opinion_check/pred_opinion_gold/HOLDINGS_C13.jsonl",
+   "runs": 11,
+   "longest_run_words": 33,
+   "words_in_runs": 153,
+   "file_words": 70894,
+   "run_hashes": [
+    "6db376e6730f",
+    "40bf0f168fe2",
+    "cfe35bff0651",
+    "6db376e6730f",
+    "6db376e6730f",
+    "40bf0f168fe2",
+    "cfe35bff0651",
+    "6db376e6730f",
+    "137552d4166c",
+    "137552d4166c",
+    "0f6ae67699a8"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/V3-FABLE/A1_coverage/GOLDEN_SOURCE_REGISTER.jsonl",
+   "runs": 14,
+   "longest_run_words": 13,
+   "words_in_runs": 139,
+   "file_words": 12575,
+   "run_hashes": [
+    "9a81bc1e8cbe",
+    "9a81bc1e8cbe",
+    "a593881f1c53",
+    "8314984b6650",
+    "8314984b6650",
+    "4bd4e4649de0",
+    "4bd4e4649de0",
+    "dd95fa5607e5",
+    "dd95fa5607e5",
+    "44b76c628bc3",
+    "dc010a734fd0",
+    "3c84562acaae",
+    "b59fad2d2963",
+    "d9c9396ec341"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/V3-FABLE/A1_coverage/build_golden_register.py",
+   "runs": 14,
+   "longest_run_words": 13,
+   "words_in_runs": 139,
+   "file_words": 7195,
+   "run_hashes": [
+    "9a81bc1e8cbe",
+    "9a81bc1e8cbe",
+    "8314984b6650",
+    "8314984b6650",
+    "a593881f1c53",
+    "4bd4e4649de0",
+    "4bd4e4649de0",
+    "dd95fa5607e5",
+    "dd95fa5607e5",
+    "44b76c628bc3",
+    "dc010a734fd0",
+    "3c84562acaae",
+    "b59fad2d2963",
+    "d9c9396ec341"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/COORDINATION/CALIBRATION-01/calibration_package.csv",
+   "runs": 12,
+   "longest_run_words": 14,
+   "words_in_runs": 137,
+   "file_words": 13728,
+   "run_hashes": [
+    "f1d79c87f180",
+    "f1d79c87f180",
+    "02bcf6099ba2",
+    "173d9df2f63c",
+    "9dd735c52b99",
+    "ae9337fcf295",
+    "7be14fbe240e",
+    "f1d79c87f180",
+    "b5edd72a8d95",
+    "9dd735c52b99",
+    "f1d79c87f180",
+    "9f225eff8f36"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/findings/statutory-auditor.json",
+   "runs": 12,
+   "longest_run_words": 14,
+   "words_in_runs": 134,
+   "file_words": 9122,
+   "run_hashes": [
+    "4bd4e4649de0",
+    "e4dc1fc7f8e0",
+    "055fddeac988",
+    "a553a408cf34",
+    "4b1b55290f3a",
+    "96f6694fc797",
+    "d9c9396ec341",
+    "bbb5c79bf45c",
+    "e5d83592bf76",
+    "0e36776b550f",
+    "e2bb3ddfcd6d",
+    "0d6d09b62e5b"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A4-STATUTORY/inputs/page_evidence_c13.csv",
+   "runs": 10,
+   "longest_run_words": 16,
+   "words_in_runs": 133,
+   "file_words": 3800,
+   "run_hashes": [
+    "b8742dc65fa8",
+    "5feea02d5070",
+    "fee19e4836cb",
+    "5258e402a210",
+    "f79aee73e683",
+    "8545f3339d58",
+    "846d4b874d18",
+    "24ea1bdd8e97",
+    "4c17bf587b6a",
+    "85f7efd59dc9"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/SOURCE-LIBRARY-C5/discovery/C_candidates.csv",
+   "runs": 11,
+   "longest_run_words": 15,
+   "words_in_runs": 125,
+   "file_words": 4700,
+   "run_hashes": [
+    "6deabcc86adb",
+    "a908aa642db2",
+    "c85663dc02d5",
+    "bb62a794bc57",
+    "bb62a794bc57",
+    "b827bb7aa787",
+    "9a81bc1e8cbe",
+    "22adec7d26d1",
+    "22adec7d26d1",
+    "9a81bc1e8cbe",
+    "429935bf861d"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/V3-FABLE/M_manual/MANUAL_DEMONSTRATIONS.md",
+   "runs": 11,
+   "longest_run_words": 14,
+   "words_in_runs": 125,
+   "file_words": 2923,
+   "run_hashes": [
+    "f1d79c87f180",
+    "b5edd72a8d95",
+    "b1d2d5daae5e",
+    "43d9dd0496ef",
+    "f1d79c87f180",
+    "7be14fbe240e",
+    "b5edd72a8d95",
+    "f1d79c87f180",
+    "02bcf6099ba2",
+    "173d9df2f63c",
+    "9dd735c52b99"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/CALIBRATION-02/reviews/C/build_findings_C.py",
+   "runs": 10,
+   "longest_run_words": 17,
+   "words_in_runs": 120,
+   "file_words": 13109,
+   "run_hashes": [
+    "221182512ccd",
+    "e3e5daa326c7",
+    "c53e80a94945",
+    "50892a984430",
+    "799f94aae925",
+    "fa0e00de5598",
+    "a37c581b5419",
+    "f0e4ff672707",
+    "799f94aae925",
+    "96f6694fc797"
+   ]
+  },
+  {
+   "path": "data/correspondence/bnss-crpc.jsonl",
+   "runs": 10,
+   "longest_run_words": 23,
+   "words_in_runs": 116,
+   "file_words": 32427,
+   "run_hashes": [
+    "9b18dc45e688",
+    "7ff456a5d173",
+    "849d74d606f5",
+    "0027b3bee55d",
+    "e9d09a0a1053",
+    "f0de0811f148",
+    "1ee93489af36",
+    "5a5cf755b587",
+    "0d71fcdf2e4d",
+    "499ec918ed75"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/V3-FABLE/M_manual/MANUAL_DEMONSTRATIONS.json",
+   "runs": 11,
+   "longest_run_words": 13,
+   "words_in_runs": 114,
+   "file_words": 6657,
+   "run_hashes": [
+    "59c63b5a4725",
+    "e834e00e740a",
+    "cec50beff110",
+    "a3456cd4b1c3",
+    "59c63b5a4725",
+    "0a2e498a52ff",
+    "e834e00e740a",
+    "59c63b5a4725",
+    "e9a186008b82",
+    "cd22d053ae73",
+    "118e24c4a387"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/adviser_package/ADVISER_PACKAGE_C12.md",
+   "runs": 9,
+   "longest_run_words": 16,
+   "words_in_runs": 113,
+   "file_words": 25406,
+   "run_hashes": [
+    "565497ddaab8",
+    "565497ddaab8",
+    "96f6694fc797",
+    "626afe206458",
+    "c4b704e68b54",
+    "d182e61b8e1d",
+    "1d57299644e3",
+    "dceef2c4a417",
+    "bbb5c79bf45c"
+   ]
+  },
+  {
+   "path": "legal_knowledge/verification_batches/v2.5/02_Page_Source_Anchors.csv",
+   "runs": 7,
+   "longest_run_words": 21,
+   "words_in_runs": 111,
+   "file_words": 437,
+   "run_hashes": [
+    "03b5fbbf88f5",
+    "c88306b40079",
+    "ec1115787f9a",
+    "d67a1e5521f5",
+    "8bfff9d53fc2",
+    "140924c1b225",
+    "cc379d8f23f3"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A1-OCR/ocr_text/hc-ph-2014-cwp-20380-2012-phhc010774422012-1-2014-05-21.txt",
+   "runs": 8,
+   "longest_run_words": 17,
+   "words_in_runs": 110,
+   "file_words": 4098,
+   "run_hashes": [
+    "bf1b82f3f6d5",
+    "c6ba8552eca7",
+    "d379ad3a5d4f",
+    "a9d8d28e3ba3",
+    "5d671394edae",
+    "61faf47c0888",
+    "a3b4095cb6cf",
+    "e0d3cfde9200"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/findings/manual-of-military-law-auditor.json",
+   "runs": 10,
+   "longest_run_words": 13,
+   "words_in_runs": 109,
+   "file_words": 7863,
+   "run_hashes": [
+    "a37c581b5419",
+    "565497ddaab8",
+    "7eea5beb2ad6",
+    "92725f04cc73",
+    "9ffd1352079c",
+    "ec51820b7061",
+    "1ca72452b70a",
+    "96f6694fc797",
+    "e9fc265b052f",
+    "71af3275478d"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-C-MML/procedural_contradictions_cycle3.csv",
+   "runs": 9,
+   "longest_run_words": 20,
+   "words_in_runs": 109,
+   "file_words": 2952,
+   "run_hashes": [
+    "08cd3cda48f1",
+    "5f41583963cd",
+    "41207d347816",
+    "76a5f798583b",
+    "f5637b8c026a",
+    "328c8b26072f",
+    "fa0e00de5598",
+    "2aed41fbcdfa",
+    "dceef2c4a417"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-C-MML/doc_pdf_fidelity_register.csv",
+   "runs": 8,
+   "longest_run_words": 17,
+   "words_in_runs": 107,
+   "file_words": 1983,
+   "run_hashes": [
+    "b49f97722fcf",
+    "3a47859b77d7",
+    "9be04a0fbeec",
+    "eb97468377b2",
+    "41207d347816",
+    "1201bfab3dec",
+    "4fc1e940e630",
+    "d4e5660a136f"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/V3-FABLE/M_manual/pilot_arrest_custody/INDEPENDENT_REVIEW.json",
+   "runs": 10,
+   "longest_run_words": 13,
+   "words_in_runs": 104,
+   "file_words": 6181,
+   "run_hashes": [
+    "b642fa970810",
+    "9b2ac974a2d2",
+    "35539095d95d",
+    "aec61c265cf9",
+    "58b650a8c25d",
+    "8eaad88b588d",
+    "eb2ea49dac8a",
+    "c5b6edbbe9fe",
+    "175b9fb0b26d",
+    "989dca9c581d"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/forms_registry/outputs/SOURCE_COVERAGE.csv",
+   "runs": 9,
+   "longest_run_words": 16,
+   "words_in_runs": 103,
+   "file_words": 12419,
+   "run_hashes": [
+    "7c40b2e946fe",
+    "1276afb77179",
+    "7c40b2e946fe",
+    "299e67d44832",
+    "1276afb77179",
+    "4d9a78387fc1",
+    "76b802639c0f",
+    "3c27d6d78aad",
+    "dd95fa5607e5"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/findings/procedure-auditor.json",
+   "runs": 9,
+   "longest_run_words": 17,
+   "words_in_runs": 103,
+   "file_words": 8013,
+   "run_hashes": [
+    "a37c581b5419",
+    "e3e5daa326c7",
+    "c53e80a94945",
+    "626afe206458",
+    "d7741b2a71a8",
+    "cc6a60501a1b",
+    "799f94aae925",
+    "49698378ecca",
+    "efe175ee0540"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-C-MML/procedure_gap_conflict_register.csv",
+   "runs": 11,
+   "longest_run_words": 10,
+   "words_in_runs": 102,
+   "file_words": 3043,
+   "run_hashes": [
+    "791d164f3596",
+    "2aed41fbcdfa",
+    "dceef2c4a417",
+    "82caec072f57",
+    "791d164f3596",
+    "fa0e00de5598",
+    "328c8b26072f",
+    "ec1c64989bba",
+    "5d4b01248dae",
+    "a37c581b5419",
+    "ec1c64989bba"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/V3-FABLE/A1_coverage/GOLDEN_SOURCE_REGISTER.md",
+   "runs": 10,
+   "longest_run_words": 13,
+   "words_in_runs": 100,
+   "file_words": 5736,
+   "run_hashes": [
+    "9a81bc1e8cbe",
+    "8314984b6650",
+    "a593881f1c53",
+    "4bd4e4649de0",
+    "dd95fa5607e5",
+    "44b76c628bc3",
+    "dc010a734fd0",
+    "3c84562acaae",
+    "b59fad2d2963",
+    "d9c9396ec341"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/adviser_package/tools/build_adviser_package.py",
+   "runs": 8,
+   "longest_run_words": 16,
+   "words_in_runs": 97,
+   "file_words": 14526,
+   "run_hashes": [
+    "565497ddaab8",
+    "bbb5c79bf45c",
+    "c4b704e68b54",
+    "d182e61b8e1d",
+    "565497ddaab8",
+    "96f6694fc797",
+    "626afe206458",
+    "dceef2c4a417"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C9-LEGAL-EVIDENCE/STATUTORY/tools/collect_readings_c9.py",
+   "runs": 9,
+   "longest_run_words": 15,
+   "words_in_runs": 97,
+   "file_words": 3805,
+   "run_hashes": [
+    "b7fa75b392ca",
+    "e576582aab67",
+    "22adec7d26d1",
+    "cd3fcf6a60df",
+    "2799da9282ff",
+    "93f01727d881",
+    "c7069f7f9dd1",
+    "e0124bed49a1",
+    "ee60a4e5c2f9"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-SOURCES/PRIMARY-SOURCES/statutory_source_matrix.csv",
+   "runs": 9,
+   "longest_run_words": 11,
+   "words_in_runs": 93,
+   "file_words": 11457,
+   "run_hashes": [
+    "bdf013cf4149",
+    "4bd4e4649de0",
+    "bdf013cf4149",
+    "bdf013cf4149",
+    "9a81bc1e8cbe",
+    "9a81bc1e8cbe",
+    "9a81bc1e8cbe",
+    "9a81bc1e8cbe",
+    "9a81bc1e8cbe"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/V3-FABLE/A1_coverage/GOLDEN_SOURCE_REGISTER.citations.json",
+   "runs": 9,
+   "longest_run_words": 11,
+   "words_in_runs": 89,
+   "file_words": 6143,
+   "run_hashes": [
+    "9a81bc1e8cbe",
+    "9a81bc1e8cbe",
+    "8314984b6650",
+    "8314984b6650",
+    "a593881f1c53",
+    "4bd4e4649de0",
+    "4bd4e4649de0",
+    "dd95fa5607e5",
+    "dd95fa5607e5"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/V3-FABLE/M_manual/pilot_arrest_custody/apply_review.py",
+   "runs": 8,
+   "longest_run_words": 14,
+   "words_in_runs": 87,
+   "file_words": 3887,
+   "run_hashes": [
+    "b642fa970810",
+    "9b2ac974a2d2",
+    "0821700960f2",
+    "35539095d95d",
+    "4c5add39c40f",
+    "19299f97762c",
+    "accff43aeb3e",
+    "67a16789495d"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/V3-FABLE/M_manual/pilot_arrest_custody/candidates.json",
+   "runs": 8,
+   "longest_run_words": 14,
+   "words_in_runs": 87,
+   "file_words": 7021,
+   "run_hashes": [
+    "19299f97762c",
+    "accff43aeb3e",
+    "0821700960f2",
+    "35539095d95d",
+    "b642fa970810",
+    "9b2ac974a2d2",
+    "4c5add39c40f",
+    "67a16789495d"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/evidence/T1-16.md",
+   "runs": 7,
+   "longest_run_words": 18,
+   "words_in_runs": 86,
+   "file_words": 1361,
+   "run_hashes": [
+    "6725545f7509",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c",
+    "68cd4ba990ef",
+    "2aed41fbcdfa",
+    "028b2ebc752d"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/CALIBRATION-02/reviews/C/page_image_checks_C.csv",
+   "runs": 7,
+   "longest_run_words": 17,
+   "words_in_runs": 85,
+   "file_words": 2788,
+   "run_hashes": [
+    "221182512ccd",
+    "e3e5daa326c7",
+    "c53e80a94945",
+    "50892a984430",
+    "799f94aae925",
+    "fa0e00de5598",
+    "a37c581b5419"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/tools/spec_oracle.py",
+   "runs": 8,
+   "longest_run_words": 17,
+   "words_in_runs": 83,
+   "file_words": 3586,
+   "run_hashes": [
+    "fd9083f3b99a",
+    "9288aca7f0f8",
+    "28687404dc94",
+    "2b931fbf98e8",
+    "f83811120fe8",
+    "2133b8c1a12c",
+    "b39884c55fc7",
+    "b39884c55fc7"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-C-MML/mml_edition_evidence_cycle3.csv",
+   "runs": 8,
+   "longest_run_words": 11,
+   "words_in_runs": 81,
+   "file_words": 3367,
+   "run_hashes": [
+    "4d9a78387fc1",
+    "4d9a78387fc1",
+    "4d9a78387fc1",
+    "4d9a78387fc1",
+    "4d9a78387fc1",
+    "4d9a78387fc1",
+    "4d9a78387fc1",
+    "6b459e72755c"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-A-STATUTORY/identity_transcription_register_cycle3.csv",
+   "runs": 6,
+   "longest_run_words": 18,
+   "words_in_runs": 79,
+   "file_words": 961,
+   "run_hashes": [
+    "bfed95ec2c00",
+    "b4eee775f345",
+    "68cd4ba990ef",
+    "2aed41fbcdfa",
+    "028b2ebc752d",
+    "d379ad3a5d4f"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/sources/independent-reviewer-C.json",
+   "runs": 5,
+   "longest_run_words": 27,
+   "words_in_runs": 78,
+   "file_words": 1175,
+   "run_hashes": [
+    "1a5e42a99a6e",
+    "791d164f3596",
+    "cd317c146c81",
+    "0644b3434da2",
+    "38071e6196b2"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/R23-VERIFY-01/findings/independent-reviewer-D.json",
+   "runs": 6,
+   "longest_run_words": 17,
+   "words_in_runs": 78,
+   "file_words": 2060,
+   "run_hashes": [
+    "8bfff9d53fc2",
+    "46a2c91a3b19",
+    "565497ddaab8",
+    "565497ddaab8",
+    "565497ddaab8",
+    "565497ddaab8"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A5-GRAPH/identity/IDENTITY_RESOLUTION_OVERLAY_C13.csv",
+   "runs": 7,
+   "longest_run_words": 11,
+   "words_in_runs": 77,
+   "file_words": 51343,
+   "run_hashes": [
+    "429935bf861d",
+    "429935bf861d",
+    "a593881f1c53",
+    "a593881f1c53",
+    "a593881f1c53",
+    "a593881f1c53",
+    "429935bf861d"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/copy_verification_c12/COPY_VERIFICATION_MANIFEST.csv",
+   "runs": 7,
+   "longest_run_words": 11,
+   "words_in_runs": 75,
+   "file_words": 519871,
+   "run_hashes": [
+    "429935bf861d",
+    "429935bf861d",
+    "429935bf861d",
+    "a593881f1c53",
+    "a593881f1c53",
+    "a593881f1c53",
+    "2799da9282ff"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/tools/spec_register.py",
+   "runs": 6,
+   "longest_run_words": 17,
+   "words_in_runs": 75,
+   "file_words": 2502,
+   "run_hashes": [
+    "7f71588cb5df",
+    "fc274b4896a3",
+    "182e42412ffe",
+    "3aa0b24de358",
+    "1276afb77179",
+    "8314984b6650"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/llm_term_expansions.json",
+   "runs": 8,
+   "longest_run_words": 10,
+   "words_in_runs": 74,
+   "file_words": 2214,
+   "run_hashes": [
+    "0a06cfc8c04f",
+    "dc010a734fd0",
+    "f10e9d46939f",
+    "3c84562acaae",
+    "53dfd159e806",
+    "44b76c628bc3",
+    "8c401f2a77f0",
+    "dc010a734fd0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/evidence/T1-20.md",
+   "runs": 7,
+   "longest_run_words": 14,
+   "words_in_runs": 73,
+   "file_words": 2279,
+   "run_hashes": [
+    "8df024e95a94",
+    "1eeff06bc717",
+    "d041322d088c",
+    "88630efb4c82",
+    "c7069f7f9dd1",
+    "35f760ac3611",
+    "517d81155c91"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-SOURCES/PRIMARY-SOURCES/tools/build_c8_d.py",
+   "runs": 7,
+   "longest_run_words": 11,
+   "words_in_runs": 73,
+   "file_words": 24281,
+   "run_hashes": [
+    "bdf013cf4149",
+    "9a81bc1e8cbe",
+    "4bd4e4649de0",
+    "9a81bc1e8cbe",
+    "bdf013cf4149",
+    "9a81bc1e8cbe",
+    "bdf013cf4149"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A1-OCR/inputs/TEXT_LAYER_USABLE_PAGES.jsonl",
+   "runs": 7,
+   "longest_run_words": 12,
+   "words_in_runs": 70,
+   "file_words": 274694,
+   "run_hashes": [
+    "3e5cc31a703b",
+    "5ee2f09829cc",
+    "53cd13b9f922",
+    "1880b479514d",
+    "80932f2ffa64",
+    "4108e5f50004",
+    "a69cf4b866fd"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-C-MML/mml_edition_status.csv",
+   "runs": 6,
+   "longest_run_words": 15,
+   "words_in_runs": 68,
+   "file_words": 1979,
+   "run_hashes": [
+    "a39ed67f4f8d",
+    "dc8860d9b5a8",
+    "4d9a78387fc1",
+    "4d9a78387fc1",
+    "4d9a78387fc1",
+    "6b459e72755c"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/SOURCE-LIBRARY-C5/registers/source_conflict_register.csv",
+   "runs": 6,
+   "longest_run_words": 16,
+   "words_in_runs": 67,
+   "file_words": 4267,
+   "run_hashes": [
+    "565497ddaab8",
+    "2aed41fbcdfa",
+    "dceef2c4a417",
+    "dceef2c4a417",
+    "dceef2c4a417",
+    "1d57299644e3"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C9-LEGAL-EVIDENCE/CORRECTIONS/correction_proposals_v2.csv",
+   "runs": 6,
+   "longest_run_words": 11,
+   "words_in_runs": 66,
+   "file_words": 4973,
+   "run_hashes": [
+    "565497ddaab8",
+    "565497ddaab8",
+    "565497ddaab8",
+    "565497ddaab8",
+    "565497ddaab8",
+    "565497ddaab8"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/advisor_queue.csv",
+   "runs": 6,
+   "longest_run_words": 12,
+   "words_in_runs": 66,
+   "file_words": 3220,
+   "run_hashes": [
+    "565497ddaab8",
+    "96f6694fc797",
+    "626afe206458",
+    "96f6694fc797",
+    "2ff92558c980",
+    "92725f04cc73"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/evidence/T1-17.md",
+   "runs": 6,
+   "longest_run_words": 14,
+   "words_in_runs": 63,
+   "file_words": 1995,
+   "run_hashes": [
+    "6725545f7509",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c",
+    "d041322d088c",
+    "88630efb4c82"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C9-LEGAL-EVIDENCE/STATUTORY/instrument_records.csv",
+   "runs": 6,
+   "longest_run_words": 11,
+   "words_in_runs": 63,
+   "file_words": 23495,
+   "run_hashes": [
+    "4bd4e4649de0",
+    "429935bf861d",
+    "429935bf861d",
+    "429935bf861d",
+    "a593881f1c53",
+    "22adec7d26d1"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C10-RECONCILIATION/workstreams/statutory/tools/build_statutory_c10.py",
+   "runs": 6,
+   "longest_run_words": 11,
+   "words_in_runs": 62,
+   "file_words": 12731,
+   "run_hashes": [
+    "bdf013cf4149",
+    "9a81bc1e8cbe",
+    "8314984b6650",
+    "9a81bc1e8cbe",
+    "8314984b6650",
+    "565497ddaab8"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-SOURCES/PRIMARY-SOURCES/statutory_source_matrix.md",
+   "runs": 6,
+   "longest_run_words": 11,
+   "words_in_runs": 62,
+   "file_words": 4252,
+   "run_hashes": [
+    "bdf013cf4149",
+    "9a81bc1e8cbe",
+    "bdf013cf4149",
+    "4bd4e4649de0",
+    "9a81bc1e8cbe",
+    "9a81bc1e8cbe"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/sources/independent-reviewer-A.json",
+   "runs": 6,
+   "longest_run_words": 11,
+   "words_in_runs": 60,
+   "file_words": 6001,
+   "run_hashes": [
+    "39e7fc444639",
+    "4bd4e4649de0",
+    "2799da9282ff",
+    "cbe10002f257",
+    "49698378ecca",
+    "2ff92558c980"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/adviser_package/ADVISER_QUESTIONS.csv",
+   "runs": 5,
+   "longest_run_words": 16,
+   "words_in_runs": 58,
+   "file_words": 15239,
+   "run_hashes": [
+    "565497ddaab8",
+    "96f6694fc797",
+    "626afe206458",
+    "1d57299644e3",
+    "dceef2c4a417"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A5-GRAPH/graph/edges_reviewed.jsonl",
+   "runs": 6,
+   "longest_run_words": 11,
+   "words_in_runs": 58,
+   "file_words": 42629,
+   "run_hashes": [
+    "5135f370cddd",
+    "3c91466011c0",
+    "4cab43602ca1",
+    "f1f61fff59ff",
+    "4ccfeea49751",
+    "2b1af3611210"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C6-PREP/registers/c6_02_batch_a_files.csv",
+   "runs": 5,
+   "longest_run_words": 13,
+   "words_in_runs": 57,
+   "file_words": 4142,
+   "run_hashes": [
+    "7e530cf9d045",
+    "7e530cf9d045",
+    "3454f73dec65",
+    "22adec7d26d1",
+    "22adec7d26d1"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/adviser_package/EXCERPT_VERIFICATION.csv",
+   "runs": 4,
+   "longest_run_words": 16,
+   "words_in_runs": 55,
+   "file_words": 4642,
+   "run_hashes": [
+    "565497ddaab8",
+    "bbb5c79bf45c",
+    "c4b704e68b54",
+    "d182e61b8e1d"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C9-LEGAL-EVIDENCE/STATUTORY/instruments/I-DPP-1950.md",
+   "runs": 5,
+   "longest_run_words": 11,
+   "words_in_runs": 55,
+   "file_words": 517,
+   "run_hashes": [
+    "429935bf861d",
+    "429935bf861d",
+    "429935bf861d",
+    "429935bf861d",
+    "a593881f1c53"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/CALIBRATION-02/reviews/A/page_image_checks_A.csv",
+   "runs": 4,
+   "longest_run_words": 17,
+   "words_in_runs": 55,
+   "file_words": 2711,
+   "run_hashes": [
+    "e3e5daa326c7",
+    "a40bf6f8df5b",
+    "8f9ec761ff36",
+    "1f62ca3ea65e"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C10-RECONCILIATION/outputs/UNIFIED_CORPUS_INVENTORY.csv",
+   "runs": 5,
+   "longest_run_words": 11,
+   "words_in_runs": 53,
+   "file_words": 373872,
+   "run_hashes": [
+    "429935bf861d",
+    "429935bf861d",
+    "429935bf861d",
+    "a593881f1c53",
+    "2799da9282ff"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C10-RECONCILIATION/workstreams/quality/inputs/c10_outputs_snapshot/UNIFIED_CORPUS_INVENTORY.csv",
+   "runs": 5,
+   "longest_run_words": 11,
+   "words_in_runs": 53,
+   "file_words": 373872,
+   "run_hashes": [
+    "429935bf861d",
+    "429935bf861d",
+    "429935bf861d",
+    "a593881f1c53",
+    "2799da9282ff"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/evidence/T1-07.md",
+   "runs": 5,
+   "longest_run_words": 14,
+   "words_in_runs": 53,
+   "file_words": 1071,
+   "run_hashes": [
+    "6725545f7509",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c",
+    "88630efb4c82"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/evidence/T1-12.md",
+   "runs": 5,
+   "longest_run_words": 14,
+   "words_in_runs": 53,
+   "file_words": 1201,
+   "run_hashes": [
+    "6725545f7509",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c",
+    "88630efb4c82"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C11-JUDICIAL-QUALITY/preservation/MARKING_SCAN.csv",
+   "runs": 4,
+   "longest_run_words": 19,
+   "words_in_runs": 52,
+   "file_words": 1177,
+   "run_hashes": [
+    "cca38af05e93",
+    "320e634641b7",
+    "320e634641b7",
+    "090dfd0afa8b"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/registers/page_image_checks.csv",
+   "runs": 4,
+   "longest_run_words": 17,
+   "words_in_runs": 52,
+   "file_words": 708,
+   "run_hashes": [
+    "565497ddaab8",
+    "2ff92558c980",
+    "8bfff9d53fc2",
+    "24247f05f2ac"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/sources/manual-of-military-law-auditor.json",
+   "runs": 5,
+   "longest_run_words": 13,
+   "words_in_runs": 52,
+   "file_words": 11311,
+   "run_hashes": [
+    "a37c581b5419",
+    "7eea5beb2ad6",
+    "9ffd1352079c",
+    "49698378ecca",
+    "d9c9396ec341"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C10-RECONCILIATION/workstreams/statutory/amendment_graph_c10.csv",
+   "runs": 4,
+   "longest_run_words": 16,
+   "words_in_runs": 51,
+   "file_words": 17798,
+   "run_hashes": [
+    "6da4f4f4422b",
+    "565497ddaab8",
+    "1d57299644e3",
+    "dceef2c4a417"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C9-LEGAL-EVIDENCE/STATUTORY/amendment_graph.csv",
+   "runs": 4,
+   "longest_run_words": 16,
+   "words_in_runs": 51,
+   "file_words": 15497,
+   "run_hashes": [
+    "6da4f4f4422b",
+    "565497ddaab8",
+    "1d57299644e3",
+    "dceef2c4a417"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/V3-FABLE/A1_coverage/COVERAGE_BASELINE.json",
+   "runs": 5,
+   "longest_run_words": 11,
+   "words_in_runs": 50,
+   "file_words": 7862,
+   "run_hashes": [
+    "9a81bc1e8cbe",
+    "a593881f1c53",
+    "8314984b6650",
+    "4bd4e4649de0",
+    "dd95fa5607e5"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/V3-FABLE/A1_coverage/COVERAGE_BASELINE.md",
+   "runs": 5,
+   "longest_run_words": 11,
+   "words_in_runs": 50,
+   "file_words": 4435,
+   "run_hashes": [
+    "9a81bc1e8cbe",
+    "8314984b6650",
+    "a593881f1c53",
+    "4bd4e4649de0",
+    "dd95fa5607e5"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/CALIBRATION-02/reviews/A/findings.csv",
+   "runs": 5,
+   "longest_run_words": 12,
+   "words_in_runs": 49,
+   "file_words": 36999,
+   "run_hashes": [
+    "c0402452a8e1",
+    "6ca9eafbf1c2",
+    "799f94aae925",
+    "86f19c9a3a1f",
+    "dd95fa5607e5"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/CALIBRATION-02/reviews/C/findings.csv",
+   "runs": 4,
+   "longest_run_words": 14,
+   "words_in_runs": 46,
+   "file_words": 27867,
+   "run_hashes": [
+    "f0e4ff672707",
+    "799f94aae925",
+    "96f6694fc797",
+    "96f6694fc797"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A8-ADVISER/outputs/ADVISER_QUESTIONS_C13.csv",
+   "runs": 4,
+   "longest_run_words": 13,
+   "words_in_runs": 45,
+   "file_words": 29851,
+   "run_hashes": [
+    "565497ddaab8",
+    "96f6694fc797",
+    "626afe206458",
+    "1affb16af69f"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C10-RECONCILIATION/outputs/COPY_EQUIVALENCE_REGISTER.csv",
+   "runs": 4,
+   "longest_run_words": 11,
+   "words_in_runs": 44,
+   "file_words": 295937,
+   "run_hashes": [
+    "429935bf861d",
+    "429935bf861d",
+    "429935bf861d",
+    "a593881f1c53"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C10-RECONCILIATION/outputs/UNREGISTERED_HELD_SOURCES.csv",
+   "runs": 4,
+   "longest_run_words": 11,
+   "words_in_runs": 44,
+   "file_words": 5616,
+   "run_hashes": [
+    "429935bf861d",
+    "429935bf861d",
+    "429935bf861d",
+    "a593881f1c53"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C10-RECONCILIATION/workstreams/quality/inputs/c10_outputs_snapshot/UNREGISTERED_HELD_SOURCES.csv",
+   "runs": 4,
+   "longest_run_words": 11,
+   "words_in_runs": 44,
+   "file_words": 5616,
+   "run_hashes": [
+    "429935bf861d",
+    "429935bf861d",
+    "429935bf861d",
+    "a593881f1c53"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C11-JUDICIAL-QUALITY/hf_verification/HF_INTEGRITY_STATUS.csv",
+   "runs": 4,
+   "longest_run_words": 11,
+   "words_in_runs": 44,
+   "file_words": 224204,
+   "run_hashes": [
+    "429935bf861d",
+    "429935bf861d",
+    "429935bf861d",
+    "a593881f1c53"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/evidence/T1-03.md",
+   "runs": 4,
+   "longest_run_words": 14,
+   "words_in_runs": 44,
+   "file_words": 1172,
+   "run_hashes": [
+    "6725545f7509",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/evidence/T1-04.md",
+   "runs": 4,
+   "longest_run_words": 14,
+   "words_in_runs": 44,
+   "file_words": 1092,
+   "run_hashes": [
+    "6725545f7509",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/evidence/T1-05.md",
+   "runs": 4,
+   "longest_run_words": 14,
+   "words_in_runs": 44,
+   "file_words": 1055,
+   "run_hashes": [
+    "6725545f7509",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/evidence/T1-06.md",
+   "runs": 4,
+   "longest_run_words": 14,
+   "words_in_runs": 44,
+   "file_words": 1016,
+   "run_hashes": [
+    "6725545f7509",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/evidence/T1-08.md",
+   "runs": 4,
+   "longest_run_words": 14,
+   "words_in_runs": 44,
+   "file_words": 1270,
+   "run_hashes": [
+    "6725545f7509",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/evidence/T1-09.md",
+   "runs": 4,
+   "longest_run_words": 14,
+   "words_in_runs": 44,
+   "file_words": 1277,
+   "run_hashes": [
+    "6725545f7509",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/evidence/T1-10.md",
+   "runs": 4,
+   "longest_run_words": 14,
+   "words_in_runs": 44,
+   "file_words": 1217,
+   "run_hashes": [
+    "6725545f7509",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/evidence/T1-13.md",
+   "runs": 4,
+   "longest_run_words": 14,
+   "words_in_runs": 44,
+   "file_words": 1315,
+   "run_hashes": [
+    "6725545f7509",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/evidence/T1-15.md",
+   "runs": 4,
+   "longest_run_words": 14,
+   "words_in_runs": 44,
+   "file_words": 1162,
+   "run_hashes": [
+    "6725545f7509",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/evidence/T1-18.md",
+   "runs": 4,
+   "longest_run_words": 14,
+   "words_in_runs": 44,
+   "file_words": 1468,
+   "run_hashes": [
+    "6725545f7509",
+    "6725545f7509",
+    "1eeff06bc717",
+    "d041322d088c"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C9-LEGAL-EVIDENCE/STATUTORY/tools/inputs/rawdata_statutory_holdings.csv",
+   "runs": 4,
+   "longest_run_words": 11,
+   "words_in_runs": 44,
+   "file_words": 3176,
+   "run_hashes": [
+    "429935bf861d",
+    "429935bf861d",
+    "a593881f1c53",
+    "a593881f1c53"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/evidence/T1-01.md",
+   "runs": 4,
+   "longest_run_words": 14,
+   "words_in_runs": 43,
+   "file_words": 983,
+   "run_hashes": [
+    "6725545f7509",
+    "6725545f7509",
+    "1eeff06bc717",
+    "517d81155c91"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C9-LEGAL-EVIDENCE/CORRECTIONS/tools/build_corr.py",
+   "runs": 4,
+   "longest_run_words": 11,
+   "words_in_runs": 43,
+   "file_words": 12319,
+   "run_hashes": [
+    "565497ddaab8",
+    "565497ddaab8",
+    "565497ddaab8",
+    "626afe206458"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/registers/corrections_register.csv",
+   "runs": 4,
+   "longest_run_words": 12,
+   "words_in_runs": 43,
+   "file_words": 4483,
+   "run_hashes": [
+    "565497ddaab8",
+    "0d6d09b62e5b",
+    "2ff92558c980",
+    "92725f04cc73"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/R23-VERIFY-01/registers/page_image_checks.csv",
+   "runs": 3,
+   "longest_run_words": 18,
+   "words_in_runs": 42,
+   "file_words": 174,
+   "run_hashes": [
+    "68cd4ba990ef",
+    "2aed41fbcdfa",
+    "028b2ebc752d"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/R23-VERIFY-01/registers/v1_migration_log.json",
+   "runs": 4,
+   "longest_run_words": 11,
+   "words_in_runs": 42,
+   "file_words": 2043,
+   "run_hashes": [
+    "6725545f7509",
+    "6b87b5382e7f",
+    "a6856b2a0024",
+    "d2bf3be04243"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/R23-VERIFY-01/sources/independent-reviewer-D.json",
+   "runs": 4,
+   "longest_run_words": 11,
+   "words_in_runs": 42,
+   "file_words": 4488,
+   "run_hashes": [
+    "6725545f7509",
+    "6b87b5382e7f",
+    "a6856b2a0024",
+    "d2bf3be04243"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C9-LEGAL-EVIDENCE/STATUTORY/tools/build_stat_c9.py",
+   "runs": 4,
+   "longest_run_words": 11,
+   "words_in_runs": 41,
+   "file_words": 16422,
+   "run_hashes": [
+    "4bd4e4649de0",
+    "429935bf861d",
+    "22adec7d26d1",
+    "565497ddaab8"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C9-LEGAL-EVIDENCE/STATUTORY/tools/inputs/branch_pins.csv",
+   "runs": 4,
+   "longest_run_words": 10,
+   "words_in_runs": 40,
+   "file_words": 11987,
+   "run_hashes": [
+    "4bd4e4649de0",
+    "4bd4e4649de0",
+    "4bd4e4649de0",
+    "4bd4e4649de0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/evidence/T1-02.md",
+   "runs": 4,
+   "longest_run_words": 10,
+   "words_in_runs": 39,
+   "file_words": 1560,
+   "run_hashes": [
+    "6725545f7509",
+    "6725545f7509",
+    "45708b143843",
+    "ac5c42f8f6cf"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/reviews/independent-reviewer-A.json",
+   "runs": 4,
+   "longest_run_words": 11,
+   "words_in_runs": 39,
+   "file_words": 4877,
+   "run_hashes": [
+    "49698378ecca",
+    "79ec64bb25d7",
+    "a37c581b5419",
+    "2ff92558c980"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/ARMY-RULES-CHAIN-01/statutory_version_register_seed.csv",
+   "runs": 3,
+   "longest_run_words": 18,
+   "words_in_runs": 38,
+   "file_words": 749,
+   "run_hashes": [
+    "dceef2c4a417",
+    "2aed41fbcdfa",
+    "028b2ebc752d"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/V3-FABLE/B_pilot/PILOT_ANSWERS.json",
+   "runs": 2,
+   "longest_run_words": 18,
+   "words_in_runs": 36,
+   "file_words": 11549,
+   "run_hashes": [
+    "a65e7e7d3c38",
+    "a65e7e7d3c38"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/V3-FABLE/B_pilot/PILOT_ANSWERS.md",
+   "runs": 2,
+   "longest_run_words": 18,
+   "words_in_runs": 36,
+   "file_words": 4830,
+   "run_hashes": [
+    "a65e7e7d3c38",
+    "a65e7e7d3c38"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/evidence/T1-14.md",
+   "runs": 3,
+   "longest_run_words": 14,
+   "words_in_runs": 34,
+   "file_words": 1558,
+   "run_hashes": [
+    "1eeff06bc717",
+    "d041322d088c",
+    "dceef2c4a417"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/forms_registry/outputs/SUMMARY.json",
+   "runs": 3,
+   "longest_run_words": 13,
+   "words_in_runs": 33,
+   "file_words": 1870,
+   "run_hashes": [
+    "8314984b6650",
+    "a975ff6a1730",
+    "1affb16af69f"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/holdings_reference/REFERENCE_HOLDINGS.csv",
+   "runs": 3,
+   "longest_run_words": 15,
+   "words_in_runs": 33,
+   "file_words": 13157,
+   "run_hashes": [
+    "46ab3013ad60",
+    "a7b9750515f7",
+    "37478cf6e76e"
+   ]
+  },
+  {
+   "path": "legal_knowledge/verification_batches/v2.8/05_Rule23_Corroboration_Sources.csv",
+   "runs": 3,
+   "longest_run_words": 11,
+   "words_in_runs": 32,
+   "file_words": 352,
+   "run_hashes": [
+    "565497ddaab8",
+    "565497ddaab8",
+    "7795b8fa45f8"
+   ]
+  },
+  {
+   "path": "app/b1/tests/Mimamsa.Tests/StatuteRelationsTests.cs",
+   "runs": 3,
+   "longest_run_words": 11,
+   "words_in_runs": 31,
+   "file_words": 1539,
+   "run_hashes": [
+    "fc8f91cba45d",
+    "6922154713a5",
+    "429935bf861d"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C10-RECONCILIATION/workstreams/statutory/primary_source_status_c10.csv",
+   "runs": 3,
+   "longest_run_words": 11,
+   "words_in_runs": 31,
+   "file_words": 5012,
+   "run_hashes": [
+    "bdf013cf4149",
+    "9a81bc1e8cbe",
+    "8314984b6650"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C10-RECONCILIATION/workstreams/statutory/registration_proposals_c10.csv",
+   "runs": 3,
+   "longest_run_words": 11,
+   "words_in_runs": 31,
+   "file_words": 11275,
+   "run_hashes": [
+    "9a81bc1e8cbe",
+    "8314984b6650",
+    "429935bf861d"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/AUTH-LEDGER/effective/v0000/source_master_register.csv",
+   "runs": 3,
+   "longest_run_words": 11,
+   "words_in_runs": 30,
+   "file_words": 16764,
+   "run_hashes": [
+    "9a81bc1e8cbe",
+    "bdf013cf4149",
+    "2799da9282ff"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C10-RECONCILIATION/outputs/MISSING_SOURCE_EVIDENCE.csv",
+   "runs": 3,
+   "longest_run_words": 11,
+   "words_in_runs": 30,
+   "file_words": 6691,
+   "run_hashes": [
+    "2799da9282ff",
+    "bdf013cf4149",
+    "9a81bc1e8cbe"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C10-RECONCILIATION/workstreams/quality/inputs/c10_outputs_snapshot/MISSING_SOURCE_EVIDENCE.csv",
+   "runs": 3,
+   "longest_run_words": 11,
+   "words_in_runs": 30,
+   "file_words": 6691,
+   "run_hashes": [
+    "2799da9282ff",
+    "bdf013cf4149",
+    "9a81bc1e8cbe"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/forms_registry/tools/spec_sources.py",
+   "runs": 3,
+   "longest_run_words": 10,
+   "words_in_runs": 30,
+   "file_words": 2449,
+   "run_hashes": [
+    "4d9a78387fc1",
+    "8314984b6650",
+    "9a81bc1e8cbe"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/CALIBRATION-02/reviews/D/findings.csv",
+   "runs": 3,
+   "longest_run_words": 11,
+   "words_in_runs": 30,
+   "file_words": 26596,
+   "run_hashes": [
+    "626afe206458",
+    "1669126ca76d",
+    "96f6694fc797"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/SOURCE-LIBRARY-C5/inputs/target_publications.csv",
+   "runs": 3,
+   "longest_run_words": 11,
+   "words_in_runs": 30,
+   "file_words": 14497,
+   "run_hashes": [
+    "9a81bc1e8cbe",
+    "bdf013cf4149",
+    "2799da9282ff"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/SOURCE-LIBRARY-C5/registers/source_master_register.csv",
+   "runs": 3,
+   "longest_run_words": 11,
+   "words_in_runs": 30,
+   "file_words": 16764,
+   "run_hashes": [
+    "9a81bc1e8cbe",
+    "bdf013cf4149",
+    "2799da9282ff"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C10-HF-JUDGMENTS/outputs/HF_JUDGMENT_HOLDINGS.jsonl",
+   "runs": 3,
+   "longest_run_words": 10,
+   "words_in_runs": 29,
+   "file_words": 424682,
+   "run_hashes": [
+    "7e8d5e279dfc",
+    "216a4b36f9c9",
+    "a77eede8296d"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C11-JUDICIAL-QUALITY/extraction/outputs/OUTCOMES_V2.csv",
+   "runs": 3,
+   "longest_run_words": 10,
+   "words_in_runs": 29,
+   "file_words": 348336,
+   "run_hashes": [
+    "a77eede8296d",
+    "a77eede8296d",
+    "f9d19ccd18bb"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C11-JUDICIAL-QUALITY/extraction/release/OUTCOMES_V2_RELEASE.csv",
+   "runs": 3,
+   "longest_run_words": 10,
+   "words_in_runs": 29,
+   "file_words": 374468,
+   "run_hashes": [
+    "a77eede8296d",
+    "a77eede8296d",
+    "f9d19ccd18bb"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/findings/independent-reviewer-blind.json",
+   "runs": 3,
+   "longest_run_words": 11,
+   "words_in_runs": 29,
+   "file_words": 5664,
+   "run_hashes": [
+    "5e8475a17bd3",
+    "71af3275478d",
+    "dd95fa5607e5"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/findings/remediation-orchestrator.json",
+   "runs": 2,
+   "longest_run_words": 18,
+   "words_in_runs": 29,
+   "file_words": 640,
+   "run_hashes": [
+    "2ff92558c980",
+    "fc6c991750b2"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-SOURCES/PRIMARY-SOURCES/amendment_commencement_matrix.csv",
+   "runs": 2,
+   "longest_run_words": 14,
+   "words_in_runs": 27,
+   "file_words": 13586,
+   "run_hashes": [
+    "98a36dbaced9",
+    "6da4f4f4422b"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-A-STATUTORY/army_act_amendment_chain.csv",
+   "runs": 2,
+   "longest_run_words": 14,
+   "words_in_runs": 27,
+   "file_words": 4329,
+   "run_hashes": [
+    "98a36dbaced9",
+    "6da4f4f4422b"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-A-STATUTORY/mml_footnote_crosscheck_cycle2.csv",
+   "runs": 3,
+   "longest_run_words": 9,
+   "words_in_runs": 27,
+   "file_words": 716,
+   "run_hashes": [
+    "791d164f3596",
+    "fa0e00de5598",
+    "328c8b26072f"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-A-STATUTORY/r187_evidence_dossier_cycle3.md",
+   "runs": 2,
+   "longest_run_words": 16,
+   "words_in_runs": 27,
+   "file_words": 663,
+   "run_hashes": [
+    "da78409851b4",
+    "973676026106"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-C-MML/crosswalk_locator_verification.csv",
+   "runs": 2,
+   "longest_run_words": 14,
+   "words_in_runs": 27,
+   "file_words": 3711,
+   "run_hashes": [
+    "1caea42db5b9",
+    "babcd52b4e73"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/CALIBRATION-02/registers/source_conflicts_c4.csv",
+   "runs": 2,
+   "longest_run_words": 17,
+   "words_in_runs": 26,
+   "file_words": 269,
+   "run_hashes": [
+    "e3e5daa326c7",
+    "c53e80a94945"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/sources/statutory-auditor.json",
+   "runs": 2,
+   "longest_run_words": 13,
+   "words_in_runs": 25,
+   "file_words": 5686,
+   "run_hashes": [
+    "bbb5c79bf45c",
+    "b7068ff14aaa"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A1-OCR/benchmark/paddle_v5_mobile/GT02.txt",
+   "runs": 2,
+   "longest_run_words": 12,
+   "words_in_runs": 24,
+   "file_words": 347,
+   "run_hashes": [
+    "bf1b82f3f6d5",
+    "c6ba8552eca7"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A1-OCR/benchmark/paddle_v6_medium/GT02.txt",
+   "runs": 2,
+   "longest_run_words": 12,
+   "words_in_runs": 24,
+   "file_words": 347,
+   "run_hashes": [
+    "bf1b82f3f6d5",
+    "c6ba8552eca7"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A1-OCR/benchmark/rapidocr/GT02.txt",
+   "runs": 2,
+   "longest_run_words": 12,
+   "words_in_runs": 24,
+   "file_words": 325,
+   "run_hashes": [
+    "bf1b82f3f6d5",
+    "c6ba8552eca7"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A1-OCR/benchmark_round1_contended/paddle_v5_mobile/GT02.txt",
+   "runs": 2,
+   "longest_run_words": 12,
+   "words_in_runs": 24,
+   "file_words": 347,
+   "run_hashes": [
+    "bf1b82f3f6d5",
+    "c6ba8552eca7"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A1-OCR/benchmark_round1_contended/rapidocr/GT02.txt",
+   "runs": 2,
+   "longest_run_words": 12,
+   "words_in_runs": 24,
+   "file_words": 325,
+   "run_hashes": [
+    "bf1b82f3f6d5",
+    "c6ba8552eca7"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A1-OCR/ground_truth/GT02_ph_cwp20380-2012_p2.txt",
+   "runs": 2,
+   "longest_run_words": 12,
+   "words_in_runs": 24,
+   "file_words": 347,
+   "run_hashes": [
+    "bf1b82f3f6d5",
+    "c6ba8552eca7"
+   ]
+  },
+  {
+   "path": "app/b1/hybrid/reranker_vectors.py",
+   "runs": 2,
+   "longest_run_words": 12,
+   "words_in_runs": 23,
+   "file_words": 222,
+   "run_hashes": [
+    "a6b23ccd50f9",
+    "bfa39770a7f3"
+   ]
+  },
+  {
+   "path": "app/b1/tests/Mimamsa.Tests/reranker_tokenizer_vectors.json",
+   "runs": 2,
+   "longest_run_words": 12,
+   "words_in_runs": 23,
+   "file_words": 246,
+   "run_hashes": [
+    "a6b23ccd50f9",
+    "bfa39770a7f3"
+   ]
+  },
+  {
+   "path": "app/b1/evidence/c15_graph/graph_probe.json",
+   "runs": 2,
+   "longest_run_words": 11,
+   "words_in_runs": 22,
+   "file_words": 2992,
+   "run_hashes": [
+    "f2de6d518ea2",
+    "f2de6d518ea2"
+   ]
+  },
+  {
+   "path": "app/b1/sample/SAMPLE_MANIFEST.json",
+   "runs": 2,
+   "longest_run_words": 11,
+   "words_in_runs": 22,
+   "file_words": 13441,
+   "run_hashes": [
+    "a593881f1c53",
+    "a593881f1c53"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/hf_verification_c12/HF_VS_GIT_PATHS.csv",
+   "runs": 2,
+   "longest_run_words": 11,
+   "words_in_runs": 22,
+   "file_words": 270174,
+   "run_hashes": [
+    "a593881f1c53",
+    "a593881f1c53"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A3-HOLDINGS/frozen_predictions/PRED_H-HOLD-C13.csv",
+   "runs": 2,
+   "longest_run_words": 13,
+   "words_in_runs": 22,
+   "file_words": 68194,
+   "run_hashes": [
+    "66ddb308f7c0",
+    "9bde947d9a44"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-SOURCES/CORPUS-QUALITY/high_risk_record_review.csv",
+   "runs": 2,
+   "longest_run_words": 13,
+   "words_in_runs": 22,
+   "file_words": 4019,
+   "run_hashes": [
+    "bbb5c79bf45c",
+    "1f62ca3ea65e"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-SOURCES/CORPUS-QUALITY/work/build_hr.py",
+   "runs": 2,
+   "longest_run_words": 13,
+   "words_in_runs": 22,
+   "file_words": 3755,
+   "run_hashes": [
+    "bbb5c79bf45c",
+    "1f62ca3ea65e"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-SOURCES/PRIMARY-SOURCES/CUSTODIAN_REQUEST_DRAFTS.md",
+   "runs": 2,
+   "longest_run_words": 11,
+   "words_in_runs": 22,
+   "file_words": 1736,
+   "run_hashes": [
+    "bdf013cf4149",
+    "bdf013cf4149"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/registers/mml_edition_notes.csv",
+   "runs": 2,
+   "longest_run_words": 11,
+   "words_in_runs": 22,
+   "file_words": 486,
+   "run_hashes": [
+    "6b459e72755c",
+    "6b459e72755c"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/ACQ-01/batches.json",
+   "runs": 2,
+   "longest_run_words": 11,
+   "words_in_runs": 21,
+   "file_words": 2471,
+   "run_hashes": [
+    "bdf013cf4149",
+    "4bd4e4649de0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A4-STATUTORY/tools/build_packets_c13.py",
+   "runs": 2,
+   "longest_run_words": 11,
+   "words_in_runs": 21,
+   "file_words": 5210,
+   "run_hashes": [
+    "4bd4e4649de0",
+    "565497ddaab8"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A8-ADVISER/outputs/ADVISER_BRIEF_C13.md",
+   "runs": 2,
+   "longest_run_words": 11,
+   "words_in_runs": 21,
+   "file_words": 8761,
+   "run_hashes": [
+    "626afe206458",
+    "96f6694fc797"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-SOURCES/PRIMARY-SOURCES/PRIMARY_SOURCES_C8_FINDINGS.md",
+   "runs": 2,
+   "longest_run_words": 11,
+   "words_in_runs": 21,
+   "file_words": 2543,
+   "run_hashes": [
+    "bdf013cf4149",
+    "9a81bc1e8cbe"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-SOURCES/PRIMARY-SOURCES/source_to_record_gap_matrix.csv",
+   "runs": 2,
+   "longest_run_words": 11,
+   "words_in_runs": 21,
+   "file_words": 12737,
+   "run_hashes": [
+    "bdf013cf4149",
+    "9a81bc1e8cbe"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C9-LEGAL-EVIDENCE/CORRECTIONS/LEGAL_ADVISER_ESCALATION.md",
+   "runs": 2,
+   "longest_run_words": 11,
+   "words_in_runs": 21,
+   "file_words": 2736,
+   "run_hashes": [
+    "565497ddaab8",
+    "626afe206458"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C9-LEGAL-EVIDENCE/CORRECTIONS/consolidated_finding_register.csv",
+   "runs": 2,
+   "longest_run_words": 11,
+   "words_in_runs": 21,
+   "file_words": 3978,
+   "run_hashes": [
+    "565497ddaab8",
+    "626afe206458"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/advisor_review_packet.csv",
+   "runs": 2,
+   "longest_run_words": 11,
+   "words_in_runs": 21,
+   "file_words": 1812,
+   "run_hashes": [
+    "626afe206458",
+    "96f6694fc797"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/registers/unresolved_questions_register.csv",
+   "runs": 2,
+   "longest_run_words": 11,
+   "words_in_runs": 21,
+   "file_words": 1476,
+   "run_hashes": [
+    "96f6694fc797",
+    "626afe206458"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/SOURCE-LIBRARY-C5/registers/legal_adviser_evidence_index.csv",
+   "runs": 2,
+   "longest_run_words": 11,
+   "words_in_runs": 21,
+   "file_words": 4717,
+   "run_hashes": [
+    "565497ddaab8",
+    "dceef2c4a417"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/ACQ-02/page_image_checks_acq02.csv",
+   "runs": 2,
+   "longest_run_words": 10,
+   "words_in_runs": 20,
+   "file_words": 1484,
+   "run_hashes": [
+    "b59fad2d2963",
+    "dceef2c4a417"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A4-STATUTORY/tools/build_versions_c13.py",
+   "runs": 2,
+   "longest_run_words": 10,
+   "words_in_runs": 20,
+   "file_words": 10767,
+   "run_hashes": [
+    "4bd4e4649de0",
+    "4bd4e4649de0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/reviews/review_c13_a6_1b05490f_findings.csv",
+   "runs": 2,
+   "longest_run_words": 10,
+   "words_in_runs": 20,
+   "file_words": 1004,
+   "run_hashes": [
+    "d74797f6d9ee",
+    "d74797f6d9ee"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A7-ACQUISITION/allowlist/ARCHIVE_REDIRECT_SCOPES.csv",
+   "runs": 2,
+   "longest_run_words": 10,
+   "words_in_runs": 20,
+   "file_words": 4351,
+   "run_hashes": [
+    "4bd4e4649de0",
+    "4bd4e4649de0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/evidence/T1-11.md",
+   "runs": 2,
+   "longest_run_words": 10,
+   "words_in_runs": 20,
+   "file_words": 1452,
+   "run_hashes": [
+    "6725545f7509",
+    "6725545f7509"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C9-LEGAL-EVIDENCE/STATUTORY/instruments/I-CCCM-1978.md",
+   "runs": 2,
+   "longest_run_words": 10,
+   "words_in_runs": 20,
+   "file_words": 266,
+   "run_hashes": [
+    "4bd4e4649de0",
+    "4bd4e4649de0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/COORDINATION/CYCLE3-PLANNING/source_authentication_queue.csv",
+   "runs": 2,
+   "longest_run_words": 10,
+   "words_in_runs": 20,
+   "file_words": 20360,
+   "run_hashes": [
+    "4d9a78387fc1",
+    "4d9a78387fc1"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/registers/source_code_resolution_v2.csv",
+   "runs": 2,
+   "longest_run_words": 10,
+   "words_in_runs": 20,
+   "file_words": 7656,
+   "run_hashes": [
+    "4bd4e4649de0",
+    "4bd4e4649de0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/registers/source_code_resolution_v3.csv",
+   "runs": 2,
+   "longest_run_words": 10,
+   "words_in_runs": 20,
+   "file_words": 8488,
+   "run_hashes": [
+    "4bd4e4649de0",
+    "4bd4e4649de0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/registers/source_discovery_2026-11-22.csv",
+   "runs": 2,
+   "longest_run_words": 10,
+   "words_in_runs": 20,
+   "file_words": 2941,
+   "run_hashes": [
+    "4bd4e4649de0",
+    "4bd4e4649de0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/SOURCE-CONFLICTS-01/conflict_determinations_update_2026-11-22b.csv",
+   "runs": 2,
+   "longest_run_words": 10,
+   "words_in_runs": 20,
+   "file_words": 299,
+   "run_hashes": [
+    "2aed41fbcdfa",
+    "dceef2c4a417"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-D-QUALITY/registers/source_code_resolution_v4_proposed.csv",
+   "runs": 2,
+   "longest_run_words": 10,
+   "words_in_runs": 20,
+   "file_words": 9932,
+   "run_hashes": [
+    "4bd4e4649de0",
+    "4bd4e4649de0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/outputs/ACQUISITION_REQUESTS_A6.csv",
+   "runs": 2,
+   "longest_run_words": 10,
+   "words_in_runs": 19,
+   "file_words": 1018,
+   "run_hashes": [
+    "1276afb77179",
+    "8314984b6650"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-C-MML/candidate_corrections.csv",
+   "runs": 2,
+   "longest_run_words": 10,
+   "words_in_runs": 19,
+   "file_words": 1685,
+   "run_hashes": [
+    "4d9a78387fc1",
+    "e353ca5cc646"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/forms_registry/tools/build_forms_registry.py",
+   "runs": 2,
+   "longest_run_words": 9,
+   "words_in_runs": 18,
+   "file_words": 8680,
+   "run_hashes": [
+    "1276afb77179",
+    "dd95fa5607e5"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A3-HOLDINGS/dev_eval/pred_c11_gt/HOLDINGS_C13.jsonl",
+   "runs": 2,
+   "longest_run_words": 9,
+   "words_in_runs": 18,
+   "file_words": 116612,
+   "run_hashes": [
+    "77002c754ded",
+    "77002c754ded"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C9-LEGAL-EVIDENCE/STATUTORY/instruments/I-DPP-AMD-2000.md",
+   "runs": 2,
+   "longest_run_words": 9,
+   "words_in_runs": 18,
+   "file_words": 261,
+   "run_hashes": [
+    "22adec7d26d1",
+    "22adec7d26d1"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/V3-FABLE/B_pilot/evidence/knowledge.json",
+   "runs": 1,
+   "longest_run_words": 18,
+   "words_in_runs": 18,
+   "file_words": 3628,
+   "run_hashes": [
+    "a65e7e7d3c38"
+   ]
+  },
+  {
+   "path": "reports/split_results.json",
+   "runs": 2,
+   "longest_run_words": 9,
+   "words_in_runs": 18,
+   "file_words": 384,
+   "run_hashes": [
+    "18f6801b6d6e",
+    "bd2f41989571"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/forms_registry/README.md",
+   "runs": 1,
+   "longest_run_words": 17,
+   "words_in_runs": 17,
+   "file_words": 2671,
+   "run_hashes": [
+    "182e42412ffe"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C11-JUDICIAL-QUALITY/relations/review_inputs/round1_fable_review_relations_c11_rows.csv",
+   "runs": 1,
+   "longest_run_words": 16,
+   "words_in_runs": 16,
+   "file_words": 11461,
+   "run_hashes": [
+    "49aa5498b211"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C11-JUDICIAL-QUALITY/review/fable_review_relations_c11_rows.csv",
+   "runs": 1,
+   "longest_run_words": 16,
+   "words_in_runs": 16,
+   "file_words": 11461,
+   "run_hashes": [
+    "49aa5498b211"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-SOURCES/PRIMARY-SOURCES/tools/inputs/held_page_readings.csv",
+   "runs": 1,
+   "longest_run_words": 16,
+   "words_in_runs": 16,
+   "file_words": 1175,
+   "run_hashes": [
+    "d182e61b8e1d"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/SOURCE-LIBRARY-C5/registers/amendment_register.csv",
+   "runs": 1,
+   "longest_run_words": 14,
+   "words_in_runs": 14,
+   "file_words": 8164,
+   "run_hashes": [
+    "6da4f4f4422b"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A3-HOLDINGS/selfcheck/SELFCHECK_SAMPLE.csv",
+   "runs": 1,
+   "longest_run_words": 13,
+   "words_in_runs": 13,
+   "file_words": 1736,
+   "run_hashes": [
+    "f4f2b45bfad2"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A8-ADVISER/tools/build_adviser_c13.py",
+   "runs": 1,
+   "longest_run_words": 13,
+   "words_in_runs": 13,
+   "file_words": 7837,
+   "run_hashes": [
+    "1affb16af69f"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/findings/cross-volume-auditor.json",
+   "runs": 1,
+   "longest_run_words": 13,
+   "words_in_runs": 13,
+   "file_words": 4401,
+   "run_hashes": [
+    "bbb5c79bf45c"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/findings/judgment-auditor.json",
+   "runs": 1,
+   "longest_run_words": 13,
+   "words_in_runs": 13,
+   "file_words": 8625,
+   "run_hashes": [
+    "bbb5c79bf45c"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/sources/cross-volume-auditor.json",
+   "runs": 1,
+   "longest_run_words": 13,
+   "words_in_runs": 13,
+   "file_words": 1773,
+   "run_hashes": [
+    "bbb5c79bf45c"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/sources/independent-reviewer-B.json",
+   "runs": 1,
+   "longest_run_words": 13,
+   "words_in_runs": 13,
+   "file_words": 2597,
+   "run_hashes": [
+    "bbb5c79bf45c"
+   ]
+  },
+  {
+   "path": "app/b1/evidence/c14_search/ACCEPTANCE.json",
+   "runs": 1,
+   "longest_run_words": 12,
+   "words_in_runs": 12,
+   "file_words": 238,
+   "run_hashes": [
+    "8df6a35a3403"
+   ]
+  },
+  {
+   "path": "docs/architecture/b1/reviews/REVIEW_B1.md",
+   "runs": 1,
+   "longest_run_words": 12,
+   "words_in_runs": 12,
+   "file_words": 5153,
+   "run_hashes": [
+    "1d82e5530d2c"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/findings_consolidation/FINDINGS_CONSOLIDATED.csv",
+   "runs": 1,
+   "longest_run_words": 12,
+   "words_in_runs": 12,
+   "file_words": 44942,
+   "run_hashes": [
+    "1fe2a4c0507e"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/reviews/review_wsg_forms_findings.csv",
+   "runs": 1,
+   "longest_run_words": 12,
+   "words_in_runs": 12,
+   "file_words": 2040,
+   "run_hashes": [
+    "1fe2a4c0507e"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/CALIBRATION-02/proposals/correction_proposals.csv",
+   "runs": 1,
+   "longest_run_words": 12,
+   "words_in_runs": 12,
+   "file_words": 6613,
+   "run_hashes": [
+    "86f19c9a3a1f"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/reviews/independent-reviewer-B.json",
+   "runs": 1,
+   "longest_run_words": 12,
+   "words_in_runs": 12,
+   "file_words": 3869,
+   "run_hashes": [
+    "f0910768200b"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-B-JUDGMENTS/holdings_register_cycle3.csv",
+   "runs": 1,
+   "longest_run_words": 12,
+   "words_in_runs": 12,
+   "file_words": 2683,
+   "run_hashes": [
+    "3091f5c1c033"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-B-JUDGMENTS/tools/cycle3_registers.py",
+   "runs": 1,
+   "longest_run_words": 12,
+   "words_in_runs": 12,
+   "file_words": 6028,
+   "run_hashes": [
+    "3091f5c1c033"
+   ]
+  },
+  {
+   "path": "app/b1/evidence/c14_reader/relations_stats.json",
+   "runs": 1,
+   "longest_run_words": 11,
+   "words_in_runs": 11,
+   "file_words": 2703,
+   "run_hashes": [
+    "a593881f1c53"
+   ]
+  },
+  {
+   "path": "app/b1/hybrid/tokenizer_vectors.py",
+   "runs": 1,
+   "longest_run_words": 11,
+   "words_in_runs": 11,
+   "file_words": 163,
+   "run_hashes": [
+    "450df1a5fc29"
+   ]
+  },
+  {
+   "path": "app/b1/tests/Mimamsa.Tests/C14SearchTests.cs",
+   "runs": 1,
+   "longest_run_words": 11,
+   "words_in_runs": 11,
+   "file_words": 1356,
+   "run_hashes": [
+    "429935bf861d"
+   ]
+  },
+  {
+   "path": "app/b1/tests/Mimamsa.Tests/hybrid_tokenizer_vectors.json",
+   "runs": 1,
+   "longest_run_words": 11,
+   "words_in_runs": 11,
+   "file_words": 170,
+   "run_hashes": [
+    "450df1a5fc29"
+   ]
+  },
+  {
+   "path": "config/sources.yaml",
+   "runs": 1,
+   "longest_run_words": 11,
+   "words_in_runs": 11,
+   "file_words": 2715,
+   "run_hashes": [
+    "429935bf861d"
+   ]
+  },
+  {
+   "path": "docs/architecture/poc/data/p2_corpus_manifest.csv",
+   "runs": 1,
+   "longest_run_words": 11,
+   "words_in_runs": 11,
+   "file_words": 34603,
+   "run_hashes": [
+    "a593881f1c53"
+   ]
+  },
+  {
+   "path": "docs/architecture/poc/data/p2_qrels.json",
+   "runs": 1,
+   "longest_run_words": 11,
+   "words_in_runs": 11,
+   "file_words": 59397,
+   "run_hashes": [
+    "a593881f1c53"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C10-RECONCILIATION/workstreams/statutory/escalation_matters_c10.csv",
+   "runs": 1,
+   "longest_run_words": 11,
+   "words_in_runs": 11,
+   "file_words": 895,
+   "run_hashes": [
+    "565497ddaab8"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/acquisition/ACQUISITION_MANIFEST.csv",
+   "runs": 1,
+   "longest_run_words": 11,
+   "words_in_runs": 11,
+   "file_words": 11638,
+   "run_hashes": [
+    "bdf013cf4149"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/acquisition/TARGETS.csv",
+   "runs": 1,
+   "longest_run_words": 11,
+   "words_in_runs": 11,
+   "file_words": 7071,
+   "run_hashes": [
+    "bdf013cf4149"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A4-STATUTORY/outputs/ADVISER_REVIEW_PACKET_A4.csv",
+   "runs": 1,
+   "longest_run_words": 11,
+   "words_in_runs": 11,
+   "file_words": 24620,
+   "run_hashes": [
+    "565497ddaab8"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A4-STATUTORY/outputs/ADVISER_REVIEW_PACKET_A4.md",
+   "runs": 1,
+   "longest_run_words": 11,
+   "words_in_runs": 11,
+   "file_words": 2424,
+   "run_hashes": [
+    "565497ddaab8"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C9-LEGAL-EVIDENCE/CORRECTIONS/CORRECTIONS_C9_FINDINGS.md",
+   "runs": 1,
+   "longest_run_words": 11,
+   "words_in_runs": 11,
+   "file_words": 2054,
+   "run_hashes": [
+    "565497ddaab8"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C9-LEGAL-EVIDENCE/review/fable_final_pr41_3b76ccd8.md",
+   "runs": 1,
+   "longest_run_words": 11,
+   "words_in_runs": 11,
+   "file_words": 1854,
+   "run_hashes": [
+    "565497ddaab8"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/CALIBRATION-02/reconciliation/coordinator_qc.csv",
+   "runs": 1,
+   "longest_run_words": 11,
+   "words_in_runs": 11,
+   "file_words": 1397,
+   "run_hashes": [
+    "64a644023368"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/CALIBRATION-02/registers/rule_index_spec/RULE_INDEX_SPEC.md",
+   "runs": 1,
+   "longest_run_words": 11,
+   "words_in_runs": 11,
+   "file_words": 3137,
+   "run_hashes": [
+    "a593881f1c53"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/build_advisor_packet.py",
+   "runs": 1,
+   "longest_run_words": 11,
+   "words_in_runs": 11,
+   "file_words": 1420,
+   "run_hashes": [
+    "565497ddaab8"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/registers/missing_records_register.csv",
+   "runs": 1,
+   "longest_run_words": 11,
+   "words_in_runs": 11,
+   "file_words": 992,
+   "run_hashes": [
+    "bdf013cf4149"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/registers/mml_version_diffs.csv",
+   "runs": 1,
+   "longest_run_words": 11,
+   "words_in_runs": 11,
+   "file_words": 1239,
+   "run_hashes": [
+    "71af3275478d"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/reviews/independent-reviewer-C.json",
+   "runs": 1,
+   "longest_run_words": 11,
+   "words_in_runs": 11,
+   "file_words": 1037,
+   "run_hashes": [
+    "2ff92558c980"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/sources/independent-reviewer-blind.json",
+   "runs": 1,
+   "longest_run_words": 11,
+   "words_in_runs": 11,
+   "file_words": 2789,
+   "run_hashes": [
+    "565497ddaab8"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/R23-VERIFY-01/correspondence/CUSTODIAN_REQUEST_FOR_SIGNATURE.md",
+   "runs": 1,
+   "longest_run_words": 11,
+   "words_in_runs": 11,
+   "file_words": 674,
+   "run_hashes": [
+    "565497ddaab8"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/SOURCE-CONFLICTS-01/conflict_determinations.csv",
+   "runs": 1,
+   "longest_run_words": 11,
+   "words_in_runs": 11,
+   "file_words": 1155,
+   "run_hashes": [
+    "565497ddaab8"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/V3-FABLE/B_pilot/evidence/spans.jsonl",
+   "runs": 1,
+   "longest_run_words": 11,
+   "words_in_runs": 11,
+   "file_words": 4265,
+   "run_hashes": [
+    "b940e699bf14"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-A-STATUTORY/instrument_search_inventory.csv",
+   "runs": 1,
+   "longest_run_words": 11,
+   "words_in_runs": 11,
+   "file_words": 11865,
+   "run_hashes": [
+    "3fec3a80551f"
+   ]
+  },
+  {
+   "path": "legal_knowledge/verification_batches/v2.8/01_Official_Manual_Discrepancy_Register.csv",
+   "runs": 1,
+   "longest_run_words": 11,
+   "words_in_runs": 11,
+   "file_words": 216,
+   "run_hashes": [
+    "565497ddaab8"
+   ]
+  },
+  {
+   "path": "CLAUDE.md",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 2917,
+   "run_hashes": [
+    "9a81bc1e8cbe"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/ACQ-01/archive_org_metadata_snapshot.json",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 805,
+   "run_hashes": [
+    "4bd4e4649de0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/ACQ-01/proposed_archive_documents.yaml",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 921,
+   "run_hashes": [
+    "4bd4e4649de0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C10-HF-JUDGMENTS/review/REVIEW_SAMPLE.csv",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 3740,
+   "run_hashes": [
+    "a77eede8296d"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C10-HF-JUDGMENTS/work/batches/batch_0009.jsonl",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 58867,
+   "run_hashes": [
+    "216a4b36f9c9"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C10-HF-JUDGMENTS/work/batches/batch_0012.jsonl",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 58370,
+   "run_hashes": [
+    "a77eede8296d"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C10-HF-JUDGMENTS/work/batches/batch_0016.jsonl",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 56666,
+   "run_hashes": [
+    "4bd4e4649de0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A4-STATUTORY/outputs/ACQUISITION_REQUESTS_A4.csv",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 6952,
+   "run_hashes": [
+    "4bd4e4649de0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/outputs/PAGE_IMAGE_LOG.csv",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 7260,
+   "run_hashes": [
+    "1e3e58d2ca65"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/outputs/R04_FAMILY_STATUS.csv",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 2846,
+   "run_hashes": [
+    "1e3e58d2ca65"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/reviews/review_c13_a6_1b05490f.md",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 2092,
+   "run_hashes": [
+    "d74797f6d9ee"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/tools/a6_common.py",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 1109,
+   "run_hashes": [
+    "8314984b6650"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A7-ACQUISITION/acquisition/ACQUISITION_MANIFEST_C13.csv",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 21936,
+   "run_hashes": [
+    "4bd4e4649de0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A7-ACQUISITION/acquisition/TARGETS_C13.csv",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 13177,
+   "run_hashes": [
+    "4bd4e4649de0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A7-ACQUISITION/pr_review/PR_PIN_CHECK_C13.csv",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 3483,
+   "run_hashes": [
+    "4bd4e4649de0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/tools/build_c8b.py",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 8856,
+   "run_hashes": [
+    "6725545f7509"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C9-LEGAL-EVIDENCE/STATUTORY/acquisition_manifest_ready.csv",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 1859,
+   "run_hashes": [
+    "4bd4e4649de0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C9-LEGAL-EVIDENCE/STATUTORY/acquisition_reconciliation.csv",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 15086,
+   "run_hashes": [
+    "4bd4e4649de0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/CALIBRATION-02/adviser/legal_adviser_questions.csv",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 2234,
+   "run_hashes": [
+    "626afe206458"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/CALIBRATION-02/reconciliation/legal_advisor_questions_raw.csv",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 2844,
+   "run_hashes": [
+    "626afe206458"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/CALIBRATION-02/registers/acquisition_readiness/acquisition_readiness.csv",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 33220,
+   "run_hashes": [
+    "4bd4e4649de0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/COORDINATION/CYCLE3-PLANNING/acquisition_schedule.csv",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 16890,
+   "run_hashes": [
+    "4bd4e4649de0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01-PROPOSAL/rev2/BASELINE_REPORT_REV2.md",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 2242,
+   "run_hashes": [
+    "837c5d768c90"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/ACQUISITION_PLAN.md",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 936,
+   "run_hashes": [
+    "4bd4e4649de0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/SOURCE_ACQUISITION_WORK_ORDER.md",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 1476,
+   "run_hashes": [
+    "4bd4e4649de0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/registers/amendment_source_gaps.csv",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 481,
+   "run_hashes": [
+    "837c5d768c90"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/registers/source_code_resolution.csv",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 2671,
+   "run_hashes": [
+    "4bd4e4649de0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/SOURCE-CONFLICTS-01/conflict_determinations_update_2026-11-22c.csv",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 309,
+   "run_hashes": [
+    "dceef2c4a417"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/SOURCE-CONFLICTS-01/conflict_split_2026-11-22d.csv",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 334,
+   "run_hashes": [
+    "dceef2c4a417"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/V3-FABLE/A1_coverage/README.md",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 1221,
+   "run_hashes": [
+    "4bd4e4649de0"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-C-MML/open_questions.csv",
+   "runs": 1,
+   "longest_run_words": 10,
+   "words_in_runs": 10,
+   "file_words": 728,
+   "run_hashes": [
+    "4d9a78387fc1"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C10-HF-JUDGMENTS/work/batches/batch_0008.jsonl",
+   "runs": 1,
+   "longest_run_words": 9,
+   "words_in_runs": 9,
+   "file_words": 59800,
+   "run_hashes": [
+    "7e8d5e279dfc"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C10-RECONCILIATION/workstreams/statutory/preservation_owner_actions_c10.csv",
+   "runs": 1,
+   "longest_run_words": 9,
+   "words_in_runs": 9,
+   "file_words": 5367,
+   "run_hashes": [
+    "2799da9282ff"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C11-JUDICIAL-QUALITY/preservation/PRESERVATION_INVENTORY.csv",
+   "runs": 1,
+   "longest_run_words": 9,
+   "words_in_runs": 9,
+   "file_words": 5840,
+   "run_hashes": [
+    "2799da9282ff"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/copy_verification_c12/CANONICAL_INVENTORY_ADDITIONS_C12.csv",
+   "runs": 1,
+   "longest_run_words": 9,
+   "words_in_runs": 9,
+   "file_words": 6957,
+   "run_hashes": [
+    "2799da9282ff"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/copy_verification_c12/SOURCE_REGISTER_PRESERVATION_OVERLAY_C12.csv",
+   "runs": 1,
+   "longest_run_words": 9,
+   "words_in_runs": 9,
+   "file_words": 7279,
+   "run_hashes": [
+    "2799da9282ff"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/forms_registry/tests/test_forms_registry.py",
+   "runs": 1,
+   "longest_run_words": 9,
+   "words_in_runs": 9,
+   "file_words": 2237,
+   "run_hashes": [
+    "6900cb6dc289"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/holdings_eval/ADJUDICATION_SAMPLE.csv",
+   "runs": 1,
+   "longest_run_words": 9,
+   "words_in_runs": 9,
+   "file_words": 5371,
+   "run_hashes": [
+    "a7b9750515f7"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C6-01-PROVENANCE/registers/provenance_recovery_register.csv",
+   "runs": 1,
+   "longest_run_words": 9,
+   "words_in_runs": 9,
+   "file_words": 9184,
+   "run_hashes": [
+    "2799da9282ff"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-SOURCES/README.md",
+   "runs": 1,
+   "longest_run_words": 9,
+   "words_in_runs": 9,
+   "file_words": 799,
+   "run_hashes": [
+    "dd95fa5607e5"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/COORDINATION/reviews/WS-A-1.md",
+   "runs": 1,
+   "longest_run_words": 9,
+   "words_in_runs": 9,
+   "file_words": 531,
+   "run_hashes": [
+    "e0b930d7d07d"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/COORDINATION/reviews/WS-C-1.md",
+   "runs": 1,
+   "longest_run_words": 9,
+   "words_in_runs": 9,
+   "file_words": 506,
+   "run_hashes": [
+    "791d164f3596"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/registers/mml_crosswalk_pilot.csv",
+   "runs": 1,
+   "longest_run_words": 9,
+   "words_in_runs": 9,
+   "file_words": 4090,
+   "run_hashes": [
+    "49698378ecca"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/sources/procedure-auditor.json",
+   "runs": 1,
+   "longest_run_words": 9,
+   "words_in_runs": 9,
+   "file_words": 2546,
+   "run_hashes": [
+    "49698378ecca"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/SOURCE-LIBRARY-C5/inputs/page_image_checks_c5.csv",
+   "runs": 1,
+   "longest_run_words": 9,
+   "words_in_runs": 9,
+   "file_words": 203,
+   "run_hashes": [
+    "2799da9282ff"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/SOURCE-LIBRARY-C5/review/review_findings.csv",
+   "runs": 1,
+   "longest_run_words": 9,
+   "words_in_runs": 9,
+   "file_words": 3793,
+   "run_hashes": [
+    "2799da9282ff"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/V3-FABLE/M_manual/pilot_arrest_custody/custody_timeline.py",
+   "runs": 1,
+   "longest_run_words": 9,
+   "words_in_runs": 9,
+   "file_words": 1256,
+   "run_hashes": [
+    "51a1a13f650e"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-A-STATUTORY/s129_trace_cycle3.csv",
+   "runs": 1,
+   "longest_run_words": 9,
+   "words_in_runs": 9,
+   "file_words": 384,
+   "run_hashes": [
+    "e353ca5cc646"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-B-JUDGMENTS/holdings_register.csv",
+   "runs": 1,
+   "longest_run_words": 9,
+   "words_in_runs": 9,
+   "file_words": 7983,
+   "run_hashes": [
+    "dd95fa5607e5"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-B-JUDGMENTS/tools/manual_registers.py",
+   "runs": 1,
+   "longest_run_words": 9,
+   "words_in_runs": 9,
+   "file_words": 9778,
+   "run_hashes": [
+    "dd95fa5607e5"
+   ]
+  },
+  {
+   "path": "legal_knowledge/curated_originals/knowledge_base/v0.9/records_658.jsonl",
+   "runs": 1,
+   "longest_run_words": 9,
+   "words_in_runs": 9,
+   "file_words": 70883,
+   "run_hashes": [
+    "a230daa089a4"
+   ]
+  },
+  {
+   "path": "legal_knowledge/reconciliation/v2.3/05_Case_81_Propositions_Queue.csv",
+   "runs": 1,
+   "longest_run_words": 9,
+   "words_in_runs": 9,
+   "file_words": 2928,
+   "run_hashes": [
+    "a2085d739d8e"
+   ]
+  },
+  {
+   "path": "tests/test_legal_audit_provenance_controls.py",
+   "runs": 1,
+   "longest_run_words": 9,
+   "words_in_runs": 9,
+   "file_words": 1813,
+   "run_hashes": [
+    "e353ca5cc646"
+   ]
+  },
+  {
+   "path": "tests/test_legal_audit_register_semantics.py",
+   "runs": 1,
+   "longest_run_words": 9,
+   "words_in_runs": 9,
+   "file_words": 1189,
+   "run_hashes": [
+    "e353ca5cc646"
+   ]
+  },
+  {
+   "path": "tests/test_pipeline.py",
+   "runs": 1,
+   "longest_run_words": 9,
+   "words_in_runs": 9,
+   "file_words": 5295,
+   "run_hashes": [
+    "aa3d538fe063"
+   ]
+  },
+  {
+   "path": "tools/legal_audit/check_provenance.py",
+   "runs": 1,
+   "longest_run_words": 9,
+   "words_in_runs": 9,
+   "file_words": 2467,
+   "run_hashes": [
+    "e353ca5cc646"
+   ]
+  }
+ ]
+}

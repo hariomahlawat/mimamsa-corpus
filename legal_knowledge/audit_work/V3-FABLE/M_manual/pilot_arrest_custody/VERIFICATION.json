@@ -1,5 +1,17 @@
 {
- "note": "Deterministic checks only. A pass means the cited evidence exists at the stated place; it is not a finding of legal correctness.",
+ "note": "Deterministic checks only. A pass means the cited evidence exists at the exact place stated and the labels obey modality_rules.json. It is not a finding of legal correctness, completeness or currency.",
+ "modality_rules_version": 2,
+ "held_rules_document_sha256_16": "94b464018d4c36fd",
+ "rules_not_located_in_held_text": [
+  "84",
+  "172",
+  "173",
+  "174",
+  "175",
+  "176",
+  "185",
+  "187"
+ ],
  "candidates": 55,
  "passed": 55,
  "failures": [],
@@ -36,8 +48,8 @@
  },
  "by_kind": {
   "CONDITION": 13,
-  "DUTY": 9,
-  "CONSEQUENCE": 7,
+  "DUTY": 8,
+  "CONSEQUENCE": 8,
   "PROCEDURE_STEP": 6,
   "POWER": 5,
   "EXCEPTION": 4,
@@ -46,83 +58,27 @@
   "RIGHT": 3,
   "EVIDENCE_REQUIREMENT": 1
  },
- "held_sections_used": {
-  "s.3": {
-   "status": "amended",
-   "amendment_events": 7,
-   "text_sha256_16": "dbcf23677247848c"
-  },
-  "s.101": {
-   "status": "in_force",
-   "amendment_events": 0,
-   "text_sha256_16": "098f4f8d93fa50e3"
-  },
-  "s.107": {
-   "status": "amended",
-   "amendment_events": 1,
-   "text_sha256_16": "91f94c0ff82959ba"
-  },
-  "s.102": {
-   "status": "in_force",
-   "amendment_events": 0,
-   "text_sha256_16": "b1bb83fa2f6dee01"
-  },
-  "s.103": {
-   "status": "in_force",
-   "amendment_events": 0,
-   "text_sha256_16": "37a046740d4aaa24"
-  },
-  "s.50": {
-   "status": "in_force",
-   "amendment_events": 0,
-   "text_sha256_16": "5f55182f53b6701f"
-  },
-  "s.84": {
-   "status": "amended",
-   "amendment_events": 1,
-   "text_sha256_16": "2000ec4269eb1160"
-  },
-  "s.169A": {
-   "status": "amended",
-   "amendment_events": 1,
-   "text_sha256_16": "9b656f2527dbec66"
-  },
-  "s.104": {
-   "status": "in_force",
-   "amendment_events": 0,
-   "text_sha256_16": "ca8ea8224893ccde"
-  },
-  "s.105": {
-   "status": "in_force",
-   "amendment_events": 0,
-   "text_sha256_16": "a2f15d4d5979dcf5"
-  },
-  "s.26": {
-   "status": "amended",
-   "amendment_events": 1,
-   "text_sha256_16": "1b03aa00d935a8f7"
-  },
-  "s.27": {
-   "status": "in_force",
-   "amendment_events": 0,
-   "text_sha256_16": "335e8b5a496e94aa"
-  }
- },
- "held_rules_document_sha256_16": "94b464018d4c36fd",
  "rows": [
   {
    "id": "AC-01",
+   "topic": "Meaning of military custody",
    "kind": "DEFINITION",
    "modality": "DEFINES",
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "1/1",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "2/2",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.3"
+   ],
    "manual_locators": [
     {
      "unit": "mml:p1:chIII:para1",
@@ -131,25 +87,34 @@
     },
     {
      "unit": "mml:aa:s101:n3",
-     "locator": "MML 2.pdf PDF p.79 (note block)",
+     "locator": "MML 2.pdf PDF p.79",
      "note_block_sha256_16": "a32d5ace0e31b426"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "009f85f546d9bf2c"
   },
   {
    "id": "AC-02",
+   "topic": "Power to take a charged person into custody",
    "kind": "POWER",
    "modality": "MAY",
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "1/1",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.101"
+   ],
    "manual_locators": [
     {
      "unit": "mml:p1:chIII:para1",
@@ -157,21 +122,31 @@
      "unit_sha256_16": "51bce738ba55a6e3"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "952d3a2ffe99d5fa"
   },
   {
    "id": "AC-03",
+   "topic": "Who may order custody",
    "kind": "POWER",
    "modality": "MAY",
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "2/2",
     "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
     "M_manual_anchors": "2/2",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.101",
+    "AA:s.3"
+   ],
    "manual_locators": [
     {
      "unit": "mml:p1:chIII:para1",
@@ -180,25 +155,34 @@
     },
     {
      "unit": "mml:aa:s101:n4",
-     "locator": "MML 2.pdf PDF p.79 (note block)",
+     "locator": "MML 2.pdf PDF p.79",
      "note_block_sha256_16": "a32d5ace0e31b426"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "774e57b271e281eb"
   },
   {
    "id": "AC-04",
+   "topic": "Custody of an officer in a quarrel or disorder",
    "kind": "EXCEPTION",
    "modality": "MAY",
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "1/1",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "2/2",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.101"
+   ],
    "manual_locators": [
     {
      "unit": "mml:p1:chIII:para1",
@@ -207,47 +191,63 @@
     },
     {
      "unit": "mml:aa:s101:n5",
-     "locator": "MML 2.pdf PDF p.79 (note block)",
+     "locator": "MML 2.pdf PDF p.79",
      "note_block_sha256_16": "a32d5ace0e31b426"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d73f9e0a12668f87"
   },
   {
    "id": "AC-05",
+   "topic": "Meaning of 'charged with an offence'",
    "kind": "DEFINITION",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
    "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "0/0",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [],
    "manual_locators": [
     {
      "unit": "mml:aa:s101:n2",
-     "locator": "MML 2.pdf PDF p.79 (note block)",
+     "locator": "MML 2.pdf PDF p.79",
      "note_block_sha256_16": "a32d5ace0e31b426"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d6d58b3305eb9c4b"
   },
   {
    "id": "AC-06",
+   "topic": "When arrest is appropriate",
    "kind": "CONDITION",
    "modality": "SHOULD",
    "modality_basis": "MANUAL_ADVICE",
    "verdict": "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "1/1",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.101"
+   ],
    "manual_locators": [
     {
      "unit": "mml:p1:chIII:para1",
@@ -255,21 +255,31 @@
      "unit_sha256_16": "51bce738ba55a6e3"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "f2cafc43ca67f3e0"
   },
   {
    "id": "AC-07",
+   "topic": "Provost-marshal's power of arrest",
    "kind": "POWER",
    "modality": "MAY",
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "2/2",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.107",
+    "AA:s.107"
+   ],
    "manual_locators": [
     {
      "unit": "mml:p1:chIII:para1",
@@ -277,21 +287,31 @@
      "unit_sha256_16": "51bce738ba55a6e3"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "88e9481e0f02e77f"
   },
   {
    "id": "AC-08",
+   "topic": "Investigation within forty-eight hours",
    "kind": "DUTY",
    "modality": "MUST",
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "checks": {
-    "Q_quotes": "1/1",
+    "S_shape": true,
+    "Q_quotes": "2/2",
     "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
     "M_manual_anchors": "3/3",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.102",
+    "AA:s.102"
+   ],
    "manual_locators": [
     {
      "unit": "mml:aa:s102:text",
@@ -300,30 +320,39 @@
     },
     {
      "unit": "mml:aa:s102:n1",
-     "locator": "MML 2.pdf PDF p.79 (note block)",
+     "locator": "MML 2.pdf PDF p.79",
      "note_block_sha256_16": "f3a0eef0328ae480"
     },
     {
      "unit": "mml:aa:s102:n2",
-     "locator": "MML 2.pdf PDF p.79 (note block)",
+     "locator": "MML 2.pdf PDF p.79",
      "note_block_sha256_16": "f3a0eef0328ae480"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "cab1e21618cf7762"
   },
   {
    "id": "AC-09",
+   "topic": "What satisfies the forty-eight hour duty",
    "kind": "CONDITION",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
    "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "1/1",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "2/2",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.102"
+   ],
    "manual_locators": [
     {
      "unit": "mml:p1:chIII:para10",
@@ -332,25 +361,34 @@
     },
     {
      "unit": "mml:aa:s102:n2",
-     "locator": "MML 2.pdf PDF p.79 (note block)",
+     "locator": "MML 2.pdf PDF p.79",
      "note_block_sha256_16": "f3a0eef0328ae480"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "01747432d5e4d451"
   },
   {
    "id": "AC-10",
+   "topic": "Report of detention beyond forty-eight hours",
    "kind": "DUTY",
    "modality": "MUST",
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "1/1",
     "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.102"
+   ],
    "manual_locators": [
     {
      "unit": "mml:p1:chIII:para10",
@@ -358,87 +396,122 @@
      "unit_sha256_16": "897eac00c824aff2"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "7116508d3698a7b5"
   },
   {
    "id": "AC-11",
+   "topic": "Form and content of the forty-eight hour report",
    "kind": "PROCEDURE_STEP",
    "modality": "SHOULD",
    "modality_basis": "MANUAL_ADVICE",
    "verdict": "MANUAL_ONLY",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "0/0",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [],
    "manual_locators": [
     {
      "unit": "mml:aa:s102:n3",
-     "locator": "MML 2.pdf PDF p.79 (note block)",
+     "locator": "MML 2.pdf PDF p.79",
      "note_block_sha256_16": "f3a0eef0328ae480"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "18fbb35d043e91b4"
   },
   {
    "id": "AC-12",
+   "topic": "Sundays and holidays in the forty-eight hours",
    "kind": "CONDITION",
    "modality": "MUST",
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "1/1",
     "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.102"
+   ],
    "manual_locators": [
     {
      "unit": "mml:aa:s102:n4",
-     "locator": "MML 2.pdf PDF p.79 (note block)",
+     "locator": "MML 2.pdf PDF p.79",
      "note_block_sha256_16": "f3a0eef0328ae480"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "a7f01de6aeb46e15"
   },
   {
    "id": "AC-13",
+   "topic": "Scope of the holiday exclusion",
    "kind": "EXCEPTION",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
    "verdict": "FOLLOWS_FROM_STATUTE_TEXT",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "1/1",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.102"
+   ],
    "manual_locators": [
     {
      "unit": "mml:aa:s102:n4",
-     "locator": "MML 2.pdf PDF p.79 (note block)",
+     "locator": "MML 2.pdf PDF p.79",
      "note_block_sha256_16": "f3a0eef0328ae480"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "103e057e8976a9ed"
   },
   {
    "id": "AC-14",
+   "topic": "Reporting the arrest of an officer",
    "kind": "DUTY",
    "modality": "SHOULD",
    "modality_basis": "MANUAL_ADVICE",
    "verdict": "MANUAL_WIDER_THAN_CITED_AUTHORITY",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "2/2",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.102",
+    "AR:r.27(1)"
+   ],
    "manual_locators": [
     {
      "unit": "mml:p1:chIII:para3",
@@ -446,25 +519,34 @@
      "unit_sha256_16": "1f68229a11e8f922"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "8c7a362f7c86a717"
   },
   {
    "id": "AC-15",
+   "topic": "Eight-day reports under the Act",
    "kind": "DUTY",
    "modality": "MUST",
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "1/1",
     "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
     "M_manual_anchors": "2/2",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.103"
+   ],
    "manual_locators": [
     {
      "unit": "mml:aa:s103:n4",
-     "locator": "MML 2.pdf PDF p.80 (note block)",
+     "locator": "MML 2.pdf PDF p.80",
      "note_block_sha256_16": "0839e8ef97995b76"
     },
     {
@@ -473,21 +555,31 @@
      "unit_sha256_16": "897eac00c824aff2"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "2e2838fe4c9afad7"
   },
   {
    "id": "AC-16",
+   "topic": "Eight-day delay report under the Rules",
    "kind": "PROCEDURE_STEP",
    "modality": "MUST",
    "modality_basis": "RULE",
    "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "2/2",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "2/2",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AR:r.27(1)",
+    "AR:r.27(1)"
+   ],
    "manual_locators": [
     {
      "unit": "mml:ar:r27:text",
@@ -496,79 +588,106 @@
     },
     {
      "unit": "mml:aa:s103:n4",
-     "locator": "MML 2.pdf PDF p.80 (note block)",
+     "locator": "MML 2.pdf PDF p.80",
      "note_block_sha256_16": "0839e8ef97995b76"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "354a09ddde87c8df"
   },
   {
    "id": "AC-17",
+   "topic": "Eight-day reports and active service",
    "kind": "EXCEPTION",
    "modality": "EXEMPTS",
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "1/1",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "2/2",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.103"
+   ],
    "manual_locators": [
     {
      "unit": "mml:aa:s103:n2",
-     "locator": "MML 2.pdf PDF p.80 (note block)",
+     "locator": "MML 2.pdf PDF p.80",
      "note_block_sha256_16": "0839e8ef97995b76"
     },
     {
      "unit": "mml:ar:r27:n2",
-     "locator": "MML 2.pdf PDF p.154 (note block)",
+     "locator": "MML 2.pdf PDF p.154",
      "note_block_sha256_16": "c3eceade214790ad"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "29d5aec581b3aba8"
   },
   {
    "id": "AC-18",
+   "topic": "Open arrest as custody",
    "kind": "CONDITION",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
    "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_DEFINITION",
    "checks": {
-    "Q_quotes": "2/2",
+    "S_shape": true,
+    "Q_quotes": "1/1",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "2/2",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.3"
+   ],
    "manual_locators": [
     {
      "unit": "mml:aa:s103:n3",
-     "locator": "MML 2.pdf PDF p.80 (note block)",
+     "locator": "MML 2.pdf PDF p.80",
      "note_block_sha256_16": "0839e8ef97995b76"
     },
     {
      "unit": "mml:ar:r27:n3",
-     "locator": "MML 2.pdf PDF p.154 (note block)",
+     "locator": "MML 2.pdf PDF p.154",
      "note_block_sha256_16": "c3eceade214790ad"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "15740b1ae118df17"
   },
   {
    "id": "AC-19",
+   "topic": "Copy of delay report after the forty-eighth day",
    "kind": "DUTY",
    "modality": "MUST",
    "modality_basis": "RULE",
    "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "1/1",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AR:r.27(2)"
+   ],
    "manual_locators": [
     {
      "unit": "mml:ar:r27:text",
@@ -576,21 +695,31 @@
      "unit_sha256_16": "50fd04dab580bee2"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "f13623dd9e45ba1b"
   },
   {
    "id": "AC-20",
+   "topic": "Custody beyond two months",
    "kind": "CONDITION",
    "modality": "MUST",
    "modality_basis": "RULE",
    "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "2/2",
     "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
     "M_manual_anchors": "3/3",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AR:r.27(3)(i)",
+    "AR:r.27(3)(i)"
+   ],
    "manual_locators": [
     {
      "unit": "mml:ar:r27:text",
@@ -599,30 +728,39 @@
     },
     {
      "unit": "mml:ar:r27:n4",
-     "locator": "MML 2.pdf PDF p.154 (note block)",
+     "locator": "MML 2.pdf PDF p.154",
      "note_block_sha256_16": "c3eceade214790ad"
     },
     {
      "unit": "mml:aa:s50:n2",
-     "locator": "MML 2.pdf PDF p.41 (note block)",
+     "locator": "MML 2.pdf PDF p.41",
      "note_block_sha256_16": "4c1512d238c29fa1"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "3c96304237f6820b"
   },
   {
    "id": "AC-21",
+   "topic": "Custody beyond three months",
    "kind": "CONDITION",
    "modality": "MUST",
    "modality_basis": "RULE",
    "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "1/1",
     "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
     "M_manual_anchors": "2/2",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AR:r.27(3)(ii)"
+   ],
    "manual_locators": [
     {
      "unit": "mml:ar:r27:text",
@@ -631,221 +769,302 @@
     },
     {
      "unit": "mml:ar:r27:n4",
-     "locator": "MML 2.pdf PDF p.154 (note block)",
+     "locator": "MML 2.pdf PDF p.154",
      "note_block_sha256_16": "c3eceade214790ad"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "95d5b3fabedec364"
   },
   {
    "id": "AC-22",
+   "topic": "Officers authorised to sanction custody beyond two months",
    "kind": "RELATIONSHIP",
    "modality": "DEFINES",
    "modality_basis": "ADMINISTRATIVE_ORDER_UNDER_RULE",
    "verdict": "SOURCES_DIFFER_ON_INSTRUMENT",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "2/2",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "ORD:r.27",
+    "ORD:r.27"
+   ],
    "manual_locators": [
     {
      "unit": "mml:ar:r27:n3",
-     "locator": "MML 2.pdf PDF p.154 (note block)",
+     "locator": "MML 2.pdf PDF p.154",
      "note_block_sha256_16": "c3eceade214790ad"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "082b9f53c386ad11"
   },
   {
    "id": "AC-23",
+   "topic": "Sanctions after a court-martial is ordered",
    "kind": "CONDITION",
    "modality": "INTERPRETS",
    "modality_basis": "RULE",
    "verdict": "FOLLOWS_FROM_RULE_TEXT",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "1/1",
     "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AR:r.27(3)(i)"
+   ],
    "manual_locators": [
     {
      "unit": "mml:ar:r27:n5",
-     "locator": "MML 2.pdf PDF p.154 (note block)",
+     "locator": "MML 2.pdf PDF p.154",
      "note_block_sha256_16": "c3eceade214790ad"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "e08e1742fcbae751"
   },
   {
    "id": "AC-24",
+   "topic": "Early convening orders and the sanction requirement",
    "kind": "DUTY",
    "modality": "SHOULD",
    "modality_basis": "MANUAL_ADVICE",
    "verdict": "MANUAL_ONLY",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "0/0",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [],
    "manual_locators": [
     {
      "unit": "mml:ar:r27:n5",
-     "locator": "MML 2.pdf PDF p.154 (note block)",
+     "locator": "MML 2.pdf PDF p.154",
      "note_block_sha256_16": "c3eceade214790ad"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "88cf451bf5234e6b"
   },
   {
    "id": "AC-25",
+   "topic": "Legality of custody beyond three months without approval",
    "kind": "CONSEQUENCE",
    "modality": "CONSEQUENCE",
    "modality_basis": "JUDGMENT",
    "verdict": "CONFIRMED_BY_JUDGMENT",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "0/0",
     "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [],
    "manual_locators": [
     {
      "unit": "mml:ar:r27:n6",
-     "locator": "MML 2.pdf PDF p.154 (note block)",
+     "locator": "MML 2.pdf PDF p.154",
      "note_block_sha256_16": "c3eceade214790ad"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "532c11cc868bc105"
   },
   {
    "id": "AC-26",
+   "topic": "Sanction obtained after the event",
    "kind": "CONSEQUENCE",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
    "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "0/0",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [],
    "manual_locators": [
     {
      "unit": "mml:ar:r27:n6",
-     "locator": "MML 2.pdf PDF p.154 (note block)",
+     "locator": "MML 2.pdf PDF p.154",
      "note_block_sha256_16": "c3eceade214790ad"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "9dc43109796a5bfc"
   },
   {
    "id": "AC-27",
+   "topic": "Effect of illegal custody on the trial",
    "kind": "CONSEQUENCE",
    "modality": "CONSEQUENCE",
    "modality_basis": "JUDGMENT",
    "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "0/0",
     "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
     "M_manual_anchors": "0/0",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [],
    "manual_locators": [],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d8a5a85b0407ddc0"
   },
   {
    "id": "AC-28",
+   "topic": "Compensation for illegal custody",
    "kind": "CONSEQUENCE",
    "modality": "CONSEQUENCE",
    "modality_basis": "JUDGMENT",
    "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "0/0",
     "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
     "M_manual_anchors": "0/0",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [],
    "manual_locators": [],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "20809d6960e038c2"
   },
   {
    "id": "AC-29",
+   "topic": "Offence of unnecessary detention",
    "kind": "CONSEQUENCE",
-   "modality": "MUST_NOT",
+   "modality": "CONSEQUENCE",
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "2/2",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "3/3",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.50",
+    "AA:s.50"
+   ],
    "manual_locators": [
     {
      "unit": "mml:aa:s102:n1",
-     "locator": "MML 2.pdf PDF p.79 (note block)",
+     "locator": "MML 2.pdf PDF p.79",
      "note_block_sha256_16": "f3a0eef0328ae480"
     },
     {
      "unit": "mml:ar:r27:n8",
-     "locator": "MML 2.pdf PDF p.154 (note block)",
+     "locator": "MML 2.pdf PDF p.154",
      "note_block_sha256_16": "c3eceade214790ad"
     },
     {
      "unit": "mml:aa:s50:n1",
-     "locator": "MML 2.pdf PDF p.41 (note block)",
+     "locator": "MML 2.pdf PDF p.41",
      "note_block_sha256_16": "4c1512d238c29fa1"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "a06867dbff847ea7"
   },
   {
    "id": "AC-30",
+   "topic": "Proof of the unnecessary detention offence",
    "kind": "EVIDENCE_REQUIREMENT",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
    "verdict": "MANUAL_ONLY",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "0/0",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [],
    "manual_locators": [
     {
      "unit": "mml:aa:s50:n1",
-     "locator": "MML 2.pdf PDF p.41 (note block)",
+     "locator": "MML 2.pdf PDF p.41",
      "note_block_sha256_16": "4c1512d238c29fa1"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "180b3f3a51e7afbf"
   },
   {
    "id": "AC-31",
-   "kind": "DUTY",
-   "modality": "MUST",
+   "topic": "Written account on committal to custody",
+   "kind": "CONSEQUENCE",
+   "modality": "CONSEQUENCE",
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "2/2",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.50",
+    "AA:s.50"
+   ],
    "manual_locators": [
     {
      "unit": "mml:aa:s50:text",
@@ -853,43 +1072,63 @@
      "unit_sha256_16": "660dfa05086ee69a"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "2554779fe950491f"
   },
   {
    "id": "AC-32",
+   "topic": "Accused's application after forty-eight days",
    "kind": "RIGHT",
    "modality": "MAY",
    "modality_basis": "RULE",
    "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "2/2",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AR:r.33(6)",
+    "AR:r.36"
+   ],
    "manual_locators": [
     {
      "unit": "mml:ar:r27:n7",
-     "locator": "MML 2.pdf PDF p.154 (note block)",
+     "locator": "MML 2.pdf PDF p.154",
      "note_block_sha256_16": "c3eceade214790ad"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "471127dbefb9244c"
   },
   {
    "id": "AC-33",
+   "topic": "Right to demand a court-martial",
    "kind": "RIGHT",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
    "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "2/2",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.84",
+    "AA:s.84"
+   ],
    "manual_locators": [
     {
      "unit": "mml:p1:chIII:para9",
@@ -897,21 +1136,28 @@
      "unit_sha256_16": "ca057f2d44b40943"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "5ec373db114861f2"
   },
   {
    "id": "AC-34",
+   "topic": "Form of an officer's arrest",
    "kind": "PROCEDURE_STEP",
    "modality": "SHOULD",
    "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
    "verdict": "REGULATION_NOT_HELD",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "0/0",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [],
    "manual_locators": [
     {
      "unit": "mml:p1:chIII:para2",
@@ -919,21 +1165,28 @@
      "unit_sha256_16": "bf0fac592360cf6c"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "7c4eddf3d593106f"
   },
   {
    "id": "AC-35",
+   "topic": "Close arrest of soldiers below NCO rank",
    "kind": "CONDITION",
    "modality": "SHOULD",
    "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
    "verdict": "REGULATION_NOT_HELD",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "0/0",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [],
    "manual_locators": [
     {
      "unit": "mml:p1:chIII:para7",
@@ -941,21 +1194,28 @@
      "unit_sha256_16": "9cff7cd7bad3877e"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "fd55e574311d258d"
   },
   {
    "id": "AC-36",
+   "topic": "Duties and restrictions of officers under arrest",
    "kind": "CONDITION",
    "modality": "SHOULD",
    "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
    "verdict": "REGULATION_NOT_HELD",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "0/0",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [],
    "manual_locators": [
     {
      "unit": "mml:p1:chIII:para8",
@@ -963,21 +1223,28 @@
      "unit_sha256_16": "b8436b35f89aa91b"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "45d071ae11ba5c02"
   },
   {
    "id": "AC-37",
+   "topic": "Release of an officer from arrest",
    "kind": "PROCEDURE_STEP",
    "modality": "SHOULD",
    "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
    "verdict": "REGULATION_NOT_HELD",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "0/0",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "2/2",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [],
    "manual_locators": [
     {
      "unit": "mml:p1:chIII:para5",
@@ -990,37 +1257,53 @@
      "unit_sha256_16": "55bc49c42a8e8f9f"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "674c75d69cf360f9"
   },
   {
    "id": "AC-38",
+   "topic": "Set-off of pre-trial custody against sentence",
    "kind": "CONSEQUENCE",
    "modality": "CONSEQUENCE",
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE_AND_JUDGMENT_PART_I_PREDATES",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "1/1",
     "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
     "M_manual_anchors": "0/0",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.169A"
+   ],
    "manual_locators": [],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "5c93d548a46fad65"
   },
   {
    "id": "AC-36B",
+   "topic": "Duties of NCOs and sepoys under arrest",
    "kind": "CONDITION",
    "modality": "SHOULD",
    "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
    "verdict": "REGULATION_NOT_HELD",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "0/0",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [],
    "manual_locators": [
     {
      "unit": "mml:p1:chIII:para8",
@@ -1028,21 +1311,28 @@
      "unit_sha256_16": "b8436b35f89aa91b"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "0eddb9cd88118940"
   },
   {
    "id": "AC-36C",
+   "topic": "Restrictions on soldiers in open arrest",
    "kind": "CONDITION",
    "modality": "SHOULD",
    "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
    "verdict": "REGULATION_NOT_HELD",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "0/0",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [],
    "manual_locators": [
     {
      "unit": "mml:p1:chIII:para7",
@@ -1050,43 +1340,59 @@
      "unit_sha256_16": "9cff7cd7bad3877e"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "2feee30ae8e09fe7"
   },
   {
    "id": "AC-39",
+   "topic": "Release where trial cannot be convened in time",
    "kind": "PROCEDURE_STEP",
    "modality": "SHOULD",
    "modality_basis": "MANUAL_ADVICE",
    "verdict": "MANUAL_ONLY",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "0/0",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [],
    "manual_locators": [
     {
      "unit": "mml:ar:r27:n6",
-     "locator": "MML 2.pdf PDF p.154 (note block)",
+     "locator": "MML 2.pdf PDF p.154",
      "note_block_sha256_16": "c3eceade214790ad"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "47b809ea4b3d0ce2"
   },
   {
    "id": "AC-40",
+   "topic": "Civil authorities' aid in apprehension",
    "kind": "DUTY",
    "modality": "MUST",
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "1/1",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.104"
+   ],
    "manual_locators": [
     {
      "unit": "mml:p1:chIII:para1",
@@ -1094,21 +1400,30 @@
      "unit_sha256_16": "51bce738ba55a6e3"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "3e3d2ec6c05d20b1"
   },
   {
    "id": "AC-41",
+   "topic": "Information to civil authorities on desertion",
    "kind": "DUTY",
    "modality": "MUST",
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "1/1",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.105"
+   ],
    "manual_locators": [
     {
      "unit": "mml:p1:chIII:para1",
@@ -1116,21 +1431,30 @@
      "unit_sha256_16": "51bce738ba55a6e3"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d29d18c8b547aa2d"
   },
   {
    "id": "AC-42",
+   "topic": "Police arrest of a suspected deserter",
    "kind": "POWER",
    "modality": "MAY",
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "1/1",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.105"
+   ],
    "manual_locators": [
     {
      "unit": "mml:p1:chIII:para1",
@@ -1138,21 +1462,31 @@
      "unit_sha256_16": "51bce738ba55a6e3"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "0ea7585f30ef97d3"
   },
   {
    "id": "AC-43",
+   "topic": "Part I summary of civil arrest compared with the Act",
    "kind": "RELATIONSHIP",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
    "verdict": "MANUAL_DIFFERS_FROM_STATUTE",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "2/2",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.104",
+    "AA:s.105"
+   ],
    "manual_locators": [
     {
      "unit": "mml:p1:chIII:para1",
@@ -1160,25 +1494,35 @@
      "unit_sha256_16": "51bce738ba55a6e3"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d636cfc82898e5fb"
   },
   {
    "id": "AC-44",
+   "topic": "End-point of the eight-day reports: Act and Rules",
    "kind": "RELATIONSHIP",
    "modality": "INTERPRETS",
    "modality_basis": "STATUTE",
    "verdict": "STATUTE_RULE_DIFFERENCE",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "2/2",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "2/2",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.103",
+    "AR:r.27(1)"
+   ],
    "manual_locators": [
     {
      "unit": "mml:aa:s103:n4",
-     "locator": "MML 2.pdf PDF p.80 (note block)",
+     "locator": "MML 2.pdf PDF p.80",
      "note_block_sha256_16": "0839e8ef97995b76"
     },
     {
@@ -1187,92 +1531,126 @@
      "unit_sha256_16": "50fd04dab580bee2"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "012bf0d7ba86d8bf"
   },
   {
    "id": "AC-45",
+   "topic": "Custody beyond two months without sanction",
    "kind": "CONSEQUENCE",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
    "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "0/0",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [],
    "manual_locators": [
     {
      "unit": "mml:ar:r27:n6",
-     "locator": "MML 2.pdf PDF p.154 (note block)",
+     "locator": "MML 2.pdf PDF p.154",
      "note_block_sha256_16": "c3eceade214790ad"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "571f1fb9b15a1ca5"
   },
   {
    "id": "AC-45B",
+   "topic": "Statutory source of rule 27",
    "kind": "RELATIONSHIP",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
    "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "2/2",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "2/2",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.102",
+    "AA:s.103"
+   ],
    "manual_locators": [
     {
      "unit": "mml:aa:s103:n4",
-     "locator": "MML 2.pdf PDF p.80 (note block)",
+     "locator": "MML 2.pdf PDF p.80",
      "note_block_sha256_16": "0839e8ef97995b76"
     },
     {
      "unit": "mml:aa:s102:n5",
-     "locator": "MML 2.pdf PDF p.79 (note block)",
+     "locator": "MML 2.pdf PDF p.79",
      "note_block_sha256_16": "f3a0eef0328ae480"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "fe45c79a5fbc2f8e"
   },
   {
    "id": "AC-46",
+   "topic": "Guard commander's duty to receive a prisoner",
    "kind": "CONDITION",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
    "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "0/0",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [],
    "manual_locators": [
     {
      "unit": "mml:aa:s50:n4",
-     "locator": "MML 2.pdf PDF p.41 (note block)",
+     "locator": "MML 2.pdf PDF p.41",
      "note_block_sha256_16": "4c1512d238c29fa1"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "77075b15430ec077"
   },
   {
    "id": "AC-47",
+   "topic": "Complaint by a person aggrieved by arrest",
    "kind": "RIGHT",
    "modality": "MAY",
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "2/2",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.26",
+    "AA:s.27"
+   ],
    "manual_locators": [
     {
      "unit": "mml:p1:chIII:para9",
@@ -1280,21 +1658,28 @@
      "unit_sha256_16": "ca057f2d44b40943"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "291f46dd60ce7028"
   },
   {
    "id": "AC-48",
+   "topic": "Guidance on whom to arrest and when",
    "kind": "CONDITION",
    "modality": "SHOULD",
    "modality_basis": "MANUAL_ADVICE",
    "verdict": "MANUAL_ONLY",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "0/0",
     "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
     "M_manual_anchors": "2/2",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [],
    "manual_locators": [
     {
      "unit": "mml:p1:chIII:para3",
@@ -1307,21 +1692,28 @@
      "unit_sha256_16": "55bc49c42a8e8f9f"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "82297cdb044c6838"
   },
   {
    "id": "AC-34B",
+   "topic": "How an officer is placed in arrest",
    "kind": "PROCEDURE_STEP",
    "modality": "SHOULD",
    "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
    "verdict": "REGULATION_NOT_HELD",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "0/0",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [],
    "manual_locators": [
     {
      "unit": "mml:p1:chIII:para4",
@@ -1329,43 +1721,60 @@
      "unit_sha256_16": "5d36208021a8d06b"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "e6470cc61ecb5961"
   },
   {
    "id": "AC-49",
+   "topic": "Extent of the active-service exception",
    "kind": "EXCEPTION",
    "modality": "INTERPRETS",
    "modality_basis": "STATUTE",
    "verdict": "FOLLOWS_FROM_STATUTE_TEXT",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "2/2",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [
+    "AA:s.103",
+    "AR:r.27(1)"
+   ],
    "manual_locators": [
     {
      "unit": "mml:ar:r27:n2",
-     "locator": "MML 2.pdf PDF p.154 (note block)",
+     "locator": "MML 2.pdf PDF p.154",
      "note_block_sha256_16": "c3eceade214790ad"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "c3bbf7b8a9c32bdf"
   },
   {
    "id": "AC-50",
+   "topic": "Suspension from duty of an officer",
    "kind": "POWER",
    "modality": "MAY",
    "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
    "verdict": "REGULATION_NOT_HELD",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "0/0",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [],
    "manual_locators": [
     {
      "unit": "mml:p1:chIII:para9",
@@ -1373,29 +1782,38 @@
      "unit_sha256_16": "ca057f2d44b40943"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "06c6d636428a0dce"
   },
   {
    "id": "AC-51",
+   "topic": "Scope of 'military custody' in section 101",
    "kind": "DEFINITION",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
    "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
    "checks": {
+    "S_shape": true,
     "Q_quotes": "0/0",
     "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
     "M_manual_anchors": "1/1",
     "D_modality_discipline": true,
-    "V_verdict_vocabulary": true
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true
    },
+   "authority_units": [],
    "manual_locators": [
     {
      "unit": "mml:aa:s101:n3",
-     "locator": "MML 2.pdf PDF p.79 (note block)",
+     "locator": "MML 2.pdf PDF p.79",
      "note_block_sha256_16": "a32d5ace0e31b426"
     }
    ],
-   "pass": true
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "2f6e5b2d3075bb01"
   }
  ]
 }

@@ -1,0 +1,1514 @@
+{
+ "author": "independent agent, not the builder of the retrieval methods",
+ "note": "development set, not a protected evaluation set",
+ "questions": [
+  {
+   "id": "NQ01",
+   "question": "One of my sepoys was put in the quarter guard on Friday night after a fight in the langar. It is Monday now and I was out on a recce over the weekend. How long can I leave him in there before I have to do something about it?",
+   "stage": "ARREST_CUSTODY",
+   "primary": [
+    "s.102",
+    "s.101"
+   ],
+   "consequential": [
+    {
+     "provision": "r.22",
+     "why": "the 'something' is the CO hearing the charge in the man's presence"
+    },
+    {
+     "provision": "s.103",
+     "why": "if he stays in beyond eight days without a court-martial being ordered, a special report becomes due"
+    },
+    {
+     "provision": "r.27",
+     "why": "sets out the recurring delay report and to whom it goes"
+    },
+    {
+     "provision": "s.50",
+     "why": "holding a man unnecessarily without bringing his case up is itself an offence"
+    }
+   ],
+   "difficulty_note": "Question says 'quarter guard' and 'do something'; law says 'detained in custody' and 'charge being investigated'. The weekend matters because Sundays and holidays are left out of the count.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ02",
+   "question": "A havildar locked up a jawan last night but gave the guard commander nothing in writing about what the man is supposed to have done. Is that a problem?",
+   "stage": "ARREST_CUSTODY",
+   "primary": [
+    "s.50"
+   ],
+   "consequential": [
+    {
+     "provision": "s.102",
+     "why": "the CO's own clock to have the charge looked into starts when the committal is reported to him"
+    },
+    {
+     "provision": "s.101",
+     "why": "confirms a superior may order the man into custody in the first place, so the arrest itself is not the defect"
+    }
+   ],
+   "difficulty_note": "Question says 'nothing in writing'; law says 'account in writing signed by himself of the offence' and sits under an offence heading about irregular confinement, not under arrest procedure.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ03",
+   "question": "Can a young lieutenant put a major under arrest if the major is drunk and brawling in the mess?",
+   "stage": "ARREST_CUSTODY",
+   "primary": [
+    "s.101"
+   ],
+   "consequential": [
+    {
+     "provision": "s.42",
+     "why": "the senior commits an offence if he refuses to obey the junior who orders him into arrest during a quarrel or disorder"
+    },
+    {
+     "provision": "s.102",
+     "why": "once in custody the 48-hour duty on the commanding officer applies to the major as well"
+    },
+    {
+     "provision": "s.48",
+     "why": "being found drunk is a separate offence for which an officer can be cashiered"
+    }
+   ],
+   "difficulty_note": "Asks about rank and 'brawling'; law speaks of an officer 'of a higher rank' engaged in 'quarrel, affray or disorder'.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ04",
+   "question": "We have had a man in close arrest for nearly seven weeks waiting for a district court-martial; brigade HQ are sitting on the papers. Do I need anyone's permission to keep holding him, and can he complain about it?",
+   "stage": "ARREST_CUSTODY",
+   "primary": [
+    "r.27",
+    "s.103",
+    "r.33"
+   ],
+   "consequential": [
+    {
+     "provision": "s.50",
+     "why": "detention that is unnecessary exposes the detaining officer to a charge"
+    },
+    {
+     "provision": "s.169A",
+     "why": "time already spent in custody will come off any imprisonment later awarded"
+    },
+    {
+     "provision": "s.93",
+     "why": "pay may be ordered withheld while he is in custody on the charge, only by the prescribed officer"
+    }
+   ],
+   "difficulty_note": "No mention of 'delay report' or 'sanction'; thresholds in the law are eight days, forty-eight days, two months and three months, and the complaint right is hidden in a rule about preparing the defence.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ05",
+   "question": "Military police picked up one of my boys in town last night for creating a nuisance. Can the provost people punish him themselves, or does he come back to me?",
+   "stage": "ARREST_CUSTODY",
+   "primary": [
+    "s.107"
+   ],
+   "consequential": [
+    {
+     "provision": "s.102",
+     "why": "after he is handed over and reported, the CO must have the charge looked into within the time limit"
+    },
+    {
+     "provision": "r.22",
+     "why": "the charge has to be heard by the CO before any award"
+    }
+   ],
+   "difficulty_note": "Question says 'military police'; the Act uses 'provost-marshal' and says he may not inflict punishment on his own authority.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ06",
+   "question": "A soldier of mine who is accused of stealing regimental funds has gone to his village and is refusing to come back. Can I ask the local police to pick him up and hand him over to us?",
+   "stage": "ARREST_CUSTODY",
+   "primary": [
+    "s.104"
+   ],
+   "consequential": [
+    {
+     "provision": "s.105",
+     "why": "if he is treated as a deserter the CO is bound to send written information to the civil authorities, and police may arrest without warrant"
+    },
+    {
+     "provision": "s.102",
+     "why": "the detention clock starts once he is delivered into military custody and reported"
+    },
+    {
+     "provision": "s.122",
+     "why": "time he spends evading arrest does not count towards the limitation period for trial"
+    }
+   ],
+   "difficulty_note": "Question says 'local police pick him up'; law says magistrate or police officer shall 'aid in the apprehension and delivery to military custody' on a written application signed by the CO.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ07",
+   "question": "Does the time a man spends locked up before and during his court-martial count towards the jail term he finally gets?",
+   "stage": "ARREST_CUSTODY",
+   "primary": [
+    "s.169A"
+   ],
+   "consequential": [
+    {
+     "provision": "s.167",
+     "why": "the sentence itself is reckoned from the day the proceedings were signed, so the set-off is separate from the start date"
+    },
+    {
+     "provision": "s.91",
+     "why": "pay and allowances for the days in custody are forfeited if he is convicted"
+    }
+   ],
+   "difficulty_note": "Terse, uses 'locked up' and 'count towards'; the law says 'set off' and 'custody during investigation, inquiry or trial'.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ08",
+   "question": "When a man is marched up before me on a charge, do I really have to let him question the witnesses, or can I read the company commander's report and decide?",
+   "stage": "HEARING_SOE",
+   "primary": [
+    "r.22"
+   ],
+   "consequential": [
+    {
+     "provision": "r.180",
+     "why": "the hearing may be dispensed with only where the charge comes out of an inquiry in which he already had his full opportunity"
+    },
+    {
+     "provision": "s.80",
+     "why": "any summary award must follow this prescribed manner of proceeding"
+    },
+    {
+     "provision": "s.102",
+     "why": "the hearing is what satisfies the duty to investigate the charge promptly when he is in custody"
+    }
+   ],
+   "difficulty_note": "Question says 'marched up' and 'question the witnesses'; law says 'heard in the presence of the accused' and 'liberty to cross-examine'.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ09",
+   "question": "I want to throw out a charge against one of my naiks because the evidence is thin. The allegation is that he molested a civilian woman near the market. Am I free to drop it myself?",
+   "stage": "HEARING_SOE",
+   "primary": [
+    "r.22",
+    "s.120"
+   ],
+   "consequential": [
+    {
+     "provision": "s.69",
+     "why": "the allegation is a civil offence charged through this section, which is what triggers the restriction"
+    },
+    {
+     "provision": "s.125",
+     "why": "a criminal court also has jurisdiction, so the forum decision belongs to a higher commander"
+    },
+    {
+     "provision": "r.197A",
+     "why": "identifies which officer takes that forum decision"
+    },
+    {
+     "provision": "r.53",
+     "why": "a charge once dismissed by the CO bars a later trial for the same offence"
+    }
+   ],
+   "difficulty_note": "Looks like a simple 'dismiss the charge' question; the catch is a proviso that forbids dismissal, without reference upward, of charges the CO could not try summarily by court-martial on his own.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ10",
+   "question": "The adjutant is recording the written evidence against a rifleman. Must the accused be sitting there the whole time, and does he have to be told anything before he gives his own version?",
+   "stage": "HEARING_SOE",
+   "primary": [
+    "r.23"
+   ],
+   "consequential": [
+    {
+     "provision": "r.24",
+     "why": "once the record is complete the CO must consider it and take one of the listed courses"
+    },
+    {
+     "provision": "r.33",
+     "why": "if he goes to a general or district court-martial he must get a free copy of the record a minimum time before trial"
+    },
+    {
+     "provision": "r.36",
+     "why": "the only way to skip this procedure is a signed declaration of military exigency"
+    }
+   ],
+   "difficulty_note": "Question says 'recording the written evidence' and 'told anything'; law says 'summary of evidence', 'presence and hearing of the accused' and prescribes a specific caution.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ11",
+   "question": "A shopkeeper who saw the incident will not come to the unit while we are taking down the evidence. What are my options?",
+   "stage": "HEARING_SOE",
+   "primary": [
+    "r.23",
+    "s.135"
+   ],
+   "consequential": [
+    {
+     "provision": "r.137",
+     "why": "his attendance will still have to be procured for the trial itself"
+    },
+    {
+     "provision": "r.135",
+     "why": "if he is called at trial without his evidence being in the record, the accused must get notice and an abstract"
+    }
+   ],
+   "difficulty_note": "No legal terms; relevant text is about a witness 'not subject to military law', a summons under the CO's hand served through a magistrate, and reading in a signed written statement.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ12",
+   "question": "After the evidence has all been written up and put in front of me, what choices do I actually have with the case?",
+   "stage": "HEARING_SOE",
+   "primary": [
+    "r.24"
+   ],
+   "consequential": [
+    {
+     "provision": "s.120",
+     "why": "for some offences he must refer to the district court-martial convening officer before holding a summary court-martial"
+    },
+    {
+     "provision": "r.34",
+     "why": "if he sends the man for trial a minimum warning period must run before arraignment"
+    },
+    {
+     "provision": "r.27",
+     "why": "if the man is in custody the eight-day reports keep falling due until a court is ordered or he is released"
+    },
+    {
+     "provision": "r.31",
+     "why": "a charge-sheet for trial has to be signed and dated by the CO"
+    }
+   ],
+   "difficulty_note": "Generic wording ('what choices'); the law uses 'remand for trial', 'refer to proper superior military authority', 're-hear'.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ13",
+   "question": "While the evidence was being taken down it came out that, apart from running away for ten days, the man had also sold his issued boots and blankets. He was only marched up for the absence. Can I add the second thing or do I start again?",
+   "stage": "HEARING_SOE",
+   "primary": [
+    "r.22",
+    "s.54"
+   ],
+   "consequential": [
+    {
+     "provision": "r.30",
+     "why": "each charge may state only one offence, so the kit matter must be a separate charge"
+    },
+    {
+     "provision": "s.91",
+     "why": "the value of the lost kit can be recovered from pay as compensation awarded by the CO"
+    },
+    {
+     "provision": "s.39",
+     "why": "the original absence remains its own offence"
+    }
+   ],
+   "difficulty_note": "Rambling, two matters; the enabling text speaks of evidence that 'discloses an offence other than the offence which was the subject of the investigation', and 'sold his boots' is 'makes away with ... clothing'.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ14",
+   "question": "We are in an operational area and there is honestly no time to write up evidence or give a man four days' notice before trying him. Can those formalities be skipped, and who says so?",
+   "stage": "HEARING_SOE",
+   "primary": [
+    "r.36",
+    "r.34"
+   ],
+   "consequential": [
+    {
+     "provision": "r.23",
+     "why": "one of the procedures the declaration may suspend; without a declaration it remains mandatory"
+    },
+    {
+     "provision": "r.33",
+     "why": "defence-preparation rights can be suspended too, but the accused must still get every practicable facility"
+    },
+    {
+     "provision": "s.3",
+     "why": "whether the unit is on 'active service' decides if the shorter notice period applies anyway"
+    }
+   ],
+   "difficulty_note": "Question says 'formalities skipped'; law says 'military exigencies or the necessities of discipline' and a 'declaration' under the hand of the convening or senior officer.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ15",
+   "question": "A JCO of mine is being sent up to the brigade commander for a telling-off type punishment. What must he be given beforehand and how early?",
+   "stage": "SUMMARY_PUNISHMENT",
+   "primary": [
+    "r.26",
+    "s.83"
+   ],
+   "consequential": [
+    {
+     "provision": "s.86",
+     "why": "certified copies of the proceedings must go up to superior authority after any award"
+    },
+    {
+     "provision": "s.87",
+     "why": "that authority may cancel or vary the award if illegal, unjust or excessive"
+    },
+    {
+     "provision": "r.23",
+     "why": "the evidence has to be reduced to writing first, since that record is what he is handed"
+    }
+   ],
+   "difficulty_note": "Says 'telling-off' for reprimand and 'what must he be given'; law says 'summary of evidence shall be delivered to him' with a minimum number of hours before disposal.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ16",
+   "question": "I am a captain commanding an independent detachment. Can I give a sepoy 28 days in the cells for breaking out of camp at night?",
+   "stage": "SUMMARY_PUNISHMENT",
+   "primary": [
+    "s.80",
+    "r.192"
+   ],
+   "consequential": [
+    {
+     "provision": "s.81",
+     "why": "caps the combined length when custodial awards are stacked or he is already under one"
+    },
+    {
+     "provision": "s.91",
+     "why": "he forfeits pay for each day of imprisonment awarded summarily"
+    },
+    {
+     "provision": "s.121",
+     "why": "once dealt with summarily he cannot be court-martialled for the same act"
+    },
+    {
+     "provision": "s.42",
+     "why": "breaking out of camp is the offence the award would rest on"
+    }
+   ],
+   "difficulty_note": "'In the cells' is 'imprisonment in military custody' or 'detention'; the rank limit is in a rule titled only as prescribing the extent of punishments, and turns on 'field rank'.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ17",
+   "question": "Can I award detention to a naik?",
+   "stage": "SUMMARY_PUNISHMENT",
+   "primary": [
+    "s.81",
+    "s.80"
+   ],
+   "consequential": [
+    {
+     "provision": "s.20",
+     "why": "reverting an acting NCO is a CO's power, while reduction of a substantive NCO lies higher up"
+    },
+    {
+     "provision": "s.120",
+     "why": "if a custodial result is really wanted the route is a summary court-martial, not summary award"
+    },
+    {
+     "provision": "s.77",
+     "why": "an NCO sentenced by court-martial to imprisonment is automatically reduced to the ranks"
+    }
+   ],
+   "difficulty_note": "Very short; answer is in a sub-section of a limits provision that refers to punishments only by clause letters, not by name.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ18",
+   "question": "I fined a driver fourteen days' pay for smashing a vehicle windscreen through sheer carelessness. Can I also make him pay for the windscreen, and is there any ceiling on how much can be cut from his pay in a month?",
+   "stage": "SUMMARY_PUNISHMENT",
+   "primary": [
+    "s.80",
+    "s.91",
+    "s.94"
+   ],
+   "consequential": [
+    {
+     "provision": "s.25",
+     "why": "only deductions authorised by law may be made from pay at all"
+    },
+    {
+     "provision": "s.95",
+     "why": "the sum can also be recovered from other public money due to him, though not pension"
+    },
+    {
+     "provision": "s.97",
+     "why": "deductions can later be remitted by the prescribed authority"
+    },
+    {
+     "provision": "r.195",
+     "why": "names who may remit"
+    }
+   ],
+   "difficulty_note": "Two issues; 'make him pay' is 'penal deductions ... compensation for loss or damage' and the ceiling is in a separate limit section keyed to clause letters.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ19",
+   "question": "I dealt with a lance naik myself last month for sleeping on sentry duty. Brigade now says the punishment was too soft and wants him court-martialled for it. Is that possible?",
+   "stage": "SUMMARY_PUNISHMENT",
+   "primary": [
+    "s.121"
+   ],
+   "consequential": [
+    {
+     "provision": "r.53",
+     "why": "he can raise the earlier summary disposal as a bar when asked to plead"
+    },
+    {
+     "provision": "r.114",
+     "why": "at a summary court-martial such a bar is handled by the same procedure and needs no confirmation"
+    },
+    {
+     "provision": "s.87",
+     "why": "the review power over summary awards covers awards to officers, JCOs and warrant officers, not this one"
+    }
+   ],
+   "difficulty_note": "Says 'dealt with myself' and 'too soft'; law says 'dealt with under section 80' and 'shall not be liable to be tried again'.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ20",
+   "question": "There is a captain in my battalion who keeps turning up late for stand-to. As his CO, can I punish him myself or does it have to go up the chain, and what could he get?",
+   "stage": "SUMMARY_PUNISHMENT",
+   "primary": [
+    "s.83",
+    "s.84"
+   ],
+   "consequential": [
+    {
+     "provision": "r.26",
+     "why": "he must receive the written evidence and charge a minimum time before the superior disposes of it"
+    },
+    {
+     "provision": "r.22",
+     "why": "the CO still hears the charge first and then refers it to superior authority"
+    },
+    {
+     "provision": "s.86",
+     "why": "proceedings of any award go up for review"
+    },
+    {
+     "provision": "s.39",
+     "why": "failing without sufficient cause to appear at the time fixed for parade or duty is the offence"
+    }
+   ],
+   "difficulty_note": "Asker assumes the CO has power; the Act gives a CO summary power over other ranks and JCOs only, so retrieval must surface the brigade and area commander sections that never use the word 'CO'.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ21",
+   "question": "A subedar forfeited seniority at the hands of the GOC. He says nobody asked him whether he would rather face a court-martial. Does that matter, and who can undo the award?",
+   "stage": "SUMMARY_PUNISHMENT",
+   "primary": [
+    "s.84",
+    "s.87",
+    "s.88"
+   ],
+   "consequential": [
+    {
+     "provision": "s.86",
+     "why": "copies of the proceedings should already have gone to the superior authority that can act"
+    },
+    {
+     "provision": "r.26",
+     "why": "the recorded proceedings show what he was asked and whether witnesses were heard"
+    },
+    {
+     "provision": "s.26",
+     "why": "as a JCO he also has the statutory complaint route for a wrong done by a superior"
+    }
+   ],
+   "difficulty_note": "'Nobody asked him' corresponds to 'right of the accused previous to the award to elect to be tried'; 'undo' is 'cancel, vary or remit'.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ22",
+   "question": "I ordered an inquiry into a shortage of canteen cash. Midway it has become clear the finger points at the company havildar major. Do we need to do anything different now?",
+   "stage": "COURT_OF_INQUIRY",
+   "primary": [
+    "r.180"
+   ],
+   "consequential": [
+    {
+     "provision": "r.184",
+     "why": "he becomes entitled to copies of the statements that touch his reputation"
+    },
+    {
+     "provision": "r.22",
+     "why": "if his rights at the inquiry were honoured the CO may later dispense with the full hearing of the charge"
+    },
+    {
+     "provision": "r.182",
+     "why": "what he says to the inquiry cannot be used as evidence against him at trial"
+    },
+    {
+     "provision": "r.179",
+     "why": "notice of sittings and adjournments must go to persons concerned"
+    }
+   ],
+   "difficulty_note": "Question says 'finger points at'; law says 'affects the character or military reputation' and requires presence throughout and cross-examination.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ23",
+   "question": "Can what a man admitted before the board of inquiry be used against him at his court-martial?",
+   "stage": "COURT_OF_INQUIRY",
+   "primary": [
+    "r.182"
+   ],
+   "consequential": [
+    {
+     "provision": "r.184",
+     "why": "he is entitled to copies of the relevant statements for his defence"
+    },
+    {
+     "provision": "r.23",
+     "why": "a statement made after caution while evidence is being reduced to writing is a different matter and may be given in evidence"
+    }
+   ],
+   "difficulty_note": "'Board of inquiry' and 'admitted' versus 'court of inquiry', 'confession, statement or answer' and 'not admissible'.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ24",
+   "question": "A rifle is missing from the kote after a range day. Who orders the inquiry, me or someone higher, and can the whole company be made to pay?",
+   "stage": "COURT_OF_INQUIRY",
+   "primary": [
+    "r.185",
+    "s.89",
+    "r.186"
+   ],
+   "consequential": [
+    {
+     "provision": "s.91",
+     "why": "a collective fine is recovered as a penal deduction from pay"
+    },
+    {
+     "provision": "s.94",
+     "why": "monthly deductions of this kind cannot exceed half of pay"
+    },
+    {
+     "provision": "s.54",
+     "why": "the individual who lost the weapon by neglect can separately be charged"
+    },
+    {
+     "provision": "r.180",
+     "why": "anyone whose reputation the inquiry touches must be given his opportunity"
+    }
+   ],
+   "difficulty_note": "'Kote', 'made to pay' versus 'weapon forming part of the equipment of a company', 'collective fine'; convening level is formation commander, not CO.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ25",
+   "question": "Who can sit on an inquiry? Can I put one officer with a JCO and a havildar, and do the members take an oath?",
+   "stage": "COURT_OF_INQUIRY",
+   "primary": [
+    "r.177",
+    "r.178"
+   ],
+   "consequential": [
+    {
+     "provision": "r.181",
+     "why": "whether witnesses are sworn depends on the type of inquiry or the convening officer's direction"
+    },
+    {
+     "provision": "r.179",
+     "why": "the convening officer must give full written instructions including whether a report is wanted"
+    },
+    {
+     "provision": "r.39",
+     "why": "an officer who sits on the inquiry is disqualified from a later general or district court-martial on the same matter"
+    }
+   ],
+   "difficulty_note": "Plain composition question; oath for members and oath for witnesses are in different rules and easily confused.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ26",
+   "question": "A civilian contractor refuses to come and depose before our inquiry into the fire in the supply depot. Can we force him?",
+   "stage": "COURT_OF_INQUIRY",
+   "primary": [
+    "r.179",
+    "s.135"
+   ],
+   "consequential": [
+    {
+     "provision": "r.181",
+     "why": "his evidence is on oath only if the convening officer has so directed for this inquiry"
+    }
+   ],
+   "difficulty_note": "'Force him' versus 'summoned to attend by order under the hand of the officer assembling the court'; the Act's summons section was extended to inquiries by amendment.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ27",
+   "question": "A havildar whose name came up badly in an inquiry now wants photocopies of all the statements. Is he entitled to them?",
+   "stage": "COURT_OF_INQUIRY",
+   "primary": [
+    "r.184"
+   ],
+   "consequential": [
+    {
+     "provision": "r.180",
+     "why": "if he was not given the chance to be present and cross-examine, that is a separate defect he will raise"
+    },
+    {
+     "provision": "s.26",
+     "why": "refusal would give him a grievance he can take up through the statutory complaint channel"
+    }
+   ],
+   "difficulty_note": "'Photocopies of statements' and 'name came up badly' versus 'copies of such statements and documents as have a bearing on his character or military reputation'.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ28",
+   "question": "I have about three and a half years' service and am officiating in command. I held a summary court-martial and gave the man two months' rigorous imprisonment. Can I send him off to serve it right away?",
+   "stage": "SCM",
+   "primary": [
+    "s.161",
+    "r.132",
+    "s.120"
+   ],
+   "consequential": [
+    {
+     "provision": "r.131",
+     "why": "the sentence has to be promulgated before it is carried out"
+    },
+    {
+     "provision": "s.162",
+     "why": "the proceedings must go without delay to the reviewing officer, who can set aside or reduce"
+    },
+    {
+     "provision": "s.169",
+     "why": "he must direct where the imprisonment is served and issue the warrant; short terms may be in military custody"
+    }
+   ],
+   "difficulty_note": "Key fact is the officer's length of service; the law says 'less than five years service' and 'approval of an officer commanding not less than a brigade', while the rule title speaks only of deferring promulgation.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ29",
+   "question": "The accused wants to bring a lawyer to his summary court-martial. Do I have to allow it, and can the lawyer cross-examine my witnesses?",
+   "stage": "SCM",
+   "primary": [
+    "r.129"
+   ],
+   "consequential": [
+    {
+     "provision": "r.33",
+     "why": "his letters and conversations with a legal adviser before trial are protected from censorship and overhearing"
+    },
+    {
+     "provision": "r.34",
+     "why": "he must be warned of the charges in time and told his witnesses will be procured"
+    },
+    {
+     "provision": "r.137",
+     "why": "the court itself must take steps to get the defence witnesses there"
+    }
+   ],
+   "difficulty_note": "'Lawyer' versus 'friend of the accused' / 'legal adviser'; the counsel rules for other courts-martial are near neighbours and would be a wrong hit.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ30",
+   "question": "The man says 'guilty' the moment the charge is read out at the summary court-martial. Can I go straight to sentence?",
+   "stage": "SCM",
+   "primary": [
+    "r.115",
+    "r.116"
+   ],
+   "consequential": [
+    {
+     "provision": "r.123",
+     "why": "character, service and previous convictions are to be recorded before sentence"
+    },
+    {
+     "provision": "r.124",
+     "why": "one sentence only for all charges"
+    },
+    {
+     "provision": "s.144",
+     "why": "the officer may record previous convictions and character from his own knowledge"
+    }
+   ],
+   "difficulty_note": "Looks trivial; the rules require explaining the charge and effect of the plea, recording a set certificate, and reading the written evidence before sentence.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ31",
+   "question": "Can I try a sepoy by summary court-martial for beating up a civilian tea-stall owner outside the cantonment gate, without asking anybody?",
+   "stage": "SCM",
+   "primary": [
+    "s.120",
+    "s.69"
+   ],
+   "consequential": [
+    {
+     "provision": "r.130",
+     "why": "if he does try it without reference, an explanatory memorandum must be attached to the proceedings"
+    },
+    {
+     "provision": "r.22",
+     "why": "the same restriction is repeated at the stage of ordering trial"
+    },
+    {
+     "provision": "s.125",
+     "why": "the civil court also has jurisdiction, so a higher commander decides the forum"
+    },
+    {
+     "provision": "r.197A",
+     "why": "identifies that deciding officer"
+    }
+   ],
+   "difficulty_note": "Question never says 'civil offence' or 'reference'; assault on a civilian is charged through the civil-offences section, which is one of the three categories needing reference.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ32",
+   "question": "What is the most I can give at a summary court-martial as a full colonel? Can I dismiss the man and jail him as well, and if he is a naik can I bust him to the ranks?",
+   "stage": "SCM",
+   "primary": [
+    "s.120",
+    "s.71",
+    "s.73"
+   ],
+   "consequential": [
+    {
+     "provision": "s.77",
+     "why": "an NCO sentenced to imprisonment or dismissal is automatically reduced to the ranks"
+    },
+    {
+     "provision": "r.124",
+     "why": "everything must be awarded as one sentence"
+    },
+    {
+     "provision": "s.169",
+     "why": "a direction on place of confinement and a warrant are needed for the prison term"
+    }
+   ],
+   "difficulty_note": "Three questions in one; 'bust him' is 'reduction to the ranks', and combination of punishments is in its own short section referring to clause letters.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ33",
+   "question": "Once a summary court-martial is over, where do the papers go, and can the man appeal?",
+   "stage": "SCM",
+   "primary": [
+    "s.162",
+    "r.133",
+    "s.164"
+   ],
+   "consequential": [
+    {
+     "provision": "r.201",
+     "why": "specifies which superior officer can receive his petition"
+    },
+    {
+     "provision": "r.147",
+     "why": "he can ask in writing for a free copy of the proceedings"
+    },
+    {
+     "provision": "r.146",
+     "why": "the unit must preserve the proceedings for a minimum period"
+    },
+    {
+     "provision": "s.165",
+     "why": "proceedings can be annulled as illegal or unjust by higher authority"
+    }
+   ],
+   "difficulty_note": "'Appeal' does not appear; the law has 'petition', 'set aside', 'review' and 'transmission of proceedings'.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ34",
+   "question": "I am the one the sepoy abused and threatened to my face. Can I be the court at his summary court-martial?",
+   "stage": "SCM",
+   "primary": [
+    "s.120"
+   ],
+   "consequential": [
+    {
+     "provision": "r.130",
+     "why": "trying it himself without reference requires a memorandum explaining why"
+    },
+    {
+     "provision": "r.24",
+     "why": "the reference to the district court-martial convening officer is to be made before the court is assembled"
+    },
+    {
+     "provision": "s.40",
+     "why": "threatening or insubordinate language to a superior is the offence in play"
+    }
+   ],
+   "difficulty_note": "The bar is phrased as 'any offence against the officer holding the court'; nothing in the question matches except 'summary court-martial'.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ35",
+   "question": "Halfway into the summary court-martial I noticed the charge sheet has the wrong date for the offence. Can I correct it and carry on?",
+   "stage": "SCM",
+   "primary": [
+    "r.113"
+   ],
+   "consequential": [
+    {
+     "provision": "r.121",
+     "why": "if the proved facts differ from the particulars without prejudice, a special finding with variations is possible instead"
+    },
+    {
+     "provision": "r.112",
+     "why": "the accused may object to the charge when asked to plead"
+    },
+    {
+     "provision": "r.149",
+     "why": "deviations from the rules do not invalidate a finding unless injustice has been done"
+    },
+    {
+     "provision": "r.32",
+     "why": "certain mistakes in a charge-sheet do not make it invalid"
+    }
+   ],
+   "difficulty_note": "Timing is decisive: alteration of the charge is allowed only before witnesses are examined; question says 'halfway' and 'correct', law says 'amend' and 'special finding'.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ36",
+   "question": "I have a sepoy with four red-ink entries and I would like to be rid of him without going through a court-martial. Who can order it and does he get a say?",
+   "stage": "ADMIN_DISCHARGE",
+   "primary": [
+    "r.13",
+    "s.22",
+    "s.20",
+    "r.17"
+   ],
+   "consequential": [
+    {
+     "provision": "s.23",
+     "why": "he must be given a certificate stating the authority and cause of termination"
+    },
+    {
+     "provision": "r.12",
+     "why": "how that certificate is to be delivered"
+    },
+    {
+     "provision": "r.18",
+     "why": "the order cannot take effect from a past date"
+    }
+   ],
+   "difficulty_note": "'Red-ink entries' and 'be rid of him' appear nowhere in the Act or Rules; the hooks are 'all other classes of discharge', 'opportunity to show cause' and 'dismiss or remove'.",
+   "outside_held_law": "The red-ink-entry threshold and the procedure for discharging an undesirable soldier are in the Regulations for the Army and Army HQ instructions, not in the Act or Rules"
+  },
+  {
+   "id": "NQ37",
+   "question": "The brigade commander wants to sack a rifleman caught with drugs straight away, without giving him any notice. Is that legal?",
+   "stage": "ADMIN_DISCHARGE",
+   "primary": [
+    "s.20",
+    "r.17"
+   ],
+   "consequential": [
+    {
+     "provision": "r.18",
+     "why": "fixes the date from which the dismissal operates and bars back-dating"
+    },
+    {
+     "provision": "s.23",
+     "why": "a termination certificate is still owed to him"
+    },
+    {
+     "provision": "s.26",
+     "why": "the man has a statutory complaint route against the order"
+    }
+   ],
+   "difficulty_note": "'Sack ... without notice' versus 'dismiss or remove', 'informed of the particulars of the cause of action', and the exception needing a certificate plus a report to the Central Government.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ38",
+   "question": "One of my soldiers was convicted by the sessions court over an assault in a land dispute and got six months. Can we remove him from service on that basis, and do we have to issue a show-cause notice first?",
+   "stage": "ADMIN_DISCHARGE",
+   "primary": [
+    "r.17",
+    "s.20"
+   ],
+   "consequential": [
+    {
+     "provision": "s.91",
+     "why": "pay is forfeited for each day of imprisonment awarded by a criminal court and for custody before conviction"
+    },
+    {
+     "provision": "s.121",
+     "why": "having been convicted by a criminal court he cannot be court-martialled for the same offence"
+    },
+    {
+     "provision": "r.18",
+     "why": "governs the effective date of the removal"
+    }
+   ],
+   "difficulty_note": "'Sessions court' is 'criminal court'; the answer is an exception clause at the start of the dismissal rule.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ39",
+   "question": "There is an officer in my unit whose conduct cannot realistically be put before a court-martial, but he cannot be allowed to stay on either. What is the route?",
+   "stage": "ADMIN_DISCHARGE",
+   "primary": [
+    "s.19",
+    "r.14"
+   ],
+   "consequential": [
+    {
+     "provision": "r.18",
+     "why": "an officer's dismissal or removal takes effect from the date notified in the Gazette"
+    },
+    {
+     "provision": "s.122",
+     "why": "if trial is being ruled out only because time has run, the limitation rule is what needs checking"
+    },
+    {
+     "provision": "s.27",
+     "why": "the officer has a statutory complaint to the Central Government"
+    }
+   ],
+   "difficulty_note": "No keywords at all; law says 'termination of service by the Central Government on account of misconduct' where 'trial by court-martial is inexpedient or impracticable'.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ40",
+   "question": "A havildar's discharge order reached us on the 20th but says it takes effect from the 1st of last month. Can a discharge be backdated like that? And if he changes his mind, can it be cancelled?",
+   "stage": "ADMIN_DISCHARGE",
+   "primary": [
+    "r.18",
+    "r.11"
+   ],
+   "consequential": [
+    {
+     "provision": "s.23",
+     "why": "the certificate must record the full period of service, which depends on the true date"
+    },
+    {
+     "provision": "r.13",
+     "why": "cancellation needs an authority superior to whoever is the competent discharging authority"
+    }
+   ],
+   "difficulty_note": "'Backdated' is 'shall not be retrospective'; cancellation with consent sits in a different rule whose heading is about not delaying discharge.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ41",
+   "question": "A medical board has said a young captain is permanently unfit for any kind of soldiering. What happens to him next and can he contest it?",
+   "stage": "ADMIN_DISCHARGE",
+   "primary": [
+    "r.15A"
+   ],
+   "consequential": [
+    {
+     "provision": "r.18",
+     "why": "his release takes effect from the notified date and cannot be retrospective"
+    },
+    {
+     "provision": "r.15",
+     "why": "the separate show-cause route for unfitness on grounds of inefficiency or disability should not be confused with this one"
+    }
+   ],
+   "difficulty_note": "Rule is numbered with a letter suffix and has no heading in the index; 'contest' is 'prefer a petition ... within fifteen days'.",
+   "outside_held_law": "Disability pension and invaliding benefits are governed by pension and entitlement rules not held here"
+  },
+  {
+   "id": "NQ42",
+   "question": "A jawan was dismissed by summary court-martial last week and has already left for his village. What papers do I owe him and how do I get them to him?",
+   "stage": "ADMIN_DISCHARGE",
+   "primary": [
+    "s.23",
+    "r.12"
+   ],
+   "consequential": [
+    {
+     "provision": "r.147",
+     "why": "he may ask in writing for a free copy of the trial proceedings"
+    },
+    {
+     "provision": "s.164",
+     "why": "he can petition against the finding or sentence"
+    },
+    {
+     "provision": "r.133",
+     "why": "the proceedings must go up for review after promulgation"
+    }
+   ],
+   "difficulty_note": "The document is called a 'discharge certificate' in the rule even for a dismissed man; question says 'papers' and 'left for his village' (delivery by registered post).",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ43",
+   "question": "An audit has just found that a clerk fiddled the ration accounts about four years ago. Is it too late to court-martial him?",
+   "stage": "LIMITATION_JURISDICTION",
+   "primary": [
+    "s.122"
+   ],
+   "consequential": [
+    {
+     "provision": "r.53",
+     "why": "he can plead expiry of the period as a bar at trial"
+    },
+    {
+     "provision": "s.52",
+     "why": "misappropriation or fraud on government property is the likely charge"
+    },
+    {
+     "provision": "s.123",
+     "why": "if he leaves service a second clock runs from the date he ceases to be subject to the Act"
+    },
+    {
+     "provision": "r.17",
+     "why": "if trial is barred, administrative dismissal after notice remains open"
+    }
+   ],
+   "difficulty_note": "'Too late' and 'audit just found'; the period can run from when the offence came to the knowledge of the competent authority, which is the whole point.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ44",
+   "question": "A man went on pension eight months ago. We now learn he was selling unit diesel while he was still serving. Can the army still try him?",
+   "stage": "LIMITATION_JURISDICTION",
+   "primary": [
+    "s.123"
+   ],
+   "consequential": [
+    {
+     "provision": "s.122",
+     "why": "the ordinary period counted from offence or knowledge must also not have expired"
+    },
+    {
+     "provision": "s.125",
+     "why": "a criminal court keeps jurisdiction too and the forum has to be chosen"
+    },
+    {
+     "provision": "s.52",
+     "why": "theft or misappropriation of government property is the charge"
+    }
+   ],
+   "difficulty_note": "'Went on pension' is 'ceased to be subject to this Act'; no word overlap with the section heading.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ45",
+   "question": "A jawan on leave is alleged to have killed his neighbour, a civilian, in a village quarrel. The police have him. Can we take the case over and court-martial him?",
+   "stage": "LIMITATION_JURISDICTION",
+   "primary": [
+    "s.70",
+    "s.69"
+   ],
+   "consequential": [
+    {
+     "provision": "s.125",
+     "why": "where both forums have jurisdiction a formation commander decides, but that presupposes court-martial jurisdiction exists"
+    },
+    {
+     "provision": "s.126",
+     "why": "the criminal court can demand the offender or force a reference to the Central Government"
+    },
+    {
+     "provision": "r.197A",
+     "why": "cases in which death has resulted are taken out of the brigade or station commander's hands"
+    },
+    {
+     "provision": "s.91",
+     "why": "his pay position while in custody and after any conviction by the criminal court"
+    }
+   ],
+   "difficulty_note": "Question does not say 'murder' or 'not subject to military law'; the bar turns on the victim's status and on active service, place outside India or notified frontier post.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ46",
+   "question": "Police have registered a case against my driver for a road accident in which a pedestrian was hurt. The magistrate wants him and so do we. Who decides where he is tried?",
+   "stage": "LIMITATION_JURISDICTION",
+   "primary": [
+    "s.125",
+    "s.126",
+    "r.197A"
+   ],
+   "consequential": [
+    {
+     "provision": "s.69",
+     "why": "the military charge would be laid as a civil offence"
+    },
+    {
+     "provision": "s.121",
+     "why": "trial in either forum closes the door on court-martial for the same offence"
+    },
+    {
+     "provision": "s.120",
+     "why": "a summary court-martial for a civil offence ordinarily needs prior reference"
+    }
+   ],
+   "difficulty_note": "'Who decides' and 'magistrate wants him' versus 'choice between criminal court and court-martial' and 'require delivery of offender'.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ47",
+   "question": "A man who ran away from his regiment nine years ago has turned up; it seems he joined another corps under a different name and has served there without a blemish for six years. Can he still be tried?",
+   "stage": "LIMITATION_JURISDICTION",
+   "primary": [
+    "s.122",
+    "s.43"
+   ],
+   "consequential": [
+    {
+     "provision": "s.38",
+     "why": "desertion is the first offence"
+    },
+    {
+     "provision": "s.106",
+     "why": "whether he was formally declared absent and deemed a deserter at the time affects the record"
+    },
+    {
+     "provision": "s.142",
+     "why": "service documents and certificates will be the proof of his earlier service and return"
+    }
+   ],
+   "difficulty_note": "Needs two sub-sections that pull opposite ways: no time limit for desertion or fraudulent enrolment, but a bar after three years' exemplary continuous service; 'different name' is 'fraudulent enrolment'.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ48",
+   "question": "Can we try a man here in Pune for something he did two years ago in Leh when he was with his previous unit?",
+   "stage": "LIMITATION_JURISDICTION",
+   "primary": [
+    "s.124",
+    "s.122"
+   ],
+   "consequential": [
+    {
+     "provision": "s.120",
+     "why": "a summary court-martial can only try a person under the command of the officer holding it"
+    },
+    {
+     "provision": "r.22",
+     "why": "it is his present commanding officer who must hear the charge"
+    }
+   ],
+   "difficulty_note": "Place-of-trial section is one line with no distinctive words; question is about venue and a change of unit, not 'jurisdiction'.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ49",
+   "question": "At the start of the trial the accused says his company commander already punished him for this very thing. How does the court deal with that?",
+   "stage": "LIMITATION_JURISDICTION",
+   "primary": [
+    "r.53",
+    "s.121",
+    "r.114"
+   ],
+   "consequential": [
+    {
+     "provision": "s.80",
+     "why": "only an award by the CO or a specially specified officer counts as being 'dealt with'; an informal punishment by a company commander may not"
+    },
+    {
+     "provision": "r.22",
+     "why": "an officer other than the CO proceeding summarily must follow the same hearing procedure"
+    }
+   ],
+   "difficulty_note": "'Already punished' versus 'plea in bar of trial'; the summary court-martial rule only cross-refers to the general procedure.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ50",
+   "question": "A jawan has not come back from leave for five weeks now. What am I required to do?",
+   "stage": "ABSENCE_DESERTION",
+   "primary": [
+    "s.106",
+    "r.183"
+   ],
+   "consequential": [
+    {
+     "provision": "s.105",
+     "why": "written information must be sent to civil authorities who can help catch him"
+    },
+    {
+     "provision": "r.181",
+     "why": "evidence at this inquiry must be on oath or affirmation"
+    },
+    {
+     "provision": "s.91",
+     "why": "pay and allowances are forfeited for every day of the absence"
+    },
+    {
+     "provision": "s.38",
+     "why": "once declared absent and not returning he is treated as a deserter, with the consequences of that offence"
+    }
+   ],
+   "difficulty_note": "No 'court of inquiry', 'thirty days' or 'deserter' in the question; 'not come back from leave' is 'overstays leave' / 'absent without due authority'.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ51",
+   "question": "He overstayed his leave by four days because his father was in hospital. Does he lose pay for those days automatically, and can I waive it?",
+   "stage": "ABSENCE_DESERTION",
+   "primary": [
+    "s.91",
+    "r.195",
+    "s.92"
+   ],
+   "consequential": [
+    {
+     "provision": "s.39",
+     "why": "overstaying is an offence only 'without sufficient cause', so the hospital reason matters"
+    },
+    {
+     "provision": "s.80",
+     "why": "if he is to be punished it will be by summary award"
+    },
+    {
+     "provision": "s.97",
+     "why": "the statutory basis for remitting the deduction"
+    }
+   ],
+   "difficulty_note": "'Waive' is 'remit the forfeiture'; the CO's power is in a rule headed only by a section number and limited to absence of not more than five days.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ52",
+   "question": "At what point does an absentee become a deserter in the books? Is it automatic once thirty days are up?",
+   "stage": "ABSENCE_DESERTION",
+   "primary": [
+    "s.106"
+   ],
+   "consequential": [
+    {
+     "provision": "r.183",
+     "why": "the inquiry's procedure and the entry in the court-martial book are what make the record"
+    },
+    {
+     "provision": "s.38",
+     "why": "desertion as an offence is separate from the deeming and carries far heavier punishment than absence"
+    },
+    {
+     "provision": "s.139",
+     "why": "a man charged with desertion may be convicted of absence without leave instead"
+    },
+    {
+     "provision": "s.122",
+     "why": "no limitation period applies to trial for desertion"
+    }
+   ],
+   "difficulty_note": "The deeming needs a declaration by an inquiry plus failure to surrender or be apprehended; a search on 'deserter' will hit the offence section first.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ53",
+   "question": "A deserter of ours was caught by the police in his home state after two years. Could they arrest him without a warrant, and what proof of the arrest do we need for the trial?",
+   "stage": "ABSENCE_DESERTION",
+   "primary": [
+    "s.105",
+    "s.142"
+   ],
+   "consequential": [
+    {
+     "provision": "s.122",
+     "why": "the two-year gap does not bar trial because desertion is excepted from limitation"
+    },
+    {
+     "provision": "s.143",
+     "why": "if he offers an excuse and names a government officer in support, the court must refer to that officer"
+    },
+    {
+     "provision": "s.169A",
+     "why": "time in police and military custody before sentence will be set off"
+    },
+    {
+     "provision": "s.102",
+     "why": "the detention clock runs once he is back in military custody and reported"
+    }
+   ],
+   "difficulty_note": "Two issues; the proof rule is buried in late sub-sections of a section headed 'presumption as to certain documents'.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ54",
+   "question": "A man has run away leaving his box, some cash and a motorcycle in the lines, and he had about two months' pay due. What do we do with all of that?",
+   "stage": "ABSENCE_DESERTION",
+   "primary": [
+    "s.106",
+    "s.91"
+   ],
+   "consequential": [
+    {
+     "provision": "r.183",
+     "why": "the inquiry must record any deficiency in government property and kit in his charge"
+    },
+    {
+     "provision": "s.95",
+     "why": "sums he owes can be recovered from public money due to him"
+    },
+    {
+     "provision": "s.105",
+     "why": "written information to civil authorities is required once he is a deserter"
+    }
+   ],
+   "difficulty_note": "The Act and Rules deal only with government kit deficiencies and forfeiture of pay; nothing in them matches 'box', 'cash' or 'motorcycle'.",
+   "outside_held_law": "Disposal of a deserter's private belongings is governed by the Army and Air Force (Disposal of Private Property) Act 1950 and its rules, not held in this set"
+  },
+  {
+   "id": "NQ55",
+   "question": "The sepoy's room-mate knew he was planning to run and said nothing, and his cousin, also a serving soldier, kept him at his house for a month afterwards. Is there anything on those two?",
+   "stage": "ABSENCE_DESERTION",
+   "primary": [
+    "s.38"
+   ],
+   "consequential": [
+    {
+     "provision": "s.122",
+     "why": "unlike the deserter himself, these two are protected by the three-year limitation"
+    },
+    {
+     "provision": "r.22",
+     "why": "each must have his own charge heard by his own CO; the cousin may belong to another unit"
+    },
+    {
+     "provision": "r.35",
+     "why": "persons are tried together only for an offence committed collectively or abetted, which is doubtful here"
+    }
+   ],
+   "difficulty_note": "'Said nothing' is 'does not forthwith give notice'; 'kept him at his house' is 'knowingly harbours'. Both are sub-sections of the desertion section, not separate provisions.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ56",
+   "question": "At his trial the absentee says he was admitted in a government hospital the whole time and the civil surgeon can confirm it. What must the court do?",
+   "stage": "ABSENCE_DESERTION",
+   "primary": [
+    "s.143"
+   ],
+   "consequential": [
+    {
+     "provision": "r.128",
+     "why": "a summary court-martial has power to adjourn while the reply is awaited"
+    },
+    {
+     "provision": "s.39",
+     "why": "the charge fails if there was sufficient cause for overstaying"
+    },
+    {
+     "provision": "s.139",
+     "why": "on a desertion charge the court may convict of absence without leave instead"
+    }
+   ],
+   "difficulty_note": "Section heading is 'reference by accused to Government officer'; question says 'civil surgeon can confirm'. Omission lets the convening officer annul and re-try.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ57",
+   "question": "A sepoy feels his company commander is victimising him. How does he complain, and what if the person he is supposed to complain to is the very one he is complaining about?",
+   "stage": "OTHER",
+   "primary": [
+    "s.26"
+   ],
+   "consequential": [
+    {
+     "provision": "s.56",
+     "why": "a knowingly false statement in such a complaint is an offence"
+    },
+    {
+     "provision": "s.47",
+     "why": "if the complaint is true, ill-treating a subordinate is an offence by the superior"
+    },
+    {
+     "provision": "s.27",
+     "why": "the route is different if the complainant is an officer"
+    }
+   ],
+   "difficulty_note": "'Victimising' and 'complain' versus 'deems himself wronged' and 'remedy of aggrieved persons'.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ58",
+   "question": "Can a civil court attach a havildar's salary for an unpaid bank loan? And his wife has written to me saying he sends nothing home; can I at least cut maintenance for her from his pay?",
+   "stage": "OTHER",
+   "primary": [
+    "s.28",
+    "s.91",
+    "r.193"
+   ],
+   "consequential": [
+    {
+     "provision": "s.29",
+     "why": "he also cannot be arrested for the debt under civil process"
+    },
+    {
+     "provision": "s.94",
+     "why": "maintenance deductions are within the half-pay monthly ceiling"
+    },
+    {
+     "provision": "s.25",
+     "why": "no deduction beyond those authorised by law can be made, so the CO cannot order it himself"
+    }
+   ],
+   "difficulty_note": "Two issues; maintenance needs an order of the Central Government or the prescribed officer, found in the last clause of the deductions section and a rule titled only by section numbers.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ59",
+   "question": "One of my NCOs has written to a newspaper about the quality of rations, and another is going round canvassing for his brother in the panchayat election. Is either of these allowed?",
+   "stage": "OTHER",
+   "primary": [
+    "r.21",
+    "r.20"
+   ],
+   "consequential": [
+    {
+     "provision": "s.21",
+     "why": "the Act provision under which these restrictions on rights are made"
+    },
+    {
+     "provision": "s.63",
+     "why": "a breach would be charged as conduct prejudicial to good order and discipline"
+    },
+    {
+     "provision": "r.22",
+     "why": "any charge must first be heard by the CO"
+    }
+   ],
+   "difficulty_note": "'Canvassing' is 'actively promote a candidate's interests'; 'written to a newspaper' is 'communicate to the Press any matter on a service subject'.",
+   "outside_held_law": null
+  },
+  {
+   "id": "NQ60",
+   "question": "A JCO is under suspension waiting for his court-martial. Can his pay be stopped in the meantime, and who orders that?",
+   "stage": "OTHER",
+   "primary": [
+    "s.93",
+    "r.194",
+    "s.91"
+   ],
+   "consequential": [
+    {
+     "provision": "s.97",
+     "why": "anything withheld or deducted can be remitted by the prescribed authority"
+    },
+    {
+     "provision": "r.195",
+     "why": "names the remitting authorities"
+    },
+    {
+     "provision": "s.169A",
+     "why": "custody before sentence is separately credited against any imprisonment"
+    }
+   ],
+   "difficulty_note": "'Pay stopped' is 'withheld pending the result of his trial'; the deciding officer is in a rule headed only 'prescribed officer under section 93'.",
+   "outside_held_law": null
+  }
+ ]
+}

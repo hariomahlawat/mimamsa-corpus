@@ -19,8 +19,10 @@ No model is called anywhere in this file.
 """
 from __future__ import annotations
 
+import datetime
 import hashlib
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -37,8 +39,53 @@ AUTHORITY_KINDS = {"COURT", "COURT_ORDER", "STATUTE"}
 NEGATIVE = {"HELD_NOT_CORRECT_LAW", "OVERRULED", "BASIS_DISAPPROVED"}
 
 
+POLARITIES = {"RESTRICTS", "PRESERVES", "QUALIFIES", "NEUTRAL", "OPEN"}
+OPS = {"INGEST", "CORRECT", "WITHDRAW"}
+
+
+class ReplayIntegrityError(Exception):
+    """The knowledge log cannot be replayed faithfully. The engine refuses to answer rather than guess."""
+
+
 def canonical(o) -> str:
     return json.dumps(o, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+
+
+def sha(o) -> str:
+    return hashlib.sha256(canonical(o).encode("utf-8")).hexdigest()
+
+
+def parse_instant(s: str, what: str) -> datetime.datetime:
+    """Strict ISO-8601 in UTC: YYYY-MM-DD (taken as the END of that day) or YYYY-MM-DDTHH:MM:SSZ. Anything else is refused.
+    Instants are compared as instants, never as strings."""
+    if not isinstance(s, str):
+        raise ValueError(f"{what}: not a string")
+    try:
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+            d = datetime.date.fromisoformat(s)
+            return datetime.datetime(d.year, d.month, d.day, 23, 59, 59, tzinfo=datetime.timezone.utc)
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", s):
+            return datetime.datetime.fromisoformat(s[:-1]).replace(tzinfo=datetime.timezone.utc)
+    except ValueError:
+        pass
+    raise ValueError(f"{what}: {s!r} is not YYYY-MM-DD or YYYY-MM-DDTHH:MM:SSZ")
+
+
+def parse_legal_date(s: str) -> str:
+    if not isinstance(s, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+        raise ValueError(f"as_of: {s!r} is not YYYY-MM-DD")
+    datetime.date.fromisoformat(s)
+    return s
+
+
+def chain_of(log: list[dict]) -> list[dict]:
+    """Hash chain over the log: each link commits to its entry and to everything before it."""
+    out, prev = [], "0" * 64
+    for e in log:
+        h = sha(e)
+        prev = hashlib.sha256((prev + h).encode("ascii")).hexdigest()
+        out.append({"seq": e["seq"], "entry_sha256": h, "chain_sha256": prev})
+    return out
 
 
 class Knowledge:
@@ -54,13 +101,104 @@ class Knowledge:
             s = json.loads(line)
             self.spans[s["span_id"]] = s
         self.log = [json.loads(l) for l in (root / "knowledge_log.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+        cf = root / "knowledge_log.chain.json"
+        self.sealed = json.loads(cf.read_text(encoding="utf-8")) if cf.exists() else None
+        self.verify_log()
+
+    # ---- replay integrity --------------------------------------------------------------------------------
+    def verify_log(self) -> None:
+        """Fail closed unless the log can be replayed faithfully and matches its seal.
+
+        1 entries are numbered 1, 2, 3 ... with no gap, and their recorded times never go backwards
+        2 every operation is known and refers only to things that exist; nothing is corrected or withdrawn before
+          it is ingested, or after it is withdrawn; nothing is ingested twice
+        3 every correction is reversible: each field it sets has its as-ingested value in the INGEST entry
+          (overrides) or in the correction's own `prior`. Without that an earlier state cannot be rebuilt.
+        4 replaying the whole log reproduces knowledge.json exactly (the file was not edited behind the log)
+        5 where a seal file exists, the hash chain of the log and the hash of the final propositions match it
+        """
+        def bad(msg):
+            raise ReplayIntegrityError(msg)
+        last_t, ingested, withdrawn = None, {}, set()
+        for i, e in enumerate(self.log, 1):
+            if e.get("seq") != i:
+                bad(f"log entry {i}: seq is {e.get('seq')!r}; entries must be numbered consecutively from 1")
+            try:
+                t = parse_instant(e.get("recorded_at"), f"log seq {i} recorded_at")
+            except ValueError as x:
+                bad(str(x))
+            if last_t and t < last_t:
+                bad(f"log seq {i}: recorded_at goes backwards")
+            last_t = t
+            if e.get("op") not in OPS:
+                bad(f"log seq {i}: unknown op {e.get('op')!r}")
+            if e["op"] == "INGEST":
+                for s in e.get("sources", []):
+                    if s not in self.sources:
+                        bad(f"log seq {i}: unknown source {s}")
+                for tr in e.get("treatments", []):
+                    if tr not in self.treatments:
+                        bad(f"log seq {i}: unknown treatment {tr}")
+                for pid in e.get("props", []):
+                    if pid not in self.props_final:
+                        bad(f"log seq {i}: unknown proposition {pid}")
+                    if pid in ingested:
+                        bad(f"log seq {i}: {pid} ingested twice")
+                    ingested[pid] = set(e.get("overrides", {}).get(pid, {}))
+                for pid in e.get("overrides", {}):
+                    if pid not in e.get("props", []):
+                        bad(f"log seq {i}: override for {pid}, which this entry does not ingest")
+            else:
+                pid = e.get("prop")
+                if pid not in ingested:
+                    bad(f"log seq {i}: {e['op']} of {pid!r} before it was ingested")
+                if pid in withdrawn:
+                    bad(f"log seq {i}: {e['op']} of {pid}, which was already withdrawn")
+                if e["op"] == "WITHDRAW":
+                    withdrawn.add(pid)
+                else:
+                    if not e.get("set"):
+                        bad(f"log seq {i}: CORRECT sets nothing")
+                    for f in e["set"]:
+                        if f == "prop_id":
+                            bad(f"log seq {i}: a correction cannot change prop_id")
+                        if f not in ingested[pid] and f not in e.get("prior", {}):
+                            bad(f"log seq {i}: correction of {pid}.{f} is not reversible (no as-ingested value recorded)")
+                        ingested[pid].add(f)
+        replayed = self.state(None)["props"]
+        if set(replayed) != set(self.props_final):
+            bad(f"propositions never ingested by the log: {sorted(set(self.props_final) - set(replayed))}")
+        for pid, p in replayed.items():
+            if canonical(p) != canonical(self.props_final[pid]):
+                bad(f"replaying the log does not reproduce knowledge.json for {pid}")
+        for tr in self.treatments.values():
+            if tr.get("target_prop") not in self.props_final or tr.get("by_source") not in self.sources:
+                bad(f"treatment {tr.get('treatment_id')} refers to an unknown proposition or source")
+            parse_legal_date(tr["effective"])
+        if self.sealed is not None:
+            if self.sealed.get("chain") != chain_of(self.log):
+                bad("the log does not match its seal (knowledge_log.chain.json): an entry was changed, removed or inserted")
+            if self.sealed.get("final_props_sha256") != sha(self.props_final):
+                bad("knowledge.json propositions do not match the seal")
+
+    def log_head(self) -> str:
+        return chain_of(self.log)[-1]["chain_sha256"] if self.log else "0" * 64
 
     # ---- system time -------------------------------------------------------------------------------------
     def state(self, known_as_of: str | None) -> dict:
-        """Replay the log up to known_as_of. Returns the propositions, sources and treatments known then."""
+        """Replay the log up to and including known_as_of. Returns the propositions, sources and treatments known then.
+
+        A proposition enters at its as-ingested value: the final value with every later correction undone (overrides
+        on the INGEST entry, then `prior` on corrections). Corrections are then applied in order up to known_as_of.
+        """
+        cutoff = parse_instant(known_as_of, "known_as_of") if known_as_of is not None else None
+        prior_of: dict[str, dict] = {}
+        for e in reversed(self.log):
+            if e["op"] == "CORRECT":
+                prior_of.setdefault(e["prop"], {}).update(e.get("prior", {}))
         props, sources, treatments, withdrawn, history = {}, set(), set(), {}, []
         for e in self.log:
-            if known_as_of and e["recorded_at"] > known_as_of:
+            if cutoff and parse_instant(e["recorded_at"], "recorded_at") > cutoff:
                 break
             history.append(e["seq"])
             if e["op"] == "INGEST":
@@ -68,8 +206,9 @@ class Knowledge:
                 treatments.update(e.get("treatments", []))
                 for pid in e["props"]:
                     p = dict(self.props_final[pid])
+                    p.update(prior_of.get(pid, {}))
                     p.update(e.get("overrides", {}).get(pid, {}))
-                    props[pid] = p
+                    props[pid] = {k: v for k, v in p.items() if v is not None or k in self.props_final[pid]}
             elif e["op"] == "CORRECT":
                 props[e["prop"]].update(e["set"])
             elif e["op"] == "WITHDRAW":
@@ -80,6 +219,8 @@ class Knowledge:
     def integrity(self, st: dict) -> list[dict]:
         out = []
         for pid, p in sorted(st["props"].items()):
+            if p["kind"] in AUTHORITY_KINDS and p["kind"] != "STATUTE" and p.get("polarity") not in POLARITIES:
+                out.append({"code": "UNKNOWN_POLARITY", "prop": pid, "polarity": p.get("polarity")})
             for sid in p["support"]:
                 sp = self.spans.get(sid)
                 if sp is None:
@@ -100,8 +241,13 @@ class Knowledge:
     # ---- answer ------------------------------------------------------------------------------------------
     def answer(self, sub_issue: str, as_of: str, known_as_of: str | None = None, enforce_roles: bool = True) -> dict:
         trace = []
+        as_of = parse_legal_date(as_of)
         st = self.state(known_as_of)
-        trace.append({"rule": "R0_REPLAY_LOG", "known_as_of": known_as_of or "latest", "log_seqs": st["log_seqs"]})
+        trace.append({"rule": "R0_REPLAY_LOG", "known_as_of": known_as_of or "latest", "log_seqs": st["log_seqs"], "log_head_sha256": self.log_head()[:16],
+                      "sealed": self.sealed is not None})
+        if not st["log_seqs"]:
+            trace.append({"rule": "R0B_NOTHING_KNOWN_YET", "why": "known_as_of is earlier than the first log entry"})
+            return self._finish(sub_issue, as_of, known_as_of, "ABSTAIN", "Nothing had been recorded in this system by that time.", [], [], [], [], trace, st)
         bad = self.integrity(st)
         bad_props = sorted({b["prop"] for b in bad}) if enforce_roles else []
         if not enforce_roles:
@@ -199,9 +345,14 @@ class Knowledge:
         elif restricts:
             code, text = "RESTRICTED", "The operative decision on this date restricted the High Court from entertaining such petitions."
             trace.append({"rule": "R9_SINGLE_LINE", "result": code})
-        else:
+        elif preserves:
             code, text = "PRESERVED", "The operative decision on this date holds the High Court's jurisdiction is not restricted, subject to the stated limits."
             trace.append({"rule": "R9_SINGLE_LINE", "result": code})
+        else:
+            # Operative statements of the Court exist, but none restricts and none preserves: they qualify, or are neutral.
+            # Before 7 December 2026 this branch fell through to PRESERVED. A conclusion is never the default.
+            code, text = "NO_DIRECT_DECISION", "Held decisions of the Court speak to this point on this date, but none decides it either way. What they say is listed; a legal adviser must decide what follows."
+            trace.append({"rule": "R9B_NO_DIRECT_DECISION", "props": [p["prop_id"] for p in court_ops], "polarities": sorted({p["polarity"] for p in court_ops})})
 
         flags = []
         if doubted and code in ("RESTRICTED", "CONTESTED"):
@@ -236,7 +387,7 @@ class Knowledge:
                 "second_hand_or_open": [show(p) for p in other],
                 "not_authority": [{"reason": why, **show(p)} for p, why in not_authority],
                 "withdrawn_history": {k: v for k, v in sorted(st["withdrawn"].items()) if self.props_final[k]["sub_issue"] == sub_issue},
-                "gaps": self.gaps if code in ("ABSTAIN", "UNSETTLED", "PRESERVED", "CONTESTED") else [],
+                "gaps": self.gaps if code in ("ABSTAIN", "UNSETTLED", "PRESERVED", "CONTESTED", "NO_DIRECT_DECISION") else [],
                 "status": "RESEARCH_CANDIDATE: not legal advice, not legally reviewed", "trace": trace}
         body["answer_sha256"] = hashlib.sha256(canonical(body).encode("utf-8")).hexdigest()
         return body

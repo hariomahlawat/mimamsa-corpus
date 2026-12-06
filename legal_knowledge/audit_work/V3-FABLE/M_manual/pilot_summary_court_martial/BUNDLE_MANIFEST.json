@@ -1,0 +1,680 @@
+{
+ "stage": "SUMMARY_COURT_MARTIAL",
+ "units": [
+  {
+   "unit": "mml:p1:chIV:para102",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00507",
+   "sha256_16": "c247a6d0ac94c8f0"
+  },
+  {
+   "unit": "mml:p1:chIV:para103",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00509",
+   "sha256_16": "06629a834fcc43ee"
+  },
+  {
+   "unit": "mml:p1:chIV:para104",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00512",
+   "sha256_16": "a5fea7e3baf43531"
+  },
+  {
+   "unit": "mml:p1:chIV:para105",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00515",
+   "sha256_16": "68fd07a57016c598"
+  },
+  {
+   "unit": "mml:p1:chIV:para106",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00517",
+   "sha256_16": "182bd34852dfb4a9"
+  },
+  {
+   "unit": "mml:p1:chIV:para107",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00519",
+   "sha256_16": "154991f686f1f007"
+  },
+  {
+   "unit": "mml:p1:chIV:para108",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00522",
+   "sha256_16": "515bec37c725f8ae"
+  },
+  {
+   "unit": "mml:p1:chIV:para109",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00524",
+   "sha256_16": "f3b63f7f056be373"
+  },
+  {
+   "unit": "mml:p1:chIV:para110",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00530",
+   "sha256_16": "695b49dac89f7956"
+  },
+  {
+   "unit": "mml:p1:chIV:para111",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00535",
+   "sha256_16": "3804413cceec515a"
+  },
+  {
+   "unit": "mml:p1:chIV:para112",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00539",
+   "sha256_16": "19122692553cac1f"
+  },
+  {
+   "unit": "mml:p1:chIV:para113",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00541",
+   "sha256_16": "521db2fa058557b6"
+  },
+  {
+   "unit": "mml:ar:r106",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.198",
+   "sha256_16": "f661a5107ec0eed4"
+  },
+  {
+   "unit": "mml:ar:r107",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.198",
+   "sha256_16": "883dfe0ba619e078"
+  },
+  {
+   "unit": "mml:ar:r108",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.198",
+   "sha256_16": "16f26ded04b3aa1b"
+  },
+  {
+   "unit": "mml:ar:r109",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.199",
+   "sha256_16": "e64c5614b9534f02"
+  },
+  {
+   "unit": "mml:ar:r110",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.199",
+   "sha256_16": "ecdaab3705fc4c8e"
+  },
+  {
+   "unit": "mml:ar:r111",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.199",
+   "sha256_16": "8767b263fdfa9cf3"
+  },
+  {
+   "unit": "mml:ar:r112",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.200",
+   "sha256_16": "79a2296c7391e184"
+  },
+  {
+   "unit": "mml:ar:r113",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.200",
+   "sha256_16": "3246a5893621aa37"
+  },
+  {
+   "unit": "mml:ar:r114",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.200",
+   "sha256_16": "df0c193046eb779b"
+  },
+  {
+   "unit": "mml:ar:r115",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.200",
+   "sha256_16": "017e0d5170d69d3e"
+  },
+  {
+   "unit": "mml:ar:r116",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.201",
+   "sha256_16": "f1c6230357ba48cf"
+  },
+  {
+   "unit": "mml:ar:r117",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.202",
+   "sha256_16": "e3b0c44298fc1c14"
+  },
+  {
+   "unit": "mml:ar:r118",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.202",
+   "sha256_16": "220b03e33f9d6231"
+  },
+  {
+   "unit": "mml:ar:r119",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.202",
+   "sha256_16": "32e9ca0096589c99"
+  },
+  {
+   "unit": "mml:ar:r120",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.203",
+   "sha256_16": "e0e2d881cb0d371f"
+  },
+  {
+   "unit": "mml:ar:r121",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.203",
+   "sha256_16": "557fe7d2051649d3"
+  },
+  {
+   "unit": "mml:ar:r122",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.203",
+   "sha256_16": "e3b0c44298fc1c14"
+  },
+  {
+   "unit": "mml:ar:r123",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.203",
+   "sha256_16": "e6eb0dc5add0d7a3"
+  },
+  {
+   "unit": "mml:ar:r124",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.204",
+   "sha256_16": "5a5b64f599eb7dc8"
+  },
+  {
+   "unit": "mml:ar:r125",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.204",
+   "sha256_16": "e428fd44f76abc2a"
+  },
+  {
+   "unit": "mml:ar:r126",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.204",
+   "sha256_16": "22a5534ca0b9f60b"
+  },
+  {
+   "unit": "mml:ar:r127",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.204",
+   "sha256_16": "73bf8e464dcb49c2"
+  },
+  {
+   "unit": "mml:ar:r128",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.204",
+   "sha256_16": "fe99e015bf976c5a"
+  },
+  {
+   "unit": "mml:ar:r129",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.204",
+   "sha256_16": "e3b0c44298fc1c14"
+  },
+  {
+   "unit": "mml:ar:r130",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.204",
+   "sha256_16": "bf94c909428265ad"
+  },
+  {
+   "unit": "mml:ar:r131",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.205",
+   "sha256_16": "d5f2cf6d2306a712"
+  },
+  {
+   "unit": "mml:ar:r132",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.205",
+   "sha256_16": "a70a03967e1ce17c"
+  },
+  {
+   "unit": "mml:ar:r133",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.205",
+   "sha256_16": "97139d2ab84bc9d4"
+  },
+  {
+   "unit": "mml:aa:s116",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.85",
+   "sha256_16": "40cf8f3efc886b67"
+  },
+  {
+   "unit": "mml:aa:s120",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.87",
+   "sha256_16": "39c0aa5a32aa8f51"
+  },
+  {
+   "unit": "mml:aa:s161",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.109",
+   "sha256_16": "2fcc07de2180b59c"
+  },
+  {
+   "unit": "mml:aa:s162",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.109",
+   "sha256_16": "b019c625f7036163"
+  },
+  {
+   "unit": "r.106",
+   "class": "HELD_RULE",
+   "sub_rules": [
+    "1",
+    "2"
+   ],
+   "sha256_16": "ea2df3d1e0bafadc",
+   "omitted": false
+  },
+  {
+   "unit": "r.107",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "d21764dad4ba6777",
+   "omitted": false
+  },
+  {
+   "unit": "r.108",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "3eb2ba23694e5852",
+   "omitted": false
+  },
+  {
+   "unit": "r.109",
+   "class": "HELD_RULE",
+   "sub_rules": [
+    "2",
+    "3"
+   ],
+   "sha256_16": "539a4b558091e380",
+   "omitted": false
+  },
+  {
+   "unit": "r.110",
+   "class": "HELD_RULE",
+   "sub_rules": [
+    "1",
+    "2",
+    "3"
+   ],
+   "sha256_16": "7997403676e756a9",
+   "omitted": false
+  },
+  {
+   "unit": "r.111",
+   "class": "HELD_RULE",
+   "sub_rules": [
+    "1",
+    "2"
+   ],
+   "sha256_16": "3159822079607047",
+   "omitted": false
+  },
+  {
+   "unit": "r.112",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "dfd6f5235de8d8c0",
+   "omitted": false
+  },
+  {
+   "unit": "r.113",
+   "class": "HELD_RULE",
+   "sub_rules": [
+    "1",
+    "2"
+   ],
+   "sha256_16": "f0382d356d386fd9",
+   "omitted": false
+  },
+  {
+   "unit": "r.114",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "821bf6ff07f68221",
+   "omitted": false
+  },
+  {
+   "unit": "r.115",
+   "class": "HELD_RULE",
+   "sub_rules": [
+    "1",
+    "2A",
+    "3"
+   ],
+   "sha256_16": "144a15679b1505d0",
+   "omitted": false
+  },
+  {
+   "unit": "r.116",
+   "class": "HELD_RULE",
+   "sub_rules": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "sha256_16": "5dcdc7c7c55d6e79",
+   "omitted": false
+  },
+  {
+   "unit": "r.117",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "9a1693cedb3ece58",
+   "omitted": false
+  },
+  {
+   "unit": "r.118",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "e09f1b7049dcf5db",
+   "omitted": false
+  },
+  {
+   "unit": "r.119",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "de1a71d9a6e1558c",
+   "omitted": false
+  },
+  {
+   "unit": "r.120",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "b1a814af0a6d58eb",
+   "omitted": false
+  },
+  {
+   "unit": "r.121",
+   "class": "HELD_RULE",
+   "sub_rules": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "sha256_16": "d09bd64927a9daf9",
+   "omitted": false
+  },
+  {
+   "unit": "r.122",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "6f1af25cc681fbae",
+   "omitted": false
+  },
+  {
+   "unit": "r.123",
+   "class": "HELD_RULE",
+   "sub_rules": [
+    "1",
+    "2"
+   ],
+   "sha256_16": "eea9ac310210351b",
+   "omitted": false
+  },
+  {
+   "unit": "r.124",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "37269edaa5d4960e",
+   "omitted": false
+  },
+  {
+   "unit": "r.125",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "f5765f26ec01eacb",
+   "omitted": false
+  },
+  {
+   "unit": "r.126",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "78aa7b0580539799",
+   "omitted": false
+  },
+  {
+   "unit": "r.127",
+   "class": "HELD_RULE",
+   "sub_rules": [
+    "1",
+    "2"
+   ],
+   "sha256_16": "e7fe37c646dce2a6",
+   "omitted": false
+  },
+  {
+   "unit": "r.128",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "343b06874744610f",
+   "omitted": false
+  },
+  {
+   "unit": "r.129",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "8214620ffe5a1dec",
+   "omitted": false
+  },
+  {
+   "unit": "r.130",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "e971d236c7d95942",
+   "omitted": false
+  },
+  {
+   "unit": "r.131",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "8081fcef055cd86c",
+   "omitted": false
+  },
+  {
+   "unit": "r.132",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "9d0a8055790f60a2",
+   "omitted": false
+  },
+  {
+   "unit": "r.133",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "eeb5f7a6fdd6c1ea",
+   "omitted": false
+  },
+  {
+   "unit": "india-code-notes:r.106",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "9d300c9513b97af1"
+  },
+  {
+   "unit": "india-code-notes:r.107",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "e72a5d0802299b66"
+  },
+  {
+   "unit": "india-code-notes:r.108",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "fa21d0c88c629b6e"
+  },
+  {
+   "unit": "india-code-notes:r.109",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "84ff980df10442e7"
+  },
+  {
+   "unit": "india-code-notes:r.110",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "41ce0e665e828d5b"
+  },
+  {
+   "unit": "india-code-notes:r.111",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "69108e32ec9104a4"
+  },
+  {
+   "unit": "india-code-notes:r.112",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "5b37f6bf214409a8"
+  },
+  {
+   "unit": "india-code-notes:r.113",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "2e354af1e2b3aeea"
+  },
+  {
+   "unit": "india-code-notes:r.114",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "e5db1e18ed90050b"
+  },
+  {
+   "unit": "india-code-notes:r.115",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "0d22d860a52cc2db"
+  },
+  {
+   "unit": "india-code-notes:r.116",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "d42c15c143f2c9ef"
+  },
+  {
+   "unit": "india-code-notes:r.117",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "9408cf14149e56a2"
+  },
+  {
+   "unit": "india-code-notes:r.118",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "a98d3aabd302f8cc"
+  },
+  {
+   "unit": "india-code-notes:r.119",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "6f645e710f488102"
+  },
+  {
+   "unit": "india-code-notes:r.120",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "54ae9847991fd865"
+  },
+  {
+   "unit": "india-code-notes:r.121",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "f1435563bc9ab7ff"
+  },
+  {
+   "unit": "india-code-notes:r.122",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "9408cf14149e56a2"
+  },
+  {
+   "unit": "india-code-notes:r.123",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "b6c64b5d12f8f12a"
+  },
+  {
+   "unit": "india-code-notes:r.124",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "23c82c3e5afd00a5"
+  },
+  {
+   "unit": "india-code-notes:r.125",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "85641a47fc322740"
+  },
+  {
+   "unit": "india-code-notes:r.126",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "7afa9bc533e420d5"
+  },
+  {
+   "unit": "india-code-notes:r.127",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "677e89d762d8d9e5"
+  },
+  {
+   "unit": "india-code-notes:r.128",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "7ac93dc9a2aa6ec5"
+  },
+  {
+   "unit": "india-code-notes:r.129",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "9408cf14149e56a2"
+  },
+  {
+   "unit": "india-code-notes:r.130",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "0fdfe1b89ab83b06"
+  },
+  {
+   "unit": "india-code-notes:r.131",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "9fc43562670b285a"
+  },
+  {
+   "unit": "india-code-notes:r.132",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "6c0cc20c77026420"
+  },
+  {
+   "unit": "india-code-notes:r.133",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "3780b842f23dd034"
+  },
+  {
+   "unit": "s.116",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "e44cb627c7d1f04a"
+  },
+  {
+   "unit": "s.120",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "7d06ac229d1bcddb"
+  },
+  {
+   "unit": "s.161",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "08c767e514fd2e87"
+  },
+  {
+   "unit": "s.162",
+   "class": "HELD_SECTION",
+   "status": "amended",
+   "sha256_16": "87361ded1005489f"
+  }
+ ],
+ "held_rules_document_sha256_16": "94b464018d4c36fd",
+ "rules_not_located": [
+  "84",
+  "172",
+  "173",
+  "174",
+  "175",
+  "176",
+  "185",
+  "187"
+ ]
+}
