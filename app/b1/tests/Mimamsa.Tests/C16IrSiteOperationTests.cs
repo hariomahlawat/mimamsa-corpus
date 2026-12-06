@@ -237,6 +237,34 @@ public class C16IrSiteOperationTests
     }
 
     [Fact]
+    public void R3_02_recovery_repairs_a_mismatched_knowledge_pointer_only_under_the_site_operation_lock()
+    {
+        // Round 3 (R3-02): ACTIVE disagrees with the journal head (R3 on disk, journal head R4: e.g. a crash restored an
+        // older pointer). An importer holds the site-operation lock while it re-checks ACTIVE and publishes. Recovery's
+        // reconciliation must not move ACTIVE inside that window: it takes the same guard -> site lock order as
+        // RollForward and, contended beyond its bound, refuses (SITE_OPERATION_CONTENDED) and completes once released.
+        using var r = new Rig();
+        DurableFile.WriteAtomic(r.Fx.Layout.Pointer("KNOWLEDGE"), Encoding.UTF8.GetBytes("R3"));
+        var saved = SiteOperations.Timeout;
+        SiteOperations.Timeout = TimeSpan.FromMilliseconds(300);
+        try
+        {
+            var held = Hold(SiteOperations.LockPath(r.Fx.Layout));
+            if (held is null) return;
+            using (held)
+            {
+                var ex = Record.Exception(() => r.Eng.Recover());
+                Assert.Equal("R3", r.Fx.Layout.ReadPointer("KNOWLEDGE"));    // ACTIVE is what the importer re-checked
+                Assert.Equal("SITE_OPERATION_CONTENDED", Assert.IsType<ActivationRefused>(ex).Code);
+            }
+            r.Eng.Recover();                                                  // the import ended: reconciled
+            Assert.Equal("R4", r.Fx.Layout.ReadPointer("KNOWLEDGE"));
+            Assert.Equal(SiteState.OPEN, r.Fx.Layout.ReadMarker());
+        }
+        finally { SiteOperations.Timeout = saved; }
+    }
+
+    [Fact]
     public void RR03_a_pointer_switch_contended_beyond_its_bound_stays_decided_in_flight_and_recovery_completes_it()
     {
         using var r = new Rig();

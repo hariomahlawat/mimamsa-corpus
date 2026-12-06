@@ -181,6 +181,49 @@ public class C16RrActivationTests
         Assert.Equal(SiteState.OPEN, site.Layout.ReadMarker());
     }
 
+    [Fact]
+    public void R3_01_a_beat_that_failed_but_has_not_yet_latched_still_prevents_BEGIN()
+    {
+        // Round 3 (R3-01): the disputed interleaving itself, by barrier, with no sleep. A beat faults inside the guard; the
+        // guard is released as the exception unwinds; the beat thread is then HELD in its failure path before it latches
+        // (BeatFailureHook). The engine proceeds to BEGIN in exactly that window. BEGIN must not be journaled: the failure
+        // and the commitment are serialised by one synchronisation point on the keep-alive scope. The beat is released
+        // as soon as the engine reaches either the commit gate (fixed) or the marker write inside the guard (the defect).
+        var (site, _, eng) = Rig("r3-01");
+        using var _s = site;
+        using var _e = eng;
+        eng.AcquireLock();
+        using var inGap = new ManualResetEventSlim();
+        using var release = new ManualResetEventSlim();
+        int armed = 0;
+        eng.Lease.HeartbeatWriteHook = () =>
+        {
+            if (Interlocked.CompareExchange(ref armed, 2, 1) == 1) throw new IOException("injected heartbeat fault");
+        };
+        eng.Lease.BeatFailureHook = () =>
+        {
+            if (Volatile.Read(ref armed) != 2) return;
+            inGap.Set();                                            // failed, guard released, not yet latched
+            Assert.True(release.Wait(TimeSpan.FromSeconds(30)));
+        };
+        eng.Options.StepHook = step =>
+        {
+            if (step == "PRE_BEGIN")
+            {
+                Volatile.Write(ref armed, 1);
+                Assert.True(inGap.Wait(TimeSpan.FromSeconds(30)));   // barrier: the beat is in the gap
+            }
+            else if (step is "BEGIN:gate-wait" or "BEGIN:marker") release.Set();
+        };
+        var before = JournalBytes(site);
+        var ex = Assert.Throws<ActivationRefused>(() => eng.Transition("KNOWLEDGE", "R2"));
+        release.Set();
+        Assert.Equal("KEEPALIVE_FAILED", ex.Code);
+        Assert.Equal(before, JournalBytes(site));                  // no BEGIN after the failure: nothing journaled
+        Assert.Equal("R1", site.Layout.ReadPointer("KNOWLEDGE"));
+        Assert.Equal(SiteState.OPEN, site.Layout.ReadMarker());
+    }
+
     // ------------------------------------------------------------------ IR101-01 (b)
 
     [Fact]
@@ -263,6 +306,34 @@ public class C16RrActivationTests
     }
 
     // ------------------------------------------------------------------ IR101-02 (c, e): process-level recovery
+
+    [Fact]
+    public void R3_06_a_stuck_first_beat_poisons_the_writer_and_the_process_exits_4_by_itself()
+    {
+        // Round 3 (R3-06): the first keep-alive beat never finishes. The refusal reported is WRITER_POISONED and the
+        // CLI exit code is 4 (the shared ActivationCli.ExitCodeFor mapping), so the operator contract for a poisoned
+        // writer holds from the first beat on. The process then exits by itself; the OS releases its guard and another
+        // writer takes over and recovers.
+        using var site = FixtureSite.Simple("r3-06", "R1", "R2");
+        using var stuck = Proc.Start(Proc.HostDll, ["stuck-first-beat", "--site", site.Layout.Root]);
+        var line = stuck.WaitFor(l => l.StartsWith("REFUSED", StringComparison.Ordinal));
+        var code = stuck.Exit();
+        Assert.Equal("REFUSED WRITER_POISONED", line);
+        Assert.Equal(4, code);
+        var p = new ActivationParticipant(new SiteInspector(site.Layout, site.NewReader()));
+        using var eng = new ActivationEngine(new ActivationEngineOptions
+        {
+            Site = site.Layout, WriterId = "activator-recover", Database = site.Db, Exclusions = site.NewReader(),
+            Participant = new DirectParticipantLink(p), Disk = new FixedDiskProbe(1L << 40),
+            Clock = () => Now() + 1000,
+        });
+        Assert.True(eng.AcquireLock());
+        eng.Recover();
+        Assert.Equal(SiteState.OPEN, site.Layout.ReadMarker());
+        p.LoadHead();
+        eng.Transition("KNOWLEDGE", "R2");
+        Assert.Equal("R2", site.Layout.ReadPointer("KNOWLEDGE"));
+    }
 
     [Fact]
     public void IR101_02e_a_process_whose_heartbeat_is_stuck_blocks_the_site_until_it_is_terminated_then_recovery_succeeds()

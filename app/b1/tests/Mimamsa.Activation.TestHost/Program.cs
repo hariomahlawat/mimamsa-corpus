@@ -29,6 +29,20 @@ if (args.Length > 0 && args[0] == "stuck-heartbeat")
     Thread.Sleep(Timeout.Infinite);
 }
 
+// stuck-first-beat --site <dir>   (C16 round 3, R3-06): the FIRST keep-alive beat blocks for ever; prints
+// "REFUSED <code>" and exits with the CLI's exit code for that refusal (ActivationCli.ExitCodeFor), by itself.
+if (args.Length > 0 && args[0] == "stuck-first-beat")
+{
+    var a = new ActivationCli.Args(args);
+    var site = new SiteLayout(a.Req("site"));
+    var ext = new BlockingExternalLock();
+    var lease = new WriterLease(site, "stuck-writer", () => DateTimeOffset.UtcNow.ToUnixTimeSeconds(), 30, ext);
+    lease.Acquire(() => site.WriteMarker(SiteState.RECOVERING));
+    ext.Block.Reset();
+    try { lease.KeepAlive(TimeSpan.FromMilliseconds(100), TimeSpan.FromMilliseconds(500)).Dispose(); Console.WriteLine("REFUSED none"); Console.Out.Flush(); Environment.Exit(0); }
+    catch (ActivationRefused e) { Console.WriteLine($"REFUSED {e.Code}"); Console.Out.Flush(); Environment.Exit(ActivationCli.ExitCodeFor(e)); }
+}
+
 if (args.Length > 0 && args[0] == "participant-host")
 {
     var a = new ActivationCli.Args(args);
