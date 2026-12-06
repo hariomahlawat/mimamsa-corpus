@@ -6,6 +6,15 @@ currency state from deterministic gates. Nothing here is guidance.
 
   python -I build_manual_demos.py --repo <repo root> [--nomenclature <dir>] [--sections <corpus>/data/sections]
 """
+import re as _re
+
+
+def side_heading(h):
+    """Printed side-heading only. Where the index holds the opening words of a paragraph instead (it has a verb), print no wording."""
+    h = h.split(". ")[0].rstrip(".")[:60]
+    return "(no printed side-heading)" if _re.search(r"(is|are|must|specifies|applies|may|shall|should|has|have|will|was|were|can|taken)", h, _re.I) else h
+
+
 import argparse, csv, json, os, re, collections
 
 ap = argparse.ArgumentParser()
@@ -142,7 +151,7 @@ for qid, q, provs, extra in QUESTIONS:
     kinds = collections.Counter(rec[i]["kind"] for e in els for i in e["curated_records"] if i in rec)
     actionable = [i for e in els for i in e["curated_records"] if i in rec and rec[i]["kind"] in ("CHECKLIST", "WORKFLOW", "SCENARIO", "DRAFTING_AID", "TEMPLATE")]
     out.append({"id": qid, "question": q, "elements": els, "gate_summary": dict(gate),
-                "part_one_paragraphs": [{"chapter": c, "para": pa, "heading": r1["para_heading_short"][:60], "locator": r1["derived_line"],
+                "part_one_paragraphs": [{"chapter": c, "para": pa, "heading": side_heading(r1["para_heading_short"]), "locator": r1["derived_line"],
                                          "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"} for (c, pa), r1 in sorted(p1.items(), key=lambda x: (x[0][0], int(re.sub(r"\D", "", x[0][1]) or 0)))][:14],
                 "curated_record_kinds": dict(kinds), "actionable_curated_records": [{"id": i, "kind": rec[i]["kind"], "title": rec[i]["title"][:70]} for i in dict.fromkeys(actionable)][:8],
                 "other_locators": extra})

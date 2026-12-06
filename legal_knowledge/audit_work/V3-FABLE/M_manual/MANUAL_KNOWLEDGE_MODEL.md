@@ -59,14 +59,22 @@ A commander must be able to tell a legal requirement from good practice. `modali
 | `STATUTE` | An Act, held and quoted | MUST | Required by the Act |
 | `RULE` | Statutory rules, held and quoted | MUST | Required by the Rules |
 | `BINDING_REGULATION_AUTHENTICATED` | A regulation whose edition and binding character are authenticated under the evidence standard | MUST | Required by Regulations |
-| `ADMINISTRATIVE_ORDER_UNDER_RULE` | An order or authorisation made under a rule (for example, who may sanction) | as the parent rule provides | Order under the Rules |
+| `ADMINISTRATIVE_ORDER_UNDER_RULE` | An order or authorisation made under a rule (for example, who may sanction) | MAY, DEFINES or CONSEQUENCE; never MUST | Order under the Rules |
 | `ADMINISTRATIVE_DIRECTION` | Policy letters, Army Orders, instructions | SHOULD until authenticated and its binding character is legally confirmed | Administrative direction |
-| `JUDGMENT` | A held decision, court's own words | CONSEQUENCE or MUST as held | Held by the court |
+| `JUDGMENT` | A held decision, court's own words | CONSEQUENCE or INTERPRETS; never MUST | Held by the court |
 | `MANUAL_COMMENTARY` | The manual's reading of the law | INTERPRETS | The manual's reading |
 | `MANUAL_ADVICE` | The manual's recommendation | SHOULD | The manual advises |
 | `CUSTOM_OR_UNAUTHENTICATED_REGULATION` | Usage of the service, or a regulation cited but not held | SHOULD | Service practice (source not held) |
 
-Enforced by the pilot's checker and to be enforced in the database: a MUST or MUST_NOT needs a `STATUTE`, `RULE` or `BINDING_REGULATION_AUTHENTICATED` basis and a verified quote. Commentary, advice and custom can never be MUST.
+**Single source of truth (7 December 2026):** `knowledge_lib/modality_rules.json`, version 2. This table summarises it; where they differ the file governs. The checker, the sanitiser, the custody timeline and the roadmap read or cite that file. The rules it enforces:
+
+- MUST or MUST_NOT needs a `STATUTE` or `RULE` basis, a quote verified inside the exact provision or sub-rule named (editorial notes and printed orders excluded), and a word of obligation or prohibition in that quote. `BINDING_REGULATION_AUTHENTICATED` is defined but unavailable: no regulation is held and authenticated, so the checker rejects it.
+- A judgment never produces MUST. A holding is shown in the court's words with its date and bench. Turning it into a standing duty is a decision on ratio and current status, which is a review item.
+- Commentary, advice, custom and administrative direction can never be MUST.
+- Basis and verdict must agree (for example, a `RULE` basis cannot carry a manual-only verdict).
+- A statement on a law basis labelled INTERPRETS needs a FOLLOWS or DIFFERENCE verdict.
+
+These are engineering rules for research candidates. They are not a statement of what binds in law, and a candidate that satisfies them is not legally validated.
 
 Today no regulation is authenticated, so `BINDING_REGULATION_AUTHENTICATED` is empty. Everything the manual attributes to the Regulations for the Army sits in the last row until an edition is admitted.
 

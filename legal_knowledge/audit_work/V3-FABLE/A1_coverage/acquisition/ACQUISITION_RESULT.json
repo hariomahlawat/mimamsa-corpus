@@ -1,0 +1,378 @@
+{
+  "generated_at": "2026-12-06T19:14:53.403628+00:00",
+  "scope": "Scoped owner-approved acquisition, V3 Fable. Nothing written to the corpus, to E:\\mimamsa-corpus or to Hugging Face.",
+  "requests_total": 28,
+  "requests_by_host": {
+    "indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com": 24,
+    "egazette.gov.in": 1,
+    "www.mod.gov.in": 2,
+    "indiacode.gov.in": 1
+  },
+  "web_searches": 3,
+  "request_log": "E:\\Mimamsa-Data\\v3-fable\\acquisition\\request_log.csv",
+  "script": "E:\\Mimamsa-Data\\v3-fable\\acquisition\\fetch_scoped.py",
+  "headers_sent": "User-Agent and From exactly as config/sources.yaml defaults (user_agent, contact_email); read at run time",
+  "host_notes": {
+    "egazette.gov.in": "robots.txt request failed TLS verification; no further request",
+    "www.mod.gov.in": "robots.txt 200 (Allow: /); one page fetched; the source is enabled:false in config (earlier 403), this time it answered 200",
+    "indiacode.gov.in": "robots.txt HTTP 500; no further request made",
+    "indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com": "robots.txt 404; 3 listings, 11 year metadata indexes (kept under index/, not corpus documents), 9 PDFs"
+  },
+  "targets": [
+    {
+      "target": "1. Regulations for the Army (Defence Service Regulations), Revised Edition 1987, any volume",
+      "golden_source_id": "GS-0003",
+      "status": "NOT_FOUND_ON_OFFICIAL_SOURCE",
+      "evidence": "Not held locally (no record in meta_index.tsv). Engineering holds only a retyped India Code extract of Chapter V paras 201-220 (sha256 4be12283..., C5 working store, legal_knowledge/audit_work/C10-RECONCILIATION/outputs/UNIFIED_CORPUS_INVENTORY.csv) and lists the complete copy as CUSTODIAN_REQUEST A4-ACQ-041 (legal_knowledge/audit_work/C13-A4-STATUTORY/outputs/ACQUISITION_REQUESTS_A4.csv) and batch B3 in legal_knowledge/audit_work/ACQ-01/EXECUTION_PLAN.md (owner to supply and state the access marking). Two web searches restricted to government domains returned no official copy; mod.gov.in results list the Army Act, Army Rules, Air Force and Navy regulations only. https://www.mod.gov.in/acts-rules-army answered 200 but is a JavaScript-rendered shell with no document links in the HTML, so the MoD listing could not be enumerated without running site scripts. Non-official uploads seen in search results (Scribd) were not opened.",
+      "notes": "indianarmy.nic.in is not on the allow-list and was not contacted. Engineering records that suspected restricted uploads of the DSR were deliberately not acquired."
+    },
+    {
+      "target": "2a. SRO 17(E) dated 6.12.1993 (Army Rules amendment)",
+      "golden_source_id": "GS-0065",
+      "status": "ALREADY_HELD",
+      "evidence": "Engineering C5 working store: sha256 e9bf2114ab633716ea954db6e100be858e45949384f9fc0667364308bff46912, 1,592,603 bytes, 'Army Rules amendment Gazette: S.R.O. 17(E) (1993-12-06); Pt II-S4 Extraordinary No.13' (origin/claude/v3-streamA-exec:legal_knowledge/audit_work/C10-RECONCILIATION/outputs/UNIFIED_CORPUS_INVENTORY.csv). Presence is C5_WORKING_STORE_ONLY_NOT_IN_HF_OR_GITHUB; it is not in the local v3-fable corpus copy."
+    },
+    {
+      "target": "2b. SRO 188 of 4 Jun 1979 (Army Rules amendment)",
+      "golden_source_id": "GS-0065",
+      "status": "ALREADY_HELD",
+      "evidence": "Engineering: sha256 7edc4de1f9a78b51746dcb688393eda415ce819852a0d63955baba7984f0384d, AUTH-LEDGER T1-07 (origin/claude/v3-streamA-exec:legal_knowledge/audit_work/AUTH-LEDGER/tranches/T1-GAZETTE/tranche1_source_register.csv), Pt II-S4 No.30, 28-07-1979, pp.258-261. C5 working store only."
+    },
+    {
+      "target": "2c. SRO 258 dated 27 Nov 2002 (alleged Army Rules amendment)",
+      "golden_source_id": "GS-0065",
+      "status": "ALREADY_PLANNED_BY_ENGINEERING",
+      "evidence": "origin/claude/v3-streamA-exec:docs/planning/CYCLE13_EXECUTION_PLAN.md lines 251 and 290 (blocker AR-030); legal_knowledge/audit_work/ARMY-RULES-CHAIN-01/army_rules_instrument_register.csv AR-030 NOT_FOUND; legal_knowledge/audit_work/ACQ-01/batches.json ('not located on archive.org; egazette (Indian network) or custodian request').",
+      "notes": "Not acquired here either. egazette.gov.in/robots.txt failed TLS verification from this machine (the server sends the leaf certificate only; see engineering's C13-A7 allowlist/EGAZETTE_TLS_C13.md). Verification was not disabled, so no further egazette request was made. No direct URL is known; locating it needs the egazette search form. One web search found no official copy and no confirmation that the instrument exists under that number.",
+      "blocked": {
+        "host": "egazette.gov.in",
+        "url": "https://egazette.gov.in/robots.txt",
+        "reason": "TLS certificate chain incomplete (CERTIFICATE_VERIFY_FAILED); robots.txt unreadable, treated as disallow"
+      }
+    },
+    {
+      "target": "2d. Later Army Rules amendments",
+      "golden_source_id": "GS-0065",
+      "status": "ALREADY_HELD",
+      "evidence": "Engineering C5 working store holds S.R.O. 8(E)/2003 (ca5d79c25a98...), 17(E)/2019 (138c1da0d3d9...), 6(E)/2022 (2bdab5b73084...); C13-A7 downloaded five post-2022 egazette candidates (C13-G1-AR-POST2022-236757, -241268, -246457, -254308, -273809: ACQUISITION_MANIFEST_C13.csv). S.R.O. 22 of 13-05-2010 is located on archive.org but its fetch ended REDIRECT_HOST_NOT_PERMITTED (C13-G2-acq03-014-b2): planned by engineering, not held."
+    },
+    {
+      "target": "3. Supreme Court, 1993 INSC 280, Bhuwneshwar Singh v. Union of India",
+      "status": "ALREADY_HELD",
+      "evidence": "doc_id sc-1993-bhuwneshwar-singh-1993insc280 (local meta_index.tsv; 1993-09-01; [1993] SUPP. 2 S.C.R. 56); also a RECORD in engineering HF_JUDGMENT_MASTER_INVENTORY.csv, sha256 db759e27809627fca4bad1fa9f4b4258127b7e0055526e6c4c43e1ef8cd49e4d",
+      "notes": "Held copy is the SCR rendition from the open-data bucket, not a court-host PDF."
+    },
+    {
+      "target": "4. L. Chandra Kumar v. Union of India (1997)",
+      "golden_source_id": "GS-0139",
+      "status": "ACQUIRED",
+      "evidence": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1997/english/1997_2_1186_1250_EN.pdf",
+      "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1997/english/1997_2_1186_1250_EN.pdf",
+      "final_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1997/english/1997_2_1186_1250_EN.pdf",
+      "retrieved_at": "2026-12-06T19:12:07.256262+00:00",
+      "http_status": 200,
+      "bytes": 2334803,
+      "sha256": "a59ab09ddeb36a2861ee3b139b7bfea7d9ad28e122bf245dfef3a684c6f57682",
+      "content_type": "application/pdf",
+      "local_path": "E:\\Mimamsa-Data\\v3-fable\\acquisition\\raw\\indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com\\a59ab09ddeb36a2861ee3b139b7bfea7d9ad28e122bf245dfef3a684c6f57682.pdf",
+      "identity_check": "Page 1 prints 'L. CHANDRA KUMAR ETC. ETC. v. THE UNION OF INDIA AND ORS. ETC. ETC.', 'MARCH 18, 1997', seven-judge coram led by Ahmadi CJI; index record gives [1997] 2 S.C.R. 1186 and 1997 INSC 288; 65 pages",
+      "access_marking": null,
+      "access_marking_note": "none found in the text layer of pages 1-2; later pages not read",
+      "robots_checked": {
+        "checked": true,
+        "rule": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/robots.txt answered HTTP 404 (no robots.txt: nothing disallowed; same rule as crawler/http.py _load_robots)"
+      },
+      "rendition_note": "Supreme Court Reports rendition from the e-SCR open-data bucket (the allow-listed `sci` source in config/sources.yaml); NOT a download from a court host. Same rendition class as the held SC corpus.",
+      "dedup_check": "sha256 absent from local corpus manifest.csv and from engineering UNIFIED_CORPUS_INVENTORY.csv and C13 CORPUS_BYTE_INDEX.csv.gz"
+    },
+    {
+      "target": "4. Rojer Mathew v. South Indian Bank Ltd (2019)",
+      "golden_source_id": "GS-0142",
+      "status": "ACQUIRED",
+      "evidence": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2019/english/2019_16_1_251_EN.pdf",
+      "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2019/english/2019_16_1_251_EN.pdf",
+      "final_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2019/english/2019_16_1_251_EN.pdf",
+      "retrieved_at": "2026-12-06T19:12:09.759345+00:00",
+      "http_status": 200,
+      "bytes": 2989387,
+      "sha256": "3480f36be885c42a62bd23785ea14ba8c9f6a6d9c6b7792ae5506a637209ea65",
+      "content_type": "application/pdf",
+      "local_path": "E:\\Mimamsa-Data\\v3-fable\\acquisition\\raw\\indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com\\3480f36be885c42a62bd23785ea14ba8c9f6a6d9c6b7792ae5506a637209ea65.pdf",
+      "identity_check": "Page 1 prints '[2019] 16 S.C.R. 1', 'ROJER MATHEW v. SOUTH INDIAN BANK LTD. & ORS.', 'Civil Appeal No. 8588 of 2019', 'NOVEMBER 13, 2019'; index record gives 2019 INSC 1236; 251 pages",
+      "access_marking": null,
+      "access_marking_note": "none found in the text layer of pages 1-2; later pages not read",
+      "robots_checked": {
+        "checked": true,
+        "rule": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/robots.txt answered HTTP 404 (no robots.txt: nothing disallowed; same rule as crawler/http.py _load_robots)"
+      },
+      "rendition_note": "Supreme Court Reports rendition from the e-SCR open-data bucket (the allow-listed `sci` source in config/sources.yaml); NOT a download from a court host. Same rendition class as the held SC corpus.",
+      "dedup_check": "sha256 absent from local corpus manifest.csv and from engineering UNIFIED_CORPUS_INVENTORY.csv and C13 CORPUS_BYTE_INDEX.csv.gz"
+    },
+    {
+      "target": "4. Joginder Singh v. State of Himachal Pradesh (1970)",
+      "golden_source_id": "GS-0167",
+      "status": "ACQUIRED",
+      "evidence": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1970/english/1971_2_857_870_EN.pdf",
+      "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1970/english/1971_2_857_870_EN.pdf",
+      "final_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1970/english/1971_2_857_870_EN.pdf",
+      "retrieved_at": "2026-12-06T19:12:12.471290+00:00",
+      "http_status": 200,
+      "bytes": 531398,
+      "sha256": "d4bb609bc01c04ee5f68cce027aa39096be69abef4884006d66acd5ec9bbdaf8",
+      "content_type": "application/pdf",
+      "local_path": "E:\\Mimamsa-Data\\v3-fable\\acquisition\\raw\\indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com\\d4bb609bc01c04ee5f68cce027aa39096be69abef4884006d66acd5ec9bbdaf8.pdf",
+      "identity_check": "Page 1 prints 'JOGINDER SINGH v. STATE OF HIMACHAL PRADESH', 'November 30, 1970', Shelat and Vaidialingam JJ., headnote on Army Act ss. 70, 125, 126; index record gives [1971] 2 S.C.R. 857 and 1970 INSC 244; 14 pages",
+      "access_marking": null,
+      "access_marking_note": "none found in the text layer of pages 1-2; later pages not read",
+      "robots_checked": {
+        "checked": true,
+        "rule": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/robots.txt answered HTTP 404 (no robots.txt: nothing disallowed; same rule as crawler/http.py _load_robots)"
+      },
+      "rendition_note": "Supreme Court Reports rendition from the e-SCR open-data bucket (the allow-listed `sci` source in config/sources.yaml); NOT a download from a court host. Same rendition class as the held SC corpus.",
+      "dedup_check": "sha256 absent from local corpus manifest.csv and from engineering UNIFIED_CORPUS_INVENTORY.csv and C13 CORPUS_BYTE_INDEX.csv.gz"
+    },
+    {
+      "target": "4. Balbir Singh v. State of Punjab (1994)",
+      "golden_source_id": "GS-0168",
+      "status": "ACQUIRED",
+      "evidence": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1994/english/S_1994_5_422_439_EN.pdf",
+      "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1994/english/S_1994_5_422_439_EN.pdf",
+      "final_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1994/english/S_1994_5_422_439_EN.pdf",
+      "retrieved_at": "2026-12-06T19:12:14.756416+00:00",
+      "http_status": 200,
+      "bytes": 722834,
+      "sha256": "0e73e51899af0d9354ec795f9f0961a2d13d4525c7c073268629c5115ce35f2e",
+      "content_type": "application/pdf",
+      "local_path": "E:\\Mimamsa-Data\\v3-fable\\acquisition\\raw\\indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com\\0e73e51899af0d9354ec795f9f0961a2d13d4525c7c073268629c5115ce35f2e.pdf",
+      "identity_check": "Page 1 prints 'BALBIR SINGH AND ANR. v. STATE OF PUNJAB', 'NOVEMBER 10, 1994', Dr A.S. Anand and Faizan Uddin JJ.; pages 1-2 mention the Air Force Act and court martial; index record gives [1994] SUPP. 5 S.C.R. 422 and 1994 INSC 510; 18 pages. Date and subject match the register lead; this is not State of Punjab v. Balbir Singh (NDPS, 1994 INSC 96)",
+      "access_marking": null,
+      "access_marking_note": "none found in the text layer of pages 1-2; later pages not read",
+      "robots_checked": {
+        "checked": true,
+        "rule": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/robots.txt answered HTTP 404 (no robots.txt: nothing disallowed; same rule as crawler/http.py _load_robots)"
+      },
+      "rendition_note": "Supreme Court Reports rendition from the e-SCR open-data bucket (the allow-listed `sci` source in config/sources.yaml); NOT a download from a court host. Same rendition class as the held SC corpus.",
+      "dedup_check": "sha256 absent from local corpus manifest.csv and from engineering UNIFIED_CORPUS_INVENTORY.csv and C13 CORPUS_BYTE_INDEX.csv.gz"
+    },
+    {
+      "target": "4. D.S. Nakara v. Union of India (1982)",
+      "golden_source_id": "GS-0207",
+      "status": "ACQUIRED",
+      "evidence": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1982/english/1983_2_165_210_EN.pdf",
+      "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1982/english/1983_2_165_210_EN.pdf",
+      "final_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1982/english/1983_2_165_210_EN.pdf",
+      "retrieved_at": "2026-12-06T19:12:17.060649+00:00",
+      "http_status": 200,
+      "bytes": 1561133,
+      "sha256": "bde0abe96a14989375712a42beaa7861f3db7cdfdb562effde10b94e5f2ebc8d",
+      "content_type": "application/pdf",
+      "local_path": "E:\\Mimamsa-Data\\v3-fable\\acquisition\\raw\\indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com\\bde0abe96a14989375712a42beaa7861f3db7cdfdb562effde10b94e5f2ebc8d.pdf",
+      "identity_check": "Page 1 prints 'D.S. NAKARA & OTHERS v. UNION OF INDIA', 'December 17, 1982', five-judge coram led by Chandrachud CJ; index record gives [1983] 2 S.C.R. 165 and 1982 INSC 103; 46 pages",
+      "access_marking": null,
+      "access_marking_note": "none found in the text layer of pages 1-2; later pages not read",
+      "robots_checked": {
+        "checked": true,
+        "rule": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/robots.txt answered HTTP 404 (no robots.txt: nothing disallowed; same rule as crawler/http.py _load_robots)"
+      },
+      "rendition_note": "Supreme Court Reports rendition from the e-SCR open-data bucket (the allow-listed `sci` source in config/sources.yaml); NOT a download from a court host. Same rendition class as the held SC corpus.",
+      "dedup_check": "sha256 absent from local corpus manifest.csv and from engineering UNIFIED_CORPUS_INVENTORY.csv and C13 CORPUS_BYTE_INDEX.csv.gz"
+    },
+    {
+      "target": "4. Union of India v. SPS Vains (2008)",
+      "golden_source_id": "GS-0208",
+      "status": "ACQUIRED",
+      "evidence": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2008/english/2008_13_257_268_EN.pdf",
+      "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2008/english/2008_13_257_268_EN.pdf",
+      "final_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2008/english/2008_13_257_268_EN.pdf",
+      "retrieved_at": "2026-12-06T19:12:19.507347+00:00",
+      "http_status": 200,
+      "bytes": 379399,
+      "sha256": "28a441fcf6ffa107f3370556f56a81c55c5ba6aaafbf15ea6cff16eb4d4fbc07",
+      "content_type": "application/pdf",
+      "local_path": "E:\\Mimamsa-Data\\v3-fable\\acquisition\\raw\\indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com\\28a441fcf6ffa107f3370556f56a81c55c5ba6aaafbf15ea6cff16eb4d4fbc07.pdf",
+      "identity_check": "Page 1 prints '[2008] 13 S.C.R. 257', 'UNION OF INDIA AND ANR. v. SPS VAINS (RETD.) AND ORS.', 'Civil Appeal No.5566 of 2008', 'SEPTEMBER 9, 2008'; index record gives 2008 INSC 1025; 12 pages",
+      "access_marking": null,
+      "access_marking_note": "none found in the text layer of pages 1-2; later pages not read",
+      "robots_checked": {
+        "checked": true,
+        "rule": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/robots.txt answered HTTP 404 (no robots.txt: nothing disallowed; same rule as crawler/http.py _load_robots)"
+      },
+      "rendition_note": "Supreme Court Reports rendition from the e-SCR open-data bucket (the allow-listed `sci` source in config/sources.yaml); NOT a download from a court host. Same rendition class as the held SC corpus.",
+      "dedup_check": "sha256 absent from local corpus manifest.csv and from engineering UNIFIED_CORPUS_INVENTORY.csv and C13 CORPUS_BYTE_INDEX.csv.gz"
+    },
+    {
+      "target": "4. Major General I.P.S. Dewan v. Union of India (1995)",
+      "golden_source_id": "GS-0217",
+      "status": "ACQUIRED",
+      "evidence": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1995/english/1995_2_532_541_EN.pdf",
+      "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1995/english/1995_2_532_541_EN.pdf",
+      "final_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1995/english/1995_2_532_541_EN.pdf",
+      "retrieved_at": "2026-12-06T19:12:21.749320+00:00",
+      "http_status": 200,
+      "bytes": 405934,
+      "sha256": "2b67e86631cf53c0677e9bb53cf2ee9d4c4d154e751500337a83f4d48bc75207",
+      "content_type": "application/pdf",
+      "local_path": "E:\\Mimamsa-Data\\v3-fable\\acquisition\\raw\\indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com\\2b67e86631cf53c0677e9bb53cf2ee9d4c4d154e751500337a83f4d48bc75207.pdf",
+      "identity_check": "Page 1 prints 'MAJOR GENERAL IPS DEWAN v. UNION OF INDIA AND ORS.', 'MARCH 7, 1995', Jeevan Reddy and Paripoornan JJ.; index record gives [1995] 2 S.C.R. 532 and 1995 INSC 166; 10 pages",
+      "access_marking": null,
+      "access_marking_note": "none found in the text layer of pages 1-2; later pages not read",
+      "robots_checked": {
+        "checked": true,
+        "rule": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/robots.txt answered HTTP 404 (no robots.txt: nothing disallowed; same rule as crawler/http.py _load_robots)"
+      },
+      "rendition_note": "Supreme Court Reports rendition from the e-SCR open-data bucket (the allow-listed `sci` source in config/sources.yaml); NOT a download from a court host. Same rendition class as the held SC corpus.",
+      "dedup_check": "sha256 absent from local corpus manifest.csv and from engineering UNIFIED_CORPUS_INVENTORY.csv and C13 CORPUS_BYTE_INDEX.csv.gz"
+    },
+    {
+      "target": "4. Union of India v. Major Bahadur Singh (2005)",
+      "golden_source_id": "GS-0218",
+      "status": "ACQUIRED",
+      "evidence": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2005/english/S_2005_5_385_394_EN.pdf",
+      "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2005/english/S_2005_5_385_394_EN.pdf",
+      "final_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2005/english/S_2005_5_385_394_EN.pdf",
+      "retrieved_at": "2026-12-06T19:12:24.029167+00:00",
+      "http_status": 200,
+      "bytes": 405811,
+      "sha256": "c54ae9b922f1a29c78fab86e1d0771058a38c6f2477fee6ebe52517901796627",
+      "content_type": "application/pdf",
+      "local_path": "E:\\Mimamsa-Data\\v3-fable\\acquisition\\raw\\indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com\\c54ae9b922f1a29c78fab86e1d0771058a38c6f2477fee6ebe52517901796627.pdf",
+      "identity_check": "Page 1 prints 'UNION OF INDIA AND ANR. v. MAJOR BAHADUR SINGH', 'NOVEMBER 22, 2005', Pasayat and Thakker JJ.; index record gives [2005] SUPP. 5 S.C.R. 385 and 2005 INSC 581; 10 pages",
+      "access_marking": null,
+      "access_marking_note": "none found in the text layer of pages 1-2; later pages not read",
+      "robots_checked": {
+        "checked": true,
+        "rule": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/robots.txt answered HTTP 404 (no robots.txt: nothing disallowed; same rule as crawler/http.py _load_robots)"
+      },
+      "rendition_note": "Supreme Court Reports rendition from the e-SCR open-data bucket (the allow-listed `sci` source in config/sources.yaml); NOT a download from a court host. Same rendition class as the held SC corpus.",
+      "dedup_check": "sha256 absent from local corpus manifest.csv and from engineering UNIFIED_CORPUS_INVENTORY.csv and C13 CORPUS_BYTE_INDEX.csv.gz"
+    },
+    {
+      "target": "4. Sukhdev Singh v. Union of India (2013)",
+      "golden_source_id": "GS-0219",
+      "status": "ACQUIRED",
+      "evidence": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2013/english/2013_5_1004_1012_EN.pdf",
+      "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2013/english/2013_5_1004_1012_EN.pdf",
+      "final_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2013/english/2013_5_1004_1012_EN.pdf",
+      "retrieved_at": "2026-12-06T19:12:26.337880+00:00",
+      "http_status": 200,
+      "bytes": 281507,
+      "sha256": "5177eb34ebaacc67fedb22ede716d6ae1e62c1e1d85b94148f40d6d553100d57",
+      "content_type": "application/pdf",
+      "local_path": "E:\\Mimamsa-Data\\v3-fable\\acquisition\\raw\\indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com\\5177eb34ebaacc67fedb22ede716d6ae1e62c1e1d85b94148f40d6d553100d57.pdf",
+      "identity_check": "Page 1 prints '[2013] 5 S.C.R. 1004', 'SUKHDEV SINGH v. UNION OF INDIA AND ORS.', 'Civil Appeal No.5892 of 2006', 'APRIL 23, 2013', three judges; index record gives 2013 INSC 275; 9 pages",
+      "access_marking": null,
+      "access_marking_note": "none found in the text layer of pages 1-2; later pages not read",
+      "robots_checked": {
+        "checked": true,
+        "rule": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/robots.txt answered HTTP 404 (no robots.txt: nothing disallowed; same rule as crawler/http.py _load_robots)"
+      },
+      "rendition_note": "Supreme Court Reports rendition from the e-SCR open-data bucket (the allow-listed `sci` source in config/sources.yaml); NOT a download from a court host. Same rendition class as the held SC corpus.",
+      "dedup_check": "sha256 absent from local corpus manifest.csv and from engineering UNIFIED_CORPUS_INVENTORY.csv and C13 CORPUS_BYTE_INDEX.csv.gz"
+    },
+    {
+      "target": "4. Major E.G. Barsay v. State of Bombay (1961)",
+      "golden_source_id": "GS-0165",
+      "status": "ALREADY_HELD",
+      "evidence": "doc_id sc-1961-major-e-g-barsy-1961insc177 (also sc-1962-major-e-g-barsy-1961insc177); 1961-04-24; [1962] 2 S.C.R. 195. The register lookup missed it because the index spells the name 'BARSY'."
+    },
+    {
+      "target": "4. Ex-Havildar Ratan Singh v. Union of India (1991)",
+      "golden_source_id": "GS-0183",
+      "status": "ALREADY_HELD",
+      "evidence": "doc_id sc-1991-ex-havildar-rat-an-singh-1991insc300; 1991-11-19; [1991] SUPP. 2 S.C.R. 370. Missed by the register lookup because the index title reads 'RAT AN SINGH'. Engineering also lists it HELD (CURATED_CASE_COPY_STATUS.csv DCLR-SC-1991-A02)."
+    },
+    {
+      "target": "4. Union of India v. Thomas Vaidyan M. (CA 5327/2015)",
+      "golden_source_id": "GS-0146",
+      "status": "ALREADY_HELD",
+      "evidence": "No separate judgment: per dossier/SOURCE_VERIFICATION_REPORT.md the appeal was disposed within Union of India v. Parashotam Dass, held as sc-2023-union-of-india-ors-2023insc265."
+    },
+    {
+      "target": "4. Union of India v. Col. NC Isaac (Retd.), 2026 INSC 993",
+      "golden_source_id": "GS-0205",
+      "status": "ALREADY_HELD",
+      "evidence": "Engineering HF dataset: legal_knowledge/judgment_originals/sci/2026/nc_isaac_2026.pdf, sha256 3f49a31464fec174... (origin/claude/v3-streamA-exec:legal_knowledge/audit_work/C10-HF-JUDGMENTS/outputs/HF_JUDGMENT_MASTER_INVENTORY.csv). Not in the local v3-fable corpus copy."
+    },
+    {
+      "target": "4. Ram Sarup v. Union of India (1963)",
+      "golden_source_id": "GS-0164",
+      "status": "ALREADY_HELD",
+      "evidence": "Engineering HF dataset: legal_knowledge/judgment_originals/sci/historical/v3.3/ram_sarup_1963.pdf, sha256 88f84411abdb3028e974792fef51a224770c987a9aa5ff7bc5a58654304738fd (HF_JUDGMENT_MASTER_INVENTORY.csv; C12 manifest row T1-INC-88f84411abdb notes 'bytes not in pinned commit'). Not in the local v3-fable corpus copy."
+    },
+    {
+      "target": "4. State of Sikkim v. Jasbir Singh (2022)",
+      "golden_source_id": "GS-0170",
+      "status": "ALREADY_HELD",
+      "evidence": "Engineering CURATED_CASE_COPY_STATUS.csv DCLR-SC-2022-004: HELD, 1 copy, SC_OFFICIAL_COURT_PDF (Criminal Appeal 85 of 2022, 2022-02-01). Not in the local v3-fable corpus copy."
+    },
+    {
+      "target": "4. Indian Ex-Servicemen Movement v. Union of India (2022), 2022 INSC 315",
+      "golden_source_id": "GS-0209",
+      "status": "ALREADY_PLANNED_BY_ENGINEERING",
+      "evidence": "origin/claude/v3-streamA-exec:legal_knowledge/audit_work/C11-JUDICIAL-QUALITY/excluded/RE_ACQUISITION_MANIFEST.csv rank 322, doc_id sc-2022-indian-ex-servicemen-movement-2022insc315, expected sha256 72788fbf4bff9b857680639327adbccc42bde92e6e0b4991353b52a436f8ff78, URL .../data/pdf/year=2022/english/2022_9_885_943_EN.pdf, acquisition NOT_ACQUIRED_REQUIRES_OWNER_APPROVAL",
+      "notes": "Not downloaded here, to avoid duplicating engineering's pinned re-acquisition."
+    },
+    {
+      "target": "4. Union of India v. Lt Gen Rajendra Singh Kadyan (2000), 2000 INSC 358",
+      "golden_source_id": "GS-0216",
+      "status": "ALREADY_PLANNED_BY_ENGINEERING",
+      "evidence": "origin/claude/v3-streamA-exec:legal_knowledge/audit_work/C11-JUDICIAL-QUALITY/excluded/RE_ACQUISITION_MANIFEST.csv rank 1164, doc_id sc-2000-union-of-india-and-ors-2000insc358, expected sha256 3e1c9fca080223e746055a4871c60e0f9fefee06662d107b21c69f6eda3c0e01, URL .../data/pdf/year=2000/english/S_2000_1_722_744_EN.pdf, acquisition NOT_ACQUIRED_REQUIRES_OWNER_APPROVAL",
+      "notes": "Not downloaded here, to avoid duplicating engineering's pinned re-acquisition."
+    },
+    {
+      "target": "4. Union of India v. Ram Avtar (C.A. 418/2012, order of 10-12-2014)",
+      "golden_source_id": "GS-0203",
+      "status": "ALREADY_PLANNED_BY_ENGINEERING",
+      "evidence": "C12 manifest T3-RAM-AVTAR-2014-CA418-2012 (BLOCKED_HOST_NOT_ALLOW_LISTED, www.sci.gov.in) and C13 C13-G3-RAM-AVTAR-2014 (LOOKUP_NO_MATCH). Engineering notes that the SC judgment search needs a CAPTCHA.",
+      "notes": "Also not in the 2014 index of the allow-listed open-data bucket (unreported order). Needs the Court's own site.",
+      "proposed_allowlist_addition": [
+        "https://www.sci.gov.in/case-status-case-no/",
+        "https://api.sci.gov.in/"
+      ]
+    },
+    {
+      "target": "4. Major G.S. Sodhi v. Union of India (1990/1991)",
+      "golden_source_id": "GS-0159",
+      "status": "PROPOSED_ALLOWLIST_ADDITION",
+      "evidence": "NOT_HELD. Not present in the allow-listed e-SCR open-data bucket's metadata index for 1990 (party-name search of metadata/tar/year=<y>/metadata.tar; apparently not reported in the SCR, or indexed under a year not checked). Engineering: DCLR-SC-1990-A01 NOT_HELD (W.P.(Crl.) 478/1989, 1990-11-30). The Court's own sources are not on the allow-list and were not contacted.",
+      "proposed_allowlist_addition": [
+        "https://www.sci.gov.in/ (judgment search; CAPTCHA expected, would stop there)",
+        "https://api.sci.gov.in/ (served official PDFs to the earlier verification subagent)",
+        "https://digiscr.sci.gov.in/"
+      ]
+    },
+    {
+      "target": "4. Major General Inder Jit Kumar v. Union of India (1997)",
+      "golden_source_id": "GS-0160",
+      "status": "PROPOSED_ALLOWLIST_ADDITION",
+      "evidence": "NOT_HELD. Not present in the allow-listed e-SCR open-data bucket's metadata index for 1997 (party-name search of metadata/tar/year=<y>/metadata.tar; apparently not reported in the SCR, or indexed under a year not checked). Engineering: DCLR-SC-1997-N03 NOT_HELD (1997-03-20). The Court's own sources are not on the allow-list and were not contacted.",
+      "proposed_allowlist_addition": [
+        "https://www.sci.gov.in/ (judgment search; CAPTCHA expected, would stop there)",
+        "https://api.sci.gov.in/ (served official PDFs to the earlier verification subagent)",
+        "https://digiscr.sci.gov.in/"
+      ]
+    },
+    {
+      "target": "4. Major (Retd) Hari Chand Pahwa v. Union of India (1994)",
+      "golden_source_id": "GS-0211",
+      "status": "PROPOSED_ALLOWLIST_ADDITION",
+      "evidence": "NOT_HELD. Not present in the allow-listed e-SCR open-data bucket's metadata index for 1994 and 1995 (party-name search of metadata/tar/year=<y>/metadata.tar; apparently not reported in the SCR, or indexed under a year not checked). Engineering: no engineering record found. The Court's own sources are not on the allow-list and were not contacted.",
+      "proposed_allowlist_addition": [
+        "https://www.sci.gov.in/ (judgment search; CAPTCHA expected, would stop there)",
+        "https://api.sci.gov.in/ (served official PDFs to the earlier verification subagent)",
+        "https://digiscr.sci.gov.in/"
+      ]
+    },
+    {
+      "target": "4. Union of India v. Colonel G.S. Grewal (2014)",
+      "golden_source_id": "GS-0220",
+      "status": "PROPOSED_ALLOWLIST_ADDITION",
+      "evidence": "NOT_HELD. Not present in the allow-listed e-SCR open-data bucket's metadata index for 2014 (party-name search of metadata/tar/year=<y>/metadata.tar; apparently not reported in the SCR, or indexed under a year not checked). Engineering: no engineering copy record found. The Court's own sources are not on the allow-list and were not contacted.",
+      "proposed_allowlist_addition": [
+        "https://www.sci.gov.in/ (judgment search; CAPTCHA expected, would stop there)",
+        "https://api.sci.gov.in/ (served official PDFs to the earlier verification subagent)",
+        "https://digiscr.sci.gov.in/"
+      ]
+    }
+  ]
+}

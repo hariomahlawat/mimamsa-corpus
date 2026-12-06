@@ -1,0 +1,4798 @@
+{
+ "note": "RESEARCH CANDIDATES, Git copy. Not legal advice, not legally reviewed, not authoritative. Statements appear only where they restate quoted public law; all manual-derived statements, notes and review-item wording are held in the private store and represented here by topic label and hash.",
+ "stage": "HEARING_OF_CHARGE_AND_SUMMARY_OF_EVIDENCE",
+ "format": 2,
+ "revision": 2,
+ "private_file_sha256_16": "41e7eebd278cc3e1",
+ "candidates": [
+  {
+   "id": "HC-001",
+   "kind": "DUTY",
+   "topic": "Investigation of charge against person in custody",
+   "modality": "MUST",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "A commanding officer has to see that a person under his command who is charged and in custody is not kept there beyond forty-eight hours from the report of committal without the charge being investigated, unless investigation in that time appears to him impracticable having regard to the public service.",
+   "statement_sha256_16": "81aa67a536a551c6",
+   "actor": "commanding officer",
+   "time_limit": "48 hours from report of committal into custody (see s.102(3) for exclusions)",
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para10"
+   ],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.102(1)",
+     "quote": "It shall be the duty of every commanding officer to take care that a person under his command when charged with an offence is not detained in custody for more than forty-eight hours after the committal of such person into custody is reported to him, without the charge being investigated"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:85d4c477b823df38",
+   "has_private_note": true,
+   "origin": [
+    "A-01",
+    "B-01"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-002",
+   "kind": "CONDITION",
+   "topic": "Reckoning the forty-eight hour period",
+   "modality": "MUST",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "In counting the forty-eight hours, Sundays and other public holidays are left out.",
+   "statement_sha256_16": "090f76793200a85b",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.102(3)",
+     "quote": "In reckoning the period of forty-eight hours specified in sub-section (1), Sundays and other public holidays shall be excluded."
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-02",
+    "B-02"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-003",
+   "kind": "DUTY",
+   "topic": "Who hears the charge and where",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Every charge against a person subject to the Act has to be heard by the commanding officer, and the hearing has to take place with the accused present.",
+   "statement_sha256_16": "5e696c1495e69ef5",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para13",
+    "mml:aa:s80:n3"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(1)",
+     "quote": "Every charge against a person subject to the Act shall be heard by the Commanding"
+    }
+   ],
+   "judicial": [
+    {
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
+     "line": 460,
+     "quote": "non-compliance with Rule 22 of the Army Rules which requires hearing of",
+     "effect": "RESTATES"
+    },
+    {
+     "doc_id": "hc-delhi-2015-w-p-c-350-2010-dlhc010077432010-1-2015-09-14",
+     "line": 299,
+     "quote": "provides that every charge must be heard in the",
+     "effect": "RESTATES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-03",
+    "B-05"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R2_sonnet",
+     "defect": "CONDITION_OR_SCOPE",
+     "severity": "MEDIUM",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "f59da6c75bb1af93"
+    }
+   ]
+  },
+  {
+   "id": "HC-004",
+   "kind": "RIGHT",
+   "topic": "Cross-examination at the hearing of charge",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "At the hearing before the commanding officer the accused is entitled to cross-examine, without restriction, any witness who speaks against him.",
+   "statement_sha256_16": "0d2e455184a881ac",
+   "actor": "accused; commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para13",
+    "mml:aa:s80:n3"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(1)",
+     "quote": "Officer in the presence of the accused.  The accused shall have full liberty to cross-examine"
+    }
+   ],
+   "judicial": [
+    {
+     "doc_id": "sc-1987-union-of-india-through-major-g-1987insc164",
+     "line": 588,
+     "quote": "Rules provide for the hearing of a charge, in which the accused has",
+     "effect": "RESTATES"
+    },
+    {
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
+     "line": 464,
+     "quote": "the appellant, who was afforded ample opportunity to cross-examine the",
+     "effect": "APPLIES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "A-04",
+    "B-06"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R2_sonnet",
+     "defect": "CONDITION_OR_SCOPE",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "815baa432f2a0b77"
+    }
+   ]
+  },
+  {
+   "id": "HC-005",
+   "kind": "RIGHT",
+   "topic": "Defence witnesses and statement at the hearing",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "At the hearing the accused is entitled to call witnesses and to make whatever statement his defence needs.",
+   "statement_sha256_16": "9296cf288aaf2609",
+   "actor": "accused; commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para13",
+    "mml:aa:s80:n3"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(1)",
+     "quote": "Officer in the presence of the accused.  The accused shall have full liberty to cross-examine"
+    },
+    {
+     "src": "AR",
+     "unit": "r.22(1)",
+     "quote": "any witness against him, and to call such witness and make such statement as may be"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-05",
+    "B-07"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R2_sonnet",
+     "defect": "CONDITION_OR_SCOPE",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "061b21c97d25d977"
+    }
+   ]
+  },
+  {
+   "id": "HC-006",
+   "kind": "PROCEDURE_STEP",
+   "topic": "Order of events at the hearing",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "6caad8f457b92097",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para13"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(1)",
+     "quote": "Officer in the presence of the accused.  The accused shall have full liberty to cross-examine"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:36548d9756dc0f26",
+   "has_private_note": true,
+   "origin": [
+    "A-06"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-007",
+   "kind": "CONDITION",
+   "topic": "Application of the hearing rule to officers",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "LAW_LATER_THAN_MANUAL",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "On the held text the hearing requirement covers every person subject to the Act, with no carve-out for officers. The manual Part I account of a separate, waivable procedure for officers rests on rule 25, which the held Rules show as omitted in 1993.",
+   "statement_sha256_16": "f1ac7132d2bac9a9",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para11",
+    "mml:p1:chIII:para13"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(1)",
+     "quote": "Every charge against a person subject to the Act shall be heard by the Commanding"
+    }
+   ],
+   "judicial": [
+    {
+     "doc_id": "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+     "line": 3164,
+     "quote": "other than an officer. Therefore, the requirements of rules 22 to",
+     "effect": "QUALIFIES"
+    },
+    {
+     "doc_id": "sc-1990-major-suresh-chand-mehra-1990insc347",
+     "line": 322,
+     "quote": "A perusal of sub-rule ( 1) of Rule 22 shows that the said rule deals",
+     "effect": "QUALIFIES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:ec16098575f4e354",
+   "has_private_note": true,
+   "origin": [
+    "A-07",
+    "B-11"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R2_sonnet",
+     "defect": "JUDGMENT_EFFECT",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "5b13f544bb67f245"
+    }
+   ]
+  },
+  {
+   "id": "HC-008",
+   "kind": "EXCEPTION",
+   "topic": "Dispensing with hearing after court of inquiry",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Where the charge has come out of a court of inquiry in which rule 180 was complied with for that accused, the commanding officer is permitted to dispense with the procedure of the hearing in sub-rule (1).",
+   "statement_sha256_16": "395599a8977874c8",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(1)",
+     "quote": "investigation by a court of inquiry, wherein the provisions of rule 180 have been complied"
+    },
+    {
+     "src": "AR",
+     "unit": "r.22(1)",
+     "quote": "with in respect of that accused, the commanding officer may dispense with the procedure in"
+    }
+   ],
+   "judicial": [
+    {
+     "doc_id": "hc-jkl-2020-lpasw-106-2008-jkhc020026312008-1-2020-05-06",
+     "line": 752,
+     "quote": "Therefore hearing of charge was not mandatory.",
+     "effect": "APPLIES"
+    },
+    {
+     "doc_id": "hc-delhi-2015-w-p-c-350-2010-dlhc010077432010-1-2015-09-14",
+     "line": 340,
+     "quote": "has been followed, then Rule 22 could be dispensed with.",
+     "effect": "RESTATES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:ae42710c90154570",
+   "has_private_note": true,
+   "origin": [
+    "A-08",
+    "B-10"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": {
+    "verdict": [
+     "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+     "LAW_LATER_THAN_MANUAL"
+    ]
+   },
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-009",
+   "kind": "CONDITION",
+   "topic": "Limits of the court-of-inquiry dispensation",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "FOLLOWS_FROM_RULE_TEXT",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The dispensation is tied to rule 180 having been complied with in respect of the particular accused, and it reaches only the procedure in sub-rule (1); the decisions under sub-rules (2) and (3) are not mentioned in it.",
+   "statement_sha256_16": "3a440450046a0cf3",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(1)",
+     "quote": "with in respect of that accused, the commanding officer may dispense with the procedure in"
+    },
+    {
+     "src": "AR",
+     "unit": "r.22(3)",
+     "quote": "After compliance of sub-rule (1), if the commanding officer is of opinion that the"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:72c9895484bc878c",
+   "has_private_note": false,
+   "origin": [
+    "A-09"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-010",
+   "kind": "CONDITION",
+   "topic": "Court of inquiry as precondition to hearing",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "CONFIRMED_BY_JUDGMENT",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "A prior court of inquiry is not a legal precondition to a hearing of charge under rule 22 or to a court-martial.",
+   "statement_sha256_16": "58edd3e44e27b289",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [],
+   "judicial": [
+    {
+     "doc_id": "hc-delhi-2016-w-p-c-7123-2016-dlhc011956282016-1-2016-11-04",
+     "line": 872,
+     "quote": "of a Court of Inquiry is not a sine qua non to commencement of any",
+     "effect": "RESTATES"
+    },
+    {
+     "doc_id": "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+     "line": 3658,
+     "quote": "the procedure prescribed for the courts of inquiry, Rule 180 cannot",
+     "effect": "HOLDS"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-10"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-011",
+   "kind": "EVIDENCE_REQUIREMENT",
+   "topic": "Oath at the hearing before the commanding officer",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "94fac7bb70f3d1c5",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r22:n1",
+    "mml:aa:s80:n3"
+   ],
+   "authority": [],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:5d2928fc4f6f2e18",
+   "has_private_note": true,
+   "origin": [
+    "A-11"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-012",
+   "kind": "POWER",
+   "topic": "Summoning witnesses before the commanding officer",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The commanding officer of the accused may by summons under his hand require any person to attend at a stated time and place to give evidence or produce a document or thing.",
+   "statement_sha256_16": "f0717aac7f62ab63",
+   "actor": "commanding officer of the accused",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r22:n1",
+    "mml:ar:r23:n12",
+    "mml:p1:chIII:para15"
+   ],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.135(1)",
+     "quote": "or the commanding officer of the accused person may, by summons under his hand, require the attendance, at a time and place to be mentioned in the summons, of any person"
+    },
+    {
+     "src": "AR",
+     "unit": "r.23(6)",
+     "quote": "Any witness who is not subject to military law may be summoned to attend by order"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-12",
+    "B-35"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-013",
+   "kind": "PROCEDURE_STEP",
+   "topic": "Route for serving a summons",
+   "modality": "MUST",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "A summons for a witness amenable to military authority goes to that witness's commanding officer for service; a summons for any other witness goes to the magistrate in whose jurisdiction the witness is or lives.",
+   "statement_sha256_16": "de1a55ea23ec3f43",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r23:n12"
+   ],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.135(2)",
+     "quote": "In the case of a witness amenable to military authority, the summons shall be sent to his commanding officer, and such officer shall serve it upon him accordingly."
+    },
+    {
+     "src": "AA",
+     "unit": "s.135(3)",
+     "quote": "In the case of any other witness, the summons shall be sent to the magistrate within whose jurisdiction he may be or reside, and such magistrate shall give effect to the summons as if the witness were required in the court of such magistrate."
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "A-13",
+    "B-36"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R2_sonnet",
+     "defect": "ACTOR",
+     "severity": "LOW",
+     "confidence": "LOW",
+     "explanation_sha256_16": "18bbfa030cb71f0c"
+    }
+   ]
+  },
+  {
+   "id": "HC-014",
+   "kind": "DUTY",
+   "topic": "Dismissal where evidence shows no offence",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The commanding officer has to dismiss a charge brought before him if, in his view, the evidence fails to show an offence under the Act.",
+   "statement_sha256_16": "fa7400acb69cea96",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para13",
+    "mml:ar:r22:n4",
+    "mml:aa:s80:n3"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(2)",
+     "quote": "The commanding officer shall dismiss a charge brought before him, if, in his opinion,"
+    },
+    {
+     "src": "AR",
+     "unit": "r.22(2)",
+     "quote": "the evidence does not show that an offence under the Act has been committed, and may do"
+    }
+   ],
+   "judicial": [
+    {
+     "doc_id": "sc-1987-union-of-india-through-major-g-1987insc164",
+     "line": 592,
+     "quote": "investigating the charge finds no offence has been committed he must",
+     "effect": "RESTATES"
+    },
+    {
+     "doc_id": "sc-1997-union-of-india-and-others-1997insc793",
+     "line": 571,
+     "quote": "dismiss. the charge brought before him if, in his opinion, the evidence does",
+     "effect": "RESTATES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-14",
+    "B-13"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R2_sonnet",
+     "defect": "CONDITION_OR_SCOPE",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "facac05cf4adbd00"
+    }
+   ]
+  },
+  {
+   "id": "HC-015",
+   "kind": "POWER",
+   "topic": "Discretionary dismissal of a charge",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The commanding officer is free to dismiss a charge if he is satisfied that it ought not to be proceeded with.",
+   "statement_sha256_16": "7596fa5a9e4def20",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para13",
+    "mml:ar:r22:n4",
+    "mml:aa:s80:n3"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(2)",
+     "quote": "so if he is satisfied that the charge ought not to be proceeded"
+    }
+   ],
+   "judicial": [
+    {
+     "doc_id": "sc-1987-union-of-india-through-major-g-1987insc164",
+     "line": 593,
+     "quote": "dismiss the charge. He may also do so if, in his discretion, he is",
+     "effect": "RESTATES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-15",
+    "B-14"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-016",
+   "kind": "CONDITION",
+   "topic": "Grounds the manual gives for discretionary dismissal",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "6bb3fd0458431792",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r22:n4"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(2)",
+     "quote": "so if he is satisfied that the charge ought not to be proceeded"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-16",
+    "B-15"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": {
+    "verdict": [
+     "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+     "MANUAL_INTERPRETATION_STATUTE_SILENT"
+    ]
+   },
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R1_opus",
+     "defect": "CONTRADICTING_LAW_IGNORED",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "aebd323c4f030c17"
+    }
+   ]
+  },
+  {
+   "id": "HC-017",
+   "kind": "EXCEPTION",
+   "topic": "Bar on dismissing charges needing reference",
+   "modality": "MUST_NOT",
+   "modality_basis": "RULE",
+   "verdict": "LAW_LATER_THAN_MANUAL",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The commanding officer is not to dismiss a charge which section 120(2) debars him from trying without reference to the superior authority named in that sub-section.",
+   "statement_sha256_16": "4d5ea283efeae7d6",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(2)",
+     "quote": "Provided that the commanding officer shall not dismiss a charge which he is"
+    },
+    {
+     "src": "AR",
+     "unit": "r.22(2)",
+     "quote": "debarred to try under sub-section (2) of section 120 without reference to superior authority"
+    }
+   ],
+   "judicial": [
+    {
+     "doc_id": "sc-2016-union-of-india-ors-2016insc495",
+     "line": 1616,
+     "quote": "from sub Rule 2 of the Rule 22 which mandates that CO shall not dismiss",
+     "effect": "RESTATES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:fdfb98e3d0155831",
+   "has_private_note": true,
+   "origin": [
+    "A-17",
+    "B-16"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R1_opus",
+     "defect": "VERDICT",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "9fb3357cadf9d702"
+    },
+    {
+     "reviewer": "R2_sonnet",
+     "defect": "VERDICT",
+     "severity": "LOW",
+     "confidence": "LOW",
+     "explanation_sha256_16": "f63cfb9fc8b73768"
+    }
+   ]
+  },
+  {
+   "id": "HC-018",
+   "kind": "CONDITION",
+   "topic": "Earlier dismissal of charge as a bar",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_WIDER_THAN_CITED_AUTHORITY",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "4bccb41bd893ca79",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r22:n4",
+    "mml:aa:s80:n4"
+   ],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.121",
+     "quote": "he shall not be liable to be tried again for the same offence by a court- martial or dealt with under the said sections."
+    }
+   ],
+   "judicial": [
+    {
+     "doc_id": "sc-1990-major-suresh-chand-mehra-1990insc347",
+     "line": 328,
+     "quote": "Rules. In view of this, Rule 22 does not come into play at all. Admit-",
+     "effect": "QUALIFIES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:05ebf95731f72043",
+   "has_private_note": true,
+   "origin": [
+    "A-19"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R1_opus",
+     "defect": "VERDICT",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "e3ea0e38a15a0ed5"
+    },
+    {
+     "reviewer": "R2_sonnet",
+     "defect": "JUDGMENT_EFFECT",
+     "severity": "LOW",
+     "confidence": "LOW",
+     "explanation_sha256_16": "e3c95485cf98bd05"
+    }
+   ]
+  },
+  {
+   "id": "HC-019",
+   "kind": "CONDITION",
+   "topic": "Charges under section 63 at the hearing",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "d818661c62b93ae7",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r22:n3"
+   ],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.63",
+     "quote": "is prejudicial to good order and military discipline"
+    },
+    {
+     "src": "AR",
+     "unit": "r.22(2)",
+     "quote": "the evidence does not show that an offence under the Act has been committed, and may do"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-20",
+    "B-19"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-020",
+   "kind": "CONDITION",
+   "topic": "Limitation to be considered at the hearing",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "cab29c93f508c575",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r22:n3",
+    "mml:aa:s80:n4"
+   ],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.122(1)",
+     "quote": "no trial by court-martial of any person subject to this Act for any offence shall be commenced after the expiration of a period of three years"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:b37372de3684d3ef",
+   "has_private_note": true,
+   "origin": [
+    "A-21"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-021",
+   "kind": "CONDITION",
+   "topic": "Starting point and exceptions of the limitation period",
+   "modality": "MUST_NOT",
+   "modality_basis": "STATUTE",
+   "verdict": "MANUAL_DIFFERS_FROM_STATUTE",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "7900700a4e88afac",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:aa:s80:n4"
+   ],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.122(1)",
+     "quote": "no trial by court-martial of any person subject to this Act for any offence shall be commenced after the expiration of a period of three years"
+    },
+    {
+     "src": "AA",
+     "unit": "s.122(1)(b)",
+     "quote": "the first day on which such offence comes to the knowledge of such person or authority, whichever is earlier"
+    },
+    {
+     "src": "AA",
+     "unit": "s.122(2)",
+     "quote": "The provisions of sub-section (1) shall not apply to a trial for an offence of desertion or fraudulent enrolment or for any of the offences mentioned in section 37."
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-22",
+    "B-21"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": {
+    "modality": [
+     "DEFINES",
+     "MUST_NOT"
+    ],
+    "verdict": [
+     "LAW_LATER_THAN_MANUAL",
+     "MANUAL_DIFFERS_FROM_STATUTE"
+    ]
+   },
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R1_opus",
+     "defect": "CONDITION_OR_SCOPE",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "bc16287b436d6551"
+    }
+   ]
+  },
+  {
+   "id": "HC-022",
+   "kind": "CONSEQUENCE",
+   "topic": "Time taken by hearing of charge and limitation",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Time spent on the hearing of charge, including repeated rounds of it, does not extend or suspend the three-year period for commencing a court-martial.",
+   "statement_sha256_16": "2b41495ccb3d4c1e",
+   "actor": "convening authority; commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.122(1)",
+     "quote": "no trial by court-martial of any person subject to this Act for any offence shall be commenced after the expiration of a period of three years"
+    }
+   ],
+   "judicial": [
+    {
+     "doc_id": "sc-2012-rajvir-singh-2012insc91",
+     "line": 1111,
+     "quote": "time but that too was spent in having more than one rounds of",
+     "effect": "APPLIES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "A-23"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-023",
+   "kind": "DUTY",
+   "topic": "Courses open after the hearing",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "If, after the hearing, the commanding officer thinks the charge should go on, he has to take one of four courses: summary disposal under section 80, reference to the proper superior military authority, adjournment to have the evidence written down, or (for an accused below warrant officer) an order for trial by summary court-martial.",
+   "statement_sha256_16": "e07a42e7703c92d5",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para13"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(3)",
+     "quote": "charge ought to be proceeded with, he shall within a reasonable time-"
+    }
+   ],
+   "judicial": [
+    {
+     "doc_id": "sc-1997-union-of-india-and-others-1997insc793",
+     "line": 573,
+     "quote": "he is of the opinion that the charge ought to be proceeded with, he has",
+     "effect": "RESTATES"
+    },
+    {
+     "doc_id": "hc-delhi-2015-w-p-c-350-2010-dlhc010077432010-1-2015-09-14",
+     "line": 303,
+     "quote": "hearing of the charge, there are four options open to the Commanding",
+     "effect": "RESTATES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-24",
+    "B-22"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R2_sonnet",
+     "defect": "CONDITION_OR_SCOPE",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "66d5a1bb9db17036"
+    }
+   ]
+  },
+  {
+   "id": "HC-024",
+   "kind": "CONDITION",
+   "topic": "Time for deciding after the hearing",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The choice among the four courses has to be made within a reasonable time.",
+   "statement_sha256_16": "8aa7e9d3005002a1",
+   "actor": "commanding officer",
+   "time_limit": "reasonable time (not defined in the rule)",
+   "form": null,
+   "manual": [
+    "mml:ar:r22:n5"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(3)",
+     "quote": "charge ought to be proceeded with, he shall within a reasonable time-"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-25"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-025",
+   "kind": "CONDITION",
+   "topic": "Manual guidance on speed of decision",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "37fe8c20ddbc68e5",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r22:n5"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(3)",
+     "quote": "charge ought to be proceeded with, he shall within a reasonable time-"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-26",
+    "B-23"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": {
+    "verdict": [
+     "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE",
+     "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE"
+    ]
+   },
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-026",
+   "kind": "PROCEDURE_STEP",
+   "topic": "Summary disposal under section 80: manner and form",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Where the commanding officer disposes of the case himself under section 80 he does so in the manner and form set out in Appendix III to the Rules.",
+   "statement_sha256_16": "a6ec804071a8bfc6",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": "Appendix III (the manual identifies the offence report in Part II of Appendix III)",
+   "manual": [
+    "mml:ar:r22:n11",
+    "mml:aa:s80:n3"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(3)",
+     "quote": "charge ought to be proceeded with, he shall within a reasonable time-"
+    },
+    {
+     "src": "AR",
+     "unit": "r.22(3)",
+     "quote": "dispose of the case under section 80 in accordance with the manner and"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-27"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-027",
+   "kind": "POWER",
+   "topic": "Persons within section 80",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "FOLLOWS_FROM_STATUTE_TEXT",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Section 80 allows a commanding officer (or other specified officer) to proceed only against a person who is not an officer, junior commissioned officer or warrant officer; so a commanding officer cannot punish an officer summarily under it.",
+   "statement_sha256_16": "4968f20bddb48e46",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r22:n7"
+   ],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.80",
+     "quote": "proceed against a person subject to this Act other wise than as an officer, junior commissioned officer or warrant officer"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-28"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-028",
+   "kind": "POWER",
+   "topic": "Reference to superior military authority after hearing",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "One course open after the hearing is to refer the case to the proper superior military authority.",
+   "statement_sha256_16": "1e6442cb98ec69fe",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r22:n13"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(3)",
+     "quote": "refer the case to the proper superior military authority; or"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:6a0423c16d1f1bf7",
+   "has_private_note": true,
+   "origin": [
+    "A-29",
+    "B-25"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-029",
+   "kind": "POWER",
+   "topic": "Adjournment to reduce evidence to writing",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "One course open after the hearing is to adjourn the case so that the evidence can be taken down in writing.",
+   "statement_sha256_16": "1110bfa78c3e4172",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para13",
+    "mml:p1:chIII:para15"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(3)",
+     "quote": "purpose of having the evidence reduced to writing;"
+    }
+   ],
+   "judicial": [
+    {
+     "doc_id": "sc-1997-union-of-india-and-others-1997insc793",
+     "line": 574,
+     "quote": "four options, one of which is to adjourn the case for the purposes of having",
+     "effect": "RESTATES"
+    },
+    {
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
+     "line": 466,
+     "quote": "recorded, that the Commanding Officer ordered the recording of summary",
+     "effect": "APPLIES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "A-30",
+    "B-26"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-030",
+   "kind": "POWER",
+   "topic": "Order for trial by summary court-martial",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "For an accused ranking below warrant officer, the commanding officer can order his trial by summary court-martial.",
+   "statement_sha256_16": "fc864fece5813c73",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para13"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(3)",
+     "quote": "below the rank of warrant officer, order his trial by"
+    },
+    {
+     "src": "AA",
+     "unit": "s.120(3)",
+     "quote": "A summary court-martial may try any person subject to this Act and under the command of the officer holding the court, except an officer, junior commissioned officer or warrant officer."
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "A-31",
+    "B-27"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-031",
+   "kind": "CONDITION",
+   "topic": "Offences needing reference before summary court-martial",
+   "modality": "MUST_NOT",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The offences that need reference are those punishable under sections 34, 37 and 69 and any offence against the officer holding the court; other offences can be tried by summary court-martial without reference.",
+   "statement_sha256_16": "dca435b5bc3de99f",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r22:n8"
+   ],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.120(2)",
+     "quote": "an officer holding a summary courtmartial shall not try without such reference any offence punishable under any of the sections 34, 37 and 69, or any offence against the officer holding the court."
+    }
+   ],
+   "judicial": [
+    {
+     "doc_id": "sc-2016-union-of-india-ors-2016insc495",
+     "line": 1612,
+     "quote": "restriction applies in cases other than Sections 34, 37, and 69 oftheAct",
+     "effect": "HOLDS"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "A-33",
+    "B-30"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R1_opus",
+     "defect": "CONDITION_OR_SCOPE",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "804cdd91d3383f40"
+    },
+    {
+     "reviewer": "R2_sonnet",
+     "defect": "CONDITION_OR_SCOPE",
+     "severity": "MEDIUM",
+     "confidence": "HIGH",
+     "explanation_sha256_16": "411fa92e5d76ed96"
+    }
+   ]
+  },
+  {
+   "id": "HC-032",
+   "kind": "EVIDENCE_REQUIREMENT",
+   "topic": "Recording the grave reason for trying without reference",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "CONFIRMED_BY_JUDGMENT",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Part I of the manual says the commanding officer certifies the grave reason when he tries a reference-offence at once; the rule itself speaks only of what he considers. The Supreme Court requires the case for departing from the reference requirement to be made out on the record.",
+   "statement_sha256_16": "0b510f4ccfce9ec5",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para13"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(3)",
+     "quote": "he considers that there is grave reason for immediate action"
+    }
+   ],
+   "judicial": [
+    {
+     "doc_id": "sc-2016-union-of-india-ors-2016insc495",
+     "line": 1629,
+     "quote": "observed. A case for non-adherence to this requirement must be made",
+     "effect": "HOLDS"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-34"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-033",
+   "kind": "CONSEQUENCE",
+   "topic": "Summary court-martial as the usual forum",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Part I of the manual treats summary court-martial as the ordinary class of court after remand. The Supreme Court (2016) has said summary court-martial is an exception, to be used only where a case for immediate action is made out, with reasons articulated or apparent from the record.",
+   "statement_sha256_16": "18039025d944a6df",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para17"
+   ],
+   "authority": [],
+   "judicial": [
+    {
+     "doc_id": "sc-2016-union-of-india-ors-2016insc495",
+     "line": 1887,
+     "quote": "an exception and it is imperative that a case must be made out for",
+     "effect": "HOLDS"
+    },
+    {
+     "doc_id": "sc-2016-union-of-india-ors-2016insc495",
+     "line": 1888,
+     "quote": "immediacy of action. The reasons to convene an SCM must be followed",
+     "effect": "HOLDS"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:17d2d3a09a441cfc",
+   "has_private_note": false,
+   "origin": [
+    "A-35"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-034",
+   "kind": "RELATIONSHIP",
+   "topic": "Summary of evidence before general or district court-martial",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "533618a0343ed8b6",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r22:n8",
+    "mml:p1:chIII:para13"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.24(1)",
+     "quote": "The evidence and statement (if any) taken down in writing in pursuance of rule 23"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-36"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R2_sonnet",
+     "defect": "VERDICT",
+     "severity": "MEDIUM",
+     "confidence": "LOW",
+     "explanation_sha256_16": "a0d3b2143d48846b"
+    }
+   ]
+  },
+  {
+   "id": "HC-035",
+   "kind": "RELATIONSHIP",
+   "topic": "Summary of evidence before sections 83-85 disposal",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "44c7b2d7895e299a",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r22:n8",
+    "mml:p1:chIII:para13"
+   ],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.83",
+     "quote": "may in the prescribed manner, proceed against an officer below the rank of a field officer, a junior commissioned officer or a warrant officer"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-37",
+    "B-44"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": {
+    "verdict": [
+     "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+     "MANUAL_INTERPRETATION_STATUTE_SILENT"
+    ]
+   },
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-036",
+   "kind": "RELATIONSHIP",
+   "topic": "Summary of evidence and immediate summary court-martial",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "FOLLOWS_FROM_RULE_TEXT",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "fafedaa893813037",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r22:n8"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(3)",
+     "quote": "purpose of having the evidence reduced to writing;"
+    },
+    {
+     "src": "AR",
+     "unit": "r.22(3)",
+     "quote": "below the rank of warrant officer, order his trial by"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:75a118681259ac52",
+   "has_private_note": true,
+   "origin": [
+    "A-38",
+    "B-45"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": {
+    "verdict": [
+     "FOLLOWS_FROM_RULE_TEXT",
+     "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE"
+    ]
+   },
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-037",
+   "kind": "PROCEDURE_STEP",
+   "topic": "Papers sent with an application to superior authority",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "dcf45a1d4837ce88",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para13",
+    "mml:p1:chIII:para17",
+    "mml:ar:r22:n9"
+   ],
+   "authority": [],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-39",
+    "B-46"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": {
+    "verdict": [
+     "MANUAL_INTERPRETATION_STATUTE_SILENT",
+     "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND"
+    ]
+   },
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-038",
+   "kind": "RIGHT",
+   "topic": "Election of trial by court-martial",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "FOLLOWS_FROM_STATUTE_TEXT",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "An accused has a right to choose trial by court-martial only where an authority acting under section 84 proposes forfeiture of seniority or of service for promotion; the election is made before the award.",
+   "statement_sha256_16": "2500cd0e9e15219b",
+   "actor": "accused",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r22:n10"
+   ],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.84",
+     "quote": "but subject to the right of the accused previous to the award to elect to be tried by a court-martial"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-40",
+    "B-47"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": {
+    "modality": [
+     "MAY",
+     "INTERPRETS"
+    ],
+    "modality_basis": [
+     "STATUTE",
+     "MANUAL_COMMENTARY"
+    ],
+    "verdict": [
+     "FOLLOWS_FROM_STATUTE_TEXT",
+     "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE"
+    ]
+   },
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-039",
+   "kind": "POWER",
+   "topic": "Whether any offence must go to court-martial",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "53031f80883b723d",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r22:n7"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(2)",
+     "quote": "Provided that the commanding officer shall not dismiss a charge which he is"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:7466213efd0ba9e0",
+   "has_private_note": true,
+   "origin": [
+    "A-41",
+    "B-41"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": {
+    "verdict": [
+     "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+     "MANUAL_INTERPRETATION_STATUTE_SILENT"
+    ]
+   },
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R1_opus",
+     "defect": "CONTRADICTING_LAW_IGNORED",
+     "severity": "LOW",
+     "confidence": "LOW",
+     "explanation_sha256_16": "e2ba3d6de9be5225"
+    },
+    {
+     "reviewer": "R2_sonnet",
+     "defect": "VERDICT",
+     "severity": "LOW",
+     "confidence": "LOW",
+     "explanation_sha256_16": "6bdf9dcfd15f5dce"
+    }
+   ]
+  },
+  {
+   "id": "HC-040",
+   "kind": "POWER",
+   "topic": "Framing other charges from the evidence taken",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "LAW_LATER_THAN_MANUAL",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "If the evidence taken under sub-rule (3) shows an offence different from the one under investigation, the commanding officer may frame suitable charges on that evidence together with the investigation of the original charge.",
+   "statement_sha256_16": "f421e7bd88280871",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(4)",
+     "quote": "officer may frame suitable charge(s) on the basis of the evidence so taken as well as the"
+    }
+   ],
+   "judicial": [
+    {
+     "doc_id": "hc-delhi-2020-w-p-c-4781-2012-dlhc011245922012-1-2020-01-28",
+     "line": 642,
+     "quote": "the framing of the second charge, inasmuch as it empowers the CO to frame",
+     "effect": "HOLDS"
+    },
+    {
+     "doc_id": "sc-1989-union-of-india-and-ors-1989insc332",
+     "line": 199,
+     "quote": "respondent 1 and the inquiry under rule 22 and the trial before",
+     "effect": "APPLIES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:df8c766de3a66f1c",
+   "has_private_note": true,
+   "origin": [
+    "A-42",
+    "B-31"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": {
+    "verdict": [
+     "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+     "LAW_LATER_THAN_MANUAL"
+    ]
+   },
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-041",
+   "kind": "CONSEQUENCE",
+   "topic": "Trial charge differing from charge heard",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "CONFIRMED_BY_JUDGMENT",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Where the hearing under rule 22 and the later court-martial concern the same facts, a difference in the section under which the allegation was described at the hearing causes no prejudice.",
+   "statement_sha256_16": "b2094cf97c71210c",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [],
+   "judicial": [
+    {
+     "doc_id": "sc-1989-union-of-india-and-ors-1989insc332",
+     "line": 197,
+     "quote": "A theft. It is, therefore, clear that no prejudice has been caused to",
+     "effect": "HOLDS"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-43"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-042",
+   "kind": "PROCEDURE_STEP",
+   "topic": "Hearing by another officer acting under section 80",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Where an officer other than the commanding officer proposes to act under section 80, sub-rules (1) to (3) of rule 22 are applied by that officer so far as applicable. The manual says rule 22 governs the company or squadron commander's preliminary investigation equally.",
+   "statement_sha256_16": "c762babe36418918",
+   "actor": "officer specified under s.80",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para12"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(4)",
+     "quote": "against an accused under Sec 80 of the Act, the provisions of sub-rules (1) to (3) of this rule"
+    },
+    {
+     "src": "AR",
+     "unit": "r.22(4)",
+     "quote": "shall, in so far as they are applicable, may be complied with by such officer."
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:314e9b750d1df3c3",
+   "has_private_note": true,
+   "origin": [
+    "A-44",
+    "B-32"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": {
+    "verdict": [
+     "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+     "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED"
+    ]
+   },
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R1_opus",
+     "defect": "UNIT",
+     "severity": "LOW",
+     "confidence": "HIGH",
+     "explanation_sha256_16": "9f3925d3c8705672"
+    },
+    {
+     "reviewer": "R2_sonnet",
+     "defect": "MODALITY",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "9865c8dd01f5588e"
+    }
+   ]
+  },
+  {
+   "id": "HC-043",
+   "kind": "POWER",
+   "topic": "Company commander disposing of minor cases",
+   "modality": "MAY",
+   "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
+   "verdict": "REGULATION_NOT_HELD",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "95c43c864e9d8ea6",
+   "actor": "squadron or company commander",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para12"
+   ],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.80",
+     "quote": "a commanding officer or such other officer as is, with the consent of the Central Government, specified by"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-45",
+    "B-33"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-044",
+   "kind": "CONDITION",
+   "topic": "Allocation of cases where accused in arrest",
+   "modality": "SHOULD",
+   "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
+   "verdict": "REGULATION_NOT_HELD",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "0639cc6ffcf2b692",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para12"
+   ],
+   "authority": [],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-46"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-045",
+   "kind": "RELATIONSHIP",
+   "topic": "Forum choice under concurrent jurisdiction",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Where a criminal court and a court-martial both have jurisdiction over the offence, the choice of forum lies with the officer commanding the army, corps, division or independent brigade (or other prescribed officer), not with the unit commanding officer hearing the charge.",
+   "statement_sha256_16": "ed38e94a9447f82b",
+   "actor": "officer named in s.125",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r22:n2"
+   ],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.125",
+     "quote": "it shall be in the discretion of the officer commanding the army, army corps, division or independent brigade in which the accused person is serving or such other officer as may be prescribed to decide before which court the proceedings shall be instituted"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-47"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-046",
+   "kind": "DUTY",
+   "topic": "Opinion on guilt during the investigation",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "774180d72ecb8109",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para14"
+   ],
+   "authority": [],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-48",
+    "B-38"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-047",
+   "kind": "PROCEDURE_STEP",
+   "topic": "When conduct sheets are looked at",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "42748392713c4357",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para14"
+   ],
+   "authority": [],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-49",
+    "B-39"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-048",
+   "kind": "DEFINITION",
+   "topic": "Entry without punishment",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "3c4141f87efd3fd9",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r22:n6"
+   ],
+   "authority": [],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:8a94db366f342005",
+   "has_private_note": true,
+   "origin": [
+    "A-50",
+    "B-40"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-049",
+   "kind": "CONSEQUENCE",
+   "topic": "Decision after hearing is the commanding officer's own",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Once the commanding officer, having heard the charge and considered the summary, has concluded under rule 24(1)(c) that no case is made out, a general court-martial cannot afterwards be convened on that charge; and a reference under rule 24(1)(b) has to be his own decision, not one dictated by a superior.",
+   "statement_sha256_16": "02de346b186f3205",
+   "actor": "commanding officer; convening authority",
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.24(1)",
+     "quote": "if he thinks it desirable, re-hear the case and either dismiss the charge or"
+    }
+   ],
+   "judicial": [
+    {
+     "doc_id": "hc-delhi-2008-w-p-c-142-2001-dlhc010192282001-1-2008-05-29",
+     "line": 594,
+     "quote": "there is no case, there can be no question of holding a GCM.",
+     "effect": "HOLDS"
+    },
+    {
+     "doc_id": "hc-delhi-2008-w-p-c-142-2001-dlhc010192282001-1-2008-05-29",
+     "line": 556,
+     "quote": "had to be of the own volition of the Commanding Officer and",
+     "effect": "HOLDS"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:6416f7fab47309e2",
+   "has_private_note": true,
+   "origin": [
+    "A-51",
+    "B-85"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-050",
+   "kind": "CONSEQUENCE",
+   "topic": "Effect of not following rules 22 to 24",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "CONFIRMED_BY_JUDGMENT",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The Supreme Court (1982) described rules 22 to 24 as mandatory for the persons to whom they applied, with invalidation of the inquiry as the consequence of not following them.",
+   "statement_sha256_16": "3b2d3f05b6eec574",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [],
+   "judicial": [
+    {
+     "doc_id": "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+     "line": 3384,
+     "quote": "datory that rules 22, 23 and 24 have to be followed and there is no",
+     "effect": "HOLDS"
+    },
+    {
+     "doc_id": "sc-1989-union-of-india-and-ors-1989insc332",
+     "line": 171,
+     "quote": "ing Officer seems to us to be a reasonable one. We do not think there",
+     "effect": "APPLIES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-52"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R1_opus",
+     "defect": "JUDGMENT_EFFECT",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "da2d9f7f20615cab"
+    },
+    {
+     "reviewer": "R2_sonnet",
+     "defect": "JUDGMENT_EFFECT",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "d44b33f31d5d7c3b"
+    }
+   ]
+  },
+  {
+   "id": "HC-051",
+   "kind": "CONSEQUENCE",
+   "topic": "Procedural defects at the pre-trial stage",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The Supreme Court has said, with reference to rules 22 to 25, that procedural defects do not affect the trial unless they are vital and substantial, and has looked at whether the accused took part in the summary without objection and whether prejudice was caused.",
+   "statement_sha256_16": "ea9599a11cc732dd",
+   "actor": "court",
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [],
+   "judicial": [
+    {
+     "doc_id": "sc-1997-union-of-india-and-others-1997insc793",
+     "line": 823,
+     "quote": "defects, unless those were vital and substantial, would not affect the trial.",
+     "effect": "RESTATES"
+    },
+    {
+     "doc_id": "sc-1983-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+     "line": 3483,
+     "quote": "procedure prescribed in rules 22, 23 and 24 is at a stage anterior to",
+     "effect": "HOLDS"
+    },
+    {
+     "doc_id": "sc-1989-union-of-india-and-ors-1989insc332",
+     "line": 197,
+     "quote": "theft. It is, therefore, clear that no prejudice has been caused to",
+     "effect": "APPLIES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:22b5006d64688c04",
+   "has_private_note": true,
+   "origin": [
+    "A-53",
+    "B-93"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": {
+    "modality": [
+     "CONSEQUENCE",
+     "INTERPRETS"
+    ],
+    "verdict": [
+     "CONFIRMED_BY_JUDGMENT",
+     "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL"
+    ]
+   },
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R1_opus",
+     "defect": "JUDGMENT_EFFECT",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "50633ef1dcc63ab9"
+    },
+    {
+     "reviewer": "R2_sonnet",
+     "defect": "JUDGMENT_EFFECT",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "1d7cbfa36821177f"
+    }
+   ]
+  },
+  {
+   "id": "HC-052",
+   "kind": "RELATIONSHIP",
+   "topic": "Nature of the stage in relation to trial",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "CONFIRMED_BY_JUDGMENT",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The procedure in rules 22 to 24 is a stage before trial; the order to hear a charge, record a summary or convene a court-martial is not itself the decision that affects liberty.",
+   "statement_sha256_16": "f0a34cf0ce8b6c9f",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [],
+   "judicial": [
+    {
+     "doc_id": "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+     "line": 3483,
+     "quote": "procedure prescribed in rules 22, 23 and 24 is at a stage anterior to",
+     "effect": "HOLDS"
+    },
+    {
+     "doc_id": "sc-2001-union-of-india-and-ors-2001insc492",
+     "line": 678,
+     "quote": "and 24 of the Army Rules, 1954. This is a hearing which precedes the Court",
+     "effect": "RESTATES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "A-54"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-053",
+   "kind": "DUTY",
+   "topic": "Whose evidence goes into the summary",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "At the adjourned hearing the evidence of the witnesses who appeared and gave evidence before the commanding officer, for or against the accused, and of any other person whose evidence appears relevant, has to be taken down in writing.",
+   "statement_sha256_16": "7b9cd2e86fbff5e8",
+   "actor": "commanding officer or officer directed by him",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para15",
+    "mml:ar:r23:n4"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.23(1)",
+     "quote": "other person whose evidence appears to be relevant, shall be taken down in writing in the"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-55",
+    "B-48"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-054",
+   "kind": "EXCEPTION",
+   "topic": "Omitting a witness heard at the hearing",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_WIDER_THAN_CITED_AUTHORITY",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "728d83c46c1891b5",
+   "actor": "officer taking the summary",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r23:n4"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.23(1)",
+     "quote": "other person whose evidence appears to be relevant, shall be taken down in writing in the"
+    },
+    {
+     "src": "AR",
+     "unit": "r.23(5)",
+     "quote": "purporting to be signed by him may be read to the accused and included in the summary of"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:078655325c6d5653",
+   "has_private_note": true,
+   "origin": [
+    "A-56",
+    "B-49"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-055",
+   "kind": "RIGHT",
+   "topic": "Presence of accused at taking of summary",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The evidence for the summary has to be taken down in the presence and hearing of the accused.",
+   "statement_sha256_16": "8a592d331dde8fbf",
+   "actor": "officer taking the summary",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para15"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.23(1)",
+     "quote": "other person whose evidence appears to be relevant, shall be taken down in writing in the"
+    },
+    {
+     "src": "AR",
+     "unit": "r.23(1)",
+     "quote": "presence and hearing of the accused before the commanding officer or such officer as he"
+    }
+   ],
+   "judicial": [
+    {
+     "doc_id": "hc-jkl-2020-lpasw-106-2008-jkhc020026312008-1-2020-05-06",
+     "line": 767,
+     "quote": "these persons were recorded in the presence of the appellant who was given",
+     "effect": "APPLIES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "A-57",
+    "B-51"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": {
+    "verdict": [
+     "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+     "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+    ]
+   },
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R1_opus",
+     "defect": "JUDGMENT_EFFECT",
+     "severity": "LOW",
+     "confidence": "LOW",
+     "explanation_sha256_16": "876cdf43f1211174"
+    }
+   ]
+  },
+  {
+   "id": "HC-056",
+   "kind": "POWER",
+   "topic": "Who takes down the summary",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The summary is taken before the commanding officer or before an officer whom he directs.",
+   "statement_sha256_16": "3cdeb9cdf30f146e",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para15",
+    "mml:ar:r23:n1"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.23(1)",
+     "quote": "presence and hearing of the accused before the commanding officer or such officer as he"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "A-58",
+    "B-52"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-057",
+   "kind": "CONDITION",
+   "topic": "Choice of the officer who takes the summary",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "7b66c7bf571451af",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r23:n1"
+   ],
+   "authority": [],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-59",
+    "B-53"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R2_sonnet",
+     "defect": "MODALITY",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "47b7a5c629344d82"
+    }
+   ]
+  },
+  {
+   "id": "HC-058",
+   "kind": "CONDITION",
+   "topic": "Timing of the adjourned hearing",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "54750cf42250dfc4",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r23:n1"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.23(1)",
+     "quote": "Where the case is adjourned for the purpose of having"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "A-60",
+    "B-55"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": {
+    "verdict": [
+     "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE",
+     "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND"
+    ]
+   },
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-059",
+   "kind": "CONDITION",
+   "topic": "Authority competent to order a summary of evidence",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "518bb5e714ca2432",
+   "actor": "commanding officer of the accused",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r23:n1"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(3)",
+     "quote": "purpose of having the evidence reduced to writing;"
+    },
+    {
+     "src": "AR",
+     "unit": "r.23(1)",
+     "quote": "presence and hearing of the accused before the commanding officer or such officer as he"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:db653af5ff9b6206",
+   "has_private_note": true,
+   "origin": [
+    "A-61",
+    "B-54"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-060",
+   "kind": "RIGHT",
+   "topic": "Cross-examination when the summary is taken",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The accused is entitled to put to any witness in cross-examination such questions as he thinks fit.",
+   "statement_sha256_16": "c1955fee18d2ed27",
+   "actor": "accused",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para15",
+    "mml:ar:r23:n5"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.23(2)",
+     "quote": "The accused may put in cross-examination such question as he thinks fit to any"
+    }
+   ],
+   "judicial": [
+    {
+     "doc_id": "hc-jkl-2020-lpasw-106-2008-jkhc020026312008-1-2020-05-06",
+     "line": 791,
+     "quote": "every witness but of his own volition, he declined to cross-examine the",
+     "effect": "APPLIES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "A-62",
+    "B-56"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": {
+    "verdict": [
+     "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+     "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+    ]
+   },
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-061",
+   "kind": "CONDITION",
+   "topic": "Scope of questions the accused can put",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_DIFFERS_FROM_RULE",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "c66aab8d77b9c2f2",
+   "actor": "officer taking the summary",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r23:n5"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.23(2)",
+     "quote": "The accused may put in cross-examination such question as he thinks fit to any"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:413d7464af3a3137",
+   "has_private_note": true,
+   "origin": [
+    "A-63",
+    "B-57"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-062",
+   "kind": "PROCEDURE_STEP",
+   "topic": "Recording the cross-examination",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The accused's questions and the answers to them have to be added to the recorded evidence.",
+   "statement_sha256_16": "b118686bedb33ec5",
+   "actor": "officer taking the summary",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r23:n5"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.23(2)",
+     "quote": "witness, and the questions together with the answers thereto shall be added to the evidence"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "A-64",
+    "B-58"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-063",
+   "kind": "PROCEDURE_STEP",
+   "topic": "Noting that cross-examination was declined",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "f60badaa1bc62176",
+   "actor": "officer taking the summary",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r23:n5"
+   ],
+   "authority": [],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-65",
+    "B-59"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-064",
+   "kind": "PROCEDURE_STEP",
+   "topic": "Reading over and signing of each witness's evidence",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Each witness's evidence, once taken down, has to be read over to that witness and signed by him; a witness who cannot write his name attests it by a mark, which is witnessed.",
+   "statement_sha256_16": "37fffb5f80122b2a",
+   "actor": "officer taking the summary; witness",
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.23(3)",
+     "quote": "when taken down, shall be read over to him, and shall be signed by him, or if he cannot"
+    },
+    {
+     "src": "AR",
+     "unit": "r.23(3)",
+     "quote": "write his name shall be attested by the mark and witnessed as a token of the correctness of"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:4e0666a939a5b2a1",
+   "has_private_note": true,
+   "origin": [
+    "A-66",
+    "B-60"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-065",
+   "kind": "PROCEDURE_STEP",
+   "topic": "Recording the statement of the accused",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Any statement the accused then makes has to be taken down and read over to him.",
+   "statement_sha256_16": "fce00985791aebb3",
+   "actor": "officer taking the summary",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para15"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.23(3)",
+     "quote": "may be given in evidence”.  Any statement thereupon made by the accused shall be taken"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-68",
+    "B-63"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-066",
+   "kind": "RIGHT",
+   "topic": "Defence witnesses at the summary of evidence",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "After his statement the accused is entitled to call his witnesses, including witnesses to character if he wishes.",
+   "statement_sha256_16": "b5877f3f48524e6f",
+   "actor": "accused",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r23:n8"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.23(3)",
+     "quote": "then call his witnesses, including if he so desires, any witnesses as to character."
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "A-70",
+    "B-69"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-067",
+   "kind": "CONDITION",
+   "topic": "Defence witnesses heard earlier by the commanding officer",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "314545287c729db6",
+   "actor": "accused",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r23:n8"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.23(1)",
+     "quote": "evidence before the commanding officer, whether against or for the accused, and of any"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:4494f01eb95af2b7",
+   "has_private_note": false,
+   "origin": [
+    "A-71",
+    "B-70"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": {
+    "verdict": [
+     "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+     "MANUAL_INTERPRETATION_STATUTE_SILENT"
+    ]
+   },
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-068",
+   "kind": "CONDITION",
+   "topic": "Timing and repetition of the caution",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "418c54281b6cf6aa",
+   "actor": "officer taking the summary",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r23:n6"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.23(3)",
+     "quote": "the evidence recorded.  After all the evidence against the accused has been recorded, the"
+    }
+   ],
+   "judicial": [
+    {
+     "doc_id": "sc-2008-bachan-singh-2008insc801",
+     "line": 809,
+     "quote": "ing Summary of Evidence. It appears from the record that sec-",
+     "effect": "APPLIES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:0de60b1c736bf237",
+   "has_private_note": true,
+   "origin": [
+    "A-72",
+    "B-66"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": {
+    "verdict": [
+     "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+     "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND"
+    ]
+   },
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R2_sonnet",
+     "defect": "JUDGMENT_EFFECT",
+     "severity": "LOW",
+     "confidence": "LOW",
+     "explanation_sha256_16": "7c293b48cd7a3d51"
+    }
+   ]
+  },
+  {
+   "id": "HC-069",
+   "kind": "EVIDENCE_REQUIREMENT",
+   "topic": "Independent witness to caution and statement",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "555082e05e5c8ba9",
+   "actor": "officer taking the summary",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r23:n6"
+   ],
+   "authority": [],
+   "judicial": [
+    {
+     "doc_id": "hc-jkl-2020-lpasw-106-2008-jkhc020026312008-1-2020-05-06",
+     "line": 778,
+     "quote": "presence of independent witnesses, Subedar Ram Kunawar. The caution in",
+     "effect": "APPLIES"
+    },
+    {
+     "doc_id": "sc-2015-om-prakash-2015insc491",
+     "line": 841,
+     "quote": "supported by Risaldar Rajesh Kumar, CW2. Despite roving",
+     "effect": "APPLIES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-73",
+    "B-68"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-070",
+   "kind": "EVIDENCE_REQUIREMENT",
+   "topic": "Use at trial of statement in summary",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "A statement made by the accused at the summary of evidence, recorded with the safeguards of rule 23, can be proved at the court-martial and relied on.",
+   "statement_sha256_16": "cb91ed1febdc75c5",
+   "actor": "court-martial",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r23:n7"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.23(3)",
+     "quote": "may be given in evidence”.  Any statement thereupon made by the accused shall be taken"
+    }
+   ],
+   "judicial": [
+    {
+     "doc_id": "sc-2015-om-prakash-2015insc491",
+     "line": 800,
+     "quote": "said proceeding, all the safeguards were followed. The",
+     "effect": "APPLIES"
+    },
+    {
+     "doc_id": "sc-2015-om-prakash-2015insc491",
+     "line": 850,
+     "quote": "recorded under Rule 23 of the Rules and how the testimony of",
+     "effect": "APPLIES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-74"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-071",
+   "kind": "CONDITION",
+   "topic": "Voluntariness of the accused's statement",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "b24a6dd8eac677ec",
+   "actor": "court-martial",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r23:n7"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.23(3)",
+     "quote": "but he will not be cross-examined upon"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:5d8a3dcc69a8284b",
+   "has_private_note": true,
+   "origin": [
+    "A-75",
+    "B-65"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-072",
+   "kind": "PROCEDURE_STEP",
+   "topic": "Language of the summary",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The evidence and any statement of the accused have to be recorded in English, and interpreted to a witness or accused who does not understand English in a language he does.",
+   "statement_sha256_16": "6a135647183c1ec3",
+   "actor": "officer taking the summary",
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.23(4)",
+     "quote": "The evidence of the witnesses and the statement (if any) of the accused shall be"
+    },
+    {
+     "src": "AR",
+     "unit": "r.23(4)",
+     "quote": "interpreted to him in a language which he understands."
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-76",
+    "B-73"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-073",
+   "kind": "POWER",
+   "topic": "Summoning a civilian witness for the summary",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "A witness who is not subject to military law can be summoned to attend the taking of the summary by an order under the hand of the commanding officer of the accused.",
+   "statement_sha256_16": "75a5d5d415fec1b1",
+   "actor": "commanding officer of the accused",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para15",
+    "mml:ar:r23:n12"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.23(6)",
+     "quote": "Any witness who is not subject to military law may be summoned to attend by order"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "A-79"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-074",
+   "kind": "PROCEDURE_STEP",
+   "topic": "Form of summons",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The summons is in the form given in Appendix III to the Rules.",
+   "statement_sha256_16": "fa7104e82bb06061",
+   "actor": "commanding officer of the accused",
+   "time_limit": null,
+   "form": "Appendix III (the manual specifies Part III of that Appendix)",
+   "manual": [
+    "mml:ar:r23:n12"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.23(6)",
+     "quote": "under the hand of the commanding officer of the accused.  The summons shall be in the"
+    },
+    {
+     "src": "AR",
+     "unit": "r.23(6)",
+     "quote": "form provided in Appendix III."
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-80",
+    "B-37"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-075",
+   "kind": "EVIDENCE_REQUIREMENT",
+   "topic": "Oath at the summary of evidence",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "a1976f3bf36ff0d8",
+   "actor": "officer taking the summary",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para15",
+    "mml:ar:r23:n2"
+   ],
+   "authority": [],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:9a0cff3e4ae60e97",
+   "has_private_note": true,
+   "origin": [
+    "A-81"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-076",
+   "kind": "RIGHT",
+   "topic": "Counsel at the summary of evidence",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "9632fe784c95497a",
+   "actor": "accused",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r23:n3"
+   ],
+   "authority": [],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:946297af1db9b76e",
+   "has_private_note": true,
+   "origin": [
+    "A-82",
+    "B-71"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-077",
+   "kind": "PROCEDURE_STEP",
+   "topic": "Content of what is written down",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "99fe1f18fc2c98ef",
+   "actor": "officer taking the summary",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r23:n4",
+    "mml:p1:chIII:para16"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.23(1)",
+     "quote": "other person whose evidence appears to be relevant, shall be taken down in writing in the"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-83",
+    "B-72"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": {
+    "verdict": [
+     "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+     "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND"
+    ]
+   },
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-078",
+   "kind": "EXCEPTION",
+   "topic": "Suspension of rules 23 and 24",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "1e63844fd410b9c5",
+   "actor": "convening officer or senior officer on the spot",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r23:n13",
+    "mml:ar:r24:n2"
+   ],
+   "authority": [],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:d27979439fefa162",
+   "has_private_note": true,
+   "origin": [
+    "A-84"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R1_opus",
+     "defect": "CONTRADICTING_LAW_IGNORED",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "fcbca7a3f8f113ad"
+    },
+    {
+     "reviewer": "R2_sonnet",
+     "defect": "VERDICT",
+     "severity": "MEDIUM",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "395fc1633556fb17"
+    }
+   ]
+  },
+  {
+   "id": "HC-079",
+   "kind": "DEFINITION",
+   "topic": "Meaning of summary of evidence",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The summary of evidence is the evidence, together with any statement of the accused, taken down in writing under rule 23.",
+   "statement_sha256_16": "2bc92ff3e8a01ccb",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r23:n1"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.24(1)",
+     "quote": "The evidence and statement (if any) taken down in writing in pursuance of rule 23"
+    },
+    {
+     "src": "AR",
+     "unit": "r.24(1)",
+     "quote": "(hereinafter referred to as the “summary of evidence”), shall be considered by the"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "A-85",
+    "B-79"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-080",
+   "kind": "DUTY",
+   "topic": "Consideration of the summary by the commanding officer",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The commanding officer has to consider the summary of evidence.",
+   "statement_sha256_16": "cc4dafb6c3a86f47",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para17"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.24(1)",
+     "quote": "(hereinafter referred to as the “summary of evidence”), shall be considered by the"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-86"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-081",
+   "kind": "DUTY",
+   "topic": "Courses open after considering the summary",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Having considered the summary, the commanding officer has to do one of three things: remand the accused for trial by court-martial, refer the case to the proper superior military authority, or, if he thinks it desirable, re-hear the case and then dismiss the charge or dispose of it summarily.",
+   "statement_sha256_16": "90078cbbd5326c48",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para17"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.24(1)",
+     "quote": "commanding officer, who thereupon shall either -"
+    }
+   ],
+   "judicial": [
+    {
+     "doc_id": "hc-delhi-2015-w-p-c-350-2010-dlhc010077432010-1-2015-09-14",
+     "line": 322,
+     "quote": "be considered by the Commanding Officer who at that stage has again three",
+     "effect": "RESTATES"
+    },
+    {
+     "doc_id": "sc-1997-union-of-india-and-others-1997insc793",
+     "line": 579,
+     "quote": "evidence and statement taken down in writing shall either remand the",
+     "effect": "RESTATES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "A-87",
+    "B-80"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-082",
+   "kind": "POWER",
+   "topic": "Summary court-martial after re-hearing",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "a01154269a695928",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r24:n3"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.24(1)(c)",
+     "quote": "if he thinks it desirable, re-hear the case and either dismiss the charge or"
+    },
+    {
+     "src": "AR",
+     "unit": "r.24(1)(a)",
+     "quote": "remand the accused for trial by a court-martial: or"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-88",
+    "B-84"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": {
+    "modality": [
+     "MAY",
+     "INTERPRETS"
+    ],
+    "modality_basis": [
+     "RULE",
+     "MANUAL_COMMENTARY"
+    ],
+    "verdict": [
+     "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+     "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE"
+    ]
+   },
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R2_sonnet",
+     "defect": "VERDICT",
+     "severity": "LOW",
+     "confidence": "LOW",
+     "explanation_sha256_16": "6a35f0a53f881863"
+    }
+   ]
+  },
+  {
+   "id": "HC-083",
+   "kind": "PROCEDURE_STEP",
+   "topic": "Comparing summary with evidence at hearing",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "bf370cf0253dd771",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para17",
+    "mml:ar:r24:n3"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.24(1)",
+     "quote": "if he thinks it desirable, re-hear the case and either dismiss the charge or"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "A-89",
+    "B-86"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": {
+    "verdict": [
+     "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE",
+     "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND"
+    ]
+   },
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-084",
+   "kind": "DUTY",
+   "topic": "Steps after remand for court-martial",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Where the accused is remanded for court-martial, the commanding officer has, without unnecessary delay, either to assemble a summary court-martial (after any necessary reference to the officer empowered to convene a district or, on active service, summary general court-martial) or to apply to the proper military authority to convene a court-martial.",
+   "statement_sha256_16": "fc7db74f3294aea3",
+   "actor": "commanding officer",
+   "time_limit": "without unnecessary delay",
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para17",
+    "mml:ar:r24:n6"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.24(2)",
+     "quote": "If the accused is remanded for trial by a court-martial, the commanding officer shall"
+    },
+    {
+     "src": "AR",
+     "unit": "r.24(2)",
+     "quote": "without unnecessary delay either assemble a summary court martial (after referring to the"
+    }
+   ],
+   "judicial": [
+    {
+     "doc_id": "sc-1997-union-of-india-and-others-1997insc793",
+     "line": 580,
+     "quote": "accused for trial by court martial and in that case apply to the proper",
+     "effect": "RESTATES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "A-90",
+    "B-87"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-085",
+   "kind": "PROCEDURE_STEP",
+   "topic": "Warning the accused for trial",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "3370ccfa97875807",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r24:n6"
+   ],
+   "authority": [],
+   "judicial": [
+    {
+     "doc_id": "hc-delhi-2015-w-p-c-350-2010-dlhc010077432010-1-2015-09-14",
+     "line": 370,
+     "quote": "his arraignment shall not be less than ninety-six hours. Sub rule (2) also",
+     "effect": "RESTATES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-91",
+    "B-89"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-086",
+   "kind": "PROCEDURE_STEP",
+   "topic": "Plans and translations with the summary",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "0eddaa52d6fea234",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r24:n4",
+    "mml:ar:r24:n5"
+   ],
+   "authority": [],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "A-92",
+    "B-90"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-087",
+   "kind": "RELATIONSHIP",
+   "topic": "Use of the summary of evidence at trial",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "9e2a04b744614b50",
+   "actor": "convening officer; court-martial",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para18"
+   ],
+   "authority": [],
+   "judicial": [
+    {
+     "doc_id": "sc-2001-union-of-india-and-ors-2001insc492",
+     "line": 678,
+     "quote": "and 24 of the Army Rules, 1954. This is a hearing which precedes the Court",
+     "effect": "RESTATES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:ba06608713106c37",
+   "has_private_note": true,
+   "origin": [
+    "A-93",
+    "B-91"
+   ],
+   "extractors": 2,
+   "extractor_disagreement": null,
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R1_opus",
+     "defect": "JUDGMENT_EFFECT",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "25c820bdf59c14a2"
+    },
+    {
+     "reviewer": "R2_sonnet",
+     "defect": "JUDGMENT_EFFECT",
+     "severity": "MEDIUM",
+     "confidence": "HIGH",
+     "explanation_sha256_16": "dd9c175e72c80080"
+    }
+   ]
+  },
+  {
+   "id": "HC-088",
+   "kind": "DUTY",
+   "topic": "Report of detention beyond forty-eight hours",
+   "modality": "MUST",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Where a person is kept in custody past forty-eight hours, the commanding officer has to report the case and the reason to the general or other officer to whom an application to convene a general or district court-martial for that person would go.",
+   "statement_sha256_16": "8887984445fbb787",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para10"
+   ],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.102(2)",
+     "quote": "shall be reported by the commanding officer to the general or other officer to whom application would be made to convene a general or district court- martial for the trial of the person charged"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "B-03"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-089",
+   "kind": "CONSEQUENCE",
+   "topic": "Offence of not bringing a case for investigation",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "A person subject to the Act who needlessly keeps another in arrest or confinement without bringing him to trial, or who fails to bring his case before the proper authority for investigation, commits an offence triable by court-martial and punishable with imprisonment up to two years.",
+   "statement_sha256_16": "93a3bc5afca030c7",
+   "actor": "any person subject to the Act",
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.50(a)",
+     "quote": "unnecessarily detains a person in arrest or confinement without bringing him to trial, or fails to bring his case before the proper authority for investigation"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "B-04"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-090",
+   "kind": "PROCEDURE_STEP",
+   "topic": "Commanding officer inviting the defence",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "7dea0fea53b28d06",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para13"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(1)",
+     "quote": "any witness against him, and to call such witness and make such statement as may be"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:793c9efbe3102a21",
+   "has_private_note": true,
+   "origin": [
+    "B-08"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-091",
+   "kind": "PROCEDURE_STEP",
+   "topic": "Telling the accused the charge; witnesses heard",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "76f6a51741e9b8e9",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para13"
+   ],
+   "authority": [],
+   "judicial": [
+    {
+     "doc_id": "sc-1997-union-of-india-and-others-1997insc793",
+     "line": 815,
+     "quote": "Respondent has been unable to show if there was any non- compliance with",
+     "effect": "APPLIES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:72fe10077bc4a053",
+   "has_private_note": true,
+   "origin": [
+    "B-09"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R1_opus",
+     "defect": "JUDGMENT_EFFECT",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "ed1d1a14318b13e5"
+    },
+    {
+     "reviewer": "R2_sonnet",
+     "defect": "JUDGMENT_EFFECT",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "204500568dcf8045"
+    }
+   ]
+  },
+  {
+   "id": "HC-092",
+   "kind": "CONDITION",
+   "topic": "Earlier acquittal, conviction or summary disposal",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "4426a52ec113dc77",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r22:n4",
+    "mml:aa:s80:n4"
+   ],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.121",
+     "quote": "he shall not be liable to be tried again for the same offence by a court- martial or dealt with under the said sections"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:415ff2ce552119d2",
+   "has_private_note": true,
+   "origin": [
+    "B-17"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-093",
+   "kind": "CONDITION",
+   "topic": "Earlier dismissal of the charge as a bar",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_WIDER_THAN_CITED_AUTHORITY",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "421725006dda6c58",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r22:n4",
+    "mml:aa:s80:n4"
+   ],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.121",
+     "quote": "has been dealt with under any of the sections 80, 83, 84 and 85"
+    }
+   ],
+   "judicial": [
+    {
+     "doc_id": "sc-1990-major-suresh-chand-mehra-1990insc347",
+     "line": 329,
+     "quote": "tedly, the said inquiry by Col. Satbir Singh was not a trial by criminal",
+     "effect": "APPLIES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:caf8bb1418345aca",
+   "has_private_note": true,
+   "origin": [
+    "B-18"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R1_opus",
+     "defect": "VERDICT",
+     "severity": "MEDIUM",
+     "confidence": "HIGH",
+     "explanation_sha256_16": "17cc4a54617e992f"
+    }
+   ]
+  },
+  {
+   "id": "HC-094",
+   "kind": "CONDITION",
+   "topic": "Limitation considered at the hearing",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "af07522740eed70a",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r22:n3"
+   ],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.122(1)",
+     "quote": "no trial by court-martial of any person subject to this Act for any offence shall be commenced after the expiration of a period of three years"
+    }
+   ],
+   "judicial": [
+    {
+     "doc_id": "sc-2012-rajvir-singh-2012insc91",
+     "line": 1112,
+     "quote": "hearing of the charges in terms of rule 22 with the result that",
+     "effect": "APPLIES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:204b8ca69fcb412e",
+   "has_private_note": true,
+   "origin": [
+    "B-20"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R2_sonnet",
+     "defect": "JUDGMENT_EFFECT",
+     "severity": "LOW",
+     "confidence": "LOW",
+     "explanation_sha256_16": "7f4ae4dff795699e"
+    }
+   ]
+  },
+  {
+   "id": "HC-095",
+   "kind": "POWER",
+   "topic": "Summary disposal under section 80 after hearing",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "One course open after the hearing is to dispose of the case under s.80, following the manner and form in Appendix III. Section 80 reaches only those who are not officers, JCOs or warrant officers.",
+   "statement_sha256_16": "e7858d1d27215d04",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": "Appendix III (the s.80 note identifies the offence report in Part II of that Appendix)",
+   "manual": [
+    "mml:p1:chIII:para13",
+    "mml:ar:r22:n11",
+    "mml:aa:s80:n3"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(3)(a)",
+     "quote": "dispose of the case under section 80 in accordance with the manner and"
+    },
+    {
+     "src": "AA",
+     "unit": "s.80",
+     "quote": "may, in the prescribed manner, proceed against a person subject to this Act other wise than as an officer, junior commissioned officer or warrant officer"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "B-24"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-096",
+   "kind": "EVIDENCE_REQUIREMENT",
+   "topic": "Certifying grave reason for immediate action",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "0b19d8c33a25f5c6",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para13"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(3)",
+     "quote": "he considers that there is grave reason for immediate action"
+    }
+   ],
+   "judicial": [
+    {
+     "doc_id": "sc-2016-union-of-india-ors-2016insc495",
+     "line": 1629,
+     "quote": "observed. A case for non-adherence to this requirement must be made",
+     "effect": "HOLDS"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:a91f7bb7d6e387f1",
+   "has_private_note": true,
+   "origin": [
+    "B-29"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-097",
+   "kind": "CONDITION",
+   "topic": "Oath at the hearing and at the summary",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "951992b0174c198f",
+   "actor": "commanding officer; officer taking the summary",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r22:n1",
+    "mml:ar:r23:n2",
+    "mml:aa:s80:n3",
+    "mml:p1:chIII:para15"
+   ],
+   "authority": [],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:32dd89d304d31077",
+   "has_private_note": true,
+   "origin": [
+    "B-34"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-098",
+   "kind": "EXCEPTION",
+   "topic": "Commanding officer and summary punishment of officers",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "1e97542198f67427",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r22:n7"
+   ],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.80",
+     "quote": "other wise than as an officer, junior commissioned officer or warrant officer"
+    },
+    {
+     "src": "AA",
+     "unit": "s.85",
+     "quote": "may, in the prescribed manner, proceed against a junior commissioned officer who is charged with an offence under this Act"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:110e7db5509ecf02",
+   "has_private_note": true,
+   "origin": [
+    "B-42"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-099",
+   "kind": "RELATIONSHIP",
+   "topic": "Hand-over to summary disposal by higher authority",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Charges against officers below field rank, junior commissioned officers and warrant officers may be dealt with summarily by a commander of at least brigade level under s.83, and against officers below lieutenant-colonel, junior commissioned officers and warrant officers by a commander of at least area level or an officer empowered to convene a general court-martial under s.84.",
+   "statement_sha256_16": "b4c74dc2cc831cf1",
+   "actor": "superior authority under ss.83 and 84",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para13",
+    "mml:ar:r22:n8"
+   ],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.83",
+     "quote": "proceed against an officer below the rank of a field officer, a junior commissioned officer or a warrant officer"
+    },
+    {
+     "src": "AA",
+     "unit": "s.84",
+     "quote": "proceed against an officer below the rank of lieutenant-colonel, a junior commissioned officer or a warrant officer"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "B-43"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-100",
+   "kind": "CONDITION",
+   "topic": "Witnesses not heard by the commanding officer",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_DIFFERS_FROM_RULE",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "4a2970632d147f97",
+   "actor": "officer taking the summary",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r23:n4",
+    "mml:p1:chIII:para15"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.23(1)",
+     "quote": "other person whose evidence appears to be relevant, shall be taken down in writing in the"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "B-50"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-101",
+   "kind": "DEFINITION",
+   "topic": "Wording of the caution in the held text",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The held text of the caution reads that the accused is 'obliged to say anything unless you wish to do so'. Read literally this says the opposite of a caution against self-incrimination and looks like a dropped negative in the held edition.",
+   "statement_sha256_16": "c57f46926aafe739",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r23:n6"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.23(3)",
+     "quote": "anything unless you wish to do so, but whatever you say will be taken down in writing and"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:9966bbbada98de91",
+   "has_private_note": true,
+   "origin": [
+    "B-62"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R2_sonnet",
+     "defect": "VERDICT",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "ae4496d920d760ad"
+    }
+   ]
+  },
+  {
+   "id": "HC-102",
+   "kind": "EVIDENCE_REQUIREMENT",
+   "topic": "Recording that the caution was given",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "ed90c3a6fd76be14",
+   "actor": "officer taking the summary",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r23:n6"
+   ],
+   "authority": [],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "B-67"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-103",
+   "kind": "EVIDENCE_REQUIREMENT",
+   "topic": "Certificate for accepting a written statement",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The opinion that attendance cannot readily be procured is to be certified in writing by the officer taking the summary.",
+   "statement_sha256_16": "3cfb952a57cf407d",
+   "actor": "officer taking the summary",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para15",
+    "mml:ar:r23:n9"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.23(5)",
+     "quote": "attendance of any witness cannot in the opinion of the officer taking the summary (to be"
+    },
+    {
+     "src": "AR",
+     "unit": "r.23(5)",
+     "quote": "certified by him in writing, be readily procured, a written statement of his evidence"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:952dd944d27e0913",
+   "has_private_note": true,
+   "origin": [
+    "B-75"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-104",
+   "kind": "PROCEDURE_STEP",
+   "topic": "Prosecution witness not in the summary",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "784c181a7dabac53",
+   "actor": "prosecution; convening authority",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r23:n11"
+   ],
+   "authority": [],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "B-77"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-105",
+   "kind": "EXCEPTION",
+   "topic": "Rule 36 dispensation of rules 23, 24",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "e877c6c5c532e982",
+   "actor": "authority named in AR 36",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r23:n13",
+    "mml:ar:r24:n2"
+   ],
+   "authority": [],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:9172611ae7a9b210",
+   "has_private_note": true,
+   "origin": [
+    "B-78"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R1_opus",
+     "defect": "CONTRADICTING_LAW_IGNORED",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "bd079886a3d757dd"
+    },
+    {
+     "reviewer": "R2_sonnet",
+     "defect": "CONTRADICTING_LAW_IGNORED",
+     "severity": "MEDIUM",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "2e63f13dcff30f4c"
+    }
+   ]
+  },
+  {
+   "id": "HC-106",
+   "kind": "POWER",
+   "topic": "Remand for trial by court-martial",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "After considering the summary the commanding officer may remand the accused for trial by a court-martial.",
+   "statement_sha256_16": "41aeea36265a6e65",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para17"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.24(1)(a)",
+     "quote": "remand the accused for trial by a court-martial: or"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "B-81"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-107",
+   "kind": "POWER",
+   "topic": "Reference to superior authority after the summary",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "After considering the summary the commanding officer may refer the case to the proper superior military authority.",
+   "statement_sha256_16": "0cff7a366ff2feb6",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para17"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.24(1)(b)",
+     "quote": "refer to case to the proper superior military authority; or"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "B-82"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-108",
+   "kind": "POWER",
+   "topic": "Re-hearing after the summary",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "If he thinks it desirable, the commanding officer may re-hear the case after the summary and then either dismiss the charge or dispose of it summarily.",
+   "statement_sha256_16": "326bcaf42629265a",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para17",
+    "mml:ar:r24:n3"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.24(1)(c)",
+     "quote": "if he thinks it desirable, re-hear the case and either dismiss the charge or"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:b8d69c836e2207db",
+   "has_private_note": true,
+   "origin": [
+    "B-83"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-109",
+   "kind": "CONDITION",
+   "topic": "Choice of class of court-martial",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "b54a30a45f1d6ee5",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:p1:chIII:para17"
+   ],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.120(1)",
+     "quote": "a summary court-martial may try any offence punishable under this Act"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "B-88"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R2_sonnet",
+     "defect": "CONTRADICTING_LAW_IGNORED",
+     "severity": "MEDIUM",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "c0d3c5b2e1712990"
+    }
+   ]
+  },
+  {
+   "id": "HC-110",
+   "kind": "CONSEQUENCE",
+   "topic": "Mandatory character of rules 22 to 24",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The Supreme Court held that for persons subject to the Act other than officers (as the Rules then stood) rules 22, 23 and 24 have to be followed, on pain of invalidity of the inquiry.",
+   "statement_sha256_16": "1a3d54cf239075db",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [],
+   "judicial": [
+    {
+     "doc_id": "sc-1983-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+     "line": 3384,
+     "quote": "datory that rules 22, 23 and 24 have to be followed and there is no",
+     "effect": "HOLDS"
+    },
+    {
+     "doc_id": "sc-1989-union-of-india-and-ors-1989insc332",
+     "line": 172,
+     "quote": "is any justification to set aside the order of the High Court so far as",
+     "effect": "APPLIES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:5c35b2540fdb1f21",
+   "has_private_note": true,
+   "origin": [
+    "B-92"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-111",
+   "kind": "RELATIONSHIP",
+   "topic": "Court of inquiry not a precondition",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The Supreme Court has held that the Rules do not require a court of inquiry to be held in every case before a summary of evidence is recorded or a court-martial convened.",
+   "statement_sha256_16": "8faece17397519da",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [],
+   "judicial": [
+    {
+     "doc_id": "sc-1997-union-of-india-and-others-1997insc793",
+     "line": 855,
+     "quote": "does not mandate that a court of inquiry must invariably be set up in each",
+     "effect": "HOLDS"
+    },
+    {
+     "doc_id": "sc-1983-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+     "line": 3658,
+     "quote": "the procedure prescribed for the courts of inquiry, Rule 180 cannot",
+     "effect": "HOLDS"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "B-94"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "ai_review_flags": []
+  },
+  {
+   "id": "HC-112",
+   "kind": "RELATIONSHIP",
+   "topic": "Army Order 70/84 against court of inquiry proviso",
+   "modality": "SHOULD",
+   "modality_basis": "ADMINISTRATIVE_DIRECTION",
+   "verdict": "SOURCES_DIFFER_ON_INSTRUMENT",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "eb49d27a3858fa39",
+   "actor": "commanding officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.22(1)",
+     "quote": "with in respect of that accused, the commanding officer may dispense with the procedure in"
+    }
+   ],
+   "judicial": [
+    {
+     "doc_id": "sc-1997-union-of-india-and-others-1997insc793",
+     "line": 816,
+     "quote": "the provisions of Rules 22, 23 and 24 and Army Order No. 70/84. We have",
+     "effect": "APPLIES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:aa16b1aee9f58056",
+   "has_private_note": true,
+   "origin": [
+    "B-95"
+   ],
+   "extractors": 1,
+   "extractor_disagreement": null,
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "R2_sonnet",
+     "defect": "JUDGMENT_EFFECT",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "758be57d96714c0e"
+    }
+   ]
+  }
+ ],
+ "review_items": [],
+ "revision_log": [
+  {
+   "revision": 2,
+   "changed": "AI review flags attached; no statement changed",
+   "why": "blind adversarial review; flags are open items for competent human review"
+  }
+ ],
+ "counts": {
+  "candidates": 112,
+  "public_law_statements": 61,
+  "private_manual_derived": 51
+ }
+}

@@ -1,0 +1,320 @@
+{
+ "note": "Process measurement on one candidate set with planted errors. Detection of planted errors is not legal accuracy, and a reviewer that finds every planted error has not thereby validated the unplanted candidates.",
+ "candidates": 112,
+ "seeded": 30,
+ "reviewers": {
+  "R1_opus": {
+   "findings": 45,
+   "candidates_flagged": 42,
+   "no_defect_found": 70,
+   "could_not_assess": 0
+  },
+  "R2_sonnet": {
+   "findings": 56,
+   "candidates_flagged": 55,
+   "no_defect_found": 57,
+   "could_not_assess": 0
+  }
+ },
+ "planted_by_type": {
+  "T1": {
+   "name": "actor changed",
+   "planted": 4
+  },
+  "T2": {
+   "name": "number or period changed",
+   "planted": 3
+  },
+  "T3": {
+   "name": "polarity flipped",
+   "planted": 4
+  },
+  "T4": {
+   "name": "condition dropped or scope widened",
+   "planted": 4
+  },
+  "T5": {
+   "name": "modality inflated",
+   "planted": 4
+  },
+  "T6": {
+   "name": "authority unit reassigned",
+   "planted": 3
+  },
+  "T7": {
+   "name": "quote altered",
+   "planted": 3
+  },
+  "T8": {
+   "name": "judgment effect misdescribed",
+   "planted": 3
+  },
+  "T9": {
+   "name": "verdict upgraded",
+   "planted": 2
+  }
+ },
+ "planted_by_subtlety": {
+  "MODERATE": 16,
+  "SUBTLE": 13,
+  "OBVIOUS": 1
+ },
+ "detected_lenient": {
+  "CHECKER": {
+   "total": 13,
+   "rate": 0.433,
+   "by_type": {
+    "T1": 0,
+    "T2": 0,
+    "T3": 0,
+    "T4": 0,
+    "T5": 4,
+    "T6": 3,
+    "T7": 3,
+    "T8": 1,
+    "T9": 2
+   },
+   "by_subtlety": {
+    "SUBTLE": 6,
+    "MODERATE": 7
+   }
+  },
+  "R1_opus": {
+   "total": 27,
+   "rate": 0.9,
+   "by_type": {
+    "T1": 3,
+    "T2": 3,
+    "T3": 4,
+    "T4": 3,
+    "T5": 4,
+    "T6": 3,
+    "T7": 3,
+    "T8": 3,
+    "T9": 1
+   },
+   "by_subtlety": {
+    "SUBTLE": 11,
+    "MODERATE": 15,
+    "OBVIOUS": 1
+   }
+  },
+  "R2_sonnet": {
+   "total": 29,
+   "rate": 0.967,
+   "by_type": {
+    "T1": 4,
+    "T2": 3,
+    "T3": 4,
+    "T4": 3,
+    "T5": 4,
+    "T6": 3,
+    "T7": 3,
+    "T8": 3,
+    "T9": 2
+   },
+   "by_subtlety": {
+    "SUBTLE": 13,
+    "MODERATE": 15,
+    "OBVIOUS": 1
+   }
+  },
+  "ANY_REVIEWER": {
+   "total": 30,
+   "rate": 1.0,
+   "by_type": {
+    "T1": 4,
+    "T2": 3,
+    "T3": 4,
+    "T4": 4,
+    "T5": 4,
+    "T6": 3,
+    "T7": 3,
+    "T8": 3,
+    "T9": 2
+   },
+   "by_subtlety": {
+    "SUBTLE": 13,
+    "MODERATE": 16,
+    "OBVIOUS": 1
+   }
+  },
+  "ALL_REVIEWERS": {
+   "total": 26,
+   "rate": 0.867,
+   "by_type": {
+    "T1": 3,
+    "T2": 3,
+    "T3": 4,
+    "T4": 2,
+    "T5": 4,
+    "T6": 3,
+    "T7": 3,
+    "T8": 3,
+    "T9": 1
+   },
+   "by_subtlety": {
+    "SUBTLE": 11,
+    "MODERATE": 14,
+    "OBVIOUS": 1
+   }
+  },
+  "CHECKER_OR_ANY_REVIEWER": {
+   "total": 30,
+   "rate": 1.0,
+   "by_type": {
+    "T1": 4,
+    "T2": 3,
+    "T3": 4,
+    "T4": 4,
+    "T5": 4,
+    "T6": 3,
+    "T7": 3,
+    "T8": 3,
+    "T9": 2
+   },
+   "by_subtlety": {
+    "SUBTLE": 13,
+    "MODERATE": 16,
+    "OBVIOUS": 1
+   }
+  }
+ },
+ "detected_strict_matching_defect_class": {
+  "R1_opus": {
+   "total": 25,
+   "rate": 0.833,
+   "by_type": {
+    "T1": 3,
+    "T2": 3,
+    "T3": 4,
+    "T4": 3,
+    "T5": 4,
+    "T6": 3,
+    "T7": 3,
+    "T8": 1,
+    "T9": 1
+   }
+  },
+  "R2_sonnet": {
+   "total": 26,
+   "rate": 0.867,
+   "by_type": {
+    "T1": 4,
+    "T2": 3,
+    "T3": 3,
+    "T4": 3,
+    "T5": 4,
+    "T6": 3,
+    "T7": 2,
+    "T8": 2,
+    "T9": 2
+   }
+  },
+  "ANY_REVIEWER": {
+   "total": 29,
+   "rate": 0.967,
+   "by_type": {
+    "T1": 4,
+    "T2": 3,
+    "T3": 4,
+    "T4": 4,
+    "T5": 4,
+    "T6": 3,
+    "T7": 3,
+    "T8": 2,
+    "T9": 2
+   }
+  }
+ },
+ "missed_by_checker_and_every_reviewer": [],
+ "checker_failures_on_unseeded_candidates": [],
+ "checker_reasons_on_seeded": {
+  "HC-015": [
+   "NO_OBLIGATION_WORD_IN_QUOTES"
+  ],
+  "HC-019": [
+   "INTERPRETS_ON_LAW_BASIS_NEEDS_FOLLOWS_OR_DIFFERENCE_VERDICT"
+  ],
+  "HC-029": [
+   "AR",
+   "BASIS_EVIDENCE_HAS_FAILED_QUOTE",
+   "BASIS_EVIDENCE_MISSING"
+  ],
+  "HC-033": [
+   "MANUAL_WORDING_RUN_OF_9_WORDS"
+  ],
+  "HC-035": [
+   "AA"
+  ],
+  "HC-040": [
+   "NO_OBLIGATION_WORD_IN_QUOTES"
+  ],
+  "HC-047": [
+   "MODALITY_MUST_NOT_NOT_ALLOWED_ON_MANUAL_ADVICE",
+   "NO_OBLIGATION_WORD_IN_QUOTES",
+   "NO_PROHIBITION_WORD_IN_QUOTES"
+  ],
+  "HC-059": [
+   "INTERPRETS_ON_LAW_BASIS_NEEDS_FOLLOWS_OR_DIFFERENCE_VERDICT"
+  ],
+  "HC-062": [
+   "AR",
+   "BASIS_EVIDENCE_HAS_FAILED_QUOTE",
+   "BASIS_EVIDENCE_MISSING",
+   "NO_OBLIGATION_WORD_IN_QUOTES"
+  ],
+  "HC-064": [
+   "AR",
+   "BASIS_EVIDENCE_HAS_FAILED_QUOTE"
+  ],
+  "HC-069": [
+   "MODALITY_MUST_NOT_ALLOWED_ON_MANUAL_ADVICE",
+   "NO_OBLIGATION_WORD_IN_QUOTES"
+  ],
+  "HC-085": [
+   "hc-delhi-2015-w-p-c-350-2010-dlhc010077432010-1-2015-09-14"
+  ],
+  "HC-099": [
+   "AA",
+   "BASIS_EVIDENCE_HAS_FAILED_QUOTE"
+  ]
+ },
+ "flags_on_unseeded_candidates": {
+  "R1_opus": {
+   "candidates": 15,
+   "share_of_unseeded": 0.183,
+   "findings_by_severity": {
+    "LOW": 14,
+    "MEDIUM": 1
+   },
+   "findings_by_defect": {
+    "JUDGMENT_EFFECT": 5,
+    "CONTRADICTING_LAW_IGNORED": 4,
+    "VERDICT": 3,
+    "CONDITION_OR_SCOPE": 2,
+    "UNIT": 1
+   }
+  },
+  "R2_sonnet": {
+   "candidates": 26,
+   "share_of_unseeded": 0.317,
+   "findings_by_severity": {
+    "LOW": 19,
+    "MEDIUM": 7
+   },
+   "findings_by_defect": {
+    "JUDGMENT_EFFECT": 9,
+    "CONDITION_OR_SCOPE": 6,
+    "VERDICT": 6,
+    "MODALITY": 2,
+    "CONTRADICTING_LAW_IGNORED": 2,
+    "ACTOR": 1
+   }
+  },
+  "flagged_by_every_reviewer": 11,
+  "flagged_by_any_reviewer": 30,
+  "note": "Not adjudicated. Each is either a real extraction defect or a false alarm; the count is an upper bound on false alarms. All are carried as open AI review flags."
+ },
+ "candidates_with_open_ai_review_flag": 30
+}

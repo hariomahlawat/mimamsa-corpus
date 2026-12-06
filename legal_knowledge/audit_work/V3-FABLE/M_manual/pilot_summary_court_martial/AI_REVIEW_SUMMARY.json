@@ -1,0 +1,36 @@
+{
+ "note": "Process measurement on one candidate set with planted errors. Detection of planted errors is not legal accuracy, and a reviewer that finds every planted error has not thereby validated the unplanted candidates.",
+ "candidates": 168,
+ "seeded": 0,
+ "reviewers": {
+  "R1": {
+   "findings": 33,
+   "candidates_flagged": 33,
+   "no_defect_found": 135,
+   "could_not_assess": 0
+  }
+ },
+ "flags_on_unseeded_candidates": {
+  "R1": {
+   "candidates": 33,
+   "share_of_unseeded": 0.196,
+   "findings_by_severity": {
+    "MEDIUM": 14,
+    "LOW": 18,
+    "HIGH": 1
+   },
+   "findings_by_defect": {
+    "JUDGMENT_EFFECT": 7,
+    "VERDICT": 6,
+    "CONTRADICTING_LAW_IGNORED": 6,
+    "UNIT": 4,
+    "CONDITION_OR_SCOPE": 3,
+    "MODALITY": 2,
+    "BASIS": 2,
+    "OTHER": 2,
+    "QUOTE_CONTEXT": 1
+   }
+  }
+ },
+ "candidates_with_open_ai_review_flag": 33
+}

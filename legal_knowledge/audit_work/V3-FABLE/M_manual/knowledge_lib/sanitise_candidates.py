@@ -1,7 +1,8 @@
 """Produce the Git copy of a candidate set from the private one (owner decision, 7 December 2026).
 
 Stays in Git for every candidate: id, kind, neutral topic label, modality, basis, verdict, manual anchors (locators),
-quotes of public law and public judgments, hashes, review-item ids.
+quotes of public law and public judgments, hashes, review-item ids, which extractors produced it, where two extractors
+disagreed on a label, and AI review flags (reviewer, defect class, severity; never the explanation).
 Stays in Git as text ONLY where the statement restates public law: the basis is one whose statements are public in
 modality_rules.json AND the verdict is in the confirmed list.
 Moves to the private store: every other statement (manual readings, advice, service practice, comparisons that describe
@@ -33,7 +34,11 @@ for c in C["candidates"]:
          "judicial": [{"doc_id": x["doc_id"], "line": x["line"], "quote": x["quote"], "effect": x.get("effect")} for x in c.get("judicial") or []],
          "editorial_notes_cited": [{"rule": x.get("rule"), "status": "COMMENTARY_NOT_LAW", "quote_sha256_16": sha(x.get("quote"))} for x in c.get("editorial_notes_cited") or []],
          "review_item": (c.get("open_question") if re.fullmatch(r"OQ-[A-Z]+-\d+[A-Z]?", c.get("open_question") or "") else ("PRIVATE_TEXT:" + sha(c["open_question"]))) if c.get("open_question") else None,
-         "has_private_note": bool(c.get("note") or c.get("searched"))}
+         "has_private_note": bool(c.get("note") or c.get("searched")),
+         "origin": c.get("origin"), "extractors": c.get("extractors"), "extractor_disagreement": c.get("extractor_disagreement"),
+         "ai_review_status": c.get("ai_review_status"),
+         "ai_review_flags": [{"reviewer": f["reviewer"], "defect": f["defect"], "severity": f["severity"], "confidence": f.get("confidence"),
+                              "explanation_sha256_16": sha(f.get("explanation"))} for f in c.get("ai_review_flags") or []]}
     out["candidates"].append(r)
 oq = C.get("open_questions") or {}
 out["review_items"] = [{"id": k, "status": "OPEN_FOR_COMPETENT_HUMAN_VALIDATION", "text_sha256_16": sha(v if isinstance(v, str) else json.dumps(v, sort_keys=True)),

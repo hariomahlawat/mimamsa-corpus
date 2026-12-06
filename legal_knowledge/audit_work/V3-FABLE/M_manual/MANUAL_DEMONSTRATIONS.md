@@ -23,7 +23,7 @@ Gate summary: UNVERIFIED_NO_RECORDED_ISSUE 5, QUALIFIED_RECORDED_ISSUE 3.
 - Ch II para 8: Summary reduction etc (L00031)
 - Ch II para 14: Summary punishments (L00043)
 - Ch II para 16: Penal deductions (L00047)
-- Ch III para 12: ln the case of other persons. Prior to the appearance before (L00114)
+- Ch III para 12: ln the case of other persons (L00114)
 - Ch III para 13: Duty of officer conducting investigation (L00116)
 - Ch III para 19: Powers of commanding officer (L00130)
 - Ch III para 24: Right of appeal from summary award (L00144)
@@ -52,7 +52,7 @@ Gate summary: UNVERIFIED_NO_RECORDED_ISSUE 7.
 
 - Ch II para 11: Scale of punishments (L00037)
 - Ch II para 17: Arrests and proceedings before trial (L00053)
-- Ch V para 1: Indian Evidence. Act applies to Court (L00591)
+- Ch V para 1: Indian Evidence (L00591)
 - Ch V para 47: Special provisions of AA (L00737)
 - Ch V para 77: Provisions as to extracts and copies of certain document (L00840)
 
@@ -77,7 +77,7 @@ Gate summary: UNVERIFIED_NO_RECORDED_ISSUE 4.
 - Ch II para 17: Arrests and proceedings before trial (L00053)
 - Ch III para 1: Military custody of person charged with offence (L00077)
 - Ch III para 3: Arrest when ordered (L00091)
-- Ch III para 10: The charge against every person taken into military custody  (L00110)
+- Ch III para 10: (no printed side-heading)  (L00110)
 
 **Curated records a commander could act from** (review pending)
 
@@ -126,7 +126,7 @@ Gate summary: BLOCKED_RECORDED_P1_CONFLICT 1, QUALIFIED_RECORDED_ISSUE 2.
 
 **Part I commentary paragraphs citing these provisions** (all predate the 1993 rule amendments; unverified)
 
-- Ch III para 12: ln the case of other persons. Prior to the appearance before (L00114)
+- Ch III para 12: ln the case of other persons (L00114)
 - Ch III para 13: Duty of officer conducting investigation (L00116)
 - Ch III para 15: Adjournment for taking a summary of evidence (L00121)
 - Ch III para 17: Remand of accused for trial by court (L00125)
@@ -182,7 +182,7 @@ Gate summary: UNVERIFIED_NO_RECORDED_ISSUE 6.
 - Ch IV para 12: Jurisdiction of SCM (L00184)
 - Ch IV para 83: Discretion as to sentence (L00437)
 - Ch VI para 2: Concurrent jurisdiction (L00978)
-- Ch VI para 6: AA.s.69 specifies the punishments which may be awarded for c (L00998)
+- Ch VI para 6: (no printed side-heading) (L00998)
 
 **Curated records a commander could act from** (review pending)
 
@@ -243,14 +243,14 @@ Gate summary: UNVERIFIED_NO_RECORDED_ISSUE 5, QUALIFIED_RECORDED_ISSUE 1.
 **Part I commentary paragraphs citing these provisions** (all predate the 1993 rule amendments; unverified)
 
 - Ch II para 11: Scale of punishments (L00037)
-- Ch III para 12: ln the case of other persons. Prior to the appearance before (L00114)
+- Ch III para 12: ln the case of other persons (L00114)
 - Ch III para 13: Duty of officer conducting investigation (L00116)
 - Ch III para 17: Remand of accused for trial by court (L00125)
 - Ch IV para 9: Holding of SCM (L00177)
 - Ch IV para 12: Jurisdiction of SCM (L00184)
 - Ch IV para 20: SCM (L00218)
-- Ch IV para 102: The jurisdiction of a SCM is dealt with in paras 12 to 14 ab (L00507)
-- Ch IV para 103: When a CO applies to the officer referred to in para 102 abo (L00509)
+- Ch IV para 102: (no printed side-heading) (L00507)
+- Ch IV para 103: (no printed side-heading) (L00509)
 - Ch IV para 105: Composition of SCM (L00515)
 - Ch IV para 111: Sentence (L00535)
 - Ch VI para 29: "Force" defined (L01073)

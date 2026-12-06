@@ -1,0 +1,114 @@
+{
+ "note": "Process measurement only. Agreement between two AI extractors is not evidence of legal correctness.",
+ "stage": "HEARING_OF_CHARGE_AND_SUMMARY_OF_EVIDENCE",
+ "pairing": "shared evidence item and statement word overlap >= 0.3 (Jaccard), one-to-one",
+ "extractor_A": 93,
+ "extractor_B": 95,
+ "paired": 69,
+ "only_A": 24,
+ "only_B": 26,
+ "share_of_A_also_found_by_B": 0.742,
+ "share_of_B_also_found_by_A": 0.726,
+ "capture_recapture_estimate_of_distinct_statements": 128,
+ "capture_recapture_caveat": "Assumes independent extractors and equal difficulty; both false. Pairing misses reworded duplicates, which inflates the estimate; shared blind spots deflate it. Use as an indication that neither extraction is complete, not as a count.",
+ "within_pairs_agreement": {
+  "kind": 0.725,
+  "modality": 0.942,
+  "modality_basis": 0.971,
+  "verdict": 0.696
+ },
+ "provisions_cited": {
+  "A": 12,
+  "B": 14,
+  "both": 11,
+  "only_A": [
+   "s.125"
+  ],
+  "only_B": [
+   "s.50",
+   "s.63",
+   "s.85"
+  ]
+ },
+ "judgments_cited": {
+  "A": 16,
+  "B": 13,
+  "both": 12,
+  "only_A": [
+   "hc-delhi-2016-w-p-c-7123-2016-dlhc011956282016-1-2016-11-04",
+   "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+   "sc-2008-bachan-singh-2008insc801",
+   "sc-2015-om-prakash-2015insc491"
+  ],
+  "only_B": [
+   "sc-1983-lt-col-prithi-pal-singh-bedi-e-1982insc65"
+  ]
+ },
+ "merged_candidates": 112,
+ "merged_from_two_extractors": 64,
+ "merged_with_open_disagreement": 20,
+ "held_back_failed_deterministic_checks": [
+  {
+   "origin": [
+    "A-18"
+   ],
+   "checks_failed": [
+    "W:MANUAL_WORDING_RUN_OF_9_WORDS"
+   ]
+  },
+  {
+   "origin": [
+    "A-32",
+    "B-28"
+   ],
+   "checks_failed": [
+    "W:MANUAL_WORDING_RUN_OF_9_WORDS"
+   ]
+  },
+  {
+   "origin": [
+    "A-67",
+    "B-61"
+   ],
+   "checks_failed": [
+    "D:NO_OBLIGATION_WORD_IN_QUOTES"
+   ]
+  },
+  {
+   "origin": [
+    "A-69",
+    "B-64"
+   ],
+   "checks_failed": [
+    "D:NO_OBLIGATION_WORD_IN_QUOTES"
+   ]
+  },
+  {
+   "origin": [
+    "A-77",
+    "B-74"
+   ],
+   "checks_failed": [
+    "M:mml:ar:r23:n10"
+   ]
+  },
+  {
+   "origin": [
+    "A-78",
+    "B-76"
+   ],
+   "checks_failed": [
+    "D:MANUAL_ANCHOR_MISSING",
+    "M:mml:ar:r23:n10"
+   ]
+  },
+  {
+   "origin": [
+    "B-12"
+   ],
+   "checks_failed": [
+    "D:VERDICT_LAW_LATER_THAN_MANUAL_INCONSISTENT_WITH_BASIS_JUDGMENT"
+   ]
+  }
+ ]
+}
