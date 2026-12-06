@@ -1,0 +1,271 @@
+C16-RR-01 / C16-RR-04 reproduction run against the PRE-FIX code: base 37d3e401 plus only the test seam ModelStaging.TestHook (no behaviour change) and the test-support options (HashEmbedder identity properties, ModelReleaseBuilder tokenizer/extra files/params transform).
+Command: dotnet test app/b1/tests/Mimamsa.Tests -c Debug --filter "FullyQualifiedName~C16IrRr0" --logger "console;verbosity=normal"  (TEMP/TMP=E:\Mimamsa-Data\ir-tmp)
+Build output and compiler warnings omitted; local user paths would be redacted as C:\Users\<user> (none present).
+Result: 14 of 17 fail as expected (the three crash-ordering regression tests already pass on the pre-fix code).
+
+Test run for E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\bin\Debug\net10.0\Mimamsa.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.18]   Discovering: Mimamsa.Tests
+[xUnit.net 00:00:00.38]   Discovered:  Mimamsa.Tests
+[xUnit.net 00:00:00.43]   Starting:    Mimamsa.Tests
+[xUnit.net 00:00:03.24]     Mimamsa.Tests.C16IrRr01ModelStagingRaceTests.RR01_journal_recovery_while_a_model_staging_holds_its_lease_neither_fails_nor_disturbs_the_staging [FAIL]
+[xUnit.net 00:00:03.24]       Assert.Null() Failure: Value is not null
+[xUnit.net 00:00:03.24]       Expected: null
+[xUnit.net 00:00:03.24]       Actual:   System.IO.IOException: The process cannot access the file '.lease' because it is being used by another process.
+[xUnit.net 00:00:03.24]          at System.IO.FileSystem.RemoveDirectoryRecursive(String fullPath, WIN32_FIND_DATA& findData, Boolean topLevel)
+[xUnit.net 00:00:03.24]          at System.IO.FileSystem.RemoveDirectory(String fullPath, Boolean recursive)
+[xUnit.net 00:00:03.24]          at Mimamsa.Core.Activation.ActivationEngine.CleanupScratch(String txn) in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\src\Mimamsa.Core\Activation\ActivationEngine.cs:line 432
+[xUnit.net 00:00:03.24]          at Mimamsa.Core.Activation.ActivationEngine.<Recover>b__33_1() in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\src\Mimamsa.Core\Activation\ActivationEngine.cs:line 488
+[xUnit.net 00:00:03.24]          at Mimamsa.Core.Activation.WriterLease.<>c__DisplayClass35_0.<Authorised>b__0() in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\src\Mimamsa.Core\Activation\WriterLease.cs:line 168
+[xUnit.net 00:00:03.24]          at Mimamsa.Core.Activation.WriterLease.<>c__DisplayClass34_0`1.<Authorised>b__0() in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\src\Mimamsa.Core\Activation\WriterLease.cs:line 167
+[xUnit.net 00:00:03.24]          at Mimamsa.Core.Activation.WriterLease.UnderGuard[T](SiteLayout site, Func`1 body, Nullable`1 timeout) in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\src\Mimamsa.Core\Activation\WriterLease.cs:line 63
+[xUnit.net 00:00:03.24]          at Mimamsa.Core.Activation.WriterLease.Authorised[T](Func`1 body) in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\src\Mimamsa.Core\Activation\WriterLease.cs:line 167
+[xUnit.net 00:00:03.24]          at Mimamsa.Core.Activation.WriterLease.Authorised(Action body) in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\src\Mimamsa.Core\Activation\WriterLease.cs:line 168
+[xUnit.net 00:00:03.24]          at Mimamsa.Core.Activation.ActivationEngine.Recover() in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\src\Mimamsa.Core\Activation\ActivationEngine.cs:line 475
+[xUnit.net 00:00:03.24]          at Mimamsa.Tests.C16IrRr01ModelStagingRaceTests.<>c__DisplayClass12_1.<RR01_journal_recovery_while_a_model_staging_holds_its_lease_neither_fails_nor_disturbs_the_staging>b__2() in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr01ModelStagingRaceTests.cs:line 152
+[xUnit.net 00:00:03.24]          at Xunit.Record.Exception(Action testCode) in /_/src/xunit.core/Record.cs:line 25
+[xUnit.net 00:00:03.24]       Stack Trace:
+[xUnit.net 00:00:03.24]         E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr01ModelStagingRaceTests.cs(152,0): at Mimamsa.Tests.C16IrRr01ModelStagingRaceTests.RR01_journal_recovery_while_a_model_staging_holds_its_lease_neither_fails_nor_disturbs_the_staging()
+[xUnit.net 00:00:03.24]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:03.24]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Mimamsa.Tests.C16IrRr01ModelStagingRaceTests.RR01_journal_recovery_while_a_model_staging_holds_its_lease_neither_fails_nor_disturbs_the_staging [2 s]
+  Error Message:
+   Assert.Null() Failure: Value is not null
+Expected: null
+Actual:   System.IO.IOException: The process cannot access the file '.lease' because it is being used by another process.
+   at System.IO.FileSystem.RemoveDirectoryRecursive(String fullPath, WIN32_FIND_DATA& findData, Boolean topLevel)
+   at System.IO.FileSystem.RemoveDirectory(String fullPath, Boolean recursive)
+   at Mimamsa.Core.Activation.ActivationEngine.CleanupScratch(String txn) in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\src\Mimamsa.Core\Activation\ActivationEngine.cs:line 432
+   at Mimamsa.Core.Activation.ActivationEngine.<Recover>b__33_1() in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\src\Mimamsa.Core\Activation\ActivationEngine.cs:line 488
+   at Mimamsa.Core.Activation.WriterLease.<>c__DisplayClass35_0.<Authorised>b__0() in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\src\Mimamsa.Core\Activation\WriterLease.cs:line 168
+   at Mimamsa.Core.Activation.WriterLease.<>c__DisplayClass34_0`1.<Authorised>b__0() in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\src\Mimamsa.Core\Activation\WriterLease.cs:line 167
+   at Mimamsa.Core.Activation.WriterLease.UnderGuard[T](SiteLayout site, Func`1 body, Nullable`1 timeout) in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\src\Mimamsa.Core\Activation\WriterLease.cs:line 63
+   at Mimamsa.Core.Activation.WriterLease.Authorised[T](Func`1 body) in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\src\Mimamsa.Core\Activation\WriterLease.cs:line 167
+   at Mimamsa.Core.Activation.WriterLease.Authorised(Action body) in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\src\Mimamsa.Core\Activation\WriterLease.cs:line 168
+   at Mimamsa.Core.Activation.ActivationEngine.Recover() in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\src\Mimamsa.Core\Activation\ActivationEngine.cs:line 475
+   at Mimamsa.Tests.C16IrRr01ModelStagingRaceTests.<>c__DisplayClass12_1.<RR01_journal_recovery_while_a_model_staging_holds_its_lease_neither_fails_nor_disturbs_the_staging>b__2() in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr01ModelStagingRaceTests.cs:line 152
+   at Xunit.Record.Exception(Action testCode) in /_/src/xunit.core/Record.cs:line 25
+  Stack Trace:
+     at Mimamsa.Tests.C16IrRr01ModelStagingRaceTests.RR01_journal_recovery_while_a_model_staging_holds_its_lease_neither_fails_nor_disturbs_the_staging() in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr01ModelStagingRaceTests.cs:line 152
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:03.28]     Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(what: "query_max_tokens") [FAIL]
+[xUnit.net 00:00:03.28]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:03.28]       Expected: typeof(Mimamsa.Web.ModelNotServableException)
+[xUnit.net 00:00:03.28]       Stack Trace:
+[xUnit.net 00:00:03.28]         E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs(66,0): at Mimamsa.Tests.C16IrRr04ModelIdentityTests.NotServable(Rig rig, HashEmbedder emb, String models)
+[xUnit.net 00:00:03.28]         E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs(127,0): at Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(String what)
+[xUnit.net 00:00:03.28]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:03.28]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(what: "query_max_tokens") [2 s]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(Mimamsa.Web.ModelNotServableException)
+  Stack Trace:
+     at Mimamsa.Tests.C16IrRr04ModelIdentityTests.NotServable(Rig rig, HashEmbedder emb, String models) in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs:line 66
+   at Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(String what) in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs:line 127
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+[xUnit.net 00:00:05.71]     Mimamsa.Tests.C16IrRr01ModelStagingRaceTests.RR01_a_stager_that_inspected_the_id_before_another_published_it_is_refused_and_the_published_release_is_untouched [FAIL]
+[xUnit.net 00:00:05.71]       a different model was installed under an already published release id
+[xUnit.net 00:00:05.71]       Stack Trace:
+[xUnit.net 00:00:05.71]         E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr01ModelStagingRaceTests.cs(127,0): at Mimamsa.Tests.C16IrRr01ModelStagingRaceTests.RR01_a_stager_that_inspected_the_id_before_another_published_it_is_refused_and_the_published_release_is_untouched()
+[xUnit.net 00:00:05.71]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:05.71]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:05.83]     Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(what: "query_prefix") [FAIL]
+[xUnit.net 00:00:05.83]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:05.83]       Expected: typeof(Mimamsa.Web.ModelNotServableException)
+[xUnit.net 00:00:05.83]       Stack Trace:
+[xUnit.net 00:00:05.83]         E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs(66,0): at Mimamsa.Tests.C16IrRr04ModelIdentityTests.NotServable(Rig rig, HashEmbedder emb, String models)
+[xUnit.net 00:00:05.83]         E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs(127,0): at Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(String what)
+[xUnit.net 00:00:05.83]            at InvokeStub_C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(Object, Span`1)
+[xUnit.net 00:00:05.83]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed Mimamsa.Tests.C16IrRr01ModelStagingRaceTests.RR01_a_stager_that_inspected_the_id_before_another_published_it_is_refused_and_the_published_release_is_untouched [2 s]
+  Error Message:
+   a different model was installed under an already published release id
+  Stack Trace:
+     at Mimamsa.Tests.C16IrRr01ModelStagingRaceTests.RR01_a_stager_that_inspected_the_id_before_another_published_it_is_refused_and_the_published_release_is_untouched() in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr01ModelStagingRaceTests.cs:line 127
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(what: "query_prefix") [2 s]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(Mimamsa.Web.ModelNotServableException)
+  Stack Trace:
+     at Mimamsa.Tests.C16IrRr04ModelIdentityTests.NotServable(Rig rig, HashEmbedder emb, String models) in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs:line 66
+   at Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(String what) in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs:line 127
+   at InvokeStub_C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:08.15]     Mimamsa.Tests.C16IrRr01ModelStagingRaceTests.RR01_an_identical_restage_with_different_params_for_an_installed_generation_is_refused_and_changes_nothing [FAIL]
+[xUnit.net 00:00:08.15]       an identical restage with different params was accepted
+[xUnit.net 00:00:08.15]       Stack Trace:
+[xUnit.net 00:00:08.15]         E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr01ModelStagingRaceTests.cs(206,0): at Mimamsa.Tests.C16IrRr01ModelStagingRaceTests.RR01_an_identical_restage_with_different_params_for_an_installed_generation_is_refused_and_changes_nothing()
+[xUnit.net 00:00:08.15]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:08.15]            at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed Mimamsa.Tests.C16IrRr01ModelStagingRaceTests.RR01_an_identical_restage_with_different_params_for_an_installed_generation_is_refused_and_changes_nothing [2 s]
+  Error Message:
+   an identical restage with different params was accepted
+  Stack Trace:
+     at Mimamsa.Tests.C16IrRr01ModelStagingRaceTests.RR01_an_identical_restage_with_different_params_for_an_installed_generation_is_refused_and_changes_nothing() in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr01ModelStagingRaceTests.cs:line 206
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:08.31]     Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(what: "pooling") [FAIL]
+[xUnit.net 00:00:08.31]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:08.31]       Expected: typeof(Mimamsa.Web.ModelNotServableException)
+[xUnit.net 00:00:08.31]       Stack Trace:
+[xUnit.net 00:00:08.31]         E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs(66,0): at Mimamsa.Tests.C16IrRr04ModelIdentityTests.NotServable(Rig rig, HashEmbedder emb, String models)
+[xUnit.net 00:00:08.31]         E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs(127,0): at Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(String what)
+[xUnit.net 00:00:08.31]            at InvokeStub_C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(Object, Span`1)
+[xUnit.net 00:00:08.31]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(what: "pooling") [2 s]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(Mimamsa.Web.ModelNotServableException)
+  Stack Trace:
+     at Mimamsa.Tests.C16IrRr04ModelIdentityTests.NotServable(Rig rig, HashEmbedder emb, String models) in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs:line 66
+   at Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(String what) in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs:line 127
+   at InvokeStub_C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:10.83]     Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(what: "dim") [FAIL]
+[xUnit.net 00:00:10.83]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:10.83]       Expected: typeof(Mimamsa.Web.ModelNotServableException)
+[xUnit.net 00:00:10.83]       Stack Trace:
+[xUnit.net 00:00:10.83]         E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs(66,0): at Mimamsa.Tests.C16IrRr04ModelIdentityTests.NotServable(Rig rig, HashEmbedder emb, String models)
+[xUnit.net 00:00:10.83]         E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs(127,0): at Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(String what)
+[xUnit.net 00:00:10.83]            at InvokeStub_C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(Object, Span`1)
+[xUnit.net 00:00:10.83]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Passed Mimamsa.Tests.C16IrRr01ModelStagingRaceTests.RR01_a_crash_inside_an_identical_restage_never_advertises_absent_vectors_and_the_restage_can_complete(crashAt: "restage:evidence-written") [2 s]
+  Failed Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(what: "dim") [2 s]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(Mimamsa.Web.ModelNotServableException)
+  Stack Trace:
+     at Mimamsa.Tests.C16IrRr04ModelIdentityTests.NotServable(Rig rig, HashEmbedder emb, String models) in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs:line 66
+   at Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(String what) in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs:line 127
+   at InvokeStub_C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Passed Mimamsa.Tests.C16IrRr01ModelStagingRaceTests.RR01_a_crash_inside_an_identical_restage_never_advertises_absent_vectors_and_the_restage_can_complete(crashAt: "restage:vectors-written") [2 s]
+[xUnit.net 00:00:13.33]     Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(what: "passage_prefix") [FAIL]
+[xUnit.net 00:00:13.33]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:13.33]       Expected: typeof(Mimamsa.Web.ModelNotServableException)
+[xUnit.net 00:00:13.33]       Stack Trace:
+[xUnit.net 00:00:13.33]         E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs(66,0): at Mimamsa.Tests.C16IrRr04ModelIdentityTests.NotServable(Rig rig, HashEmbedder emb, String models)
+[xUnit.net 00:00:13.33]         E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs(127,0): at Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(String what)
+[xUnit.net 00:00:13.33]            at InvokeStub_C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(Object, Span`1)
+[xUnit.net 00:00:13.33]            at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(what: "passage_prefix") [2 s]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(Mimamsa.Web.ModelNotServableException)
+  Stack Trace:
+     at Mimamsa.Tests.C16IrRr04ModelIdentityTests.NotServable(Rig rig, HashEmbedder emb, String models) in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs:line 66
+   at Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(String what) in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs:line 127
+   at InvokeStub_C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(Object, Span`1)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:15.86]     Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(what: "undeclared") [FAIL]
+[xUnit.net 00:00:15.86]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:15.86]       Expected: typeof(Mimamsa.Web.ModelNotServableException)
+[xUnit.net 00:00:15.86]       Stack Trace:
+[xUnit.net 00:00:15.86]         E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs(66,0): at Mimamsa.Tests.C16IrRr04ModelIdentityTests.NotServable(Rig rig, HashEmbedder emb, String models)
+[xUnit.net 00:00:15.86]         E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs(127,0): at Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(String what)
+[xUnit.net 00:00:15.86]            at InvokeStub_C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(Object, Span`1)
+[xUnit.net 00:00:15.86]            at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(what: "undeclared") [2 s]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(Mimamsa.Web.ModelNotServableException)
+  Stack Trace:
+     at Mimamsa.Tests.C16IrRr04ModelIdentityTests.NotServable(Rig rig, HashEmbedder emb, String models) in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs:line 66
+   at Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(String what) in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs:line 127
+   at InvokeStub_C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(Object, Span`1)
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Passed Mimamsa.Tests.C16IrRr01ModelStagingRaceTests.RR01_a_crash_at_final_publication_publishes_nothing_and_a_later_staging_succeeds [2 s]
+[xUnit.net 00:00:18.35]     Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_a_wrong_or_undeclared_tokenizer_override_is_not_servable [FAIL]
+[xUnit.net 00:00:18.35]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:18.35]       Expected: typeof(Mimamsa.Web.ModelNotServableException)
+[xUnit.net 00:00:18.35]       Stack Trace:
+[xUnit.net 00:00:18.35]         E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs(66,0): at Mimamsa.Tests.C16IrRr04ModelIdentityTests.NotServable(Rig rig, HashEmbedder emb, String models)
+[xUnit.net 00:00:18.35]         E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs(106,0): at Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_a_wrong_or_undeclared_tokenizer_override_is_not_servable()
+[xUnit.net 00:00:18.35]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:18.35]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_a_wrong_or_undeclared_tokenizer_override_is_not_servable [2 s]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(Mimamsa.Web.ModelNotServableException)
+  Stack Trace:
+     at Mimamsa.Tests.C16IrRr04ModelIdentityTests.NotServable(Rig rig, HashEmbedder emb, String models) in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs:line 66
+   at Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_a_wrong_or_undeclared_tokenizer_override_is_not_servable() in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs:line 106
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:20.88]     Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_staging_records_the_full_embedder_identity_in_the_release_evidence [FAIL]
+[xUnit.net 00:00:20.88]       System.NullReferenceException : Object reference not set to an instance of an object.
+[xUnit.net 00:00:20.88]       Stack Trace:
+[xUnit.net 00:00:20.88]         E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs(72,0): at Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_staging_records_the_full_embedder_identity_in_the_release_evidence()
+[xUnit.net 00:00:20.88]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:20.88]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_staging_records_the_full_embedder_identity_in_the_release_evidence [2 s]
+  Error Message:
+   System.NullReferenceException : Object reference not set to an instance of an object.
+  Stack Trace:
+     at Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_staging_records_the_full_embedder_identity_in_the_release_evidence() in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs:line 72
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:23.40]     Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_onnx_external_data_is_part_of_the_identity [FAIL]
+[xUnit.net 00:00:23.40]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:23.40]       Expected: typeof(Mimamsa.Web.ModelNotServableException)
+[xUnit.net 00:00:23.40]       Stack Trace:
+[xUnit.net 00:00:23.40]         E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs(66,0): at Mimamsa.Tests.C16IrRr04ModelIdentityTests.NotServable(Rig rig, HashEmbedder emb, String models)
+[xUnit.net 00:00:23.40]         E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs(135,0): at Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_onnx_external_data_is_part_of_the_identity()
+[xUnit.net 00:00:23.40]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:23.40]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_onnx_external_data_is_part_of_the_identity [2 s]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(Mimamsa.Web.ModelNotServableException)
+  Stack Trace:
+     at Mimamsa.Tests.C16IrRr04ModelIdentityTests.NotServable(Rig rig, HashEmbedder emb, String models) in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs:line 66
+   at Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_onnx_external_data_is_part_of_the_identity() in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs:line 135
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:25.82]     Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_staging_refuses_a_loaded_model_whose_tokenizer_is_not_the_releases [FAIL]
+[xUnit.net 00:00:25.82]       Assert.False() Failure
+[xUnit.net 00:00:25.82]       Expected: False
+[xUnit.net 00:00:25.82]       Actual:   True
+[xUnit.net 00:00:25.82]       Stack Trace:
+[xUnit.net 00:00:25.82]         E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs(156,0): at Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_staging_refuses_a_loaded_model_whose_tokenizer_is_not_the_releases()
+[xUnit.net 00:00:25.82]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:25.82]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_staging_refuses_a_loaded_model_whose_tokenizer_is_not_the_releases [2 s]
+  Error Message:
+   Assert.False() Failure
+Expected: False
+Actual:   True
+  Stack Trace:
+     at Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_staging_refuses_a_loaded_model_whose_tokenizer_is_not_the_releases() in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs:line 156
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:28.33]     Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_identical_onnx_with_a_different_tokenizer_is_not_servable [FAIL]
+[xUnit.net 00:00:28.33]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:28.33]       Expected: typeof(Mimamsa.Web.ModelNotServableException)
+[xUnit.net 00:00:28.33]       Stack Trace:
+[xUnit.net 00:00:28.33]         E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs(66,0): at Mimamsa.Tests.C16IrRr04ModelIdentityTests.NotServable(Rig rig, HashEmbedder emb, String models)
+[xUnit.net 00:00:28.33]         E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs(95,0): at Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_identical_onnx_with_a_different_tokenizer_is_not_servable()
+[xUnit.net 00:00:28.33]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:28.33]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:28.33]   Finished:    Mimamsa.Tests
+  Failed Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_identical_onnx_with_a_different_tokenizer_is_not_servable [2 s]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(Mimamsa.Web.ModelNotServableException)
+  Stack Trace:
+     at Mimamsa.Tests.C16IrRr04ModelIdentityTests.NotServable(Rig rig, HashEmbedder emb, String models) in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs:line 66
+   at Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_identical_onnx_with_a_different_tokenizer_is_not_servable() in E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a22143071d07552f4\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs:line 95
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Test Run Failed.
+Total tests: 17
+     Passed: 3
+     Failed: 14
+ Total time: 28.9015 Seconds

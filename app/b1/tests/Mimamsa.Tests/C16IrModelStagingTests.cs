@@ -87,7 +87,7 @@ public class C16IrModelStagingTests
             var rec = new GenerationCatalog(site.Layout).Model(id);
             Assert.True(rec is { Verified: true } && rec.VectorsFor.Contains(g));
             Assert.Equal(id, ModelStaging.Installed(site.Layout, ModelReleaseBuilder.TestLoader())(ModelReleaseBuilder.ModelSha)?.ModelId);
-            Assert.Empty(Directory.GetDirectories(Path.Combine(site.Layout.ScratchDir, "model-staging")));   // no private leftovers
+            Assert.Empty(Directory.GetDirectories(ModelStaging.StagingRoot(site.Layout)));   // no private leftovers (C16-RR-01: own namespace)
             ActivatesAndServesSemantically(site, id, g);                       // subsequent activation and serving
         }
         finally { TestDirs.Delete(baseDir); }
@@ -137,7 +137,7 @@ public class C16IrModelStagingTests
             var rep2 = ModelStaging.VerifyAndStage(site.Layout, selfFail, Trust(key), false, Today, _ => throw new IOException("simulated failure mid-staging"), S3b.Contracts());
             Assert.StartsWith("MODEL_SELFTEST", rep2.Issues[0]);
             Assert.False(Directory.Exists(Path.Combine(site.Layout.ModelsDir, "M-ir-new2")));
-            Assert.Empty(Directory.GetDirectories(Path.Combine(site.Layout.ScratchDir, "model-staging")));
+            Assert.Empty(Directory.GetDirectories(ModelStaging.StagingRoot(site.Layout)));
         }
         finally { TestDirs.Delete(baseDir); }
     }
@@ -153,9 +153,9 @@ public class C16IrModelStagingTests
         try
         {
             var rel = ModelReleaseBuilder.Write(Path.Combine(baseDir, "a"), "M-ir-lease", [gen], key.Sign);
-            var stagingRoot = Path.Combine(site.Layout.ScratchDir, "model-staging");
+            var stagingRoot = ModelStaging.StagingRoot(site.Layout);   // C16-RR-01: not under the journal's scratch/
             Directory.CreateDirectory(stagingRoot);
-            using (new FileStream(Path.Combine(stagingRoot, ".lease"), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None))
+            using (new FileStream(Path.Combine(stagingRoot, ModelStaging.LeaseFile), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None))
             {
                 var rep = ModelStaging.VerifyAndStage(site.Layout, rel, Trust(key), false, Today, ModelReleaseBuilder.TestLoader(), S3b.Contracts());
                 Assert.StartsWith("MODEL_STAGING_LEASE_HELD", rep.Issues[0]);

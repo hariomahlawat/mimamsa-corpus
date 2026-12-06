@@ -22,9 +22,23 @@
 //   5. ONNX load self-test: the model loads, reports the pinned sha, and embeds a probe query to a finite unit vector;
 //   6. vector packs: each pack whose 2.1 source digest equals an installed generation's is verified against it
 //      (VectorPackVerifier with this model: trailer, keys, digests, spot re-embed); any pack that fails refuses the release;
-//   7. MODEL_EVIDENCE.json (bound file hashes, key id, checks) then MODEL_VERIFIED.json {verified, vectors_for}, both
-//      inside the private directory, which is then renamed into models/<release id>/ (the single commit point).
+//   7. MODEL_EVIDENCE.json (bound file hashes, key id, checks, and (C16-RR-04) the full embedder identity: tokenizer,
+//      ONNX external data, embedding configuration) then MODEL_VERIFIED.json {verified, vectors_for}, both inside the
+//      private directory, which is then renamed into models/<release id>/ (the single commit point).
 // The MODELS journal transition (M1/M2) and KNOWLEDGE transitions (K1) then consult MODEL_VERIFIED.json as before.
+//
+// C16-RR-01 (re-review of IR101-04):
+//   - the staging namespace (the lease and the private directories) is <site>/model-staging/, which the activation
+//     journal never cleans (it owns scratch/ only): journal recovery can neither delete a live lease nor fail on it;
+//     abandoned private directories are removed only by a stager holding the lease;
+//   - every decision about an existing release id (installed record, prior evidence, identical restage) is taken
+//     UNDER the lease, so a stager that inspected the id before another stager published it sees that publication;
+//     a different model under an id already installed and verified is refused (MODEL_RELEASE_ID_CONFLICT) and a
+//     verified installation is never moved aside or replaced;
+//   - an identical restage is one transaction whose single commit point is MODEL_VERIFIED.json, written last and
+//     atomically: generations it already advertises must have byte-identical vectors AND params (else refused);
+//     new vectors and params are made durable first, then the evidence (a superset of what any marker version names),
+//     then the marker. A crash at any point before the marker advertises nothing new and loses nothing advertised.
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json.Nodes;
@@ -40,6 +54,19 @@ public static class ModelStaging
     public const string Purpose = "model";
     public const string EvidenceFile = "MODEL_EVIDENCE.json";
     public const string Sums = "SHA256SUMS", Sig = "SHA256SUMS.sig", Manifest = "KNOWLEDGE_RELEASE.json";
+
+    /// Test seam (RR-01 barrier tests): invoked with (point, site root) at fixed decision points. Null in production.
+    internal static Action<string, string>? TestHook;
+    static void Hook(SiteLayout site, string point) => TestHook?.Invoke(point, site.Root);
+
+    /// C16-RR-01: the model staging namespace (lease + private directories). Owned by model staging alone; it is NOT
+    /// under scratch/, which the activation journal cleans (CleanupScratch) during transitions and recovery.
+    public static string StagingRoot(SiteLayout site) => Path.Combine(site.Root, "model-staging");
+    public const string LeaseFile = ".lease";
+
+    /// C16-RR-04: the query truncation the self-test probe uses and the release identity records (E5Embedder.EmbedQuery).
+    public const int QueryMaxTokens = 128;
+    public const string IdentityKey = "embedder_identity";
 
     static string Sha(string p) { using var f = File.OpenRead(p); return Convert.ToHexStringLower(SHA256.HashData(f)); }
 
@@ -177,11 +204,12 @@ public static class ModelStaging
             if (p is null) return Refuse("MODEL_VECTOR_PACK", "vector pack params unreadable");
             vpacks.Add((vp, (string)pack["path"]!, prmBytes!, p));
         }
-        // 4.-7. (C16-IR97-04 / IR101-04) everything below is written into a PRIVATE staging directory under scratch/; the
-        // site's models/ tree is not touched until EVERY check has passed. Release ids are immutable: an id already
-        // installed and verified may be restaged only with byte-identical model files (to add vectors for generations
-        // installed since), otherwise it is refused before anything is written. The commit is one directory rename for a
-        // new id; for an identical restage only new vector files are added and the evidence/record are replaced atomically.
+        // 4.-7. (C16-IR97-04 / IR101-04) everything below is written into a PRIVATE staging directory under the model
+        // staging namespace (C16-RR-01: <site>/model-staging/, never the journal's scratch/); the site's models/ tree is
+        // not touched until EVERY check has passed. Release ids are immutable: an id already installed and verified may be
+        // restaged only with byte-identical model files (to add vectors for generations installed since), otherwise it is
+        // refused before anything is written. The commit is one directory rename for a new id; for an identical restage
+        // it is the atomic replacement of MODEL_VERIFIED.json, written last.
         var cat = new GenerationCatalog(site);
         var finalDir = Path.Combine(site.ModelsDir, id);
         var expectedFiles = new SortedDictionary<string, string>(StringComparer.Ordinal);
@@ -189,34 +217,26 @@ public static class ModelStaging
         foreach (var (vp, packRel, prmBytes, _) in vpacks)
             if (Convert.ToHexStringLower(SHA256.HashData(prmBytes)) != listed.GetValueOrDefault(vp["files"]!.AsArray().Select(x => (string)x!["path"]!).First(x => x.EndsWith(".params.json", StringComparison.Ordinal))))
                 return Refuse("MODEL_INVENTORY", $"{(string?)vp["component_id"]}: params changed after the inventory check");
-        StagedModel? existing;
-        try { existing = cat.Model(id); }
-        catch (Exception e) when (e is System.Text.Json.JsonException or FormatException or InvalidOperationException or NullReferenceException or IOException)
-        { return Refuse("MODEL_RELEASE_ID_CONFLICT", $"release id {id} has an unreadable installed record; it is never replaced automatically"); }
-        JsonObject? priorEv = null;
-        bool identicalRestage = false;
-        if (Directory.Exists(finalDir) && existing is { Verified: true })
-        {
-            try { priorEv = JsonNode.Parse(File.ReadAllBytes(Path.Combine(finalDir, EvidenceFile)))!.AsObject(); }
-            catch (Exception e) when (e is System.Text.Json.JsonException or IOException or InvalidOperationException or NullReferenceException) { priorEv = null; }
-            var priorFiles = priorEv?["files"] as JsonObject;
-            bool same = priorEv is not null && (string?)priorEv["model_sha256"] == modelSha && priorFiles is not null && priorFiles.Count == expectedFiles.Count
-                        && expectedFiles.All(kv => (string?)priorFiles[kv.Key] == kv.Value);
-            if (!same)
-                return Refuse("MODEL_RELEASE_ID_CONFLICT", $"release id {id} is already installed and verified with different model files; release ids are immutable (nothing was changed)");
-            identicalRestage = true;
-        }
 
-        var stagingRoot = Path.Combine(site.ScratchDir, "model-staging");
+        Hook(site, "before-lease");
+        var stagingRoot = StagingRoot(site);
         Directory.CreateDirectory(stagingRoot);
         FileStream lease;
-        try { lease = new FileStream(Path.Combine(stagingRoot, ".lease"), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None); }
+        try { lease = new FileStream(Path.Combine(stagingRoot, LeaseFile), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None); }
         catch (IOException) { return Refuse("MODEL_STAGING_LEASE_HELD", "another model staging is in progress on this site"); }
         IPassageEmbedder? emb = null;
         var stagedDir = Path.Combine(stagingRoot, id + "." + Guid.NewGuid().ToString("N")[..12]);
         try
         {
-            foreach (var stale in Directory.GetDirectories(stagingRoot)) TryDeleteDir(stale);   // abandoned by a crashed staging
+            // abandoned by a crashed staging; removed only while holding the lease (no live stager can own them)
+            foreach (var stale in Directory.GetDirectories(stagingRoot)) TryDeleteDir(stale);
+            // C16-RR-01: every existing-id decision is taken HERE, under the lease. A stager that ran between this one's
+            // start and its lease acquisition has published (or not) by now, and its publication is seen.
+            var prior = InspectExisting(cat, id, finalDir, modelSha, expectedFiles);
+            if (prior.Refusal is { } idConflict) return idConflict;
+            bool identicalRestage = prior.IdenticalRestage;
+            var existing = prior.Existing;
+            var priorEv = prior.Evidence;
             var modelDir = Path.Combine(stagedDir, "embedder");
             // 4. install (copy, hash again) into the private directory
             var installed = new JsonObject();
@@ -245,11 +265,25 @@ public static class ModelStaging
             // 5. ONNX load self-test (of the private copy)
             try { emb = load(modelDir); }
             catch (Exception e) when (e is not OutOfMemoryException) { return Refuse("MODEL_SELFTEST", "the model does not load: " + e.GetType().Name); }
-            var probe = emb.EmbedOne("query: mimamsa model self-test", 128);
+            var probe = emb.EmbedOne("query: mimamsa model self-test", QueryMaxTokens);
             double norm = Math.Sqrt(probe.Sum(x => (double)x * x));
             if (emb.ModelSha256 != modelSha || probe.Length != emb.Dim || probe.Any(x => !float.IsFinite(x)) || Math.Abs(norm - 1) > 1e-3)
                 return Refuse("MODEL_SELFTEST", "the loaded model is not the pinned model or does not embed a probe to a finite unit vector");
             ev["self_test"] = new JsonObject { ["dim"] = emb.Dim, ["norm"] = norm };
+            // C16-RR-04: the release's full embedder identity (tokenizer, ONNX external data, embedding configuration). The
+            // loaded model must be using exactly the release's tokenizer and external data when it declares them.
+            var identity = Identity(expectedFiles, modelSha, emb.Dim, vpacks.Count > 0 ? vpacks[0].P : null);
+            if (LoadedIdentityProblem(identity, emb) is { } idWhy) return Refuse("MODEL_SELFTEST", "the loaded model " + idWhy);
+            if (identicalRestage)
+            {
+                // one embedding configuration per release id: a restage may add what the installed identity did not record
+                // yet (it had no vectors), never change it
+                var merged = MergeEmbedding(priorEv?[IdentityKey]?["embedding"] as JsonObject, identity["embedding"]!.AsObject(), out var clash);
+                if (clash is not null)
+                    return Refuse("MODEL_RELEASE_ID_CONFLICT", $"release id {id} is installed with another embedding configuration ({clash}); release ids are immutable (nothing was changed)");
+                identity["embedding"] = merged;
+            }
+            ev[IdentityKey] = identity;
             // 3a (continued): every pack's dimension is the installed model's (needs the self-tested model)
             foreach (var (vp, _, _, p) in vpacks)
                 if (p.Dim != emb.Dim)
@@ -307,20 +341,26 @@ public static class ModelStaging
                 File.WriteAllBytes(Path.Combine(vdir, gen + ".params.json"), prmBytes);   // for VerifiedVectors (serving)
             }
             TryDeleteDir(incoming);
-            var prior = existing?.Verified == true ? existing.VectorsFor : new HashSet<string>();
-            var allFor = vectorsFor.Concat(identicalRestage ? prior : []).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToList();
+            var advertised = existing?.Verified == true ? existing.VectorsFor : new HashSet<string>();
+            var allFor = vectorsFor.Concat(identicalRestage ? advertised : []).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToList();
             if (identicalRestage)
             {
                 // keep the evidence of generations verified earlier and not re-verified now (VerifiedVectors reads their digests)
                 foreach (var old in (priorEv!["vector_packs"] as JsonArray ?? []).OfType<JsonObject>())
-                    if ((string?)old["generation"] is { } og && !vectorsFor.Contains(og, StringComparer.Ordinal) && prior.Contains(og))
+                    if ((string?)old["generation"] is { } og && !vectorsFor.Contains(og, StringComparer.Ordinal) && advertised.Contains(og))
                         packs.Add(old.DeepClone());
             }
             ev["vector_packs"] = packs;
             ev["vectors_for"] = new JsonArray(vectorsFor.Select(v => (JsonNode)v).ToArray());
             // 7. evidence (not a hashed record: it carries measured doubles), then the verified record (canonical as before)
             var evBytes = Encoding.UTF8.GetBytes(ev.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
-            // COMMIT
+            // COMMIT (still under the lease). C16-RR-01: re-read the installed state the decision was taken on; anything
+            // that changed it meanwhile (another writer than a model stager) refuses rather than overwrites.
+            Hook(site, "before-commit");
+            var recheck = InspectExisting(cat, id, finalDir, modelSha, expectedFiles);
+            if (recheck.Refusal is { } lateConflict) return lateConflict;
+            if (recheck.IdenticalRestage != identicalRestage || !(recheck.Existing?.VectorsFor ?? new HashSet<string>()).SetEquals(existing?.VectorsFor ?? new HashSet<string>()))
+                return Refuse("MODEL_RELEASE_ID_CONFLICT", $"release id {id} changed while it was being staged; nothing was changed (stage it again)");
             if (!identicalRestage)
             {
                 DurableFile.WriteAtomic(Path.Combine(stagedDir, EvidenceFile), evBytes);
@@ -328,9 +368,11 @@ public static class ModelStaging
                 Directory.CreateDirectory(site.ModelsDir);
                 if (Directory.Exists(finalDir))
                 {
-                    // an earlier, never-verified attempt (crash before its record): it was never usable; set it aside
-                    var aside = Path.Combine(site.ScratchDir, "model-staging", id + ".replaced." + Guid.NewGuid().ToString("N")[..8]);
+                    // an earlier, never-verified attempt (no verified record: InspectExisting refused anything verified). It
+                    // was never usable; set it aside inside the staging namespace (removed under the lease, now or later)
+                    var aside = Path.Combine(stagingRoot, id + ".replaced." + Guid.NewGuid().ToString("N")[..8]);
                     Directory.Move(finalDir, aside);
+                    Hook(site, "new:prior-set-aside");
                     Directory.Move(stagedDir, finalDir);
                     TryDeleteDir(aside);
                 }
@@ -339,23 +381,37 @@ public static class ModelStaging
             }
             else
             {
-                // identical model files: the installed embedder stays as it is; existing vector files must be identical
+                // identical model files: the installed embedder stays as it is. One transaction, one commit point
+                // (MODEL_VERIFIED.json, written last and atomically).
                 var fdir = Path.Combine(finalDir, "vectors");
-                foreach (var (gen, _, _) in copies)
+                // (a) every generation the installed release ADVERTISES and this release verified again must be byte-identical:
+                //     vectors AND params; an advertised pair that is missing is a damaged installation, never repaired here
+                foreach (var gen in vectorsFor.Where(advertised.Contains))
                 {
-                    var have = Path.Combine(fdir, gen + ".mimvec");
-                    if (File.Exists(have) && Sha(have) != Sha(Path.Combine(vdir, gen + ".mimvec")))
+                    var havePack = Path.Combine(fdir, gen + ".mimvec");
+                    var haveParams = Path.Combine(fdir, gen + ".params.json");
+                    if (!File.Exists(havePack) || !File.Exists(haveParams))
+                        return Refuse("MODEL_RELEASE_ID_CONFLICT", $"release id {id} advertises vectors for {gen} that are not installed; it is never repaired automatically (nothing was changed)");
+                    if (Sha(havePack) != Sha(Path.Combine(vdir, gen + ".mimvec")))
                         return Refuse("MODEL_RELEASE_ID_CONFLICT", $"release id {id} already carries different verified vectors for {gen}; release ids are immutable (nothing was changed)");
+                    if (!File.ReadAllBytes(haveParams).AsSpan().SequenceEqual(File.ReadAllBytes(Path.Combine(vdir, gen + ".params.json"))))
+                        return Refuse("MODEL_RELEASE_ID_CONFLICT", $"release id {id} already carries different vector params for {gen}; release ids are immutable (nothing was changed)");
                 }
+                // (b) new generations: params and vectors made durable BEFORE anything names them. A file left by an
+                //     interrupted restage was never advertised and is replaced (atomically: rename within the volume).
                 Directory.CreateDirectory(fdir);
-                foreach (var (gen, _, prmBytes) in copies)
+                foreach (var gen in vectorsFor.Where(g => !advertised.Contains(g)))
                 {
-                    var have = Path.Combine(fdir, gen + ".mimvec");
-                    if (File.Exists(have)) continue;
-                    DurableFile.WriteAtomic(Path.Combine(fdir, gen + ".params.json"), prmBytes);
-                    File.Move(Path.Combine(vdir, gen + ".mimvec"), have);
+                    DurableFile.WriteAtomic(Path.Combine(fdir, gen + ".params.json"), File.ReadAllBytes(Path.Combine(vdir, gen + ".params.json")));
+                    File.Move(Path.Combine(vdir, gen + ".mimvec"), Path.Combine(fdir, gen + ".mimvec"), overwrite: true);
                 }
+                DurableFile.SyncDirectory(fdir);
+                Hook(site, "restage:vectors-written");
+                // (c) evidence: every generation any version of the marker names (advertised before, or added now) with its
+                //     digest; advertised generations keep their digest (identical bytes), so the evidence is only extended
                 DurableFile.WriteAtomic(Path.Combine(finalDir, EvidenceFile), evBytes);
+                Hook(site, "restage:evidence-written");
+                // (d) COMMIT POINT: the marker names only vectors whose pack, params and evidence are durable
                 GenerationCatalog.WriteModelRecord(finalDir, true, allFor);
             }
             log?.Invoke($"model staging: {id} staged (development; model {modelSha[..12]}; vectors for {string.Join(",", vectorsFor)})");
@@ -374,6 +430,120 @@ public static class ModelStaging
         try { Directory.Delete(d, recursive: true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
     }
 
+    sealed record ExistingState(StagedModel? Existing, JsonObject? Evidence, bool IdenticalRestage, ModelStagingReport? Refusal);
+
+    /// C16-RR-01: the installed state of release id `id`, read by a stager HOLDING the staging lease. A verified installation
+    /// may only be restaged with byte-identical model files (IdenticalRestage); anything else verified is a conflict.
+    static ExistingState InspectExisting(GenerationCatalog cat, string id, string finalDir, string modelSha, SortedDictionary<string, string> expectedFiles)
+    {
+        StagedModel? existing;
+        try { existing = cat.Model(id); }
+        catch (Exception e) when (e is System.Text.Json.JsonException or FormatException or InvalidOperationException or NullReferenceException or IOException or UnauthorizedAccessException)
+        { return new(null, null, false, Refuse("MODEL_RELEASE_ID_CONFLICT", $"release id {id} has an unreadable installed record; it is never replaced automatically")); }
+        if (!Directory.Exists(finalDir) || existing is not { Verified: true }) return new(existing, null, false, null);
+        JsonObject? priorEv;
+        try { priorEv = JsonNode.Parse(File.ReadAllBytes(Path.Combine(finalDir, EvidenceFile)))!.AsObject(); }
+        catch (Exception e) when (e is System.Text.Json.JsonException or IOException or UnauthorizedAccessException or InvalidOperationException or NullReferenceException) { priorEv = null; }
+        var priorFiles = priorEv?["files"] as JsonObject;
+        bool same;
+        try
+        {
+            same = priorEv is not null && (string?)priorEv["model_sha256"] == modelSha && priorFiles is not null && priorFiles.Count == expectedFiles.Count
+                   && expectedFiles.All(kv => (string?)priorFiles[kv.Key] == kv.Value);
+        }
+        catch (InvalidOperationException) { same = false; }   // a field of another JSON type
+        if (!same)
+            return new(existing, priorEv, false, Refuse("MODEL_RELEASE_ID_CONFLICT", $"release id {id} is already installed and verified with different model files; release ids are immutable (nothing was changed)"));
+        return new(existing, priorEv, true, null);
+    }
+
+    /// C16-RR-04: the tokenizer the embedder loads from an installed release directory (E5Embedder: onnx/ first, then the
+    /// directory root), in embedder-relative form.
+    static readonly string[] TokenizerPaths = ["onnx/sentencepiece.bpe.model", "sentencepiece.bpe.model"];
+    const string OnnxRel = "onnx/model.onnx";
+
+    /// C16-RR-04: the release's full embedder identity, from its signed, installed model files (embedder-relative path ->
+    /// sha256) and the self-tested model: model sha, the tokenizer an embedder loads, ONNX external data (files next to
+    /// model.onnx named model.onnx*), and the embedding configuration (dimension, query truncation, and from the packs:
+    /// pooling, prefixes and passage truncation; null when the release carries no pack).
+    static JsonObject Identity(SortedDictionary<string, string> files, string modelSha, int dim, VectorPackParams? p)
+    {
+        var tok = TokenizerPaths.FirstOrDefault(files.ContainsKey);
+        var ext = new JsonObject();
+        foreach (var (rel, sha) in files)
+            if (rel.StartsWith(OnnxRel, StringComparison.Ordinal) && rel != OnnxRel && !rel["onnx/".Length..].Contains('/'))
+                ext[rel["onnx/".Length..]] = sha;
+        return new JsonObject
+        {
+            ["model_sha256"] = modelSha,
+            ["tokenizer"] = tok is null ? null : new JsonObject { ["path"] = tok, ["sha256"] = files[tok] },
+            ["onnx_external_data"] = ext,
+            ["embedding"] = new JsonObject
+            {
+                ["dim"] = dim, ["query_max_tokens"] = QueryMaxTokens,
+                ["pooling"] = p?.PoolingMode, ["query_prefix"] = p?.QueryPrefix, ["passage_prefix"] = p?.PassagePrefix, ["passage_max_tokens"] = p?.MaxTokens,
+            },
+        };
+    }
+
+    static bool SameMap(IReadOnlyDictionary<string, string> a, JsonObject? b) =>
+        b is not null && a.Count == b.Count && a.All(kv => b[kv.Key] is JsonValue v && v.TryGetValue<string>(out var s) && s == kv.Value);
+
+    /// The model loaded for the self-test must use the release's own tokenizer and external data (when it declares them).
+    static string? LoadedIdentityProblem(JsonObject identity, IPassageEmbedder emb)
+    {
+        var tok = (string?)identity["tokenizer"]?["sha256"];
+        if (emb.TokenizerSha256 is { } t && t != tok) return "uses a tokenizer that is not the release's signed tokenizer";
+        if (emb.OnnxExternalDataSha256 is { } x && !SameMap(x, identity["onnx_external_data"] as JsonObject)) return "loads ONNX external data that is not the release's";
+        return null;
+    }
+
+    /// Identical restage: the installed embedding configuration may be completed (fields it did not record because it had no
+    /// pack), never changed. Returns the merged configuration, or the first differing field in `clash`.
+    static JsonObject MergeEmbedding(JsonObject? prior, JsonObject now, out string? clash)
+    {
+        clash = null;
+        var merged = now.DeepClone().AsObject();
+        if (prior is null) return merged;
+        foreach (var (k, v) in prior)
+        {
+            if (v is null) continue;
+            if (merged[k] is null) merged[k] = v.DeepClone();
+            else if (!JsonNode.DeepEquals(merged[k], v)) { clash ??= k; }
+        }
+        return merged;
+    }
+
+    /// C16-RR-04: null when `emb` embeds queries exactly as the installed release `identity` (its MODEL_EVIDENCE.json
+    /// `embedder_identity`) records: same model, same tokenizer bytes, same ONNX external data, same dimension and query
+    /// truncation, and the release's pooling and prefixes. Otherwise a content-free reason. Fails closed: a release without
+    /// a recorded identity or tokenizer, or an embedder that does not declare its tokenizer, external data or query
+    /// configuration, is never servable.
+    public static string? ServingIdentityProblem(JsonObject? identity, IPassageEmbedder emb)
+    {
+        if (identity is null) return "the release records no full embedder identity (staged before C16-RR-04; stage it again)";
+        try
+        {
+            if ((string?)identity["model_sha256"] != emb.ModelSha256) return "the release's model is not the process embedder's model";
+            var tok = (string?)identity["tokenizer"]?["sha256"];
+            if (tok is null) return "the release's signed model files carry no tokenizer; semantic binding is refused";
+            if (emb.TokenizerSha256 is null) return "the process embedder does not declare the tokenizer it loaded";
+            if (emb.TokenizerSha256 != tok) return "the process embedder's tokenizer is not the release's tokenizer";
+            if (emb.OnnxExternalDataSha256 is null) return "the process embedder does not declare its ONNX external data";
+            if (!SameMap(emb.OnnxExternalDataSha256, identity["onnx_external_data"] as JsonObject)) return "the process embedder's ONNX external data is not the release's";
+            if (identity["embedding"] is not JsonObject e) return "the release records no embedding configuration";
+            if ((int?)e["dim"] != emb.Dim) return "embedding dimension differs";
+            if (emb.QueryMaxTokens is null || emb.QueryPrefix is null || emb.PassagePrefix is null)
+                return "the process embedder does not declare its query configuration (query truncation, prefixes)";
+            if ((int?)e["query_max_tokens"] != emb.QueryMaxTokens) return "query truncation differs";
+            if ((string?)e["pooling"] is { } pl && pl != emb.Pooling) return "pooling differs";
+            if ((string?)e["query_prefix"] is { } qp && qp != emb.QueryPrefix) return "query prefix differs";
+            if ((string?)e["passage_prefix"] is { } pp && pp != emb.PassagePrefix) return "passage prefix differs";
+            return null;
+        }
+        catch (Exception x) when (x is InvalidOperationException or FormatException) { return "the release's embedder identity is unreadable"; }
+    }
+
     /// Installed, verified models by model sha (for GenerationStaging's vector-pack verification). Only models whose
     /// MODEL_EVIDENCE.json and MODEL_VERIFIED.json both exist, verified, and whose installed model.onnx still hashes to
     /// the recorded sha.
@@ -390,9 +560,15 @@ public static class ModelStaging
                 {
                     var evPath = Path.Combine(d, EvidenceFile);
                     if (!File.Exists(evPath)) continue;
-                    var ev = JsonNode.Parse(File.ReadAllBytes(evPath))!.AsObject();
                     var id = Path.GetFileName(d);
-                    if ((string?)ev["model_sha256"] != sha || cat.Model(id) is not { Verified: true }) continue;
+                    // C16-RR-01: only what a verified marker advertises; an unreadable record or evidence is skipped (fail closed)
+                    try
+                    {
+                        var ev = JsonNode.Parse(File.ReadAllBytes(evPath))!.AsObject();
+                        if ((string?)ev["model_sha256"] != sha || cat.Model(id) is not { Verified: true }) continue;
+                    }
+                    catch (Exception e) when (e is System.Text.Json.JsonException or IOException or UnauthorizedAccessException or InvalidOperationException or NullReferenceException or FormatException or ActivationRefused)
+                    { continue; }
                     var onnx = Path.Combine(d, "embedder", "onnx", "model.onnx");
                     if (!File.Exists(onnx) || Sha(onnx) != sha) continue;
                     found = new InstalledModel(id, load(Path.Combine(d, "embedder")));

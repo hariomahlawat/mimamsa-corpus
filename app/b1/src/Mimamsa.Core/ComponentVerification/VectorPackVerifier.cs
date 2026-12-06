@@ -30,6 +30,18 @@ public interface IPassageEmbedder
     /// How the embedder pools token states ("mean" unless it says otherwise). Consulted only with the off-by-default
     /// pooling-extension proposal switch (VectorPackParams.PoolingExtensionSwitch); 2.1 behaviour never reads it.
     string Pooling => VectorPackParams.Pooling;
+
+    // C16-RR-04: the rest of the embedder's identity, beyond the ONNX graph (ModelSha256). A served model release binds to
+    // ALL of it (ModelStaging.ServingIdentityProblem); null means "not declared", which is never servable (fail closed).
+    /// sha256 of the tokenizer model bytes actually loaded (SentencePiece model; possibly from an independent path).
+    string? TokenizerSha256 => null;
+    /// sha256 of every ONNX external-data file loaded with the graph, by file name relative to the ONNX file's directory.
+    IReadOnlyDictionary<string, string>? OnnxExternalDataSha256 => null;
+    /// The prefix prepended to a user query, and to a passage, before embedding.
+    string? QueryPrefix => null;
+    string? PassagePrefix => null;
+    /// The token limit a user query is truncated to.
+    int? QueryMaxTokens => null;
 }
 
 /// The pack's parameters sidecar (accelerators/vectors/<model sha>.params.json), bound by the signed inventory.
