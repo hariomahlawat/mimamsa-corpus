@@ -1,0 +1,111 @@
+{
+ "record_kind": "v3_streamA_route_b_negatives",
+ "target_admission": "ADM-006236e0ba8ed6858fd2bd0c",
+ "eligible_keys": 496,
+ "cases": [
+  {
+   "case": "baseline: real eligible admission resolves",
+   "refused": false,
+   "codes": [],
+   "as_expected": true
+  },
+  {
+   "case": "baseline: staged exchange strict-valid",
+   "refused": false,
+   "codes": [],
+   "as_expected": true
+  },
+  {
+   "case": "receipt artefact missing (G06)",
+   "refused": true,
+   "codes": [
+    "C16_RECEIPT_UNRESOLVED"
+   ],
+   "as_expected": true
+  },
+  {
+   "case": "receipt artefact altered",
+   "refused": true,
+   "codes": [
+    "C16_RECEIPT_HASH",
+    "C16_RECEIPT_UNRESOLVED"
+   ],
+   "as_expected": true
+  },
+  {
+   "case": "site derivative recomputation differs",
+   "refused": true,
+   "codes": [
+    "C16_RECEIPT_SITE_MISMATCH"
+   ],
+   "as_expected": true
+  },
+  {
+   "case": "site fact missing (hash)",
+   "refused": true,
+   "codes": [
+    "C16_RECEIPT_UNVERIFIABLE"
+   ],
+   "as_expected": true
+  },
+  {
+   "case": "site register revision differs",
+   "refused": true,
+   "codes": [
+    "C16_RECEIPT_REGISTER"
+   ],
+   "as_expected": true
+  },
+  {
+   "case": "eligible admission with G08 NOT_RUN",
+   "refused": true,
+   "codes": [
+    "C16_ADMISSION_MISSING",
+    "SCHEMA"
+   ],
+   "as_expected": true
+  },
+  {
+   "case": "eligible admission, identity eligibility NOT_ASSESSED",
+   "refused": true,
+   "codes": [
+    "C16_ELIGIBLE_IDENTITY_NOT_READY",
+    "C16_GATE_EVIDENCE"
+   ],
+   "as_expected": true
+  },
+  {
+   "case": "eligible admission with an unread embedded image",
+   "refused": true,
+   "codes": [
+    "C16_ELIGIBLE_IDENTITY_NOT_READY",
+    "C16_GATE_EVIDENCE",
+    "C16_SEARCH_WITHOUT_COVERAGE"
+   ],
+   "as_expected": true
+  },
+  {
+   "case": "v7 relabel of a held copy (SG-1)",
+   "refused": true,
+   "codes": [
+    "C16_LEGACY_NOT_ESTABLISHED"
+   ],
+   "as_expected": true
+  },
+  {
+   "case": "v1 record of an eligible copy is established (SG-1)",
+   "refused": false,
+   "codes": [],
+   "as_expected": true
+  },
+  {
+   "case": "eligible bytes under another doc_id (SG-1)",
+   "refused": true,
+   "codes": [
+    "C16_LEGACY_NOT_ESTABLISHED"
+   ],
+   "as_expected": true
+  }
+ ],
+ "all_as_expected": true
+}

@@ -1,5 +1,25 @@
 # Progress
 
+## 2026-12-06 — Stream A P2-2/P2-5: route B C14 producer generation (strict 2.1, typed receipts)
+
+- **Generation.**
+  - `CG-20261206-streama-c14-412cb9f2` (`P2/build_route_b.py` at `0c57414d`; `P2/ROUTE_B_EVIDENCE.md`).
+  - 2,383 C14 v7-candidate identities and admissions.
+  - The strict exchange has 0 issues, and receipt resolution with the reference site recomputation has 0 issues.
+  - The `--check` rebuild is byte-identical.
+- **Eligible: 496 AFT Guwahati copies**, with 4,464 typed G01–G10 receipts. The held copies:
+  - 924 for embedded images. They are inventoried, and none is read or called decorative.
+  - 962 for HC/SC relevance. A keyword signal is never a PASS, so these await a recorded decision.
+  - 1 from a non-official host.
+- **Carriers.** The eCourts S3 mirror is recorded as third-party, not government-hosted.
+- **Negatives (P2-5).** 13 cases against the real generation, all as expected (`P2/ROUTE_B_NEGATIVES.json`).
+- **Not done.**
+  - v1 records for the 496, which need AFT cover-page metadata.
+  - The P2-3 relevance register.
+  - Image accounting.
+  - The P2-6 HF branch write.
+- **Owner decision needed.** Whether the brief's HC/SC keyword rule counts as an owner relevance decision.
+
 ## 2026-12-06 — Stream A P2: route A records, SG-1 build alignment, Hindi rectification
 
 - **Route A** (`P2/build_route_a.py`, `P2/ROUTE_A_REGISTER.jsonl`):
