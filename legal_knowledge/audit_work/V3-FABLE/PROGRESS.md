@@ -10,7 +10,8 @@ Branch `claude/mimamsa-v3-legal-reasoning-395718`. Research only. Start with `MO
 | 2 | A1 correction after independent verification; source verification report; research survey | `7435b13f` |
 | 3 | B pilot with deterministic demonstrator; C extraction trial scorer | `b41dc9e7` |
 | 4 | Adversarial review applied to the pilot; trial results; validation methodology; ten-family plan and treatment scan; D graph and taxonomy design | `2b30bb0e` |
-| 5 | A2 retrieval framework, developer queries, baseline; A3 protected evaluation design (package outside Git); E feedback framework; I recommendations; J engineering instructions; dossier; morning report | final commit of the session |
+| 5 | A2 retrieval framework, developer queries, baseline; A3 protected evaluation design (package outside Git); E feedback framework; I recommendations; J engineering instructions; dossier; morning report | `42750bcd` |
+| 6 | M Manual of Military Law: eight originals examined read-only (hashes 8 of 8); strategy; directive for Opus; demonstrations | this commit |
 
 ## Folder map
 
@@ -26,6 +27,7 @@ Branch `claude/mimamsa-v3-legal-reasoning-395718`. Research only. Start with `MO
 | `I_recommendations/` | Independent recommendations, research survey evidence |
 | `J_instructions/` | Engineering instructions for Claude |
 | `dossier/` | Research dossier, source verification report |
+| `M_manual/` | Manual of Military Law: incorporation strategy, directive for Opus, structure profile, overlap with curated records and taxonomy, twelve unit-level demonstrations. Locators, counts and states only; no manual wording |
 | `tools/` | Read-only fetch and local materialisation helpers |
 
 ## To reproduce
@@ -48,7 +50,12 @@ The extraction trial outputs and the curated taxonomy files are local and not in
 3. Research: family F02 (disability pension) through steps 2 to 7 of the ten-family method; read the 12 held High Court judgments naming Parashotam Dass; obtain NC Isaac in full from the official source, with approval for the download.
 4. Verify the 21 recalled judgments in the golden register against official sources.
 
+5. Owner decisions on the manuals: access marking, text display, restricted register, edition evidence, Regulations edition (see `M_manual/OPUS_DIRECTIVE_MANUAL_INCORPORATION.md` section 12).
+6. Army Rules rule-level statute records: the first dependency for the manual layer.
+
 ## Not done
+
+- Manual: no full read of all files, no page-image checks in this pass, no legal review; note counts are lower bounds.
 
 - Nine of ten families.
 - Provision, citation, treatment, negative and cross-instrument query classes in the retrieval set.

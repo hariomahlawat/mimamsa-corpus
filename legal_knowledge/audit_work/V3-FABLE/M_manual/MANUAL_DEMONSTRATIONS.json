@@ -1,0 +1,2510 @@
+{
+ "note": "Locators and states only. No manual wording. Research candidates; not guidance.",
+ "questions": [
+  {
+   "id": "MQ01",
+   "question": "A sepoy overstayed leave by three days and has rejoined on his own. What must the commanding officer do, and what can he award?",
+   "elements": [
+    {
+     "provision": "s.39",
+     "annotated_volume_pdf_page": "28",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:in_force",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "CIV-002",
+      "HCE-002"
+     ],
+     "curated_record_count": 2,
+     "taxonomy_files": 7,
+     "judgment_leads": [
+      "sc-2023-ex-sepoy-madan-prasad-2023insc656",
+      "sc-1988-vidya-prakash-1988insc39"
+     ]
+    },
+    {
+     "provision": "s.80",
+     "annotated_volume_pdf_page": "63",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:amended (2 amendment notes)",
+     "recorded_issues": [
+      {
+       "id": "PG-15",
+       "severity": "",
+       "nature": "LEGACY_CROSS_REFERENCE; CONSISTENT_WITH_AMENDMENT",
+       "files": "MML 2.pdf"
+      }
+     ],
+     "state": "QUALIFIED_RECORDED_ISSUE",
+     "curated_records": [
+      "HCE-001",
+      "HCE-006",
+      "HCE-016",
+      "HCE-017",
+      "HCE-033",
+      "KB-003",
+      "KB-004",
+      "KB-030",
+      "SC04",
+      "SC05"
+     ],
+     "curated_record_count": 10,
+     "taxonomy_files": 2,
+     "judgment_leads": []
+    },
+    {
+     "provision": "s.82",
+     "annotated_volume_pdf_page": "66",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:amended (1 amendment notes)",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "HCE-001",
+      "HCE-016",
+      "HCE-017",
+      "HCE-033",
+      "KB-003",
+      "KB-004",
+      "KB-030"
+     ],
+     "curated_record_count": 7,
+     "taxonomy_files": 2,
+     "judgment_leads": []
+    },
+    {
+     "provision": "r.22",
+     "annotated_volume_pdf_page": "150",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "NO_RULE_RECORDS_HELD",
+     "recorded_issues": [
+      {
+       "id": "PC-01",
+       "severity": "P2",
+       "nature": "MML_PREDATES_AMENDMENT",
+       "files": "MML 1.doc"
+      },
+      {
+       "id": "PC-06",
+       "severity": "P2",
+       "nature": "MML_TRANSCRIPTION_DIVERGES",
+       "files": "MML vol 2(AR).doc.doc; doc-1"
+      },
+      {
+       "id": "PG-14",
+       "severity": "",
+       "nature": "OBSOLETE_GUIDANCE (cites omitted rule)",
+       "files": "MML 1.doc"
+      },
+      {
+       "id": "FID-05",
+       "severity": "",
+       "nature": "TRANSCRIPTION_ERROR_IN_A (disjunctive \"or\" omitted)",
+       "files": "MML vol 2(AR).doc.doc and MML vol 2(AR).doc-1.doc"
+      }
+     ],
+     "state": "QUALIFIED_RECORDED_ISSUE",
+     "curated_records": [
+      "CM-CL-05",
+      "CM-SC-01",
+      "COI-003",
+      "COI-023",
+      "HCE-001",
+      "HCE-002",
+      "HCE-003",
+      "HCE-004",
+      "HCE-005",
+      "HCE-006",
+      "HCE-007",
+      "HCE-008",
+      "HCE-017",
+      "HCE-024",
+      "HCE-025",
+      "HCE-026",
+      "HCE-029",
+      "HCE-031",
+      "HCE-033",
+      "KB-003",
+      "KB-005",
+      "KB-007",
+      "KB-015",
+      "KB-029",
+      "KB-030",
+      "SC01",
+      "SC02",
+      "SC11",
+      "SC12"
+     ],
+     "curated_record_count": 29,
+     "taxonomy_files": 10,
+     "judgment_leads": []
+    },
+    {
+     "provision": "s.91",
+     "annotated_volume_pdf_page": "73",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:amended (2 amendment notes)",
+     "recorded_issues": [
+      {
+       "id": "PG-01",
+       "severity": "",
+       "nature": "NOTE_ATTRIBUTION_CONFLICT; CHAIN_LEAD",
+       "files": "MML 2.pdf; MML vol 2(AR).doc-1.doc; MML vol 2(AR).doc.doc"
+      }
+     ],
+     "state": "QUALIFIED_RECORDED_ISSUE",
+     "curated_records": [],
+     "curated_record_count": 0,
+     "taxonomy_files": 6,
+     "judgment_leads": []
+    },
+    {
+     "provision": "s.92",
+     "annotated_volume_pdf_page": "75",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:in_force",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [],
+     "curated_record_count": 0,
+     "taxonomy_files": 0,
+     "judgment_leads": []
+    },
+    {
+     "provision": "s.97",
+     "annotated_volume_pdf_page": "77",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:in_force",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [],
+     "curated_record_count": 0,
+     "taxonomy_files": 0,
+     "judgment_leads": []
+    },
+    {
+     "provision": "r.195",
+     "annotated_volume_pdf_page": "227",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "NO_RULE_RECORDS_HELD",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [],
+     "curated_record_count": 0,
+     "taxonomy_files": 0,
+     "judgment_leads": []
+    }
+   ],
+   "gate_summary": {
+    "UNVERIFIED_NO_RECORDED_ISSUE": 5,
+    "QUALIFIED_RECORDED_ISSUE": 3
+   },
+   "part_one_paragraphs": [
+    {
+     "chapter": "II",
+     "para": "3",
+     "heading": "Definitions",
+     "locator": "L00015",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "II",
+     "para": "8",
+     "heading": "Summary reduction etc",
+     "locator": "L00031",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "II",
+     "para": "14",
+     "heading": "Summary punishments",
+     "locator": "L00043",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "II",
+     "para": "16",
+     "heading": "Penal deductions",
+     "locator": "L00047",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "III",
+     "para": "12",
+     "heading": "ln the case of other persons. Prior to the appearance before",
+     "locator": "L00114",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "III",
+     "para": "13",
+     "heading": "Duty of officer conducting investigation",
+     "locator": "L00116",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "III",
+     "para": "19",
+     "heading": "Powers of commanding officer",
+     "locator": "L00130",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "III",
+     "para": "24",
+     "heading": "Right of appeal from summary award",
+     "locator": "L00144",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "III",
+     "para": "25",
+     "heading": "Penal deductions and remissions (Stoppage's from; pay and al",
+     "locator": "L00146",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    }
+   ],
+   "curated_record_kinds": {
+    "LEGAL_NOTE": 1,
+    "EARLIER_NOTE": 45,
+    "CHECKLIST": 1,
+    "SCENARIO": 1
+   },
+   "actionable_curated_records": [
+    {
+     "id": "CM-CL-05",
+     "kind": "CHECKLIST",
+     "title": "Pretrial rights and disclosure"
+    },
+    {
+     "id": "CM-SC-01",
+     "kind": "SCENARIO",
+     "title": "SCM proposed for a JCO"
+    }
+   ],
+   "other_locators": []
+  },
+  {
+   "id": "MQ02",
+   "question": "A sepoy has been absent without leave for five weeks. What must the unit do now?",
+   "elements": [
+    {
+     "provision": "s.38",
+     "annotated_volume_pdf_page": "26",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:in_force",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "CIV-002",
+      "HCE-002"
+     ],
+     "curated_record_count": 2,
+     "taxonomy_files": 6,
+     "judgment_leads": []
+    },
+    {
+     "provision": "s.39",
+     "annotated_volume_pdf_page": "28",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:in_force",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "CIV-002",
+      "HCE-002"
+     ],
+     "curated_record_count": 2,
+     "taxonomy_files": 7,
+     "judgment_leads": [
+      "sc-2023-ex-sepoy-madan-prasad-2023insc656",
+      "sc-1988-vidya-prakash-1988insc39"
+     ]
+    },
+    {
+     "provision": "s.106",
+     "annotated_volume_pdf_page": "81",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:in_force",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "CIV-014",
+      "COI-001",
+      "COI-005",
+      "COI-030",
+      "COI-040",
+      "KB-013"
+     ],
+     "curated_record_count": 6,
+     "taxonomy_files": 10,
+     "judgment_leads": []
+    },
+    {
+     "provision": "r.183",
+     "annotated_volume_pdf_page": "222",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "NO_RULE_RECORDS_HELD",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "ADM-033",
+      "ADM-SC-13",
+      "CIV-017",
+      "COI-001",
+      "COI-005",
+      "COI-029",
+      "COI-030",
+      "COI-040",
+      "KB-013",
+      "KB-029"
+     ],
+     "curated_record_count": 10,
+     "taxonomy_files": 0,
+     "judgment_leads": []
+    },
+    {
+     "provision": "s.104",
+     "annotated_volume_pdf_page": "80",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:in_force",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "CIV-014",
+      "CIV-015",
+      "COI-001",
+      "V8-WF-04"
+     ],
+     "curated_record_count": 4,
+     "taxonomy_files": 2,
+     "judgment_leads": []
+    },
+    {
+     "provision": "s.105",
+     "annotated_volume_pdf_page": "80",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:in_force",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "CIV-014",
+      "CIV-015",
+      "COI-001",
+      "V8-WF-04"
+     ],
+     "curated_record_count": 4,
+     "taxonomy_files": 4,
+     "judgment_leads": []
+    },
+    {
+     "provision": "s.142",
+     "annotated_volume_pdf_page": "99",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:amended (2 amendment notes)",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [],
+     "curated_record_count": 0,
+     "taxonomy_files": 0,
+     "judgment_leads": []
+    }
+   ],
+   "gate_summary": {
+    "UNVERIFIED_NO_RECORDED_ISSUE": 7
+   },
+   "part_one_paragraphs": [
+    {
+     "chapter": "II",
+     "para": "11",
+     "heading": "Scale of punishments",
+     "locator": "L00037",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "II",
+     "para": "17",
+     "heading": "Arrests and proceedings before trial",
+     "locator": "L00053",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "V",
+     "para": "1",
+     "heading": "Indian Evidence. Act applies to Court",
+     "locator": "L00591",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "V",
+     "para": "47",
+     "heading": "Special provisions of AA",
+     "locator": "L00737",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "V",
+     "para": "77",
+     "heading": "Provisions as to extracts and copies of certain document",
+     "locator": "L00840",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    }
+   ],
+   "curated_record_kinds": {
+    "LEGAL_NOTE": 9,
+    "EARLIER_NOTE": 16,
+    "SCENARIO": 1,
+    "WORKFLOW": 2
+   },
+   "actionable_curated_records": [
+    {
+     "id": "ADM-SC-13",
+     "kind": "SCENARIO",
+     "title": "CoI used as final disciplinary verdict"
+    },
+    {
+     "id": "V8-WF-04",
+     "kind": "WORKFLOW",
+     "title": "Police arrest of soldier"
+    }
+   ],
+   "other_locators": []
+  },
+  {
+   "id": "MQ03",
+   "question": "A soldier was placed in close arrest on Friday. It is Monday and the charge has not been heard. What is required?",
+   "elements": [
+    {
+     "provision": "s.101",
+     "annotated_volume_pdf_page": "79",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:in_force",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "CIV-013",
+      "CIV-022",
+      "CIV-030",
+      "CIV-037",
+      "COI-001",
+      "V8-SC-11",
+      "V8-WF-04"
+     ],
+     "curated_record_count": 7,
+     "taxonomy_files": 4,
+     "judgment_leads": []
+    },
+    {
+     "provision": "s.102",
+     "annotated_volume_pdf_page": "79",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:in_force",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "CIV-013",
+      "CIV-022",
+      "CIV-030",
+      "CIV-037",
+      "COI-001",
+      "V8-SC-11",
+      "V8-WF-04"
+     ],
+     "curated_record_count": 7,
+     "taxonomy_files": 4,
+     "judgment_leads": []
+    },
+    {
+     "provision": "s.103",
+     "annotated_volume_pdf_page": "80",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:in_force",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "CIV-013",
+      "CIV-022",
+      "CIV-030",
+      "CIV-037",
+      "COI-001",
+      "V8-SC-11",
+      "V8-WF-04"
+     ],
+     "curated_record_count": 7,
+     "taxonomy_files": 4,
+     "judgment_leads": []
+    },
+    {
+     "provision": "r.27",
+     "annotated_volume_pdf_page": "154",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "NO_RULE_RECORDS_HELD",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "HCE-026"
+     ],
+     "curated_record_count": 1,
+     "taxonomy_files": 3,
+     "judgment_leads": []
+    }
+   ],
+   "gate_summary": {
+    "UNVERIFIED_NO_RECORDED_ISSUE": 4
+   },
+   "part_one_paragraphs": [
+    {
+     "chapter": "II",
+     "para": "17",
+     "heading": "Arrests and proceedings before trial",
+     "locator": "L00053",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "III",
+     "para": "1",
+     "heading": "Military custody of person charged with offence",
+     "locator": "L00077",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "III",
+     "para": "3",
+     "heading": "Arrest when ordered",
+     "locator": "L00091",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "III",
+     "para": "10",
+     "heading": "The charge against every person taken into military custody ",
+     "locator": "L00110",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    }
+   ],
+   "curated_record_kinds": {
+    "LEGAL_NOTE": 12,
+    "EARLIER_NOTE": 4,
+    "SCENARIO": 3,
+    "WORKFLOW": 3
+   },
+   "actionable_curated_records": [
+    {
+     "id": "V8-SC-11",
+     "kind": "SCENARIO",
+     "title": "Suspected death in military confinement"
+    },
+    {
+     "id": "V8-WF-04",
+     "kind": "WORKFLOW",
+     "title": "Police arrest of soldier"
+    }
+   ],
+   "other_locators": [
+    "Appendix III Part IV, form of delay report: annotated volume PDF p.304"
+   ]
+  },
+  {
+   "id": "MQ04",
+   "question": "A JCO was insubordinate to the adjutant. Who can deal with him summarily, and can he ask for a court-martial?",
+   "elements": [
+    {
+     "provision": "s.41",
+     "annotated_volume_pdf_page": "33",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:in_force",
+     "recorded_issues": [
+      {
+       "id": "PC-08",
+       "severity": "P1",
+       "nature": "MML_TRANSCRIPTION_DIVERGES (negation)",
+       "files": "MML vol 2(AA).pdf; MML vol 2(AA).doc.doc"
+      },
+      {
+       "id": "FID-01",
+       "severity": "",
+       "nature": "TRANSCRIPTION_ERROR_IN_A (negation omitted: both limbs read ",
+       "files": "MML vol 2(AA).pdf (Word export of DOC; text identical to vol"
+      }
+     ],
+     "state": "BLOCKED_RECORDED_P1_CONFLICT",
+     "curated_records": [
+      "CIV-002",
+      "HCE-002"
+     ],
+     "curated_record_count": 2,
+     "taxonomy_files": 3,
+     "judgment_leads": []
+    },
+    {
+     "provision": "s.84",
+     "annotated_volume_pdf_page": "67",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:amended (1 amendment notes)",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "HCE-001",
+      "HCE-016",
+      "HCE-020",
+      "HCE-022",
+      "HCE-033",
+      "KB-030",
+      "SC08"
+     ],
+     "curated_record_count": 7,
+     "taxonomy_files": 2,
+     "judgment_leads": []
+    },
+    {
+     "provision": "s.85",
+     "annotated_volume_pdf_page": "67",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:amended (2 amendment notes)",
+     "recorded_issues": [
+      {
+       "id": "PC-09",
+       "severity": "P1",
+       "nature": "MML_TRANSCRIPTION_DIVERGES (authority)",
+       "files": "MML vol 2(AA).pdf; DOC"
+      },
+      {
+       "id": "FID-02",
+       "severity": "",
+       "nature": "OMISSION_IN_A (words \"or such other officer\" absent from pro",
+       "files": "MML vol 2(AA).pdf (Word export of DOC; text identical to vol"
+      }
+     ],
+     "state": "BLOCKED_RECORDED_P1_CONFLICT",
+     "curated_records": [
+      "HCE-001",
+      "HCE-016",
+      "HCE-021",
+      "HCE-022",
+      "HCE-033",
+      "KB-030",
+      "SC06"
+     ],
+     "curated_record_count": 7,
+     "taxonomy_files": 0,
+     "judgment_leads": []
+    },
+    {
+     "provision": "r.26",
+     "annotated_volume_pdf_page": "153",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "NO_RULE_RECORDS_HELD",
+     "recorded_issues": [
+      {
+       "id": "PC-05",
+       "severity": "P2",
+       "nature": "MML_TRANSCRIPTION_NOT_UPDATED",
+       "files": "MML vol 2(AR).doc.doc (doc-1 same)"
+      },
+      {
+       "id": "FID-08",
+       "severity": "",
+       "nature": "VERSION_NOT_UPDATED_IN_A (1993 omission not applied in r.26(",
+       "files": "MML vol 2(AR).doc.doc (doc-1 same text layer)"
+      }
+     ],
+     "state": "QUALIFIED_RECORDED_ISSUE",
+     "curated_records": [
+      "CM-SC-01",
+      "HCE-001",
+      "HCE-021",
+      "HCE-022",
+      "HCE-023",
+      "HCE-031",
+      "HCE-033",
+      "SC06",
+      "SC07",
+      "SC08",
+      "SC15"
+     ],
+     "curated_record_count": 11,
+     "taxonomy_files": 3,
+     "judgment_leads": []
+    },
+    {
+     "provision": "s.87",
+     "annotated_volume_pdf_page": "68",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:in_force",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "HCE-001",
+      "HCE-022",
+      "HCE-023",
+      "HCE-033",
+      "SC07",
+      "SC15"
+     ],
+     "curated_record_count": 6,
+     "taxonomy_files": 0,
+     "judgment_leads": []
+    },
+    {
+     "provision": "s.88",
+     "annotated_volume_pdf_page": "68",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:amended (1 amendment notes)",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "HCE-001",
+      "HCE-022",
+      "HCE-023",
+      "HCE-033",
+      "SC07",
+      "SC15"
+     ],
+     "curated_record_count": 6,
+     "taxonomy_files": 0,
+     "judgment_leads": []
+    }
+   ],
+   "gate_summary": {
+    "BLOCKED_RECORDED_P1_CONFLICT": 2,
+    "UNVERIFIED_NO_RECORDED_ISSUE": 3,
+    "QUALIFIED_RECORDED_ISSUE": 1
+   },
+   "part_one_paragraphs": [
+    {
+     "chapter": "II",
+     "para": "11",
+     "heading": "Scale of punishments",
+     "locator": "L00037",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "II",
+     "para": "14",
+     "heading": "Summary punishments",
+     "locator": "L00043",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "III",
+     "para": "9",
+     "heading": "No right to demand trial",
+     "locator": "L00105",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "III",
+     "para": "21",
+     "heading": "Summary awards by superior authority",
+     "locator": "L00137",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "III",
+     "para": "22",
+     "heading": "Hearing of charge",
+     "locator": "L00139",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "III",
+     "para": "23",
+     "heading": "Disposal of charges",
+     "locator": "L00142",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    }
+   ],
+   "curated_record_kinds": {
+    "LEGAL_NOTE": 1,
+    "EARLIER_NOTE": 37,
+    "SCENARIO": 1
+   },
+   "actionable_curated_records": [
+    {
+     "id": "CM-SC-01",
+     "kind": "SCENARIO",
+     "title": "SCM proposed for a JCO"
+    }
+   ],
+   "other_locators": []
+  },
+  {
+   "id": "MQ05",
+   "question": "The summary of evidence is being recorded. Must the accused be cautioned before he makes a statement, and in what words?",
+   "elements": [
+    {
+     "provision": "r.23",
+     "annotated_volume_pdf_page": "151",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "NO_RULE_RECORDS_HELD",
+     "recorded_issues": [
+      {
+       "id": "PC-01",
+       "severity": "P2",
+       "nature": "MML_PREDATES_AMENDMENT",
+       "files": "MML 1.doc"
+      },
+      {
+       "id": "PG-14",
+       "severity": "",
+       "nature": "OBSOLETE_GUIDANCE (cites omitted rule)",
+       "files": "MML 1.doc"
+      },
+      {
+       "id": "FIXED-r.23(3)",
+       "severity": "P1",
+       "nature": "CONFLICTING: caution wording differs between sources",
+       "files": ""
+      }
+     ],
+     "state": "BLOCKED_RECORDED_P1_CONFLICT",
+     "curated_records": [
+      "CM-CL-05",
+      "COI-003",
+      "EV-009",
+      "EV-011",
+      "EV-016",
+      "EV-017",
+      "EV-037",
+      "HCE-001",
+      "HCE-008",
+      "HCE-009",
+      "HCE-010",
+      "HCE-011",
+      "HCE-012",
+      "HCE-013",
+      "HCE-029",
+      "HCE-031",
+      "HCE-033",
+      "KB-006",
+      "KB-029",
+      "SC03",
+      "SC10",
+      "SC11",
+      "V9-SC-06",
+      "V9-SC-13",
+      "V9-SC-19",
+      "V9-WF-05"
+     ],
+     "curated_record_count": 26,
+     "taxonomy_files": 2,
+     "judgment_leads": []
+    },
+    {
+     "provision": "r.24",
+     "annotated_volume_pdf_page": "153",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "NO_RULE_RECORDS_HELD",
+     "recorded_issues": [
+      {
+       "id": "PC-01",
+       "severity": "P2",
+       "nature": "MML_PREDATES_AMENDMENT",
+       "files": "MML 1.doc"
+      },
+      {
+       "id": "PG-14",
+       "severity": "",
+       "nature": "OBSOLETE_GUIDANCE (cites omitted rule)",
+       "files": "MML 1.doc"
+      }
+     ],
+     "state": "QUALIFIED_RECORDED_ISSUE",
+     "curated_records": [
+      "CM-CL-05",
+      "COI-003",
+      "HCE-001",
+      "HCE-014",
+      "HCE-026",
+      "HCE-031",
+      "HCE-033",
+      "KB-007",
+      "KB-029",
+      "SC03",
+      "SC14"
+     ],
+     "curated_record_count": 11,
+     "taxonomy_files": 3,
+     "judgment_leads": []
+    },
+    {
+     "provision": "r.22",
+     "annotated_volume_pdf_page": "150",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "NO_RULE_RECORDS_HELD",
+     "recorded_issues": [
+      {
+       "id": "PC-01",
+       "severity": "P2",
+       "nature": "MML_PREDATES_AMENDMENT",
+       "files": "MML 1.doc"
+      },
+      {
+       "id": "PC-06",
+       "severity": "P2",
+       "nature": "MML_TRANSCRIPTION_DIVERGES",
+       "files": "MML vol 2(AR).doc.doc; doc-1"
+      },
+      {
+       "id": "PG-14",
+       "severity": "",
+       "nature": "OBSOLETE_GUIDANCE (cites omitted rule)",
+       "files": "MML 1.doc"
+      },
+      {
+       "id": "FID-05",
+       "severity": "",
+       "nature": "TRANSCRIPTION_ERROR_IN_A (disjunctive \"or\" omitted)",
+       "files": "MML vol 2(AR).doc.doc and MML vol 2(AR).doc-1.doc"
+      }
+     ],
+     "state": "QUALIFIED_RECORDED_ISSUE",
+     "curated_records": [
+      "CM-CL-05",
+      "CM-SC-01",
+      "COI-003",
+      "COI-023",
+      "HCE-001",
+      "HCE-002",
+      "HCE-003",
+      "HCE-004",
+      "HCE-005",
+      "HCE-006",
+      "HCE-007",
+      "HCE-008",
+      "HCE-017",
+      "HCE-024",
+      "HCE-025",
+      "HCE-026",
+      "HCE-029",
+      "HCE-031",
+      "HCE-033",
+      "KB-003",
+      "KB-005",
+      "KB-007",
+      "KB-015",
+      "KB-029",
+      "KB-030",
+      "SC01",
+      "SC02",
+      "SC11",
+      "SC12"
+     ],
+     "curated_record_count": 29,
+     "taxonomy_files": 10,
+     "judgment_leads": []
+    }
+   ],
+   "gate_summary": {
+    "BLOCKED_RECORDED_P1_CONFLICT": 1,
+    "QUALIFIED_RECORDED_ISSUE": 2
+   },
+   "part_one_paragraphs": [
+    {
+     "chapter": "III",
+     "para": "12",
+     "heading": "ln the case of other persons. Prior to the appearance before",
+     "locator": "L00114",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "III",
+     "para": "13",
+     "heading": "Duty of officer conducting investigation",
+     "locator": "L00116",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "III",
+     "para": "15",
+     "heading": "Adjournment for taking a summary of evidence",
+     "locator": "L00121",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "III",
+     "para": "17",
+     "heading": "Remand of accused for trial by court",
+     "locator": "L00125",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "V",
+     "para": "35",
+     "heading": "Confession made on oath in previous proceedings",
+     "locator": "L00699",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    }
+   ],
+   "curated_record_kinds": {
+    "CHECKLIST": 3,
+    "EARLIER_NOTE": 53,
+    "LEGAL_NOTE": 5,
+    "SCENARIO": 4,
+    "WORKFLOW": 1
+   },
+   "actionable_curated_records": [
+    {
+     "id": "CM-CL-05",
+     "kind": "CHECKLIST",
+     "title": "Pretrial rights and disclosure"
+    },
+    {
+     "id": "V9-SC-06",
+     "kind": "SCENARIO",
+     "title": "Witness abroad cannot attend"
+    },
+    {
+     "id": "V9-SC-13",
+     "kind": "SCENARIO",
+     "title": "Accused does not understand English"
+    },
+    {
+     "id": "V9-SC-19",
+     "kind": "SCENARIO",
+     "title": "Accused refuses to give SoE statement"
+    },
+    {
+     "id": "V9-WF-05",
+     "kind": "WORKFLOW",
+     "title": "Take witness evidence at SoE"
+    },
+    {
+     "id": "CM-SC-01",
+     "kind": "SCENARIO",
+     "title": "SCM proposed for a JCO"
+    }
+   ],
+   "other_locators": []
+  },
+  {
+   "id": "MQ06",
+   "question": "A rifle is missing from the unit kote. Can a collective fine be imposed, and how?",
+   "elements": [
+    {
+     "provision": "s.89",
+     "annotated_volume_pdf_page": "68",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:in_force",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [],
+     "curated_record_count": 0,
+     "taxonomy_files": 2,
+     "judgment_leads": []
+    },
+    {
+     "provision": "r.186",
+     "annotated_volume_pdf_page": "224",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "NO_RULE_RECORDS_HELD",
+     "recorded_issues": [
+      {
+       "id": "PG-11",
+       "severity": "",
+       "nature": "CHAIN_LEAD (17(E)/1993 itemisation)",
+       "files": "MML 2.pdf"
+      },
+      {
+       "id": "FID-11",
+       "severity": "",
+       "nature": "STALE_CONTENT_IN_A (pre-decimal price table retained after 1",
+       "files": "MML vol 2(AR).doc.doc (doc-1 similar; r.186 similarity 0.52-"
+      }
+     ],
+     "state": "QUALIFIED_RECORDED_ISSUE",
+     "curated_records": [
+      "COI-006",
+      "COI-031"
+     ],
+     "curated_record_count": 2,
+     "taxonomy_files": 0,
+     "judgment_leads": []
+    },
+    {
+     "provision": "s.54",
+     "annotated_volume_pdf_page": "45",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:in_force",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "CIV-002",
+      "HCE-002"
+     ],
+     "curated_record_count": 2,
+     "taxonomy_files": 2,
+     "judgment_leads": []
+    },
+    {
+     "provision": "s.106",
+     "annotated_volume_pdf_page": "81",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:in_force",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "CIV-014",
+      "COI-001",
+      "COI-005",
+      "COI-030",
+      "COI-040",
+      "KB-013"
+     ],
+     "curated_record_count": 6,
+     "taxonomy_files": 10,
+     "judgment_leads": []
+    }
+   ],
+   "gate_summary": {
+    "UNVERIFIED_NO_RECORDED_ISSUE": 3,
+    "QUALIFIED_RECORDED_ISSUE": 1
+   },
+   "part_one_paragraphs": [
+    {
+     "chapter": "II",
+     "para": "15",
+     "heading": "Collective fines",
+     "locator": "L00045",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    }
+   ],
+   "curated_record_kinds": {
+    "EARLIER_NOTE": 8,
+    "LEGAL_NOTE": 2
+   },
+   "actionable_curated_records": [],
+   "other_locators": []
+  },
+  {
+   "id": "MQ07",
+   "question": "A jawan has been arrested by the civil police for theft in the town. Who tries him, and what does the commanding officer do?",
+   "elements": [
+    {
+     "provision": "s.69",
+     "annotated_volume_pdf_page": "55",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:in_force",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "ADM-030",
+      "CIV-002",
+      "CIV-003",
+      "CIV-016",
+      "CIV-024",
+      "CIV-031",
+      "CIV-038",
+      "CM-013",
+      "CM-SC-12",
+      "COI-018",
+      "COI-033",
+      "HCE-002",
+      "HCE-030",
+      "KB-019",
+      "SC09",
+      "V8-SC-01",
+      "V8-SC-14",
+      "V8-SC-22",
+      "V8-WF-01",
+      "V8-WF-02",
+      "V8-WF-06"
+     ],
+     "curated_record_count": 21,
+     "taxonomy_files": 28,
+     "judgment_leads": [
+      "sc-2002-union-of-india-and-ors-2002insc224"
+     ]
+    },
+    {
+     "provision": "s.70",
+     "annotated_volume_pdf_page": "57",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:amended (1 amendment notes)",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "CIV-002",
+      "CIV-004",
+      "CIV-024",
+      "CIV-027",
+      "CIV-031",
+      "CIV-038",
+      "CM-013",
+      "CM-SC-12",
+      "COI-018",
+      "COI-033",
+      "HCE-002",
+      "HCE-030",
+      "KB-019",
+      "SC09",
+      "V8-CL-03",
+      "V8-SC-01",
+      "V8-SC-02",
+      "V8-SC-03",
+      "V8-SC-22",
+      "V8-WF-01",
+      "V8-WF-02",
+      "V8-WF-06",
+      "V8-WF-08"
+     ],
+     "curated_record_count": 23,
+     "taxonomy_files": 12,
+     "judgment_leads": []
+    },
+    {
+     "provision": "s.125",
+     "annotated_volume_pdf_page": "91",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:in_force",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "CIV-005",
+      "CIV-008",
+      "CIV-011",
+      "CIV-015",
+      "CIV-024",
+      "CIV-039",
+      "CIV-040",
+      "CM-001",
+      "CM-013",
+      "CM-CL-01",
+      "CM-SC-12",
+      "CM-SC-18",
+      "COI-018",
+      "COI-033",
+      "HCE-030",
+      "KB-020",
+      "KB-030",
+      "SC09",
+      "V8-CL-04",
+      "V8-CL-12",
+      "V8-SC-01",
+      "V8-SC-04",
+      "V8-SC-14",
+      "V8-WF-02",
+      "V8-WF-04",
+      "V8-WF-12"
+     ],
+     "curated_record_count": 26,
+     "taxonomy_files": 0,
+     "judgment_leads": [
+      "sc-1968-som-datt-datta-1968insc246",
+      "sc-1972-delhi-special-police-establish-1972insc187",
+      "sc-2012-general-officer-commanding-2012insc196"
+     ]
+    },
+    {
+     "provision": "s.126",
+     "annotated_volume_pdf_page": "92",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:in_force",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "CIV-005",
+      "CIV-009",
+      "CIV-015",
+      "CIV-024",
+      "CIV-039",
+      "CIV-040",
+      "CM-001",
+      "CM-013",
+      "CM-CL-01",
+      "CM-SC-12",
+      "CM-SC-18",
+      "COI-018",
+      "COI-033",
+      "HCE-030",
+      "KB-020",
+      "KB-030",
+      "SC09",
+      "V8-CL-04",
+      "V8-CL-12",
+      "V8-SC-01",
+      "V8-SC-04",
+      "V8-WF-02",
+      "V8-WF-04",
+      "V8-WF-12"
+     ],
+     "curated_record_count": 24,
+     "taxonomy_files": 0,
+     "judgment_leads": [
+      "sc-1968-som-datt-datta-1968insc246"
+     ]
+    },
+    {
+     "provision": "s.104",
+     "annotated_volume_pdf_page": "80",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:in_force",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "CIV-014",
+      "CIV-015",
+      "COI-001",
+      "V8-WF-04"
+     ],
+     "curated_record_count": 4,
+     "taxonomy_files": 2,
+     "judgment_leads": []
+    },
+    {
+     "provision": "s.105",
+     "annotated_volume_pdf_page": "80",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:in_force",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "CIV-014",
+      "CIV-015",
+      "COI-001",
+      "V8-WF-04"
+     ],
+     "curated_record_count": 4,
+     "taxonomy_files": 4,
+     "judgment_leads": []
+    }
+   ],
+   "gate_summary": {
+    "UNVERIFIED_NO_RECORDED_ISSUE": 6
+   },
+   "part_one_paragraphs": [
+    {
+     "chapter": "II",
+     "para": "11",
+     "heading": "Scale of punishments",
+     "locator": "L00037",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "II",
+     "para": "17",
+     "heading": "Arrests and proceedings before trial",
+     "locator": "L00053",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "IV",
+     "para": "10",
+     "heading": "Jurisdiction of GCsM and SGCsM",
+     "locator": "L00180",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "IV",
+     "para": "11",
+     "heading": "Jurisdiction of DCM",
+     "locator": "L00182",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "IV",
+     "para": "12",
+     "heading": "Jurisdiction of SCM",
+     "locator": "L00184",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "IV",
+     "para": "83",
+     "heading": "Discretion as to sentence",
+     "locator": "L00437",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "VI",
+     "para": "2",
+     "heading": "Concurrent jurisdiction",
+     "locator": "L00978",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "VI",
+     "para": "6",
+     "heading": "AA.s.69 specifies the punishments which may be awarded for c",
+     "locator": "L00998",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    }
+   ],
+   "curated_record_kinds": {
+    "LEGAL_NOTE": 30,
+    "NOTE": 6,
+    "SCENARIO": 18,
+    "EARLIER_NOTE": 26,
+    "WORKFLOW": 15,
+    "CHECKLIST": 7
+   },
+   "actionable_curated_records": [
+    {
+     "id": "CM-SC-12",
+     "kind": "SCENARIO",
+     "title": "Civil police and Army both claim jurisdiction"
+    },
+    {
+     "id": "V8-SC-01",
+     "kind": "SCENARIO",
+     "title": "Murder of serving soldier in barracks"
+    },
+    {
+     "id": "V8-SC-14",
+     "kind": "SCENARIO",
+     "title": "Soldier arrested for civilian theft outside cantonment"
+    },
+    {
+     "id": "V8-SC-22",
+     "kind": "SCENARIO",
+     "title": "Outside-India misconduct against civilian"
+    },
+    {
+     "id": "V8-WF-01",
+     "kind": "WORKFLOW",
+     "title": "Report of civilian offence involving soldier"
+    },
+    {
+     "id": "V8-WF-02",
+     "kind": "WORKFLOW",
+     "title": "Criminal court and court-martial forum-screen"
+    },
+    {
+     "id": "V8-WF-06",
+     "kind": "WORKFLOW",
+     "title": "Weapon shooting incident"
+    },
+    {
+     "id": "V8-CL-03",
+     "kind": "CHECKLIST",
+     "title": "Section 70 high-risk classification"
+    }
+   ],
+   "other_locators": [
+    "Vol 3 reproduces CrPC 1973, IPC 1860 and the Evidence Act 1872: see PG-17"
+   ]
+  },
+  {
+   "id": "MQ08",
+   "question": "On active service, can a commanding officer award field punishment?",
+   "elements": [
+    {
+     "provision": "s.75",
+     "annotated_volume_pdf_page": "62",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:omitted (1 amendment notes)",
+     "recorded_issues": [
+      {
+       "id": "PC-02",
+       "severity": "P1",
+       "nature": "MML_PREDATES_AMENDMENT",
+       "files": "MML 1.doc"
+      },
+      {
+       "id": "PG-15",
+       "severity": "",
+       "nature": "LEGACY_CROSS_REFERENCE; CONSISTENT_WITH_AMENDMENT",
+       "files": "MML 2.pdf"
+      }
+     ],
+     "state": "PROVISION_OMITTED_MANUAL_HISTORICAL",
+     "curated_records": [],
+     "curated_record_count": 0,
+     "taxonomy_files": 0,
+     "judgment_leads": []
+    },
+    {
+     "provision": "s.76",
+     "annotated_volume_pdf_page": "62",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:omitted (1 amendment notes)",
+     "recorded_issues": [
+      {
+       "id": "PC-02",
+       "severity": "P1",
+       "nature": "MML_PREDATES_AMENDMENT",
+       "files": "MML 1.doc"
+      },
+      {
+       "id": "PG-15",
+       "severity": "",
+       "nature": "LEGACY_CROSS_REFERENCE; CONSISTENT_WITH_AMENDMENT",
+       "files": "MML 2.pdf"
+      }
+     ],
+     "state": "PROVISION_OMITTED_MANUAL_HISTORICAL",
+     "curated_records": [],
+     "curated_record_count": 0,
+     "taxonomy_files": 0,
+     "judgment_leads": []
+    },
+    {
+     "provision": "s.77",
+     "annotated_volume_pdf_page": "62",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:amended (1 amendment notes)",
+     "recorded_issues": [
+      {
+       "id": "PC-20",
+       "severity": "P3",
+       "nature": "MML_PREDATES_STATUTE (legacy codes)",
+       "files": "MML 2.pdf; MML vol 3"
+      },
+      {
+       "id": "PG-15",
+       "severity": "",
+       "nature": "LEGACY_CROSS_REFERENCE; CONSISTENT_WITH_AMENDMENT",
+       "files": "MML 2.pdf"
+      }
+     ],
+     "state": "QUALIFIED_RECORDED_ISSUE",
+     "curated_records": [],
+     "curated_record_count": 0,
+     "taxonomy_files": 0,
+     "judgment_leads": []
+    },
+    {
+     "provision": "s.80",
+     "annotated_volume_pdf_page": "63",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:amended (2 amendment notes)",
+     "recorded_issues": [
+      {
+       "id": "PG-15",
+       "severity": "",
+       "nature": "LEGACY_CROSS_REFERENCE; CONSISTENT_WITH_AMENDMENT",
+       "files": "MML 2.pdf"
+      }
+     ],
+     "state": "QUALIFIED_RECORDED_ISSUE",
+     "curated_records": [
+      "HCE-001",
+      "HCE-006",
+      "HCE-016",
+      "HCE-017",
+      "HCE-033",
+      "KB-003",
+      "KB-004",
+      "KB-030",
+      "SC04",
+      "SC05"
+     ],
+     "curated_record_count": 10,
+     "taxonomy_files": 2,
+     "judgment_leads": []
+    },
+    {
+     "provision": "r.172",
+     "annotated_volume_pdf_page": "220",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "NO_RULE_RECORDS_HELD",
+     "recorded_issues": [
+      {
+       "id": "PC-02",
+       "severity": "P1",
+       "nature": "MML_PREDATES_AMENDMENT",
+       "files": "MML 1.doc"
+      }
+     ],
+     "state": "BLOCKED_RECORDED_P1_CONFLICT",
+     "curated_records": [],
+     "curated_record_count": 0,
+     "taxonomy_files": 0,
+     "judgment_leads": []
+    }
+   ],
+   "gate_summary": {
+    "PROVISION_OMITTED_MANUAL_HISTORICAL": 2,
+    "QUALIFIED_RECORDED_ISSUE": 2,
+    "BLOCKED_RECORDED_P1_CONFLICT": 1
+   },
+   "part_one_paragraphs": [
+    {
+     "chapter": "II",
+     "para": "3",
+     "heading": "Definitions",
+     "locator": "L00015",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "II",
+     "para": "8",
+     "heading": "Summary reduction etc",
+     "locator": "L00031",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "II",
+     "para": "11",
+     "heading": "Scale of punishments",
+     "locator": "L00037",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "II",
+     "para": "12",
+     "heading": "Combination of punishments",
+     "locator": "L00039",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "II",
+     "para": "13",
+     "heading": "Field punishment,",
+     "locator": "L00041",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "II",
+     "para": "14",
+     "heading": "Summary punishments",
+     "locator": "L00043",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "III",
+     "para": "19",
+     "heading": "Powers of commanding officer",
+     "locator": "L00130",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "III",
+     "para": "24",
+     "heading": "Right of appeal from summary award",
+     "locator": "L00144",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "III",
+     "para": "25",
+     "heading": "Penal deductions and remissions (Stoppage's from; pay and al",
+     "locator": "L00146",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    }
+   ],
+   "curated_record_kinds": {
+    "EARLIER_NOTE": 10
+   },
+   "actionable_curated_records": [],
+   "other_locators": []
+  },
+  {
+   "id": "MQ09",
+   "question": "A sepoy struck his company commander. Can the commanding officer hold a summary court-martial at once?",
+   "elements": [
+    {
+     "provision": "s.40",
+     "annotated_volume_pdf_page": "31",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:in_force",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "CIV-002",
+      "HCE-002"
+     ],
+     "curated_record_count": 2,
+     "taxonomy_files": 0,
+     "judgment_leads": []
+    },
+    {
+     "provision": "s.116",
+     "annotated_volume_pdf_page": "85",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:in_force",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "CM-001",
+      "CM-005",
+      "CM-010",
+      "CM-CL-01",
+      "CM-CL-04",
+      "CM-SC-02",
+      "HCE-024",
+      "KB-015",
+      "KB-030"
+     ],
+     "curated_record_count": 9,
+     "taxonomy_files": 3,
+     "judgment_leads": [
+      "sc-2016-union-of-india-ors-2016insc495"
+     ]
+    },
+    {
+     "provision": "s.120",
+     "annotated_volume_pdf_page": "87",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:in_force",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "CM-001",
+      "CM-008",
+      "CM-009",
+      "CM-010",
+      "CM-031",
+      "CM-CL-01",
+      "CM-CL-04",
+      "CM-CL-09",
+      "CM-SC-01",
+      "CM-SC-02",
+      "CM-SC-03",
+      "HCE-001",
+      "HCE-005",
+      "HCE-006",
+      "HCE-024",
+      "HCE-025",
+      "HCE-028",
+      "HCE-030",
+      "KB-015",
+      "KB-030",
+      "SC09"
+     ],
+     "curated_record_count": 21,
+     "taxonomy_files": 2,
+     "judgment_leads": [
+      "sc-2016-union-of-india-ors-2016insc495"
+     ]
+    },
+    {
+     "provision": "r.22",
+     "annotated_volume_pdf_page": "150",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "NO_RULE_RECORDS_HELD",
+     "recorded_issues": [
+      {
+       "id": "PC-01",
+       "severity": "P2",
+       "nature": "MML_PREDATES_AMENDMENT",
+       "files": "MML 1.doc"
+      },
+      {
+       "id": "PC-06",
+       "severity": "P2",
+       "nature": "MML_TRANSCRIPTION_DIVERGES",
+       "files": "MML vol 2(AR).doc.doc; doc-1"
+      },
+      {
+       "id": "PG-14",
+       "severity": "",
+       "nature": "OBSOLETE_GUIDANCE (cites omitted rule)",
+       "files": "MML 1.doc"
+      },
+      {
+       "id": "FID-05",
+       "severity": "",
+       "nature": "TRANSCRIPTION_ERROR_IN_A (disjunctive \"or\" omitted)",
+       "files": "MML vol 2(AR).doc.doc and MML vol 2(AR).doc-1.doc"
+      }
+     ],
+     "state": "QUALIFIED_RECORDED_ISSUE",
+     "curated_records": [
+      "CM-CL-05",
+      "CM-SC-01",
+      "COI-003",
+      "COI-023",
+      "HCE-001",
+      "HCE-002",
+      "HCE-003",
+      "HCE-004",
+      "HCE-005",
+      "HCE-006",
+      "HCE-007",
+      "HCE-008",
+      "HCE-017",
+      "HCE-024",
+      "HCE-025",
+      "HCE-026",
+      "HCE-029",
+      "HCE-031",
+      "HCE-033",
+      "KB-003",
+      "KB-005",
+      "KB-007",
+      "KB-015",
+      "KB-029",
+      "KB-030",
+      "SC01",
+      "SC02",
+      "SC11",
+      "SC12"
+     ],
+     "curated_record_count": 29,
+     "taxonomy_files": 10,
+     "judgment_leads": []
+    },
+    {
+     "provision": "r.106",
+     "annotated_volume_pdf_page": "198",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "NO_RULE_RECORDS_HELD",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "CM-005",
+      "CM-CL-04"
+     ],
+     "curated_record_count": 2,
+     "taxonomy_files": 2,
+     "judgment_leads": []
+    },
+    {
+     "provision": "r.130",
+     "annotated_volume_pdf_page": "204",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "NO_RULE_RECORDS_HELD",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "CM-009",
+      "CM-CL-04",
+      "CM-SC-03"
+     ],
+     "curated_record_count": 3,
+     "taxonomy_files": 0,
+     "judgment_leads": []
+    }
+   ],
+   "gate_summary": {
+    "UNVERIFIED_NO_RECORDED_ISSUE": 5,
+    "QUALIFIED_RECORDED_ISSUE": 1
+   },
+   "part_one_paragraphs": [
+    {
+     "chapter": "II",
+     "para": "11",
+     "heading": "Scale of punishments",
+     "locator": "L00037",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "III",
+     "para": "12",
+     "heading": "ln the case of other persons. Prior to the appearance before",
+     "locator": "L00114",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "III",
+     "para": "13",
+     "heading": "Duty of officer conducting investigation",
+     "locator": "L00116",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "III",
+     "para": "17",
+     "heading": "Remand of accused for trial by court",
+     "locator": "L00125",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "IV",
+     "para": "9",
+     "heading": "Holding of SCM",
+     "locator": "L00177",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "IV",
+     "para": "12",
+     "heading": "Jurisdiction of SCM",
+     "locator": "L00184",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "IV",
+     "para": "20",
+     "heading": "SCM",
+     "locator": "L00218",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "IV",
+     "para": "102",
+     "heading": "The jurisdiction of a SCM is dealt with in paras 12 to 14 ab",
+     "locator": "L00507",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "IV",
+     "para": "103",
+     "heading": "When a CO applies to the officer referred to in para 102 abo",
+     "locator": "L00509",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "IV",
+     "para": "105",
+     "heading": "Composition of SCM",
+     "locator": "L00515",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "IV",
+     "para": "111",
+     "heading": "Sentence",
+     "locator": "L00535",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "VI",
+     "para": "29",
+     "heading": "\"Force\" defined",
+     "locator": "L01073",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    }
+   ],
+   "curated_record_kinds": {
+    "LEGAL_NOTE": 1,
+    "EARLIER_NOTE": 41,
+    "NOTE": 10,
+    "CHECKLIST": 8,
+    "SCENARIO": 6
+   },
+   "actionable_curated_records": [
+    {
+     "id": "CM-CL-01",
+     "kind": "CHECKLIST",
+     "title": "Before choosing any court-martial"
+    },
+    {
+     "id": "CM-CL-04",
+     "kind": "CHECKLIST",
+     "title": "SCM legal gateway"
+    },
+    {
+     "id": "CM-SC-02",
+     "kind": "SCENARIO",
+     "title": "SCM proposed for soldier attached to another unit"
+    },
+    {
+     "id": "CM-CL-09",
+     "kind": "CHECKLIST",
+     "title": "Findings and sentence"
+    },
+    {
+     "id": "CM-SC-01",
+     "kind": "SCENARIO",
+     "title": "SCM proposed for a JCO"
+    },
+    {
+     "id": "CM-SC-03",
+     "kind": "SCENARIO",
+     "title": "Section 69 allegation, no urgent action"
+    },
+    {
+     "id": "CM-CL-05",
+     "kind": "CHECKLIST",
+     "title": "Pretrial rights and disclosure"
+    }
+   ],
+   "other_locators": []
+  },
+  {
+   "id": "MQ10",
+   "question": "A court of inquiry into a vehicle accident is likely to blame the driver. What are his rights before the court?",
+   "elements": [
+    {
+     "provision": "r.177",
+     "annotated_volume_pdf_page": "221",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "NO_RULE_RECORDS_HELD",
+     "recorded_issues": [
+      {
+       "id": "PC-19",
+       "severity": "P2",
+       "nature": "MML_TRANSCRIPTION_NOT_UPDATED",
+       "files": "MML vol 2(AR) DOCs"
+      }
+     ],
+     "state": "QUALIFIED_RECORDED_ISSUE",
+     "curated_records": [
+      "ADM-033",
+      "ADM-SC-13",
+      "CIV-017",
+      "COI-001",
+      "COI-003",
+      "COI-004",
+      "COI-007",
+      "COI-008",
+      "COI-009",
+      "COI-011",
+      "COI-012",
+      "COI-018",
+      "COI-033",
+      "COI-040",
+      "EV-001",
+      "HCE-029",
+      "KB-009",
+      "KB-029"
+     ],
+     "curated_record_count": 18,
+     "taxonomy_files": 18,
+     "judgment_leads": []
+    },
+    {
+     "provision": "r.179",
+     "annotated_volume_pdf_page": "221",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "NO_RULE_RECORDS_HELD",
+     "recorded_issues": [
+      {
+       "id": "FID-12",
+       "severity": "",
+       "nature": "TEXT_SCREEN_ONLY (REQUIRES_VERIFICATION)",
+       "files": "vol 2(AR) DOCs / vol 2(AA) DOC"
+      }
+     ],
+     "state": "QUALIFIED_RECORDED_ISSUE",
+     "curated_records": [
+      "ADM-033",
+      "ADM-SC-13",
+      "CIV-017",
+      "COI-001",
+      "COI-010",
+      "COI-011",
+      "COI-012",
+      "COI-013",
+      "COI-014",
+      "COI-015",
+      "COI-017",
+      "COI-021",
+      "COI-027",
+      "COI-028",
+      "COI-032",
+      "COI-033",
+      "COI-040",
+      "COI-042",
+      "HCE-029",
+      "KB-009",
+      "KB-010",
+      "KB-029"
+     ],
+     "curated_record_count": 22,
+     "taxonomy_files": 0,
+     "judgment_leads": []
+    },
+    {
+     "provision": "r.180",
+     "annotated_volume_pdf_page": "222",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "NO_RULE_RECORDS_HELD",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "ADM-033",
+      "ADM-SC-13",
+      "CIV-017",
+      "COI-001",
+      "COI-011",
+      "COI-013",
+      "COI-019",
+      "COI-020",
+      "COI-021",
+      "COI-022",
+      "COI-023",
+      "COI-032",
+      "COI-040",
+      "COI-041",
+      "COI-042",
+      "EV-015",
+      "HCE-004",
+      "HCE-029",
+      "KB-011",
+      "KB-026",
+      "KB-029",
+      "KB-030",
+      "SC02"
+     ],
+     "curated_record_count": 23,
+     "taxonomy_files": 8,
+     "judgment_leads": []
+    },
+    {
+     "provision": "r.182",
+     "annotated_volume_pdf_page": "222",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "NO_RULE_RECORDS_HELD",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "ADM-033",
+      "ADM-SC-13",
+      "CIV-017",
+      "COI-001",
+      "COI-003",
+      "COI-017",
+      "COI-025",
+      "COI-029",
+      "COI-040",
+      "COI-041",
+      "EV-001",
+      "EV-008",
+      "EV-014",
+      "HCE-029",
+      "KB-012",
+      "KB-029",
+      "V9-SC-02",
+      "V9-SC-12",
+      "V9-WF-06"
+     ],
+     "curated_record_count": 19,
+     "taxonomy_files": 0,
+     "judgment_leads": []
+    },
+    {
+     "provision": "r.184",
+     "annotated_volume_pdf_page": "224",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "NO_RULE_RECORDS_HELD",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "ADM-033",
+      "ADM-SC-13",
+      "COI-001",
+      "COI-026",
+      "COI-029",
+      "COI-040",
+      "COI-041",
+      "KB-014",
+      "KB-029"
+     ],
+     "curated_record_count": 9,
+     "taxonomy_files": 0,
+     "judgment_leads": []
+    }
+   ],
+   "gate_summary": {
+    "QUALIFIED_RECORDED_ISSUE": 2,
+    "UNVERIFIED_NO_RECORDED_ISSUE": 3
+   },
+   "part_one_paragraphs": [
+    {
+     "chapter": "V",
+     "para": "35",
+     "heading": "Confession made on oath in previous proceedings",
+     "locator": "L00699",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "V",
+     "para": "94",
+     "heading": "Courts of inquiry",
+     "locator": "L00885",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    }
+   ],
+   "curated_record_kinds": {
+    "LEGAL_NOTE": 14,
+    "SCENARIO": 7,
+    "EARLIER_NOTE": 69,
+    "WORKFLOW": 1
+   },
+   "actionable_curated_records": [
+    {
+     "id": "ADM-SC-13",
+     "kind": "SCENARIO",
+     "title": "CoI used as final disciplinary verdict"
+    },
+    {
+     "id": "V9-SC-02",
+     "kind": "SCENARIO",
+     "title": "Witness contradicts earlier CoI statement"
+    },
+    {
+     "id": "V9-SC-12",
+     "kind": "SCENARIO",
+     "title": "Officer asks for CoI file as evidence"
+    },
+    {
+     "id": "V9-WF-06",
+     "kind": "WORKFLOW",
+     "title": "Use prior CoI statement for contradiction"
+    }
+   ],
+   "other_locators": []
+  },
+  {
+   "id": "MQ11",
+   "question": "The commanding officer wants an undesirable soldier with repeated red ink entries discharged. What procedure applies?",
+   "elements": [
+    {
+     "provision": "r.13",
+     "annotated_volume_pdf_page": "136",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "NO_RULE_RECORDS_HELD",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "ADM-001",
+      "ADM-004",
+      "ADM-019",
+      "ADM-032",
+      "ADM-SC-04"
+     ],
+     "curated_record_count": 5,
+     "taxonomy_files": 23,
+     "judgment_leads": [
+      "sc-2015-veerendra-kumar-dubey-2015insc797"
+     ]
+    },
+    {
+     "provision": "r.17",
+     "annotated_volume_pdf_page": "147",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "NO_RULE_RECORDS_HELD",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "ADM-001",
+      "ADM-003",
+      "ADM-009",
+      "ADM-012",
+      "ADM-030",
+      "ADM-032",
+      "ADM-033",
+      "ADM-SC-13"
+     ],
+     "curated_record_count": 8,
+     "taxonomy_files": 3,
+     "judgment_leads": []
+    },
+    {
+     "provision": "s.20",
+     "annotated_volume_pdf_page": "11",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:amended (1 amendment notes)",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "ADM-001",
+      "ADM-003",
+      "ADM-011",
+      "ADM-030",
+      "ADM-SC-01",
+      "KB-018"
+     ],
+     "curated_record_count": 6,
+     "taxonomy_files": 7,
+     "judgment_leads": []
+    },
+    {
+     "provision": "s.22",
+     "annotated_volume_pdf_page": "12",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:in_force",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [
+      "KB-018"
+     ],
+     "curated_record_count": 1,
+     "taxonomy_files": 0,
+     "judgment_leads": []
+    },
+    {
+     "provision": "s.23",
+     "annotated_volume_pdf_page": "13",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:in_force",
+     "recorded_issues": [],
+     "state": "UNVERIFIED_NO_RECORDED_ISSUE",
+     "curated_records": [],
+     "curated_record_count": 0,
+     "taxonomy_files": 3,
+     "judgment_leads": []
+    }
+   ],
+   "gate_summary": {
+    "UNVERIFIED_NO_RECORDED_ISSUE": 5
+   },
+   "part_one_paragraphs": [
+    {
+     "chapter": "II",
+     "para": "6",
+     "heading": "Enrolment and Attestation",
+     "locator": "L00019",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "II",
+     "para": "7",
+     "heading": "Dismissal & Discharge etc",
+     "locator": "L00021",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    },
+    {
+     "chapter": "II",
+     "para": "8",
+     "heading": "Summary reduction etc",
+     "locator": "L00031",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    }
+   ],
+   "curated_record_kinds": {
+    "LEGAL_NOTE": 15,
+    "SCENARIO": 3,
+    "EARLIER_NOTE": 2
+   },
+   "actionable_curated_records": [
+    {
+     "id": "ADM-SC-04",
+     "kind": "SCENARIO",
+     "title": "JCO discharge under generic order"
+    },
+    {
+     "id": "ADM-SC-13",
+     "kind": "SCENARIO",
+     "title": "CoI used as final disciplinary verdict"
+    },
+    {
+     "id": "ADM-SC-01",
+     "kind": "SCENARIO",
+     "title": "CO wants to award recordable censure"
+    }
+   ],
+   "other_locators": []
+  },
+  {
+   "id": "MQ12",
+   "question": "An offence came to the commanding officer's knowledge two years and ten months ago. Is there still time to try it?",
+   "elements": [
+    {
+     "provision": "s.122",
+     "annotated_volume_pdf_page": "89",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:amended (1 amendment notes)",
+     "recorded_issues": [
+      {
+       "id": "PC-18",
+       "severity": "P3",
+       "nature": "MML_INTERNAL_INCONSISTENCY",
+       "files": "MML 2.pdf"
+      },
+      {
+       "id": "PG-16",
+       "severity": "",
+       "nature": "INTERNAL_INCONSISTENCY (illustrative form)",
+       "files": "MML 2.pdf"
+      }
+     ],
+     "state": "QUALIFIED_RECORDED_ISSUE",
+     "curated_records": [
+      "CIV-007",
+      "CM-001",
+      "CM-011",
+      "CM-012",
+      "CM-CL-01",
+      "CM-SC-10",
+      "CM-SC-11",
+      "HCE-001",
+      "HCE-026",
+      "KB-030",
+      "SC13",
+      "V8-SC-15",
+      "V8-WF-13"
+     ],
+     "curated_record_count": 13,
+     "taxonomy_files": 0,
+     "judgment_leads": [
+      "sc-2010-union-of-india-ors-2010insc201",
+      "sc-2010-j-s-sekhon-2010insc492",
+      "sc-2008-rajiv-arora-2008insc990"
+     ]
+    },
+    {
+     "provision": "s.123",
+     "annotated_volume_pdf_page": "90",
+     "locator_evidence": "LOCATOR_TEXT_ONLY",
+     "held_statute_record": "HELD:amended (1 amendment notes)",
+     "recorded_issues": [
+      {
+       "id": "FID-04",
+       "severity": "",
+       "nature": "TRANSCRIPTION_ERROR_IN_A (word \"day\" omitted; also \"injuctio",
+       "files": "MML vol 2(AA).pdf (Word export of DOC; text identical to vol"
+      }
+     ],
+     "state": "QUALIFIED_RECORDED_ISSUE",
+     "curated_records": [
+      "CIV-007",
+      "CM-001",
+      "CM-012",
+      "CM-CL-01",
+      "CM-SC-11",
+      "KB-030",
+      "SC13",
+      "V8-CL-02",
+      "V8-SC-15",
+      "V8-WF-13"
+     ],
+     "curated_record_count": 10,
+     "taxonomy_files": 0,
+     "judgment_leads": [
+      "sc-1996-union-of-india-and-ors-1996insc425"
+     ]
+    }
+   ],
+   "gate_summary": {
+    "QUALIFIED_RECORDED_ISSUE": 2
+   },
+   "part_one_paragraphs": [
+    {
+     "chapter": "IV",
+     "para": "15",
+     "heading": "Trials of persons to longer subject to the AA",
+     "locator": "L00194",
+     "state": "COMMENTARY_PREDATES_1993_RULE_AMENDMENTS_UNVERIFIED"
+    }
+   ],
+   "curated_record_kinds": {
+    "LEGAL_NOTE": 2,
+    "NOTE": 5,
+    "CHECKLIST": 3,
+    "SCENARIO": 5,
+    "EARLIER_NOTE": 6,
+    "WORKFLOW": 2
+   },
+   "actionable_curated_records": [
+    {
+     "id": "CM-CL-01",
+     "kind": "CHECKLIST",
+     "title": "Before choosing any court-martial"
+    },
+    {
+     "id": "CM-SC-10",
+     "kind": "SCENARIO",
+     "title": "Limitation dispute"
+    },
+    {
+     "id": "CM-SC-11",
+     "kind": "SCENARIO",
+     "title": "Retired officer alleged to have offended on service"
+    },
+    {
+     "id": "V8-SC-15",
+     "kind": "SCENARIO",
+     "title": "Ex-soldier accused of 2020 service-era offence"
+    },
+    {
+     "id": "V8-WF-13",
+     "kind": "WORKFLOW",
+     "title": "Suspect no longer serving"
+    },
+    {
+     "id": "V8-CL-02",
+     "kind": "CHECKLIST",
+     "title": "Personal jurisdiction"
+    }
+   ],
+   "other_locators": [
+    "Appendix II illustration internally inconsistent on dates: see PC-18 / PG-16"
+   ]
+  }
+ ]
+}

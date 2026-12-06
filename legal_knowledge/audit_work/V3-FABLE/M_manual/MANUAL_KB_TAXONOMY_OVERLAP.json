@@ -1,0 +1,351 @@
+{
+ "note": "Aggregates only. Provision keys are Army Act sections (s.) and Army Rules (r.). Manual note detection is approximate.",
+ "provisions": {
+  "annotated_in_manual_volume": 231,
+  "cited_in_part_one_commentary": 214,
+  "cited_by_curated_records": 219,
+  "in_curated_taxonomy": 152,
+  "in_all_four": 51,
+  "kb_and_manual_notes": 146,
+  "kb_without_manual_notes": 73,
+  "taxonomy_and_manual_notes": 106,
+  "taxonomy_without_manual_notes": 46,
+  "manual_notes_but_neither_kb_nor_taxonomy": 55
+ },
+ "curated_records": {
+  "total": 658,
+  "with_an_army_act_or_rules_pinpoint": 282,
+  "reach_a_manual_note_through_a_shared_provision": 209,
+  "reach_part_one_commentary_through_a_shared_provision": 237,
+  "without_pinpoint_by_kind": {
+   "LEGAL_NOTE": 95,
+   "SCENARIO": 49,
+   "PENSION_NOTE": 49,
+   "CHECKLIST": 39,
+   "WORKFLOW": 25,
+   "EARLIER_NOTE": 23,
+   "PENSION_SCENARIO": 20,
+   "DRAFTING_AID": 15,
+   "CASE_DIGEST": 13,
+   "PENSION_WORKFLOW": 12,
+   "CASE": 8,
+   "PENSION_CHECKLIST": 8,
+   "PENSION_CASE": 7,
+   "TEMPLATE": 7,
+   "JUDGMENT_DIGEST": 4,
+   "NOTE": 2
+  }
+ },
+ "taxonomy_files_on_provisions_with_manual_notes": 596,
+ "taxonomy_files_on_army_act_or_rules_provisions": 833,
+ "module_to_part_one_chapter_affinity": {
+  "M01": {
+   "records": 2,
+   "shared_provision_links_by_chapter": {
+    "II OUTLINE OF THE ARMY ACT": 2,
+    "IV COURTS-MARTIAL": 1,
+    "III ARREST: \u2014INVESTIGATION OF CHARGES": 1,
+    "VI CIVIL OFFENCES": 1
+   }
+  },
+  "M02": {
+   "records": 2,
+   "shared_provision_links_by_chapter": {
+    "III ARREST: \u2014INVESTIGATION OF CHARGES": 5,
+    "II OUTLINE OF THE ARMY ACT": 4
+   }
+  },
+  "M03": {
+   "records": 55,
+   "shared_provision_links_by_chapter": {
+    "III ARREST: \u2014INVESTIGATION OF CHARGES": 106,
+    "II OUTLINE OF THE ARMY ACT": 38,
+    "IV COURTS-MARTIAL": 23,
+    "V EVIDENCE": 15
+   }
+  },
+  "M04": {
+   "records": 52,
+   "shared_provision_links_by_chapter": {
+    "II OUTLINE OF THE ARMY ACT": 13,
+    "V EVIDENCE": 10,
+    "III ARREST: \u2014INVESTIGATION OF CHARGES": 6,
+    "VI CIVIL OFFENCES": 6
+   }
+  },
+  "M05": {
+   "records": 78,
+   "shared_provision_links_by_chapter": {
+    "IV COURTS-MARTIAL": 261,
+    "II OUTLINE OF THE ARMY ACT": 37,
+    "III ARREST: \u2014INVESTIGATION OF CHARGES": 30,
+    "V EVIDENCE": 29
+   }
+  },
+  "M06": {
+   "records": 1,
+   "shared_provision_links_by_chapter": {
+    "II OUTLINE OF THE ARMY ACT": 6
+   }
+  },
+  "M06_M07": {
+   "records": 63,
+   "shared_provision_links_by_chapter": {
+    "II OUTLINE OF THE ARMY ACT": 44,
+    "III ARREST: \u2014INVESTIGATION OF CHARGES": 10,
+    "IV COURTS-MARTIAL": 5,
+    "V EVIDENCE": 2
+   }
+  },
+  "M09": {
+   "records": 93,
+   "shared_provision_links_by_chapter": {
+    "II OUTLINE OF THE ARMY ACT": 49,
+    "VI CIVIL OFFENCES": 49,
+    "IV COURTS-MARTIAL": 41,
+    "III ARREST: \u2014INVESTIGATION OF CHARGES": 17
+   }
+  },
+  "M12": {
+   "records": 16,
+   "shared_provision_links_by_chapter": {
+    "IV COURTS-MARTIAL": 16,
+    "III ARREST: \u2014INVESTIGATION OF CHARGES": 11,
+    "II OUTLINE OF THE ARMY ACT": 6,
+    "V EVIDENCE": 2
+   }
+  },
+  "M13": {
+   "records": 96,
+   "shared_provision_links_by_chapter": {
+    "V EVIDENCE": 24,
+    "IV COURTS-MARTIAL": 12,
+    "III ARREST: \u2014INVESTIGATION OF CHARGES": 9,
+    "II OUTLINE OF THE ARMY ACT": 8
+   }
+  }
+ },
+ "most_linked_provisions": [
+  {
+   "provision": "s.69",
+   "manual_notes": 7,
+   "kb_records": 21,
+   "taxonomy_files": 28,
+   "part_one_chapters": [
+    "II",
+    "IV",
+    "VI"
+   ]
+  },
+  {
+   "provision": "s.71",
+   "manual_notes": 22,
+   "kb_records": 6,
+   "taxonomy_files": 36,
+   "part_one_chapters": [
+    "II",
+    "IV"
+   ]
+  },
+  {
+   "provision": "r.22",
+   "manual_notes": 0,
+   "kb_records": 29,
+   "taxonomy_files": 10,
+   "part_one_chapters": [
+    "III"
+   ]
+  },
+  {
+   "provision": "s.19",
+   "manual_notes": 14,
+   "kb_records": 9,
+   "taxonomy_files": 28,
+   "part_one_chapters": [
+    "II"
+   ]
+  },
+  {
+   "provision": "r.177",
+   "manual_notes": 0,
+   "kb_records": 18,
+   "taxonomy_files": 18,
+   "part_one_chapters": []
+  },
+  {
+   "provision": "s.70",
+   "manual_notes": 0,
+   "kb_records": 23,
+   "taxonomy_files": 12,
+   "part_one_chapters": [
+    "IV"
+   ]
+  },
+  {
+   "provision": "r.180",
+   "manual_notes": 0,
+   "kb_records": 23,
+   "taxonomy_files": 8,
+   "part_one_chapters": []
+  },
+  {
+   "provision": "r.23",
+   "manual_notes": 13,
+   "kb_records": 26,
+   "taxonomy_files": 2,
+   "part_one_chapters": [
+    "III",
+    "V"
+   ]
+  },
+  {
+   "provision": "r.13",
+   "manual_notes": 13,
+   "kb_records": 5,
+   "taxonomy_files": 23,
+   "part_one_chapters": [
+    "II"
+   ]
+  },
+  {
+   "provision": "s.125",
+   "manual_notes": 3,
+   "kb_records": 26,
+   "taxonomy_files": 0,
+   "part_one_chapters": [
+    "VI"
+   ]
+  },
+  {
+   "provision": "s.126",
+   "manual_notes": 0,
+   "kb_records": 24,
+   "taxonomy_files": 0,
+   "part_one_chapters": [
+    "VI"
+   ]
+  },
+  {
+   "provision": "r.37",
+   "manual_notes": 12,
+   "kb_records": 3,
+   "taxonomy_files": 21,
+   "part_one_chapters": [
+    "II",
+    "IV"
+   ]
+  },
+  {
+   "provision": "s.120",
+   "manual_notes": 6,
+   "kb_records": 21,
+   "taxonomy_files": 2,
+   "part_one_chapters": [
+    "II",
+    "III",
+    "IV"
+   ]
+  },
+  {
+   "provision": "r.179",
+   "manual_notes": 0,
+   "kb_records": 22,
+   "taxonomy_files": 0,
+   "part_one_chapters": []
+  },
+  {
+   "provision": "s.153",
+   "manual_notes": 4,
+   "kb_records": 5,
+   "taxonomy_files": 16,
+   "part_one_chapters": [
+    "IV"
+   ]
+  },
+  {
+   "provision": "r.40",
+   "manual_notes": 2,
+   "kb_records": 6,
+   "taxonomy_files": 14,
+   "part_one_chapters": [
+    "IV"
+   ]
+  },
+  {
+   "provision": "r.182",
+   "manual_notes": 0,
+   "kb_records": 19,
+   "taxonomy_files": 0,
+   "part_one_chapters": [
+    "V"
+   ]
+  },
+  {
+   "provision": "s.2",
+   "manual_notes": 12,
+   "kb_records": 10,
+   "taxonomy_files": 8,
+   "part_one_chapters": []
+  },
+  {
+   "provision": "s.164",
+   "manual_notes": 4,
+   "kb_records": 6,
+   "taxonomy_files": 12,
+   "part_one_chapters": [
+    "IV"
+   ]
+  },
+  {
+   "provision": "s.160",
+   "manual_notes": 2,
+   "kb_records": 3,
+   "taxonomy_files": 14,
+   "part_one_chapters": [
+    "IV"
+   ]
+  },
+  {
+   "provision": "r.14",
+   "manual_notes": 0,
+   "kb_records": 10,
+   "taxonomy_files": 6,
+   "part_one_chapters": [
+    "II"
+   ]
+  },
+  {
+   "provision": "s.106",
+   "manual_notes": 13,
+   "kb_records": 6,
+   "taxonomy_files": 10,
+   "part_one_chapters": []
+  },
+  {
+   "provision": "s.3",
+   "manual_notes": 22,
+   "kb_records": 5,
+   "taxonomy_files": 10,
+   "part_one_chapters": [
+    "II",
+    "III",
+    "IV",
+    "VI"
+   ]
+  },
+  {
+   "provision": "r.34",
+   "manual_notes": 5,
+   "kb_records": 9,
+   "taxonomy_files": 6,
+   "part_one_chapters": []
+  },
+  {
+   "provision": "s.52",
+   "manual_notes": 25,
+   "kb_records": 2,
+   "taxonomy_files": 12,
+   "part_one_chapters": []
+  }
+ ]
+}
