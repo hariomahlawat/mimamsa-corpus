@@ -86,7 +86,7 @@ public static class ActivationCli
             // C16 S3-C (B07, additive): --knowledge-rows drives the B03 knowledge schemas (kr_<n> promotion and the
             // `knowledge` views) from each staged generation's release sequence, as on an installed site
             db = a.Flag("knowledge-rows")
-                ? new Mimamsa.Core.Knowledge.KnowledgeActivationDatabase(() => pg.Connection, gid =>
+                ? new Mimamsa.Core.Knowledge.KnowledgeActivationDatabase(() => pg.Connection, () => { var ec = new Npgsql.NpgsqlConnection(cs); ec.Open(); return ec; }, gid =>
                     (long)System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(site.GenerationsDir, SiteLayout.CheckId(gid), "generation.json")))!["release_sequence"]!,
                     a["pg-schema"] ?? "site_activation")
                 : new PgActivationDatabase(() => pg.Connection, a["pg-schema"] ?? "site_activation");

@@ -261,7 +261,7 @@ public class C16Cp1SliceTests
             File.WriteAllBytes(layout.ChannelKeyPath, RandomNumberGenerator.GetBytes(32));
             var pipe = "mimamsa-cp1-" + r;
             var pg = new PgAdvisoryLock(Cp1Pg.OwnerDsn(app));
-            var kdb = new KnowledgeActivationDatabase(() => pg.Connection, gid => seq[gid]);
+            var kdb = new KnowledgeActivationDatabase(() => pg.Connection, () => { var ec = new NpgsqlConnection(Cp1Pg.OwnerDsn(app)); ec.Open(); return ec; }, gid => seq[gid]);
             eng = new ActivationEngine(new ActivationEngineOptions
             {
                 Site = layout, WriterId = "cp1-activator", Database = kdb, Exclusions = reader, ExternalLock = pg, Log = _ => { },

@@ -4,7 +4,8 @@
 //   - point every `knowledge` view at kr_<n> (a rollback re-points at an earlier, still-present kr_<m>);
 //   - the B06 knowledge_head view and the RELEASE_ACTIVATION publication row keyed by txn (as PgActivationDatabase).
 // Every effect is idempotent, so recovery can replay it (B06 roll-forward). The generation -> release sequence map is
-// the generation.json release_sequence (kr_<n> is named by it, B03). Runs on the activation tool's advisory-lock session.
+// the generation.json release_sequence (kr_<n> is named by it, B03). Effects run on the activation tool's advisory-lock
+// session; the staged-evidence check runs on a separate session (MKR1-ACT-02).
 // Development / CP-1 fixture use only; the operational migration and app search_path switch are OG-3 / B07.
 using System.Text;
 using System.Text.RegularExpressions;
@@ -23,7 +24,9 @@ public sealed partial class KnowledgeActivationDatabase : IActivationDatabase, I
         var n = _sequenceOf(generation);
         string staging = KnowledgeAllowlist.StagingSchema(n), active = KnowledgeAllowlist.ActiveSchema(n);
         if ((string?)db["staging_schema"] != staging || (string?)db["active_schema"] != active) return "staged DB evidence names other kr_ schemas";
-        var c = _conn();
+        // MKR1-ACT-02: a read-only check on its OWN session, never the advisory-lock session. The transition runs it
+        // outside LOCK.guard while the writer keep-alive is active, and a beat's Verify() uses the lock session.
+        using var c = _evidenceConn();
         using var tx = c.BeginTransaction(System.Data.IsolationLevel.RepeatableRead);
         string? schema = SchemaExists(c, tx, active) ? active : SchemaExists(c, tx, staging) ? staging : null;
         if (schema is null) return $"no staged knowledge rows for {generation} ({staging} / {active} absent)";
@@ -40,16 +43,20 @@ public sealed partial class KnowledgeActivationDatabase : IActivationDatabase, I
     }
 
     readonly Func<NpgsqlConnection> _conn;
+    readonly Func<NpgsqlConnection> _evidenceConn;
     readonly Func<string, long> _sequenceOf;
     readonly string _schema;
     const long LoadLockKey = 0x4B52_4C4F_4144;  // the B03 loader's lock: never repoint while a load runs
 
     [GeneratedRegex("^[a-z_][a-z0-9_]{0,40}$")] private static partial Regex SchemaRx();
 
-    public KnowledgeActivationDatabase(Func<NpgsqlConnection> connection, Func<string, long> releaseSequenceOf, string schema = "site_activation")
+    /// `connection` returns the advisory-lock session: every effect runs on it, under LOCK.guard. `evidenceConnection`
+    /// returns a NEW open connection (disposed after use) for the read-only staged-evidence check, which must never
+    /// touch the lock session (MKR1-ACT-02).
+    public KnowledgeActivationDatabase(Func<NpgsqlConnection> connection, Func<NpgsqlConnection> evidenceConnection, Func<string, long> releaseSequenceOf, string schema = "site_activation")
     {
         if (!SchemaRx().IsMatch(schema)) throw new ArgumentException("schema name");
-        _conn = connection; _sequenceOf = releaseSequenceOf; _schema = schema;
+        _conn = connection; _evidenceConn = evidenceConnection; _sequenceOf = releaseSequenceOf; _schema = schema;
     }
 
     static string Q(string ident) => SchemaDump.Q(ident);
