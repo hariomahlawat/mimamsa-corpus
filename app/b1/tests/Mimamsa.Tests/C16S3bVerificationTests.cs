@@ -23,6 +23,13 @@ public sealed class HashEmbedder(string modelSha256, int dim = 8, double noise =
     public int Dim => dim;
     /// C16 S4 pooling-extension proposal tests: a non-mean pooling gives different vectors (mean is unchanged).
     public string Pooling => pooling;
+    /// C16-RR-04: the stand-in's full embedder identity (the tokenizer it "loads", ONNX external data, query configuration).
+    /// Defaults equal what ModelReleaseBuilder writes and S3b.BuildPack records, so existing tests are unchanged.
+    public string? TokenizerSha256 { get; init; } = ModelReleaseBuilder.TokenizerSha;
+    public IReadOnlyDictionary<string, string>? OnnxExternalDataSha256 { get; init; } = new Dictionary<string, string>();
+    public string? QueryPrefix { get; init; } = "query: ";
+    public string? PassagePrefix { get; init; } = "passage: ";
+    public int? QueryMaxTokens { get; init; } = 128;
     public int Calls;
     public float[] EmbedOne(string input, int maxTokens)
     {

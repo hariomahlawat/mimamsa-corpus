@@ -41,6 +41,10 @@ public static class ModelStaging
     public const string EvidenceFile = "MODEL_EVIDENCE.json";
     public const string Sums = "SHA256SUMS", Sig = "SHA256SUMS.sig", Manifest = "KNOWLEDGE_RELEASE.json";
 
+    /// Test seam (RR-01 barrier tests): invoked with (point, site root) at fixed decision points. Null in production.
+    internal static Action<string, string>? TestHook;
+    static void Hook(SiteLayout site, string point) => TestHook?.Invoke(point, site.Root);
+
     static string Sha(string p) { using var f = File.OpenRead(p); return Convert.ToHexStringLower(SHA256.HashData(f)); }
 
     static ModelStagingReport Refuse(string code, string why, JsonObject? ev = null) =>
@@ -207,6 +211,7 @@ public static class ModelStaging
             identicalRestage = true;
         }
 
+        Hook(site, "before-lease");
         var stagingRoot = Path.Combine(site.ScratchDir, "model-staging");
         Directory.CreateDirectory(stagingRoot);
         FileStream lease;
@@ -321,6 +326,7 @@ public static class ModelStaging
             // 7. evidence (not a hashed record: it carries measured doubles), then the verified record (canonical as before)
             var evBytes = Encoding.UTF8.GetBytes(ev.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
             // COMMIT
+            Hook(site, "before-commit");
             if (!identicalRestage)
             {
                 DurableFile.WriteAtomic(Path.Combine(stagedDir, EvidenceFile), evBytes);
@@ -355,7 +361,9 @@ public static class ModelStaging
                     DurableFile.WriteAtomic(Path.Combine(fdir, gen + ".params.json"), prmBytes);
                     File.Move(Path.Combine(vdir, gen + ".mimvec"), have);
                 }
+                Hook(site, "restage:vectors-written");
                 DurableFile.WriteAtomic(Path.Combine(finalDir, EvidenceFile), evBytes);
+                Hook(site, "restage:evidence-written");
                 GenerationCatalog.WriteModelRecord(finalDir, true, allFor);
             }
             log?.Invoke($"model staging: {id} staged (development; model {modelSha[..12]}; vectors for {string.Join(",", vectorsFor)})");
