@@ -117,7 +117,18 @@ public partial class S3cRestoreJourneyTests
             webs.Add(w);
             return w;
         }
-        async Task StopAll() { foreach (var w in webs) await w.DisposeAsync(); webs.Clear(); }
+        int webLogs = 0;
+        // Diagnostics (C16 RR re-run): every web process's output is kept next to the results file (the in-memory log is
+        // otherwise lost when the process stops), so a server-side failure can be traced to its exception.
+        async Task StopAll()
+        {
+            foreach (var w in webs)
+            {
+                try { File.WriteAllLines(S("results") + $".web{++webLogs}.log", w.LogSnapshot()); } catch (IOException) { }
+                await w.DisposeAsync();
+            }
+            webs.Clear();
+        }
         static JsonObject GenJson(SiteLayout site, string id) => JsonNode.Parse(File.ReadAllText(Path.Combine(site.GenerationsDir, id, "generation.json")))!.AsObject();
         static HashSet<string> Servable(JsonObject g) => g["servable"]!["documents"]!.AsArray().Select(x => (string)x!).ToHashSet(StringComparer.Ordinal);
         static string E(string s) => Uri.EscapeDataString(s);

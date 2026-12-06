@@ -60,7 +60,7 @@ public sealed class GraphStore(NpgsqlDataSource db)
         await using (var q = new NpgsqlCommand("SELECT content_digest FROM graph_generation WHERE generation_id=$1", c))
         {
             q.Parameters.AddWithValue(g.GenerationId);
-            if (await q.ExecuteScalarAsync() is string d && d == digest) return false;
+            if (await q.ExecuteScalarAsync() is string d && d == digest) { await AnalyzeAsync(c); return false; }
         }
         await using var tx = await c.BeginTransactionAsync();
         await using (var lk = new NpgsqlCommand("SELECT pg_advisory_xact_lock(hashtext('mimamsa_graph_publish'))", c, tx)) await lk.ExecuteNonQueryAsync();
@@ -97,7 +97,27 @@ public sealed class GraphStore(NpgsqlDataSource db)
         }
         await tx.CommitAsync();
         _statsCache.Clear();
+        await AnalyzeAsync(c);
         return true;
+    }
+
+    /// Refresh planner statistics after a bulk publication, before the generation is served. Without them a freshly
+    /// copied generation_id is estimated at one row and the statistics and lookup queries pick nested-loop plans that
+    /// ran past the command timeout at MKR-1 scale (C16 RR re-run). Also run when the identical graph is already
+    /// published, in case an earlier publisher stopped between commit and this step. ANALYZE samples; it is quick.
+    /// Operational constraint: the publishing role must own the graph tables (today the application connects as the
+    /// database owner and creates them). PostgreSQL silently skips ANALYZE for a non-owner, so that case is refused
+    /// here (GRAPH_STATISTICS_NOT_REFRESHABLE) instead of serving a generation whose queries can run past the timeout.
+    static async Task AnalyzeAsync(NpgsqlConnection c)
+    {
+        await using (var own = new NpgsqlCommand("""
+            SELECT bool_and(pg_has_role(current_user, k.relowner, 'USAGE')) FROM pg_class k
+            WHERE k.oid IN ('graph_generation'::regclass, 'graph_nodes'::regclass, 'graph_edges'::regclass)
+            """, c))
+            if (await own.ExecuteScalarAsync() is not true)
+                throw new InvalidOperationException("GRAPH_STATISTICS_NOT_REFRESHABLE: the publishing role does not own the graph tables, so it cannot refresh their planner statistics after publication");
+        await using var a = new NpgsqlCommand("ANALYZE graph_generation; ANALYZE graph_nodes; ANALYZE graph_edges", c) { CommandTimeout = 300 };
+        await a.ExecuteNonQueryAsync();
     }
 
     static Task W(NpgsqlBinaryImporter w, string? v) => v is null ? w.WriteNullAsync() : w.WriteAsync(v, NpgsqlDbType.Text);
