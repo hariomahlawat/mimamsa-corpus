@@ -26,7 +26,10 @@ from this same dataset (every one is preserved on `main`); no local-only materia
         --v1-a <route A dir> --cas <dir> [--cas <dir> ...] --parent-tree <pinned tree json>
         --canonical-manifest <manifest.csv> --canonical-raw-manifest <raw_manifest.csv> --work <dir> [--check]
     python -I hf_branch_write.py upload --work <dir>
-    python -I hf_branch_write.py verify --work <dir> --download-root <fresh dir>
+    python -I hf_branch_write.py verify --work <dir> --download-root <fresh dir> --parent-tree <json> [--resume]
+    python -I hf_branch_write.py tree   --out <json>            (live tree of the batch parent, for plan)
+Every command takes --batch <id> (default the first batch). Batch 2 (v3a_2026-12-07) is parented on the verified
+batch-1 revision and may also replace, as versioned corrections, v1 metadata records batch 1 added (HF_UPDATE_PATHS_*).
 """
 from __future__ import annotations
 
@@ -44,12 +47,36 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO_ID = "hariomahlawat/mimamsa-corpus"
 BRANCH = "stream-a-mkr2"
-PARENT = "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9"
-BATCH_ID = "v3a_2026-12-06"
-MANIFEST = HERE / "HF_UPLOAD_MANIFEST.tsv"
-PLAN = HERE / "HF_UPLOAD_PLAN.json"
-RECORD = HERE / "HF_WRITE_RECORD.json"
+MAIN_REV = "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9"     # `main`, which no batch may move
 BATCH_FILES = 2500
+# Batches on the branch. A later batch's parent is the previous batch's verified final revision. Batch 1 is new paths
+# only. A later batch may also replace a derived v1 metadata record (data/meta/*.json) that an earlier batch's
+# manifest (held in git) added: a versioned metadata correction; the earlier bytes stay at that batch's pinned
+# revision. Originals (data/raw), texts and every path not added by an earlier batch are never replaced.
+BATCHES = {
+    "v3a_2026-12-06": {"parent": MAIN_REV, "suffix": "", "create_branch": True, "update_from": []},
+    "v3a_2026-12-07": {"parent": "7575e44cc3bdc6f2fbbf39cd09bd1fdec1d7da72", "suffix": "_v3a_2026-12-07",
+                       "create_branch": False, "update_from": ["v3a_2026-12-06"]},
+}
+PARENT = BATCH_ID = MANIFEST = PLAN = RECORD = UPDATES = None    # set by select_batch()
+
+
+def select_batch(batch_id: str) -> dict:
+    global PARENT, BATCH_ID, MANIFEST, PLAN, RECORD, UPDATES
+    cfg = BATCHES[batch_id]
+    BATCH_ID, PARENT, s = batch_id, cfg["parent"], cfg["suffix"]
+    MANIFEST, PLAN, RECORD = HERE / f"HF_UPLOAD_MANIFEST{s}.tsv", HERE / f"HF_UPLOAD_PLAN{s}.json", HERE / f"HF_WRITE_RECORD{s}.json"
+    UPDATES = HERE / f"HF_UPDATE_PATHS{s}.tsv"
+    return cfg
+
+
+def earlier_manifest(batch_id: str) -> dict[str, str]:
+    s = BATCHES[batch_id]["suffix"]
+    out = {}
+    for line in (HERE / f"HF_UPLOAD_MANIFEST{s}.tsv").read_text(encoding="utf-8").splitlines():
+        h, _b, p = line.split("\t")
+        out[p] = h
+    return out
 
 
 def sha(b: bytes) -> str:
@@ -90,7 +117,8 @@ def _csv(rows: list[dict], cols: list[str]) -> bytes:
     return buf.getvalue().encode("utf-8")
 
 
-def plan(a) -> tuple[list[dict], dict, dict[str, bytes]]:
+def plan(a) -> tuple[list[dict], dict, list[dict]]:
+    cfg = BATCHES[BATCH_ID]
     repo = Path(a.repo)
     sys.path[:0] = [str(repo / "app" / "contract")]
     from mimamsa_contract.restricted import register_from_bytes
@@ -209,6 +237,26 @@ def plan(a) -> tuple[list[dict], dict, dict[str, bytes]]:
         "earlier OCR); corrected in a later generation.\n\n"
         "Produced and verified by `legal_knowledge/audit_work/V3-STREAM-A/P2/hf_branch_write.py` (GitHub); the upload "
         "manifest and the verification record are held there.\n").encode("utf-8")
+    if cfg["update_from"]:
+        readme = (
+            f"# {BATCH_ID}: V3 Stream A MKR-2 additions, batch 2 (branch {BRANCH})\n\n"
+            f"Added on branch `{BRANCH}` at parent `{PARENT}` (the verified batch-1 revision); `main` is unchanged.\n\n"
+            f"- `{gdir}`: C16 producer generation `{gen_id}` (contract 2.1 exchange, typed receipts, page-format "
+            "derivatives, and page-OCR derivatives under `page_ocr/` where the native text layer is unreadable). It "
+            "supersedes the batch-1 generation, which stays in place. Held and rejected copies are accounted there and "
+            "are not eligible.\n"
+            f"- `data/meta`, `data/text`, `data/raw`: {len(man_rows)} v1 records ({sum(1 for x in v1 if x[6] == 'B')} route B "
+            f"copies with an eligible admission in that generation, {sum(1 for x in v1 if x[6] == 'A')} route A records). "
+            "Records new in this batch are added. v1 metadata records that batch 1 added and that changed in this "
+            "generation are replaced in place as versioned metadata corrections; their batch-1 bytes stay at the batch-1 "
+            "revision, and each replaced path is listed with its old and new sha256 in GitHub "
+            f"(`HF_UPDATE_PATHS_{BATCH_ID}.tsv`). No original or text file is replaced.\n"
+            f"- `{BATCH_ID}_manifest.csv`, `{BATCH_ID}_raw_manifest.csv`: rows for all {len(man_rows)} records; they supersede "
+            "the batch-1 additions files for the MKR-2 build; not yet merged into the canonical manifests.\n\n"
+            "Status: T0_RESEARCH_ONLY. No legal status, authority or relationship is asserted; relevance decisions are "
+            "research-scope decisions, not legal findings; nothing here is released or promoted.\n\n"
+            "Produced and verified by `legal_knowledge/audit_work/V3-STREAM-A/P2/hf_branch_write.py` (GitHub); the upload "
+            "manifest, the update list and the verification record are held there.\n").encode("utf-8")
     gen[f"data/manifest_additions/{BATCH_ID}_README.md"] = readme
     work = Path(a.work)
     gen_dir = work / "generated"
@@ -222,10 +270,24 @@ def plan(a) -> tuple[list[dict], dict, dict[str, bytes]]:
     paths = [e["path"] for e in entries]
     if len(paths) != len(set(paths)):
         problems.append("a path appears twice in the batch")
-    clash = sorted(p for p in paths if p in parent_tree)
-    if clash:
-        problems.append(f"{len(clash)} paths already exist at the parent revision (first: {clash[0]})")
+    earlier: dict[str, str] = {}
+    for b_ in cfg["update_from"]:
+        earlier.update(earlier_manifest(b_))
+    kept, updates, unchanged = [], [], 0
+    for e in entries:
+        p = e["path"]
+        if p not in parent_tree:
+            kept.append(e)
+        elif earlier.get(p) == e["sha256"]:
+            unchanged += 1                          # already on the branch with these bytes: not re-sent
+        elif p in earlier and p.startswith("data/meta/") and p.endswith(".json"):
+            updates.append({"old_sha256": earlier[p], "sha256": e["sha256"], "path": p})
+            kept.append(e)
+        else:
+            problems.append(f"{p}: already exists at the parent revision and may not be replaced")
+    entries = kept
     entries.sort(key=lambda e: e["path"])
+    updates.sort(key=lambda u: u["path"])
     by = {}
     for e in entries:
         k = ("generation" if e["path"].startswith(gdir) else e["path"].split("/")[1])
@@ -238,25 +300,44 @@ def plan(a) -> tuple[list[dict], dict, dict[str, bytes]]:
                "restricted_register_sha256": sha(reg_bytes), "files": len(entries),
                "bytes": sum(e["bytes"] for e in entries), "by_area": {k: {"files": v[0], "bytes": v[1]} for k, v in sorted(by.items())},
                "v1_records": {"route_b": sum(1 for x in v1 if x[6] == "B"), "route_a": sum(1 for x in v1 if x[6] == "A")},
-               "problems": problems}
-    return entries, summary, gen
+               "metadata_record_updates": len(updates), "unchanged_paths_not_resent": unchanged,
+               "updates_sha256": sha(updates_bytes(updates)), "problems": problems}
+    return entries, summary, updates
 
 
 def manifest_bytes(entries: list[dict]) -> bytes:
     return "".join(f"{e['sha256']}\t{e['bytes']}\t{e['path']}\n" for e in entries).encode("utf-8")
 
 
+def updates_bytes(updates: list[dict]) -> bytes:
+    return "".join(f"{u['old_sha256']}\t{u['sha256']}\t{u['path']}\n" for u in updates).encode("utf-8")
+
+
+def load_updates() -> dict[str, dict]:
+    if not UPDATES.is_file():
+        return {}
+    out = {}
+    for line in UPDATES.read_text(encoding="utf-8").splitlines():
+        o, h, p = line.split("\t")
+        out[p] = {"old_sha256": o, "sha256": h}
+    return out
+
+
 def cmd_plan(a) -> int:
-    entries, summary, _ = plan(a)
+    entries, summary, updates = plan(a)
     mb = manifest_bytes(entries)
+    ub = updates_bytes(updates)
     summary["manifest_sha256"] = sha(mb)
     pb = (json.dumps(summary, indent=1, ensure_ascii=False) + "\n").encode("utf-8")
     if a.check:
-        ok = MANIFEST.read_bytes() == mb and PLAN.read_bytes() == pb
+        ok = MANIFEST.read_bytes() == mb and PLAN.read_bytes() == pb and (
+            not updates and not UPDATES.is_file() or UPDATES.is_file() and UPDATES.read_bytes() == ub)
         print(json.dumps({"check": "OK" if ok else "DIFFERS", "problems": summary["problems"][:10]}))
         return 0 if ok and not summary["problems"] else 1
     MANIFEST.write_bytes(mb)
     PLAN.write_bytes(pb)
+    if updates:
+        UPDATES.write_bytes(ub)
     sources = {e["path"]: e["source"] for e in entries}      # local paths stay in the work dir, never in git
     Path(a.work).mkdir(parents=True, exist_ok=True)
     (Path(a.work) / "sources.json").write_text(json.dumps(sources), encoding="utf-8")
@@ -294,15 +375,16 @@ def cmd_upload(a) -> int:
     api = HfApi()
     rec = json.loads(RECORD.read_text(encoding="utf-8")) if RECORD.is_file() else {
         "record_kind": "v3_streamA_hf_write_record", "repo": REPO_ID, "repo_type": "dataset", "branch": BRANCH,
-        "parent_revision": PARENT, "manifest_sha256": plan_["manifest_sha256"], "commits": [], "final_revision": None,
+        "batch_id": BATCH_ID, "parent_revision": PARENT, "manifest_sha256": plan_["manifest_sha256"],
+        "updates_sha256": plan_.get("updates_sha256"), "commits": [], "final_revision": None,
         "network": "process-scoped IPv4 resolution; xet transfer disabled in this process", "verification": None}
     if rec["manifest_sha256"] != plan_["manifest_sha256"]:
         raise SystemExit("the write record belongs to another manifest")
-    if api.dataset_info(REPO_ID, revision="main").sha != PARENT:
-        raise SystemExit("main has moved from the parent revision; refusing")
+    if api.dataset_info(REPO_ID, revision="main").sha != MAIN_REV:
+        raise SystemExit("main has moved; refusing")
     branches = {b.name: b.target_commit for b in api.list_repo_refs(REPO_ID, repo_type="dataset").branches}
     if BRANCH not in branches:
-        if rec["commits"]:
+        if rec["commits"] or not BATCHES[BATCH_ID]["create_branch"]:
             raise SystemExit("record lists commits but the branch is gone")
         api.create_branch(REPO_ID, repo_type="dataset", branch=BRANCH, revision=PARENT)
         head = PARENT
@@ -315,16 +397,24 @@ def cmd_upload(a) -> int:
     start = sum(c["files"] for c in rec["commits"])   # parts are contiguous slices of the sorted manifest
     existing = set(api.list_repo_files(REPO_ID, repo_type="dataset", revision=head))
     todo = entries[start:]
-    clash = [e["path"] for e in todo if e["path"] in existing]
+    updates = load_updates()
+    if sha(updates_bytes([{"path": p, **u} for p, u in sorted(updates.items())])) != plan_.get("updates_sha256", sha(b"")):
+        raise SystemExit("update list does not hash to the plan")
+    clash = [e["path"] for e in todo if e["path"] in existing and e["path"] not in updates]
+    missing = [p for p in updates if p not in existing and p in {e["path"] for e in todo}]
+    if missing:
+        raise SystemExit(f"{len(missing)} listed metadata updates are not on the branch (first: {missing[0]}); refusing")
     if clash:
         raise SystemExit(f"{len(clash)} paths already exist on the branch (first: {clash[0]}); refusing")
     for i in range(0, len(todo), BATCH_FILES):
         chunk = todo[i:i + BATCH_FILES]
         n = len(rec["commits"]) + 1
         ops = [CommitOperationAdd(path_in_repo=e["path"], path_or_fileobj=sources[e["path"]]) for e in chunk]
-        msg = (f"V3 Stream A P2-6 ({BATCH_ID}) part {n}: add {len(chunk)} new files "
+        nu = sum(1 for e in chunk if e["path"] in updates)
+        msg = (f"V3 Stream A ({BATCH_ID}) part {n}: add {len(chunk) - nu} new files, correct {nu} v1 metadata records "
                f"(generation {plan_['corpus_generation_id']}, v1 records and manifest additions)")
-        desc = ("New paths only, on branch stream-a-mkr2 cut from " + PARENT + ". Why: MKR-2 admission inputs "
+        desc = ("Parent " + PARENT + " on branch stream-a-mkr2. New paths, plus in-place versioned corrections of v1 "
+                "metadata records an earlier batch added (listed with old and new sha256 in GitHub). Why: MKR-2 admission inputs "
                 "(contract 2.1 producer generation and canonical v1 records) for revision-pinned building and "
                 f"verification. Upload manifest sha256 {plan_['manifest_sha256']} held in GitHub "
                 "(legal_knowledge/audit_work/V3-STREAM-A/P2/HF_UPLOAD_MANIFEST.tsv). T0_RESEARCH_ONLY; nothing released.")
@@ -338,7 +428,7 @@ def cmd_upload(a) -> int:
         RECORD.write_text(json.dumps(rec, indent=1) + "\n", encoding="utf-8")
         print(json.dumps({"part": n, "commit": new, "files": len(chunk)}), flush=True)
     rec["final_revision"] = head
-    rec["main_unchanged_after_upload"] = api.dataset_info(REPO_ID, revision="main").sha == PARENT
+    rec["main_unchanged_after_upload"] = api.dataset_info(REPO_ID, revision="main").sha == MAIN_REV
     RECORD.write_text(json.dumps(rec, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({"final_revision": head, "main_unchanged": rec["main_unchanged_after_upload"]}))
     return 0 if rec["main_unchanged_after_upload"] else 1
@@ -388,7 +478,12 @@ def cmd_verify(a) -> int:
     parent_tree, now_tree = live(PARENT), live(rev)
     cache_disagrees = sorted(p for p, b in cached.items() if parent_tree.get(p) != b)
     manifest_paths = {e["path"] for e in entries}
-    changed = sorted(p for p, b in parent_tree.items() if now_tree.get(p) != b)
+    updates = load_updates()
+    if sha(updates_bytes([{"path": p, **u} for p, u in sorted(updates.items())])) != rec.get("updates_sha256", sha(b"")):
+        raise SystemExit("update list does not hash to the write record")
+    changed_all = sorted(p for p, b in parent_tree.items() if now_tree.get(p) != b)
+    replaced = sorted(p for p in changed_all if p in updates and p in now_tree)
+    changed = [p for p in changed_all if p not in updates]
     added = set(now_tree) - set(parent_tree)
     # huggingface_hub appends LFS rules for uploaded binaries to the attributes file. That one change is accepted only
     # if it is append-only and every appended line is an LFS rule for a path in this upload's manifest.
@@ -413,12 +508,14 @@ def cmd_verify(a) -> int:
         + (" (resumed: files already downloaded into this verify run's fresh root were re-hashed, the rest downloaded)" if a.resume else ""),
         "files": len(entries), "bytes": sum(e["bytes"] for e in entries), "mismatched_or_failed": len(bad),
         "first_failures": bad[:10], "parent_paths": len(parent_tree), "parent_paths_changed_or_missing": len(changed),
-        "first_changed": changed[:5], "paths_added": len(added), "added_equals_manifest": added == manifest_paths,
+        "first_changed": changed[:5], "paths_added": len(added),
+        "added_equals_manifest": added == manifest_paths - set(updates),
+        "metadata_records_replaced": len(replaced), "replaced_equals_update_list": set(replaced) == set(updates),
         "parent_tree_source": "live listing at the parent revision", "cached_parent_tree_paths": len(cached),
         "cached_parent_tree_disagrees_with_live": len(cache_disagrees), "attributes_file_change": ga,
         "main_revision": api.dataset_info(REPO_ID, revision="main").sha,
-        "all_ok": not bad and not changed and added == manifest_paths}
-    rec["verification"]["main_unchanged"] = rec["verification"]["main_revision"] == PARENT
+        "all_ok": not bad and not changed and added == manifest_paths - set(updates) and set(replaced) == set(updates)}
+    rec["verification"]["main_unchanged"] = rec["verification"]["main_revision"] == MAIN_REV
     rec["verification"]["all_ok"] = rec["verification"]["all_ok"] and rec["verification"]["main_unchanged"]
     RECORD.write_text(json.dumps(rec, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in rec["verification"].items() if k not in ("first_failures", "first_changed")}, indent=1))
@@ -440,8 +537,24 @@ def main(argv=None) -> int:
     v.add_argument("--download-root", required=True)
     v.add_argument("--parent-tree", required=True)
     v.add_argument("--resume", action="store_true")
+    t = sub.add_parser("tree", help="write the live tree listing of the batch's parent revision (plan --parent-tree)")
+    t.add_argument("--out", required=True)
+    for s in (p, u, v, t):
+        s.add_argument("--batch", default="v3a_2026-12-06", choices=sorted(BATCHES))
     a = ap.parse_args(argv)
-    return {"plan": cmd_plan, "upload": cmd_upload, "verify": cmd_verify}[a.cmd](a)
+    select_batch(a.batch)
+    return {"plan": cmd_plan, "upload": cmd_upload, "verify": cmd_verify, "tree": cmd_tree}[a.cmd](a)
+
+
+def cmd_tree(a) -> int:
+    ipv4_only()
+    from huggingface_hub import HfApi
+    tree = {i.path: {"blob_id": i.blob_id, "size": i.size}
+            for i in HfApi().list_repo_tree(REPO_ID, repo_type="dataset", revision=PARENT, recursive=True)
+            if getattr(i, "blob_id", None) is not None}
+    Path(a.out).write_text(json.dumps(tree, sort_keys=True), encoding="utf-8")
+    print(json.dumps({"revision": PARENT, "paths": len(tree)}))
+    return 0
 
 
 if __name__ == "__main__":
