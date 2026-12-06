@@ -1,0 +1,472 @@
+{
+ "set_id": "fable-retrieval-dev-v1",
+ "queries_sha256": "8e1b61f6844197d1e3ca5742bc3f1625141dba62c813d055bc0ca4a0cf868560",
+ "documents": 4256,
+ "method": "BM25 k1=1.2 b=0.75, whole document, no stemming, no fields",
+ "summary": {
+  "situation": {
+   "queries": 30,
+   "first_relevant_at_1": 14,
+   "any_relevant_in_top_10": 23,
+   "any_relevant_in_top_20": 27,
+   "none_in_top_100": 0,
+   "mean_recall_at_10": 0.7,
+   "mean_recall_at_20": 0.811,
+   "mrr": 0.565
+  },
+  "name": {
+   "queries": 8,
+   "first_relevant_at_1": 3,
+   "any_relevant_in_top_10": 7,
+   "any_relevant_in_top_20": 7,
+   "none_in_top_100": 0,
+   "mean_recall_at_10": 0.875,
+   "mean_recall_at_20": 0.875,
+   "mrr": 0.473
+  }
+ },
+ "per_query": [
+  {
+   "id": "RD01",
+   "class": "situation",
+   "ranks": {
+    "sc-2023-union-of-india-ors-2023insc265": null,
+    "sc-2020-balkrishna-ram-2020insc26": 21,
+    "sc-2015-union-of-india-ors-2015insc206": 49
+   },
+   "first_relevant_rank": 21,
+   "recall_at_10": 0.0,
+   "recall_at_20": 0.0,
+   "relevant_not_in_corpus_text": [],
+   "superseded_ranked_above_current": false
+  },
+  {
+   "id": "RD02",
+   "class": "situation",
+   "ranks": {
+    "sc-2012-union-of-india-and-ors-2012insc146": 3
+   },
+   "first_relevant_rank": 3,
+   "recall_at_10": 1.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD03",
+   "class": "situation",
+   "ranks": {
+    "sc-1990-s-n-mukherjee-1990insc257": 1,
+    "sc-1968-som-datt-datta-1968insc246": 3
+   },
+   "first_relevant_rank": 1,
+   "recall_at_10": 1.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD04",
+   "class": "situation",
+   "ranks": {
+    "sc-1987-ranjit-thakur-1987insc285": 1,
+    "sc-2012-chandra-kumar-chopra-2012insc231": 3
+   },
+   "first_relevant_rank": 1,
+   "recall_at_10": 1.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD05",
+   "class": "situation",
+   "ranks": {
+    "sc-1999-union-of-india-1999insc242": null,
+    "sc-1997-union-of-india-and-others-1997insc793": 19
+   },
+   "first_relevant_rank": 19,
+   "recall_at_10": 0.0,
+   "recall_at_20": 0.5,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD06",
+   "class": "situation",
+   "ranks": {
+    "sc-2000-union-of-india-and-anr-2000insc231": 3
+   },
+   "first_relevant_rank": 3,
+   "recall_at_10": 1.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD07",
+   "class": "situation",
+   "ranks": {
+    "sc-1987-ajmer-singh-etc-etc-1987insc142": 6
+   },
+   "first_relevant_rank": 6,
+   "recall_at_10": 1.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD08",
+   "class": "situation",
+   "ranks": {
+    "sc-1968-som-datt-datta-1968insc246": 5,
+    "sc-1972-delhi-special-police-establish-1972insc187": 3,
+    "sc-2012-general-officer-commanding-2012insc196": 12
+   },
+   "first_relevant_rank": 3,
+   "recall_at_10": 0.6666666666666666,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD09",
+   "class": "situation",
+   "ranks": {
+    "sc-2010-union-of-india-ors-2010insc201": 4,
+    "sc-2010-j-s-sekhon-2010insc492": 2,
+    "sc-2008-rajiv-arora-2008insc990": null
+   },
+   "first_relevant_rank": 2,
+   "recall_at_10": 0.6666666666666666,
+   "recall_at_20": 0.6666666666666666,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD10",
+   "class": "situation",
+   "ranks": {
+    "sc-2001-union-of-india-and-ors-2001insc202": 7,
+    "sc-1985-chief-of-the-army-staff-and-ot-1985insc65": 34
+   },
+   "first_relevant_rank": 7,
+   "recall_at_10": 0.5,
+   "recall_at_20": 0.5,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD11",
+   "class": "situation",
+   "ranks": {
+    "sc-1996-union-of-india-and-ors-1996insc425": 1
+   },
+   "first_relevant_rank": 1,
+   "recall_at_10": 1.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD12",
+   "class": "situation",
+   "ranks": {
+    "sc-2016-union-of-india-ors-2016insc495": 6
+   },
+   "first_relevant_rank": 6,
+   "recall_at_10": 1.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD13",
+   "class": "situation",
+   "ranks": {
+    "sc-2010-union-of-india-anr-2010insc99": 1
+   },
+   "first_relevant_rank": 1,
+   "recall_at_10": 1.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD14",
+   "class": "situation",
+   "ranks": {
+    "sc-2015-veerendra-kumar-dubey-2015insc797": 1
+   },
+   "first_relevant_rank": 1,
+   "recall_at_10": 1.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD15",
+   "class": "situation",
+   "ranks": {
+    "sc-2023-ex-sepoy-madan-prasad-2023insc656": 7,
+    "sc-1988-vidya-prakash-1988insc39": 26
+   },
+   "first_relevant_rank": 7,
+   "recall_at_10": 0.5,
+   "recall_at_20": 0.5,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD16",
+   "class": "situation",
+   "ranks": {
+    "sc-2019-amit-kumar-roy-2019insc720": 11
+   },
+   "first_relevant_rank": 11,
+   "recall_at_10": 0.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD17",
+   "class": "situation",
+   "ranks": {
+    "sc-1983-r-viswan-others-1983insc60": 8,
+    "sc-1975-ous-kutilingal-achudan-nair-an-1975insc286": 1,
+    "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65": 5
+   },
+   "first_relevant_rank": 1,
+   "recall_at_10": 1.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD18",
+   "class": "situation",
+   "ranks": {
+    "sc-1997-naga-people-s-movement-of-huma-1997insc763": 3,
+    "sc-2016-extra-judicial-execution-victi-2016insc527": 1,
+    "sc-2012-general-officer-commanding-2012insc196": 2
+   },
+   "first_relevant_rank": 1,
+   "recall_at_10": 1.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD19",
+   "class": "situation",
+   "ranks": {
+    "sc-2013-dharamvir-singh-2013insc408": 3,
+    "sc-2015-union-of-india-anr-2015insc114": 1,
+    "sc-2025-bijender-singh-2025insc549": 22
+   },
+   "first_relevant_rank": 1,
+   "recall_at_10": 0.6666666666666666,
+   "recall_at_20": 0.6666666666666666,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD20",
+   "class": "situation",
+   "ranks": {
+    "sc-2009-secretary-ministry-of-defence-2009insc1059": 60,
+    "sc-2007-union-of-india-and-ors-2007insc446": null,
+    "sc-2005-controller-of-defence-accounts-2005insc515": null
+   },
+   "first_relevant_rank": 60,
+   "recall_at_10": 0.0,
+   "recall_at_20": 0.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD21",
+   "class": "situation",
+   "ranks": {
+    "sc-2014-sukhvinder-singh-2014insc421": 1
+   },
+   "first_relevant_rank": 1,
+   "recall_at_10": 1.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD22",
+   "class": "situation",
+   "ranks": {
+    "sc-2013-veer-pal-singh-2013insc404": 2
+   },
+   "first_relevant_rank": 2,
+   "recall_at_10": 1.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD23",
+   "class": "situation",
+   "ranks": {
+    "sc-2019-no-1466828m-ex-cfn-narsingh-ya-2019insc1121": 85,
+    "sc-2022-union-of-india-ors-2022insc731": null
+   },
+   "first_relevant_rank": 85,
+   "recall_at_10": 0.0,
+   "recall_at_20": 0.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD24",
+   "class": "situation",
+   "ranks": {
+    "sc-2008-union-of-india-ors-2008insc930": 1
+   },
+   "first_relevant_rank": 1,
+   "recall_at_10": 1.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD25",
+   "class": "situation",
+   "ranks": {
+    "sc-1994-union-of-india-and-ors-1994insc583": 1
+   },
+   "first_relevant_rank": 1,
+   "recall_at_10": 1.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD26",
+   "class": "situation",
+   "ranks": {
+    "sc-2020-the-secretary-ministry-of-defe-2020insc198": 1,
+    "sc-2020-union-of-india-ors-2020insc300": 2,
+    "sc-2021-lt-col-nitisha-ors-2021insc210": 8
+   },
+   "first_relevant_rank": 1,
+   "recall_at_10": 1.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD27",
+   "class": "situation",
+   "ranks": {
+    "sc-2021-lt-col-nitisha-ors-2021insc210": 1
+   },
+   "first_relevant_rank": 1,
+   "recall_at_10": 1.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD28",
+   "class": "situation",
+   "ranks": {
+    "sc-2019-air-commodore-naveen-jain-2019insc1120": 15,
+    "sc-2019-lt-gen-ravi-dastane-avsm-vsm-2019insc301": 83
+   },
+   "first_relevant_rank": 15,
+   "recall_at_10": 0.0,
+   "recall_at_20": 0.5,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD29",
+   "class": "situation",
+   "ranks": {
+    "sc-2002-union-of-india-and-ors-2002insc224": 1
+   },
+   "first_relevant_rank": 1,
+   "recall_at_10": 1.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RD30",
+   "class": "situation",
+   "ranks": {
+    "sc-2011-k-j-s-buttar-2011insc249": 18
+   },
+   "first_relevant_rank": 18,
+   "recall_at_10": 0.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RN01",
+   "class": "name",
+   "ranks": {
+    "sc-2023-union-of-india-ors-2023insc265": 1
+   },
+   "first_relevant_rank": 1,
+   "recall_at_10": 1.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RN02",
+   "class": "name",
+   "ranks": {
+    "sc-2015-union-of-india-ors-2015insc206": 1
+   },
+   "first_relevant_rank": 1,
+   "recall_at_10": 1.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RN03",
+   "class": "name",
+   "ranks": {
+    "sc-2013-dharamvir-singh-2013insc408": 37
+   },
+   "first_relevant_rank": 37,
+   "recall_at_10": 0.0,
+   "recall_at_20": 0.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RN04",
+   "class": "name",
+   "ranks": {
+    "sc-1987-ranjit-thakur-1987insc285": 6
+   },
+   "first_relevant_rank": 6,
+   "recall_at_10": 1.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RN05",
+   "class": "name",
+   "ranks": {
+    "sc-2016-union-of-india-ors-2016insc495": 7
+   },
+   "first_relevant_rank": 7,
+   "recall_at_10": 1.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RN06",
+   "class": "name",
+   "ranks": {
+    "sc-2015-veerendra-kumar-dubey-2015insc797": 5
+   },
+   "first_relevant_rank": 5,
+   "recall_at_10": 1.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RN07",
+   "class": "name",
+   "ranks": {
+    "sc-2020-the-secretary-ministry-of-defe-2020insc198": 4
+   },
+   "first_relevant_rank": 4,
+   "recall_at_10": 1.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  },
+  {
+   "id": "RN08",
+   "class": "name",
+   "ranks": {
+    "sc-1996-union-of-india-and-ors-1996insc425": 1
+   },
+   "first_relevant_rank": 1,
+   "recall_at_10": 1.0,
+   "recall_at_20": 1.0,
+   "relevant_not_in_corpus_text": []
+  }
+ ]
+}

@@ -54,7 +54,7 @@ The disability-pension family is open: the September 2026 ruling named in the pr
 
 ## Section and version result (new check)
 
-Of 64 provision entries: 35 present, 16 on instruments with no section records (Army Rules 1954 section records had not finished downloading when this ran; rerun before relying on that figure), 13 date-sensitive.
+Of 64 provision entries: 35 present, 16 on instruments with no section records (all Army Rules 1954: the full download of section records at the pinned commit holds eleven Acts and no rule-level records for the Rules), 13 date-sensitive.
 
 Three findings that matter for design:
 
