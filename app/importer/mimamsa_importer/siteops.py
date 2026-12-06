@@ -22,6 +22,11 @@ C16-RR-02 (independent re-review):
     before it reads or writes anything. This is an enforced operational constraint, not a scheduler: run imports one at
     a time. Lock order: importer lock -> site-operation lock (the activation tool takes guard -> site-operation lock and
     never the importer lock), so no cycle exists.
+  - C16 round 3 (R3-05): supported lock platforms are Windows (byte-range locks are per handle) and POSIX systems with
+    open-file-description (OFD) locks (Linux). A classic fcntl/lockf lock is process-wide and is dropped when the
+    process closes ANY descriptor of the file, which would silently release the importer lock; a platform without OFD
+    locks is therefore refused (SiteLockUnsupported, SITE_LOCK_UNSUPPORTED), never served by a fallback. The importer
+    creates the site root and takes the importer lock before anything else, so a new site is excluded too.
   - A reservation carries a random token. It is released under the site lock, and its file is unlinked only if the
     record still carries this importer's token; if the site lock is contended at release, the owner lock is dropped and
     the record is left for recovery as an abandoned reservation (never a live one unlinked).
@@ -52,6 +57,21 @@ class ImportInProgress(SiteOperationContended):
     """Another importer is running on this site (C16-RR-02): refuse before anything is read or written."""
 
 
+class SiteLockUnsupported(RuntimeError):
+    """C16 round 3 (R3-05): this platform has no per-descriptor byte-range lock (Windows, or POSIX OFD locks)."""
+
+
+def lock_support() -> str | None:
+    """'windows', 'ofd', or None when the platform cannot hold the site locks safely (C16 round 3, R3-05)."""
+    if sys.platform == "win32":
+        return "windows"
+    try:
+        import fcntl
+    except ImportError:
+        return None
+    return "ofd" if hasattr(fcntl, "F_OFD_SETLK") else None
+
+
 def _posix_lock(fh, lock: bool, offset: int = LOCK_OFFSET) -> None:
     """POSIX: an open-file-description (OFD) lock where available (Linux). A classic fcntl/lockf lock belongs to the
     whole process and is silently dropped when the process closes ANY descriptor of that file (e.g. a read of the
@@ -60,9 +80,9 @@ def _posix_lock(fh, lock: bool, offset: int = LOCK_OFFSET) -> None:
     import fcntl
     import struct
     ofd = getattr(fcntl, "F_OFD_SETLK", None)
-    if ofd is None:   # no OFD locks on this platform: classic lock (callers must not reopen the file)
-        fcntl.lockf(fh.fileno(), (fcntl.LOCK_EX | fcntl.LOCK_NB) if lock else fcntl.LOCK_UN, 1, offset)
-        return
+    if ofd is None:   # C16 round 3 (R3-05): never a process-wide classic lock; fail closed
+        raise SiteLockUnsupported("SITE_LOCK_UNSUPPORTED: this platform has no open-file-description (OFD) locks; "
+                                  "the site-operation and importer locks cannot be held safely")
     # struct flock: l_type, l_whence, l_start, l_len, l_pid (0 for OFD locks)
     arg = struct.pack("hhxxxxqqixxxx", fcntl.F_WRLCK if lock else fcntl.F_UNLCK, 0, offset, 1, 0)
     fcntl.fcntl(fh.fileno(), ofd, arg)

@@ -571,8 +571,16 @@ def import_release(bundle: Path, site: Path, *, trust_list=None, trusted_public_
 def _guarded(bundle, site, kw, base_bundle, delta_base, work_dir) -> ImportResult:
     # C16-RR-02: one importer per site, for the whole import (step-0 recovery included); refused before anything is
     # read or written. Taken first and released last (lock order: importer lock -> site-operation lock).
+    # C16 round 3 (R3-05): a platform whose locks cannot exclude a second importer is refused before anything is
+    # written; the site root is created first so that an import into a new site holds the importer lock too.
+    if siteops.lock_support() is None:
+        res = ImportResult(release_id=None, activated=False)
+        res.refused_reasons.append("SITE_LOCK_UNSUPPORTED: this platform has no per-descriptor byte-range locks "
+                                   "(Windows, or POSIX open-file-description locks); imports are refused")
+        return res
     try:
-        importer = siteops.importer_lock(site) if Path(site).is_dir() else None
+        Path(site).mkdir(parents=True, exist_ok=True)
+        importer = siteops.importer_lock(site)
     except siteops.ImportInProgress as exc:
         res = ImportResult(release_id=None, activated=False)
         res.refused_reasons.append(str(exc))
@@ -580,8 +588,7 @@ def _guarded(bundle, site, kw, base_bundle, delta_base, work_dir) -> ImportResul
     try:
         return _guarded_locked(bundle, site, kw, base_bundle, delta_base, work_dir)
     finally:
-        if importer is not None:
-            importer.release()
+        importer.release()
 
 
 def _guarded_locked(bundle, site, kw, base_bundle, delta_base, work_dir) -> ImportResult:
