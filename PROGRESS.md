@@ -1,5 +1,20 @@
 # Progress
 
+## 2026-12-06 — Stream A P2: route A C13 judgments, shared eCourts index rule, image-hold sizing
+
+- **Shared rule.** `cover_metadata.ecourts_index_fields` is now the single parser for HC/SC index fields (case number, parties, CNR, bench, object-key date). It is used by route A and by the route B v1 builder. It accepts hyphenated case types (`RA-CW/353/2026`). Tests: 10/10.
+- **Route A.** All 43 C13 judgments (33 HC, 10 SC) are filled from their index descriptions: parties 43, date 42, case numbers 33, neutral citation 1. The run has 94 records: 86 ready and 8 held (5 with no exact URL, 2 pin mismatches, 1 that needs OCR). None are invalid, and the non-judgment records are unchanged. Register: `ROUTE_A_REGISTER.jsonl`.
+- **Date rule.** The same rule now applies in both routes. Where the index decision date and the object key's date disagree, `issue_date` is null and the note gives both dates: 1 route A record and 2 route B Delhi records.
+- **Route B v1.** The records were rebuilt (628, all valid). The `--check` rebuild is byte-identical. `check_route_b_v1.py` reports all_ok, SG-1 is clean, and the negatives hold: the superseded generation refuses exactly 39.
+- **Image holds sized.**
+  - 697 copies carry the image hold; it is the final hold for 503.
+  - The next targeted batch is the 189 AFT copies held only for images: 173 have text on every page, and 16 have scanned pages.
+  - The 508 HC/SC copies wait for the borderline relevance review.
+- **Still open:**
+  - the 541 borderline relevance items, for the owner (410 need readable text first);
+  - P2-6, the HF branch write, is blocked because huggingface.co is unreachable and the shell has no credential;
+  - the P3 capacity pilot.
+
 ## 2026-12-06 — Stream A P2: image accounting, v1 records for eligible route B copies
 
 - **Targeted image accounting (no OCR).**

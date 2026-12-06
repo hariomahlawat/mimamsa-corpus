@@ -22,7 +22,7 @@
   },
   "hc": {
    "court": 131,
-   "issue_date": 131,
+   "issue_date": 129,
    "number": 127,
    "case_numbers": 127,
    "parties": 131,
@@ -41,7 +41,7 @@
   "NO_CASE_NUMBER_ON_COVER": 1
  },
  "invalid": [],
- "files_sha256": "b060bd0d8a8a20b681c877401013ff16e0bd0e5c5969d3458b9af8d766b52441",
+ "files_sha256": "c761c924a19fc65a5fcb3aa720df5881517ea1e14f45b2738075f80ac48ab042",
  "rows": [
   {
    "doc_id": "aft-guw-10",
@@ -10809,14 +10809,13 @@
    "sha256": "7ba541e060a41546da5c83d27f0e14ec94f008e6b1750ffdb141c3d12a311071",
    "source": "hc",
    "doc_type": "judgment",
-   "meta_sha256": "924951986563ae35e9d975df53bd4cd03e9156ebeb6dfc2fdfb442b97d572866",
+   "meta_sha256": "74b94d2b1d0d506e3e3995ef240f21e21d9f30567db349b93f866a78f4c3a132",
    "text_sha256": "20f285f08dfafc86b57b0cc6bb5b70999f335250aec7c51f7780f29793958495",
-   "raw_path": "data/raw/hc/2015/7ba541e060a41546da5c83d27f0e14ec94f008e6b1750ffdb141c3d12a311071.pdf",
+   "raw_path": "data/raw/hc/0000/7ba541e060a41546da5c83d27f0e14ec94f008e6b1750ffdb141c3d12a311071.pdf",
    "hf_revision": "11033c2e11ebcdcc797b77d7795e6441f89e081b",
    "gaps": [],
    "filled": [
     "court",
-    "issue_date",
     "number",
     "case_numbers",
     "parties"
@@ -11169,14 +11168,13 @@
    "sha256": "92a478daef8a147a1d8e2ada7ad20e85ab5bcd3fd8f15649c69d3cfb90ce221a",
    "source": "hc",
    "doc_type": "judgment",
-   "meta_sha256": "fc3c01b66f93d48b7c3fe955383286fd215a37662247dd3ef4ab364a1d480e03",
+   "meta_sha256": "7f1cecafbd431a0bbc27b69a6708f1308f0f43cc84bd9c5bb7294c1a28f3f861",
    "text_sha256": "ad4c38312a4ca89a3d21d2c17db6ac3ef328f44267c421c1fd89e3b3acd03b9e",
-   "raw_path": "data/raw/hc/2017/92a478daef8a147a1d8e2ada7ad20e85ab5bcd3fd8f15649c69d3cfb90ce221a.pdf",
+   "raw_path": "data/raw/hc/0000/92a478daef8a147a1d8e2ada7ad20e85ab5bcd3fd8f15649c69d3cfb90ce221a.pdf",
    "hf_revision": "20db933f04be8c6587724cf56f32a4943a198e10",
    "gaps": [],
    "filled": [
     "court",
-    "issue_date",
     "number",
     "case_numbers",
     "parties"

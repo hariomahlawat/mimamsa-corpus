@@ -103,29 +103,18 @@ def build(a) -> tuple[dict[str, bytes], dict]:
             title = (d["title_metadata"] or "").strip() or "(untitled; see curation_note)"
             issue = d["decision_date_metadata"]
             prov.update(title="crawler", issue_date="crawler", court="crawler")
-            stem = re.sub(r"\.pdf$", "", url.rsplit("/", 1)[-1], flags=re.I)
-            if is_sc:
-                m = re.split(r"\s+versus\s+", title, maxsplit=1, flags=re.I)
-                parties = {"petitioner": [m[0].strip()], "respondent": [m[1].strip()]} if len(m) == 2 else {"petitioner": [], "respondent": []}
-                case_numbers, bench = [], None
-                neutral = cm.neutral_citation(t)
-                source_record = {"system": "aws-open-data:indian-supreme-court-judgments", "record_id": stem,
-                                 "collection": None, "act_id": None, "handle": None, "listing_raw_path": None}
-                if neutral:
-                    prov["neutral_citation"] = "rule"
-            else:
-                m = re.match(r"^\s*([A-Za-z.() ]{1,25}/\d+/\d{4})\s+of\s+(.*)$", title, re.S)
-                case_no = m.group(1).strip() if m else None
-                sides = re.split(r"\s+V[sS]\.?\s+", m.group(2) if m else title, maxsplit=1)
-                parties = ({"petitioner": [sides[0].strip()], "respondent": [sides[1].strip()]} if len(sides) == 2
-                           else {"petitioner": [], "respondent": []})
-                case_numbers, neutral = ([case_no] if case_no else []), None
-                bm = re.search(r"/bench=([^/]+)/", url)
-                bench = None
-                source_record = {"system": "aws-open-data:indian-high-court-judgments",
-                                 "record_id": stem.split("_")[0], "collection": bm.group(1) if bm else None,
-                                 "act_id": None, "handle": None, "listing_raw_path": None}
+            ix = cm.ecourts_index_fields(title, url, is_sc)
+            case_numbers, parties, source_record, bench = ix["case_numbers"], ix["parties"], ix["source_record"], None
+            neutral = cm.neutral_citation(t) if is_sc else None
+            if neutral:
+                prov["neutral_citation"] = "rule"
+            if not is_sc:
                 prov.update(parties="rule", case_numbers="rule")
+                if ix["key_date"] and issue and ix["key_date"] != issue:
+                    notes.append(f"issue_date left null: the index decision date {issue} and the object key's date "
+                                 f"{ix['key_date']} disagree.")
+                    issue = None
+                    prov.pop("issue_date", None)
             reported, judges, outcome, language = [], [], None, "en"
             doc_type, authority = "judgment", court
             notes.append("Title, court and decision date are the source system's own index fields (eCourts / e-SCR via "

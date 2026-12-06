@@ -159,6 +159,31 @@ def aft_cover(text: str) -> dict:
             "issue_date": issue, "issue_date_basis": basis, "outcome": outcome, "printed_heading": heading, "flags": flags}
 
 
+def ecourts_index_fields(title: str, url: str, is_sc: bool) -> dict:
+    """Case numbers, parties and source record from the source system's own index title (eCourts / e-SCR, via the AWS
+    Open Data mirror): 'CWP/123/2024 of A Vs B' (HC) or 'A versus B' (SC). The CNR and bench come from the object key."""
+    stem = re.sub(r"\.pdf$", "", url.rsplit("/", 1)[-1], flags=re.I)
+    if is_sc:
+        m = re.split(r"\s+versus\s+", title, maxsplit=1, flags=re.I)
+        parties = {"petitioner": [m[0].strip()], "respondent": [m[1].strip()]} if len(m) == 2 else {"petitioner": [], "respondent": []}
+        return {"case_numbers": [], "parties": parties, "key_date": None,
+                "source_record": {"system": "aws-open-data:indian-supreme-court-judgments", "record_id": stem,
+                                  "collection": None, "act_id": None, "handle": None, "listing_raw_path": None}}
+    m = re.match(r"^\s*([A-Za-z.() -]{1,25}/\d+/\d{4})\s+of\s+(.*)$", title, re.S)
+    case_no = m.group(1).strip() if m else None
+    sides = re.split(r"\s+V[sS]\.?\s+", m.group(2) if m else title, maxsplit=1)
+    parties = ({"petitioner": [sides[0].strip()], "respondent": [sides[1].strip()]} if len(sides) == 2
+               else {"petitioner": [], "respondent": []})
+    bm = re.search(r"/bench=([^/]+)/", url)
+    kd = re.search(r"_(\d{4}-\d{2}-\d{2})$", stem)
+    return {"case_numbers": [case_no] if case_no else [], "parties": parties, "key_date": kd.group(1) if kd else None,
+            "source_record": {"system": "aws-open-data:indian-high-court-judgments", "record_id": stem.split("_")[0],
+                              "collection": bm.group(1) if bm else None, "act_id": None, "handle": None, "listing_raw_path": None}}
+
+
+INDEX_DESCRIPTION = re.compile(r"^(Supreme Court of India|High Court of [A-Za-z&. ]+?|Allahabad High Court)\s+(\d{4}-\d{2}-\d{2})\s+(.+)$", re.S)
+
+
 def neutral_citation(text: str) -> str | None:
     m = NEUTRAL.search("\n".join(_pages(text)[:1]))
     return f"{m.group(1)} INSC {m.group(2)}" if m else None

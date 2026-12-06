@@ -65,6 +65,8 @@ def main() -> int:
     import pymupdf
     import jsonschema
     from pipeline.extract import MARKING, MIN_CHARS_PER_PAGE, OCR_SHARE, page_text
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import cover_metadata as cm
 
     lk = repo / "legal_knowledge/audit_work"
     acq02 = {r["sha256"]: r for r in rows(lk / "ACQ-02/supplement_inventory.csv")}
@@ -167,7 +169,8 @@ def main() -> int:
             url, retrieved = c3["final_url"] or c3["requested_url"], c3["retrieved_at"]
             title = title or c3["description"]
             prov["title"] = "crawler"
-            note.append("title from the C13 acquisition register's description (not as printed; verify)")
+            if c3["group"] != "G5":
+                note.append("title from the C13 acquisition register's description (not as printed; verify)")
             doc_type = "judgment" if c3["group"] == "G5" else "notification"
             if c3["access_eligibility"].startswith("HOLD"):
                 holds.append("C13_HOLD_MARKING_TERM_FOUND")
@@ -186,8 +189,25 @@ def main() -> int:
             holds.append("PRINTED_ACCESS_MARKING")
         if needs_ocr:
             holds.append("NEEDS_OCR_NOT_SERVED")
+        jf = None
         if doc_type == "judgment":
-            holds.append("JUDGMENT_COVER_METADATA_PENDING")   # judgment fields (court, parties, judges...) not yet parsed
+            # the C13 description is '<court> <decision date> <index title>' from the source system's own index
+            # (eCourts / e-SCR via the AWS Open Data mirror), the convention MKR-1's HC/SC records use
+            dm = cm.INDEX_DESCRIPTION.match((c3 or {}).get("description") or "")
+            if dm and url:
+                is_sc = dm.group(1) == "Supreme Court of India"
+                ix = cm.ecourts_index_fields(dm.group(3).strip(), url, is_sc)
+                jf = {"court": dm.group(1), "title": dm.group(3).strip(), "issue_date": dm.group(2), **ix,
+                      "neutral": cm.neutral_citation("[[page 1]]\n" + (pages[0] if pages else ""))}
+                if ix["key_date"] and ix["key_date"] != dm.group(2):
+                    note.append(f"index decision date {dm.group(2)} differs from the object key's date {ix['key_date']}; issue_date left null")
+                    jf["issue_date"] = None
+                title, issue, authority, source = jf["title"], jf["issue_date"], jf["court"], ("sci" if is_sc else "hc")
+                prov.update(title="crawler", issue_date="crawler")
+                note.append("title, court and decision date are the source system's index fields (as carried in the C13 "
+                            "acquisition register's description); judges and outcome not parsed")
+            else:
+                holds.append("JUDGMENT_COVER_METADATA_PENDING")   # no index fields: judgment fields not yet parsed
         year = (issue or "0000")[:4]
         base = {"C13": "c13-" + slug(c3["target_id"].removeprefix("C13-")) if c3 else None,
                 "C5": slug(f"{doc_type}-{title or ''}-{number or ''}" + (f"-{year}" if issue else ""), 100) if title else None}.get(src_kind) \
@@ -216,6 +236,12 @@ def main() -> int:
             meta.update(court=None, bench=None, case_numbers=[], neutral_citation=None, reported_citations=[],
                         parties={"petitioner": [], "respondent": []}, judges=[], outcome=None,
                         statutes_cited=[], cases_cited=[], topics=[])
+            if jf:
+                meta.update(court=jf["court"], case_numbers=jf["case_numbers"], parties=jf["parties"],
+                            neutral_citation=jf["neutral"], number=jf["case_numbers"][0] if jf["case_numbers"] else jf["neutral"],
+                            source_record=jf["source_record"], language="en")
+                meta["field_provenance"].update(court="crawler", **({"case_numbers": "rule", "parties": "rule"} if jf["case_numbers"] or jf["parties"]["petitioner"] else {}),
+                                                **({"neutral_citation": "rule"} if jf["neutral"] else {}))
         tb = text.encode("utf-8")
         if not url:   # no record is staged with an invented URL: register row only
             out_rows.append({"sha256": h, "doc_id": did, "source_population": src_kind, "doc_type": doc_type,

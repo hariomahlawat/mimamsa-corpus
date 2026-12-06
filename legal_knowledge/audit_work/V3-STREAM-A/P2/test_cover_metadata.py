@@ -126,5 +126,29 @@ class AftCover(unittest.TestCase):
         self.assertIsNone(cm.neutral_citation("[[page 1]]\nREPORTABLE\n[[page 2]]\n2022 INSC 315\n"))
 
 
+class EcourtsIndex(unittest.TestCase):
+    HC = "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=3_22/bench=phhc/PHHC000000002026_1_2026-08-14.pdf"
+    SC = "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1991/english/1991_3_350_374_EN.pdf"
+
+    def test_hc_title_with_hyphenated_case_type(self):
+        x = cm.ecourts_index_fields("RA-CW/353/2026 of UNION OF INDIA Vs EX SEP A PERSON", self.HC, False)
+        self.assertEqual(x["case_numbers"], ["RA-CW/353/2026"])
+        self.assertEqual(x["parties"], {"petitioner": ["UNION OF INDIA"], "respondent": ["EX SEP A PERSON"]})
+        self.assertEqual((x["key_date"], x["source_record"]["record_id"], x["source_record"]["collection"]),
+                         ("2026-08-14", "PHHC000000002026", "phhc"))
+
+    def test_sc_title(self):
+        x = cm.ecourts_index_fields("UNION OF INDIA AND ANR. versus MAJ. GEN. A PERSON", self.SC, True)
+        self.assertEqual(x["case_numbers"], [])
+        self.assertEqual(x["parties"]["respondent"], ["MAJ. GEN. A PERSON"])
+        self.assertEqual(x["source_record"]["record_id"], "1991_3_350_374_EN")
+
+    def test_index_description(self):
+        m = cm.INDEX_DESCRIPTION.match("High Court of Jammu and Kashmir 2021-06-04 LPA/68/2021 of A Vs B")
+        self.assertEqual((m.group(1), m.group(2), m.group(3)), ("High Court of Jammu and Kashmir", "2021-06-04", "LPA/68/2021 of A Vs B"))
+        self.assertEqual(cm.INDEX_DESCRIPTION.match("Allahabad High Court 2024-07-16 SPLAD/423/2021 of A Vs B").group(1), "Allahabad High Court")
+        self.assertIsNone(cm.INDEX_DESCRIPTION.match("Gazette notification S.O. 123(E)"))
+
+
 if __name__ == "__main__":
     unittest.main()

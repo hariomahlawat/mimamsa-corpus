@@ -97,7 +97,7 @@ The cases run against the real staged generation, and all 19 behave as expected.
   - printed date on 464, from a "Date of Judgment/Order" label or a single order-date line;
   - outcome on 100, from the operative sentence on the last page.
   - Where several order dates appear (15) or none is printed (17), the date stays null and the gap is recorded in the record. The title is composed from the printed case number and parties, because the cover has no title line, and the curation note says so.
-- **HC (131) and SC (1).** Title, court and decision date are the source system's own index fields, which is the MKR-1 convention. Case number and parties come from that title. The CNR and bench come from the object key. Judges and outcome are not parsed.
+- **HC (131) and SC (1).** Title, court and decision date are the source system's own index fields, which is the MKR-1 convention. Case number and parties come from that title. The CNR and bench come from the object key. Judges and outcome are not parsed. The shared rule is `cover_metadata.ecourts_index_fields` (3 tests). It accepts hyphenated case types such as `RA-CW`. Where the index decision date and the object key's date disagree (2 Delhi records), `issue_date` stays null and the note gives both dates.
 - **statutes_cited.** The pipeline's own statute-reference rule.
 - **retrieved_at.** C14 recorded no retrieval time. The value is the commit date of the C14 git record that first names the HF revision holding the copy ([C14_REVISION_RECORD_DATES.json](C14_REVISION_RECORD_DATES.json), branch `corpus/c14-collection-discovery-20261126` at `9837bb38`). It is therefore an upper bound, and each record's curation note says so.
 - **Status.** Status `unknown`, no relations, `T0_RESEARCH_ONLY`. Nothing comes from a file name.
@@ -111,7 +111,15 @@ The cases run against the real staged generation, and all 19 behave as expected.
 
 ## Open items before these copies can be served (H-G2 / P2-6 / P4)
 
-1. **v1 records.** Built for the 628 (above). Still to do: route A's 43 C13 judgments (33 High Court, 10 Supreme Court), which need High Court and Supreme Court cover-page rules.
+1. **v1 records.** Built for the 628 (above). Done for route A's 43 C13 judgments (33 High Court, 10 Supreme Court) too. [build_route_a.py](build_route_a.py) now parses each C13 index description (court, decision date, title) with the same shared rule. The results:
+   - parties on 43;
+   - decision date on 42 (one where the two dates disagree is left null);
+   - case numbers on 33 (every High Court record);
+   - neutral citation on 1, where it is printed on page 1.
+
+   The route A run has 94 records: 86 ready and 8 held (5 with no exact source URL, 2 pin mismatches, 1 that needs OCR). None are schema-invalid, and no non-judgment record changed.
 2. **HC/SC relevance.** Done item by item (P2-3, above). Remaining: the 541 BORDERLINE items held for relevance, of which 410 need readable text first.
-3. **Images (503 still held, including 63 copies reviewed as RELEVANT).** The recurring court emblems are accounted (see the image accounting section). What remains are images that recur in fewer than 3 copies, full-page scans, QR codes and images with printed text: each needs targeted OCR (DONE) or an individual decorative basis. No bulk OCR.
+3. **Images (503 still held, including 63 copies reviewed as RELEVANT).** The recurring court emblems are accounted (see the image accounting section). What remains are images that recur in fewer than 3 copies, full-page scans, QR codes and images with printed text: each needs targeted OCR (DONE) or an individual decorative basis. No bulk OCR. Sizing (697 copies carry the image hold; it is the final hold for 503):
+   - **AFT, image hold only: 189.** 173 have text on every page and are held only by non-recurring images. 16 have pages with under 200 characters, so those pages are scanned. These 189 are the next targeted batch.
+   - **HC, SC and 2 `ca01` copies: 508**, all also held for relevance. Image work on them waits for the borderline review, because a rejection makes it unnecessary.
 4. **P2-6.** Write the generation (exchange, receipts and derivatives) and the v1 records as new paths on HF branch `stream-a-mkr2`, re-download them for verification, and record the HF commit in git. **Blocked at present:** huggingface.co was unreachable from this machine on 2026-12-06 (connection reset), and the shell has no HF credential.
