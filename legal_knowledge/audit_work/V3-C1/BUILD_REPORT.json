@@ -1,0 +1,231 @@
+{
+  "builder": "V3-C1/build_army_rule_records.py",
+  "builder_version": "1",
+  "schema_version": "0.3.0",
+  "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+  "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+  "rebuilt_text_identical": true,
+  "units": 211,
+  "records": 215,
+  "status_counts": {
+    "amended": 1,
+    "in_force": 208,
+    "omitted": 6
+  },
+  "records_with_explanatory_notes": 160,
+  "explanatory_note_items": 631,
+  "records_with_amendment_history": 11,
+  "amendment_actions": {
+    "authority_cited": 5,
+    "inserted": 1,
+    "omitted": 6
+  },
+  "records_with_editorial_notes": [
+    "rules-army-rules-1954#r147a"
+  ],
+  "records_with_appended_material": [
+    "rules-army-rules-1954#r27"
+  ],
+  "group_headings": [
+    {
+      "text": "SECTION I – INVESTIGATION OF CHARGES AND REMAND FOR TRIAL",
+      "page": 37,
+      "before_rule": "22."
+    },
+    {
+      "text": "Framing Charges",
+      "page": 50,
+      "before_rule": "28."
+    },
+    {
+      "text": "Preparation for defence by accused person",
+      "page": 57,
+      "before_rule": "33."
+    },
+    {
+      "text": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+      "page": 64,
+      "before_rule": "37."
+    },
+    {
+      "text": "Convening the Court",
+      "page": 65,
+      "before_rule": "37."
+    },
+    {
+      "text": "Procedure at Trial – Constitution of Court",
+      "page": 70,
+      "before_rule": "41."
+    },
+    {
+      "text": "Procedure at Trial – Challenge and Swearing",
+      "page": 73,
+      "before_rule": "43."
+    },
+    {
+      "text": "Prosecution, Defence and Summing-up",
+      "page": 81,
+      "before_rule": "48."
+    },
+    {
+      "text": "Finding and sentence",
+      "page": 102,
+      "before_rule": "61."
+    },
+    {
+      "text": "Confirmation and Revision",
+      "page": 112,
+      "before_rule": "68."
+    },
+    {
+      "text": "Proceedings of General and District Court-Martial",
+      "page": 119,
+      "before_rule": "75."
+    },
+    {
+      "text": "Defending Officer, Friend of Accused and Counsel",
+      "page": 139,
+      "before_rule": "95."
+    },
+    {
+      "text": "Judge-Advocate",
+      "page": 144,
+      "before_rule": "102."
+    },
+    {
+      "text": "SECTION 3 – SUMMARY COURTS-MARTIAL",
+      "page": 147,
+      "before_rule": "106."
+    },
+    {
+      "text": "SECTION 4 – GENERAL PROVISIONS",
+      "page": 163,
+      "before_rule": "134."
+    },
+    {
+      "text": "Witnesses and evidence",
+      "page": 163,
+      "before_rule": "134."
+    },
+    {
+      "text": "Addresses",
+      "page": 173,
+      "before_rule": "144."
+    },
+    {
+      "text": "Preservation of proceedings",
+      "page": 174,
+      "before_rule": "146."
+    },
+    {
+      "text": "Irregular Procedure when no injustice is done",
+      "page": 177,
+      "before_rule": "149."
+    },
+    {
+      "text": "Offences of witnesses and others",
+      "page": 178,
+      "before_rule": "150."
+    },
+    {
+      "text": "SECTION 6 – EXECUTION OF SENTENCES",
+      "page": 188,
+      "before_rule": "166."
+    },
+    {
+      "text": "Losses or Thefts of Arm",
+      "page": 201,
+      "before_rule": "185."
+    },
+    {
+      "text": "Authorised Deductions",
+      "page": 213,
+      "before_rule": "205."
+    }
+  ],
+  "records_without_heading": [
+    "rules-army-rules-1954#r25",
+    "rules-army-rules-1954#r172",
+    "rules-army-rules-1954#r173",
+    "rules-army-rules-1954#r174",
+    "rules-army-rules-1954#r175",
+    "rules-army-rules-1954#r176"
+  ],
+  "records_with_uncaptioned_notes": [
+    "rules-army-rules-1954#r65",
+    "rules-army-rules-1954#r91"
+  ],
+  "notes_style_suspects_in_rule_text": {},
+  "chapters": [
+    {
+      "number": "I",
+      "title": "PRELIMINARY",
+      "page": 1
+    },
+    {
+      "number": "II",
+      "title": "ENROLMENT AND ATTESTATION",
+      "page": 3
+    },
+    {
+      "number": "III",
+      "title": "DISMISSAL, DISCHARGE, ETC.",
+      "page": 7
+    },
+    {
+      "number": "IV",
+      "title": "RESTRICTIONS OF FUNDAMENTAL RIGHTS",
+      "page": 35
+    },
+    {
+      "number": "V",
+      "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL",
+      "page": 37
+    },
+    {
+      "number": "VI",
+      "title": "COURTS OF INQUIRY",
+      "page": 194
+    },
+    {
+      "number": "VII",
+      "title": "PRRECRIBED OFFICERS, AUTHORITIES AND OTHER MATTERS",
+      "page": 204
+    }
+  ],
+  "out_of_sequence_bold_numbers": [
+    {
+      "printed": "52.",
+      "page": 93,
+      "expected_next": 56,
+      "kept_as": "text of the current unit"
+    }
+  ],
+  "preamble_chars_not_in_any_record": 618,
+  "captions_in_preamble": [
+    "THE ARMY RULES, 1954"
+  ],
+  "manual_index": {
+    "ids": 212,
+    "source": "commit e9c5777f, legal_knowledge/audit_work/V3-FABLE/M_manual/PROVISION_EVIDENCE_STATES.csv, column 'provision', rows beginning 'r.' (identifiers only; no manual wording)",
+    "states": {
+      "NO_RECORD_REASON_RECORDED": 1,
+      "RECORD_HELD": 211
+    },
+    "no_record": [
+      {
+        "provision": "r.59A",
+        "state": "NO_RECORD_REASON_RECORDED",
+        "section_id": "",
+        "reason": "NOT_PRINTED_IN_HELD_SOURCE: the held India Code compilation (sha256 48f52219...) prints no rule 59A (rule 59 is followed by rule 60). ARMY-RULES-CHAIN-01/army_rules_provision_chronology.csv records r.59A inserted by S.R.O. 246/1982 and omitted by S.R.O. 17(E)/1993 (image-checked). No record is cut because the held source prints nothing to cut; whether to add a gazette-sourced 'omitted' record is for human review (roadmap C6)."
+      }
+    ]
+  },
+  "records_not_in_manual_index": [
+    "rules-army-rules-1954#r173",
+    "rules-army-rules-1954#r174",
+    "rules-army-rules-1954#r175",
+    "rules-army-rules-1954#r176"
+  ],
+  "manifest_sha256": "54ff469ee0b81264759fd2956e306945a1a59455a94cbc13de222e94bd1fcb68"
+}

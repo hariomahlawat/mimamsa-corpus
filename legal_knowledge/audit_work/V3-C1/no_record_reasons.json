@@ -1,0 +1,6 @@
+{
+  "purpose": "Recorded reason for every rule in the manual provision index (manual_provision_rule_ids.json) that has no record in this build. A reason is not a legal finding; it says why no record was cut from the held India Code text.",
+  "reasons": {
+    "r.59A": "NOT_PRINTED_IN_HELD_SOURCE: the held India Code compilation (sha256 48f52219...) prints no rule 59A (rule 59 is followed by rule 60). ARMY-RULES-CHAIN-01/army_rules_provision_chronology.csv records r.59A inserted by S.R.O. 246/1982 and omitted by S.R.O. 17(E)/1993 (image-checked). No record is cut because the held source prints nothing to cut; whether to add a gazette-sourced 'omitted' record is for human review (roadmap C6)."
+  }
+}
