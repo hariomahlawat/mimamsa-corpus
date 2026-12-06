@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mimamsa.v3.evaluation.source-citation-set/1",
+  "title": "Source citation set for CORPUS COVERAGE testing",
+  "description": "Lists, per evaluation question, the legal sources an answer must be able to rely on. It is consumed only by source_coverage_report.py, which tests whether those sources are in the corpus. It carries NO answers, reasoning, expected conclusions or scoring rubrics: advanced legal-reasoning evaluation is a separate instrument with its own schema. Sets marked protected (sealed or blind holdout) are refused by the tool and must never be passed to it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "set_id", "purpose", "protected", "items"],
+  "properties": {
+    "schema": {"const": "mimamsa.v3.evaluation.source-citation-set/1"},
+    "set_id": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,64}$"},
+    "purpose": {"const": "CORPUS_COVERAGE"},
+    "protected": {"const": false, "description": "Must be false. Protected holdout material is never given to this tool."},
+    "version": {"type": "string"},
+    "prepared_by": {"type": "string", "description": "Role, not a personal name (e.g. 'golden-set author')."},
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["question_id", "citations"],
+        "properties": {
+          "question_id": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,32}$"},
+          "topic": {"type": "string"},
+          "citations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["citation_type", "raw"],
+              "properties": {
+                "citation_type": {"enum": ["act", "section", "rules", "regulations", "notification", "judgment", "order", "manual", "other"]},
+                "raw": {"type": "string", "minLength": 1, "description": "The citation as the question author wrote it."},
+                "instrument": {"type": "string", "description": "Normalised instrument name, e.g. 'Army Act 1950'."},
+                "section": {"type": "string", "description": "Section, rule or regulation number, e.g. '69'."},
+                "neutral_citation": {"type": "string", "pattern": "^[0-9]{4} INSC [0-9]+$"},
+                "reported_citation": {"type": "string"},
+                "court": {"type": "string"},
+                "decided": {"type": "string", "format": "date"},
+                "case_number": {"type": "string"},
+                "doc_id": {"type": "string", "description": "Optional: a known corpus doc_id."},
+                "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Optional: a known original binary."},
+                "required_as_of": {"type": "string", "format": "date", "description": "Optional: the date at which the law must be applied (temporal coverage)."},
+                "essential": {"type": "boolean", "default": true}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
