@@ -1,5 +1,25 @@
 # Progress
 
+## 2026-12-06 — C16 independent-review corrective actions (#97, #101): ten findings fixed, pending re-review
+
+- **Disposition.** The independent reviews of #97 and #101 returned REVISE BEFORE ACCEPTANCE.
+- **Method.** Each finding was first reproduced by an executable test against the pre-fix code (`a6dba5e1`). Each fix commit carries a regression test that fails before the fix and passes after.
+- **Commits on `claude/c16-s4-integration`:**
+
+  | Commit | Findings | Correction |
+  |---|---|---|
+  | `4f815fcb` | IR101-01/02 | Keep-alive failures are latched and fail the transition closed; Dispose is bounded |
+  | `05c7336e` | IR97-04 / IR101-04 | Transactional model staging; release ids are immutable |
+  | `2ee7fbb9` | IR97-01 | Served slot and scorer are bound to the (knowledge, model release) pair |
+  | `08d209df` | IR97-03 | B06 channel protocol version; mixed versions refused; PREPARE never skipped |
+  | `54c7d0fe`, `2bcf66fd` | IR97-02 / IR101-05 | Import decisions bound to the validated signed snapshot |
+  | `541df947` | IR101-03 / IR101-06 | Site-operation protocol for DELTA import, prune and activation; fail-closed delta base; scalability wording |
+
+- **Evidence.** `app/b1/evidence/c16_ir/` and the register `docs/architecture/c16/CYCLE16_CORRECTIVE_ACTION_REGISTER.md` §2.1. Every finding is now FIXED and pending independent re-review.
+- **MKR-1 release of record.** Preserved, no rebuild. No defect affects its bytes or reproducibility.
+- **Not done.** No gate is closed, and nothing is merged. The Codex handover is not started. OG-6 stays open: the PREPARE wire change requires a coordinated tool and web upgrade, as documented in B06.
+- **Next.** Independent re-review of all ten corrections, then an owner decision.
+
 ## 2026-12-06 — C16 Tranche B completion: Stage 4 integration and MKR-1 full-corpus release (development)
 
 - **Stage 4 integration.**
