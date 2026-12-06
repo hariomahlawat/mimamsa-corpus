@@ -6,7 +6,12 @@ Sequence:
     release_id already has a generation is refused (generations are never rewritten).
   1 Contract validation of the whole bundle (signature first, checksums, schema, rules, restricted register), with
     current_release_sequence = the site's active sequence (older or equal refused unless the explicit rollback path).
-    Any error refuses the import; nothing is written.
+    Any error refuses the import; nothing is written. C16-IR97-02: the validator returns an immutable snapshot of the
+    exact RELEASE.json, SHA256SUMS and signature bytes it checked; the importer's own first read (used only to route
+    step 0) must equal it byte for byte, every later identity/sequence/inventory decision and the generation record
+    come from the snapshot, and every component file read later is checked against the snapshot's sums when it is
+    used (a mismatch is an ImporterError before any persistent effect). A resume (crash after rename, before ACTIVE)
+    re-validates the media and requires the snapshot to be the one the pending generation recorded.
   2 Source verification for every document against the bundled bytes: an `original` exists whose SHA-256 equals
     source_copy.sha256; size equals `bytes`; vault key matches; the content type is detected from the bytes
     (`%PDF-` magic -> application/pdf; strict UTF-8 without PDF magic -> text/plain) and must equal the declared
@@ -44,6 +49,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from mimamsa_contract.bundle import validate_bundle
+from mimamsa_contract.issues import MediaChanged, ValidatedSnapshot
 from mimamsa_contract.recordstore import RecordStore
 
 from .streaming import CHUNK, BlobChanged, BlobIndex, PageCache, PathFiles, VerifiedFile, sha256_path
@@ -358,7 +364,7 @@ ACTIVATION_JOURNAL = "JOURNAL"
 RESEARCH_PREFIX = "research/"
 
 
-def _research_files(bundle: Path, manifest: dict, register) -> tuple[dict[str, bytes], list[tuple[str, str]]]:
+def _research_files(bundle: Path, manifest: dict, register, sums: Mapping) -> tuple[dict[str, bytes], list[tuple[str, str]]]:
     """Signed, checksummed `report` files under research/ (JSONL research aids such as A4 provision versions).
     They are not source evidence: the importer only re-checks the restricted register on every line (fail closed for
     the whole file) and copies them verbatim; the application resolves any copy/page they name against the verified
@@ -386,6 +392,8 @@ def _research_files(bundle: Path, manifest: dict, register) -> tuple[dict[str, b
                             hit = bool(reg.deep_match(json.loads(x))) or hit
                 except (UnicodeDecodeError, ValueError):
                     valid = False
+        if h.hexdigest() != sums.get(rel):   # C16-IR97-02: the bytes checked here are the signed bytes, or nothing
+            raise BlobChanged(f"{rel}: bytes changed after validation")
         if not valid:
             rejected.append((rel, "research file is not valid UTF-8 JSONL"))
             continue
@@ -459,6 +467,25 @@ def _declares_delta(bundle: Path) -> bool:
         return False
 
 
+def _bound_to(snap: ValidatedSnapshot | None, first_rel: bytes | None, sums_sha256: str | None) -> ValidatedSnapshot:
+    """C16-IR97-02: the validated snapshot, provided the importer's earlier reads of RELEASE.json (exact bytes) and
+    SHA256SUMS (digest) are the bytes the validator checked. Otherwise the media changed underneath: fail closed."""
+    if (snap is None or first_rel is None or snap.manifest_bytes != first_rel or snap.sums_sha256 != sums_sha256):
+        raise BlobChanged("RELEASE.json or SHA256SUMS changed between the first read and signature validation")
+    return snap
+
+
+def _declares_delta_signed(bundle: Path, snap: ValidatedSnapshot) -> bool:
+    """`_declares_delta` decided from the validated snapshot: the signed KNOWLEDGE_RELEASE.json bytes (if any)."""
+    if "KNOWLEDGE_RELEASE.json" not in snap.entries:
+        return False
+    try:
+        km = json.loads(snap.read(bundle, "KNOWLEDGE_RELEASE.json").decode("utf-8"))
+    except ValueError:
+        return False
+    return isinstance(km, dict) and isinstance(km.get("base"), dict) and km["base"].get("mode") == "DELTA"
+
+
 def _rmtree(path: Path) -> None:
     def retry(func, p, _exc):
         try:
@@ -501,7 +528,7 @@ def _guarded(bundle, site, kw, base_bundle, delta_base, work_dir) -> ImportResul
     try:
         store = RecordStore(work / "records.sqlite")
         return _import_release(bundle, site, store=store, work=work, base_bundle=base_bundle, delta_base=delta_base, **kw)
-    except BlobChanged as exc:
+    except (BlobChanged, MediaChanged) as exc:
         raise ImporterError(f"bundle bytes changed during import: {exc}") from exc
     finally:
         if store is not None:
@@ -515,12 +542,18 @@ def _import_release(bundle: Path, site: Path, *, store: RecordStore, work: Path,
     """exclusions: the site's current ExclusionState (optional). The C16 stage uses it for I-5 legacy establishment
     and to keep withdrawn or restricted copies out of service; serving still applies the current state per request."""
     bundle, site = Path(bundle), Path(site)
+    # C16-IR97-02: ONE first read of the two identity files. It only routes the replay / no-op / recovery decisions
+    # below (none of which writes anything derived from it). After validation these bytes must equal the validated
+    # snapshot byte for byte, and every later decision and record comes from that snapshot, never from the media.
     try:
-        manifest = json.loads((bundle / "RELEASE.json").read_text(encoding="utf-8"))
-        sums_digest = _sha((bundle / "SHA256SUMS").read_bytes())
+        first_rel = (bundle / "RELEASE.json").read_bytes()
+        first_sums = (bundle / "SHA256SUMS").read_bytes()
+        manifest = json.loads(first_rel.decode("utf-8"))
+        sums_digest = _sha(first_sums)
     except (OSError, ValueError):
-        manifest, sums_digest = {}, None
+        first_rel, manifest, sums_digest = None, {}, None
     res = ImportResult(release_id=manifest.get("release_id"), activated=False)
+    vkw = dict(trust_list=trust_list, trusted_public_key=trusted_public_key, mode=mode, register=register, today=today)
 
     # C16 CP-1: on a site managed by the activation journal (B06), only the journal switches ACTIVE. A direct
     # activation is refused before anything is written; the import must be stage_only (rollbacks go through the journal).
@@ -551,7 +584,16 @@ def _import_release(bundle: Path, site: Path, *, store: RecordStore, work: Path,
                         continue   # staged for the activation journal (B06): neither residue nor resumable here
                     if (meta.get("release_sequence") or 0) > ((active or {}).get("release_sequence") or 0):
                         if meta["release_id"] == res.release_id and meta.get("sums_sha256") == sums_digest:
-                            # crash after the rename, before ACTIVE: resume activation of the identical bundle
+                            # crash after the rename, before ACTIVE: resume activation of the identical bundle, once
+                            # the media are again proven to be the signed release the generation was built from
+                            with RecordStore(work / "resume-records.sqlite") as rstore:
+                                rep = validate_bundle(bundle, current_release_sequence=(active or {}).get("release_sequence") or 0,
+                                                      rollback=rollback, record_store=rstore, **vkw)
+                            if not rep.ok:
+                                res.contract_errors = sorted({i.code for i in rep.errors})
+                                res.refused_reasons.append("contract validation failed: " + ", ".join(res.contract_errors))
+                                return res
+                            _bound_to(rep.snapshot, first_rel, meta["sums_sha256"])
                             _write_atomic(site / "ACTIVE", meta["release_id"].encode())
                             res.activated = res.resumed = True
                             return res
@@ -572,42 +614,43 @@ def _import_release(bundle: Path, site: Path, *, store: RecordStore, work: Path,
     current = active["release_sequence"] if active else 0
 
     # 1 contract (C16 S4-02: records streamed into the work folder's record store, same issues)
-    is_delta = _declares_delta(bundle)   # routing only: the delta manifest is re-read from verified bytes below
+    is_delta = _declares_delta(bundle)   # routing only: re-checked against the validated snapshot below
     if is_delta:
         with RecordStore(work / "delta-records.sqlite") as dstore:
-            rep = validate_bundle(bundle, trust_list=trust_list, trusted_public_key=trusted_public_key, mode=mode,
-                                  register=register, current_release_sequence=current, rollback=rollback, today=today,
-                                  record_store=dstore)
+            rep = validate_bundle(bundle, current_release_sequence=current, rollback=rollback, record_store=dstore, **vkw)
     else:
-        rep = validate_bundle(bundle, trust_list=trust_list, trusted_public_key=trusted_public_key, mode=mode,
-                              register=register, current_release_sequence=current, rollback=rollback, today=today,
-                              record_store=store)
+        rep = validate_bundle(bundle, current_release_sequence=current, rollback=rollback, record_store=store, **vkw)
     if not rep.ok:
         res.contract_errors = sorted({i.code for i in rep.errors})
         res.refused_reasons.append("contract validation failed: " + ", ".join(res.contract_errors))
         return res
+    # C16-IR97-02: from here on the import consumes the validated snapshot only. The routing reads above must be the
+    # bytes the validator checked (else the replay/no-op/recovery decisions were taken on other bytes): fail closed.
+    snap = _bound_to(rep.snapshot, first_rel, sums_digest)
+    manifest, sums_digest = snap.manifest(), snap.sums_sha256
+    if _declares_delta_signed(bundle, snap) != is_delta:
+        raise BlobChanged("KNOWLEDGE_RELEASE.json changed between routing and validation")
 
     # C16 S4-01: a DELTA is applied against its base here; everything below runs on the reconstructed FULL state
-    from mimamsa_contract.bundle import parse_sums
     root, delta_info = bundle, None
     if is_delta:
         from . import delta as deltamod
         st = deltamod.full_state(bundle, site, work, store=store, active=active, base_bundle=base_bundle, policy=delta_base,
-                                 trust_list=trust_list, trusted_public_key=trusted_public_key, mode=mode, register=register, today=today)
+                                 snapshot=snap, **vkw)
         if st.refusals:
             res.contract_errors = sorted({i.code for i in st.refusals})
             res.refused_reasons.append("DELTA refused: " + ", ".join(res.contract_errors))
             return res
         root, manifest, sums, delta_info = st.root, st.manifest, st.sums, st.info
     else:
-        sums, _ = parse_sums((bundle / "SHA256SUMS").read_text(encoding="utf-8"))
+        sums = dict(snap.entries)
 
     # C16 Stage 3 (S3-A): originals and derivative texts are held as verified PATHS and read one at a time (streaming
     # hash, re-verified on every later read or copy), so memory no longer grows with the corpus (streaming.py)
     # (validate_bundle above checked every listed sha256 against the signed SHA256SUMS and the bytes; not re-hashed here)
     originals = BlobIndex(entries=[(root / f["path"], f["sha256"], f["bytes"]) for f in manifest.get("files", [])
                                    if f.get("kind") == "original"])
-    texts = PathFiles(root, [f["path"] for f in manifest.get("files", []) if f.get("kind") == "text"])
+    texts = PathFiles(root, [f["path"] for f in manifest.get("files", []) if f.get("kind") == "text"], sums=sums)
 
     # 2 documents (C16 S4-02: one record at a time; verified documents indexed on disk)
     copy_pages: dict[str, int] = {}
@@ -756,7 +799,7 @@ def _import_release(bundle: Path, site: Path, *, store: RecordStore, work: Path,
     try:
         c16res = c16mod.run(bundle=root, manifest=manifest, sums=sums, site=site, docs=None, verified_docs=doc_by_id,
                             originals=originals, copy_pages=copy_pages, register=register or load_register(),
-                            exclusions=exclusions)
+                            exclusions=exclusions, signed=sums)
     except c16mod.C16SiteError as exc:
         raise ImporterError(str(exc)) from exc
     res.c16 = c16res.report()
@@ -791,6 +834,9 @@ def _import_release(bundle: Path, site: Path, *, store: RecordStore, work: Path,
                 drop = set(ids)
                 res.verified[k] = [x for x in res.verified[k] if x not in drop]
 
+    # research aids are read (and checked against the signed sums) before the first persistent effect below
+    research, research_rejected = _research_files(root, manifest, register, sums)
+
     # 5 vault (retained across generations), held-copies index, generation, atomic activation
     vault = site / "vault" / "sha256"
     for h in copy_pages:
@@ -808,7 +854,6 @@ def _import_release(bundle: Path, site: Path, *, store: RecordStore, work: Path,
         except OSError as exc:
             raise ImporterError(f"vault write failed: {type(exc).__name__}") from exc
         _crashpoint("after_vault_object")
-    research, research_rejected = _research_files(root, manifest, register)
     for rel, why in research_rejected:
         res.unresolved.append({"kind": "research_file", "id": rel, "reasons": [why]})
     generation = {"release_id": res.release_id, "release_sequence": manifest.get("release_sequence"),

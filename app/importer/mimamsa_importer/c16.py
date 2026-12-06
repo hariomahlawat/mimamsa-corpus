@@ -47,7 +47,7 @@ from mimamsa_contract.c16.rules import component_inventory_issues, exchange_issu
 from mimamsa_contract.issues import Issue
 
 from . import safe_archive
-from .streaming import BlobIndex, VerifiedFile, read_verified, sha256_path
+from .streaming import BlobChanged, BlobIndex, VerifiedFile, read_verified, sha256_path
 
 C16_PREFIX = "corpus-v2/"
 REGISTERS_PREFIX = "registers/"
@@ -519,16 +519,29 @@ def _restricted(exclusions, register, doc_id, sha) -> bool:
 
 
 def run(*, bundle: Path, manifest: dict, sums: dict[str, str], site: Path, docs: list[dict], verified_docs: dict[str, dict],
-        originals: dict[str, bytes], copy_pages: dict[str, int], register, exclusions=None, site_facts_override=None) -> C16Result:
+        originals: dict[str, bytes], copy_pages: dict[str, int], register, exclusions=None, site_facts_override=None,
+        signed=None) -> C16Result:
     """The C16 stage. `site_facts_override` replaces the importer's own recomputation and exists ONLY for the
-    contract fixtures, which carry no original bytes; the import path never passes it."""
+    contract fixtures, which carry no original bytes; the import path never passes it.
+
+    `signed` (C16-IR97-02): the validated snapshot's path -> sha256 (for a DELTA, the verified rebuilt state's). The
+    import path always passes it: every C16/register file and KNOWLEDGE_RELEASE.json is then read once and checked
+    against it at the moment of use (`BlobChanged` otherwise). Only the unsigned stage harness of the tests and the
+    frozen S3-A parity reference call without it."""
     res = C16Result()
     bundle = Path(bundle)
+
+    def read(rel: str) -> bytes:
+        data = (bundle / rel).read_bytes()
+        if signed is not None and (rel not in signed or hashlib.sha256(data).hexdigest() != signed[rel]):
+            raise BlobChanged(f"{rel}: bytes changed after validation")
+        return data
     listed = {f.get("path"): f for f in manifest.get("files", [])}
     on_disk = {p.relative_to(bundle).as_posix() for p in bundle.rglob("*") if p.is_file()}
     ours = sorted(p for p in set(listed) | on_disk if p and p.startswith((C16_PREFIX, REGISTERS_PREFIX)))
     governed_before = load_decision_index(site) + _generation_governance(site)
-    res.active = bool(ours) or (bundle / KNOWLEDGE_MANIFEST).is_file() or bool(governed_before) or (Path(site) / DECISION_INDEX).exists()
+    has_km = (bundle / KNOWLEDGE_MANIFEST).is_file() or (signed is not None and KNOWLEDGE_MANIFEST in signed)
+    res.active = bool(ours) or has_km or bool(governed_before) or (Path(site) / DECISION_INDEX).exists()
     if not res.active:
         return res
     refuse = res.refusals.append
@@ -540,15 +553,15 @@ def run(*, bundle: Path, manifest: dict, sums: dict[str, str], site: Path, docs:
             refuse(_e("C16_TRANSPORT", "C16 and register files travel as RELEASE.json files of kind 'other'", p))
     if res.refusals:
         return res
-    data = {p: (bundle / p).read_bytes() for p in ours}
+    data = {p: read(p) for p in ours}
 
     # knowledge release manifest (optional in a v1 transport bundle): rules and inventory against SHA256SUMS
     inventory = {p for p in listed}
     integrity_files = {INTEGRITY_REGISTER_PATH}
-    km = bundle / KNOWLEDGE_MANIFEST
-    if km.is_file():
+    if has_km:
+        km_bytes = read(KNOWLEDGE_MANIFEST)   # one read: these bytes are checked, parsed and materialised
         try:
-            kmanifest = json.loads(km.read_text(encoding="utf-8"))
+            kmanifest = json.loads(km_bytes.decode("utf-8"))
         except (UnicodeDecodeError, ValueError):
             kmanifest = None
         if not isinstance(kmanifest, dict) or kmanifest.get("record_kind") != "knowledge_release_manifest":
@@ -564,7 +577,7 @@ def run(*, bundle: Path, manifest: dict, sums: dict[str, str], site: Path, docs:
         integrity_files = {f["path"] for c in kmanifest["components"] if c["kind"] == "INTEGRITY_REGISTER" for f in c["files"]}
         # accelerator components travel with the generation (verbatim, re-hashed against the signed inventory) so the
         # site can verify and adopt them (B03 rows and graph, B04 text store) or rebuild them locally
-        res.knowledge_manifest = km.read_bytes()
+        res.knowledge_manifest = km_bytes
         for c in kmanifest["components"]:
             if c["authority"] != "ACCELERATOR":
                 continue

@@ -17,9 +17,10 @@ import hashlib
 import json
 import re
 from pathlib import Path
+from types import MappingProxyType
 
 from . import CONTRACT_MAJOR
-from .issues import Issue, ValidationReport
+from .issues import Issue, ValidatedSnapshot, ValidationReport
 from .paths import case_collisions, is_link_or_reparse, path_hazard
 from .restricted import RestrictedConfigError, RestrictedRegister, load_register
 from .rules import RESERVED_PATH_PREFIXES, BundleContext, record_issues, schema_issues
@@ -88,9 +89,11 @@ def parse_sums(text: str) -> tuple[dict[str, str], list[str]]:
 
 
 def _signature_step(root: Path, sums_bytes: bytes, report: ValidationReport, *, trust_list: TrustList | None,
-                    trusted_public_key: bytes | None, mode: str, allow_unsigned_dev: bool, today=None) -> TrustedKey | None | bool:
+                    trusted_public_key: bytes | None, mode: str, allow_unsigned_dev: bool, today=None,
+                    sig_out: list | None = None) -> TrustedKey | None | bool:
     """Returns the verifying key, True for an accepted unsigned dev bundle, or None on failure (already reported).
-    sums_bytes is the single read of SHA256SUMS; the same bytes are later parsed (no time-of-check/time-of-use gap)."""
+    sums_bytes is the single read of SHA256SUMS; the same bytes are later parsed (no time-of-check/time-of-use gap).
+    sig_out, when given, receives the single read of the signature bytes that were verified."""
     sig_path = root / SIG
     if mode == "production":
         if trust_list is None:
@@ -113,6 +116,8 @@ def _signature_step(root: Path, sums_bytes: bytes, report: ValidationReport, *, 
         report.add(Issue("SIGNATURE_MISSING", "SHA256SUMS.sig absent", SIG))
         return None
     sig = sig_path.read_bytes()
+    if sig_out is not None:
+        sig_out.append(sig)
     signer = verify_detached(sums_bytes, sig, trust, "release", mode, today)
     if signer is None:
         # Distinguish a dev key presented in production, for a clear message.
@@ -136,7 +141,11 @@ def validate_bundle(root: Path | str, *, trust_list: TrustList | None = None, tr
 
     record_store (C16 S4-02): a `recordstore.RecordStore`. Step 5 then streams the record files one line at a time and
     keeps the validated lines on disk instead of in memory; the issue list is identical (tests/test_s4_streaming.py runs
-    both on every fixture). Without it, this function is the unchanged in-memory reference."""
+    both on every fixture). Without it, this function is the unchanged in-memory reference.
+
+    C16-IR97-02: with record_store, a report that passed every check carries `report.snapshot`, the immutable
+    `ValidatedSnapshot` of the exact SHA256SUMS, signature and RELEASE.json bytes that were checked. Consumers must use
+    it (never a fresh read of the media) and check component files against its sums when they read them."""
     root = Path(root)
     report = ValidationReport()
     if mode not in ("production", "development"):
@@ -164,8 +173,9 @@ def validate_bundle(root: Path | str, *, trust_list: TrustList | None = None, tr
     sums_bytes = sums_path.read_bytes()  # read once; these exact bytes are verified and then parsed
 
     # 1 signature: before anything else in the bundle is read
+    sig_bytes: list = []
     signer = _signature_step(root, sums_bytes, report, trust_list=trust_list, trusted_public_key=trusted_public_key,
-                             mode=mode, allow_unsigned_dev=allow_unsigned_dev, today=today)
+                             mode=mode, allow_unsigned_dev=allow_unsigned_dev, today=today, sig_out=sig_bytes)
     if signer is None:
         return report
 
@@ -193,6 +203,7 @@ def validate_bundle(root: Path | str, *, trust_list: TrustList | None = None, tr
         report.add(Issue("CASE_COLLISION", "paths differ only by case (alias on NTFS)", f"{a} | {b}"))
     for rel in sorted(on_disk - set(entries)):
         report.add(Issue("UNLISTED_FILE", "file present but not in SHA256SUMS", rel))
+    manifest_bytes = None
     for rel, digest in sorted(entries.items()):
         fp = root / rel
         if path_hazard(rel) or not fp.is_file():
@@ -200,7 +211,12 @@ def validate_bundle(root: Path | str, *, trust_list: TrustList | None = None, tr
                 report.add(Issue("MISSING_FILE", "listed in SHA256SUMS but absent", rel))
             continue
         report.checked_files += 1
-        if sha256_file(fp) != digest:
+        if rel == MANIFEST:   # C16-IR97-02: read once; these exact bytes are checksummed here and parsed in step 3
+            manifest_bytes = fp.read_bytes()
+            got = hashlib.sha256(manifest_bytes).hexdigest()
+        else:
+            got = sha256_file(fp)
+        if got != digest:
             report.add(Issue("CHECKSUM_MISMATCH", "sha256 differs from SHA256SUMS", rel))
     if MANIFEST not in entries:
         report.add(Issue("MANIFEST_NOT_COVERED", "RELEASE.json must be listed in SHA256SUMS", MANIFEST))
@@ -209,9 +225,9 @@ def validate_bundle(root: Path | str, *, trust_list: TrustList | None = None, tr
     if report.errors:
         return report
 
-    # 3 manifest
+    # 3 manifest: the checksummed bytes of step 2 (decoded as the text-mode read did, universal newlines)
     try:
-        manifest = strict_loads(manifest_path.read_text(encoding="utf-8"))
+        manifest = strict_loads(manifest_bytes.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n"))
     except (UnicodeDecodeError, json.JSONDecodeError, DuplicateKeyError) as exc:
         report.add(Issue("MANIFEST_UNREADABLE", str(exc)[:200], MANIFEST))
         return report
@@ -274,7 +290,7 @@ def validate_bundle(root: Path | str, *, trust_list: TrustList | None = None, tr
         report.add(Issue("BANNER_REQUIRED", "candidate banner must be required while AUTH-LEDGER is at version 0", MANIFEST))
     if record_store is not None:   # C16 S4-02: the same checks, the same issues in the same order, bounded memory
         records_streaming(root, listed, entries, manifest, ledger, reg, report, record_store)
-        return report
+        return _sealed(report, sums_bytes, manifest_bytes, sig_bytes, signer, entries)
     by_kind: dict[str, list[tuple[str, dict]]] = {k: [] for k in LOAD_ORDER}
     total = 0
     for rel, f in sorted(listed.items()):
@@ -342,6 +358,18 @@ def validate_bundle(root: Path | str, *, trust_list: TrustList | None = None, tr
                 for a in rec.get("anchors", []):
                     if a.get("source_copy_sha256") not in ctx.copy_shas:
                         report.add(Issue("DANGLING_ANCHOR", "anchor refers to a source copy not in this bundle", where))
+    return report   # the in-memory reference does not re-hash record files while parsing them: no snapshot
+
+
+def _sealed(report: ValidationReport, sums_bytes: bytes, manifest_bytes: bytes, sig_bytes: list, signer, entries: dict) -> ValidationReport:
+    """Attach the validated snapshot (C16-IR97-02) to a report that passed every step; a failed report carries none.
+    Only the streaming path seals: it hashes every record file while parsing it, so the records it stores are
+    exactly the checksummed ones."""
+    if report.ok:
+        report.snapshot = ValidatedSnapshot(
+            sums_bytes=sums_bytes, manifest_bytes=manifest_bytes, signature_bytes=sig_bytes[0] if sig_bytes else None,
+            signer_key_id=signer.key_id if isinstance(signer, TrustedKey) else None,
+            entries=MappingProxyType(dict(entries)))
     return report
 
 
