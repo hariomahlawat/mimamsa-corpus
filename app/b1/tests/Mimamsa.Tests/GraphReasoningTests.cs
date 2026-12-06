@@ -282,6 +282,41 @@ public class GraphStoreTests
         finally { await TestPg.DropDbAsync(name); }
     }
 
+    // C16 round 3 (MKR1-GRAPH-01 condition): the statistics refresh runs AFTER the publication transaction commits. A
+    // refresh that fails is therefore not "no publication": the new generation's rows are persisted, PublishAsync throws
+    // (the host then does not admit the target: start-up leaves the graph routes 503, a swap refuses the slot), and a
+    // retry takes the identical-graph path, which refreshes the statistics and returns normally.
+    [Fact]
+    public async Task AFailedStatisticsRefreshAfterCommitLeavesRowsPersistedAndARetryRefreshes()
+    {
+        var name = "c16b03_graphstats_" + TestPg.Rand();
+        await TestPg.CreateDbAsync(name);
+        try
+        {
+            await using var ds = NpgsqlDataSource.Create(TestPg.OwnerDsn(name));
+            var store = new GraphStore(ds); await store.EnsureSchemaAsync();
+            foreach (var t in new[] { "graph_nodes", "graph_edges", "graph_generation" })
+                await TestPg.ExecAsync(TestPg.OwnerDsn(name), $"ALTER TABLE {t} SET (autovacuum_enabled = false)");
+            var d = WithGen(GraphBuilder.Build(Syn.Gen), "gen-d");
+            int calls = 0;
+            store.BeforeAnalyzeHook = () => Interlocked.Increment(ref calls) == 1 ? throw new TimeoutException("injected statistics refresh failure") : Task.CompletedTask;
+            await Assert.ThrowsAsync<TimeoutException>(() => store.PublishAsync(d));
+            await using (var c = await ds.OpenConnectionAsync())
+            await using (var q = new NpgsqlCommand("SELECT count(*) FROM graph_nodes WHERE generation_id='gen-d'", c))
+                Assert.Equal(d.Nodes.Count, (long)(await q.ExecuteScalarAsync())!);             // committed: rows persisted
+            Assert.False(await store.PublishAsync(d));                                          // retry: identical graph
+            Assert.Equal(2, calls);                                                             // ... and refreshed
+            Assert.True((await store.VerifyAsync(d)).ok);
+            await using (var c = await ds.OpenConnectionAsync())
+            await using (var q = new NpgsqlCommand("EXPLAIN (FORMAT JSON) SELECT 1 FROM graph_nodes WHERE generation_id='gen-d'", c))
+            {
+                var rows = System.Text.Json.JsonDocument.Parse((string)(await q.ExecuteScalarAsync())!).RootElement[0].GetProperty("Plan").GetProperty("Plan Rows").GetDouble();
+                Assert.True(rows >= d.Nodes.Count / 2.0, $"planner estimates {rows} rows after the retry, the generation holds {d.Nodes.Count}");
+            }
+        }
+        finally { await TestPg.DropDbAsync(name); }
+    }
+
     // The operational constraint behind the fix: PostgreSQL skips ANALYZE for a non-owner with only a warning, so a
     // publisher holding data privileges alone is refused rather than serving a generation without statistics.
     [Fact]
