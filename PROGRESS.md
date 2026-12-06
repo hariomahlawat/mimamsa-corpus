@@ -1,5 +1,90 @@
 # Progress
 
+## 2026-12-06 — C16 round-3 re-review (#101 review 6209434212): R3-01..R3-06 corrected, pending re-review
+
+- **Disposition received.** REVISE BEFORE ACCEPTANCE (bounded scope). All dispositions and findings are in the register, §2.3.
+- **Method.** Test seams only first (`1151a829`, no behaviour change). Then reproductions that fail on that baseline, committed before the fixes (`a337ba9f`); the model and importer reproductions were run on the unmodified files. Interleavings are barrier-controlled; no sleeps. Redacted outputs are in `app/b1/evidence/c16_ir/R3_*`.
+- **Commits on `claude/c16-s4-integration`:**
+
+  | Commit | Findings | Correction |
+  |---|---|---|
+  | `0022e3af` | R3-01, R3-02, R3-03, R3-06 | Keep-alive gate around beats and BEGIN; recovery's pointer repair under the site lock; preparation bound to the connection session and PREPARE generation; poisoned writer always `WRITER_POISONED` (exit 4) |
+  | `8df87b38` | R3-04 | Manifest read once and hash-bound to the signed inventory; external-data graphs refused at staging and serving (pre-semantic blocker) |
+  | `47467e53` | R3-05 | Importer creates the site root and takes the importer lock first; no classic-lock fallback (`SITE_LOCK_UNSUPPORTED`) |
+  | `bdb7a773` | MKR1-GRAPH-01 condition | Post-commit refresh failure and retry test |
+
+- **Re-run at the corrected head.**
+  - Full-corpus operations journey: 376 of 376 (`fe544c04`).
+  - C# suite (Release, private PostgreSQL 18): 646 of 646 (`bdb7a773`).
+  - Importer: 302 of 302, normal and parity; kbuild: 138 of 138 (`fe544c04`).
+  - Parity harness: ignores the empty `SITE_OPERATION.lock` a new-site import now creates (`fe544c04`, R3-05).
+- **MKR-1 release of record.** Preserved, no rebuild. Semantic serving stays disabled.
+- **Next.** Independent re-review of round 3; owner decision on lexical development acceptance (`docs/architecture/c16/RR_FINAL_ACCEPTANCE_BRIEF.md`). Version 3.0 work follows that acceptance.
+
+## 2026-12-06 — C16 independent re-review (#101 review 6208360108): RR-01..05 and residual conditions corrected, pending re-review
+
+- **Disposition received.** The re-review of head `37d3e401` gave 1 accepted, 6 accepted with conditions, 3 not resolved, plus new findings RR-01..RR-05. All are now in the register, §2.2.
+- **Method.** Each confirmed defect was first reproduced against a detached `37d3e401` worktree. Interleavings are barrier-controlled. Baseline outputs are saved, redacted, in `app/b1/evidence/c16_ir/`.
+- **Commits on `claude/c16-s4-integration`:**
+
+  | Commit | Findings | Correction |
+  |---|---|---|
+  | `a7bf7fca`, `1d3da9b4` (merged `34ac78b1`) | RR-01, RR-04 | Model staging decisions under the lease, in their own namespace; transactional restage; full embedder identity binding |
+  | `ecb7d995` | RR-05, IR97-03 (b), IR101-01, IR101-02 | Preparation bound to epoch, transaction and pair; exact protocol; in-guard BEGIN check; in-flight reporting; poisoned writer, exit 4 |
+  | `19f8c3bd` | RR-02, RR-03 | Token-checked reservation release under the site lock; one importer per site (enforced); KNOWLEDGE pointer under the site-operation lock |
+  | `46cbf11c` | MKR1-GRAPH-01 (found by the full-scale re-run) | Graph planner statistics refreshed after publication; a non-owner publisher is refused |
+  | `abfe0a6a` | MKR1-ACT-02 (found by the full-scale re-run) | The staged-evidence check never uses the advisory-lock session |
+
+- **Re-run on `abfe0a6a`.**
+  - Full-corpus operations journey: 376 of 376.
+  - C# suite (Release, private PostgreSQL 18): 635 of 635.
+  - Importer: 302 of 302, normal and parity.
+  - kbuild: 135 of 135.
+- **MKR-1 release of record.** Preserved, no rebuild.
+- **Not done.** Nothing is merged, and no gate is closed. No Hugging Face upload and no Codex handover. IR97-01 (c) stays OPEN, because semantic serving stays disabled. OG-6 stays OPEN. The reviewer's independent re-runs are outstanding.
+- **Next.** Independent re-review of this round, then an owner decision.
+
+## 2026-12-06 — C16 independent-review corrective actions (#97, #101): ten findings fixed, pending re-review
+
+- **Disposition.** The independent reviews of #97 and #101 returned REVISE BEFORE ACCEPTANCE.
+- **Method.** Each finding was first reproduced by an executable test against the pre-fix code (`a6dba5e1`). Each fix commit carries a regression test that fails before the fix and passes after.
+- **Commits on `claude/c16-s4-integration`:**
+
+  | Commit | Findings | Correction |
+  |---|---|---|
+  | `4f815fcb` | IR101-01/02 | Keep-alive failures are latched and fail the transition closed; Dispose is bounded |
+  | `05c7336e` | IR97-04 / IR101-04 | Transactional model staging; release ids are immutable |
+  | `2ee7fbb9` | IR97-01 | Served slot and scorer are bound to the (knowledge, model release) pair |
+  | `08d209df` | IR97-03 | B06 channel protocol version; mixed versions refused; PREPARE never skipped |
+  | `54c7d0fe`, `2bcf66fd` | IR97-02 / IR101-05 | Import decisions bound to the validated signed snapshot |
+  | `541df947` | IR101-03 / IR101-06 | Site-operation protocol for DELTA import, prune and activation; fail-closed delta base; scalability wording |
+
+- **Evidence.** `app/b1/evidence/c16_ir/` and the register `docs/architecture/c16/CYCLE16_CORRECTIVE_ACTION_REGISTER.md` §2.1. Every finding is now FIXED and pending independent re-review.
+- **MKR-1 release of record.** Preserved, no rebuild. No defect affects its bytes or reproducibility.
+- **Not done.** No gate is closed, and nothing is merged. The Codex handover is not started. OG-6 stays open: the PREPARE wire change requires a coordinated tool and web upgrade, as documented in B06.
+- **Next.** Independent re-review of all ten corrections, then an owner decision.
+
+## 2026-12-06 — C16 Tranche B completion: Stage 4 integration and MKR-1 full-corpus release (development)
+
+- **Stage 4 integration.**
+  - Branch `claude/c16-s4-integration` merges #98, #99 and #100 (draft PR #101). CI is green on Linux and Windows.
+  - The one semantic conflict is fixed: offline-kit media now carry the DELTA bundles.
+- **MKR-1 build.**
+  - `R16-real-full-f8a46dfa-20261205-d4b30c9c`, built from the pinned HF revision `f8a46dfa`.
+  - All 4,314 selected documents are accounted for: 4,302 served, and 12 truncated preserved originals excluded.
+  - An independent clean rebuild is byte-identical.
+- **Commissioning.** 124/124 on an isolated development install.
+- **Performance.** Load tests at 1/10/25 users, 0 errors. The disk engine meets ADR-0007's search target at full corpus.
+- **DELTA at scale.** Byte-identical to a FULL import except provenance; 5/5 refusals.
+- **Operations at scale.** Switch, backup, restore, rollback: 376/376.
+- **P1 defect fixed (MKR1-ACT-01).** The live switch fenced its own writer at full scale; fixed with a writer keep-alive. **Independent review required.**
+- **Package.** `docs/architecture/c16/CYCLE16_COMPLETION_REPORT.md`, `CYCLE16_COMPLETION.json` and `CYCLE16_CORRECTIVE_ACTION_REGISTER.md`.
+- **Not done.** Independent acceptance, legal approval, target-host commissioning and merging are all outstanding. No HF writes. Every FG gate stays OPEN.
+- **Next.**
+  - Independent reviews: #97, OG-6, MKR1-ACT-01.
+  - Owner decisions: re-acquire the 12 truncated originals; the disk-engine default; designate the target host.
+  - Then the controlled offline commissioning milestone, and the Codex handover (plan prepared, not started).
+
 ## 2026-11-27 — C16 Tranche B Stage 2, B02: build pipeline skeleton
 
 - `python -m mimamsa_kbuild build --spec <spec>` (app/kbuild): stages S0-S9 with chained stage manifests, the

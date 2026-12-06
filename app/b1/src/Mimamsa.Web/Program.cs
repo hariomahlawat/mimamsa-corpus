@@ -123,14 +123,35 @@ Mimamsa.Hybrid.E5Embedder? embedder = null;   // C16 Stage 3: shared by the gene
 long hybridMs = 0;
 // C16 S3-B (owner safeguard SG): with activation enabled no configuration may embed passages on site.
 Mimamsa.Hybrid.VerifiedVectors.RefuseSiteEmbedding(activationConf, conf.GetValue("Mimamsa:Hybrid:Enabled", false), conf["Mimamsa:Hybrid:CacheDir"]);
+// C16 S4 PROPOSAL ONLY: the pooling-extension switch is a development aid for independent review; never with production trust.
+if (conf.GetValue(Mimamsa.Core.ComponentVerification.VectorPackParams.PoolingExtensionSwitch, false))
+{
+    if (activationConf && !conf.GetValue("Mimamsa:Activation:DevelopmentTrust", false))
+        throw new InvalidOperationException($"PROPOSAL_SWITCH_REFUSED: {Mimamsa.Core.ComponentVerification.VectorPackParams.PoolingExtensionSwitch} is an unreviewed proposal; it is refused under production trust");
+    Console.WriteLine($"WARNING: {Mimamsa.Core.ComponentVerification.VectorPackParams.PoolingExtensionSwitch}=true (C21 pooling-extension PROPOSAL, development only; not contract)");
+}
 string HybridLabel() => conf["Mimamsa:Hybrid:ModelLabel"] ?? "multilingual-e5-small@614241f6";
+// C16-IR97-01: the start-up slot is bound to the MODELS pointer read at start-up; a pair this process cannot score with
+// (another model) leaves the start-up slot unserved, so the participant serves only once a servable head is prepared.
+string? initialModels = null;
+bool initialServable = true;
+ISemanticScorer? InitialBoundScorer(Mimamsa.Hybrid.E5Embedder e)
+{
+    initialModels = new Mimamsa.Core.Activation.SiteLayout(site).ReadPointer("MODELS");
+    try { return VerifiedScorer(generation, index, e, initialModels); }
+    catch (ModelNotServableException ex) { Console.WriteLine("hybrid: " + ex.Message + " (the start-up slot is not served)"); initialServable = false; return null; }
+}
 // Activation: passage vectors only from a staged, verified vector pack (DenseIndex.FromVerifiedPack); otherwise lexical-only.
-ISemanticScorer? VerifiedScorer(GenerationStore g, SearchIndex ix, Mimamsa.Hybrid.E5Embedder e)
+// C16-IR97-01: the scorer is bound to the model release `models` (the slot's MODELS pointer); a semantic-enabled pair whose
+// model is not this process's embedder throws ModelNotServableException (the slot is not served: fail closed).
+ISemanticScorer? VerifiedScorer(GenerationStore g, SearchIndex ix, Mimamsa.Hybrid.E5Embedder e, string? models)
 {
     // C16 S3 acceptance: the query embedding parameters actually in use (the embedder's pooling and prefixes, and the
     // configured passage context) must equal the pack's; otherwise lexical-only (QUERY_EMBEDDING_PARAMS_MISMATCH).
     var q = new Mimamsa.Hybrid.VerifiedVectors.QueryEmbedding(e.Pooling, e.QueryPrefix, e.PassagePrefix, conf["Mimamsa:Hybrid:PassageContext"] ?? "none");
-    var r = Mimamsa.Hybrid.VerifiedVectors.Load(site, g, ix, e, HybridLabel(), q);
+    // C16 S4 PROPOSAL ONLY (C21_POOLING_EXTENSION.md): off by default; off = the 2.1 behaviour (only "mean" packs).
+    var r = SlotModelBinding.Scorer(new Mimamsa.Core.Activation.SiteLayout(site), g, ix, e, models, HybridLabel(), q,
+        poolingExtension: conf.GetValue(Mimamsa.Core.ComponentVerification.VectorPackParams.PoolingExtensionSwitch, false));
     Console.WriteLine(r.Scorer is null ? $"hybrid: no verified vector pack for {g.GenerationId}: lexical-only (DEGRADED_LEXICAL_ONLY); passages are never embedded on site ({r.Reason})"
                                        : $"hybrid: verified vector pack loaded for {g.GenerationId} ({r.Source}); 0 passages embedded on site");
     return r.Scorer;
@@ -152,7 +173,7 @@ if (conf.GetValue("Mimamsa:Hybrid:Enabled", false))
     // C16 integration: S3-B's safeguard SG is kept. Under activation passage vectors come only from a verified pack
     // (VerifiedScorer -> VerifiedVectors.Load -> DenseIndex.FromVerifiedPack); the S3-E site-embedding options
     // (Batch, PassageContext) reach DenseIndex.Build on the default-mode (activation off) path only.
-    semantic = activationConf ? VerifiedScorer(generation, index, emb)
+    semantic = activationConf ? InitialBoundScorer(emb)
         : Mimamsa.Hybrid.DenseIndex.Build(index, generation.GenerationId, emb, conf["Mimamsa:Hybrid:CacheDir"], conf["Mimamsa:Hybrid:ModelLabel"] ?? "multilingual-e5-small@614241f6",
             conf.GetValue("Mimamsa:Hybrid:PassageTokens", 256), batch: conf.GetValue("Mimamsa:Hybrid:Batch", 16), log: Console.WriteLine,
             passageContext: conf["Mimamsa:Hybrid:PassageContext"] ?? "none");   // C15 development path (activation off) only
@@ -414,8 +435,9 @@ if (activationConf)
 
     // Load and verify one generation's services beside the serving ones (PREPARE / OPEN of a non-resident target). Any
     // failure throws: the host keeps no slot and the participant refuses (fail closed).
-    GenerationSlot LoadSlot(string genId)
+    GenerationSlot LoadSlot(string key)
     {
+        var (genId, models) = SlotModelBinding.Parse(key);   // C16-IR97-01: (knowledge, model release)
         // C16 integration (S3-C x S3-D): a swapped-in generation is loaded exactly like the start-up one under activation:
         // as shipped, including copies marked `locally_excluded`; this slot's ActivationBoundary enforces the CURRENT
         // exclusion state on every surface (and the verified vector pack covers the release as shipped).
@@ -428,7 +450,7 @@ if (activationConf)
             var elig = new Eligibility(g, state, reg, vault);
             ix = OpenIndex(g);
             // S3-B: only a verified vector pack; never passage embedding (lexical-only otherwise)
-            ISemanticScorer? sem = embedder is null ? null : VerifiedScorer(g, ix, embedder);
+            ISemanticScorer? sem = embedder is null ? null : VerifiedScorer(g, ix, embedder, models);
             var box = new System.Runtime.CompilerServices.StrongBox<AppServices?>();
             var ss = new SearchService(ix, HiddenVia(box))
             {
@@ -456,7 +478,7 @@ if (activationConf)
             svc.Graph = graph; svc.GraphDb = graphDb;
             var b = new ActivationBoundary(participant, g, testPause);
             Wire(svc, b, semanticForRequest);
-            return new GenerationSlot { Id = genId, Services = svc, Boundary = b, OnRelease = ReleaseOf(ix, g), Payload = g };
+            return new GenerationSlot { Id = genId, Models = models, SemanticBound = sem is not null, Services = svc, Boundary = b, OnRelease = ReleaseOf(ix, g), Payload = g };
         }
         catch
         {
@@ -471,11 +493,14 @@ if (activationConf)
         MaxResident = 2,
         BudgetWait = TimeSpan.FromSeconds(Math.Max(0, conf.GetValue("Mimamsa:Activation:SwapBudgetWaitSec", 30))),
         Log = m => log.LogInformation("{Message}", m),
+        ModelPart = m => embedder is null ? null : m,   // C16-IR97-01: slots are (knowledge, model release) when semantics are served
     };
     // The generation loaded at start-up is the first slot (the journal head when the site is OPEN).
     var initialBoundary = new ActivationBoundary(participant, generation, testPause);
     Wire(app0, initialBoundary, semanticForRequest);
-    host.Install(new GenerationSlot { Id = generation.GenerationId, Services = app0, Boundary = initialBoundary, OnRelease = ReleaseOf(index, generation), Payload = generation });
+    if (initialServable)
+        host.Install(new GenerationSlot { Id = generation.GenerationId, Models = host.ModelPart(initialModels), SemanticBound = semantic is not null,
+                                          Services = app0, Boundary = initialBoundary, OnRelease = ReleaseOf(index, generation), Payload = generation });
     host.AttachTo(participant);
     participant.LoadHead();
     var channel = new Mimamsa.Core.Activation.ControlChannelServer(new Mimamsa.Core.Activation.ControlChannelOptions
@@ -506,7 +531,7 @@ if (activationConf)
             return;
         }
         // the request is pinned to exactly the slot of its pin: no request mixes generations
-        var slot = h.Acquire(pin.Knowledge);
+        var slot = h.Acquire(h.KeyFor(pin.Knowledge, pin.Models));   // C16-IR97-01: the slot of the pin's knowledge AND model
         if (slot is null)
         {
             participant.Unpin(pin);
@@ -518,7 +543,7 @@ if (activationConf)
         ctx.Items[ActivationBoundary.PinKey] = pin;
         ctx.Items[GenerationHost.SlotKey] = slot;
         ActivationBoundary.Request.Value = ctx;
-        semanticForRequest.Value = pin.SemanticSearch;
+        semanticForRequest.Value = pin.SemanticSearch && slot.SemanticBound;   // only with a scorer bound to the pin's model
         ctx.Response.Headers["X-Mimamsa-Generation"] = slot.Id;   // content-free: which generation answered
         try
         {

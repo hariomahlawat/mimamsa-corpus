@@ -1,0 +1,28 @@
+{
+ "record_kind": "c16_mkr1_build_window",
+ "decision_refs": ["OD-S4-01 (b)", "STAGE4_EXECUTION_PLAN 4.2 C5", "app/kbuild/specs/real-full-f8a46dfa.authorisation.json"],
+ "window": {"start": "2026-12-05T17:45:00+05:30", "end": "2026-12-06T09:00:00+05:30", "bounded": true,
+            "note": "build 1 then the independent reproducibility build 2, sequentially; a build not finished by the end of the window is stopped at a stage boundary and resumed in a later recorded window (resume rule)"},
+ "preconditions": {
+  "stage4_integration_ci_green": {"ok": true, "pr": 101, "commit": "737f551f", "checks": "26/26 (Linux and Windows)"},
+  "measured_disk_preflight": {"ok": true, "evidence": "app/b1/evidence/c16_mkr1/PREFLIGHT.json"},
+  "window_and_budget_recorded": {"ok": true, "evidence": "this file"},
+  "competing_intensive_processing_suspended": {"ok": true, "basis": "30 s process sample in PREFLIGHT.json: no process above 50% of a core; no OCR, conversion or journey process running at 2026-12-05T17:40+05:30 (one idle MSBuild node)"}
+ },
+ "budget": {
+  "binding": "the pinned spec's resources block, applied by mimamsa_kbuild.resources (job object)",
+  "workers": 2, "memory_hard_stop_bytes": 4294967296, "build_tree_limit_bytes": 34359738368,
+  "cpu_priority": "BELOW_NORMAL", "io_priority": "LOW", "shared_host": true,
+  "owner_ceiling": "half the measured CPUs and memory (6 of 12 CPUs, 8,464,990,208 bytes); the spec stays below it",
+  "fetch": "pinned fetch plan transfer limits (2 workers, byte-rate cap, 10 GiB free floor on the cache volume)",
+  "build_disk_floor_bytes": 5368709120
+ },
+ "places": {"hf_cache": "E:/Mimamsa-Data/c16mkr1/cache (fresh, content-addressed)",
+            "build1": "E:/Mimamsa-Data/c16mkr1/build1",
+            "build2": "C:/Mimamsa-Build/c16mkr1/build2 (independent clean reproducibility build; C: measured before use)",
+            "dev_key": "E:/Mimamsa-Data/c16mkr1/dev-keys/release-dev.key (development Ed25519 seed; shared by both builds so signature bytes are comparable; never production)"},
+ "build_environment": {"python": "E:/Mimamsa-Data/venv (Python 3.13.14)", "pip_freeze_sha256": "a69524d778863b3121788625b9555bf59f36664b508f2513d63768c61f10df2e",
+                       "dotnet_sdks": ["8.0.428", "10.0.402"], "runner": "app/b1/build/c16_mkr1_run.py"},
+ "hf": {"writes": 0, "reads": "only the pinned revisions in the spec (f8a46dfa canonical; 217020db v7 reference)"},
+ "not": "development build only; not production approval, full-corpus acceptance or merge permission"
+}

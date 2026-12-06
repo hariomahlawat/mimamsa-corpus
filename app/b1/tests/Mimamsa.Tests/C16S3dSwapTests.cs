@@ -42,7 +42,8 @@ public class C16S3dSwapTests
                 if (FailLoad(id)) throw new InvalidDataException("injected load failure");
                 Interlocked.Increment(ref Loaded);
                 return (loader ?? SynSlot)(id);
-            }) { BudgetWait = budgetWait ?? TimeSpan.FromSeconds(5), Log = Log.Enqueue };
+            }) { BudgetWait = budgetWait ?? TimeSpan.FromSeconds(5), Log = Log.Enqueue,
+                 ModelPart = _ => null };   // knowledge swaps of a process that serves no model-bound semantics (as Program without an embedder)
             Host.Install((loader ?? SynSlot)(G1));
             Host.AttachTo(Participant);
             Assert.True(Participant.LoadHead());

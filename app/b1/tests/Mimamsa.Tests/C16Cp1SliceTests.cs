@@ -66,8 +66,11 @@ sealed class Cp1Web : IAsyncDisposable
     Process? _p;
     public string Base { get; private set; } = "";
 
-    public static async Task<Cp1Web> StartAsync(Dictionary<string, string> env)
+    // C16 MKR-1 (additive): `healthTimeout` lets the full-corpus operations journey wait longer for /health; the default
+    // (null) keeps the original 240 x 250 ms (60 s) wait for every existing caller.
+    public static async Task<Cp1Web> StartAsync(Dictionary<string, string> env, TimeSpan? healthTimeout = null)
     {
+        int attempts = healthTimeout is { } ht ? Math.Max(1, (int)Math.Ceiling(ht.TotalMilliseconds / 250)) : 240;
         var w = new Cp1Web();
         var l = new System.Net.Sockets.TcpListener(IPAddress.Loopback, 0); l.Start(); int port = ((IPEndPoint)l.LocalEndpoint).Port; l.Stop();
         w.Base = $"http://127.0.0.1:{port}";
@@ -79,9 +82,9 @@ sealed class Cp1Web : IAsyncDisposable
         w._p.ErrorDataReceived += (_, e) => { if (e.Data is not null) lock (w.Log) w.Log.Add(e.Data); };
         w._p.BeginOutputReadLine(); w._p.BeginErrorReadLine();
         using var h = new HttpClient();
-        for (int i = 0; i < 240; i++)
+        for (int i = 0; i < attempts; i++)
         {
-            if (w._p.HasExited) throw new InvalidOperationException("service exited: " + string.Join("\n", w.Log));
+            if (w._p.HasExited) throw new InvalidOperationException("service exited: " + string.Join("\n", w.LogSnapshot()));
             try { if ((await h.GetAsync(w.Base + "/health")).IsSuccessStatusCode) return w; } catch (HttpRequestException) { }
             await Task.Delay(250);
         }
@@ -97,6 +100,9 @@ sealed class Cp1Web : IAsyncDisposable
     }
 
     public bool Logged(string s) { lock (Log) return Log.Any(l => l.Contains(s, StringComparison.Ordinal)); }
+    /// A copy of the log taken under its lock: the process output handlers append to Log concurrently, so enumerating
+    /// Log itself can throw "Collection was modified" (s3c-linux at d15b2b6a).
+    public List<string> LogSnapshot() { lock (Log) return [.. Log]; }
 
     public async ValueTask DisposeAsync()
     {
@@ -255,7 +261,7 @@ public class C16Cp1SliceTests
             File.WriteAllBytes(layout.ChannelKeyPath, RandomNumberGenerator.GetBytes(32));
             var pipe = "mimamsa-cp1-" + r;
             var pg = new PgAdvisoryLock(Cp1Pg.OwnerDsn(app));
-            var kdb = new KnowledgeActivationDatabase(() => pg.Connection, gid => seq[gid]);
+            var kdb = new KnowledgeActivationDatabase(() => pg.Connection, () => { var ec = new NpgsqlConnection(Cp1Pg.OwnerDsn(app)); ec.Open(); return ec; }, gid => seq[gid]);
             eng = new ActivationEngine(new ActivationEngineOptions
             {
                 Site = layout, WriterId = "cp1-activator", Database = kdb, Exclusions = reader, ExternalLock = pg, Log = _ => { },
@@ -488,7 +494,7 @@ public class C16Cp1SliceTests
             results["transactions"] = new JsonArray(txn, rtxn);
             results["publication_rows"] = kdb.PublicationCount();
             results["embedder_calls"] = 0;   // no embedder is configured in the slice; the degraded checks above prove lexical-only
-            results["web_logs_text_store"] = new JsonArray(w2.Log.Where(l => l.Contains("text store:")).Select(l => (JsonNode)l).ToArray());
+            results["web_logs_text_store"] = new JsonArray(w2.LogSnapshot().Where(l => l.Contains("text store:")).Select(l => (JsonNode)l).ToArray());
             File.WriteAllText(S("results"), results.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
         }
         finally

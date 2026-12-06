@@ -1,0 +1,8 @@
+  Failed Mimamsa.Tests.C16IrSiteOperationTests.RR03_a_pointer_switch_contended_beyond_its_bound_stays_decided_in_flight_and_recovery_completes_it [428 ms]
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(Mimamsa.Core.Activation.ActivationRefused)
+  Failed Mimamsa.Tests.C16IrSiteOperationTests.RR03_an_activation_pointer_switch_waits_while_an_import_publishes [278 ms]
+   Assert.False() Failure
+Expected: False
+Actual:   True
+Failed!  - Failed:     2, Passed:     0, Skipped:     0, Total:     2, Duration: 724 ms - Mimamsa.Tests.dll (net10.0)

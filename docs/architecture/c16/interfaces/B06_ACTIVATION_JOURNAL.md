@@ -26,6 +26,20 @@ The **activation tool** is the only journal writer. Exclusion acceptance takes t
 - **Contention.** A live holder blocks other writers (`LOCK_CONTENDED`).
 - **Takeover.** A dead holder, or one whose heartbeat is older than `lock_stale_after_seconds` (configurable), is taken over with epoch + 1.
 - **After takeover.** The new writer must `recover()` before any transition. The old writer's transitions are refused (`NOT_LOCK_HOLDER`).
+- **A writer that loses the lock mid-transaction** (C16-IR101-01, re-review (b)). After BEGIN, a writer that can no longer journal ABORTED or DECIDED does not report the transaction as aborted: it refuses with `RECOVERY_REQUIRED` ("left in flight"). The journal holds BEGIN only and the site is not OPEN; the next lock holder's `recover()` rolls the transaction back.
+- **Keep-alive.** While the tool waits on PREPARE, ENTER_SWITCHING and the evidence re-validation, a keep-alive thread beats the heartbeat; every beat is an ordinary authorised heartbeat. The first failed beat is latched. A failure latched after BEGIN aborts the transaction.
+- **No BEGIN after a keep-alive failure** (C16 round 3, R3-01). The keep-alive scope has one gate. Every periodic beat holds it from before it takes `LOCK.guard` until its outcome is published (a failure is latched before the gate is released). BEGIN is committed under the same gate, then the guard (lock order: gate → `LOCK.guard`), and checks for a latched failure inside both. So a beat that failed in the guard, while taking it, or while it unwound is always latched before BEGIN's check. A beat still running when BEGIN needs the gate is waited for, up to the join bound; past it the writer is poisoned (below).
+- **The database lock session is used only under `LOCK.guard`** (MKR1-ACT-02). A beat's lock verification and every database effect (DB_APPLIED, reconcile, restore) run on it under the guard. The read-only staged-evidence re-validation, which a transition runs outside the guard while the keep-alive is active, opens its own session. Two statements on one session would collide and be reported as a lost lock.
+- **Writer poisoned (stuck heartbeat)** (C16-IR101-02, re-review). A beat that does not return within its bound (the first beat included) leaves the writer **poisoned**. Typically such a beat is blocked in database lock verification or in I/O while holding `LOCK.guard`. Threads are never aborted, so the stuck beat may keep `LOCK.guard` and the database session.
+  - From then on the writer makes no authorised action; it fails with `WRITER_POISONED` without waiting on the guard. It writes no further heartbeat, so its record goes stale, and it never disposes its database lock or lease file under the running beat.
+  - The activation tool reports `WRITER_POISONED` and exits with **exit code 4**. The process is the unit of recovery. This holds from the first beat on (C16 round 3, R3-06): every refusal of a poisoned writer, including a first beat that never finishes and a commit that cannot get the keep-alive gate, carries `WRITER_POISONED` (the message names `KEEPALIVE_STUCK`); one mapping (`ActivationCli.ExitCodeFor`) gives the exit code.
+  - **Limits.** A beat that had already passed its holder check when the writer was poisoned may still complete its write if its I/O resumes: there is no promise of zero late heartbeats during an arbitrary I/O stall. Only the keep-alive scope is bounded: the synchronous heartbeat at the start of a transition and other holder verifications are not, so a command as a whole is **not** globally time-bounded. Supervised process termination remains the recovery mechanism.
+  - **Operator procedure:**
+    1. Make sure the tool process has ended. If it has not exited (for example, it is hung in the OS), terminate it: `Stop-Process` / `kill -9`.
+    2. The OS releases `LOCK.guard`, the lease file and the database session.
+    3. Run the tool again (`status`, then `recover`). It takes the lock over once the old heartbeat is older than `lock_stale_after_seconds`, and recovers any transaction left in flight.
+    4. Nothing else needs repair. Do not delete lock files by hand.
+  - Process-level tests: `C16RrActivationTests.IR101_02e_…` (a host process with a stuck beat blocks the site until it is killed; another writer then takes over, recovers and activates) and `R3_06_…` (a stuck first beat: the process reports `WRITER_POISONED` and exits 4 by itself; another writer recovers and activates).
 
 ## 3. Local authenticated control channel (activation tool ↔ web service)
 
@@ -136,9 +150,10 @@ The reference `model_gate` checks K1's "verified" explicitly from 2.1 (fix to ma
 
 ## In-process generation swap: PREPARE (2.1 addition, C16 Stage 3 S3-D)
 
-**Flag.** Additive to the section 3 channel; 2.0 is unchanged. The reference model and SC01–SC31 are unaffected: a
-participant without an in-process swap has nothing to prepare and answers PREPARED at once (the .NET default), so every
-scenario trace is byte-identical.
+**Flag.** Additive to the journal *records* (2.0 records are unchanged). It is **not** wire-compatible across mixed
+versions of the tool and the web (independent review C16-IR97-03): see "Channel protocol versions" below. The reference
+model and SC01–SC31 are unaffected: a participant without an in-process swap has nothing to prepare and answers PREPARED
+at once (the .NET default), so every scenario trace is byte-identical.
 
 | Message | From → to | Meaning |
 | --- | --- | --- |
@@ -154,4 +169,66 @@ scenario trace is byte-identical.
 - At most two generations are resident (serving plus one more); a third waits for the old one to drain, up to a bounded
   time, and is then refused. This bound requires the disk text store and the disk index in activation mode.
 
+### Channel protocol versions and the upgrade requirement (C16-IR97-03)
+
+| Protocol | Messages | Shipped in |
+| --- | --- | --- |
+| 1 | HELLO (no `protocol` field), ENTER_SWITCHING, OPEN, PING, QUERY_PINS | C16 Stages 1–2 |
+| 2 | adds `protocol: 2` and `capabilities: ["PREPARE"]` in HELLO; PREPARE / PREPARED; **ENTER_SWITCHING only for the transaction most recently PREPARED, under the same lock epoch** (C16-RR-05) | C16 Stage 3 onward |
+
+| Tool / web participant | Protocol 1 web | Protocol 2 web |
+| --- | --- | --- |
+| **Protocol 1 tool** | works (Stage 1–2 behaviour) | **refused**: the participant answers ENTER_SWITCHING with `PARTICIPANT_NOT_PREPARED` (the tool reports `PARTICIPANT_UNAVAILABLE`); before BEGIN, so nothing is journaled and admission never stops |
+| **Protocol 2 tool** | **refused**: the tool reads HELLO, finds no protocol 2, and refuses with `PARTICIPANT_PROTOCOL_MISMATCH` before sending any message; nothing is journaled | works |
+
+**Future versions** (C16-IR97-03, re-review (b)). The tool accepts exactly its own protocol version. A participant that announces any other version is refused with `PARTICIPANT_PROTOCOL_MISMATCH` before any message is sent. This applies to a newer version too, because no compatibility is negotiated.
+
+**Preparation binding** (C16-RR-05). The participant keeps at most one preparation, bound to the lock epoch, the transaction, the target pair and the serving head at PREPARE time.
+- After the (possibly slow) load, the epoch is re-checked. A PREPARE whose epoch was superseded meanwhile is refused (`STALE_EPOCH`) and replaces nothing.
+- ENTER_SWITCHING is accepted only for the same epoch and transaction, with the serving head unchanged.
+- The preparation is used once. It is cleared by a newer PREPARE, a lock-epoch advance, OPEN, a reload and a lost channel.
+- A request for another transaction does not consume it.
+- **Bound to the connection** (C16 round 3, R3-03). The preparation also records the control session (the HELLO nonce of the connection that sent PREPARE). ENTER_SWITCHING is accepted only on that session. When a connection ends, the participant clears that session's preparation only (another connection's is untouched) and resets the switching state only if that connection had entered it. A PREPARE overtaken by a newer PREPARE while it was loading is refused (`SUPERSEDED_DURING_PREPARE`) and replaces nothing, even when the head is unchanged.
+
+**Upgrade requirement.** The activation tool (`Mimamsa.Activation`) and the web application are one application release
+and are upgraded together while no transition is in progress (the site OPEN, no writer holding the lock). There is no
+negotiation down to protocol 1: PREPARE is never skipped, by the tool or by an in-process participant
+(`DirectParticipantLink` reaches the same participant rule). Tests: `ControlChannelTests`
+(`A_protocol_2_tool_refuses_a_protocol_1_participant_before_anything_is_journaled`,
+`A_protocol_1_tool_that_never_sends_PREPARE_is_refused_by_the_participant_before_BEGIN`,
+`An_in_process_participant_never_accepts_a_skipped_PREPARE`).
+
 **What the model does not prove.** It proves the protocol. Real fsync, PostgreSQL transactions, process kills and concurrent requests remain FG-JOURNAL-DURABILITY for the .NET implementation (B06), which runs these same files.
+
+## Site-operation protocol: DELTA import, retention and activation (C16-IR101-03)
+
+The Python importer and the activation tool share one site. Their coordination is defined in `Mimamsa.Core.Activation.SiteOperations` and `mimamsa_importer/siteops.py`. Both must use the same file names and the same lock offset; a test enforces that.
+
+| Element | Rule |
+|---|---|
+| `SITE_OPERATION.lock` | OS byte-range lock at offset 2^30. The importer holds it while it reserves a base, and while it re-checks the base and publishes (the rename into `generations/`). Prune holds it for its whole decision and removal. Waits are bounded: under contention the importer refuses (`SITE_OPERATION_CONTENDED`, unpublished generation quarantined) and Prune removes nothing. |
+| Importer lock (C16-RR-02) | `SITE_OPERATION.lock` at offset 2^30 + 1, held by an importer for its whole import, step-0 recovery included. **Enforced operational constraint: one importer per site.** A second importer is refused `IMPORT_IN_PROGRESS` before it reads or writes anything. The activation tool never takes it. |
+| `import-reservations/<release_id>.json` | `{record_kind: import_reservation, release_id, base_release_id, pid, token, created_at}`. Written under the site lock before the base is checked or read. The owner holds a byte-range lock on the file at 2^30 for the life of the import. Prune keeps the base of every live reservation. |
+| Release (C16-RR-02) | Under the site lock, and only if the record still carries this importer's `token` (the publish path is already under the lock). If the site lock is contended at release, the owner lock is dropped and the record is left abandoned. A live record is never unlinked. |
+| Abandoned reservation | A reservation whose lock can be taken. Prune or the next import moves it to `quarantine/import-reservations/` under the site lock; it is never deleted. |
+| Publish re-check | Under the site lock, immediately before the rename: the base is retained, its manifest equals `base_manifest_sha256`, and under policy `active` it is still ACTIVE. Otherwise the import is refused and nothing is published. |
+| Fail closed | An unclassifiable generation record (delta base unknown) or an unreadable live reservation: Prune removes nothing and logs why. |
+
+**Linearisation.** A prune falls wholly before a publish (the re-check refuses the import) or wholly after it (the staged generation's delta record protects the base).
+
+**ACTIVE pointer** (C16-RR-03). The activation tool writes the KNOWLEDGE pointer (`ACTIVE`) under the site-operation lock, inside the journal guard. A switch therefore also falls wholly before a publish, and the "active" re-check refuses the import, or wholly after it. ACTIVE never changes between the re-check and the rename. If the lock stays contended beyond its bound at the pointer write, nothing is written: the transaction stays DECIDED in flight and `recover` rolls it forward. **Every** KNOWLEDGE pointer write follows this rule (C16 round 3, R3-02), including recovery's reconciliation of a pointer that disagrees with the journal head: contended beyond the bound, recovery refuses (`SITE_OPERATION_CONTENDED`), writes nothing and leaves the site RECOVERING; it completes when run again after the import.
+
+**Supported lock platforms** (C16 round 3, R3-05). Windows (byte-range locks per handle) and POSIX systems with open-file-description (OFD) locks (Linux). The importer refuses any other platform (`SITE_LOCK_UNSUPPORTED`) rather than fall back to a process-wide classic lock, which closing any descriptor of the lock file would silently release. The importer creates the site root and takes the importer lock before anything else, so an import into a new site is excluded too.
+
+**Lock order.**
+- In the tool: keep-alive gate (BEGIN only), `LOCK.guard`, then `SITE_OPERATION.lock` (Prune, the pointer write and recovery's pointer repair).
+- In the importer: importer lock, then `SITE_OPERATION.lock`. The importer never takes `LOCK.guard`.
+- There is no cycle, and every wait is bounded.
+
+**Late refusal.** An import refused after validation can leave monotone effects only:
+- write-once vault objects;
+- entries added to the append-only C16 decision index;
+- the quarantined unpublished generation;
+- an abandoned reservation.
+
+ACTIVE, published generations and existing vault bytes never change. See the `importer.py` docstring and `test_rr02_site_operations.py`.

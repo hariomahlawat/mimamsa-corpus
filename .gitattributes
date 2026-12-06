@@ -1,3 +1,7 @@
 # Hash-pinned: a release pins this file's SHA-256 (RELEASE.json restricted_material.config_sha256), so its bytes
 # must not change with the checkout platform (core.autocrlf on Windows rewrote LF to CRLF).
 config/restricted_material.json -text
+# Hash-pinned: a kbuild spec pins each fetch plan's SHA-256 (tool mimamsa_kbuild.fetch_plan config_sha256), and the
+# sample/selection files feed those plans, so their bytes must not change with the checkout platform either.
+app/kbuild/specs/*.fetch.json -text
+app/kbuild/specs/*.sample.json -text

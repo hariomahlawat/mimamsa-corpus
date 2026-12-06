@@ -122,15 +122,22 @@ class BlobIndex(Mapping):
 
 
 class PathFiles(Mapping):
-    """bundle-relative path -> bytes, read on demand (consumers verify the bytes against their records)."""
+    """bundle-relative path -> bytes, read on demand (consumers verify the bytes against their records). With `sums`
+    (the validated snapshot's path -> sha256), every read is also checked against the signed entry at the moment of
+    use (C16-IR97-02): bytes that changed after validation fail closed (`BlobChanged`)."""
 
-    def __init__(self, root: Path, rels):
+    def __init__(self, root: Path, rels, sums=None):
         self._root = Path(root)
         self._rels = {r for r in rels if (self._root / r).is_file()}
+        self._sums = sums
 
     def __getitem__(self, rel: str) -> bytes:
         if rel not in self._rels:
             raise KeyError(rel)
+        if self._sums is not None:
+            if rel not in self._sums:
+                raise BlobChanged(f"{rel}: not in the validated SHA256SUMS")
+            return read_verified(self._root / rel, self._sums[rel])
         return (self._root / rel).read_bytes()
 
     def __contains__(self, rel) -> bool:

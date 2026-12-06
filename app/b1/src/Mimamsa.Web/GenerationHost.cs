@@ -29,6 +29,12 @@ namespace Mimamsa.Web;
 public sealed class GenerationSlot
 {
     public required string Id { get; init; }
+    /// C16-IR97-01: the model release this slot was built for (null: the process serves no model-bound semantics).
+    public string? Models { get; init; }
+    /// The host key: (knowledge id, model release id).
+    public string Key => SlotModelBinding.Key(Id, Models);
+    /// True when the slot's semantic scorer is bound to Models (the only case a request may use the semantic path).
+    public bool SemanticBound { get; init; }
     public AppServices? Services { get; init; }
     public ActivationBoundary? Boundary { get; init; }
     /// Releases the slot's resources (closes the disk text store, releases the disk index). Called once.
@@ -58,6 +64,13 @@ public sealed class GenerationHost
 
     public GenerationHost(Func<string, GenerationSlot> load) { _load = load; }
 
+    /// C16-IR97-01: which part of the MODELS pointer distinguishes slots (Program: the model release when this process
+    /// embeds queries, null otherwise, so a lexical-only process does not reload a generation on a model-only transition).
+    public Func<string?, string?> ModelPart { get; init; } = m => m;
+
+    /// The slot key of a (knowledge, models) pin or journal head.
+    public string KeyFor(string knowledge, string? models) => SlotModelBinding.Key(knowledge, ModelPart(models));
+
     public GenerationSlot? Current => Volatile.Read(ref _current);
     public long Loads => Interlocked.Read(ref _loads);
     public long Releases => Interlocked.Read(ref _releases);
@@ -66,17 +79,18 @@ public sealed class GenerationHost
     public IReadOnlyList<string> Resident { get { lock (_gate) return _resident.Keys.Order(StringComparer.Ordinal).ToList(); } }
     public int ResidentCount { get { lock (_gate) return _resident.Count + _loading.Count; } }
 
-    /// Coordinate with the B06 participant: PREPARE loads beside the serving slot, OPEN switches.
+    /// Coordinate with the B06 participant: PREPARE loads beside the serving slot, OPEN switches. Both are keyed by
+    /// (knowledge, models) (C16-IR97-01: the model argument used to be discarded).
     public void AttachTo(Mimamsa.Core.Activation.ActivationParticipant p)
     {
-        p.OnPrepare = (k, _) => Prepare(k);
-        p.OnSwap = (k, _) => Switch(k);
+        p.OnPrepare = (k, m) => Prepare(KeyFor(k, m));
+        p.OnSwap = (k, m) => Switch(KeyFor(k, m));
     }
 
     /// Start-up: the slot the process loaded first becomes current.
     public void Install(GenerationSlot s)
     {
-        lock (_gate) { _resident[s.Id] = s; Volatile.Write(ref _current, s); }
+        lock (_gate) { _resident[s.Key] = s; Volatile.Write(ref _current, s); }
     }
 
     /// Load and verify `id` beside the serving slot (no-op when resident). Runs OUTSIDE the participant lock. False
@@ -110,7 +124,7 @@ public sealed class GenerationHost
         try
         {
             s = _load(id);
-            if (s.Id != id) throw new InvalidOperationException("loader returned another generation");
+            if (s.Key != id) throw new InvalidOperationException("loader returned another generation or model");
             s.LoadMs = sw.ElapsedMilliseconds;
         }
         catch (Exception e)

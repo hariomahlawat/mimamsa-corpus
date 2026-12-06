@@ -1,0 +1,2 @@
+# MKR1-ACT-02 after the fix: C16LockSessionTests, C16Cp1SliceTests, GraphStoreTests (redacted)
+Passed!  - Failed:     0, Passed:     7, Skipped:     0, Total:     7, Duration: 4 s - Mimamsa.Tests.dll (net10.0)

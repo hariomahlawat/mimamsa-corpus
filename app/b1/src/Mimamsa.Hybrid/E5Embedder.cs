@@ -20,6 +20,15 @@ public sealed class E5Embedder : IDisposable, Mimamsa.Core.ComponentVerification
     readonly bool _tokenTypes;
     public string Device { get; }
     public string ModelSha256 { get; }
+    /// C16-RR-04: sha256 of the SentencePiece model bytes this embedder tokenizes with (the very bytes it loaded, also
+    /// when Mimamsa:Hybrid:SentencePieceModel names an independent path). A served model release must record the same.
+    public string TokenizerSha256 { get; }
+    /// C16-RR-04: sha256 of the ONNX external-data files next to the ONNX file (named &lt;onnx file name&gt;*, e.g.
+    /// model.onnx_data), by file name; empty when the graph is self-contained.
+    public IReadOnlyDictionary<string, string> OnnxExternalDataSha256 { get; }
+    /// C16-RR-04: the token limit of a user query (EmbedQuery).
+    public const int QueryTokens = 128;
+    public int? QueryMaxTokens => QueryTokens;
     /// Pad every batch to maxTokens (constant tensor shape). Set for DirectML, which recompiles on every new shape.
     public bool FixedLength { get; set; }
 
@@ -33,7 +42,8 @@ public sealed class E5Embedder : IDisposable, Mimamsa.Core.ComponentVerification
                       string onnxFile = "onnx/model.onnx", string? sentencePieceModel = null)
     {
         var onnx = Path.Combine(modelDir, onnxFile);
-        ModelSha256 = Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(onnx)));
+        var onnxBytes = File.ReadAllBytes(onnx);
+        ModelSha256 = Convert.ToHexStringLower(SHA256.HashData(onnxBytes));
         if (expectedModelSha256 is not null && !string.Equals(ModelSha256, expectedModelSha256, StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("Hybrid model file does not match the pinned SHA-256 (app/b1/hybrid/MODEL_MANIFEST.json).");
         // C16 S3-E: the SentencePiece model sits in onnx/ (intfloat repos) or at the repository root (Xenova conversions)
@@ -42,8 +52,21 @@ public sealed class E5Embedder : IDisposable, Mimamsa.Core.ComponentVerification
         // snowflake-arctic-embed-m-v2.0 ships only tokenizer.json; its vocabulary is XLM-R's (ids verified identical on
         // 3,000 real passages, app/b1/evidence/c16_s3e), so the pinned XLM-R SentencePiece model may be named explicitly.
         if (sentencePieceModel is not null) spmPath = sentencePieceModel;
-        using (var spm = File.OpenRead(spmPath))
+        // C16-RR-04: hash exactly the bytes the tokenizer is built from (no second read of the path)
+        var spmBytes = File.ReadAllBytes(spmPath);
+        TokenizerSha256 = Convert.ToHexStringLower(SHA256.HashData(spmBytes));
+        using (var spm = new MemoryStream(spmBytes, writable: false))
             _tok = SentencePieceTokenizer.Create(spm, false, false, null);
+        var onnxDir = Path.GetDirectoryName(Path.GetFullPath(onnx))!;
+        var onnxName = Path.GetFileName(onnx);
+        var ext = new SortedDictionary<string, string>(StringComparer.Ordinal);
+        foreach (var f in Directory.GetFiles(onnxDir))
+        {
+            var n = Path.GetFileName(f);
+            if (n.StartsWith(onnxName, StringComparison.Ordinal) && n != onnxName)
+                using (var s = File.OpenRead(f)) ext[n] = Convert.ToHexStringLower(SHA256.HashData(s));
+        }
+        OnnxExternalDataSha256 = ext;
         var so = new SessionOptions { GraphOptimizationLevel = GraphOptimizationLevel.ORT_ENABLE_ALL };
         if (threads > 0) so.IntraOpNumThreads = threads;
         Device = "CPU";
@@ -59,7 +82,9 @@ public sealed class E5Embedder : IDisposable, Mimamsa.Core.ComponentVerification
             try { so.EnableMemoryPattern = false; so.ExecutionMode = ExecutionMode.ORT_SEQUENTIAL; so.AppendExecutionProvider_DML(0); Device = "DirectML GPU"; FixedLength = true; }
             catch (Exception) { Device = "CPU (DirectML requested but unavailable)"; }
         }
-        _session = new InferenceSession(onnx, so);
+        // C16-RR-04: a self-contained graph is loaded from the very bytes that were hashed (no swap between hash and load);
+        // a graph with external data is loaded by path so ONNX Runtime can resolve it (those files were hashed above)
+        _session = ext.Count == 0 ? new InferenceSession(onnxBytes, so) : new InferenceSession(onnx, so);
         _tokenTypes = _session.InputMetadata.ContainsKey("token_type_ids");
         Dim = _session.OutputMetadata.First().Value.Dimensions.Last();
     }
@@ -79,7 +104,7 @@ public sealed class E5Embedder : IDisposable, Mimamsa.Core.ComponentVerification
         return r;
     }
 
-    public float[] EmbedQuery(string q) => Embed(new[] { QueryPrefix + q }, 128)[0];
+    public float[] EmbedQuery(string q) => Embed(new[] { QueryPrefix + q }, QueryTokens)[0];
 
     /// C16 S3-B (B04 VECTOR_SPOT_REEMBED, B10 self-test): exactly ONE input (prefix included) per call; the verifier never
     /// embeds the corpus.

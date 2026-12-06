@@ -1,0 +1,109 @@
+C16 round 3 — reproduction run on the BASELINE (seam commit 1151a829 = e7c9a7ab + test seams only, plus the new R3 tests). Expected: R3-01, R3-02, R3-03 (two cases) and R3-06 FAIL; the older-session guard passes (it guards the fix).
+
+Test run for <REPO>\app\b1\tests\Mimamsa.Tests\bin\Release\net10.0\Mimamsa.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.13]   Discovering: Mimamsa.Tests
+[xUnit.net 00:00:00.27]   Discovered:  Mimamsa.Tests
+[xUnit.net 00:00:00.30]   Starting:    Mimamsa.Tests
+[xUnit.net 00:00:00.57]     Mimamsa.Tests.Activation.ControlChannelTests.R3_03_a_delayed_same_epoch_PREPARE_never_overwrites_a_newer_one [FAIL]
+[xUnit.net 00:00:00.57]       Assert.False() Failure
+[xUnit.net 00:00:00.57]       Expected: False
+[xUnit.net 00:00:00.57]       Actual:   True
+[xUnit.net 00:00:00.57]       Stack Trace:
+[xUnit.net 00:00:00.58]         <REPO>\app\b1\tests\Mimamsa.Tests\Activation\ControlChannelTests.cs(167,0): at Mimamsa.Tests.Activation.ControlChannelTests.R3_03_a_delayed_same_epoch_PREPARE_never_overwrites_a_newer_one()
+[xUnit.net 00:00:00.58]         <REPO>\app\b1\tests\Mimamsa.Tests\Activation\ControlChannelTests.cs(169,0): at Mimamsa.Tests.Activation.ControlChannelTests.R3_03_a_delayed_same_epoch_PREPARE_never_overwrites_a_newer_one()
+[xUnit.net 00:00:00.58]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.72]     Mimamsa.Tests.Activation.ControlChannelTests.R3_03_a_preparation_does_not_survive_the_disconnect_of_the_connection_that_requested_it [FAIL]
+[xUnit.net 00:00:00.72]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:00.72]       Expected: typeof(Mimamsa.Core.Activation.ParticipantUnavailableException)
+[xUnit.net 00:00:00.72]       Stack Trace:
+[xUnit.net 00:00:00.72]         <REPO>\app\b1\tests\Mimamsa.Tests\Activation\ControlChannelTests.cs(140,0): at Mimamsa.Tests.Activation.ControlChannelTests.R3_03_a_preparation_does_not_survive_the_disconnect_of_the_connection_that_requested_it()
+[xUnit.net 00:00:00.72]         <REPO>\app\b1\tests\Mimamsa.Tests\Activation\ControlChannelTests.cs(143,0): at Mimamsa.Tests.Activation.ControlChannelTests.R3_03_a_preparation_does_not_survive_the_disconnect_of_the_connection_that_requested_it()
+[xUnit.net 00:00:00.72]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.78]     Mimamsa.Tests.C16RrActivationTests.R3_01_a_beat_that_failed_but_has_not_yet_latched_still_prevents_BEGIN [FAIL]
+[xUnit.net 00:00:00.78]       Assert.Equal() Failure: Collections differ
+[xUnit.net 00:00:00.78]       Expected: []
+[xUnit.net 00:00:00.78]       Actual:   [123, 34, 97, 99, 116, ···]
+[xUnit.net 00:00:00.78]                  ↑ (pos 0)
+[xUnit.net 00:00:00.78]       Stack Trace:
+[xUnit.net 00:00:00.78]         <REPO>\app\b1\tests\Mimamsa.Tests\C16RrActivationTests.cs(222,0): at Mimamsa.Tests.C16RrActivationTests.R3_01_a_beat_that_failed_but_has_not_yet_latched_still_prevents_BEGIN()
+[xUnit.net 00:00:00.78]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.78]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.92]     Mimamsa.Tests.C16IrSiteOperationTests.R3_02_recovery_repairs_a_mismatched_knowledge_pointer_only_under_the_site_operation_lock [FAIL]
+[xUnit.net 00:00:00.92]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:00.92]                   ↓ (pos 1)
+[xUnit.net 00:00:00.92]       Expected: "R3"
+[xUnit.net 00:00:00.92]       Actual:   "R4"
+[xUnit.net 00:00:00.92]                   ↑ (pos 1)
+[xUnit.net 00:00:00.92]       Stack Trace:
+[xUnit.net 00:00:00.92]         <REPO>\app\b1\tests\Mimamsa.Tests\C16IrSiteOperationTests.cs(257,0): at Mimamsa.Tests.C16IrSiteOperationTests.R3_02_recovery_repairs_a_mismatched_knowledge_pointer_only_under_the_site_operation_lock()
+[xUnit.net 00:00:00.92]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.92]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Mimamsa.Tests.Activation.ControlChannelTests.R3_03_a_delayed_same_epoch_PREPARE_never_overwrites_a_newer_one [207 ms]
+  Error Message:
+   Assert.False() Failure
+Expected: False
+Actual:   True
+  Stack Trace:
+     at Mimamsa.Tests.Activation.ControlChannelTests.R3_03_a_delayed_same_epoch_PREPARE_never_overwrites_a_newer_one() in <REPO>\app\b1\tests\Mimamsa.Tests\Activation\ControlChannelTests.cs:line 167
+   at Mimamsa.Tests.Activation.ControlChannelTests.R3_03_a_delayed_same_epoch_PREPARE_never_overwrites_a_newer_one() in <REPO>\app\b1\tests\Mimamsa.Tests\Activation\ControlChannelTests.cs:line 169
+--- End of stack trace from previous location ---
+  Passed Mimamsa.Tests.Activation.ControlChannelTests.R3_03_an_older_connection_closing_never_clears_a_newer_connections_preparation [73 ms]
+  Failed Mimamsa.Tests.Activation.ControlChannelTests.R3_03_a_preparation_does_not_survive_the_disconnect_of_the_connection_that_requested_it [73 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(Mimamsa.Core.Activation.ParticipantUnavailableException)
+  Stack Trace:
+     at Mimamsa.Tests.Activation.ControlChannelTests.R3_03_a_preparation_does_not_survive_the_disconnect_of_the_connection_that_requested_it() in <REPO>\app\b1\tests\Mimamsa.Tests\Activation\ControlChannelTests.cs:line 140
+   at Mimamsa.Tests.Activation.ControlChannelTests.R3_03_a_preparation_does_not_survive_the_disconnect_of_the_connection_that_requested_it() in <REPO>\app\b1\tests\Mimamsa.Tests\Activation\ControlChannelTests.cs:line 143
+--- End of stack trace from previous location ---
+  Failed Mimamsa.Tests.C16RrActivationTests.R3_01_a_beat_that_failed_but_has_not_yet_latched_still_prevents_BEGIN [435 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+Expected: []
+Actual:   [123, 34, 97, 99, 116, ···]
+           ↑ (pos 0)
+  Stack Trace:
+     at Mimamsa.Tests.C16RrActivationTests.R3_01_a_beat_that_failed_but_has_not_yet_latched_still_prevents_BEGIN() in <REPO>\app\b1\tests\Mimamsa.Tests\C16RrActivationTests.cs:line 222
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Mimamsa.Tests.C16IrSiteOperationTests.R3_02_recovery_repairs_a_mismatched_knowledge_pointer_only_under_the_site_operation_lock [581 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+            ↓ (pos 1)
+Expected: "R3"
+Actual:   "R4"
+            ↑ (pos 1)
+  Stack Trace:
+     at Mimamsa.Tests.C16IrSiteOperationTests.R3_02_recovery_repairs_a_mismatched_knowledge_pointer_only_under_the_site_operation_lock() in <REPO>\app\b1\tests\Mimamsa.Tests\C16IrSiteOperationTests.cs:line 257
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:01.49]     Mimamsa.Tests.C16RrActivationTests.R3_06_a_stuck_first_beat_poisons_the_writer_and_the_process_exits_4_by_itself [FAIL]
+[xUnit.net 00:00:01.50]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:01.50]                          ↓ (pos 8)
+[xUnit.net 00:00:01.50]       Expected: "REFUSED WRITER_POISONED"
+[xUnit.net 00:00:01.50]       Actual:   "REFUSED KEEPALIVE_STUCK"
+[xUnit.net 00:00:01.50]                          ↑ (pos 8)
+[xUnit.net 00:00:01.50]       Stack Trace:
+[xUnit.net 00:00:01.50]         <REPO>\app\b1\tests\Mimamsa.Tests\C16RrActivationTests.cs(321,0): at Mimamsa.Tests.C16RrActivationTests.R3_06_a_stuck_first_beat_poisons_the_writer_and_the_process_exits_4_by_itself()
+[xUnit.net 00:00:01.50]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:01.50]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:01.50]   Finished:    Mimamsa.Tests
+  Failed Mimamsa.Tests.C16RrActivationTests.R3_06_a_stuck_first_beat_poisons_the_writer_and_the_process_exits_4_by_itself [719 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+                   ↓ (pos 8)
+Expected: "REFUSED WRITER_POISONED"
+Actual:   "REFUSED KEEPALIVE_STUCK"
+                   ↑ (pos 8)
+  Stack Trace:
+     at Mimamsa.Tests.C16RrActivationTests.R3_06_a_stuck_first_beat_poisons_the_writer_and_the_process_exits_4_by_itself() in <REPO>\app\b1\tests\Mimamsa.Tests\C16RrActivationTests.cs:line 321
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Test Run Failed.
+Total tests: 6
+     Passed: 1
+     Failed: 5
+ Total time: 2.1210 Seconds

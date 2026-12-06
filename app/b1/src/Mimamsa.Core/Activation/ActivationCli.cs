@@ -31,13 +31,18 @@ public static class ActivationCli
         public bool Flag(string k) => _kv.GetValueOrDefault(k) == "true";
     }
 
+    /// The process exit code of a refusal (shared with the test host so the two cannot drift).
+    public static int ExitCodeFor(ActivationRefused e) => e.Code switch { "JOURNAL_CORRUPT" => 3, "WRITER_POISONED" => 4, _ => 2 };
+
     public static int Run(string[] argv, TextWriter stdout, Action<string>? stepHook = null, Action<string>? log = null)
     {
         Args a;
         try { a = new Args(argv); }
         catch (ArgumentException e) { stdout.WriteLine(Result(false, "USAGE", e.Message)); return 1; }
         try { return Dispatch(a, stdout, stepHook, log); }
-        catch (ActivationRefused e) { stdout.WriteLine(Result(false, e.Code, e.Message)); return e.Code == "JOURNAL_CORRUPT" ? 3 : 2; }
+        // exit 4 (C16-IR101-02): WRITER_POISONED, a heartbeat is stuck. The process must end (it does: the CLI is one-shot)
+        // so the OS releases LOCK.guard and the external lock; the next writer takes over and recovers (B06 runbook).
+        catch (ActivationRefused e) { stdout.WriteLine(Result(false, e.Code, e.Message)); return ExitCodeFor(e); }
         catch (ArgumentException e) { stdout.WriteLine(Result(false, "USAGE", e.Message)); return 1; }
     }
 
@@ -84,7 +89,7 @@ public static class ActivationCli
             // C16 S3-C (B07, additive): --knowledge-rows drives the B03 knowledge schemas (kr_<n> promotion and the
             // `knowledge` views) from each staged generation's release sequence, as on an installed site
             db = a.Flag("knowledge-rows")
-                ? new Mimamsa.Core.Knowledge.KnowledgeActivationDatabase(() => pg.Connection, gid =>
+                ? new Mimamsa.Core.Knowledge.KnowledgeActivationDatabase(() => pg.Connection, () => { var ec = new Npgsql.NpgsqlConnection(cs); ec.Open(); return ec; }, gid =>
                     (long)System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(site.GenerationsDir, SiteLayout.CheckId(gid), "generation.json")))!["release_sequence"]!,
                     a["pg-schema"] ?? "site_activation")
                 : new PgActivationDatabase(() => pg.Connection, a["pg-schema"] ?? "site_activation");

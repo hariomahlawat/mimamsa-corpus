@@ -21,7 +21,18 @@ public static class ModelReleaseBuilder
 
     /// The model "file" is fixed bytes; the test embedder takes its identity (sha) from that file, like E5Embedder does.
     public static Func<string, IPassageEmbedder> TestLoader(double noise = 0) =>
-        dir => new HashEmbedder(Sha(File.ReadAllBytes(Path.Combine(dir, "onnx", "model.onnx"))), 8, noise);
+        dir => new HashEmbedder(Sha(File.ReadAllBytes(Path.Combine(dir, "onnx", "model.onnx"))), 8, noise)
+        {
+            // C16-RR-04: like E5Embedder, the identity of the tokenizer and external data actually loaded from `dir`
+            TokenizerSha256 = File.Exists(Path.Combine(dir, "onnx", "sentencepiece.bpe.model")) ? Sha(File.ReadAllBytes(Path.Combine(dir, "onnx", "sentencepiece.bpe.model")))
+                            : File.Exists(Path.Combine(dir, "sentencepiece.bpe.model")) ? Sha(File.ReadAllBytes(Path.Combine(dir, "sentencepiece.bpe.model"))) : null,
+            OnnxExternalDataSha256 = Directory.GetFiles(Path.Combine(dir, "onnx")).Select(f => Path.GetFileName(f))
+                .Where(n => n.StartsWith("model.onnx", StringComparison.Ordinal) && n != "model.onnx")
+                .ToDictionary(n => n, n => Sha(File.ReadAllBytes(Path.Combine(dir, "onnx", n))), StringComparer.Ordinal),
+        };
+
+    public static readonly byte[] TokenizerBytes = "spm"u8.ToArray();
+    public static string TokenizerSha => Sha(TokenizerBytes);
 
     public static readonly byte[] ModelBytes = Encoding.ASCII.GetBytes("mimamsa s3b test model (not an ONNX model; HashEmbedder stand-in)");
     public static string ModelSha => Sha(ModelBytes);
@@ -29,19 +40,27 @@ public static class ModelReleaseBuilder
     /// Writes a signed development intelligence release: models/embedder/onnx/{model.onnx,sentencepiece.bpe.model},
     /// accelerators/vectors/<sha>.{mimvec,params.json} for each generation, KNOWLEDGE_RELEASE.json, SHA256SUMS(.sig).
     public static string Write(string dir, string releaseId, IEnumerable<GenerationStore> packsFor, Func<byte[], byte[]> sign, IPassageEmbedder? packEmbedder = null,
-                               byte[]? modelBytes = null, Action<string>? beforeSigning = null)
+                               byte[]? modelBytes = null, Action<string>? beforeSigning = null, byte[]? tokenizerBytes = null,
+                               IReadOnlyDictionary<string, byte[]>? extraModelFiles = null, Func<byte[], byte[]>? paramsTransform = null)
     {
         Directory.CreateDirectory(dir);
         var mb = modelBytes ?? ModelBytes;
         var msha = Sha(mb);
         void Put(string rel, byte[] b) { var p = Path.Combine(dir, rel.Replace('/', Path.DirectorySeparatorChar)); Directory.CreateDirectory(Path.GetDirectoryName(p)!); File.WriteAllBytes(p, b); }
         Put("models/embedder/onnx/model.onnx", mb);
-        Put("models/embedder/onnx/sentencepiece.bpe.model", "spm"u8.ToArray());
+        var tb = tokenizerBytes ?? TokenizerBytes;
+        Put("models/embedder/onnx/sentencepiece.bpe.model", tb);
+        var mfiles = new JsonArray(new JsonObject { ["path"] = "models/embedder/onnx/model.onnx", ["sha256"] = msha },
+                                   new JsonObject { ["path"] = "models/embedder/onnx/sentencepiece.bpe.model", ["sha256"] = Sha(tb) });
+        // C16-RR-04: further embedder files (embedder-relative, e.g. onnx/model.onnx_data external data)
+        foreach (var (rel, b) in extraModelFiles ?? new Dictionary<string, byte[]>())
+        {
+            Put("models/embedder/" + rel, b);
+            mfiles.Add(new JsonObject { ["path"] = "models/embedder/" + rel, ["sha256"] = Sha(b) });
+        }
         var comps = new JsonArray(new JsonObject
         {
-            ["component_id"] = "model-embedder", ["kind"] = "MODEL_FILE", ["model_sha256"] = msha,
-            ["files"] = new JsonArray(new JsonObject { ["path"] = "models/embedder/onnx/model.onnx", ["sha256"] = msha },
-                                      new JsonObject { ["path"] = "models/embedder/onnx/sentencepiece.bpe.model", ["sha256"] = Sha("spm"u8.ToArray()) }),
+            ["component_id"] = "model-embedder", ["kind"] = "MODEL_FILE", ["model_sha256"] = msha, ["files"] = mfiles,
         });
         int i = 0;
         foreach (var g in packsFor)
@@ -49,6 +68,7 @@ public static class ModelReleaseBuilder
             var vdir = Path.Combine(dir, "accelerators", "vectors", $"g{i}");
             Directory.CreateDirectory(vdir);
             var pack = S3b.BuildPack(g, packEmbedder ?? new HashEmbedder(msha), vdir);
+            if (paramsTransform is not null) pack = pack with { Params = paramsTransform(pack.Params) };   // C16-RR-01: e.g. another query prefix
             File.Move(pack.Path, Path.Combine(vdir, msha + ".mimvec"));
             Put($"accelerators/vectors/g{i}/{msha}.params.json", pack.Params);
             comps.Add(new JsonObject
@@ -81,7 +101,7 @@ public class C16S3bModelTests
 {
     /// A B06 fixture site whose generation `G` is a real copy of the SYN generation (full knowledge: not lexical-only)
     /// and whose active generation L1 is lexical-only; no model installed.
-    static (FixtureSite Site, string G) Site(string label)
+    internal static (FixtureSite Site, string G) Site(string label)
     {
         var g = Syn.Gen.GenerationId;
         var site = new FixtureSite(label, ["L1", g], "L1", null, new Dictionary<string, (bool, string[])>(), lexicalOnly: ["L1"]);

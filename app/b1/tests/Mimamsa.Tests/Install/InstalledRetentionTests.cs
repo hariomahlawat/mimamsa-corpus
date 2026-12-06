@@ -91,6 +91,57 @@ public class InstalledRetentionTests
             Assert.Empty(solo.Eng.Prune());              // the sole generation
     }
 
+    static void MarkDelta(Installed s, string gen, string baseGen) =>
+        File.WriteAllText(Path.Combine(s.Fx.Layout.GenerationsDir, gen, "generation.json"),
+            "{\"release_id\": \"" + gen + "\", \"delta\": {\"base_release_id\": \"" + baseGen + "\", \"base_policy\": \"active\"}}");
+
+    /// C16 S4-01 (arch 8.4, D6): the base a staged or activating DELTA was applied to is never pruned, although it is
+    /// beyond the retention limit; once the delta is active (or gone) the base is ordinary history again.
+    [Fact]
+    public void The_base_of_a_staged_delta_is_never_pruned()
+    {
+        using var s = new Installed(1, Gens);
+        s.Eng.Transition("KNOWLEDGE", "R2");
+        s.Eng.Transition("KNOWLEDGE", "R3");
+        s.Eng.Transition("KNOWLEDGE", "R4");               // active R4, previous R3; R1 and R2 beyond the limit
+        MarkDelta(s, "R5", "R1");                          // R5 staged from a DELTA on R1
+        var removed = s.Eng.Prune();
+        Assert.DoesNotContain("R1", removed);              // the staged delta's base
+        Assert.Contains("R2", removed);                    // ordinary history beyond the limit
+        Assert.Contains("R1", s.Installed_());
+    }
+
+    [Fact]
+    public void The_base_of_an_activating_delta_is_never_pruned_and_stays_protected_after_an_aborted_activation()
+    {
+        bool crash = false;
+        using var s = new Installed(1, Gens, hook: step => { if (crash && step == "BEGIN") throw new ActivationCrash(step); });
+        s.Eng.Transition("KNOWLEDGE", "R2");
+        s.Eng.Transition("KNOWLEDGE", "R3");
+        s.Eng.Transition("KNOWLEDGE", "R4");
+        MarkDelta(s, "R5", "R1");
+        crash = true;
+        Assert.Throws<ActivationCrash>(() => s.Eng.Transition("KNOWLEDGE", "R5"));   // activating R5 (a delta on R1)
+        crash = false;
+        Assert.Empty(s.Eng.Prune());                       // in flight: nothing is pruned
+        Assert.Contains("R1", s.Installed_());
+        s.Eng.Recover();                                   // aborted: R5 is still only staged
+        var removed = s.Eng.Prune();
+        Assert.DoesNotContain("R1", removed);
+        Assert.Contains("R1", s.Installed_());
+    }
+
+    [Fact]
+    public void The_base_of_an_activated_delta_is_ordinary_history()
+    {
+        using var s = new Installed(1, Gens);
+        MarkDelta(s, "R2", "R1");
+        s.Eng.Transition("KNOWLEDGE", "R2");
+        s.Eng.Transition("KNOWLEDGE", "R3");
+        s.Eng.Transition("KNOWLEDGE", "R4");               // the delta R2 is activated history: its base R1 is not protected
+        Assert.Contains("R1", s.Eng.Prune());
+    }
+
     [Fact]
     public void An_in_flight_target_is_never_pruned_and_nothing_is_pruned_until_recovery()
     {

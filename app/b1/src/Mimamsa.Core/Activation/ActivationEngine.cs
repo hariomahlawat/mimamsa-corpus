@@ -30,7 +30,10 @@ public sealed class ActivationCrash(string point) : Exception("crash injected af
     public string Point { get; } = point;
 }
 
-public sealed class ParticipantUnavailableException(string message) : Exception(message);
+public class ParticipantUnavailableException(string message) : Exception(message);
+/// C16-IR97-03: the participant speaks an older B06 channel protocol (no PREPARE). The activation tool and the web
+/// application must come from the same application release (atomic upgrade); nothing is attempted against an older peer.
+public sealed class ParticipantProtocolMismatchException(string message) : ParticipantUnavailableException(message);
 
 public sealed record SwitchAck(string TxnId, bool AdmittedStopped, int Pinned);
 
@@ -63,6 +66,8 @@ public sealed class ActivationEngineOptions
     public IParticipantLink? Participant { get; set; }
     public Func<long> Clock { get; init; } = () => DateTimeOffset.UtcNow.ToUnixTimeSeconds();
     public long StaleAfterSeconds { get; init; } = 30;
+    /// MKR1-ACT-01 keep-alive period (default StaleAfterSeconds / 3). Tests shorten it to provoke a failed beat.
+    public TimeSpan? KeepAlivePeriod { get; init; }
     public int KeepPrevious { get; init; } = 2;
     public double HeadroomFraction { get; init; } = 0.1;
     public string? RecoveryTarget { get; init; }
@@ -122,7 +127,8 @@ public sealed class ActivationEngine : IDisposable
     // ------------------------------------------------------------------ preflight and retention
     public PreflightResult Preflight(string target, string to)
     {
-        var keep = Protected(_o.Participant?.PinnedGenerations(Lease.Epoch) ?? new HashSet<string>(), ReadJournal());
+        var keep = Protected(_o.Participant?.PinnedGenerations(Lease.Epoch) ?? new HashSet<string>(), ReadJournal(), out _);
+        keep.UnionWith(SiteOperations.ReadReservations(_s, recover: false).ProtectedBases);
         if (target == "KNOWLEDGE") keep.Add(to);
         long size = target == "KNOWLEDGE" ? _cat.MeasuredBytes(to) : 0;
         long need = (long)(size * (1 + _o.HeadroomFraction));
@@ -151,8 +157,9 @@ public sealed class ActivationEngine : IDisposable
         return outl.Take(_o.KeepPrevious).ToList();
     }
 
-    HashSet<string> Protected(IReadOnlySet<string> pinned, JournalState j)
+    HashSet<string> Protected(IReadOnlySet<string> pinned, JournalState j, out string? unknown)
     {
+        unknown = null;
         var p = new HashSet<string>(StringComparer.Ordinal);
         if (_s.ReadPointer("KNOWLEDGE") is { } a) p.Add(a);
         p.UnionWith(PreviousDistinct(j));
@@ -163,6 +170,26 @@ public sealed class ActivationEngine : IDisposable
         }
         p.UnionWith(pinned);
         if (_o.RecoveryTarget is { } rt && _cat.Installed().Contains(rt)) p.Add(rt);
+        // C16 S4-01 (arch 8.4, D6): the base of a DELTA-imported generation that is staged (never activated) or activating
+        // stays protected: the delta was bound to it, and a rollback or re-import may need it until the delta is active.
+        var activated = new HashSet<string>(StringComparer.Ordinal) { _s.ReadInit().knowledge };
+        var activating = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var t in j.Transactions)
+        {
+            var b = j.Begin(t);
+            if (b.Target != "KNOWLEDGE") continue;
+            if (j.Has(t, "DECIDED")) activated.Add(b.To!);
+            if (!j.Has(t, "OPEN") && !j.Has(t, "ABORTED")) activating.Add(b.To!);
+        }
+        // C16-IR101-03: fail closed. A generation whose record cannot be classified (DeltaBase unknown) may be a staged
+        // delta whose base must be kept; the caller then removes nothing.
+        foreach (var g in _cat.Directories())
+        {
+            if (activated.Contains(g) && !activating.Contains(g)) continue;
+            var (known, baseGen) = _cat.DeltaBase(g);
+            if (!known) unknown ??= g;
+            else if (baseGen is not null) p.Add(baseGen);
+        }
         return p;
     }
 
@@ -177,7 +204,17 @@ public sealed class ActivationEngine : IDisposable
             if (_s.ReadMarker() != SiteState.OPEN || j.InFlight is not null) return new List<string>();
             var pinned = _o.Participant is null ? new HashSet<string>() : _o.Participant.PinnedGenerations(Lease.Epoch);
             if (pinned is null) { Log("prune skipped: participant pins unavailable"); return new List<string>(); }
-            var keep = Protected(pinned, j);
+            // C16-IR101-03: decided and applied under the site-operation lock, which an importer holds while it reserves
+            // a base and while it re-checks the base and publishes (SiteOperations); live import reservations protect
+            // their bases, abandoned ones are recovered to quarantine; anything unclassifiable removes nothing.
+            using var op = SiteOperations.TryAcquire(_s);
+            if (op is null) { Log("prune skipped: another site operation holds the site-operation lock"); return new List<string>(); }
+            var res = SiteOperations.ReadReservations(_s, recover: true);
+            foreach (var r in res.Recovered) Log("prune: abandoned import reservation recovered to quarantine: " + r);
+            if (res.Unknown is { } ur) { Log("prune skipped: " + ur); return new List<string>(); }
+            var keep = Protected(pinned, j, out var unknown);
+            if (unknown is not null) { Log($"prune skipped: the generation record of {unknown} cannot be classified (delta base unknown)"); return new List<string>(); }
+            keep.UnionWith(res.ProtectedBases);
             var installed = _cat.Installed();
             var removed = installed.Where(g => !keep.Contains(g)).ToList();
             if (installed.Count - removed.Count < 1) return new List<string>();
@@ -234,6 +271,7 @@ public sealed class ActivationEngine : IDisposable
         if (target is not ("KNOWLEDGE" or "MODELS")) throw new ActivationRefused("INVALID_TARGET", "target must be KNOWLEDGE or MODELS");
         if (action is not ("ACTIVATE" or "ROLLBACK" or "RESTORE")) throw new ActivationRefused("INVALID_ACTION", "action");
         SiteLayout.CheckId(to);
+        Lease.ThrowIfPoisoned();
         if (!Lease.IsHolder()) throw new ActivationRefused("NOT_LOCK_HOLDER", "this writer does not hold the activation lock");
         var j = ReadJournal();
         HealthyExclusions();
@@ -251,11 +289,24 @@ public sealed class ActivationEngine : IDisposable
         // C16 Stage 3: the participant loads and verifies the target's services beside the serving ones first. A failure
         // (or an exceeded residency budget) refuses the transition here: nothing is journaled, admission never stopped,
         // and the old generation keeps serving.
+        // MKR1-ACT-01: PREPARE, ENTER_SWITCHING and the evidence re-validation can together outlast StaleAfterSeconds at
+        // full-corpus scale. ONE keep-alive scope spans them (an earlier per-call scope left an unbeaten gap between the
+        // calls), beats once immediately, and ends before DECIDED. Every beat is the authorised Heartbeat(), so fencing is
+        // unchanged; the BEGIN step inside the span holds the guard for milliseconds (a coinciding beat just waits).
+        // C16-IR101-01: a failed beat is latched and checked before every commitment (stopping admission, BEGIN,
+        // DECIDED): any failed beat makes the transition refuse (before BEGIN) or abort (after BEGIN), never commit.
+        var keep = Lease.KeepAlive(_o.KeepAlivePeriod);
+        bool keeping = true;
+        void EndKeepAlive() { if (keeping) { keeping = false; keep.Dispose(); } }
+        try
+        {
         PrepareAck prep;
         try { prep = _o.Participant.Prepare(txn, target, to, Lease.Epoch); }
+        catch (ParticipantProtocolMismatchException e) { throw new ActivationRefused("PARTICIPANT_PROTOCOL_MISMATCH", e.Message); }
         catch (ParticipantUnavailableException e) { throw new ActivationRefused("PARTICIPANT_UNAVAILABLE", "no PREPARED: " + e.Message); }
         if (!prep.Prepared || prep.TxnId != txn) throw new ActivationRefused("PARTICIPANT_NOT_PREPARED", "participant could not load the target: " + (prep.Reason ?? "unknown"));
 
+        keep.ThrowIfFailed();
         SwitchAck ack;
         try { ack = _o.Participant.EnterSwitching(txn, Lease.Epoch); }
         catch (ParticipantUnavailableException e) { throw new ActivationRefused("PARTICIPANT_UNAVAILABLE", "no ACK_SWITCHING: " + e.Message); }
@@ -266,14 +317,22 @@ public sealed class ActivationEngine : IDisposable
         {
             try
             {
-                Lease.Authorised(() =>
+                keep.ThrowIfFailed();
+                Step("PRE_BEGIN");
+                // C16 round 3 (R3-01): BEGIN is committed under the keep-alive gate (KeepAliveScope.Commit), which every
+                // beat holds from before it takes the guard until its outcome is latched. A beat that failed before this
+                // point (in the guard, taking the guard, or while the guard unwound) is therefore always latched before
+                // the check below, so no BEGIN is ever written after a keep-alive failure; one that fails after BEGIN
+                // aborts the transaction below.
+                keep.Commit(() => Lease.Authorised(() =>
                 {
+                    keep.ThrowIfFailed();
                     _s.WriteMarker(SiteState.SWITCHING);
                     Step("BEGIN:marker");
                     var jj = ActivationJournal.Read(_s.JournalPath);
                     ActivationJournal.Append(_s.JournalPath, jj, txn, "BEGIN", Lease.WriterId, Lease.Epoch, target, from, to, action);
                     Directory.CreateDirectory(Path.Combine(_s.ScratchDir, txn + ".staging"));
-                });
+                }), () => Step("BEGIN:gate-wait"));
             }
             catch (ActivationRefused)
             {
@@ -284,27 +343,48 @@ public sealed class ActivationEngine : IDisposable
             Step("BEGIN");
             // C16-CP1-02: the staging evidence is re-validated (every bound file re-hashed, staged rows re-digested in the
             // database, production mode) immediately before DECIDED; a failure aborts the transaction, nothing changes.
-            if (target == "KNOWLEDGE" && EvidenceProblem(to) is { } why)
+            string? why = target == "KNOWLEDGE" ? EvidenceProblem(to) : null;
+            EndKeepAlive();
+            string abortCode = "STAGING_EVIDENCE_INVALID";
+            if (keep.Failure is { } kf) { why = $"the writer keep-alive failed ({kf.Code}): {kf.Message}"; abortCode = "KEEPALIVE_FAILED"; }
+            if (why is not null)
             {
-                Lease.Authorised(() =>
+                try
                 {
-                    ActivationJournal.Append(_s.JournalPath, ActivationJournal.Read(_s.JournalPath), txn, "ABORTED", Lease.WriterId, Lease.Epoch);
-                    CleanupScratch(txn);
-                    _s.WriteMarker(SiteState.OPEN);
-                });
+                    Lease.Authorised(() =>
+                    {
+                        ActivationJournal.Append(_s.JournalPath, ActivationJournal.Read(_s.JournalPath), txn, "ABORTED", Lease.WriterId, Lease.Epoch);
+                        CleanupScratch(txn);
+                        _s.WriteMarker(SiteState.OPEN);
+                    });
+                }
+                catch (ActivationRefused ar)
+                {
+                    // C16-IR101-01 (re-review (b)): a writer that has lost the lock (or is poisoned) cannot journal ABORTED.
+                    // The transaction is NOT aborted: it stays in flight (BEGIN only, site not OPEN) and the next lock
+                    // holder recovers it (rolls it back: no DECIDED). Reported as such, never as aborted.
+                    throw InFlight(txn, ar, "ABORTED");
+                }
                 TryOpenParticipant(txn);
-                throw new ActivationRefused("STAGING_EVIDENCE_INVALID", why);
+                throw new ActivationRefused(abortCode, why);
             }
-            Lease.Authorised(() => ActivationJournal.Append(_s.JournalPath, ActivationJournal.Read(_s.JournalPath), txn, "DECIDED", Lease.WriterId, Lease.Epoch));
+            try { Lease.Authorised(() => ActivationJournal.Append(_s.JournalPath, ActivationJournal.Read(_s.JournalPath), txn, "DECIDED", Lease.WriterId, Lease.Epoch)); }
+            catch (ActivationRefused ar) { throw InFlight(txn, ar, "DECIDED"); }
             Step("DECIDED");
             RollForward(txn, "");
             Lease.Authorised(() => _s.WriteMarker(SiteState.OPEN));
         }
         finally { SiteInspector.Exit(_s.Root); }
+        }
+        finally { EndKeepAlive(); }
         TryOpenParticipant(txn);
         Log($"OPEN {txn} {target} -> {to}");
         return txn;
     }
+
+    static ActivationRefused InFlight(string txn, ActivationRefused cause, string step) =>
+        new(cause.Code == "WRITER_POISONED" ? "WRITER_POISONED" : "RECOVERY_REQUIRED",
+            $"transaction {txn} is left in flight: this writer could not journal {step} ({cause.Code}: {cause.Message}); the next lock holder must recover it");
 
     void TryOpenParticipant(string txn)
     {
@@ -330,6 +410,15 @@ public sealed class ActivationEngine : IDisposable
 
         Lease.Authorised(() =>
         {
+            // C16-RR-03: the KNOWLEDGE pointer (ACTIVE) changes only under the site-operation lock, which a DELTA import
+            // holds while it re-checks its base ("active" policy) and publishes. Order: guard -> site-operation lock (as
+            // Prune). Contended beyond the bound: nothing is written; the transaction stays DECIDED in flight and
+            // recovery rolls it forward (the pointer write is idempotent).
+            using var siteOp = target == "KNOWLEDGE"
+                ? SiteOperations.TryAcquire(_s) ?? throw new ActivationRefused("SITE_OPERATION_CONTENDED",
+                    $"transaction {txn} is DECIDED and in flight: a DELTA import holds the site-operation lock; run recover once it has finished")
+                : null;
+            Step(prefix + "POINTER_SITE_LOCKED");
             Directory.CreateDirectory(_s.ScratchDir);
             var tmp = Path.Combine(_s.ScratchDir, txn + ".pointer.tmp");
             using (var f = new FileStream(tmp, FileMode.Create, FileAccess.Write, FileShare.None, 4096, FileOptions.WriteThrough))
@@ -418,9 +507,19 @@ public sealed class ActivationEngine : IDisposable
         Lease.Authorised(() =>
         {
             var j = ReadJournal();
+            // C16 round 3 (R3-02): every KNOWLEDGE pointer write takes the site-operation lock (guard -> site lock, as in
+            // RollForward), so recovery never moves ACTIVE between a DELTA import's base re-check and its publish.
+            // Contended beyond the bound: nothing is written and recovery refuses; the site stays RECOVERING.
             foreach (var target in new[] { "KNOWLEDGE", "MODELS" })
                 if (j.HeadBegin(target) is { } head && _s.ReadPointer(target) != head.To)
-                    DurableFile.WriteAtomic(_s.Pointer(target), Encoding.UTF8.GetBytes(head.To!));
+                {
+                    using var siteOp = target == "KNOWLEDGE"
+                        ? SiteOperations.TryAcquire(_s) ?? throw new ActivationRefused("SITE_OPERATION_CONTENDED",
+                            "recovery: the KNOWLEDGE pointer disagrees with the journal head and a DELTA import holds the site-operation lock; run recover once it has finished")
+                        : null;
+                    if (_s.ReadPointer(target) != head.To)
+                        DurableFile.WriteAtomic(_s.Pointer(target), Encoding.UTF8.GetBytes(head.To!));
+                }
             var committed = j.Transactions.Where(t => j.Has(t, "OPEN")).Select(j.Begin)
                 .Select(b => new PublicationRow(b.TxnId, b.To!, "RELEASE_ACTIVATION", b.Target!)).ToList();
             _o.Database.Reconcile(_s.ReadPointer("KNOWLEDGE")!, committed);

@@ -1,0 +1,7 @@
+# MKR1-ACT-02: full-scale journey run 4 (on 46cbf11c) failure, test output (redacted)
+[xUnit.net 00:33:39.47]         <REPO>\app\b1\tests\Mimamsa.Tests\Install\S3AcceptanceJourney.cs(485,0): at Mimamsa.Tests.Install.S3Acc.SwapWithReaders(Cp1Web web, String pauseDir, String label, String from, String to, Func`1 transition, String journalPath, Action`3 check)
+  Failed Mimamsa.Tests.Install.S3cRestoreJourneyTests.Mkr1ScaleOperations [33 m 39 s]
+  Error Message:
+   acc_swap_mk-re-b-to-d_transition_ok_in_process: 2 {"ok":false,"code":"KEEPALIVE_FAILED","message":"KEEPALIVE_FAILED: the writer keep-alive failed (LOCK_LOST): LOCK_LOST: the database advisory lock was lost: NpgsqlOperationInProgressException"} gen=R16-mkr1-devbase-f8a46dfa-20261205-ab2655a3
+ Total time: 33.6687 Minutes
+[xUnit.net 00:33:39.46]     Mimamsa.Tests.Install.S3cRestoreJourneyTests.Mkr1ScaleOperations [FAIL]

@@ -250,6 +250,92 @@ public class GraphStoreTests
         finally { await Drop(ds, gen); }
     }
 
+    // C16 RR re-run (full-scale journey): an in-process swap publishes a new generation by bulk COPY and serves it at
+    // once. Without fresh planner statistics the new generation_id is estimated at one row and the statistics query
+    // (nested EXISTS over graph_edges) ran past the 30 s command timeout at MKR-1 scale (500 / null JSON on
+    // /api/graph/stats). Deterministic: autovacuum is off on the tables, so only the publication can refresh them.
+    [Fact]
+    public async Task PublicationRefreshesPlannerStatisticsForTheNewGeneration()
+    {
+        var name = "c16b03_graphstats_" + TestPg.Rand();
+        await TestPg.CreateDbAsync(name);
+        try
+        {
+            await using var ds = NpgsqlDataSource.Create(TestPg.OwnerDsn(name));
+            var store = new GraphStore(ds); await store.EnsureSchemaAsync();
+            foreach (var t in new[] { "graph_nodes", "graph_edges", "graph_generation" })
+                await TestPg.ExecAsync(TestPg.OwnerDsn(name), $"ALTER TABLE {t} SET (autovacuum_enabled = false)");
+            var a = WithGen(GraphBuilder.Build(Syn.Gen), "gen-a");
+            Assert.True(await store.PublishAsync(a));
+            await TestPg.ExecAsync(TestPg.OwnerDsn(name), "ANALYZE graph_nodes; ANALYZE graph_edges; ANALYZE graph_generation");   // the previous slot's state
+            var d = WithGen(GraphBuilder.Build(Syn.Gen), "gen-d");
+            Assert.True(await store.PublishAsync(d));
+            foreach (var (table, count) in new[] { ("graph_nodes", d.Nodes.Count), ("graph_edges", d.Edges.Count) })
+            {
+                await using var c = await ds.OpenConnectionAsync();
+                await using var q = new NpgsqlCommand($"EXPLAIN (FORMAT JSON) SELECT 1 FROM {table} WHERE generation_id='gen-d'", c);
+                var plan = System.Text.Json.JsonDocument.Parse((string)(await q.ExecuteScalarAsync())!);
+                var rows = plan.RootElement[0].GetProperty("Plan").GetProperty("Plan Rows").GetDouble();
+                Assert.True(rows >= count / 2.0, $"{table}: planner estimates {rows} rows for the new generation, it holds {count}");
+            }
+        }
+        finally { await TestPg.DropDbAsync(name); }
+    }
+
+    // C16 round 3 (MKR1-GRAPH-01 condition): the statistics refresh runs AFTER the publication transaction commits. A
+    // refresh that fails is therefore not "no publication": the new generation's rows are persisted, PublishAsync throws
+    // (the host then does not admit the target: start-up leaves the graph routes 503, a swap refuses the slot), and a
+    // retry takes the identical-graph path, which refreshes the statistics and returns normally.
+    [Fact]
+    public async Task AFailedStatisticsRefreshAfterCommitLeavesRowsPersistedAndARetryRefreshes()
+    {
+        var name = "c16b03_graphstats_" + TestPg.Rand();
+        await TestPg.CreateDbAsync(name);
+        try
+        {
+            await using var ds = NpgsqlDataSource.Create(TestPg.OwnerDsn(name));
+            var store = new GraphStore(ds); await store.EnsureSchemaAsync();
+            foreach (var t in new[] { "graph_nodes", "graph_edges", "graph_generation" })
+                await TestPg.ExecAsync(TestPg.OwnerDsn(name), $"ALTER TABLE {t} SET (autovacuum_enabled = false)");
+            var d = WithGen(GraphBuilder.Build(Syn.Gen), "gen-d");
+            int calls = 0;
+            store.BeforeAnalyzeHook = () => Interlocked.Increment(ref calls) == 1 ? throw new TimeoutException("injected statistics refresh failure") : Task.CompletedTask;
+            await Assert.ThrowsAsync<TimeoutException>(() => store.PublishAsync(d));
+            await using (var c = await ds.OpenConnectionAsync())
+            await using (var q = new NpgsqlCommand("SELECT count(*) FROM graph_nodes WHERE generation_id='gen-d'", c))
+                Assert.Equal(d.Nodes.Count, (long)(await q.ExecuteScalarAsync())!);             // committed: rows persisted
+            Assert.False(await store.PublishAsync(d));                                          // retry: identical graph
+            Assert.Equal(2, calls);                                                             // ... and refreshed
+            Assert.True((await store.VerifyAsync(d)).ok);
+            await using (var c = await ds.OpenConnectionAsync())
+            await using (var q = new NpgsqlCommand("EXPLAIN (FORMAT JSON) SELECT 1 FROM graph_nodes WHERE generation_id='gen-d'", c))
+            {
+                var rows = System.Text.Json.JsonDocument.Parse((string)(await q.ExecuteScalarAsync())!).RootElement[0].GetProperty("Plan").GetProperty("Plan Rows").GetDouble();
+                Assert.True(rows >= d.Nodes.Count / 2.0, $"planner estimates {rows} rows after the retry, the generation holds {d.Nodes.Count}");
+            }
+        }
+        finally { await TestPg.DropDbAsync(name); }
+    }
+
+    // The operational constraint behind the fix: PostgreSQL skips ANALYZE for a non-owner with only a warning, so a
+    // publisher holding data privileges alone is refused rather than serving a generation without statistics.
+    [Fact]
+    public async Task APublisherThatCannotRefreshStatisticsIsRefused()
+    {
+        var name = "c16b03_graphstats_" + TestPg.Rand(); var role = "c16b03_graphdml_" + TestPg.Rand(); var pw = TestPg.Secret();
+        await TestPg.CreateDbAsync(name);
+        try
+        {
+            await using (var ods = NpgsqlDataSource.Create(TestPg.OwnerDsn(name))) await new GraphStore(ods).EnsureSchemaAsync();
+            await TestPg.ExecAsync(TestPg.AdminDsn("postgres"), $"CREATE ROLE \"{role}\" LOGIN PASSWORD '{pw.Replace("'", "''")}'");
+            await TestPg.ExecAsync(TestPg.OwnerDsn(name), $"GRANT CONNECT ON DATABASE \"{name}\" TO \"{role}\"; GRANT USAGE ON SCHEMA public TO \"{role}\"; GRANT SELECT, INSERT, UPDATE, DELETE ON graph_generation, graph_nodes, graph_edges TO \"{role}\"");
+            await using var ds = NpgsqlDataSource.Create(TestPg.RoleDsn(name, role, pw));
+            var e = await Assert.ThrowsAsync<InvalidOperationException>(() => new GraphStore(ds).PublishAsync(WithGen(GraphBuilder.Build(Syn.Gen), "gen-x")));
+            Assert.StartsWith("GRAPH_STATISTICS_NOT_REFRESHABLE", e.Message);
+        }
+        finally { await TestPg.DropDbAsync(name); await TestPg.DropRoleAsync(role); }
+    }
+
     [Fact]
     public async Task TheBuilderCannotPublishReviewedEdges()
     {

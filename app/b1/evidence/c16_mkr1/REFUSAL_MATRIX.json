@@ -1,0 +1,376 @@
+{
+ "acceptance_level": "FULL-CORPUS",
+ "all_refused": true,
+ "failures": [],
+ "rows": [
+  {
+   "acceptance_level": "FULL-CORPUS",
+   "class": "tampered",
+   "expected_any": [
+    "CHECKSUM_MISMATCH"
+   ],
+   "id": "tampered_original",
+   "matched": [
+    "CHECKSUM_MISMATCH"
+   ],
+   "refused": true,
+   "resigned": false,
+   "result": {
+    "activated": false,
+    "c16_codes": [],
+    "contract_errors": [
+     "CHECKSUM_MISMATCH"
+    ],
+    "ms": 76830,
+    "noop": false,
+    "refused": [
+     "contract validation failed: CHECKSUM_MISMATCH"
+    ],
+    "release_id": "R16-real-full-f8a46dfa-20261205-d4b30c9c",
+    "staged": false
+   },
+   "what": "one byte flipped in an original (SHA256SUMS still signed over the old bytes)"
+  },
+  {
+   "acceptance_level": "FULL-CORPUS",
+   "class": "tampered",
+   "expected_any": [
+    "claimed original not present",
+    "MANIFEST",
+    "CHECKSUM"
+   ],
+   "id": "tampered_original_resigned",
+   "matched": [
+    "claimed original not present"
+   ],
+   "refused": true,
+   "resigned": true,
+   "result": {
+    "activated": false,
+    "c16_codes": [],
+    "contract_errors": [],
+    "ms": 109004,
+    "noop": false,
+    "refused": [
+     "document hc-ph-2025-cwp-20112-2025-phhc011104932025-1-2025-07-18: claimed original not present in the bundle (no bundled bytes with this SHA-256)"
+    ],
+    "release_id": "R16-real-full-f8a46dfa-20261205-d4b30c9c",
+    "staged": false
+   },
+   "what": "one byte flipped in an original and the bundle RE-SIGNED: the record's source-copy hash still refuses it"
+  },
+  {
+   "acceptance_level": "FULL-CORPUS",
+   "class": "tampered",
+   "expected_any": [
+    "CHECKSUM_MISMATCH"
+   ],
+   "id": "tampered_text",
+   "matched": [
+    "CHECKSUM_MISMATCH"
+   ],
+   "refused": true,
+   "resigned": false,
+   "result": {
+    "activated": false,
+    "c16_codes": [],
+    "contract_errors": [
+     "CHECKSUM_MISMATCH"
+    ],
+    "ms": 11098,
+    "noop": false,
+    "refused": [
+     "contract validation failed: CHECKSUM_MISMATCH"
+    ],
+    "release_id": "R16-real-full-f8a46dfa-20261205-d4b30c9c",
+    "staged": false
+   },
+   "what": "one byte flipped in a derivative text"
+  },
+  {
+   "acceptance_level": "FULL-CORPUS",
+   "class": "tampered",
+   "expected_any": [
+    "KR_INVENTORY"
+   ],
+   "id": "tampered_text_resigned",
+   "matched": [
+    "KR_INVENTORY"
+   ],
+   "refused": true,
+   "resigned": true,
+   "result": {
+    "activated": false,
+    "c16_codes": [],
+    "contract_errors": [
+     "KR_INVENTORY"
+    ],
+    "ms": 121853,
+    "noop": false,
+    "refused": [
+     "C16 exchange refused: KR_INVENTORY"
+    ],
+    "release_id": "R16-real-full-f8a46dfa-20261205-d4b30c9c",
+    "staged": false
+   },
+   "what": "one byte flipped in a derivative text and the bundle RE-SIGNED: the signed component inventory (TEXT_DERIVATIVES) refuses it"
+  },
+  {
+   "acceptance_level": "FULL-CORPUS",
+   "class": "tampered",
+   "expected_any": [
+    "CHECKSUM_MISMATCH"
+   ],
+   "id": "tampered_component",
+   "matched": [
+    "CHECKSUM_MISMATCH"
+   ],
+   "refused": true,
+   "resigned": false,
+   "result": {
+    "activated": false,
+    "c16_codes": [],
+    "contract_errors": [
+     "CHECKSUM_MISMATCH"
+    ],
+    "ms": 10512,
+    "noop": false,
+    "refused": [
+     "contract validation failed: CHECKSUM_MISMATCH"
+    ],
+    "release_id": "R16-real-full-f8a46dfa-20261205-d4b30c9c",
+    "staged": false
+   },
+   "what": "one byte flipped in a shipped component (lexical index search.sqlite)"
+  },
+  {
+   "acceptance_level": "FULL-CORPUS",
+   "class": "tampered",
+   "expected_any": [
+    "KR_INVENTORY"
+   ],
+   "id": "tampered_component_resigned",
+   "matched": [
+    "KR_INVENTORY"
+   ],
+   "refused": true,
+   "resigned": true,
+   "result": {
+    "activated": false,
+    "c16_codes": [],
+    "contract_errors": [
+     "KR_INVENTORY"
+    ],
+    "ms": 119211,
+    "noop": false,
+    "refused": [
+     "C16 exchange refused: KR_INVENTORY"
+    ],
+    "release_id": "R16-real-full-f8a46dfa-20261205-d4b30c9c",
+    "staged": false
+   },
+   "what": "one byte flipped in the lexical index and the bundle RE-SIGNED: the signed component inventory refuses it"
+  },
+  {
+   "acceptance_level": "FULL-CORPUS",
+   "class": "tampered",
+   "expected_any": [
+    "SIGNATURE_INVALID"
+   ],
+   "id": "tampered_signature",
+   "matched": [
+    "SIGNATURE_INVALID"
+   ],
+   "refused": true,
+   "resigned": false,
+   "result": {
+    "activated": false,
+    "c16_codes": [],
+    "contract_errors": [
+     "SIGNATURE_INVALID"
+    ],
+    "ms": 34,
+    "noop": false,
+    "refused": [
+     "contract validation failed: SIGNATURE_INVALID"
+    ],
+    "release_id": "R16-real-full-f8a46dfa-20261205-d4b30c9c",
+    "staged": false
+   },
+   "what": "one byte flipped in SHA256SUMS.sig"
+  },
+  {
+   "acceptance_level": "FULL-CORPUS",
+   "class": "tampered",
+   "expected_any": [
+    "SIGNATURE_INVALID"
+   ],
+   "id": "tampered_sums_not_resigned",
+   "matched": [
+    "SIGNATURE_INVALID"
+   ],
+   "refused": true,
+   "resigned": false,
+   "result": {
+    "activated": false,
+    "c16_codes": [],
+    "contract_errors": [
+     "SIGNATURE_INVALID"
+    ],
+    "ms": 31,
+    "noop": false,
+    "refused": [
+     "contract validation failed: SIGNATURE_INVALID"
+    ],
+    "release_id": "R16-real-full-f8a46dfa-20261205-d4b30c9c",
+    "staged": false
+   },
+   "what": "SHA256SUMS rewritten to match a changed original, not re-signed"
+  },
+  {
+   "acceptance_level": "FULL-CORPUS",
+   "class": "incomplete",
+   "expected_any": [
+    "MISSING_FILE"
+   ],
+   "id": "incomplete_missing_file",
+   "matched": [
+    "MISSING_FILE"
+   ],
+   "refused": true,
+   "resigned": false,
+   "result": {
+    "activated": false,
+    "c16_codes": [],
+    "contract_errors": [
+     "MISSING_FILE"
+    ],
+    "ms": 10482,
+    "noop": false,
+    "refused": [
+     "contract validation failed: MISSING_FILE"
+    ],
+    "release_id": "R16-real-full-f8a46dfa-20261205-d4b30c9c",
+    "staged": false
+   },
+   "what": "one derivative text deleted"
+  },
+  {
+   "acceptance_level": "FULL-CORPUS",
+   "class": "incomplete",
+   "expected_any": [
+    "KR_"
+   ],
+   "id": "incomplete_missing_component",
+   "matched": [
+    "KR_"
+   ],
+   "refused": true,
+   "resigned": true,
+   "result": {
+    "activated": false,
+    "c16_codes": [],
+    "contract_errors": [
+     "KR_ACCOUNTING"
+    ],
+    "ms": 118625,
+    "noop": false,
+    "refused": [
+     "C16 exchange refused: KR_ACCOUNTING"
+    ],
+    "release_id": "R16-real-full-f8a46dfa-20261205-d4b30c9c",
+    "staged": false
+   },
+   "what": "the TEXT_STORE component (manifest entry and files) removed, bundle RE-SIGNED"
+  },
+  {
+   "acceptance_level": "FULL-CORPUS",
+   "class": "incompatible",
+   "expected_any": [
+    "INCOMPATIBLE_CONTRACT"
+   ],
+   "id": "incompatible_contract_major",
+   "matched": [
+    "INCOMPATIBLE_CONTRACT"
+   ],
+   "refused": true,
+   "resigned": true,
+   "result": {
+    "activated": false,
+    "c16_codes": [],
+    "contract_errors": [
+     "INCOMPATIBLE_CONTRACT",
+     "SCHEMA"
+    ],
+    "ms": 104448,
+    "noop": false,
+    "refused": [
+     "contract validation failed: INCOMPATIBLE_CONTRACT, SCHEMA"
+    ],
+    "release_id": "R16-real-full-f8a46dfa-20261205-d4b30c9c",
+    "staged": false
+   },
+   "what": "RELEASE.json compatibility.contract_major = 2, bundle RE-SIGNED"
+  },
+  {
+   "acceptance_level": "FULL-CORPUS",
+   "accepted": true,
+   "class": "baseline",
+   "id": "stale_baseline_import",
+   "refused": false,
+   "result": {
+    "activated": true,
+    "c16_codes": [],
+    "contract_errors": [],
+    "ms": 150284,
+    "noop": false,
+    "refused": [],
+    "release_id": "R16-real-full-f8a46dfa-20261205-d4b30c9c",
+    "staged": false
+   },
+   "what": "the release itself imports and activates on a fresh site"
+  },
+  {
+   "acceptance_level": "FULL-CORPUS",
+   "class": "stale",
+   "id": "stale_replay_same_release",
+   "refused": true,
+   "result": {
+    "activated": false,
+    "c16_codes": [],
+    "contract_errors": [],
+    "ms": 343,
+    "noop": true,
+    "refused": [],
+    "release_id": "R16-real-full-f8a46dfa-20261205-d4b30c9c",
+    "staged": false
+   },
+   "what": "the identical signed release offered again: a no-op, nothing rewritten (on a journal-managed site a stage-only re-import is refused: see the journey)"
+  },
+  {
+   "acceptance_level": "FULL-CORPUS",
+   "class": "stale",
+   "expected_any": [
+    "DOWNGRADE_OR_REPLAY"
+   ],
+   "id": "stale_equal_sequence_new_release_id",
+   "refused": true,
+   "result": {
+    "activated": false,
+    "c16_codes": [],
+    "contract_errors": [
+     "DOWNGRADE_OR_REPLAY",
+     "SCHEMA"
+    ],
+    "ms": 105644,
+    "noop": false,
+    "refused": [
+     "contract validation failed: DOWNGRADE_OR_REPLAY, SCHEMA"
+    ],
+    "release_id": "R16-real-full-f8a46dfa-20261205-d4b30c9c-replay",
+    "staged": false
+   },
+   "what": "a validly re-signed release with a new release id at the SAME release_sequence as the active one"
+  }
+ ]
+}

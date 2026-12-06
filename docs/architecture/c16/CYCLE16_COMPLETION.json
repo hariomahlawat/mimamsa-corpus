@@ -1,0 +1,274 @@
+{
+ "build": {
+  "build1": {
+   "peak_rss_bytes": 3472965632,
+   "peak_tree_bytes": 13592062634,
+   "wall_s": 4421.0
+  },
+  "build2": {
+   "peak_rss_bytes": 3194920960,
+   "wall_s": 3643.1
+  },
+  "bundle_files": 8325,
+  "full_state_sha256": "5c68000ba64baac6d4420ea43941b15c31904494cabedd3bb7da1cbc6bdb8860",
+  "reproducible": true,
+  "signature_bytes_identical": true
+ },
+ "categories": {
+  "implemented": true,
+  "independently_accepted": false,
+  "legally_approved": false,
+  "merged": false,
+  "operationally_commissioned": false,
+  "tested": "FIXTURE in CI; FULL-CORPUS on the shared development host"
+ },
+ "commissioning": {
+  "checks": 124,
+  "exit": 0,
+  "level": "FULL-CORPUS isolated development install",
+  "timings_ms": {
+   "baseline": 4455,
+   "install": 3640,
+   "stage": 128346,
+   "streaming_import": 218427,
+   "surface_matrix": 1415,
+   "vector_phase": 217095,
+   "web_start": 37764
+  }
+ },
+ "defects": [
+  {
+   "fix": [
+    "90cf8dea",
+    "293a166e"
+   ],
+   "id": "MKR1-ACT-01",
+   "independent_review": "required",
+   "severity": "P1"
+  },
+  {
+   "fix": [
+    "f77c56c1",
+    "737f551f"
+   ],
+   "id": "S4-INT-01",
+   "severity": "P2"
+  },
+  {
+   "fix": [
+    "b793ac6c"
+   ],
+   "id": "MKR1-J-01",
+   "severity": "P2"
+  },
+  {
+   "fix": [
+    "a7368f60"
+   ],
+   "id": "MKR1-CFG-01",
+   "severity": "P2"
+  },
+  {
+   "fix": "excluded and accounted; re-acquisition needs owner approval",
+   "id": "MKR1-SRC-01",
+   "severity": "SRC"
+  },
+  {
+   "fix": "deferred to the next release spec (would change the reproduced release)",
+   "id": "MKR1-OBS-01",
+   "severity": "P3"
+  },
+  {
+   "fix": [
+    "b793ac6c",
+    "0ecf7554"
+   ],
+   "id": "MKR1-EVL-01",
+   "severity": "P3"
+  }
+ ],
+ "delta": {
+  "byte_identical_except_provenance": true,
+  "delta_apply_s": 529.4,
+  "delta_media_bytes": 605182987,
+  "files_compared": 3786,
+  "full_import_s": 220.7,
+  "full_media_bytes": 2189603447,
+  "ok": true,
+  "refusals_all_refused": true
+ },
+ "evidence_sha256": {
+  "BUILD_WINDOW.json": "e3a267ba1b17e5ee81defb3904958f7ea8c52175c6e52fca8320dde31d280c69",
+  "COMMISSION_JOURNEY.json": "e6d87578c7ef956aad6194121ef3ba5d020b104cb73b43d6fb4e8411e31d1d63",
+  "DELTA_EQUIVALENCE.json": "a3274ecf68139c9c863ad7f89ea7640c31f1fc5834a2106f054cc4a71926f4ce",
+  "OPS_JOURNEY.json": "4bbba830320365174cdc2dfd3665a96168c4126eb776bf3850b8dbe5f733e0df",
+  "OPS_JOURNEY_run3_aa17f9c9.json": "b5bb5853c22d0aed3daa340c6fe972fdcfbf5b5d4453784549bf38433d99fef8",
+  "OUTCOME_REGISTER.json": "d7696dfb04851570667b54f41be57d9aada34308f429a4d7dd9130605b12036e",
+  "PREFLIGHT.json": "f2834f042a81b36d1419ab83bdd3ff38efb6f5fed377ebb4c238eb8c32df3963",
+  "REFUSAL_MATRIX.json": "fefa021aa1ae80df9b2c06bbc86fdd08930139c1858b002fccc879453e739d4e",
+  "REPRODUCIBILITY.json": "a283923a1dcb1f3aa29c7cb886cd0086b1e1344f94ee899787d8a32c517136c9",
+  "RUN_build1.json": "ff7045eaf1bd1006d11e585325724e9e84e80a822491dfddea6a4625657ab544",
+  "RUN_build2.json": "de703bbbb7507afda8cae3e322db2dad9b79383ce47d590e1884a8c69ce9c6b2",
+  "RUN_devbase.json": "e9dd125e66d1bcb2ee70038c703f598294ff51f670ba343098e6e10b59d2b073",
+  "RUN_devdelta.json": "744d4a7958abc1f3ede52041a0d665524ad9c12f5a999b913340b892bee6720b",
+  "SERVING_SITE.json": "a8920b2b560065e441264af49003bf9053322288d807ce246abd22e5fc2a27bf",
+  "UNOPENABLE_ORIGINALS.json": "1905e6c2bf882d322bb29f37887c11ae1141f4d09fd042ba1f75692bd5bb83c0",
+  "load-test-full-corpus-disk.json": "70b1300bec1a9b828f48c2a2666285274478f5f83105e01dfa3c5e87508858c5",
+  "load-test-full-corpus-memory.json": "b71564d9dd97873d608cb1adb1dc10569a6676a421a6d4c85a7cbc16a394ab56"
+ },
+ "gates": {
+  "FG-CALIBRATED-SAMPLES": "OPEN",
+  "FG-DISK-PREFLIGHT": "OPEN",
+  "FG-JOURNAL-DURABILITY": "OPEN",
+  "FG-MODEL-TRUST-PURPOSE": "OPEN",
+  "FG-REAL-RESTORE-TEST": "OPEN",
+  "FG-RECEIPTS": "OPEN",
+  "FG-ROW-LOADER": "OPEN",
+  "FG-SITE-IMPORTER": "OPEN"
+ },
+ "generated_from": "committed evidence under app/b1/evidence/c16_mkr1 and c16_s4_integration (sha256 below)",
+ "github": {
+  "base": "claude/c16-stage4@fa69e18b",
+  "branch": "claude/c16-s4-integration",
+  "code_at_generation": "see the commit that adds this file",
+  "merged_heads": {
+   "100": "33b035c5",
+   "98": "ed23f96b",
+   "99": "72156611"
+  },
+  "pr": 101,
+  "repo": "hariomahlawat/mimamsa-corpus"
+ },
+ "huggingface": {
+  "canonical_revision": "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9",
+  "repo": "hariomahlawat/mimamsa-corpus",
+  "v7_reference_revision": "217020dbd969e14c2373697f4094fa00557962a6",
+  "writes": 0
+ },
+ "import": {
+  "marker_revalidation_s": 1.21,
+  "peak_working_set_bytes": 181985280,
+  "streaming_full_import_s": 227.2
+ },
+ "load_test": {
+  "disk_engine": [
+   {
+    "errors": 0,
+    "graph_p95_ms": 25.5,
+    "p50_ms": 2.7,
+    "p95_ms": 37.8,
+    "p99_ms": 45.0,
+    "pool_errors": 0,
+    "rps": 105.7,
+    "search_p95_ms": 28.3,
+    "users": 1,
+    "working_set_max_mb": 1749.4
+   },
+   {
+    "errors": 0,
+    "graph_p95_ms": 66.2,
+    "p50_ms": 18.5,
+    "p95_ms": 102.2,
+    "p99_ms": 138.7,
+    "pool_errors": 0,
+    "rps": 319.4,
+    "search_p95_ms": 97.9,
+    "users": 10,
+    "working_set_max_mb": 1444.1
+   },
+   {
+    "errors": 0,
+    "graph_p95_ms": 132.0,
+    "p50_ms": 46.5,
+    "p95_ms": 240.7,
+    "p99_ms": 343.4,
+    "pool_errors": 0,
+    "rps": 324.3,
+    "search_p95_ms": 267.4,
+    "users": 25,
+    "working_set_max_mb": 1657
+   }
+  ],
+  "host": "shared dev host, 6 of 12 CPUs below-normal",
+  "memory_engine": [
+   {
+    "errors": 0,
+    "graph_p95_ms": 25.8,
+    "p50_ms": 2.3,
+    "p95_ms": 38.5,
+    "p99_ms": 46.1,
+    "pool_errors": 0,
+    "rps": 94.6,
+    "search_p95_ms": 34.5,
+    "users": 1,
+    "working_set_max_mb": 3176.9
+   },
+   {
+    "errors": 0,
+    "graph_p95_ms": 56.0,
+    "p50_ms": 14.6,
+    "p95_ms": 116.9,
+    "p99_ms": 264.3,
+    "pool_errors": 0,
+    "rps": 279.2,
+    "search_p95_ms": 154.6,
+    "users": 10,
+    "working_set_max_mb": 3847.6
+   },
+   {
+    "errors": 0,
+    "graph_p95_ms": 113.4,
+    "p50_ms": 27.1,
+    "p95_ms": 370.7,
+    "p99_ms": 671.5,
+    "pool_errors": 0,
+    "rps": 284.0,
+    "search_p95_ms": 514.3,
+    "users": 25,
+    "working_set_max_mb": 4216.3
+   }
+  ]
+ },
+ "operations": {
+  "admission_stopped_s": 5.2,
+  "backup_media_bytes": 1586711510,
+  "backup_ms": 35035,
+  "checks": 376,
+  "code": "293a166e",
+  "passed": 376,
+  "reactivate_ms": 36018,
+  "recover_ms": 5831,
+  "restore_total_ms": 761496,
+  "rollback_ms": 45238,
+  "switch_ms": 68675,
+  "switch_peak_working_set_mb": 2099.7,
+  "verify_backup_ms": 5911
+ },
+ "population": {
+  "checks_ok": true,
+  "outcomes": {
+   "EXCLUDED_SOURCE_DEFECT": 12,
+   "SERVED": 4297,
+   "SERVED_NO_LEXICAL_PASSAGES": 5
+  },
+  "pages_converted": 84769,
+  "pages_expected": 85314,
+  "selected": 4314,
+  "truncated_originals": 12
+ },
+ "record_kind": "c16_cycle_completion",
+ "refusal_matrix": {
+  "all_refused": true,
+  "rows": 14
+ },
+ "release": {
+  "fetch_plan_sha256": "d4b30c9cdecaf0714386e089f8c8e236deec7bac6735f4562b7ad629ed276a10",
+  "mode": "FULL",
+  "release_id": "R16-real-full-f8a46dfa-20261205-d4b30c9c",
+  "sequence": 1,
+  "service": "lexical-only",
+  "signing": "DEVELOPMENT",
+  "spec_sha256": "17b3baf788048d5726592bdf11dd5acb38ab056f3885adc5a785a67958bfe04a"
+ },
+ "status": "development scope complete; NOT independently accepted, NOT legally approved, NOT operationally commissioned, NOT merged"
+}

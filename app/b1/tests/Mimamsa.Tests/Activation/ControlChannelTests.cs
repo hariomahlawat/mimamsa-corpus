@@ -34,6 +34,160 @@ public class ControlChannelTests
         public async ValueTask DisposeAsync() { await Server.DisposeAsync(); Site.Dispose(); }
     }
 
+    // ---- C16-IR97-03: B06 channel protocol versions. Mixed versions are refused in both directions before anything is
+    // journaled; PREPARE is never skipped (the participant refuses ENTER_SWITCHING for a transaction it never prepared).
+
+    /// An activation tool of protocol 1: it never sends PREPARE (its Prepare reports success without a message).
+    sealed class Protocol1ToolLink(IParticipantLink inner) : IParticipantLink
+    {
+        public PrepareAck Prepare(string txnId, string target, string to, long lockEpoch) => new(txnId, true, null);
+        public SwitchAck EnterSwitching(string txnId, long lockEpoch) => inner.EnterSwitching(txnId, lockEpoch);
+        public void Open(string txnId, string knowledge, string? models, long exclusionSeq, long lockEpoch) => inner.Open(txnId, knowledge, models, exclusionSeq, lockEpoch);
+        public IReadOnlySet<string>? PinnedGenerations(long lockEpoch) => inner.PinnedGenerations(lockEpoch);
+    }
+
+    [Fact]
+    public async Task A_protocol_2_tool_refuses_a_protocol_1_participant_before_anything_is_journaled()
+    {
+        await using var rig = new Rig();
+        await rig.Server.DisposeAsync();
+        var pipe = "mimamsa-activation-test-" + Guid.NewGuid().ToString("N")[..12];
+        await using var old = new ControlChannelServer(new ControlChannelOptions { PipeName = pipe, Secret = rig.Secret, EmulateProtocol1 = true }, rig.P);
+        old.Start();
+        using var link = new PipeParticipantLink(new ControlChannelOptions { PipeName = pipe, Secret = rig.Secret, Timeout = TimeSpan.FromSeconds(30) });
+        using var eng = rig.Engine(link);
+        eng.AcquireLock();
+        var ex = Assert.Throws<ActivationRefused>(() => eng.Transition("KNOWLEDGE", "R2"));
+        Assert.Equal("PARTICIPANT_PROTOCOL_MISMATCH", ex.Code);
+        Assert.Contains("protocol 1", ex.Message);
+        Assert.Empty(ActivationJournal.Read(rig.Site.Layout.JournalPath).Entries);
+        Assert.False(rig.P.Switching);
+        Assert.True(rig.P.IsServing());
+        Assert.Equal("R1", rig.Site.Layout.ReadPointer("KNOWLEDGE"));
+    }
+
+    [Fact]
+    public async Task A_protocol_1_tool_that_never_sends_PREPARE_is_refused_by_the_participant_before_BEGIN()
+    {
+        await using var rig = new Rig();
+        using var link = rig.Link();
+        using var eng = rig.Engine(new Protocol1ToolLink(link));
+        eng.AcquireLock();
+        var ex = Assert.Throws<ActivationRefused>(() => eng.Transition("KNOWLEDGE", "R2"));
+        Assert.Equal("PARTICIPANT_UNAVAILABLE", ex.Code);
+        Assert.Contains("PARTICIPANT_NOT_PREPARED", ex.Message);
+        Assert.Empty(ActivationJournal.Read(rig.Site.Layout.JournalPath).Entries);
+        Assert.False(rig.P.Switching);                                   // admission never stopped
+        Assert.True(rig.P.IsServing());
+        Assert.Equal("R1", rig.P.LoadedKnowledge);
+    }
+
+    [Fact]
+    public void An_in_process_participant_never_accepts_a_skipped_PREPARE()
+    {
+        var site = FixtureSite.Simple("chan-inproc", "R1", "R2", "R3");
+        using var _s = site;
+        var p = new ActivationParticipant(new SiteInspector(site.Layout, site.NewReader()));
+        p.LoadHead();
+        using var eng = new ActivationEngine(new ActivationEngineOptions
+        {
+            Site = site.Layout, WriterId = "activator-1", Database = site.Db, Exclusions = site.NewReader(),
+            Participant = new Protocol1ToolLink(new DirectParticipantLink(p)), Disk = new FixedDiskProbe(1L << 40),
+        });
+        eng.AcquireLock();
+        Assert.Equal("PARTICIPANT_NOT_PREPARED", Assert.Throws<ActivationRefused>(() => eng.Transition("KNOWLEDGE", "R2")).Code);
+        Assert.Empty(ActivationJournal.Read(site.Layout.JournalPath).Entries);
+        Assert.False(p.Switching);
+        // the same engine with PREPARE (protocol 2) switches normally
+        eng.Options.Participant = new DirectParticipantLink(p);
+        eng.Transition("KNOWLEDGE", "R2");
+        Assert.Equal("R2", p.LoadedKnowledge);
+    }
+
+    // ---- C16 round 3 (R3-03): a preparation is bound to the connection (session) that requested it and to the PREPARE
+    // request generation. Real pipes; ordering established by barriers (TestAfterServe, a blocking OnPrepare).
+
+    sealed class Teardowns
+    {
+        readonly List<string> _done = new();
+        public void Add(string session) { lock (_done) { _done.Add(session); Monitor.PulseAll(_done); } }
+        public void WaitFor(int count)
+        {
+            var deadline = DateTime.UtcNow + TimeSpan.FromSeconds(30);
+            lock (_done)
+                while (_done.Count < count)
+                {
+                    var left = deadline - DateTime.UtcNow;
+                    Assert.True(left > TimeSpan.Zero, "connection teardown never completed");
+                    Monitor.Wait(_done, left);
+                }
+        }
+    }
+
+    [Fact]
+    public async Task R3_03_a_preparation_does_not_survive_the_disconnect_of_the_connection_that_requested_it()
+    {
+        await using var rig = new Rig();
+        var down = new Teardowns();
+        rig.Server.TestAfterServe = down.Add;
+        using var eng = rig.Engine(rig.Link());
+        eng.AcquireLock();
+        var epoch = eng.Lease.Epoch;
+        using (var first = rig.Link())
+            Assert.True(first.Prepare("t1", "KNOWLEDGE", "R2", epoch).Prepared);
+        down.WaitFor(1);                                                 // barrier: the PREPARE connection is torn down
+        using var second = rig.Link();                                   // a new connection (new session), same holder/epoch
+        var ex = Assert.Throws<ParticipantUnavailableException>(() => second.EnterSwitching("t1", epoch));
+        Assert.Contains("PARTICIPANT_NOT_PREPARED", ex.Message);
+        Assert.False(rig.P.Switching);
+        Assert.True(rig.P.IsServing());
+    }
+
+    [Fact]
+    public async Task R3_03_a_delayed_same_epoch_PREPARE_never_overwrites_a_newer_one()
+    {
+        await using var rig = new Rig();
+        using var inLoad = new ManualResetEventSlim();
+        using var finishLoad = new ManualResetEventSlim();
+        rig.P.OnPrepare = (k, m) =>
+        {
+            if (k == "R2") { inLoad.Set(); Assert.True(finishLoad.Wait(TimeSpan.FromSeconds(30))); }
+            return true;
+        };
+        using var eng = rig.Engine(rig.Link());
+        eng.AcquireLock();
+        var epoch = eng.Lease.Epoch;
+        using var older = rig.Link();
+        using var newer = rig.Link();
+        var slow = Task.Run(() => older.Prepare("t1", "KNOWLEDGE", "R2", epoch));
+        Assert.True(inLoad.Wait(TimeSpan.FromSeconds(30)));              // barrier: t1 is loading outside the lock
+        Assert.True(newer.Prepare("t2", "KNOWLEDGE", "R3", epoch).Prepared);
+        finishLoad.Set();
+        Assert.True(slow.Wait(TimeSpan.FromSeconds(30)));
+        Assert.False(slow.Result.Prepared);                              // superseded while it was loading
+        Assert.True(newer.EnterSwitching("t2", epoch).AdmittedStopped);   // the newer preparation is intact
+        Assert.Throws<ParticipantUnavailableException>(() => older.EnterSwitching("t1", epoch));
+    }
+
+    [Fact]
+    public async Task R3_03_an_older_connection_closing_never_clears_a_newer_connections_preparation()
+    {
+        await using var rig = new Rig();
+        var down = new Teardowns();
+        rig.Server.TestAfterServe = down.Add;
+        using var eng = rig.Engine(rig.Link());
+        eng.AcquireLock();
+        var epoch = eng.Lease.Epoch;
+        using var newer = rig.Link();
+        using (var older = rig.Link())
+        {
+            Assert.True(older.Prepare("t1", "KNOWLEDGE", "R2", epoch).Prepared);
+            Assert.True(newer.Prepare("t2", "KNOWLEDGE", "R3", epoch).Prepared);
+        }
+        down.WaitFor(1);                                                 // barrier: the older connection is torn down
+        Assert.True(newer.EnterSwitching("t2", epoch).AdmittedStopped);
+    }
+
     [Fact]
     public async Task Activation_switches_the_participant_through_the_authenticated_pipe()
     {

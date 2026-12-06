@@ -1,0 +1,53 @@
+Test run for E:\Mimamsa-Build-rr\app\b1\tests\Mimamsa.Tests\bin\Release\net10.0\Mimamsa.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.70]     Mimamsa.Tests.C16RrActivationTests.IR101_01a_a_beat_failing_after_the_last_check_outside_the_guard_still_prevents_BEGIN [FAIL]
+[xUnit.net 00:00:00.75]     Mimamsa.Tests.C16RrActivationTests.RR05_a_repeated_transaction_id_prepared_under_an_older_epoch_is_not_reused [FAIL]
+  Failed Mimamsa.Tests.C16RrActivationTests.IR101_01a_a_beat_failing_after_the_last_check_outside_the_guard_still_prevents_BEGIN [415 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+Expected: []
+Actual:   [123, 34, 97, 99, 116, ···]
+           ↑ (pos 0)
+  Failed Mimamsa.Tests.C16RrActivationTests.RR05_a_repeated_transaction_id_prepared_under_an_older_epoch_is_not_reused [51 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(Mimamsa.Core.Activation.ActivationRefused)
+[xUnit.net 00:00:03.39]     Mimamsa.Tests.C16RrActivationTests.IR101_01b_a_writer_that_cannot_append_ABORTED_reports_the_transaction_in_flight [FAIL]
+  Failed Mimamsa.Tests.C16RrActivationTests.IR101_01b_a_writer_that_cannot_append_ABORTED_reports_the_transaction_in_flight [2 s]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "RECOVERY_REQUIRED"
+Actual:   "NOT_LOCK_HOLDER"
+           ↑ (pos 0)
+[xUnit.net 00:00:08.44]     Mimamsa.Tests.C16RrActivationTests.IR101_02a_the_first_heartbeat_of_a_keepalive_is_bounded [FAIL]
+  Failed Mimamsa.Tests.C16RrActivationTests.IR101_02a_the_first_heartbeat_of_a_keepalive_is_bounded [5 s]
+  Error Message:
+   KeepAlive() did not return within its bound
+[xUnit.net 00:00:08.49]     Mimamsa.Tests.C16RrActivationTests.RR05_a_stale_prepare_finishing_after_a_takeover_neither_overwrites_nor_authorises [FAIL]
+[xUnit.net 00:00:08.53]     Mimamsa.Tests.C16RrActivationTests.RR05_a_lost_channel_clears_the_preparation [FAIL]
+[xUnit.net 00:00:08.54]     Mimamsa.Tests.C16RrActivationTests.IR97_03b_a_participant_announcing_a_future_protocol_is_refused [FAIL]
+  Failed Mimamsa.Tests.C16RrActivationTests.RR05_a_stale_prepare_finishing_after_a_takeover_neither_overwrites_nor_authorises [50 ms]
+  Error Message:
+   Assert.IsType() Failure: Value is null
+Expected: typeof(Mimamsa.Core.Activation.ActivationRefused)
+Actual:   null
+  Failed Mimamsa.Tests.C16RrActivationTests.RR05_a_lost_channel_clears_the_preparation [36 ms]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(Mimamsa.Core.Activation.ActivationRefused)
+  Failed Mimamsa.Tests.C16RrActivationTests.IR97_03b_a_participant_announcing_a_future_protocol_is_refused [9 ms]
+  Error Message:
+   Assert.IsType() Failure: Value is not the exact type
+Expected: typeof(Mimamsa.Core.Activation.ParticipantProtocolMismatchException)
+Actual:   typeof(Mimamsa.Core.Activation.ParticipantUnavailableException)
+[xUnit.net 00:00:21.21]     Mimamsa.Tests.C16RrActivationTests.IR101_02d_a_stuck_beat_poisons_the_writer_and_its_external_lock_is_not_disposed_under_it [FAIL]
+  Failed Mimamsa.Tests.C16RrActivationTests.IR101_02d_a_stuck_beat_poisons_the_writer_and_its_external_lock_is_not_disposed_under_it [12 s]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "WRITER_POISONED"
+Actual:   "LOCK_CONTENDED"
+           ↑ (pos 0)
+
+Failed!  - Failed:     8, Passed:     0, Skipped:     0, Total:     8, Duration: 20 s - Mimamsa.Tests.dll (net10.0)

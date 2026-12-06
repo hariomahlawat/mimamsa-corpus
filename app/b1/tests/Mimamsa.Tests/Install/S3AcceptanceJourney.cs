@@ -39,7 +39,7 @@ namespace Mimamsa.Tests.Install;
 public sealed class AccSubjects
 {
     public required string DocA, ShaA, Statute, ShaS, Legacy, LegacySha;
-    public string? StatuteTitle, Section, NodeA, NodeS, PathFrom, ProbeA, ProbeS, StudioDoc, Note, GraphControl;
+    public string? StatuteTitle, Section, NodeA, NodeS, PathFrom, ProbeA, ProbeS, StudioDoc, Note, GraphControl, SoleNeighbourA;
     public string SearchQuery = S3Acc.Query;
     public List<string> Domains = [];
     public JsonObject Baseline = new();
@@ -116,8 +116,21 @@ internal static class S3Acc
         if (s.NodeA is not null)
         {
             var n = await J(rc, $"/api/graph/node?id={E(s.NodeA)}");
-            s.PathFrom = n?["edges"]?.AsArray().Select(e => (string?)e!["from"]?["id"] == s.NodeA ? (string?)e["to"]?["id"] : (string?)e["from"]?["id"])
-                         .FirstOrDefault(x => x is not null && x != s.NodeS);
+            var neighbours = n?["edges"]?.AsArray().Select(e => (string?)e!["from"]?["id"] == s.NodeA ? (string?)e["to"]?["id"] : (string?)e["from"]?["id"])
+                             .Where(x => x is not null && x != s.NodeS).Select(x => x!).Distinct().ToList() ?? [];
+            // C16 MKR-1: the control node must stay attested after E1 and E2 are withdrawn, so pick a neighbour that is
+            // also connected to some node other than E1's and E2's. A neighbour connected ONLY to them is evidence of E1
+            // alone; withdrawal must withhold it too, so it becomes an extra Withheld subject (E1-only neighbour). At the
+            // 290-document scale the first neighbour happened to be shared; at full scale it need not be.
+            foreach (var cand in neighbours.Take(25))
+            {
+                var cn = await J(rc, $"/api/graph/node?id={E(cand)}");
+                bool shared = cn?["edges"]?.AsArray().Any(e => (string?)e!["from"]?["id"] is { } f && (string?)e["to"]?["id"] is { } t
+                                                           && f != s.NodeA && t != s.NodeA && f != s.NodeS && t != s.NodeS) ?? false;
+                if (shared) s.PathFrom ??= cand;
+                else s.SoleNeighbourA ??= cand;
+                if (s.PathFrom is not null && s.SoleNeighbourA is not null) break;
+            }
         }
         foreach (var cand in new[] { legacy }.Concat(controlCandidates ?? []).Where(x => x != docA && x != statute).Distinct().Take(40))
             if ((string?)(await J(rc, $"/api/graph/resolve?doc={E(cand)}"))?["node_id"] is { } cn) { s.GraphControl = cand; s.PathFrom ??= cn; break; }
@@ -303,6 +316,8 @@ internal static class S3Acc
         if (s.GraphControl is not null) await Served("GET /api/graph/resolve", "control " + s.GraphControl, rc, $"/api/graph/resolve?doc={E(s.GraphControl)}");
         if (s.NodeA is not null) await Withheld("GET /api/graph/node", "E1", rc, $"/api/graph/node?id={E(s.NodeA)}");
         if (s.NodeS is not null) await Withheld("GET /api/graph/node", "E2", rc, $"/api/graph/node?id={E(s.NodeS)}");
+        // C16 MKR-1: a node attested only through E1 must be withheld once E1 is withdrawn (no evidence remains)
+        if (s.SoleNeighbourA is not null) await Withheld("GET /api/graph/node", "E1-only neighbour", rc, $"/api/graph/node?id={E(s.SoleNeighbourA)}");
         if (s.PathFrom is not null)
         {
             await Served("GET /api/graph/node", "control", rc, $"/api/graph/node?id={E(s.PathFrom)}");
@@ -591,9 +606,9 @@ internal static class S3Acc
             Stage("stage_tampered_signature", "tampered", "one byte flipped in SHA256SUMS.sig", t2, "MODEL_SIGNATURE");
             var t3 = W("mfile"); File.Delete(Path.Combine(t3, paramsRel));
             Stage("stage_missing_file", "incomplete", "the pack's params.json deleted after signing", t3, "MODEL_INVENTORY");
-            Stage("stage_wrong_model", "incompatible", "pack keyed by another model inside this model's release: matches no installed generation, never used", W("wmodel", new HashEmbedder(S3b.ModelB)), "NOT_USED");
+            Stage("stage_wrong_model", "incompatible", "pack keyed by another model inside this model's release (S4-08: the whole release is refused, no longer staged and silently unused)", W("wmodel", new HashEmbedder(S3b.ModelB)), ModelStaging.PackModelMismatch);
             Stage("stage_wrong_vectors", "incompatible", "vectors of another model labelled with this model (keys match, vectors differ)", W("wvec", new HashEmbedder(ModelReleaseBuilder.ModelSha, 8, noise: 1.0)), "MODEL_VECTOR_PACK");
-            Stage("stage_wrong_dimension", "incompatible", "pack of dimension 16 for an 8-dimension model", W("wdim", new HashEmbedder(ModelReleaseBuilder.ModelSha, 16)), "MODEL_VECTOR_PACK");
+            Stage("stage_wrong_dimension", "incompatible", "pack of dimension 16 for an 8-dimension model", W("wdim", new HashEmbedder(ModelReleaseBuilder.ModelSha, 16)), ModelStaging.PackModelMismatch);
             Stage("stage_wrong_pooling", "incompatible", "params.json records pooling 'cls' (validly signed)", W("wpool", before: dir =>
             {
                 var pp = Path.Combine(dir, paramsRel.Replace('/', Path.DirectorySeparatorChar));
@@ -602,7 +617,7 @@ internal static class S3Acc
                 var km = Path.Combine(dir, "KNOWLEDGE_RELEASE.json"); var m = JsonNode.Parse(File.ReadAllText(km))!.AsObject();
                 foreach (var c in m["components"]!.AsArray()) foreach (var f in c!["files"]!.AsArray()) if ((string?)f!["path"] == paramsRel) f["sha256"] = Sha(b);
                 File.WriteAllText(km, m.ToJsonString());
-            }), "MODEL_VECTOR_PACK");
+            }), ModelStaging.PackModelMismatch);
             Stage("stage_model_self_test_mismatch", "incompatible", "the installed model file is not the pinned one", W("self"), "MODEL_SELFTEST", _ => new HashEmbedder(S3b.ModelB));
             // a release that ships NO vector pack for the generation: staged, but the generation has no verified vectors
             var nov = W("novec", gens: []);
@@ -657,7 +672,9 @@ public partial class S3cRestoreJourneyTests
             checks[name] = detail is null ? ok : new JsonObject { ["ok"] = ok, ["detail"] = detail.Length > 600 ? detail[..600] : detail };
             Assert.True(ok, name + (detail is null ? "" : ": " + detail));
         }
-        var results = new JsonObject { ["acceptance_level"] = "REAL-SAMPLE: real 290-document build (development-signed, S3-A); local host only; not full-corpus", ["checks"] = checks, ["timings_ms"] = timings };
+        // C16 MKR-1: the driver may name the evidence level (e.g. FULL-CORPUS); the journey itself is scale-independent
+        string level = (string?)ctx["acceptance_level"] ?? "REAL-SAMPLE: real 290-document build (development-signed, S3-A); local host only; not full-corpus";
+        var results = new JsonObject { ["acceptance_level"] = level, ["checks"] = checks, ["timings_ms"] = timings };
         var r = S3cPg.Rand();
         string prefix = $"c16s3c_acc{r}_", db = prefix + "real";
         var roles = SiteRoles.For(prefix);
@@ -729,7 +746,7 @@ public partial class S3cRestoreJourneyTests
             sw.Restart();
             web = await Cp1Web.StartAsync(env);
             timings["web_start"] = sw.ElapsedMilliseconds;
-            Check("real_web_adopted_shipped_lexical_index_b04", web.Logged($"search index: adopted the shipped index for {id}"), string.Join("\n", web.Log.Where(l => l.Contains("search index") || l.Contains("text store")).Take(5)));
+            Check("real_web_adopted_shipped_lexical_index_b04", web.Logged($"search index: adopted the shipped index for {id}"), string.Join("\n", web.LogSnapshot().Where(l => l.Contains("search index") || l.Contains("text store")).Take(5)));
             Check("real_route_inventory_startup_self_check", web.Logged("route inventory complete"), null);
             // subjects: a served judgment (E1 doc id), a served statute (E2 copy hash), another served judgment (control)
             var gdir = Path.Combine(site.GenerationsDir, id);

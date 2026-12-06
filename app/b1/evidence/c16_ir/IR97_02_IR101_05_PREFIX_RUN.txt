@@ -1,0 +1,115 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a3611190b0c7752f6
+plugins: anyio-4.16.0
+collected 21 items
+
+app\importer\tests\test_snapshot_binding.py FF.F....FFF.FF               [ 66%]
+app\kbuild\tests\test_snapshot_binding_delta.py FF.F.F.                  [100%]
+
+================================== FAILURES ===================================
+E   AssertionError: a generation was activated from swapped (unvalidated) media
+    assert (None is not None or not True)
+     +  where True = ImportResult(release_id='R13-asr-toy-20900101-f0f0f0f0', activated=True, noop=False, resumed=False, refused_reasons=[]...], 'legacy': [], 'accounting': [], 'accounting_digests': {'declared_sha256': None, 'site_sha256': None}}, staged=False).activated
+E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a3611190b0c7752f6\app\importer\tests\test_snapshot_binding.py:92: AssertionError: a generation was activated from swapped (unvalidated) media
+E   AssertionError: a generation was activated from swapped (unvalidated) media
+    assert (None is not None or not True)
+     +  where True = ImportResult(release_id='R13-asr-toy-20900101-00000001', activated=True, noop=False, resumed=False, refused_reasons=[]...], 'legacy': [], 'accounting': [], 'accounting_digests': {'declared_sha256': None, 'site_sha256': None}}, staged=False).activated
+E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a3611190b0c7752f6\app\importer\tests\test_snapshot_binding.py:92: AssertionError: a generation was activated from swapped (unvalidated) media
+E   AssertionError: generation records a SHA256SUMS digest the signature never covered
+    assert '024464de2f73...9ca80368613ce' == '4448c5ec9731...b8a3949e0f032'
+      
+      - 4448c5ec973115ddb8b0f091a80bf50a173c627f125974c2c69b8a3949e0f032
+      + 024464de2f73bd7f700d2cc9f6f295aab4e66eb8e7a256823089ca80368613ce
+E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a3611190b0c7752f6\app\importer\tests\test_snapshot_binding.py:150: AssertionError: generation records a SHA256SUMS digest the signature never covered
+E   AssertionError: a generation was activated from swapped (unvalidated) media
+    assert (None is not None or not True)
+     +  where True = ImportResult(release_id='R13-asr-toy-20900101-00000002', activated=True, noop=False, resumed=False, refused_reasons=[]...], 'legacy': [], 'accounting': [], 'accounting_digests': {'declared_sha256': None, 'site_sha256': None}}, staged=False).activated
+E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a3611190b0c7752f6\app\importer\tests\test_snapshot_binding.py:92: AssertionError: a generation was activated from swapped (unvalidated) media
+E   AssertionError: unsigned research bytes published
+    assert (not True or b'{"version_i...ge": "9"}]}\n' == b'{"version_i...ge": "1"}]}\n'
+     +  where True = exists()
+     +    where exists = WindowsPath('<TEMP>/pytest-of-<user>/pytest-83/test_post_research_file_swap_i0/site/generations/R13-asr-toy-20900101-00000002/research/a4.jsonl').exists
+      
+      At index 23 diff: b'9' != b'0'
+      Use -v to get more diff)
+E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a3611190b0c7752f6\app\importer\tests\test_snapshot_binding.py:226: AssertionError: unsigned research bytes published
+E   AssertionError: unsigned register bytes published in the generation
+    assert b'{\n   "cont...   }\n   ]\n}' == b'{"contract"...cycle15"}]}\n'
+      
+      At index 1 diff: b'\n' != b'"'
+      Use -v to get more diff
+E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a3611190b0c7752f6\app\importer\tests\test_snapshot_binding.py:249: AssertionError: unsigned register bytes published in the generation
+E   AssertionError: a generation was activated from swapped (unvalidated) media
+    assert (None is not None or not True)
+     +  where True = ImportResult(release_id='R13-asr-toy-20900101-00000002', activated=True, noop=False, resumed=True, refused_reasons=[],...ified={'documents': [], 'derived_text': [], 'candidates': []}, unresolved=[], contract_errors=[], c16={}, staged=False).activated
+E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a3611190b0c7752f6\app\importer\tests\test_snapshot_binding.py:92: AssertionError: a generation was activated from swapped (unvalidated) media
+E   AssertionError: assert 'b03003248028...53f69b989437e' == '22396eb00f32...81b0422ef85a6'
+      
+      - 22396eb00f328d50b0767fb1615c9a9df236fb6da6edcd9940681b0422ef85a6
+      + b030032480281028a0fcb15a39d6f6fd39bad6ce39b4dc1aa5453f69b989437e
+E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a3611190b0c7752f6\app\importer\tests\test_snapshot_binding.py:318: AssertionError: assert 'b03003248028...53f69b989437e' == '22396eb00f32...81b0422ef85a6'
+E   AssertionError: a generation was staged that differs from the signed media: generation.json, release/RELEASE.json
+    assert {'accelerator...ATE"}\n', ...} == {'accelerator...ATE"}\n', ...}
+      
+      Omitting 48 identical items, use -vv to show
+      Differing items:
+      {'generation.json': b'{\n "c16": {\n  "accounting": {\n   "declared_sha256": "2f4e3ad0b872177a17b7f3ca553d656d0587a79d...   "syn-v-withdrawn"\n  ]\n },\n "sums_sha256": "de2485328cac59addc9c249d3a248174783252a6781c8432bdf969ee5f84ccd6"\n}'} != {'generation.json': b'{\n "c16": {\n  "accounting": {\n   "declared_sha256": "2f4e3ad0b872177a17b7f3ca553d656d0587a79d...   "syn-v-withdrawn"\n  ]\n },\n "sums_sha256": "de2485328cac59addc9c249d3a248174783252a6781c8432bdf969ee5f84ccd6"\n}'}
+      {'release/RELEASE.json': b'{\n "...
+      
+      ...Full output truncated, use '-vv' to show
+E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a3611190b0c7752f6\app\kbuild\tests\test_snapshot_binding_delta.py:67: AssertionError: a generation was staged that differs from the signed media: generation.json, release/RELEASE.json
+E   AssertionError: a generation was staged that differs from the signed media: KNOWLEDGE_RELEASE.json, generation.json
+    assert {'accelerator...ATE"}\n', ...} == {'accelerator...ATE"}\n', ...}
+      
+      Omitting 48 identical items, use -vv to show
+      Differing items:
+      {'generation.json': b'{\n "c16": {\n  "accounting": {\n   "declared_sha256": "2f4e3ad0b872177a17b7f3ca553d656d0587a79d...   "syn-v-withdrawn"\n  ]\n },\n "sums_sha256": "de2485328cac59addc9c249d3a248174783252a6781c8432bdf969ee5f84ccd6"\n}'} != {'generation.json': b'{\n "c16": {\n  "accounting": {\n   "declared_sha256": "2f4e3ad0b872177a17b7f3ca553d656d0587a79d...   "syn-v-withdrawn"\n  ]\n },\n "sums_sha256": "de2485328cac59addc9c249d3a248174783252a6781c8432bdf969ee5f84ccd6"\n}'}
+      {'KNOWLEDGE_RELEASE.json': b'{\n...
+      
+      ...Full output truncated, use '-vv' to show
+E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a3611190b0c7752f6\app\kbuild\tests\test_snapshot_binding_delta.py:67: AssertionError: a generation was staged that differs from the signed media: KNOWLEDGE_RELEASE.json, generation.json
+E   AssertionError: a generation was staged that differs from the signed media: derived/02a649748ea4828296306a7ed0bd8edfd61484914d26deb217c72aed5c9a9565.txt, derived/1812cef22804ff9901650b091d44bdf052796a9973e1134edf88e9695bc8b132.txt, derived/26156430d9271f8d51a086e0c29705701a90840a26fe7157834fd150a30a882d.txt, derived/3097e6cb18bc3a8716679df6baf875b5b7dc1e6982de66b0180c9fc67a324840.txt, derived/31889c996a811ce5f8556d3a4f0154bd05dea09132acd8c5e969fdcaa7375374.txt, derived/41
+    assert {'accelerator...ATE"}\n', ...} == {'accelerator...ATE"}\n', ...}
+      
+      Omitting 35 identical items, use -vv to show
+      Differing items:
+      {'generation.json': b'{\n "c16": {\n  "accounting": {\n   "declared_sha256": "2f4e3ad0b872177a17b7f3ca553d656d0587a79d...   "syn-v-withdrawn"\n  ]\n },\n "sums_sha256": "de2485328cac59addc9c249d3a248174783252a6781c8432bdf969ee5f84ccd6"\n}'} != {'generation.json': b'{\n "c16": {\n  "accounting": {\n   "declared_sha256": "2f4e3ad0b872177a17b7f3ca553d656d0587a79d...   "syn-v-withdrawn"\n  ]\n },\n "sums_sha256": "de2485328cac59addc9c249d3a248174783252a6781c8432bdf969ee5f84ccd6"\n}'}
+      {'records/derived_text.jsonl': b...
+      
+      ...Full output truncated, use '-vv' to show
+E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a3611190b0c7752f6\app\kbuild\tests\test_snapshot_binding_delta.py:67: AssertionError: a generation was staged that differs from the signed media: derived/02a649748ea4828296306a7ed0bd8edfd61484914d26deb217c72aed5c9a9565.txt, derived/1812cef22804ff9901650b091d44bdf052796a9973e1134edf88e9695bc8b132.txt, derived/26156430d9271f8d51a086e0c29705701a90840a26fe7157834fd150a30a882d.txt, derived/3097e6cb18bc3a8716679df6baf875b5b7dc1e6982de66b0180c9fc67a324840.txt, derived/31889c996a811ce5f8556d3a4f0154bd05dea09132acd8c5e969fdcaa7375374.txt, derived/41
+E   AssertionError: a generation was staged that differs from the signed media: generation.json, registers/source_accounting.json
+    assert {'accelerator...ATE"}\n', ...} == {'accelerator...ATE"}\n', ...}
+      
+      Omitting 48 identical items, use -vv to show
+      Differing items:
+      {'generation.json': b'{\n "c16": {\n  "accounting": {\n   "declared_sha256": "f87827646fd58e68db42ded8417a393df81839c1...   "syn-v-withdrawn"\n  ]\n },\n "sums_sha256": "de2485328cac59addc9c249d3a248174783252a6781c8432bdf969ee5f84ccd6"\n}'} != {'generation.json': b'{\n "c16": {\n  "accounting": {\n   "declared_sha256": "2f4e3ad0b872177a17b7f3ca553d656d0587a79d...   "syn-v-withdrawn"\n  ]\n },\n "sums_sha256": "de2485328cac59addc9c249d3a248174783252a6781c8432bdf969ee5f84ccd6"\n}'}
+      {'registers/source_accounting.js...
+      
+      ...Full output truncated, use '-vv' to show
+E:\Dot Net Web Development\Mimamsa\.claude\worktrees\agent-a3611190b0c7752f6\app\kbuild\tests\test_snapshot_binding_delta.py:67: AssertionError: a generation was staged that differs from the signed media: generation.json, registers/source_accounting.json
+=================================== PASSES ====================================
+=========================== short test summary info ===========================
+PASSED app/importer/tests/test_snapshot_binding.py::test_post_release_json_swap_is_not_used
+PASSED app/importer/tests/test_snapshot_binding.py::test_post_sums_swap_is_not_used
+PASSED app/importer/tests/test_snapshot_binding.py::test_post_signature_swap_is_never_read_again
+PASSED app/importer/tests/test_snapshot_binding.py::test_pre_signature_swap_is_refused
+PASSED app/importer/tests/test_snapshot_binding.py::test_post_original_swap_fails_closed
+PASSED app/importer/tests/test_snapshot_binding.py::test_noop_from_a_lookalike_has_no_persistent_effect
+PASSED app/kbuild/tests/test_snapshot_binding_delta.py::test_delta_shipped_file_swapped_after_validation
+PASSED app/kbuild/tests/test_snapshot_binding_delta.py::test_base_knowledge_manifest_swapped_after_base_validation
+PASSED app/kbuild/tests/test_snapshot_binding_delta.py::test_static_media_control_is_unchanged
+FAILED app/importer/tests/test_snapshot_binding.py::test_pre_release_json_swap_does_not_reach_generation_metadata
+FAILED app/importer/tests/test_snapshot_binding.py::test_inside_validator_release_json_swap_cannot_bypass_downgrade
+FAILED app/importer/tests/test_snapshot_binding.py::test_pre_sums_swap_does_not_reach_generation_metadata
+FAILED app/importer/tests/test_snapshot_binding.py::test_post_text_swap_fails_closed
+FAILED app/importer/tests/test_snapshot_binding.py::test_post_research_file_swap_is_not_published
+FAILED app/importer/tests/test_snapshot_binding.py::test_post_c16_register_swap_is_not_published
+FAILED app/importer/tests/test_snapshot_binding.py::test_resume_requires_the_signed_bundle
+FAILED app/importer/tests/test_snapshot_binding.py::test_resume_identity_is_the_validated_one
+FAILED app/kbuild/tests/test_snapshot_binding_delta.py::test_delta_release_json_swapped_after_validation
+FAILED app/kbuild/tests/test_snapshot_binding_delta.py::test_delta_sums_and_knowledge_manifest_swapped_after_validation
+FAILED app/kbuild/tests/test_snapshot_binding_delta.py::test_base_release_json_swapped_after_base_validation
+FAILED app/kbuild/tests/test_snapshot_binding_delta.py::test_applied_state_file_swapped_after_state_validation
+=================== 12 failed, 9 passed in 71.78s (0:01:11) ===================

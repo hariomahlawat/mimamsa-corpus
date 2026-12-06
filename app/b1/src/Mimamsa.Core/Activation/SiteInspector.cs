@@ -64,10 +64,13 @@ public sealed class SiteInspector
     /// verified with verified vectors for it. Serving is checked separately by the participant.
     public bool SemanticSearchEnabled() => SemanticSearchEnabled(Site.ReadPointer("KNOWLEDGE"), Site.ReadPointer("MODELS"));
 
-    public bool SemanticSearchEnabled(string? knowledge, string? models)
+    public bool SemanticSearchEnabled(string? knowledge, string? models) => SemanticSearchEnabled(Catalog, knowledge, models);
+
+    /// The same rule for any catalogue (C16-IR97-01: the web's slot binding applies exactly this rule).
+    public static bool SemanticSearchEnabled(GenerationCatalog cat, string? knowledge, string? models)
     {
-        if (knowledge is null || Catalog.IsLexicalOnly(knowledge)) return false;
-        var model = Catalog.Model(models);
+        if (knowledge is null || cat.IsLexicalOnly(knowledge)) return false;
+        var model = cat.Model(models);
         return model is { Verified: true } && model.VectorsFor.Contains(knowledge);
     }
 }
