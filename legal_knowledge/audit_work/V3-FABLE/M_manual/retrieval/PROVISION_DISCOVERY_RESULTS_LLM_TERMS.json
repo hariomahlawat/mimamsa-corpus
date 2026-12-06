@@ -1,0 +1,3169 @@
+{
+ "note": "Development measurement on 36 author-written questions. Gold is the author's core list; not legally reviewed. Recall is over gold elements. No parameter tuned. Private manual text was read by the index and is not reproduced here.",
+ "query_expansion": true,
+ "embedding_model": "sentence-transformers/all-MiniLM-L6-v2 (general-purpose English, local, not legal-tuned)",
+ "candidate_provisions": 410,
+ "printed_cross_reference_edges": 1127,
+ "all_questions": {
+  "HELD_ONLY": {
+   "questions": 36,
+   "gold_elements": 122,
+   "recall@5": 0.426,
+   "recall@10": 0.516,
+   "recall@20": 0.549,
+   "mrr_first_gold": 0.708,
+   "all_gold_in_top20": 10
+  },
+  "LEX_LAW": {
+   "questions": 36,
+   "gold_elements": 122,
+   "recall@5": 0.631,
+   "recall@10": 0.746,
+   "recall@20": 0.861,
+   "mrr_first_gold": 0.962,
+   "all_gold_in_top20": 26
+  },
+  "LEX_LAW_NOTES": {
+   "questions": 36,
+   "gold_elements": 122,
+   "recall@5": 0.623,
+   "recall@10": 0.77,
+   "recall@20": 0.861,
+   "mrr_first_gold": 0.926,
+   "all_gold_in_top20": 25
+  },
+  "STAGE_LEX": {
+   "questions": 36,
+   "gold_elements": 122,
+   "recall@5": 0.41,
+   "recall@10": 0.5,
+   "recall@20": 0.525,
+   "mrr_first_gold": 0.629,
+   "all_gold_in_top20": 11
+  },
+  "GRAPH(LEX_LAW_NOTES)": {
+   "questions": 36,
+   "gold_elements": 122,
+   "recall@5": 0.459,
+   "recall@10": 0.582,
+   "recall@20": 0.787,
+   "mrr_first_gold": 0.674,
+   "all_gold_in_top20": 20
+  },
+  "RRF(LEX_LAW_NOTES,STAGE_LEX)": {
+   "questions": 36,
+   "gold_elements": 122,
+   "recall@5": 0.484,
+   "recall@10": 0.615,
+   "recall@20": 0.828,
+   "mrr_first_gold": 0.761,
+   "all_gold_in_top20": 22
+  },
+  "SEM_LAW": {
+   "questions": 36,
+   "gold_elements": 122,
+   "recall@5": 0.484,
+   "recall@10": 0.582,
+   "recall@20": 0.68,
+   "mrr_first_gold": 0.797,
+   "all_gold_in_top20": 15
+  },
+  "SEM_LAW_NOTES": {
+   "questions": 36,
+   "gold_elements": 122,
+   "recall@5": 0.492,
+   "recall@10": 0.615,
+   "recall@20": 0.73,
+   "mrr_first_gold": 0.793,
+   "all_gold_in_top20": 18
+  },
+  "STAGE_SEM": {
+   "questions": 36,
+   "gold_elements": 122,
+   "recall@5": 0.295,
+   "recall@10": 0.377,
+   "recall@20": 0.402,
+   "mrr_first_gold": 0.495,
+   "all_gold_in_top20": 7
+  },
+  "RRF(LEX_LAW,SEM_LAW)": {
+   "questions": 36,
+   "gold_elements": 122,
+   "recall@5": 0.582,
+   "recall@10": 0.721,
+   "recall@20": 0.861,
+   "mrr_first_gold": 0.954,
+   "all_gold_in_top20": 24
+  },
+  "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES)": {
+   "questions": 36,
+   "gold_elements": 122,
+   "recall@5": 0.598,
+   "recall@10": 0.73,
+   "recall@20": 0.861,
+   "mrr_first_gold": 0.926,
+   "all_gold_in_top20": 24
+  },
+  "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX)": {
+   "questions": 36,
+   "gold_elements": 122,
+   "recall@5": 0.484,
+   "recall@10": 0.664,
+   "recall@20": 0.877,
+   "mrr_first_gold": 0.8,
+   "all_gold_in_top20": 24
+  },
+  "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX,STAGE_SEM)": {
+   "questions": 36,
+   "gold_elements": 122,
+   "recall@5": 0.426,
+   "recall@10": 0.598,
+   "recall@20": 0.811,
+   "mrr_first_gold": 0.746,
+   "all_gold_in_top20": 21
+  },
+  "GRAPH(RRF3)": {
+   "questions": 36,
+   "gold_elements": 122,
+   "recall@5": 0.361,
+   "recall@10": 0.475,
+   "recall@20": 0.672,
+   "mrr_first_gold": 0.522,
+   "all_gold_in_top20": 15
+  }
+ },
+ "original_12": {
+  "HELD_ONLY": {
+   "questions": 12,
+   "gold_elements": 61,
+   "recall@5": 0.328,
+   "recall@10": 0.459,
+   "recall@20": 0.508,
+   "mrr_first_gold": 0.75,
+   "all_gold_in_top20": 1
+  },
+  "LEX_LAW": {
+   "questions": 12,
+   "gold_elements": 61,
+   "recall@5": 0.459,
+   "recall@10": 0.59,
+   "recall@20": 0.754,
+   "mrr_first_gold": 0.927,
+   "all_gold_in_top20": 4
+  },
+  "LEX_LAW_NOTES": {
+   "questions": 12,
+   "gold_elements": 61,
+   "recall@5": 0.541,
+   "recall@10": 0.639,
+   "recall@20": 0.77,
+   "mrr_first_gold": 0.944,
+   "all_gold_in_top20": 4
+  },
+  "STAGE_LEX": {
+   "questions": 12,
+   "gold_elements": 61,
+   "recall@5": 0.328,
+   "recall@10": 0.443,
+   "recall@20": 0.475,
+   "mrr_first_gold": 0.74,
+   "all_gold_in_top20": 0
+  },
+  "GRAPH(LEX_LAW_NOTES)": {
+   "questions": 12,
+   "gold_elements": 61,
+   "recall@5": 0.426,
+   "recall@10": 0.541,
+   "recall@20": 0.738,
+   "mrr_first_gold": 0.694,
+   "all_gold_in_top20": 4
+  },
+  "RRF(LEX_LAW_NOTES,STAGE_LEX)": {
+   "questions": 12,
+   "gold_elements": 61,
+   "recall@5": 0.426,
+   "recall@10": 0.59,
+   "recall@20": 0.738,
+   "mrr_first_gold": 0.788,
+   "all_gold_in_top20": 2
+  },
+  "SEM_LAW": {
+   "questions": 12,
+   "gold_elements": 61,
+   "recall@5": 0.311,
+   "recall@10": 0.41,
+   "recall@20": 0.525,
+   "mrr_first_gold": 0.732,
+   "all_gold_in_top20": 0
+  },
+  "SEM_LAW_NOTES": {
+   "questions": 12,
+   "gold_elements": 61,
+   "recall@5": 0.328,
+   "recall@10": 0.443,
+   "recall@20": 0.59,
+   "mrr_first_gold": 0.772,
+   "all_gold_in_top20": 1
+  },
+  "STAGE_SEM": {
+   "questions": 12,
+   "gold_elements": 61,
+   "recall@5": 0.246,
+   "recall@10": 0.361,
+   "recall@20": 0.393,
+   "mrr_first_gold": 0.408,
+   "all_gold_in_top20": 1
+  },
+  "RRF(LEX_LAW,SEM_LAW)": {
+   "questions": 12,
+   "gold_elements": 61,
+   "recall@5": 0.393,
+   "recall@10": 0.59,
+   "recall@20": 0.77,
+   "mrr_first_gold": 0.903,
+   "all_gold_in_top20": 3
+  },
+  "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES)": {
+   "questions": 12,
+   "gold_elements": 61,
+   "recall@5": 0.475,
+   "recall@10": 0.607,
+   "recall@20": 0.787,
+   "mrr_first_gold": 0.903,
+   "all_gold_in_top20": 3
+  },
+  "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX)": {
+   "questions": 12,
+   "gold_elements": 61,
+   "recall@5": 0.41,
+   "recall@10": 0.59,
+   "recall@20": 0.82,
+   "mrr_first_gold": 0.767,
+   "all_gold_in_top20": 4
+  },
+  "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX,STAGE_SEM)": {
+   "questions": 12,
+   "gold_elements": 61,
+   "recall@5": 0.344,
+   "recall@10": 0.623,
+   "recall@20": 0.754,
+   "mrr_first_gold": 0.765,
+   "all_gold_in_top20": 3
+  },
+  "GRAPH(RRF3)": {
+   "questions": 12,
+   "gold_elements": 61,
+   "recall@5": 0.328,
+   "recall@10": 0.426,
+   "recall@20": 0.574,
+   "mrr_first_gold": 0.57,
+   "all_gold_in_top20": 1
+  }
+ },
+ "new_24": {
+  "HELD_ONLY": {
+   "questions": 24,
+   "gold_elements": 61,
+   "recall@5": 0.525,
+   "recall@10": 0.574,
+   "recall@20": 0.59,
+   "mrr_first_gold": 0.688,
+   "all_gold_in_top20": 9
+  },
+  "LEX_LAW": {
+   "questions": 24,
+   "gold_elements": 61,
+   "recall@5": 0.803,
+   "recall@10": 0.902,
+   "recall@20": 0.967,
+   "mrr_first_gold": 0.979,
+   "all_gold_in_top20": 22
+  },
+  "LEX_LAW_NOTES": {
+   "questions": 24,
+   "gold_elements": 61,
+   "recall@5": 0.705,
+   "recall@10": 0.902,
+   "recall@20": 0.951,
+   "mrr_first_gold": 0.917,
+   "all_gold_in_top20": 21
+  },
+  "STAGE_LEX": {
+   "questions": 24,
+   "gold_elements": 61,
+   "recall@5": 0.492,
+   "recall@10": 0.557,
+   "recall@20": 0.574,
+   "mrr_first_gold": 0.574,
+   "all_gold_in_top20": 11
+  },
+  "GRAPH(LEX_LAW_NOTES)": {
+   "questions": 24,
+   "gold_elements": 61,
+   "recall@5": 0.492,
+   "recall@10": 0.623,
+   "recall@20": 0.836,
+   "mrr_first_gold": 0.663,
+   "all_gold_in_top20": 16
+  },
+  "RRF(LEX_LAW_NOTES,STAGE_LEX)": {
+   "questions": 24,
+   "gold_elements": 61,
+   "recall@5": 0.541,
+   "recall@10": 0.639,
+   "recall@20": 0.918,
+   "mrr_first_gold": 0.748,
+   "all_gold_in_top20": 20
+  },
+  "SEM_LAW": {
+   "questions": 24,
+   "gold_elements": 61,
+   "recall@5": 0.656,
+   "recall@10": 0.754,
+   "recall@20": 0.836,
+   "mrr_first_gold": 0.83,
+   "all_gold_in_top20": 15
+  },
+  "SEM_LAW_NOTES": {
+   "questions": 24,
+   "gold_elements": 61,
+   "recall@5": 0.656,
+   "recall@10": 0.787,
+   "recall@20": 0.869,
+   "mrr_first_gold": 0.804,
+   "all_gold_in_top20": 17
+  },
+  "STAGE_SEM": {
+   "questions": 24,
+   "gold_elements": 61,
+   "recall@5": 0.344,
+   "recall@10": 0.393,
+   "recall@20": 0.41,
+   "mrr_first_gold": 0.539,
+   "all_gold_in_top20": 6
+  },
+  "RRF(LEX_LAW,SEM_LAW)": {
+   "questions": 24,
+   "gold_elements": 61,
+   "recall@5": 0.77,
+   "recall@10": 0.852,
+   "recall@20": 0.951,
+   "mrr_first_gold": 0.979,
+   "all_gold_in_top20": 21
+  },
+  "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES)": {
+   "questions": 24,
+   "gold_elements": 61,
+   "recall@5": 0.721,
+   "recall@10": 0.852,
+   "recall@20": 0.934,
+   "mrr_first_gold": 0.938,
+   "all_gold_in_top20": 21
+  },
+  "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX)": {
+   "questions": 24,
+   "gold_elements": 61,
+   "recall@5": 0.557,
+   "recall@10": 0.738,
+   "recall@20": 0.934,
+   "mrr_first_gold": 0.816,
+   "all_gold_in_top20": 20
+  },
+  "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX,STAGE_SEM)": {
+   "questions": 24,
+   "gold_elements": 61,
+   "recall@5": 0.508,
+   "recall@10": 0.574,
+   "recall@20": 0.869,
+   "mrr_first_gold": 0.737,
+   "all_gold_in_top20": 18
+  },
+  "GRAPH(RRF3)": {
+   "questions": 24,
+   "gold_elements": 61,
+   "recall@5": 0.393,
+   "recall@10": 0.525,
+   "recall@20": 0.77,
+   "mrr_first_gold": 0.498,
+   "all_gold_in_top20": 14
+  }
+ },
+ "army_act_gold_only": {
+  "HELD_ONLY": {
+   "questions": 27,
+   "gold_elements": 78,
+   "recall@5": 0.667,
+   "recall@10": 0.808,
+   "recall@20": 0.859,
+   "mrr_first_gold": 0.944,
+   "all_gold_in_top20": 20
+  },
+  "LEX_LAW": {
+   "questions": 27,
+   "gold_elements": 78,
+   "recall@5": 0.577,
+   "recall@10": 0.731,
+   "recall@20": 0.833,
+   "mrr_first_gold": 0.872,
+   "all_gold_in_top20": 19
+  },
+  "LEX_LAW_NOTES": {
+   "questions": 27,
+   "gold_elements": 78,
+   "recall@5": 0.628,
+   "recall@10": 0.782,
+   "recall@20": 0.859,
+   "mrr_first_gold": 0.849,
+   "all_gold_in_top20": 20
+  },
+  "STAGE_LEX": {
+   "questions": 27,
+   "gold_elements": 78,
+   "recall@5": 0.41,
+   "recall@10": 0.513,
+   "recall@20": 0.526,
+   "mrr_first_gold": 0.552,
+   "all_gold_in_top20": 7
+  },
+  "GRAPH(LEX_LAW_NOTES)": {
+   "questions": 27,
+   "gold_elements": 78,
+   "recall@5": 0.462,
+   "recall@10": 0.603,
+   "recall@20": 0.744,
+   "mrr_first_gold": 0.635,
+   "all_gold_in_top20": 14
+  },
+  "RRF(LEX_LAW_NOTES,STAGE_LEX)": {
+   "questions": 27,
+   "gold_elements": 78,
+   "recall@5": 0.474,
+   "recall@10": 0.615,
+   "recall@20": 0.808,
+   "mrr_first_gold": 0.689,
+   "all_gold_in_top20": 16
+  },
+  "SEM_LAW": {
+   "questions": 27,
+   "gold_elements": 78,
+   "recall@5": 0.474,
+   "recall@10": 0.577,
+   "recall@20": 0.679,
+   "mrr_first_gold": 0.656,
+   "all_gold_in_top20": 13
+  },
+  "SEM_LAW_NOTES": {
+   "questions": 27,
+   "gold_elements": 78,
+   "recall@5": 0.5,
+   "recall@10": 0.628,
+   "recall@20": 0.718,
+   "mrr_first_gold": 0.681,
+   "all_gold_in_top20": 14
+  },
+  "STAGE_SEM": {
+   "questions": 27,
+   "gold_elements": 78,
+   "recall@5": 0.282,
+   "recall@10": 0.385,
+   "recall@20": 0.423,
+   "mrr_first_gold": 0.403,
+   "all_gold_in_top20": 5
+  },
+  "RRF(LEX_LAW,SEM_LAW)": {
+   "questions": 27,
+   "gold_elements": 78,
+   "recall@5": 0.577,
+   "recall@10": 0.705,
+   "recall@20": 0.833,
+   "mrr_first_gold": 0.852,
+   "all_gold_in_top20": 19
+  },
+  "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES)": {
+   "questions": 27,
+   "gold_elements": 78,
+   "recall@5": 0.628,
+   "recall@10": 0.731,
+   "recall@20": 0.846,
+   "mrr_first_gold": 0.853,
+   "all_gold_in_top20": 18
+  },
+  "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX)": {
+   "questions": 27,
+   "gold_elements": 78,
+   "recall@5": 0.474,
+   "recall@10": 0.667,
+   "recall@20": 0.859,
+   "mrr_first_gold": 0.74,
+   "all_gold_in_top20": 18
+  },
+  "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX,STAGE_SEM)": {
+   "questions": 27,
+   "gold_elements": 78,
+   "recall@5": 0.462,
+   "recall@10": 0.615,
+   "recall@20": 0.782,
+   "mrr_first_gold": 0.671,
+   "all_gold_in_top20": 15
+  },
+  "GRAPH(RRF3)": {
+   "questions": 27,
+   "gold_elements": 78,
+   "recall@5": 0.333,
+   "recall@10": 0.487,
+   "recall@20": 0.641,
+   "mrr_first_gold": 0.459,
+   "all_gold_in_top20": 11
+  }
+ },
+ "army_rules_gold_only": {
+  "HELD_ONLY": {
+   "questions": 25,
+   "gold_elements": 44,
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "recall@20": 0.0,
+   "mrr_first_gold": 0.0,
+   "all_gold_in_top20": 0
+  },
+  "LEX_LAW": {
+   "questions": 25,
+   "gold_elements": 44,
+   "recall@5": 0.727,
+   "recall@10": 0.773,
+   "recall@20": 0.909,
+   "mrr_first_gold": 0.63,
+   "all_gold_in_top20": 22
+  },
+  "LEX_LAW_NOTES": {
+   "questions": 25,
+   "gold_elements": 44,
+   "recall@5": 0.614,
+   "recall@10": 0.75,
+   "recall@20": 0.864,
+   "mrr_first_gold": 0.604,
+   "all_gold_in_top20": 19
+  },
+  "STAGE_LEX": {
+   "questions": 25,
+   "gold_elements": 44,
+   "recall@5": 0.409,
+   "recall@10": 0.477,
+   "recall@20": 0.523,
+   "mrr_first_gold": 0.456,
+   "all_gold_in_top20": 12
+  },
+  "GRAPH(LEX_LAW_NOTES)": {
+   "questions": 25,
+   "gold_elements": 44,
+   "recall@5": 0.455,
+   "recall@10": 0.545,
+   "recall@20": 0.864,
+   "mrr_first_gold": 0.482,
+   "all_gold_in_top20": 20
+  },
+  "RRF(LEX_LAW_NOTES,STAGE_LEX)": {
+   "questions": 25,
+   "gold_elements": 44,
+   "recall@5": 0.5,
+   "recall@10": 0.614,
+   "recall@20": 0.864,
+   "mrr_first_gold": 0.51,
+   "all_gold_in_top20": 20
+  },
+  "SEM_LAW": {
+   "questions": 25,
+   "gold_elements": 44,
+   "recall@5": 0.5,
+   "recall@10": 0.591,
+   "recall@20": 0.682,
+   "mrr_first_gold": 0.525,
+   "all_gold_in_top20": 13
+  },
+  "SEM_LAW_NOTES": {
+   "questions": 25,
+   "gold_elements": 44,
+   "recall@5": 0.477,
+   "recall@10": 0.591,
+   "recall@20": 0.75,
+   "mrr_first_gold": 0.517,
+   "all_gold_in_top20": 16
+  },
+  "STAGE_SEM": {
+   "questions": 25,
+   "gold_elements": 44,
+   "recall@5": 0.318,
+   "recall@10": 0.364,
+   "recall@20": 0.364,
+   "mrr_first_gold": 0.365,
+   "all_gold_in_top20": 8
+  },
+  "RRF(LEX_LAW,SEM_LAW)": {
+   "questions": 25,
+   "gold_elements": 44,
+   "recall@5": 0.591,
+   "recall@10": 0.75,
+   "recall@20": 0.909,
+   "mrr_first_gold": 0.579,
+   "all_gold_in_top20": 21
+  },
+  "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES)": {
+   "questions": 25,
+   "gold_elements": 44,
+   "recall@5": 0.545,
+   "recall@10": 0.727,
+   "recall@20": 0.886,
+   "mrr_first_gold": 0.558,
+   "all_gold_in_top20": 20
+  },
+  "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX)": {
+   "questions": 25,
+   "gold_elements": 44,
+   "recall@5": 0.5,
+   "recall@10": 0.659,
+   "recall@20": 0.909,
+   "mrr_first_gold": 0.52,
+   "all_gold_in_top20": 22
+  },
+  "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX,STAGE_SEM)": {
+   "questions": 25,
+   "gold_elements": 44,
+   "recall@5": 0.364,
+   "recall@10": 0.568,
+   "recall@20": 0.864,
+   "mrr_first_gold": 0.483,
+   "all_gold_in_top20": 20
+  },
+  "GRAPH(RRF3)": {
+   "questions": 25,
+   "gold_elements": 44,
+   "recall@5": 0.409,
+   "recall@10": 0.455,
+   "recall@20": 0.727,
+   "mrr_first_gold": 0.435,
+   "all_gold_in_top20": 17
+  }
+ },
+ "by_area_recall@10": {
+  "administrative_discharge": {
+   "HELD_ONLY": 0.583,
+   "LEX_LAW": 0.75,
+   "LEX_LAW_NOTES": 0.917,
+   "STAGE_LEX": 0.083,
+   "GRAPH(LEX_LAW_NOTES)": 0.75,
+   "RRF(LEX_LAW_NOTES,STAGE_LEX)": 0.167,
+   "SEM_LAW": 0.583,
+   "SEM_LAW_NOTES": 0.667,
+   "STAGE_SEM": 0.083,
+   "RRF(LEX_LAW,SEM_LAW)": 0.75,
+   "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES)": 0.833,
+   "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX)": 0.333,
+   "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX,STAGE_SEM)": 0.167,
+   "GRAPH(RRF3)": 0.417
+  },
+  "arrest_custody": {
+   "HELD_ONLY": 0.7,
+   "LEX_LAW": 0.9,
+   "LEX_LAW_NOTES": 1.0,
+   "STAGE_LEX": 0.7,
+   "GRAPH(LEX_LAW_NOTES)": 0.6,
+   "RRF(LEX_LAW_NOTES,STAGE_LEX)": 1.0,
+   "SEM_LAW": 0.8,
+   "SEM_LAW_NOTES": 0.9,
+   "STAGE_SEM": 0.8,
+   "RRF(LEX_LAW,SEM_LAW)": 0.9,
+   "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES)": 1.0,
+   "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX)": 1.0,
+   "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX,STAGE_SEM)": 0.8,
+   "GRAPH(RRF3)": 0.6
+  },
+  "court_of_inquiry": {
+   "HELD_ONLY": 0.3,
+   "LEX_LAW": 0.8,
+   "LEX_LAW_NOTES": 0.7,
+   "STAGE_LEX": 0.2,
+   "GRAPH(LEX_LAW_NOTES)": 0.55,
+   "RRF(LEX_LAW_NOTES,STAGE_LEX)": 0.5,
+   "SEM_LAW": 0.6,
+   "SEM_LAW_NOTES": 0.55,
+   "STAGE_SEM": 0.2,
+   "RRF(LEX_LAW,SEM_LAW)": 0.75,
+   "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES)": 0.65,
+   "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX)": 0.6,
+   "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX,STAGE_SEM)": 0.45,
+   "GRAPH(RRF3)": 0.15
+  },
+  "hearing_summary_of_evidence": {
+   "HELD_ONLY": 0.0,
+   "LEX_LAW": 0.818,
+   "LEX_LAW_NOTES": 0.818,
+   "STAGE_LEX": 0.545,
+   "GRAPH(LEX_LAW_NOTES)": 0.455,
+   "RRF(LEX_LAW_NOTES,STAGE_LEX)": 0.545,
+   "SEM_LAW": 0.727,
+   "SEM_LAW_NOTES": 0.818,
+   "STAGE_SEM": 0.455,
+   "RRF(LEX_LAW,SEM_LAW)": 0.818,
+   "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES)": 0.818,
+   "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX)": 0.636,
+   "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX,STAGE_SEM)": 0.545,
+   "GRAPH(RRF3)": 0.455
+  },
+  "limitation_jurisdiction": {
+   "HELD_ONLY": 0.857,
+   "LEX_LAW": 0.905,
+   "LEX_LAW_NOTES": 0.905,
+   "STAGE_LEX": 0.619,
+   "GRAPH(LEX_LAW_NOTES)": 0.714,
+   "RRF(LEX_LAW_NOTES,STAGE_LEX)": 0.762,
+   "SEM_LAW": 0.667,
+   "SEM_LAW_NOTES": 0.667,
+   "STAGE_SEM": 0.333,
+   "RRF(LEX_LAW,SEM_LAW)": 0.905,
+   "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES)": 0.81,
+   "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX)": 0.81,
+   "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX,STAGE_SEM)": 0.714,
+   "GRAPH(RRF3)": 0.619
+  },
+  "summary_court_martial": {
+   "HELD_ONLY": 0.556,
+   "LEX_LAW": 0.722,
+   "LEX_LAW_NOTES": 0.778,
+   "STAGE_LEX": 0.778,
+   "GRAPH(LEX_LAW_NOTES)": 0.667,
+   "RRF(LEX_LAW_NOTES,STAGE_LEX)": 0.778,
+   "SEM_LAW": 0.556,
+   "SEM_LAW_NOTES": 0.611,
+   "STAGE_SEM": 0.444,
+   "RRF(LEX_LAW,SEM_LAW)": 0.722,
+   "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES)": 0.833,
+   "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX)": 0.778,
+   "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX,STAGE_SEM)": 0.833,
+   "GRAPH(RRF3)": 0.5
+  },
+  "summary_powers": {
+   "HELD_ONLY": 0.5,
+   "LEX_LAW": 0.533,
+   "LEX_LAW_NOTES": 0.567,
+   "STAGE_LEX": 0.533,
+   "GRAPH(LEX_LAW_NOTES)": 0.433,
+   "RRF(LEX_LAW_NOTES,STAGE_LEX)": 0.567,
+   "SEM_LAW": 0.4,
+   "SEM_LAW_NOTES": 0.433,
+   "STAGE_SEM": 0.433,
+   "RRF(LEX_LAW,SEM_LAW)": 0.467,
+   "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES)": 0.5,
+   "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX)": 0.567,
+   "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX,STAGE_SEM)": 0.6,
+   "GRAPH(RRF3)": 0.567
+  }
+ },
+ "independent_gold_core": {
+  "HELD_ONLY": {
+   "questions": 36,
+   "gold_elements": 73,
+   "recall@5": 0.534,
+   "recall@10": 0.589,
+   "recall@20": 0.589,
+   "mrr_first_gold": 0.694,
+   "all_gold_in_top20": 14
+  },
+  "LEX_LAW": {
+   "questions": 36,
+   "gold_elements": 73,
+   "recall@5": 0.795,
+   "recall@10": 0.918,
+   "recall@20": 0.959,
+   "mrr_first_gold": 0.948,
+   "all_gold_in_top20": 33
+  },
+  "LEX_LAW_NOTES": {
+   "questions": 36,
+   "gold_elements": 73,
+   "recall@5": 0.781,
+   "recall@10": 0.89,
+   "recall@20": 0.945,
+   "mrr_first_gold": 0.907,
+   "all_gold_in_top20": 32
+  },
+  "STAGE_LEX": {
+   "questions": 36,
+   "gold_elements": 73,
+   "recall@5": 0.466,
+   "recall@10": 0.562,
+   "recall@20": 0.589,
+   "mrr_first_gold": 0.546,
+   "all_gold_in_top20": 17
+  },
+  "GRAPH(LEX_LAW_NOTES)": {
+   "questions": 36,
+   "gold_elements": 73,
+   "recall@5": 0.493,
+   "recall@10": 0.603,
+   "recall@20": 0.767,
+   "mrr_first_gold": 0.545,
+   "all_gold_in_top20": 24
+  },
+  "RRF(LEX_LAW_NOTES,STAGE_LEX)": {
+   "questions": 36,
+   "gold_elements": 73,
+   "recall@5": 0.575,
+   "recall@10": 0.712,
+   "recall@20": 0.918,
+   "mrr_first_gold": 0.687,
+   "all_gold_in_top20": 31
+  },
+  "SEM_LAW": {
+   "questions": 36,
+   "gold_elements": 73,
+   "recall@5": 0.658,
+   "recall@10": 0.74,
+   "recall@20": 0.849,
+   "mrr_first_gold": 0.736,
+   "all_gold_in_top20": 26
+  },
+  "SEM_LAW_NOTES": {
+   "questions": 36,
+   "gold_elements": 73,
+   "recall@5": 0.699,
+   "recall@10": 0.822,
+   "recall@20": 0.904,
+   "mrr_first_gold": 0.744,
+   "all_gold_in_top20": 30
+  },
+  "STAGE_SEM": {
+   "questions": 36,
+   "gold_elements": 73,
+   "recall@5": 0.301,
+   "recall@10": 0.452,
+   "recall@20": 0.466,
+   "mrr_first_gold": 0.374,
+   "all_gold_in_top20": 11
+  },
+  "RRF(LEX_LAW,SEM_LAW)": {
+   "questions": 36,
+   "gold_elements": 73,
+   "recall@5": 0.767,
+   "recall@10": 0.877,
+   "recall@20": 0.945,
+   "mrr_first_gold": 0.905,
+   "all_gold_in_top20": 33
+  },
+  "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES)": {
+   "questions": 36,
+   "gold_elements": 73,
+   "recall@5": 0.781,
+   "recall@10": 0.89,
+   "recall@20": 0.945,
+   "mrr_first_gold": 0.891,
+   "all_gold_in_top20": 33
+  },
+  "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX)": {
+   "questions": 36,
+   "gold_elements": 73,
+   "recall@5": 0.603,
+   "recall@10": 0.795,
+   "recall@20": 0.959,
+   "mrr_first_gold": 0.769,
+   "all_gold_in_top20": 33
+  },
+  "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX,STAGE_SEM)": {
+   "questions": 36,
+   "gold_elements": 73,
+   "recall@5": 0.548,
+   "recall@10": 0.671,
+   "recall@20": 0.918,
+   "mrr_first_gold": 0.629,
+   "all_gold_in_top20": 30
+  },
+  "GRAPH(RRF3)": {
+   "questions": 36,
+   "gold_elements": 73,
+   "recall@5": 0.384,
+   "recall@10": 0.507,
+   "recall@20": 0.753,
+   "mrr_first_gold": 0.396,
+   "all_gold_in_top20": 22
+  }
+ },
+ "intersection_gold": {
+  "HELD_ONLY": {
+   "questions": 36,
+   "gold_elements": 105,
+   "recall@5": 0.467,
+   "recall@10": 0.552,
+   "recall@20": 0.571,
+   "mrr_first_gold": 0.708,
+   "all_gold_in_top20": 11
+  },
+  "LEX_LAW": {
+   "questions": 36,
+   "gold_elements": 105,
+   "recall@5": 0.705,
+   "recall@10": 0.829,
+   "recall@20": 0.924,
+   "mrr_first_gold": 0.962,
+   "all_gold_in_top20": 29
+  },
+  "LEX_LAW_NOTES": {
+   "questions": 36,
+   "gold_elements": 105,
+   "recall@5": 0.695,
+   "recall@10": 0.848,
+   "recall@20": 0.914,
+   "mrr_first_gold": 0.926,
+   "all_gold_in_top20": 28
+  },
+  "STAGE_LEX": {
+   "questions": 36,
+   "gold_elements": 105,
+   "recall@5": 0.438,
+   "recall@10": 0.533,
+   "recall@20": 0.552,
+   "mrr_first_gold": 0.588,
+   "all_gold_in_top20": 13
+  },
+  "GRAPH(LEX_LAW_NOTES)": {
+   "questions": 36,
+   "gold_elements": 105,
+   "recall@5": 0.505,
+   "recall@10": 0.61,
+   "recall@20": 0.819,
+   "mrr_first_gold": 0.653,
+   "all_gold_in_top20": 23
+  },
+  "RRF(LEX_LAW_NOTES,STAGE_LEX)": {
+   "questions": 36,
+   "gold_elements": 105,
+   "recall@5": 0.543,
+   "recall@10": 0.667,
+   "recall@20": 0.876,
+   "mrr_first_gold": 0.737,
+   "all_gold_in_top20": 26
+  },
+  "SEM_LAW": {
+   "questions": 36,
+   "gold_elements": 105,
+   "recall@5": 0.552,
+   "recall@10": 0.667,
+   "recall@20": 0.771,
+   "mrr_first_gold": 0.797,
+   "all_gold_in_top20": 21
+  },
+  "SEM_LAW_NOTES": {
+   "questions": 36,
+   "gold_elements": 105,
+   "recall@5": 0.571,
+   "recall@10": 0.705,
+   "recall@20": 0.829,
+   "mrr_first_gold": 0.793,
+   "all_gold_in_top20": 23
+  },
+  "STAGE_SEM": {
+   "questions": 36,
+   "gold_elements": 105,
+   "recall@5": 0.314,
+   "recall@10": 0.41,
+   "recall@20": 0.419,
+   "mrr_first_gold": 0.488,
+   "all_gold_in_top20": 8
+  },
+  "RRF(LEX_LAW,SEM_LAW)": {
+   "questions": 36,
+   "gold_elements": 105,
+   "recall@5": 0.667,
+   "recall@10": 0.81,
+   "recall@20": 0.943,
+   "mrr_first_gold": 0.954,
+   "all_gold_in_top20": 31
+  },
+  "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES)": {
+   "questions": 36,
+   "gold_elements": 105,
+   "recall@5": 0.686,
+   "recall@10": 0.819,
+   "recall@20": 0.933,
+   "mrr_first_gold": 0.926,
+   "all_gold_in_top20": 31
+  },
+  "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX)": {
+   "questions": 36,
+   "gold_elements": 105,
+   "recall@5": 0.552,
+   "recall@10": 0.733,
+   "recall@20": 0.943,
+   "mrr_first_gold": 0.777,
+   "all_gold_in_top20": 30
+  },
+  "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX,STAGE_SEM)": {
+   "questions": 36,
+   "gold_elements": 105,
+   "recall@5": 0.476,
+   "recall@10": 0.638,
+   "recall@20": 0.876,
+   "mrr_first_gold": 0.721,
+   "all_gold_in_top20": 26
+  },
+  "GRAPH(RRF3)": {
+   "questions": 36,
+   "gold_elements": 105,
+   "recall@5": 0.381,
+   "recall@10": 0.495,
+   "recall@20": 0.705,
+   "mrr_first_gold": 0.498,
+   "all_gold_in_top20": 17
+  }
+ },
+ "gold_agreement": {
+  "author_elements": 122,
+  "author_elements_in_independent_core": 69,
+  "author_elements_in_independent_core_or_related": 105,
+  "independent_core_elements": 73,
+  "per_question": [
+   {
+    "id": "MQ01",
+    "author": 8,
+    "independent_core": 3,
+    "author_in_independent_core": 3,
+    "author_in_independent_any": 5,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ02",
+    "author": 7,
+    "independent_core": 2,
+    "author_in_independent_core": 2,
+    "author_in_independent_any": 5,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ03",
+    "author": 4,
+    "independent_core": 2,
+    "author_in_independent_core": 1,
+    "author_in_independent_any": 4,
+    "independent_core_not_in_author": [
+     "r.22"
+    ]
+   },
+   {
+    "id": "MQ04",
+    "author": 6,
+    "independent_core": 4,
+    "author_in_independent_core": 3,
+    "author_in_independent_any": 4,
+    "independent_core_not_in_author": [
+     "s.83"
+    ]
+   },
+   {
+    "id": "MQ05",
+    "author": 3,
+    "independent_core": 1,
+    "author_in_independent_core": 1,
+    "author_in_independent_any": 2,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ06",
+    "author": 4,
+    "independent_core": 3,
+    "author_in_independent_core": 2,
+    "author_in_independent_any": 2,
+    "independent_core_not_in_author": [
+     "r.185"
+    ]
+   },
+   {
+    "id": "MQ07",
+    "author": 6,
+    "independent_core": 3,
+    "author_in_independent_core": 3,
+    "author_in_independent_any": 5,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ08",
+    "author": 5,
+    "independent_core": 3,
+    "author_in_independent_core": 3,
+    "author_in_independent_any": 3,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ09",
+    "author": 6,
+    "independent_core": 3,
+    "author_in_independent_core": 3,
+    "author_in_independent_any": 5,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ10",
+    "author": 5,
+    "independent_core": 1,
+    "author_in_independent_core": 1,
+    "author_in_independent_any": 5,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ11",
+    "author": 5,
+    "independent_core": 2,
+    "author_in_independent_core": 2,
+    "author_in_independent_any": 4,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ12",
+    "author": 2,
+    "independent_core": 1,
+    "author_in_independent_core": 1,
+    "author_in_independent_any": 1,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ13",
+    "author": 4,
+    "independent_core": 3,
+    "author_in_independent_core": 3,
+    "author_in_independent_any": 4,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ14",
+    "author": 2,
+    "independent_core": 1,
+    "author_in_independent_core": 1,
+    "author_in_independent_any": 2,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ15",
+    "author": 5,
+    "independent_core": 2,
+    "author_in_independent_core": 2,
+    "author_in_independent_any": 5,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ16",
+    "author": 1,
+    "independent_core": 1,
+    "author_in_independent_core": 1,
+    "author_in_independent_any": 1,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ17",
+    "author": 2,
+    "independent_core": 2,
+    "author_in_independent_core": 2,
+    "author_in_independent_any": 2,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ18",
+    "author": 2,
+    "independent_core": 2,
+    "author_in_independent_core": 2,
+    "author_in_independent_any": 2,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ19",
+    "author": 4,
+    "independent_core": 2,
+    "author_in_independent_core": 2,
+    "author_in_independent_any": 4,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ20",
+    "author": 3,
+    "independent_core": 1,
+    "author_in_independent_core": 1,
+    "author_in_independent_any": 2,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ21",
+    "author": 2,
+    "independent_core": 2,
+    "author_in_independent_core": 2,
+    "author_in_independent_any": 2,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ22",
+    "author": 2,
+    "independent_core": 2,
+    "author_in_independent_core": 2,
+    "author_in_independent_any": 2,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ23",
+    "author": 4,
+    "independent_core": 3,
+    "author_in_independent_core": 2,
+    "author_in_independent_any": 4,
+    "independent_core_not_in_author": [
+     "r.22"
+    ]
+   },
+   {
+    "id": "MQ24",
+    "author": 3,
+    "independent_core": 2,
+    "author_in_independent_core": 2,
+    "author_in_independent_any": 3,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ25",
+    "author": 1,
+    "independent_core": 1,
+    "author_in_independent_core": 1,
+    "author_in_independent_any": 1,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ26",
+    "author": 2,
+    "independent_core": 2,
+    "author_in_independent_core": 2,
+    "author_in_independent_any": 2,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ27",
+    "author": 1,
+    "independent_core": 1,
+    "author_in_independent_core": 1,
+    "author_in_independent_any": 1,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ28",
+    "author": 3,
+    "independent_core": 1,
+    "author_in_independent_core": 1,
+    "author_in_independent_any": 3,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ29",
+    "author": 4,
+    "independent_core": 4,
+    "author_in_independent_core": 4,
+    "author_in_independent_any": 4,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ30",
+    "author": 2,
+    "independent_core": 2,
+    "author_in_independent_core": 2,
+    "author_in_independent_any": 2,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ31",
+    "author": 2,
+    "independent_core": 2,
+    "author_in_independent_core": 2,
+    "author_in_independent_any": 2,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ32",
+    "author": 3,
+    "independent_core": 3,
+    "author_in_independent_core": 3,
+    "author_in_independent_any": 3,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ33",
+    "author": 2,
+    "independent_core": 1,
+    "author_in_independent_core": 1,
+    "author_in_independent_any": 2,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ34",
+    "author": 2,
+    "independent_core": 1,
+    "author_in_independent_core": 1,
+    "author_in_independent_any": 2,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ35",
+    "author": 3,
+    "independent_core": 2,
+    "author_in_independent_core": 2,
+    "author_in_independent_any": 3,
+    "independent_core_not_in_author": []
+   },
+   {
+    "id": "MQ36",
+    "author": 2,
+    "independent_core": 2,
+    "author_in_independent_core": 2,
+    "author_in_independent_any": 2,
+    "independent_core_not_in_author": []
+   }
+  ]
+ },
+ "best_method_by_recall@10": "LEX_LAW_NOTES",
+ "paired_bootstrap_best_minus_other": {
+  "HELD_ONLY": {
+   "mean_diff_macro_recall@10": 0.306,
+   "ci95": [
+    0.18,
+    0.433
+   ]
+  },
+  "LEX_LAW": {
+   "mean_diff_macro_recall@10": 0.005,
+   "ci95": [
+    -0.044,
+    0.052
+   ]
+  },
+  "STAGE_LEX": {
+   "mean_diff_macro_recall@10": 0.283,
+   "ci95": [
+    0.16,
+    0.413
+   ]
+  },
+  "GRAPH(LEX_LAW_NOTES)": {
+   "mean_diff_macro_recall@10": 0.24,
+   "ci95": [
+    0.148,
+    0.338
+   ]
+  },
+  "RRF(LEX_LAW_NOTES,STAGE_LEX)": {
+   "mean_diff_macro_recall@10": 0.168,
+   "ci95": [
+    0.054,
+    0.286
+   ]
+  },
+  "SEM_LAW": {
+   "mean_diff_macro_recall@10": 0.175,
+   "ci95": [
+    0.104,
+    0.248
+   ]
+  },
+  "SEM_LAW_NOTES": {
+   "mean_diff_macro_recall@10": 0.143,
+   "ci95": [
+    0.078,
+    0.212
+   ]
+  },
+  "STAGE_SEM": {
+   "mean_diff_macro_recall@10": 0.409,
+   "ci95": [
+    0.282,
+    0.531
+   ]
+  },
+  "RRF(LEX_LAW,SEM_LAW)": {
+   "mean_diff_macro_recall@10": 0.038,
+   "ci95": [
+    -0.017,
+    0.093
+   ]
+  },
+  "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES)": {
+   "mean_diff_macro_recall@10": 0.036,
+   "ci95": [
+    0.0,
+    0.078
+   ]
+  },
+  "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX)": {
+   "mean_diff_macro_recall@10": 0.112,
+   "ci95": [
+    0.025,
+    0.208
+   ]
+  },
+  "RRF(LEX_LAW_NOTES,SEM_LAW_NOTES,STAGE_LEX,STAGE_SEM)": {
+   "mean_diff_macro_recall@10": 0.214,
+   "ci95": [
+    0.091,
+    0.345
+   ]
+  },
+  "GRAPH(RRF3)": {
+   "mean_diff_macro_recall@10": 0.349,
+   "ci95": [
+    0.227,
+    0.475
+   ]
+  }
+ },
+ "per_question_rank_of_gold": {
+  "MQ01": {
+   "LEX_LAW": [
+    [
+     "s.39",
+     1
+    ],
+    [
+     "s.80",
+     8
+    ],
+    [
+     "s.82",
+     75
+    ],
+    [
+     "r.22",
+     11
+    ],
+    [
+     "s.91",
+     4
+    ],
+    [
+     "s.92",
+     123
+    ],
+    [
+     "s.97",
+     33
+    ],
+    [
+     "r.195",
+     2
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "s.39",
+     1
+    ],
+    [
+     "s.80",
+     4
+    ],
+    [
+     "s.82",
+     75
+    ],
+    [
+     "r.22",
+     15
+    ],
+    [
+     "s.91",
+     2
+    ],
+    [
+     "s.92",
+     143
+    ],
+    [
+     "s.97",
+     7
+    ],
+    [
+     "r.195",
+     3
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "s.39",
+     null
+    ],
+    [
+     "s.80",
+     2
+    ],
+    [
+     "s.82",
+     5
+    ],
+    [
+     "r.22",
+     9
+    ],
+    [
+     "s.91",
+     1
+    ],
+    [
+     "s.92",
+     null
+    ],
+    [
+     "s.97",
+     null
+    ],
+    [
+     "r.195",
+     null
+    ]
+   ]
+  },
+  "MQ02": {
+   "LEX_LAW": [
+    [
+     "s.38",
+     10
+    ],
+    [
+     "s.39",
+     4
+    ],
+    [
+     "s.106",
+     1
+    ],
+    [
+     "r.183",
+     5
+    ],
+    [
+     "s.104",
+     72
+    ],
+    [
+     "s.105",
+     2
+    ],
+    [
+     "s.142",
+     8
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "s.38",
+     2
+    ],
+    [
+     "s.39",
+     4
+    ],
+    [
+     "s.106",
+     1
+    ],
+    [
+     "r.183",
+     3
+    ],
+    [
+     "s.104",
+     119
+    ],
+    [
+     "s.105",
+     6
+    ],
+    [
+     "s.142",
+     7
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "s.38",
+     null
+    ],
+    [
+     "s.39",
+     null
+    ],
+    [
+     "s.106",
+     null
+    ],
+    [
+     "r.183",
+     null
+    ],
+    [
+     "s.104",
+     null
+    ],
+    [
+     "s.105",
+     null
+    ],
+    [
+     "s.142",
+     null
+    ]
+   ]
+  },
+  "MQ03": {
+   "LEX_LAW": [
+    [
+     "s.101",
+     18
+    ],
+    [
+     "s.102",
+     1
+    ],
+    [
+     "s.103",
+     4
+    ],
+    [
+     "r.27",
+     3
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "s.101",
+     7
+    ],
+    [
+     "s.102",
+     1
+    ],
+    [
+     "s.103",
+     3
+    ],
+    [
+     "r.27",
+     2
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "s.101",
+     3
+    ],
+    [
+     "s.102",
+     2
+    ],
+    [
+     "s.103",
+     null
+    ],
+    [
+     "r.27",
+     1
+    ]
+   ]
+  },
+  "MQ04": {
+   "LEX_LAW": [
+    [
+     "s.41",
+     22
+    ],
+    [
+     "s.84",
+     1
+    ],
+    [
+     "s.85",
+     4
+    ],
+    [
+     "r.26",
+     3
+    ],
+    [
+     "s.87",
+     190
+    ],
+    [
+     "s.88",
+     64
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "s.41",
+     22
+    ],
+    [
+     "s.84",
+     1
+    ],
+    [
+     "s.85",
+     3
+    ],
+    [
+     "r.26",
+     2
+    ],
+    [
+     "s.87",
+     25
+    ],
+    [
+     "s.88",
+     84
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "s.41",
+     null
+    ],
+    [
+     "s.84",
+     4
+    ],
+    [
+     "s.85",
+     6
+    ],
+    [
+     "r.26",
+     null
+    ],
+    [
+     "s.87",
+     7
+    ],
+    [
+     "s.88",
+     8
+    ]
+   ]
+  },
+  "MQ05": {
+   "LEX_LAW": [
+    [
+     "r.23",
+     1
+    ],
+    [
+     "r.24",
+     13
+    ],
+    [
+     "r.22",
+     20
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "r.23",
+     1
+    ],
+    [
+     "r.24",
+     20
+    ],
+    [
+     "r.22",
+     24
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "r.23",
+     1
+    ],
+    [
+     "r.24",
+     null
+    ],
+    [
+     "r.22",
+     null
+    ]
+   ]
+  },
+  "MQ06": {
+   "LEX_LAW": [
+    [
+     "s.89",
+     1
+    ],
+    [
+     "r.186",
+     2
+    ],
+    [
+     "s.54",
+     39
+    ],
+    [
+     "s.106",
+     19
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "s.89",
+     1
+    ],
+    [
+     "r.186",
+     2
+    ],
+    [
+     "s.54",
+     14
+    ],
+    [
+     "s.106",
+     12
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "s.89",
+     4
+    ],
+    [
+     "r.186",
+     2
+    ],
+    [
+     "s.54",
+     null
+    ],
+    [
+     "s.106",
+     null
+    ]
+   ]
+  },
+  "MQ07": {
+   "LEX_LAW": [
+    [
+     "s.69",
+     49
+    ],
+    [
+     "s.70",
+     28
+    ],
+    [
+     "s.125",
+     2
+    ],
+    [
+     "s.126",
+     3
+    ],
+    [
+     "s.104",
+     1
+    ],
+    [
+     "s.105",
+     4
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "s.69",
+     110
+    ],
+    [
+     "s.70",
+     23
+    ],
+    [
+     "s.125",
+     1
+    ],
+    [
+     "s.126",
+     3
+    ],
+    [
+     "s.104",
+     2
+    ],
+    [
+     "s.105",
+     4
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "s.69",
+     null
+    ],
+    [
+     "s.70",
+     null
+    ],
+    [
+     "s.125",
+     1
+    ],
+    [
+     "s.126",
+     2
+    ],
+    [
+     "s.104",
+     10
+    ],
+    [
+     "s.105",
+     11
+    ]
+   ]
+  },
+  "MQ08": {
+   "LEX_LAW": [
+    [
+     "s.75",
+     11
+    ],
+    [
+     "s.76",
+     8
+    ],
+    [
+     "s.77",
+     37
+    ],
+    [
+     "s.80",
+     9
+    ],
+    [
+     "r.172",
+     277
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "s.75",
+     13
+    ],
+    [
+     "s.76",
+     17
+    ],
+    [
+     "s.77",
+     70
+    ],
+    [
+     "s.80",
+     3
+    ],
+    [
+     "r.172",
+     48
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "s.75",
+     2
+    ],
+    [
+     "s.76",
+     null
+    ],
+    [
+     "s.77",
+     5
+    ],
+    [
+     "s.80",
+     6
+    ],
+    [
+     "r.172",
+     1
+    ]
+   ]
+  },
+  "MQ09": {
+   "LEX_LAW": [
+    [
+     "s.40",
+     7
+    ],
+    [
+     "s.116",
+     19
+    ],
+    [
+     "s.120",
+     1
+    ],
+    [
+     "r.22",
+     2
+    ],
+    [
+     "r.106",
+     26
+    ],
+    [
+     "r.130",
+     22
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "s.40",
+     5
+    ],
+    [
+     "s.116",
+     36
+    ],
+    [
+     "s.120",
+     1
+    ],
+    [
+     "r.22",
+     3
+    ],
+    [
+     "r.106",
+     77
+    ],
+    [
+     "r.130",
+     4
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "s.40",
+     null
+    ],
+    [
+     "s.116",
+     null
+    ],
+    [
+     "s.120",
+     1
+    ],
+    [
+     "r.22",
+     4
+    ],
+    [
+     "r.106",
+     null
+    ],
+    [
+     "r.130",
+     2
+    ]
+   ]
+  },
+  "MQ10": {
+   "LEX_LAW": [
+    [
+     "r.177",
+     13
+    ],
+    [
+     "r.179",
+     7
+    ],
+    [
+     "r.180",
+     1
+    ],
+    [
+     "r.182",
+     3
+    ],
+    [
+     "r.184",
+     2
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "r.177",
+     26
+    ],
+    [
+     "r.179",
+     12
+    ],
+    [
+     "r.180",
+     1
+    ],
+    [
+     "r.182",
+     3
+    ],
+    [
+     "r.184",
+     2
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "r.177",
+     null
+    ],
+    [
+     "r.179",
+     null
+    ],
+    [
+     "r.180",
+     null
+    ],
+    [
+     "r.182",
+     1
+    ],
+    [
+     "r.184",
+     null
+    ]
+   ]
+  },
+  "MQ11": {
+   "LEX_LAW": [
+    [
+     "r.13",
+     1
+    ],
+    [
+     "r.17",
+     13
+    ],
+    [
+     "s.20",
+     23
+    ],
+    [
+     "s.22",
+     6
+    ],
+    [
+     "s.23",
+     19
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "r.13",
+     1
+    ],
+    [
+     "r.17",
+     9
+    ],
+    [
+     "s.20",
+     10
+    ],
+    [
+     "s.22",
+     3
+    ],
+    [
+     "s.23",
+     12
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "r.13",
+     16
+    ],
+    [
+     "r.17",
+     null
+    ],
+    [
+     "s.20",
+     null
+    ],
+    [
+     "s.22",
+     8
+    ],
+    [
+     "s.23",
+     null
+    ]
+   ]
+  },
+  "MQ12": {
+   "LEX_LAW": [
+    [
+     "s.122",
+     1
+    ],
+    [
+     "s.123",
+     2
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "s.122",
+     1
+    ],
+    [
+     "s.123",
+     4
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "s.122",
+     null
+    ],
+    [
+     "s.123",
+     1
+    ]
+   ]
+  },
+  "MQ13": {
+   "LEX_LAW": [
+    [
+     "s.48",
+     6
+    ],
+    [
+     "s.80",
+     1
+    ],
+    [
+     "s.81",
+     8
+    ],
+    [
+     "r.22",
+     34
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "s.48",
+     6
+    ],
+    [
+     "s.80",
+     1
+    ],
+    [
+     "s.81",
+     11
+    ],
+    [
+     "r.22",
+     35
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "s.48",
+     null
+    ],
+    [
+     "s.80",
+     1
+    ],
+    [
+     "s.81",
+     null
+    ],
+    [
+     "r.22",
+     11
+    ]
+   ]
+  },
+  "MQ14": {
+   "LEX_LAW": [
+    [
+     "s.26",
+     1
+    ],
+    [
+     "s.47",
+     9
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "s.26",
+     1
+    ],
+    [
+     "s.47",
+     9
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "s.26",
+     3
+    ],
+    [
+     "s.47",
+     null
+    ]
+   ]
+  },
+  "MQ15": {
+   "LEX_LAW": [
+    [
+     "s.91",
+     3
+    ],
+    [
+     "s.94",
+     2
+    ],
+    [
+     "s.54",
+     32
+    ],
+    [
+     "s.25",
+     19
+    ],
+    [
+     "r.205",
+     18
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "s.91",
+     2
+    ],
+    [
+     "s.94",
+     3
+    ],
+    [
+     "s.54",
+     8
+    ],
+    [
+     "s.25",
+     10
+    ],
+    [
+     "r.205",
+     24
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "s.91",
+     1
+    ],
+    [
+     "s.94",
+     null
+    ],
+    [
+     "s.54",
+     null
+    ],
+    [
+     "s.25",
+     3
+    ],
+    [
+     "r.205",
+     null
+    ]
+   ]
+  },
+  "MQ16": {
+   "LEX_LAW": [
+    [
+     "r.129",
+     1
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "r.129",
+     1
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "r.129",
+     1
+    ]
+   ]
+  },
+  "MQ17": {
+   "LEX_LAW": [
+    [
+     "s.116",
+     1
+    ],
+    [
+     "r.109",
+     5
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "s.116",
+     2
+    ],
+    [
+     "r.109",
+     3
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "s.116",
+     3
+    ],
+    [
+     "r.109",
+     8
+    ]
+   ]
+  },
+  "MQ18": {
+   "LEX_LAW": [
+    [
+     "r.115",
+     1
+    ],
+    [
+     "r.116",
+     4
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "r.115",
+     1
+    ],
+    [
+     "r.116",
+     3
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "r.115",
+     4
+    ],
+    [
+     "r.116",
+     5
+    ]
+   ]
+  },
+  "MQ19": {
+   "LEX_LAW": [
+    [
+     "s.120",
+     1
+    ],
+    [
+     "s.161",
+     11
+    ],
+    [
+     "s.162",
+     9
+    ],
+    [
+     "r.133",
+     3
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "s.120",
+     3
+    ],
+    [
+     "s.161",
+     6
+    ],
+    [
+     "s.162",
+     1
+    ],
+    [
+     "r.133",
+     16
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "s.120",
+     1
+    ],
+    [
+     "s.161",
+     4
+    ],
+    [
+     "s.162",
+     3
+    ],
+    [
+     "r.133",
+     2
+    ]
+   ]
+  },
+  "MQ20": {
+   "LEX_LAW": [
+    [
+     "s.164",
+     1
+    ],
+    [
+     "s.162",
+     4
+    ],
+    [
+     "s.163",
+     12
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "s.164",
+     1
+    ],
+    [
+     "s.162",
+     4
+    ],
+    [
+     "s.163",
+     28
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "s.164",
+     2
+    ],
+    [
+     "s.162",
+     4
+    ],
+    [
+     "s.163",
+     null
+    ]
+   ]
+  },
+  "MQ21": {
+   "LEX_LAW": [
+    [
+     "r.181",
+     2
+    ],
+    [
+     "r.182",
+     1
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "r.181",
+     6
+    ],
+    [
+     "r.182",
+     1
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "r.181",
+     null
+    ],
+    [
+     "r.182",
+     1
+    ]
+   ]
+  },
+  "MQ22": {
+   "LEX_LAW": [
+    [
+     "r.177",
+     1
+    ],
+    [
+     "r.178",
+     3
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "r.177",
+     1
+    ],
+    [
+     "r.178",
+     14
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "r.177",
+     null
+    ],
+    [
+     "r.178",
+     null
+    ]
+   ]
+  },
+  "MQ23": {
+   "LEX_LAW": [
+    [
+     "s.105",
+     1
+    ],
+    [
+     "s.38",
+     4
+    ],
+    [
+     "s.122",
+     5
+    ],
+    [
+     "s.106",
+     9
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "s.105",
+     1
+    ],
+    [
+     "s.38",
+     2
+    ],
+    [
+     "s.122",
+     7
+    ],
+    [
+     "s.106",
+     5
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "s.105",
+     9
+    ],
+    [
+     "s.38",
+     null
+    ],
+    [
+     "s.122",
+     null
+    ],
+    [
+     "s.106",
+     null
+    ]
+   ]
+  },
+  "MQ24": {
+   "LEX_LAW": [
+    [
+     "s.103",
+     3
+    ],
+    [
+     "r.27",
+     1
+    ],
+    [
+     "s.102",
+     2
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "s.103",
+     2
+    ],
+    [
+     "r.27",
+     1
+    ],
+    [
+     "s.102",
+     3
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "s.103",
+     4
+    ],
+    [
+     "r.27",
+     1
+    ],
+    [
+     "s.102",
+     2
+    ]
+   ]
+  },
+  "MQ25": {
+   "LEX_LAW": [
+    [
+     "s.101",
+     1
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "s.101",
+     1
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "s.101",
+     1
+    ]
+   ]
+  },
+  "MQ26": {
+   "LEX_LAW": [
+    [
+     "s.49",
+     1
+    ],
+    [
+     "s.51",
+     2
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "s.49",
+     1
+    ],
+    [
+     "s.51",
+     2
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "s.49",
+     null
+    ],
+    [
+     "s.51",
+     null
+    ]
+   ]
+  },
+  "MQ27": {
+   "LEX_LAW": [
+    [
+     "r.22",
+     1
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "r.22",
+     1
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "r.22",
+     4
+    ]
+   ]
+  },
+  "MQ28": {
+   "LEX_LAW": [
+    [
+     "r.24",
+     1
+    ],
+    [
+     "r.23",
+     5
+    ],
+    [
+     "r.22",
+     3
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "r.24",
+     3
+    ],
+    [
+     "r.23",
+     4
+    ],
+    [
+     "r.22",
+     2
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "r.24",
+     2
+    ],
+    [
+     "r.23",
+     6
+    ],
+    [
+     "r.22",
+     5
+    ]
+   ]
+  },
+  "MQ29": {
+   "LEX_LAW": [
+    [
+     "r.28",
+     5
+    ],
+    [
+     "r.29",
+     1
+    ],
+    [
+     "r.30",
+     4
+    ],
+    [
+     "r.31",
+     3
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "r.28",
+     1
+    ],
+    [
+     "r.29",
+     5
+    ],
+    [
+     "r.30",
+     6
+    ],
+    [
+     "r.31",
+     8
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "r.28",
+     1
+    ],
+    [
+     "r.29",
+     null
+    ],
+    [
+     "r.30",
+     null
+    ],
+    [
+     "r.31",
+     null
+    ]
+   ]
+  },
+  "MQ30": {
+   "LEX_LAW": [
+    [
+     "s.20",
+     4
+    ],
+    [
+     "r.17",
+     1
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "s.20",
+     4
+    ],
+    [
+     "r.17",
+     2
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "s.20",
+     null
+    ],
+    [
+     "r.17",
+     null
+    ]
+   ]
+  },
+  "MQ31": {
+   "LEX_LAW": [
+    [
+     "s.43",
+     3
+    ],
+    [
+     "s.44",
+     1
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "s.43",
+     1
+    ],
+    [
+     "s.44",
+     2
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "s.43",
+     null
+    ],
+    [
+     "s.44",
+     null
+    ]
+   ]
+  },
+  "MQ32": {
+   "LEX_LAW": [
+    [
+     "s.23",
+     1
+    ],
+    [
+     "r.12",
+     4
+    ],
+    [
+     "r.11",
+     7
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "s.23",
+     1
+    ],
+    [
+     "r.12",
+     10
+    ],
+    [
+     "r.11",
+     9
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "s.23",
+     null
+    ],
+    [
+     "r.12",
+     null
+    ],
+    [
+     "r.11",
+     null
+    ]
+   ]
+  },
+  "MQ33": {
+   "LEX_LAW": [
+    [
+     "s.123",
+     1
+    ],
+    [
+     "s.122",
+     2
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "s.123",
+     1
+    ],
+    [
+     "s.122",
+     2
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "s.123",
+     1
+    ],
+    [
+     "s.122",
+     null
+    ]
+   ]
+  },
+  "MQ34": {
+   "LEX_LAW": [
+    [
+     "s.121",
+     1
+    ],
+    [
+     "r.53",
+     2
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "s.121",
+     2
+    ],
+    [
+     "r.53",
+     1
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "s.121",
+     1
+    ],
+    [
+     "r.53",
+     2
+    ]
+   ]
+  },
+  "MQ35": {
+   "LEX_LAW": [
+    [
+     "s.70",
+     1
+    ],
+    [
+     "s.69",
+     4
+    ],
+    [
+     "s.125",
+     2
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "s.70",
+     1
+    ],
+    [
+     "s.69",
+     10
+    ],
+    [
+     "s.125",
+     2
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "s.70",
+     2
+    ],
+    [
+     "s.69",
+     8
+    ],
+    [
+     "s.125",
+     3
+    ]
+   ]
+  },
+  "MQ36": {
+   "LEX_LAW": [
+    [
+     "s.125",
+     2
+    ],
+    [
+     "s.126",
+     1
+    ]
+   ],
+   "LEX_LAW_NOTES": [
+    [
+     "s.125",
+     2
+    ],
+    [
+     "s.126",
+     1
+    ]
+   ],
+   "STAGE_LEX": [
+    [
+     "s.125",
+     1
+    ],
+    [
+     "s.126",
+     2
+    ]
+   ]
+  }
+ }
+}

@@ -2,6 +2,13 @@
 
 **Status:** research proposal for the owner. Not an implementation approval, not legal validation. All eight files remain `UNVERIFIED_MANUAL`; no edition is authenticated. AUTH-LEDGER stays at v0. No corpus write was made. **No manual wording is in this document or anywhere in this folder**: only locators, headings already committed by earlier work, counts and states.
 
+> **Refined on 7 December 2026 after the owner's review.** Read with:
+> - `MANUAL_KNOWLEDGE_MODEL.md`: the manual as a source of checked knowledge candidates, not only a commentary layer; replaces the currency states of section 6 with separate evidence axes; adds the duty-basis table.
+> - `ACCESS_MARKING_EVIDENCE.md`: the "CONFIDENTIAL" word noted in section 11 is the heading of a specimen form, not a classification marking.
+> - `retrieval/RETRIEVAL_FINDINGS.md`: measured provision discovery and record selection; replaces the architectural preferences of section 9.
+> - `pilot_arrest_custody/`: a complete knowledge pilot on one stage.
+> - **Correction.** Where this document says no Army Rule text is held: the Army Rules are held as one unsplit India Code document, which also prints most of the notes on the Rules. What is missing is rule-level records.
+
 **What I did.** Fetched the eight originals read-only at the pinned dataset commit, checked each hash against the manifest (8 of 8), extracted text to a private folder outside the repository, read representative chapters and annotated pages myself, profiled structure, and measured overlap with the 658 curated records and the recovered taxonomy.
 
 **What I did not repeat.** Edition evidence, the provision index (410 rows), the Part I paragraph index (352), the provision crosswalk (858), the 20 procedural contradictions, the 17 gap rows and the 14 fidelity findings from `WS-C-MML` are taken as given and built on.

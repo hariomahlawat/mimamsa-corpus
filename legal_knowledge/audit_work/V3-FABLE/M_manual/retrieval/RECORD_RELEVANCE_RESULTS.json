@@ -1,0 +1,109 @@
+{
+ "note": "Twelve questions; labels by one independent AI reader, blind to method; not legal review. Provisions taken as known.",
+ "records_joined_on_shared_provision_per_question": {
+  "MQ01": 34,
+  "MQ02": 15,
+  "MQ03": 8,
+  "MQ04": 16,
+  "MQ05": 48,
+  "MQ06": 10,
+  "MQ07": 46,
+  "MQ08": 10,
+  "MQ09": 44,
+  "MQ10": 50,
+  "MQ11": 14,
+  "MQ12": 14
+ },
+ "label_counts": {
+  "0": 135,
+  "2": 55,
+  "1": 106
+ },
+ "depth": 8,
+ "methods": {
+  "PROVISION_JOIN": {
+   "directly_useful_in_top8": 0.229,
+   "any_relevance_in_top8": 0.729,
+   "ndcg@8": 0.548,
+   "unlabelled_slots": 0
+  },
+  "PROVISION_JOIN_IDF": {
+   "directly_useful_in_top8": 0.292,
+   "any_relevance_in_top8": 0.844,
+   "ndcg@8": 0.7,
+   "unlabelled_slots": 0
+  },
+  "LEXICAL": {
+   "directly_useful_in_top8": 0.208,
+   "any_relevance_in_top8": 0.448,
+   "ndcg@8": 0.39,
+   "unlabelled_slots": 0
+  },
+  "PROVISION_JOIN_THEN_LEXICAL": {
+   "directly_useful_in_top8": 0.354,
+   "any_relevance_in_top8": 0.812,
+   "ndcg@8": 0.707,
+   "unlabelled_slots": 0
+  },
+  "SEMANTIC": {
+   "directly_useful_in_top8": 0.229,
+   "any_relevance_in_top8": 0.417,
+   "ndcg@8": 0.434,
+   "unlabelled_slots": 0
+  },
+  "PROVISION_JOIN_THEN_SEMANTIC": {
+   "directly_useful_in_top8": 0.333,
+   "any_relevance_in_top8": 0.802,
+   "ndcg@8": 0.729,
+   "unlabelled_slots": 0
+  },
+  "HYBRID_RRF(JOIN_IDF,LEXICAL,SEMANTIC)": {
+   "directly_useful_in_top8": 0.323,
+   "any_relevance_in_top8": 0.708,
+   "ndcg@8": 0.679,
+   "unlabelled_slots": 0
+  }
+ },
+ "hub_provisions_by_record_count": [
+  [
+   "r.22",
+   29
+  ],
+  [
+   "r.23",
+   26
+  ],
+  [
+   "s.125",
+   26
+  ],
+  [
+   "s.126",
+   24
+  ],
+  [
+   "r.180",
+   23
+  ],
+  [
+   "s.70",
+   23
+  ],
+  [
+   "r.179",
+   22
+  ],
+  [
+   "s.120",
+   21
+  ],
+  [
+   "s.69",
+   21
+  ],
+  [
+   "r.182",
+   19
+  ]
+ ]
+}

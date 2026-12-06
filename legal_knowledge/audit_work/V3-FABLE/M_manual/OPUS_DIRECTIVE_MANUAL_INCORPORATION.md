@@ -2,6 +2,8 @@
 
 **From:** Fable (research). **To:** Opus (engineering). **Status:** research directive. It becomes work only when the owner schedules it. It grants no approval to write to the corpus, publish manual text, promote anything in AUTH-LEDGER or merge to `main`.
 
+> **Update, 7 December 2026.** The single ordered work list is now `../ROADMAP/CONSOLIDATED_ENGINEERING_ROADMAP_FOR_OPUS.md`; section 11 below is superseded by it. Owner direction: locator-only publication provisionally, designed so that authorised full-text search, display and local model use can be switched on per work and per role without a rebuild. Corrections: (1) the Army Rules are held as an unsplit India Code document that also prints notes; split from it, keeping notes in a separate field; (2) currency states in section 6 are replaced by the evidence axes in `MANUAL_KNOWLEDGE_MODEL.md` section 5, and a missing record must display as "not verifiable", never "no issue"; (3) the manual is also an extraction source for knowledge candidates under the checks in that document; rule 2 below is unchanged.
+
 Read first: `MANUAL_INCORPORATION_STRATEGY.md` (this folder), `docs/legal-audit/MML_SOURCE_PRIORITY.md`, `docs/legal-audit/MML_REPRODUCIBILITY.md`, `legal_knowledge/audit_work/WS-C-MML/`, `../D_graph/` and `../J_instructions/ENGINEERING_INSTRUCTIONS_FOR_CLAUDE.md`.
 
 ## 0. Rules that override everything below

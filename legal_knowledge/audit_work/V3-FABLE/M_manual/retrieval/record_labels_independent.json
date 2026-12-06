@@ -1,0 +1,1482 @@
+[
+ {
+  "qid": "MQ01",
+  "record_id": "SC07",
+  "label": 0
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "KB-004",
+  "label": 2
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "KB-005",
+  "label": 2
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "HCE-016",
+  "label": 1
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "CM-006",
+  "label": 0
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "HCE-007",
+  "label": 1
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "KB-018",
+  "label": 0
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "COI-030",
+  "label": 1
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "KB-011",
+  "label": 0
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "AFT-034",
+  "label": 0
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "HCE-003",
+  "label": 2
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "HCE-006",
+  "label": 2
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "HCE-001",
+  "label": 1
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "CIV-014",
+  "label": 0
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "CIV-015",
+  "label": 0
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "HCE-002",
+  "label": 1
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "KB-030",
+  "label": 0
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "CIV-022",
+  "label": 0
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "KB-007",
+  "label": 1
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "HCE-020",
+  "label": 0
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "V8-SC-04",
+  "label": 0
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "CM-008",
+  "label": 1
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "CM-SC-01",
+  "label": 1
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "KB-003",
+  "label": 2
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "HCE-024",
+  "label": 1
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "PEN-CS-01",
+  "label": 0
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "HCE-017",
+  "label": 2
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "KB-029",
+  "label": 1
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "V7-T05",
+  "label": 0
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "HCE-033",
+  "label": 0
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "SC04",
+  "label": 1
+ },
+ {
+  "qid": "MQ01",
+  "record_id": "SC05",
+  "label": 2
+ },
+ {
+  "qid": "MQ02",
+  "record_id": "COI-040",
+  "label": 1
+ },
+ {
+  "qid": "MQ02",
+  "record_id": "V7-SC-07",
+  "label": 0
+ },
+ {
+  "qid": "MQ02",
+  "record_id": "V7-T04",
+  "label": 0
+ },
+ {
+  "qid": "MQ02",
+  "record_id": "KB-013",
+  "label": 2
+ },
+ {
+  "qid": "MQ02",
+  "record_id": "V7-SC-03",
+  "label": 0
+ },
+ {
+  "qid": "MQ02",
+  "record_id": "PEN-CS-01",
+  "label": 0
+ },
+ {
+  "qid": "MQ02",
+  "record_id": "V8-WF-04",
+  "label": 0
+ },
+ {
+  "qid": "MQ02",
+  "record_id": "KB-029",
+  "label": 1
+ },
+ {
+  "qid": "MQ02",
+  "record_id": "CIV-014",
+  "label": 2
+ },
+ {
+  "qid": "MQ02",
+  "record_id": "HCE-002",
+  "label": 1
+ },
+ {
+  "qid": "MQ02",
+  "record_id": "COI-029",
+  "label": 1
+ },
+ {
+  "qid": "MQ02",
+  "record_id": "CIV-002",
+  "label": 0
+ },
+ {
+  "qid": "MQ02",
+  "record_id": "COI-030",
+  "label": 2
+ },
+ {
+  "qid": "MQ02",
+  "record_id": "SC11",
+  "label": 0
+ },
+ {
+  "qid": "MQ02",
+  "record_id": "CIV-015",
+  "label": 0
+ },
+ {
+  "qid": "MQ02",
+  "record_id": "PEN-020",
+  "label": 0
+ },
+ {
+  "qid": "MQ02",
+  "record_id": "ADM-SC-13",
+  "label": 0
+ },
+ {
+  "qid": "MQ02",
+  "record_id": "COI-005",
+  "label": 2
+ },
+ {
+  "qid": "MQ02",
+  "record_id": "COI-001",
+  "label": 1
+ },
+ {
+  "qid": "MQ02",
+  "record_id": "V7-SC-15",
+  "label": 0
+ },
+ {
+  "qid": "MQ02",
+  "record_id": "AFT-034",
+  "label": 0
+ },
+ {
+  "qid": "MQ02",
+  "record_id": "AFT-043",
+  "label": 0
+ },
+ {
+  "qid": "MQ02",
+  "record_id": "SC05",
+  "label": 0
+ },
+ {
+  "qid": "MQ03",
+  "record_id": "CM-016",
+  "label": 0
+ },
+ {
+  "qid": "MQ03",
+  "record_id": "V8-WF-02",
+  "label": 0
+ },
+ {
+  "qid": "MQ03",
+  "record_id": "COI-001",
+  "label": 0
+ },
+ {
+  "qid": "MQ03",
+  "record_id": "V8-SC-11",
+  "label": 0
+ },
+ {
+  "qid": "MQ03",
+  "record_id": "V8-TPL-01",
+  "label": 0
+ },
+ {
+  "qid": "MQ03",
+  "record_id": "KB-005",
+  "label": 1
+ },
+ {
+  "qid": "MQ03",
+  "record_id": "HCE-026",
+  "label": 1
+ },
+ {
+  "qid": "MQ03",
+  "record_id": "CIV-014",
+  "label": 0
+ },
+ {
+  "qid": "MQ03",
+  "record_id": "CIV-013",
+  "label": 2
+ },
+ {
+  "qid": "MQ03",
+  "record_id": "V8-WF-04",
+  "label": 0
+ },
+ {
+  "qid": "MQ03",
+  "record_id": "HCE-022",
+  "label": 0
+ },
+ {
+  "qid": "MQ03",
+  "record_id": "CIV-022",
+  "label": 1
+ },
+ {
+  "qid": "MQ03",
+  "record_id": "CIV-037",
+  "label": 1
+ },
+ {
+  "qid": "MQ03",
+  "record_id": "CIV-030",
+  "label": 1
+ },
+ {
+  "qid": "MQ03",
+  "record_id": "V8-SC-04",
+  "label": 0
+ },
+ {
+  "qid": "MQ03",
+  "record_id": "CIV-015",
+  "label": 0
+ },
+ {
+  "qid": "MQ03",
+  "record_id": "V8-SC-14",
+  "label": 0
+ },
+ {
+  "qid": "MQ04",
+  "record_id": "HCE-016",
+  "label": 2
+ },
+ {
+  "qid": "MQ04",
+  "record_id": "HCE-020",
+  "label": 2
+ },
+ {
+  "qid": "MQ04",
+  "record_id": "HCE-024",
+  "label": 1
+ },
+ {
+  "qid": "MQ04",
+  "record_id": "KB-003",
+  "label": 1
+ },
+ {
+  "qid": "MQ04",
+  "record_id": "HCE-001",
+  "label": 1
+ },
+ {
+  "qid": "MQ04",
+  "record_id": "SC15",
+  "label": 1
+ },
+ {
+  "qid": "MQ04",
+  "record_id": "SC06",
+  "label": 2
+ },
+ {
+  "qid": "MQ04",
+  "record_id": "CM-SC-01",
+  "label": 1
+ },
+ {
+  "qid": "MQ04",
+  "record_id": "CM-005",
+  "label": 0
+ },
+ {
+  "qid": "MQ04",
+  "record_id": "CIV-010",
+  "label": 0
+ },
+ {
+  "qid": "MQ04",
+  "record_id": "HCE-019",
+  "label": 2
+ },
+ {
+  "qid": "MQ04",
+  "record_id": "KB-016",
+  "label": 0
+ },
+ {
+  "qid": "MQ04",
+  "record_id": "HCE-023",
+  "label": 1
+ },
+ {
+  "qid": "MQ04",
+  "record_id": "KB-017",
+  "label": 0
+ },
+ {
+  "qid": "MQ04",
+  "record_id": "HCE-021",
+  "label": 2
+ },
+ {
+  "qid": "MQ04",
+  "record_id": "HCE-022",
+  "label": 2
+ },
+ {
+  "qid": "MQ04",
+  "record_id": "HCE-033",
+  "label": 0
+ },
+ {
+  "qid": "MQ04",
+  "record_id": "CIV-003",
+  "label": 0
+ },
+ {
+  "qid": "MQ04",
+  "record_id": "KB-030",
+  "label": 0
+ },
+ {
+  "qid": "MQ04",
+  "record_id": "COI-035",
+  "label": 0
+ },
+ {
+  "qid": "MQ04",
+  "record_id": "SC08",
+  "label": 1
+ },
+ {
+  "qid": "MQ04",
+  "record_id": "SC07",
+  "label": 1
+ },
+ {
+  "qid": "MQ04",
+  "record_id": "ADM-SC-04",
+  "label": 0
+ },
+ {
+  "qid": "MQ04",
+  "record_id": "CIV-005",
+  "label": 0
+ },
+ {
+  "qid": "MQ05",
+  "record_id": "V9-WF-05",
+  "label": 2
+ },
+ {
+  "qid": "MQ05",
+  "record_id": "HCE-033",
+  "label": 0
+ },
+ {
+  "qid": "MQ05",
+  "record_id": "V9-CL-04",
+  "label": 2
+ },
+ {
+  "qid": "MQ05",
+  "record_id": "HCE-009",
+  "label": 1
+ },
+ {
+  "qid": "MQ05",
+  "record_id": "SC03",
+  "label": 1
+ },
+ {
+  "qid": "MQ05",
+  "record_id": "KB-006",
+  "label": 1
+ },
+ {
+  "qid": "MQ05",
+  "record_id": "HCE-010",
+  "label": 2
+ },
+ {
+  "qid": "MQ05",
+  "record_id": "HCE-001",
+  "label": 1
+ },
+ {
+  "qid": "MQ05",
+  "record_id": "KB-029",
+  "label": 0
+ },
+ {
+  "qid": "MQ05",
+  "record_id": "HCE-003",
+  "label": 1
+ },
+ {
+  "qid": "MQ05",
+  "record_id": "HCE-031",
+  "label": 1
+ },
+ {
+  "qid": "MQ05",
+  "record_id": "COI-003",
+  "label": 0
+ },
+ {
+  "qid": "MQ05",
+  "record_id": "HCE-008",
+  "label": 1
+ },
+ {
+  "qid": "MQ05",
+  "record_id": "SC14",
+  "label": 1
+ },
+ {
+  "qid": "MQ05",
+  "record_id": "EV-038",
+  "label": 0
+ },
+ {
+  "qid": "MQ05",
+  "record_id": "KB-007",
+  "label": 1
+ },
+ {
+  "qid": "MQ05",
+  "record_id": "EV-036",
+  "label": 0
+ },
+ {
+  "qid": "MQ05",
+  "record_id": "EV-017",
+  "label": 1
+ },
+ {
+  "qid": "MQ05",
+  "record_id": "HCE-026",
+  "label": 0
+ },
+ {
+  "qid": "MQ05",
+  "record_id": "HCE-014",
+  "label": 1
+ },
+ {
+  "qid": "MQ05",
+  "record_id": "CM-CL-05",
+  "label": 0
+ },
+ {
+  "qid": "MQ05",
+  "record_id": "CM-018",
+  "label": 0
+ },
+ {
+  "qid": "MQ05",
+  "record_id": "EV-011",
+  "label": 1
+ },
+ {
+  "qid": "MQ05",
+  "record_id": "SC11",
+  "label": 1
+ },
+ {
+  "qid": "MQ05",
+  "record_id": "EV-037",
+  "label": 1
+ },
+ {
+  "qid": "MQ05",
+  "record_id": "EV-016",
+  "label": 2
+ },
+ {
+  "qid": "MQ06",
+  "record_id": "HCE-017",
+  "label": 0
+ },
+ {
+  "qid": "MQ06",
+  "record_id": "COI-005",
+  "label": 0
+ },
+ {
+  "qid": "MQ06",
+  "record_id": "CIV-014",
+  "label": 0
+ },
+ {
+  "qid": "MQ06",
+  "record_id": "KB-013",
+  "label": 0
+ },
+ {
+  "qid": "MQ06",
+  "record_id": "COI-030",
+  "label": 0
+ },
+ {
+  "qid": "MQ06",
+  "record_id": "HCE-002",
+  "label": 1
+ },
+ {
+  "qid": "MQ06",
+  "record_id": "COI-031",
+  "label": 2
+ },
+ {
+  "qid": "MQ06",
+  "record_id": "V8-WF-06",
+  "label": 0
+ },
+ {
+  "qid": "MQ06",
+  "record_id": "V8-SC-05",
+  "label": 0
+ },
+ {
+  "qid": "MQ06",
+  "record_id": "V8-SC-19",
+  "label": 2
+ },
+ {
+  "qid": "MQ06",
+  "record_id": "COI-006",
+  "label": 2
+ },
+ {
+  "qid": "MQ06",
+  "record_id": "V9-SC-12",
+  "label": 0
+ },
+ {
+  "qid": "MQ06",
+  "record_id": "HCE-027",
+  "label": 0
+ },
+ {
+  "qid": "MQ06",
+  "record_id": "COI-001",
+  "label": 0
+ },
+ {
+  "qid": "MQ06",
+  "record_id": "PEN-031",
+  "label": 0
+ },
+ {
+  "qid": "MQ06",
+  "record_id": "CIV-029",
+  "label": 2
+ },
+ {
+  "qid": "MQ06",
+  "record_id": "CIV-002",
+  "label": 0
+ },
+ {
+  "qid": "MQ06",
+  "record_id": "CIV-024",
+  "label": 0
+ },
+ {
+  "qid": "MQ06",
+  "record_id": "PEN-CS-14",
+  "label": 0
+ },
+ {
+  "qid": "MQ06",
+  "record_id": "SC09",
+  "label": 0
+ },
+ {
+  "qid": "MQ06",
+  "record_id": "COI-040",
+  "label": 1
+ },
+ {
+  "qid": "MQ06",
+  "record_id": "CM-015",
+  "label": 0
+ },
+ {
+  "qid": "MQ06",
+  "record_id": "CM-SC-02",
+  "label": 0
+ },
+ {
+  "qid": "MQ06",
+  "record_id": "AFT-031",
+  "label": 0
+ },
+ {
+  "qid": "MQ07",
+  "record_id": "V8-WF-04",
+  "label": 2
+ },
+ {
+  "qid": "MQ07",
+  "record_id": "CIV-029",
+  "label": 0
+ },
+ {
+  "qid": "MQ07",
+  "record_id": "V8-SC-21",
+  "label": 1
+ },
+ {
+  "qid": "MQ07",
+  "record_id": "CM-013",
+  "label": 2
+ },
+ {
+  "qid": "MQ07",
+  "record_id": "V8-SC-01",
+  "label": 1
+ },
+ {
+  "qid": "MQ07",
+  "record_id": "CIV-008",
+  "label": 2
+ },
+ {
+  "qid": "MQ07",
+  "record_id": "CIV-022",
+  "label": 2
+ },
+ {
+  "qid": "MQ07",
+  "record_id": "CIV-038",
+  "label": 1
+ },
+ {
+  "qid": "MQ07",
+  "record_id": "CIV-015",
+  "label": 2
+ },
+ {
+  "qid": "MQ07",
+  "record_id": "V8-CL-04",
+  "label": 2
+ },
+ {
+  "qid": "MQ07",
+  "record_id": "COI-018",
+  "label": 1
+ },
+ {
+  "qid": "MQ07",
+  "record_id": "CM-CL-01",
+  "label": 1
+ },
+ {
+  "qid": "MQ07",
+  "record_id": "CIV-014",
+  "label": 1
+ },
+ {
+  "qid": "MQ07",
+  "record_id": "CIV-024",
+  "label": 0
+ },
+ {
+  "qid": "MQ07",
+  "record_id": "COI-033",
+  "label": 0
+ },
+ {
+  "qid": "MQ07",
+  "record_id": "V8-CL-06",
+  "label": 2
+ },
+ {
+  "qid": "MQ07",
+  "record_id": "SC09",
+  "label": 2
+ },
+ {
+  "qid": "MQ07",
+  "record_id": "CIV-016",
+  "label": 1
+ },
+ {
+  "qid": "MQ07",
+  "record_id": "HCE-030",
+  "label": 2
+ },
+ {
+  "qid": "MQ07",
+  "record_id": "V8-SC-14",
+  "label": 2
+ },
+ {
+  "qid": "MQ07",
+  "record_id": "CM-SC-12",
+  "label": 2
+ },
+ {
+  "qid": "MQ07",
+  "record_id": "V8-SC-04",
+  "label": 2
+ },
+ {
+  "qid": "MQ07",
+  "record_id": "CIV-005",
+  "label": 2
+ },
+ {
+  "qid": "MQ08",
+  "record_id": "KB-004",
+  "label": 1
+ },
+ {
+  "qid": "MQ08",
+  "record_id": "KB-030",
+  "label": 0
+ },
+ {
+  "qid": "MQ08",
+  "record_id": "HCE-006",
+  "label": 1
+ },
+ {
+  "qid": "MQ08",
+  "record_id": "PEN-025",
+  "label": 0
+ },
+ {
+  "qid": "MQ08",
+  "record_id": "HCE-020",
+  "label": 0
+ },
+ {
+  "qid": "MQ08",
+  "record_id": "HCE-033",
+  "label": 0
+ },
+ {
+  "qid": "MQ08",
+  "record_id": "HCE-017",
+  "label": 2
+ },
+ {
+  "qid": "MQ08",
+  "record_id": "HCE-019",
+  "label": 0
+ },
+ {
+  "qid": "MQ08",
+  "record_id": "HCE-021",
+  "label": 0
+ },
+ {
+  "qid": "MQ08",
+  "record_id": "HCE-016",
+  "label": 1
+ },
+ {
+  "qid": "MQ08",
+  "record_id": "SC05",
+  "label": 1
+ },
+ {
+  "qid": "MQ08",
+  "record_id": "HCE-001",
+  "label": 1
+ },
+ {
+  "qid": "MQ08",
+  "record_id": "HCE-018",
+  "label": 1
+ },
+ {
+  "qid": "MQ08",
+  "record_id": "CIV-001",
+  "label": 0
+ },
+ {
+  "qid": "MQ08",
+  "record_id": "KB-021",
+  "label": 0
+ },
+ {
+  "qid": "MQ08",
+  "record_id": "CM-SC-14",
+  "label": 0
+ },
+ {
+  "qid": "MQ08",
+  "record_id": "CM-004",
+  "label": 0
+ },
+ {
+  "qid": "MQ08",
+  "record_id": "KB-003",
+  "label": 1
+ },
+ {
+  "qid": "MQ08",
+  "record_id": "CM-SC-11",
+  "label": 0
+ },
+ {
+  "qid": "MQ08",
+  "record_id": "SC04",
+  "label": 1
+ },
+ {
+  "qid": "MQ08",
+  "record_id": "KB-018",
+  "label": 0
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "CM-001",
+  "label": 1
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "CM-CL-04",
+  "label": 2
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "KB-015",
+  "label": 1
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "HCE-001",
+  "label": 1
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "HCE-025",
+  "label": 2
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "CM-SC-03",
+  "label": 1
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "CM-010",
+  "label": 1
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "EV-011",
+  "label": 0
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "CIV-008",
+  "label": 0
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "KB-030",
+  "label": 1
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "V8-TPL-01",
+  "label": 0
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "SC01",
+  "label": 1
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "ADM-SC-06",
+  "label": 0
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "ADM-020",
+  "label": 0
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "CM-SC-02",
+  "label": 1
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "HCE-005",
+  "label": 1
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "CM-005",
+  "label": 1
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "CM-009",
+  "label": 2
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "SC05",
+  "label": 0
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "KB-007",
+  "label": 1
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "HCE-033",
+  "label": 0
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "KB-003",
+  "label": 1
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "HCE-024",
+  "label": 2
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "HCE-003",
+  "label": 1
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "CM-008",
+  "label": 2
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "CIV-012",
+  "label": 0
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "CIV-005",
+  "label": 0
+ },
+ {
+  "qid": "MQ09",
+  "record_id": "KB-018",
+  "label": 0
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "COI-007",
+  "label": 1
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "CIV-026",
+  "label": 1
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "COI-001",
+  "label": 1
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "COI-019",
+  "label": 2
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "V8-WF-07",
+  "label": 1
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "COI-020",
+  "label": 2
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "COI-010",
+  "label": 1
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "COI-004",
+  "label": 1
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "COI-040",
+  "label": 1
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "KB-029",
+  "label": 0
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "KB-026",
+  "label": 2
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "HCE-029",
+  "label": 1
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "V8-TPL-01",
+  "label": 0
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "CM-009",
+  "label": 0
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "PEN-020",
+  "label": 0
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "COI-022",
+  "label": 1
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "ADM-033",
+  "label": 1
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "ADM-SC-13",
+  "label": 1
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "KB-009",
+  "label": 1
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "V8-SC-08",
+  "label": 1
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "COI-041",
+  "label": 1
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "COI-027",
+  "label": 1
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "KB-011",
+  "label": 2
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "COI-011",
+  "label": 1
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "COI-021",
+  "label": 2
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "CIV-038",
+  "label": 0
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "COI-012",
+  "label": 1
+ },
+ {
+  "qid": "MQ10",
+  "record_id": "CIV-017",
+  "label": 1
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "HCE-019",
+  "label": 0
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "CIV-024",
+  "label": 0
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "ADM-009",
+  "label": 1
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "ADM-012",
+  "label": 2
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "PEN-018",
+  "label": 0
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "CIV-034",
+  "label": 0
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "CM-SC-15",
+  "label": 0
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "ADM-032",
+  "label": 1
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "ADM-019",
+  "label": 0
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "CIV-030",
+  "label": 0
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "PEN-001",
+  "label": 0
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "ADM-SC-01",
+  "label": 0
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "ADM-030",
+  "label": 1
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "ADM-001",
+  "label": 1
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "CIV-013",
+  "label": 0
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "CIV-014",
+  "label": 0
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "CIV-028",
+  "label": 0
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "CIV-022",
+  "label": 0
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "V7-SC-14",
+  "label": 0
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "KB-018",
+  "label": 1
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "ADM-SC-04",
+  "label": 1
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "ADM-011",
+  "label": 0
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "ADM-003",
+  "label": 1
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "CIV-001",
+  "label": 0
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "CIV-027",
+  "label": 0
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "CIV-020",
+  "label": 0
+ },
+ {
+  "qid": "MQ11",
+  "record_id": "ADM-004",
+  "label": 2
+ },
+ {
+  "qid": "MQ12",
+  "record_id": "CM-SC-03",
+  "label": 0
+ },
+ {
+  "qid": "MQ12",
+  "record_id": "CIV-003",
+  "label": 0
+ },
+ {
+  "qid": "MQ12",
+  "record_id": "CM-008",
+  "label": 0
+ },
+ {
+  "qid": "MQ12",
+  "record_id": "CM-007",
+  "label": 0
+ },
+ {
+  "qid": "MQ12",
+  "record_id": "V8-SC-15",
+  "label": 1
+ },
+ {
+  "qid": "MQ12",
+  "record_id": "CM-CL-01",
+  "label": 1
+ },
+ {
+  "qid": "MQ12",
+  "record_id": "HCE-001",
+  "label": 1
+ },
+ {
+  "qid": "MQ12",
+  "record_id": "CM-001",
+  "label": 0
+ },
+ {
+  "qid": "MQ12",
+  "record_id": "ADM-SC-02",
+  "label": 0
+ },
+ {
+  "qid": "MQ12",
+  "record_id": "PEN-CS-17",
+  "label": 0
+ },
+ {
+  "qid": "MQ12",
+  "record_id": "KB-030",
+  "label": 0
+ },
+ {
+  "qid": "MQ12",
+  "record_id": "ADM-SC-07",
+  "label": 0
+ },
+ {
+  "qid": "MQ12",
+  "record_id": "V8-WF-13",
+  "label": 1
+ },
+ {
+  "qid": "MQ12",
+  "record_id": "SC13",
+  "label": 1
+ },
+ {
+  "qid": "MQ12",
+  "record_id": "CM-011",
+  "label": 2
+ },
+ {
+  "qid": "MQ12",
+  "record_id": "HCE-026",
+  "label": 2
+ },
+ {
+  "qid": "MQ12",
+  "record_id": "CM-SC-11",
+  "label": 1
+ },
+ {
+  "qid": "MQ12",
+  "record_id": "CM-SC-04",
+  "label": 0
+ },
+ {
+  "qid": "MQ12",
+  "record_id": "CM-CL-04",
+  "label": 0
+ },
+ {
+  "qid": "MQ12",
+  "record_id": "CM-SC-10",
+  "label": 2
+ },
+ {
+  "qid": "MQ12",
+  "record_id": "CM-012",
+  "label": 1
+ },
+ {
+  "qid": "MQ12",
+  "record_id": "CIV-007",
+  "label": 1
+ },
+ {
+  "qid": "MQ12",
+  "record_id": "V8-CL-02",
+  "label": 0
+ }
+]
