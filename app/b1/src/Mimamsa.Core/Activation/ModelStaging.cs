@@ -17,11 +17,13 @@
 //      the release's model; after the self-test, dimension against the model; in step 6, a pack built over an installed
 //      generation without its locally excluded copies (not the generation as shipped). Vector files are copied only
 //      once every pack has passed;
-//   4. install: the model files are copied under models/<release id>/ and hashed again;
+//   4. install: the model files (and the vector packs) are copied into a PRIVATE staging directory and hashed again
+//      (C16-IR97-04 / IR101-04: models/ is untouched until every check passed; release ids are immutable);
 //   5. ONNX load self-test: the model loads, reports the pinned sha, and embeds a probe query to a finite unit vector;
 //   6. vector packs: each pack whose 2.1 source digest equals an installed generation's is verified against it
 //      (VectorPackVerifier with this model: trailer, keys, digests, spot re-embed); any pack that fails refuses the release;
-//   7. MODEL_EVIDENCE.json (bound file hashes, key id, checks) then MODEL_VERIFIED.json {verified, vectors_for}.
+//   7. MODEL_EVIDENCE.json (bound file hashes, key id, checks) then MODEL_VERIFIED.json {verified, vectors_for}, both
+//      inside the private directory, which is then renamed into models/<release id>/ (the single commit point).
 // The MODELS journal transition (M1/M2) and KNOWLEDGE transitions (K1) then consult MODEL_VERIFIED.json as before.
 using System.Security.Cryptography;
 using System.Text;
@@ -175,103 +177,201 @@ public static class ModelStaging
             if (p is null) return Refuse("MODEL_VECTOR_PACK", "vector pack params unreadable");
             vpacks.Add((vp, (string)pack["path"]!, prmBytes!, p));
         }
-        // 4. install (copy, hash again)
+        // 4.-7. (C16-IR97-04 / IR101-04) everything below is written into a PRIVATE staging directory under scratch/; the
+        // site's models/ tree is not touched until EVERY check has passed. Release ids are immutable: an id already
+        // installed and verified may be restaged only with byte-identical model files (to add vectors for generations
+        // installed since), otherwise it is refused before anything is written. The commit is one directory rename for a
+        // new id; for an identical restage only new vector files are added and the evidence/record are replaced atomically.
         var cat = new GenerationCatalog(site);
-        var mdir = Path.Combine(site.ModelsDir, id);
-        var modelDir = Path.Combine(mdir, "embedder");
-        Directory.CreateDirectory(mdir);
-        File.Delete(Path.Combine(mdir, "MODEL_VERIFIED.json"));
-        File.Delete(Path.Combine(mdir, EvidenceFile));
-        var installed = new JsonObject();
-        foreach (var f in mfiles)
+        var finalDir = Path.Combine(site.ModelsDir, id);
+        var expectedFiles = new SortedDictionary<string, string>(StringComparer.Ordinal);
+        foreach (var f in mfiles) expectedFiles[((string)f["path"]!)[(root.Length + 1)..]] = (string)f["sha256"]!;
+        foreach (var (vp, packRel, prmBytes, _) in vpacks)
+            if (Convert.ToHexStringLower(SHA256.HashData(prmBytes)) != listed.GetValueOrDefault(vp["files"]!.AsArray().Select(x => (string)x!["path"]!).First(x => x.EndsWith(".params.json", StringComparison.Ordinal))))
+                return Refuse("MODEL_INVENTORY", $"{(string?)vp["component_id"]}: params changed after the inventory check");
+        StagedModel? existing;
+        try { existing = cat.Model(id); }
+        catch (Exception e) when (e is System.Text.Json.JsonException or FormatException or InvalidOperationException or NullReferenceException or IOException)
+        { return Refuse("MODEL_RELEASE_ID_CONFLICT", $"release id {id} has an unreadable installed record; it is never replaced automatically"); }
+        JsonObject? priorEv = null;
+        bool identicalRestage = false;
+        if (Directory.Exists(finalDir) && existing is { Verified: true })
         {
-            var rel = ((string)f["path"]!)[(root.Length + 1)..];
-            var dst = Path.Combine(modelDir, rel.Replace('/', Path.DirectorySeparatorChar));
-            Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
-            File.Copy(Path.Combine(releaseDir, (string)f["path"]!), dst, overwrite: true);
-            if (Sha(dst) != (string?)f["sha256"]) return Refuse("MODEL_INSTALL", $"{rel} changed while being installed");
-            installed[rel] = (string)f["sha256"]!;
+            try { priorEv = JsonNode.Parse(File.ReadAllBytes(Path.Combine(finalDir, EvidenceFile)))!.AsObject(); }
+            catch (Exception e) when (e is System.Text.Json.JsonException or IOException or InvalidOperationException or NullReferenceException) { priorEv = null; }
+            var priorFiles = priorEv?["files"] as JsonObject;
+            bool same = priorEv is not null && (string?)priorEv["model_sha256"] == modelSha && priorFiles is not null && priorFiles.Count == expectedFiles.Count
+                        && expectedFiles.All(kv => (string?)priorFiles[kv.Key] == kv.Value);
+            if (!same)
+                return Refuse("MODEL_RELEASE_ID_CONFLICT", $"release id {id} is already installed and verified with different model files; release ids are immutable (nothing was changed)");
+            identicalRestage = true;
         }
-        ev["files"] = installed;
-        // 5. ONNX load self-test
-        IPassageEmbedder emb;
-        try { emb = load(modelDir); }
-        catch (Exception e) when (e is not OutOfMemoryException) { return Refuse("MODEL_SELFTEST", "the model does not load: " + e.GetType().Name); }
-        var probe = emb.EmbedOne("query: mimamsa model self-test", 128);
-        double norm = Math.Sqrt(probe.Sum(x => (double)x * x));
-        if (emb.ModelSha256 != modelSha || probe.Length != emb.Dim || probe.Any(x => !float.IsFinite(x)) || Math.Abs(norm - 1) > 1e-3)
-            return Refuse("MODEL_SELFTEST", "the loaded model is not the pinned model or does not embed a probe to a finite unit vector");
-        ev["self_test"] = new JsonObject { ["dim"] = emb.Dim, ["norm"] = norm };
-        // 3a (continued): every pack's dimension is the installed model's (needs the self-tested model)
-        foreach (var (vp, _, _, p) in vpacks)
-            if (p.Dim != emb.Dim)
-            {
-                (emb as IDisposable)?.Dispose();
-                return Refuse(PackModelMismatch, $"[dimension] {(string?)vp["component_id"]}: pack dimension {p.Dim} differs from the model's {emb.Dim}; the whole model release is refused");
-            }
-        // 6. vector packs for installed generations
-        var vectorsFor = new List<string>();
-        var packs = new JsonArray();
-        var copies = new List<(string Gen, string Src, byte[] Params)>();
-        loadFilteredGeneration ??= gen => GenerationStore.Load(site.Root, null, TextStoreOptions.Memory, null, gen, includeLocallyExcluded: false);
-        foreach (var (vp, packRel, prmBytes, p) in vpacks)
+
+        var stagingRoot = Path.Combine(site.ScratchDir, "model-staging");
+        Directory.CreateDirectory(stagingRoot);
+        FileStream lease;
+        try { lease = new FileStream(Path.Combine(stagingRoot, ".lease"), FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None); }
+        catch (IOException) { return Refuse("MODEL_STAGING_LEASE_HELD", "another model staging is in progress on this site"); }
+        IPassageEmbedder? emb = null;
+        var stagedDir = Path.Combine(stagingRoot, id + "." + Guid.NewGuid().ToString("N")[..12]);
+        try
         {
-            var pack = new JsonObject { ["path"] = packRel };
-            string? target = null;
-            foreach (var gen in cat.Installed())
+            foreach (var stale in Directory.GetDirectories(stagingRoot)) TryDeleteDir(stale);   // abandoned by a crashed staging
+            var modelDir = Path.Combine(stagedDir, "embedder");
+            // 4. install (copy, hash again) into the private directory
+            var installed = new JsonObject();
+            foreach (var f in mfiles)
             {
-                GenerationStore g;
-                try { g = loadGeneration(gen); }
-                catch (Exception e) when (e is GenerationLoadException or IOException or UnauthorizedAccessException or System.Text.Json.JsonException or InvalidOperationException or NullReferenceException)
-                { continue; }   // not a loadable generation (simulated or damaged): no pack can be verified for it
-                var keys = VectorPackVerifier.Inputs(g, p).Select(x => VectorPackVerifier.Key(modelSha, p.MaxTokens, x.Input));
-                if (VectorPackVerifier.SourceDigest(modelSha, p.MaxTokens, keys) != (string?)vp["source_digest"]) continue;
-                target = gen;
-                var spot = B04Sampling.Effective(contracts.GetValueOrDefault("VECTOR_PACK"), VectorPackVerifier.Spot, production: false);
-                var vev = VectorPackVerifier.Verify(g, Path.Combine(releaseDir, (string)pack["path"]!), prmBytes, modelSha, (string)vp["result_digest"]!,
-                    (string)vp["source_digest"]!, id, emb, spot, poolingExtension);
-                packs.Add(new JsonObject { ["generation"] = gen, ["result_digest"] = (string)vp["result_digest"]!, ["evidence"] = vev.ToJson(VectorPackVerifier.Required) });
-                if (!vev.Verified(VectorPackVerifier.Required))
-                    return Refuse("MODEL_VECTOR_PACK", $"the vector pack for {gen} does not verify (REFUSE_RELEASE): {string.Join("; ", vev.Issues.Take(3))}", ev);
-                copies.Add((gen, Path.Combine(releaseDir, (string)pack["path"]!), prmBytes));   // written only once every pack passed
-                if (!vectorsFor.Contains(gen, StringComparer.Ordinal)) vectorsFor.Add(gen);
-                break;
+                var rel = ((string)f["path"]!)[(root.Length + 1)..];
+                var dst = Path.Combine(modelDir, rel.Replace('/', Path.DirectorySeparatorChar));
+                Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
+                File.Copy(Path.Combine(releaseDir, (string)f["path"]!), dst, overwrite: false);
+                if (Sha(dst) != (string?)f["sha256"]) return Refuse("MODEL_INSTALL", $"{rel} changed while being installed");
+                installed[rel] = (string)f["sha256"]!;
             }
-            // a pack built over an installed generation WITHOUT its locally excluded copies targets a generation that is
-            // not the release as shipped: refuse (it would otherwise be silently unused)
-            if (target is null)
+            ev["files"] = installed;
+            // the vector packs are copied into the private directory and hash-checked against the signed inventory; every
+            // later check reads the private copy (a release directory changed after the inventory check cannot be used)
+            var incoming = Path.Combine(stagedDir, "incoming");
+            Directory.CreateDirectory(incoming);
+            var packCopies = new List<string>();
+            for (int i = 0; i < vpacks.Count; i++)
+            {
+                var dst = Path.Combine(incoming, i + ".mimvec");
+                File.Copy(Path.Combine(releaseDir, vpacks[i].PackRel), dst, overwrite: false);
+                if (Sha(dst) != listed.GetValueOrDefault(vpacks[i].PackRel)) return Refuse("MODEL_INSTALL", $"{vpacks[i].PackRel} changed while being installed");
+                packCopies.Add(dst);
+            }
+            // 5. ONNX load self-test (of the private copy)
+            try { emb = load(modelDir); }
+            catch (Exception e) when (e is not OutOfMemoryException) { return Refuse("MODEL_SELFTEST", "the model does not load: " + e.GetType().Name); }
+            var probe = emb.EmbedOne("query: mimamsa model self-test", 128);
+            double norm = Math.Sqrt(probe.Sum(x => (double)x * x));
+            if (emb.ModelSha256 != modelSha || probe.Length != emb.Dim || probe.Any(x => !float.IsFinite(x)) || Math.Abs(norm - 1) > 1e-3)
+                return Refuse("MODEL_SELFTEST", "the loaded model is not the pinned model or does not embed a probe to a finite unit vector");
+            ev["self_test"] = new JsonObject { ["dim"] = emb.Dim, ["norm"] = norm };
+            // 3a (continued): every pack's dimension is the installed model's (needs the self-tested model)
+            foreach (var (vp, _, _, p) in vpacks)
+                if (p.Dim != emb.Dim)
+                    return Refuse(PackModelMismatch, $"[dimension] {(string?)vp["component_id"]}: pack dimension {p.Dim} differs from the model's {emb.Dim}; the whole model release is refused");
+            // 6. vector packs for installed generations
+            var vectorsFor = new List<string>();
+            var packs = new JsonArray();
+            var copies = new List<(string Gen, string Src, byte[] Params)>();
+            loadFilteredGeneration ??= gen => GenerationStore.Load(site.Root, null, TextStoreOptions.Memory, null, gen, includeLocallyExcluded: false);
+            for (int i = 0; i < vpacks.Count; i++)
+            {
+                var (vp, packRel, prmBytes, p) = vpacks[i];
+                string? target = null;
                 foreach (var gen in cat.Installed())
                 {
                     GenerationStore g;
-                    try { g = loadFilteredGeneration(gen); }
+                    try { g = loadGeneration(gen); }
                     catch (Exception e) when (e is GenerationLoadException or IOException or UnauthorizedAccessException or System.Text.Json.JsonException or InvalidOperationException or NullReferenceException)
-                    { continue; }
+                    { continue; }   // not a loadable generation (simulated or damaged): no pack can be verified for it
                     var keys = VectorPackVerifier.Inputs(g, p).Select(x => VectorPackVerifier.Key(modelSha, p.MaxTokens, x.Input));
-                    if (VectorPackVerifier.SourceDigest(modelSha, p.MaxTokens, keys) == (string?)vp["source_digest"])
-                    {
-                        (emb as IDisposable)?.Dispose();
-                        return Refuse(PackModelMismatch, $"[generation] {(string?)vp["component_id"]}: built over generation {gen} without its locally excluded copies, not over the generation as shipped; the whole model release is refused");
-                    }
+                    if (VectorPackVerifier.SourceDigest(modelSha, p.MaxTokens, keys) != (string?)vp["source_digest"]) continue;
+                    target = gen;
+                    var spot = B04Sampling.Effective(contracts.GetValueOrDefault("VECTOR_PACK"), VectorPackVerifier.Spot, production: false);
+                    var vev = VectorPackVerifier.Verify(g, packCopies[i], prmBytes, modelSha, (string)vp["result_digest"]!,
+                        (string)vp["source_digest"]!, id, emb, spot, poolingExtension);
+                    packs.Add(new JsonObject { ["generation"] = gen, ["result_digest"] = (string)vp["result_digest"]!, ["evidence"] = vev.ToJson(VectorPackVerifier.Required) });
+                    if (!vev.Verified(VectorPackVerifier.Required))
+                        return Refuse("MODEL_VECTOR_PACK", $"the vector pack for {gen} does not verify (REFUSE_RELEASE): {string.Join("; ", vev.Issues.Take(3))}", ev);
+                    copies.Add((gen, packCopies[i], prmBytes));
+                    if (!vectorsFor.Contains(gen, StringComparer.Ordinal)) vectorsFor.Add(gen);
+                    break;
                 }
-            if (target is null) packs.Add(new JsonObject { ["component_id"] = (string?)vp["component_id"], ["generation"] = null, ["note"] = "built for no generation installed on this site; not used" });
+                // a pack built over an installed generation WITHOUT its locally excluded copies targets a generation that is
+                // not the release as shipped: refuse (it would otherwise be silently unused)
+                if (target is null)
+                    foreach (var gen in cat.Installed())
+                    {
+                        GenerationStore g;
+                        try { g = loadFilteredGeneration(gen); }
+                        catch (Exception e) when (e is GenerationLoadException or IOException or UnauthorizedAccessException or System.Text.Json.JsonException or InvalidOperationException or NullReferenceException)
+                        { continue; }
+                        var keys = VectorPackVerifier.Inputs(g, p).Select(x => VectorPackVerifier.Key(modelSha, p.MaxTokens, x.Input));
+                        if (VectorPackVerifier.SourceDigest(modelSha, p.MaxTokens, keys) == (string?)vp["source_digest"])
+                            return Refuse(PackModelMismatch, $"[generation] {(string?)vp["component_id"]}: built over generation {gen} without its locally excluded copies, not over the generation as shipped; the whole model release is refused");
+                    }
+                if (target is null) packs.Add(new JsonObject { ["component_id"] = (string?)vp["component_id"], ["generation"] = null, ["note"] = "built for no generation installed on this site; not used" });
+            }
+            (emb as IDisposable)?.Dispose(); emb = null;
+            // every check passed: assemble the private directory exactly as it will be installed
+            var vdir = Path.Combine(stagedDir, "vectors");
+            Directory.CreateDirectory(vdir);
+            foreach (var (gen, src, prmBytes) in copies)
+            {
+                if (!File.Exists(Path.Combine(vdir, gen + ".mimvec"))) File.Copy(src, Path.Combine(vdir, gen + ".mimvec"));
+                File.WriteAllBytes(Path.Combine(vdir, gen + ".params.json"), prmBytes);   // for VerifiedVectors (serving)
+            }
+            TryDeleteDir(incoming);
+            var prior = existing?.Verified == true ? existing.VectorsFor : new HashSet<string>();
+            var allFor = vectorsFor.Concat(identicalRestage ? prior : []).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal).ToList();
+            if (identicalRestage)
+            {
+                // keep the evidence of generations verified earlier and not re-verified now (VerifiedVectors reads their digests)
+                foreach (var old in (priorEv!["vector_packs"] as JsonArray ?? []).OfType<JsonObject>())
+                    if ((string?)old["generation"] is { } og && !vectorsFor.Contains(og, StringComparer.Ordinal) && prior.Contains(og))
+                        packs.Add(old.DeepClone());
+            }
+            ev["vector_packs"] = packs;
+            ev["vectors_for"] = new JsonArray(vectorsFor.Select(v => (JsonNode)v).ToArray());
+            // 7. evidence (not a hashed record: it carries measured doubles), then the verified record (canonical as before)
+            var evBytes = Encoding.UTF8.GetBytes(ev.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
+            // COMMIT
+            if (!identicalRestage)
+            {
+                DurableFile.WriteAtomic(Path.Combine(stagedDir, EvidenceFile), evBytes);
+                GenerationCatalog.WriteModelRecord(stagedDir, true, allFor);
+                Directory.CreateDirectory(site.ModelsDir);
+                if (Directory.Exists(finalDir))
+                {
+                    // an earlier, never-verified attempt (crash before its record): it was never usable; set it aside
+                    var aside = Path.Combine(site.ScratchDir, "model-staging", id + ".replaced." + Guid.NewGuid().ToString("N")[..8]);
+                    Directory.Move(finalDir, aside);
+                    Directory.Move(stagedDir, finalDir);
+                    TryDeleteDir(aside);
+                }
+                else Directory.Move(stagedDir, finalDir);
+                DurableFile.SyncDirectory(site.ModelsDir);
+            }
+            else
+            {
+                // identical model files: the installed embedder stays as it is; existing vector files must be identical
+                var fdir = Path.Combine(finalDir, "vectors");
+                foreach (var (gen, _, _) in copies)
+                {
+                    var have = Path.Combine(fdir, gen + ".mimvec");
+                    if (File.Exists(have) && Sha(have) != Sha(Path.Combine(vdir, gen + ".mimvec")))
+                        return Refuse("MODEL_RELEASE_ID_CONFLICT", $"release id {id} already carries different verified vectors for {gen}; release ids are immutable (nothing was changed)");
+                }
+                Directory.CreateDirectory(fdir);
+                foreach (var (gen, _, prmBytes) in copies)
+                {
+                    var have = Path.Combine(fdir, gen + ".mimvec");
+                    if (File.Exists(have)) continue;
+                    DurableFile.WriteAtomic(Path.Combine(fdir, gen + ".params.json"), prmBytes);
+                    File.Move(Path.Combine(vdir, gen + ".mimvec"), have);
+                }
+                DurableFile.WriteAtomic(Path.Combine(finalDir, EvidenceFile), evBytes);
+                GenerationCatalog.WriteModelRecord(finalDir, true, allFor);
+            }
+            log?.Invoke($"model staging: {id} staged (development; model {modelSha[..12]}; vectors for {string.Join(",", vectorsFor)})");
+            return new(true, id, modelSha, [], vectorsFor, ev);
         }
-        (emb as IDisposable)?.Dispose();
-        foreach (var (gen, src, prmBytes) in copies)
+        finally
         {
-            var dst = Path.Combine(mdir, "vectors", gen + ".mimvec");
-            Directory.CreateDirectory(Path.GetDirectoryName(dst)!);
-            File.Copy(src, dst, overwrite: true);
-            File.WriteAllBytes(Path.Combine(mdir, "vectors", gen + ".params.json"), prmBytes);   // for VerifiedVectors (serving)
+            (emb as IDisposable)?.Dispose();
+            if (Directory.Exists(stagedDir)) TryDeleteDir(stagedDir);
+            lease.Dispose();
         }
-        ev["vector_packs"] = packs;
-        ev["vectors_for"] = new JsonArray(vectorsFor.Select(v => (JsonNode)v).ToArray());
-        // 7. evidence, then the verified record the activation engine consults (M1/M2/K1)
-        // evidence (not a hashed record: it carries measured doubles); the verified record below is canonical as before
-        DurableFile.WriteAtomic(Path.Combine(mdir, EvidenceFile), Encoding.UTF8.GetBytes(ev.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true })));
-        var prior = cat.Model(id)?.VectorsFor ?? new HashSet<string>();
-        cat.StageModel(id, true, vectorsFor.Concat(prior).Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal));
-        log?.Invoke($"model staging: {id} staged (development; model {modelSha[..12]}; vectors for {string.Join(",", vectorsFor)})");
-        return new(true, id, modelSha, [], vectorsFor, ev);
+    }
+
+    static void TryDeleteDir(string d)
+    {
+        try { Directory.Delete(d, recursive: true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
     }
 
     /// Installed, verified models by model sha (for GenerationStaging's vector-pack verification). Only models whose

@@ -81,7 +81,7 @@ public class C16S3bModelTests
 {
     /// A B06 fixture site whose generation `G` is a real copy of the SYN generation (full knowledge: not lexical-only)
     /// and whose active generation L1 is lexical-only; no model installed.
-    static (FixtureSite Site, string G) Site(string label)
+    internal static (FixtureSite Site, string G) Site(string label)
     {
         var g = Syn.Gen.GenerationId;
         var site = new FixtureSite(label, ["L1", g], "L1", null, new Dictionary<string, (bool, string[])>(), lexicalOnly: ["L1"]);

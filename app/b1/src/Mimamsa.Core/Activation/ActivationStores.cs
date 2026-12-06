@@ -215,6 +215,12 @@ public sealed class GenerationCatalog
     {
         var d = Path.Combine(_s.ModelsDir, SiteLayout.CheckId(id));
         Directory.CreateDirectory(d);
+        WriteModelRecord(d, verified, vectorsFor);
+    }
+
+    /// MODEL_VERIFIED.json in the directory d (C16-IR97-04: model staging writes it inside its private directory before the commit).
+    public static void WriteModelRecord(string d, bool verified, IEnumerable<string> vectorsFor)
+    {
         var arr = new JsonArray();
         foreach (var v in vectorsFor) arr.Add(v);
         DurableFile.WriteAtomic(Path.Combine(d, "MODEL_VERIFIED.json"), CanonicalJson.Bytes(new JsonObject { ["verified"] = verified, ["vectors_for"] = arr }));
