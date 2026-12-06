@@ -558,6 +558,22 @@ def import_release(bundle: Path, site: Path, *, trust_list=None, trusted_public_
 
 
 def _guarded(bundle, site, kw, base_bundle, delta_base, work_dir) -> ImportResult:
+    # C16-RR-02: one importer per site, for the whole import (step-0 recovery included); refused before anything is
+    # read or written. Taken first and released last (lock order: importer lock -> site-operation lock).
+    try:
+        importer = siteops.importer_lock(site) if Path(site).is_dir() else None
+    except siteops.ImportInProgress as exc:
+        res = ImportResult(release_id=None, activated=False)
+        res.refused_reasons.append(str(exc))
+        return res
+    try:
+        return _guarded_locked(bundle, site, kw, base_bundle, delta_base, work_dir)
+    finally:
+        if importer is not None:
+            importer.release()
+
+
+def _guarded_locked(bundle, site, kw, base_bundle, delta_base, work_dir) -> ImportResult:
     ops: list = []   # C16-IR101-03: site-operation holds (import reservations), always released below
     work = Path(tempfile.mkdtemp(prefix="mimamsa-import-", dir=work_dir))
     store = None
@@ -966,7 +982,7 @@ def _import_release(bundle: Path, site: Path, *, store: RecordStore, work: Path,
                 os.replace(tmpdir, gdir)
                 _fsync_dir(gens)
                 for op in ops or []:
-                    op.release()
+                    op.release_locked()   # C16-RR-02: under the site lock already held (no re-acquisition)
         if stage_only:   # C16 CP-1: the activation journal (B06), not the importer, switches ACTIVE
             res.staged = True
             return res

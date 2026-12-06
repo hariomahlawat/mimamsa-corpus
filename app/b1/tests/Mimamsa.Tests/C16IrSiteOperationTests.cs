@@ -209,5 +209,57 @@ public class C16IrSiteOperationTests
         Assert.Contains($"LOCK_FILE = \"{SiteOperations.LockFile}\"", py);
         Assert.Contains($"RESERVATIONS_DIR = \"{SiteOperations.ReservationsDir}\"", py);
         Assert.Contains("\"record_kind\": \"import_reservation\"", py);
+        Assert.Contains("IMPORTER_OFFSET = LOCK_OFFSET + 1", py);                  // C16-RR-02
+        Assert.Equal(SiteOperations.LockOffset + 1, SiteOperations.ImporterOffset);
+    }
+
+    // ---- C16-RR-03 (re-review): the KNOWLEDGE pointer (ACTIVE) changes only under the site-operation lock, so it can
+    // never change between a DELTA import's "active" base re-check and its publish rename.
+
+    [Fact]
+    public void RR03_an_activation_pointer_switch_waits_while_an_import_publishes()
+    {
+        using var r = new Rig();
+        using var atPointer = new ManualResetEventSlim();
+        r.Eng.Options.StepHook = s => { if (s == "DB_APPLIED") atPointer.Set(); };
+        var held = Hold(SiteOperations.LockPath(r.Fx.Layout));   // the importer: re-check of ACTIVE, then rename
+        if (held is null) return;
+        Task<string> t;
+        using (held)
+        {
+            t = Task.Run(() => r.Eng.Transition("KNOWLEDGE", "R5"));
+            Assert.True(atPointer.Wait(TimeSpan.FromSeconds(30)));    // barrier: DECIDED, database applied, pointer next
+            Assert.False(t.Wait(300));
+            Assert.Equal("R4", r.Fx.Layout.ReadPointer("KNOWLEDGE")); // ACTIVE is what the importer re-checked
+        }
+        Assert.True(t.Wait(TimeSpan.FromSeconds(30)));                // the publish ended: the switch completes
+        Assert.Equal("R5", r.Fx.Layout.ReadPointer("KNOWLEDGE"));
+    }
+
+    [Fact]
+    public void RR03_a_pointer_switch_contended_beyond_its_bound_stays_decided_in_flight_and_recovery_completes_it()
+    {
+        using var r = new Rig();
+        var saved = SiteOperations.Timeout;
+        SiteOperations.Timeout = TimeSpan.FromMilliseconds(300);
+        try
+        {
+            var held = Hold(SiteOperations.LockPath(r.Fx.Layout));
+            if (held is null) return;
+            using (held)
+            {
+                var ex = Assert.Throws<ActivationRefused>(() => r.Eng.Transition("KNOWLEDGE", "R5"));
+                Assert.Equal("SITE_OPERATION_CONTENDED", ex.Code);
+                Assert.Equal("R4", r.Fx.Layout.ReadPointer("KNOWLEDGE"));
+                var j = ActivationJournal.Read(r.Fx.Layout.JournalPath);
+                Assert.NotNull(j.InFlight);
+                Assert.Contains(j.Entries, e => e.TxnId == j.InFlight && e.Step == "DECIDED");
+                Assert.Equal("SITE_OPERATION_CONTENDED", Assert.Throws<ActivationRefused>(() => r.Eng.Recover()).Code);   // still held
+            }
+            r.Eng.Recover();                                          // the import ended: roll forward
+            Assert.Equal("R5", r.Fx.Layout.ReadPointer("KNOWLEDGE"));
+            Assert.Null(ActivationJournal.Read(r.Fx.Layout.JournalPath).InFlight);
+        }
+        finally { SiteOperations.Timeout = saved; }
     }
 }

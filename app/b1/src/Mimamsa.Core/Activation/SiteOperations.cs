@@ -18,9 +18,16 @@
 // Linearisation: the importer re-checks, under the site lock, that its base is still retained (and, for policy
 // "active", still ACTIVE) and renames the generation into place before releasing the lock; Prune decides and removes
 // under the same lock. A prune therefore happens wholly before (the re-check refuses the import) or wholly after the
-// publish (the staged generation's DeltaBase protects the base). An activation pointer switch between the importer's
-// re-check and its rename is indistinguishable from one just after the publish, which is allowed: the staged generation
-// is a complete FULL state, and its base stays protected while it is staged or activating (Protected()).
+// publish (the staged generation's DeltaBase protects the base).
+//
+// C16-RR-03 (independent re-review): the activation tool writes the KNOWLEDGE pointer (ACTIVE) under the same lock
+// (ActivationEngine.RollForward), so ACTIVE cannot change between the importer's re-check and its rename: a switch falls
+// wholly before the publish (the "active" re-check refuses the import) or wholly after it. Lock order: LOCK.guard ->
+// SITE_OPERATION.lock in the tool (Prune and the pointer write alike); importer lock -> SITE_OPERATION.lock in the
+// importer, which never takes LOCK.guard. No cycle exists, and every wait is bounded.
+//
+// C16-RR-02: ImporterOffset (LockOffset + 1) is the importer's single-importer lock, held for a whole import. The tool
+// never takes it; the constant is here so both sides agree on the byte range (a test enforces it).
 using System.Text.Json.Nodes;
 
 namespace Mimamsa.Core.Activation;
@@ -30,6 +37,7 @@ public static class SiteOperations
     public const string LockFile = "SITE_OPERATION.lock";
     public const string ReservationsDir = "import-reservations";
     public const long LockOffset = 1L << 30;   // the same offset in siteops.py; beyond any record's content
+    public const long ImporterOffset = LockOffset + 1;   // siteops.IMPORTER_OFFSET (C16-RR-02); never taken by the tool
 
     public static TimeSpan Timeout { get; set; } = TimeSpan.FromSeconds(10);
 

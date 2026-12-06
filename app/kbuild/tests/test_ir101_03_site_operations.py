@@ -146,6 +146,12 @@ def test_a_publish_is_refused_while_another_site_operation_holds_the_lock(releas
         holder["h"].close()
     assert not r.staged and not _published(site, g3) and "SITE_OPERATION_CONTENDED" in r.contract_errors
     assert any(p.name.startswith(f"tmp-{g3}") for p in (site / "quarantine" / "generations").iterdir())   # kept, unserved
+    # C16-RR-02: the release needs the site lock, which the other operation still held: the reservation's owner lock was
+    # dropped and its record left ABANDONED (never unlinked outside the lock); the next site operation recovers it
+    left = list((site / siteops.RESERVATIONS_DIR).iterdir())
+    assert all(not _held_by_another_process(p) for p in left)
+    with siteops.site_lock(site):
+        siteops.recover_abandoned(site)
     assert list((site / siteops.RESERVATIONS_DIR).iterdir()) == []
 
 

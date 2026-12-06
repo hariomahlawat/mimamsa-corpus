@@ -13,7 +13,18 @@ by Prune or by the next import, under the site lock.
 
 Linearisation (see SiteOperations.cs): the importer re-checks the base under the site lock and renames before releasing
 it; Prune decides and removes under the same lock, so it falls wholly before (the import is refused) or wholly after the
-publish (the staged generation's delta record protects the base).
+publish (the staged generation's delta record protects the base). The activation tool writes the KNOWLEDGE pointer
+(ACTIVE) under the same lock (C16-RR-03), so ACTIVE cannot change between the re-check and the rename.
+
+C16-RR-02 (independent re-review):
+  - ONE importer per site. The importer holds the IMPORTER lock (SITE_OPERATION.lock at IMPORTER_OFFSET = LOCK_OFFSET + 1)
+    for the whole import, step-0 recovery included; a second importer is refused (ImportInProgress, IMPORT_IN_PROGRESS)
+    before it reads or writes anything. This is an enforced operational constraint, not a scheduler: run imports one at
+    a time. Lock order: importer lock -> site-operation lock (the activation tool takes guard -> site-operation lock and
+    never the importer lock), so no cycle exists.
+  - A reservation carries a random token. It is released under the site lock, and its file is unlinked only if the
+    record still carries this importer's token; if the site lock is contended at release, the owner lock is dropped and
+    the record is left for recovery as an abandoned reservation (never a live one unlinked).
 """
 from __future__ import annotations
 
@@ -21,20 +32,27 @@ import json
 import os
 import sys
 import time
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
 LOCK_FILE = "SITE_OPERATION.lock"
 RESERVATIONS_DIR = "import-reservations"
 LOCK_OFFSET = 1 << 30   # the same offset in SiteOperations.cs; beyond any record's content
+IMPORTER_OFFSET = LOCK_OFFSET + 1   # C16-RR-02: one importer per site (SiteOperations.ImporterOffset)
 TIMEOUT_SECONDS = 10.0
+RELEASE_TIMEOUT_SECONDS = 2.0
 
 
 class SiteOperationContended(RuntimeError):
     """Another site operation (or an import of the same release) holds the lock: refuse, never proceed."""
 
 
-def _posix_lock(fh, lock: bool) -> None:
+class ImportInProgress(SiteOperationContended):
+    """Another importer is running on this site (C16-RR-02): refuse before anything is read or written."""
+
+
+def _posix_lock(fh, lock: bool, offset: int = LOCK_OFFSET) -> None:
     """POSIX: an open-file-description (OFD) lock where available (Linux). A classic fcntl/lockf lock belongs to the
     whole process and is silently dropped when the process closes ANY descriptor of that file (e.g. a read of the
     reservation record); an OFD lock belongs to this descriptor only. OFD and classic locks conflict with each other
@@ -43,45 +61,45 @@ def _posix_lock(fh, lock: bool) -> None:
     import struct
     ofd = getattr(fcntl, "F_OFD_SETLK", None)
     if ofd is None:   # no OFD locks on this platform: classic lock (callers must not reopen the file)
-        fcntl.lockf(fh.fileno(), (fcntl.LOCK_EX | fcntl.LOCK_NB) if lock else fcntl.LOCK_UN, 1, LOCK_OFFSET)
+        fcntl.lockf(fh.fileno(), (fcntl.LOCK_EX | fcntl.LOCK_NB) if lock else fcntl.LOCK_UN, 1, offset)
         return
     # struct flock: l_type, l_whence, l_start, l_len, l_pid (0 for OFD locks)
-    arg = struct.pack("hhxxxxqqixxxx", fcntl.F_WRLCK if lock else fcntl.F_UNLCK, 0, LOCK_OFFSET, 1, 0)
+    arg = struct.pack("hhxxxxqqixxxx", fcntl.F_WRLCK if lock else fcntl.F_UNLCK, 0, offset, 1, 0)
     fcntl.fcntl(fh.fileno(), ofd, arg)
 
 
-def _try_lock(fh) -> bool:
-    fh.seek(LOCK_OFFSET)
+def _try_lock(fh, offset: int = LOCK_OFFSET) -> bool:
+    fh.seek(offset)
     try:
         if sys.platform == "win32":
             import msvcrt
             msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
         else:
-            _posix_lock(fh, True)
+            _posix_lock(fh, True, offset)
         return True
     except OSError:
         return False
 
 
-def _unlock(fh) -> None:
-    fh.seek(LOCK_OFFSET)
+def _unlock(fh, offset: int = LOCK_OFFSET) -> None:
+    fh.seek(offset)
     try:
         if sys.platform == "win32":
             import msvcrt
             msvcrt.locking(fh.fileno(), msvcrt.LK_UNLCK, 1)
         else:
-            _posix_lock(fh, False)
+            _posix_lock(fh, False, offset)
     except OSError:
         pass
 
 
 class _Held:
-    def __init__(self, fh):
-        self._fh = fh
+    def __init__(self, fh, offset: int = LOCK_OFFSET):
+        self._fh, self._offset = fh, offset
 
     def release(self) -> None:
         if self._fh is not None:
-            _unlock(self._fh)
+            _unlock(self._fh, self._offset)
             self._fh.close()
             self._fh = None
 
@@ -104,6 +122,15 @@ def site_lock(site: Path, timeout: float | None = None) -> _Held:
         if time.monotonic() >= deadline:
             raise SiteOperationContended("another site operation holds the site-operation lock")
         time.sleep(0.02)
+
+
+def importer_lock(site: Path) -> _Held:
+    """C16-RR-02: the site's single-importer lock, taken without waiting; ImportInProgress if another importer holds it."""
+    fh = open(Path(site) / LOCK_FILE, "a+b")
+    if _try_lock(fh, IMPORTER_OFFSET):
+        return _Held(fh, IMPORTER_OFFSET)
+    fh.close()
+    raise ImportInProgress("IMPORT_IN_PROGRESS: another import is running on this site; imports run one at a time")
 
 
 def owner_alive(path: Path) -> bool:
@@ -143,6 +170,7 @@ class Reservation:
     def __init__(self, site: Path, release_id: str, base_release_id: str):
         self.site, self.release_id, self.base_release_id = Path(site), str(release_id), str(base_release_id)
         self.path = self.site / RESERVATIONS_DIR / f"{self.release_id}.json"
+        self.token = uuid.uuid4().hex
         self._fh = None
 
     def acquire(self, timeout: float | None = None) -> "Reservation":
@@ -154,7 +182,7 @@ class Reservation:
                 raise SiteOperationContended(f"an import of {self.release_id} is already in progress on this site")
             self.path.parent.mkdir(parents=True, exist_ok=True)
             body = json.dumps({"record_kind": "import_reservation", "release_id": self.release_id,
-                               "base_release_id": self.base_release_id, "pid": os.getpid(),
+                               "base_release_id": self.base_release_id, "pid": os.getpid(), "token": self.token,
                                "created_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")},
                               indent=1, sort_keys=True).encode()
             tmp = self.path.parent / f".tmp-{self.path.name}"
@@ -171,14 +199,35 @@ class Reservation:
         return self
 
     def release(self) -> None:
-        """Remove the reservation (the published generation's delta record protects the base from here on). Callers
-        that publish do this under the site lock; on any refusal or failure it is released in a finally."""
+        """Remove the reservation (on refusal or failure, in a finally). Under the site lock; if that is contended the
+        owner lock is dropped and the record is left as an abandoned reservation for recovery (C16-RR-02)."""
         if self._fh is None:
             return
+        try:
+            held = site_lock(self.site, RELEASE_TIMEOUT_SECONDS)
+        except SiteOperationContended:
+            self._drop()
+            return
+        with held:
+            self.release_locked()
+
+    def release_locked(self) -> None:
+        """Remove the reservation; the caller holds the site lock (the publish path: the published generation's delta
+        record protects the base from here on). The file is unlinked only if it is still this importer's record."""
+        if self._fh is None:
+            return
+        try:
+            ours = json.loads(self.path.read_bytes().decode("utf-8")).get("token") == self.token
+        except (OSError, ValueError, AttributeError):
+            ours = False
+        self._drop()
+        if ours:   # no other importer can create this path meanwhile: the site lock is held
+            try:
+                self.path.unlink()
+            except FileNotFoundError:
+                pass
+
+    def _drop(self) -> None:
         _unlock(self._fh)
         self._fh.close()
         self._fh = None
-        try:
-            self.path.unlink()
-        except FileNotFoundError:
-            pass

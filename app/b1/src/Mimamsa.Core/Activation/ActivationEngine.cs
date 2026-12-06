@@ -408,6 +408,15 @@ public sealed class ActivationEngine : IDisposable
 
         Lease.Authorised(() =>
         {
+            // C16-RR-03: the KNOWLEDGE pointer (ACTIVE) changes only under the site-operation lock, which a DELTA import
+            // holds while it re-checks its base ("active" policy) and publishes. Order: guard -> site-operation lock (as
+            // Prune). Contended beyond the bound: nothing is written; the transaction stays DECIDED in flight and
+            // recovery rolls it forward (the pointer write is idempotent).
+            using var siteOp = target == "KNOWLEDGE"
+                ? SiteOperations.TryAcquire(_s) ?? throw new ActivationRefused("SITE_OPERATION_CONTENDED",
+                    $"transaction {txn} is DECIDED and in flight: a DELTA import holds the site-operation lock; run recover once it has finished")
+                : null;
+            Step(prefix + "POINTER_SITE_LOCKED");
             Directory.CreateDirectory(_s.ScratchDir);
             var tmp = Path.Combine(_s.ScratchDir, txn + ".pointer.tmp");
             using (var f = new FileStream(tmp, FileMode.Create, FileAccess.Write, FileShare.None, 4096, FileOptions.WriteThrough))
