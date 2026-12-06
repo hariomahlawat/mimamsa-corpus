@@ -1,5 +1,19 @@
 # Progress
 
+## 2026-12-06 — Stream A owner direction 2: build memory branch, acquisition plan, coverage interface
+
+- **Record.** `legal_knowledge/audit_work/V3-STREAM-A/STREAM_A_DIRECTION_2_RECORD.md`.
+- **Scope.** MKR-2 = C14 core + C13 + C5 statutory subset (H-G1/H-G2) + Hindi diagnosis. The 222 local candidates become `RECONSIDERATION_CANDIDATE`, decided by reviewers; the 79 stay held.
+- **Build memory** (branch `claude/v3-kbuild-streaming`, `158f4163`, pushed, fixtures only):
+  - KBuildVerify now runs under the build budget, with a disk text store.
+  - Parent-process state is released before the verifier runs.
+  - Committed memory is recorded per stage.
+  - 143 passed; release outputs are byte-identical to `88dfcc5d`.
+  - Still to do: S2 streaming, streamed digest, lazy inputs, the S9 validator, and the capacity pilot after WP-0.
+- **Acquisition plan.** `ACQUISITION_PLAN_DRAFT.md`, packages P1–P9. Nothing has been fetched; scope and source permissions are needed first. The Navy Regulations I–IV are in MKR-1: the register's NOT_HELD rows are stale.
+- **Evaluation interface.** `coverage/`: citation-set schema, coverage report tool (refuses protected sets), synthetic demo, 9 tests. This is coverage testing only; there is no reasoning evaluation and no holdout.
+- **Next.** WP-0 acceptance (Codex); golden citation list (Astra); owner source permissions; Codex SA-F1/SA-F2.
+
 ## 2026-12-06 — Stream A P0 (read-only) after the owner's six decisions (#101 comment 7456050942)
 
 - **Scope.** P0 only. WP-0 formal acceptance is pending Codex's execution report. No build, admission, reprocessing, OCR, fetch or upload.

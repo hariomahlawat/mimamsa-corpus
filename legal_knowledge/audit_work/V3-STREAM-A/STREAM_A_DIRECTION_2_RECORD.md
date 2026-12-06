@@ -15,7 +15,31 @@ Recorded 2026-12-06. WP-0 formal acceptance is still pending. No real-corpus con
 
 ## 2. Build memory work (branch `claude/v3-kbuild-streaming`)
 
-STREAMING_RESULTS_PLACEHOLDER
+Branch `claude/v3-kbuild-streaming`, commit `158f4163`, parent `88dfcc5d`. The pinned Cycle 16 baseline and the acceptance oracles are unchanged. All work used fixtures only; no real corpus was touched.
+
+| Priority | Change | State |
+| --- | --- | --- |
+| Bound KBuildVerify | `verify.central_b04` now runs KBuildVerify `verify-accel` under the build budget: `child_env` sets a heap hard limit of half the budget and pins the worker count, and the job-object creation flags are applied. Before this, the S9 central B04 verifier was the only .NET child with no cap | Done, tested |
+| Disk text store | KBuildVerify takes `--text-store memory\|disk`. The default is memory, so existing callers behave as before. The build passes `disk` with a stage temporary directory (`.tmp-S9-b04-text`), which is removed before and after the run. The text store is disposed before pool clearing | Done. Disk and memory give identical B04 evidence (test) |
+| Release parent state | The S6 accelerator row lists and the S9 working sets (extraction, documents, shipped rows, accounting and C# file sets) are released and collected before the scratch-site verification | Done |
+| Measure committed peak | `resources.memory_snapshot()` records the job-wide peak committed memory (job object), plus the process's committed and peak committed memory. It is recorded per stage in BUILD_RECORD `stage_timings`, which is not part of the release | Done. The fixture records process figures (peak about 50 MB). The job-wide figure is null in fixtures because the test build runs without the job object; real values come from the capacity pilot |
+
+**Test evidence (fixture CP-1 build):**
+- **Clean baseline (`88dfcc5d`, exported tree):** 133 passed. The other 5 tests (S3-A) need `legal_knowledge/` inputs and the b1 restricted-material module, which the export does not contain. That is an environment cause, not a code cause.
+- **Branch, full worktree:** 143 passed: the 138 existing tests and 5 new ones in `tests/test_v3_memory.py`.
+- **Byte comparison of the two fixture builds:** 295 files each side, 284 identical. Every S2–S9 stage output, the signed S8 bundle and S9 `VERIFY.json` are identical. The 11 files that differ are:
+  - S1 `INVENTORY.json` (`code_inputs`: the digests of the tool sources, which changed by design);
+  - the stage manifests that chain that digest (S1 outputs; S2–S9 `previous_stage_manifest_sha256` and S2 `input_digest`);
+  - BUILD_RECORD, which is not deterministic and not released.
+
+**Still to do before MKR-2 construction** (fixture-developed; the pilot runs only after WP-0):
+1. Stream S2 extraction rows instead of holding them in memory.
+2. Compute `concat_digest` streamed.
+3. Load S1 `Inputs` lazily.
+4. Stream the S9 validator.
+5. A capacity pilot under the 4 GiB job object, to measure the actual committed peak on real-corpus scale after WP-0 acceptance.
+
+The 4.4–5.4 GB MKR-2 estimate in the P0 addendum assumed the uncapped verifier, so it must be measured again in the pilot.
 
 ## 3. Acquisition plan: summary
 
