@@ -1,0 +1,140 @@
+"""V3 Stream A P2-5: negative cases against the staged route B generation (contract reference, fail closed).
+
+Each case mutates a copy of the real staged exchange or receipts in memory and records whether the reference
+(mimamsa_contract.c16 rules / receipts, and the build-side SG-1 check) refuses it. Nothing on disk is changed.
+Run: python -I route_b_negatives.py --repo <REPO> --stage <route B stage dir> --cas <cas dir> --out <json>
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    for k in ("repo", "stage", "cas", "out"):
+        ap.add_argument(f"--{k}", required=True)
+    a = ap.parse_args()
+    repo, stage = Path(a.repo), Path(a.stage)
+    sys.path[:0] = [str(repo / "app/contract"), str(repo / "app/kbuild")]
+    from mimamsa_contract.c16 import canonical, receipts, rules
+    from mimamsa_contract.restricted import register_from_bytes
+    from mimamsa_kbuild.release import eligible_c16_keys, legacy_issues
+
+    reg_bytes = (repo / "config/restricted_material.json").read_bytes()
+    register = register_from_bytes(reg_bytes)
+    reg_sha = hashlib.sha256(reg_bytes).hexdigest()
+    ex = stage / "exchange"
+    files = {p.name: p.read_bytes() for p in ex.iterdir()}
+    load = lambda name: [json.loads(x) for x in files[name].decode("utf-8").split("\n") if x]  # noqa: E731
+    idents, adms = load("identities.jsonl"), load("admissions.jsonl")
+    arts = {p.relative_to(stage).as_posix(): p.read_bytes() for p in (stage / "registers/receipts").iterdir()}
+    elig = [x for x in adms if x["application_eligible"]]
+    target = elig[0]
+    tkey = (target["subject"]["doc_id"], target["subject"]["source_copy_sha256"])
+    ident = next(i for i in idents if (i["doc_id"], i["source_copy"]["sha256"]) == tkey)
+    cas = Path(a.cas)
+    deriv = (stage / f"derivatives/{tkey[1][:2]}/{tkey[1]}.txt").read_bytes()
+
+    def facts_for(idl, n_issues=0):
+        f = {}
+        for i in idl:
+            h = i["source_copy"]["sha256"]
+            d = (stage / f"derivatives/{h[:2]}/{h}.txt")
+            for k, v in receipts.recompute_site_facts(original=(cas / h[:2] / h).read_bytes(), derivative=d.read_bytes() if d.is_file() else None,
+                                                      register_matches=0, identity_issues=0, exchange_issues=n_issues, occurrences=[]).items():
+                f[(h, k)] = v
+        return f
+
+    def resolve(admissions, identities, artefacts, facts, register_sha=reg_sha):
+        iss, _ = receipts.resolve_receipts(admissions=admissions, identities=identities, anchors=[], relationships=[],
+                                          artefacts=artefacts, exchange_contract="mimamsa-corpus-contract/2.1",
+                                          manifest_register_sha256=reg_sha, site_register_sha256=register_sha,
+                                          site_facts=facts, inventory_paths=set(artefacts))
+        return sorted({i.code for i in iss})
+
+    def exchange_with(new_adms=None, new_idents=None):
+        f = dict(files)
+        if new_adms is not None:
+            f["admissions.jsonl"] = canonical.dumps_jsonl(new_adms)
+        if new_idents is not None:
+            f["identities.jsonl"] = canonical.dumps_jsonl(new_idents)
+        m = json.loads(f["GENERATION.json"])
+        for e in m["files"]:
+            e["sha256"] = hashlib.sha256(f[e["path"]]).hexdigest()
+            e["records"] = sum(1 for x in f[e["path"]].split(b"\n") if x)
+        f["GENERATION.json"] = (json.dumps(m, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
+        return sorted({i.code for i in rules.exchange_issues(f, mode="strict", register=register)})
+
+    only_t = [target]
+    facts_t = facts_for([ident])
+    cases = []
+
+    def case(name, refused_codes, expect_refused=True):
+        cases.append({"case": name, "refused": bool(refused_codes), "codes": refused_codes,
+                      "as_expected": bool(refused_codes) == expect_refused})
+
+    case("baseline: real eligible admission resolves", resolve(only_t, [ident], arts, facts_t), expect_refused=False)
+    case("baseline: staged exchange strict-valid", exchange_with(), expect_refused=False)
+    # 1 missing receipt artefact
+    g06 = next(g for g in target["gates"] if g["gate_id"] == "G06_TEXT_DERIVATIVE_VERIFIED")["receipt"]["receipt_sha256"]
+    case("receipt artefact missing (G06)", resolve(only_t, [ident], {k: v for k, v in arts.items() if g06 not in k}, facts_t))
+    # 2 receipt altered after binding
+    p = f"registers/receipts/{g06}.json"
+    case("receipt artefact altered", resolve(only_t, [ident], {**arts, p: arts[p].replace(b'"PASS"', b'"PASS" ', 1)}, facts_t))
+    # 3 site recomputation differs (derivative bytes changed at the site)
+    bad_f = dict(facts_t)
+    bad_f[(tkey[1], "DERIVATIVE_VERIFICATION")] = {"unit_text_sha256": ["0" * 64]}
+    case("site derivative recomputation differs", resolve(only_t, [ident], arts, bad_f))
+    # 4 site supplies no recomputed fact
+    case("site fact missing (hash)", resolve(only_t, [ident], arts, {k: v for k, v in facts_t.items() if k[1] != "HASH_REDOWNLOAD"}))
+    # 5 register revision differs at the site
+    case("site register revision differs", resolve(only_t, [ident], arts, facts_t, register_sha="f" * 64))
+    # 6 eligible with relevance NOT_RUN (automated signal only)
+    m6 = copy.deepcopy(target)
+    for g in m6["gates"]:
+        if g["gate_id"] == "G08_RELEVANCE_ASSESSED":
+            g.update(result="NOT_RUN", evidence_ref=None)
+            g.pop("receipt", None)
+    m6["admission_id"] = canonical.admission_id(m6)
+    case("eligible admission with G08 NOT_RUN", exchange_with([m6 if x is target else x for x in adms]))
+    # 7 eligible but identity restricted / not assessed
+    i7 = copy.deepcopy(ident)
+    i7["restriction"] = {"access_marking": None, "eligibility": "NOT_ASSESSED", "restriction_id": None}
+    case("eligible admission, identity eligibility NOT_ASSESSED", exchange_with(new_idents=[i7 if x is ident else x for x in idents]))
+    # 8 eligible copy with an un-read embedded image
+    i8 = copy.deepcopy(ident)
+    i8["embedded_images"] = [{"image_sequence_id": f"IMG:{tkey[1]}:1", "sequence": 1, "image_sha256": "a" * 64,
+                              "location": {"kind": "PDF_PAGE_XOBJECT", "container_part": None, "pdf_page": 1, "body_order": 1,
+                                           "occurrence_ref": None, "relationship_id": None},
+                              "mime_type": "image/png", "ocr_state": "NOT_RUN", "ocr_derivative_sha256": None}]
+    i8["text_derivatives"][0]["coverage"]["images_total"] = 1
+    case("eligible admission with an unread embedded image", exchange_with(new_idents=[i8 if x is ident else x for x in idents]))
+    # 9 a held admission's copy relabelled as a servable v1 record (SG-1, build side)
+    held = next(x for x in adms if not x["application_eligible"])
+    hk = (held["subject"]["doc_id"], held["subject"]["source_copy_sha256"])
+    pin = ("hariomahlawat/mimamsa-corpus", "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9")
+    v1doc = {"doc_id": hk[0], "source_copy": {"sha256": hk[1]}, "provenance": {"hf": {"repo": pin[0], "revision": pin[1]}},
+             "status_axes": {"publication": {"value": "PUBLISHED"}}, "restriction": {"eligibility": "ELIGIBLE_ALL_USERS"}}
+    case("v7 relabel of a held copy (SG-1)", sorted({x["code"] for x in legacy_issues([v1doc], idents, adms, {pin}, {hk[1]})}))
+    v1ok = dict(v1doc, doc_id=tkey[0], source_copy={"sha256": tkey[1]})
+    case("v1 record of an eligible copy is established (SG-1)",
+         sorted({x["code"] for x in legacy_issues([v1ok], idents, adms, {pin}, {tkey[1]})}), expect_refused=False)
+    # 10 admission for another doc_id with the same bytes
+    v1other = dict(v1ok, doc_id=tkey[0] + "-x")
+    case("eligible bytes under another doc_id (SG-1)", sorted({x["code"] for x in legacy_issues([v1other], idents, adms, {pin}, {tkey[1]})}))
+    out = {"record_kind": "v3_streamA_route_b_negatives", "target_admission": target["admission_id"],
+           "eligible_keys": len(eligible_c16_keys(adms)), "cases": cases,
+           "all_as_expected": all(c["as_expected"] for c in cases)}
+    Path(a.out).write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+    for c in cases:
+        print(("OK  " if c["as_expected"] else "FAIL"), c["case"], c["codes"])
+    return 0 if out["all_as_expected"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
