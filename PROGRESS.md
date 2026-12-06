@@ -1,5 +1,64 @@
 # Progress
 
+## 2026-12-06 — Stream A owner direction 2: build memory branch, acquisition plan, coverage interface
+
+- **Record.** `legal_knowledge/audit_work/V3-STREAM-A/STREAM_A_DIRECTION_2_RECORD.md`.
+- **Scope.** MKR-2 = C14 core + C13 + C5 statutory subset (H-G1/H-G2) + Hindi diagnosis. The 222 local candidates become `RECONSIDERATION_CANDIDATE`, decided by reviewers; the 79 stay held.
+- **Build memory** (branch `claude/v3-kbuild-streaming`, `158f4163`, pushed, fixtures only):
+  - KBuildVerify now runs under the build budget, with a disk text store.
+  - Parent-process state is released before the verifier runs.
+  - Committed memory is recorded per stage.
+  - 143 passed; release outputs are byte-identical to `88dfcc5d`.
+  - Still to do: S2 streaming, streamed digest, lazy inputs, the S9 validator, and the capacity pilot after WP-0.
+- **Acquisition plan.** `ACQUISITION_PLAN_DRAFT.md`, packages P1–P9. Nothing has been fetched; scope and source permissions are needed first. The Navy Regulations I–IV are in MKR-1: the register's NOT_HELD rows are stale.
+- **Evaluation interface.** `coverage/`: citation-set schema, coverage report tool (refuses protected sets), synthetic demo, 9 tests. This is coverage testing only; there is no reasoning evaluation and no holdout.
+- **Next.** WP-0 acceptance (Codex); golden citation list (Astra); owner source permissions; Codex SA-F1/SA-F2.
+
+## 2026-12-06 — Stream A P0 (read-only) after the owner's six decisions (#101 comment 7456050942)
+
+- **Scope.** P0 only. WP-0 formal acceptance is pending Codex's execution report. No build, admission, reprocessing, OCR, fetch or upload.
+- **Addendum.** `legal_knowledge/audit_work/V3-STREAM-A/STREAM_A_P0_ADDENDUM.md`.
+- **Local generations.** All 301 differences come from access state: the 28 Nov assessment followed the *interim* screening. 79 are still held under r2. 222 were cleared by r2 and are candidates, needing reviewer decisions, to recover their 27 Nov disposition. The 28 Nov state stays binding provisionally. Script: `reconcile_local_generations.py`.
+- **SA-F1 (54).** All are matched to registers and given draft dispositions (`SA_F1_DRAFT_DISPOSITIONS.json`).
+  - C5 holds the 1954 Army Rules Gazette (42 anchors), about 25 Army Rules amendment S.R.O.s, Army Act amendment Acts including 37/1992, and Dharamvir Singh.
+  - The C5 statutory subset is recommended for MKR-2 (needs the owner's scope word).
+- **Build memory.** About 2.2 GB of the 3.47 GB peak was in .NET children. KBuildVerify runs without a heap cap and keeps text in memory.
+  - MKR-2 on the current code is estimated at 4.4–5.4 GB, over the 4 GiB cap.
+  - Streaming changes 1–2 are a hard prerequisite for MKR-2. Each needs byte-identical output.
+- **Coverage.**
+  - MKR-1 has no AFT judgments; MKR-2 adds Guwahati only, so 10 of 11 benches are missing.
+  - The golden test set is not in the repository.
+  - The 2026 Entitlement Rules ruling, Entitlement Rules 1982/2008 and Regulations for the Army 1987 are missing.
+  - C14-D01 comes from a non-official host.
+  - The 5 Hindi gaps are confirmed as the Hindi military Acts.
+- **Next.** Codex: execution report and SA-F1/SA-F2. Owner: golden set; C5 subset scope; later AFT and pension-layer acquisition. After WP-0: P1 per addendum §7.
+
+## 2026-12-06 — Version 3.0 Stream A: preparatory work (read-only), branch `claude/v3-streamA-prep`
+
+- **Scope.** Preparatory only, from the preserved Cycle 16 head `88dfcc5d`. Nothing built, admitted, reprocessed, OCR'd, uploaded, moved or deleted. Codex's package and worktrees were only read. Execution waits for the owner's acceptance of the lexical development baseline.
+- **Handover verified.**
+  - Independent verifier `legal_knowledge/audit_work/V3-STREAM-A/verify_codex_handover.py`; summary `HANDOVER_VERIFICATION.json`.
+  - Package checksums: 6 of 6.
+  - Manifest: 8,422 distinct identities.
+  - MKR-1 (4,007 selected / 3,995 served), C14 (2,387), C15 (2,383, a subset of C14) and C13 (63) each match their primary sources.
+  - All 1,965 local originals re-hashed in place (1,889,520,054 bytes).
+  - The 4,415 additional originals have 0 exact overlap with MKR-1.
+  - Verdict: VERIFIED_WITH_NAMED_EXCEPTIONS.
+- **Findings.**
+  - SA-F1: 54 preserved binaries (C5 working store, C12 not-ingested) are outside the union.
+  - SA-F2: a later, more conservative local disposition generation is not used by the handover (301 records differ).
+  - SA-F3: stale top-level OCR configuration.
+  - SA-F4: 1,692 git-blob preservation files are identified by path only.
+  - SA-F5: the MKR-1 outcome register has null digests for its 12 exclusions.
+  - SA-F6 and SA-F7: copy and rendition candidates.
+- **Plan.** `legal_knowledge/audit_work/V3-STREAM-A/STREAM_A_PREPARATORY_REPORT.md`:
+  - proposed MKR-2 = C14 core + C13 + Hindi-gap diagnosis;
+  - MKR-3 = truncated-DHC repair, SA-F1 sets, additions-only;
+  - MKR-4+ = authorised local items;
+  - admission requirements, gaps, phases P0–P7 against H-G1–H-G5.
+- **Constraints found.** E: has about 6 GiB above the 10 GiB floor (MKR-1 needed 13.1 GiB). MKR-1 build memory peaked at 3.47 of 4 GiB.
+- **Next.** Owner decisions (report §8), Codex confirmation on SA-F1/SA-F2, then P0/P1 after baseline acceptance.
+
 ## 2026-12-06 — C16 round-3 re-review (#101 review 6209434212): R3-01..R3-06 corrected, pending re-review
 
 - **Disposition received.** REVISE BEFORE ACCEPTANCE (bounded scope). All dispositions and findings are in the register, §2.3.
