@@ -6,7 +6,8 @@ generation is the one a FULL import of the same release stages (tests compare th
 itself is the reference `mimamsa_kbuild.delta.apply` (one shared function, never a re-implementation) and the
 full-state manifest is its exact inverse `delta.full_manifest` (S9 proves the inverse for every delta it signs).
 
-Order (any failure refuses the whole bundle; nothing is written to the site):
+Order (any failure refuses the whole bundle; no generation, vault object or index entry is written. The only site
+write before D1 is the import reservation of the base (siteops.py), released or left for recovery on refusal):
   D0  the signed delta bundle has passed `validate_bundle` (signature, checksums, sequence: replay and downgrade are
       DOWNGRADE_OR_REPLAY there); its KNOWLEDGE_RELEASE.json passes the C16 manifest rules and component inventory
   D1  base: the generation `base_release_id` is retained on the site (C16_DELTA_BASE_NOT_RETAINED) and, under the

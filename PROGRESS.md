@@ -1,5 +1,28 @@
 # Progress
 
+## 2026-12-06 — C16 independent re-review (#101 review 6208360108): RR-01..05 and residual conditions corrected, pending re-review
+
+- **Disposition received.** The re-review of head `37d3e401` gave 1 accepted, 6 accepted with conditions, 3 not resolved, plus new findings RR-01..RR-05. All are now in the register, §2.2.
+- **Method.** Each confirmed defect was first reproduced against a detached `37d3e401` worktree. Interleavings are barrier-controlled. Baseline outputs are saved, redacted, in `app/b1/evidence/c16_ir/`.
+- **Commits on `claude/c16-s4-integration`:**
+
+  | Commit | Findings | Correction |
+  |---|---|---|
+  | `a7bf7fca`, `1d3da9b4` (merged `34ac78b1`) | RR-01, RR-04 | Model staging decisions under the lease, in their own namespace; transactional restage; full embedder identity binding |
+  | `ecb7d995` | RR-05, IR97-03 (b), IR101-01, IR101-02 | Preparation bound to epoch, transaction and pair; exact protocol; in-guard BEGIN check; in-flight reporting; poisoned writer, exit 4 |
+  | `19f8c3bd` | RR-02, RR-03 | Token-checked reservation release under the site lock; one importer per site (enforced); KNOWLEDGE pointer under the site-operation lock |
+  | `46cbf11c` | MKR1-GRAPH-01 (found by the full-scale re-run) | Graph planner statistics refreshed after publication; a non-owner publisher is refused |
+  | `abfe0a6a` | MKR1-ACT-02 (found by the full-scale re-run) | The staged-evidence check never uses the advisory-lock session |
+
+- **Re-run on `abfe0a6a`.**
+  - Full-corpus operations journey: 376 of 376.
+  - C# suite (Release, private PostgreSQL 18): 635 of 635.
+  - Importer: 302 of 302, normal and parity.
+  - kbuild: 135 of 135.
+- **MKR-1 release of record.** Preserved, no rebuild.
+- **Not done.** Nothing is merged, and no gate is closed. No Hugging Face upload and no Codex handover. IR97-01 (c) stays OPEN, because semantic serving stays disabled. OG-6 stays OPEN. The reviewer's independent re-runs are outstanding.
+- **Next.** Independent re-review of this round, then an owner decision.
+
 ## 2026-12-06 — C16 independent-review corrective actions (#97, #101): ten findings fixed, pending re-review
 
 - **Disposition.** The independent reviews of #97 and #101 returned REVISE BEFORE ACCEPTANCE.

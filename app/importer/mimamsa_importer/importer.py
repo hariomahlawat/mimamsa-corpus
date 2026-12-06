@@ -2,16 +2,27 @@
 
 Sequence:
   0 Replay/no-op: the active generation's release_sequence is read from the site (never trusted from the caller).
-    Re-importing the exact active bundle (same release_id and SHA256SUMS digest) is a no-op. Any other bundle whose
-    release_id already has a generation is refused (generations are never rewritten).
+    Re-importing the exact active bundle (same release_id and SHA256SUMS digest) is a no-op. C16-IR97-02 (re-review
+    (a)): the no-op is decided from the UNSIGNED envelope (RELEASE.json release_id and the SHA256SUMS digest) before any
+    validation; it is NOT a validation result. `ImportResult.noop` means only "these identity bytes name the release
+    already ACTIVE; nothing was read further and nothing was written": it asserts nothing about the bundle's
+    authenticity, and callers must not treat it as an accepted or verified import. Any other bundle whose release_id
+    already has a generation is refused (generations are never rewritten).
   1 Contract validation of the whole bundle (signature first, checksums, schema, rules, restricted register), with
     current_release_sequence = the site's active sequence (older or equal refused unless the explicit rollback path).
-    Any error refuses the import; nothing is written. C16-IR97-02: the validator returns an immutable snapshot of the
+    Any error in this step refuses the import before anything is written to the site. C16-IR97-02: the validator returns an immutable snapshot of the
     exact RELEASE.json, SHA256SUMS and signature bytes it checked; the importer's own first read (used only to route
     step 0) must equal it byte for byte, every later identity/sequence/inventory decision and the generation record
     come from the snapshot, and every component file read later is checked against the snapshot's sums when it is
     used (a mismatch is an ImporterError before any persistent effect). A resume (crash after rename, before ACTIVE)
     re-validates the media and requires the snapshot to be the one the pending generation recorded.
+  Late refusal (C16-IR97-02 re-review (b), C16-RR-03): a refusal or failure AFTER validation is not free of
+    persistent effects. By then the import may have (i) written verified, content-addressed vault objects (write-once,
+    never changing existing bytes), (ii) extended the append-only C16 decision index (governance facts only ever
+    added: a crash or refusal can only leave the site stricter), (iii) moved an unpublished generation to quarantine
+    (never deleted, never served), and (iv) left an abandoned import reservation for recovery. It never changes ACTIVE,
+    a published generation or an existing vault object, the site keeps serving its ACTIVE generation, and the same
+    import succeeds once its conditions hold (test_rr02_site_operations.py).
   2 Source verification for every document against the bundled bytes: an `original` exists whose SHA-256 equals
     source_copy.sha256; size equals `bytes`; vault key matches; the content type is detected from the bytes
     (`%PDF-` magic -> application/pdf; strict UTF-8 without PDF magic -> text/plain) and must equal the declared
@@ -127,7 +138,7 @@ def _site_channel(site: Path) -> str:
 class ImportResult:
     release_id: str | None
     activated: bool
-    noop: bool = False
+    noop: bool = False   # identity bytes name the ACTIVE release; NOT validated, nothing written (C16-IR97-02)
     resumed: bool = False
     refused_reasons: list = field(default_factory=list)
     verified: dict = field(default_factory=lambda: {"documents": [], "derived_text": [], "candidates": []})
@@ -660,6 +671,8 @@ def _import_release(bundle: Path, site: Path, *, store: RecordStore, work: Path,
         raise ImporterError(f"site generation recovery failed: {type(exc).__name__}") from exc
     gdir = site / "generations" / str(res.release_id)
     if active and active["release_id"] == res.release_id and active.get("sums_sha256") == sums_digest:
+        # C16-IR97-02 (re-review (a)): a NO-OP, not a validation. Decided from the unsigned identity bytes only; it
+        # writes nothing and reports nothing about authenticity (see the module docstring and ImportResult.noop).
         res.noop = True
         return res
     if res.release_id and gdir.exists():

@@ -28,6 +28,7 @@ The **activation tool** is the only journal writer. Exclusion acceptance takes t
 - **After takeover.** The new writer must `recover()` before any transition. The old writer's transitions are refused (`NOT_LOCK_HOLDER`).
 - **A writer that loses the lock mid-transaction** (C16-IR101-01, re-review (b)). After BEGIN, a writer that can no longer journal ABORTED or DECIDED does not report the transaction as aborted: it refuses with `RECOVERY_REQUIRED` ("left in flight"). The journal holds BEGIN only and the site is not OPEN; the next lock holder's `recover()` rolls the transaction back.
 - **Keep-alive.** While the tool waits on PREPARE, ENTER_SWITCHING and the evidence re-validation, a keep-alive thread beats the heartbeat; every beat is an ordinary authorised heartbeat. The first failed beat is latched. A failure latched before BEGIN prevents BEGIN: it is re-checked inside the guard that writes BEGIN. A failure latched after BEGIN aborts the transaction.
+- **The database lock session is used only under `LOCK.guard`** (MKR1-ACT-02). A beat's lock verification and every database effect (DB_APPLIED, reconcile, restore) run on it under the guard. The read-only staged-evidence re-validation, which a transition runs outside the guard while the keep-alive is active, opens its own session. Two statements on one session would collide and be reported as a lost lock.
 - **Writer poisoned (stuck heartbeat)** (C16-IR101-02, re-review). A beat that does not return within its bound (the first beat included) leaves the writer **poisoned**. Typically such a beat is blocked in database lock verification or in I/O while holding `LOCK.guard`. Threads are never aborted, so the stuck beat may keep `LOCK.guard` and the database session.
   - From then on the writer makes no authorised action; it fails with `WRITER_POISONED` without waiting on the guard. It writes no further heartbeat, so its record goes stale, and it never disposes its database lock or lease file under the running beat.
   - The activation tool reports `WRITER_POISONED` and exits with **exit code 4**. The process is the unit of recovery.
@@ -203,9 +204,26 @@ The Python importer and the activation tool share one site. Their coordination i
 | Element | Rule |
 |---|---|
 | `SITE_OPERATION.lock` | OS byte-range lock at offset 2^30. The importer holds it while it reserves a base, and while it re-checks the base and publishes (the rename into `generations/`). Prune holds it for its whole decision and removal. Waits are bounded: under contention the importer refuses (`SITE_OPERATION_CONTENDED`, unpublished generation quarantined) and Prune removes nothing. |
-| `import-reservations/<release_id>.json` | `{record_kind: import_reservation, release_id, base_release_id, pid, created_at}`. Written under the site lock before the base is checked or read. The owner holds a byte-range lock on the file at 2^30 for the life of the import. Prune keeps the base of every live reservation. |
+| Importer lock (C16-RR-02) | `SITE_OPERATION.lock` at offset 2^30 + 1, held by an importer for its whole import, step-0 recovery included. **Enforced operational constraint: one importer per site.** A second importer is refused `IMPORT_IN_PROGRESS` before it reads or writes anything. The activation tool never takes it. |
+| `import-reservations/<release_id>.json` | `{record_kind: import_reservation, release_id, base_release_id, pid, token, created_at}`. Written under the site lock before the base is checked or read. The owner holds a byte-range lock on the file at 2^30 for the life of the import. Prune keeps the base of every live reservation. |
+| Release (C16-RR-02) | Under the site lock, and only if the record still carries this importer's `token` (the publish path is already under the lock). If the site lock is contended at release, the owner lock is dropped and the record is left abandoned. A live record is never unlinked. |
 | Abandoned reservation | A reservation whose lock can be taken. Prune or the next import moves it to `quarantine/import-reservations/` under the site lock; it is never deleted. |
 | Publish re-check | Under the site lock, immediately before the rename: the base is retained, its manifest equals `base_manifest_sha256`, and under policy `active` it is still ACTIVE. Otherwise the import is refused and nothing is published. |
 | Fail closed | An unclassifiable generation record (delta base unknown) or an unreadable live reservation: Prune removes nothing and logs why. |
 
-**Linearisation.** A prune falls wholly before a publish (the re-check refuses the import) or wholly after it (the staged generation's delta record protects the base). An activation pointer switch between the re-check and the rename is equivalent to one immediately after the publish, which is permitted.
+**Linearisation.** A prune falls wholly before a publish (the re-check refuses the import) or wholly after it (the staged generation's delta record protects the base).
+
+**ACTIVE pointer** (C16-RR-03). The activation tool writes the KNOWLEDGE pointer (`ACTIVE`) under the site-operation lock, inside the journal guard. A switch therefore also falls wholly before a publish, and the "active" re-check refuses the import, or wholly after it. ACTIVE never changes between the re-check and the rename. If the lock stays contended beyond its bound at the pointer write, nothing is written: the transaction stays DECIDED in flight and `recover` rolls it forward.
+
+**Lock order.**
+- In the tool: `LOCK.guard`, then `SITE_OPERATION.lock` (Prune and the pointer write).
+- In the importer: importer lock, then `SITE_OPERATION.lock`. The importer never takes `LOCK.guard`.
+- There is no cycle, and every wait is bounded.
+
+**Late refusal.** An import refused after validation can leave monotone effects only:
+- write-once vault objects;
+- entries added to the append-only C16 decision index;
+- the quarantined unpublished generation;
+- an abandoned reservation.
+
+ACTIVE, published generations and existing vault bytes never change. See the `importer.py` docstring and `test_rr02_site_operations.py`.
