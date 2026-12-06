@@ -47,6 +47,8 @@ RECEIPT_KINDS = {"G01_HASH_VERIFIED": "HASH_REDOWNLOAD", "G02_FORMAT_DETECTED": 
 ASSERTED = {"MARKING_SCREEN", "RELEVANCE_DECISION", "DUPLICATE_RESOLUTION"}
 GATES = list(RECEIPT_KINDS)
 MARKING_ANY_PAGE = re.compile(r"^[ \t]*(for official use only|restricted|confidential|secret)[ \t]*$", re.I | re.M)
+REVIEWER = "claude-streamA-relevance-review"
+REVIEW_CODES = {"RELEVANT": {"R1", "R2"}, "NOT_RELEVANT": {"N1", "N2", "N3"}, "BORDERLINE": {"B1", "B2", "B3", "B4"}}
 AFT_BASIS = ("Owner brief (CLAUDE.md, Processing pipeline step 3): AFT judgments are relevant by definition; "
              "copy acquired from the AFT Regional Bench Guwahati judgment listing (aftrbghy.nic.in/judgements.asp)")
 
@@ -63,6 +65,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     for k in ("repo", "index", "cas", "v7-records", "v7-pages", "out", "register-out"):
         ap.add_argument(f"--{k}", required=True)
+    ap.add_argument("--relevance-decisions", help="P2-3 item-level relevance decisions (JSONL); applied as revision 2")
     ap.add_argument("--check", action="store_true", help="rebuild in memory and compare with the staged output")
     a = ap.parse_args(argv)
     repo = Path(a.repo)
@@ -80,7 +83,8 @@ def main(argv=None) -> int:
     page_cfg = page_format.load_config(page_cfg_bytes)
     cfg = {"tool": TOOL, "hf": [HF_REPO, HF_REVISION], "page_rederive_config_sha256": sha(page_cfg_bytes),
            "marking_pattern": MARKING_ANY_PAGE.pattern, "image_rule": "any embedded image holds the copy (G07 not run)",
-           "relevance_rule": "AFT relevant by definition; HC/SC NOT_RUN pending recorded decision"}
+           "relevance_rule": "AFT relevant by definition; HC/SC NOT_RUN pending recorded decision",
+           "relevance_review_rule": "P2-3 item-level review (RELEVANCE_REVIEW_CRITERIA.md) applied as admission revision 2"}
     config_sha = sha(canonical.canonical_bytes(cfg))
 
     # ---- inputs
@@ -108,8 +112,20 @@ def main(argv=None) -> int:
     recs = [r for r in v7 if r["original_sha256"] in population]
     if len(recs) != len(population) or len(population) != 2383:
         raise SystemExit(f"population mismatch: v7 {len(recs)} / P1 {len(population)}")
+    reviews, rev_bytes = {}, b""
+    if a.relevance_decisions:
+        rev_bytes = Path(a.relevance_decisions).read_bytes()
+        for line in rev_bytes.decode("utf-8").splitlines():
+            if line.strip():
+                d = json.loads(line)
+                if d["decision"] not in REVIEW_CODES or d["criterion"] not in REVIEW_CODES[d["decision"]]:
+                    raise SystemExit(f"bad review decision: {d}")
+                if (d["doc_id"], d["sha256"]) in reviews:
+                    raise SystemExit(f"duplicate review: {d['doc_id']}")
+                reviews[(d["doc_id"], d["sha256"])] = d
     commit = git_head(repo)
-    gen_id = f"CG-20261206-streama-c14-{sha(v7_bytes + pages_bytes + reg_bytes + page_cfg_bytes)[:8]}"
+    gen_id = f"CG-20261206-streama-c14-{sha(v7_bytes + pages_bytes + reg_bytes + page_cfg_bytes + rev_bytes)[:8]}"
+    used_reviews = set()
 
     identities, admissions, artefacts, register_rows, texts = [], [], {}, [], {}
     reasons_count = collections.Counter()
@@ -120,6 +136,9 @@ def main(argv=None) -> int:
         holds, notes = [], []
         host = urllib.parse.urlsplit(r.get("source_url") or "").netloc.lower()
         is_aft = v7_id.startswith("AFT-GUW-") and host == "aftrbghy.nic.in"
+        review = None if is_aft else reviews.get((doc_id, h))
+        if review:
+            used_reviews.add((doc_id, h))
         # G01 / G02
         g01 = sha(data) == h and orig_path.get(h) is not None
         magic = data[:5]
@@ -189,6 +208,9 @@ def main(argv=None) -> int:
         decision = next((d for d in order if d in holds), "ADMITTED_AS_PRIMARY")
         eligible = decision == "ADMITTED_AS_PRIMARY"
         reasons_count[decision] += 1
+        # eligibility after the P2-3 relevance review (revision 2); the identity describes the copy as finally admitted
+        final_eligible = eligible or bool(review and review["decision"] == "RELEVANT"
+                                          and not set(holds) - {"HELD_RELEVANCE_UNRESOLVED"})
 
         # ---- identity
         dsha = sha(deriv) if deriv is not None else None
@@ -240,7 +262,7 @@ def main(argv=None) -> int:
                           if g01 else "no pinned preservation path"},
             "research_eligibility": ({"state": "SEARCH_ONLY", "quoting_permitted": False, "source_page_citation_permitted": True,
                                       "whole_work_claims_permitted": False, "graph_evidence_permitted": False,
-                                      "basis": ["COMPLETENESS_NOT_CHECKED"]} if eligible else
+                                      "basis": ["COMPLETENESS_NOT_CHECKED"]} if final_eligible else
                                      {"state": "NOT_ASSESSED", "quoting_permitted": False, "source_page_citation_permitted": False,
                                       "whole_work_claims_permitted": False, "graph_evidence_permitted": False,
                                       "basis": ["ELIGIBILITY_NOT_ASSESSED"] + (["EMBEDDED_IMAGES_NOT_EXTRACTED"] if image_list else [])}),
@@ -282,39 +304,72 @@ def main(argv=None) -> int:
                                        "method": "BYTE_HASH", "result": "UNIQUE"},
             "G10_SCHEMA_VALID": {"copy_records_sha256": receipts.copy_records_digest(ident, [], []), "issues": 0},
         }
-        gates = []
-        for g in GATES:
-            entry = {"gate_id": g, "result": res[g], "evidence_ref": None}
-            if res[g] == "PASS":
-                entry["evidence_ref"] = f"route B {g[:3]} receipt"
-                if eligible:
-                    art = {"contract": C21, "record_kind": "gate_receipt_artefact", "gate_id": g, "receipt_kind": RECEIPT_KINDS[g],
-                           "verification_class": "ASSERTED_BOUND" if RECEIPT_KINDS[g] in ASSERTED else "SITE_RECOMPUTABLE",
-                           "subject": {"doc_id": doc_id, "source_copy_sha256": h}, "corpus_generation_id": gen_id,
-                           "derivative_sha256": dsha if g == "G06_TEXT_DERIVATIVE_VERIFIED" else None,
-                           "rule": {"id": "streama-route-b-" + g[:3].lower(), "version": "1.0"}, "config_sha256": config_sha,
-                           "register_sha256": reg_sha if g == "G03_RESTRICTED_REGISTER" else None, "outcome": "PASS",
-                           "revision": 1, "supersedes_receipt_sha256": None,
-                           "producer": {**TOOL, "commit": commit[:8], "config_sha256": config_sha}, "payload": payload[g]}
-                    rs = receipts.artefact_sha256(art)
-                    artefacts[receipts.artefact_path(art)] = receipts.artefact_bytes(art)
-                    entry["receipt"] = {"receipt_kind": art["receipt_kind"], "subject_sha256": h, "derivative_sha256": art["derivative_sha256"],
-                                        "rule_id": art["rule"]["id"], "rule_version": "1.0", "config_sha256": config_sha,
-                                        "register_sha256": art["register_sha256"], "outcome": "PASS", "receipt_sha256": rs}
-            gates.append(entry)
-        adm = {"contract": adapters.CONTRACT_ID, "record_kind": "corpus_admission", "admission_id": "", "revision": 1,
-               "supersedes_admission_id": None, "subject": {"doc_id": doc_id, "source_copy_sha256": h},
-               "corpus_generation_id": gen_id, "decision": decision, "source_disposition": None, "duplicate_of": None,
-               "restriction_id": None, "gates": gates, "application_eligible": eligible,
-               "service_scope": "SEARCHABLE" if eligible else "NONE", "publication_effect": "NONE", "legal_effect": "NONE",
-               "decided_by": {"kind": "AUTOMATED_RULE", "id": "v3-streamA-route-b"}, "decided_at": None,
-               "rule_set": {"id": "c16-admission", "version": "1.1"},
-               "reasons": (["all mandatory gates passed with typed receipts (route B)"] if eligible else sorted(set(holds))) + notes}
-        adm["admission_id"] = canonical.admission_id(adm)
-        admissions.append(adm)
-        register_rows.append({"sha256": h, "doc_id": doc_id, "v7_doc_id": v7_id, "decision": decision, "holds": sorted(set(holds)),
-                              "pages": n, "images": len(image_list), "marking_hits": hits, "carrier": carrier,
-                              "derivative_sha256": dsha, "notes": notes})
+        def make_gates(results, pl, with_receipts):
+            out_g = []
+            for g in GATES:
+                entry = {"gate_id": g, "result": results[g], "evidence_ref": None}
+                if results[g] in ("PASS", "FAIL") and g == "G08_RELEVANCE_ASSESSED" and review:
+                    entry["evidence_ref"] = f"P2-3 item review {review['criterion']}"
+                if results[g] == "PASS":
+                    entry["evidence_ref"] = entry["evidence_ref"] or f"route B {g[:3]} receipt"
+                    if with_receipts:
+                        art = {"contract": C21, "record_kind": "gate_receipt_artefact", "gate_id": g, "receipt_kind": RECEIPT_KINDS[g],
+                               "verification_class": "ASSERTED_BOUND" if RECEIPT_KINDS[g] in ASSERTED else "SITE_RECOMPUTABLE",
+                               "subject": {"doc_id": doc_id, "source_copy_sha256": h}, "corpus_generation_id": gen_id,
+                               "derivative_sha256": dsha if g == "G06_TEXT_DERIVATIVE_VERIFIED" else None,
+                               "rule": {"id": "streama-route-b-" + g[:3].lower(), "version": "1.0"}, "config_sha256": config_sha,
+                               "register_sha256": reg_sha if g == "G03_RESTRICTED_REGISTER" else None, "outcome": "PASS",
+                               "revision": 1, "supersedes_receipt_sha256": None,
+                               "producer": {**TOOL, "commit": commit[:8], "config_sha256": config_sha}, "payload": pl[g]}
+                        rs = receipts.artefact_sha256(art)
+                        artefacts[receipts.artefact_path(art)] = receipts.artefact_bytes(art)
+                        entry["receipt"] = {"receipt_kind": art["receipt_kind"], "subject_sha256": h, "derivative_sha256": art["derivative_sha256"],
+                                            "rule_id": art["rule"]["id"], "rule_version": "1.0", "config_sha256": config_sha,
+                                            "register_sha256": art["register_sha256"], "outcome": "PASS", "receipt_sha256": rs}
+                out_g.append(entry)
+            return out_g
+
+        def make_adm(rev, dec, elig, gts, by, why, supersedes=None):
+            x = {"contract": adapters.CONTRACT_ID, "record_kind": "corpus_admission", "admission_id": "", "revision": rev,
+                 "supersedes_admission_id": supersedes, "subject": {"doc_id": doc_id, "source_copy_sha256": h},
+                 "corpus_generation_id": gen_id, "decision": dec, "source_disposition": None, "duplicate_of": None,
+                 "restriction_id": None, "gates": gts, "application_eligible": elig,
+                 "service_scope": "SEARCHABLE" if elig else "NONE", "publication_effect": "NONE", "legal_effect": "NONE",
+                 "decided_by": by, "decided_at": None, "rule_set": {"id": "c16-admission", "version": "1.1"}, "reasons": why}
+            x["admission_id"] = canonical.admission_id(x)
+            return x
+
+        # revision 1: the automated gate decision (unchanged by later reviews)
+        rev1_elig = eligible
+        adm1 = make_adm(1, decision, rev1_elig, make_gates(res, payload, rev1_elig),
+                        {"kind": "AUTOMATED_RULE", "id": "v3-streamA-route-b"},
+                        (["all mandatory gates passed with typed receipts (route B)"] if rev1_elig else sorted(set(holds))) + notes)
+        admissions.append(adm1)
+        final = decision
+        # revision 2: the P2-3 item-level relevance review (RELEVANT / NOT_RELEVANT); BORDERLINE adds no revision
+        if review and review["decision"] in ("RELEVANT", "NOT_RELEVANT"):
+            res2 = dict(res, G08_RELEVANCE_ASSESSED="PASS" if review["decision"] == "RELEVANT" else "FAIL")
+            pl2 = dict(payload, G08_RELEVANCE_ASSESSED={"decided_by_kind": "PRODUCER_OPERATOR", "decided_by": REVIEWER,
+                                                        "basis": f"{review['criterion']} (P2-3 criteria): {review['rationale']} [p.{review['page']}]"[:500]})
+            if review["decision"] == "NOT_RELEVANT":
+                final, elig2 = "REJECTED_NON_RELEVANT", False
+            else:
+                final = next((d for d in order if d in holds and d != "HELD_RELEVANCE_UNRESOLVED"), "ADMITTED_AS_PRIMARY")
+                elig2 = final == "ADMITTED_AS_PRIMARY"
+            admissions.append(make_adm(2, final, elig2, make_gates(res2, pl2, elig2),
+                                       {"kind": "PRODUCER_OPERATOR", "id": REVIEWER},
+                                       [f"P2-3 item-level relevance review: {review['decision']} ({review['criterion']})"] +
+                                       ([] if elig2 or final == "REJECTED_NON_RELEVANT" else sorted(set(holds) - {"HELD_RELEVANCE_UNRESOLVED"})),
+                                       supersedes=adm1["admission_id"]))
+        reasons_count["final:" + final] += 1
+        register_rows.append({"sha256": h, "doc_id": doc_id, "v7_doc_id": v7_id, "decision": decision, "final_decision": final,
+                              "relevance_review": ({k: review[k] for k in ("decision", "criterion")} if review else None),
+                              "holds": sorted(set(holds)), "pages": n, "images": len(image_list), "marking_hits": hits,
+                              "carrier": carrier, "derivative_sha256": dsha, "notes": notes})
+
+    unused = set(reviews) - used_reviews
+    if unused:
+        raise SystemExit(f"{len(unused)} relevance decisions match no non-AFT copy, e.g. {sorted(unused)[:3]}")
 
     # ---- exchange
     pops = {"identities.jsonl": identities, "anchors.jsonl": [], "relationships.jsonl": [], "taxonomy.jsonl": [],
@@ -325,7 +380,9 @@ def main(argv=None) -> int:
     manifest = {"contract": C21, "record_kind": "corpus_generation_manifest", "corpus_generation_id": gen_id, "built_at": None,
                 "files": sorted(({"path": k, "record_kind": kinds[k], "records": len(pops[k]), "sha256": sha(v)} for k, v in files.items()),
                                 key=lambda f: f["path"]),
-                "pinned_inputs": {"git": [{"commit": commit, "purpose": "contract, producer and P1 register"}],
+                "pinned_inputs": {"git": [{"commit": commit, "purpose": "contract, producer and P1 register"}] +
+                                         ([{"commit": commit, "purpose": f"P2-3 relevance decisions ({len(reviews)} items, sha256 {sha(rev_bytes)[:16]})"}]
+                                          if rev_bytes else []),
                                   "hf": [{"repo": HF_REPO, "revision": HF_REVISION, "purpose": "C14 originals (P1 pinned read)"},
                                          {"repo": HF_REPO, "revision": "217020dbd969e14c2373697f4094fa00557962a6",
                                           "purpose": "Cycle 15 v7 package (records.jsonl, pages.jsonl.gz)"}],
@@ -357,7 +414,8 @@ def main(argv=None) -> int:
               "receipt_verification": dict(collections.Counter(v for d in verification.values() for v in d.values())),
               "generation_manifest_sha256": sha(files["GENERATION.json"]), "config_sha256": config_sha,
               "inputs": {"v7_records_sha256": sha(v7_bytes), "v7_pages_sha256": sha(pages_bytes), "restricted_register_sha256": reg_sha,
-                         "page_rederive_config_sha256": sha(page_cfg_bytes), "pinned_index_sha256": sha(Path(a.index).read_bytes())},
+                         "page_rederive_config_sha256": sha(page_cfg_bytes), "pinned_index_sha256": sha(Path(a.index).read_bytes()),
+                         "relevance_decisions_sha256": sha(rev_bytes) if rev_bytes else None, "relevance_decisions": len(reviews)},
               "strict_valid": not issues and not r_issues}
     out = Path(a.out)
     staged = {f"exchange/{k}": v for k, v in files.items()}

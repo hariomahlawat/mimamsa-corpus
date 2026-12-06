@@ -1,0 +1,1639 @@
+[
+ {
+  "folder": "Army Act/Chapter 3 - (AR 11-18) Dismissal, Discharge etc",
+  "kind": "CHAPTER",
+  "status": "PARSED",
+  "instrument": "AR-1954",
+  "instrument_basis": "EXPLICIT_LABEL",
+  "candidates": null,
+  "flags": [
+   "CHAPTER_INSTRUMENT_DIFFERS_FROM_PARENT_FOLDER"
+  ],
+  "lexicon": []
+ },
+ {
+  "folder": "Army Act/Chapter 5 - (AR 22-176) Investigation of Charges and Trial by Court Martial",
+  "kind": "CHAPTER",
+  "status": "PARSED",
+  "instrument": "AR-1954",
+  "instrument_basis": "EXPLICIT_LABEL",
+  "candidates": null,
+  "flags": [
+   "CHAPTER_INSTRUMENT_DIFFERS_FROM_PARENT_FOLDER"
+  ],
+  "lexicon": []
+ },
+ {
+  "folder": "Discipline/Rule 22",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AR-1954",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [
+   "RULE_LABEL_UNDER_ACT_CONTEXT_READ_AS_ARMY_RULES"
+  ],
+  "lexicon": []
+ },
+ {
+  "folder": "Discipline/SECTION 19",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Discipline/SECTION 34",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Discipline/SECTION 37",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Discipline/SECTION 52",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Discipline/SECTION 69",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Evidence Law/confession/section 24",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Evidence Law/confession/section 25",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Evidence Law/confession/section 27",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Evidence Law/evidence compilation/Section 118",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Evidence Law/evidence compilation/Section 32",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Evidence Law/evidence compilation/Section 65B",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Evidence Law/evidence compilation/Section 73",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Evidence Law/evidence compilation/Section 90, 90A",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Evidence Law/evidence compilation/Section 91, 92, 95",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Evidence Law/evidence compilation/confession/section 24",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Evidence Law/evidence compilation/confession/section 25",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Evidence Law/evidence compilation/confession/section 27",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "IPC/Sec 85-86 Intoxication",
+  "kind": "PROVISION",
+  "status": "PARSED",
+  "instrument": "IPC-1860",
+  "instrument_basis": "ANCESTOR_EXPLICIT",
+  "candidates": null,
+  "flags": [
+   "RANGE_EXPANDED"
+  ],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/Discipline/SECTION 19",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/Discipline/SECTION 37",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/Discipline/SECTION 38",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/Discipline/SECTION 39",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/Discipline/Section 42",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/Evidence Law/Section wise case laws/SEC6 RES GESTAE",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/Evidence Law/Section wise case laws/Sec25 Confession to police",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/Evidence Law/Section wise case laws/Sec27 How much info",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/Evidence Law/Section wise case laws/Sec32 Dying Declaration",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/Evidence Law/Section wise case laws/Sec45 Opinion of Experts",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/Evidence Law/Section wise case laws/Sec50 Opinion on Relationship",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/Evidence Law/Section wise case laws/Sec54 Previous bad charachter not relevant",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": [
+   "CHARACHTER"
+  ]
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/Evidence Law/Section wise case laws/Sec65B ELECTRONIC EVIDENCE",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/Evidence Law/Section wise case laws/Untitled folder/evidence compilation/Section 32",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/IPC/Topic Wise Cases/Sec 100",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IPC-1860",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/IPC/Topic Wise Cases/Sec 102",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IPC-1860",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/IPC/Topic Wise Cases/Sec 354",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IPC-1860",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/IPC/Topic Wise Cases/Sec 403 _ 405 ipc",
+  "kind": "PROVISION",
+  "status": "PARSED",
+  "instrument": "IPC-1860",
+  "instrument_basis": "EXPLICIT_LABEL",
+  "candidates": null,
+  "flags": [
+   "UNDERSCORE_READ_AS_LIST_SEPARATOR"
+  ],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/IPC/Topic Wise Cases/Sec 493 _ 494 ipc",
+  "kind": "PROVISION",
+  "status": "PARSED",
+  "instrument": "IPC-1860",
+  "instrument_basis": "EXPLICIT_LABEL",
+  "candidates": null,
+  "flags": [
+   "UNDERSCORE_READ_AS_LIST_SEPARATOR"
+  ],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/IPC/Topic Wise Cases/Sec 498A",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IPC-1860",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/IPC/Topic Wise Cases/Sec 79",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IPC-1860",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/IPC/Topic Wise Cases/Sec 85-86 Intoxication",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IPC-1860",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [
+   "RANGE_EXPANDED"
+  ],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/IPC/Topic Wise Cases/Sec 89",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IPC-1860",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/IPC/Topic Wise Cases/Sec 99",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IPC-1860",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/IPC/Topic Wise Cases/causing death by negligence 304A",
+  "kind": "SUBJECT",
+  "status": "PARSED",
+  "instrument": "IPC-1860",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [
+   "TRAILING_NUMBER_IN_SUBJECT_LABEL",
+   "EMBEDDED_PROVISION_WITH_CONTEXT"
+  ],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/IPC/Topic Wise Cases/sec 84 Insanity",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IPC-1860",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/ARTICLES & JUDGMENTS/Maintenance/ilovepdf-pdf-to-word",
+  "kind": "TOOL_ARTEFACT",
+  "status": "PARSED",
+  "instrument": null,
+  "instrument_basis": null,
+  "candidates": null,
+  "flags": [
+   "CONVERSION_TOOL_FOLDER_NOT_A_SUBJECT"
+  ],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Army Rules/Chapter 3 - (AR 11-18) Dismissal, Discharge etc/ilovepdf-pdf-to-word",
+  "kind": "TOOL_ARTEFACT",
+  "status": "PARSED",
+  "instrument": null,
+  "instrument_basis": null,
+  "candidates": null,
+  "flags": [
+   "CONVERSION_TOOL_FOLDER_NOT_A_SUBJECT"
+  ],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Art 32_226_Presidential Pwrs",
+  "kind": "PROVISION",
+  "status": "PARSED",
+  "instrument": "COI-1950",
+  "instrument_basis": "EXPLICIT_LABEL",
+  "candidates": null,
+  "flags": [
+   "UNDERSCORE_READ_AS_LIST_SEPARATOR"
+  ],
+  "lexicon": [
+   "PWRS"
+  ]
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Articles/ilovepdf-word-to-pdf",
+  "kind": "TOOL_ARTEFACT",
+  "status": "PARSED",
+  "instrument": null,
+  "instrument_basis": null,
+  "candidates": null,
+  "flags": [
+   "CONVERSION_TOOL_FOLDER_NOT_A_SUBJECT"
+  ],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Chapter 1 - (sec 1-3) Preliminary",
+  "kind": "CHAPTER",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Chapter 11 - (sec 128 - 152) Procedure of Courts Martial",
+  "kind": "CHAPTER",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Chapter 12 - (sec 153 - 165) Confirmation and Revision",
+  "kind": "CHAPTER",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Chapter 14 - (sec 179 - 190) Pardons, Remissions and Suspensions",
+  "kind": "CHAPTER",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Chapter 15 - (sec 191 - 194) Rules",
+  "kind": "CHAPTER",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Chapter 6 - (sec 34 - 70) Offences",
+  "kind": "CHAPTER",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Chapter 7 - (sec 71 - 89) Punishments",
+  "kind": "CHAPTER",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Chapter 8 - (sec 90 - 100) Penal Deductions",
+  "kind": "CHAPTER",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Chapter 9 - (sec 101 - 107) Arrest and Proceedings Before Trial",
+  "kind": "CHAPTER",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/LAW & JUDGMENTS/Constitution of India/Art 32_226_Presidential Pwrs",
+  "kind": "PROVISION",
+  "status": "PARSED",
+  "instrument": "COI-1950",
+  "instrument_basis": "EXPLICIT_LABEL",
+  "candidates": null,
+  "flags": [
+   "UNDERSCORE_READ_AS_LIST_SEPARATOR"
+  ],
+  "lexicon": [
+   "PWRS"
+  ]
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Rule 22",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AR-1954",
+  "instrument_basis": "SIBLING_LABEL_INFERRED_VIA_CONTEXT_FOLDER",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/S 482",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "CRPC-1973",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/SEC6 RES GESTAE",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "SIBLING_LABEL_INFERRED_VIA_CONTEXT_FOLDER",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/SECTION 19",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "SIBLING_LABEL_INFERRED_VIA_CONTEXT_FOLDER",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/SECTION 34",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "SIBLING_LABEL_INFERRED_VIA_CONTEXT_FOLDER",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/SECTION 37",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "SIBLING_LABEL_INFERRED_VIA_CONTEXT_FOLDER",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/SECTION 38",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "SIBLING_LABEL_INFERRED_VIA_CONTEXT_FOLDER",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/SECTION 39",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "SIBLING_LABEL_INFERRED_VIA_CONTEXT_FOLDER",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/SECTION 52",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "SIBLING_LABEL_INFERRED_VIA_CONTEXT_FOLDER",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/SECTION 69",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "SIBLING_LABEL_INFERRED_VIA_CONTEXT_FOLDER",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 1",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "RTI-2005",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 100",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IPC-1860",
+  "instrument_basis": "SIBLING_LABEL_INFERRED_VIA_CONTEXT_FOLDER",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 102",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IPC-1860",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 125",
+  "kind": "PROVISION",
+  "status": "UNRESOLVED_INSTRUMENT",
+  "instrument": null,
+  "instrument_basis": "NONE",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 154",
+  "kind": "PROVISION",
+  "status": "UNRESOLVED_INSTRUMENT",
+  "instrument": null,
+  "instrument_basis": "NONE",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 156",
+  "kind": "PROVISION",
+  "status": "UNRESOLVED_INSTRUMENT",
+  "instrument": null,
+  "instrument_basis": "NONE",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 157",
+  "kind": "PROVISION",
+  "status": "UNRESOLVED_INSTRUMENT",
+  "instrument": null,
+  "instrument_basis": "NONE",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 159",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "CRPC-1973",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 161",
+  "kind": "PROVISION",
+  "status": "UNRESOLVED_INSTRUMENT",
+  "instrument": null,
+  "instrument_basis": "NONE",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 162",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "CRPC-1973",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 164",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "CRPC-1973",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 172",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "CRPC-1973",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 227",
+  "kind": "PROVISION",
+  "status": "UNRESOLVED_INSTRUMENT",
+  "instrument": null,
+  "instrument_basis": "NONE",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 313",
+  "kind": "PROVISION",
+  "status": "UNRESOLVED_INSTRUMENT",
+  "instrument": null,
+  "instrument_basis": "NONE",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 342",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "CRPC-1973",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 354",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IPC-1860",
+  "instrument_basis": "SIBLING_LABEL_INFERRED_VIA_CONTEXT_FOLDER",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 386",
+  "kind": "PROVISION",
+  "status": "UNRESOLVED_INSTRUMENT",
+  "instrument": null,
+  "instrument_basis": "NONE",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 397",
+  "kind": "PROVISION",
+  "status": "UNRESOLVED_INSTRUMENT",
+  "instrument": null,
+  "instrument_basis": "NONE",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 403 _ 405 ipc",
+  "kind": "PROVISION",
+  "status": "PARSED",
+  "instrument": "IPC-1860",
+  "instrument_basis": "EXPLICIT_LABEL",
+  "candidates": null,
+  "flags": [
+   "UNDERSCORE_READ_AS_LIST_SEPARATOR"
+  ],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 41",
+  "kind": "PROVISION",
+  "status": "UNRESOLVED_INSTRUMENT",
+  "instrument": null,
+  "instrument_basis": "NONE",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 438",
+  "kind": "PROVISION",
+  "status": "UNRESOLVED_INSTRUMENT",
+  "instrument": null,
+  "instrument_basis": "NONE",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 457",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "CRPC-1973",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 482",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "CRPC-1973",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 493 _ 494 ipc",
+  "kind": "PROVISION",
+  "status": "PARSED",
+  "instrument": "IPC-1860",
+  "instrument_basis": "EXPLICIT_LABEL",
+  "candidates": null,
+  "flags": [
+   "UNDERSCORE_READ_AS_LIST_SEPARATOR"
+  ],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 498A",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IPC-1860",
+  "instrument_basis": "SIBLING_LABEL_INFERRED_VIA_CONTEXT_FOLDER",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 79",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IPC-1860",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 82",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "CRPC-1973",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 83 Dolli Incapax",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IPC-1860",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": [
+   "DOLLI INCAPAX"
+  ]
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 85-86 Intoxication",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IPC-1860",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [
+   "RANGE_EXPANDED"
+  ],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 89",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IPC-1860",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 97",
+  "kind": "PROVISION",
+  "status": "UNRESOLVED_INSTRUMENT",
+  "instrument": null,
+  "instrument_basis": "NONE",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec 99",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IPC-1860",
+  "instrument_basis": "SIBLING_LABEL_INFERRED_VIA_CONTEXT_FOLDER",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec17 Admission",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec22 When oral evid",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": [
+   "EVID"
+  ]
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec27 How much info",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "SIBLING_LABEL_INFERRED_VIA_CONTEXT_FOLDER",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec32 Dying Declaration",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "SIBLING_LABEL_INFERRED_VIA_CONTEXT_FOLDER",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec33",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec45 Opinion of Experts",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "SIBLING_LABEL_INFERRED_VIA_CONTEXT_FOLDER",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec50 Opinion on Relationship",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "SIBLING_LABEL_INFERRED_VIA_CONTEXT_FOLDER",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec54 Previous bad charachter not relevant",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "SIBLING_LABEL_INFERRED_VIA_CONTEXT_FOLDER",
+  "candidates": null,
+  "flags": [],
+  "lexicon": [
+   "CHARACHTER"
+  ]
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec65B ELECTRONIC EVIDENCE",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "SIBLING_LABEL_INFERRED_VIA_CONTEXT_FOLDER",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Sec8 Motive, Preparation and previous or subsequent conduct",
+  "kind": "PROVISION",
+  "status": "UNRESOLVED_INSTRUMENT",
+  "instrument": null,
+  "instrument_basis": "NONE",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Section 118",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "SIBLING_LABEL_INFERRED_VIA_CONTEXT_FOLDER",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Section 32",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Section 42",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "AA-1950",
+  "instrument_basis": "SIBLING_LABEL_INFERRED_VIA_CONTEXT_FOLDER",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Section 48",
+  "kind": "PROVISION",
+  "status": "UNRESOLVED_INSTRUMENT",
+  "instrument": null,
+  "instrument_basis": "NONE",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Section 73",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Section 90, 90A",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Section 91, 92, 95",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/Topic Wise Cases/causing death by negligence 304A",
+  "kind": "SUBJECT",
+  "status": "PARSED",
+  "instrument": "IPC-1860",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [
+   "TRAILING_NUMBER_IN_SUBJECT_LABEL",
+   "EMBEDDED_PROVISION_WITH_CONTEXT"
+  ],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/evidence compilation/Section 65B",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/sec 144",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "CRPC-1973",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/sec 170",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "CRPC-1973",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/sec 197",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "CRPC-1973",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/sec 2",
+  "kind": "PROVISION",
+  "status": "UNRESOLVED_INSTRUMENT",
+  "instrument": null,
+  "instrument_basis": "NONE",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/sec 2(q)",
+  "kind": "PROVISION",
+  "status": "UNRESOLVED_INSTRUMENT",
+  "instrument": null,
+  "instrument_basis": "NONE",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/sec 200,202",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "CRPC-1973",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/sec 256",
+  "kind": "PROVISION",
+  "status": "UNRESOLVED_INSTRUMENT",
+  "instrument": null,
+  "instrument_basis": "NONE",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/sec 290",
+  "kind": "PROVISION",
+  "status": "UNRESOLVED_INSTRUMENT",
+  "instrument": null,
+  "instrument_basis": "NONE",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/sec 319",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "CRPC-1973",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/sec 321",
+  "kind": "PROVISION",
+  "status": "UNRESOLVED_INSTRUMENT",
+  "instrument": null,
+  "instrument_basis": "NONE",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/sec 327",
+  "kind": "PROVISION",
+  "status": "UNRESOLVED_INSTRUMENT",
+  "instrument": null,
+  "instrument_basis": "NONE",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/sec 389",
+  "kind": "PROVISION",
+  "status": "UNRESOLVED_INSTRUMENT",
+  "instrument": null,
+  "instrument_basis": "NONE",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/sec 436",
+  "kind": "PROVISION",
+  "status": "UNRESOLVED_INSTRUMENT",
+  "instrument": null,
+  "instrument_basis": "NONE",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/sec 437",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "CRPC-1973",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/sec 6",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "RTI-2005",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/sec 8 (e)",
+  "kind": "PROVISION",
+  "status": "UNRESOLVED_INSTRUMENT",
+  "instrument": null,
+  "instrument_basis": "NONE",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/sec 8 (j)",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "RTI-2005",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/sec 84 Insanity",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IPC-1860",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/section 24",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "SIBLING_LABEL_INFERRED_VIA_CONTEXT_FOLDER",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/section 25",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "SIBLING_LABEL_INFERRED_VIA_CONTEXT_FOLDER",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "JUDGMENTS wrt HR/section 27",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "SIBLING_LABEL_INFERRED_VIA_CONTEXT_FOLDER",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Sec 313, 311",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "CRPC-1973",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Section 65B",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "SIBLING_LABEL_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Section wise case laws/SEC6 RES GESTAE",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Section wise case laws/Sec17 Admission",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Section wise case laws/Sec22 When oral evid",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": [
+   "EVID"
+  ]
+ },
+ {
+  "folder": "Section wise case laws/Sec25 Confession to police",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Section wise case laws/Sec45 Opinion of Experts",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Section wise case laws/Sec50 Opinion on Relationship",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IEA-1872",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Topic Wise Cases/Sec 102",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IPC-1860",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Topic Wise Cases/Sec 403 _ 405 ipc",
+  "kind": "PROVISION",
+  "status": "PARSED",
+  "instrument": "IPC-1860",
+  "instrument_basis": "EXPLICIT_LABEL",
+  "candidates": null,
+  "flags": [
+   "UNDERSCORE_READ_AS_LIST_SEPARATOR"
+  ],
+  "lexicon": []
+ },
+ {
+  "folder": "Topic Wise Cases/Sec 83 Dolli Incapax",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IPC-1860",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": [
+   "DOLLI INCAPAX"
+  ]
+ },
+ {
+  "folder": "Topic Wise Cases/Sec 89",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IPC-1860",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Topic Wise Cases/Sec 99",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IPC-1860",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "Topic Wise Cases/sec 84 Insanity",
+  "kind": "PROVISION",
+  "status": "PARSED_WITH_INFERENCE",
+  "instrument": "IPC-1860",
+  "instrument_basis": "ANCESTOR_CONTEXT_INFERRED",
+  "candidates": null,
+  "flags": [],
+  "lexicon": []
+ },
+ {
+  "folder": "causing death by negligence 304A",
+  "kind": "SUBJECT",
+  "status": "PARSED",
+  "instrument": "IPC-1860",
+  "instrument_basis": "SIBLING_LABEL_INFERRED_VIA_CONTEXT_FOLDER",
+  "candidates": null,
+  "flags": [
+   "TRAILING_NUMBER_IN_SUBJECT_LABEL",
+   "EMBEDDED_PROVISION_WITH_CONTEXT"
+  ],
+  "lexicon": []
+ }
+]

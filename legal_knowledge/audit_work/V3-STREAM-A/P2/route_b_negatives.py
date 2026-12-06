@@ -127,6 +127,28 @@ def main() -> int:
     # 10 admission for another doc_id with the same bytes
     v1other = dict(v1ok, doc_id=tkey[0] + "-x")
     case("eligible bytes under another doc_id (SG-1)", sorted({x["code"] for x in legacy_issues([v1other], idents, adms, {pin}, {tkey[1]})}))
+    # 11 P2-3 review path: a copy rejected as non-relevant relabelled eligible (G08 still FAIL)
+    rej = next((x for x in adms if x["decision"] == "REJECTED_NON_RELEVANT"), None)
+    if rej is not None:
+        m11 = copy.deepcopy(rej)
+        m11.update(application_eligible=True, decision="ADMITTED_AS_PRIMARY", service_scope=target["service_scope"])
+        m11["admission_id"] = canonical.admission_id(m11)
+        case("rejected-as-non-relevant copy relabelled eligible", exchange_with([m11 if x is rej else x for x in adms]))
+    # 12 P2-3 review path: a relevance-unresolved (borderline) copy given an eligible revision without receipts
+    hr = next((x for x in adms if x["decision"] == "HELD_RELEVANCE_UNRESOLVED"
+               and not any(y.get("supersedes_admission_id") == x["admission_id"] for y in adms)), None)
+    if hr is not None:
+        m12 = copy.deepcopy(hr)
+        for g in m12["gates"]:
+            if g["gate_id"] == "G08_RELEVANCE_ASSESSED":
+                g.update(result="PASS")
+        m12.update(revision=hr["revision"] + 1, supersedes_admission_id=hr["admission_id"], application_eligible=True,
+                   decision="ADMITTED_AS_PRIMARY", service_scope=target["service_scope"],
+                   decided_by={"kind": "PRODUCER_OPERATOR", "id": "unrecorded"})
+        m12["admission_id"] = canonical.admission_id(m12)
+        hk12 = (hr["subject"]["doc_id"], hr["subject"]["source_copy_sha256"])
+        i12 = [dict(i, restriction=ident["restriction"]) if (i["doc_id"], i["source_copy"]["sha256"]) == hk12 else i for i in idents]
+        case("borderline copy given an eligible revision without receipts", exchange_with(adms + [m12], i12))
     out = {"record_kind": "v3_streamA_route_b_negatives", "target_admission": target["admission_id"],
            "eligible_keys": len(eligible_c16_keys(adms)), "cases": cases,
            "all_as_expected": all(c["as_expected"] for c in cases)}
