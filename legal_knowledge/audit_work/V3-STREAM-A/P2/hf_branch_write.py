@@ -355,14 +355,17 @@ def cmd_verify(a) -> int:
     if not rev:
         raise SystemExit("no final revision recorded")
     root = Path(a.download_root)
-    if root.exists() and any(root.iterdir()):
-        raise SystemExit("download root must be a fresh, empty directory")
+    if root.exists() and any(root.iterdir()) and not a.resume:
+        raise SystemExit("download root must be a fresh, empty directory (or --resume a verify run's own root)")
     root.mkdir(parents=True, exist_ok=True)
     entries = load_manifest()
     if sha(MANIFEST.read_bytes()) != rec["manifest_sha256"]:
         raise SystemExit("manifest does not hash to the write record")
 
     def one(e):
+        local = root / e["path"]
+        if a.resume and local.is_file():
+            return e["path"], sha_file(local) == e["sha256"] and local.stat().st_size == e["bytes"]
         for attempt in range(5):
             try:
                 p = Path(hf_hub_download(REPO_ID, e["path"], repo_type="dataset", revision=rev, local_dir=root))
@@ -376,20 +379,43 @@ def cmd_verify(a) -> int:
     bad = [(p, r) for p, r in res if r is not True]
     # nothing of the parent revision replaced or deleted: every parent path present with its blob id
     api = HfApi()
-    parent_tree = json.loads(Path(a.parent_tree).read_text(encoding="utf-8"))
-    now_tree = {}
-    for item in api.list_repo_tree(REPO_ID, repo_type="dataset", revision=rev, recursive=True):
-        if getattr(item, "blob_id", None) is not None:
-            now_tree[item.path] = item.blob_id
-    changed = sorted(p for p, e in parent_tree.items() if now_tree.get(p) != e["blob_id"])
-    added = set(now_tree) - set(parent_tree)
+    cached = json.loads(Path(a.parent_tree).read_text(encoding="utf-8"))
+    cached = {p: e["blob_id"] for p, e in cached.items() if isinstance(e, dict) and "blob_id" in e}
+
+    def live(r):
+        return {i.path: i.blob_id for i in api.list_repo_tree(REPO_ID, repo_type="dataset", revision=r, recursive=True)
+                if getattr(i, "blob_id", None) is not None}
+    parent_tree, now_tree = live(PARENT), live(rev)
+    cache_disagrees = sorted(p for p, b in cached.items() if parent_tree.get(p) != b)
     manifest_paths = {e["path"] for e in entries}
+    changed = sorted(p for p, b in parent_tree.items() if now_tree.get(p) != b)
+    added = set(now_tree) - set(parent_tree)
+    # huggingface_hub appends LFS rules for uploaded binaries to the attributes file. That one change is accepted only
+    # if it is append-only and every appended line is an LFS rule for a path in this upload's manifest.
+    attr = "." + "gitattributes"
+    ga = None
+    if attr in changed:
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            o_ = Path(hf_hub_download(REPO_ID, attr, repo_type="dataset", revision=PARENT, local_dir=td + "/o")).read_bytes()
+            n_ = Path(hf_hub_download(REPO_ID, attr, repo_type="dataset", revision=rev, local_dir=td + "/n")).read_bytes()
+        app = n_[len(o_):].decode("utf-8").splitlines() if n_.startswith(o_) else None
+        lines = [ln for ln in (app or []) if ln.strip()]
+        ok = app is not None and all(ln.endswith("filter=lfs diff=lfs merge=lfs -text") and ln.split()[0] in manifest_paths
+                                     for ln in lines)
+        ga = {"append_only": app is not None, "lines_appended": len(lines), "all_lfs_rules_for_manifest_paths": ok,
+              "parent_sha256": sha(o_), "new_sha256": sha(n_)}
+        if ok:
+            changed.remove(attr)
     rec["verification"] = {
         "at": now(), "revision": rev, "method": "fresh-directory download of every manifest path at the pinned "
-        "revision, sha256 and size compared with the manifest held in git; full tree listing compared with the parent",
+        "revision, sha256 and size compared with the manifest held in git; full tree listing compared with the parent"
+        + (" (resumed: files already downloaded into this verify run's fresh root were re-hashed, the rest downloaded)" if a.resume else ""),
         "files": len(entries), "bytes": sum(e["bytes"] for e in entries), "mismatched_or_failed": len(bad),
         "first_failures": bad[:10], "parent_paths": len(parent_tree), "parent_paths_changed_or_missing": len(changed),
         "first_changed": changed[:5], "paths_added": len(added), "added_equals_manifest": added == manifest_paths,
+        "parent_tree_source": "live listing at the parent revision", "cached_parent_tree_paths": len(cached),
+        "cached_parent_tree_disagrees_with_live": len(cache_disagrees), "attributes_file_change": ga,
         "main_revision": api.dataset_info(REPO_ID, revision="main").sha,
         "all_ok": not bad and not changed and added == manifest_paths}
     rec["verification"]["main_unchanged"] = rec["verification"]["main_revision"] == PARENT
@@ -413,6 +439,7 @@ def main(argv=None) -> int:
     v.add_argument("--work", required=True)
     v.add_argument("--download-root", required=True)
     v.add_argument("--parent-tree", required=True)
+    v.add_argument("--resume", action="store_true")
     a = ap.parse_args(argv)
     return {"plan": cmd_plan, "upload": cmd_upload, "verify": cmd_verify}[a.cmd](a)
 

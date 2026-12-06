@@ -1,0 +1,19 @@
+{
+ "record_kind": "v3_streamA_mkr2_build_inputs",
+ "version": "1.0",
+ "status": "T0_RESEARCH_ONLY; build input pin for the MKR-2 capacity pilot and construction. Not a release, not an acceptance.",
+ "producer_generation": {
+  "corpus_generation_id": "CG-20261206-streama-c14-5be469e2",
+  "generation_manifest_sha256": "1330956d405d818339ea16c491bc7644b27eb320aa2cf5af4bc0c3d2d34ca28e",
+  "hf_repo": "hariomahlawat/mimamsa-corpus",
+  "hf_revision": "7575e44c72246ec82e89e19a29999d2ab53d650c",
+  "path": "legal_knowledge/producer_generations/CG-20261206-streama-c14-5be469e2/"
+ },
+ "hf_branch": "stream-a-mkr2",
+ "hf_parent_revision": "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9",
+ "upload_manifest": "legal_knowledge/audit_work/V3-STREAM-A/P2/HF_UPLOAD_MANIFEST.tsv",
+ "upload_manifest_sha256": "b04e72d9378314a71e6d2623a679a48b2dc692e871aeeece42e204652bc08e4a",
+ "write_record": "legal_knowledge/audit_work/V3-STREAM-A/P2/HF_WRITE_RECORD.json",
+ "verification": "All 10,226 manifest files re-downloaded at the pinned revision into a fresh directory; sha256 and size equal the manifest; no parent path changed or removed; added paths equal the manifest; the attributes file changed only by 117 appended LFS rules for manifest paths; main still at the parent revision.",
+ "superseded_by_next_generation": "A later route B generation (image OCR register, P2-7 relevance decisions) will be written as a new batch with its own pin; this pin stays valid for its revision."
+}

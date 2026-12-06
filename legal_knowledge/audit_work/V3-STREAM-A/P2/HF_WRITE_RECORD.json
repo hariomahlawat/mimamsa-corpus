@@ -1,0 +1,104 @@
+{
+ "record_kind": "v3_streamA_hf_write_record",
+ "repo": "hariomahlawat/mimamsa-corpus",
+ "repo_type": "dataset",
+ "branch": "stream-a-mkr2",
+ "parent_revision": "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9",
+ "manifest_sha256": "b04e72d9378314a71e6d2623a679a48b2dc692e871aeeece42e204652bc08e4a",
+ "commits": [
+  {
+   "part": 1,
+   "commit": "b63ead28da510692aa97c4b3fc4152dd47faacdc",
+   "parent": "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9",
+   "files": 2500,
+   "bytes": 85775904,
+   "paths_first_last": [
+    "data/manifest_additions/v3a_2026-12-06_README.md",
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-5be469e2/derivatives/21/21b7534a4053814d4e56bf9573d58a569c53ad3911cdd34134ac8fc1eefb6969.txt"
+   ],
+   "at": "2026-12-06T16:51:57+00:00"
+  },
+  {
+   "part": 2,
+   "commit": "eef585c276e540016e8c6593f54ccd850dde1d1b",
+   "parent": "b63ead28da510692aa97c4b3fc4152dd47faacdc",
+   "files": 2500,
+   "bytes": 26319725,
+   "paths_first_last": [
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-5be469e2/derivatives/21/21bde180a99f93c81ca4a045df787c24d1c8e0054269cee2a05904ba724aaeb7.txt",
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-5be469e2/registers/receipts/15f9269018e7311352ad4d2306e049156f36d9562d29777170a6a31e7c40d43a.json"
+   ],
+   "at": "2026-12-06T16:52:18+00:00"
+  },
+  {
+   "part": 3,
+   "commit": "1be645ecc8806cb431f68860273b6c597f624a85",
+   "parent": "eef585c276e540016e8c6593f54ccd850dde1d1b",
+   "files": 2500,
+   "bytes": 2507382,
+   "paths_first_last": [
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-5be469e2/registers/receipts/1602600724cad4127d3678b3e2675dc6f5207ff4caea43228a63296a4b090414.json",
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-5be469e2/registers/receipts/8792a2ae2a4fd948b461fc75559c2576af4dcdb1aeeda1a3d664d2fbd51b9fae.json"
+   ],
+   "at": "2026-12-06T16:52:37+00:00"
+  },
+  {
+   "part": 4,
+   "commit": "e925b641b4adf3ae4f69a7f652e58d4cdf6fe9e6",
+   "parent": "1be645ecc8806cb431f68860273b6c597f624a85",
+   "files": 2500,
+   "bytes": 2489148,
+   "paths_first_last": [
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-5be469e2/registers/receipts/879f7fb5a607e7295eeea6d75cf03fd10fbf78e49d9822562d7e2e9479d165e6.json",
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-5be469e2/registers/receipts/f718b4326ef76b2740f8b8ae0be2e6b79324393ae013b653982f00b3cf260334.json"
+   ],
+   "at": "2026-12-06T16:52:56+00:00"
+  },
+  {
+   "part": 5,
+   "commit": "7575e44c72246ec82e89e19a29999d2ab53d650c",
+   "parent": "e925b641b4adf3ae4f69a7f652e58d4cdf6fe9e6",
+   "files": 226,
+   "bytes": 222467,
+   "paths_first_last": [
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-5be469e2/registers/receipts/f71dc00d5c27be8bd24f385de092bd4f05949821535c1ac06a2087dd17c0d307.json",
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-5be469e2/taxonomy.jsonl"
+   ],
+   "at": "2026-12-06T16:52:59+00:00"
+  }
+ ],
+ "final_revision": "7575e44c72246ec82e89e19a29999d2ab53d650c",
+ "network": "process-scoped IPv4 resolution; xet transfer disabled in this process",
+ "verification": {
+  "at": "2026-12-06T17:26:53+00:00",
+  "revision": "7575e44c72246ec82e89e19a29999d2ab53d650c",
+  "method": "fresh-directory download of every manifest path at the pinned revision, sha256 and size compared with the manifest held in git; full tree listing compared with the parent (resumed: files already downloaded into this verify run's fresh root were re-hashed, the rest downloaded)",
+  "files": 10226,
+  "bytes": 117314626,
+  "mismatched_or_failed": 0,
+  "first_failures": [],
+  "parent_paths": 21029,
+  "parent_paths_changed_or_missing": 0,
+  "first_changed": [],
+  "paths_added": 10226,
+  "added_equals_manifest": true,
+  "parent_tree_source": "live listing at the parent revision",
+  "cached_parent_tree_paths": 21025,
+  "cached_parent_tree_disagrees_with_live": 0,
+  "attributes_file_change": {
+   "append_only": true,
+   "lines_appended": 117,
+   "all_lfs_rules_for_manifest_paths": true,
+   "parent_sha256": "59da945caf69875fff8cca0ce168a8913611423c3c8e4312e55291d84502f294",
+   "new_sha256": "bad9522720cbb6b737b56c97eb1fa1117b9011da2553f301c9bcd3e3cdbdff1c"
+  },
+  "main_revision": "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9",
+  "all_ok": true,
+  "main_unchanged": true
+ },
+ "branch_created": {
+  "from": "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9",
+  "at": "2026-12-06T16:51:22+00:00"
+ },
+ "main_unchanged_after_upload": true
+}
