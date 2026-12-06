@@ -36,6 +36,8 @@ The reviews are [#97 review 6207859027](https://github.com/hariomahlawat/mimamsa
 
 **Disposition: REVISE BEFORE ACCEPTANCE.** The findings do not invalidate the MKR-1 development build, which is lexical-only (IR97-01 does not apply to it). The fixes for #97 findings are made on the #101 branch, because that branch contains #97.
 
+**Re-review brief for the ten corrections:** [IR_CORRECTIVE_ACTIONS_REREVIEW_BRIEF.md](IR_CORRECTIVE_ACTIONS_REREVIEW_BRIEF.md) (head `2184e0be`, CI 26/26).
+
 **Status values:**
 - OPEN: registered, not yet reproduced.
 - REPRODUCED: confirmed by an executable test against the pre-fix code.
