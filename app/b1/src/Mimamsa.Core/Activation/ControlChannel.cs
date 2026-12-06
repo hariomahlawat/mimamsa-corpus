@@ -196,7 +196,7 @@ public sealed class ControlChannelServer : IAsyncDisposable
                     switch ((string?)m["type"])
                     {
                         case "ENTER_SWITCHING":
-                            var ack = _p.EnterSwitching((string)body["txn_id"]!, epoch);
+                            var ack = _p.EnterSwitching((string)body["txn_id"]!, epoch, nonce);
                             switchingHere = true;
                             type = "ACK_SWITCHING";
                             reply = new JsonObject { ["txn_id"] = ack.TxnId, ["admitted_stopped"] = ack.AdmittedStopped, ["pinned"] = ack.Pinned };
@@ -208,7 +208,7 @@ public sealed class ControlChannelServer : IAsyncDisposable
                             reply = new JsonObject { ["txn_id"] = (string)body["txn_id"]!, ["serving"] = serving };
                             break;
                         case "PREPARE" when !_o.EmulateProtocol1:
-                            var prep = _p.Prepare((string)body["txn_id"]!, (string)body["target"]!, (string)body["to"]!, epoch);
+                            var prep = _p.Prepare((string)body["txn_id"]!, (string)body["target"]!, (string)body["to"]!, epoch, nonce);
                             type = "PREPARED";
                             reply = new JsonObject { ["txn_id"] = prep.TxnId, ["prepared"] = prep.Prepared, ["reason"] = prep.Reason };
                             break;
@@ -234,7 +234,9 @@ public sealed class ControlChannelServer : IAsyncDisposable
         }
         finally
         {
-            if (switchingHere) _p.ChannelLost();
+            // C16 round 3 (R3-03): always, scoped to this connection's session (a preparation never outlives the
+            // connection that requested it; another connection's state is untouched).
+            _p.ChannelLost(nonce, switchingHere);
             TestAfterServe?.Invoke(nonce);
         }
     }

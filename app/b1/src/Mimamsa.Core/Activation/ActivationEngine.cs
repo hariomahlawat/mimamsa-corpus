@@ -319,18 +319,20 @@ public sealed class ActivationEngine : IDisposable
             {
                 keep.ThrowIfFailed();
                 Step("PRE_BEGIN");
-                Lease.Authorised(() =>
+                // C16 round 3 (R3-01): BEGIN is committed under the keep-alive gate (KeepAliveScope.Commit), which every
+                // beat holds from before it takes the guard until its outcome is latched. A beat that failed before this
+                // point (in the guard, taking the guard, or while the guard unwound) is therefore always latched before
+                // the check below, so no BEGIN is ever written after a keep-alive failure; one that fails after BEGIN
+                // aborts the transaction below.
+                keep.Commit(() => Lease.Authorised(() =>
                 {
-                    // C16-IR101-01 (re-review (a)): checked again INSIDE the guard that writes BEGIN. A beat that failed
-                    // after the check above is latched before this point (a beat runs under this same guard), so a
-                    // failure latched before BEGIN always prevents BEGIN; one latched after BEGIN aborts below.
                     keep.ThrowIfFailed();
                     _s.WriteMarker(SiteState.SWITCHING);
                     Step("BEGIN:marker");
                     var jj = ActivationJournal.Read(_s.JournalPath);
                     ActivationJournal.Append(_s.JournalPath, jj, txn, "BEGIN", Lease.WriterId, Lease.Epoch, target, from, to, action);
                     Directory.CreateDirectory(Path.Combine(_s.ScratchDir, txn + ".staging"));
-                });
+                }), () => Step("BEGIN:gate-wait"));
             }
             catch (ActivationRefused)
             {
@@ -505,9 +507,19 @@ public sealed class ActivationEngine : IDisposable
         Lease.Authorised(() =>
         {
             var j = ReadJournal();
+            // C16 round 3 (R3-02): every KNOWLEDGE pointer write takes the site-operation lock (guard -> site lock, as in
+            // RollForward), so recovery never moves ACTIVE between a DELTA import's base re-check and its publish.
+            // Contended beyond the bound: nothing is written and recovery refuses; the site stays RECOVERING.
             foreach (var target in new[] { "KNOWLEDGE", "MODELS" })
                 if (j.HeadBegin(target) is { } head && _s.ReadPointer(target) != head.To)
-                    DurableFile.WriteAtomic(_s.Pointer(target), Encoding.UTF8.GetBytes(head.To!));
+                {
+                    using var siteOp = target == "KNOWLEDGE"
+                        ? SiteOperations.TryAcquire(_s) ?? throw new ActivationRefused("SITE_OPERATION_CONTENDED",
+                            "recovery: the KNOWLEDGE pointer disagrees with the journal head and a DELTA import holds the site-operation lock; run recover once it has finished")
+                        : null;
+                    if (_s.ReadPointer(target) != head.To)
+                        DurableFile.WriteAtomic(_s.Pointer(target), Encoding.UTF8.GetBytes(head.To!));
+                }
             var committed = j.Transactions.Where(t => j.Has(t, "OPEN")).Select(j.Begin)
                 .Select(b => new PublicationRow(b.TxnId, b.To!, "RELEASE_ACTIVATION", b.Target!)).ToList();
             _o.Database.Reconcile(_s.ReadPointer("KNOWLEDGE")!, committed);

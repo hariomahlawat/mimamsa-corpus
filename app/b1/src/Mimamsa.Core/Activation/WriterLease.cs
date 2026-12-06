@@ -233,6 +233,12 @@ public sealed class WriterLease : IDisposable
         readonly Thread _t;
         readonly TimeSpan _joinTimeout;
         readonly WriterLease _lease;
+        // C16 round 3 (R3-01): one synchronisation point for a beat and a commitment. Every periodic beat holds it from
+        // before it takes LOCK.guard until its outcome (success, or the failure latched on this scope) is published;
+        // Commit holds it around the commitment (BEGIN). Lock order on both sides: gate -> LOCK.guard. So a beat that
+        // has failed is always latched before any later commitment checks for failures, including a failure to take the
+        // guard and a fault raised while the guard was being released.
+        readonly object _gate = new();
         ActivationRefused? _failure;
         bool _disposed;
 
@@ -250,12 +256,19 @@ public sealed class WriterLease : IDisposable
                 try { lease.Heartbeat(); }
                 catch (Exception e) { firstError = e; first.Set(); return; }
                 first.Set();
-                try
+                while (!token.WaitHandle.WaitOne(every))
                 {
-                    while (!token.WaitHandle.WaitOne(every))
-                        lease.Heartbeat();
+                    lock (_gate)
+                    {
+                        try { lease.Heartbeat(); }
+                        catch (Exception e)
+                        {
+                            lease.BeatFailureHook?.Invoke();
+                            Latch(AsRefusal(e));   // published before the gate is released; first failure stops the keep-alive
+                            return;
+                        }
+                    }
                 }
-                catch (Exception e) { lease.BeatFailureHook?.Invoke(); Latch(AsRefusal(e)); }   // first failure stops the keep-alive; never escapes
             }) { IsBackground = true, Name = "activation-writer-keepalive" };
             _t.Start();
             if (!first.Wait(joinTimeout))
@@ -263,7 +276,8 @@ public sealed class WriterLease : IDisposable
                 _disposed = true;
                 _stop.Cancel();
                 lease.Poison();
-                throw new ActivationRefused("KEEPALIVE_STUCK", "the first writer heartbeat did not finish within " + joinTimeout.TotalSeconds + " s; the writer is poisoned");
+                // C16 round 3 (R3-06): every refusal of a poisoned writer carries WRITER_POISONED (CLI exit code 4).
+                throw new ActivationRefused("WRITER_POISONED", "KEEPALIVE_STUCK: the first writer heartbeat did not finish within " + joinTimeout.TotalSeconds + " s; the writer is poisoned and the process must exit (exit code 4)");
             }
             if (firstError is { } fe)
             {
@@ -281,7 +295,33 @@ public sealed class WriterLease : IDisposable
 
         public void ThrowIfFailed()
         {
+            _lease.ThrowIfPoisoned();   // R3-06: a poisoned writer is reported as such (exit code 4)
             if (Failure is { } f) throw new ActivationRefused("KEEPALIVE_FAILED", $"the writer keep-alive failed ({f.Code}): {f.Message}");
+        }
+
+        /// C16 round 3 (R3-01): runs a commitment (BEGIN) under the keep-alive gate, after checking for a latched failure.
+        /// A beat in progress is waited for (onWait is called first), at most the join timeout; a beat still running then
+        /// is stuck: the writer is poisoned and the commitment refused (WRITER_POISONED). Lock order: gate -> LOCK.guard.
+        public void Commit(Action body, Action? onWait = null)
+        {
+            bool taken = false;
+            try
+            {
+                Monitor.TryEnter(_gate, 0, ref taken);
+                if (!taken)
+                {
+                    onWait?.Invoke();
+                    Monitor.TryEnter(_gate, _joinTimeout, ref taken);
+                }
+                if (!taken)
+                {
+                    _lease.Poison();
+                    throw new ActivationRefused("WRITER_POISONED", "KEEPALIVE_STUCK: a writer heartbeat did not finish within " + _joinTimeout.TotalSeconds + " s; the writer is poisoned and the process must exit (exit code 4)");
+                }
+                ThrowIfFailed();
+                body();
+            }
+            finally { if (taken) Monitor.Exit(_gate); }
         }
 
         public void Dispose()

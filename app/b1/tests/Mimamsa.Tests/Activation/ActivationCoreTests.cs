@@ -510,7 +510,7 @@ public class ActivationJournalTests
         scope.Dispose();
         Assert.True(sw.Elapsed < TimeSpan.FromSeconds(3), "Dispose did not return within its bound: " + sw.Elapsed);
         Assert.Equal("KEEPALIVE_STUCK", scope.Failure?.Code);
-        Assert.Equal("KEEPALIVE_FAILED", Assert.Throws<ActivationRefused>(scope.ThrowIfFailed).Code);
+        Assert.Equal("WRITER_POISONED", Assert.Throws<ActivationRefused>(scope.ThrowIfFailed).Code);   // C16 round 3 (R3-06): poisoned => exit 4
         // C16-IR101-02 (re-review): the stuck beat poisoned the writer. When the stalled beat completes it writes nothing,
         // and the writer stays refused (the process must exit; the next writer recovers after takeover).
         var rec = WriterLease.ReadRecord(site.Layout);

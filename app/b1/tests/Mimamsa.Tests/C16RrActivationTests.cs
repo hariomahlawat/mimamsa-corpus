@@ -171,7 +171,7 @@ public class C16RrActivationTests
             if (step != "PRE_BEGIN") return;
             Volatile.Write(ref armed, 1);
             Assert.True(failed.Wait(TimeSpan.FromSeconds(10)));
-            Thread.Sleep(50);   // the beat thread latches immediately after the throw, before it could beat again
+            // no sleep (round 3, R3-01): the failed beat latches under the keep-alive gate, which BEGIN's commit waits for
         };
         var before = JournalBytes(site);
         var ex = Assert.Throws<ActivationRefused>(() => eng.Transition("KNOWLEDGE", "R2"));
@@ -277,7 +277,8 @@ public class C16RrActivationTests
         {
             Assert.True(Task.WhenAny(start, Task.Delay(TimeSpan.FromSeconds(5))).Result == start, "KeepAlive() did not return within its bound");
             var ex = Assert.IsType<ActivationRefused>(start.Exception?.InnerException);
-            Assert.Equal("KEEPALIVE_STUCK", ex.Code);
+            Assert.Equal("WRITER_POISONED", ex.Code);                // C16 round 3 (R3-06): poisoned => exit 4
+            Assert.Contains("KEEPALIVE_STUCK", ex.Message);
             Assert.Equal("WRITER_POISONED", Assert.Throws<ActivationRefused>(() => eng.Lease.Authorised(() => { })).Code);
         }
         finally { ext.Release.Set(); Task.WhenAny(start, Task.Delay(TimeSpan.FromSeconds(10))).Wait(); eng.Dispose(); }
@@ -316,8 +317,9 @@ public class C16RrActivationTests
         // writer takes over and recovers.
         using var site = FixtureSite.Simple("r3-06", "R1", "R2");
         using var stuck = Proc.Start(Proc.HostDll, ["stuck-first-beat", "--site", site.Layout.Root]);
-        var line = stuck.WaitFor(l => l.StartsWith("REFUSED", StringComparison.Ordinal));
-        var code = stuck.Exit();
+        var code = stuck.Exit();          // waits for exit AND end of the redirected output: the process exits by itself
+        string line;
+        lock (stuck.All) line = Assert.Single(stuck.All, l => l.StartsWith("REFUSED", StringComparison.Ordinal));
         Assert.Equal("REFUSED WRITER_POISONED", line);
         Assert.Equal(4, code);
         var p = new ActivationParticipant(new SiteInspector(site.Layout, site.NewReader()));
