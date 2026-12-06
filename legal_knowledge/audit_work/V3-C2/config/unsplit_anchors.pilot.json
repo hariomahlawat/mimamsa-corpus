@@ -1,0 +1,10 @@
+{
+  "note": "Where a rule starts inside the Army Rules 1954, held as one unsplit India Code document. Markers are the rule number and printed heading (public text). The verifier searches only a fixed window from the marker, never the whole document. Taken from the research verifier (V3-FABLE pilot_arrest_custody/verify_candidates.py, e9c5777f). Superseded for any rule once C1 produces rule-level records.",
+  "anchors": {
+    "rules-army-rules-1954": {
+      "r.27": {"marker": "27. Delay reports.", "occurrence": 1, "window_chars": 9000},
+      "r.33": {"marker": "33. Rights of accused to prepare defence", "occurrence": 1, "window_chars": 9000},
+      "r.36": {"marker": "36. Suspension of rules", "occurrence": 1, "window_chars": 9000}
+    }
+  }
+}

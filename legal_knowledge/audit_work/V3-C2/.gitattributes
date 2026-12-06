@@ -1,0 +1,3 @@
+# Fixtures are hash-pinned in fixtures/*/PROVENANCE.json; keep bytes identical on every platform.
+fixtures/** -text
+outputs/** -text
