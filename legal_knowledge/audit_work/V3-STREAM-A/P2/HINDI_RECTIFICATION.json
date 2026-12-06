@@ -1,0 +1,121 @@
+{
+ "configuration": {
+  "basis": "generation-v5 OCR_CONFIGURATION (same engine, languages, psm, preprocessing, models)",
+  "dpi": 300,
+  "engine": "tesseract",
+  "language_model_sha256": {
+   "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+   "hin": "4c73ffc59d497c186b19d1e90f5d721d678ea6b2e277b719bee4e2af12271825"
+  },
+  "languages": [
+   "eng",
+   "hin"
+  ],
+  "low_confidence_threshold": 60.0,
+  "preprocessing": [
+   "exif_transpose",
+   "grayscale",
+   "autocontrast"
+  ],
+  "psm": 1
+ },
+ "configuration_sha256": "80f8226d4f4894c7bda43b558417e8d35022483968c03b670e5625e88f6488c6",
+ "documents": {
+  "act-air-force-1950-hi": {
+   "low_confidence_pages": [],
+   "mean_page_confidence": 92.88,
+   "ocr_signature": {
+    "devanagari_words": 26047,
+    "reliable": true,
+    "signature_ratio": 0.0013
+   },
+   "ocr_text_bytes": 357967,
+   "ocr_text_sha256": "4198e6f1af5d2bae837ff089e00d52a07cce2dde953680404c9c4ad0dfebd524",
+   "original_sha256": "0ccc80026e30a5a50ee3b29b3b1e4bf43566509e745878670b1e41d414110bcd",
+   "pages": 37,
+   "previous_signature": {
+    "devanagari_words": 29956,
+    "reliable": false,
+    "signature_ratio": 0.0335
+   },
+   "previous_text_sha256": "2b52ee7cb6e78bbfef46bd387e6369f2954de8d5d2c790e1f3fee6097e6b89c1"
+  },
+  "act-armed-forces-tribunal-2007-hi": {
+   "low_confidence_pages": [],
+   "mean_page_confidence": 92.73,
+   "ocr_signature": {
+    "devanagari_words": 7109,
+    "reliable": true,
+    "signature_ratio": 0.0018
+   },
+   "ocr_text_bytes": 99319,
+   "ocr_text_sha256": "5777479e0f16540f451cd209d3e650ea2b774ac4e0b86018fc78860c0d7b83fa",
+   "original_sha256": "48f57c81bbc1d84796ecb34d3269b18b65ab0e1f43eab651ee84f64085a285b4",
+   "pages": 13,
+   "previous_signature": {
+    "devanagari_words": 1576,
+    "reliable": false,
+    "signature_ratio": 0.5451
+   },
+   "previous_text_sha256": "3c670c5e59d3adf4ae95690be5b48336abf1108abc21620454bfd95dff36e2a4"
+  },
+  "act-army-1950-hi": {
+   "low_confidence_pages": [],
+   "mean_page_confidence": 92.86,
+   "ocr_signature": {
+    "devanagari_words": 26669,
+    "reliable": true,
+    "signature_ratio": 0.0012
+   },
+   "ocr_text_bytes": 366523,
+   "ocr_text_sha256": "4740577887efc0434a9744f31163b60ed012ce8f2357b8b386fcb65af04d837a",
+   "original_sha256": "42b9a2f816f635b41c8ec75bb769978e7f113bdb322e15faaec871139e1d0d68",
+   "pages": 38,
+   "previous_signature": {
+    "devanagari_words": 28925,
+    "reliable": false,
+    "signature_ratio": 0.0583
+   },
+   "previous_text_sha256": "acd81b0ec0c00803a3b3e23b1b38ad594bbd380032e2471e99a8def54e679654"
+  },
+  "act-army-af-disposal-private-property-1950-hi": {
+   "low_confidence_pages": [],
+   "mean_page_confidence": 93.54,
+   "ocr_signature": {
+    "devanagari_words": 3146,
+    "reliable": true,
+    "signature_ratio": 0.0003
+   },
+   "ocr_text_bytes": 43256,
+   "ocr_text_sha256": "fa4615c1163c75d86424544654c153daa808f47a3cf078fdbbfdceb46a36e133",
+   "original_sha256": "6ca297a1972ed35c400caead51d2681340064dcd967cee7aeb5f8e91f322a126",
+   "pages": 5,
+   "previous_signature": {
+    "devanagari_words": 3319,
+    "reliable": false,
+    "signature_ratio": 0.1163
+   },
+   "previous_text_sha256": "386dfde4d998fc2256fb037d6c6b3ac3d7eca8ebfa6e157a329e1f84c00bda0c"
+  },
+  "act-navy-1957-hi": {
+   "low_confidence_pages": [],
+   "mean_page_confidence": 92.86,
+   "ocr_signature": {
+    "devanagari_words": 34337,
+    "reliable": true,
+    "signature_ratio": 0.0013
+   },
+   "ocr_text_bytes": 469279,
+   "ocr_text_sha256": "3f59aee961f7033eca2e94401d6f2bbd269aae998add4957a299ad2106bbadca",
+   "original_sha256": "ac7acfc758fa359c7dcaaf1faa5384c92024e3d607f46cb255faf29ba7e74f31",
+   "pages": 49,
+   "previous_signature": {
+    "devanagari_words": 39379,
+    "reliable": false,
+    "signature_ratio": 0.0656
+   },
+   "previous_text_sha256": "f4097d1811ac885af57c7b32cd336fc2291aa88c104e8ccbc2ab2285b932ac96"
+  }
+ },
+ "schema": "mimamsa.v3.streamA.hindi-rectification/1"
+}

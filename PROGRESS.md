@@ -1,5 +1,47 @@
 # Progress
 
+## 2026-12-06 — Stream A P2: route A records, SG-1 build alignment, Hindi rectification
+
+- **Route A** (`P2/build_route_a.py`, `P2/ROUTE_A_REGISTER.jsonl`):
+  - 94 C13/C5/C14-only candidates. Every record validates against `schema/document.schema.json`.
+  - 43 are ready for staging and 51 are held. The holds:
+    - 43 C13 judgments are waiting for cover-page metadata.
+    - 5 have no exact source URL: Act 13/1975 and the 4 C14-only items.
+    - 2 C13 downloads have a pin mismatch.
+    - 1 needs OCR: S.R.O. 8(E) 2003.
+  - The URLs for 12 C5 copies were recovered from recorded evidence only:
+    - 8 S.R.O.s carry an archive.org locator matched to our copy by md5 and size in the C13 pin check.
+    - 4 India Code locators come from auditor source records that name the exact sha256.
+  - Two Act 37/1992 copies share one URL with different bytes. Both record this as a variant.
+  - No URL was invented, and the `-0000` doc_id suffix has been removed.
+  - The records are staged on C: only.
+- **SG-1 alignment (P2-2b).**
+  - The build side now follows the contract reference (`mimamsa_contract.c16.legacy`): a v7 copy is established only when there is an eligible effective C16 admission for the same (doc_id, sha256). This touches `release.eligible_c16_keys`, `legacy_issues` and `convert_canonical`, threaded through `stages.convert_real`.
+  - 7 new tests compare the build side against the reference.
+  - Without admissions, behaviour is unchanged.
+- **Hindi (P2-4).** `P2/HINDI_GAP_DIAGNOSIS.md`.
+  - Cause: a legacy-font text layer, caught by `TextQuality`. It is not the tokenizer.
+  - Five documents were OCR'd with the generation-v5 configuration. All now pass: signature ≤ 0.18%, mean confidence ≥ 92.7, no low-confidence pages.
+  - Nothing has been uploaded yet.
+- **Next.**
+  - P2-2: C14 route B producer.
+  - P2-3: relevance pass.
+  - P2-6: HF branch write.
+  - Route A follow-ups: judgment cover metadata and the pin-mismatch identity check.
+
+## 2026-12-06 — WP-0 accepted; Stream A execution started: P1 definitive inventory (H-G1 evidence), P2 design
+
+- **Authority.** The owner accepted Codex's final verification (`ada59274`); `88dfcc5d` is the accepted lexical baseline with Codex's 8 conditions. Execution branch `claude/v3-streamA-exec` = `88dfcc5d` + build streaming (`158f4163`) + Stream A records.
+- **P1** (`legal_knowledge/audit_work/V3-STREAM-A/P1/`, `H-G1_EVIDENCE.md`):
+  - 8,476 unique binaries (8,422 + 54) and 8,477 observations (8,422 + 55). Every binary has exactly one outcome, and the builder's `--check` is byte-reproducible.
+  - 2,477 MKR-2 admission candidates: C14 2,387, C13 60, C5 statutory 30.
+  - Holds kept: C13 marking 3, ER-2023 1, local 143.
+- **SA-F2.** Codex's rule was applied: 28 Nov baseline with the r2 access overlay. The 79 holds are kept. All 222 r2-cleared candidates were reviewed item by item against five recorded criteria, and all 222 were restored to their 27 Nov disposition. Local items stay local custody, and none is in MKR-2.
+- **Pinned read.** The HF-held additions were read at `f8a46dfa` into the C: cache, with byte verification, including the 1,692 git-blob originals (`P1_PINNED_READ.json`).
+- **P2 design** (`P2_ADMISSION_DESIGN.md`). C14/C15 are v7 candidates, so B01 §5.3 forbids relabelling them as v1 documents. They need a strict C16 producer generation with G01–G10 receipts (route B). C13, C5 and the 4 C14-only binaries take the v1 canonical path with I-5 establishment (route A). Both are written as new paths on a separate HF branch.
+- **Golden set.** It is not held. No golden-set coverage criterion is claimed.
+- **Next.** P2-1 (route A records), P2-2 (C14 producer), P2-3 (relevance pass), P2-4 (Hindi diagnosis). Codex: H-G1 review.
+
 ## 2026-12-06 — Stream A owner direction 2: build memory branch, acquisition plan, coverage interface
 
 - **Record.** `legal_knowledge/audit_work/V3-STREAM-A/STREAM_A_DIRECTION_2_RECORD.md`.

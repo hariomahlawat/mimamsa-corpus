@@ -200,7 +200,10 @@ def _build_sample():
     return build_sample
 
 
-def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[str]) -> tuple[dict[str, bytes | str], dict]:
+def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[str],
+                      eligible_c16: frozenset | set = frozenset()) -> tuple[dict[str, bytes | str], dict]:
+    # eligible_c16: (doc_id, sha256) with an eligible effective admission in a pinned producer generation. Only those
+    # v7-candidate copies keep their v1 publication (B01 §5.3, mimamsa_contract.c16.legacy); every other stays STAGED.
     """Canonical HF layout -> v1 layout files {v1 path: bytes, or the sha256 of bytes already in the S1 cache}, plus a report. `read(path)` returns the cached bytes
     of a canonical path (None when it was not fetched); `local_path(name)` the S1-cached path of a committed input.
 
@@ -255,7 +258,7 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
             continue
         h = r["sha256"]
         doc = bs.document_record(meta, data, phys, raw, rev)
-        if h in v7_shas:
+        if h in v7_shas and (did, h) not in eligible_c16:
             doc["status_axes"]["publication"] = {"value": "STAGED", "basis": "SG-1 (I-5): the copy is a Cycle 15 v7 candidate "
                                                  "original; it is not independently established and is never served on the v1 path"}
             staged_v7.append(did)

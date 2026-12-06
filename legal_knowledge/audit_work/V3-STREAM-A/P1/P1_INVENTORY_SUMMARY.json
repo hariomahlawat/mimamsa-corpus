@@ -1,0 +1,127 @@
+{
+ "balance": {
+  "every_binary_has_one_outcome": true,
+  "every_binary_observed": true,
+  "handover_plus_new_equals_unique": true
+ },
+ "binaries_by_membership_and_outcome": {
+  "C12_ACQUIRED_NOT_INGESTED | RELEVANCE_REVIEW_REQUIRED": 7,
+  "C13_PUBLIC_SOURCE_ACQUISITION | HELD_ACCESS_MARKING_REVIEW": 3,
+  "C13_PUBLIC_SOURCE_ACQUISITION | MKR2_ADMISSION_CANDIDATE": 60,
+  "C14_PRESERVATION | MKR2_ADMISSION_CANDIDATE": 4,
+  "C14_PRESERVATION,C15_V7_CANDIDATE | MKR2_ADMISSION_CANDIDATE": 2383,
+  "C5_WORKING_STORE_PRESERVATION | HELD_PENDING_HOLD_REASON_REVIEW": 1,
+  "C5_WORKING_STORE_PRESERVATION | MKR2_ADMISSION_CANDIDATE": 30,
+  "C5_WORKING_STORE_PRESERVATION | PENDING_IDENTITY_RELEVANCE_RENDITION_LINK": 16,
+  "C5_WORKING_STORE_PRESERVATION,LOCAL_ORIGINAL_COLLECTION | PENDING_IDENTITY_RELEVANCE_RENDITION_LINK": 1,
+  "LOCAL_ORIGINAL_COLLECTION | LOCAL_HELD": 143,
+  "LOCAL_ORIGINAL_COLLECTION | LOCAL_IDENTITY_UNRESOLVED": 698,
+  "LOCAL_ORIGINAL_COLLECTION | LOCAL_NEW_DOCUMENT": 932,
+  "LOCAL_ORIGINAL_COLLECTION | LOCAL_NON_RELEVANT": 159,
+  "LOCAL_ORIGINAL_COLLECTION | LOCAL_RELEVANCE_UNRESOLVED": 32,
+  "MKR1_EXCLUDED_SOURCE_DEFECT,MKR1_SELECTED | MKR1_EXCLUDED_SOURCE_DEFECT": 12,
+  "MKR1_SELECTED,MKR1_SERVED_ORIGINAL | MKR1_SERVED": 3990,
+  "MKR1_SELECTED,MKR1_SERVED_ORIGINAL | MKR1_SERVED_NO_LEXICAL_PASSAGES": 5
+ },
+ "binaries_by_p1_outcome": {
+  "HELD_ACCESS_MARKING_REVIEW": 3,
+  "HELD_PENDING_HOLD_REASON_REVIEW": 1,
+  "LOCAL_HELD": 143,
+  "LOCAL_IDENTITY_UNRESOLVED": 698,
+  "LOCAL_NEW_DOCUMENT": 932,
+  "LOCAL_NON_RELEVANT": 159,
+  "LOCAL_RELEVANCE_UNRESOLVED": 32,
+  "MKR1_EXCLUDED_SOURCE_DEFECT": 12,
+  "MKR1_SERVED": 3990,
+  "MKR1_SERVED_NO_LEXICAL_PASSAGES": 5,
+  "MKR2_ADMISSION_CANDIDATE": 2477,
+  "PENDING_IDENTITY_RELEVANCE_RENDITION_LINK": 17,
+  "RELEVANCE_REVIEW_REQUIRED": 7
+ },
+ "inputs": {
+  "access_screening_r2_sha256": "cea5f92264ec93f4f5dbcebe80c6730369dadcea4de9edb80b93103c6c7c4d43",
+  "c13_acquisition_manifest_sha256": "0d296b1c0a6c61fd8a15af2b54b31ec5af1033e231ea10127bf7350c1f4afdea",
+  "canonical_tree_cache_sha256": "c79ee8dbe4d9746874c666e91794dffd4b6f513c45f3e5a465d8cd25158ff6fa",
+  "canonical_tree_revision": "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9",
+  "handover_manifest_sha256": "a9567b957e0508b738d749eb1f7a7f9d97cd7acd27e34aa1520a595899fcd36f",
+  "legal_identity_assessment_28nov_sha256": "24b86b2deb38ca4067fa2a337dc7d9a1008a5ff05e8b0bc1757201a30cbcc1a0",
+  "local_inventory_27nov_sha256": "2e291670dbf16f1d1fa34cd65900276cd230d39e0d1515cc2e9efe21bba43415",
+  "mkr1_outcome_register_sha256": "d7696dfb04851570667b54f41be57d9aada34308f429a4d7dd9130605b12036e",
+  "sa_f1_draft_sha256": "ed55a6fa5dbcd41c23cbf9d8583d9d77b89ab9842c95c7053ea8c28e977bce6b"
+ },
+ "local_sa_f2": {
+  "criterion_failures": {},
+  "generation_differences": 301,
+  "held_total_under_r2": 143,
+  "held_under_r2_among_differences": 79,
+  "identities": 1965,
+  "kept_after_review": 0,
+  "reconciled_dispositions": {
+   "ACCESS_RESTRICTED": 1,
+   "EXACT_DUPLICATE": 1,
+   "IDENTITY_UNRESOLVED": 840,
+   "NEW_DOCUMENT": 932,
+   "NON_RELEVANT": 159,
+   "RELEVANCE_UNRESOLVED": 32
+  },
+  "restoration_candidates_reviewed": 222,
+  "restored": 222,
+  "transitions(27nov | 28nov | r2 | review | reconciled)": {
+   "NEW_DOCUMENT | ACCESS_RESTRICTED | HELD_ACCESS_MARKING_REVIEW | None | ACCESS_RESTRICTED": 1,
+   "NEW_DOCUMENT | IDENTITY_UNRESOLVED | HELD_UNREADABLE_OR_PROCESSING_ERROR | None | IDENTITY_UNRESOLVED": 71,
+   "NEW_DOCUMENT | IDENTITY_UNRESOLVED | SCREENED_NO_MARKING_DETECTED | RESTORE_27NOV_DISPOSITION | NEW_DOCUMENT": 87,
+   "NON_RELEVANT | IDENTITY_UNRESOLVED | HELD_UNREADABLE_OR_PROCESSING_ERROR | None | IDENTITY_UNRESOLVED": 7,
+   "NON_RELEVANT | IDENTITY_UNRESOLVED | SCREENED_NO_MARKING_DETECTED | RESTORE_27NOV_DISPOSITION | NON_RELEVANT": 123,
+   "RELEVANCE_UNRESOLVED | IDENTITY_UNRESOLVED | SCREENED_NO_MARKING_DETECTED | RESTORE_27NOV_DISPOSITION | RELEVANCE_UNRESOLVED": 12
+  }
+ },
+ "named_exceptions": [
+  {
+   "code": "C13_DOWNLOAD_PIN_MISMATCH",
+   "note": "downloaded bytes differ from the locator's md5/size pin; identity check in P2",
+   "sha256": "7bb4c7a3ee9149ed30683b174654a5c99d78a4bd660afc81b207643222855f1a",
+   "target_id": "C13-G1-AR-POST2022-241268"
+  },
+  {
+   "code": "C13_DOWNLOAD_PIN_MISMATCH",
+   "note": "downloaded bytes differ from the locator's md5/size pin; identity check in P2",
+   "sha256": "c785b4d7d98b5329f785779008b786dea75b24aabcfa8633859fc340c8ecdefd",
+   "target_id": "C13-G1-AR-POST2022-236757"
+  },
+  {
+   "code": "LOCAL_COPY_OF_HF_HELD_BINARY",
+   "memberships": [
+    "C5_WORKING_STORE_PRESERVATION",
+    "LOCAL_ORIGINAL_COLLECTION"
+   ],
+   "note": "SA-F6: the local copy is an alternate copy observation; the HF copy's rule applies",
+   "sha256": "9c3d7880471fe22f5be2a501bbff40d5b93e32670a37903e04af4dcd92b4aebc"
+  }
+ ],
+ "not_decided_here": "admission (P2 / H-G2), legal identity, legal authority; all records remain T0_RESEARCH_ONLY",
+ "outputs": {
+  "BINARY_REGISTER.jsonl": {
+   "bytes": 3418747,
+   "rows": 8476,
+   "sha256": "998ca687966423b9b73820081b27b83fec83193f54309e5a60b2e3d99e056987"
+  },
+  "LOCAL_DISPOSITION_RECONCILIATION.jsonl": {
+   "bytes": 1789176,
+   "rows": 1965,
+   "sha256": "53fafc365872102991c7eca928988ae239c38e13d04c90a666ff3448ca5b5494"
+  },
+  "OBSERVATION_REGISTER.jsonl": {
+   "bytes": 3134838,
+   "rows": 8477,
+   "sha256": "7c0140d8902eef11c023be7c14263639b9068ba3aaa3c9f0c22e3a2ac2b47955"
+  }
+ },
+ "population": {
+  "handover_identities": 8422,
+  "observations": 8477,
+  "sa_f1_new_unique_binaries": 54,
+  "sa_f1_physical_observations": 55,
+  "unique_binaries": 8476
+ },
+ "schema": "mimamsa.v3.streamA.p1-inventory/1"
+}

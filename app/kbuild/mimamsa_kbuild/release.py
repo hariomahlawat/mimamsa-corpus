@@ -44,21 +44,30 @@ def effective_admissions(adms: list[dict]) -> list[dict]:
     return [a for a in adms if a["admission_id"] not in superseded]
 
 
+def eligible_c16_keys(admissions: list[dict]) -> set[tuple[str, str]]:
+    """(doc_id, sha256) whose effective admission is eligible, over the admissions given (every pinned generation)."""
+    return {(a["subject"]["doc_id"], a["subject"]["source_copy_sha256"]) for a in effective_admissions(admissions)
+            if a.get("application_eligible") is True}
+
+
 def legacy_issues(v1_docs: list[dict], identities: list[dict], admissions: list[dict], hf_pins: set[tuple[str, str]],
                   v7_shas: set[str] | None = None) -> list[dict]:
     """SG-1: a copy is served on the v1 path only if independently established. Any C16 identity or admission for the
     same bytes governs it (no eligible effective admission = refused, sidecar or not); v7 candidates and unadmitted
-    originals are never relabelled v1; a v1 record without pinned provenance is not established."""
+    originals are never relabelled v1 (B01 §5.3: unless an eligible effective admission exists for exactly that
+    (doc_id, sha256), as mimamsa_contract.c16.legacy.legacy_issues rules); a v1 record without pinned provenance is
+    not established."""
     out = []
     eff = effective_admissions(admissions)
     eligible_shas = {a["subject"]["source_copy_sha256"] for a in eff if a.get("application_eligible") is True}
+    eligible_keys = eligible_c16_keys(admissions)
     c16_shas = {i["source_copy"]["sha256"] for i in identities} | {a["subject"]["source_copy_sha256"] for a in admissions}
     for d in v1_docs:
         h, did = d["source_copy"]["sha256"], d["doc_id"]
         if h in c16_shas and h not in eligible_shas:
             out.append({"code": "C16_LEGACY_NOT_ESTABLISHED", "doc_id": did,
                         "reason": "v1 record names a copy governed by C16 without an eligible effective admission"})
-        if v7_shas and h in v7_shas:
+        if v7_shas and h in v7_shas and (did, h) not in eligible_keys:
             out.append({"code": "C16_LEGACY_NOT_ESTABLISHED", "doc_id": did, "reason": "v7 candidate original relabelled as a v1 document"})
         prov = d.get("provenance") or {}
         hf = prov.get("hf") or {}

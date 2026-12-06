@@ -35,7 +35,7 @@ from .engine import BuildContext
 from .errors import BuildRefused
 from .fixture_mirror import revision_root
 from .fsutil import copy_file, files_under, json_pretty, link_or_copy, rmtree, sha256_bytes, sha256_file, write_bytes
-from .release import (SIG, SUMS, concat_digest, file_entries, hashset_digest, integrity_rows, legacy_issues, parse_jsonl,
+from .release import (SIG, SUMS, concat_digest, eligible_c16_keys, file_entries, hashset_digest, integrity_rows, legacy_issues, parse_jsonl,
                       rows_component_digest, source_accounting, sums_bytes, v1_jsonl, v1_servable_reason, write_release_tree)
 from .resources import child_creationflags, child_env, stage_workers
 from . import verify   # C16 S3-B: central B04 checks (S9)
@@ -489,8 +489,10 @@ def convert_real(ctx: BuildContext, inp: "Inputs", work: Path) -> dict:
             v7_shas |= set(data.decode("ascii").split("\n")) if data else set()
         v7_reports.append(rep)
     c = plan["canonical"]
+    _, g_adms = genmod.governance(inp.members)   # every pinned generation, exactly as the SG-1 check in S2 sees them
     files, rep = real_corpus.convert_canonical(plan, reader(c["repo"], c["revision"]), lambda n: str(inp.local_path(n)),
-                                               register=inp.register, v7_shas=v7_shas)
+                                               register=inp.register, v7_shas=v7_shas,
+                                               eligible_c16=eligible_c16_keys(g_adms))
     v1_files = {p[3:]: (data if isinstance(data, str) else _put_blob(work, inp, data)) for p, data in sorted(files.items())}
     report = {"canonical": rep, "v7": v7_reports,
               "restricted_skipped_before_download": inp.inv["layout"]["restricted_skipped_before_download"],
