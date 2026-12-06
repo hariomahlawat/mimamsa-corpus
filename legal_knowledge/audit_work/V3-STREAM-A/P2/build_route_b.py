@@ -38,6 +38,7 @@ HF_REVISION = "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9"
 C21 = "mimamsa-corpus-contract/2.1"
 TOOL = {"name": "v3-streamA-route-b", "version": "1.0.0"}
 DERIV_PIPE = ("c15-candidate-v7-pagelist", "page-rederive-1")   # v7 page text, re-serialised to [[page N]]
+PAGE_OCR_PIPE = ("v3a-page-ocr", "tesseract-eng-psm1-300dpi-1")  # image_ocr.py pages, [[page N]]
 OFFICIAL_HOSTS = {"aftrbghy.nic.in": "ISSUING_AUTHORITY"}
 RECEIPT_KINDS = {"G01_HASH_VERIFIED": "HASH_REDOWNLOAD", "G02_FORMAT_DETECTED": "FORMAT_DETECTION",
                  "G03_RESTRICTED_REGISTER": "REGISTER_CHECK", "G04_ACCESS_MARKING_REVIEWED": "MARKING_SCREEN",
@@ -48,7 +49,7 @@ ASSERTED = {"MARKING_SCREEN", "RELEVANCE_DECISION", "DUPLICATE_RESOLUTION"}
 GATES = list(RECEIPT_KINDS)
 MARKING_ANY_PAGE = re.compile(r"^[ \t]*(for official use only|restricted|confidential|secret)[ \t]*$", re.I | re.M)
 REVIEWER = "claude-streamA-relevance-review"
-REVIEW_CODES = {"RELEVANT": {"R1", "R2"}, "NOT_RELEVANT": {"N1", "N2", "N3"}, "BORDERLINE": {"B1", "B2", "B3", "B4"}}
+REVIEW_CODES = {"RELEVANT": {"R1", "R2", "R3"}, "NOT_RELEVANT": {"N1", "N2", "N3", "N4"}, "BORDERLINE": {"B1", "B2", "B3", "B4"}}
 AFT_BASIS = ("Owner brief (CLAUDE.md, Processing pipeline step 3): AFT judgments are relevant by definition; "
              "copy acquired from the AFT Regional Bench Guwahati judgment listing (aftrbghy.nic.in/judgements.asp)")
 
@@ -69,9 +70,75 @@ def load_decorative(path: str | None) -> tuple[dict[str, str], bytes]:
     return out, b
 
 
-def site_occurrences(original: bytes, decorative: dict[str, str]) -> list[dict]:
+def load_image_ocr(register: str | None, summary: str | None, ocr_dir: str | None):
+    """The targeted image-OCR register (P2/IMAGE_OCR_REGISTER.jsonl, image_ocr.py): (copy sha, image sequence) -> row,
+    the OCR configuration, the register bytes, and the OCR derivative bytes by sha256 (each re-hashed)."""
+    if not register:
+        return {}, None, b"", {}
+    rb = Path(register).read_bytes()
+    s = json.loads(Path(summary).read_text(encoding="utf-8"))
+    if s["register_sha256"] != sha(rb):
+        raise SystemExit("image OCR summary does not belong to this register")
+    rows, texts = {}, {}
+    for line in rb.decode("utf-8").splitlines():
+        d = json.loads(line)
+        rows[(d["copy_sha256"], d["image_sequence"])] = d
+        o = d["ocr_derivative_sha256"]
+        if o and o not in texts:
+            b = (Path(ocr_dir) / o[:2] / f"{o}.txt").read_bytes()
+            if sha(b) != o:
+                raise SystemExit(f"image OCR derivative {o[:12]} does not re-hash")
+            texts[o] = b
+    return rows, s["configuration"], rb, texts
+
+
+def load_page_ocr(register: str | None, summary: str | None, ocr_dir: str | None):
+    """The whole-copy page-OCR register (P2/PAGE_OCR_REGISTER.jsonl, image_ocr.py pages): copy sha -> row (with the
+    page-OCR text bytes, re-hashed), the OCR configuration and the register bytes."""
+    if not register:
+        return {}, None, b""
+    rb = Path(register).read_bytes()
+    s = json.loads(Path(summary).read_text(encoding="utf-8"))
+    if s["register_sha256"] != sha(rb):
+        raise SystemExit("page OCR summary does not belong to this register")
+    rows = {}
+    for line in rb.decode("utf-8").splitlines():
+        d = json.loads(line)
+        o = d["page_ocr_sha256"]
+        b = (Path(ocr_dir) / o[:2] / f"{o}.txt").read_bytes()
+        if sha(b) != o:
+            raise SystemExit(f"page OCR text {o[:12]} does not re-hash")
+        rows[d["copy_sha256"]] = {**d, "text": b}
+    return rows, s["configuration"], rb
+
+
+WORD3 = re.compile(r"[a-z]{3,}")
+NATIVE_UNREADABLE_OVERLAP = 0.5
+
+
+def vocabulary_overlap(a: str, b: str) -> float:
+    """Jaccard overlap of the lower-case words (3+ letters) of two texts. Native text layers that are readable share
+    most words with a 300-dpi page OCR of the same pages (>= 0.8 on the P2 population); font-encoding-garbled layers
+    share almost none (< 0.3). The measured distribution is bimodal; the threshold 0.5 sits in the gap."""
+    x, y = set(WORD3.findall(a.lower())), set(WORD3.findall(b.lower()))
+    return len(x & y) / len(x | y) if x | y else 0.0
+
+
+def image_state(copy_sha: str, seq: int, img_sha: str, decorative: dict[str, str], ocr: dict) -> tuple[str, str | None]:
+    if img_sha in decorative:
+        return "NOT_REQUIRED_DECORATIVE", None
+    row = ocr.get((copy_sha, seq))
+    if row is None or row["image_sha256"] != img_sha:
+        return "NOT_RUN", None
+    if row["error"] or not row["ocr_derivative_sha256"]:
+        return "FAILED", None
+    return "DONE", row["ocr_derivative_sha256"]
+
+
+def site_occurrences(original: bytes, decorative: dict[str, str], ocr: dict | None = None) -> list[dict]:
     """Reference site recomputation for G07: re-read every embedded image of the original in page order (the same
-    enumeration as the producer) and apply the pinned decorative register; nothing is OCR-read here."""
+    enumeration as the producer) and apply the pinned decorative register and the pinned image-OCR register (DONE
+    only where that register holds an OCR derivative for exactly this occurrence and image bytes)."""
     import pymupdf
     h = sha(original)
     occ = []
@@ -83,8 +150,9 @@ def site_occurrences(original: bytes, decorative: dict[str, str]) -> list[dict]:
                 except Exception:   # noqa: BLE001
                     ib = b""
                 s = sha(ib)
+                st, od = image_state(h, len(occ) + 1, s, decorative, ocr or {})
                 occ.append({"image_sequence_id": f"IMG:{h}:{len(occ) + 1}", "image_sha256": s,
-                            "ocr_state": "NOT_REQUIRED_DECORATIVE" if s in decorative else "NOT_RUN", "ocr_derivative_sha256": None})
+                            "ocr_state": st, "ocr_derivative_sha256": od})
     return occ
 
 
@@ -98,9 +166,17 @@ def main(argv=None) -> int:
         ap.add_argument(f"--{k}", required=True)
     ap.add_argument("--relevance-decisions", help="P2-3 item-level relevance decisions (JSONL); applied as revision 2")
     ap.add_argument("--decorative-images", help="reviewed decorative-image register (P2/DECORATIVE_IMAGES.json)")
+    ap.add_argument("--image-ocr", help="targeted image-OCR register (P2/IMAGE_OCR_REGISTER.jsonl)")
+    ap.add_argument("--image-ocr-summary", help="its summary (P2/IMAGE_OCR_SUMMARY.json, holds the OCR configuration)")
+    ap.add_argument("--image-ocr-dir", help="directory of the content-addressed image OCR derivatives")
+    ap.add_argument("--page-ocr", help="whole-copy page-OCR register (P2/PAGE_OCR_REGISTER.jsonl)")
+    ap.add_argument("--page-ocr-summary", help="its summary (P2/PAGE_OCR_SUMMARY.json)")
+    ap.add_argument("--page-ocr-dir", help="directory of the content-addressed page-OCR texts")
     ap.add_argument("--check", action="store_true", help="rebuild in memory and compare with the staged output")
     a = ap.parse_args(argv)
     decorative, deco_bytes = load_decorative(a.decorative_images)
+    ocr, ocr_cfg, ocr_bytes, ocr_texts = load_image_ocr(a.image_ocr, a.image_ocr_summary, a.image_ocr_dir)
+    pocr, pocr_cfg, pocr_bytes = load_page_ocr(a.page_ocr, a.page_ocr_summary, a.page_ocr_dir)
     repo = Path(a.repo)
     sys.path[:0] = [str(repo / "app" / "contract"), str(repo / "app" / "kbuild"), str(repo)]
     import pymupdf
@@ -121,7 +197,36 @@ def main(argv=None) -> int:
                           f"{sha(deco_bytes)[:16]}, {len(decorative)} images); G07 PASS only when every image is decorative"),
            "relevance_rule": "AFT relevant by definition; HC/SC NOT_RUN pending recorded decision",
            "relevance_review_rule": "P2-3 item-level review (RELEVANCE_REVIEW_CRITERIA.md) applied as admission revision 2"}
+    if ocr_bytes:
+        cfg["image_ocr_rule"] = (f"a content image is DONE when the pinned image-OCR register (sha256 {sha(ocr_bytes)[:16]}, "
+                                 f"configuration {ocr_cfg['configuration_sha256'][:16]}) holds its OCR derivative; an image "
+                                 "OCR'd below the confidence threshold keeps the copy held for human review; image OCR text "
+                                 "is screened for access markings (G04)")
+        cfg["derivative_method_rule"] = ("pages with no PDF text layer whose text is C14 Tesseract OCR, and pages whose only "
+                                         "text is an invisible OCR layer under a page image, make the derivative OCR_PAGE_IMAGE")
     config_sha = sha(canonical.canonical_bytes(cfg))
+    OCR_IMAGE_CFG = None if not ocr_cfg else {
+        "engine": ocr_cfg["engine"], "engine_version": ocr_cfg["engine_version"][:64], "languages": ocr_cfg["languages"],
+        "dpi": ocr_cfg["dpi"], "page_segmentation_mode": str(ocr_cfg["psm"]), "preprocessing": ocr_cfg["preprocessing"],
+        "config_sha256": ocr_cfg["configuration_sha256"]}
+    PAGE_OCR_CFG = None if not pocr_cfg else {
+        "engine": pocr_cfg["engine"], "engine_version": pocr_cfg["engine_version"][:64], "languages": pocr_cfg["languages"],
+        "dpi": pocr_cfg["dpi"], "page_segmentation_mode": str(pocr_cfg["psm"]), "preprocessing": pocr_cfg["preprocessing"],
+        "config_sha256": pocr_cfg["configuration_sha256"]}
+    c14_desc = {"engine": "tesseract", "invocation": "tesseract stdin stdout -l eng (page pixmap)", "source":
+                "C14 AFT screening, legal_knowledge/audit_work/C14-CA02-JUDICIAL/consolidation (branch "
+                "corpus/c14-collection-discovery-20261126); engine version, dpi and confidence not recorded"}
+    C14_OCR_CFG = {"engine": "tesseract", "engine_version": "unrecorded (C14 AFT screening)", "languages": ["eng"],
+                   "dpi": None, "page_segmentation_mode": None, "preprocessing": [],
+                   "config_sha256": sha(canonical.canonical_bytes(c14_desc))}
+
+    def producer_cfg(producer: str) -> dict:
+        # PDF metadata can decode to lone surrogates; keep only valid text (unencodable characters become U+FFFD)
+        producer = "".join("�" if 0xD800 <= ord(ch) <= 0xDFFF else ch for ch in (producer or ""))
+        d = {"engine": "pdf-producer-ocr-layer", "producer": producer or "unrecorded",
+             "basis": "invisible (render mode 3) text layer written under the page image by the scanning software"}
+        return {"engine": "pdf-producer-ocr-layer", "engine_version": (producer or "unrecorded")[:64], "languages": ["und"],
+                "dpi": None, "page_segmentation_mode": None, "preprocessing": [], "config_sha256": sha(canonical.canonical_bytes(d))}
 
     # ---- inputs
     index = json.loads(Path(a.index).read_text(encoding="utf-8"))
@@ -160,7 +265,7 @@ def main(argv=None) -> int:
                     raise SystemExit(f"duplicate review: {d['doc_id']}")
                 reviews[(d["doc_id"], d["sha256"])] = d
     commit = git_head(repo)
-    gen_id = f"CG-20261206-streama-c14-{sha(v7_bytes + pages_bytes + reg_bytes + page_cfg_bytes + rev_bytes + deco_bytes)[:8]}"
+    gen_id = f"CG-20261206-streama-c14-{sha(v7_bytes + pages_bytes + reg_bytes + page_cfg_bytes + rev_bytes + deco_bytes + ocr_bytes + pocr_bytes)[:8]}"
     used_reviews = set()
 
     identities, admissions, artefacts, register_rows, texts = [], [], {}, [], {}
@@ -189,11 +294,14 @@ def main(argv=None) -> int:
         except ValueError as exc:
             notes.append(f"page re-derivation refused: {exc}")
         want = r.get("page_text_sha256") or []
+        c14_ocr_pages, producer_ocr_pages = [], []
         with pymupdf.open(stream=data, filetype="pdf") as pdf:
             n = len(pdf)
+            producer = (pdf.metadata or {}).get("producer") or ""
             imgs, textless_with_drawings = [], []
             for i, pg in enumerate(pdf, 1):
-                for x in pg.get_images(full=True):
+                page_imgs = pg.get_images(full=True)
+                for x in page_imgs:
                     try:
                         ib = pdf.extract_image(x[0])
                         ibytes, ext = ib["image"], ib.get("ext")
@@ -202,6 +310,22 @@ def main(argv=None) -> int:
                     imgs.append({"page": i, "sha256": sha(ibytes), "ext": ext, "w": x[2], "h": x[3], "size": len(ibytes)})
                 if pmap is not None and not (pmap.get(i) or "").strip() and pg.get_drawings():
                     textless_with_drawings.append(i)
+                # where the page text came from (derivative method): no native layer -> C14 OCR; an invisible layer
+                # under a page image -> the scanning software's OCR
+                if pmap is not None and len("".join((pmap.get(i) or "").split())) >= 50:
+                    native = pg.get_text()
+                    if len("".join(native.split())) < 50:
+                        c14_ocr_pages.append(i)
+                    elif page_imgs:
+                        vis = inv = 0
+                        for sp in pg.get_texttrace():
+                            k = len(sp.get("chars", ()))
+                            if sp.get("type") == 3 or sp.get("opacity", 1) == 0:
+                                inv += k
+                            else:
+                                vis += k
+                        if inv > vis:
+                            producer_ocr_pages.append(i)
         if pmap is not None and n == r["page_count"] and set(pmap) == set(range(1, n + 1)) and len(want) == n \
                 and all(sha(pmap[k].encode("utf-8")) == want[k - 1] for k in range(1, n + 1)):
             g06_ok = True
@@ -209,11 +333,36 @@ def main(argv=None) -> int:
         if g06_ok and units_with_text == 0:
             g06_ok = False
             notes.append("derivative has no text on any page")
+        # native text layer readable? (vocabulary overlap with the whole-copy page OCR, where that OCR was run)
+        page_ocr = None
+        if deriv is not None and h in pocr:
+            pr = pocr[h]
+            ov = vocabulary_overlap(deriv.decode("utf-8"), pr["text"].decode("utf-8"))
+            if ov < NATIVE_UNREADABLE_OVERLAP and pr["pages"] == n and not pr["failed_pages"]:
+                page_ocr = pr
+                notes.append(f"native text layer unreadable (font encoding): vocabulary overlap {ov:.2f} with the 300-dpi "
+                             f"page OCR (threshold {NATIVE_UNREADABLE_OVERLAP}); the page-OCR derivative "
+                             f"{pr['page_ocr_sha256'][:12]} (mean confidence {pr['mean_page_confidence']}) is the readable text")
+                if pr["low_confidence_pages"]:
+                    notes.append(f"page OCR below the confidence threshold on page(s) {pr['low_confidence_pages'][:20]}: "
+                                 "human review required")
         # G04 (only meaningful when every page's content is in the screened text: no images, no textless drawings)
-        hits = sorted({m.group(1).strip() for k in (pmap or {}) for m in MARKING_ANY_PAGE.finditer(pmap[k])})
-        content_imgs = [im for im in imgs if im["sha256"] not in decorative]
-        deco_n = len(imgs) - len(content_imgs)
+        for i, im in enumerate(imgs, 1):
+            im["state"], im["ocr_sha"] = image_state(h, i, im["sha256"], decorative, ocr)
+        done = [im for im in imgs if im["state"] == "DONE"]
+        low = [i for i, im in enumerate(imgs, 1) if im["state"] == "DONE"
+               and ocr[(h, i)].get("review_class", "HOLD_LOW_CONFIDENCE_TEXT" if ocr[(h, i)]["low_confidence"] else "OK")
+               == "HOLD_LOW_CONFIDENCE_TEXT"]
+        screened = [pmap[k] for k in (pmap or {})] + [ocr_texts[im["ocr_sha"]].decode("utf-8") for im in done] + (
+            [page_ocr["text"].decode("utf-8")] if page_ocr else [])
+        hits = sorted({m.group(1).strip() for t in screened for m in MARKING_ANY_PAGE.finditer(t)})
+        content_imgs = [im for im in imgs if im["state"] in ("NOT_RUN", "FAILED")]
+        deco_n = sum(1 for im in imgs if im["state"] == "NOT_REQUIRED_DECORATIVE")
         g04 = g06_ok and not content_imgs and not textless_with_drawings and not hits
+        if low:
+            notes.append(f"image OCR below the confidence threshold on {len(low)} image(s) (sequences "
+                         f"{', '.join(map(str, low[:20]))}{'...' if len(low) > 20 else ''}): human review required")
+        ocr_pages = c14_ocr_pages or producer_ocr_pages
         # G03
         reg_hit = register.match(sha256=h, doc_id=doc_id, path=orig_path.get(h)) or register.match_text(r.get("source_url") or "")
         # carriers
@@ -231,7 +380,7 @@ def main(argv=None) -> int:
             holds.append("HELD_INTEGRITY_UNVERIFIED")
         if not g06_ok:
             holds.append("HELD_EXTRACTION_INCOMPLETE")
-        if content_imgs:
+        if content_imgs or low or (page_ocr and page_ocr["low_confidence_pages"]):
             holds.append("HELD_OCR_REQUIRED")
         if textless_with_drawings:
             holds.append("HELD_EXTRACTION_INCOMPLETE")
@@ -259,17 +408,33 @@ def main(argv=None) -> int:
                                      "tif": "image/tiff", "bmp": "image/bmp", "gif": "image/gif"}.get((im["ext"] or "").lower(),
                                                                                                      "application/octet-stream"),
                        "pixel_width": im["w"] or None, "pixel_height": im["h"] or None, "size_bytes": im["size"],
-                       "ocr_state": "NOT_RUN", "ocr_derivative_sha256": None,
-                       **({"ocr_state": "NOT_REQUIRED_DECORATIVE", "decorative_basis": decorative[im["sha256"]]}
-                          if im["sha256"] in decorative else {})} for i, im in enumerate(imgs, 1)]
+                       "ocr_state": im["state"], "ocr_derivative_sha256": im["ocr_sha"],
+                       **({"decorative_basis": decorative[im["sha256"]]} if im["state"] == "NOT_REQUIRED_DECORATIVE" else {})}
+                      for i, im in enumerate(imgs, 1)]
         ders = []
         if deriv is not None:
+            methods = (["NATIVE_TEXT_LAYER"] if units_with_text > len(ocr_pages) else []) + (["OCR_PAGE_IMAGE"] if ocr_pages else [])
             ders.append({"derivative_id": f"{doc_id}@{DERIV_PIPE[0]}/{DERIV_PIPE[1]}", "pipeline_name": DERIV_PIPE[0],
                          "pipeline_version": DERIV_PIPE[1], "derivative_text_sha256": dsha,
-                         "pagination_basis": "SOURCE_PHYSICAL", "methods": ["NATIVE_TEXT_LAYER"], "ocr_config": None,
+                         "pagination_basis": "SOURCE_PHYSICAL", "methods": methods,
+                         "ocr_config": (C14_OCR_CFG if c14_ocr_pages else producer_cfg(producer)) if ocr_pages else None,
                          "text_reliability": "not_assessed", "quoting_permitted": False,
                          "coverage": {"units_total": len(pmap), "units_with_text": units_with_text,
-                                      "images_total": len(image_list), "images_text_extracted": 0}})
+                                      "images_total": len(image_list), "images_text_extracted": len(done)}})
+            if c14_ocr_pages and producer_ocr_pages:
+                notes.append(f"derivative mixes C14 OCR pages ({len(c14_ocr_pages)}) and producer OCR-layer pages "
+                             f"({len(producer_ocr_pages)}); ocr_config names the C14 OCR")
+        if page_ocr:
+            ptext = page_ocr["text"].decode("utf-8")
+            ders.append({"derivative_id": f"{doc_id}@{PAGE_OCR_PIPE[0]}/{PAGE_OCR_PIPE[1]}", "pipeline_name": PAGE_OCR_PIPE[0],
+                         "pipeline_version": PAGE_OCR_PIPE[1], "derivative_text_sha256": page_ocr["page_ocr_sha256"],
+                         "pagination_basis": "SOURCE_PHYSICAL", "methods": ["OCR_PAGE_IMAGE"], "ocr_config": PAGE_OCR_CFG,
+                         "text_reliability": "not_assessed", "quoting_permitted": False,
+                         "coverage": {"units_total": page_ocr["pages"],
+                                      "units_with_text": sum(1 for p in page_ocr["page_detail"] if p["words"]),
+                                      "images_total": len(image_list), "images_text_extracted": len(done)}})
+            if not ptext.strip():
+                raise SystemExit(f"{doc_id}: empty page OCR chosen as the readable derivative")
         hf_path = orig_path.get(h)
         ident = {
             "contract": adapters.CONTRACT_ID, "record_kind": "document_identity", "doc_id": doc_id,
@@ -302,7 +467,8 @@ def main(argv=None) -> int:
                           if g01 else "no pinned preservation path"},
             "research_eligibility": ({"state": "SEARCH_ONLY", "quoting_permitted": False, "source_page_citation_permitted": True,
                                       "whole_work_claims_permitted": False, "graph_evidence_permitted": False,
-                                      "basis": ["COMPLETENESS_NOT_CHECKED"]} if final_eligible else
+                                      "basis": ["COMPLETENESS_NOT_CHECKED"] + (["OCR_TEXT_SEARCH_ONLY"] if ocr_pages or page_ocr else [])}
+                                     if final_eligible else
                                      {"state": "NOT_ASSESSED", "quoting_permitted": False, "source_page_citation_permitted": False,
                                       "whole_work_claims_permitted": False, "graph_evidence_permitted": False,
                                       "basis": ["ELIGIBILITY_NOT_ASSESSED"] + (["EMBEDDED_IMAGES_NOT_EXTRACTED"] if content_imgs else [])}),
@@ -323,7 +489,7 @@ def main(argv=None) -> int:
             "G04_ACCESS_MARKING_REVIEWED": "PASS" if g04 else "NOT_RUN",
             "G05_IDENTITY_RECORD_VALID": "PASS",
             "G06_TEXT_DERIVATIVE_VERIFIED": "PASS" if g06_ok else ("FAIL" if deriv is not None else "NOT_RUN"),
-            "G07_EMBEDDED_IMAGES_ACCOUNTED": "NOT_APPLICABLE" if not image_list else ("PASS" if not content_imgs else "NOT_RUN"),
+            "G07_EMBEDDED_IMAGES_ACCOUNTED": "NOT_APPLICABLE" if not image_list else ("PASS" if not content_imgs and not low else "NOT_RUN"),
             "G08_RELEVANCE_ASSESSED": "PASS" if is_aft else "NOT_RUN",
             "G09_DUPLICATE_RESOLVED": "PASS",
             "G10_SCHEMA_VALID": "PASS",
@@ -334,12 +500,17 @@ def main(argv=None) -> int:
                                   "measured_sha256": sha(data), "measured_bytes": len(data)},
             "G02_FORMAT_DETECTED": {"magic_hex": magic.hex(), "detected_format": "PDF", "mime_type": "application/pdf"},
             "G03_RESTRICTED_REGISTER": {"fields_checked": ["doc_id", "paths", "record_strings", "sha256"], "matches": 0},
-            "G04_ACCESS_MARKING_REVIEWED": {"pages_screened": n, "images_screened": deco_n, "markings_found": [],
+            "G04_ACCESS_MARKING_REVIEWED": {"pages_screened": n, "images_screened": deco_n + len(done), "markings_found": [],
                                             "method": ("standalone-line marking pattern on the text of every page; no embedded images and no textless drawn pages"
-                                                       if not deco_n else "marking pattern on every page's text; the only images are register-reviewed court emblems; no textless drawn pages"),
-                                            "ocr_config_sha256": None},
+                                                       if not imgs else
+                                                       "marking pattern on every page's text and on the OCR text of every content image; "
+                                                       "decorative images are register-reviewed court emblems; no textless drawn pages"
+                                                       if done else
+                                                       "marking pattern on every page's text; the only images are register-reviewed court emblems; no textless drawn pages"),
+                                            "ocr_config_sha256": ocr_cfg["configuration_sha256"] if done else None},
             "G07_EMBEDDED_IMAGES_ACCOUNTED": {"occurrences": [{"image_sequence_id": i["image_sequence_id"], "image_sha256": i["image_sha256"],
-                                                               "ocr_state": i["ocr_state"], "ocr_derivative_sha256": None} for i in image_list]},
+                                                               "ocr_state": i["ocr_state"], "ocr_derivative_sha256": i["ocr_derivative_sha256"]}
+                                                              for i in image_list]},
             "G05_IDENTITY_RECORD_VALID": {"identity_record_sha256": canonical.record_sha256(ident), "issues": 0},
             "G06_TEXT_DERIVATIVE_VERIFIED": {"units_total": len(units), "units_with_text": units_with_text, "unit_text_sha256": units},
             "G08_RELEVANCE_ASSESSED": {"decided_by_kind": "OWNER", "decided_by": "owner brief (CLAUDE.md)", "basis": AFT_BASIS},
@@ -352,7 +523,7 @@ def main(argv=None) -> int:
             for g in GATES:
                 entry = {"gate_id": g, "result": results[g], "evidence_ref": None}
                 if results[g] in ("PASS", "FAIL") and g == "G08_RELEVANCE_ASSESSED" and review:
-                    entry["evidence_ref"] = f"P2-3 item review {review['criterion']}"
+                    entry["evidence_ref"] = f"{review.get('reassessment') or 'P2-3'} item review {review['criterion']}"
                 if results[g] == "PASS":
                     entry["evidence_ref"] = entry["evidence_ref"] or f"route B {g[:3]} receipt"
                     if with_receipts:
@@ -392,23 +563,30 @@ def main(argv=None) -> int:
         # revision 2: the P2-3 item-level relevance review (RELEVANT / NOT_RELEVANT); BORDERLINE adds no revision
         if review and review["decision"] in ("RELEVANT", "NOT_RELEVANT"):
             res2 = dict(res, G08_RELEVANCE_ASSESSED="PASS" if review["decision"] == "RELEVANT" else "FAIL")
-            pl2 = dict(payload, G08_RELEVANCE_ASSESSED={"decided_by_kind": "PRODUCER_OPERATOR", "decided_by": REVIEWER,
-                                                        "basis": f"{review['criterion']} (P2-3 criteria): {review['rationale']} [p.{review['page']}]"[:500]})
+            stage_lbl = review.get("reassessment") or "P2-3"
+            who = review.get("reviewer") or REVIEWER
+            pl2 = dict(payload, G08_RELEVANCE_ASSESSED={"decided_by_kind": "PRODUCER_OPERATOR", "decided_by": who,
+                                                        "basis": f"{review['criterion']} ({stage_lbl} criteria; two blind passes agreed): "
+                                                                 f"{review['rationale']} [p.{review['page']}]"[:500]
+                                                        if stage_lbl == "P2-7" else
+                                                        f"{review['criterion']} (P2-3 criteria): {review['rationale']} [p.{review['page']}]"[:500]})
             if review["decision"] == "NOT_RELEVANT":
                 final, elig2 = "REJECTED_NON_RELEVANT", False
             else:
                 final = next((d for d in order if d in holds and d != "HELD_RELEVANCE_UNRESOLVED"), "ADMITTED_AS_PRIMARY")
                 elig2 = final == "ADMITTED_AS_PRIMARY"
             admissions.append(make_adm(2, final, elig2, make_gates(res2, pl2, elig2),
-                                       {"kind": "PRODUCER_OPERATOR", "id": REVIEWER},
-                                       [f"P2-3 item-level relevance review: {review['decision']} ({review['criterion']})"] +
+                                       {"kind": "PRODUCER_OPERATOR", "id": who},
+                                       [f"{stage_lbl} item-level relevance review: {review['decision']} ({review['criterion']})"] +
                                        ([] if elig2 or final == "REJECTED_NON_RELEVANT" else sorted(set(holds) - {"HELD_RELEVANCE_UNRESOLVED"})),
                                        supersedes=adm1["admission_id"]))
         reasons_count["final:" + final] += 1
         register_rows.append({"sha256": h, "doc_id": doc_id, "v7_doc_id": v7_id, "decision": decision, "final_decision": final,
                               "relevance_review": ({k: review[k] for k in ("decision", "criterion")} if review else None),
                               "holds": sorted(set(holds)), "pages": n, "images": len(image_list), "marking_hits": hits,
-                              "carrier": carrier, "derivative_sha256": dsha, "notes": notes})
+                              "carrier": carrier, "derivative_sha256": dsha,
+                              "readable_text": ("PAGE_OCR" if page_ocr else "DERIVATIVE" if deriv is not None else None),
+                              "page_ocr_sha256": page_ocr["page_ocr_sha256"] if page_ocr else None, "notes": notes})
 
     unused = set(reviews) - used_reviews
     if unused:
@@ -427,7 +605,13 @@ def main(argv=None) -> int:
                                          ([{"commit": commit, "purpose": f"P2-3 relevance decisions ({len(reviews)} items, sha256 {sha(rev_bytes)[:16]})"}]
                                           if rev_bytes else []) +
                                          ([{"commit": commit, "purpose": f"P2 decorative-image register ({len(decorative)} images, sha256 {sha(deco_bytes)[:16]})"}]
-                                          if deco_bytes else []),
+                                          if deco_bytes else []) +
+                                         ([{"commit": commit, "purpose": f"P2 image-OCR register ({len(ocr)} images, sha256 {sha(ocr_bytes)[:16]}, "
+                                                                         f"OCR configuration {ocr_cfg['configuration_sha256'][:16]})"}]
+                                          if ocr_bytes else []) +
+                                         ([{"commit": commit, "purpose": f"P2 page-OCR register ({len(pocr)} copies, sha256 {sha(pocr_bytes)[:16]}, "
+                                                                         f"OCR configuration {pocr_cfg['configuration_sha256'][:16]})"}]
+                                          if pocr_bytes else []),
                                   "hf": [{"repo": HF_REPO, "revision": HF_REVISION, "purpose": "C14 originals (P1 pinned read)"},
                                          {"repo": HF_REPO, "revision": "217020dbd969e14c2373697f4094fa00557962a6",
                                           "purpose": "Cycle 15 v7 package (records.jsonl, pages.jsonl.gz)"}],
@@ -444,7 +628,7 @@ def main(argv=None) -> int:
         f = receipts.recompute_site_facts(original=(cas / h[:2] / h).read_bytes(), derivative=texts.get(h), register_matches=0,
                                           identity_issues=len(rules.record_issues(ident, register=register)),
                                           exchange_issues=len(issues),
-                                          occurrences=site_occurrences((cas / h[:2] / h).read_bytes(), decorative))
+                                          occurrences=site_occurrences((cas / h[:2] / h).read_bytes(), decorative, ocr))
         for k, v in f.items():
             facts[(h, k)] = v
     r_issues, verification = receipts.resolve_receipts(
@@ -462,12 +646,23 @@ def main(argv=None) -> int:
               "inputs": {"v7_records_sha256": sha(v7_bytes), "v7_pages_sha256": sha(pages_bytes), "restricted_register_sha256": reg_sha,
                          "page_rederive_config_sha256": sha(page_cfg_bytes), "pinned_index_sha256": sha(Path(a.index).read_bytes()),
                          "relevance_decisions_sha256": sha(rev_bytes) if rev_bytes else None, "relevance_decisions": len(reviews),
-                         "decorative_images_sha256": sha(deco_bytes) if deco_bytes else None, "decorative_images": len(decorative)},
+                         "decorative_images_sha256": sha(deco_bytes) if deco_bytes else None, "decorative_images": len(decorative),
+                         "image_ocr_register_sha256": sha(ocr_bytes) if ocr_bytes else None, "image_ocr_images": len(ocr),
+                         "image_ocr_configuration_sha256": ocr_cfg["configuration_sha256"] if ocr_cfg else None,
+                         "page_ocr_register_sha256": sha(pocr_bytes) if pocr_bytes else None, "page_ocr_copies": len(pocr),
+                         "page_ocr_configuration_sha256": pocr_cfg["configuration_sha256"] if pocr_cfg else None,
+                         "native_unreadable_overlap_threshold": NATIVE_UNREADABLE_OVERLAP},
               "strict_valid": not issues and not r_issues}
     out = Path(a.out)
     staged = {f"exchange/{k}": v for k, v in files.items()}
     staged.update({k: v for k, v in artefacts.items()})
     staged.update({f"derivatives/{h[:2]}/{h}.txt": d for h, d in texts.items()})
+    used_ocr = {i["ocr_derivative_sha256"] for x in identities for i in x["embedded_images"] if i["ocr_derivative_sha256"]}
+    staged.update({f"image_ocr/{o[:2]}/{o}.txt": ocr_texts[o] for o in sorted(used_ocr)})
+    used_pocr = {d["derivative_text_sha256"] for x in identities for d in x["text_derivatives"]
+                 if d["pipeline_name"] == PAGE_OCR_PIPE[0]}
+    by_pocr = {pr["page_ocr_sha256"]: pr["text"] for pr in pocr.values()}
+    staged.update({f"page_ocr/{o[:2]}/{o}.txt": by_pocr[o] for o in sorted(used_pocr)})
     reg_out = "".join(json.dumps(x, sort_keys=True, ensure_ascii=False) + "\n" for x in register_rows).encode("utf-8")
     if a.check:
         bad = [p for p, d in staged.items() if not (out / p).is_file() or (out / p).read_bytes() != d]

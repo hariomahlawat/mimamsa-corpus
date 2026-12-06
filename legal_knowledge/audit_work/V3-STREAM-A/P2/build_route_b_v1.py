@@ -58,6 +58,15 @@ def build(a) -> tuple[dict[str, bytes], dict]:
         if d["original_sha256"] in elig:
             v7[d["original_sha256"]] = d
     revdates = json.loads(Path(a.revision_dates).read_text(encoding="utf-8"))["revisions"]
+    idents = {}
+    for l in open(Path(a.stage) / "exchange" / "identities.jsonl", encoding="utf-8"):
+        x = json.loads(l)
+        idents[x["source_copy"]["sha256"]] = x
+    pocr = {}
+    if getattr(a, "page_ocr", None):
+        for l in open(a.page_ocr, encoding="utf-8"):
+            x = json.loads(l)
+            pocr[x["copy_sha256"]] = x
 
     files, rows, invalid = {}, [], []
     for h, r in sorted(elig.items(), key=lambda x: x[1]["doc_id"]):
@@ -66,6 +75,23 @@ def build(a) -> tuple[dict[str, bytes], dict]:
         text = (Path(a.stage) / f"derivatives/{h[:2]}/{h}.txt").read_bytes()
         if sha(text) != r["derivative_sha256"]:
             raise SystemExit(f"{did}: derivative bytes differ from the register")
+        # text method from the identity's derivatives; the page-OCR derivative replaces an unreadable native layer
+        ders = idents[h]["text_derivatives"]
+        methods = set(ders[0]["methods"]) if ders else set()
+        text_method = "mixed" if methods >= {"NATIVE_TEXT_LAYER", "OCR_PAGE_IMAGE"} else "ocr" if "OCR_PAGE_IMAGE" in methods else "pdf_text"
+        ocr_conf, ocr_low, text_note = None, [], None
+        if r.get("readable_text") == "PAGE_OCR":
+            po = r["page_ocr_sha256"]
+            text = (Path(a.stage) / f"page_ocr/{po[:2]}/{po}.txt").read_bytes()
+            if sha(text) != po or po not in {x["derivative_text_sha256"] for x in ders}:
+                raise SystemExit(f"{did}: page-OCR text does not match the identity")
+            text_method, ocr_conf, ocr_low = "ocr", pocr[h]["mean_page_confidence"], pocr[h]["low_confidence_pages"]
+            text_note = (f"Text is the 300-dpi page OCR (Tesseract eng, mean confidence {ocr_conf}): the PDF's own text layer "
+                         "is unreadable (font encoding). OCR text is search-only.")
+        elif text_method != "pdf_text":
+            text_note = ("Text includes OCR of page images (" + ("the scanning software's invisible OCR layer"
+                         if (ders[0]["ocr_config"] or {}).get("engine") == "pdf-producer-ocr-layer" else
+                         "C14 Tesseract eng OCR, confidence not recorded") + "). OCR text is search-only.")
         t = text.decode("utf-8")
         pages = re.split(r"^\[\[page \d+\]\]\n", t, flags=re.M)[1:]
         empty = [i + 1 for i, p in enumerate(pages) if len(re.sub(r"\s", "", p)) < MIN_CHARS_PER_PAGE]
@@ -119,6 +145,8 @@ def build(a) -> tuple[dict[str, bytes], dict]:
             doc_type, authority = "judgment", court
             notes.append("Title, court and decision date are the source system's own index fields (eCourts / e-SCR via "
                          "the AWS Open Data mirror, recorded as third-party archival facsimile); judges and outcome not parsed.")
+        if text_note:
+            notes.append(text_note)
         statutes, _ = statute_refs(t, lambda *_: False)
         notes.append(f"Original preserved on HF at revision {rev}. retrieved_at is an upper bound: the commit date of the "
                      f"C14 git record {rd['commit'][:12]} that first names that revision; the download time was not recorded.")
@@ -129,7 +157,7 @@ def build(a) -> tuple[dict[str, bytes], dict]:
             "issue_date": issue, "effective_date": None, "status": "unknown", "status_note": None, "status_as_of": None,
             "source": source, "source_url": url, "source_aliases": [], "retrieved_at": rd["date"], "sha256": h,
             "raw_path": f"data/raw/{source}/{year}/{h}.pdf", "mime_type": "application/pdf", "page_count": len(pages),
-            "access_marking": None, "text_method": "pdf_text", "ocr_confidence": None, "ocr_low_confidence_pages": [],
+            "access_marking": None, "text_method": text_method, "ocr_confidence": ocr_conf, "ocr_low_confidence_pages": ocr_low,
             "relations": [], "field_provenance": prov,
             "court": court, "bench": bench, "case_numbers": case_numbers, "neutral_citation": neutral,
             "reported_citations": reported, "parties": parties, "judges": judges, "outcome": outcome,
@@ -145,7 +173,7 @@ def build(a) -> tuple[dict[str, bytes], dict]:
         files[f"data/meta/{did}.json"] = mb
         files[f"data/text/{did}.txt"] = text
         rows.append({"doc_id": did, "sha256": h, "source": source, "doc_type": doc_type, "meta_sha256": sha(mb),
-                     "text_sha256": sha(text), "raw_path": meta["raw_path"], "hf_revision": rev, "gaps": flags,
+                     "text_sha256": sha(text), "text_method": text_method, "raw_path": meta["raw_path"], "hf_revision": rev, "gaps": flags,
                      "filled": sorted(k for k in ("issue_date", "number", "court", "bench", "outcome")
                                       if meta[k]) + [k for k in ("case_numbers", "judges", "statutes_cited") if meta[k]]
                      + (["parties"] if meta["parties"]["petitioner"] and meta["parties"]["respondent"] else [])})
@@ -163,6 +191,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     for k in ("repo", "register", "stage", "v7-records", "revision-dates", "out", "summary"):
         ap.add_argument(f"--{k}", required=True)
+    ap.add_argument("--page-ocr", help="P2/PAGE_OCR_REGISTER.jsonl (confidence of the page-OCR texts)")
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args(argv)
     files, summary = build(a)

@@ -11,7 +11,7 @@ Output goes to scratch only (it carries judgment text).
 
     python -I relevance_evidence_p27.py --register ROUTE_B_REGISTER.jsonl --stage <route B stage>
         --image-ocr <IMAGE_OCR_REGISTER.jsonl> --image-ocr-dir <dir> --page-ocr-index <page_index.jsonl>
-        --page-ocr-dir <dir> --out <dir> [--batch 50]
+        --page-ocr-dir <dir> --out <dir> [--batch 50] [--only <sha256 list>]
 """
 from __future__ import annotations
 
@@ -34,7 +34,9 @@ def main() -> int:
     for k in ("register", "stage", "image-ocr", "image-ocr-dir", "page-ocr-index", "page-ocr-dir", "out"):
         ap.add_argument(f"--{k}", required=True)
     ap.add_argument("--batch", type=int, default=50)
+    ap.add_argument("--only", help="file of sha256 values: restrict to these items (round 2: page OCR for every item)")
     a = ap.parse_args()
+    only = set(Path(a.only).read_text(encoding="utf-8").split()) if a.only else None
     reg = [json.loads(x) for x in open(a.register, encoding="utf-8")]
     img = {}
     for x in open(a.image_ocr, encoding="utf-8"):
@@ -51,6 +53,8 @@ def main() -> int:
         if rv.get("decision") != "BORDERLINE":
             continue
         h = r["sha256"]
+        if only is not None and h not in only:
+            continue
         der = (Path(a.stage) / f"derivatives/{h[:2]}/{h}.txt")
         text = der.read_text(encoding="utf-8") if der.is_file() else ""
         pg = pages_of(text)

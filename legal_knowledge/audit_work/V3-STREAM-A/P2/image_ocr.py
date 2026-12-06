@@ -322,8 +322,42 @@ def run_pages(a) -> int:
     return 0
 
 
+def pages_report(a) -> int:
+    """PAGE_OCR_REGISTER.jsonl (one row per copy, per-page confidence kept) and PAGE_OCR_SUMMARY.json; every page-OCR
+    text is re-hashed. A later row for the same copy replaces an earlier one."""
+    work = Path(a.work)
+    cfg = json.loads((work / "config.json").read_text(encoding="utf-8"))
+    rows = {}
+    for l in open(work / "page_index.jsonl", encoding="utf-8"):
+        d = json.loads(l)
+        rows[d["copy_sha256"]] = d
+    rows = [rows[k] for k in sorted(rows)]
+    for d in rows:
+        p = work / "page_ocr" / d["page_ocr_sha256"][:2] / f"{d['page_ocr_sha256']}.txt"
+        if sha(p.read_bytes()) != d["page_ocr_sha256"]:
+            raise SystemExit(f"{p}: page OCR text does not re-hash")
+    body = "".join(json.dumps(d, ensure_ascii=False, sort_keys=True) + "\n" for d in rows).encode("utf-8")
+    Path(a.out).write_bytes(body)
+    s = {"record_kind": "v3_streamA_page_ocr_summary", "configuration": cfg, "copies": len(rows),
+         "pages": sum(d["pages"] for d in rows),
+         "copies_with_low_confidence_pages": sum(1 for d in rows if d["low_confidence_pages"]),
+         "low_confidence_pages": sum(len(d["low_confidence_pages"]) for d in rows),
+         "copies_with_failed_pages": sum(1 for d in rows if d["failed_pages"]),
+         "purpose": "whole-copy page OCR (300 dpi page render) for copies whose text layer is unreadable or absent: "
+                    "relevance evidence, and the OCR derivative where the native layer is unreadable",
+         "register_sha256": sha(body)}
+    Path(a.summary).write_text(json.dumps(s, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps({k: v for k, v in s.items() if k != "configuration"}, indent=1))
+    return 0
+
+
 def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == "pages-report":
+        ap = argparse.ArgumentParser()
+        for k in ("work", "out", "summary"):
+            ap.add_argument(f"--{k}", required=True)
+        return pages_report(ap.parse_args(argv[1:]))
     if argv and argv[0] == "pages":
         ap = argparse.ArgumentParser()
         for k in ("register", "tesseract", "tessdata", "work", "select"):

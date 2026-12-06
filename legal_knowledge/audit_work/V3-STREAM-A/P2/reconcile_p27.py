@@ -75,6 +75,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--summary", default="P27_RECONCILIATION.json")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--round2", action="store_true", help="apply <work>/round2 (ONLY.txt, pass1_NN, pass2_NN)")
     a = ap.parse_args(argv)
     rows = [json.loads(x) for x in open(a.decisions, encoding="utf-8") if x.strip()]
     # idempotent: an already reassessed row is reconciled again from its preserved P2-3 decision
@@ -85,6 +86,21 @@ def main(argv=None) -> int:
     if pr1 or pr2:
         print(json.dumps({"problems_pass1": pr1[:20], "problems_pass2": pr2[:20]}, indent=1))
         return 1
+    # round 2 (optional): items whose round-1 evidence was not page OCR were re-reviewed blind on whole-copy page OCR
+    # by two new passes; for those items round 2 supersedes round 1 (round 1 is kept on the row).
+    r2dir = Path(a.work) / "round2"
+    round1 = {}
+    if a.round2:
+        pop2 = {k for k in pop if k[1] in set((r2dir / "ONLY.txt").read_text(encoding="utf-8").split())}
+        f2, q1 = load(str(r2dir / "pass1_[0-9][0-9].jsonl"), pop2)
+        s2, q2 = load(str(r2dir / "pass2_[0-9][0-9].jsonl"), pop2)
+        if q1 or q2:
+            print(json.dumps({"problems_round2_pass1": q1[:20], "problems_round2_pass2": q2[:20]}, indent=1))
+            return 1
+        for k in pop2:
+            round1[k] = {"first_pass": {**first[k], "reviewer": P1}, "second_pass": {**second[k], "reviewer": P2},
+                         "evidence": "P2-7 round 1 (native text layer or image OCR)"}
+            first[k], second[k] = f2[k], s2[k]
     out, moves = [], collections.Counter()
     for r in base:
         k = (r["doc_id"], r["sha256"])
@@ -99,8 +115,11 @@ def main(argv=None) -> int:
         out.append({"doc_id": r["doc_id"], "sha256": r["sha256"], "decision": dec, "criterion": crit,
                     "rationale": rationale, "page": src.get("page"), "reviewer": "claude-streamA-relevance-reassessment",
                     "reviewer_kind": "PRODUCER_OPERATOR", "reassessment": "P2-7",
-                    "first_pass": {**first[k], "reviewer": P1}, "second_pass": {**second[k], "reviewer": P2},
-                    "reconciliation": how, "p2_3": r})
+                    "first_pass": {**first[k], "reviewer": P1 + ("-round2" if k in round1 else "")},
+                    "second_pass": {**second[k], "reviewer": P2 + ("-round2" if k in round1 else "")},
+                    "reconciliation": how, "p2_3": r,
+                    **({"round": 2, "evidence": "whole-copy page OCR", "round1": round1[k]} if k in round1 else
+                       {"round": 1})})
         moves[(r["criterion"], dec, crit)] += 1
     body = "".join(json.dumps(r, sort_keys=True, ensure_ascii=False) + "\n" for r in out).encode("utf-8")
     p27 = [r for r in out if r.get("reassessment") == "P2-7"]
@@ -111,6 +130,9 @@ def main(argv=None) -> int:
                "pass1_decisions": dict(collections.Counter(v["decision"] for v in first.values())),
                "pass2_decisions": dict(collections.Counter(v["decision"] for v in second.values())),
                "by_p2_3_code": {f"{a_}->{b_}:{c_}": n for (a_, b_, c_), n in sorted(moves.items())},
+               "round2_items": len(round1),
+               "round2_changed_from_round1": sum(1 for r in p27 if r.get("round") == 2 and (
+                   reconcile(r["round1"]["first_pass"], r["round1"]["second_pass"])[0] != r["decision"])),
                "register_rows": len(out), "register_sha256": hashlib.sha256(body).hexdigest()}
     sb = (json.dumps(summary, indent=1) + "\n").encode("utf-8")
     if a.check:
