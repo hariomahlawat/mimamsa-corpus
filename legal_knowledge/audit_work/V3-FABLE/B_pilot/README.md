@@ -20,8 +20,8 @@ L. Chandra Kumar (7 judges, 1997) and Rojer Mathew (5 judges, 2019) matter to th
 
 | File | What it is |
 | --- | --- |
-| `span_anchors.json`, `resolve_spans.py` | 50 evidence spans. Each resolves to document, text hash, page, line range, character offsets and a verbatim quote with its own hash. `--verify` rechecks every quote against the text |
-| `evidence/knowledge.json` | 7 sources, 27 propositions, 5 treatments, 6 recorded gaps, 13 pilot questions |
+| `span_anchors.json`, `resolve_spans.py` | 57 evidence spans. Each resolves to document, text hash, page, line range, character offsets and a verbatim quote with its own hash. `--verify` rechecks every quote against the text |
+| `evidence/knowledge.json` | 7 sources, 30 propositions, 5 treatments, 6 recorded gaps, 4 open review points, 13 pilot questions |
 | `evidence/knowledge_log.jsonl` | Append-only log of what the system knew and when (ingest, correct, withdraw) |
 | `engine.py` | Deterministic answerer. No model call. Named rules R0 to R12; every answer carries its rule trace and a hash |
 | `run_pilot.py` → `PILOT_ANSWERS.md` | The demonstrator output |
@@ -40,7 +40,7 @@ To run: fetch the five texts (`tools/fetch_text_readonly.py`), then `python -I r
 | Article 226, June 2024 | `PRESERVED` |
 | Article 226, June 2016, asked of the system as it stood before it ingested Parashotam Dass | `RESTRICTED` with no later-treatment flag: the old answer is reproducible |
 | Article 227, June 2016 | `RESTRICTED` |
-| Article 227, June 2024 | `UNSETTLED`: see the real correction below |
+| Article 227, June 2024 | `UNSETTLED`: see the real corrections below |
 | A date after the latest held decision | Answer plus `BEYOND_KNOWLEDGE_FRONTIER` |
 | A date before the Tribunal existed | `NOT_APPLICABLE` |
 
@@ -57,18 +57,28 @@ With role enforcement switched off (`enforce_roles=False`) the June 2016 answer 
 
 **Nothing is deleted.** Corrected and withdrawn propositions stay in the log with reasons. A later decision displaces an earlier one only from its own date.
 
-## A real correction, not a staged one
+## Real corrections, not staged ones
 
-Log entries 1 to 6 are **seeded** errors on a simulated clock, there to exercise the correction path. Entry 7 is real.
+Log entries 1 to 6 are **seeded** errors on a simulated clock, there to exercise the correction path. Entries 7 to 10 are real: faults in my own work, found by independent readers and confirmed against the text.
 
-My own extraction of Shri Kant Sharma missed para 20: "there is a constitutional bar not only under Article 136(2) but also under Article 227(4)". A blind extraction trial by a separate model reported it. I confirmed it against the text. Before the correction the engine answered the Article 227 question `ABSTAIN` (no authority found). That was wrong: there was authority, and I had not recorded it.
+**Entry 7.** My extraction of Shri Kant Sharma missed para 20: "there is a constitutional bar not only under Article 136(2) but also under Article 227(4)". A blind extraction trial reported it. Until then the engine answered the Article 227 question `ABSTAIN` (no authority found). That was wrong: there was authority, and I had not recorded it.
 
-After the correction the answer for 2024 is `UNSETTLED`. Parashotam Dass holds that Shri Kant Sharma is not correct law, in a discussion of Article 226. It calls Article 227 superintendence "somewhat distinct" and does not say whether the para 20 statement survives. That is a question for a legal adviser, and the engine says so instead of choosing.
+**Entries 8 to 10.** An adversarial reviewer then found more:
 
-Two lessons:
+- S.N. Mukherjee, a Constitution Bench, says in its own voice that Article 227(4) denies the High Courts superintendence over armed forces courts and tribunals. I had not captured it.
+- L. Chandra Kumar para 91 on Article 227 is quoted in Balkrishna Ram. I had said L. Chandra Kumar was known only through Parashotam Dass.
+- My proposition P-PD-3 said "the High Court does not re-appreciate evidence as a second appeal". The cited passage does not state that rule. It is now reworded.
+- I had marked section 14 of the Act as preserving High Court power. That was my inference, not the section's words. It is now neutral.
+
+The Article 227 answer for 2024 is `UNSETTLED`. The held texts conflict: S.N. Mukherjee and Shri Kant Sharma para 20 state the Article 227(4) denial; Rojer Mathew para 215, known only through quotation, confines it to administrative supervision; Parashotam Dass decides only Article 226 and calls Article 227 "somewhat distinct". That is a question for a legal adviser, and the engine says so instead of choosing. Each earlier answer stays reproducible by `known_as_of`.
+
+Three lessons:
 
 - **Omission is the error no deterministic check catches.** Quote verification, role checks and hashes all passed while the knowledge base was incomplete.
-- **A second extractor is useful for recall, not for correctness.** It found what I missed. Its agreement with me elsewhere proves nothing.
+- **A paraphrase can outrun its quote.** P-PD-3 had an exact quote, a correct role and a wrong statement.
+- **A second reader is useful for finding faults, not for confirming correctness.** Its agreement elsewhere proves nothing.
+
+The full review and what remains open: `../C_validation/ADVERSARIAL_REVIEW.md`. Open points are also in `evidence/knowledge.json` under `review_open_points`.
 
 ## Limits
 
@@ -76,8 +86,6 @@ Two lessons:
 - Role labels were assigned by me by reading. The extraction trials agree with them, but the trial models are from the same family as the author.
 - Bench strength precedence is a rule of thumb here. Real precedent weight also turns on ratio against passing remark, which this pilot records only as a note.
 - Whether a declaration that a decision "does not lay down the correct law" affects acts done before it is not modelled. The engine flags it.
-- Not held: L. Chandra Kumar, Rojer Mathew. Not surveyed: High Court decisions applying these cases. No Supreme Court treatment of Parashotam Dass after March 2023 was found; that is not proof there is none.
+- Not held: L. Chandra Kumar, Rojer Mathew. Not read: the 12 held High Court judgments that name Parashotam Dass (counted by `../C_validation/treatment_scan.py`). No Supreme Court treatment of Parashotam Dass after March 2023 was found; that is not proof there is none.
 - The neutral citation of Parashotam Dass is 2023 INSC 265 in corpus metadata and 264 in some secondary sources. Open.
 - Paragraph numbers differ between renditions: Balkrishna Ram quotes Shri Kant Sharma's summary as "para 36"; the Supreme Court Reports number it 34. Locators here use the held rendition's page and line.
-
-The adversarial review of these propositions is in `../C_validation/ADVERSARIAL_REVIEW.md`.

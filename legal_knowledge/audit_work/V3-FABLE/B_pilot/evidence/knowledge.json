@@ -25,7 +25,7 @@
    "title": "S.N. Mukherjee v. Union of India",
    "held": true,
    "bench_strength": 5,
-   "bench_strength_basis": "Described as a Constitution Bench in Parashotam Dass para 29; the bench line of the held copy was not parsed (poor OCR on page 1)",
+   "bench_strength_basis": "Five names in the bench line of the held copy (span SNM-BENCH; OCR is poor but legible)",
    "decided": "1990-08-28"
   },
   {
@@ -92,9 +92,11 @@
     "SKS-C34iii",
     "SKS-C34iv",
     "SKS-C37",
-    "SKS-C38"
+    "SKS-C38",
+    "SKS-C37b"
    ],
-   "polarity": "RESTRICTS"
+   "polarity": "RESTRICTS",
+   "note": "Para 37 rests the conclusion on Article 136(2): once a High Court decides, the Supreme Court could not hear an appeal. Rojer Mathew para 215, as quoted in Parashotam Dass, says the opposite of that premise."
   },
   {
    "prop_id": "P-SKS-2",
@@ -117,7 +119,7 @@
     "SKS-HN"
    ],
    "polarity": "RESTRICTS",
-   "note": "Reporter's headnote. It uses the word 'bar'; the judgment body (P-SKS-2, para 34(i)) says the jurisdiction cannot be curtailed and speaks of not entertaining. The headnote is not the Court's text."
+   "note": "Reporter's headnote. It uses the word 'bar'; the judgment body (P-SKS-2, para 34(i)) says the jurisdiction cannot be curtailed and speaks of not entertaining. The headnote is not the Court's text. The body is not uniform either: para 20 speaks of a 'constitutional bar' under Articles 136(2) and 227(4), while para 34(i) says Article 226 cannot be curtailed."
   },
   {
    "prop_id": "P-SKS-O",
@@ -156,7 +158,7 @@
     "BR-C14c"
    ],
    "polarity": "PRESERVES",
-   "note": "The question for decision in Balkrishna Ram was transfer of a pending intra-court appeal under section 34 (BR-HN-ISSUE). Whether these passages are ratio or obiter is a legal judgement this pilot does not make."
+   "note": "The question for decision in Balkrishna Ram was transfer of a pending intra-court appeal under section 34 (BR-HN-ISSUE). Whether these passages are ratio or obiter is a legal judgement this pilot does not make. The Court also says the jurisdiction should not be exercised where there is an efficacious alternative remedy (paras 9 and 14); 'preserves' here means power, not an invitation."
   },
   {
    "prop_id": "P-BR-2",
@@ -233,10 +235,11 @@
    "source": "SRC-PD",
    "kind": "COURT",
    "sub_issue": "ART226_SCOPE",
-   "statement": "The High Court's self-restraint is distinct from an embargo: courts have been circumspect in interfering where jurisdiction was properly exercised in accordance with the norms of the Armed Forces, and the High Court does not re-appreciate evidence as a second appeal.",
+   "statement": "The High Court's self-restraint is distinct from an embargo: courts have been circumspect in interfering where jurisdiction was properly exercised in accordance with the norms of the Armed Forces. The Court called it a misconception that the High Court would re-appreciate the evidence and so turn the matter into a second appeal.",
    "support": [
     "PD-C24",
     "PD-C25",
+    "PD-C30c",
     "PD-C30b"
    ],
    "polarity": "QUALIFIES"
@@ -379,7 +382,7 @@
     "PD-Q79"
    ],
    "polarity": "PRESERVES",
-   "note": "Known only as quoted in Parashotam Dass para 14. Source not held.",
+   "note": "Known only through quotation (here Parashotam Dass para 14; Balkrishna Ram and Shri Kant Sharma also quote L. Chandra Kumar at length). Source not held. The passages concern tribunals under Articles 323-A and 323-B.",
    "also_sub_issues": [
     "ART226_ENTERTAIN"
    ]
@@ -396,6 +399,19 @@
    "polarity": "PRESERVES"
   },
   {
+   "prop_id": "P-SNM-227",
+   "source": "SRC-SNM",
+   "kind": "COURT",
+   "sub_issue": "ART227",
+   "ratio_status": "UNDETERMINED",
+   "statement": "Clause (4) of Article 227 denies to the High Courts the power of superintendence over any court or tribunal constituted by or under any law relating to the Armed Forces.",
+   "support": [
+    "SNM-C227"
+   ],
+   "polarity": "RESTRICTS",
+   "note": "A Constitution Bench in its own voice, in 1990, about courts-martial. It restates the constitutional text. It does not decide whether the Armed Forces Tribunal (created in 2007) falls within clause (4), nor whether the clause bars judicial as distinct from administrative superintendence. Missed by the lead author; found by adversarial review."
+  },
+  {
    "prop_id": "P-AFT-14",
    "source": "SRC-AFT",
    "kind": "STATUTE",
@@ -404,7 +420,8 @@
    "support": [
     "AFT-14"
    ],
-   "polarity": "PRESERVES"
+   "polarity": "NEUTRAL",
+   "note": "The text describes the jurisdiction given to the Tribunal. Reading the exception as preserving High Court writ power over the Tribunal's own orders is an inference drawn in Balkrishna Ram para 10 and by counsel in Parashotam Dass para 7, not something the section says."
   },
   {
    "prop_id": "P-AFT-31",
@@ -416,6 +433,30 @@
     "AFT-31"
    ],
    "polarity": "NEUTRAL"
+  },
+  {
+   "prop_id": "P-LCK-91",
+   "source": "SRC-LCK",
+   "kind": "QUOTED",
+   "sub_issue": "ART227",
+   "via": "SRC-BR",
+   "statement": "High Courts must be able to exercise judicial superintendence over the decisions of tribunals under Article 227.",
+   "support": [
+    "BR-Q91"
+   ],
+   "polarity": "PRESERVES",
+   "note": "L. Chandra Kumar para 91 as quoted in Balkrishna Ram. It concerns tribunals under Articles 323-A and 323-B, not armed forces tribunals. Source not held."
+  },
+  {
+   "prop_id": "P-PD-6",
+   "source": "SRC-PD",
+   "kind": "COURT",
+   "sub_issue": "ART226_SCOPE",
+   "statement": "At least two independent judicial scrutinies should not be denied; the first is the Tribunal's. The scope of High Court review depends on the nature of the matter.",
+   "support": [
+    "PD-C28two"
+   ],
+   "polarity": "PRESERVES"
   }
  ],
  "treatments": [
@@ -439,19 +480,21 @@
    "effective": "2023-03-21",
    "support": [
     "PD-C32a"
-   ]
+   ],
+   "note": "Parashotam Dass's words are unqualified ('does not lay down the correct law'), but its reasoning is aimed at the embargo on Article 226. No negative treatment is recorded against P-SKS-2 (para 34(i)), which is consistent with Parashotam Dass."
   },
   {
    "treatment_id": "T-3",
    "by_prop": "P-PD-1",
    "by_source": "SRC-PD",
    "target_prop": "P-SKS-O",
-   "type": "HELD_NOT_CORRECT_LAW",
+   "type": "BASIS_DISAPPROVED",
    "effective": "2023-03-21",
    "support": [
     "PD-C32a",
     "PD-O33"
-   ]
+   ],
+   "note": "The order between the parties in Shri Kant Sharma was not reopened. Its legal basis was disapproved."
   },
   {
    "treatment_id": "T-4",
@@ -473,20 +516,21 @@
    "effective": "2023-03-21",
    "support": [
     "PD-C32a",
-    "PD-C26b"
+    "PD-C26b",
+    "PD-C27rm"
    ],
-   "note": "Parashotam Dass holds that Shri Kant Sharma does not lay down the correct law, in the context of Article 226. It says Article 227 superintendence is 'somewhat distinct' and does not say whether the Article 227(4) statement survives."
+   "note": "Parashotam Dass holds that Shri Kant Sharma does not lay down the correct law, in the context of Article 226. It says Article 227 superintendence is 'somewhat distinct' and does not say whether the Article 227(4) statement survives. The question Parashotam Dass frames is confined to Article 226. In its own voice it says the Rojer Mathew observations on the Tribunal arose because of Shri Kant Sharma, and holds Shri Kant Sharma in conflict with Rojer Mathew; but it quotes para 215 only within submissions and never says Article 227 superintendence is available. Separately, S.N. Mukherjee (five judges) restates Article 227(4) in the Court's own voice. The held texts therefore contain a conflict on Article 227, not a decision."
   }
  ],
  "known_gaps": [
   {
    "gap_id": "G-1",
-   "what": "L. Chandra Kumar (1997) is not held. Its paragraphs 62 and 79 are known only as quoted in Parashotam Dass.",
+   "what": "L. Chandra Kumar (1997) is not held. It is known only through quotation: paras 62 and 79 in Parashotam Dass; paras 78, 79, 90, 91, 93 and 99 in Balkrishna Ram; paras 75 onward in Shri Kant Sharma.",
    "effect": "Propositions resting on it are second-hand."
   },
   {
    "gap_id": "G-2",
-   "what": "Rojer Mathew (2019) is not held. Paragraph 215 is known only as quoted in Parashotam Dass. Shri Kant Sharma para 20 states an Article 227(4) bar; Parashotam Dass does not say in terms whether that statement survives.",
+   "what": "Rojer Mathew (2019) is not held. Para 215 is quoted in Parashotam Dass and para 194 in Balkrishna Ram. On Article 227 the held texts conflict: S.N. Mukherjee and Shri Kant Sharma para 20 state the Article 227(4) denial; Rojer Mathew para 215 as quoted confines it to administrative supervision; Parashotam Dass decides only Article 226.",
    "effect": "The Article 227 sub-question is unsettled on the held text."
   },
   {
@@ -601,6 +645,24 @@
    "as_of": "2012-01-01",
    "known_as_of": null,
    "ask": "The question put for 2012, before any held decision on the point."
+  }
+ ],
+ "review_open_points": [
+  {
+   "id": "RO-1",
+   "what": "Shri Kant Sharma paras 11 to 12 (around lines 895 to 906 of the held text) say section 33 excludes civil courts 'and not the High Court under Article 226 and 227'. Whether this is the Court's own analysis or a summary of a submission was not confirmed. If the Court's, it sits against para 20."
+  },
+  {
+   "id": "RO-2",
+   "what": "Parashotam Dass para 33 is under-captured: categories I and III are remanded on the footing that they raise no point of law of general public importance; category II goes to a two-judge bench on merits; category IV's vires challenge is not decided. The text reads 'Sections 31 and 32' in one place and '30 & 31' in another."
+  },
+  {
+   "id": "RO-3",
+   "what": "Not captured: Shri Kant Sharma paras 14, 21, 33 and 34(ii); Balkrishna Ram para 15 reading down para 14; submissions in Parashotam Dass paras 9 to 11, 19 and 23; the Court's rejection of the submission recorded as P-BR-SUB; sections 30(1) and 33 of the Act."
+  },
+  {
+   "id": "RO-4",
+   "what": "Ratio against passing remark is not determined for any proposition."
   }
  ]
 }

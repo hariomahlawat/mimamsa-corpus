@@ -481,6 +481,69 @@
    "para": "s.31(1)",
    "role": "STATUTE_TEXT",
    "speaker": "Parliament"
+  },
+  {
+   "id": "SNM-BENCH",
+   "src": "SNM",
+   "start": "[SABYASACHI MUKHARJI",
+   "end": "AGRAWAL, JJ.)",
+   "para": null,
+   "role": "BENCH_LINE",
+   "speaker": "reporter"
+  },
+  {
+   "id": "SNM-C227",
+   "src": "SNM",
+   "start": "Similarly clause (4) of Article",
+   "end": "Armed Forces.",
+   "para": null,
+   "role": "COURT_REASONING",
+   "speaker": "court"
+  },
+  {
+   "id": "BR-Q91",
+   "src": "BR",
+   "start": "emphasised the necessity for ensuring that the High Courts are",
+   "end": "Tribunals under Article 227 of the Constitution.",
+   "para": "12, quoting L. Chandra Kumar para 91",
+   "role": "QUOTED_AUTHORITY",
+   "speaker": "L. Chandra Kumar"
+  },
+  {
+   "id": "PD-C27rm",
+   "src": "PD",
+   "start": "The need for the observations in the five-Judges",
+   "end": "arose because of the observations made in Major General Shri Kant",
+   "para": "27",
+   "role": "COURT_REASONING",
+   "speaker": "court"
+  },
+  {
+   "id": "PD-C28two",
+   "src": "PD",
+   "start": "should be kept in mind is that in administrative jurisprudence, at least",
+   "end": "two independent judicial scrutinies should not be denied, in our view.",
+   "para": "28",
+   "role": "COURT_REASONING",
+   "speaker": "court"
+  },
+  {
+   "id": "PD-C30c",
+   "src": "PD",
+   "start": "There appears to be a",
+   "end": "thereby making it into a second appeal, etc.",
+   "para": "30",
+   "role": "COURT_REASONING",
+   "speaker": "court"
+  },
+  {
+   "id": "SKS-C37b",
+   "src": "SKS",
+   "start": "of jurisdiction by clause (2) of Article 136, this Court cannot",
+   "end": "entertain appeal against the order of the Armed Forces",
+   "para": "37",
+   "role": "COURT_REASONING",
+   "speaker": "court"
   }
  ]
 }

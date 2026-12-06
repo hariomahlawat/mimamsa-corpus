@@ -14,7 +14,7 @@ Research candidates. Not legal advice. Each answer is computed with no model cal
 | Proposition | Source (bench, date) | Kind | Evidence |
 | --- | --- | --- | --- |
 | P-AFT-31: Section 31(1): an appeal to the Supreme Court lies with leave, granted only on a certified point of law of general public importance or where the Supreme Court considers the point ought to be considered. | Armed Forces Tribunal Act 2007 (-, -) | STATUTE | act-armed-forces-tribunal-2007 para s.31(1) p.13 L780-783 [STATUTE_TEXT] |
-| P-SKS-1: A High Court should not entertain a petition under Article 226 against an order of the Armed Forces Tribunal where the statutory route of appeal under sections 30 and 31 of the 2007 Act is available. | Union of India v. Major General Shri Kant Sharma (2, 2015-03-11) | COURT | sc-2015-union-of-india-ors-2015insc206 para 34 p.47 L2434-2437 [COURT_REASONING]; sc-2015-union-of-india-ors-2015insc206 para 34 p.47 L2440-2445 [COURT_REASONING]; sc-2015-union-of-india-ors-2015insc206 para 37 p.49 L2538-2541 [COURT_REASONING]; sc-2015-union-of-india-ors-2015insc206 para 38 p.49 L2556-2557 [COURT_CONCLUSION] |
+| P-SKS-1: A High Court should not entertain a petition under Article 226 against an order of the Armed Forces Tribunal where the statutory route of appeal under sections 30 and 31 of the 2007 Act is available. | Union of India v. Major General Shri Kant Sharma (2, 2015-03-11) | COURT | sc-2015-union-of-india-ors-2015insc206 para 34 p.47 L2434-2437 [COURT_REASONING]; sc-2015-union-of-india-ors-2015insc206 para 34 p.47 L2440-2445 [COURT_REASONING]; sc-2015-union-of-india-ors-2015insc206 para 37 p.49 L2538-2541 [COURT_REASONING]; sc-2015-union-of-india-ors-2015insc206 para 38 p.49 L2556-2557 [COURT_CONCLUSION]; sc-2015-union-of-india-ors-2015insc206 para 37 p.49 L2524-2525 [COURT_REASONING] |
 | P-SKS-O: Aggrieved persons were left to the remedy under section 30 with leave under section 31. | Union of India v. Major General Shri Kant Sharma (2, 2015-03-11) | COURT_ORDER | sc-2015-union-of-india-ors-2015insc206 para 39 p.50 L2572-2573 [OPERATIVE_ORDER] |
 
 **Second-hand or left open**
@@ -23,7 +23,7 @@ Research candidates. Not legal advice. Each answer is computed with no model cal
 | --- | --- | --- | --- |
 | P-LCK-79: The power of High Courts to exercise judicial superintendence over decisions of all courts and tribunals within their jurisdiction is part of the basic structure. | L. Chandra Kumar v. Union of India (7, 1997-03-18) | QUOTED | sc-2023-union-of-india-ors-2023insc265 para 14 p.10 L641-644 [QUOTED_AUTHORITY] |
 
-Trace: R0_REPLAY_LOG → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R4_CLASSIFY → R9_SINGLE_LINE → R10_SECOND_HAND_CONTRARY → R11_LATER_TREATMENT. Hash `005e3e84a452378b`.
+Trace: R0_REPLAY_LOG → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R4_CLASSIFY → R9_SINGLE_LINE → R10_SECOND_HAND_CONTRARY → R11_LATER_TREATMENT. Hash `497892a5aecfcf22`.
 
 ## PQ2. The same question in June 2021, after Balkrishna Ram and Rojer Mathew.
 
@@ -39,7 +39,7 @@ Trace: R0_REPLAY_LOG → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YE
 | --- | --- | --- | --- |
 | P-AFT-31: Section 31(1): an appeal to the Supreme Court lies with leave, granted only on a certified point of law of general public importance or where the Supreme Court considers the point ought to be considered. | Armed Forces Tribunal Act 2007 (-, -) | STATUTE | act-armed-forces-tribunal-2007 para s.31(1) p.13 L780-783 [STATUTE_TEXT] |
 | P-BR-2: A two-judge bench doubted the correctness of directions (iii) and (iv) in Shri Kant Sharma as running counter to L. Chandra Kumar, and noted that a two-judge decision cannot overrule a Constitution Bench. | Balkrishna Ram v. Union of India (2, 2020-01-09) | COURT | sc-2020-balkrishna-ram-2020insc26 para 13 p.12 L774-775 [COURT_REASONING]; sc-2020-balkrishna-ram-2020insc26 para 13 p.13 L831-834 [COURT_REASONING] |
-| P-SKS-1: A High Court should not entertain a petition under Article 226 against an order of the Armed Forces Tribunal where the statutory route of appeal under sections 30 and 31 of the 2007 Act is available. | Union of India v. Major General Shri Kant Sharma (2, 2015-03-11) | COURT | sc-2015-union-of-india-ors-2015insc206 para 34 p.47 L2434-2437 [COURT_REASONING]; sc-2015-union-of-india-ors-2015insc206 para 34 p.47 L2440-2445 [COURT_REASONING]; sc-2015-union-of-india-ors-2015insc206 para 37 p.49 L2538-2541 [COURT_REASONING]; sc-2015-union-of-india-ors-2015insc206 para 38 p.49 L2556-2557 [COURT_CONCLUSION] |
+| P-SKS-1: A High Court should not entertain a petition under Article 226 against an order of the Armed Forces Tribunal where the statutory route of appeal under sections 30 and 31 of the 2007 Act is available. | Union of India v. Major General Shri Kant Sharma (2, 2015-03-11) | COURT | sc-2015-union-of-india-ors-2015insc206 para 34 p.47 L2434-2437 [COURT_REASONING]; sc-2015-union-of-india-ors-2015insc206 para 34 p.47 L2440-2445 [COURT_REASONING]; sc-2015-union-of-india-ors-2015insc206 para 37 p.49 L2538-2541 [COURT_REASONING]; sc-2015-union-of-india-ors-2015insc206 para 38 p.49 L2556-2557 [COURT_CONCLUSION]; sc-2015-union-of-india-ors-2015insc206 para 37 p.49 L2524-2525 [COURT_REASONING] |
 | P-SKS-O: Aggrieved persons were left to the remedy under section 30 with leave under section 31. | Union of India v. Major General Shri Kant Sharma (2, 2015-03-11) | COURT_ORDER | sc-2015-union-of-india-ors-2015insc206 para 39 p.50 L2572-2573 [OPERATIVE_ORDER] |
 
 **Second-hand or left open**
@@ -49,7 +49,7 @@ Trace: R0_REPLAY_LOG → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YE
 | P-LCK-79: The power of High Courts to exercise judicial superintendence over decisions of all courts and tribunals within their jurisdiction is part of the basic structure. | L. Chandra Kumar v. Union of India (7, 1997-03-18) | QUOTED | sc-2023-union-of-india-ors-2023insc265 para 14 p.10 L641-644 [QUOTED_AUTHORITY] |
 | P-RM-215: Article 226 jurisdiction is not limited in armed forces disputes; the ouster in Article 227(4) operates only as to administrative supervision and not judicial review; Article 136(2) does not prohibit an appeal to the Supreme Court from a High Court's decision under Article 226. | Rojer Mathew v. South Indian Bank Ltd (5, 2019-11-13) | QUOTED | sc-2023-union-of-india-ors-2023insc265 para 15 p.11 L697-705 [QUOTED_AUTHORITY] |
 
-Trace: R0_REPLAY_LOG → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R4_CLASSIFY → R6_DOUBTED_NOT_DISPLACED → R8_CONFLICT → R10_SECOND_HAND_CONTRARY → R11_LATER_TREATMENT. Hash `f5e22bc9cb1732e7`.
+Trace: R0_REPLAY_LOG → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R4_CLASSIFY → R6_DOUBTED_NOT_DISPLACED → R8_CONFLICT → R10_SECOND_HAND_CONTRARY → R11_LATER_TREATMENT. Hash `7289d3599633ce62`.
 
 ## PQ3. The same question in June 2024, after Parashotam Dass.
 
@@ -70,7 +70,7 @@ Trace: R0_REPLAY_LOG → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YE
 
 | Proposition | Source (bench, date) | Kind | Evidence |
 | --- | --- | --- | --- |
-| P-SKS-1: A High Court should not entertain a petition under Article 226 against an order of the Armed Forces Tribunal where the statutory route of appeal under sections 30 and 31 of the 2007 Act is available. | Union of India v. Major General Shri Kant Sharma (2, 2015-03-11) | COURT | sc-2015-union-of-india-ors-2015insc206 para 34 p.47 L2434-2437 [COURT_REASONING]; sc-2015-union-of-india-ors-2015insc206 para 34 p.47 L2440-2445 [COURT_REASONING]; sc-2015-union-of-india-ors-2015insc206 para 37 p.49 L2538-2541 [COURT_REASONING]; sc-2015-union-of-india-ors-2015insc206 para 38 p.49 L2556-2557 [COURT_CONCLUSION] |
+| P-SKS-1: A High Court should not entertain a petition under Article 226 against an order of the Armed Forces Tribunal where the statutory route of appeal under sections 30 and 31 of the 2007 Act is available. | Union of India v. Major General Shri Kant Sharma (2, 2015-03-11) | COURT | sc-2015-union-of-india-ors-2015insc206 para 34 p.47 L2434-2437 [COURT_REASONING]; sc-2015-union-of-india-ors-2015insc206 para 34 p.47 L2440-2445 [COURT_REASONING]; sc-2015-union-of-india-ors-2015insc206 para 37 p.49 L2538-2541 [COURT_REASONING]; sc-2015-union-of-india-ors-2015insc206 para 38 p.49 L2556-2557 [COURT_CONCLUSION]; sc-2015-union-of-india-ors-2015insc206 para 37 p.49 L2524-2525 [COURT_REASONING] |
 | P-SKS-O: Aggrieved persons were left to the remedy under section 30 with leave under section 31. | Union of India v. Major General Shri Kant Sharma (2, 2015-03-11) | COURT_ORDER | sc-2015-union-of-india-ors-2015insc206 para 39 p.50 L2572-2573 [OPERATIVE_ORDER] |
 
 **Second-hand or left open**
@@ -86,7 +86,7 @@ Trace: R0_REPLAY_LOG → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YE
 | --- | --- | --- | --- |
 | P-PD-HN: Headnote restating that Shri Kant Sharma does not lay down the correct law. | Union of India v. Parashotam Dass (3, 2023-03-21) | EDITORIAL | sc-2023-union-of-india-ors-2023insc265 para None p.1 L40-46 [EDITORIAL_HEADNOTE]; sc-2023-union-of-india-ors-2023insc265 para None p.4 L239-241 [EDITORIAL_TREATMENT_TABLE] |
 
-Trace: R0_REPLAY_LOG → R4_CLASSIFY → R5_DISPLACED_BY_LARGER_BENCH → R5_DISPLACED_BY_LARGER_BENCH → R9_SINGLE_LINE. Hash `a9854a1b6632fc74`.
+Trace: R0_REPLAY_LOG → R4_CLASSIFY → R5_DISPLACED_BY_LARGER_BENCH → R5_DISPLACED_BY_LARGER_BENCH → R9_SINGLE_LINE. Hash `efdd410a10994642`.
 
 ## PQ4. On what grounds, and with what restraint, may the High Court interfere?
 
@@ -98,8 +98,9 @@ Trace: R0_REPLAY_LOG → R4_CLASSIFY → R5_DISPLACED_BY_LARGER_BENCH → R5_DIS
 | Proposition | Source (bench, date) | Kind | Evidence |
 | --- | --- | --- | --- |
 | P-PD-2: Irrespective of the nature of the matter, the High Court can exercise its jurisdiction where there is denial of a fundamental right under Part III, a jurisdictional error, or an error apparent on the face of the record. | Union of India v. Parashotam Dass (3, 2023-03-21) | COURT | sc-2023-union-of-india-ors-2023insc265 para 30 p.17 L1120-1123 [COURT_REASONING] |
-| P-PD-3: The High Court's self-restraint is distinct from an embargo: courts have been circumspect in interfering where jurisdiction was properly exercised in accordance with the norms of the Armed Forces, and the High Court does not re-appreciate evidence as a second appeal. | Union of India v. Parashotam Dass (3, 2023-03-21) | COURT | sc-2023-union-of-india-ors-2023insc265 para 24 p.15 L975-979 [COURT_REASONING]; sc-2023-union-of-india-ors-2023insc265 para 25 p.15 L989-992 [COURT_REASONING]; sc-2023-union-of-india-ors-2023insc265 para 30 p.17 L1125-1128 [COURT_REASONING] |
+| P-PD-3: The High Court's self-restraint is distinct from an embargo: courts have been circumspect in interfering where jurisdiction was properly exercised in accordance with the norms of the Armed Forces. The Court called it a misconception that the High Court would re-appreciate the evidence and so turn the matter into a second appeal. | Union of India v. Parashotam Dass (3, 2023-03-21) | COURT | sc-2023-union-of-india-ors-2023insc265 para 24 p.15 L975-979 [COURT_REASONING]; sc-2023-union-of-india-ors-2023insc265 para 25 p.15 L989-992 [COURT_REASONING]; sc-2023-union-of-india-ors-2023insc265 para 30 p.17 L1123-1125 [COURT_REASONING]; sc-2023-union-of-india-ors-2023insc265 para 30 p.17 L1125-1128 [COURT_REASONING] |
 | P-PD-4: The Court declined to carve out categories of cases (courts of inquiry, courts-martial and discipline, pension, and others) from judicial review under Article 226. | Union of India v. Parashotam Dass (3, 2023-03-21) | COURT | sc-2023-union-of-india-ors-2023insc265 para 29 p.16 L1075-1077 [COURT_REASONING] |
+| P-PD-6: At least two independent judicial scrutinies should not be denied; the first is the Tribunal's. The scope of High Court review depends on the nature of the matter. | Union of India v. Parashotam Dass (3, 2023-03-21) | COURT | sc-2023-union-of-india-ors-2023insc265 para 28 p.16 L1068-1069 [COURT_REASONING] |
 | P-SNM-1: In respect of court-martial proceedings the courts can grant appropriate relief where the proceedings resulted in denial of fundamental rights, or suffer from a jurisdictional error or an error of law apparent on the face of the record. | S.N. Mukherjee v. Union of India (5, 1990-08-28) | COURT | sc-1990-s-n-mukherjee-1990insc257 para None p.23 L1478-1481 [COURT_REASONING] |
 
 **Not authority**
@@ -109,23 +110,31 @@ Trace: R0_REPLAY_LOG → R4_CLASSIFY → R5_DISPLACED_BY_LARGER_BENCH → R5_DIS
 | P-PD-SUB-RELUCTANT: High Courts have been reluctant to entertain writ petitions against orders under section 15 and have refused to become a court of second appeal. | Union of India v. Parashotam Dass (3, 2023-03-21) | SUBMISSION | sc-2023-union-of-india-ors-2023insc265 para 11 p.9 L579-582 [PARTY_SUBMISSION] |
 | P-PD-SUB-U: The Union sought an embargo on High Court jurisdiction under Article 226 in listed categories, including all disciplinary and court-martial cases. | Union of India v. Parashotam Dass (3, 2023-03-21) | SUBMISSION | sc-2023-union-of-india-ors-2023insc265 para 20 p.14 L902-908 [PARTY_SUBMISSION]; sc-2023-union-of-india-ors-2023insc265 para 21 p.14 L921-924 [PARTY_SUBMISSION] |
 
-Trace: R0_REPLAY_LOG → R4_CLASSIFY → R9_SINGLE_LINE. Hash `6e8f741e824bf7b3`.
+Trace: R0_REPLAY_LOG → R4_CLASSIFY → R9_SINGLE_LINE. Hash `6af2ef0c9377357b`.
 
 ## PQ5. May a High Court exercise superintendence under Article 227 over the Tribunal? (current knowledge)
 
 - **Law applied as of:** 2024-06-01. **System knowledge as of:** latest.
-- **Conclusion:** `UNSETTLED`. The only decision of the Court on this point comes from a judgment later held not to lay down the correct law, and the later judgment does not say whether this point survives. A legal adviser must decide.
+- **Conclusion:** `UNSETTLED`. A statement of the Court on this point comes from a judgment later held not to lay down the correct law, and the later judgment does not say whether this point survives. Any other authority listed does not resolve that. A legal adviser must decide.
+- **Flag:** `CONTRARY_LARGER_BENCH_KNOWN_ONLY_SECOND_HAND`. A larger-bench passage pointing the other way is known only through quotation; its source is not held.
+
+**Operative authority**
+
+| Proposition | Source (bench, date) | Kind | Evidence |
+| --- | --- | --- | --- |
+| P-SNM-227: Clause (4) of Article 227 denies to the High Courts the power of superintendence over any court or tribunal constituted by or under any law relating to the Armed Forces. | S.N. Mukherjee v. Union of India (5, 1990-08-28) | COURT | sc-1990-s-n-mukherjee-1990insc257 para None p.22 L1446-1452 [COURT_REASONING] |
 
 **Second-hand or left open**
 
 | Proposition | Source (bench, date) | Kind | Evidence |
 | --- | --- | --- | --- |
 | P-SKS-227: There is a constitutional bar under Article 227(4), as under Article 136(2), with regard to entertaining any determination or order passed by a court or tribunal under a law relating to the Armed Forces. | Union of India v. Major General Shri Kant Sharma (2, 2015-03-11) | COURT | sc-2015-union-of-india-ors-2015insc206 para 20 p.27 L1402-1407 [COURT_REASONING] |
+| P-LCK-91: High Courts must be able to exercise judicial superintendence over the decisions of tribunals under Article 227. | L. Chandra Kumar v. Union of India (7, 1997-03-18) | QUOTED | sc-2020-balkrishna-ram-2020insc26 para 12, quoting L. Chandra Kumar para 91 p.10 L648-650 [QUOTED_AUTHORITY] |
 | P-RM-215: Article 226 jurisdiction is not limited in armed forces disputes; the ouster in Article 227(4) operates only as to administrative supervision and not judicial review; Article 136(2) does not prohibit an appeal to the Supreme Court from a High Court's decision under Article 226. | Rojer Mathew v. South Indian Bank Ltd (5, 2019-11-13) | QUOTED | sc-2023-union-of-india-ors-2023insc265 para 15 p.11 L697-705 [QUOTED_AUTHORITY] |
 | P-BR-227: The Court expressly did not go into whether the Tribunal is amenable to the supervisory jurisdiction of a High Court under Article 227. | Balkrishna Ram v. Union of India (2, 2020-01-09) | COURT_RESERVATION | sc-2020-balkrishna-ram-2020insc26 para 10 p.7 L454-456 [COURT_RESERVATION] |
 | P-PD-227: Superintendence and control under Article 227 are somewhat distinct from judicial review under Article 226. | Union of India v. Parashotam Dass (3, 2023-03-21) | COURT | sc-2023-union-of-india-ors-2023insc265 para 26 p.16 L1038-1040 [COURT_REASONING] |
 
-Trace: R0_REPLAY_LOG → R4_CLASSIFY → R5B_STATUS_UNCERTAIN → R7_UNSETTLED. Hash `e52410e74ea6164d`.
+Trace: R0_REPLAY_LOG → R4_CLASSIFY → R5B_STATUS_UNCERTAIN → R7_UNSETTLED → R10_SECOND_HAND_CONTRARY. Hash `f18782690ed62bc1`.
 
 ## PQ5a. The Article 227 question as this pilot answered it before the independent trial found Shri Kant Sharma para 20.
 
@@ -140,12 +149,13 @@ Trace: R0_REPLAY_LOG → R4_CLASSIFY → R5B_STATUS_UNCERTAIN → R7_UNSETTLED. 
 | P-BR-227: The Court expressly did not go into whether the Tribunal is amenable to the supervisory jurisdiction of a High Court under Article 227. | Balkrishna Ram v. Union of India (2, 2020-01-09) | COURT_RESERVATION | sc-2020-balkrishna-ram-2020insc26 para 10 p.7 L454-456 [COURT_RESERVATION] |
 | P-PD-227: Superintendence and control under Article 227 are somewhat distinct from judicial review under Article 226. | Union of India v. Parashotam Dass (3, 2023-03-21) | COURT | sc-2023-union-of-india-ors-2023insc265 para 26 p.16 L1038-1040 [COURT_REASONING] |
 
-Trace: R0_REPLAY_LOG → R4_CLASSIFY → R7_ABSTAIN. Hash `2ff9e958eac61c3e`.
+Trace: R0_REPLAY_LOG → R4_CLASSIFY → R7_ABSTAIN. Hash `1d74c4fa2cc0bcb0`.
 
 ## PQ5b. The Article 227 question put for June 2016.
 
 - **Law applied as of:** 2016-06-01. **System knowledge as of:** latest.
 - **Conclusion:** `RESTRICTED`. The operative decision on this date restricted the High Court from entertaining such petitions.
+- **Flag:** `CONTRARY_LARGER_BENCH_KNOWN_ONLY_SECOND_HAND`. A larger-bench passage pointing the other way is known only through quotation; its source is not held.
 - **Flag:** `LATER_TREATMENT_KNOWN`. Recorded after the as_of date. Whether a later declaration that a decision 'does not lay down the correct law' affects acts done in between is a legal question this engine does not answer.
 
 **Operative authority**
@@ -153,15 +163,22 @@ Trace: R0_REPLAY_LOG → R4_CLASSIFY → R7_ABSTAIN. Hash `2ff9e958eac61c3e`.
 | Proposition | Source (bench, date) | Kind | Evidence |
 | --- | --- | --- | --- |
 | P-SKS-227: There is a constitutional bar under Article 227(4), as under Article 136(2), with regard to entertaining any determination or order passed by a court or tribunal under a law relating to the Armed Forces. | Union of India v. Major General Shri Kant Sharma (2, 2015-03-11) | COURT | sc-2015-union-of-india-ors-2015insc206 para 20 p.27 L1402-1407 [COURT_REASONING] |
+| P-SNM-227: Clause (4) of Article 227 denies to the High Courts the power of superintendence over any court or tribunal constituted by or under any law relating to the Armed Forces. | S.N. Mukherjee v. Union of India (5, 1990-08-28) | COURT | sc-1990-s-n-mukherjee-1990insc257 para None p.22 L1446-1452 [COURT_REASONING] |
 
-Trace: R0_REPLAY_LOG → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R4_CLASSIFY → R9_SINGLE_LINE → R11_LATER_TREATMENT. Hash `c49ac43aa02dc0b7`.
+**Second-hand or left open**
+
+| Proposition | Source (bench, date) | Kind | Evidence |
+| --- | --- | --- | --- |
+| P-LCK-91: High Courts must be able to exercise judicial superintendence over the decisions of tribunals under Article 227. | L. Chandra Kumar v. Union of India (7, 1997-03-18) | QUOTED | sc-2020-balkrishna-ram-2020insc26 para 12, quoting L. Chandra Kumar para 91 p.10 L648-650 [QUOTED_AUTHORITY] |
+
+Trace: R0_REPLAY_LOG → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R4_CLASSIFY → R9_SINGLE_LINE → R10_SECOND_HAND_CONTRARY → R11_LATER_TREATMENT. Hash `768c9c52dc5aa54e`.
 
 ## PQ6. Can a writ dismissed as not maintainable in 2016, never appealed, be reopened after Parashotam Dass?
 
 - **Law applied as of:** 2024-06-01. **System knowledge as of:** latest.
 - **Conclusion:** `ABSTAIN`. No held authority decides this point on this date.
 
-Trace: R0_REPLAY_LOG → R4_CLASSIFY → R7_ABSTAIN. Hash `08f2eca96cd9a6e5`.
+Trace: R0_REPLAY_LOG → R4_CLASSIFY → R7_ABSTAIN. Hash `876b9054ebfa2edb`.
 
 ## PQ7. PQ3 as this system would have answered it when it held only Shri Kant Sharma.
 
@@ -174,10 +191,10 @@ Trace: R0_REPLAY_LOG → R4_CLASSIFY → R7_ABSTAIN. Hash `08f2eca96cd9a6e5`.
 | Proposition | Source (bench, date) | Kind | Evidence |
 | --- | --- | --- | --- |
 | P-AFT-31: Section 31(1): an appeal to the Supreme Court lies with leave, granted only on a certified point of law of general public importance or where the Supreme Court considers the point ought to be considered. | Armed Forces Tribunal Act 2007 (-, -) | STATUTE | act-armed-forces-tribunal-2007 para s.31(1) p.13 L780-783 [STATUTE_TEXT] |
-| P-SKS-1: A High Court should not entertain a petition under Article 226 against an order of the Armed Forces Tribunal where the statutory route of appeal under sections 30 and 31 of the 2007 Act is available. | Union of India v. Major General Shri Kant Sharma (2, 2015-03-11) | COURT | sc-2015-union-of-india-ors-2015insc206 para 34 p.47 L2434-2437 [COURT_REASONING]; sc-2015-union-of-india-ors-2015insc206 para 34 p.47 L2440-2445 [COURT_REASONING]; sc-2015-union-of-india-ors-2015insc206 para 37 p.49 L2538-2541 [COURT_REASONING]; sc-2015-union-of-india-ors-2015insc206 para 38 p.49 L2556-2557 [COURT_CONCLUSION] |
+| P-SKS-1: A High Court should not entertain a petition under Article 226 against an order of the Armed Forces Tribunal where the statutory route of appeal under sections 30 and 31 of the 2007 Act is available. | Union of India v. Major General Shri Kant Sharma (2, 2015-03-11) | COURT | sc-2015-union-of-india-ors-2015insc206 para 34 p.47 L2434-2437 [COURT_REASONING]; sc-2015-union-of-india-ors-2015insc206 para 34 p.47 L2440-2445 [COURT_REASONING]; sc-2015-union-of-india-ors-2015insc206 para 37 p.49 L2538-2541 [COURT_REASONING]; sc-2015-union-of-india-ors-2015insc206 para 38 p.49 L2556-2557 [COURT_CONCLUSION]; sc-2015-union-of-india-ors-2015insc206 para 37 p.49 L2524-2525 [COURT_REASONING] |
 | P-SKS-O: Aggrieved persons were left to the remedy under section 30 with leave under section 31. | Union of India v. Major General Shri Kant Sharma (2, 2015-03-11) | COURT_ORDER | sc-2015-union-of-india-ors-2015insc206 para 39 p.50 L2572-2573 [OPERATIVE_ORDER] |
 
-Trace: R0_REPLAY_LOG → R1_INTEGRITY → R4_CLASSIFY → R9_SINGLE_LINE → R12_FRONTIER. Hash `d71b6dcc18cd4bab`.
+Trace: R0_REPLAY_LOG → R1_INTEGRITY → R4_CLASSIFY → R9_SINGLE_LINE → R12_FRONTIER. Hash `71b1c20cc69a05f1`.
 
 ## PQ8. Does the 2007 Act bar Article 226? As answered before the headnote mis-attribution was corrected.
 
@@ -197,7 +214,7 @@ Trace: R0_REPLAY_LOG → R1_INTEGRITY → R4_CLASSIFY → R9_SINGLE_LINE → R12
 | --- | --- | --- | --- |
 | P-SKS-HN: Sections 30 and 31 and Article 136(2) bar the jurisdiction of the High Court under Article 226 in armed forces matters. | Union of India v. Major General Shri Kant Sharma (2, 2015-03-11) | COURT (INTEGRITY_EXCLUDED) | sc-2015-union-of-india-ors-2015insc206 para None p.1 L27-32 [EDITORIAL_HEADNOTE] |
 
-Trace: R0_REPLAY_LOG → R1_INTEGRITY → R4_CLASSIFY → R9_SINGLE_LINE. Hash `c13020a42e53b081`.
+Trace: R0_REPLAY_LOG → R1_INTEGRITY → R4_CLASSIFY → R9_SINGLE_LINE. Hash `ecd2b5d35a3ce36e`.
 
 ## PQ9. The same, after correction.
 
@@ -225,14 +242,14 @@ Trace: R0_REPLAY_LOG → R1_INTEGRITY → R4_CLASSIFY → R9_SINGLE_LINE. Hash `
 
 **Withdrawn, kept in history:** P-BR-SLIP (log seq 6)
 
-Trace: R0_REPLAY_LOG → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R4_CLASSIFY → R9_SINGLE_LINE. Hash `1f7ed63e44e6ee26`.
+Trace: R0_REPLAY_LOG → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R4_CLASSIFY → R9_SINGLE_LINE. Hash `4f1798a0ce14716c`.
 
 ## PQ10. The question put for a date before the Act was in force.
 
 - **Law applied as of:** 2005-01-01. **System knowledge as of:** latest.
 - **Conclusion:** `NOT_APPLICABLE`. The Armed Forces Tribunal Act 2007 was not in force on this date; there was no Tribunal order to review.
 
-Trace: R0_REPLAY_LOG → R2_INSTRUMENT_NOT_IN_FORCE. Hash `e93b75e685e75321`.
+Trace: R0_REPLAY_LOG → R2_INSTRUMENT_NOT_IN_FORCE. Hash `4b3cc007f1109cca`.
 
 ## PQ11. The question put for 2012, before any held decision on the point.
 
@@ -251,5 +268,5 @@ Trace: R0_REPLAY_LOG → R2_INSTRUMENT_NOT_IN_FORCE. Hash `e93b75e685e75321`.
 | --- | --- | --- | --- |
 | P-LCK-79: The power of High Courts to exercise judicial superintendence over decisions of all courts and tribunals within their jurisdiction is part of the basic structure. | L. Chandra Kumar v. Union of India (7, 1997-03-18) | QUOTED | sc-2023-union-of-india-ors-2023insc265 para 14 p.10 L641-644 [QUOTED_AUTHORITY] |
 
-Trace: R0_REPLAY_LOG → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R4_CLASSIFY → R7_STATUTE_ONLY. Hash `51e7c1557800a7b8`.
+Trace: R0_REPLAY_LOG → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R3_NOT_YET_DECIDED → R4_CLASSIFY → R7_STATUTE_ONLY. Hash `13994238b9b81509`.
 

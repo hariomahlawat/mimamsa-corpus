@@ -69,7 +69,8 @@ class Abstention(unittest.TestCase):
     def test_article_227_unsettled_not_decided_either_way(self):
         a = K.answer("ART227", "2024-06-01")
         self.assertEqual(a["conclusion"], "UNSETTLED")
-        self.assertEqual(a["operative_authority"], [])
+        self.assertIn("P-SNM-227", [p["prop_id"] for p in a["operative_authority"]])
+        self.assertIn("P-LCK-91", [p["prop_id"] for p in a["second_hand_or_open"]])
         self.assertIn("P-SKS-227", [p["prop_id"] for p in a["second_hand_or_open"]])
         self.assertIn("P-RM-215", [p["prop_id"] for p in a["second_hand_or_open"]])
 

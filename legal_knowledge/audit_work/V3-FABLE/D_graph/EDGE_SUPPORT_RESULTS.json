@@ -1,0 +1,23 @@
+{
+ "note": "Preliminary. Aggregates only. Matching is by filename date plus one party word; unmatched files are not evidence either way.",
+ "counts": {
+  "files_with_provision_edge": 1189,
+  "filename_has_no_date": 740,
+  "no_corpus_match": 416,
+  "matched_to_one_corpus_document": 28,
+  "files_tested": 28,
+  "edges_tested": 17,
+  "edges_mentioned": 14,
+  "ambiguous_corpus_match": 5
+ },
+ "by_basis": {
+  "FILENAME_PATTERN/EXPLICIT_ABBREVIATION": {
+   "mentioned": 5,
+   "not_mentioned": 2
+  },
+  "FOLDER_PATH/ANCESTOR_CONTEXT_INFERRED": {
+   "mentioned": 9,
+   "not_mentioned": 1
+  }
+ }
+}

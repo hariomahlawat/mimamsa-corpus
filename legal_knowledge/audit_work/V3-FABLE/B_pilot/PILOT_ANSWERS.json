@@ -38,7 +38,7 @@
       ],
       "P-SKS-O": [
        {
-        "type": "HELD_NOT_CORRECT_LAW",
+        "type": "BASIS_DISAPPROVED",
         "effective": "2023-03-21",
         "by": "SRC-PD"
        }
@@ -83,7 +83,7 @@
      "polarity": "RESTRICTS",
      "statement": "A High Court should not entertain a petition under Article 226 against an order of the Armed Forces Tribunal where the statutory route of appeal under sections 30 and 31 of the 2007 Act is available.",
      "ratio_status": null,
-     "note": null,
+     "note": "Para 37 rests the conclusion on Article 136(2): once a High Court decides, the Supreme Court could not hear an appeal. Rojer Mathew para 215, as quoted in Parashotam Dass, says the opposite of that premise.",
      "evidence": [
       {
        "span_id": "SKS-C34iii",
@@ -136,6 +136,19 @@
        "role": "COURT_CONCLUSION",
        "speaker": "court",
        "quote_sha256": "bdd196188ff14725"
+      },
+      {
+       "span_id": "SKS-C37b",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "37",
+       "page": 49,
+       "lines": [
+        2524,
+        2525
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "9a2d74f581cca40e"
       }
      ]
     },
@@ -177,7 +190,7 @@
      "polarity": "PRESERVES",
      "statement": "The power of High Courts to exercise judicial superintendence over decisions of all courts and tribunals within their jurisdiction is part of the basic structure.",
      "ratio_status": null,
-     "note": "Known only as quoted in Parashotam Dass para 14. Source not held.",
+     "note": "Known only through quotation (here Parashotam Dass para 14; Balkrishna Ram and Shri Kant Sharma also quote L. Chandra Kumar at length). Source not held. The passages concern tribunals under Articles 323-A and 323-B.",
      "evidence": [
       {
        "span_id": "PD-Q79",
@@ -210,7 +223,10 @@
       4,
       5,
       6,
-      7
+      7,
+      8,
+      9,
+      10
      ]
     },
     {
@@ -283,7 +299,7 @@
       ],
       "P-SKS-O": [
        {
-        "type": "HELD_NOT_CORRECT_LAW",
+        "type": "BASIS_DISAPPROVED",
         "effective": "2023-03-21",
         "by": "SRC-PD"
        }
@@ -291,7 +307,7 @@
      }
     }
    ],
-   "answer_sha256": "005e3e84a452378ba6fcba5403b480150e2c0053780941bf9860512e7ef2c77a"
+   "answer_sha256": "497892a5aecfcf2237513ed61a0a1f0d67d3c8ca90e8983f2a448328b96884ae"
   }
  },
  {
@@ -335,7 +351,7 @@
       ],
       "P-SKS-O": [
        {
-        "type": "HELD_NOT_CORRECT_LAW",
+        "type": "BASIS_DISAPPROVED",
         "effective": "2023-03-21",
         "by": "SRC-PD"
        }
@@ -419,7 +435,7 @@
      "polarity": "RESTRICTS",
      "statement": "A High Court should not entertain a petition under Article 226 against an order of the Armed Forces Tribunal where the statutory route of appeal under sections 30 and 31 of the 2007 Act is available.",
      "ratio_status": null,
-     "note": null,
+     "note": "Para 37 rests the conclusion on Article 136(2): once a High Court decides, the Supreme Court could not hear an appeal. Rojer Mathew para 215, as quoted in Parashotam Dass, says the opposite of that premise.",
      "evidence": [
       {
        "span_id": "SKS-C34iii",
@@ -472,6 +488,19 @@
        "role": "COURT_CONCLUSION",
        "speaker": "court",
        "quote_sha256": "bdd196188ff14725"
+      },
+      {
+       "span_id": "SKS-C37b",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "37",
+       "page": 49,
+       "lines": [
+        2524,
+        2525
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "9a2d74f581cca40e"
       }
      ]
     },
@@ -513,7 +542,7 @@
      "polarity": "PRESERVES",
      "statement": "The power of High Courts to exercise judicial superintendence over decisions of all courts and tribunals within their jurisdiction is part of the basic structure.",
      "ratio_status": null,
-     "note": "Known only as quoted in Parashotam Dass para 14. Source not held.",
+     "note": "Known only through quotation (here Parashotam Dass para 14; Balkrishna Ram and Shri Kant Sharma also quote L. Chandra Kumar at length). Source not held. The passages concern tribunals under Articles 323-A and 323-B.",
      "evidence": [
       {
        "span_id": "PD-Q79",
@@ -562,12 +591,12 @@
    "gaps": [
     {
      "gap_id": "G-1",
-     "what": "L. Chandra Kumar (1997) is not held. Its paragraphs 62 and 79 are known only as quoted in Parashotam Dass.",
+     "what": "L. Chandra Kumar (1997) is not held. It is known only through quotation: paras 62 and 79 in Parashotam Dass; paras 78, 79, 90, 91, 93 and 99 in Balkrishna Ram; paras 75 onward in Shri Kant Sharma.",
      "effect": "Propositions resting on it are second-hand."
     },
     {
      "gap_id": "G-2",
-     "what": "Rojer Mathew (2019) is not held. Paragraph 215 is known only as quoted in Parashotam Dass. Shri Kant Sharma para 20 states an Article 227(4) bar; Parashotam Dass does not say in terms whether that statement survives.",
+     "what": "Rojer Mathew (2019) is not held. Para 215 is quoted in Parashotam Dass and para 194 in Balkrishna Ram. On Article 227 the held texts conflict: S.N. Mukherjee and Shri Kant Sharma para 20 state the Article 227(4) denial; Rojer Mathew para 215 as quoted confines it to administrative supervision; Parashotam Dass decides only Article 226.",
      "effect": "The Article 227 sub-question is unsettled on the held text."
     },
     {
@@ -603,7 +632,10 @@
       4,
       5,
       6,
-      7
+      7,
+      8,
+      9,
+      10
      ]
     },
     {
@@ -683,7 +715,7 @@
       ],
       "P-SKS-O": [
        {
-        "type": "HELD_NOT_CORRECT_LAW",
+        "type": "BASIS_DISAPPROVED",
         "effective": "2023-03-21",
         "by": "SRC-PD"
        }
@@ -691,7 +723,7 @@
      }
     }
    ],
-   "answer_sha256": "f5e22bc9cb1732e771efd3d7f3ef07f1906ac250b560039b5e236a13b0b9302a"
+   "answer_sha256": "7289d3599633ce62ba5fe5e9f6889871858519b7c40db1317e7f49a7add9a078"
   }
  },
  {
@@ -916,7 +948,7 @@
      "polarity": "RESTRICTS",
      "statement": "A High Court should not entertain a petition under Article 226 against an order of the Armed Forces Tribunal where the statutory route of appeal under sections 30 and 31 of the 2007 Act is available.",
      "ratio_status": null,
-     "note": null,
+     "note": "Para 37 rests the conclusion on Article 136(2): once a High Court decides, the Supreme Court could not hear an appeal. Rojer Mathew para 215, as quoted in Parashotam Dass, says the opposite of that premise.",
      "evidence": [
       {
        "span_id": "SKS-C34iii",
@@ -969,6 +1001,19 @@
        "role": "COURT_CONCLUSION",
        "speaker": "court",
        "quote_sha256": "bdd196188ff14725"
+      },
+      {
+       "span_id": "SKS-C37b",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "37",
+       "page": 49,
+       "lines": [
+        2524,
+        2525
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "9a2d74f581cca40e"
       }
      ]
     },
@@ -1009,7 +1054,7 @@
      "polarity": "PRESERVES",
      "statement": "The power of High Courts to exercise judicial superintendence over decisions of all courts and tribunals within their jurisdiction is part of the basic structure.",
      "ratio_status": null,
-     "note": "Known only as quoted in Parashotam Dass para 14. Source not held.",
+     "note": "Known only through quotation (here Parashotam Dass para 14; Balkrishna Ram and Shri Kant Sharma also quote L. Chandra Kumar at length). Source not held. The passages concern tribunals under Articles 323-A and 323-B.",
      "evidence": [
       {
        "span_id": "PD-Q79",
@@ -1099,12 +1144,12 @@
    "gaps": [
     {
      "gap_id": "G-1",
-     "what": "L. Chandra Kumar (1997) is not held. Its paragraphs 62 and 79 are known only as quoted in Parashotam Dass.",
+     "what": "L. Chandra Kumar (1997) is not held. It is known only through quotation: paras 62 and 79 in Parashotam Dass; paras 78, 79, 90, 91, 93 and 99 in Balkrishna Ram; paras 75 onward in Shri Kant Sharma.",
      "effect": "Propositions resting on it are second-hand."
     },
     {
      "gap_id": "G-2",
-     "what": "Rojer Mathew (2019) is not held. Paragraph 215 is known only as quoted in Parashotam Dass. Shri Kant Sharma para 20 states an Article 227(4) bar; Parashotam Dass does not say in terms whether that statement survives.",
+     "what": "Rojer Mathew (2019) is not held. Para 215 is quoted in Parashotam Dass and para 194 in Balkrishna Ram. On Article 227 the held texts conflict: S.N. Mukherjee and Shri Kant Sharma para 20 state the Article 227(4) denial; Rojer Mathew para 215 as quoted confines it to administrative supervision; Parashotam Dass decides only Article 226.",
      "effect": "The Article 227 sub-question is unsettled on the held text."
     },
     {
@@ -1140,7 +1185,10 @@
       4,
       5,
       6,
-      7
+      7,
+      8,
+      9,
+      10
      ]
     },
     {
@@ -1185,7 +1233,7 @@
      "result": "PRESERVED"
     }
    ],
-   "answer_sha256": "a9854a1b6632fc743dea7f5705a0b87f450405f4c14e8547b0dbf1452301a9e7"
+   "answer_sha256": "efdd410a10994642ee75c9195c905cd4dd09c91e42fbe80e1a9bda7989624006"
   }
  },
  {
@@ -1237,7 +1285,7 @@
      "bench": 3,
      "decided": "2023-03-21",
      "polarity": "QUALIFIES",
-     "statement": "The High Court's self-restraint is distinct from an embargo: courts have been circumspect in interfering where jurisdiction was properly exercised in accordance with the norms of the Armed Forces, and the High Court does not re-appreciate evidence as a second appeal.",
+     "statement": "The High Court's self-restraint is distinct from an embargo: courts have been circumspect in interfering where jurisdiction was properly exercised in accordance with the norms of the Armed Forces. The Court called it a misconception that the High Court would re-appreciate the evidence and so turn the matter into a second appeal.",
      "ratio_status": null,
      "note": null,
      "evidence": [
@@ -1266,6 +1314,19 @@
        "role": "COURT_REASONING",
        "speaker": "court",
        "quote_sha256": "57071eb314500936"
+      },
+      {
+       "span_id": "PD-C30c",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "30",
+       "page": 17,
+       "lines": [
+        1123,
+        1125
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "6dc71fed7ac17fc1"
       },
       {
        "span_id": "PD-C30b",
@@ -1305,6 +1366,32 @@
        "role": "COURT_REASONING",
        "speaker": "court",
        "quote_sha256": "ce7003a161531aaf"
+      }
+     ]
+    },
+    {
+     "prop_id": "P-PD-6",
+     "kind": "COURT",
+     "source": "Union of India v. Parashotam Dass",
+     "bench": 3,
+     "decided": "2023-03-21",
+     "polarity": "PRESERVES",
+     "statement": "At least two independent judicial scrutinies should not be denied; the first is the Tribunal's. The scope of High Court review depends on the nature of the matter.",
+     "ratio_status": null,
+     "note": null,
+     "evidence": [
+      {
+       "span_id": "PD-C28two",
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "para": "28",
+       "page": 16,
+       "lines": [
+        1068,
+        1069
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "e866d4522b6b3f5b"
       }
      ]
     },
@@ -1410,12 +1497,12 @@
    "gaps": [
     {
      "gap_id": "G-1",
-     "what": "L. Chandra Kumar (1997) is not held. Its paragraphs 62 and 79 are known only as quoted in Parashotam Dass.",
+     "what": "L. Chandra Kumar (1997) is not held. It is known only through quotation: paras 62 and 79 in Parashotam Dass; paras 78, 79, 90, 91, 93 and 99 in Balkrishna Ram; paras 75 onward in Shri Kant Sharma.",
      "effect": "Propositions resting on it are second-hand."
     },
     {
      "gap_id": "G-2",
-     "what": "Rojer Mathew (2019) is not held. Paragraph 215 is known only as quoted in Parashotam Dass. Shri Kant Sharma para 20 states an Article 227(4) bar; Parashotam Dass does not say in terms whether that statement survives.",
+     "what": "Rojer Mathew (2019) is not held. Para 215 is quoted in Parashotam Dass and para 194 in Balkrishna Ram. On Article 227 the held texts conflict: S.N. Mukherjee and Shri Kant Sharma para 20 state the Article 227(4) denial; Rojer Mathew para 215 as quoted confines it to administrative supervision; Parashotam Dass decides only Article 226.",
      "effect": "The Article 227 sub-question is unsettled on the held text."
     },
     {
@@ -1451,7 +1538,10 @@
       4,
       5,
       6,
-      7
+      7,
+      8,
+      9,
+      10
      ]
     },
     {
@@ -1460,6 +1550,7 @@
       "P-PD-2",
       "P-PD-3",
       "P-PD-4",
+      "P-PD-6",
       "P-SNM-1"
      ],
      "second_hand": [],
@@ -1480,7 +1571,7 @@
      "result": "PRESERVED"
     }
    ],
-   "answer_sha256": "6e8f741e824bf7b3322e11e51a2b64b5ce1dfa648653521292a9c8bdf5b34338"
+   "answer_sha256": "6af2ef0c9377357b81b82cdef8ab26d44b0ffbe864258415981b24568ff91681"
   }
  },
  {
@@ -1496,9 +1587,45 @@
    "as_of": "2024-06-01",
    "known_as_of": "latest",
    "conclusion": "UNSETTLED",
-   "summary": "The only decision of the Court on this point comes from a judgment later held not to lay down the correct law, and the later judgment does not say whether this point survives. A legal adviser must decide.",
-   "flags": [],
-   "operative_authority": [],
+   "summary": "A statement of the Court on this point comes from a judgment later held not to lay down the correct law, and the later judgment does not say whether this point survives. Any other authority listed does not resolve that. A legal adviser must decide.",
+   "flags": [
+    {
+     "flag": "CONTRARY_LARGER_BENCH_KNOWN_ONLY_SECOND_HAND",
+     "props": [
+      "P-LCK-91",
+      "P-RM-215"
+     ],
+     "note": "A larger-bench passage pointing the other way is known only through quotation; its source is not held."
+    }
+   ],
+   "operative_authority": [
+    {
+     "prop_id": "P-SNM-227",
+     "kind": "COURT",
+     "source": "S.N. Mukherjee v. Union of India",
+     "bench": 5,
+     "decided": "1990-08-28",
+     "polarity": "RESTRICTS",
+     "statement": "Clause (4) of Article 227 denies to the High Courts the power of superintendence over any court or tribunal constituted by or under any law relating to the Armed Forces.",
+     "ratio_status": "UNDETERMINED",
+     "note": "A Constitution Bench in its own voice, in 1990, about courts-martial. It restates the constitutional text. It does not decide whether the Armed Forces Tribunal (created in 2007) falls within clause (4), nor whether the clause bars judicial as distinct from administrative superintendence. Missed by the lead author; found by adversarial review.",
+     "evidence": [
+      {
+       "span_id": "SNM-C227",
+       "doc_id": "sc-1990-s-n-mukherjee-1990insc257",
+       "para": null,
+       "page": 22,
+       "lines": [
+        1446,
+        1452
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "5e480c0ce78dd45c"
+      }
+     ]
+    }
+   ],
    "displaced": [],
    "second_hand_or_open": [
     {
@@ -1524,6 +1651,32 @@
        "role": "COURT_REASONING",
        "speaker": "court",
        "quote_sha256": "dddb1ea6e7d5de61"
+      }
+     ]
+    },
+    {
+     "prop_id": "P-LCK-91",
+     "kind": "QUOTED",
+     "source": "L. Chandra Kumar v. Union of India",
+     "bench": 7,
+     "decided": "1997-03-18",
+     "polarity": "PRESERVES",
+     "statement": "High Courts must be able to exercise judicial superintendence over the decisions of tribunals under Article 227.",
+     "ratio_status": null,
+     "note": "L. Chandra Kumar para 91 as quoted in Balkrishna Ram. It concerns tribunals under Articles 323-A and 323-B, not armed forces tribunals. Source not held.",
+     "evidence": [
+      {
+       "span_id": "BR-Q91",
+       "doc_id": "sc-2020-balkrishna-ram-2020insc26",
+       "para": "12, quoting L. Chandra Kumar para 91",
+       "page": 10,
+       "lines": [
+        648,
+        650
+       ],
+       "role": "QUOTED_AUTHORITY",
+       "speaker": "L. Chandra Kumar",
+       "quote_sha256": "10fd28fd1ab45c2b"
       }
      ]
     },
@@ -1611,12 +1764,12 @@
    "gaps": [
     {
      "gap_id": "G-1",
-     "what": "L. Chandra Kumar (1997) is not held. Its paragraphs 62 and 79 are known only as quoted in Parashotam Dass.",
+     "what": "L. Chandra Kumar (1997) is not held. It is known only through quotation: paras 62 and 79 in Parashotam Dass; paras 78, 79, 90, 91, 93 and 99 in Balkrishna Ram; paras 75 onward in Shri Kant Sharma.",
      "effect": "Propositions resting on it are second-hand."
     },
     {
      "gap_id": "G-2",
-     "what": "Rojer Mathew (2019) is not held. Paragraph 215 is known only as quoted in Parashotam Dass. Shri Kant Sharma para 20 states an Article 227(4) bar; Parashotam Dass does not say in terms whether that statement survives.",
+     "what": "Rojer Mathew (2019) is not held. Para 215 is quoted in Parashotam Dass and para 194 in Balkrishna Ram. On Article 227 the held texts conflict: S.N. Mukherjee and Shri Kant Sharma para 20 state the Article 227(4) denial; Rojer Mathew para 215 as quoted confines it to administrative supervision; Parashotam Dass decides only Article 226.",
      "effect": "The Article 227 sub-question is unsettled on the held text."
     },
     {
@@ -1652,15 +1805,20 @@
       4,
       5,
       6,
-      7
+      7,
+      8,
+      9,
+      10
      ]
     },
     {
      "rule": "R4_CLASSIFY",
      "authority": [
-      "P-SKS-227"
+      "P-SKS-227",
+      "P-SNM-227"
      ],
      "second_hand": [
+      "P-LCK-91",
       "P-RM-215"
      ],
      "open": [
@@ -1682,9 +1840,16 @@
      "props": [
       "P-SKS-227"
      ]
+    },
+    {
+     "rule": "R10_SECOND_HAND_CONTRARY",
+     "props": [
+      "P-LCK-91",
+      "P-RM-215"
+     ]
     }
    ],
-   "answer_sha256": "e52410e74ea6164d2aae341840ec82bca975ede347f9ce863361b1c0a444c219"
+   "answer_sha256": "f18782690ed62bc13e43f3fc9deda0b1fcd5f2acdee079ffb9521022096c58ac"
   }
  },
  {
@@ -1789,12 +1954,12 @@
    "gaps": [
     {
      "gap_id": "G-1",
-     "what": "L. Chandra Kumar (1997) is not held. Its paragraphs 62 and 79 are known only as quoted in Parashotam Dass.",
+     "what": "L. Chandra Kumar (1997) is not held. It is known only through quotation: paras 62 and 79 in Parashotam Dass; paras 78, 79, 90, 91, 93 and 99 in Balkrishna Ram; paras 75 onward in Shri Kant Sharma.",
      "effect": "Propositions resting on it are second-hand."
     },
     {
      "gap_id": "G-2",
-     "what": "Rojer Mathew (2019) is not held. Paragraph 215 is known only as quoted in Parashotam Dass. Shri Kant Sharma para 20 states an Article 227(4) bar; Parashotam Dass does not say in terms whether that statement survives.",
+     "what": "Rojer Mathew (2019) is not held. Para 215 is quoted in Parashotam Dass and para 194 in Balkrishna Ram. On Article 227 the held texts conflict: S.N. Mukherjee and Shri Kant Sharma para 20 state the Article 227(4) denial; Rojer Mathew para 215 as quoted confines it to administrative supervision; Parashotam Dass decides only Article 226.",
      "effect": "The Article 227 sub-question is unsettled on the held text."
     },
     {
@@ -1849,7 +2014,7 @@
      "why": "no operative authority of the Court or statute on this sub-issue"
     }
    ],
-   "answer_sha256": "2ff9e958eac61c3ec031e4053ba07377ea019e4459eb8d64a06510be2226d91e"
+   "answer_sha256": "1d74c4fa2cc0bcb0f46a7eaab915d0b552260874970ab246870a5af69d7f8ce2"
   }
  },
  {
@@ -1867,6 +2032,13 @@
    "conclusion": "RESTRICTED",
    "summary": "The operative decision on this date restricted the High Court from entertaining such petitions.",
    "flags": [
+    {
+     "flag": "CONTRARY_LARGER_BENCH_KNOWN_ONLY_SECOND_HAND",
+     "props": [
+      "P-LCK-91"
+     ],
+     "note": "A larger-bench passage pointing the other way is known only through quotation; its source is not held."
+    },
     {
      "flag": "LATER_TREATMENT_KNOWN",
      "detail": {
@@ -1907,10 +2079,63 @@
        "quote_sha256": "dddb1ea6e7d5de61"
       }
      ]
+    },
+    {
+     "prop_id": "P-SNM-227",
+     "kind": "COURT",
+     "source": "S.N. Mukherjee v. Union of India",
+     "bench": 5,
+     "decided": "1990-08-28",
+     "polarity": "RESTRICTS",
+     "statement": "Clause (4) of Article 227 denies to the High Courts the power of superintendence over any court or tribunal constituted by or under any law relating to the Armed Forces.",
+     "ratio_status": "UNDETERMINED",
+     "note": "A Constitution Bench in its own voice, in 1990, about courts-martial. It restates the constitutional text. It does not decide whether the Armed Forces Tribunal (created in 2007) falls within clause (4), nor whether the clause bars judicial as distinct from administrative superintendence. Missed by the lead author; found by adversarial review.",
+     "evidence": [
+      {
+       "span_id": "SNM-C227",
+       "doc_id": "sc-1990-s-n-mukherjee-1990insc257",
+       "para": null,
+       "page": 22,
+       "lines": [
+        1446,
+        1452
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "5e480c0ce78dd45c"
+      }
+     ]
     }
    ],
    "displaced": [],
-   "second_hand_or_open": [],
+   "second_hand_or_open": [
+    {
+     "prop_id": "P-LCK-91",
+     "kind": "QUOTED",
+     "source": "L. Chandra Kumar v. Union of India",
+     "bench": 7,
+     "decided": "1997-03-18",
+     "polarity": "PRESERVES",
+     "statement": "High Courts must be able to exercise judicial superintendence over the decisions of tribunals under Article 227.",
+     "ratio_status": null,
+     "note": "L. Chandra Kumar para 91 as quoted in Balkrishna Ram. It concerns tribunals under Articles 323-A and 323-B, not armed forces tribunals. Source not held.",
+     "evidence": [
+      {
+       "span_id": "BR-Q91",
+       "doc_id": "sc-2020-balkrishna-ram-2020insc26",
+       "para": "12, quoting L. Chandra Kumar para 91",
+       "page": 10,
+       "lines": [
+        648,
+        650
+       ],
+       "role": "QUOTED_AUTHORITY",
+       "speaker": "L. Chandra Kumar",
+       "quote_sha256": "10fd28fd1ab45c2b"
+      }
+     ]
+    }
+   ],
    "not_authority": [],
    "withdrawn_history": {},
    "gaps": [],
@@ -1926,7 +2151,10 @@
       4,
       5,
       6,
-      7
+      7,
+      8,
+      9,
+      10
      ]
     },
     {
@@ -1947,15 +2175,24 @@
     {
      "rule": "R4_CLASSIFY",
      "authority": [
-      "P-SKS-227"
+      "P-SKS-227",
+      "P-SNM-227"
      ],
-     "second_hand": [],
+     "second_hand": [
+      "P-LCK-91"
+     ],
      "open": [],
      "not_authority": []
     },
     {
      "rule": "R9_SINGLE_LINE",
      "result": "RESTRICTED"
+    },
+    {
+     "rule": "R10_SECOND_HAND_CONTRARY",
+     "props": [
+      "P-LCK-91"
+     ]
     },
     {
      "rule": "R11_LATER_TREATMENT",
@@ -1970,7 +2207,7 @@
      }
     }
    ],
-   "answer_sha256": "c49ac43aa02dc0b78eec7e0ecf5031a4853621c76172ed7aec85fb55195eec24"
+   "answer_sha256": "768c9c52dc5aa54ed697173372e0df2bef75735f03117f4d59119ca419248668"
   }
  },
  {
@@ -1996,12 +2233,12 @@
    "gaps": [
     {
      "gap_id": "G-1",
-     "what": "L. Chandra Kumar (1997) is not held. Its paragraphs 62 and 79 are known only as quoted in Parashotam Dass.",
+     "what": "L. Chandra Kumar (1997) is not held. It is known only through quotation: paras 62 and 79 in Parashotam Dass; paras 78, 79, 90, 91, 93 and 99 in Balkrishna Ram; paras 75 onward in Shri Kant Sharma.",
      "effect": "Propositions resting on it are second-hand."
     },
     {
      "gap_id": "G-2",
-     "what": "Rojer Mathew (2019) is not held. Paragraph 215 is known only as quoted in Parashotam Dass. Shri Kant Sharma para 20 states an Article 227(4) bar; Parashotam Dass does not say in terms whether that statement survives.",
+     "what": "Rojer Mathew (2019) is not held. Para 215 is quoted in Parashotam Dass and para 194 in Balkrishna Ram. On Article 227 the held texts conflict: S.N. Mukherjee and Shri Kant Sharma para 20 state the Article 227(4) denial; Rojer Mathew para 215 as quoted confines it to administrative supervision; Parashotam Dass decides only Article 226.",
      "effect": "The Article 227 sub-question is unsettled on the held text."
     },
     {
@@ -2037,7 +2274,10 @@
       4,
       5,
       6,
-      7
+      7,
+      8,
+      9,
+      10
      ]
     },
     {
@@ -2052,7 +2292,7 @@
      "why": "no operative authority of the Court or statute on this sub-issue"
     }
    ],
-   "answer_sha256": "08f2eca96cd9a6e50a64b617a98d19456d93e1aa3618b0b70e605f7557cad640"
+   "answer_sha256": "876b9054ebfa2edb35527f7181068c3de0a2508fc1f2614725499a9079ffffa1"
   }
  },
  {
@@ -2112,7 +2352,7 @@
      "polarity": "RESTRICTS",
      "statement": "A High Court should not entertain a petition under Article 226 against an order of the Armed Forces Tribunal where the statutory route of appeal under sections 30 and 31 of the 2007 Act is available.",
      "ratio_status": null,
-     "note": null,
+     "note": "Para 37 rests the conclusion on Article 136(2): once a High Court decides, the Supreme Court could not hear an appeal. Rojer Mathew para 215, as quoted in Parashotam Dass, says the opposite of that premise.",
      "evidence": [
       {
        "span_id": "SKS-C34iii",
@@ -2165,6 +2405,19 @@
        "role": "COURT_CONCLUSION",
        "speaker": "court",
        "quote_sha256": "bdd196188ff14725"
+      },
+      {
+       "span_id": "SKS-C37b",
+       "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+       "para": "37",
+       "page": 49,
+       "lines": [
+        2524,
+        2525
+       ],
+       "role": "COURT_REASONING",
+       "speaker": "court",
+       "quote_sha256": "9a2d74f581cca40e"
       }
      ]
     },
@@ -2244,7 +2497,7 @@
      "latest_held_decision": "2015-03-11"
     }
    ],
-   "answer_sha256": "d71b6dcc18cd4bab9e32c2c5289121333823b79a334b70ac9d42e61736f77386"
+   "answer_sha256": "71b1c20cc69a05f1277617b32031786fbe6e86031a16ffda0cb1f926baca584c"
   }
  },
  {
@@ -2272,7 +2525,7 @@
      "polarity": "PRESERVES",
      "statement": "Section 14(1) vests in the Tribunal the jurisdiction of all courts in service matters except the Supreme Court or a High Court exercising jurisdiction under Articles 226 and 227.",
      "ratio_status": null,
-     "note": null,
+     "note": "The text describes the jurisdiction given to the Tribunal. Reading the exception as preserving High Court writ power over the Tribunal's own orders is an inference drawn in Balkrishna Ram para 10 and by counsel in Parashotam Dass para 7, not something the section says.",
      "evidence": [
       {
        "span_id": "AFT-14",
@@ -2329,7 +2582,7 @@
      "polarity": "RESTRICTS",
      "statement": "Sections 30 and 31 and Article 136(2) bar the jurisdiction of the High Court under Article 226 in armed forces matters.",
      "ratio_status": null,
-     "note": "Reporter's headnote. It uses the word 'bar'; the judgment body (P-SKS-2, para 34(i)) says the jurisdiction cannot be curtailed and speaks of not entertaining. The headnote is not the Court's text.",
+     "note": "Reporter's headnote. It uses the word 'bar'; the judgment body (P-SKS-2, para 34(i)) says the jurisdiction cannot be curtailed and speaks of not entertaining. The headnote is not the Court's text. The body is not uniform either: para 20 speaks of a 'constitutional bar' under Articles 136(2) and 227(4), while para 34(i) says Article 226 cannot be curtailed.",
      "evidence": [
       {
        "span_id": "SKS-HN",
@@ -2351,12 +2604,12 @@
    "gaps": [
     {
      "gap_id": "G-1",
-     "what": "L. Chandra Kumar (1997) is not held. Its paragraphs 62 and 79 are known only as quoted in Parashotam Dass.",
+     "what": "L. Chandra Kumar (1997) is not held. It is known only through quotation: paras 62 and 79 in Parashotam Dass; paras 78, 79, 90, 91, 93 and 99 in Balkrishna Ram; paras 75 onward in Shri Kant Sharma.",
      "effect": "Propositions resting on it are second-hand."
     },
     {
      "gap_id": "G-2",
-     "what": "Rojer Mathew (2019) is not held. Paragraph 215 is known only as quoted in Parashotam Dass. Shri Kant Sharma para 20 states an Article 227(4) bar; Parashotam Dass does not say in terms whether that statement survives.",
+     "what": "Rojer Mathew (2019) is not held. Para 215 is quoted in Parashotam Dass and para 194 in Balkrishna Ram. On Article 227 the held texts conflict: S.N. Mukherjee and Shri Kant Sharma para 20 state the Article 227(4) denial; Rojer Mathew para 215 as quoted confines it to administrative supervision; Parashotam Dass decides only Article 226.",
      "effect": "The Article 227 sub-question is unsettled on the held text."
     },
     {
@@ -2424,7 +2677,7 @@
      "result": "PRESERVED"
     }
    ],
-   "answer_sha256": "c13020a42e53b08182fa15b028e850c91d5d010e5c53042d503f5722e17f35c8"
+   "answer_sha256": "ecd2b5d35a3ce36e82533623e700b0f9c825aa05bdeac4bda457636ea5bd1bfe"
   }
  },
  {
@@ -2449,10 +2702,10 @@
      "source": "Armed Forces Tribunal Act 2007",
      "bench": null,
      "decided": null,
-     "polarity": "PRESERVES",
+     "polarity": "NEUTRAL",
      "statement": "Section 14(1) vests in the Tribunal the jurisdiction of all courts in service matters except the Supreme Court or a High Court exercising jurisdiction under Articles 226 and 227.",
      "ratio_status": null,
-     "note": null,
+     "note": "The text describes the jurisdiction given to the Tribunal. Reading the exception as preserving High Court writ power over the Tribunal's own orders is an inference drawn in Balkrishna Ram para 10 and by counsel in Parashotam Dass para 7, not something the section says.",
      "evidence": [
       {
        "span_id": "AFT-14",
@@ -2507,7 +2760,7 @@
      "polarity": "PRESERVES",
      "statement": "The power of High Courts to exercise judicial superintendence over decisions of all courts and tribunals within their jurisdiction is part of the basic structure.",
      "ratio_status": null,
-     "note": "Known only as quoted in Parashotam Dass para 14. Source not held.",
+     "note": "Known only through quotation (here Parashotam Dass para 14; Balkrishna Ram and Shri Kant Sharma also quote L. Chandra Kumar at length). Source not held. The passages concern tribunals under Articles 323-A and 323-B.",
      "evidence": [
       {
        "span_id": "PD-Q79",
@@ -2536,7 +2789,7 @@
      "polarity": "RESTRICTS",
      "statement": "Sections 30 and 31 and Article 136(2) bar the jurisdiction of the High Court under Article 226 in armed forces matters.",
      "ratio_status": null,
-     "note": "Reporter's headnote. It uses the word 'bar'; the judgment body (P-SKS-2, para 34(i)) says the jurisdiction cannot be curtailed and speaks of not entertaining. The headnote is not the Court's text.",
+     "note": "Reporter's headnote. It uses the word 'bar'; the judgment body (P-SKS-2, para 34(i)) says the jurisdiction cannot be curtailed and speaks of not entertaining. The headnote is not the Court's text. The body is not uniform either: para 20 speaks of a 'constitutional bar' under Articles 136(2) and 227(4), while para 34(i) says Article 226 cannot be curtailed.",
      "evidence": [
       {
        "span_id": "SKS-HN",
@@ -2564,12 +2817,12 @@
    "gaps": [
     {
      "gap_id": "G-1",
-     "what": "L. Chandra Kumar (1997) is not held. Its paragraphs 62 and 79 are known only as quoted in Parashotam Dass.",
+     "what": "L. Chandra Kumar (1997) is not held. It is known only through quotation: paras 62 and 79 in Parashotam Dass; paras 78, 79, 90, 91, 93 and 99 in Balkrishna Ram; paras 75 onward in Shri Kant Sharma.",
      "effect": "Propositions resting on it are second-hand."
     },
     {
      "gap_id": "G-2",
-     "what": "Rojer Mathew (2019) is not held. Paragraph 215 is known only as quoted in Parashotam Dass. Shri Kant Sharma para 20 states an Article 227(4) bar; Parashotam Dass does not say in terms whether that statement survives.",
+     "what": "Rojer Mathew (2019) is not held. Para 215 is quoted in Parashotam Dass and para 194 in Balkrishna Ram. On Article 227 the held texts conflict: S.N. Mukherjee and Shri Kant Sharma para 20 state the Article 227(4) denial; Rojer Mathew para 215 as quoted confines it to administrative supervision; Parashotam Dass decides only Article 226.",
      "effect": "The Article 227 sub-question is unsettled on the held text."
     },
     {
@@ -2605,7 +2858,10 @@
       4,
       5,
       6,
-      7
+      7,
+      8,
+      9,
+      10
      ]
     },
     {
@@ -2655,7 +2911,7 @@
      "result": "PRESERVED"
     }
    ],
-   "answer_sha256": "1f7ed63e44e6ee2671625e7614b1847125825e58a0a0af88b4e1477e0e3e265c"
+   "answer_sha256": "4f1798a0ce14716cff868e5584a138b22bfc52e28419ff34ca53c6ab05cc2d68"
   }
  },
  {
@@ -2691,7 +2947,10 @@
       4,
       5,
       6,
-      7
+      7,
+      8,
+      9,
+      10
      ]
     },
     {
@@ -2700,7 +2959,7 @@
      "in_force_from": "2008-06-15"
     }
    ],
-   "answer_sha256": "e93b75e685e75321b9a06011b39b398f3296d13dbf97b712c4d12fbd602ddf7e"
+   "answer_sha256": "4b3cc007f1109cca50c38ee1591c884ae472f13a4385aec5ba9be05b8b8b9d8f"
   }
  },
  {
@@ -2757,7 +3016,7 @@
      "polarity": "PRESERVES",
      "statement": "The power of High Courts to exercise judicial superintendence over decisions of all courts and tribunals within their jurisdiction is part of the basic structure.",
      "ratio_status": null,
-     "note": "Known only as quoted in Parashotam Dass para 14. Source not held.",
+     "note": "Known only through quotation (here Parashotam Dass para 14; Balkrishna Ram and Shri Kant Sharma also quote L. Chandra Kumar at length). Source not held. The passages concern tribunals under Articles 323-A and 323-B.",
      "evidence": [
       {
        "span_id": "PD-Q79",
@@ -2790,7 +3049,10 @@
       4,
       5,
       6,
-      7
+      7,
+      8,
+      9,
+      10
      ]
     },
     {
@@ -2848,7 +3110,7 @@
      "rule": "R7_STATUTE_ONLY"
     }
    ],
-   "answer_sha256": "51e7c1557800a7b8ef629acb38310c77e88a56ab9ef3c212c787742f05fb4206"
+   "answer_sha256": "13994238b9b815097e0a78d5d49f4bf5410fb6532a17b0bb5c26ad28ee12b6bd"
   }
  }
 ]

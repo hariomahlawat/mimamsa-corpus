@@ -34,7 +34,7 @@ ROLE_FOR_KIND = {
     "STATUTE": {"STATUTE_TEXT"},
 }
 AUTHORITY_KINDS = {"COURT", "COURT_ORDER", "STATUTE"}
-NEGATIVE = {"HELD_NOT_CORRECT_LAW", "OVERRULED"}
+NEGATIVE = {"HELD_NOT_CORRECT_LAW", "OVERRULED", "BASIS_DISAPPROVED"}
 
 
 def canonical(o) -> str:
@@ -175,8 +175,8 @@ class Knowledge:
         qualifies = [p for p in court_ops if p["polarity"] == "QUALIFIES"]
         statutes = [p for p in operative if p["kind"] == "STATUTE"]
 
-        if not court_ops and uncertain:
-            code, text = "UNSETTLED", "The only decision of the Court on this point comes from a judgment later held not to lay down the correct law, and the later judgment does not say whether this point survives. A legal adviser must decide."
+        if uncertain:
+            code, text = "UNSETTLED", "A statement of the Court on this point comes from a judgment later held not to lay down the correct law, and the later judgment does not say whether this point survives. Any other authority listed does not resolve that. A legal adviser must decide."
             trace.append({"rule": "R7_UNSETTLED", "props": [p["prop_id"] for p in uncertain]})
         elif not court_ops and not statutes:
             code, text = "ABSTAIN", "No held authority decides this point on this date."
