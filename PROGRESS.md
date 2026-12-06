@@ -1,5 +1,27 @@
 # Progress
 
+## 2026-12-06 — Stream A P2: image accounting, v1 records for eligible route B copies
+
+- **Targeted image accounting (no OCR).**
+  - Every image recurring in 3 or more route B copies and covering at most 30% of a page (45 images) was reviewed visually.
+  - 42 are court emblems (seals, watermarks, alpha masks). They are recorded with a basis in `P2/DECORATIVE_IMAGES.json`.
+  - 3 stay as content: a QR code, a printed citation and a blank image.
+- **Route B regenerated.**
+  - `CG-20261206-streama-c14-5be469e2` (`build_route_b.py` at `d63d233f`). It supersedes `623479cf`.
+  - **Eligible 628:** 496 AFT, 105 Delhi HC, 17 P&H HC, 9 Allahabad HC, 1 SC.
+  - Rejected 710. Held: 503 images, 541 relevance, 1 identity.
+  - Strict exchange and receipts 0 issues; `--check` byte-identical; negatives 19/19, with 4 new decorative-image cases.
+- **v1 records** (`build_route_b_v1.py`, `cover_metadata.py`).
+  - Schema-valid records for exactly the 628. The text is the G06-verified derivative. AFT fields come from rules-only cover-page parsing; HC/SC from the source system's index fields. `retrieved_at` is a stated upper bound from the C14 git records.
+  - AFT coverage: case numbers 495, coram 496, both parties 481, printed date 464; gaps are recorded, not guessed.
+  - Byte-identical rebuild. The build's own record logic and SG-1 rule accept all 628, and the negatives are refused (`P2/ROUTE_B_V1_CHECK.json`).
+- **Blocked: P2-6 HF branch write.** huggingface.co was unreachable from this machine (connection reset), and the shell has no HF credential.
+- **Next.**
+  - Route A's 43 C13 judgments (33 HC, 10 SC) need cover-page rules.
+  - Remaining image holds: images recurring in fewer than 3 copies, full-page scans, QR codes.
+  - The 541 borderline relevance items (410 unreadable).
+  - P3 capacity pilot.
+
 ## 2026-12-06 — Stream A P2-3: item-level relevance review; embedded nomenclature preserved
 
 - **Relevance review (owner: "review each item").**

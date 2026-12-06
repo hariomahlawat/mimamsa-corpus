@@ -1,7 +1,7 @@
 {
  "record_kind": "v3_streamA_route_b_negatives",
- "target_admission": "ADM-003e1101224a8d77c745023b",
- "eligible_keys": 589,
+ "target_admission": "ADM-000bb8300ea79efff2bbc6c4",
+ "eligible_keys": 628,
  "cases": [
   {
    "case": "baseline: real eligible admission resolves",
@@ -119,6 +119,37 @@
    "refused": true,
    "codes": [
     "SCHEMA"
+   ],
+   "as_expected": true
+  },
+  {
+   "case": "baseline: eligible copy whose only images are register-decorative resolves",
+   "refused": false,
+   "codes": [],
+   "as_expected": true
+  },
+  {
+   "case": "decorative image without a basis",
+   "refused": true,
+   "codes": [
+    "C16_ADMISSION_ORPHAN",
+    "SCHEMA"
+   ],
+   "as_expected": true
+  },
+  {
+   "case": "site register does not name the image as decorative (G07 recomputation differs)",
+   "refused": true,
+   "codes": [
+    "C16_RECEIPT_SITE_MISMATCH"
+   ],
+   "as_expected": true
+  },
+  {
+   "case": "eligible copy with an image relabelled NOT_RUN (receipt no longer matches the inventory)",
+   "refused": true,
+   "codes": [
+    "C16_RECEIPT_PAYLOAD"
    ],
    "as_expected": true
   }

@@ -1,0 +1,17 @@
+{
+ "record_kind": "v3_streamA_route_b_v1_check",
+ "records": 628,
+ "by_doc_type": {
+  "order": 431,
+  "judgment": 197
+ },
+ "problems": [],
+ "sg1_issues": [],
+ "negatives": {
+  "doc_id_changed_refused": true,
+  "superseded_generation_refuses_exactly_its_unadmitted": true,
+  "superseded_generation_refused": 39,
+  "unpinned_revision_refused": true
+ },
+ "all_ok": true
+}
