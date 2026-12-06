@@ -18,9 +18,12 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     for k in ("repo", "stage", "cas", "out"):
         ap.add_argument(f"--{k}", required=True)
+    ap.add_argument("--decorative-images", help="the decorative-image register the generation was built with")
     a = ap.parse_args()
     repo, stage = Path(a.repo), Path(a.stage)
-    sys.path[:0] = [str(repo / "app/contract"), str(repo / "app/kbuild")]
+    sys.path[:0] = [str(repo / "app/contract"), str(repo / "app/kbuild"), str(Path(__file__).resolve().parent)]
+    from build_route_b import load_decorative, site_occurrences
+    decorative, _ = load_decorative(a.decorative_images)
     from mimamsa_contract.c16 import canonical, receipts, rules
     from mimamsa_contract.restricted import register_from_bytes
     from mimamsa_kbuild.release import eligible_c16_keys, legacy_issues
@@ -45,8 +48,10 @@ def main() -> int:
         for i in idl:
             h = i["source_copy"]["sha256"]
             d = (stage / f"derivatives/{h[:2]}/{h}.txt")
-            for k, v in receipts.recompute_site_facts(original=(cas / h[:2] / h).read_bytes(), derivative=d.read_bytes() if d.is_file() else None,
-                                                      register_matches=0, identity_issues=0, exchange_issues=n_issues, occurrences=[]).items():
+            orig = (cas / h[:2] / h).read_bytes()
+            for k, v in receipts.recompute_site_facts(original=orig, derivative=d.read_bytes() if d.is_file() else None,
+                                                      register_matches=0, identity_issues=0, exchange_issues=n_issues,
+                                                      occurrences=site_occurrences(orig, decorative)).items():
                 f[(h, k)] = v
         return f
 
@@ -149,6 +154,28 @@ def main() -> int:
         hk12 = (hr["subject"]["doc_id"], hr["subject"]["source_copy_sha256"])
         i12 = [dict(i, restriction=ident["restriction"]) if (i["doc_id"], i["source_copy"]["sha256"]) == hk12 else i for i in idents]
         case("borderline copy given an eligible revision without receipts", exchange_with(adms + [m12], i12))
+    # 13-15 decorative images: only images the pinned register names may be NOT_REQUIRED_DECORATIVE, each with a basis
+    dt = next((x for x in elig if any(g["gate_id"] == "G07_EMBEDDED_IMAGES_ACCOUNTED" and g["result"] == "PASS" for g in x["gates"])), None)
+    if dt is not None:
+        dk = (dt["subject"]["doc_id"], dt["subject"]["source_copy_sha256"])
+        di = next(i for i in idents if (i["doc_id"], i["source_copy"]["sha256"]) == dk)
+        case("baseline: eligible copy whose only images are register-decorative resolves",
+             resolve([dt], [di], arts, facts_for([di])), expect_refused=False)
+        i13 = copy.deepcopy(di)
+        i13["embedded_images"][0].pop("decorative_basis", None)
+        case("decorative image without a basis", exchange_with(new_idents=[i13 if x is di else x for x in idents]))
+        dropped = di["embedded_images"][0]["image_sha256"]
+        saved = dict(decorative)
+        decorative.pop(dropped)
+        f14 = facts_for([di])
+        decorative.clear()
+        decorative.update(saved)
+        case("site register does not name the image as decorative (G07 recomputation differs)", resolve([dt], [di], arts, f14))
+        i15 = copy.deepcopy(di)
+        i15["embedded_images"][0].update(ocr_state="NOT_RUN")
+        i15["embedded_images"][0].pop("decorative_basis", None)
+        case("eligible copy with an image relabelled NOT_RUN (receipt no longer matches the inventory)",
+             resolve([dt], [i15], arts, facts_for([di])))
     out = {"record_kind": "v3_streamA_route_b_negatives", "target_admission": target["admission_id"],
            "eligible_keys": len(eligible_c16_keys(adms)), "cases": cases,
            "all_as_expected": all(c["as_expected"] for c in cases)}

@@ -57,6 +57,37 @@ def sha(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
 
+def load_decorative(path: str | None) -> tuple[dict[str, str], bytes]:
+    """The reviewed decorative-image register: image sha256 -> decorative_basis (P2/DECORATIVE_IMAGES.json)."""
+    if not path:
+        return {}, b""
+    b = Path(path).read_bytes()
+    d = json.loads(b)
+    out = {e["image_sha256"]: e["decorative_basis"] for e in d["images"]}
+    if len(out) != len(d["images"]) or any(len(v) < 3 or len(v) > 300 for v in out.values()):
+        raise SystemExit("decorative register: duplicate image or basis length outside 3..300")
+    return out, b
+
+
+def site_occurrences(original: bytes, decorative: dict[str, str]) -> list[dict]:
+    """Reference site recomputation for G07: re-read every embedded image of the original in page order (the same
+    enumeration as the producer) and apply the pinned decorative register; nothing is OCR-read here."""
+    import pymupdf
+    h = sha(original)
+    occ = []
+    with pymupdf.open(stream=original, filetype="pdf") as pdf:
+        for pg in pdf:
+            for x in pg.get_images(full=True):
+                try:
+                    ib = pdf.extract_image(x[0])["image"]
+                except Exception:   # noqa: BLE001
+                    ib = b""
+                s = sha(ib)
+                occ.append({"image_sequence_id": f"IMG:{h}:{len(occ) + 1}", "image_sha256": s,
+                            "ocr_state": "NOT_REQUIRED_DECORATIVE" if s in decorative else "NOT_RUN", "ocr_derivative_sha256": None})
+    return occ
+
+
 def git_head(repo: Path) -> str:
     return subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
 
@@ -66,8 +97,10 @@ def main(argv=None) -> int:
     for k in ("repo", "index", "cas", "v7-records", "v7-pages", "out", "register-out"):
         ap.add_argument(f"--{k}", required=True)
     ap.add_argument("--relevance-decisions", help="P2-3 item-level relevance decisions (JSONL); applied as revision 2")
+    ap.add_argument("--decorative-images", help="reviewed decorative-image register (P2/DECORATIVE_IMAGES.json)")
     ap.add_argument("--check", action="store_true", help="rebuild in memory and compare with the staged output")
     a = ap.parse_args(argv)
+    decorative, deco_bytes = load_decorative(a.decorative_images)
     repo = Path(a.repo)
     sys.path[:0] = [str(repo / "app" / "contract"), str(repo / "app" / "kbuild"), str(repo)]
     import pymupdf
@@ -82,7 +115,10 @@ def main(argv=None) -> int:
     page_cfg_bytes = (repo / "app/kbuild/config/page_rederive.json").read_bytes()
     page_cfg = page_format.load_config(page_cfg_bytes)
     cfg = {"tool": TOOL, "hf": [HF_REPO, HF_REVISION], "page_rederive_config_sha256": sha(page_cfg_bytes),
-           "marking_pattern": MARKING_ANY_PAGE.pattern, "image_rule": "any embedded image holds the copy (G07 not run)",
+           "marking_pattern": MARKING_ANY_PAGE.pattern,
+           "image_rule": ("any embedded image holds the copy (G07 not run)" if not decorative else
+                          "an embedded image holds the copy unless the reviewed decorative register names it (sha256 "
+                          f"{sha(deco_bytes)[:16]}, {len(decorative)} images); G07 PASS only when every image is decorative"),
            "relevance_rule": "AFT relevant by definition; HC/SC NOT_RUN pending recorded decision",
            "relevance_review_rule": "P2-3 item-level review (RELEVANCE_REVIEW_CRITERIA.md) applied as admission revision 2"}
     config_sha = sha(canonical.canonical_bytes(cfg))
@@ -124,7 +160,7 @@ def main(argv=None) -> int:
                     raise SystemExit(f"duplicate review: {d['doc_id']}")
                 reviews[(d["doc_id"], d["sha256"])] = d
     commit = git_head(repo)
-    gen_id = f"CG-20261206-streama-c14-{sha(v7_bytes + pages_bytes + reg_bytes + page_cfg_bytes + rev_bytes)[:8]}"
+    gen_id = f"CG-20261206-streama-c14-{sha(v7_bytes + pages_bytes + reg_bytes + page_cfg_bytes + rev_bytes + deco_bytes)[:8]}"
     used_reviews = set()
 
     identities, admissions, artefacts, register_rows, texts = [], [], {}, [], {}
@@ -175,7 +211,9 @@ def main(argv=None) -> int:
             notes.append("derivative has no text on any page")
         # G04 (only meaningful when every page's content is in the screened text: no images, no textless drawings)
         hits = sorted({m.group(1).strip() for k in (pmap or {}) for m in MARKING_ANY_PAGE.finditer(pmap[k])})
-        g04 = g06_ok and not imgs and not textless_with_drawings and not hits
+        content_imgs = [im for im in imgs if im["sha256"] not in decorative]
+        deco_n = len(imgs) - len(content_imgs)
+        g04 = g06_ok and not content_imgs and not textless_with_drawings and not hits
         # G03
         reg_hit = register.match(sha256=h, doc_id=doc_id, path=orig_path.get(h)) or register.match_text(r.get("source_url") or "")
         # carriers
@@ -193,7 +231,7 @@ def main(argv=None) -> int:
             holds.append("HELD_INTEGRITY_UNVERIFIED")
         if not g06_ok:
             holds.append("HELD_EXTRACTION_INCOMPLETE")
-        if imgs:
+        if content_imgs:
             holds.append("HELD_OCR_REQUIRED")
         if textless_with_drawings:
             holds.append("HELD_EXTRACTION_INCOMPLETE")
@@ -221,7 +259,9 @@ def main(argv=None) -> int:
                                      "tif": "image/tiff", "bmp": "image/bmp", "gif": "image/gif"}.get((im["ext"] or "").lower(),
                                                                                                      "application/octet-stream"),
                        "pixel_width": im["w"] or None, "pixel_height": im["h"] or None, "size_bytes": im["size"],
-                       "ocr_state": "NOT_RUN", "ocr_derivative_sha256": None} for i, im in enumerate(imgs, 1)]
+                       "ocr_state": "NOT_RUN", "ocr_derivative_sha256": None,
+                       **({"ocr_state": "NOT_REQUIRED_DECORATIVE", "decorative_basis": decorative[im["sha256"]]}
+                          if im["sha256"] in decorative else {})} for i, im in enumerate(imgs, 1)]
         ders = []
         if deriv is not None:
             ders.append({"derivative_id": f"{doc_id}@{DERIV_PIPE[0]}/{DERIV_PIPE[1]}", "pipeline_name": DERIV_PIPE[0],
@@ -265,7 +305,7 @@ def main(argv=None) -> int:
                                       "basis": ["COMPLETENESS_NOT_CHECKED"]} if final_eligible else
                                      {"state": "NOT_ASSESSED", "quoting_permitted": False, "source_page_citation_permitted": False,
                                       "whole_work_claims_permitted": False, "graph_evidence_permitted": False,
-                                      "basis": ["ELIGIBILITY_NOT_ASSESSED"] + (["EMBEDDED_IMAGES_NOT_EXTRACTED"] if image_list else [])}),
+                                      "basis": ["ELIGIBILITY_NOT_ASSESSED"] + (["EMBEDDED_IMAGES_NOT_EXTRACTED"] if content_imgs else [])}),
             "corpus_generation_id": gen_id,
         }
         id_issues = rules.record_issues(ident, register=register)
@@ -283,7 +323,7 @@ def main(argv=None) -> int:
             "G04_ACCESS_MARKING_REVIEWED": "PASS" if g04 else "NOT_RUN",
             "G05_IDENTITY_RECORD_VALID": "PASS",
             "G06_TEXT_DERIVATIVE_VERIFIED": "PASS" if g06_ok else ("FAIL" if deriv is not None else "NOT_RUN"),
-            "G07_EMBEDDED_IMAGES_ACCOUNTED": "NOT_APPLICABLE" if not image_list else "NOT_RUN",
+            "G07_EMBEDDED_IMAGES_ACCOUNTED": "NOT_APPLICABLE" if not image_list else ("PASS" if not content_imgs else "NOT_RUN"),
             "G08_RELEVANCE_ASSESSED": "PASS" if is_aft else "NOT_RUN",
             "G09_DUPLICATE_RESOLVED": "PASS",
             "G10_SCHEMA_VALID": "PASS",
@@ -294,9 +334,12 @@ def main(argv=None) -> int:
                                   "measured_sha256": sha(data), "measured_bytes": len(data)},
             "G02_FORMAT_DETECTED": {"magic_hex": magic.hex(), "detected_format": "PDF", "mime_type": "application/pdf"},
             "G03_RESTRICTED_REGISTER": {"fields_checked": ["doc_id", "paths", "record_strings", "sha256"], "matches": 0},
-            "G04_ACCESS_MARKING_REVIEWED": {"pages_screened": n, "images_screened": 0, "markings_found": [],
-                                            "method": "standalone-line marking pattern on the text of every page; no embedded images and no textless drawn pages",
+            "G04_ACCESS_MARKING_REVIEWED": {"pages_screened": n, "images_screened": deco_n, "markings_found": [],
+                                            "method": ("standalone-line marking pattern on the text of every page; no embedded images and no textless drawn pages"
+                                                       if not deco_n else "marking pattern on every page's text; the only images are register-reviewed court emblems; no textless drawn pages"),
                                             "ocr_config_sha256": None},
+            "G07_EMBEDDED_IMAGES_ACCOUNTED": {"occurrences": [{"image_sequence_id": i["image_sequence_id"], "image_sha256": i["image_sha256"],
+                                                               "ocr_state": i["ocr_state"], "ocr_derivative_sha256": None} for i in image_list]},
             "G05_IDENTITY_RECORD_VALID": {"identity_record_sha256": canonical.record_sha256(ident), "issues": 0},
             "G06_TEXT_DERIVATIVE_VERIFIED": {"units_total": len(units), "units_with_text": units_with_text, "unit_text_sha256": units},
             "G08_RELEVANCE_ASSESSED": {"decided_by_kind": "OWNER", "decided_by": "owner brief (CLAUDE.md)", "basis": AFT_BASIS},
@@ -382,7 +425,9 @@ def main(argv=None) -> int:
                                 key=lambda f: f["path"]),
                 "pinned_inputs": {"git": [{"commit": commit, "purpose": "contract, producer and P1 register"}] +
                                          ([{"commit": commit, "purpose": f"P2-3 relevance decisions ({len(reviews)} items, sha256 {sha(rev_bytes)[:16]})"}]
-                                          if rev_bytes else []),
+                                          if rev_bytes else []) +
+                                         ([{"commit": commit, "purpose": f"P2 decorative-image register ({len(decorative)} images, sha256 {sha(deco_bytes)[:16]})"}]
+                                          if deco_bytes else []),
                                   "hf": [{"repo": HF_REPO, "revision": HF_REVISION, "purpose": "C14 originals (P1 pinned read)"},
                                          {"repo": HF_REPO, "revision": "217020dbd969e14c2373697f4094fa00557962a6",
                                           "purpose": "Cycle 15 v7 package (records.jsonl, pages.jsonl.gz)"}],
@@ -398,7 +443,8 @@ def main(argv=None) -> int:
         h = ident["source_copy"]["sha256"]
         f = receipts.recompute_site_facts(original=(cas / h[:2] / h).read_bytes(), derivative=texts.get(h), register_matches=0,
                                           identity_issues=len(rules.record_issues(ident, register=register)),
-                                          exchange_issues=len(issues), occurrences=[])
+                                          exchange_issues=len(issues),
+                                          occurrences=site_occurrences((cas / h[:2] / h).read_bytes(), decorative))
         for k, v in f.items():
             facts[(h, k)] = v
     r_issues, verification = receipts.resolve_receipts(
@@ -415,7 +461,8 @@ def main(argv=None) -> int:
               "generation_manifest_sha256": sha(files["GENERATION.json"]), "config_sha256": config_sha,
               "inputs": {"v7_records_sha256": sha(v7_bytes), "v7_pages_sha256": sha(pages_bytes), "restricted_register_sha256": reg_sha,
                          "page_rederive_config_sha256": sha(page_cfg_bytes), "pinned_index_sha256": sha(Path(a.index).read_bytes()),
-                         "relevance_decisions_sha256": sha(rev_bytes) if rev_bytes else None, "relevance_decisions": len(reviews)},
+                         "relevance_decisions_sha256": sha(rev_bytes) if rev_bytes else None, "relevance_decisions": len(reviews),
+                         "decorative_images_sha256": sha(deco_bytes) if deco_bytes else None, "decorative_images": len(decorative)},
               "strict_valid": not issues and not r_issues}
     out = Path(a.out)
     staged = {f"exchange/{k}": v for k, v in files.items()}

@@ -1,0 +1,365 @@
+{
+ "record_kind": "v3_streamA_decorative_image_register",
+ "version": "1.0",
+ "reviewed_by": {
+  "kind": "PRODUCER_OPERATOR",
+  "id": "claude-streamA-image-review"
+ },
+ "method": "Every embedded image whose identical bytes recur in 3 or more route B copies and that covers at most 30% of its page was extracted and reviewed visually. Court emblems, seals, watermarks and their alpha masks are decorative. Anything else (QR codes, images with printed text, images whose content cannot be seen) is not, and stays NOT_RUN. Full-page images are never decorative here.",
+ "scope_note": "Accounting an image is not reading it: decorative images never count as extracted text (contract section 10).",
+ "images": [
+  {
+   "image_sha256": "11560f6ab529f81f4f4e86bf899e41ca06137d3aa1ecf3204b59f33d35276803",
+   "kind": "BACKGROUND_WATERMARK",
+   "court_population": "hc-delhi",
+   "copies": 7,
+   "page_area_share": 0.2664,
+   "decorative_basis": "High Court of Delhi emblem: the State Emblem with the court's name and motto only; faint court-emblem watermark behind the text (27% of the page); identical bytes in 7 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "186e82e2e497719a1e0173e7ef10f4dc060c7d4fbca7b7f5761c63f134038887",
+   "kind": "BACKGROUND_WATERMARK",
+   "court_population": "hc-delhi",
+   "copies": 6,
+   "page_area_share": 0.2665,
+   "decorative_basis": "High Court of Delhi emblem: the State Emblem with the court's name and motto only; faint court-emblem watermark behind the text (27% of the page); identical bytes in 6 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "22777511e3aaf93e0e73044f17ded6daad03e6fe0cb25b2fe192434da66e5ee8",
+   "kind": "BACKGROUND_WATERMARK",
+   "court_population": "hc-delhi",
+   "copies": 3,
+   "page_area_share": 0.2666,
+   "decorative_basis": "High Court of Delhi emblem: the State Emblem with the court's name and motto only; faint court-emblem watermark behind the text (27% of the page); identical bytes in 3 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "3a37adf9b023af380472bd2fe0042f69d45c270054067929fc0644d1acffe129",
+   "kind": "BACKGROUND_WATERMARK",
+   "court_population": "hc-jkl",
+   "copies": 5,
+   "page_area_share": 0.204,
+   "decorative_basis": "High Court of Jammu & Kashmir and Ladakh emblem: the State Emblem with the court's name and motto only; faint court-emblem watermark behind the text (20% of the page); identical bytes in 5 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "3f88ec3fac02f9dcdb2ac2706a6d23b9fe968d0564d9612c9224e4931f8301cf",
+   "kind": "HEADER_SEAL",
+   "court_population": "hc-jkl",
+   "copies": 8,
+   "page_area_share": 0.0157,
+   "decorative_basis": "High Court of Jammu & Kashmir and Ladakh emblem: the State Emblem with the court's name and motto only; small court seal in the page header; identical bytes in 8 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "4197c0969f9d76f642ce3272381f76da5a63018c658777d8cad35937e097eec6",
+   "kind": "BACKGROUND_WATERMARK",
+   "court_population": "hc-delhi",
+   "copies": 3,
+   "page_area_share": 0.2823,
+   "decorative_basis": "High Court of Delhi emblem: the State Emblem with the court's name and motto only; faint court-emblem watermark behind the text (28% of the page); identical bytes in 3 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "453a1868be89247481d68d0f69e0b4517fb2dbbf03e4334d017b6f664c39b064",
+   "kind": "BACKGROUND_WATERMARK",
+   "court_population": "hc-jkl",
+   "copies": 4,
+   "page_area_share": 0.0554,
+   "decorative_basis": "High Court of Jammu & Kashmir and Ladakh emblem: the State Emblem with the court's name and motto only; faint court-emblem watermark behind the text (6% of the page); identical bytes in 4 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "455b3de7375abebdb4bbce143e7de55da80bfd9cfedf28abbe40c54ea0cef622",
+   "kind": "HEADER_SEAL",
+   "court_population": "hc-delhi",
+   "copies": 3,
+   "page_area_share": 0.0017,
+   "decorative_basis": "High Court of Delhi emblem: the State Emblem with the court's name and motto only; small court seal in the page header; identical bytes in 3 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "53e856047ff479ac6f3a6e5c2dbc4bb7126df9941e17344836db7edaabbad9a1",
+   "kind": "HEADER_SEAL",
+   "court_population": "hc-jkl",
+   "copies": 3,
+   "page_area_share": 0.0147,
+   "decorative_basis": "High Court of Jammu & Kashmir and Ladakh emblem: the State Emblem with the court's name and motto only; small court seal in the page header; identical bytes in 3 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "62d499d7b67d776b488492750b394298ba52b5a8eb594cc727ea2d5140306926",
+   "kind": "SOFT_MASK",
+   "court_population": "hc-jkl",
+   "copies": 8,
+   "page_area_share": 0.0,
+   "decorative_basis": "High Court of Jammu & Kashmir and Ladakh emblem: the State Emblem with the court's name and motto only; alpha mask of the court emblem image (not drawn on its own); identical bytes in 8 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "685ca53afe7fadfe8b6cb3d5621d838f55df1584324f9e6573cf5a067ad571c5",
+   "kind": "HEADER_SEAL",
+   "court_population": "hc-allahabad",
+   "copies": 3,
+   "page_area_share": 0.0073,
+   "decorative_basis": "High Court at Allahabad emblem: the State Emblem with the court's name and motto only; small court seal in the page header; identical bytes in 3 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "69b1de3da524a2f8176e38a220f230aa9b60ddb4bad4faf5f96596ca209f7c76",
+   "kind": "BACKGROUND_WATERMARK",
+   "court_population": "hc-delhi",
+   "copies": 6,
+   "page_area_share": 0.2665,
+   "decorative_basis": "High Court of Delhi emblem: the State Emblem with the court's name and motto only; faint court-emblem watermark behind the text (27% of the page); identical bytes in 6 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "6e0c68bac0b9f126fbf052fd1765a41759ac0ea8bdb08079f5f656fd6a91794e",
+   "kind": "SOFT_MASK",
+   "court_population": "hc-allahabad",
+   "copies": 11,
+   "page_area_share": 0.0,
+   "decorative_basis": "High Court at Allahabad emblem: the State Emblem with the court's name and motto only; alpha mask of the court emblem image (not drawn on its own); identical bytes in 11 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "6e7ae593fd880ba92935e64d894b97f864fe1f8c5bbeb9fc42d5620d5e1a8d9f",
+   "kind": "HEADER_SEAL",
+   "court_population": "hc-jkl",
+   "copies": 3,
+   "page_area_share": 0.0157,
+   "decorative_basis": "High Court of Jammu & Kashmir and Ladakh emblem: the State Emblem with the court's name and motto only; small court seal in the page header; identical bytes in 3 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "786ea9334393d4655c570908c61abc273c5d4a0a60bc2720cbda70e1c3916226",
+   "kind": "HEADER_SEAL",
+   "court_population": "hc-delhi",
+   "copies": 71,
+   "page_area_share": 0.0017,
+   "decorative_basis": "High Court of Delhi emblem: the State Emblem with the court's name and motto only; small court seal in the page header; identical bytes in 71 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "7c9629d3d01d7016bdee06692700d2cd7dbf47934f959190dbb9123f7f625f9e",
+   "kind": "BACKGROUND_WATERMARK",
+   "court_population": "hc-jkl",
+   "copies": 4,
+   "page_area_share": 0.0669,
+   "decorative_basis": "High Court of Jammu & Kashmir and Ladakh emblem: the State Emblem with the court's name and motto only; faint court-emblem watermark behind the text (7% of the page); identical bytes in 4 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "7f36e5b8e60964288d85a1046f532245304e56f92b4f54d4469291eb344e266b",
+   "kind": "BACKGROUND_WATERMARK",
+   "court_population": "hc-jkl",
+   "copies": 11,
+   "page_area_share": 0.0853,
+   "decorative_basis": "High Court of Jammu & Kashmir and Ladakh emblem: the State Emblem with the court's name and motto only; faint court-emblem watermark behind the text (9% of the page); identical bytes in 11 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "7f961f780f685d587641f02ab23f43d02f63bcc08196f7cad4e6f1462ee2662a",
+   "kind": "BACKGROUND_WATERMARK",
+   "court_population": "hc-delhi",
+   "copies": 3,
+   "page_area_share": 0.1499,
+   "decorative_basis": "High Court of Delhi emblem: the State Emblem with the court's name and motto only; faint court-emblem watermark behind the text (15% of the page); identical bytes in 3 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "84f41a048d4f50f21badb101993cd3b6e599d2aae3e52758979199f12b30f6a4",
+   "kind": "HEADER_SEAL",
+   "court_population": "hc-allahabad",
+   "copies": 11,
+   "page_area_share": 0.0073,
+   "decorative_basis": "High Court at Allahabad emblem: the State Emblem with the court's name and motto only; small court seal in the page header; identical bytes in 11 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "877b61ae7b60d99c67503a3d6ed5662cdeedecf33e2ac4745ab35c8cde45cb2e",
+   "kind": "BACKGROUND_WATERMARK",
+   "court_population": "hc-delhi",
+   "copies": 4,
+   "page_area_share": 0.2665,
+   "decorative_basis": "High Court of Delhi emblem: the State Emblem with the court's name and motto only; faint court-emblem watermark behind the text (27% of the page); identical bytes in 4 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "8a0a407c9e9de6148fc083e50637fa9bc7edf09c638fea4ac76943ffd5d30c32",
+   "kind": "HEADER_SEAL",
+   "court_population": "hc-delhi",
+   "copies": 6,
+   "page_area_share": 0.0089,
+   "decorative_basis": "High Court of Delhi emblem: the State Emblem with the court's name and motto only; small court seal in the page header; identical bytes in 6 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "901b0d2ccfab319bed56b8d49102028a8e534e12c087e37a19db264ea9055c54",
+   "kind": "HEADER_SEAL",
+   "court_population": "hc-delhi",
+   "copies": 91,
+   "page_area_share": 0.0064,
+   "decorative_basis": "High Court of Delhi emblem: the State Emblem with the court's name and motto only; small court seal in the page header; identical bytes in 91 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "92332cd9c76040feebb52f761a611019626b26032f0a20aae376ffe59a719e2a",
+   "kind": "HEADER_SEAL",
+   "court_population": "hc-delhi",
+   "copies": 4,
+   "page_area_share": 0.0086,
+   "decorative_basis": "High Court of Delhi emblem: the State Emblem with the court's name and motto only; small court seal in the page header; identical bytes in 4 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "9811beaf3a0555c81b536b348a7607224cafd267707eb459a006e37b3f01ea1d",
+   "kind": "BACKGROUND_WATERMARK",
+   "court_population": "hc-delhi",
+   "copies": 5,
+   "page_area_share": 0.1928,
+   "decorative_basis": "High Court of Delhi emblem: the State Emblem with the court's name and motto only; faint court-emblem watermark behind the text (19% of the page); identical bytes in 5 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "a023b66086d8be18deb4e6ae33cdc8317941850c882866a1462f5c3b08964077",
+   "kind": "HEADER_SEAL",
+   "court_population": "hc-delhi",
+   "copies": 5,
+   "page_area_share": 0.0086,
+   "decorative_basis": "High Court of Delhi emblem: the State Emblem with the court's name and motto only; small court seal in the page header; identical bytes in 5 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "a57791a487d54d299a8aa127f8c6c1ae1128ce44f0f87710e8bec1bdf6ca71bd",
+   "kind": "BACKGROUND_WATERMARK",
+   "court_population": "hc-jkl",
+   "copies": 11,
+   "page_area_share": 0.2637,
+   "decorative_basis": "High Court of Jammu & Kashmir and Ladakh emblem: the State Emblem with the court's name and motto only; faint court-emblem watermark behind the text (26% of the page); identical bytes in 11 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "b9b484eb3b273f4ecef83e2365477a08f06e2a18dbb8ba569cc525c406531c0b",
+   "kind": "BACKGROUND_WATERMARK",
+   "court_population": "hc-jkl",
+   "copies": 4,
+   "page_area_share": 0.0799,
+   "decorative_basis": "High Court of Jammu & Kashmir and Ladakh emblem: the State Emblem with the court's name and motto only; faint court-emblem watermark behind the text (8% of the page); identical bytes in 4 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "c5492fe4548e264ac5d0673a976a2e30477296fa2a950dfb11ef06ebcb68b23e",
+   "kind": "BACKGROUND_WATERMARK",
+   "court_population": "hc-jkl",
+   "copies": 4,
+   "page_area_share": 0.0823,
+   "decorative_basis": "High Court of Jammu & Kashmir and Ladakh emblem: the State Emblem with the court's name and motto only; faint court-emblem watermark behind the text (8% of the page); identical bytes in 4 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "c66f16ec77a90142830f8737ef2b2be64937924c6b4a9a08a20fc72d44c435e9",
+   "kind": "BACKGROUND_WATERMARK",
+   "court_population": "hc-jkl",
+   "copies": 6,
+   "page_area_share": 0.2637,
+   "decorative_basis": "High Court of Jammu & Kashmir and Ladakh emblem: the State Emblem with the court's name and motto only; faint court-emblem watermark behind the text (26% of the page); identical bytes in 6 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "c6ad37106c16823b089e06707d8e49b2498604934bb33d728b65031bad9e9666",
+   "kind": "BACKGROUND_WATERMARK",
+   "court_population": "hc-jkl",
+   "copies": 5,
+   "page_area_share": 0.0554,
+   "decorative_basis": "High Court of Jammu & Kashmir and Ladakh emblem: the State Emblem with the court's name and motto only; faint court-emblem watermark behind the text (6% of the page); identical bytes in 5 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "d68a62699dc323381677c74abf2504a9be25008f1fdb08d86a4b27989a4ca9b2",
+   "kind": "SOFT_MASK",
+   "court_population": "hc-jkl",
+   "copies": 5,
+   "page_area_share": 0.0,
+   "decorative_basis": "High Court of Jammu & Kashmir and Ladakh emblem: the State Emblem with the court's name and motto only; alpha mask of the court emblem image (not drawn on its own); identical bytes in 5 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "d78d70e977ff3e70fcf9e1179c42a2883181f5fa82d2df93624c540e437dc862",
+   "kind": "BACKGROUND_WATERMARK",
+   "court_population": "hc-jkl",
+   "copies": 3,
+   "page_area_share": 0.2637,
+   "decorative_basis": "High Court of Jammu & Kashmir and Ladakh emblem: the State Emblem with the court's name and motto only; faint court-emblem watermark behind the text (26% of the page); identical bytes in 3 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "de856bc2be9b6df567c8a121ccdf525cc03815b188ca10af2477261c6859b3e3",
+   "kind": "BACKGROUND_WATERMARK",
+   "court_population": "hc-jkl",
+   "copies": 7,
+   "page_area_share": 0.0823,
+   "decorative_basis": "High Court of Jammu & Kashmir and Ladakh emblem: the State Emblem with the court's name and motto only; faint court-emblem watermark behind the text (8% of the page); identical bytes in 7 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "dfffdc1bc101f417d22a40f5afdcdf27a3c36cb10a4f12eef4ce9ac3fc1564a7",
+   "kind": "BACKGROUND_WATERMARK",
+   "court_population": "hc-jkl",
+   "copies": 3,
+   "page_area_share": 0.0669,
+   "decorative_basis": "High Court of Jammu & Kashmir and Ladakh emblem: the State Emblem with the court's name and motto only; faint court-emblem watermark behind the text (7% of the page); identical bytes in 3 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "e11673865bb4b974094c03ec3455b4b1df2420bcb3f0e5e45c36856a929717f1",
+   "kind": "BACKGROUND_WATERMARK",
+   "court_population": "hc-delhi",
+   "copies": 26,
+   "page_area_share": 0.1499,
+   "decorative_basis": "High Court of Delhi emblem: the State Emblem with the court's name and motto only; faint court-emblem watermark behind the text (15% of the page); identical bytes in 26 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "e8df8b34790e069635b3f400071c63faeb695115abc8eda6c83c8165d29f2e41",
+   "kind": "SOFT_MASK",
+   "court_population": "hc-delhi",
+   "copies": 16,
+   "page_area_share": 0.0,
+   "decorative_basis": "High Court of Delhi emblem: the State Emblem with the court's name and motto only; alpha mask of the court emblem image (not drawn on its own); identical bytes in 16 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "e9119b775098d8ad45b8a0e9e47b22bb3328e757784cb415fa852ce519e235a3",
+   "kind": "BACKGROUND_WATERMARK",
+   "court_population": "hc-jkl",
+   "copies": 3,
+   "page_area_share": 0.204,
+   "decorative_basis": "High Court of Jammu & Kashmir and Ladakh emblem: the State Emblem with the court's name and motto only; faint court-emblem watermark behind the text (20% of the page); identical bytes in 3 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "ee49b543a7e2d87ae585d13792ee1c6f81e7e6e3d2dc7b0b85a69882ce82af1d",
+   "kind": "HEADER_SEAL",
+   "court_population": "hc-delhi",
+   "copies": 16,
+   "page_area_share": 0.0064,
+   "decorative_basis": "High Court of Delhi emblem: the State Emblem with the court's name and motto only; small court seal in the page header; identical bytes in 16 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "f4f836622769f74f1c1bb963031362ce7ade10af933c0c26d6c32935f5f442cc",
+   "kind": "BACKGROUND_WATERMARK",
+   "court_population": "hc-delhi",
+   "copies": 10,
+   "page_area_share": 0.1499,
+   "decorative_basis": "High Court of Delhi emblem: the State Emblem with the court's name and motto only; faint court-emblem watermark behind the text (15% of the page); identical bytes in 10 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "f5dad34239e76bd135374db9537864f5eca0b9e60ac958339bba50848d86f2bb",
+   "kind": "HEADER_SEAL",
+   "court_population": "hc-delhi",
+   "copies": 9,
+   "page_area_share": 0.0086,
+   "decorative_basis": "High Court of Delhi emblem: the State Emblem with the court's name and motto only; small court seal in the page header; identical bytes in 9 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "f90d70dda36468565cd06c2508949a3f4dfbd989d856673e5780080e97837398",
+   "kind": "HEADER_SEAL",
+   "court_population": "hc-delhi",
+   "copies": 12,
+   "page_area_share": 0.0086,
+   "decorative_basis": "High Court of Delhi emblem: the State Emblem with the court's name and motto only; small court seal in the page header; identical bytes in 12 copies. Carries no text of the judgment or order (visual review)."
+  },
+  {
+   "image_sha256": "fb13c6a2ddb61c541f00d4791c3a732cc7edad19df59a548196b100cb6f207f6",
+   "kind": "BACKGROUND_WATERMARK",
+   "court_population": "hc-jkl",
+   "copies": 7,
+   "page_area_share": 0.1256,
+   "decorative_basis": "High Court of Jammu & Kashmir and Ladakh emblem: the State Emblem with the court's name and motto only; faint court-emblem watermark behind the text (13% of the page); identical bytes in 7 copies. Carries no text of the judgment or order (visual review)."
+  }
+ ],
+ "reviewed_not_decorative": [
+  {
+   "image_sha256": "035ea60be43e0965935c87ccc8a6564d6342046584401a69318f56d4acef0f4a",
+   "copies": 3,
+   "reason": "blank or invisible image: content not determinable"
+  },
+  {
+   "image_sha256": "8f1a57545fcddeefa405e9dd385839dcfd72823ddc3a771142e594680cf59562",
+   "copies": 3,
+   "reason": "QR code: encodes data that was not read"
+  },
+  {
+   "image_sha256": "f98a93bf0fe1a1dbc21099f168d2d6ebddaf2408af6ecd4beb2ff58107777115",
+   "copies": 3,
+   "reason": "carries printed text (a neutral citation)"
+  }
+ ]
+}
