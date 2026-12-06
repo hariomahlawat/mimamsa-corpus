@@ -1,0 +1,2561 @@
+{
+ "by_status": {
+  "INSUFFICIENT_IDENTIFIER": 42,
+  "NOT_FOUND": 36,
+  "PRESENT_SERVED": 144
+ },
+ "citations": 222,
+ "note": "Source presence only. Not an evaluation of answers or legal reasoning; no legal validation implied.",
+ "per_question": {
+  "GS-J-AFSPA": "COVERED_NOW",
+  "GS-J-AFTWRIT": "NEEDS_REVIEW",
+  "GS-J-ART33": "COVERED_NOW",
+  "GS-J-CMREVIEW": "NEEDS_REVIEW",
+  "GS-J-DISABILITY": "NEEDS_REVIEW",
+  "GS-J-DISCHARGE": "COVERED_NOW",
+  "GS-J-JURIS125": "NEEDS_REVIEW",
+  "GS-J-LIMIT122": "COVERED_NOW",
+  "GS-J-PENSION": "NEEDS_REVIEW",
+  "GS-J-PROMO": "NEEDS_REVIEW",
+  "GS-J-SCM": "COVERED_NOW",
+  "GS-J-WOMENPC": "COVERED_NOW",
+  "GS-MAN": "NEEDS_REVIEW",
+  "GS-NT": "NEEDS_REVIEW",
+  "GS-RG-PENSION": "NEEDS_REVIEW",
+  "GS-SEC-AA-JURIS": "COVERED_NOW",
+  "GS-SEC-AA-OFFENCE": "COVERED_NOW",
+  "GS-SEC-AA-PUNISH": "COVERED_NOW",
+  "GS-SEC-AFT": "COVERED_NOW",
+  "GS-SEC-AR": "COVERED_NOW",
+  "GS-SEC-CRIM": "COVERED_NOW",
+  "GS-ST-AF": "GAP",
+  "GS-ST-AFT": "COVERED_NOW",
+  "GS-ST-ANC": "GAP",
+  "GS-ST-ARMY": "GAP",
+  "GS-ST-CONST": "NEEDS_REVIEW",
+  "GS-ST-CRIM-NEW": "NEEDS_REVIEW",
+  "GS-ST-CRIM-OLD": "GAP",
+  "GS-ST-HIST": "GAP",
+  "GS-ST-JOINT": "GAP",
+  "GS-ST-NAVY": "GAP"
+ },
+ "purpose": "CORPUS_COVERAGE",
+ "question_coverage": {
+  "COVERED_NOW": 13,
+  "GAP": 7,
+  "NEEDS_REVIEW": 11
+ },
+ "questions": 31,
+ "rows": [
+  {
+   "citation_type": "act",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-ST-ARMY",
+   "raw": "Army Act 1950 (Act 46 of 1950)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "rules",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:rules-army-rules-1954"
+   ],
+   "question_id": "GS-ST-ARMY",
+   "raw": "Army Rules 1954",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "regulations",
+   "essential": true,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-ARMY",
+   "raw": "Regulations for the Army (Defence Service Regulations), revised edition 1987",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "act",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-af-disposal-private-property-1950"
+   ],
+   "question_id": "GS-ST-ARMY",
+   "raw": "Army and Air Force (Disposal of Private Property) Act 1950",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "rules",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:rules-the-army-and-air-force-disposal-of-private-property-rules-1953"
+   ],
+   "question_id": "GS-ST-ARMY",
+   "raw": "Army and Air Force (Disposal of Private Property) Rules 1953",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "rules",
+   "essential": true,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-ARMY",
+   "raw": "Criminal Courts and Court-Martial (Adjustment of Jurisdiction) Rules 1978",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "act",
+   "essential": false,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-ARMY",
+   "raw": "Army (Amendment) Act 1992 (Act 37 of 1992)",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "act",
+   "essential": false,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-ARMY",
+   "raw": "Territorial Army Act 1948",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "rules",
+   "essential": false,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-ARMY",
+   "raw": "Territorial Army Rules 1948",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "act",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-air-force-1950"
+   ],
+   "question_id": "GS-ST-AF",
+   "raw": "Air Force Act 1950 (Act 45 of 1950)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "rules",
+   "essential": true,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-AF",
+   "raw": "Air Force Rules 1969",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "regulations",
+   "essential": false,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-AF",
+   "raw": "Regulations for the Air Force 1964",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "act",
+   "essential": false,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-AF",
+   "raw": "Reserve and Auxiliary Air Forces Act 1952",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "act",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-navy-1957"
+   ],
+   "question_id": "GS-ST-NAVY",
+   "raw": "Navy Act 1957 (Act 62 of 1957)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "regulations",
+   "essential": true,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-NAVY",
+   "raw": "Navy (Discipline and Miscellaneous Provisions) Regulations 1965",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "regulations",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:regs-regulations-for-the-navy-part-i"
+   ],
+   "question_id": "GS-ST-NAVY",
+   "raw": "Regulations for the Navy Part I",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "regulations",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:regs-regulations-for-the-navy-part-ii"
+   ],
+   "question_id": "GS-ST-NAVY",
+   "raw": "Regulations for the Navy Part II (Statutory)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "regulations",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:regs-regulations-for-the-navy-part-iii"
+   ],
+   "question_id": "GS-ST-NAVY",
+   "raw": "Regulations for the Navy Part III",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "regulations",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:regs-regulations-for-the-navy-part-iv"
+   ],
+   "question_id": "GS-ST-NAVY",
+   "raw": "Regulations for the Navy Part IV",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "act",
+   "essential": true,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-JOINT",
+   "raw": "Inter-Services Organisations (Command, Control and Discipline) Act 2023",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "rules",
+   "essential": true,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-JOINT",
+   "raw": "Inter-Services Organisations (Command, Control and Discipline) Rules 2025",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "act",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-armed-forces-tribunal-2007"
+   ],
+   "question_id": "GS-ST-AFT",
+   "raw": "Armed Forces Tribunal Act 2007 (Act 55 of 2007)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "rules",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:rules-aft-procedure-rules-2008"
+   ],
+   "question_id": "GS-ST-AFT",
+   "raw": "Armed Forces Tribunal (Procedure) Rules 2008",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "rules",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:rules-aft-practice-rules-2009"
+   ],
+   "question_id": "GS-ST-AFT",
+   "raw": "Armed Forces Tribunal (Practice) Rules 2009",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "act",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-the-tribunals-reforms-act-2021"
+   ],
+   "question_id": "GS-ST-AFT",
+   "raw": "Tribunals Reforms Act 2021",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "act",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-the-finance-act-2017"
+   ],
+   "question_id": "GS-ST-AFT",
+   "raw": "Finance Act 2017 (Part XIV, tribunals)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "notification",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:notif-appointed-day-aft-notification"
+   ],
+   "question_id": "GS-ST-AFT",
+   "raw": "AFT appointed-day notification (commencement of the 2007 Act)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "order",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:xorder-armed-forces-tribunal-act-removal-of-difficulties-order-2008"
+   ],
+   "question_id": "GS-ST-AFT",
+   "raw": "Armed Forces Tribunal Act (Removal of Difficulties) Order 2008",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "act",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-bns-2023"
+   ],
+   "question_id": "GS-ST-CRIM-NEW",
+   "raw": "Bharatiya Nyaya Sanhita 2023",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "act",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-bnss-2023"
+   ],
+   "question_id": "GS-ST-CRIM-NEW",
+   "raw": "Bharatiya Nagarik Suraksha Sanhita 2023",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "act",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-bsa-2023"
+   ],
+   "question_id": "GS-ST-CRIM-NEW",
+   "raw": "Bharatiya Sakshya Adhiniyam 2023",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "notification",
+   "essential": true,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-ST-CRIM-NEW",
+   "raw": "Commencement notifications for BNS, BNSS and BSA (in force 1 July 2024)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "other",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:ref-bprd-comparison-bns-ipc"
+   ],
+   "question_id": "GS-ST-CRIM-NEW",
+   "raw": "BPR&D comparison tables BNS-IPC, BNSS-CrPC, BSA-IEA",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "act",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-ipc-1860"
+   ],
+   "question_id": "GS-ST-CRIM-OLD",
+   "raw": "Indian Penal Code 1860 (as it stood to 30 June 2024)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "act",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-crpc-1973"
+   ],
+   "question_id": "GS-ST-CRIM-OLD",
+   "raw": "Code of Criminal Procedure 1973 (as it stood to 30 June 2024)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "act",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-evidence-1872"
+   ],
+   "question_id": "GS-ST-CRIM-OLD",
+   "raw": "Indian Evidence Act 1872 (as it stood to 30 June 2024)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "act",
+   "essential": true,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-CRIM-OLD",
+   "raw": "General Clauses Act 1897",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "other",
+   "essential": true,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-ST-CONST",
+   "raw": "Constitution of India (Arts 21, 33, 34, 136(2), 226, 227(4), 309-311)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "act",
+   "essential": true,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-ANC",
+   "raw": "Armed Forces (Special Powers) Act 1958",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "act",
+   "essential": true,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-ANC",
+   "raw": "Armed Forces (Jammu and Kashmir) Special Powers Act 1990",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "act",
+   "essential": false,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-ANC",
+   "raw": "Official Secrets Act 1923",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "act",
+   "essential": false,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-ANC",
+   "raw": "Right to Information Act 2005",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "act",
+   "essential": false,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-ANC",
+   "raw": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act 2013",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "act",
+   "essential": false,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-ANC",
+   "raw": "Protection of Human Rights Act 1993",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "act",
+   "essential": false,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-ANC",
+   "raw": "Prevention of Corruption Act 1988",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "act",
+   "essential": false,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-ANC",
+   "raw": "Rights of Persons with Disabilities Act 2016 and exemption notification for armed forces",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "act",
+   "essential": false,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-ANC",
+   "raw": "Cantonments Act 2006",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "act",
+   "essential": false,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-ANC",
+   "raw": "Indian Soldiers (Litigation) Act 1925",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "act",
+   "essential": false,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-ANC",
+   "raw": "Works of Defence Act 1903",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "act",
+   "essential": false,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-ANC",
+   "raw": "Manoeuvres, Field Firing and Artillery Practice Act 1938",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "act",
+   "essential": false,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-ANC",
+   "raw": "National Cadet Corps Act 1948",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "regulations",
+   "essential": true,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-RG-PENSION",
+   "raw": "Pension Regulations for the Army 1961 (Parts I and II)",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "regulations",
+   "essential": true,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-RG-PENSION",
+   "raw": "Pension Regulations for the Army 2008 (Parts I and II)",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "rules",
+   "essential": true,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-RG-PENSION",
+   "raw": "Entitlement Rules for Casualty Pensionary Awards 1982",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "rules",
+   "essential": true,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-RG-PENSION",
+   "raw": "Entitlement Rules for Casualty Pensionary Awards to Armed Forces Personnel 2008",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "manual",
+   "essential": true,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-RG-PENSION",
+   "raw": "Guide to Medical Officers (Military Pensions) 2002 and 2008 amendment",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "regulations",
+   "essential": false,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-RG-PENSION",
+   "raw": "Pension Regulations for the Air Force 1961",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "regulations",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:regs-the-navy-pension-regulations-1964"
+   ],
+   "question_id": "GS-RG-PENSION",
+   "raw": "Navy (Pension) Regulations 1964",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "notification",
+   "essential": false,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-RG-PENSION",
+   "raw": "MoD letter 31 Jan 2001 (broad-banding / rounding off of disability element)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "act",
+   "essential": false,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-RG-PENSION",
+   "raw": "Pensions Act 1871",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "notification",
+   "essential": true,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-NT",
+   "raw": "Notifications under Army Act s.9 declaring persons to be on active service (incl. SRO 17E of 1977, J&K)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "notification",
+   "essential": false,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-NT",
+   "raw": "AFSPA disturbed-area notifications (current and historical)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "notification",
+   "essential": false,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-NT",
+   "raw": "Commencement notification of the Inter-Services Organisations Act 2023",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "notification",
+   "essential": false,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-NT",
+   "raw": "Commencement notification of the Army (Amendment) Act 1992",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "notification",
+   "essential": false,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-NT",
+   "raw": "Army Rules amendment notifications (SROs), 1954 to date",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "notification",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:notif-jurisdiction-of-jabalpur"
+   ],
+   "question_id": "GS-NT",
+   "raw": "AFT bench jurisdiction notifications",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "manual",
+   "essential": true,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-MAN",
+   "raw": "Manual of Military Law (India), current edition, Vols I-III",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "manual",
+   "essential": false,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-MAN",
+   "raw": "Manual of Air Force Law",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "manual",
+   "essential": false,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-MAN",
+   "raw": "Manual of Naval Law",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "act",
+   "essential": false,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-HIST",
+   "raw": "Indian Army Act 1911",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "act",
+   "essential": false,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-HIST",
+   "raw": "Indian Air Force Act 1932",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "act",
+   "essential": false,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-HIST",
+   "raw": "Navy (Discipline) Act 1934",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "rules",
+   "essential": false,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-HIST",
+   "raw": "Criminal Courts and Court-Martial (Adjustment of Jurisdiction) Rules 1952",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "act",
+   "essential": false,
+   "matched_by": "instrument_tokens",
+   "matches": [],
+   "question_id": "GS-ST-HIST",
+   "raw": "Code of Criminal Procedure 1898 (s.549)",
+   "section_level": null,
+   "status": "NOT_FOUND"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-JURIS",
+   "raw": "Army Act 1950, 2",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-JURIS",
+   "raw": "Army Act 1950, 3",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-JURIS",
+   "raw": "Army Act 1950, 9",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-JURIS",
+   "raw": "Army Act 1950, 69 (as on 2024-07-01)",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-JURIS",
+   "raw": "Army Act 1950, 69 (as on 2024-06-30)",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-JURIS",
+   "raw": "Army Act 1950, 70",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-JURIS",
+   "raw": "Army Act 1950, 122",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-JURIS",
+   "raw": "Army Act 1950, 123",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-JURIS",
+   "raw": "Army Act 1950, 125",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-JURIS",
+   "raw": "Army Act 1950, 126",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-JURIS",
+   "raw": "Army Act 1950, 127 (as on 1992-01-01)",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-JURIS",
+   "raw": "Army Act 1950, 127 (as on 2000-01-01)",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 19",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 20",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 21",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 71",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 75 (as on 1990-01-01)",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 75 (as on 2000-01-01)",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 80",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 83",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 84",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 116",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 120",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 153",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 164",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 169A (as on 1990-01-01)",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 169A (as on 2000-01-01)",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-OFFENCE",
+   "raw": "Army Act 1950, 34",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-OFFENCE",
+   "raw": "Army Act 1950, 38",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-OFFENCE",
+   "raw": "Army Act 1950, 39",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-OFFENCE",
+   "raw": "Army Act 1950, 41",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-OFFENCE",
+   "raw": "Army Act 1950, 45",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-OFFENCE",
+   "raw": "Army Act 1950, 52",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-OFFENCE",
+   "raw": "Army Act 1950, 63",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-army-1950"
+   ],
+   "question_id": "GS-SEC-AA-OFFENCE",
+   "raw": "Army Act 1950, 106",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:rules-army-rules-1954"
+   ],
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 13",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:rules-army-rules-1954"
+   ],
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 14",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:rules-army-rules-1954"
+   ],
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 17",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:rules-army-rules-1954"
+   ],
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 22 (as on 1990-01-01)",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:rules-army-rules-1954"
+   ],
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 22 (as on 2000-01-01)",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:rules-army-rules-1954"
+   ],
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 23",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:rules-army-rules-1954"
+   ],
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 24",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:rules-army-rules-1954"
+   ],
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 34",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:rules-army-rules-1954"
+   ],
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 37",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:rules-army-rules-1954"
+   ],
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 39",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:rules-army-rules-1954"
+   ],
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 52",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:rules-army-rules-1954"
+   ],
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 115",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:rules-army-rules-1954"
+   ],
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 129",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:rules-army-rules-1954"
+   ],
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 177",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:rules-army-rules-1954"
+   ],
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 180",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:rules-army-rules-1954"
+   ],
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 184",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-armed-forces-tribunal-2007"
+   ],
+   "question_id": "GS-SEC-AFT",
+   "raw": "Armed Forces Tribunal Act 2007, 3",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-armed-forces-tribunal-2007"
+   ],
+   "question_id": "GS-SEC-AFT",
+   "raw": "Armed Forces Tribunal Act 2007, 14",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-armed-forces-tribunal-2007"
+   ],
+   "question_id": "GS-SEC-AFT",
+   "raw": "Armed Forces Tribunal Act 2007, 15",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-armed-forces-tribunal-2007"
+   ],
+   "question_id": "GS-SEC-AFT",
+   "raw": "Armed Forces Tribunal Act 2007, 21",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-armed-forces-tribunal-2007"
+   ],
+   "question_id": "GS-SEC-AFT",
+   "raw": "Armed Forces Tribunal Act 2007, 22",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-armed-forces-tribunal-2007"
+   ],
+   "question_id": "GS-SEC-AFT",
+   "raw": "Armed Forces Tribunal Act 2007, 30",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-armed-forces-tribunal-2007"
+   ],
+   "question_id": "GS-SEC-AFT",
+   "raw": "Armed Forces Tribunal Act 2007, 31",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-armed-forces-tribunal-2007"
+   ],
+   "question_id": "GS-SEC-AFT",
+   "raw": "Armed Forces Tribunal Act 2007, 34",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-crpc-1973"
+   ],
+   "question_id": "GS-SEC-CRIM",
+   "raw": "Code of Criminal Procedure 1973, 475 (as on 2024-06-30)",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-bnss-2023"
+   ],
+   "question_id": "GS-SEC-CRIM",
+   "raw": "Bharatiya Nagarik Suraksha Sanhita 2023, 520 (as on 2024-07-01)",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-bns-2023"
+   ],
+   "question_id": "GS-SEC-CRIM",
+   "raw": "Bharatiya Nyaya Sanhita 2023, 358 (as on 2024-07-01)",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-bnss-2023"
+   ],
+   "question_id": "GS-SEC-CRIM",
+   "raw": "Bharatiya Nagarik Suraksha Sanhita 2023, 531 (as on 2024-07-01)",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "section",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:act-bsa-2023"
+   ],
+   "question_id": "GS-SEC-CRIM",
+   "raw": "Bharatiya Sakshya Adhiniyam 2023, 170 (as on 2024-07-01)",
+   "section_level": "INSTRUMENT_ONLY",
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-AFTWRIT",
+   "raw": "L. Chandra Kumar v. Union of India (1997)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-1990-s-n-mukherjee-1990insc257"
+   ],
+   "question_id": "GS-J-AFTWRIT",
+   "raw": "S.N. Mukherjee v. Union of India (1990)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2015-union-of-india-ors-2015insc206"
+   ],
+   "question_id": "GS-J-AFTWRIT",
+   "raw": "Union of India v. Major General Shri Kant Sharma (2015)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-AFTWRIT",
+   "raw": "Rojer Mathew v. South Indian Bank Ltd (2019)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2020-balkrishna-ram-2020insc26"
+   ],
+   "question_id": "GS-J-AFTWRIT",
+   "raw": "Balkrishna Ram v. Union of India (2020)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2023-union-of-india-ors-2023insc265"
+   ],
+   "question_id": "GS-J-AFTWRIT",
+   "raw": "Union of India v. Parashotam Dass (2023)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-AFTWRIT",
+   "raw": "Union of India v. Brigadier P.S. Gill (2012)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-AFTWRIT",
+   "raw": "Union of India v. Thomas Vaidyan M. (2019)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2014-madras-bar-association-2014insc685"
+   ],
+   "question_id": "GS-J-AFTWRIT",
+   "raw": "Madras Bar Association v. Union of India (2014) (2014)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2010-union-of-india-2010insc305"
+   ],
+   "question_id": "GS-J-AFTWRIT",
+   "raw": "Union of India v. R. Gandhi, President, Madras Bar Association (2010)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2021-madras-bar-association-2021insc332"
+   ],
+   "question_id": "GS-J-AFTWRIT",
+   "raw": "Madras Bar Association v. Union of India (2021) (2021)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-1987-ranjit-thakur-1987insc285"
+   ],
+   "question_id": "GS-J-CMREVIEW",
+   "raw": "Ranjit Thakur v. Union of India (1987)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65"
+   ],
+   "question_id": "GS-J-CMREVIEW",
+   "raw": "Lt Col Prithi Pal Singh Bedi v. Union of India (1982)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-1999-union-of-india-1999insc242"
+   ],
+   "question_id": "GS-J-CMREVIEW",
+   "raw": "Union of India v. Himmat Singh Chahar (1999)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-CMREVIEW",
+   "raw": "Union of India v. Major A. Hussain (1997)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-1968-som-datt-datta-1968insc246"
+   ],
+   "question_id": "GS-J-CMREVIEW",
+   "raw": "Som Datt Datta v. Union of India (1968)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-1972-captain-harish-uppal-1972insc286"
+   ],
+   "question_id": "GS-J-CMREVIEW",
+   "raw": "Captain Harish Uppal v. Union of India (1972)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-CMREVIEW",
+   "raw": "Union of India v. Charanjit S. Gill (2000)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2010-charanjit-lamba-2010insc364"
+   ],
+   "question_id": "GS-J-CMREVIEW",
+   "raw": "Charanjit Lamba v. Commanding Officer, Southern Command (2010)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2011-union-of-india-ors-2011insc672"
+   ],
+   "question_id": "GS-J-CMREVIEW",
+   "raw": "Union of India v. Bodupalli Gopalaswami (2011)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-CMREVIEW",
+   "raw": "Major G.S. Sodhi v. Union of India (1991)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-CMREVIEW",
+   "raw": "Major General Inder Jit Kumar v. Union of India (1997)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-CMREVIEW",
+   "raw": "Union of India v. Ex Flt Lt G.S. Bajwa (2003)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2012-chandra-kumar-chopra-2012insc231"
+   ],
+   "question_id": "GS-J-CMREVIEW",
+   "raw": "Chandra Kumar Chopra v. Union of India (2012)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-1987-ajmer-singh-etc-etc-1987insc142"
+   ],
+   "question_id": "GS-J-CMREVIEW",
+   "raw": "Ajmer Singh v. Union of India (1987)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-JURIS125",
+   "raw": "Ram Sarup v. Union of India (1963)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-JURIS125",
+   "raw": "Major E.G. Barsay v. State of Bombay (1961)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-1972-delhi-special-police-establish-1972insc187"
+   ],
+   "question_id": "GS-J-JURIS125",
+   "raw": "Delhi Special Police Establishment v. Lt Col S.K. Loraiya (1972)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-JURIS125",
+   "raw": "Joginder Singh v. State of Himachal Pradesh (1970)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-JURIS125",
+   "raw": "Balbir Singh v. State of Punjab (1994)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2012-general-officer-commanding-2012insc196"
+   ],
+   "question_id": "GS-J-JURIS125",
+   "raw": "General Officer Commanding v. CBI (2012)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-JURIS125",
+   "raw": "State of Sikkim v. Jasbir Singh (2022)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-1996-union-of-india-and-ors-1996insc425"
+   ],
+   "question_id": "GS-J-JURIS125",
+   "raw": "Union of India v. Major General Madan Lal Yadav (1996)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2002-union-of-india-and-ors-2002insc224"
+   ],
+   "question_id": "GS-J-JURIS125",
+   "raw": "Union of India v. L.D. Balam Singh (2002)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-1968-som-datt-datta-1968insc246"
+   ],
+   "question_id": "GS-J-JURIS125",
+   "raw": "Som Datt Datta v. Union of India (forum point) (1968)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2010-union-of-india-ors-2010insc201"
+   ],
+   "question_id": "GS-J-LIMIT122",
+   "raw": "Union of India v. V.N. Singh (2010)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2010-j-s-sekhon-2010insc492"
+   ],
+   "question_id": "GS-J-LIMIT122",
+   "raw": "J.S. Sekhon v. Union of India (2010)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2001-union-of-india-and-ors-2001insc202"
+   ],
+   "question_id": "GS-J-LIMIT122",
+   "raw": "Union of India v. Harjeet Singh Sandhu (2001)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-1985-chief-of-the-army-staff-and-ot-1985insc65"
+   ],
+   "question_id": "GS-J-LIMIT122",
+   "raw": "Chief of the Army Staff v. Major Dharam Pal Kukrety (1985)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-1971-union-of-india-1971insc320"
+   ],
+   "question_id": "GS-J-LIMIT122",
+   "raw": "Union of India v. S.K. Rao (1971)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-LIMIT122",
+   "raw": "Rajiv Arora v. Union of India (2008)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2016-union-of-india-ors-2016insc495"
+   ],
+   "question_id": "GS-J-SCM",
+   "raw": "Union of India v. Vishav Priya Singh (2016)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2010-union-of-india-anr-2010insc99"
+   ],
+   "question_id": "GS-J-SCM",
+   "raw": "Union of India v. Dinesh Kumar (2010)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-1988-vidya-prakash-1988insc39"
+   ],
+   "question_id": "GS-J-SCM",
+   "raw": "Vidya Prakash v. Union of India (1988)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-SCM",
+   "raw": "Ex-Havildar Ratan Singh v. Union of India (1991)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2015-veerendra-kumar-dubey-2015insc797"
+   ],
+   "question_id": "GS-J-DISCHARGE",
+   "raw": "Veerendra Kumar Dubey v. Chief of Army Staff (2015)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2023-ex-sepoy-madan-prasad-2023insc656"
+   ],
+   "question_id": "GS-J-DISCHARGE",
+   "raw": "Ex Sepoy Madan Prasad v. Union of India (2023)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2019-amit-kumar-roy-2019insc720"
+   ],
+   "question_id": "GS-J-DISCHARGE",
+   "raw": "Amit Kumar Roy v. Union of India (2019)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2015-union-of-india-ors-2015insc810"
+   ],
+   "question_id": "GS-J-DISCHARGE",
+   "raw": "Union of India v. Manoj Deswal (2015)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-1983-r-viswan-others-1983insc60"
+   ],
+   "question_id": "GS-J-ART33",
+   "raw": "R. Viswan v. Union of India (1983)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-1975-ous-kutilingal-achudan-nair-an-1975insc286"
+   ],
+   "question_id": "GS-J-ART33",
+   "raw": "Ous Kutilingal Achudan Nair v. Union of India (1975)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-1997-naga-people-s-movement-of-huma-1997insc763"
+   ],
+   "question_id": "GS-J-AFSPA",
+   "raw": "Naga People's Movement of Human Rights v. Union of India (1997)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2016-extra-judicial-execution-victi-2016insc527"
+   ],
+   "question_id": "GS-J-AFSPA",
+   "raw": "Extra Judicial Execution Victim Families Association v. Union of India (2016)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2013-dharamvir-singh-2013insc408"
+   ],
+   "question_id": "GS-J-DISABILITY",
+   "raw": "Dharamvir Singh v. Union of India (2013)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-DISABILITY",
+   "raw": "Union of India v. Rajbir Singh (2015)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2014-sukhvinder-singh-2014insc421"
+   ],
+   "question_id": "GS-J-DISABILITY",
+   "raw": "Sukhvinder Singh v. Union of India (2014)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2015-union-of-india-ors-2015insc150"
+   ],
+   "question_id": "GS-J-DISABILITY",
+   "raw": "Union of India v. Angad Singh Titaria (2015)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2013-veer-pal-singh-2013insc404"
+   ],
+   "question_id": "GS-J-DISABILITY",
+   "raw": "Veer Pal Singh v. Secretary, Ministry of Defence (2013)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2009-secretary-ministry-of-defence-2009insc1059"
+   ],
+   "question_id": "GS-J-DISABILITY",
+   "raw": "Secretary, Ministry of Defence v. A.V. Damodaran (2009)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2007-union-of-india-and-ors-2007insc446"
+   ],
+   "question_id": "GS-J-DISABILITY",
+   "raw": "Union of India v. Keshar Singh (2007)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2005-controller-of-defence-accounts-2005insc515"
+   ],
+   "question_id": "GS-J-DISABILITY",
+   "raw": "Controller of Defence Accounts (Pension) v. S. Balachandran Nair (2005)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2019-no-1466828m-ex-cfn-narsingh-ya-2019insc1121"
+   ],
+   "question_id": "GS-J-DISABILITY",
+   "raw": "Narsingh Yadav v. Union of India (2019)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2022-union-of-india-ors-2022insc731"
+   ],
+   "question_id": "GS-J-DISABILITY",
+   "raw": "Union of India v. Ex Sep R. Munusamy (2022)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2025-bijender-singh-2025insc549"
+   ],
+   "question_id": "GS-J-DISABILITY",
+   "raw": "Bijender Singh v. Union of India (2025)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-DISABILITY",
+   "raw": "Union of India v. Ram Avtar (2014)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2011-k-j-s-buttar-2011insc249"
+   ],
+   "question_id": "GS-J-DISABILITY",
+   "raw": "K.J.S. Buttar v. Union of India (2011)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-DISABILITY",
+   "raw": "Supreme Court ruling of September 2026 on the 2008 Entitlement Rules (named in the project brief) (2026)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-PENSION",
+   "raw": "Union of India v. Tarsem Singh (2008)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-PENSION",
+   "raw": "D.S. Nakara v. Union of India (1982)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-PENSION",
+   "raw": "Union of India v. SPS Vains (2008)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-PENSION",
+   "raw": "Indian Ex-Servicemen Movement v. Union of India (2022)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-PENSION",
+   "raw": "Union of India v. Lt Col P.K. Dutta (1994)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-PENSION",
+   "raw": "Major (Retd) Hari Chand Pahwa v. Union of India (1994)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2011-shish-ram-2011insc817"
+   ],
+   "question_id": "GS-J-PENSION",
+   "raw": "Shish Ram v. Union of India (2011)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2020-the-secretary-ministry-of-defe-2020insc198"
+   ],
+   "question_id": "GS-J-WOMENPC",
+   "raw": "Secretary, Ministry of Defence v. Babita Puniya (2020)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2020-union-of-india-ors-2020insc300"
+   ],
+   "question_id": "GS-J-WOMENPC",
+   "raw": "Union of India v. Lt Cdr Annie Nagaraja (2020)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": true,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2021-lt-col-nitisha-ors-2021insc210"
+   ],
+   "question_id": "GS-J-WOMENPC",
+   "raw": "Lt Col Nitisha v. Union of India (2021)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-PROMO",
+   "raw": "Union of India v. Lt Gen Rajendra Singh Kadyan (2000)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-PROMO",
+   "raw": "Major General I.P.S. Dewan v. Union of India (1995)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-PROMO",
+   "raw": "Union of India v. Major Bahadur Singh (2005)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-PROMO",
+   "raw": "Sukhdev Singh v. Union of India (2013)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "none",
+   "matches": [],
+   "question_id": "GS-J-PROMO",
+   "raw": "Union of India v. Colonel G.S. Grewal (2014)",
+   "section_level": null,
+   "status": "INSUFFICIENT_IDENTIFIER"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2019-air-commodore-naveen-jain-2019insc1120"
+   ],
+   "question_id": "GS-J-PROMO",
+   "raw": "Air Commodore Naveen Jain v. Union of India (2019)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  },
+  {
+   "citation_type": "judgment",
+   "essential": false,
+   "matched_by": "doc_id",
+   "matches": [
+    "MKR-1:sc-2019-lt-gen-ravi-dastane-avsm-vsm-2019insc301"
+   ],
+   "question_id": "GS-J-PROMO",
+   "raw": "Lt Gen Ravi Dastane v. Union of India (2019)",
+   "section_level": null,
+   "status": "PRESENT_SERVED"
+  }
+ ],
+ "schema": "mimamsa.v3.evaluation.source-coverage-report/1",
+ "set_id": "golden-source-register-v1"
+}

@@ -1,0 +1,603 @@
+{
+ "by_status": {
+  "CURRENT_TEXT_APPLIES": 1,
+  "HISTORICAL_TEXT_NOT_HELD": 1,
+  "INSTRUMENT_NOT_SPLIT": 16,
+  "NO_RECORDED_AMENDMENT": 7,
+  "SECTION_PRESENT": 35,
+  "VERSION_BOUNDARY_UNDATED": 4
+ },
+ "instruments_with_section_records": [
+  "act-air-force-1950",
+  "act-armed-forces-tribunal-2007",
+  "act-army-1950",
+  "act-army-af-disposal-private-property-1950",
+  "act-bns-2023",
+  "act-bnss-2023",
+  "act-bsa-2023",
+  "act-crpc-1973",
+  "act-evidence-1872",
+  "act-ipc-1860"
+ ],
+ "note": "Record presence and version reachability only. Not a statement of law.",
+ "rows": [
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=amended; amendments recorded=2",
+   "question_id": "GS-SEC-AA-JURIS",
+   "raw": "Army Act 1950, 2",
+   "required_as_of": null,
+   "section": "2",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=amended; amendments recorded=7",
+   "question_id": "GS-SEC-AA-JURIS",
+   "raw": "Army Act 1950, 3",
+   "required_as_of": null,
+   "section": "3",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AA-JURIS",
+   "raw": "Army Act 1950, 9",
+   "required_as_of": null,
+   "section": "9",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AA-JURIS",
+   "raw": "Army Act 1950, 69 (as on 2024-07-01)",
+   "required_as_of": "2024-07-01",
+   "section": "69",
+   "status": "NO_RECORDED_AMENDMENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AA-JURIS",
+   "raw": "Army Act 1950, 69 (as on 2024-06-30)",
+   "required_as_of": "2024-06-30",
+   "section": "69",
+   "status": "NO_RECORDED_AMENDMENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=amended; amendments recorded=1",
+   "question_id": "GS-SEC-AA-JURIS",
+   "raw": "Army Act 1950, 70",
+   "required_as_of": null,
+   "section": "70",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=amended; amendments recorded=1",
+   "question_id": "GS-SEC-AA-JURIS",
+   "raw": "Army Act 1950, 122",
+   "required_as_of": null,
+   "section": "122",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=amended; amendments recorded=1",
+   "question_id": "GS-SEC-AA-JURIS",
+   "raw": "Army Act 1950, 123",
+   "required_as_of": null,
+   "section": "123",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AA-JURIS",
+   "raw": "Army Act 1950, 125",
+   "required_as_of": null,
+   "section": "125",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AA-JURIS",
+   "raw": "Army Act 1950, 126",
+   "required_as_of": null,
+   "section": "126",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=omitted; amendments recorded=1; later change: omitted w.e.f. 1992-09-06",
+   "question_id": "GS-SEC-AA-JURIS",
+   "raw": "Army Act 1950, 127 (as on 1992-01-01)",
+   "required_as_of": "1992-01-01",
+   "section": "127",
+   "status": "HISTORICAL_TEXT_NOT_HELD"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=omitted; amendments recorded=1",
+   "question_id": "GS-SEC-AA-JURIS",
+   "raw": "Army Act 1950, 127 (as on 2000-01-01)",
+   "required_as_of": "2000-01-01",
+   "section": "127",
+   "status": "CURRENT_TEXT_APPLIES"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 19",
+   "required_as_of": null,
+   "section": "19",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=amended; amendments recorded=1",
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 20",
+   "required_as_of": null,
+   "section": "20",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 21",
+   "required_as_of": null,
+   "section": "21",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 71",
+   "required_as_of": null,
+   "section": "71",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=omitted; amendments recorded=1; undated: omitted by Army (Amendment) Act, 1992 (37 of 1992) (printed date: 6-9-192)",
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 75 (as on 1990-01-01)",
+   "required_as_of": "1990-01-01",
+   "section": "75",
+   "status": "VERSION_BOUNDARY_UNDATED"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=omitted; amendments recorded=1; undated: omitted by Army (Amendment) Act, 1992 (37 of 1992) (printed date: 6-9-192)",
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 75 (as on 2000-01-01)",
+   "required_as_of": "2000-01-01",
+   "section": "75",
+   "status": "VERSION_BOUNDARY_UNDATED"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=amended; amendments recorded=2",
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 80",
+   "required_as_of": null,
+   "section": "80",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=amended; amendments recorded=1",
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 83",
+   "required_as_of": null,
+   "section": "83",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=amended; amendments recorded=1",
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 84",
+   "required_as_of": null,
+   "section": "84",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 116",
+   "required_as_of": null,
+   "section": "116",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 120",
+   "required_as_of": null,
+   "section": "120",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 153",
+   "required_as_of": null,
+   "section": "153",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=amended; amendments recorded=1",
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 164",
+   "required_as_of": null,
+   "section": "164",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=amended; amendments recorded=1; undated: inserted by Act 37 of 1992 (printed date: None)",
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 169A (as on 1990-01-01)",
+   "required_as_of": "1990-01-01",
+   "section": "169A",
+   "status": "VERSION_BOUNDARY_UNDATED"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=amended; amendments recorded=1; undated: inserted by Act 37 of 1992 (printed date: None)",
+   "question_id": "GS-SEC-AA-PUNISH",
+   "raw": "Army Act 1950, 169A (as on 2000-01-01)",
+   "required_as_of": "2000-01-01",
+   "section": "169A",
+   "status": "VERSION_BOUNDARY_UNDATED"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AA-OFFENCE",
+   "raw": "Army Act 1950, 34",
+   "required_as_of": null,
+   "section": "34",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AA-OFFENCE",
+   "raw": "Army Act 1950, 38",
+   "required_as_of": null,
+   "section": "38",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AA-OFFENCE",
+   "raw": "Army Act 1950, 39",
+   "required_as_of": null,
+   "section": "39",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AA-OFFENCE",
+   "raw": "Army Act 1950, 41",
+   "required_as_of": null,
+   "section": "41",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AA-OFFENCE",
+   "raw": "Army Act 1950, 45",
+   "required_as_of": null,
+   "section": "45",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AA-OFFENCE",
+   "raw": "Army Act 1950, 52",
+   "required_as_of": null,
+   "section": "52",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AA-OFFENCE",
+   "raw": "Army Act 1950, 63",
+   "required_as_of": null,
+   "section": "63",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-army-1950",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AA-OFFENCE",
+   "raw": "Army Act 1950, 106",
+   "required_as_of": null,
+   "section": "106",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "rules-army-rules-1954",
+   "note": "",
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 13",
+   "required_as_of": null,
+   "section": "13",
+   "status": "INSTRUMENT_NOT_SPLIT"
+  },
+  {
+   "doc_id": "rules-army-rules-1954",
+   "note": "",
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 14",
+   "required_as_of": null,
+   "section": "14",
+   "status": "INSTRUMENT_NOT_SPLIT"
+  },
+  {
+   "doc_id": "rules-army-rules-1954",
+   "note": "",
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 17",
+   "required_as_of": null,
+   "section": "17",
+   "status": "INSTRUMENT_NOT_SPLIT"
+  },
+  {
+   "doc_id": "rules-army-rules-1954",
+   "note": "",
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 22 (as on 1990-01-01)",
+   "required_as_of": "1990-01-01",
+   "section": "22",
+   "status": "INSTRUMENT_NOT_SPLIT"
+  },
+  {
+   "doc_id": "rules-army-rules-1954",
+   "note": "",
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 22 (as on 2000-01-01)",
+   "required_as_of": "2000-01-01",
+   "section": "22",
+   "status": "INSTRUMENT_NOT_SPLIT"
+  },
+  {
+   "doc_id": "rules-army-rules-1954",
+   "note": "",
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 23",
+   "required_as_of": null,
+   "section": "23",
+   "status": "INSTRUMENT_NOT_SPLIT"
+  },
+  {
+   "doc_id": "rules-army-rules-1954",
+   "note": "",
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 24",
+   "required_as_of": null,
+   "section": "24",
+   "status": "INSTRUMENT_NOT_SPLIT"
+  },
+  {
+   "doc_id": "rules-army-rules-1954",
+   "note": "",
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 34",
+   "required_as_of": null,
+   "section": "34",
+   "status": "INSTRUMENT_NOT_SPLIT"
+  },
+  {
+   "doc_id": "rules-army-rules-1954",
+   "note": "",
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 37",
+   "required_as_of": null,
+   "section": "37",
+   "status": "INSTRUMENT_NOT_SPLIT"
+  },
+  {
+   "doc_id": "rules-army-rules-1954",
+   "note": "",
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 39",
+   "required_as_of": null,
+   "section": "39",
+   "status": "INSTRUMENT_NOT_SPLIT"
+  },
+  {
+   "doc_id": "rules-army-rules-1954",
+   "note": "",
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 52",
+   "required_as_of": null,
+   "section": "52",
+   "status": "INSTRUMENT_NOT_SPLIT"
+  },
+  {
+   "doc_id": "rules-army-rules-1954",
+   "note": "",
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 115",
+   "required_as_of": null,
+   "section": "115",
+   "status": "INSTRUMENT_NOT_SPLIT"
+  },
+  {
+   "doc_id": "rules-army-rules-1954",
+   "note": "",
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 129",
+   "required_as_of": null,
+   "section": "129",
+   "status": "INSTRUMENT_NOT_SPLIT"
+  },
+  {
+   "doc_id": "rules-army-rules-1954",
+   "note": "",
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 177",
+   "required_as_of": null,
+   "section": "177",
+   "status": "INSTRUMENT_NOT_SPLIT"
+  },
+  {
+   "doc_id": "rules-army-rules-1954",
+   "note": "",
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 180",
+   "required_as_of": null,
+   "section": "180",
+   "status": "INSTRUMENT_NOT_SPLIT"
+  },
+  {
+   "doc_id": "rules-army-rules-1954",
+   "note": "",
+   "question_id": "GS-SEC-AR",
+   "raw": "Army Rules 1954, 184",
+   "required_as_of": null,
+   "section": "184",
+   "status": "INSTRUMENT_NOT_SPLIT"
+  },
+  {
+   "doc_id": "act-armed-forces-tribunal-2007",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AFT",
+   "raw": "Armed Forces Tribunal Act 2007, 3",
+   "required_as_of": null,
+   "section": "3",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-armed-forces-tribunal-2007",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AFT",
+   "raw": "Armed Forces Tribunal Act 2007, 14",
+   "required_as_of": null,
+   "section": "14",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-armed-forces-tribunal-2007",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AFT",
+   "raw": "Armed Forces Tribunal Act 2007, 15",
+   "required_as_of": null,
+   "section": "15",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-armed-forces-tribunal-2007",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AFT",
+   "raw": "Armed Forces Tribunal Act 2007, 21",
+   "required_as_of": null,
+   "section": "21",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-armed-forces-tribunal-2007",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AFT",
+   "raw": "Armed Forces Tribunal Act 2007, 22",
+   "required_as_of": null,
+   "section": "22",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-armed-forces-tribunal-2007",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AFT",
+   "raw": "Armed Forces Tribunal Act 2007, 30",
+   "required_as_of": null,
+   "section": "30",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-armed-forces-tribunal-2007",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AFT",
+   "raw": "Armed Forces Tribunal Act 2007, 31",
+   "required_as_of": null,
+   "section": "31",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-armed-forces-tribunal-2007",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-AFT",
+   "raw": "Armed Forces Tribunal Act 2007, 34",
+   "required_as_of": null,
+   "section": "34",
+   "status": "SECTION_PRESENT"
+  },
+  {
+   "doc_id": "act-crpc-1973",
+   "note": "record status=repealed; amendments recorded=0",
+   "question_id": "GS-SEC-CRIM",
+   "raw": "Code of Criminal Procedure 1973, 475 (as on 2024-06-30)",
+   "required_as_of": "2024-06-30",
+   "section": "475",
+   "status": "NO_RECORDED_AMENDMENT"
+  },
+  {
+   "doc_id": "act-bnss-2023",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-CRIM",
+   "raw": "Bharatiya Nagarik Suraksha Sanhita 2023, 520 (as on 2024-07-01)",
+   "required_as_of": "2024-07-01",
+   "section": "520",
+   "status": "NO_RECORDED_AMENDMENT"
+  },
+  {
+   "doc_id": "act-bns-2023",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-CRIM",
+   "raw": "Bharatiya Nyaya Sanhita 2023, 358 (as on 2024-07-01)",
+   "required_as_of": "2024-07-01",
+   "section": "358",
+   "status": "NO_RECORDED_AMENDMENT"
+  },
+  {
+   "doc_id": "act-bnss-2023",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-CRIM",
+   "raw": "Bharatiya Nagarik Suraksha Sanhita 2023, 531 (as on 2024-07-01)",
+   "required_as_of": "2024-07-01",
+   "section": "531",
+   "status": "NO_RECORDED_AMENDMENT"
+  },
+  {
+   "doc_id": "act-bsa-2023",
+   "note": "record status=in_force; amendments recorded=0",
+   "question_id": "GS-SEC-CRIM",
+   "raw": "Bharatiya Sakshya Adhiniyam 2023, 170 (as on 2024-07-01)",
+   "required_as_of": "2024-07-01",
+   "section": "170",
+   "status": "NO_RECORDED_AMENDMENT"
+  }
+ ],
+ "schema": "mimamsa.v3.fable.section-temporal-check/1",
+ "set_id": "golden-source-register-v1"
+}
