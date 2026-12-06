@@ -129,6 +129,10 @@ public sealed class ControlChannelServer : IAsyncDisposable
     /// the rejection is not yet recorded (the CP-1 §7.8 race) without any sleep.
     internal Action<string>? TestBeforeReject { get; set; }
 
+    /// Test-only (null in production; C16 round 3, R3-03): called with the connection's session nonce when the server
+    /// has finished serving that connection and its teardown (participant notification) is complete.
+    internal Action<string>? TestAfterServe { get; set; }
+
     void Reject(string why)
     {
         TestBeforeReject?.Invoke(why);
@@ -231,6 +235,7 @@ public sealed class ControlChannelServer : IAsyncDisposable
         finally
         {
             if (switchingHere) _p.ChannelLost();
+            TestAfterServe?.Invoke(nonce);
         }
     }
 

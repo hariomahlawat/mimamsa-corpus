@@ -168,6 +168,7 @@ public static class ModelStaging
         foreach (var (rel, sha) in listed)
             if (Sha(Path.Combine(releaseDir, rel)) != sha) return Refuse("MODEL_INVENTORY", $"{rel} does not hash to SHA256SUMS");
         // 3. manifest
+        Hook(site, "manifest:before-read");
         JsonObject m;
         try { m = JsonNode.Parse(File.ReadAllBytes(Path.Combine(releaseDir, Manifest)))!.AsObject(); }
         catch (Exception e) when (e is System.Text.Json.JsonException or InvalidOperationException or IOException) { return Refuse("MODEL_MANIFEST", "manifest unreadable"); }

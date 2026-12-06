@@ -108,8 +108,12 @@ public sealed class GraphStore(NpgsqlDataSource db)
     /// Operational constraint: the publishing role must own the graph tables (today the application connects as the
     /// database owner and creates them). PostgreSQL silently skips ANALYZE for a non-owner, so that case is refused
     /// here (GRAPH_STATISTICS_NOT_REFRESHABLE) instead of serving a generation whose queries can run past the timeout.
-    static async Task AnalyzeAsync(NpgsqlConnection c)
+    /// Test seam only (C16 round 3, MKR1-GRAPH-01 condition): runs before the statistics refresh. Null in production.
+    internal Func<Task>? BeforeAnalyzeHook;
+
+    async Task AnalyzeAsync(NpgsqlConnection c)
     {
+        if (BeforeAnalyzeHook is not null) await BeforeAnalyzeHook();
         await using (var own = new NpgsqlCommand("""
             SELECT bool_and(pg_has_role(current_user, k.relowner, 'USAGE')) FROM pg_class k
             WHERE k.oid IN ('graph_generation'::regclass, 'graph_nodes'::regclass, 'graph_edges'::regclass)

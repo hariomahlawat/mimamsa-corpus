@@ -189,6 +189,10 @@ public sealed class WriterLease : IDisposable
     /// Test seam only (C16-IR101-02 fault injection): runs under the guard, after the holder check, before the write.
     internal Action? HeartbeatWriteHook;
 
+    /// Test seam only (C16 round 3, R3-01): runs on the keep-alive thread when a beat has failed, before the failure is
+    /// latched on the scope. Null in production.
+    internal Action? BeatFailureHook;
+
     public void Heartbeat() => Authorised(() =>
     {
         HeartbeatWriteHook?.Invoke();
@@ -251,7 +255,7 @@ public sealed class WriterLease : IDisposable
                     while (!token.WaitHandle.WaitOne(every))
                         lease.Heartbeat();
                 }
-                catch (Exception e) { Latch(AsRefusal(e)); }   // first failure stops the keep-alive; never escapes
+                catch (Exception e) { lease.BeatFailureHook?.Invoke(); Latch(AsRefusal(e)); }   // first failure stops the keep-alive; never escapes
             }) { IsBackground = true, Name = "activation-writer-keepalive" };
             _t.Start();
             if (!first.Wait(joinTimeout))
