@@ -99,10 +99,56 @@ public static class LexicalIndexVerifier
         return ev;
     }
 
-    /// Fresh tokenisation of the sampled documents: term -> postings (global passage index, positions) in passage order.
-    static Dictionary<string, List<SearchIndex.Posting>> Rederive(SearchIndex ix, List<int> sampleDocs, out Dictionary<int, int> lens, out Dictionary<int, string?> services)
+    /// Re-derived postings: term -> postings (global passage index, positions) in derivation order, terms in first-seen
+    /// order. V3 Stream A (memory): held as one compact varint stream per term (passage, position count, positions) and
+    /// decoded on demand, instead of one Posting and one position array per (term, passage): a full-population central
+    /// check otherwise holds every posting of the corpus as objects. The decoded lists are identical to the old ones.
+    internal sealed class Rederived
     {
-        var map = new Dictionary<string, List<SearchIndex.Posting>>(StringComparer.Ordinal);
+        sealed class Buf { public byte[] B = new byte[8]; public int Len, Count; }
+        readonly Dictionary<string, Buf> _m = new(StringComparer.Ordinal);
+        public int Count => _m.Count;
+        public IEnumerable<string> Keys => _m.Keys;
+        public int Df(string term) => _m.TryGetValue(term, out var b) ? b.Count : 0;
+
+        public void Add(string term, int p, int[] pos)
+        {
+            if (!_m.TryGetValue(term, out var b)) _m[term] = b = new Buf();
+            Put(b, (uint)p); Put(b, (uint)pos.Length);
+            foreach (var x in pos) Put(b, (uint)x);
+            b.Count++;
+        }
+
+        static void Put(Buf b, uint v)
+        {
+            if (b.Len + 5 > b.B.Length) Array.Resize(ref b.B, Math.Max(b.B.Length * 2, b.Len + 5));
+            while (v >= 0x80) { b.B[b.Len++] = (byte)(v | 0x80); v >>= 7; }
+            b.B[b.Len++] = (byte)v;
+        }
+
+        public bool TryGetValue(string term, out List<SearchIndex.Posting> list)
+        {
+            if (!_m.TryGetValue(term, out var b)) { list = null!; return false; }
+            list = new List<SearchIndex.Posting>(b.Count);
+            int i = 0;
+            uint Get() { uint v = 0; int s = 0; while (true) { byte x = b.B[i++]; v |= (uint)(x & 0x7F) << s; if (x < 0x80) return v; s += 7; } }
+            while (i < b.Len)
+            {
+                int p = (int)Get(), n = (int)Get();
+                var pos = new int[n];
+                for (int k = 0; k < n; k++) pos[k] = (int)Get();
+                list.Add(new SearchIndex.Posting(p, pos));
+            }
+            return true;
+        }
+
+        public List<SearchIndex.Posting>? GetValueOrDefault(string term) => TryGetValue(term, out var l) ? l : null;
+    }
+
+    /// Fresh tokenisation of the sampled documents: term -> postings (global passage index, positions) in passage order.
+    static Rederived Rederive(SearchIndex ix, List<int> sampleDocs, out Dictionary<int, int> lens, out Dictionary<int, string?> services)
+    {
+        var map = new Rederived();
         lens = new(); services = new();
         foreach (var di in sampleDocs.Order())
         {
@@ -115,7 +161,7 @@ public static class LexicalIndexVerifier
                 var t = SearchIndex.Tokenise(ordered[k]);
                 lens[idx[k]] = t.Len; army += t.Army; navy += t.Navy; air += t.Air;
                 foreach (var (term, pos) in t.Groups)
-                    (map.TryGetValue(term, out var l) ? l : map[term] = []).Add(new SearchIndex.Posting(idx[k], pos));
+                    map.Add(term, idx[k], pos);
             }
             services[di] = Legal.LegalIdentifierResolver.ServiceOf(d, army, navy, air);
         }
@@ -136,7 +182,7 @@ public static class LexicalIndexVerifier
 
     static bool Same(SearchIndex.Posting a, SearchIndex.Posting b) => a.P == b.P && a.Pos.AsSpan().SequenceEqual(b.Pos);
 
-    static List<string> PostingIssues(SearchIndex ix, string db, Dictionary<string, List<SearchIndex.Posting>> rebuilt, Dictionary<int, int> lens,
+    static List<string> PostingIssues(SearchIndex ix, string db, Rederived rebuilt, Dictionary<int, int> lens,
                                       Dictionary<int, string?> services, string releaseId, int termSample, out int termsChecked)
     {
         var issues = new List<string>();
@@ -162,8 +208,9 @@ public static class LexicalIndexVerifier
         }
         var sampled = new HashSet<int>(lens.Keys);
         // 2. every term of the sampled documents: its postings into those documents equal the re-tokenisation
-        foreach (var (term, want) in rebuilt)
+        foreach (var term in rebuilt.Keys)
         {
+            rebuilt.TryGetValue(term, out var want);
             List<SearchIndex.Posting> got;
             try { if (!ix.Postings.TryGetValue(term, out got)) { issues.Add($"term '{Clip(term)}' of a sampled document is not in the index"); continue; } }
             catch (InvalidDataException) { issues.Add($"postings of '{Clip(term)}' unreadable"); continue; }
@@ -181,13 +228,16 @@ public static class LexicalIndexVerifier
             try { got = ix.Postings[term]; }
             catch (InvalidDataException) { issues.Add($"postings of '{Clip(term)}' unreadable"); continue; }
             int prev = -1;
+            List<SearchIndex.Posting>? w = null;   // the term's re-derived postings, decoded once (if any is needed)
+            bool wRead = false;
             foreach (var p in got)
             {
                 if (p.P <= prev || p.P >= ix.N) { issues.Add($"postings of '{Clip(term)}' are not ascending passages of this index"); break; }
                 prev = p.P;
                 if (p.Pos.Length == 0 || p.Pos.Zip(p.Pos.Skip(1)).Any(x => x.Second <= x.First) || p.Pos[^1] >= ix.LenOf(p.P))
                 { issues.Add($"postings of '{Clip(term)}' have positions outside the passage"); break; }
-                if (sampled.Contains(p.P) && !(rebuilt.TryGetValue(term, out var w) && w.Any(x => Same(x, p))))
+                if (sampled.Contains(p.P) && !wRead) { w = rebuilt.GetValueOrDefault(term); wRead = true; }
+                if (sampled.Contains(p.P) && !(w is not null && w.Any(x => Same(x, p))))
                 { issues.Add($"postings of '{Clip(term)}' name a sampled passage the re-tokenisation does not"); break; }
             }
         }
@@ -197,12 +247,12 @@ public static class LexicalIndexVerifier
     static string Clip(string s) => s.Length <= 24 ? s : s[..24] + "…";
 
     /// Posting table: the shipped one, with postings into the sampled passages replaced by the rebuilt ones.
-    sealed class Overlay(PostingTable shipped, Dictionary<string, List<SearchIndex.Posting>> rebuilt, HashSet<int> sampled) : PostingTable
+    sealed class Overlay(PostingTable shipped, Rederived rebuilt, HashSet<int> sampled) : PostingTable
     {
         readonly List<string> _keys = shipped.Keys.Concat(rebuilt.Keys.Where(k => shipped.Df(k) == 0)).ToList();
         public override IEnumerable<string> Keys => _keys;
         public override int Count => _keys.Count;
-        public override int Df(string term) { int d = shipped.Df(term); return d > 0 ? d : rebuilt.TryGetValue(term, out var l) ? l.Count : 0; }
+        public override int Df(string term) { int d = shipped.Df(term); return d > 0 ? d : rebuilt.Df(term); }
         public override bool TryGetValue(string term, out List<SearchIndex.Posting> list)
         {
             var have = shipped.TryGetValue(term, out var s);
@@ -213,7 +263,7 @@ public static class LexicalIndexVerifier
         }
     }
 
-    static List<string> QueryParity(SearchIndex ix, Dictionary<string, List<SearchIndex.Posting>> rebuilt, Dictionary<int, int> lens, List<string> sampleIds,
+    static List<string> QueryParity(SearchIndex ix, Rederived rebuilt, Dictionary<int, int> lens, List<string> sampleIds,
                                     string releaseId, int size, out int ran)
     {
         ran = 0;
