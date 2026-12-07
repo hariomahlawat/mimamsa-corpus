@@ -1,0 +1,18 @@
+{
+ "record_kind": "v3_streamA_nomenclature_validation",
+ "corpus_generation_id": "CG-20261206-streama-c14-e4732b81",
+ "nomenclature_outputs_match_sha256sums": true,
+ "nomenclature_files": 1965,
+ "generation_identities": 2383,
+ "eligible_records": 1069,
+ "identities_that_are_byte_copies_of_nomenclature_files": 0,
+ "candidates": {},
+ "eligible_records_with_a_candidate": 0,
+ "nomenclature_files_with_a_candidate": 0,
+ "candidates_carrying_provision_associations": 0,
+ "party_only_overlaps_not_candidates": 961,
+ "local_candidates_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "local_candidates_rows": 0,
+ "rules": "Validate the preserved nomenclature (embedded legal intelligence) against a producer generation.\n\nThree checks; nothing here infers legal identity, everything proposed is a review candidate:\n  1. Integrity: the local nomenclature outputs still match their SHA256SUMS (build_nomenclature.py --check proves they\n     reproduce from the live collection; run separately).\n  2. Copy identity: how many generation identities are byte copies (source sha256) of nomenclature files. Only these\n     could carry nomenclature associations by identity.\n  3. Work-level candidates for the generation's ELIGIBLE v1 records, from rule-parsed fields only:\n       CASE_NUMBER     same number and year (and type where both sides print one), courts compatible;\n       PARTIES_DATE    same printed date, courts compatible, and every distinctive token of the filename's first party\n                       appears in the record's petitioner side (distinctive = 4+ letters, not a common legal word).\n     Party-only overlaps are counted but are not candidates. Candidates are for review; none is applied to a record.",
+ "status": "Review candidates only. No identity is inferred and nothing is applied to a record."
+}
