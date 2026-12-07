@@ -1,0 +1,7068 @@
+{
+ "note": "Deterministic checks only. A pass means the cited evidence exists at the exact place stated and the labels obey modality_rules.json. It is not a finding of legal correctness, completeness or currency.",
+ "modality_rules_version": 3,
+ "held_rules_document_sha256_16": "94b464018d4c36fd",
+ "rules_not_located_in_held_text": [
+  "84",
+  "172",
+  "173",
+  "174",
+  "175",
+  "176",
+  "187"
+ ],
+ "candidates": 195,
+ "passed": 195,
+ "failures": [],
+ "by_verdict": {
+  "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED": 71,
+  "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL": 31,
+  "CONFIRMED_BY_STATUTE": 17,
+  "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED": 13,
+  "CONFIRMED_BY_JUDGMENT": 10,
+  "LAW_LATER_THAN_MANUAL": 9,
+  "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED": 8,
+  "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE": 6,
+  "MANUAL_INTERPRETATION_STATUTE_SILENT": 5,
+  "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND": 5,
+  "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE": 5,
+  "REGULATION_NOT_HELD": 4,
+  "MANUAL_DIFFERS_FROM_RULE": 3,
+  "FOLLOWS_FROM_RULE_TEXT": 3,
+  "MANUAL_WIDER_THAN_CITED_AUTHORITY": 3,
+  "FOLLOWS_FROM_STATUTE_TEXT": 2
+ },
+ "by_modality_basis": {
+  "RULE": 98,
+  "JUDGMENT": 41,
+  "STATUTE": 25,
+  "MANUAL_COMMENTARY": 18,
+  "MANUAL_ADVICE": 9,
+  "CUSTOM_OR_UNAUTHENTICATED_REGULATION": 4
+ },
+ "by_kind": {
+  "CONDITION": 53,
+  "POWER": 32,
+  "DEFINITION": 22,
+  "CONSEQUENCE": 18,
+  "PROCEDURE_STEP": 16,
+  "EXCEPTION": 14,
+  "RIGHT": 12,
+  "RELATIONSHIP": 12,
+  "DUTY": 12,
+  "EVIDENCE_REQUIREMENT": 4
+ },
+ "rows": [
+  {
+   "id": "AD-001",
+   "topic": "Tenure of persons subject to the Act",
+   "kind": "CONDITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.18"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s18:n1",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "62a651931d3a1197"
+    },
+    {
+     "unit": "mml:aa:s22:n4",
+     "locator": "MML 2.pdf PDF p.12",
+     "note_block_sha256_16": "b3bb2b60e3842af0"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "23fd7397ec0c27c6"
+  },
+  {
+   "id": "AD-002",
+   "topic": "Hearing before termination under pleasure doctrine",
+   "kind": "RIGHT",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "CONFIRMED_BY_JUDGMENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.18"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s18:n1",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "62a651931d3a1197"
+    }
+   ],
+   "links": [
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.18"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d1f89bd1e16f1e06"
+  },
+  {
+   "id": "AD-003",
+   "topic": "Judicial review of pleasure-doctrine termination",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.18"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s18:n1",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "62a651931d3a1197"
+    }
+   ],
+   "links": [
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AA:s.18"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "55585ce332513186"
+  },
+  {
+   "id": "AD-004",
+   "topic": "Sections 18 and 19 distinguished",
+   "kind": "RELATIONSHIP",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.18",
+    "AA:s.19"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "5499680536546204"
+  },
+  {
+   "id": "AD-005",
+   "topic": "Tribunal jurisdiction over section 18 orders",
+   "kind": "EXCEPTION",
+   "modality": "EXEMPTS",
+   "modality_basis": "STATUTE",
+   "verdict": "LAW_LATER_THAN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AFTA:s.3(o)",
+    "AFTA:s.3(o)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AFTA:s.14(2)",
+     "both": false
+    },
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AFTA:s.14(1)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "3b03fd048a7dd8d6"
+  },
+  {
+   "id": "AD-006",
+   "topic": "Termination matters before the Tribunal",
+   "kind": "RIGHT",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "LAW_LATER_THAN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "5/5"
+   },
+   "authority_units": [
+    "AFTA:s.3(o)",
+    "AFTA:s.14(2)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AA:s.19",
+     "both": true
+    },
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AA:s.20(1)",
+     "both": true
+    },
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AA:s.20(3)",
+     "both": false
+    },
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AA:s.22",
+     "both": true
+    },
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AR:r.13(1)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "b4eedb66bddc4aef"
+  },
+  {
+   "id": "AD-007",
+   "topic": "Central Government power to dismiss or remove",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.19"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s19:n1",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "e14aeb62859fdf70"
+    }
+   ],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.19",
+     "both": false
+    },
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AR:r.14",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "9e5079a43d9e98f1"
+  },
+  {
+   "id": "AD-008",
+   "topic": "Rules restricting the section 19 power",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "3/3",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.19",
+    "AR:r.14(1)",
+    "AR:r.18(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s19:n1",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "e14aeb62859fdf70"
+    }
+   ],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.19",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "8f962fbae44e3214"
+  },
+  {
+   "id": "AD-009",
+   "topic": "Section 19 independent of court-martial",
+   "kind": "RELATIONSHIP",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "CONFIRMED_BY_JUDGMENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "3/3",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.191(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s19:n2",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "e14aeb62859fdf70"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "bedc05a505221f81"
+  },
+  {
+   "id": "AD-010",
+   "topic": "Dismissal under rule 14 is not court-martial punishment",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.71(e)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r14:n5",
+     "locator": "MML 2.pdf PDF p.141",
+     "note_block_sha256_16": "cb93bc3d797797b1"
+    },
+    {
+     "unit": "mml:aa:s19:n2",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "e14aeb62859fdf70"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "996e24d2d011ce79"
+  },
+  {
+   "id": "AD-011",
+   "topic": "Reduction of substantive JCO or officer",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.20(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s19:n5",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "e14aeb62859fdf70"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "98609b33a42bf258"
+  },
+  {
+   "id": "AD-012",
+   "topic": "Time-barred trial and section 19 power",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "4/4"
+   },
+   "authority_units": [
+    "AA:s.122(1)",
+    "AR:r.14(2)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.122(1)",
+     "both": false
+    },
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.19",
+     "both": false
+    },
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.14(2)",
+     "both": false
+    },
+    {
+     "type": "TIME_LIMIT_FOR",
+     "target": "AA:s.19",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d5f1b704227d62a4"
+  },
+  {
+   "id": "AD-013",
+   "topic": "Delay and colourable exercise of power",
+   "kind": "CONSEQUENCE",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.19"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.19"
+    },
+    {
+     "type": "TIME_LIMIT_FOR",
+     "target": "AA:s.19"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "fad17268c8aab7de"
+  },
+  {
+   "id": "AD-014",
+   "topic": "Confirmed court-martial verdict bars administrative action",
+   "kind": "EXCEPTION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.14(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r14:n6",
+     "locator": "MML 2.pdf PDF p.141",
+     "note_block_sha256_16": "cb93bc3d797797b1"
+    }
+   ],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.19"
+    },
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AR:r.14(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d046494577570bb8"
+  },
+  {
+   "id": "AD-015",
+   "topic": "Intervening conduct before belated action",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.14(2)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.14(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "460e7b9b5eb55871"
+  },
+  {
+   "id": "AD-016",
+   "topic": "Judicial review of rule 14 action",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.14(2)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AR:r.14(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d81effc94d78d96c"
+  },
+  {
+   "id": "AD-017",
+   "topic": "Radha Krishan limited by later judgment",
+   "kind": "RELATIONSHIP",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.14(2)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "69f8d9c1bb67e05d"
+  },
+  {
+   "id": "AD-018",
+   "topic": "Effect of criminal court acquittal or conviction",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.14(3)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AR:r.14(3)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "bef93ecf5d229e3c"
+  },
+  {
+   "id": "AD-019",
+   "topic": "No show cause after criminal conviction",
+   "kind": "EXCEPTION",
+   "modality": "EXEMPTS",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.14(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r14:n6",
+     "locator": "MML 2.pdf PDF p.141",
+     "note_block_sha256_16": "cb93bc3d797797b1"
+    },
+    {
+     "unit": "mml:aa:s19:n1",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "e14aeb62859fdf70"
+    }
+   ],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AR:r.14(1)",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "b7ea14a65d0038a0"
+  },
+  {
+   "id": "AD-020",
+   "topic": "Dispensing with show cause for officers",
+   "kind": "EXCEPTION",
+   "modality": "EXEMPTS",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.14(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r14:n6",
+     "locator": "MML 2.pdf PDF p.141",
+     "note_block_sha256_16": "cb93bc3d797797b1"
+    },
+    {
+     "unit": "mml:aa:s19:n1",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "e14aeb62859fdf70"
+    }
+   ],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AR:r.14(1)",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "1b43bc89c74db097"
+  },
+  {
+   "id": "AD-021",
+   "topic": "Written reasons for dispensing with show cause",
+   "kind": "EVIDENCE_REQUIREMENT",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "LAW_LATER_THAN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.14(1)",
+    "AR:r.15(1)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.14(1)"
+    },
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.15(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "f4ac533860efa364"
+  },
+  {
+   "id": "AD-022",
+   "topic": "Withholding adverse reports on security grounds",
+   "kind": "EXCEPTION",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.14(2)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AR:r.14(2)",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d17677904e2e3725"
+  },
+  {
+   "id": "AD-023",
+   "topic": "Submission of officer's case to Government",
+   "kind": "PROCEDURE_STEP",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.14(2)",
+    "AR:r.14(2)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.14(2)",
+     "both": true
+    },
+    {
+     "type": "REQUIRES_APPROVAL_UNDER",
+     "target": "AA:s.19",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "60f475995617e000"
+  },
+  {
+   "id": "AD-024",
+   "topic": "Reference after criminal conviction of officer",
+   "kind": "PROCEDURE_STEP",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "3/3"
+   },
+   "authority_units": [
+    "AR:r.14(3)",
+    "AR:r.14(3)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.14(1)",
+     "both": false
+    },
+    {
+     "type": "REQUIRES_APPROVAL_UNDER",
+     "target": "AA:s.19",
+     "both": false
+    },
+    {
+     "type": "USES_FORM_FOR",
+     "target": "AR:r.14(3)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "8c13e2769aaad04b"
+  },
+  {
+   "id": "AD-025",
+   "topic": "Content of Chief's recommendation",
+   "kind": "DUTY",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "4/4",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.14(4)",
+    "AR:r.14(4)",
+    "AR:r.14(4)",
+    "AR:r.14(4)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.14(2)",
+     "both": false
+    },
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.14(3)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "3b4139931f9fb511"
+  },
+  {
+   "id": "AD-026",
+   "topic": "Government's options and pension consequence",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.14(5)",
+    "AR:r.14(5)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.19",
+     "both": false
+    },
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.14(4)",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "7ce54d8ba9b99e6c"
+  },
+  {
+   "id": "AD-027",
+   "topic": "Notice before inefficiency or disability termination",
+   "kind": "RIGHT",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "4/4",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.15(1)",
+    "AR:r.15(1)",
+    "AR:r.15(1)",
+    "AR:r.15(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r15:n1",
+     "locator": "MML 2.pdf PDF p.142",
+     "note_block_sha256_16": "280dd9cff5c4366b"
+    }
+   ],
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AA:s.19",
+     "both": false
+    },
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.19",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "4412b29c2759172f"
+  },
+  {
+   "id": "AD-028",
+   "topic": "Physical disability under rule 15",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "RULE",
+   "verdict": "MANUAL_DIFFERS_FROM_RULE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.15(1)",
+    "AR:r.15(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r15:n2",
+     "locator": "MML 2.pdf PDF p.142",
+     "note_block_sha256_16": "280dd9cff5c4366b"
+    }
+   ],
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.15(1)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "7e308b85a8433899"
+  },
+  {
+   "id": "AD-029",
+   "topic": "Dispensing with notice under rule 15",
+   "kind": "EXCEPTION",
+   "modality": "EXEMPTS",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.15(1)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AR:r.15(1)",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "32867dc7c5d136db"
+  },
+  {
+   "id": "AD-030",
+   "topic": "Withholding adverse matter under rule 15",
+   "kind": "EXCEPTION",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "FOLLOWS_FROM_RULE_TEXT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.15(1)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AR:r.15(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "b6ee4df8c3faae8e"
+  },
+  {
+   "id": "AD-031",
+   "topic": "Reference to Government under rule 15",
+   "kind": "PROCEDURE_STEP",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "5/5",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.15(2)",
+    "AR:r.15(2)",
+    "AR:r.15(2)",
+    "AR:r.15(2)",
+    "AR:r.15(2)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.15(1)",
+     "both": true
+    },
+    {
+     "type": "REQUIRES_APPROVAL_UNDER",
+     "target": "AA:s.19",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "9daef4abe3e818c4"
+  },
+  {
+   "id": "AD-032",
+   "topic": "Compulsory retirement or removal on refusal",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.15(3)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.19",
+     "both": false
+    },
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.15(2)",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "8e623773e91a3734"
+  },
+  {
+   "id": "AD-033",
+   "topic": "Release of officers on medical grounds",
+   "kind": "RELATIONSHIP",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r15:n2",
+     "locator": "MML 2.pdf PDF p.142",
+     "note_block_sha256_16": "280dd9cff5c4366b"
+    },
+    {
+     "unit": "mml:aa:s19:n1",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "e14aeb62859fdf70"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "2442c2ea7c610625"
+  },
+  {
+   "id": "AD-034",
+   "topic": "Termination for failure to qualify examination",
+   "kind": "PROCEDURE_STEP",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "CONFIRMED_BY_JUDGMENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.19"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s19:n1",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "e14aeb62859fdf70"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "a4d38534361abae7"
+  },
+  {
+   "id": "AD-035",
+   "topic": "Release under Release Regulations",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.16"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r16:n1",
+     "locator": "MML 2.pdf PDF p.143",
+     "note_block_sha256_16": "f694cdf6b6d11c98"
+    },
+    {
+     "unit": "mml:aa:s22:n5",
+     "locator": "MML 2.pdf PDF p.12",
+     "note_block_sha256_16": "b3bb2b60e3842af0"
+    }
+   ],
+   "links": [
+    {
+     "type": "PRESCRIBES_FOR",
+     "target": "AA:s.22",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "7b9416f8e365fe61"
+  },
+  {
+   "id": "AD-036",
+   "topic": "Retention of officers beyond retirement age",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r16A:n1",
+     "locator": "MML 2.pdf PDF p.143",
+     "note_block_sha256_16": "1d61a5fd9e16d19e"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "959ecb868e30872f"
+  },
+  {
+   "id": "AD-037",
+   "topic": "Officer's resignation and retirement on request",
+   "kind": "CONDITION",
+   "modality": "MAY",
+   "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
+   "verdict": "REGULATION_NOT_HELD",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.18(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s22:n3",
+     "locator": "MML 2.pdf PDF p.12",
+     "note_block_sha256_16": "b3bb2b60e3842af0"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "5e55f2aa24045eab"
+  },
+  {
+   "id": "AD-038",
+   "topic": "Notice before section 20 dismissal",
+   "kind": "RIGHT",
+   "modality": "MUST_NOT",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "5/5",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "5/5"
+   },
+   "authority_units": [
+    "AR:r.17",
+    "AR:r.17",
+    "AR:r.17",
+    "AR:r.17",
+    "AR:r.17"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r17:n1",
+     "locator": "MML 2.pdf PDF p.147",
+     "note_block_sha256_16": "9a93d62f8b20b151"
+    }
+   ],
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AA:s.20(1)",
+     "both": false
+    },
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AA:s.20(3)",
+     "both": false
+    },
+    {
+     "type": "PRESCRIBES_FOR",
+     "target": "AA:s.20(7)",
+     "both": false
+    },
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.20(1)",
+     "both": true
+    },
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.20(3)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "b6328fc12bd4ff28"
+  },
+  {
+   "id": "AD-039",
+   "topic": "No notice after criminal or court-martial conviction",
+   "kind": "EXCEPTION",
+   "modality": "EXEMPTS",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.17"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r17:n1",
+     "locator": "MML 2.pdf PDF p.147",
+     "note_block_sha256_16": "9a93d62f8b20b151"
+    }
+   ],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AR:r.17",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d89a7389c86134cb"
+  },
+  {
+   "id": "AD-040",
+   "topic": "Certified dispensing with rule 17 procedure",
+   "kind": "EXCEPTION",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.17"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r17:n1",
+     "locator": "MML 2.pdf PDF p.147",
+     "note_block_sha256_16": "9a93d62f8b20b151"
+    }
+   ],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AR:r.17",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "cf4476bc30f84fe2"
+  },
+  {
+   "id": "AD-041",
+   "topic": "Reporting dispensed cases to Government",
+   "kind": "DUTY",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.17"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r17:n3",
+     "locator": "MML 2.pdf PDF p.147",
+     "note_block_sha256_16": "9a93d62f8b20b151"
+    }
+   ],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.17"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d0fe30518c77ee70"
+  },
+  {
+   "id": "AD-042",
+   "topic": "Scope of rule 17 limited to dismissal",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "RULE",
+   "verdict": "FOLLOWS_FROM_RULE_TEXT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.17",
+    "AR:r.17"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.20(1)"
+    },
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.20(3)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "58de70408e2c79f6"
+  },
+  {
+   "id": "AD-043",
+   "topic": "Court-martial first for section 20 misconduct",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.17"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r17:n2",
+     "locator": "MML 2.pdf PDF p.147",
+     "note_block_sha256_16": "9a93d62f8b20b151"
+    }
+   ],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.20(3)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "0c8312492bf0324c"
+  },
+  {
+   "id": "AD-044",
+   "topic": "Section 20 power after court-martial proceedings",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "4/4",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "3/3"
+   },
+   "authority_units": [
+    "AA:s.20(1)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.20(1)",
+     "both": true
+    },
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.20(3)",
+     "both": false
+    },
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AA:s.164",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "f332be8f6b147fdd"
+  },
+  {
+   "id": "AD-045",
+   "topic": "Dismissal for fraudulent enrolment",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.20(3)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "9643e93ede41defe"
+  },
+  {
+   "id": "AD-046",
+   "topic": "Reasoned order under rule 17",
+   "kind": "EVIDENCE_REQUIREMENT",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.17"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.20(3)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "5f65c4c0ecdc340a"
+  },
+  {
+   "id": "AD-047",
+   "topic": "Dismissal converted to discharge",
+   "kind": "CONSEQUENCE",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.20(3)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AA:s.20(3)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "e8d51c6d4a70da45"
+  },
+  {
+   "id": "AD-048",
+   "topic": "COAS power to dismiss or remove",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.20(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s20:n1",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "41debb305e0ad304"
+    },
+    {
+     "unit": "mml:aa:s20:n3",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "41debb305e0ad304"
+    }
+   ],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.20(1)",
+     "both": false
+    },
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AR:r.17",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "c660eb7fbb131cec"
+  },
+  {
+   "id": "AD-049",
+   "topic": "Chief's power to reduce WO or NCO",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.20(2)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "bae54f64a7c1613b"
+  },
+  {
+   "id": "AD-050",
+   "topic": "Brigade commander dismissal power",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.20(3)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.20(3)",
+     "both": false
+    },
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AR:r.17",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "8b6ba472eb301fc9"
+  },
+  {
+   "id": "AD-051",
+   "topic": "Brigade commander reduction power",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.20(4)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s20:n5",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "41debb305e0ad304"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "6b5845e1495b3313"
+  },
+  {
+   "id": "AD-052",
+   "topic": "Trial preferred where ground is an offence",
+   "kind": "CONDITION",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.20(4)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s20:n5",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "41debb305e0ad304"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "a40d905d2d6f960c"
+  },
+  {
+   "id": "AD-053",
+   "topic": "Reduced warrant officer not to serve as sepoy",
+   "kind": "RIGHT",
+   "modality": "EXEMPTS",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.20(5)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.20(2)",
+     "both": false
+    },
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.20(4)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "3733cf2c6edaa325"
+  },
+  {
+   "id": "AD-054",
+   "topic": "Reversion of acting NCO",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.20(6)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s20:n6",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "41debb305e0ad304"
+    },
+    {
+     "unit": "mml:aa:s20:n8",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "41debb305e0ad304"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "97116080435fc5f0"
+  },
+  {
+   "id": "AD-055",
+   "topic": "Reversion after court-martial punishment",
+   "kind": "CONDITION",
+   "modality": "MAY",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.20(6)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s20:n7",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "41debb305e0ad304"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "fbebedde6b532550"
+  },
+  {
+   "id": "AD-056",
+   "topic": "Section 20 subject to Act and rules",
+   "kind": "CONDITION",
+   "modality": "MUST",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.20(7)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.20(1)",
+     "both": true
+    },
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.20(3)",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "c6705b97bbeeecbc"
+  },
+  {
+   "id": "AD-057",
+   "topic": "Dismissal, discharge, stigma and pension",
+   "kind": "CONSEQUENCE",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "CONFIRMED_BY_JUDGMENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s20:n2",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "41debb305e0ad304"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "c5dc4d570bf7af35"
+  },
+  {
+   "id": "AD-058",
+   "topic": "Dismissal of persons sentenced to imprisonment",
+   "kind": "PROCEDURE_STEP",
+   "modality": "SHOULD",
+   "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
+   "verdict": "REGULATION_NOT_HELD",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s20:n3",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "41debb305e0ad304"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "193eadf5c1afae11"
+  },
+  {
+   "id": "AD-059",
+   "topic": "Rules restricting associational and expression rights",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "4/4",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.21",
+    "AA:s.21(a)",
+    "AA:s.21(b)",
+    "AA:s.21(c)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s21:n1",
+     "locator": "MML 2.pdf PDF p.12",
+     "note_block_sha256_16": "0cc5bbdc7625feb0"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "b9f6fa951aeafa87"
+  },
+  {
+   "id": "AD-060",
+   "topic": "Retirement, release or discharge as prescribed",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.22",
+    "AA:s.3(xix)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s22:n6",
+     "locator": "MML 2.pdf PDF p.12",
+     "note_block_sha256_16": "b3bb2b60e3842af0"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.22",
+     "both": true
+    },
+    {
+     "type": "PRESCRIBES_FOR",
+     "target": "AA:s.22",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "a2c03506e8560d03"
+  },
+  {
+   "id": "AD-061",
+   "topic": "Wrong section cited in discharge order",
+   "kind": "CONSEQUENCE",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.22"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "PRESCRIBES_FOR",
+     "target": "AA:s.22"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "8c1bb1a673afe967"
+  },
+  {
+   "id": "AD-062",
+   "topic": "Continuing subjection until termination",
+   "kind": "CONDITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.2(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s22:n1",
+     "locator": "MML 2.pdf PDF p.12",
+     "note_block_sha256_16": "b3bb2b60e3842af0"
+    },
+    {
+     "unit": "mml:ar:r11:n2",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "8525e085ca89c419"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.22",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "7ddfce3b74cdf243"
+  },
+  {
+   "id": "AD-063",
+   "topic": "No right to serve to age limit",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.18"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s22:n4",
+     "locator": "MML 2.pdf PDF p.12",
+     "note_block_sha256_16": "b3bb2b60e3842af0"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d14b5e2e1fd0ce12"
+  },
+  {
+   "id": "AD-064",
+   "topic": "Forms for discharge application and certificate",
+   "kind": "PROCEDURE_STEP",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "3/3",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s22:n8",
+     "locator": "MML 2.pdf PDF p.12",
+     "note_block_sha256_16": "b3bb2b60e3842af0"
+    },
+    {
+     "unit": "mml:aa:s22:n9",
+     "locator": "MML 2.pdf PDF p.12",
+     "note_block_sha256_16": "b3bb2b60e3842af0"
+    },
+    {
+     "unit": "mml:ar:r12:n2",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "89536c0111b856c8"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "aa578ac1078b6245"
+  },
+  {
+   "id": "AD-065",
+   "topic": "Certificate on termination of service",
+   "kind": "DUTY",
+   "modality": "MUST",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "4/4",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "4/4",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "5/5"
+   },
+   "authority_units": [
+    "AA:s.23",
+    "AA:s.23",
+    "AA:s.23",
+    "AA:s.23"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s23:n1",
+     "locator": "MML 2.pdf PDF p.13",
+     "note_block_sha256_16": "58ee87b61494421c"
+    },
+    {
+     "unit": "mml:ar:r12:n1",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "89536c0111b856c8"
+    },
+    {
+     "unit": "mml:aa:s19:n6",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "e14aeb62859fdf70"
+    },
+    {
+     "unit": "mml:aa:s20:n4",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "41debb305e0ad304"
+    }
+   ],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AA:s.20(1)",
+     "both": false
+    },
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AA:s.22",
+     "both": false
+    },
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.13",
+     "both": false
+    },
+    {
+     "type": "USES_FORM_FOR",
+     "target": "AA:s.22",
+     "both": false
+    },
+    {
+     "type": "USES_FORM_FOR",
+     "target": "AA:s.23",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "1247f22ea0ada1f4"
+  },
+  {
+   "id": "AD-066",
+   "topic": "Language of the certificate",
+   "kind": "DUTY",
+   "modality": "MUST",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.23"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "USES_FORM_FOR",
+     "target": "AA:s.23"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "68d2384ca342dae2"
+  },
+  {
+   "id": "AD-067",
+   "topic": "Officers outside certificate requirement",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.23"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s23:n2",
+     "locator": "MML 2.pdf PDF p.13",
+     "note_block_sha256_16": "58ee87b61494421c"
+    },
+    {
+     "unit": "mml:ar:r12:n3",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "89536c0111b856c8"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d1876d85455a8f9f"
+  },
+  {
+   "id": "AD-068",
+   "topic": "Discharge certificate defined",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.12(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r12:n1",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "89536c0111b856c8"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.23",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "ba8837b3d094d6da"
+  },
+  {
+   "id": "AD-069",
+   "topic": "Delivery of discharge certificate",
+   "kind": "PROCEDURE_STEP",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.12(2)",
+    "AR:r.12(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r12:n4",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "89536c0111b856c8"
+    }
+   ],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AA:s.23",
+     "both": false
+    },
+    {
+     "type": "PRESCRIBES_FOR",
+     "target": "AA:s.23",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "4a30d08193f53a1f"
+  },
+  {
+   "id": "AD-070",
+   "topic": "Sufficiency of a compliant certificate",
+   "kind": "EVIDENCE_REQUIREMENT",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.23"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r12:n2",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "89536c0111b856c8"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "154254bea65200f6"
+  },
+  {
+   "id": "AD-071",
+   "topic": "Cause stated on certificate",
+   "kind": "EVIDENCE_REQUIREMENT",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "3/3",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.23"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r13:n3",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "1408002516d45bbd"
+    },
+    {
+     "unit": "mml:ar:r13:n4",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "1408002516d45bbd"
+    },
+    {
+     "unit": "mml:ar:r13:n5",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "1408002516d45bbd"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "974f29c66c516d4f"
+  },
+  {
+   "id": "AD-072",
+   "topic": "Army-service-only discharge: willing or unwilling",
+   "kind": "CONDITION",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "MANUAL_DIFFERS_FROM_RULE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "3/3",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.13(3)",
+    "AR:r.13(3)",
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r13:n5",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "1408002516d45bbd"
+    }
+   ],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AR:r.13(3)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "0d31f997f0494283"
+  },
+  {
+   "id": "AD-073",
+   "topic": "Prompt discharge when entitled",
+   "kind": "DUTY",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "3/3"
+   },
+   "authority_units": [
+    "AR:r.11(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r11:n2",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "8525e085ca89c419"
+    },
+    {
+     "unit": "mml:aa:s22:n6",
+     "locator": "MML 2.pdf PDF p.12",
+     "note_block_sha256_16": "b3bb2b60e3842af0"
+    }
+   ],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.13",
+     "both": false
+    },
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AA:s.22",
+     "both": false
+    },
+    {
+     "type": "TIME_LIMIT_FOR",
+     "target": "AA:s.22",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "4071584a66302ae2"
+  },
+  {
+   "id": "AD-074",
+   "topic": "Suspension of entitlement to discharge",
+   "kind": "EXCEPTION",
+   "modality": "EXEMPTS",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.11(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s22:n6",
+     "locator": "MML 2.pdf PDF p.12",
+     "note_block_sha256_16": "b3bb2b60e3842af0"
+    }
+   ],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AR:r.11(1)",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "9c5768afd75ac200"
+  },
+  {
+   "id": "AD-075",
+   "topic": "Cancellation treated as re-enrolment",
+   "kind": "RELATIONSHIP",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.11(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s22:n7",
+     "locator": "MML 2.pdf PDF p.12",
+     "note_block_sha256_16": "b3bb2b60e3842af0"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "67f5bf033be468b0"
+  },
+  {
+   "id": "AD-076",
+   "topic": "Competent authorities to discharge",
+   "kind": "POWER",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.13(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r11:n1",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "8525e085ca89c419"
+    },
+    {
+     "unit": "mml:aa:s22:n6",
+     "locator": "MML 2.pdf PDF p.12",
+     "note_block_sha256_16": "b3bb2b60e3842af0"
+    }
+   ],
+   "links": [
+    {
+     "type": "PRESCRIBES_FOR",
+     "target": "AA:s.22",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "1cefb14ce71b9379"
+  },
+  {
+   "id": "AD-077",
+   "topic": "Superior authorities may exercise power",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.13(2)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "PRESCRIBES_FOR",
+     "target": "AA:s.22"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "ba4303ff65ba163f"
+  },
+  {
+   "id": "AD-078",
+   "topic": "Commanding officer acting on Government decision",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "LAW_LATER_THAN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.13(2A)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AR:r.13(1)",
+     "both": false
+    },
+    {
+     "type": "PRESCRIBES_FOR",
+     "target": "AA:s.22",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "e960b64e1c8ab5ad"
+  },
+  {
+   "id": "AD-079",
+   "topic": "Limits of sub-rule (2A)",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.13(2A)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AR:r.13(2A)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "124cb73f88c6164b"
+  },
+  {
+   "id": "AD-080",
+   "topic": "Commanding officer for the table",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "MANUAL_DIFFERS_FROM_RULE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "6/6",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.13(3)",
+    "AR:r.13(3)",
+    "AR:r.13(3)",
+    "AR:r.13(3)",
+    "AR:r.13(3)",
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r13:n1",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "1408002516d45bbd"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AR:r.13(1)",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "9443a96dbf3afaba"
+  },
+  {
+   "id": "AD-081",
+   "topic": "JCO discharge on completion or request",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.13(3)",
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "PRESCRIBES_FOR",
+     "target": "AA:s.22",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "366fb13c0bedc855"
+  },
+  {
+   "id": "AD-082",
+   "topic": "Medical discharge only on invaliding board",
+   "kind": "CONDITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "3/3",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.13(1)",
+    "AR:r.13(3)",
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.13(3)"
+    },
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AR:r.13(3)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "fcf24df747d0a246"
+  },
+  {
+   "id": "AD-083",
+   "topic": "Substance not label decides discharge head",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AR:r.13(3)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "ee9369ed8650229c"
+  },
+  {
+   "id": "AD-084",
+   "topic": "Relief after illegal discharge",
+   "kind": "CONSEQUENCE",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r18:n4",
+     "locator": "MML 2.pdf PDF p.148",
+     "note_block_sha256_16": "8b15d620ad76a64c"
+    }
+   ],
+   "links": [
+    {
+     "type": "CONSEQUENCE_OF_BREACH_OF",
+     "target": "AR:r.13(3)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "ccc70c004ea01c27"
+  },
+  {
+   "id": "AD-085",
+   "topic": "JCO discharge under residual head I(iii): three authorities",
+   "kind": "POWER",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "4/4",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.13(3)",
+    "AR:r.13(3)",
+    "AR:r.13(3)",
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r13:n2",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "1408002516d45bbd"
+    }
+   ],
+   "links": [
+    {
+     "type": "PRESCRIBES_FOR",
+     "target": "AA:s.22",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "e23ba7ff3e8a9f31"
+  },
+  {
+   "id": "AD-086",
+   "topic": "JCO show cause on involuntary discharge",
+   "kind": "RIGHT",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "3/3"
+   },
+   "authority_units": [
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r13:n2",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "1408002516d45bbd"
+    }
+   ],
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.13(3)",
+     "both": false
+    },
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.22",
+     "both": false
+    },
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AR:r.13(3)",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "477fd68a378699c6"
+  },
+  {
+   "id": "AD-087",
+   "topic": "WO discharge on completion or request",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "3/3",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.13(3)",
+    "AR:r.13(3)",
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "PRESCRIBES_FOR",
+     "target": "AA:s.22",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "7b130d69ff356892"
+  },
+  {
+   "id": "AD-088",
+   "topic": "Warrant officer discharge under residual head II(iii): authorities",
+   "kind": "POWER",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.13(3)",
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r13:n2",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "1408002516d45bbd"
+    }
+   ],
+   "links": [
+    {
+     "type": "PRESCRIBES_FOR",
+     "target": "AA:s.22",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "2f2dcc43596e70dc"
+  },
+  {
+   "id": "AD-089",
+   "topic": "WO show cause on involuntary discharge",
+   "kind": "RIGHT",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r13:n2",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "1408002516d45bbd"
+    }
+   ],
+   "links": [
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.22",
+     "both": false
+    },
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AR:r.13(3)",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "b568a21fe5fd7f14"
+  },
+  {
+   "id": "AD-090",
+   "topic": "Discharge on fulfilling enrolment conditions",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.13(3)",
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "PRESCRIBES_FOR",
+     "target": "AA:s.22",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "6839f898766af11e"
+  },
+  {
+   "id": "AD-091",
+   "topic": "Discharge at own request before completion",
+   "kind": "CONDITION",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.13(3)",
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AR:r.13(3)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "5609446eb3320e19"
+  },
+  {
+   "id": "AD-092",
+   "topic": "Residual head III(v): Brigade or Sub Area Commander",
+   "kind": "POWER",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r13:n2",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "1408002516d45bbd"
+    }
+   ],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.22",
+     "both": false
+    },
+    {
+     "type": "PRESCRIBES_FOR",
+     "target": "AA:s.22",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "b1d179fefcce2915"
+  },
+  {
+   "id": "AD-093",
+   "topic": "Show cause before residual discharge",
+   "kind": "RIGHT",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "3/3"
+   },
+   "authority_units": [
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r13:n2",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "1408002516d45bbd"
+    }
+   ],
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AA:s.22",
+     "both": false
+    },
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.22",
+     "both": false
+    },
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AR:r.13(3)",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "5c0999586d0ffcf1"
+  },
+  {
+   "id": "AD-094",
+   "topic": "Discharge of non-attested persons",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.13(3)",
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "PRESCRIBES_FOR",
+     "target": "AA:s.22"
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.17(3)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "5759a52b3c0f2f52"
+  },
+  {
+   "id": "AD-095",
+   "topic": "No special notice for non-attested discharge",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AR:r.13(3)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "f74843dcddd7de74"
+  },
+  {
+   "id": "AD-096",
+   "topic": "Discharge policy safeguards bind authority",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "3/3",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r13:n2",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "1408002516d45bbd"
+    }
+   ],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AR:r.13(3)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "6cf402a0b0981fee"
+  },
+  {
+   "id": "AD-097",
+   "topic": "Court-martial inexpediency before rule 17 dismissal",
+   "kind": "CONDITION",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_WIDER_THAN_CITED_AUTHORITY",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.17"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r17:n2",
+     "locator": "MML 2.pdf PDF p.147",
+     "note_block_sha256_16": "9a93d62f8b20b151"
+    },
+    {
+     "unit": "mml:ar:r13:n2",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "1408002516d45bbd"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "910ff994f1bb819f"
+  },
+  {
+   "id": "AD-098",
+   "topic": "Advance application to retain JCO or WO",
+   "kind": "PROCEDURE_STEP",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r13:n1",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "1408002516d45bbd"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "25d0e73933cdf33d"
+  },
+  {
+   "id": "AD-099",
+   "topic": "Effective date of officer's termination",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "3/3",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "3/3"
+   },
+   "authority_units": [
+    "AR:r.18(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r14:n3",
+     "locator": "MML 2.pdf PDF p.141",
+     "note_block_sha256_16": "cb93bc3d797797b1"
+    },
+    {
+     "unit": "mml:ar:r15:n3",
+     "locator": "MML 2.pdf PDF p.142",
+     "note_block_sha256_16": "280dd9cff5c4366b"
+    },
+    {
+     "unit": "mml:aa:s19:n3",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "e14aeb62859fdf70"
+    }
+   ],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AA:s.19",
+     "both": false
+    },
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.14(5)",
+     "both": true
+    },
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.15(3)",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "30fda0082be6e78d"
+  },
+  {
+   "id": "AD-100",
+   "topic": "Carrying out authorised discharge or dismissal",
+   "kind": "DUTY",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "3/3"
+   },
+   "authority_units": [
+    "AR:r.18(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r11:n2",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "8525e085ca89c419"
+    },
+    {
+     "unit": "mml:aa:s20:n1",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "41debb305e0ad304"
+    }
+   ],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AA:s.20(3)",
+     "both": false
+    },
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.13(1)",
+     "both": true
+    },
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.17",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "be91346516af34a8"
+  },
+  {
+   "id": "AD-101",
+   "topic": "Future effective date",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.18(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r18:n3",
+     "locator": "MML 2.pdf PDF p.148",
+     "note_block_sha256_16": "8b15d620ad76a64c"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "90b756e4bef05496"
+  },
+  {
+   "id": "AD-102",
+   "topic": "Specifying a future effective date",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.18(2)",
+    "AR:r.18(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r18:n2",
+     "locator": "MML 2.pdf PDF p.148",
+     "note_block_sha256_16": "8b15d620ad76a64c"
+    },
+    {
+     "unit": "mml:ar:r18:n3",
+     "locator": "MML 2.pdf PDF p.148",
+     "note_block_sha256_16": "8b15d620ad76a64c"
+    }
+   ],
+   "links": [
+    {
+     "type": "TIME_LIMIT_FOR",
+     "target": "AA:s.22",
+     "both": false
+    },
+    {
+     "type": "TIME_LIMIT_FOR",
+     "target": "AR:r.18(2)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d2567d56fbc9defa"
+  },
+  {
+   "id": "AD-103",
+   "topic": "Leaving date to commanding officer",
+   "kind": "PROCEDURE_STEP",
+   "modality": "MAY",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.18(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r18:n2",
+     "locator": "MML 2.pdf PDF p.148",
+     "note_block_sha256_16": "8b15d620ad76a64c"
+    },
+    {
+     "unit": "mml:ar:r18:n3",
+     "locator": "MML 2.pdf PDF p.148",
+     "note_block_sha256_16": "8b15d620ad76a64c"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "1dc6055a3d86e232"
+  },
+  {
+   "id": "AD-104",
+   "topic": "Persons serving out of India",
+   "kind": "DUTY",
+   "modality": "MUST",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "3/3",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.24(1)",
+    "AA:s.24(1)",
+    "AA:s.24(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r18:n3",
+     "locator": "MML 2.pdf PDF p.148",
+     "note_block_sha256_16": "8b15d620ad76a64c"
+    }
+   ],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AA:s.22"
+    },
+    {
+     "type": "TIME_LIMIT_FOR",
+     "target": "AA:s.22"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "e8e57585636e7641"
+  },
+  {
+   "id": "AD-105",
+   "topic": "Rule-making power over termination",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.191(1)",
+    "AA:s.191(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s191:n1",
+     "locator": "MML 2.pdf PDF p.121",
+     "note_block_sha256_16": "2fe50e0889637d80"
+    }
+   ],
+   "links": [
+    {
+     "type": "PRESCRIBES_FOR",
+     "target": "AA:s.22",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "34846beec897e2e6"
+  },
+  {
+   "id": "AD-106",
+   "topic": "Act prevails over inconsistent rule",
+   "kind": "RELATIONSHIP",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.191(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s191:n1",
+     "locator": "MML 2.pdf PDF p.121",
+     "note_block_sha256_16": "2fe50e0889637d80"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "e1f11e87248babf6"
+  },
+  {
+   "id": "AD-107",
+   "topic": "Matters to be prescribed",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "FOLLOWS_FROM_STATUTE_TEXT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.191(2)",
+    "AA:s.3(xix)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s191:n2",
+     "locator": "MML 2.pdf PDF p.121",
+     "note_block_sha256_16": "2fe50e0889637d80"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.20(3)",
+     "both": true
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.22",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "9b3565ae8c8a9584"
+  },
+  {
+   "id": "AD-108",
+   "topic": "Pleasure termination: reviewability and burden",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "5/5",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.18"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s18:n1",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "62a651931d3a1197"
+    }
+   ],
+   "links": [
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AA:s.18"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "972a5aa1fe3d74a4"
+  },
+  {
+   "id": "AD-109",
+   "topic": "Section 19 power is independent of court-martial punishment",
+   "kind": "RELATIONSHIP",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "CONFIRMED_BY_JUDGMENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "3/3",
+    "J_judgment_quotes": "4/4",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.19",
+    "AA:s.71(e)",
+    "AA:s.191(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s19:n2",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "e14aeb62859fdf70"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "e74a0cbc62a1242d"
+  },
+  {
+   "id": "AD-110",
+   "topic": "Reversion after court-martial not additional punishment",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.20(6)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s20:n7",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "41debb305e0ad304"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "3e67fccff7f6f4c6"
+  },
+  {
+   "id": "AD-111",
+   "topic": "Dismissal compared with discharge",
+   "kind": "RELATIONSHIP",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "3/3",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.71(e)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s20:n2",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "41debb305e0ad304"
+    },
+    {
+     "unit": "mml:aa:s19:n2",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "e14aeb62859fdf70"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "04f7176f8b40a26c"
+  },
+  {
+   "id": "AD-112",
+   "topic": "Pension forfeiture on dismissal",
+   "kind": "CONSEQUENCE",
+   "modality": "MAY",
+   "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
+   "verdict": "REGULATION_NOT_HELD",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s20:n2",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "41debb305e0ad304"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "a3223107d42c0e36"
+  },
+  {
+   "id": "AD-113",
+   "topic": "Timing of administrative dismissal of a prisoner",
+   "kind": "CONDITION",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_WIDER_THAN_CITED_AUTHORITY",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.168(3)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s20:n3",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "41debb305e0ad304"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "6ee2c1c298b9d1f6"
+  },
+  {
+   "id": "AD-114",
+   "topic": "Report to Central Government of cases without notice",
+   "kind": "DUTY",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.17"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r17:n3",
+     "locator": "MML 2.pdf PDF p.147",
+     "note_block_sha256_16": "9a93d62f8b20b151"
+    }
+   ],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.17"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "2b1c30076083bc38"
+  },
+  {
+   "id": "AD-115",
+   "topic": "No Central Government approval for dispensing with notice",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.17"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.17"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "89403162295536c4"
+  },
+  {
+   "id": "AD-116",
+   "topic": "Scope of rule 17 against other discharge routes",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "CONFIRMED_BY_JUDGMENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.20(1)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "ef031cabffc8e517"
+  },
+  {
+   "id": "AD-117",
+   "topic": "No inquiry required under rule 17",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.17"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r17:n1",
+     "locator": "MML 2.pdf PDF p.147",
+     "note_block_sha256_16": "9a93d62f8b20b151"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "5f2929c67aee45b5"
+  },
+  {
+   "id": "AD-118",
+   "topic": "No double jeopardy bar to later s.20 dismissal",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.121"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "36ebda5941127fa4"
+  },
+  {
+   "id": "AD-119",
+   "topic": "Order citing the wrong provision",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "3/3",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.22"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "0d008d1bec17b857"
+  },
+  {
+   "id": "AD-120",
+   "topic": "Rules cannot go beyond the Act",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "CONFIRMED_BY_JUDGMENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.191(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s191:n1",
+     "locator": "MML 2.pdf PDF p.121",
+     "note_block_sha256_16": "2fe50e0889637d80"
+    }
+   ],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.191(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "29940b4012fd2c16"
+  },
+  {
+   "id": "AD-121",
+   "topic": "Undue delay in carrying out a discharge",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r11:n2",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "8525e085ca89c419"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "045cb93fcab51c38"
+  },
+  {
+   "id": "AD-122",
+   "topic": "Contents of the certificate: authority, cause, period",
+   "kind": "CONDITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "3/3",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.23",
+    "AA:s.23",
+    "AA:s.23"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s23:n1",
+     "locator": "MML 2.pdf PDF p.13",
+     "note_block_sha256_16": "58ee87b61494421c"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "aebb0b67c241e6a9"
+  },
+  {
+   "id": "AD-123",
+   "topic": "Meaning of discharge and dismissal in s.24",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "LAW_LATER_THAN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.24(4)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.24"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "faa980539cb8ab72"
+  },
+  {
+   "id": "AD-124",
+   "topic": "Retaining JCO or warrant officer past retirement",
+   "kind": "PROCEDURE_STEP",
+   "modality": "SHOULD",
+   "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
+   "verdict": "REGULATION_NOT_HELD",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r13:n1",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "1408002516d45bbd"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "6db98d0487d2a7ae"
+  },
+  {
+   "id": "AD-125",
+   "topic": "JCO discharge at own request",
+   "kind": "CONDITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "949b141768b6bdb5"
+  },
+  {
+   "id": "AD-126",
+   "topic": "Medical discharge without Invaliding Board not sustainable",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "CONSEQUENCE_OF_BREACH_OF",
+     "target": "AR:r.13(3)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "92c3af7a51655630"
+  },
+  {
+   "id": "AD-127",
+   "topic": "Warrant officer medically unfit: Invaliding Board",
+   "kind": "CONDITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "c315aa30489d148b"
+  },
+  {
+   "id": "AD-128",
+   "topic": "Attested person army service and reserve vacancy",
+   "kind": "CONDITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "4b34e68b5d1aa58a"
+  },
+  {
+   "id": "AD-129",
+   "topic": "Enrolled attested person medically unfit: Invaliding Board",
+   "kind": "CONDITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "3/3",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.13(3)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "e3d57c54a66b72cc"
+  },
+  {
+   "id": "AD-130",
+   "topic": "Residual head III(v) cannot cover medical unfitness",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "6/6",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AR:r.13(3)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "a6e8928acb4d92d4"
+  },
+  {
+   "id": "AD-131",
+   "topic": "Classification of a discharge under the table",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "510d27511d1c518e"
+  },
+  {
+   "id": "AD-132",
+   "topic": "Table headings for persons not attested",
+   "kind": "CONDITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.13(3)",
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r13:n2",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "1408002516d45bbd"
+    },
+    {
+     "unit": "mml:ar:r13:n5",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "1408002516d45bbd"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "314aaa334e970ba4"
+  },
+  {
+   "id": "AD-133",
+   "topic": "Table manner for IV at own request",
+   "kind": "CONDITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "de9e8a5f41bf94fc"
+  },
+  {
+   "id": "AD-134",
+   "topic": "Court of inquiry in residual discharge",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "1fc050d459fbf99d"
+  },
+  {
+   "id": "AD-135",
+   "topic": "Character of administrative discharge",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "CONFIRMED_BY_JUDGMENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.22"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s20:n2",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "41debb305e0ad304"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "be0053739e201e7f"
+  },
+  {
+   "id": "AD-136",
+   "topic": "Court-martial condition on rule 13 misconduct discharge",
+   "kind": "CONDITION",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_WIDER_THAN_CITED_AUTHORITY",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r13:n2",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "1408002516d45bbd"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "982573b05c9e9be1"
+  },
+  {
+   "id": "AD-137",
+   "topic": "Relief when a medical discharge is set aside",
+   "kind": "CONSEQUENCE",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.13(3)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "1dc111f98ad2f87a"
+  },
+  {
+   "id": "AD-138",
+   "topic": "Effect of an illegal discharge on pay",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.11(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r18:n4",
+     "locator": "MML 2.pdf PDF p.148",
+     "note_block_sha256_16": "8b15d620ad76a64c"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "be6b41cc568a87d5"
+  },
+  {
+   "id": "AD-139",
+   "topic": "Show cause after court-martial conviction",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "FOLLOWS_FROM_RULE_TEXT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.14(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r14:n6",
+     "locator": "MML 2.pdf PDF p.141",
+     "note_block_sha256_16": "cb93bc3d797797b1"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "dfdc6b95f13f80f1"
+  },
+  {
+   "id": "AD-140",
+   "topic": "Misconduct under rule 14",
+   "kind": "DEFINITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.19"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "ba0508a7a4e816d5"
+  },
+  {
+   "id": "AD-141",
+   "topic": "Convenience of leaving the date unspecified",
+   "kind": "CONDITION",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.18(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r18:n2",
+     "locator": "MML 2.pdf PDF p.148",
+     "note_block_sha256_16": "8b15d620ad76a64c"
+    },
+    {
+     "unit": "mml:ar:r18:n3",
+     "locator": "MML 2.pdf PDF p.148",
+     "note_block_sha256_16": "8b15d620ad76a64c"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "c03d738f589beaec"
+  },
+  {
+   "id": "AD-142",
+   "topic": "Meaning of commanding officer in the Act",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "FOLLOWS_FROM_STATUTE_TEXT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.3(v)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r13:n1",
+     "locator": "MML 2.pdf PDF p.136",
+     "note_block_sha256_16": "1408002516d45bbd"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.23"
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AR:r.13(3)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "ff483e234b0ddc7e"
+  },
+  {
+   "id": "AD-143",
+   "topic": "Tribunal jurisdiction over summary trials where dismissal awarded",
+   "kind": "RELATIONSHIP",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "LAW_LATER_THAN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AFTA:s.3(o)",
+    "AFTA:s.3(o)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AA:s.71"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "81f7c2717d89d542"
+  },
+  {
+   "id": "AD-144",
+   "topic": "Transfer and posting excluded from service matters",
+   "kind": "RELATIONSHIP",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "LAW_LATER_THAN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "3/3",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AFTA:s.3(o)",
+    "AFTA:s.3(o)",
+    "AFTA:s.3(o)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AFTA:s.14(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "adfee7d3b190d283"
+  },
+  {
+   "id": "AD-145",
+   "topic": "Cancellation of a valid discharge",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.11(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s22:n7",
+     "locator": "MML 2.pdf PDF p.12",
+     "note_block_sha256_16": "b3bb2b60e3842af0"
+    }
+   ],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AA:s.22"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "7e252494f906f66a"
+  },
+  {
+   "id": "AD-146",
+   "topic": "No retrospective termination",
+   "kind": "CONDITION",
+   "modality": "MUST_NOT",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "3/3",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.18(3)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r18:n3",
+     "locator": "MML 2.pdf PDF p.148",
+     "note_block_sha256_16": "8b15d620ad76a64c"
+    },
+    {
+     "unit": "mml:aa:s19:n4",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "e14aeb62859fdf70"
+    },
+    {
+     "unit": "mml:ar:r15:n4",
+     "locator": "MML 2.pdf PDF p.142",
+     "note_block_sha256_16": "280dd9cff5c4366b"
+    }
+   ],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AR:r.18(2)"
+    },
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.22"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "729021a51d546b2d"
+  },
+  {
+   "id": "AD-147",
+   "topic": "Show cause before officer misconduct termination",
+   "kind": "RIGHT",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.14(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s19:n1",
+     "locator": "MML 2.pdf PDF p.11",
+     "note_block_sha256_16": "e14aeb62859fdf70"
+    }
+   ],
+   "links": [
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.19"
+    },
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.14(5)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "c6f4cdfd0be937bf"
+  },
+  {
+   "id": "AD-148",
+   "topic": "Notice and adverse reports to the officer",
+   "kind": "PROCEDURE_STEP",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "3/3",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.14(2)",
+    "AR:r.14(2)",
+    "AR:r.14(2)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.14(1)"
+    },
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.19"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "465016f5dda6eb41"
+  },
+  {
+   "id": "AD-149",
+   "topic": "Tribunal jurisdiction over service matters",
+   "kind": "POWER",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "LAW_LATER_THAN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "3/3"
+   },
+   "authority_units": [
+    "AFTA:s.14(1)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AA:s.19"
+    },
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AA:s.20(3)"
+    },
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AA:s.22"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "3df9f8578c4c6595"
+  },
+  {
+   "id": "AD-150",
+   "topic": "High Court review of Tribunal orders",
+   "kind": "RELATIONSHIP",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "3/3",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AFTA:s.14(1)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AFTA:s.14(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "2efbf5c3969a0999"
+  },
+  {
+   "id": "AD-151",
+   "topic": "Manual reference to omitted section 127",
+   "kind": "RELATIONSHIP",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "LAW_LATER_THAN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.127"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s21:n1",
+     "locator": "MML 2.pdf PDF p.12",
+     "note_block_sha256_16": "0cc5bbdc7625feb0"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "cce1a6bea4b895fc"
+  },
+  {
+   "id": "AD-152",
+   "topic": "Show cause on failing qualifying examination or course",
+   "kind": "DUTY",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.13A(1)",
+    "AR:r.13A(1)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.13A(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "65f83f8b423f176d"
+  },
+  {
+   "id": "AD-153",
+   "topic": "Reference to Government after unsatisfactory explanation",
+   "kind": "PROCEDURE_STEP",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "3/3",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.13A(2)",
+    "AR:r.13A(2)(a)",
+    "AR:r.13A(2)(b)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.13A(1)"
+    },
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.13A(3)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "e2b883ade877ec06"
+  },
+  {
+   "id": "AD-154",
+   "topic": "Government call to retire or resign",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.13A(3)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.13A(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "5ea34d1da368b11e"
+  },
+  {
+   "id": "AD-155",
+   "topic": "Refusal to retire or resign after call",
+   "kind": "CONSEQUENCE",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.13A(3)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "c844d173f5938aaa"
+  },
+  {
+   "id": "AD-156",
+   "topic": "Release of officer permanently medically unfit",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.15A(1)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.15A(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "c3d46df16ff702fe"
+  },
+  {
+   "id": "AD-157",
+   "topic": "Medical Board notice to unfit officer",
+   "kind": "DUTY",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.15A(2)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AR:r.15A(1)"
+    },
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.15A(3)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "b17ed1f8648ce382"
+  },
+  {
+   "id": "AD-158",
+   "topic": "Notice must state petition right",
+   "kind": "DUTY",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.15A(2)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AR:r.15A(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "8d4f912d9e2f7189"
+  },
+  {
+   "id": "AD-159",
+   "topic": "Petition against Medical Board finding",
+   "kind": "RIGHT",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "3/3"
+   },
+   "authority_units": [
+    "AR:r.15A(2)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AR:r.15A(1)"
+    },
+    {
+     "type": "TIME_LIMIT_FOR",
+     "target": "AR:r.15A(3)"
+    },
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AR:r.15A(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "694f3fde509161f6"
+  },
+  {
+   "id": "AD-160",
+   "topic": "Communication to next-of-kin in mental illness",
+   "kind": "EXCEPTION",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.15A(2)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AR:r.15A(2)"
+    },
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AR:r.15A(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "8ec05ecf2443dab9"
+  },
+  {
+   "id": "AD-161",
+   "topic": "Release by Chief where no petition",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.15A(3)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.15A(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d2af02a3fbb874fc"
+  },
+  {
+   "id": "AD-162",
+   "topic": "Forwarding a timely petition to Government",
+   "kind": "PROCEDURE_STEP",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.15A(4)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.15A(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "2ef1d3a63799148f"
+  },
+  {
+   "id": "AD-163",
+   "topic": "Government order on medical petition",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.15A(4)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "e4ecd435dc6d7044"
+  },
+  {
+   "id": "AD-164",
+   "topic": "Retirement on age limit or tenure",
+   "kind": "DUTY",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "3/3",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.16A(1)",
+    "AR:r.16A(1)(a)",
+    "AR:r.16A(1)(b)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "8f0d49c6d5285035"
+  },
+  {
+   "id": "AD-165",
+   "topic": "Authorities ordering retirement of officers",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "4/4",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.16A(2)(a)",
+    "AR:r.16A(2)(b)",
+    "AR:r.16A(2)(c)",
+    "AR:r.16A(2)(d)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AR:r.16A(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "ddf28cf76a2955c9"
+  },
+  {
+   "id": "AD-166",
+   "topic": "Retirement order states effective date",
+   "kind": "PROCEDURE_STEP",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.16A(3)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.16A(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "0e04a3d2ccd1da09"
+  },
+  {
+   "id": "AD-167",
+   "topic": "Retention beyond retirement age or tenure",
+   "kind": "EXCEPTION",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.16A(4)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AR:r.16A(1)"
+    },
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AR:r.16A(3)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "74de4b37e2d32b9b"
+  },
+  {
+   "id": "AD-168",
+   "topic": "Extension to allow promotion consideration",
+   "kind": "POWER",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "CONFIRMED_BY_JUDGMENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AR:r.16A(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "af07029718e1c260"
+  },
+  {
+   "id": "AD-169",
+   "topic": "Statutory force of retirement-age rule",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "CONFIRMED_BY_JUDGMENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AR:r.16A(5)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "8722f12e82455a44"
+  },
+  {
+   "id": "AD-170",
+   "topic": "Retirement ages: combat arms",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.16A(5)(a)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AR:r.16A(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "0b56aae8d1b0f4cb"
+  },
+  {
+   "id": "AD-171",
+   "topic": "Retirement ages: services and Intelligence Corps",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.16A(5)(b)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AR:r.16A(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "dc7a41b14ce5d3c7"
+  },
+  {
+   "id": "AD-172",
+   "topic": "Retirement ages: Food Inspection Organisation",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.16A(5)(c)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AR:r.16A(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "2f15ccad2a5b2abf"
+  },
+  {
+   "id": "AD-173",
+   "topic": "Retirement ages: JAG, AEC, Farms, Special List",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.16A(5)(d)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AR:r.16A(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "e2bef480bfc1ce5e"
+  },
+  {
+   "id": "AD-174",
+   "topic": "Retirement ages: Remount and Veterinary Corps",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.16A(5)(d)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AR:r.16A(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "731602352dc4636d"
+  },
+  {
+   "id": "AD-175",
+   "topic": "Tenure of Additional DG RVS",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.16A(5)(d)",
+    "AR:r.16A(5)(d)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "2ab7351ba5f0475e"
+  },
+  {
+   "id": "AD-176",
+   "topic": "Retirement ages: AMC, ADC and MNS",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.16A(5)(e)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AR:r.16A(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "76598434c3e5b30c"
+  },
+  {
+   "id": "AD-177",
+   "topic": "Retirement: officers seconded to DRDO",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.16A(5)(f)",
+    "AR:r.16A(5)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AR:r.16A(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "7d1b84ce49368be4"
+  },
+  {
+   "id": "AD-178",
+   "topic": "Age reviews for DRDO-seconded officers",
+   "kind": "PROCEDURE_STEP",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.16A(5)(f)",
+    "AR:r.16A(5)(f)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AR:r.16A(5)(f)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "184d01f3aed0ffe3"
+  },
+  {
+   "id": "AD-179",
+   "topic": "Retirement: officers seconded to DGQA",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.16A(5)(g)",
+    "AR:r.16A(5)(g)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AR:r.16A(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "f107becf2148cff5"
+  },
+  {
+   "id": "AD-180",
+   "topic": "Age reviews for DGQA-seconded officers",
+   "kind": "PROCEDURE_STEP",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.16A(5)(g)",
+    "AR:r.16A(5)(g)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AR:r.16A(5)(g)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "b9d618c757c411c7"
+  },
+  {
+   "id": "AD-181",
+   "topic": "Engineers seconded to Survey of India",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.16A(5)(h)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AR:r.16A(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "a5e65dbe4574f94e"
+  },
+  {
+   "id": "AD-182",
+   "topic": "Tenure of a General",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.16A(6)(a)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AR:r.16A(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "884b8b9711fc3a60"
+  },
+  {
+   "id": "AD-183",
+   "topic": "Tenure of AMC Lieutenant Generals",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.16A(6)(b)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AR:r.16A(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "47a109f1ed7f079e"
+  },
+  {
+   "id": "AD-184",
+   "topic": "Combined tenure on appointment as DGAFMS",
+   "kind": "EXCEPTION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.16A(6)(b)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AR:r.16A(6)(b)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "ed228f9ca7c5c989"
+  },
+  {
+   "id": "AD-185",
+   "topic": "Tenure of ADC Major Generals",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.16A(6)(c)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AR:r.16A(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "735697d7aa0a2abd"
+  },
+  {
+   "id": "AD-186",
+   "topic": "Meaning of Lieutenant Colonel and rank",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.16A(6)",
+    "AR:r.16A(6)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AR:r.16A(5)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "c306fb7257c09d9f"
+  },
+  {
+   "id": "AD-187",
+   "topic": "Ages apply to substantive permanent officers",
+   "kind": "CONDITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.16A(6)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "7ec9e59529c43ba9"
+  },
+  {
+   "id": "AD-188",
+   "topic": "Higher-rank ages only where ranks sanctioned",
+   "kind": "CONDITION",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.16A(6)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "4d58facbd1b1381c"
+  },
+  {
+   "id": "AD-189",
+   "topic": "Saving of earlier retirement ages by option",
+   "kind": "EXCEPTION",
+   "modality": "EXEMPTS",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.16A(6)",
+    "AR:r.16A(6)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AR:r.16A(5)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "8e2e33a7503ec15d"
+  },
+  {
+   "id": "AD-190",
+   "topic": "Sanction for voluntary retirement",
+   "kind": "CONDITION",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.16B(1)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "5caf56a02dedf62c"
+  },
+  {
+   "id": "AD-191",
+   "topic": "Withdrawing a granted retirement request",
+   "kind": "RIGHT",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.16B(2)",
+    "AR:r.16B(2)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "e8ba6c43bca0b4a1"
+  },
+  {
+   "id": "AD-192",
+   "topic": "No right to resign commission",
+   "kind": "CONDITION",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.16C(1)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "cfc1312400a4b5be"
+  },
+  {
+   "id": "AD-193",
+   "topic": "Not relieved before acceptance",
+   "kind": "CONDITION",
+   "modality": "MUST_NOT",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.16C(1)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "3f9c286969a7332a"
+  },
+  {
+   "id": "AD-194",
+   "topic": "Applying to withdraw accepted resignation",
+   "kind": "RIGHT",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.16C(2)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "122c5a5d6cd6a924"
+  },
+  {
+   "id": "AD-195",
+   "topic": "Discretion to allow withdrawal of resignation",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.16C(2)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "9cd2d6b7c156678c"
+  }
+ ]
+}

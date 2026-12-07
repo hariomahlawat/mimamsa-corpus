@@ -1,0 +1,209 @@
+{
+ "note": "Process measurement only. Agreement between two AI extractors is not evidence of legal correctness.",
+ "stage": "Limitation and jurisdiction",
+ "pairing": "shared evidence item and statement word overlap >= 0.3 (Jaccard), one-to-one",
+ "extractor_A": 127,
+ "extractor_B": 168,
+ "paired": 79,
+ "only_A": 48,
+ "only_B": 89,
+ "share_of_A_also_found_by_B": 0.622,
+ "share_of_B_also_found_by_A": 0.47,
+ "capture_recapture_estimate_of_distinct_statements": 270,
+ "capture_recapture_caveat": "Assumes independent extractors and equal difficulty; both false. Pairing misses reworded duplicates, which inflates the estimate; shared blind spots deflate it. Use as an indication that neither extraction is complete, not as a count.",
+ "within_pairs_agreement": {
+  "kind": 0.722,
+  "modality": 0.747,
+  "modality_basis": 0.924,
+  "verdict": 0.797
+ },
+ "provisions_cited": {
+  "A": 48,
+  "B": 48,
+  "both": 36,
+  "only_A": [
+   "r.130",
+   "r.164",
+   "r.22",
+   "r.39",
+   "s.103",
+   "s.19",
+   "s.20",
+   "s.302",
+   "s.37",
+   "s.45",
+   "s.519",
+   "s.53A"
+  ],
+  "only_B": [
+   "s.125",
+   "s.126",
+   "s.128",
+   "s.160",
+   "s.163",
+   "s.190",
+   "s.475",
+   "s.521",
+   "s.69",
+   "s.8",
+   "s.90",
+   "s.91"
+  ]
+ },
+ "judgments_cited": {
+  "A": 26,
+  "B": 24,
+  "both": 19,
+  "only_A": [
+   "hc-delhi-2022-w-p-c-1364-2022-dlhc010039982022-1-2022-02-03",
+   "hc-delhi-2023-w-p-c-15842-2023-dlhc010509862023-1-2023-12-11",
+   "hc-delhi-2026-w-p-c-12024-2026-dlhc010387012026-1-2026-08-19",
+   "hc-jkl-2018-crr-23-2015-jkhc020054302015-1-2018-11-16",
+   "hc-ph-2025-crwp-5492-2025-phhc010853712025-1-2025-09-12",
+   "sc-2013-union-of-india-ors-2013insc206",
+   "sc-2018-ex-sig-man-kanhaiya-kumar-2018insc13"
+  ],
+  "only_B": [
+   "sc-1961-major-e-g-barsy-1961insc177",
+   "sc-1972-delhi-special-police-establish-1972insc187",
+   "sc-2008-union-of-india-anr-2008insc437",
+   "sc-2012-union-of-india-ors-2012insc497",
+   "sc-2023-ex-sepoy-madan-prasad-2023insc656"
+  ]
+ },
+ "merged_candidates": 200,
+ "merged_from_two_extractors": 78,
+ "merged_with_open_disagreement": 29,
+ "held_back_failed_deterministic_checks": [
+  {
+   "origin": [
+    "A-005"
+   ],
+   "checks_failed": [
+    "D:VERDICT_MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND_INCONSISTENT_WITH_BASIS_STATUTE"
+   ]
+  },
+  {
+   "origin": [
+    "A-019"
+   ],
+   "checks_failed": [
+    "D:VERDICT_REGULATION_NOT_HELD_INCONSISTENT_WITH_BASIS_STATUTE"
+   ]
+  },
+  {
+   "origin": [
+    "A-029",
+    "B-044"
+   ],
+   "checks_failed": [
+    "W:MANUAL_WORDING_RUN_OF_9_WORDS"
+   ]
+  },
+  {
+   "origin": [
+    "A-097"
+   ],
+   "checks_failed": [
+    "D:INTERPRETS_ON_LAW_BASIS_NEEDS_FOLLOWS_OR_DIFFERENCE_VERDICT"
+   ]
+  },
+  {
+   "origin": [
+    "A-104"
+   ],
+   "checks_failed": [
+    "M:mml:aa:s124:n1"
+   ]
+  },
+  {
+   "origin": [
+    "A-119"
+   ],
+   "checks_failed": [
+    "W:MANUAL_WORDING_RUN_OF_9_WORDS"
+   ]
+  },
+  {
+   "origin": [
+    "B-021"
+   ],
+   "checks_failed": [
+    "D:VERDICT_MANUAL_WIDER_THAN_CITED_AUTHORITY_INCONSISTENT_WITH_BASIS_STATUTE"
+   ]
+  },
+  {
+   "origin": [
+    "B-026"
+   ],
+   "checks_failed": [
+    "D:VERDICT_CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED_INCONSISTENT_WITH_BASIS_STATUTE"
+   ]
+  },
+  {
+   "origin": [
+    "B-063"
+   ],
+   "checks_failed": [
+    "W:MANUAL_WORDING_RUN_OF_9_WORDS"
+   ]
+  },
+  {
+   "origin": [
+    "B-093"
+   ],
+   "checks_failed": [
+    "W:MANUAL_WORDING_RUN_OF_9_WORDS"
+   ]
+  },
+  {
+   "origin": [
+    "B-143"
+   ],
+   "checks_failed": [
+    "D:NO_OBLIGATION_WORD_IN_QUOTES",
+    "D:NO_PROHIBITION_WORD_IN_QUOTES"
+   ]
+  },
+  {
+   "origin": [
+    "B-152"
+   ],
+   "checks_failed": [
+    "M:mml:aa:s124:n1"
+   ]
+  },
+  {
+   "origin": [
+    "B-158"
+   ],
+   "checks_failed": [
+    "S:TOPIC_TOO_LONG"
+   ]
+  },
+  {
+   "origin": [
+    "B-162"
+   ],
+   "checks_failed": [
+    "D:NO_OBLIGATION_WORD_IN_QUOTES"
+   ]
+  },
+  {
+   "origin": [
+    "B-163"
+   ],
+   "checks_failed": [
+    "W:MANUAL_WORDING_RUN_OF_9_WORDS"
+   ]
+  },
+  {
+   "origin": [
+    "B-166"
+   ],
+   "checks_failed": [
+    "S:TOPIC_TOO_LONG"
+   ]
+  }
+ ]
+}

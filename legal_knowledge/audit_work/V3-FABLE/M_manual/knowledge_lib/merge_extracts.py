@@ -95,8 +95,17 @@ for i, c in enumerate(CA):
             continue
         keep, other = (c, d) if (pa and (not pb or weight(c) >= weight(d))) else (d, c)
         dis = {f: [c[f], d[f]] for f in ("modality", "modality_basis", "verdict") if c[f] != d[f]}
+        # links: keep the union, and record how many each extractor alone proposed (a link both proposed is marked both=True)
+        keep_is_c = keep is c
+        lk = {}
+        for src_c in (c, d):
+            for l in src_c.get("links") or []:
+                if isinstance(l, dict) and l.get("type") and l.get("target"):
+                    lk.setdefault((l["type"], l["target"]), set()).add("A" if src_c is c else "B")
+        if c.get("links") is not None or d.get("links") is not None:
+            keep = dict(keep); keep["links"] = [{"type": t, "target": g, "both": len(w) == 2} for (t, g), w in sorted(lk.items())]
         emit(keep, [c["id"], d["id"]], {"extractors": 2, "pair_similarity": round(sim, 2), "extractor_disagreement": dis or None,
-                                        "partner_failed_checks": (FB[d["id"]] if keep is c else FA[c["id"]]) or None})
+                                        "partner_failed_checks": (FB[d["id"]] if keep_is_c else FA[c["id"]]) or None})
     elif c["id"] in FA:
         held.append({"origin": [c["id"]], "checks_failed": FA[c["id"]]})
     else:

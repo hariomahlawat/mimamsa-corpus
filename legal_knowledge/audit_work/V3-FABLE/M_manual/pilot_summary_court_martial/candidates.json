@@ -2,8 +2,8 @@
  "note": "RESEARCH CANDIDATES, Git copy. Not legal advice, not legally reviewed, not authoritative. Statements appear only where they restate quoted public law; all manual-derived statements, notes and review-item wording are held in the private store and represented here by topic label and hash.",
  "stage": "SUMMARY_COURT_MARTIAL",
  "format": 2,
- "revision": 2,
- "private_file_sha256_16": "de2d4f78a1b067ef",
+ "revision": 3,
+ "private_file_sha256_16": "5cedfec435c4d261",
  "candidates": [
   {
    "id": "SC-001",
@@ -47,6 +47,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -90,6 +96,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -126,6 +138,17 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.116(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -151,6 +174,11 @@
      "src": "AA",
      "unit": "s.116(2)",
      "quote": "The proceedings shall be attended throughout by two other persons"
+    },
+    {
+     "src": "AA",
+     "unit": "s.116(2)",
+     "quote": "who shall be officers or junior commissioned officers or one of either"
     }
    ],
    "judicial": [
@@ -171,7 +199,22 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
-   "ai_review_flags": []
+   "state": "HUMAN_REVIEW_QUEUE",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": "EXAMINER_ADDITIONAL_FINDING",
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": [
+    {
+     "reviewer": "EXAMINER_examiner-claude",
+     "defect": "ACTOR_NOT_IN_TEXT",
+     "severity": "MEDIUM",
+     "confidence": null,
+     "explanation_sha256_16": "5fab456841037910",
+     "disposition": null
+    }
+   ]
   },
   {
    "id": "SC-005",
@@ -208,6 +251,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -250,6 +299,17 @@
     ]
    },
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "CONSEQUENCE_OF_BREACH_OF",
+     "target": "AA:s.116(2)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -287,6 +347,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -328,6 +394,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "RETIRED_DUPLICATE",
+   "legal_validation": "NONE",
+   "duplicate_of": "SC-153",
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -369,6 +441,12 @@
     ]
    },
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -411,14 +489,21 @@
    ],
    "extractors": 1,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "RETIRED_DUPLICATE",
+   "legal_validation": "NONE",
+   "duplicate_of": "SC-138",
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "OTHER",
      "severity": "LOW",
      "confidence": "HIGH",
-     "explanation_sha256_16": "8b38a64fa674dcd1"
+     "explanation_sha256_16": "8b38a64fa674dcd1",
+     "disposition": "RETIRED_AS_DUPLICATE"
     }
    ]
   },
@@ -466,13 +551,28 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "FLAGGED_OPEN",
+   "state": "HUMAN_REVIEW_QUEUE",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": "EXAMINER_ADDITIONAL_FINDING",
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "JUDGMENT_EFFECT",
      "severity": "LOW",
      "confidence": "HIGH",
-     "explanation_sha256_16": "1346d1b0436a5203"
+     "explanation_sha256_16": "1346d1b0436a5203",
+     "disposition": null
+    },
+    {
+     "reviewer": "EXAMINER_examiner-claude",
+     "defect": "JUDGMENT_EFFECT",
+     "severity": "MEDIUM",
+     "confidence": null,
+     "explanation_sha256_16": "d3d4dfbdf903fd3c",
+     "disposition": null
     }
    ]
   },
@@ -482,7 +582,7 @@
    "topic": "Commanding officer of unit of attachment",
    "modality": "INTERPRETS",
    "modality_basis": "JUDGMENT",
-   "verdict": "CONFIRMED_BY_JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
    "disclosure": "PUBLIC_LAW_STATEMENT",
    "statement": "The Supreme Court has held that the summary court-martial need not be held by the commanding officer of the accused's parent unit; the commanding officer of a unit to which the accused is attached, including attachment for the purpose of trial, is competent, provided sections 116 and 120 are otherwise observed.",
    "statement_sha256_16": "ef53f2552512c17c",
@@ -526,6 +626,17 @@
     ]
    },
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.120(3)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -537,7 +648,7 @@
    "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
    "disclosure": "PRIVATE_MANUAL_DERIVED",
    "statement": null,
-   "statement_sha256_16": "0017b1da12ca59ae",
+   "statement_sha256_16": "33e953b24c0ca053",
    "actor": "commanding officer",
    "time_limit": null,
    "form": null,
@@ -564,6 +675,18 @@
      "line": 1843,
      "quote": "not the only exception as found by the High Court and the finding that in",
      "effect": "QUALIFIES"
+    },
+    {
+     "doc_id": "sc-2016-union-of-india-ors-2016insc495",
+     "line": 1879,
+     "quote": "33. In the premises, we hold that it is not imperative that an SCM",
+     "effect": "HOLDS"
+    },
+    {
+     "doc_id": "sc-2016-union-of-india-ors-2016insc495",
+     "line": 1877,
+     "quote": "Note stood deleted on and with effect from 28.08.2001.",
+     "effect": "QUALIFIES"
     }
    ],
    "editorial_notes_cited": [],
@@ -575,14 +698,26 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.120(3)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "JUDGMENT_EFFECT",
      "severity": "LOW",
      "confidence": "MEDIUM",
-     "explanation_sha256_16": "b34483d188722a9d"
+     "explanation_sha256_16": "b34483d188722a9d",
+     "disposition": "ADDRESSED_BY_ACCEPTED_CORRECTION"
     }
    ]
   },
@@ -619,7 +754,22 @@
     ]
    },
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
-   "ai_review_flags": []
+   "state": "HUMAN_REVIEW_QUEUE",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": "EXAMINER_ADDITIONAL_FINDING",
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": [
+    {
+     "reviewer": "EXAMINER_examiner-claude",
+     "defect": "MISSING_CONTEXT",
+     "severity": "MEDIUM",
+     "confidence": null,
+     "explanation_sha256_16": "8b66c8fa2d3ff9f9",
+     "disposition": null
+    }
+   ]
   },
   {
    "id": "SC-015",
@@ -627,17 +777,23 @@
    "topic": "Navy or Air Force officer as commanding officer",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
-   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "verdict": "MANUAL_WIDER_THAN_CITED_AUTHORITY",
    "disclosure": "PRIVATE_MANUAL_DERIVED",
    "statement": null,
-   "statement_sha256_16": "c142ea57fa09ee03",
+   "statement_sha256_16": "14dea46dbec1881a",
    "actor": "Navy or Air Force officer",
    "time_limit": null,
    "form": null,
    "manual": [
     "mml:aa:s116:n1"
    ],
-   "authority": [],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.188",
+     "quote": "the expression ‘officer’, in relation to a person subject to the Act, includes a person holding a commission in the Indian Navy or the Air Force, when he is serving under any of the following conditions"
+    }
+   ],
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": null,
@@ -648,14 +804,26 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "PRESCRIBES_FOR",
+     "target": "AA:s.3(xviii)(f)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "VERDICT",
      "severity": "LOW",
      "confidence": "MEDIUM",
-     "explanation_sha256_16": "c46acc15bea8f14b"
+     "explanation_sha256_16": "c46acc15bea8f14b",
+     "disposition": "ADDRESSED_BY_ACCEPTED_CORRECTION"
     }
    ]
   },
@@ -695,6 +863,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -746,6 +920,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -788,6 +968,17 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.120(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -796,10 +987,10 @@
    "topic": "Manual description of triable ranks",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
-   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "verdict": "MANUAL_DIFFERS_FROM_STATUTE",
    "disclosure": "PRIVATE_MANUAL_DERIVED",
    "statement": null,
-   "statement_sha256_16": "fde944630a3fb756",
+   "statement_sha256_16": "87f2a3c5aba8190c",
    "actor": null,
    "time_limit": null,
    "form": null,
@@ -811,6 +1002,11 @@
      "src": "AA",
      "unit": "s.120(3)",
      "quote": "except an officer, junior commissioned officer or warrant officer"
+    },
+    {
+     "src": "AA",
+     "unit": "s.2(1)(i)",
+     "quote": "persons not otherwise subject to military law who, on active service, in camp, on the march or at any frontier post specified by the Central Government by notification in this behalf, are employed by, or are in the service of, or are followers of, or accompany any portion of, the regular Army"
     }
    ],
    "judicial": [],
@@ -828,14 +1024,21 @@
      "MANUAL_DIFFERS_FROM_STATUTE"
     ]
    },
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "VERDICT",
      "severity": "LOW",
      "confidence": "MEDIUM",
-     "explanation_sha256_16": "f321912b5b70bd03"
+     "explanation_sha256_16": "f321912b5b70bd03",
+     "disposition": "ADDRESSED_BY_ACCEPTED_CORRECTION"
     }
    ]
   },
@@ -847,8 +1050,8 @@
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "Unless there is grave reason for immediate action, or reference cannot be made without harm to discipline, the officer holding a summary court-martial is barred from trying, without first referring to the officer empowered to convene a district court-martial (on active service a summary general court-martial), an offence under section 34, 37 or 69 or an offence against himself.",
-   "statement_sha256_16": "85da0b08164f66c9",
+   "statement": "Where there is no grave reason for immediate action and reference can be made without detriment to discipline, the officer holding a summary court-martial must not try, without first referring to the officer empowered to convene a district court-martial (on active service a summary general court-martial), an offence under section 34, 37 or 69 or an offence against himself.",
+   "statement_sha256_16": "acfbf96a4241f560",
    "actor": "officer holding the trial (the court)",
    "time_limit": null,
    "form": null,
@@ -887,14 +1090,26 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.120(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "CONTRADICTING_LAW_IGNORED",
      "severity": "MEDIUM",
      "confidence": "HIGH",
-     "explanation_sha256_16": "61fe17347518bfa8"
+     "explanation_sha256_16": "61fe17347518bfa8",
+     "disposition": "ADDRESSED_BY_ACCEPTED_CORRECTION"
     }
    ]
   },
@@ -902,12 +1117,12 @@
    "id": "SC-021",
    "kind": "EXCEPTION",
    "topic": "Trial without reference in urgent cases",
-   "modality": "EXEMPTS",
+   "modality": "INTERPRETS",
    "modality_basis": "STATUTE",
-   "verdict": "FOLLOWS_FROM_STATUTE_TEXT",
+   "verdict": "STATUTE_RULE_DIFFERENCE",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "On the Act's wording the bar on trying the listed offences without reference applies only when two things are both true: there is no grave reason for immediate action, and reference is possible without detriment to discipline.",
-   "statement_sha256_16": "3c40963d324ece2c",
+   "statement": "On the Act's wording the bar on trying the listed offences without reference applies only when there is no grave reason for immediate action and reference can be made without detriment to discipline, so it lifts if either condition is absent. The proviso to Army Rule 22(3) is narrower: it lets the commanding officer order trial by summary court-martial without reference for such an offence only if he considers both that grave reason for immediate action exists and that reference cannot be made without detriment to discipline.",
+   "statement_sha256_16": "b049dea421d03071",
    "actor": "officer holding the trial",
    "time_limit": null,
    "form": null,
@@ -920,6 +1135,16 @@
      "src": "AA",
      "unit": "s.120(2)",
      "quote": "When there is no grave reason for immediate action and reference can without detriment to discipline be made"
+    },
+    {
+     "src": "AR",
+     "unit": "r.22(3)",
+     "quote": "Provided that the commanding officer shall not order trial by a summary court-martial without a reference to the officer empowered to convene a district court-martial or on active service a summary general court-martial for the trial of the alleged offender unless"
+    },
+    {
+     "src": "AR",
+     "unit": "r.22(3)",
+     "quote": "he considers that there is grave reason for immediate action and such reference cannot be made without detriment to discipline."
     }
    ],
    "judicial": [
@@ -931,7 +1156,7 @@
     }
    ],
    "editorial_notes_cited": [],
-   "review_item": null,
+   "review_item": "PRIVATE_TEXT:b8dfd9a54b376627",
    "has_private_note": true,
    "origin": [
     "A-21",
@@ -944,14 +1169,30 @@
      "EXEMPTS"
     ]
    },
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.120(2)"
+    },
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AR:r.22(3)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "CONTRADICTING_LAW_IGNORED",
      "severity": "HIGH",
      "confidence": "HIGH",
-     "explanation_sha256_16": "497b11d13927357d"
+     "explanation_sha256_16": "497b11d13927357d",
+     "disposition": "ADDRESSED_BY_ACCEPTED_CORRECTION"
     }
    ]
   },
@@ -963,8 +1204,8 @@
    "modality_basis": "JUDGMENT",
    "verdict": "CONFIRMED_BY_JUDGMENT",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "Where the facts alleged amount to an offence under section 34 and no grave reason for immediate action is shown, a summary court-martial held without reference is without jurisdiction and its decision is liable to be quashed, even if the charge was framed under a different section.",
-   "statement_sha256_16": "8f9fa34c27bea614",
+   "statement": "Where the facts alleged amount to an offence under section 34 and no grave reason for immediate action is shown, a summary court-martial held without reference is without jurisdiction and its decision is liable to be quashed.",
+   "statement_sha256_16": "40ea338f530628b7",
    "actor": null,
    "time_limit": null,
    "form": null,
@@ -1002,6 +1243,17 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "CONSEQUENCE_OF_BREACH_OF",
+     "target": "AA:s.120(2)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -1052,6 +1304,17 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "CONSEQUENCE_OF_BREACH_OF",
+     "target": "AA:s.120(2)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -1063,7 +1326,7 @@
    "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
    "disclosure": "PRIVATE_MANUAL_DERIVED",
    "statement": null,
-   "statement_sha256_16": "f63c4d405cab720f",
+   "statement_sha256_16": "f98dff85f38a9be5",
    "actor": null,
    "time_limit": null,
    "form": null,
@@ -1083,12 +1346,6 @@
      "line": 1591,
      "quote": "the offences as are directed against the officer holding the Court, may",
      "effect": "RESTATES"
-    },
-    {
-     "doc_id": "sc-2016-union-of-india-ors-2016insc495",
-     "line": 1636,
-     "quote": "where that officer could possibly \"be a judge in his own cause\", are also",
-     "effect": "RESTATES"
     }
    ],
    "editorial_notes_cited": [],
@@ -1100,6 +1357,17 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.120(2)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -1130,6 +1398,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -1160,6 +1434,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -1199,6 +1479,12 @@
     ]
    },
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -1230,6 +1516,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -1266,6 +1558,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -1296,6 +1594,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -1304,10 +1608,10 @@
    "topic": "Link to hearing of charge under rule 22",
    "modality": "INTERPRETS",
    "modality_basis": "JUDGMENT",
-   "verdict": "CONFIRMED_BY_JUDGMENT",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "The Supreme Court reads the reference requirement of section 120(2) together with the proviso to Army Rule 22(3), under which the commanding officer does not order trial by summary court-martial without reference unless the offence is one he can try without it or urgency exists.",
-   "statement_sha256_16": "940ffd01f0b7a5ca",
+   "statement": "The Supreme Court reads the reference requirement of s.120(2) as echoed in the proviso to Army Rule 22(3), under which the commanding officer does not order trial by summary court-martial without reference unless the offence is one he can try without reference, or he considers both that grave reason for immediate action exists and that reference cannot be made without detriment to discipline; the Court requires a case for not making the reference to be made out on the record.",
+   "statement_sha256_16": "92ae0d1f4a0e7303",
    "actor": "commanding officer",
    "time_limit": null,
    "form": null,
@@ -1317,6 +1621,21 @@
      "src": "AA",
      "unit": "s.120(2)",
      "quote": "shall not try without such reference"
+    },
+    {
+     "src": "AR",
+     "unit": "r.22(3)",
+     "quote": "Provided that the commanding officer shall not order trial by a summary court-martial without a reference to the officer empowered to convene a district court-martial or on active service a summary general court-martial for the trial of the alleged offender unless"
+    },
+    {
+     "src": "AR",
+     "unit": "r.22(3)",
+     "quote": "the offence is one which he can try by a summary court-martial without any reference to that officer; or"
+    },
+    {
+     "src": "AR",
+     "unit": "r.22(3)",
+     "quote": "he considers that there is grave reason for immediate action and such reference cannot be made without detriment to discipline."
     }
    ],
    "judicial": [
@@ -1324,13 +1643,13 @@
      "doc_id": "sc-2016-union-of-india-ors-2016insc495",
      "line": 1625,
      "quote": "23. The aforesaid provision in Section 120(2) requiring a reference",
-     "effect": "HOLDS"
+     "effect": "RESTATES"
     },
     {
      "doc_id": "sc-2016-union-of-india-ors-2016insc495",
-     "line": 1616,
-     "quote": "from sub Rule 2 of the Rule 22 which mandates that CO shall not dismiss",
-     "effect": "RESTATES"
+     "line": 1629,
+     "quote": "observed. A case for non-adherence to this requirement must be made",
+     "effect": "HOLDS"
     }
    ],
    "editorial_notes_cited": [],
@@ -1341,14 +1660,30 @@
    ],
    "extractors": 1,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AR:r.22(3)"
+    },
+    {
+     "type": "REQUIRES_APPROVAL_UNDER",
+     "target": "AA:s.120(2)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "CONDITION_OR_SCOPE",
      "severity": "MEDIUM",
      "confidence": "HIGH",
-     "explanation_sha256_16": "acdc0ca420e056fb"
+     "explanation_sha256_16": "acdc0ca420e056fb",
+     "disposition": "ADDRESSED_BY_ACCEPTED_CORRECTION"
     }
    ]
   },
@@ -1398,6 +1733,17 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.116(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -1406,7 +1752,7 @@
    "topic": "Recording reasons for holding summary court-martial",
    "modality": "INTERPRETS",
    "modality_basis": "JUDGMENT",
-   "verdict": "CONFIRMED_BY_JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
    "disclosure": "PUBLIC_LAW_STATEMENT",
    "statement": "The commanding officer's satisfaction that immediate action is needed has to be put in writing or be apparent from the record; the Supreme Court later clarified that this requirement operates for trials from 5 July 2016.",
    "statement_sha256_16": "20fb06a987151ec6",
@@ -1444,6 +1790,17 @@
     ]
    },
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AA:s.116(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -1452,7 +1809,7 @@
    "topic": "Delay between incident and summary trial",
    "modality": "CONSEQUENCE",
    "modality_basis": "JUDGMENT",
-   "verdict": "CONFIRMED_BY_JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
    "disclosure": "PUBLIC_LAW_STATEMENT",
    "statement": "In Randhir Singh the Supreme Court held the convening of a summary court-martial about nine months after the incident to be contrary to law, because the power is meant for situations needing immediate action.",
    "statement_sha256_16": "e2cc220a7c9d5ed8",
@@ -1484,6 +1841,17 @@
     ]
    },
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.116(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -1520,6 +1888,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "HUMAN_REVIEW_QUEUE",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": "RESOLVER_EXAMINER_DISAGREE",
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -1550,25 +1924,47 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
    "id": "SC-037",
    "kind": "PROCEDURE_STEP",
    "topic": "Warning for trial and its interval",
-   "modality": "INTERPRETS",
-   "modality_basis": "MANUAL_COMMENTARY",
-   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
-   "disclosure": "PRIVATE_MANUAL_DERIVED",
-   "statement": null,
-   "statement_sha256_16": "3531e1092d201ed8",
-   "actor": "an officer detailed for the purpose",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Before arraignment an officer must inform the accused of every charge on which he is to be tried and tell him that reasonable steps will be taken to procure the defence witnesses he names; at that time the officer gives him a copy of the charge-sheet, reads and explains the charges if necessary, and gives him a translation if he wants one in a language he understands.",
+   "statement_sha256_16": "527d7d4b52135bf2",
+   "actor": "an officer",
    "time_limit": null,
    "form": null,
    "manual": [
     "mml:p1:chIV:para104"
    ],
-   "authority": [],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.34(1)",
+     "quote": "The accused before he is arraigned shall be informed by an officer of every charge for which he is to be tried and also that, on his giving the names of witnesses whom he desires to call in his defence reasonable steps will be taken for procuring their attendance"
+    },
+    {
+     "src": "AR",
+     "unit": "r.34(2)",
+     "quote": "The officer at the time of so informing the accused shall give him a copy of the charge sheet and shall, if necessary, read and explain to him the charges brought against him."
+    },
+    {
+     "src": "AR",
+     "unit": "r.34(2)",
+     "quote": "If the accused desires to have it in a language which he understands, a translation thereof shall also be given to him."
+    }
+   ],
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": null,
@@ -1579,14 +1975,34 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "HUMAN_REVIEW_QUEUE",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": "EXAMINER_ADDITIONAL_FINDING",
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.111(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "VERDICT",
      "severity": "LOW",
      "confidence": "HIGH",
-     "explanation_sha256_16": "7cf3bc42def4cb95"
+     "explanation_sha256_16": "7cf3bc42def4cb95",
+     "disposition": "ADDRESSED_BY_ACCEPTED_CORRECTION"
+    },
+    {
+     "reviewer": "EXAMINER_examiner-claude",
+     "defect": "MANUAL_LIMB_LOST",
+     "severity": "MEDIUM",
+     "confidence": null,
+     "explanation_sha256_16": "b03a4c8df63d3df0",
+     "disposition": null
     }
    ]
   },
@@ -1598,15 +2014,21 @@
    "modality_basis": "JUDGMENT",
    "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "The Supreme Court has held the minimum interval in Army Rule 34 between informing the accused of the charges and arraignment to be mandatory, with non-observance vitiating the proceedings even where the accused pleaded guilty.",
-   "statement_sha256_16": "0992c3f13dca1ee1",
+   "statement": "In A.K. Pandey, a general court-martial case, the Supreme Court held the minimum interval in Army Rule 34 between informing the accused of the charges and arraignment to be mandatory, its breach vitiating the proceedings even where the accused pleaded guilty.",
+   "statement_sha256_16": "e37ab598e4b58e8a",
    "actor": null,
    "time_limit": null,
    "form": null,
    "manual": [
     "mml:p1:chIV:para104"
    ],
-   "authority": [],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.34(1)",
+     "quote": "The interval between his being so informed and his arraignment shall not be less that ninety-six hours or where the accused person is on active service less than twenty-four hours."
+    }
+   ],
    "judicial": [
     {
      "doc_id": "sc-2009-union-of-india-ors-2009insc1139",
@@ -1629,14 +2051,26 @@
    ],
    "extractors": 1,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "CONSEQUENCE_OF_BREACH_OF",
+     "target": "AR:r.34(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "QUOTE_CONTEXT",
      "severity": "MEDIUM",
      "confidence": "HIGH",
-     "explanation_sha256_16": "18bf869223cb8d6f"
+     "explanation_sha256_16": "18bf869223cb8d6f",
+     "disposition": "ADDRESSED_BY_ACCEPTED_CORRECTION"
     }
    ]
   },
@@ -1679,6 +2113,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -1706,6 +2146,11 @@
     {
      "src": "AR",
      "unit": "r.106(2)",
+     "quote": "but in any case where the court considers it material, the question and answer"
+    },
+    {
+     "src": "AR",
+     "unit": "r.106(2)",
      "quote": "shall be taken down verbatim."
     }
    ],
@@ -1720,6 +2165,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -1756,6 +2207,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -1766,8 +2223,8 @@
    "modality_basis": "RULE",
    "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "Evidence given in a language that the court or the accused does not follow has to be interpreted, and for that purpose the court either appoints an interpreter or itself takes the interpreter's oath or affirmation.",
-   "statement_sha256_16": "d0b8ba2dcf6e0c4a",
+   "statement": "Evidence given in a language that the court or the accused does not understand has to be interpreted, to the court, the attending officers or junior commissioned officers, or the accused as the case may be, into a language that it or he understands; for that purpose the court either appoints an interpreter or itself takes the interpreter's oath or affirmation.",
+   "statement_sha256_16": "f87acc66f9a3ef7f",
    "actor": "officer holding the trial (the court)",
    "time_limit": null,
    "form": null,
@@ -1780,6 +2237,16 @@
      "src": "AR",
      "unit": "r.107",
      "quote": "or the accused does not understand, that evidence shall interpreted to the court or officers or junior"
+    },
+    {
+     "src": "AR",
+     "unit": "r.107",
+     "quote": "commissioned officers attending the proceedings in accordance with sub-section (2) of section 116"
+    },
+    {
+     "src": "AR",
+     "unit": "r.107",
+     "quote": "or the accused as the case may be in a language which it or he does understand."
     },
     {
      "src": "AR",
@@ -1798,6 +2265,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -1840,6 +2313,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -1874,6 +2353,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -1912,18 +2397,24 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
    "id": "SC-046",
    "kind": "CONSEQUENCE",
    "topic": "Failure to swear the interpreter",
-   "modality": "INTERPRETS",
-   "modality_basis": "MANUAL_COMMENTARY",
-   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
-   "disclosure": "PRIVATE_MANUAL_DERIVED",
-   "statement": null,
-   "statement_sha256_16": "accf46de59c052fa",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Where a finding and sentence are otherwise valid, they are not invalid only because the interpreter was not sworn or affirmed; the rule does not relieve an officer of responsibility for wilful or negligent disregard of the Rules.",
+   "statement_sha256_16": "9555dfc4dff446a7",
    "actor": null,
    "time_limit": null,
    "form": null,
@@ -1936,6 +2427,16 @@
      "src": "AR",
      "unit": "r.109(2)",
      "quote": "After which the court, or some person empowered by it, shall administer to the"
+    },
+    {
+     "src": "AR",
+     "unit": "r.149",
+     "quote": "where any finding and sentence are otherwise valid they shall not be invalid by reason only of a failure to administer an oath or affirmation to the interpreter or shorthand writer"
+    },
+    {
+     "src": "AR",
+     "unit": "r.149",
+     "quote": "but nothing in this rule shall relieve an officer from any responsibility for any willful or negligent disregard of any of these rules."
     }
    ],
    "judicial": [],
@@ -1948,14 +2449,26 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "CONSEQUENCE_OF_BREACH_OF",
+     "target": "AR:r.109(2)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "UNIT",
      "severity": "MEDIUM",
      "confidence": "HIGH",
-     "explanation_sha256_16": "751d8ee24212be73"
+     "explanation_sha256_16": "751d8ee24212be73",
+     "disposition": "ADDRESSED_BY_ACCEPTED_CORRECTION"
     }
    ]
   },
@@ -1993,6 +2506,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -2030,6 +2549,17 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.109(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -2064,6 +2594,17 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.109(2)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -2074,8 +2615,8 @@
    "modality_basis": "RULE",
    "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "A summary court-martial can be sworn once to try any number of accused then before it, whether together or separately; where they are tried separately it takes one case and then the others in turn.",
-   "statement_sha256_16": "c4860e735c2cfe71",
+   "statement": "A summary court-martial can be sworn or affirmed once to try any number of accused then before it, whether they are to be tried together or separately.",
+   "statement_sha256_16": "520f524fd673c2ba",
    "actor": "officer holding the trial (the court)",
    "time_limit": null,
    "form": null,
@@ -2086,12 +2627,7 @@
     {
      "src": "AR",
      "unit": "r.110(1)",
-     "quote": "A summary court-martial may be sworn or affirmed at one time to try any number"
-    },
-    {
-     "src": "AR",
-     "unit": "r.110(2)",
-     "quote": "or affirmed, shall proceed with one case postponing the other cases and taking them"
+     "quote": "A summary court-martial may be sworn or affirmed at one time to try any number of accused persons then present before it whether those persons are to be tried collectively or separately."
     }
    ],
    "judicial": [],
@@ -2105,6 +2641,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -2125,6 +2667,11 @@
     {
      "src": "AR",
      "unit": "r.110(3)",
+     "quote": "Where several accused persons are tried separately upon charges arising out of the same transaction, the court may, if it considers it to be desirable in the interests of justice,"
+    },
+    {
+     "src": "AR",
+     "unit": "r.110(3)",
      "quote": "postpone consideration of any sentence to be awarded to any one or more such accused"
     }
    ],
@@ -2139,6 +2686,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -2175,6 +2728,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -2212,6 +2771,17 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AR:r.111(2)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -2234,6 +2804,11 @@
     {
      "src": "AR",
      "unit": "r.113(1)",
+     "quote": "At any time during the trial if it appears to the court that there is any mistake in the"
+    },
+    {
+     "src": "AR",
+     "unit": "r.113(1)",
      "quote": "name or description of the accused in the charge-sheet, it may amend the charge-sheet so"
     }
    ],
@@ -2248,6 +2823,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -2271,6 +2852,11 @@
     {
      "src": "AR",
      "unit": "r.113(2)",
+     "quote": "at any time before it has begun to examine the witnesses, that in the interests of justice any addition to, omission from, or"
+    },
+    {
+     "src": "AR",
+     "unit": "r.113(2)",
      "quote": "alteration in, the charge is required, it may amend such charge and may, after due notice to"
     },
     {
@@ -2290,6 +2876,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -2331,6 +2923,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -2368,6 +2966,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -2414,6 +3018,17 @@
     ]
    },
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "USES_FORM_FOR",
+     "target": "AR:r.115(2)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -2424,13 +3039,18 @@
    "modality_basis": "JUDGMENT",
    "verdict": "CONFIRMED_BY_JUDGMENT",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "High Courts have said that although the Rules do not require the accused to sign the record of his guilty plea, taking his signature is a desirable precaution that lends authenticity to the record.",
-   "statement_sha256_16": "9a12d77597f210a7",
+   "statement": "In an SCM case it found doubtful as a whole, the Delhi High Court observed that a Rule 115(2) compliance certificate written on a separate sheet could be prepared at any time and that this justified obtaining the accused's signature to authenticate the plea record; Rules 106 to 133 as held do not require that signature.",
+   "statement_sha256_16": "e29f6ef167e42d03",
    "actor": "officer holding the trial (the court)",
    "time_limit": null,
    "form": null,
    "manual": [],
    "authority": [
+    {
+     "src": "AR",
+     "unit": "r.115(2A)",
+     "quote": "(2) of this rule, shall be recorded by the court in the following manner:-"
+    },
     {
      "src": "AR",
      "unit": "r.125",
@@ -2440,9 +3060,15 @@
    "judicial": [
     {
      "doc_id": "hc-delhi-2008-lpa-254-2001-dlhc010168232001-1-2008-01-17",
+     "line": 541,
+     "quote": "Such like certificates can be prepared at any time.",
+     "effect": "QUALIFIES"
+    },
+    {
+     "doc_id": "hc-delhi-2008-lpa-254-2001-dlhc010168232001-1-2008-01-17",
      "line": 543,
      "quote": "justifies the need for obtaining the signatures of the accused viz.",
-     "effect": "HOLDS"
+     "effect": "QUALIFIES"
     }
    ],
    "editorial_notes_cited": [],
@@ -2453,14 +3079,21 @@
    ],
    "extractors": 1,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "JUDGMENT_EFFECT",
      "severity": "LOW",
      "confidence": "MEDIUM",
-     "explanation_sha256_16": "5bd94648cdf4f69c"
+     "explanation_sha256_16": "5bd94648cdf4f69c",
+     "disposition": "ADDRESSED_BY_ACCEPTED_CORRECTION"
     }
    ]
   },
@@ -2472,8 +3105,8 @@
    "modality_basis": "RULE",
    "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "Where the accused pleads guilty to some charges and not guilty to others in the same charge-sheet, the not-guilty charges are tried first and the guilty-plea charges are dealt with after findings on them.",
-   "statement_sha256_16": "84b1d918a05b3424",
+   "statement": "Where the accused pleads guilty to some charges and not guilty to others in the same charge-sheet, the not-guilty charges are tried first and the guilty-plea charges are dealt with after the findings on them, except that for alternative charges the same sub-rule gives the court a choice between two other courses.",
+   "statement_sha256_16": "938a069bf7321eca",
    "actor": "officer holding the trial",
    "time_limit": null,
    "form": null,
@@ -2488,8 +3121,8 @@
     },
     {
      "src": "AR",
-     "unit": "r.116(5)",
-     "quote": "in the same charge-sheet, the proceedings under sub-rules (2) and (3) shall take place when"
+     "unit": "r.116(1)",
+     "quote": "latter charges, and, after the finding of those charges, shall proceed with the charges on which a plea of “Guilty” has been entered"
     }
    ],
    "judicial": [],
@@ -2503,6 +3136,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -2526,6 +3165,11 @@
      "src": "AR",
      "unit": "r.116(1)",
      "quote": "either proceed with respect to all the charges as if the accused had not pleaded"
+    },
+    {
+     "src": "AR",
+     "unit": "r.116(1)",
+     "quote": "instead of trying him, record a finding upon any one of the alternative charges to which he has pleaded “Guilty”"
     }
    ],
    "judicial": [],
@@ -2539,6 +3183,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -2547,10 +3197,10 @@
    "topic": "Evidence after a guilty plea",
    "modality": "MUST",
    "modality_basis": "RULE",
-   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "After a guilty plea is recorded, the court reads the summary of evidence and annexes it, or if there is none takes enough evidence for it to fix sentence and for the reviewing officer to know the circumstances of the offence.",
-   "statement_sha256_16": "581693a710c4367c",
+   "statement": "After a guilty plea is recorded on a charge, if the trial does not proceed on any other charges, the court reads the summary of evidence and annexes it, or if there is none takes and records enough evidence for it to fix sentence and for the reviewing officer to know all the circumstances of the offence; evidence so taken is taken in the same way as on a plea of not guilty.",
+   "statement_sha256_16": "56460ceb01ee5b34",
    "actor": "officer holding the trial (the court)",
    "time_limit": null,
    "form": null,
@@ -2568,6 +3218,16 @@
      "src": "AR",
      "unit": "r.116(2)",
      "quote": "proceedings or if there is no such summary, shall take and record sufficient evidence to"
+    },
+    {
+     "src": "AR",
+     "unit": "r.116(2)",
+     "quote": "enable it to determine the sentence, and the reviewing officer to know all the circumstances"
+    },
+    {
+     "src": "AR",
+     "unit": "r.116(2)",
+     "quote": "The evidence shall be taken in like manner as is directed by these rules in case of a plea of “Not guilty”."
     }
    ],
    "judicial": [
@@ -2593,6 +3253,17 @@
     ]
    },
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.115(2)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -2639,6 +3310,17 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.116(2)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -2681,6 +3363,17 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AR:r.115(2)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -2714,6 +3407,17 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.116(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -2750,6 +3454,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -2791,6 +3501,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -2833,6 +3549,17 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.115(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -2880,7 +3607,22 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
-   "ai_review_flags": []
+   "state": "HUMAN_REVIEW_QUEUE",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": "EXAMINER_ADDITIONAL_FINDING",
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": [
+    {
+     "reviewer": "EXAMINER_examiner-claude",
+     "defect": "QUALIFIER_DROPPED",
+     "severity": "MEDIUM",
+     "confidence": null,
+     "explanation_sha256_16": "7b5d31f5a963a9b0",
+     "disposition": null
+    }
+   ]
   },
   {
    "id": "SC-070",
@@ -2916,6 +3658,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -2934,13 +3682,7 @@
    "manual": [
     "mml:ar:r118:n4"
    ],
-   "authority": [
-    {
-     "src": "AR",
-     "unit": "r.121(2)",
-     "quote": "guilty on the charge as laid, the court shall acquit the accused of that charge."
-    }
-   ],
+   "authority": [],
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "PRIVATE_TEXT:736636e9b1c74da7",
@@ -2951,14 +3693,21 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "UNIT",
      "severity": "LOW",
      "confidence": "HIGH",
-     "explanation_sha256_16": "58707d81fa1bee18"
+     "explanation_sha256_16": "58707d81fa1bee18",
+     "disposition": "ADDRESSED_BY_ACCEPTED_CORRECTION"
     }
    ]
   },
@@ -2996,6 +3745,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -3032,6 +3787,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -3055,7 +3816,7 @@
     {
      "src": "AR",
      "unit": "r.119",
-     "quote": "The court may, if it thinks it necessary"
+     "quote": "if it thinks it necessary in the interest of justice, call witnesses, in reply to the defence."
     }
    ],
    "judicial": [],
@@ -3069,6 +3830,17 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.118"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -3079,8 +3851,8 @@
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "At a trial for desertion, absence without leave, overstaying leave or not rejoining when warned for service, if the accused gives a sufficient or reasonable excuse and refers to a Government officer in support, the court has to write to that officer and adjourn until the reply comes.",
-   "statement_sha256_16": "95a531a9e04e076f",
+   "statement": "At a trial for desertion, absence without leave, overstaying leave or not rejoining when warned for service, if the accused states in defence a sufficient or reasonable excuse for his unauthorised absence and either refers in support to an officer in Government service or it appears that such an officer is likely to prove or disprove that statement, the court has to write to that officer and adjourn until his reply is received.",
+   "statement_sha256_16": "3e1c44e7ba321669",
    "actor": "officer holding the trial (the court)",
    "time_limit": null,
    "form": null,
@@ -3088,6 +3860,11 @@
     "mml:ar:r119:n2"
    ],
    "authority": [
+    {
+     "src": "AA",
+     "unit": "s.143(1)",
+     "quote": "states in his defence any sufficient or reasonable excuse for his unauthorised absence, and refers in support thereof to any officer in the service of the Government, or if it appears that any such officer is likely to prove or disprove the said statement in the defence"
+    },
     {
      "src": "AA",
      "unit": "s.143(1)",
@@ -3104,14 +3881,21 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "CONDITION_OR_SCOPE",
      "severity": "MEDIUM",
      "confidence": "HIGH",
-     "explanation_sha256_16": "cd5033758c1d3d00"
+     "explanation_sha256_16": "cd5033758c1d3d00",
+     "disposition": "ADDRESSED_BY_ACCEPTED_CORRECTION"
     }
    ]
   },
@@ -3149,6 +3933,17 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.118"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -3186,6 +3981,17 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.120"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -3206,6 +4012,11 @@
     {
      "src": "AR",
      "unit": "r.121(2)",
+     "quote": "the facts proved do not disclose the offence charged or any offence of which he might under the Act legally be found"
+    },
+    {
+     "src": "AR",
+     "unit": "r.121(2)",
      "quote": "guilty on the charge as laid, the court shall acquit the accused of that charge."
     }
    ],
@@ -3220,6 +4031,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -3261,6 +4078,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -3297,6 +4120,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -3338,6 +4167,17 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.121(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -3381,6 +4221,17 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.121(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -3418,6 +4269,17 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.123(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -3462,6 +4324,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -3511,6 +4379,17 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.120(4)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -3545,6 +4424,12 @@
      "line": 590,
      "quote": "the provisions of the Army Act. As such the said order of dismissal",
      "effect": "APPLIES"
+    },
+    {
+     "doc_id": "sc-2012-union-of-india-ors-2012insc497",
+     "line": 910,
+     "quote": "dismissal from the service as one of the punishments",
+     "effect": "APPLIES"
     }
    ],
    "editorial_notes_cited": [],
@@ -3556,6 +4441,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -3594,6 +4485,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "RETIRED_DUPLICATE",
+   "legal_validation": "NONE",
+   "duplicate_of": "SC-156",
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -3635,6 +4532,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -3672,6 +4575,17 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.124"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -3693,6 +4607,11 @@
     "mml:aa:s162:n5"
    ],
    "authority": [
+    {
+     "src": "AA",
+     "unit": "s.169(3)",
+     "quote": "In the case of a sentence of imprisonment for a period not exceeding three months"
+    },
     {
      "src": "AA",
      "unit": "s.169(3)",
@@ -3728,6 +4647,17 @@
     ]
    },
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.169(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -3772,6 +4702,12 @@
     ]
    },
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -3808,6 +4744,17 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.169(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -3839,6 +4786,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -3883,6 +4836,17 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "REQUIRES_APPROVAL_UNDER",
+     "target": "AA:s.182(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -3919,6 +4883,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -3955,14 +4925,21 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "CONTRADICTING_LAW_IGNORED",
      "severity": "LOW",
      "confidence": "MEDIUM",
-     "explanation_sha256_16": "8ddb398043d91ef1"
+     "explanation_sha256_16": "8ddb398043d91ef1",
+     "disposition": "ADDRESSED_BY_ACCEPTED_CORRECTION"
     }
    ]
   },
@@ -4000,6 +4977,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -4036,6 +5019,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -4073,6 +5062,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -4123,6 +5118,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -4163,6 +5164,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -4212,6 +5219,17 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "CONSEQUENCE_OF_BREACH_OF",
+     "target": "AR:r.129"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -4222,8 +5240,8 @@
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "The finding and sentence of a summary court-martial need no confirmation and, apart from the case of a junior officer under section 161(2), can be carried out at once.",
-   "statement_sha256_16": "3b7826d79ee6cfdc",
+   "statement": "The finding and sentence of a summary court-martial need no confirmation and may be carried out at once, except that where the officer holding the trial has less than five years' service a sentence is not carried out, other than on active service, until an officer commanding not less than a brigade has approved it.",
+   "statement_sha256_16": "19c292c6c5014998",
    "actor": null,
    "time_limit": null,
    "form": null,
@@ -4237,6 +5255,11 @@
      "src": "AA",
      "unit": "s.161(1)",
      "quote": "the finding and sentence of a summary court-martial shall not require to be confirmed, but may be carried out forthwith"
+    },
+    {
+     "src": "AA",
+     "unit": "s.161(2)",
+     "quote": "he shall not, except on active service, carry into effect any sentence until it has received the approval"
     }
    ],
    "judicial": [
@@ -4262,14 +5285,21 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "OTHER",
      "severity": "LOW",
      "confidence": "MEDIUM",
-     "explanation_sha256_16": "5e906b1bc1837e6f"
+     "explanation_sha256_16": "5e906b1bc1837e6f",
+     "disposition": "ADDRESSED_BY_ACCEPTED_CORRECTION"
     }
    ]
   },
@@ -4313,6 +5343,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -4356,6 +5392,17 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.161(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -4367,7 +5414,7 @@
    "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
    "disclosure": "PRIVATE_MANUAL_DERIVED",
    "statement": null,
-   "statement_sha256_16": "9feaf33aeaca9d9c",
+   "statement_sha256_16": "7d7420d211203d8c",
    "actor": "officer commanding not less than a brigade",
    "time_limit": null,
    "form": null,
@@ -4379,6 +5426,16 @@
      "src": "AA",
      "unit": "s.161(2)",
      "quote": "until it has received the approval of an officer commanding not less than a brigade"
+    },
+    {
+     "src": "AA",
+     "unit": "s.162",
+     "quote": "set aside the proceedings or reduce the sentence to any other sentence which the court might have passed"
+    },
+    {
+     "src": "AA",
+     "unit": "s.179(b)",
+     "quote": "mitigate the punishment awarded"
     }
    ],
    "judicial": [],
@@ -4391,14 +5448,21 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "CONTRADICTING_LAW_IGNORED",
      "severity": "MEDIUM",
      "confidence": "MEDIUM",
-     "explanation_sha256_16": "29f68dcf676ff253"
+     "explanation_sha256_16": "29f68dcf676ff253",
+     "disposition": "ADDRESSED_BY_ACCEPTED_CORRECTION"
     }
    ]
   },
@@ -4435,6 +5499,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -4472,6 +5542,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -4493,7 +5569,7 @@
    "authority": [
     {
      "src": "AA",
-     "unit": "s.188",
+     "unit": "s.188(b)",
      "quote": "the offender shall also be committed to prison or military custody for the unexpired portion of the previous sentence, but both sentences shall run concurrently"
     }
    ],
@@ -4507,14 +5583,21 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "UNIT",
      "severity": "LOW",
      "confidence": "HIGH",
-     "explanation_sha256_16": "d80b0185127f1e54"
+     "explanation_sha256_16": "d80b0185127f1e54",
+     "disposition": "ADDRESSED_BY_ACCEPTED_CORRECTION"
     }
    ]
   },
@@ -4565,6 +5648,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -4620,6 +5709,17 @@
     ]
    },
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.131"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -4675,6 +5775,12 @@
     ]
    },
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -4725,6 +5831,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -4767,6 +5879,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -4823,6 +5941,17 @@
     ]
    },
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.162"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -4831,7 +5960,7 @@
    "topic": "Countersignature on review",
    "modality": "SHOULD",
    "modality_basis": "MANUAL_ADVICE",
-   "verdict": "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
    "disclosure": "PRIVATE_MANUAL_DERIVED",
    "statement": null,
    "statement_sha256_16": "770fad83f9928455",
@@ -4842,13 +5971,7 @@
     "mml:p1:chIV:para113",
     "mml:aa:s162:n4"
    ],
-   "authority": [
-    {
-     "src": "AA",
-     "unit": "s.162",
-     "quote": "set aside the proceedings or reduce the sentence to any other sentence which the court might have passed"
-    }
-   ],
+   "authority": [],
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": null,
@@ -4865,6 +5988,12 @@
     ]
    },
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -4875,8 +6004,8 @@
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "Where a sentence that needs no confirmation is found invalid, the authority that could have commuted the punishment under section 179 may pass a valid sentence, which cannot be higher in scale or greater than the one replaced.",
-   "statement_sha256_16": "592eb56fd9f7bbae",
+   "statement": "Where a sentence passed by a court-martial that needs no confirmation is found for any reason to be invalid, and it is not a sentence passed on a finding substituted under s.163(1), the authority that would have had power under s.179 to commute the punishment may pass a valid sentence.",
+   "statement_sha256_16": "99d88cd432f3173d",
    "actor": "authority under s.179",
    "time_limit": null,
    "form": null,
@@ -4888,12 +6017,12 @@
     {
      "src": "AA",
      "unit": "s.163(2)",
-     "quote": "is found for any reason to be invalid, the authority referred to in sub-section (1) may pass a valid sentence"
+     "quote": "not being a sentence passed in pursuance of a new finding substituted under sub-section (1), is found for any reason to be invalid, the authority referred to in sub-section (1) may pass a valid sentence"
     },
     {
      "src": "AA",
-     "unit": "s.163(3)",
-     "quote": "shall not be higher in the scale of punishments than, or in excess of, the punishment awarded by, the sentence for which a new sentence is substituted"
+     "unit": "s.163(1)",
+     "quote": "the authority which would have had power under section 179 to commute the punishment awarded by the sentence"
     }
    ],
    "judicial": [],
@@ -4905,14 +6034,21 @@
    ],
    "extractors": 1,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "CONDITION_OR_SCOPE",
      "severity": "LOW",
      "confidence": "HIGH",
-     "explanation_sha256_16": "6a72d622ed87fa8a"
+     "explanation_sha256_16": "6a72d622ed87fa8a",
+     "disposition": "ADDRESSED_BY_ACCEPTED_CORRECTION"
     }
    ]
   },
@@ -4961,7 +6097,22 @@
     ]
    },
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
-   "ai_review_flags": []
+   "state": "HUMAN_REVIEW_QUEUE",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": "EXAMINER_ADDITIONAL_FINDING",
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": [
+    {
+     "reviewer": "EXAMINER_examiner-claude",
+     "defect": "VERDICT_OVERCLAIM",
+     "severity": "MEDIUM",
+     "confidence": null,
+     "explanation_sha256_16": "45d2f19bcf999726",
+     "disposition": null
+    }
+   ]
   },
   {
    "id": "SC-119",
@@ -4982,6 +6133,11 @@
      "src": "AA",
      "unit": "s.163(1)",
      "quote": "may substitute a new finding and pass a sentence for the offence specified or involved in such finding"
+    },
+    {
+     "src": "AA",
+     "unit": "s.163(1)",
+     "quote": "Provided that no such substitution shall be made unless such finding could have been validly made by the court-martial on the charge and unless it appears that the court-martial must have been satisfied of the facts establishing the said offence"
     }
    ],
    "judicial": [],
@@ -4994,6 +6150,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -5032,6 +6194,12 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -5040,10 +6208,10 @@
    "topic": "Military custody directed on review",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
-   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
    "disclosure": "PRIVATE_MANUAL_DERIVED",
    "statement": null,
-   "statement_sha256_16": "634f41727f399878",
+   "statement_sha256_16": "67e91416371716f4",
    "actor": "reviewing officer",
    "time_limit": null,
    "form": null,
@@ -5055,11 +6223,26 @@
      "src": "AA",
      "unit": "s.169(1)",
      "quote": "in case of a summary court-martial the officer holding the Court or such other officer as may be prescribed"
+    },
+    {
+     "src": "AA",
+     "unit": "s.169(3)",
+     "quote": "In the case of a sentence of imprisonment for a period not exceeding three months"
+    },
+    {
+     "src": "AA",
+     "unit": "s.169(3)",
+     "quote": "the appropriate officer under sub-section (1) may direct that the sentence shall be carried out"
+    },
+    {
+     "src": "AR",
+     "unit": "r.203",
+     "quote": "in the case of a sentence which does not require confirmation, any higher authority to the officer holding the trial"
     }
    ],
    "judicial": [],
    "editorial_notes_cited": [],
-   "review_item": "PRIVATE_TEXT:8f1c580e91df088c",
+   "review_item": "PRIVATE_TEXT:e9f795425a9d087d",
    "has_private_note": true,
    "origin": [
     "A-133",
@@ -5072,14 +6255,26 @@
      "MANUAL_INTERPRETATION_STATUTE_SILENT"
     ]
    },
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "PRESCRIBES_FOR",
+     "target": "AA:s.169(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "VERDICT",
      "severity": "MEDIUM",
      "confidence": "MEDIUM",
-     "explanation_sha256_16": "3997208833df0bdd"
+     "explanation_sha256_16": "3997208833df0bdd",
+     "disposition": "ADDRESSED_BY_ACCEPTED_CORRECTION"
     }
    ]
   },
@@ -5087,12 +6282,12 @@
    "id": "SC-122",
    "kind": "DEFINITION",
    "topic": "Prescribed officer and area commands",
-   "modality": "INTERPRETS",
-   "modality_basis": "MANUAL_COMMENTARY",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
    "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
    "disclosure": "PRIVATE_MANUAL_DERIVED",
    "statement": null,
-   "statement_sha256_16": "f93df3745f960d53",
+   "statement_sha256_16": "ad59639f0a970dfd",
    "actor": null,
    "time_limit": null,
    "form": null,
@@ -5103,9 +6298,14 @@
    ],
    "authority": [
     {
-     "src": "AA",
-     "unit": "s.162",
-     "quote": "or to the prescribed officer"
+     "src": "AR",
+     "unit": "r.200",
+     "quote": "The prescribed officer for the purposes of section 162 shall, whenever any division or brigade is temporarily withdrawn from its territorial area, be the officer, not being below the rank of field officer commanding the corresponding divisional or brigade area, within which the trial is held;"
+    },
+    {
+     "src": "AR",
+     "unit": "r.200",
+     "quote": "Provided that, when the officer who held the trial is himself the commander of such area, he shall forward the proceedings to superior authority."
     }
    ],
    "judicial": [],
@@ -5119,19 +6319,30 @@
    "extractors": 2,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "PRESCRIBES_FOR",
+     "target": "AA:s.162"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
    "id": "SC-123",
    "kind": "PROCEDURE_STEP",
    "topic": "Return and preservation of proceedings",
-   "modality": "DEFINES",
+   "modality": "MUST",
    "modality_basis": "RULE",
    "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "After review the proceedings go back to the accused's corps for preservation; the manual gives the period as at least three years.",
-   "statement_sha256_16": "dc191cf1f388453a",
-   "actor": "reviewing officer",
+   "statement": "After review the proceedings of a summary court-martial are returned to the accused's corps, and they must be preserved for not less than three years with the records of the corps or department to which the accused belonged.",
+   "statement_sha256_16": "6402c9b7c9de11cd",
+   "actor": "reviewing officer (return); corps or department of the accused (preservation)",
    "time_limit": "preserved for not less than three years",
    "form": null,
    "manual": [
@@ -5142,7 +6353,12 @@
     {
      "src": "AR",
      "unit": "r.133",
-     "quote": "review by him, they will be returned to the accused person’s corps for preservation in accordance"
+     "quote": "to the officer authorised to deal with them in pursuance of section 162. After review by him, they will be returned to the accused person’s corps for preservation"
+    },
+    {
+     "src": "AR",
+     "unit": "r.146(2)",
+     "quote": "The proceedings of a summary court-martial shall be preserved for not less than three years, with the records of the corps or department to which the accused belonged."
     }
    ],
    "judicial": [],
@@ -5164,14 +6380,26 @@
      "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
     ]
    },
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AA:s.162"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "UNIT",
      "severity": "MEDIUM",
      "confidence": "HIGH",
-     "explanation_sha256_16": "c338c36609b8f885"
+     "explanation_sha256_16": "c338c36609b8f885",
+     "disposition": "ADDRESSED_BY_ACCEPTED_CORRECTION"
     }
    ]
   },
@@ -5183,8 +6411,8 @@
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "The Central Government, the Chief of the Army Staff or a prescribed officer may annul the proceedings of any court-martial as illegal or unjust.",
-   "statement_sha256_16": "c1f109f0cdd94edf",
+   "statement": "The Central Government, the Chief of the Army Staff or a prescribed officer may annul the proceedings of any court-martial as illegal or unjust; Army Rule 202 prescribes that officer only by reference to proceedings confirmed by him or by a person under his command.",
+   "statement_sha256_16": "794762f704fbd502",
    "actor": "Central Government; Chief of the Army Staff; prescribed officer",
    "time_limit": null,
    "form": null,
@@ -5194,11 +6422,16 @@
      "src": "AA",
      "unit": "s.165",
      "quote": "may annul the proceedings of any court-martial on the ground that they are illegal or unjust"
+    },
+    {
+     "src": "AR",
+     "unit": "r.202",
+     "quote": "in respect of proceedings confirmed by him or by a person under his command"
     }
    ],
    "judicial": [],
    "editorial_notes_cited": [],
-   "review_item": "PRIVATE_TEXT:16e1860a951d3920",
+   "review_item": "PRIVATE_TEXT:f840012c5507bb24",
    "has_private_note": true,
    "origin": [
     "A-136",
@@ -5206,14 +6439,26 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "PRESCRIBES_FOR",
+     "target": "AA:s.165"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "CONTRADICTING_LAW_IGNORED",
      "severity": "LOW",
      "confidence": "LOW",
-     "explanation_sha256_16": "3246e74f90c81fdd"
+     "explanation_sha256_16": "3246e74f90c81fdd",
+     "disposition": "ADDRESSED_BY_ACCEPTED_CORRECTION"
     }
    ]
   },
@@ -5258,6 +6503,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "RETIRED_DUPLICATE",
+   "legal_validation": "NONE",
+   "duplicate_of": "SC-002",
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -5299,14 +6550,21 @@
    ],
    "extractors": 1,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "RETIRED_DUPLICATE",
+   "legal_validation": "NONE",
+   "duplicate_of": "SC-007",
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "BASIS",
      "severity": "LOW",
      "confidence": "MEDIUM",
-     "explanation_sha256_16": "3385f824cbdd7ecc"
+     "explanation_sha256_16": "3385f824cbdd7ecc",
+     "disposition": "RETIRED_AS_DUPLICATE"
     }
    ]
   },
@@ -5343,14 +6601,21 @@
    ],
    "extractors": 1,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "RETIRED_DUPLICATE",
+   "legal_validation": "NONE",
+   "duplicate_of": "SC-018",
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "MODALITY",
      "severity": "LOW",
      "confidence": "MEDIUM",
-     "explanation_sha256_16": "ebad732b71fe4d34"
+     "explanation_sha256_16": "ebad732b71fe4d34",
+     "disposition": "RETIRED_AS_DUPLICATE"
     }
    ]
   },
@@ -5388,6 +6653,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -5396,10 +6667,10 @@
    "topic": "Manual's test for trial without reference",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
-   "verdict": "MANUAL_DIFFERS_FROM_STATUTE",
+   "verdict": "STATUTE_RULE_DIFFERENCE",
    "disclosure": "PRIVATE_MANUAL_DERIVED",
    "statement": null,
-   "statement_sha256_16": "02885f62d38e4672",
+   "statement_sha256_16": "c40ba9b9e1679125",
    "actor": "officer holding the trial",
    "time_limit": null,
    "form": null,
@@ -5412,6 +6683,11 @@
      "src": "AA",
      "unit": "s.120(2)",
      "quote": "When there is no grave reason for immediate action and reference can without detriment to discipline be made"
+    },
+    {
+     "src": "AR",
+     "unit": "r.22(3)",
+     "quote": "he considers that there is grave reason for immediate action and such reference cannot be made without detriment to discipline."
     }
    ],
    "judicial": [],
@@ -5423,14 +6699,21 @@
    ],
    "extractors": 1,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "VERDICT",
      "severity": "MEDIUM",
      "confidence": "HIGH",
-     "explanation_sha256_16": "3f2a8d2a4c9a678c"
+     "explanation_sha256_16": "3f2a8d2a4c9a678c",
+     "disposition": "ADDRESSED_BY_ACCEPTED_CORRECTION"
     }
    ]
   },
@@ -5475,6 +6758,17 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "CONSEQUENCE_OF_BREACH_OF",
+     "target": "AA:s.120(2)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -5515,7 +6809,27 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
-   "ai_review_flags": []
+   "state": "HUMAN_REVIEW_QUEUE",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": "EXAMINER_ADDITIONAL_FINDING",
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.120(2)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": [
+    {
+     "reviewer": "EXAMINER_examiner-claude",
+     "defect": "SCOPE",
+     "severity": "MEDIUM",
+     "confidence": null,
+     "explanation_sha256_16": "2730f785e70ad8dd",
+     "disposition": null
+    }
+   ]
   },
   {
    "id": "SC-132",
@@ -5556,14 +6870,21 @@
    ],
    "extractors": 1,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "RETIRED_DUPLICATE",
+   "legal_validation": "NONE",
+   "duplicate_of": "SC-024",
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "JUDGMENT_EFFECT",
      "severity": "MEDIUM",
      "confidence": "HIGH",
-     "explanation_sha256_16": "ac54aa5bcf8ce5ea"
+     "explanation_sha256_16": "ac54aa5bcf8ce5ea",
+     "disposition": "RETIRED_AS_DUPLICATE"
     }
    ]
   },
@@ -5600,6 +6921,17 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.120(2)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -5630,6 +6962,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -5672,6 +7010,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -5722,6 +7066,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "HUMAN_REVIEW_QUEUE",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": "RESOLVER_EXAMINER_DISAGREE",
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -5762,6 +7112,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -5790,13 +7146,13 @@
    ],
    "judicial": [
     {
-     "doc_id": "sc-1988-ranjit-thakur-1987insc285",
+     "doc_id": "sc-1987-ranjit-thakur-1987insc285",
      "line": 481,
      "quote": "is an infirmity which goes to the root of the jurisdiction and without",
      "effect": "HOLDS"
     },
     {
-     "doc_id": "sc-1988-ranjit-thakur-1987insc285",
+     "doc_id": "sc-1987-ranjit-thakur-1987insc285",
      "line": 517,
      "quote": "consequence that the proceedings of the Summary Court-Martial are",
      "effect": "HOLDS"
@@ -5811,25 +7167,42 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "CONSEQUENCE_OF_BREACH_OF",
+     "target": "AA:s.130(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
    "id": "SC-139",
    "kind": "DUTY",
    "topic": "Interval between warning and arraignment",
-   "modality": "INTERPRETS",
-   "modality_basis": "JUDGMENT",
-   "verdict": "CONFIRMED_BY_JUDGMENT",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "The accused is to be told of the charges at least ninety-six hours before arraignment, or twenty-four hours on active service; the Allahabad High Court has applied the ninety-six hour interval to an SCM.",
-   "statement_sha256_16": "2463830f402c8a5d",
+   "statement": "The interval between informing the accused of the charges and his arraignment must be not less than ninety-six hours, or twenty-four hours where he is on active service; the Allahabad High Court has applied this interval to a summary court-martial.",
+   "statement_sha256_16": "beb257a3e5121a91",
    "actor": "an officer",
    "time_limit": "not less than 96 hours before arraignment; 24 hours on active service",
    "form": null,
    "manual": [
     "mml:p1:chIV:para104"
    ],
-   "authority": [],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.34(1)",
+     "quote": "The interval between his being so informed and his arraignment shall not be less that ninety-six hours or where the accused person is on active service less than twenty-four hours."
+    }
+   ],
    "judicial": [
     {
      "doc_id": "hc-allahabad-2025-wria-12446-2024-uphc020867392024-1-2025-01-02",
@@ -5846,14 +7219,26 @@
    ],
    "extractors": 1,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "TIME_LIMIT_FOR",
+     "target": "AR:r.111(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "BASIS",
      "severity": "MEDIUM",
      "confidence": "HIGH",
-     "explanation_sha256_16": "2dbdc612d56665f6"
+     "explanation_sha256_16": "2dbdc612d56665f6",
+     "disposition": "ADDRESSED_BY_ACCEPTED_CORRECTION"
     }
    ]
   },
@@ -5890,6 +7275,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -5919,6 +7310,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -5955,6 +7352,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "RETIRED_DUPLICATE",
+   "legal_validation": "NONE",
+   "duplicate_of": "SC-042",
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -5991,6 +7394,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "HUMAN_REVIEW_QUEUE",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": "RESOLVER_EXAMINER_DISAGREE",
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -6024,6 +7433,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -6060,6 +7475,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -6096,6 +7517,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "RETIRED_DUPLICATE",
+   "legal_validation": "NONE",
+   "duplicate_of": "SC-055",
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -6135,14 +7562,21 @@
    ],
    "extractors": 1,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "RETIRED_DUPLICATE",
+   "legal_validation": "NONE",
+   "duplicate_of": "SC-059",
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "JUDGMENT_EFFECT",
      "severity": "LOW",
      "confidence": "MEDIUM",
-     "explanation_sha256_16": "87d13e309bba1484"
+     "explanation_sha256_16": "87d13e309bba1484",
+     "disposition": "RETIRED_AS_DUPLICATE"
     }
    ]
   },
@@ -6177,6 +7611,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "RETIRED_DUPLICATE",
+   "legal_validation": "NONE",
+   "duplicate_of": "SC-063",
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -6213,6 +7653,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "RETIRED_DUPLICATE",
+   "legal_validation": "NONE",
+   "duplicate_of": "SC-068",
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -6248,6 +7694,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "RETIRED_DUPLICATE",
+   "legal_validation": "NONE",
+   "duplicate_of": "SC-068",
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -6280,14 +7732,21 @@
    ],
    "extractors": 1,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "RETIRED_DUPLICATE",
+   "legal_validation": "NONE",
+   "duplicate_of": "SC-069",
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "VERDICT",
      "severity": "MEDIUM",
      "confidence": "MEDIUM",
-     "explanation_sha256_16": "4f8d7a9a35d59cd3"
+     "explanation_sha256_16": "4f8d7a9a35d59cd3",
+     "disposition": "RETIRED_AS_DUPLICATE"
     }
    ]
   },
@@ -6324,6 +7783,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -6348,6 +7813,11 @@
      "src": "AR",
      "unit": "r.127(1)",
      "quote": "may clear the court to consider the evidence"
+    },
+    {
+     "src": "AR",
+     "unit": "r.127(1)",
+     "quote": "consult with the officers or junior commissioned officers, attending the trial."
     }
    ],
    "judicial": [],
@@ -6360,6 +7830,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -6395,6 +7871,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -6442,14 +7924,21 @@
    ],
    "extractors": 1,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "RETIRED_DUPLICATE",
+   "legal_validation": "NONE",
+   "duplicate_of": "SC-086",
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "JUDGMENT_EFFECT",
      "severity": "LOW",
      "confidence": "MEDIUM",
-     "explanation_sha256_16": "b25a28dd39ab45bf"
+     "explanation_sha256_16": "b25a28dd39ab45bf",
+     "disposition": "RETIRED_AS_DUPLICATE"
     }
    ]
   },
@@ -6489,6 +7978,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -6518,6 +8013,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "RETIRED_DUPLICATE",
+   "legal_validation": "NONE",
+   "duplicate_of": "SC-093",
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -6554,6 +8055,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -6590,6 +8097,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -6625,6 +8138,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "RETIRED_DUPLICATE",
+   "legal_validation": "NONE",
+   "duplicate_of": "SC-101",
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -6665,6 +8184,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "RETIRED_DUPLICATE",
+   "legal_validation": "NONE",
+   "duplicate_of": "SC-101",
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -6700,6 +8225,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -6740,6 +8271,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -6776,6 +8313,12 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "RETIRED_DUPLICATE",
+   "legal_validation": "NONE",
+   "duplicate_of": "SC-104",
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -6819,14 +8362,21 @@
    ],
    "extractors": 1,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "RETIRED_DUPLICATE",
+   "legal_validation": "NONE",
+   "duplicate_of": "SC-113",
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "MODALITY",
      "severity": "LOW",
      "confidence": "HIGH",
-     "explanation_sha256_16": "e512fc1dc4e968f8"
+     "explanation_sha256_16": "e512fc1dc4e968f8",
+     "disposition": "RETIRED_AS_DUPLICATE"
     }
    ]
   },
@@ -6838,8 +8388,8 @@
    "modality_basis": "JUDGMENT",
    "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "The Supreme Court has read s.162 as requiring reasons to be recorded when SCM proceedings are set aside or the sentence is reduced, and not otherwise.",
-   "statement_sha256_16": "c6bbf0a2c6cbbb52",
+   "statement": "In a Constitution Bench decision on confirmation of a general court-martial, the Supreme Court reasoned from s.162 that reasons have to be recorded only where the proceedings of a summary court-martial are set aside or the sentence reduced, and used that inference to hold that a confirming authority need not give reasons.",
+   "statement_sha256_16": "77a68d6e7bd6f5af",
    "actor": "reviewing officer",
    "time_limit": null,
    "form": null,
@@ -6856,7 +8406,7 @@
      "doc_id": "sc-1990-s-n-mukherjee-1990insc257",
      "line": 1695,
      "quote": "that reasons have to be recorded only in cases where the proceedings",
-     "effect": "HOLDS"
+     "effect": "RESTATES"
     }
    ],
    "editorial_notes_cited": [],
@@ -6867,14 +8417,21 @@
    ],
    "extractors": 1,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "JUDGMENT_EFFECT",
      "severity": "MEDIUM",
      "confidence": "HIGH",
-     "explanation_sha256_16": "d942f5156927457b"
+     "explanation_sha256_16": "d942f5156927457b",
+     "disposition": "ADDRESSED_BY_ACCEPTED_CORRECTION"
     }
    ]
   },
@@ -6909,6 +8466,17 @@
    "extractors": 1,
    "extractor_disagreement": null,
    "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.163(2)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": []
   },
   {
@@ -6917,40 +8485,758 @@
    "topic": "Petition against a summary court-martial",
    "modality": "MAY",
    "modality_basis": "STATUTE",
-   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "verdict": "STATUTE_RULE_DIFFERENCE",
    "disclosure": "PRIVATE_MANUAL_DERIVED",
    "statement": null,
-   "statement_sha256_16": "ee8647e6ffa81ce9",
+   "statement_sha256_16": "76b046c8f5853399",
    "actor": "person tried",
    "time_limit": null,
    "form": null,
-   "manual": [],
+   "manual": [
+    "mml:aa:s164:n3"
+   ],
    "authority": [
     {
      "src": "AA",
-     "unit": "s.164(1)",
-     "quote": "Any person subject to this Act who considers himself aggrieved by any order passed by any court-martial may present a petition"
+     "unit": "s.164(2)",
+     "quote": "Any person subject to this Act who considers himself aggrieved by a finding or sentence of any court-martial which has been confirmed, may present a petition to the Central Government"
+    },
+    {
+     "src": "AR",
+     "unit": "r.201",
+     "quote": "in the case of summary court-martial any officer superior in command to the officer who held the summary court-martial, provided that such superior officer has power not less than a brigade commander"
     }
    ],
    "judicial": [],
    "editorial_notes_cited": [],
-   "review_item": "PRIVATE_TEXT:c7d6064dddb93c3a",
+   "review_item": "PRIVATE_TEXT:8361aba0c884e232",
    "has_private_note": true,
    "origin": [
     "B-160"
    ],
    "extractors": 1,
    "extractor_disagreement": null,
-   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_status": "FLAGS_DISPOSED_BY_AI_CONSOLIDATION_NOT_LEGAL_REVIEW",
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "PRESCRIBES_FOR",
+     "target": "AA:s.164(2)"
+    }
+   ],
+   "review_question_sha256_16": null,
    "ai_review_flags": [
     {
      "reviewer": "R1",
      "defect": "CONTRADICTING_LAW_IGNORED",
      "severity": "MEDIUM",
      "confidence": "HIGH",
-     "explanation_sha256_16": "f52e16c03a7a287f"
+     "explanation_sha256_16": "f52e16c03a7a287f",
+     "disposition": "ADDRESSED_BY_ACCEPTED_CORRECTION"
     }
    ]
+  },
+  {
+   "id": "SC-169",
+   "kind": "PROCEDURE_STEP",
+   "topic": "Recording the general plea on each charge",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "A plea of guilty or not guilty is recorded on each charge; where the accused refuses to plead or does not plead intelligibly, a plea of not guilty is recorded.",
+   "statement_sha256_16": "b92ceda4be6be4b1",
+   "actor": "officer holding the trial (the court)",
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.115(1)",
+     "quote": "if he refuses to plead, or does not plead intelligibly either one or the other, a plea of “Not guilty) shall be recorded on each charge."
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "consolidation"
+   ],
+   "extractors": 0,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.111(2)"
+    },
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.116(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
+  },
+  {
+   "id": "SC-170",
+   "kind": "DUTY",
+   "topic": "Safeguards before recording a guilty plea",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Before a guilty plea is recorded as the court's finding, the court must make sure the accused understands the nature of the charge, inform him of the general effect of the plea, in particular the meaning of the charge and the difference in procedure the plea makes, and advise him to withdraw the plea if the summary of evidence, if any, or anything else shows that he ought to plead not guilty.",
+   "statement_sha256_16": "1f4372daa146703e",
+   "actor": "officer holding the trial (the court)",
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.115(2)",
+     "quote": "If an accused person pleads “Guilty”, that plea shall be recorded as the finding of the court; but before it is recorded, the court shall ascertain that the accused understands the nature of the charge to which he has pleaded guilty and shall inform him of the general effect of that plea"
+    },
+    {
+     "src": "AR",
+     "unit": "r.115(2)",
+     "quote": "in particular of the meaning of the charge to which he has pleaded guilty, and of the difference in procedure which will be made by the plea of guilty"
+    },
+    {
+     "src": "AR",
+     "unit": "r.115(2)",
+     "quote": "and shall advice him to withdraw that plea if it appears from the summary of evidence (if any) or otherwise that the accused ought to plead not guilty."
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "consolidation"
+   ],
+   "extractors": 0,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.115(2A)"
+    },
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.116(2)"
+    },
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AR:r.117"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
+  },
+  {
+   "id": "SC-171",
+   "kind": "DUTY",
+   "topic": "Oath or affirmation of the court",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The officer holding the trial, as the court, makes an oath or affirmation in the prescribed form, or another form of the same purport binding on his conscience, to try the accused according to the evidence and to administer justice according to the Army Act without partiality, favour or affection.",
+   "statement_sha256_16": "1556837565def49d",
+   "actor": "officer holding the trial (the court)",
+   "time_limit": null,
+   "form": "form of oath or affirmation set out in r.109(1)",
+   "manual": [],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.109(1)",
+     "quote": "The court shall make oath or affirmation in one of the following forms or in such other form to the same purport as may be according to its religion or otherwise binding on its conscience."
+    },
+    {
+     "src": "AR",
+     "unit": "r.109(1)",
+     "quote": "according to the evidence, and that I will duly administer justice according to the Army Act without partiality, favour or affection"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "consolidation"
+   ],
+   "extractors": 0,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.108"
+    },
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.111(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
+  },
+  {
+   "id": "SC-172",
+   "kind": "PROCEDURE_STEP",
+   "topic": "Reading the charges and separate pleas",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "At arraignment the charges are read to the accused and, if necessary, translated to him, and he is required to plead separately to each charge.",
+   "statement_sha256_16": "f19f1b668466b628",
+   "actor": "officer holding the trial (the court)",
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.111(2)",
+     "quote": "The charges on which the accused is arraigned shall be read and, if necessary, translated to him, and he shall be required to plead separately to each charge."
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "consolidation"
+   ],
+   "extractors": 0,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.111(1)"
+    },
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.115(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
+  },
+  {
+   "id": "SC-173",
+   "kind": "RIGHT",
+   "topic": "No oath administered to the accused",
+   "modality": "MUST_NOT",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "No oath is to be administered to the accused at a summary court-martial.",
+   "statement_sha256_16": "e5a7a92866d99f84",
+   "actor": "officer holding the trial (the court)",
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.118",
+     "quote": "but no oath shall be administered to the accused."
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "consolidation"
+   ],
+   "extractors": 0,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AR:r.118"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
+  },
+  {
+   "id": "SC-174",
+   "kind": "PROCEDURE_STEP",
+   "topic": "Charges in different charge-sheets",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Where the charges at a summary court-martial are contained in different charge-sheets, the procedure laid down for general and district courts-martial trying charges in different charge-sheets is followed so far as applicable.",
+   "statement_sha256_16": "2ead8200f96a8550",
+   "actor": "officer holding the trial (the court)",
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.126",
+     "quote": "When the charges at a trial by summary court-martial are contained in different charge-sheets, the procedure laid down for general and district courts-"
+    },
+    {
+     "src": "AR",
+     "unit": "r.126",
+     "quote": "martial when trying charges contained in different charge-sheets shall, so far as may be applicable, be followed."
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "consolidation"
+   ],
+   "extractors": 0,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
+  },
+  {
+   "id": "SC-175",
+   "kind": "EVIDENCE_REQUIREMENT",
+   "topic": "Explanatory memorandum for trial without reference",
+   "modality": "INTERPRETS",
+   "modality_basis": "RULE",
+   "verdict": "FOLLOWS_FROM_RULE_TEXT",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Army Rule 130 provides that an explanatory memorandum is to be attached to the proceedings when a summary court-martial tries, without reference, an offence that should not ordinarily be tried that way.",
+   "statement_sha256_16": "7d8f827da79aaac4",
+   "actor": "officer holding the trial (the court)",
+   "time_limit": null,
+   "form": "explanatory memorandum attached to the proceedings",
+   "manual": [
+    "mml:ar:r130:n1"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.130",
+     "quote": "An explanatory memorandum is to be attached to the proceedings when a summary court-martial tries, without reference, an offence which should not ordinarily be so tried."
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "consolidation"
+   ],
+   "extractors": 0,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "USES_FORM_FOR",
+     "target": "AA:s.120(2)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
+  },
+  {
+   "id": "SC-176",
+   "kind": "DUTY",
+   "topic": "List of officers forming the court",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "1b7c1af0247e4bf3",
+   "actor": "an officer",
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.34(3)",
+     "quote": "The officer shall also deliver to the accused a list of the names, rank and corps (if any) , of the officers who are to form the court"
+    },
+    {
+     "src": "AR",
+     "unit": "r.34(3)",
+     "quote": "also of those officers in courts-martial other than summary courts-martial."
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:d5d6b07fa5f8f9db",
+   "has_private_note": false,
+   "origin": [
+    "consolidation"
+   ],
+   "extractors": 0,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
+  },
+  {
+   "id": "SC-177",
+   "kind": "DUTY",
+   "topic": "Court to avoid prejudice from breach of rule 34",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "If it appears to the court that the accused is liable to be prejudiced at his trial by non-compliance with rule 34, the court must take steps, adjourning if necessary, to avoid that prejudice.",
+   "statement_sha256_16": "e71ce8000eec88ae",
+   "actor": "officer holding the trial (the court)",
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.34(4)",
+     "quote": "If it appears to the court that the accused is liable to be prejudiced at his trial by any non-compliance with this rule, the court shall take steps and, if necessary, adjourn to avoid the accused being so prejudiced."
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "consolidation"
+   ],
+   "extractors": 0,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "CONSEQUENCE_OF_BREACH_OF",
+     "target": "AR:r.34(1)"
+    },
+    {
+     "type": "CONSEQUENCE_OF_BREACH_OF",
+     "target": "AR:r.34(2)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
+  },
+  {
+   "id": "SC-178",
+   "kind": "CONSEQUENCE",
+   "topic": "Validity of an SCM despite irregular procedure",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "For a summary court-martial that had jurisdiction to try the accused and make the finding, where there is legal evidence or a plea of guilty to justify the finding, the finding and any sentence it had jurisdiction to pass are valid despite any deviation from the Rules or any defect or objection, technical or other, unless it appears that injustice has been done to the offender; the rule does not relieve an officer of responsibility for wilful or negligent disregard of the Rules.",
+   "statement_sha256_16": "dda32eed4a86675d",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r149:n1"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.149",
+     "quote": "Whenever, it appears that a court-martial had jurisdiction to try any person and make a finding and that there is legal evidence or a plea of guilty to justify such finding"
+    },
+    {
+     "src": "AR",
+     "unit": "r.149",
+     "quote": "in the case of a summary court- martial where confirmation is not necessary, be valid, notwithstanding any deviation from these rules"
+    },
+    {
+     "src": "AR",
+     "unit": "r.149",
+     "quote": "or notwithstanding any defect or objection, technical or other, unless it appears that any injustice has been done to the offender"
+    },
+    {
+     "src": "AR",
+     "unit": "r.149",
+     "quote": "but nothing in this rule shall relieve an officer from any responsibility for any willful or negligent disregard of any of these rules."
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:f34a43acb739d339",
+   "has_private_note": true,
+   "origin": [
+    "consolidation"
+   ],
+   "extractors": 0,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
+  },
+  {
+   "id": "SC-179",
+   "kind": "RIGHT",
+   "topic": "Copy of the proceedings",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "2722fa5bd18e2d12",
+   "actor": "person tried",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:ar:r147:n1"
+   ],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.147",
+     "quote": "Every person tried by a court-martial (other than Summary Court Martial) shall, after the proceedings have been signed by the Presiding Officer and in the case of Summary Court-Martial the officer holding the trial"
+    },
+    {
+     "src": "AR",
+     "unit": "r.147",
+     "quote": "be entitled for the supply of a copy of such proceedings, within a reasonable time and free of cost"
+    }
+   ],
+   "judicial": [
+    {
+     "doc_id": "hc-jkl-2026-wp-c-1945-2024-jkhc010043432024-1-2026-05-14",
+     "line": 261,
+     "quote": "From reading of Rule 147, it clearly transpires that every person who",
+     "effect": "RESTATES"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:ea15ab618e67284e",
+   "has_private_note": true,
+   "origin": [
+    "consolidation"
+   ],
+   "extractors": 0,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.125"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
+  },
+  {
+   "id": "SC-180",
+   "kind": "CONSEQUENCE",
+   "topic": "Effect of substituted finding or sentence",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "A finding substituted or a sentence passed under s.163 has effect, for the Act and the Rules, as if it were a finding or sentence of a court-martial.",
+   "statement_sha256_16": "802659af9d67a476",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.163(4)",
+     "quote": "Any finding substituted, or any sentence passed, under this section shall, for the purposes of this Act and the rules made thereunder, have effect as if it were a finding or sentence, as the case may be, of a court-martial."
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "consolidation"
+   ],
+   "extractors": 0,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AA:s.163(1)"
+    },
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AA:s.163(2)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
+  },
+  {
+   "id": "SC-181",
+   "kind": "RIGHT",
+   "topic": "Petition against an order of a court-martial",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "70d424e18005a891",
+   "actor": "person aggrieved",
+   "time_limit": null,
+   "form": null,
+   "manual": [
+    "mml:aa:s164:n3"
+   ],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.164(1)",
+     "quote": "Any person subject to this Act who considers himself aggrieved by any order passed by any court-martial may present a petition to the officer or authority empowered to confirm any finding or sentence of such court-martial"
+    },
+    {
+     "src": "AA",
+     "unit": "s.164(1)",
+     "quote": "the confirming authority may take such steps as may be considered necessary to satisfy itself as to the correctness, legality or propriety of the order passed"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:a09116bf2c198c92",
+   "has_private_note": false,
+   "origin": [
+    "consolidation"
+   ],
+   "extractors": 0,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AA:s.164(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
+  },
+  {
+   "id": "SC-182",
+   "kind": "DEFINITION",
+   "topic": "Prescribed officer for trials on board ship",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "For a summary court-martial held on board ship, Army Rule 200 prescribes for s.162 the officer commanding the troops on board, or the officer who would have dealt with the proceedings had the trial been held at the port of disembarkation; where the officer who held the trial is himself the officer commanding the troops on board, he forwards the proceedings to the authority at the port of disembarkation.",
+   "statement_sha256_16": "109d5a61f502da0d",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.200",
+     "quote": "When the trial is held on board a ship the prescribed officer shall be the officer commanding the troops on board the ship, or the officer who would have had power to deal with the proceedings had the trial been held at the port of disembarkation;"
+    },
+    {
+     "src": "AR",
+     "unit": "r.200",
+     "quote": "Provided that, when the officer who held the trial is himself the officer commanding the troops on board the ship, he shall forward the proceedings to the authority at the port of disembarkation."
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "consolidation"
+   ],
+   "extractors": 0,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "PRESCRIBES_FOR",
+     "target": "AA:s.162"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   }
  ],
  "review_items": [],
@@ -6959,11 +9245,1089 @@
    "revision": 2,
    "changed": "AI review flags attached; no statement changed",
    "why": "blind adversarial review; flags are open items for competent human review"
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-002",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-125",
+   "action": "RETIRE_DUPLICATE",
+   "decision": "ACCEPT",
+   "changed": [
+    "state"
+   ],
+   "why": "duplicate of SC-002"
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-004",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-007",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-126",
+   "action": "RETIRE_DUPLICATE",
+   "decision": "ACCEPT",
+   "changed": [
+    "state"
+   ],
+   "why": "duplicate of SC-007"
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-008",
+   "action": "RETIRE_DUPLICATE",
+   "decision": "ACCEPT",
+   "changed": [
+    "state"
+   ],
+   "why": "duplicate of SC-153"
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-153",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-010",
+   "action": "RETIRE_DUPLICATE",
+   "decision": "ACCEPT",
+   "changed": [
+    "state"
+   ],
+   "why": "duplicate of SC-138"
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-138",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "judicial"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-011",
+   "action": "RETIRE_DUPLICATE",
+   "decision": "REJECT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-137",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-012",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "verdict"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-013",
+   "action": "AMEND",
+   "decision": "ACCEPT_WITH_CHANGE",
+   "changed": [
+    "judicial",
+    "note",
+    "statement"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-006",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-009",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-014",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-015",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "note",
+    "statement",
+    "verdict"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-018",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-127",
+   "action": "RETIRE_DUPLICATE",
+   "decision": "ACCEPT",
+   "changed": [
+    "state"
+   ],
+   "why": "duplicate of SC-018"
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-019",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "note",
+    "statement",
+    "verdict"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-020",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "statement"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-021",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "modality",
+    "note",
+    "open_question",
+    "statement",
+    "verdict"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-129",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "note",
+    "statement",
+    "verdict"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-031",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "judicial",
+    "note",
+    "statement",
+    "verdict"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-022",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "statement"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-131",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-024",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "judicial",
+    "note",
+    "statement"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-132",
+   "action": "RETIRE_DUPLICATE",
+   "decision": "ACCEPT",
+   "changed": [
+    "state"
+   ],
+   "why": "duplicate of SC-024"
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-032",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-136",
+   "action": "RETIRE_DUPLICATE",
+   "decision": "REJECT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-029",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-035",
+   "action": "RETIRE_DUPLICATE",
+   "decision": "REJECT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-027",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-033",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "verdict"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-034",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "verdict"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-037",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "actor",
+    "authority",
+    "modality",
+    "modality_basis",
+    "note",
+    "statement",
+    "time_limit",
+    "verdict"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-139",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "modality",
+    "modality_basis",
+    "note",
+    "statement",
+    "verdict"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-038",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "note",
+    "statement"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-040",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-042",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "statement"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-142",
+   "action": "RETIRE_DUPLICATE",
+   "decision": "ACCEPT",
+   "changed": [
+    "state"
+   ],
+   "why": "duplicate of SC-042"
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-045",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-143",
+   "action": "RETIRE_DUPLICATE",
+   "decision": "REJECT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-046",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "modality",
+    "modality_basis",
+    "note",
+    "statement",
+    "verdict"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-050",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "statement"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-144",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-051",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-054",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-055",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-146",
+   "action": "RETIRE_DUPLICATE",
+   "decision": "ACCEPT",
+   "changed": [
+    "state"
+   ],
+   "why": "duplicate of SC-055"
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-058",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-059",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "judicial",
+    "note",
+    "statement"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-147",
+   "action": "RETIRE_DUPLICATE",
+   "decision": "ACCEPT",
+   "changed": [
+    "state"
+   ],
+   "why": "duplicate of SC-059"
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-060",
+   "action": "AMEND",
+   "decision": "ACCEPT_WITH_CHANGE",
+   "changed": [
+    "authority",
+    "statement"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-065",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-061",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-062",
+   "action": "AMEND",
+   "decision": "ACCEPT_WITH_CHANGE",
+   "changed": [
+    "authority",
+    "statement",
+    "verdict"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-063",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-148",
+   "action": "RETIRE_DUPLICATE",
+   "decision": "ACCEPT",
+   "changed": [
+    "state"
+   ],
+   "why": "duplicate of SC-063"
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-068",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-149",
+   "action": "RETIRE_DUPLICATE",
+   "decision": "ACCEPT",
+   "changed": [
+    "state"
+   ],
+   "why": "duplicate of SC-068"
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-150",
+   "action": "RETIRE_DUPLICATE",
+   "decision": "ACCEPT",
+   "changed": [
+    "state"
+   ],
+   "why": "duplicate of SC-068"
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-069",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-151",
+   "action": "RETIRE_DUPLICATE",
+   "decision": "ACCEPT",
+   "changed": [
+    "state"
+   ],
+   "why": "duplicate of SC-069"
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-071",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "note"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-074",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-075",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "statement"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-078",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-086",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "judicial"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-155",
+   "action": "RETIRE_DUPLICATE",
+   "decision": "ACCEPT",
+   "changed": [
+    "state"
+   ],
+   "why": "duplicate of SC-086"
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-156",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-087",
+   "action": "RETIRE_DUPLICATE",
+   "decision": "ACCEPT",
+   "changed": [
+    "state"
+   ],
+   "why": "duplicate of SC-156"
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-090",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-091",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-093",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-157",
+   "action": "RETIRE_DUPLICATE",
+   "decision": "ACCEPT",
+   "changed": [
+    "state"
+   ],
+   "why": "duplicate of SC-093"
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-096",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "note"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-103",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "statement"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-104",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-164",
+   "action": "RETIRE_DUPLICATE",
+   "decision": "ACCEPT",
+   "changed": [
+    "state"
+   ],
+   "why": "duplicate of SC-104"
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-106",
+   "action": "AMEND",
+   "decision": "ACCEPT_WITH_CHANGE",
+   "changed": [
+    "authority",
+    "note",
+    "statement"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-109",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-111",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-112",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-113",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-165",
+   "action": "RETIRE_DUPLICATE",
+   "decision": "ACCEPT",
+   "changed": [
+    "state"
+   ],
+   "why": "duplicate of SC-113"
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-115",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-116",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "verdict"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-117",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "statement"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-167",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-118",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-119",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-121",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "note",
+    "open_question",
+    "statement",
+    "verdict"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-122",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "modality",
+    "modality_basis",
+    "note",
+    "statement"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-123",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "actor",
+    "authority",
+    "modality",
+    "note",
+    "statement"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-124",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "note",
+    "open_question",
+    "statement"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-166",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "judicial",
+    "note",
+    "statement"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-168",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "manual",
+    "open_question",
+    "searched",
+    "statement",
+    "verdict"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-101",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-160",
+   "action": "RETIRE_DUPLICATE",
+   "decision": "ACCEPT",
+   "changed": [
+    "state"
+   ],
+   "why": "duplicate of SC-101"
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-161",
+   "action": "RETIRE_DUPLICATE",
+   "decision": "ACCEPT",
+   "changed": [
+    "state"
+   ],
+   "why": "duplicate of SC-101"
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-169",
+   "action": "ADD",
+   "decision": "ACCEPT",
+   "changed": [
+    "ADDED"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-170",
+   "action": "ADD",
+   "decision": "ACCEPT",
+   "changed": [
+    "ADDED"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-171",
+   "action": "ADD",
+   "decision": "ACCEPT",
+   "changed": [
+    "ADDED"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-172",
+   "action": "ADD",
+   "decision": "ACCEPT",
+   "changed": [
+    "ADDED"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-173",
+   "action": "ADD",
+   "decision": "ACCEPT",
+   "changed": [
+    "ADDED"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-174",
+   "action": "ADD",
+   "decision": "ACCEPT_WITH_CHANGE",
+   "changed": [
+    "ADDED"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-175",
+   "action": "ADD",
+   "decision": "ACCEPT",
+   "changed": [
+    "ADDED"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-176",
+   "action": "ADD",
+   "decision": "ACCEPT_WITH_CHANGE",
+   "changed": [
+    "ADDED"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-177",
+   "action": "ADD",
+   "decision": "ACCEPT",
+   "changed": [
+    "ADDED"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-178",
+   "action": "ADD",
+   "decision": "ACCEPT",
+   "changed": [
+    "ADDED"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-179",
+   "action": "ADD",
+   "decision": "ACCEPT",
+   "changed": [
+    "ADDED"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-180",
+   "action": "ADD",
+   "decision": "ACCEPT",
+   "changed": [
+    "ADDED"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-181",
+   "action": "ADD",
+   "decision": "ACCEPT",
+   "changed": [
+    "ADDED"
+   ]
+  },
+  {
+   "revision": 3,
+   "candidate": "SC-182",
+   "action": "ADD",
+   "decision": "ACCEPT",
+   "changed": [
+    "ADDED"
+   ]
+  },
+  {
+   "revision": 3,
+   "changed": "consolidation applied: resolver proposals accepted by an independent examiner; states assigned",
+   "why": "owner direction of 7 December 2026, section 3; AI consolidation, not legal validation"
   }
  ],
+ "counts_by_state": {
+  "AI_REVIEWED_NO_OPEN_FINDING": 106,
+  "HUMAN_REVIEW_QUEUE": 10,
+  "RETIRED_DUPLICATE": 20,
+  "AI_REVIEWED_CORRECTED": 46
+ },
  "counts": {
-  "candidates": 168,
-  "public_law_statements": 106,
-  "private_manual_derived": 62
+  "candidates": 182,
+  "public_law_statements": 119,
+  "private_manual_derived": 63
  }
 }

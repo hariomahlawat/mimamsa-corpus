@@ -1,0 +1,153 @@
+{
+ "note": "Process measurement only. Agreement between two AI extractors is not evidence of legal correctness.",
+ "stage": "Civil offences and concurrent jurisdiction of criminal courts and courts-martial",
+ "pairing": "shared evidence item and statement word overlap >= 0.3 (Jaccard), one-to-one",
+ "extractor_A": 95,
+ "extractor_B": 92,
+ "paired": 58,
+ "only_A": 37,
+ "only_B": 34,
+ "share_of_A_also_found_by_B": 0.611,
+ "share_of_B_also_found_by_A": 0.63,
+ "capture_recapture_estimate_of_distinct_statements": 151,
+ "capture_recapture_caveat": "Assumes independent extractors and equal difficulty; both false. Pairing misses reworded duplicates, which inflates the estimate; shared blind spots deflate it. Use as an indication that neither extraction is complete, not as a count.",
+ "within_pairs_agreement": {
+  "kind": 0.69,
+  "modality": 0.81,
+  "modality_basis": 0.948,
+  "verdict": 0.741
+ },
+ "provisions_cited": {
+  "A": 26,
+  "B": 27,
+  "both": 23,
+  "only_A": [
+   "s.120",
+   "s.4",
+   "s.53A"
+  ],
+  "only_B": [
+   "r.30",
+   "s.127",
+   "s.2",
+   "s.75"
+  ]
+ },
+ "judgments_cited": {
+  "A": 16,
+  "B": 20,
+  "both": 15,
+  "only_A": [
+   "hc-jkl-2022-wp-c-947-2022-jkhc020021262022-1-2022-06-02"
+  ],
+  "only_B": [
+   "hc-delhi-2025-w-p-c-6028-2021-dlhc010194572021-1-2025-11-24",
+   "sc-1996-major-radha-krishan-1996insc437",
+   "sc-2015-union-of-india-anr-2015insc2",
+   "sc-2020-ex-gunner-virender-prasad-2020insc305",
+   "sc-2023-joseph-shine-2023insc87"
+  ]
+ },
+ "merged_candidates": 118,
+ "merged_from_two_extractors": 52,
+ "merged_with_open_disagreement": 19,
+ "held_back_failed_deterministic_checks": [
+  {
+   "origin": [
+    "A-019",
+    "B-063"
+   ],
+   "checks_failed": [
+    "D:VERDICT_MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE_INCONSISTENT_WITH_BASIS_STATUTE"
+   ]
+  },
+  {
+   "origin": [
+    "A-040"
+   ],
+   "checks_failed": [
+    "D:INTERPRETS_ON_LAW_BASIS_NEEDS_FOLLOWS_OR_DIFFERENCE_VERDICT"
+   ]
+  },
+  {
+   "origin": [
+    "A-059",
+    "B-039"
+   ],
+   "checks_failed": [
+    "M:mml:aa:s126:n1"
+   ]
+  },
+  {
+   "origin": [
+    "A-064"
+   ],
+   "checks_failed": [
+    "M:mml:aa:s126:n1",
+    "D:BASIS_EVIDENCE_MISSING"
+   ]
+  },
+  {
+   "origin": [
+    "A-070",
+    "B-086"
+   ],
+   "checks_failed": [
+    "M:mml:aa:s105:n1"
+   ]
+  },
+  {
+   "origin": [
+    "A-071",
+    "B-087"
+   ],
+   "checks_failed": [
+    "M:mml:aa:s105:n1"
+   ]
+  },
+  {
+   "origin": [
+    "A-072",
+    "B-088"
+   ],
+   "checks_failed": [
+    "M:mml:aa:s105:n1",
+    "W:MANUAL_WORDING_RUN_OF_9_WORDS"
+   ]
+  },
+  {
+   "origin": [
+    "A-076"
+   ],
+   "checks_failed": [
+    "D:VERDICT_MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE_INCONSISTENT_WITH_BASIS_STATUTE"
+   ]
+  },
+  {
+   "origin": [
+    "A-078",
+    "B-092"
+   ],
+   "checks_failed": [
+    "D:MANUAL_ANCHOR_MISSING",
+    "M:mml:aa:s105:n1"
+   ]
+  },
+  {
+   "origin": [
+    "A-087"
+   ],
+   "checks_failed": [
+    "D:INTERPRETS_ON_LAW_BASIS_NEEDS_FOLLOWS_OR_DIFFERENCE_VERDICT"
+   ]
+  },
+  {
+   "origin": [
+    "B-077"
+   ],
+   "checks_failed": [
+    "M:mml:aa:s127:text"
+   ]
+  }
+ ]
+}

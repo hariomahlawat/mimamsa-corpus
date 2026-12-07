@@ -1,0 +1,626 @@
+{
+ "stage": "Administrative action, termination of service and discharge",
+ "units": [
+  {
+   "unit": "mml:ar:r11",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.136",
+   "sha256_16": "8525e085ca89c419"
+  },
+  {
+   "unit": "mml:ar:r12",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.136",
+   "sha256_16": "89536c0111b856c8"
+  },
+  {
+   "unit": "mml:ar:r13",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.136",
+   "sha256_16": "1408002516d45bbd"
+  },
+  {
+   "unit": "mml:ar:r13A",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.140",
+   "sha256_16": "e3b0c44298fc1c14"
+  },
+  {
+   "unit": "mml:ar:r14",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.141",
+   "sha256_16": "cb93bc3d797797b1"
+  },
+  {
+   "unit": "mml:ar:r15",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.142",
+   "sha256_16": "280dd9cff5c4366b"
+  },
+  {
+   "unit": "mml:ar:r15A",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.143",
+   "sha256_16": "e3b0c44298fc1c14"
+  },
+  {
+   "unit": "mml:ar:r16",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.143",
+   "sha256_16": "f694cdf6b6d11c98"
+  },
+  {
+   "unit": "mml:ar:r16A",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.143",
+   "sha256_16": "1d61a5fd9e16d19e"
+  },
+  {
+   "unit": "mml:ar:r16B",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.147",
+   "sha256_16": "e3b0c44298fc1c14"
+  },
+  {
+   "unit": "mml:ar:r16C",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.147",
+   "sha256_16": "e3b0c44298fc1c14"
+  },
+  {
+   "unit": "mml:ar:r17",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.147",
+   "sha256_16": "9a93d62f8b20b151"
+  },
+  {
+   "unit": "mml:ar:r18",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.148",
+   "sha256_16": "8b15d620ad76a64c"
+  },
+  {
+   "unit": "mml:aa:s18",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.11",
+   "sha256_16": "62a651931d3a1197"
+  },
+  {
+   "unit": "mml:aa:s19",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.11",
+   "sha256_16": "e14aeb62859fdf70"
+  },
+  {
+   "unit": "mml:aa:s20",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.11",
+   "sha256_16": "41debb305e0ad304"
+  },
+  {
+   "unit": "mml:aa:s21",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.12",
+   "sha256_16": "0cc5bbdc7625feb0"
+  },
+  {
+   "unit": "mml:aa:s22",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.12",
+   "sha256_16": "b3bb2b60e3842af0"
+  },
+  {
+   "unit": "mml:aa:s23",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.13",
+   "sha256_16": "58ee87b61494421c"
+  },
+  {
+   "unit": "mml:aa:s191",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.121",
+   "sha256_16": "2fe50e0889637d80"
+  },
+  {
+   "unit": "r.11",
+   "class": "HELD_RULE",
+   "sub_rules": [
+    "1",
+    "2"
+   ],
+   "sha256_16": "b15930684dbc6c8d",
+   "omitted": false
+  },
+  {
+   "unit": "r.12",
+   "class": "HELD_RULE",
+   "sub_rules": [
+    "1",
+    "2"
+   ],
+   "sha256_16": "426f72bb455a501c",
+   "omitted": false
+  },
+  {
+   "unit": "r.13",
+   "class": "HELD_RULE",
+   "sub_rules": [
+    "1",
+    "2",
+    "2A",
+    "3"
+   ],
+   "sha256_16": "28abfc7de933ff98",
+   "omitted": false
+  },
+  {
+   "unit": "r.13A",
+   "class": "HELD_RULE",
+   "state": "NOT_LOCATED"
+  },
+  {
+   "unit": "r.14",
+   "class": "HELD_RULE",
+   "sub_rules": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "sha256_16": "febf88dd11043b2f",
+   "omitted": false
+  },
+  {
+   "unit": "r.15",
+   "class": "HELD_RULE",
+   "sub_rules": [
+    "1",
+    "2",
+    "3"
+   ],
+   "sha256_16": "421f270480f2c651",
+   "omitted": false
+  },
+  {
+   "unit": "r.15A",
+   "class": "HELD_RULE",
+   "state": "NOT_LOCATED"
+  },
+  {
+   "unit": "r.16",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "62e6618cc93d2b3c",
+   "omitted": false
+  },
+  {
+   "unit": "r.16A",
+   "class": "HELD_RULE",
+   "state": "NOT_LOCATED"
+  },
+  {
+   "unit": "r.16B",
+   "class": "HELD_RULE",
+   "state": "NOT_LOCATED"
+  },
+  {
+   "unit": "r.16C",
+   "class": "HELD_RULE",
+   "state": "NOT_LOCATED"
+  },
+  {
+   "unit": "r.17",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "5a710d77547167a8",
+   "omitted": false
+  },
+  {
+   "unit": "r.18",
+   "class": "HELD_RULE",
+   "sub_rules": [
+    "1",
+    "2",
+    "3"
+   ],
+   "sha256_16": "e13da8758a3edc9e",
+   "omitted": false
+  },
+  {
+   "unit": "india-code-notes:r.11",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "678420eb0b3c9a85"
+  },
+  {
+   "unit": "india-code-notes:r.12",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "a8a22cb46312a29c"
+  },
+  {
+   "unit": "india-code-notes:r.13",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "b1b4ae376657210b"
+  },
+  {
+   "unit": "india-code-notes:r.14",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "3e5834127947e83e"
+  },
+  {
+   "unit": "india-code-notes:r.15",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "fc566d91c3e72f8b"
+  },
+  {
+   "unit": "india-code-notes:r.16",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "991440d6a059d31a"
+  },
+  {
+   "unit": "india-code-notes:r.17",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "a467e1ff19fa16b6"
+  },
+  {
+   "unit": "india-code-notes:r.18",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "82a2b8027e8c8513"
+  },
+  {
+   "unit": "s.18",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "17ca3fe60f3d14db",
+   "amendment_events": 0
+  },
+  {
+   "unit": "s.19",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "7fbf598d8e95606f",
+   "amendment_events": 0
+  },
+  {
+   "unit": "s.20",
+   "class": "HELD_SECTION",
+   "status": "amended",
+   "sha256_16": "90cd31b25f7fc54a",
+   "amendment_events": 1
+  },
+  {
+   "unit": "s.21",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "c08c3b3ee2c2ad5e",
+   "amendment_events": 0
+  },
+  {
+   "unit": "s.22",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "53bee4ac15715c3f",
+   "amendment_events": 0
+  },
+  {
+   "unit": "s.23",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "d3ec1687f26b3d97",
+   "amendment_events": 0
+  },
+  {
+   "unit": "s.191",
+   "class": "HELD_SECTION",
+   "status": "amended",
+   "sha256_16": "8f31ece9ee422f2f",
+   "amendment_events": 1
+  },
+  {
+   "unit": "AFTA:s.3",
+   "class": "HELD_SECTION_OTHER_ACT",
+   "status": "in_force",
+   "sha256_16": "2cc6130f0ff78a61"
+  },
+  {
+   "unit": "AFTA:s.14",
+   "class": "HELD_SECTION_OTHER_ACT",
+   "status": "in_force",
+   "sha256_16": "9b0892566690eb67"
+  }
+ ],
+ "judgment_leads": {
+  "s.18": {
+   "files_naming_it": 37,
+   "listed": [
+    "sc-2014-union-of-india-and-others-2014insc172",
+    "sc-2002-union-of-india-and-ors-2002insc224",
+    "sc-2006-union-of-india-and-ors-2006insc163",
+    "sc-2007-udai-singh-dagar-and-ors-2007insc583",
+    "sc-2023-cpl-ashish-kumar-chauhan-retd-2023insc857",
+    "sc-2017-mohammed-ansari-2017insc1259",
+    "sc-2018-lt-col-vijaynath-jha-2018insc540",
+    "sc-2023-union-of-india-ors-2023insc265",
+    "sc-2008-union-of-india-ors-2008insc1279",
+    "sc-2019-union-of-india-ors-2019insc1290",
+    "sc-2020-sanjay-marutirao-patil-2020insc85",
+    "hc-delhi-2009-w-p-c-4788-2008-dlhc010934272008-1-2009-11-30"
+   ]
+  },
+  "s.19": {
+   "files_naming_it": 46,
+   "listed": [
+    "sc-2001-union-of-india-and-ors-2001insc202",
+    "sc-2008-union-of-india-anr-2008insc437",
+    "sc-2005-m-m-malhotra-2005insc473",
+    "sc-2020-sanjay-marutirao-patil-2020insc85",
+    "sc-2006-kuldip-nayar-2006insc532",
+    "sc-1996-major-radha-krishan-1996insc437",
+    "sc-2006-romesh-kumar-sharma-2006insc485",
+    "sc-2014-union-of-india-and-others-2014insc172",
+    "sc-2015-union-of-india-ors-2015insc206",
+    "sc-1971-union-of-india-1971insc320",
+    "sc-1972-union-of-india-1971insc320",
+    "sc-2006-union-of-india-and-ors-2006insc444"
+   ]
+  },
+  "s.20": {
+   "files_naming_it": 65,
+   "listed": [
+    "sc-2020-sanjay-marutirao-patil-2020insc85",
+    "sc-2000-union-of-india-and-ors-2000insc1",
+    "sc-2018-ex-sig-man-kanhaiya-kumar-2018insc13",
+    "sc-2006-kuldip-nayar-2006insc532",
+    "sc-2007-ram-sunder-ram-2007insc748",
+    "sc-2017-s-muthu-kumaran-2017insc1255",
+    "sc-2006-romesh-kumar-sharma-2006insc485",
+    "sc-2011-shish-ram-2011insc817",
+    "sc-2015-union-of-india-anr-2015insc2",
+    "sc-2023-cpl-ashish-kumar-chauhan-retd-2023insc857",
+    "sc-1983-r-viswan-others-1983insc60",
+    "sc-1988-lt-col-k-d-gupta-1988insc113"
+   ]
+  },
+  "s.21": {
+   "files_naming_it": 25,
+   "listed": [
+    "sc-1983-r-viswan-others-1983insc60",
+    "sc-2020-the-secretary-ministry-of-defe-2020insc198",
+    "sc-2020-union-of-india-ors-2020insc300",
+    "sc-2025-arshnoor-kaur-anr-2025insc954",
+    "sc-2017-mohammed-ansari-2017insc1259",
+    "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+    "sc-1983-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+    "sc-2012-general-officer-commanding-2012insc196",
+    "hc-delhi-2020-w-p-c-4181-2020-dlhc010196372020-1-2020-08-05",
+    "hc-ph-2026-lpa-1147-2024-phhc010485332024-1-2026-01-27",
+    "hc-allahabad-2022-wria-16026-2021-uphc020366632021-1-2022-09-01",
+    "hc-delhi-2025-w-p-c-7564-2021-dlhc010230902021-1-2025-05-30"
+   ]
+  },
+  "s.22": {
+   "files_naming_it": 22,
+   "listed": [
+    "sc-2023-vivek-narayan-sharma-2023insc2",
+    "sc-2024-gene-campaign-anr-2024insc545",
+    "sc-2007-ram-sunder-ram-2007insc748",
+    "sc-2008-ex-constable-ramvir-singh-2008insc1475",
+    "sc-1997-union-of-india-and-others-1997insc793",
+    "sc-2020-sanjay-marutirao-patil-2020insc85",
+    "sc-1985-chief-of-the-army-staff-and-ot-1985insc65",
+    "sc-2008-union-of-india-ors-2008insc1279",
+    "sc-2013-union-of-india-and-others-2013insc705",
+    "sc-2015-veerendra-kumar-dubey-2015insc797",
+    "hc-delhi-2009-w-p-c-4788-2008-dlhc010934272008-1-2009-11-30",
+    "hc-delhi-2022-w-p-c-4307-2022-dlhc010105192022-1-2022-06-03"
+   ]
+  },
+  "s.23": {
+   "files_naming_it": 13,
+   "listed": [
+    "sc-2012-general-officer-commanding-2012insc196",
+    "sc-2024-gene-campaign-anr-2024insc545",
+    "sc-2007-udai-singh-dagar-and-ors-2007insc583",
+    "sc-2023-vivek-narayan-sharma-2023insc2",
+    "sc-1997-naga-people-s-movement-of-huma-1997insc763",
+    "sc-2007-ram-sunder-ram-2007insc748",
+    "sc-2015-union-of-india-anr-2015insc2",
+    "sc-2015-veerendra-kumar-dubey-2015insc797",
+    "hc-ph-2009-fao-4458-2007-phhc010711962007-1-2009-12-11",
+    "hc-allahabad-2023-wria-8782-2022-uphc020784192022-1-2023-11-30",
+    "hc-delhi-2010-w-p-c-166-2010-dlhc010037032010-1-2010-10-08",
+    "hc-delhi-2012-w-p-c-13360-2009-dlhc011805932009-1-2012-07-09"
+   ]
+  },
+  "s.191": {
+   "files_naming_it": 22,
+   "listed": [
+    "sc-1991-lt-general-r-k-anand-1991insc344",
+    "sc-2000-union-of-india-and-anr-2000insc231",
+    "sc-2012-union-of-india-ors-2012insc497",
+    "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+    "sc-1983-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+    "sc-1983-r-viswan-others-1983insc60",
+    "sc-1985-chief-of-the-army-staff-and-ot-1985insc65",
+    "sc-1997-union-of-india-and-others-1997insc793",
+    "sc-2001-union-of-india-and-ors-2001insc202",
+    "sc-2005-m-m-malhotra-2005insc473",
+    "sc-2007-ram-sunder-ram-2007insc748",
+    "sc-2008-union-of-india-ors-2008insc1279"
+   ]
+  },
+  "r.11": {
+   "files_naming_it": 49,
+   "listed": [
+    "hc-jkl-2025-wp-c-1000-2024-jkhc020022112024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1007-2024-jkhc020021232024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1036-2024-jkhc020021402024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1094-2024-jkhc020024762024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1095-2024-jkhc020024492024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1096-2024-jkhc020024502024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1097-2024-jkhc020024512024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1184-2024-jkhc020025592024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1218-2024-jkhc020025612024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1219-2024-jkhc020025602024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1239-2024-jkhc020022132024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1242-2024-jkhc020022102024-1-2025-11-03"
+   ]
+  },
+  "r.12": {
+   "files_naming_it": 50,
+   "listed": [
+    "sc-2007-ram-sunder-ram-2007insc748",
+    "sc-2015-union-of-india-anr-2015insc2",
+    "hc-ph-2013-cwp-4757-2013-phhc010922822013-1-2013-11-12",
+    "hc-jkl-2025-wp-c-1000-2024-jkhc020022112024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1007-2024-jkhc020021232024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1036-2024-jkhc020021402024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1094-2024-jkhc020024762024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1095-2024-jkhc020024492024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1096-2024-jkhc020024502024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1097-2024-jkhc020024512024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1184-2024-jkhc020025592024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1218-2024-jkhc020025612024-1-2025-11-03"
+   ]
+  },
+  "r.13": {
+   "files_naming_it": 155,
+   "listed": [
+    "sc-2008-union-of-india-ors-2008insc1279",
+    "sc-2019-ex-sepoy-washerman-ram-khilawa-2019insc987",
+    "sc-2015-veerendra-kumar-dubey-2015insc797",
+    "sc-2019-smt-sulekha-rani-2019insc769",
+    "sc-2006-union-of-india-and-ors-2006insc444",
+    "sc-2007-ram-sunder-ram-2007insc748",
+    "sc-2016-vijay-shankar-mishra-2016insc1144",
+    "sc-2019-narain-singh-2019insc1064",
+    "sc-2015-union-of-india-anr-2015insc2",
+    "sc-2015-union-of-india-ors-2015insc810",
+    "sc-2020-sanjay-marutirao-patil-2020insc85",
+    "sc-2024-satyanand-singh-2024insc236"
+   ]
+  },
+  "r.13A": {
+   "files_naming_it": 0,
+   "listed": []
+  },
+  "r.14": {
+   "files_naming_it": 86,
+   "listed": [
+    "sc-2001-union-of-india-and-ors-2001insc202",
+    "sc-1996-major-radha-krishan-1996insc437",
+    "sc-1985-chief-of-the-army-staff-and-ot-1985insc65",
+    "sc-2022-union-of-india-ors-2022insc731",
+    "sc-2020-sanjay-marutirao-patil-2020insc85",
+    "sc-2008-union-of-india-anr-2008insc437",
+    "sc-2005-m-m-malhotra-2005insc473",
+    "sc-2014-union-of-india-and-others-2014insc172",
+    "sc-1994-union-of-india-and-ors-1994insc583",
+    "sc-2006-romesh-kumar-sharma-2006insc485",
+    "sc-2015-union-of-india-anr-2015insc2",
+    "sc-1971-union-of-india-1971insc320"
+   ]
+  },
+  "r.15": {
+   "files_naming_it": 52,
+   "listed": [
+    "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+    "sc-1983-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+    "hc-delhi-2008-w-p-c-3068-2003-dlhc010229572003-1-2008-07-04",
+    "hc-jkl-2025-wp-c-1000-2024-jkhc020022112024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1007-2024-jkhc020021232024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1036-2024-jkhc020021402024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1094-2024-jkhc020024762024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1095-2024-jkhc020024492024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1096-2024-jkhc020024502024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1097-2024-jkhc020024512024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1184-2024-jkhc020025592024-1-2025-11-03",
+    "hc-jkl-2025-wp-c-1218-2024-jkhc020025612024-1-2025-11-03"
+   ]
+  },
+  "r.15A": {
+   "files_naming_it": 0,
+   "listed": []
+  },
+  "r.16": {
+   "files_naming_it": 10,
+   "listed": [
+    "sc-2005-m-m-malhotra-2005insc473",
+    "sc-2011-union-of-india-ors-2011insc672",
+    "hc-delhi-2021-w-p-c-8654-2021-dlhc010253022021-1-2021-10-12",
+    "hc-jkl-2026-wp-c-1087-2025-jkhc010021772025-1-2026-08-07",
+    "hc-jkl-2026-wp-c-1082-2025-jkhc010021702025-1-2026-08-07",
+    "hc-allahabad-2025-wria-8974-2025-uphc013200812025-1-2025-07-09",
+    "hc-delhi-2025-w-p-c-16294-2025-dlhc010825372025-1-2025-12-04",
+    "hc-jkl-2024-wp-c-1833-2023-jkhc020037232023-1-2024-05-17",
+    "hc-delhi-2010-w-p-c-274-2009-dlhc010077842009-1-2010-09-13",
+    "hc-delhi-2020-w-p-c-2475-2020-dlhc010146842020-1-2020-03-03"
+   ]
+  },
+  "r.16A": {
+   "files_naming_it": 2,
+   "listed": [
+    "sc-1991-lt-general-r-k-anand-1991insc344",
+    "sc-2014-major-general-h-m-singh-vsm-2014insc18"
+   ]
+  },
+  "r.16B": {
+   "files_naming_it": 0,
+   "listed": []
+  },
+  "r.16C": {
+   "files_naming_it": 0,
+   "listed": []
+  },
+  "r.17": {
+   "files_naming_it": 63,
+   "listed": [
+    "sc-2020-sanjay-marutirao-patil-2020insc85",
+    "sc-2006-romesh-kumar-sharma-2006insc485",
+    "sc-2017-s-muthu-kumaran-2017insc1255",
+    "sc-2018-ex-sig-man-kanhaiya-kumar-2018insc13",
+    "sc-1996-union-of-india-and-ors-1996insc425",
+    "sc-2015-union-of-india-anr-2015insc2",
+    "hc-delhi-2008-w-p-c-17349-2006-dlhc010706402006-1-2008-02-08",
+    "hc-allahabad-2024-spla-261-2006-uphc020017122006-1-2024-12-18",
+    "hc-delhi-2020-w-p-c-2475-2020-dlhc010146842020-1-2020-03-03",
+    "hc-ph-2010-cwp-11205-1990-phhc010052051990-1-2010-12-24",
+    "hc-allahabad-2025-wria-12938-2024-uphc020924972024-1-2025-01-03",
+    "hc-allahabad-2025-wric-454-2025-uphc020015322025-1-2025-01-28"
+   ]
+  },
+  "r.18": {
+   "files_naming_it": 29,
+   "listed": [
+    "sc-1994-major-gen-old-capt-virender-ku-1994insc113",
+    "sc-2015-veerendra-kumar-dubey-2015insc797",
+    "hc-ph-2013-cwp-10610-2012-phhc010666542012-1-2013-09-03",
+    "hc-delhi-2025-w-p-c-10384-2024-dlhc010445722024-1-2025-11-11",
+    "hc-delhi-2025-w-p-c-10904-2024-dlhc010482102024-1-2025-11-11",
+    "hc-delhi-2025-w-p-c-10905-2024-dlhc010482112024-1-2025-11-11",
+    "hc-delhi-2025-w-p-c-5080-2024-dlhc010188042024-1-2025-11-11",
+    "hc-delhi-2025-w-p-c-5091-2024-dlhc010188152024-1-2025-11-11",
+    "hc-delhi-2025-w-p-c-5097-2024-dlhc010188212024-1-2025-11-11",
+    "hc-delhi-2025-w-p-c-5101-2024-dlhc010188252024-1-2025-11-11",
+    "hc-delhi-2025-w-p-c-5102-2024-dlhc010188262024-1-2025-11-11",
+    "hc-delhi-2025-w-p-c-5103-2024-dlhc010188272024-1-2025-11-11"
+   ]
+  }
+ },
+ "held_rules_document_sha256_16": "94b464018d4c36fd",
+ "rules_not_located": [
+  "84",
+  "172",
+  "173",
+  "174",
+  "175",
+  "176",
+  "185",
+  "187"
+ ],
+ "missing_sources_declared": [
+  "Regulations for the Army (administrative action, censure, release)",
+  "Army Headquarters policy letters on show-cause notices, censure and discharge of undesirable or inefficient personnel",
+  "Defence Services Regulations forms"
+ ]
+}

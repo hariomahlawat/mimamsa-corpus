@@ -1,0 +1,108 @@
+{
+ "note": "Consolidation result. AI consolidation is not legal validation; every candidate carries legal_validation NONE.",
+ "revision": 2,
+ "resolver": "resolver (Claude, AI; not legal review)",
+ "examiner": "examiner-E1",
+ "counts": {
+  "proposals": 78,
+  "proposed_AMEND": 35,
+  "amended": 35,
+  "proposed_RETIRE_DUPLICATE": 20,
+  "retired_duplicate": 20,
+  "proposed_KEEP": 8,
+  "RESOLVER_EXAMINER_DISAGREE": 1,
+  "kept": 7,
+  "proposed_ESCALATE": 6,
+  "escalated": 6,
+  "proposed_ADD": 9,
+  "added": 9,
+  "links_rejected_by_examiner": 10,
+  "examiner_additional_findings": 6,
+  "links": 23
+ },
+ "states": {
+  "AI_REVIEWED_NO_OPEN_FINDING": 62,
+  "AI_REVIEWED_CORRECTED": 33,
+  "RETIRED_DUPLICATE": 20,
+  "HUMAN_REVIEW_QUEUE": 12
+ },
+ "active_candidates": 107,
+ "active_passing_deterministic_checks": 107,
+ "human_review_queue": [
+  {
+   "id": "CO-007",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "CO-022",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "CO-047",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "CO-073",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "CO-082",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "CO-083",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "CO-101",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "CO-117",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "CO-021",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "CO-024",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "CO-073",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "CO-062",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "CO-029",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  }
+ ],
+ "queue_by_reason": {
+  "RESOLVER_EXAMINER_DISAGREE": 1,
+  "LEGAL_QUESTION_ESCALATED": 6,
+  "EXAMINER_ADDITIONAL_FINDING": 6
+ },
+ "missing_sources": [
+  "Adjustment of Jurisdiction Rules 1978 for criminal courts and courts-martial (MHA notification S.O. 488 of 9 February 1978 per the manual)",
+  "Earlier adjustment rules (1952; S.R.O. 709 of 1962) and their amendments",
+  "Jammu and Kashmir Adjustment of Jurisdiction Rules 1983 for criminal courts and courts-martial",
+  "Regulations for the Army paras 377, 391-397, 418, 419(a), authenticated edition",
+  "Central Government notifications specifying frontier posts under s.70(c)",
+  "Central Government notifications under s.9 declaring active service",
+  "Army (Amendment) Act 1992 (37 of 1992) and Act 13 of 1975 (texts)",
+  "General Clauses Act 1897 (s.6 and any provision on references to repealed enactments)",
+  "Ram Sarup v Union of India AIR 1965 SC 247 (Constitution Bench)",
+  "Balbir Singh v State of Punjab (1995) 1 SCC 90",
+  "Ajit Singh v State of Punjab AIR 1970 P&H 351 (FB)",
+  "Madan Lal v Union of India (2002) 10 SCC 185",
+  "State of Assam v Jasbir Singh (2022) 7 SCC 287; S.K. Jha v State of Kerala (2011) 15 SCC 492",
+  "Armed Forces (J&K) Special Powers Act 1990 and AFSPA 1958",
+  "Manual note block for s.69 (the s.70 note refers to note 3 to s.69)"
+ ],
+ "unresolved_questions_count": 18
+}

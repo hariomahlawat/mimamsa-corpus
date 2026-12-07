@@ -1,0 +1,286 @@
+{
+ "note": "What this stage did not settle. Research record; not legal validation. A source listed here was named by the manual, a rule or a judgment and is not held, so nothing was asserted from it. Questions that describe manual content are kept in the private store and only counted here.",
+ "stage": "Administrative action, termination of service and discharge",
+ "prefix": "AD",
+ "extraction": {
+  "extractor_A": 117,
+  "extractor_B": 130,
+  "paired": 75,
+  "share_of_A_also_found_by_B": 0.641,
+  "share_of_B_also_found_by_A": 0.577,
+  "within_pairs_agreement": {
+   "kind": 0.68,
+   "modality": 0.76,
+   "modality_basis": 0.933,
+   "verdict": 0.587
+  },
+  "merged_candidates": 144,
+  "merged_with_open_disagreement": 34,
+  "capture_recapture_estimate_of_distinct_statements": 203
+ },
+ "held_back_by_checker": {
+  "candidates": 28,
+  "by_check_family": {
+   "M": 12,
+   "J": 20,
+   "D": 12,
+   "Q": 1
+  },
+  "check_families": "Q quote not found at the stated unit; D modality/basis/verdict rule; M manual anchor not resolved; J judgment quote not at the stated line; W run of manual wording; L link form"
+ },
+ "candidates_by_state": {
+  "AI_REVIEWED_NO_OPEN_FINDING": 124,
+  "RETIRED_DUPLICATE": 13,
+  "AI_REVIEWED_CORRECTED": 35,
+  "HUMAN_REVIEW_QUEUE": 23
+ },
+ "candidates_by_verdict": {
+  "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED": 70,
+  "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL": 28,
+  "CONFIRMED_BY_STATUTE": 16,
+  "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED": 10,
+  "CONFIRMED_BY_JUDGMENT": 9,
+  "LAW_LATER_THAN_MANUAL": 9,
+  "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED": 7,
+  "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE": 6,
+  "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND": 5,
+  "REGULATION_NOT_HELD": 4,
+  "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE": 4,
+  "MANUAL_INTERPRETATION_STATUTE_SILENT": 3,
+  "MANUAL_DIFFERS_FROM_RULE": 3,
+  "FOLLOWS_FROM_RULE_TEXT": 3,
+  "MANUAL_WIDER_THAN_CITED_AUTHORITY": 3,
+  "FOLLOWS_FROM_STATUTE_TEXT": 2
+ },
+ "typed_links": 193,
+ "missing_sources_declared_before_extraction": [
+  "Regulations for the Army (administrative action, censure, release)",
+  "Army Headquarters policy letters on show-cause notices, censure and discharge of undesirable or inefficient personnel",
+  "Defence Services Regulations forms"
+ ],
+ "missing_sources_found_during_extraction": [
+  {
+   "instrument": "Army Rules 1954, rule 13A (termination for failure to qualify at examination or course)",
+   "needed_for": "officer termination procedure under s.19",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Army Rules 1954, rule 15A (release of officers on medical grounds)",
+   "needed_for": "medical release of officers; whether r.15 still covers physical disability",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Army Rules 1954, rule 16A (retirement of officers, ages and tenures)",
+   "needed_for": "retirement ages, retention conditions",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Army Rules 1954, rules 16B and 16C (retirement at own request; resignation of commission)",
+   "needed_for": "voluntary retirement and resignation of officers",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Release Regulations for the Army",
+   "needed_for": "release under r.16",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Regulations for the Army (paras cited for retirement, discharge certificate, dismissal of prisoners, ranks)",
+   "needed_for": "tenure and age limits in r.13 table, s.20(7) conditions, CO definition in s.3(v)",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Pension Regulations for the Army (1961), regulation 113(a) and current equivalent",
+   "needed_for": "pension consequence of dismissal",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Army Headquarters letter of 28 December 1988 and circular of 10 January 1989 (discharge of habitual offenders / red ink entries)",
+   "needed_for": "procedure for residual-head discharge on disciplinary record",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Army Order 46 of 1980 (disposal of permanent low medical category personnel)",
+   "needed_for": "retention/discharge of low medical category personnel and interplay with r.13 medical head",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Central Government notifications suspending entitlement to discharge under r.11(1) proviso",
+   "needed_for": "whether discharge entitlement is suspended",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Any rule prescribing an officer for AA s.20(3)",
+   "needed_for": "identity of the 'prescribed officer' who may dismiss under s.20(3)",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "SRO 116/65 (havildar discharge authority) and later SROs amending r.13",
+   "needed_for": "amendment state of the r.13 table",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Defence Service Regulations para 79 and Special Army Instructions on promotion examinations",
+   "needed_for": "r.13A time limits",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Forms IAFY-1948, IAFY-1949, IAFY 1964",
+   "needed_for": "discharge application and certificate",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Army Rules 19 to 21 (restrictions under s.21)",
+   "needed_for": "content of restrictions on fundamental rights",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Sulekha Rani (2019) judgment text was held but not opened; Inder Pal Singh v Union of India 2003 (6) SLR 115 (P&H) is cited but not held",
+   "needed_for": "medical discharge; retrospective discharge",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Rule 13A (failure to qualify at examination or course), text in held Army Rules",
+   "needed_for": "officer termination for failing to qualify",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Rule 15A (release of officers on medical grounds)",
+   "needed_for": "officer release for permanent unfitness; scope of r.15",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Rules 16A, 16B, 16C (retirement, retirement at own request, resignation of commission)",
+   "needed_for": "officer retirement and resignation",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Notification (if any) suspending entitlement to discharge under the r.11(1) proviso",
+   "needed_for": "r.11(1) exception",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Rule or notification naming a prescribed officer for s.20(3)",
+   "needed_for": "s.20(3) brigade-level power",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Printed Gazette table for r.13 (clean layout) and the 2010 amendment adding III(iii)(a)",
+   "needed_for": "row and column mapping; Release Board route",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "SRO 116/65, SRO 235 of 1991, SRO 17(E) of 1993",
+   "needed_for": "history of r.13 and r.13A amendments",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Union of India v. Deepak Kumar Santra (2009) 7 SCC 370",
+   "needed_for": "residual discharge of unattested persons",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Armed Forces Tribunal judgments on administrative discharge and r.17",
+   "needed_for": "current remedy practice",
+   "listed_by": "B"
+  }
+ ],
+ "unresolved_questions_public": [
+  {
+   "question": "Whether rule 15 still applies to physical disability after the insertion of rule 15A, given that the held text still names physical disability.",
+   "raised_by": "A"
+  },
+  {
+   "question": "When a summary court-martial verdict becomes final so as to bar later action under section 20 read with rule 17.",
+   "raised_by": "A"
+  },
+  {
+   "question": "Whether the Sandhu acquittal bar extends to administrative discharge under rule 13 or dismissal under section 20 on the same facts.",
+   "raised_by": "A"
+  },
+  {
+   "question": "What length of delay renders belated administrative action after a time-barred trial colourable.",
+   "raised_by": "A"
+  },
+  {
+   "question": "What procedure governs administrative reduction of warrant officers and NCOs under section 20(2) and 20(4).",
+   "raised_by": "A"
+  },
+  {
+   "question": "Who is the 'prescribed officer' for section 20(3).",
+   "raised_by": "A"
+  },
+  {
+   "question": "Whether a Gazette notification is needed to fix the effective date of an officer's resignation or release under rule 18(1).",
+   "raised_by": "A"
+  },
+  {
+   "question": "Whether dismissal or removal (as opposed to discharge) can be cancelled and on what conditions.",
+   "raised_by": "A"
+  },
+  {
+   "question": "Which forum hears a challenge to a section 18 order, given its exclusion from AFT service matters.",
+   "raised_by": "A"
+  },
+  {
+   "question": "Which forum, if any, hears a challenge to a s.18 order after the Armed Forces Tribunal Act?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does the 2014 decision allow an order under s.18 to be set aside for want of reasons?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Is any notice or hearing required before reduction under s.20(2) or (4)?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Must the r.17 certificate give reasons, and can a court test the opinion that notice was impracticable?",
+   "raised_by": "B"
+  },
+  {
+   "question": "How does \"mutually exclusive\" (1971) sit with \"not alternatives\" (2001) for s.19 and court-martial?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Can the residual head III(v) be used for misconduct that could be tried, given the 2015 criticism of the route?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Is the court-martial inexpediency condition a requirement for r.13 and r.17 action or only advice?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does r.13(2A) displace the show cause and Invaliding Board requirements for class discharges?",
+   "raised_by": "B"
+  },
+  {
+   "question": "What is the correct row and column mapping of the r.13 table in the printed Gazette?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Is r.15(1) still applicable to physical disability after r.15A?",
+   "raised_by": "B"
+  },
+  {
+   "question": "When is a summary court-martial final for the purpose of later s.20 action (2015 against 2020)?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Is back pay after an illegal discharge automatic?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does the 1996 decision on limitation and r.14 survive in any respect?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Are r.20(2) and r.21(ii) within the power in s.21?",
+   "raised_by": "B"
+  }
+ ],
+ "unresolved_questions_kept_private": 4,
+ "searches_recorded": 29,
+ "items_deliberately_not_extracted": 21,
+ "deterministic_step_seconds": 10.1
+}

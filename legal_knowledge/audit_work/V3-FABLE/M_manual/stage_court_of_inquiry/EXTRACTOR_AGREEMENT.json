@@ -1,0 +1,175 @@
+{
+ "note": "Process measurement only. Agreement between two AI extractors is not evidence of legal correctness.",
+ "stage": "Court of Inquiry",
+ "pairing": "shared evidence item and statement word overlap >= 0.3 (Jaccard), one-to-one",
+ "extractor_A": 110,
+ "extractor_B": 102,
+ "paired": 69,
+ "only_A": 41,
+ "only_B": 33,
+ "share_of_A_also_found_by_B": 0.627,
+ "share_of_B_also_found_by_A": 0.676,
+ "capture_recapture_estimate_of_distinct_statements": 163,
+ "capture_recapture_caveat": "Assumes independent extractors and equal difficulty; both false. Pairing misses reworded duplicates, which inflates the estimate; shared blind spots deflate it. Use as an indication that neither extraction is complete, not as a count.",
+ "within_pairs_agreement": {
+  "kind": 0.609,
+  "modality": 0.855,
+  "modality_basis": 0.928,
+  "verdict": 0.768
+ },
+ "provisions_cited": {
+  "A": 30,
+  "B": 25,
+  "both": 22,
+  "only_A": [
+   "r.197",
+   "s.107",
+   "s.14",
+   "s.162",
+   "s.165",
+   "s.42",
+   "s.90",
+   "s.97"
+  ],
+  "only_B": [
+   "r.186",
+   "s.191",
+   "s.30"
+  ]
+ },
+ "judgments_cited": {
+  "A": 19,
+  "B": 15,
+  "both": 14,
+  "only_A": [
+   "hc-delhi-2007-w-p-c-4393-2007-dlhc010351562007-1-2007-09-03",
+   "hc-delhi-2008-w-p-c-6614-2007-dlhc011188712007-1-2008-09-05",
+   "hc-delhi-2015-w-p-c-350-2010-dlhc010077432010-1-2015-09-14",
+   "hc-jkl-2026-wp-c-1082-2025-jkhc010021702025-1-2026-08-07",
+   "sc-2010-union-of-india-ors-2010insc201"
+  ],
+  "only_B": [
+   "sc-1987-union-of-india-through-major-g-1987insc164"
+  ]
+ },
+ "merged_candidates": 131,
+ "merged_from_two_extractors": 64,
+ "merged_with_open_disagreement": 20,
+ "held_back_failed_deterministic_checks": [
+  {
+   "origin": [
+    "A-013"
+   ],
+   "checks_failed": [
+    "M:mml:aa:s135:n3"
+   ]
+  },
+  {
+   "origin": [
+    "A-022",
+    "B-012"
+   ],
+   "checks_failed": [
+    "D:MODALITY_SHOULD_NOT_ALLOWED_ON_RULE"
+   ]
+  },
+  {
+   "origin": [
+    "A-026",
+    "B-018"
+   ],
+   "checks_failed": [
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE",
+    "D:BASIS_EVIDENCE_MISSING",
+    "Q:AR",
+    "W:MANUAL_WORDING_RUN_OF_9_WORDS"
+   ]
+  },
+  {
+   "origin": [
+    "A-047"
+   ],
+   "checks_failed": [
+    "Q:AR"
+   ]
+  },
+  {
+   "origin": [
+    "A-097",
+    "B-087"
+   ],
+   "checks_failed": [
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE",
+    "D:BASIS_EVIDENCE_MISSING",
+    "D:NO_OBLIGATION_WORD_IN_QUOTES",
+    "Q:AR"
+   ]
+  },
+  {
+   "origin": [
+    "A-098",
+    "B-088"
+   ],
+   "checks_failed": [
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE",
+    "D:BASIS_EVIDENCE_MISSING",
+    "D:NO_OBLIGATION_WORD_IN_QUOTES",
+    "Q:AR"
+   ]
+  },
+  {
+   "origin": [
+    "A-099",
+    "B-089"
+   ],
+   "checks_failed": [
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE",
+    "D:BASIS_EVIDENCE_MISSING",
+    "Q:AR"
+   ]
+  },
+  {
+   "origin": [
+    "A-101"
+   ],
+   "checks_failed": [
+    "Q:AR"
+   ]
+  },
+  {
+   "origin": [
+    "A-102"
+   ],
+   "checks_failed": [
+    "Q:AR"
+   ]
+  },
+  {
+   "origin": [
+    "B-052"
+   ],
+   "checks_failed": [
+    "W:MANUAL_WORDING_RUN_OF_9_WORDS"
+   ]
+  },
+  {
+   "origin": [
+    "B-085"
+   ],
+   "checks_failed": [
+    "D:MODALITY_SHOULD_NOT_ALLOWED_ON_ADMINISTRATIVE_ORDER_UNDER_RULE"
+   ]
+  },
+  {
+   "origin": [
+    "B-094"
+   ],
+   "checks_failed": [
+    "Q:AR",
+    "D:BASIS_EVIDENCE_MISSING",
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE",
+    "D:NO_OBLIGATION_WORD_IN_QUOTES"
+   ]
+  }
+ ]
+}

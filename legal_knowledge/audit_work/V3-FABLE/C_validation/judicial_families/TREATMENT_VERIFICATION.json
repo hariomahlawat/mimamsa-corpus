@@ -1,0 +1,207 @@
+{
+ "note": "Deterministic checks only: the quoted words are on the stated line of the stated held text, and the record is well formed. Whether a passage is a holding, and whether one decision really follows, qualifies or departs from another, is an AI reading awaiting legal review.",
+ "families": {
+  "F05": {
+   "title": "Limitation for trial by court-martial: Army Act sections 122 and 123",
+   "propositions_submitted": 25,
+   "propositions_passing": 25,
+   "by_passage_kind": {
+    "HOLDING": 24,
+    "OBITER": 1
+   },
+   "by_court": {
+    "SC": 21,
+    "HC": 4
+   },
+   "distinct_judgments": 10,
+   "treatments_submitted": 9,
+   "treatments_passing": 9,
+   "treatments_by_type": {
+    "FOLLOWS": 2,
+    "EXPLAINS": 3,
+    "APPLIES": 1,
+    "DISAPPROVES": 1,
+    "LIMITED_TO_FACTS": 1,
+    "DISTINGUISHES": 1
+   },
+   "treatments_to_cases_not_held": 0,
+   "amendments": 3,
+   "missing": 4,
+   "unresolved": 6,
+   "failed": []
+  },
+  "F06": {
+   "title": "Summary court-martial: immediacy, reference, conduct and review",
+   "propositions_submitted": 25,
+   "propositions_passing": 25,
+   "by_passage_kind": {
+    "HOLDING": 25
+   },
+   "by_court": {
+    "SC": 20,
+    "HC": 5
+   },
+   "distinct_judgments": 12,
+   "treatments_submitted": 12,
+   "treatments_passing": 12,
+   "treatments_by_type": {
+    "FOLLOWS": 5,
+    "DISAPPROVES": 1,
+    "EXPLAINS": 1,
+    "CONTRARY_VIEW_EARLIER_CASE_NOT_NOTICED": 1,
+    "APPLIES": 2,
+    "LIMITED_TO_FACTS": 1,
+    "DISTINGUISHES": 1
+   },
+   "treatments_to_cases_not_held": 4,
+   "amendments": 4,
+   "missing": 6,
+   "unresolved": 6,
+   "failed": []
+  },
+  "F11": {
+   "title": "Courts of inquiry: Army Rules 177-184, especially rules 180 and 182",
+   "propositions_submitted": 23,
+   "propositions_passing": 23,
+   "by_passage_kind": {
+    "HOLDING": 19,
+    "SUMMARY_OF_EARLIER_CASE": 4
+   },
+   "by_court": {
+    "SC": 16,
+    "HC": 7
+   },
+   "distinct_judgments": 10,
+   "treatments_submitted": 5,
+   "treatments_passing": 5,
+   "treatments_by_type": {
+    "FOLLOWS": 4,
+    "DISTINGUISHES": 1
+   },
+   "treatments_to_cases_not_held": 3,
+   "amendments": 3,
+   "missing": 5,
+   "unresolved": 5,
+   "failed": []
+  },
+  "F04": {
+   "title": "Criminal court or court-martial (AA ss.69, 70, 125, 126; CrPC s.475 / BNSS s.521; 1978 Rules)",
+   "propositions_submitted": 25,
+   "propositions_passing": 25,
+   "by_passage_kind": {
+    "HOLDING": 24,
+    "OBITER": 1
+   },
+   "by_court": {
+    "SC": 19,
+    "HC": 6
+   },
+   "distinct_judgments": 13,
+   "treatments_submitted": 17,
+   "treatments_passing": 17,
+   "treatments_by_type": {
+    "FOLLOWS": 11,
+    "APPLIES": 2,
+    "EXPLAINS": 1,
+    "DISTINGUISHES": 2,
+    "CONTRARY_VIEW_EARLIER_CASE_NOT_NOTICED": 1
+   },
+   "treatments_to_cases_not_held": 6,
+   "amendments": 5,
+   "missing": 8,
+   "unresolved": 5,
+   "failed": []
+  },
+  "F12": {
+   "title": "Administrative termination and discharge (AA ss.18, 19, 20, 22; AR rr.13, 14, 17)",
+   "propositions_submitted": 25,
+   "propositions_passing": 25,
+   "by_passage_kind": {
+    "HOLDING": 25
+   },
+   "by_court": {
+    "SC": 23,
+    "HC": 2
+   },
+   "distinct_judgments": 15,
+   "treatments_submitted": 20,
+   "treatments_passing": 16,
+   "treatments_by_type": {
+    "QUALIFIES": 2,
+    "EXPLAINS": 2,
+    "DISTINGUISHES": 3,
+    "CONTRARY_VIEW_EARLIER_CASE_NOT_NOTICED": 2,
+    "DISAPPROVES": 2,
+    "FOLLOWS": 4,
+    "LIMITED_TO_FACTS": 1
+   },
+   "treatments_to_cases_not_held": 5,
+   "amendments": 3,
+   "missing": 8,
+   "unresolved": 4,
+   "failed": [
+    {
+     "id": "F12-T01",
+     "checks_failed": [
+      "P:FROM_MISSING_OR_FAILED"
+     ]
+    },
+    {
+     "id": "F12-T02",
+     "checks_failed": [
+      "P:FROM_MISSING_OR_FAILED"
+     ]
+    },
+    {
+     "id": "F12-T12",
+     "checks_failed": [
+      "P:FROM_MISSING_OR_FAILED"
+     ]
+    },
+    {
+     "id": "F12-T20",
+     "checks_failed": [
+      "P:FROM_MISSING_OR_FAILED"
+     ]
+    }
+   ]
+  },
+  "F03": {
+   "title": "Judicial review of court-martial and reasons",
+   "propositions_submitted": 24,
+   "propositions_passing": 24,
+   "by_passage_kind": {
+    "HOLDING": 23,
+    "SUMMARY_OF_EARLIER_CASE": 1
+   },
+   "by_court": {
+    "SC": 23,
+    "HC": 1
+   },
+   "distinct_judgments": 11,
+   "treatments_submitted": 14,
+   "treatments_passing": 13,
+   "treatments_by_type": {
+    "FOLLOWS": 4,
+    "EXPLAINS": 4,
+    "OVERRULES": 1,
+    "QUALIFIES": 1,
+    "CONTRARY_VIEW_EARLIER_CASE_NOT_NOTICED": 1,
+    "APPLIES": 1,
+    "DISTINGUISHES": 1
+   },
+   "treatments_to_cases_not_held": 2,
+   "amendments": 1,
+   "missing": 6,
+   "unresolved": 4,
+   "failed": [
+    {
+     "id": "F03-T12",
+     "checks_failed": [
+      "P:FROM_MISSING_OR_FAILED"
+     ]
+    }
+   ]
+  }
+ }
+}

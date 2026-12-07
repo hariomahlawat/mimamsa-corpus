@@ -1,0 +1,68 @@
+{
+ "note": "Consolidation result. AI consolidation is not legal validation; every candidate carries legal_validation NONE.",
+ "revision": 4,
+ "resolver": "resolver-opus-arrest-custody-2026-12-07",
+ "examiner": "Claude Sonnet 5.5 (examiner role)",
+ "counts": {
+  "proposals": 38,
+  "proposed_AMEND": 25,
+  "amended": 25,
+  "proposed_ESCALATE": 1,
+  "escalated": 1,
+  "proposed_KEEP": 1,
+  "kept": 1,
+  "proposed_ADD": 11,
+  "added": 11,
+  "examiner_additional_findings": 6,
+  "links": 26,
+  "links_rejected_by_examiner": 4
+ },
+ "states": {
+  "AI_REVIEWED_NO_OPEN_FINDING": 37,
+  "AI_REVIEWED_CORRECTED": 22,
+  "HUMAN_REVIEW_QUEUE": 7
+ },
+ "active_candidates": 66,
+ "active_passing_deterministic_checks": 66,
+ "human_review_queue": [
+  {
+   "id": "AC-13",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "AC-49",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "AC-51",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "AC-22",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "AC-31",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "AC-33",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "AC-47",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  }
+ ],
+ "queue_by_reason": {
+  "LEGAL_QUESTION_ESCALATED": 1,
+  "EXAMINER_ADDITIONAL_FINDING": 6
+ },
+ "missing_sources": [
+  "Army Rules, Appendix III form of delay report",
+  "Notifications under Army Act s.9 currently in force",
+  "Ajmer Singh v Union of India [1987] 3 SCC 340",
+  "Regulations for the Army (edition in force), including para 392"
+ ],
+ "unresolved_questions_count": 5
+}

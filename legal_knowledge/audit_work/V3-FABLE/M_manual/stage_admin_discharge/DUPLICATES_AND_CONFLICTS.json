@@ -1,0 +1,251 @@
+{
+ "note": "Program output. A duplicate or conflict signal is a prompt for a reader, not a finding. Statements are in the private store.",
+ "summary": {
+  "candidates_examined": 182,
+  "pairs_examined": 726,
+  "duplicate_pairs": 5,
+  "near_pairs": 6,
+  "duplicate_groups": 5,
+  "candidates_in_duplicate_groups": 10,
+  "pairs_with_a_conflict_signal": 7,
+  "signals": {
+   "NEGATION_MISMATCH": 3,
+   "MODALITY_CONFLICT": 2,
+   "VERDICT_CONFLICT": 2
+  }
+ },
+ "groups": [
+  [
+   "AD-031",
+   "AD-153"
+  ],
+  [
+   "AD-086",
+   "AD-089"
+  ],
+  [
+   "AD-158",
+   "AD-159"
+  ],
+  [
+   "AD-177",
+   "AD-179"
+  ],
+  [
+   "AD-178",
+   "AD-180"
+  ]
+ ],
+ "pairs": [
+  {
+   "a": "AD-031",
+   "b": "AD-153",
+   "class": "DUPLICATE",
+   "jaccard": 0.83,
+   "shared_evidence": [],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "AD-086",
+   "b": "AD-089",
+   "class": "DUPLICATE",
+   "jaccard": 0.83,
+   "shared_evidence": [
+    "AR:r.13(3)",
+    "mml:ar:r13:n2"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "AD-178",
+   "b": "AD-180",
+   "class": "DUPLICATE",
+   "jaccard": 0.75,
+   "shared_evidence": [],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "AD-158",
+   "b": "AD-159",
+   "class": "DUPLICATE",
+   "jaccard": 0.68,
+   "shared_evidence": [
+    "AR:r.15A(2)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MAY"
+   ]
+  },
+  {
+   "a": "AD-177",
+   "b": "AD-179",
+   "class": "DUPLICATE",
+   "jaccard": 0.67,
+   "shared_evidence": [],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "AD-091",
+   "b": "AD-133",
+   "class": "NEAR",
+   "jaccard": 0.45,
+   "shared_evidence": [
+    "AR:r.13(3)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MAY",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "AD-081",
+   "b": "AD-087",
+   "class": "NEAR",
+   "jaccard": 0.44,
+   "shared_evidence": [
+    "AR:r.13(3)"
+   ],
+   "signals": [
+    "VERDICT_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "AD-086",
+   "b": "AD-093",
+   "class": "NEAR",
+   "jaccard": 0.42,
+   "shared_evidence": [
+    "AR:r.13(3)",
+    "mml:ar:r13:n2"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "AD-085",
+   "b": "AD-088",
+   "class": "NEAR",
+   "jaccard": 0.4,
+   "shared_evidence": [
+    "AR:r.13(3)",
+    "mml:ar:r13:n2"
+   ],
+   "signals": [
+    "VERDICT_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "AD-089",
+   "b": "AD-093",
+   "class": "NEAR",
+   "jaccard": 0.4,
+   "shared_evidence": [
+    "AR:r.13(3)",
+    "mml:ar:r13:n2"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "AD-162",
+   "b": "AD-163",
+   "class": "NEAR",
+   "jaccard": 0.35,
+   "shared_evidence": [
+    "AR:r.15A(4)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MAY"
+   ]
+  }
+ ]
+}

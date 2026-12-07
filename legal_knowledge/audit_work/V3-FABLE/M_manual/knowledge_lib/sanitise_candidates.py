@@ -22,8 +22,10 @@ out = {"note": "RESEARCH CANDIDATES, Git copy. Not legal advice, not legally rev
        "stage": C.get("stage"), "format": 2, "revision": C.get("revision"),
        "private_file_sha256_16": hashlib.sha256(open(a.private, "rb").read()).hexdigest()[:16], "candidates": []}
 n_pub = 0
+WF = os.path.join(HERE, "WITHHELD_STATEMENTS.json")     # written by statement_wording_scan.py
+WITHHELD = set(json.load(open(WF, encoding="utf-8"))["withheld"]) if os.path.exists(WF) else set()
 for c in C["candidates"]:
-    public = MR["bases"][c["modality_basis"]]["public_statement"] and c["verdict"] in CONF
+    public = MR["bases"][c["modality_basis"]]["public_statement"] and c["verdict"] in CONF and c["id"] not in WITHHELD
     n_pub += public
     r = {"id": c["id"], "kind": c["kind"], "topic": c["topic"], "modality": c["modality"], "modality_basis": c["modality_basis"], "verdict": c["verdict"],
          "disclosure": "PUBLIC_LAW_STATEMENT" if public else "PRIVATE_MANUAL_DERIVED",
@@ -37,13 +39,18 @@ for c in C["candidates"]:
          "has_private_note": bool(c.get("note") or c.get("searched")),
          "origin": c.get("origin"), "extractors": c.get("extractors"), "extractor_disagreement": c.get("extractor_disagreement"),
          "ai_review_status": c.get("ai_review_status"),
+         "state": c.get("state"), "legal_validation": c.get("legal_validation", "NONE"), "duplicate_of": c.get("duplicate_of"), "queue_reason": c.get("queue_reason"),
+         "links": [{"type": l.get("type"), "target": l.get("target"), **({"both": l["both"]} if "both" in l else {})} for l in c.get("links") or []],
+         "review_question_sha256_16": sha(c.get("review_question")) if c.get("review_question") else None,
          "ai_review_flags": [{"reviewer": f["reviewer"], "defect": f["defect"], "severity": f["severity"], "confidence": f.get("confidence"),
-                              "explanation_sha256_16": sha(f.get("explanation"))} for f in c.get("ai_review_flags") or []]}
+                              "explanation_sha256_16": sha(f.get("explanation")), "disposition": f.get("disposition")} for f in c.get("ai_review_flags") or []]}
     out["candidates"].append(r)
 oq = C.get("open_questions") or {}
 out["review_items"] = [{"id": k, "status": "OPEN_FOR_COMPETENT_HUMAN_VALIDATION", "text_sha256_16": sha(v if isinstance(v, str) else json.dumps(v, sort_keys=True)),
                         "candidates": [c["id"] for c in C["candidates"] if c.get("open_question") == k]} for k, v in oq.items()]
-out["revision_log"] = [{k: v for k, v in e.items() if k in ("revision", "candidate", "review", "changed", "why")} for e in C.get("revision_log") or []]
+out["revision_log"] = [{k: v for k, v in e.items() if k in ("revision", "candidate", "review", "changed", "why", "action", "decision")} for e in C.get("revision_log") or []]
+import collections
+out["counts_by_state"] = dict(collections.Counter(c.get("state") or "EXTRACTED_NOT_CONSOLIDATED" for c in out["candidates"]))
 out["counts"] = {"candidates": len(out["candidates"]), "public_law_statements": n_pub, "private_manual_derived": len(out["candidates"]) - n_pub}
 json.dump(out, open(a.public, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 print(out["counts"])

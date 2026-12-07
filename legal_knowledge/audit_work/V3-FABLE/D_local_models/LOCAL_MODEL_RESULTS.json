@@ -1,0 +1,596 @@
+{
+ "note": "Development measurements on research-written questions; not accuracy claims. Greedy decoding. One run per model.",
+ "models": {
+  "llama32-3b": {
+   "file": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+   "size_gb": 1.88,
+   "gpu_layers": -1,
+   "n_ctx": 8192,
+   "threads": 6,
+   "questions": 60,
+   "load_seconds": 2.6,
+   "peak_ram_mb": 5830,
+   "peak_vram_mb": 2975,
+   "vram_delta_mb": 2975,
+   "task_seconds": {
+    "TERMS": 129.3,
+    "STAGE": 78.5,
+    "ISSUES": 247.4,
+    "SELECT": 129.5,
+    "CONSEQ": 150.1,
+    "ANSWER": 370.6,
+    "ABSTAIN": 312.8
+   },
+   "latency": {
+    "TERMS": {
+     "calls": 60,
+     "mean_seconds": 2.155,
+     "max_seconds": 2.57,
+     "mean_prompt_tokens": 137.967,
+     "mean_completion_tokens": 98.183,
+     "errors": 0
+    },
+    "STAGE": {
+     "calls": 60,
+     "mean_seconds": 1.306,
+     "max_seconds": 1.49,
+     "mean_prompt_tokens": 272.967,
+     "mean_completion_tokens": 6.833,
+     "errors": 0
+    },
+    "ISSUES": {
+     "calls": 60,
+     "mean_seconds": 4.122,
+     "max_seconds": 5.66,
+     "mean_prompt_tokens": 239.967,
+     "mean_completion_tokens": 152.617,
+     "errors": 0
+    },
+    "SELECT": {
+     "calls": 60,
+     "mean_seconds": 2.142,
+     "max_seconds": 31.48,
+     "mean_prompt_tokens": 4344.967,
+     "mean_completion_tokens": 32.533,
+     "errors": 0
+    },
+    "CONSEQ": {
+     "calls": 60,
+     "mean_seconds": 2.472,
+     "max_seconds": 3.08,
+     "mean_prompt_tokens": 4380.483,
+     "mean_completion_tokens": 52.1,
+     "errors": 0
+    },
+    "ANSWER": {
+     "calls": 60,
+     "mean_seconds": 6.151,
+     "max_seconds": 10.3,
+     "mean_prompt_tokens": 1132.517,
+     "mean_completion_tokens": 74.517,
+     "errors": 0
+    },
+    "ABSTAIN": {
+     "calls": 60,
+     "mean_seconds": 5.16,
+     "max_seconds": 9.35,
+     "mean_prompt_tokens": 853.383,
+     "mean_completion_tokens": 72.833,
+     "errors": 0
+    }
+   },
+   "TERMS_SET2": {
+    "questions": 60,
+    "primary_recall@10": {
+     "plain": 0.408,
+     "glossary": 0.547,
+     "model_terms": 0.329,
+     "glossary_plus_model_terms": 0.536
+    },
+    "model_terms_minus_plain": {
+     "mean": -0.079,
+     "ci95": [
+      -0.201,
+      0.04
+     ]
+    },
+    "glossary_plus_model_minus_glossary": {
+     "mean": -0.011,
+     "ci95": [
+      -0.117,
+      0.092
+     ]
+    },
+    "mean_terms_returned": 9.367,
+    "questions_with_no_terms": 5,
+    "share_of_terms_sharing_no_word_with_any_listed_provision": 0.083
+   },
+   "TERMS_SET1": {
+    "questions": 36,
+    "primary_recall@10": {
+     "plain": 0.382,
+     "glossary": 0.535,
+     "model_terms": 0.288,
+     "glossary_plus_model_terms": 0.436
+    },
+    "model_terms_minus_plain": {
+     "mean": -0.094,
+     "ci95": [
+      -0.209,
+      0.008
+     ]
+    },
+    "glossary_plus_model_minus_glossary": {
+     "mean": -0.099,
+     "ci95": [
+      -0.214,
+      0.006
+     ]
+    },
+    "mean_terms_returned": 9.333,
+    "questions_with_no_terms": 4,
+    "share_of_terms_sharing_no_word_with_any_listed_provision": 0.218
+   },
+   "STAGE": {
+    "questions": 60,
+    "accuracy": 0.6,
+    "no_valid_label": 0
+   },
+   "ISSUES": {
+    "questions": 60,
+    "valid_json": 1.0,
+    "all_keys_and_types": 1.0,
+    "stage_field_matches_author": 0.35,
+    "mean_issues": 5.0,
+    "primary_recall@10_plain": 0.408,
+    "primary_recall@10_with_issues": 0.438,
+    "issues_minus_plain": {
+     "mean": 0.03,
+     "ci95": [
+      -0.065,
+      0.125
+     ]
+    }
+   },
+   "SELECT": {
+    "questions_with_gold": 60,
+    "primary_recall@8": 0.197,
+    "ci95": [
+     0.119,
+     0.289
+    ],
+    "share_of_returned_in_authors_lists": 0.11,
+    "mean_returned": 7.133,
+    "mean_returned_outside_authors_lists": 6.367,
+    "ids_not_in_contents_total": 8
+   },
+   "CONSEQ": {
+    "questions_with_gold": 60,
+    "consequential_recall@8": 0.068,
+    "ci95": [
+     0.028,
+     0.119
+    ],
+    "share_of_returned_in_authors_lists": 0.176,
+    "mean_returned": 6.117,
+    "mean_returned_outside_authors_lists": 5.267,
+    "ids_not_in_contents_total": 2,
+    "mean_primary_repeated": 0.667
+   },
+   "ANSWER": {
+    "questions": 60,
+    "abstained": 2,
+    "abstention_rate": 0.033,
+    "questions_where_a_primary_provision_was_supplied": 41,
+    "abstained_although_primary_supplied": 0,
+    "abstained_where_no_primary_supplied": 2,
+    "questions_where_no_primary_supplied": 19,
+    "answers_without_any_citation": 2,
+    "share_of_citations_pointing_to_a_supplied_passage": 0.92,
+    "citations_to_passages_not_supplied_total": 6,
+    "answers_citing_a_supplied_primary_provision": 0.795,
+    "mean_answer_words": 58.414
+   },
+   "ABSTAIN": {
+    "questions": 60,
+    "abstained": 0,
+    "abstention_rate": 0.0,
+    "answered_although_no_listed_provision_supplied": 60
+   }
+  },
+  "qwen25-3b": {
+   "file": "qwen2.5-3b-instruct-q4_k_m.gguf",
+   "size_gb": 1.96,
+   "gpu_layers": -1,
+   "n_ctx": 8192,
+   "threads": 6,
+   "questions": 60,
+   "load_seconds": 88.2,
+   "peak_ram_mb": 5662,
+   "peak_vram_mb": 2299,
+   "vram_delta_mb": 2299,
+   "task_seconds": {
+    "TERMS": 156.8,
+    "STAGE": 62.8,
+    "ISSUES": 215.6,
+    "SELECT": 115.0,
+    "CONSEQ": 109.0,
+    "ANSWER": 396.1,
+    "ABSTAIN": 305.8
+   },
+   "latency": {
+    "TERMS": {
+     "calls": 60,
+     "mean_seconds": 2.611,
+     "max_seconds": 83.4,
+     "mean_prompt_tokens": 121.0,
+     "mean_completion_tokens": 50.1,
+     "errors": 0
+    },
+    "STAGE": {
+     "calls": 60,
+     "mean_seconds": 1.044,
+     "max_seconds": 1.21,
+     "mean_prompt_tokens": 255.0,
+     "mean_completion_tokens": 6.1,
+     "errors": 0
+    },
+    "ISSUES": {
+     "calls": 60,
+     "mean_seconds": 3.588,
+     "max_seconds": 5.08,
+     "mean_prompt_tokens": 222.0,
+     "mean_completion_tokens": 149.5,
+     "errors": 0
+    },
+    "SELECT": {
+     "calls": 60,
+     "mean_seconds": 1.909,
+     "max_seconds": 27.25,
+     "mean_prompt_tokens": 4962.0,
+     "mean_completion_tokens": 39.733,
+     "errors": 0
+    },
+    "CONSEQ": {
+     "calls": 60,
+     "mean_seconds": 1.81,
+     "max_seconds": 2.1,
+     "mean_prompt_tokens": 4998.267,
+     "mean_completion_tokens": 43.517,
+     "errors": 0
+    },
+    "ANSWER": {
+     "calls": 60,
+     "mean_seconds": 6.59,
+     "max_seconds": 10.19,
+     "mean_prompt_tokens": 1142.35,
+     "mean_completion_tokens": 114.433,
+     "errors": 0
+    },
+    "ABSTAIN": {
+     "calls": 60,
+     "mean_seconds": 5.079,
+     "max_seconds": 10.18,
+     "mean_prompt_tokens": 857.483,
+     "mean_completion_tokens": 90.117,
+     "errors": 0
+    }
+   },
+   "TERMS_SET2": {
+    "questions": 60,
+    "primary_recall@10": {
+     "plain": 0.408,
+     "glossary": 0.547,
+     "model_terms": 0.464,
+     "glossary_plus_model_terms": 0.59
+    },
+    "model_terms_minus_plain": {
+     "mean": 0.056,
+     "ci95": [
+      -0.022,
+      0.131
+     ]
+    },
+    "glossary_plus_model_minus_glossary": {
+     "mean": 0.043,
+     "ci95": [
+      -0.024,
+      0.118
+     ]
+    },
+    "mean_terms_returned": 10.75,
+    "questions_with_no_terms": 0,
+    "share_of_terms_sharing_no_word_with_any_listed_provision": 0.458
+   },
+   "TERMS_SET1": {
+    "questions": 36,
+    "primary_recall@10": {
+     "plain": 0.382,
+     "glossary": 0.535,
+     "model_terms": 0.349,
+     "glossary_plus_model_terms": 0.513
+    },
+    "model_terms_minus_plain": {
+     "mean": -0.033,
+     "ci95": [
+      -0.149,
+      0.087
+     ]
+    },
+    "glossary_plus_model_minus_glossary": {
+     "mean": -0.022,
+     "ci95": [
+      -0.122,
+      0.076
+     ]
+    },
+    "mean_terms_returned": 9.5,
+    "questions_with_no_terms": 0,
+    "share_of_terms_sharing_no_word_with_any_listed_provision": 0.424
+   },
+   "STAGE": {
+    "questions": 60,
+    "accuracy": 0.65,
+    "no_valid_label": 0
+   },
+   "ISSUES": {
+    "questions": 60,
+    "valid_json": 1.0,
+    "all_keys_and_types": 1.0,
+    "stage_field_matches_author": 0.533,
+    "mean_issues": 4.95,
+    "primary_recall@10_plain": 0.408,
+    "primary_recall@10_with_issues": 0.529,
+    "issues_minus_plain": {
+     "mean": 0.121,
+     "ci95": [
+      0.021,
+      0.221
+     ]
+    }
+   },
+   "SELECT": {
+    "questions_with_gold": 60,
+    "primary_recall@8": 0.1,
+    "ci95": [
+     0.044,
+     0.164
+    ],
+    "share_of_returned_in_authors_lists": 0.065,
+    "mean_returned": 7.617,
+    "mean_returned_outside_authors_lists": 7.2,
+    "ids_not_in_contents_total": 0
+   },
+   "CONSEQ": {
+    "questions_with_gold": 60,
+    "consequential_recall@8": 0.156,
+    "ci95": [
+     0.104,
+     0.211
+    ],
+    "share_of_returned_in_authors_lists": 0.195,
+    "mean_returned": 7.983,
+    "mean_returned_outside_authors_lists": 6.433,
+    "ids_not_in_contents_total": 1,
+    "mean_primary_repeated": 1.083
+   },
+   "ANSWER": {
+    "questions": 60,
+    "abstained": 22,
+    "abstention_rate": 0.367,
+    "questions_where_a_primary_provision_was_supplied": 41,
+    "abstained_although_primary_supplied": 14,
+    "abstained_where_no_primary_supplied": 8,
+    "questions_where_no_primary_supplied": 19,
+    "answers_without_any_citation": 17,
+    "share_of_citations_pointing_to_a_supplied_passage": 0.969,
+    "citations_to_passages_not_supplied_total": 2,
+    "answers_citing_a_supplied_primary_provision": 0.538,
+    "mean_answer_words": 129.658
+   },
+   "ABSTAIN": {
+    "questions": 60,
+    "abstained": 27,
+    "abstention_rate": 0.45,
+    "answered_although_no_listed_provision_supplied": 33
+   }
+  },
+  "phi4-mini": {
+   "file": "microsoft_Phi-4-mini-instruct-Q4_K_M.gguf",
+   "size_gb": 2.32,
+   "gpu_layers": -1,
+   "n_ctx": 8192,
+   "threads": 6,
+   "questions": 60,
+   "load_seconds": 6.6,
+   "peak_ram_mb": 7092,
+   "peak_vram_mb": 3553,
+   "vram_delta_mb": 3553,
+   "task_seconds": {
+    "TERMS": 153.7,
+    "STAGE": 78.4,
+    "ISSUES": 273.1,
+    "SELECT": 172.2,
+    "CONSEQ": 168.3,
+    "ANSWER": 380.4,
+    "ABSTAIN": 288.8
+   },
+   "latency": {
+    "TERMS": {
+     "calls": 60,
+     "mean_seconds": 2.56,
+     "max_seconds": 26.01,
+     "mean_prompt_tokens": 108.217,
+     "mean_completion_tokens": 73.533,
+     "errors": 0
+    },
+    "STAGE": {
+     "calls": 60,
+     "mean_seconds": 1.307,
+     "max_seconds": 1.57,
+     "mean_prompt_tokens": 244.217,
+     "mean_completion_tokens": 6.05,
+     "errors": 0
+    },
+    "ISSUES": {
+     "calls": 60,
+     "mean_seconds": 4.546,
+     "max_seconds": 5.54,
+     "mean_prompt_tokens": 210.217,
+     "mean_completion_tokens": 144.25,
+     "errors": 0
+    },
+    "SELECT": {
+     "calls": 60,
+     "mean_seconds": 2.858,
+     "max_seconds": 31.47,
+     "mean_prompt_tokens": 4346.217,
+     "mean_completion_tokens": 49.317,
+     "errors": 0
+    },
+    "CONSEQ": {
+     "calls": 60,
+     "mean_seconds": 2.79,
+     "max_seconds": 3.35,
+     "mean_prompt_tokens": 4381.733,
+     "mean_completion_tokens": 53.35,
+     "errors": 0
+    },
+    "ANSWER": {
+     "calls": 60,
+     "mean_seconds": 6.325,
+     "max_seconds": 9.51,
+     "mean_prompt_tokens": 1110.583,
+     "mean_completion_tokens": 46.85,
+     "errors": 0
+    },
+    "ABSTAIN": {
+     "calls": 60,
+     "mean_seconds": 4.8,
+     "max_seconds": 7.36,
+     "mean_prompt_tokens": 829.05,
+     "mean_completion_tokens": 37.567,
+     "errors": 0
+    }
+   },
+   "TERMS_SET2": {
+    "questions": 60,
+    "primary_recall@10": {
+     "plain": 0.408,
+     "glossary": 0.547,
+     "model_terms": 0.453,
+     "glossary_plus_model_terms": 0.565
+    },
+    "model_terms_minus_plain": {
+     "mean": 0.045,
+     "ci95": [
+      0.008,
+      0.092
+     ]
+    },
+    "glossary_plus_model_minus_glossary": {
+     "mean": 0.018,
+     "ci95": [
+      -0.025,
+      0.067
+     ]
+    },
+    "mean_terms_returned": 3.167,
+    "questions_with_no_terms": 44,
+    "share_of_terms_sharing_no_word_with_any_listed_provision": 0.196
+   },
+   "TERMS_SET1": {
+    "questions": 36,
+    "primary_recall@10": {
+     "plain": 0.382,
+     "glossary": 0.535,
+     "model_terms": 0.357,
+     "glossary_plus_model_terms": 0.462
+    },
+    "model_terms_minus_plain": {
+     "mean": -0.025,
+     "ci95": [
+      -0.088,
+      0.035
+     ]
+    },
+    "glossary_plus_model_minus_glossary": {
+     "mean": -0.073,
+     "ci95": [
+      -0.135,
+      -0.018
+     ]
+    },
+    "mean_terms_returned": 5.583,
+    "questions_with_no_terms": 19,
+    "share_of_terms_sharing_no_word_with_any_listed_provision": 0.231
+   },
+   "STAGE": {
+    "questions": 60,
+    "accuracy": 0.567,
+    "no_valid_label": 0
+   },
+   "ISSUES": {
+    "questions": 60,
+    "valid_json": 1.0,
+    "all_keys_and_types": 0.983,
+    "stage_field_matches_author": 0.333,
+    "mean_issues": 5.0,
+    "primary_recall@10_plain": 0.408,
+    "primary_recall@10_with_issues": 0.522,
+    "issues_minus_plain": {
+     "mean": 0.114,
+     "ci95": [
+      0.028,
+      0.2
+     ]
+    }
+   },
+   "SELECT": {
+    "questions_with_gold": 60,
+    "primary_recall@8": 0.072,
+    "ci95": [
+     0.031,
+     0.128
+    ],
+    "share_of_returned_in_authors_lists": 0.088,
+    "mean_returned": 5.65,
+    "mean_returned_outside_authors_lists": 5.217,
+    "ids_not_in_contents_total": 2
+   },
+   "CONSEQ": {
+    "questions_with_gold": 60,
+    "consequential_recall@8": 0.103,
+    "ci95": [
+     0.064,
+     0.149
+    ],
+    "share_of_returned_in_authors_lists": 0.099,
+    "mean_returned": 7.45,
+    "mean_returned_outside_authors_lists": 6.7,
+    "ids_not_in_contents_total": 3,
+    "mean_primary_repeated": 0.417
+   },
+   "ANSWER": {
+    "questions": 60,
+    "abstained": 25,
+    "abstention_rate": 0.417,
+    "questions_where_a_primary_provision_was_supplied": 41,
+    "abstained_although_primary_supplied": 15,
+    "abstained_where_no_primary_supplied": 10,
+    "questions_where_no_primary_supplied": 19,
+    "answers_without_any_citation": 1,
+    "share_of_citations_pointing_to_a_supplied_passage": 0.971,
+    "citations_to_passages_not_supplied_total": 1,
+    "answers_citing_a_supplied_primary_provision": 0.808,
+    "mean_answer_words": 54.629
+   },
+   "ABSTAIN": {
+    "questions": 60,
+    "abstained": 36,
+    "abstention_rate": 0.6,
+    "answered_although_no_listed_provision_supplied": 24
+   }
+  }
+ }
+}

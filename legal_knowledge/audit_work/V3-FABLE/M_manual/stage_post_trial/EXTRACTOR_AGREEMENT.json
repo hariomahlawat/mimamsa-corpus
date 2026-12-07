@@ -1,0 +1,266 @@
+{
+ "note": "Process measurement only. Agreement between two AI extractors is not evidence of legal correctness.",
+ "stage": "Post-trial confirmation, revision, review, petitions and remedies",
+ "pairing": "shared evidence item and statement word overlap >= 0.3 (Jaccard), one-to-one",
+ "extractor_A": 232,
+ "extractor_B": 196,
+ "paired": 125,
+ "only_A": 107,
+ "only_B": 71,
+ "share_of_A_also_found_by_B": 0.539,
+ "share_of_B_also_found_by_A": 0.638,
+ "capture_recapture_estimate_of_distinct_statements": 364,
+ "capture_recapture_caveat": "Assumes independent extractors and equal difficulty; both false. Pairing misses reworded duplicates, which inflates the estimate; shared blind spots deflate it. Use as an indication that neither extraction is complete, not as a count.",
+ "within_pairs_agreement": {
+  "kind": 0.632,
+  "modality": 0.864,
+  "modality_basis": 0.936,
+  "verdict": 0.744
+ },
+ "provisions_cited": {
+  "A": 63,
+  "B": 62,
+  "both": 54,
+  "only_A": [
+   "r.170",
+   "s.121",
+   "s.123",
+   "s.19",
+   "s.3",
+   "s.34",
+   "s.39",
+   "s.53A",
+   "s.91"
+  ],
+  "only_B": [
+   "r.162",
+   "r.67",
+   "s.175",
+   "s.180",
+   "s.181",
+   "s.210",
+   "s.340",
+   "s.379"
+  ]
+ },
+ "judgments_cited": {
+  "A": 25,
+  "B": 30,
+  "both": 18,
+  "only_A": [
+   "sc-1968-som-datt-datta-1968insc246",
+   "sc-1972-captain-harish-uppal-1972insc286",
+   "sc-1994-ex-capt-harish-uppal-1994insc132",
+   "sc-1996-major-r-s-budhwar-1996insc648",
+   "sc-2019-union-of-india-ors-2019insc1030",
+   "sc-2020-union-of-india-ors-2020insc62",
+   "sc-2022-union-of-india-ors-2022insc384"
+  ],
+  "only_B": [
+   "hc-delhi-2024-w-p-c-12837-2024-dlhc010604372024-1-2024-09-12",
+   "hc-delhi-2024-w-p-c-2699-2023-dlhc010071072023-1-2024-10-16",
+   "hc-delhi-2026-w-p-c-14039-2026-dlhc010455852026-1-2026-09-30",
+   "hc-jkl-2019-owp-148-2019-jkhc020005372019-1-2019-02-04",
+   "hc-jkl-2019-wp-c-4200-2019-jkhc020078732019-1-2019-11-18",
+   "sc-1973-captain-harish-uppal-1972insc286",
+   "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+   "sc-2000-union-of-india-and-anr-2000insc231",
+   "sc-2008-bachan-singh-2008insc801",
+   "sc-2010-union-of-india-anr-2010insc99",
+   "sc-2020-sanjay-marutirao-patil-2020insc85",
+   "sc-2021-union-of-india-and-ors-2021insc817"
+  ]
+ },
+ "merged_candidates": 282,
+ "merged_from_two_extractors": 125,
+ "merged_with_open_disagreement": 45,
+ "held_back_failed_deterministic_checks": [
+  {
+   "origin": [
+    "A-041"
+   ],
+   "checks_failed": [
+    "D:MODALITY_INTERPRETS_NOT_ALLOWED_ON_CUSTOM_OR_UNAUTHENTICATED_REGULATION"
+   ]
+  },
+  {
+   "origin": [
+    "A-086"
+   ],
+   "checks_failed": [
+    "Q:AR",
+    "D:BASIS_EVIDENCE_MISSING",
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE",
+    "D:NO_OBLIGATION_WORD_IN_QUOTES"
+   ]
+  },
+  {
+   "origin": [
+    "A-087"
+   ],
+   "checks_failed": [
+    "Q:AR",
+    "D:BASIS_EVIDENCE_MISSING",
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE",
+    "D:NO_OBLIGATION_WORD_IN_QUOTES"
+   ]
+  },
+  {
+   "origin": [
+    "A-088"
+   ],
+   "checks_failed": [
+    "Q:AR",
+    "D:BASIS_EVIDENCE_MISSING",
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE",
+    "D:NO_OBLIGATION_WORD_IN_QUOTES"
+   ]
+  },
+  {
+   "origin": [
+    "A-089"
+   ],
+   "checks_failed": [
+    "Q:AR",
+    "D:BASIS_EVIDENCE_MISSING",
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE",
+    "D:NO_OBLIGATION_WORD_IN_QUOTES",
+    "D:NO_PROHIBITION_WORD_IN_QUOTES"
+   ]
+  },
+  {
+   "origin": [
+    "A-167"
+   ],
+   "checks_failed": [
+    "M:mml:aa:s188:n1"
+   ]
+  },
+  {
+   "origin": [
+    "A-172"
+   ],
+   "checks_failed": [
+    "D:INTERPRETS_ON_LAW_BASIS_NEEDS_FOLLOWS_OR_DIFFERENCE_VERDICT"
+   ]
+  },
+  {
+   "origin": [
+    "A-179"
+   ],
+   "checks_failed": [
+    "M:mml:aa:s188:n1"
+   ]
+  },
+  {
+   "origin": [
+    "A-180"
+   ],
+   "checks_failed": [
+    "D:VERDICT_MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE_INCONSISTENT_WITH_BASIS_STATUTE"
+   ]
+  },
+  {
+   "origin": [
+    "A-216"
+   ],
+   "checks_failed": [
+    "Q:AFTA",
+    "D:BASIS_EVIDENCE_MISSING",
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE"
+   ]
+  },
+  {
+   "origin": [
+    "A-217"
+   ],
+   "checks_failed": [
+    "Q:AFTA",
+    "D:BASIS_EVIDENCE_MISSING",
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE"
+   ]
+  },
+  {
+   "origin": [
+    "B-068"
+   ],
+   "checks_failed": [
+    "D:VERDICT_SOURCES_DIFFER_ON_INSTRUMENT_INCONSISTENT_WITH_BASIS_JUDGMENT"
+   ]
+  },
+  {
+   "origin": [
+    "B-070"
+   ],
+   "checks_failed": [
+    "D:VERDICT_CONFIRMED_BY_STATUTE_INCONSISTENT_WITH_BASIS_JUDGMENT"
+   ]
+  },
+  {
+   "origin": [
+    "B-088"
+   ],
+   "checks_failed": [
+    "D:VERDICT_SOURCES_DIFFER_ON_INSTRUMENT_INCONSISTENT_WITH_BASIS_JUDGMENT"
+   ]
+  },
+  {
+   "origin": [
+    "B-109"
+   ],
+   "checks_failed": [
+    "D:VERDICT_MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND_INCONSISTENT_WITH_BASIS_STATUTE",
+    "D:INTERPRETS_ON_LAW_BASIS_NEEDS_FOLLOWS_OR_DIFFERENCE_VERDICT"
+   ]
+  },
+  {
+   "origin": [
+    "B-149"
+   ],
+   "checks_failed": [
+    "M:mml:aa:s188:n1"
+   ]
+  },
+  {
+   "origin": [
+    "B-158"
+   ],
+   "checks_failed": [
+    "D:VERDICT_SOURCES_DIFFER_ON_INSTRUMENT_INCONSISTENT_WITH_BASIS_JUDGMENT"
+   ]
+  },
+  {
+   "origin": [
+    "B-161"
+   ],
+   "checks_failed": [
+    "D:VERDICT_SOURCES_DIFFER_ON_INSTRUMENT_INCONSISTENT_WITH_BASIS_RULE",
+    "D:INTERPRETS_ON_LAW_BASIS_NEEDS_FOLLOWS_OR_DIFFERENCE_VERDICT"
+   ]
+  },
+  {
+   "origin": [
+    "B-164"
+   ],
+   "checks_failed": [
+    "D:MODALITY_SHOULD_NOT_ALLOWED_ON_RULE"
+   ]
+  },
+  {
+   "origin": [
+    "B-189"
+   ],
+   "checks_failed": [
+    "D:VERDICT_LAW_LATER_THAN_MANUAL_INCONSISTENT_WITH_BASIS_JUDGMENT"
+   ]
+  },
+  {
+   "origin": [
+    "B-190"
+   ],
+   "checks_failed": [
+    "D:VERDICT_LAW_LATER_THAN_MANUAL_INCONSISTENT_WITH_BASIS_JUDGMENT"
+   ]
+  }
+ ]
+}

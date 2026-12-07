@@ -1,0 +1,126 @@
+{
+ "note": "Consolidation result. AI consolidation is not legal validation; every candidate carries legal_validation NONE.",
+ "revision": 2,
+ "resolver": "resolver-opus-evidence-safeguards",
+ "examiner": "independent examiner (AI, adversarial pass)",
+ "counts": {
+  "proposals": 214,
+  "proposed_AMEND": 70,
+  "amended": 70,
+  "proposed_KEEP": 70,
+  "kept": 63,
+  "proposed_RETIRE_DUPLICATE": 69,
+  "retired_duplicate": 68,
+  "RESOLVER_EXAMINER_DISAGREE": 8,
+  "proposed_ESCALATE": 2,
+  "escalated": 2,
+  "proposed_ADD": 3,
+  "added": 3,
+  "examiner_additional_findings": 8,
+  "links": 0,
+  "links_rejected_by_examiner": 23
+ },
+ "states": {
+  "HUMAN_REVIEW_QUEUE": 17,
+  "AI_REVIEWED_NO_OPEN_FINDING": 208,
+  "AI_REVIEWED_CORRECTED": 67,
+  "RETIRED_DUPLICATE": 68
+ },
+ "active_candidates": 292,
+ "active_passing_deterministic_checks": 292,
+ "human_review_queue": [
+  {
+   "id": "EV-019",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "EV-042",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "EV-074",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "EV-089",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "EV-110",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "EV-123",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "EV-167",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "EV-196",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "EV-249",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "EV-347",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "EV-249",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "EV-058",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "EV-085",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "EV-097",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "EV-154",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "EV-232",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "EV-195",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "EV-001",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  }
+ ],
+ "queue_by_reason": {
+  "RESOLVER_EXAMINER_DISAGREE": 8,
+  "LEGAL_QUESTION_ESCALATED": 2,
+  "EXAMINER_ADDITIONAL_FINDING": 8
+ },
+ "missing_sources": [
+  "General Clauses Act 1897 (s.8)",
+  "Gazette notifications of commencement of the BSA 2023 and BNSS 2023",
+  "Authenticated Gazette text of BSA 2023 ss.131 and 138",
+  "Authenticated current text and amendment history of Army Rules 23, 33, 58, 96, 97 and 182",
+  "Oaths Act 1873 / Oaths Act 1969",
+  "Regulations for the Army (paras cited by the manual, incl. paras 320, 456, 479 and the list of regimental books)",
+  "Army Order 256 (or 265) of 1972",
+  "Appendix III forms to the Army Rules; forms IAFD-910 and IAFD-918",
+  "Travel Regulations",
+  "Pakala Narayana Swami v Emperor (PC 1939); Palvinder Kaur v State of Punjab (SC 1952); the 1976 SC decision on tendering the whole confession",
+  "Major G.S. Sodhi v Union of India (SC 1991); Ajit Kumar v Union of India (SC 1997)",
+  "Later Supreme Court authority, if any, reconciling A.K. Pandey (2009) with r.149",
+  "Form of declaration under r.36"
+ ],
+ "unresolved_questions_count": 16
+}

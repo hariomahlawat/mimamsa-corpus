@@ -17,6 +17,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--corpus", required=True); ap.add_argument("--units", required=True)
 ap.add_argument("--stage", required=True); ap.add_argument("--part1", nargs="*", default=[], help="e.g. chIII:13-18")
 ap.add_argument("--rules", nargs="*", default=[]); ap.add_argument("--sections", nargs="*", default=[])
+ap.add_argument("--other", nargs="*", default=[], help="sections of other held Acts, e.g. AFTA:14,15 CRPC:475")
+ap.add_argument("--leads", type=int, default=12, help="held judgments listed per provision as search leads (0 = none)")
 ap.add_argument("--out", required=True, help="private bundle (.md)"); ap.add_argument("--manifest", required=True, help="committable manifest (.json)")
 a = ap.parse_args()
 sha = lambda s: hashlib.sha256(s.encode("utf-8")).hexdigest()[:16]
@@ -68,8 +70,49 @@ for s in a.sections:
     if not os.path.exists(f):
         out.append(f"\n### s.{s}: no held record\n"); man["units"].append({"unit": f"s.{s}", "class": "HELD_SECTION", "state": "RECORD_MISSING"}); continue
     d = json.load(open(f, encoding="utf-8"))
-    out.append(f"\n### s.{s}  status {d['status']}  amendment events {len(d['amendment_history'])}\n\n{d['text']}\n")
-    man["units"].append({"unit": f"s.{s}", "class": "HELD_SECTION", "status": d["status"], "sha256_16": sha(d["text"])})
+    out.append(f"\n### s.{s}  {d.get('heading') or ''}  status {d['status']}  amendment events {len(d['amendment_history'])}\n\n{d['text']}\n")
+    for ev in d["amendment_history"]:
+        out.append(f"- amendment footnote (as printed by India Code; not law text, not quotable): {ev.get('action')} by {ev.get('by_ref_raw')}: {ws(ev.get('footnote_text') or '')[:300]}\n")
+    man["units"].append({"unit": f"s.{s}", "class": "HELD_SECTION", "status": d["status"], "sha256_16": sha(d["text"]), "amendment_events": len(d["amendment_history"])})
+
+MR = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "modality_rules.json"), encoding="utf-8"))
+out.append("\n## F. Sections of other held Acts (public law text; cite with the src code shown)\n")
+for spec in a.other:
+    src, secs = spec.split(":")
+    doc = MR["statute_sources"][src]
+    for s_ in secs.split(","):
+        f = os.path.join(a.corpus, "sections", doc["doc_id"], f"s{s_}.json")
+        if not os.path.exists(f):
+            out.append(f"\n### {src} s.{s_}: no held record\n"); man["units"].append({"unit": f"{src}:s.{s_}", "class": "HELD_SECTION_OTHER_ACT", "state": "RECORD_MISSING"}); continue
+        d = json.load(open(f, encoding="utf-8"))
+        out.append(f"\n### src {src}  s.{s_}  {d.get('heading') or ''}  ({doc['title']})  status {d.get('status')}\n\n{d.get('text') or ''}\n")
+        man["units"].append({"unit": f"{src}:s.{s_}", "class": "HELD_SECTION_OTHER_ACT", "status": d.get("status"), "sha256_16": sha(d.get("text") or "")})
+
+if a.leads:
+    # Search leads only: held judgments whose text names a provision of the bundle. A count of a pattern is not relevance and not treatment.
+    out.append("\n## G. Search leads: held judgments naming these provisions (program-generated; a lead is not a finding; search further yourself)\n")
+    tdir = os.path.join(a.corpus, "text")
+    pats = {f"s.{x}": re.compile(r"[Ss]ection[ \t]+" + re.escape(x) + r"(?![0-9A-Za-z])") for x in a.sections}
+    pats.update({f"r.{x}": re.compile(r"[Rr]ule[ \t]+" + re.escape(x) + r"(?![0-9A-Za-z])") for x in a.rules})
+    hits = {k: [] for k in pats}
+    for fn in sorted(os.listdir(tdir)):
+        if not re.match(r"(sc|hc|aft)-", fn):
+            continue
+        t_ = open(os.path.join(tdir, fn), encoding="utf-8", errors="replace").read()
+        if "Army Act" not in t_ and "Army Rule" not in t_:
+            continue
+        for k, pt in pats.items():
+            if (k[0] == "s" and "Army Act" not in t_) or (k[0] == "r" and "Army Rule" not in t_):
+                continue
+            n = len(pt.findall(t_))
+            if n:
+                hits[k].append((0 if fn.startswith("sc-") else 1 if fn.startswith("hc-") else 2, -n, fn[:-4]))
+    leads = {}
+    for k, v in hits.items():
+        v.sort(); top = v[:a.leads]
+        leads[k] = {"files_naming_it": len(v), "listed": [x[2] for x in top]}
+        out.append(f"\n**{k}** named in {len(v)} held judgment files. Supreme Court first, then High Courts, then Tribunal, most mentions first: " + (", ".join(f"{x[2]} ({-x[1]})" for x in top) or "none") + "\n")
+    man["judgment_leads"] = leads
 
 os.makedirs(os.path.dirname(a.out), exist_ok=True)
 open(a.out, "w", encoding="utf-8", newline="\n").write("\n".join(out))

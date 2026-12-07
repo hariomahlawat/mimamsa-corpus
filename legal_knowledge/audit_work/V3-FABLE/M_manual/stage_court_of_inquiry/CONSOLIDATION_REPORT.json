@@ -1,0 +1,128 @@
+{
+ "note": "Consolidation result. AI consolidation is not legal validation; every candidate carries legal_validation NONE.",
+ "revision": 2,
+ "resolver": "resolver-opus (AI; not legal review)",
+ "examiner": "Claude Sonnet 5.5 (examiner role)",
+ "counts": {
+  "proposals": 68,
+  "proposed_KEEP": 20,
+  "kept": 19,
+  "proposed_AMEND": 30,
+  "amended": 28,
+  "amend_failed_checks": 1,
+  "RESOLVER_EXAMINER_DISAGREE": 6,
+  "proposed_ESCALATE": 4,
+  "escalated": 4,
+  "proposed_RETIRE_DUPLICATE": 13,
+  "retired_duplicate": 9,
+  "proposed_ADD": 1,
+  "added": 1,
+  "examiner_additional_findings": 8,
+  "links": 0,
+  "links_rejected_by_examiner": 22
+ },
+ "states": {
+  "AI_REVIEWED_NO_OPEN_FINDING": 82,
+  "AI_REVIEWED_CORRECTED": 27,
+  "RETIRED_DUPLICATE": 9,
+  "HUMAN_REVIEW_QUEUE": 14
+ },
+ "active_candidates": 123,
+ "active_passing_deterministic_checks": 123,
+ "human_review_queue": [
+  {
+   "id": "CI-025",
+   "reason": "ACCEPTED_CORRECTION_FAILED_CHECKS"
+  },
+  {
+   "id": "CI-046",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "CI-083",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "CI-116",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "CI-082",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "CI-123",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "CI-054",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "CI-113",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "CI-126",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "CI-094",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "CI-038",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "CI-054",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "CI-025",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "CI-086",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "CI-094",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "CI-120",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "CI-126",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "CI-123",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "CI-103",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  }
+ ],
+ "queue_by_reason": {
+  "ACCEPTED_CORRECTION_FAILED_CHECKS": 1,
+  "RESOLVER_EXAMINER_DISAGREE": 6,
+  "LEGAL_QUESTION_ESCALATED": 4,
+  "EXAMINER_ADDITIONAL_FINDING": 8
+ },
+ "missing_sources": [
+  "Regulations for the Army, paras 516 to 526 (including para 522)",
+  "Army Order 70/84 and any successor instruction",
+  "Territorial Army Rules and adaptations under Territorial Army Act 1948 s.9(1)",
+  "Indian Reserve Forces Rules 1925, rule 9",
+  "Appendix III to the Army Rules (form of summons; s.80 form)",
+  "Form IAFD-918",
+  "Jammu and Kashmir High Court decisions reported as Ramesh Mohan (Mil LJ 2002 J&K 166) and A.R. Malhotra (Mil LJ 2005 J&K 184)",
+  "Supreme Court decisions in Major General Inder Jit Kumar (1997) 9 SCC 1 and Major G.S. Sodhi (1991) 2 SCC 382",
+  "A quotable source code for the held 1950 Act on disposal of private property of Army and Air Force personnel (doc id act-army-af-disposal-private-property-1950)"
+ ],
+ "unresolved_questions_count": 9
+}

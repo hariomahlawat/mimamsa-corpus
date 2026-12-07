@@ -1,0 +1,819 @@
+{
+ "note": "Research candidates from an AI reading of held judgments. Evidence locators verified by program; legal_validation NONE. Not for production use.",
+ "family": "F12",
+ "title": "Administrative termination and discharge (AA ss.18, 19, 20, 22; AR rr.13, 14, 17)",
+ "legal_validation": "NONE",
+ "anchors_read": [
+  "sc-2015-veerendra-kumar-dubey-2015insc797",
+  "sc-2019-narain-singh-2019insc1064",
+  "sc-2016-vijay-shankar-mishra-2016insc1144",
+  "sc-2019-sep-satgur-singh-2019insc988",
+  "sc-2022-amarendra-kumar-pandey-2022insc724",
+  "hc-jkl-2013-lpasw-63-2011-jkhc020019112011-1-2013-12-11",
+  "hc-delhi-2011-lpa-136-2003-dlhc010179812003-1-2011-06-03",
+  "sc-2008-union-of-india-ors-2008insc1279",
+  "sc-2019-smt-sulekha-rani-2019insc769",
+  "sc-2007-ram-sunder-ram-2007insc748",
+  "sc-2015-union-of-india-ors-2015insc810",
+  "hc-delhi-2018-w-p-c-9262-2018-dlhc012233552018-1-2018-10-25",
+  "sc-2015-union-of-india-anr-2015insc2",
+  "sc-2001-union-of-india-and-ors-2001insc202",
+  "sc-1996-major-radha-krishan-1996insc437",
+  "sc-2008-union-of-india-anr-2008insc437",
+  "sc-2006-romesh-kumar-sharma-2006insc485",
+  "sc-2020-sanjay-marutirao-patil-2020insc85",
+  "sc-2014-union-of-india-and-others-2014insc172",
+  "sections:act-army-1950/s122,s127",
+  "rules-army-rules-1954"
+ ],
+ "propositions": [
+  {
+   "pid": "F12-P01",
+   "doc_id": "sc-2015-veerendra-kumar-dubey-2015insc797",
+   "court": "SC",
+   "year": 2015,
+   "line": 734,
+   "quote": "that the rule does not provide for anything beyond an opportunity",
+   "proposition": "Rule 13 itself requires only a show-cause opportunity before discharge of a person enrolled under the Act.",
+   "provisions": [
+    "AR:r.13",
+    "AA:s.22"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (3 judges)",
+   "commander_relevance": "The bare rule demands show cause; the 1988 procedure adds more."
+  },
+  {
+   "pid": "F12-P02",
+   "doc_id": "sc-2015-veerendra-kumar-dubey-2015insc797",
+   "court": "SC",
+   "year": 2015,
+   "line": 768,
+   "quote": "that mere award of four red ink entries to an individual does",
+   "proposition": "Four red ink entries do not make discharge mandatory; they only make the individual eligible for consideration for discharge.",
+   "provisions": [
+    "AR:r.13",
+    "ArmyHQ-1988-procedure"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (3 judges)",
+   "commander_relevance": "Four red inks is a threshold for consideration, not an automatic discharge."
+  },
+  {
+   "pid": "F12-P03",
+   "doc_id": "sc-2015-veerendra-kumar-dubey-2015insc797",
+   "court": "SC",
+   "year": 2015,
+   "line": 1042,
+   "quote": "enquiry howsoever summary and a finding about the defence",
+   "proposition": "Before discharge under the 1988 procedure there must be a show cause and an enquiry, however summary, with a finding on the individual's defence; without it the discharge is set aside.",
+   "provisions": [
+    "AR:r.13",
+    "ArmyHQ-1988-procedure",
+    "COI:Art.14"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (3 judges)",
+   "commander_relevance": "Record a summary enquiry and a finding on the reply before discharge for red ink entries."
+  },
+  {
+   "pid": "F12-P04",
+   "doc_id": "sc-2015-veerendra-kumar-dubey-2015insc797",
+   "court": "SC",
+   "year": 2015,
+   "line": 987,
+   "quote": "by circular dated 28th December, 1988 far from violating Rule",
+   "proposition": "The 1988 Army HQ circular is a valid safeguard supplementing Rule 13, not contrary to it, and without it the discharge power would be uncanalised and offend Article 14.",
+   "provisions": [
+    "AR:r.13",
+    "ArmyHQ-1988-procedure",
+    "COI:Art.14"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (3 judges)",
+   "commander_relevance": "The 1988 instructions bind the discharging authority."
+  },
+  {
+   "pid": "F12-P05",
+   "doc_id": "sc-2019-sep-satgur-singh-2019insc988",
+   "court": "SC",
+   "year": 2019,
+   "line": 399,
+   "quote": "that it is a preliminary enquiry. The test of preliminary enquiry will be",
+   "proposition": "The para 5(a) enquiry is a preliminary enquiry, not a regular departmental enquiry, and is satisfied where the explanation is sought and considered.",
+   "provisions": [
+    "AR:r.13",
+    "ArmyHQ-1988-procedure"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "A full departmental enquiry is not required; considering the reply suffices."
+  },
+  {
+   "pid": "F12-P06",
+   "doc_id": "sc-2022-amarendra-kumar-pandey-2022insc724",
+   "court": "SC",
+   "year": 2022,
+   "line": 1095,
+   "quote": "the only safeguard against arbitrary exercise of power by the authority",
+   "proposition": "The core of Dubey is that the only safeguard against arbitrary discharge is an enquiry, however summary, with a finding on the defence.",
+   "provisions": [
+    "AR:r.13",
+    "AssamRiflesRules"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges); Assam Rifles context",
+   "commander_relevance": "The enquiry requirement extends by analogy to Assam Rifles."
+  },
+  {
+   "pid": "F12-P07",
+   "doc_id": "hc-delhi-2011-lpa-136-2003-dlhc010179812003-1-2011-06-03",
+   "court": "HC-Delhi",
+   "year": 2011,
+   "line": 350,
+   "quote": "where a person is being discharged from service with reference",
+   "proposition": "Following Santra, no inquiry is required when discharging with reference to red ink entries; a show cause notice suffices because the statutory rule occupies the field.",
+   "provisions": [
+    "AR:r.13"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Delhi HC Division Bench (pre-Dubey)",
+   "commander_relevance": "Earlier contrary line; superseded in practice by Dubey."
+  },
+  {
+   "pid": "F12-P08",
+   "doc_id": "hc-jkl-2013-lpasw-63-2011-jkhc020019112011-1-2013-12-11",
+   "court": "HC-J&K",
+   "year": 2013,
+   "line": 905,
+   "quote": "28.12.1988. It would be absurd to conclude that the",
+   "proposition": "The 1988 Army HQ procedure must be followed before discharge for red ink entries, and Santra is distinguishable.",
+   "provisions": [
+    "AR:r.13",
+    "ArmyHQ-1988-procedure"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "J&K HC Division Bench (pre-Dubey)",
+   "commander_relevance": "Consistent with Dubey's later view."
+  },
+  {
+   "pid": "F12-P09",
+   "doc_id": "sc-2008-union-of-india-ors-2008insc1279",
+   "court": "SC",
+   "year": 2008,
+   "line": 1106,
+   "quote": "only on the recommendation of an Invalidating Board. The said",
+   "proposition": "A person in a low medical category can be discharged on the ground of medical unfitness only on the recommendation of an Invaliding Board.",
+   "provisions": [
+    "AR:r.13",
+    "AA:s.22"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "Medical discharge without an Invaliding Board is liable to be set aside."
+  },
+  {
+   "pid": "F12-P10",
+   "doc_id": "sc-2008-union-of-india-ors-2008insc1279",
+   "court": "SC",
+   "year": 2008,
+   "line": 1097,
+   "quote": "covered under a specific head. It is, therefore; clear that only·",
+   "proposition": "The residual head of Rule 13 covers only cases not covered by a specific head and cannot be used for medical unfitness, which has its own head.",
+   "provisions": [
+    "AR:r.13"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "Do not use 'services no longer required' for a medical case."
+  },
+  {
+   "pid": "F12-P11",
+   "doc_id": "sc-2008-union-of-india-ors-2008insc1279",
+   "court": "SC",
+   "year": 2008,
+   "line": 1235,
+   "quote": "appointment, the. main ground for discharge was undoubtedly",
+   "proposition": "Courts look at the substance of the ground: a discharge labelled as for want of sheltered appointment was in substance for medical unfitness.",
+   "provisions": [
+    "AR:r.13"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "The label on the order does not control; the real ground does."
+  },
+  {
+   "pid": "F12-P12",
+   "doc_id": "sc-2019-smt-sulekha-rani-2019insc769",
+   "court": "SC",
+   "year": 2019,
+   "line": 543,
+   "quote": "It would not operate in an area which is covered by medical unfitness.",
+   "proposition": "The residuary provision of Rule 13 does not operate in the area covered by medical unfitness, so a discharge without an Invaliding Board was invalid.",
+   "provisions": [
+    "AR:r.13"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "Family pension consequences follow from an invalid medical discharge."
+  },
+  {
+   "pid": "F12-P13",
+   "doc_id": "sc-2019-smt-sulekha-rani-2019insc769",
+   "court": "SC",
+   "year": 2019,
+   "line": 358,
+   "quote": "inserted on 29 May 2010 and hence, has no application to the present",
+   "proposition": "The Release Medical Board provision of Rule 13 was inserted on 29 May 2010 and does not apply to earlier discharges.",
+   "provisions": [
+    "AR:r.13"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges); dated rule amendment",
+   "commander_relevance": "Which medical board is needed depends on the date of discharge."
+  },
+  {
+   "pid": "F12-P14",
+   "doc_id": "sc-2007-ram-sunder-ram-2007insc748",
+   "court": "SC",
+   "year": 2007,
+   "line": 470,
+   "quote": "so long as the power does exist and can be traced to a source available in law",
+   "proposition": "Quoting a wrong provision does not vitiate an order if the power exists and can be traced to a valid source.",
+   "provisions": [
+    "AA:s.20",
+    "AA:s.22",
+    "AR:r.13"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "A wrong section in the order is not fatal if the power exists."
+  },
+  {
+   "pid": "F12-P15",
+   "doc_id": "sc-2007-ram-sunder-ram-2007insc748",
+   "court": "SC",
+   "year": 2007,
+   "line": 484,
+   "quote": "order of discharge shows that it is an order of termination of service simpliciter",
+   "proposition": "A discharge under s.22 and Rule 13 after show cause, instead of court-martial for misconduct, was a termination simpliciter and not stigmatic or punitive.",
+   "provisions": [
+    "AA:s.22",
+    "AR:r.13"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "Administrative discharge can be used instead of trial if properly framed."
+  },
+  {
+   "pid": "F12-P16",
+   "doc_id": "sc-2015-union-of-india-ors-2015insc810",
+   "court": "SC",
+   "year": 2015,
+   "line": 330,
+   "quote": "that no special notice is required to be given before discharge",
+   "proposition": "No special notice is required before discharging a non-attested recruit, who is akin to a probationer.",
+   "provisions": [
+    "AR:r.13"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "Recruit discharges need less process than attested soldiers."
+  },
+  {
+   "pid": "F12-P17",
+   "doc_id": "sc-2015-union-of-india-anr-2015insc2",
+   "court": "SC",
+   "year": 2015,
+   "line": 1171,
+   "quote": "here - the power to do a particular act must be located in the",
+   "proposition": "Where s.20 provides the power to dismiss for misconduct, the authorities cannot circuitously use the residual Rule 13 head; the power must be located in the statute.",
+   "provisions": [
+    "AA:s.20",
+    "AR:r.13",
+    "AR:r.17"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "Misconduct-based removal should go under s.20 with r.17, not r.13."
+  },
+  {
+   "pid": "F12-P18",
+   "doc_id": "sc-2015-union-of-india-anr-2015insc2",
+   "court": "SC",
+   "year": 2015,
+   "line": 1316,
+   "quote": "Section 161 (1) expressly states that the finding and sentence",
+   "proposition": "A summary court-martial's finding and sentence do not require confirmation, by s.161(1).",
+   "provisions": [
+    "AA:s.161",
+    "AA:s.162"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "SCM sentence is operative without confirmation."
+  },
+  {
+   "pid": "F12-P19",
+   "doc_id": "sc-2001-union-of-india-and-ors-2001insc202",
+   "court": "SC",
+   "year": 2001,
+   "line": 1824,
+   "quote": "with Rule 14 may be taken either before convening the court-martial or even",
+   "proposition": "If trial by court-martial is found inexpedient or impracticable, action under s.19 with Rule 14 may be taken before or after convening the court-martial.",
+   "provisions": [
+    "AA:s.19",
+    "AR:r.14"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (3 judges)",
+   "commander_relevance": "Administrative termination remains available instead of court-martial."
+  },
+  {
+   "pid": "F12-P20",
+   "doc_id": "sc-2001-union-of-india-and-ors-2001insc202",
+   "court": "SC",
+   "year": 2001,
+   "line": 1870,
+   "quote": "power to proceed under Section 19 read with Rule 14(2) exists and remains",
+   "proposition": "Once a court-martial verdict is confirmed, s.19 action on the same facts is not permitted, but until a confirmed final verdict exists the s.19 power remains.",
+   "provisions": [
+    "AA:s.19",
+    "AR:r.14"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (3 judges)",
+   "commander_relevance": "Do not take s.19 action after a confirmed verdict on the same facts."
+  },
+  {
+   "pid": "F12-P21",
+   "doc_id": "sc-2001-union-of-india-and-ors-2001insc202",
+   "court": "SC",
+   "year": 2001,
+   "line": 2327,
+   "quote": "of the Act does not ipso facto take away the exercise of power under Section",
+   "proposition": "Expiry of the s.122 limitation period does not by itself take away the s.19 power, though belated or colourable invocation may vitiate it.",
+   "provisions": [
+    "AA:s.19",
+    "AA:s.122",
+    "AR:r.14"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (3 judges)",
+   "commander_relevance": "Time-bar of court-martial does not bar administrative action, but delay must be explained."
+  },
+  {
+   "pid": "F12-P22",
+   "doc_id": "sc-1996-major-radha-krishan-1996insc437",
+   "court": "SC",
+   "year": 1996,
+   "line": 632,
+   "quote": "faction de hors the misconduct - like the bar of limitation in the present",
+   "proposition": "Rule 14 satisfaction cannot rest on matters outside the misconduct, such as the limitation bar, so s.122 cannot be circumvented by Rule 14.",
+   "provisions": [
+    "AA:s.19",
+    "AA:s.122",
+    "AR:r.14"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges); disapproved by Sandhu (3 judges)",
+   "commander_relevance": "Not reliable after Sandhu."
+  },
+  {
+   "pid": "F12-P23",
+   "doc_id": "sc-2006-romesh-kumar-sharma-2006insc485",
+   "court": "SC",
+   "year": 2006,
+   "line": 465,
+   "quote": "necessity prescribed. All that is required that where proviso to rule 17 is",
+   "proposition": "Under the proviso to Rule 17 the authority may dismiss without the main procedure after certifying, and need only report to the Central Government, not obtain its approval.",
+   "provisions": [
+    "AR:r.17",
+    "AA:s.20"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "Certification under the proviso must be recorded; a report suffices."
+  },
+  {
+   "pid": "F12-P24",
+   "doc_id": "sc-2020-sanjay-marutirao-patil-2020insc85",
+   "court": "SC",
+   "year": 2020,
+   "line": 1055,
+   "quote": "was reduced in rank was even confirmed by the Chief of the Army",
+   "proposition": "A summary court-martial reduction not confirmed by the Chief of the Army Staff under s.164 was not a final verdict barring later s.20 action.",
+   "provisions": [
+    "AA:s.20",
+    "AA:s.164",
+    "AR:r.17"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "Conflicts with Purushottam on SCM confirmation."
+  },
+  {
+   "pid": "F12-P25",
+   "doc_id": "sc-2014-union-of-india-and-others-2014insc172",
+   "court": "SC",
+   "year": 2014,
+   "line": 2454,
+   "quote": "review, but while exercising judicial review, this court cannot",
+   "proposition": "Termination under s.18 by the pleasure doctrine is subject to judicial review, but the court cannot substitute its own conclusion for that of the authority.",
+   "provisions": [
+    "AA:s.18",
+    "COI:Art.310"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (3 judges)",
+   "commander_relevance": "Pleasure terminations are reviewable but on narrow grounds."
+  }
+ ],
+ "treatments": [
+  {
+   "tid": "F12-T03",
+   "from_pid": "F12-P05",
+   "to_pid": "F12-P03",
+   "type": "QUALIFIES",
+   "doc_id": "sc-2019-sep-satgur-singh-2019insc988",
+   "line": 398,
+   "quote": "is not a regular enquiry as para 5(a) of the Army Instructions suggests",
+   "bench_strength_from": 2,
+   "bench_strength_to": 3,
+   "note": "Satgur Singh reads the Dubey enquiry as preliminary only; narrows what is required.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Satgur quotes Dubey and holds the para 5(a) enquiry preliminary, satisfied by an explanation sought and considered; it is consistent with Dubey's 'however summary' and narrows it, with no express 'qualifies' wording.",
+    "lines_read": "sc-2019-sep-satgur-singh-2019insc988: 340-450; sc-2015-veerendra-kumar-dubey-2015insc797: 1010-1060"
+   }
+  },
+  {
+   "tid": "F12-T04",
+   "from_pid": "F12-P06",
+   "to_pid": "F12-P03",
+   "type": "EXPLAINS",
+   "doc_id": "sc-2022-amarendra-kumar-pandey-2022insc724",
+   "line": 1094,
+   "quote": "of this Court in the case on Veerendra Kumar Dubey (supra) is that",
+   "bench_strength_from": 2,
+   "bench_strength_to": 3,
+   "note": "Amarendra states the crux of Dubey.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Amarendra's own para 25 states the crux of Dubey as an enquiry however summary with a finding on the defence.",
+    "lines_read": "sc-2022-amarendra-kumar-pandey-2022insc724: 1060-1130"
+   }
+  },
+  {
+   "tid": "F12-T05",
+   "from_pid": "F12-P06",
+   "to_pid": "F12-P05",
+   "type": "DISTINGUISHES",
+   "doc_id": "sc-2022-amarendra-kumar-pandey-2022insc724",
+   "line": 1102,
+   "quote": "is of no avail. It was a case in which the appellant failed to furnish any",
+   "bench_strength_from": 2,
+   "bench_strength_to": 2,
+   "note": "Amarendra distinguishes Satgur on its facts.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Para 26 holds Satgur of no avail as the appellant there offered no explanation.",
+    "lines_read": "sc-2022-amarendra-kumar-pandey-2022insc724: 1060-1130"
+   }
+  },
+  {
+   "tid": "F12-T06",
+   "from_pid": "F12-P03",
+   "to_pid": "F12-P07",
+   "type": "CONTRARY_VIEW_EARLIER_CASE_NOT_NOTICED",
+   "doc_id": "sc-2015-veerendra-kumar-dubey-2015insc797",
+   "line": 1041,
+   "quote": "of power by the authority would be to ensure that there is an",
+   "bench_strength_from": 3,
+   "bench_strength_to": 2,
+   "note": "Dubey's enquiry requirement is contrary to Delhi HC Pratap Singh (2011); Dubey does not mention it but disapproves Surinder Singh (Delhi) generally.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Dubey does not cite Pratap Singh (Delhi LPA 136/2003) and holds the opposite on the 1988 procedure and Santra; this is a Supreme Court versus High Court conflict, so Dubey displaces it.",
+    "lines_read": "sc-2015-veerendra-kumar-dubey-2015insc797: 1010-1160 plus Grep Pratap; hc-delhi-2011-lpa-136-2003-dlhc010179812003-1-2011-06-03: 1-60, 255-385"
+   }
+  },
+  {
+   "tid": "F12-T07",
+   "from_pid": "F12-P03",
+   "to_case": "Surinder Singh v. Union of India (2003) 1 SCT 697 (Delhi)",
+   "type": "DISAPPROVES",
+   "doc_id": "sc-2015-veerendra-kumar-dubey-2015insc797",
+   "line": 1131,
+   "quote": "of reasoning different from the one adopted by us does not lay",
+   "bench_strength_from": 3,
+   "bench_strength_to": null,
+   "note": "Surinder Singh (Delhi HC) disapproved and confined to its facts; not held.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Dubey says Surinder Singh does not lay down the correct proposition to the extent it differs and confines it to its facts; disapproval is conditional and the case's identity is not resolved.",
+    "lines_read": "sc-2015-veerendra-kumar-dubey-2015insc797: 1072-1135"
+   }
+  },
+  {
+   "tid": "F12-T08",
+   "from_pid": "F12-P03",
+   "to_case": "Union of India v. Dipak Kumar Santra (2009) 7 SCC 370",
+   "type": "DISTINGUISHES",
+   "doc_id": "sc-2015-veerendra-kumar-dubey-2015insc797",
+   "line": 1108,
+   "quote": "Court in Union of India and Ors. v. Dipak Kumar Santra",
+   "bench_strength_from": 3,
+   "bench_strength_to": null,
+   "note": "Dubey distinguishes Santra as a recruit-proficiency case; not held.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Dubey's own reasoning distinguishes Santra as a recruit proficiency case under Rule 13(3).",
+    "lines_read": "sc-2015-veerendra-kumar-dubey-2015insc797: 1072-1135"
+   }
+  },
+  {
+   "tid": "F12-T09",
+   "from_pid": "F12-P08",
+   "to_case": "Union of India v. Dipak Kumar Santra (2009) 7 SCC 370",
+   "type": "DISTINGUISHES",
+   "doc_id": "hc-jkl-2013-lpasw-63-2011-jkhc020019112011-1-2013-12-11",
+   "line": 915,
+   "quote": "aforesaid case are markedly distinguishable from the",
+   "bench_strength_from": 2,
+   "bench_strength_to": null,
+   "note": "J&K HC distinguishes Santra.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "The J&K court holds Santra markedly distinguishable because it concerned non-attested personnel with a prescribed discharge procedure.",
+    "lines_read": "hc-jkl-2013-lpasw-63-2011-jkhc020019112011-1-2013-12-11: 860-950"
+   }
+  },
+  {
+   "tid": "F12-T10",
+   "from_pid": "F12-P07",
+   "to_case": "Union of India v. Dipak Kumar Santra (2009) 7 SCC 370",
+   "type": "FOLLOWS",
+   "doc_id": "hc-delhi-2011-lpa-136-2003-dlhc010179812003-1-2011-06-03",
+   "line": 280,
+   "quote": "Santra, has taken a view contrary to the one taken by the",
+   "bench_strength_from": 2,
+   "bench_strength_to": null,
+   "note": "Delhi HC follows Santra over its own earlier view.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "The Delhi court says Santra took a view contrary to the Division Bench and follows it.",
+    "lines_read": "hc-delhi-2011-lpa-136-2003-dlhc010179812003-1-2011-06-03: 255-385"
+   }
+  },
+  {
+   "tid": "F12-T11",
+   "from_pid": "F12-P12",
+   "to_pid": "F12-P10",
+   "type": "FOLLOWS",
+   "doc_id": "sc-2019-smt-sulekha-rani-2019insc769",
+   "line": 472,
+   "quote": "Rules, the Court noted that only cases which are not covered under a",
+   "bench_strength_from": 2,
+   "bench_strength_to": 2,
+   "note": "Sulekha Rani applies Rajpal's residual-head reasoning.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Sulekha Rani quotes and applies Rajpal's residual-head reasoning, extending it from a JCO (Rule 13(3)(I)) to a Jawan (Rule 13(3)(III)(v)) without analysis.",
+    "lines_read": "sc-2019-smt-sulekha-rani-2019insc769: 440-562; sc-2008-union-of-india-ors-2008insc1279: 1070-1115"
+   }
+  },
+  {
+   "tid": "F12-T13",
+   "from_pid": "F12-P16",
+   "to_case": "Union of India v. Dipak Kumar Santra (2009) 7 SCC 370; Ram Sunder Ram (2007)",
+   "type": "FOLLOWS",
+   "doc_id": "sc-2015-union-of-india-ors-2015insc810",
+   "line": 328,
+   "quote": "learned counsel for the appellants and we are in respectful",
+   "bench_strength_from": 2,
+   "bench_strength_to": null,
+   "note": "Manoj Deswal agrees with Ram Sunder Ram and Santra on notice to non-attested persons.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "The court says it respectfully agrees with the cited decisions that no special notice is needed for a non-attested person; Ram Sunder Ram and Santra are named at lines 224-227.",
+    "lines_read": "sc-2015-union-of-india-ors-2015insc810: 215-245, 290-370"
+   }
+  },
+  {
+   "tid": "F12-T16",
+   "from_pid": "F12-P24",
+   "to_pid": "F12-P20",
+   "type": "FOLLOWS",
+   "doc_id": "sc-2020-sanjay-marutirao-patil-2020insc85",
+   "line": 1070,
+   "quote": "in a case where the final verdict of guilty or not guilty pronounced by a",
+   "bench_strength_from": 2,
+   "bench_strength_to": 3,
+   "note": "Patil applies Sandhu's limit on s.19/s.20 after a final verdict.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Patil's own para 7 applies Sandhu para 27 on the confirmed final verdict limit to s.19/s.20 action.",
+    "lines_read": "sc-2020-sanjay-marutirao-patil-2020insc85: 1000-1110"
+   }
+  },
+  {
+   "tid": "F12-T17",
+   "from_pid": "F12-P24",
+   "to_pid": "F12-P18",
+   "type": "CONTRARY_VIEW_EARLIER_CASE_NOT_NOTICED",
+   "doc_id": "sc-2020-sanjay-marutirao-patil-2020insc85",
+   "line": 1055,
+   "quote": "was reduced in rank was even confirmed by the Chief of the Army",
+   "bench_strength_from": 2,
+   "bench_strength_to": 2,
+   "note": "Patil treats SCM reduction as needing COAS confirmation under s.164; Purushottam (s.161(1)) says SCMs need no confirmation. Patil does not cite Purushottam or s.161(1).",
+   "ai_examination": {
+    "decision": "HOLDING_LABEL_DOUBTFUL",
+    "explanation": "The conflict is real: Patil requires s.164 COAS confirmation for an SCM verdict to be final, Purushottam says s.161(1) needs none. Patil mentions s.161 only in counsel's submissions, and Purushottam's para 24 begins 'we also find it apposite to add', so its holding label is doubtful.",
+    "lines_read": "sc-2020-sanjay-marutirao-patil-2020insc85: 485-515, 1040-1080 plus Grep; sc-2015-union-of-india-anr-2015insc2: 1290-1340"
+   },
+   "needs_legal_review": true
+  },
+  {
+   "tid": "F12-T18",
+   "from_pid": "F12-P21",
+   "to_pid": "F12-P22",
+   "type": "DISAPPROVES",
+   "doc_id": "sc-2001-union-of-india-and-ors-2001insc202",
+   "line": 2396,
+   "quote": "propositions too broad to be acceptable to the extent it holds that once the",
+   "bench_strength_from": 3,
+   "bench_strength_to": 2,
+   "note": "Sandhu disapproves Radha Krishan.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Sandhu holds Radha Krishan's propositions too broad to be acceptable, covering both the limitation-bar and the outside-the-misconduct reasoning.",
+    "lines_read": "sc-2001-union-of-india-and-ors-2001insc202: 2323-2412; sc-1996-major-radha-krishan-1996insc437: 455-515, 600-641"
+   }
+  },
+  {
+   "tid": "F12-T19",
+   "from_pid": "F12-P21",
+   "to_pid": "F12-P22",
+   "type": "LIMITED_TO_FACTS",
+   "doc_id": "sc-2001-union-of-india-and-ors-2001insc202",
+   "line": 2402,
+   "quote": "that case should be treated as confined to the facts and circumstances of that",
+   "bench_strength_from": 3,
+   "bench_strength_to": 2,
+   "note": "Sandhu confines Radha Krishan to its facts. The headnote's word 'overruled' is not used as evidence.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Sandhu states the view in Radha Krishan should be confined to the facts of that case alone.",
+    "lines_read": "sc-2001-union-of-india-and-ors-2001insc202: 2393-2412"
+   }
+  }
+ ],
+ "amendments": [
+  {
+   "provision": "AR:r.13 Table III(iii)(a)",
+   "change": "Release Medical Board provision for permanent low medical category inserted",
+   "effective": "2010-05-29",
+   "evidence": {
+    "doc_id": "sc-2019-smt-sulekha-rani-2019insc769",
+    "line": 357,
+    "quote": "for a discharge on the recommendations of the Release Board was"
+   },
+   "propositions_affected": [
+    "F12-P09",
+    "F12-P10",
+    "F12-P12",
+    "F12-P13"
+   ],
+   "effect": "UNCLEAR"
+  },
+  {
+   "provision": "AA:s.127",
+   "change": "Omitted",
+   "effective": "1992-09-06",
+   "evidence": {
+    "doc_id": "sc-2001-union-of-india-and-ors-2001insc202",
+    "line": 1840,
+    "quote": "deleted by Act No.37 of 1992. This deletion is suggestive of the legislative"
+   },
+   "propositions_affected": [
+    "F12-P20"
+   ],
+   "effect": "UNAFFECTED"
+  },
+  {
+   "provision": "AA:s.122",
+   "change": "Words substituted by Act 37 of 1992, s.9",
+   "effective": null,
+   "evidence": {
+    "section_file": "act-army-1950/s122.json",
+    "line": null,
+    "quote": "Subs. by Act 37 of 1992, s. 9, for certain words."
+   },
+   "propositions_affected": [
+    "F12-P21",
+    "F12-P22"
+   ],
+   "effect": "UNCLEAR"
+  }
+ ],
+ "missing": [
+  {
+   "name": "Union of India v. Dipak Kumar Santra (2009) 7 SCC 370",
+   "cited_in": [
+    "sc-2015-veerendra-kumar-dubey-2015insc797",
+    "hc-delhi-2011-lpa-136-2003-dlhc010179812003-1-2011-06-03",
+    "hc-jkl-2013-lpasw-63-2011-jkhc020019112011-1-2013-12-11",
+    "sc-2015-union-of-india-ors-2015insc810"
+   ],
+   "why_needed": "Contrary line on enquiry before red-ink discharge."
+  },
+  {
+   "name": "Union of India v. Balwant Singh (2015) 14 SCC 389 / CA 5616 of 2015",
+   "cited_in": [
+    "sc-2015-veerendra-kumar-dubey-2015insc797",
+    "sc-2022-amarendra-kumar-pandey-2022insc724"
+   ],
+   "why_needed": "Distinguished in Dubey; argued as not considered."
+  },
+  {
+   "name": "Surinder Singh v. Union of India (2003) 1 SCT 697 (Delhi)",
+   "cited_in": [
+    "sc-2015-veerendra-kumar-dubey-2015insc797"
+   ],
+   "why_needed": "Disapproved by Dubey."
+  },
+  {
+   "name": "Dharam Pal Kukrety (1985) 2 SCC 412",
+   "cited_in": [
+    "sc-2015-union-of-india-anr-2015insc2",
+    "sc-2001-union-of-india-and-ors-2001insc202"
+   ],
+   "why_needed": "Three-judge bench on s.19/r.14 after court-martial."
+  },
+  {
+   "name": "Army HQ letter dated 28 December 1988",
+   "cited_in": [
+    "sc-2015-veerendra-kumar-dubey-2015insc797",
+    "sc-2016-vijay-shankar-mishra-2016insc1144",
+    "sc-2019-sep-satgur-singh-2019insc988",
+    "hc-jkl-2013-lpasw-63-2011-jkhc020019112011-1-2013-12-11"
+   ],
+   "why_needed": "Primary text of the procedure."
+  },
+  {
+   "name": "Army Order 46/80",
+   "cited_in": [
+    "sc-2008-union-of-india-ors-2008insc1279"
+   ],
+   "why_needed": "Retention of low medical category personnel."
+  },
+  {
+   "name": "Assam Rifles Regulations 2016",
+   "cited_in": [
+    "sc-2022-amarendra-kumar-pandey-2022insc724"
+   ],
+   "why_needed": "Successor framework after Dubey."
+  },
+  {
+   "name": "A.K. Bakshi (1996) 3 SCC 65; Rajesh Vyas (2008) 3 SCC 386",
+   "cited_in": [
+    "sc-2015-veerendra-kumar-dubey-2015insc797"
+   ],
+   "why_needed": "Distinguished in Dubey; possible corpus matches not verified."
+  }
+ ],
+ "unresolved": [
+  "Does a summary court-martial sentence require confirmation (Patil, via s.164) or not (Purushottam, s.161(1)), and which governs the finality bar on later s.20 action?",
+  "Is the Dubey enquiry a mere consideration of the reply (Satgur Singh) or a summary enquiry with a finding on the defence (Amarendra), where the soldier gives no reply?",
+  "After the 2010 insertion of the Release Medical Board head, does Rajpal's Invaliding Board requirement still apply to permanent low medical category discharges?",
+  "Is Romesh Kumar Sharma's reading that departmental action is possible even after a court-martial consistent with Sandhu's bar after a confirmed verdict?"
+ ],
+ "withdrawn_after_examination": [
+  {
+   "tid": "F12-T14",
+   "type_as_extracted": "EXPLAINS",
+   "from_pid": "F12-P17",
+   "to_pid": "F12-P19",
+   "to_case": null,
+   "doc_id": "sc-2015-union-of-india-anr-2015insc2",
+   "line": 1187,
+   "decision": "NOT_SUPPORTED",
+   "examiner_suggested": null,
+   "explanation": "Purushottam's summary of Sandhu is about unconfirmed court-martial verdicts, which is F12-P20, not the convening-timing proposition P19; retarget to P20."
+  },
+  {
+   "tid": "F12-T15",
+   "type_as_extracted": "QUALIFIES",
+   "from_pid": "F12-P23",
+   "to_pid": "F12-P20",
+   "to_case": null,
+   "doc_id": "sc-2006-romesh-kumar-sharma-2006insc485",
+   "line": 413,
+   "decision": "WRONG_TYPE",
+   "examiner_suggested": "CITES",
+   "explanation": "Romesh says Sandhu held departmental action is not barred even after a court martial, yet the para 41 text it quotes concerns limitation expiry; it is an in-any-event remark that misdescribes Sandhu."
+  }
+ ]
+}

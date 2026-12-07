@@ -1,0 +1,146 @@
+{
+ "note": "Consolidation result. AI consolidation is not legal validation; every candidate carries legal_validation NONE.",
+ "revision": 2,
+ "resolver": "resolver-1 (Claude, AI; not a legal reviewer)",
+ "examiner": "examiner-sonnet-SP",
+ "counts": {
+  "proposals": 106,
+  "proposed_AMEND": 30,
+  "amended": 30,
+  "proposed_RETIRE_DUPLICATE": 29,
+  "retired_duplicate": 21,
+  "proposed_KEEP": 35,
+  "kept": 33,
+  "proposed_ESCALATE": 3,
+  "escalated": 3,
+  "RESOLVER_EXAMINER_DISAGREE": 10,
+  "proposed_ADD": 9,
+  "added": 8,
+  "add_failed_checks": 1,
+  "examiner_additional_findings": 9,
+  "links": 30,
+  "links_rejected_by_examiner": 13
+ },
+ "states": {
+  "HUMAN_REVIEW_QUEUE": 22,
+  "RETIRED_DUPLICATE": 21,
+  "AI_REVIEWED_NO_OPEN_FINDING": 152,
+  "AI_REVIEWED_CORRECTED": 27
+ },
+ "active_candidates": 201,
+ "active_passing_deterministic_checks": 201,
+ "human_review_queue": [
+  {
+   "id": "SP-032",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "SP-034",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "SP-156",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "SP-051",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "SP-159",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "SP-164",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "SP-076",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "SP-100",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "SP-116",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "SP-177",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "SP-182",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "SP-138",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "SP-149",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": null,
+   "reason": "ADD_FAILED_CHECKS"
+  },
+  {
+   "id": "SP-001",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "SP-005",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "SP-066",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "SP-127",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "SP-040",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "SP-183",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "SP-119",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "SP-101",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "SP-014",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  }
+ ],
+ "queue_by_reason": {
+  "LEGAL_QUESTION_ESCALATED": 3,
+  "RESOLVER_EXAMINER_DISAGREE": 10,
+  "ADD_FAILED_CHECKS": 1,
+  "EXAMINER_ADDITIONAL_FINDING": 9
+ },
+ "missing_sources": [
+  "Regulations for the Army paras 387(b), 442, 443, 444, 449, 509(a), 510 (any current edition)",
+  "Army Rules Appendix III (offence report, delay report form) and Appendix IV Part I (forms 1 and 2)",
+  "COAS specification under s.88(b) of the superior military authority for ss.86 and 87",
+  "COAS authorisation under r.27(3)(i) (1987 order printed by India Code; AHQ letter of 11 Jan 1998 cited by the manual)",
+  "Amendment history of Army Rules r.22 and r.27 (SRO 17(E) of 1993, SRO 258 of 2002 and any later SROs)",
+  "Army Act text before Act 37 of 1992 (omitted last clause of s.80, s.81(1), original s.81(4) list, words omitted from s.91(a) and (b))",
+  "Pay and Allowances Regulations (Other Ranks and Officers)",
+  "Central Government order (or delegated officer's order) under s.91(d) fixing the hospital stoppage sum",
+  "Army Order of 17 July 2020 on maintenance allowance",
+  "Major Jaideep Singh Sandhu (Delhi HC 1995) and Suneel v. Union of India (AIR 2004 Delhi 95)",
+  "Defence Service Regulations clause 442 as in force (quoted in hc-delhi-2026-w-p-c-2542-2026)"
+ ],
+ "unresolved_questions_count": 20
+}

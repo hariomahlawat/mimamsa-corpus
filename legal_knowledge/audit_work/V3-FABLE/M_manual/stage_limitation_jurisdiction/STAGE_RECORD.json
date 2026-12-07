@@ -1,0 +1,459 @@
+{
+ "note": "What this stage did not settle. Research record; not legal validation. A source listed here was named by the manual, a rule or a judgment and is not held, so nothing was asserted from it. Questions that describe manual content are kept in the private store and only counted here.",
+ "stage": "Limitation and jurisdiction",
+ "prefix": "LJ",
+ "extraction": {
+  "extractor_A": 127,
+  "extractor_B": 168,
+  "paired": 79,
+  "share_of_A_also_found_by_B": 0.622,
+  "share_of_B_also_found_by_A": 0.47,
+  "within_pairs_agreement": {
+   "kind": 0.722,
+   "modality": 0.747,
+   "modality_basis": 0.924,
+   "verdict": 0.797
+  },
+  "merged_candidates": 200,
+  "merged_with_open_disagreement": 29,
+  "capture_recapture_estimate_of_distinct_statements": 270
+ },
+ "held_back_by_checker": {
+  "candidates": 16,
+  "by_check_family": {
+   "D": 8,
+   "W": 5,
+   "M": 2,
+   "S": 2
+  },
+  "check_families": "Q quote not found at the stated unit; D modality/basis/verdict rule; M manual anchor not resolved; J judgment quote not at the stated line; W run of manual wording; L link form"
+ },
+ "candidates_by_state": {
+  "AI_REVIEWED_NO_OPEN_FINDING": 143,
+  "RETIRED_DUPLICATE": 20,
+  "AI_REVIEWED_CORRECTED": 30,
+  "HUMAN_REVIEW_QUEUE": 11
+ },
+ "candidates_by_verdict": {
+  "CONFIRMED_BY_STATUTE": 47,
+  "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL": 37,
+  "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED": 22,
+  "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND": 21,
+  "MANUAL_INTERPRETATION_STATUTE_SILENT": 16,
+  "LAW_LATER_THAN_MANUAL": 10,
+  "FOLLOWS_FROM_STATUTE_TEXT": 9,
+  "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE": 8,
+  "REGULATION_NOT_HELD": 6,
+  "MANUAL_DIFFERS_FROM_STATUTE": 5,
+  "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED": 2,
+  "CONFIRMED_BY_JUDGMENT": 1
+ },
+ "typed_links": 207,
+ "missing_sources_declared_before_extraction": [
+  "notifications under sections 4 and 9 of the Army Act (active service declarations)"
+ ],
+ "missing_sources_found_during_extraction": [
+  {
+   "instrument": "Regulations for the Army (paras 170, 381, 386-387, 449(b), 452(c), 460, 465, 465A)",
+   "needed_for": "exemplary service under s.122(4); convening disqualification; place of trial; composition",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Defence Service Regulations para 16(a)(i) and HQ Western Command command-and-control instructions of 1 Jan 1991",
+   "needed_for": "identifying the 'authority competent to initiate action' under s.122(1)(b)",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Court-martial warrant forms (A-1, B-1) and current warrants issued under ss.109-110",
+   "needed_for": "who holds convening power",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Notifications under s.2(1)(i) (frontier posts), s.6 (SRO 325 of 1975), s.9 (active service) and s.70(c)",
+   "needed_for": "subjection of civilians, rank status, active service, s.70 exception",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Indian Reserve Forces Act 1888 (s.5) and Rules 1925 (r.3B)",
+   "needed_for": "duration of reservists' subjection",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Territorial Army Act 1948 (ss.2(b), 9) and TA Rules 1948 (r.24, Schedules II, IIA)",
+   "needed_for": "adaptations of the Act to TA personnel",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Army (Amendment) Act 1992 (Act 37 of 1992), with commencement and transitional provisions",
+   "needed_for": "date from which s.122(1)(a)-(c) and the s.123(2) three-year rule apply to earlier offences",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Army Rule 14 and Rule 13 text (not in bundle)",
+   "needed_for": "administrative action after expiry of limitation",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Gulab Nath Singh v. Chief of the Army Staff (1974) Assam LR 260",
+   "needed_for": "contrary view disapproved in Madan Lal Yadav",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "M.C. Dhingra (Delhi High Court)",
+   "needed_for": "rule 14 and limitation",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Hari Chand Pahwa v. Union of India (1995) Supp 1 SCC 221",
+   "needed_for": "punishment of retired officer under s.123",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "G.B. Singh v. Union of India (1973) Cri LJ 485 (All); Major Manohar Lal (1971) 1 SLR 717 (P&H); Subedar Surat Singh AIR 1970 J&K 179",
+   "needed_for": "retrial after non-confirmation under s.121",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Regulations for the Pensions (Reg 123)",
+   "needed_for": "forfeiture of service for desertion and fraudulent enrolment",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Army Rules amendment history (r.22 in particular)",
+   "needed_for": "whether officers can rely on a r.22(2) dismissal",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Regulations for the Army (authenticated edition), paras 170, 351, 381, 386-387, 391-397, 448, 449(b), 452(c), 460, 465, 465A",
+   "needed_for": "exemplary service, commanding officer identity, trial of deserters, convening officer disqualification, territorial limit on convening, composition of courts",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Army Rules 22, 25, 28-32, 37, 38, 39, 40, 44, 73, 102, 103, 123, 130, 164, 168, 188-205 (quoted only where in the bundle)",
+   "needed_for": "dismissal of a charge, convening duties, challenge, disqualification, certificate on trial without reference, application of rule 51 to SGCM, prescribed officer",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Criminal Courts and Court-Martial (Adjustment of Jurisdiction) Rules, and any rules made under BNSS s.521",
+   "needed_for": "which court proceeds under ss.125 and 126, and handover by magistrates",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Policy letter of 23 March 2007 on arrest of officers and JCOs",
+   "needed_for": "arrest under s.123(1)",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Pension Regulations for the Army, regulation 123 (and 113, 16(a))",
+   "needed_for": "forfeiture of service for desertion and fraudulent enrolment",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Army Act s.37 and ss.34, 40, 41, 52 (outside this bundle)",
+   "needed_for": "offences exempt from s.122, and the s.120(2) reference list",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Army Act s.129 and Army Rules 102-103 (judge-advocate appointment)",
+   "needed_for": "r.41(2) check",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Judgment in Hari Chand Pahwa v. Union of India (1995)",
+   "needed_for": "retired officer tried under s.123(1)",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Constitution of India Art. 20(2) and General Clauses Act s.26",
+   "needed_for": "second-trial bar",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Manual of Military Law Part IV forms (convening order, warrants A-1 and B-1, court of inquiry certificate)",
+   "needed_for": "forms for convening and constitution",
+   "listed_by": "B"
+  }
+ ],
+ "unresolved_questions_public": [
+  {
+   "question": "For s.122(1), is a court-martial trial 'commenced' on the convening order or when the court assembles and examines the charge?",
+   "raised_by": "A"
+  },
+  {
+   "question": "What degree of knowledge by the competent authority starts time under s.122(1)(b): first implicating information, a formed view, or an inquiry report establishing the offence?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Can a court-martial begin after three years where proceedings were stayed by a court at the accused's instance, given s.122 has no stay exclusion?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Does s.122(4) restrict administrative dismissal for fraudulent enrolment, or only court-martial trial?",
+   "raised_by": "A"
+  },
+  {
+   "question": "What standard defines 'exemplary manner' in s.122(4) in the absence of held Regulations?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Does any time limit govern summary disposal under ss.80, 83, 84 and 85?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Does s.122 apply in addition to s.123(2) to a person tried after ceasing to be subject to the Act?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Is a fresh court-martial lawful after a finding on revision is not confirmed (left open in Kukrety)?",
+   "raised_by": "A"
+  },
+  {
+   "question": "After omission of s.127, may a criminal court try a person already acquitted or convicted by court-martial for the same offence?",
+   "raised_by": "A"
+  },
+  {
+   "question": "How are references to 'transportation' and IPC definitions in the Army Act construed after repeal of the IPC?",
+   "raised_by": "A"
+  },
+  {
+   "question": "From what date and to which pending cases did the 1992 substitutions in ss.122 and 123 apply?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Can an officer now rely on a rule 22(2) dismissal as a plea in bar, given the wording of held r.22(1)?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Does the s.132 death-sentence vote threshold apply where death is the only lawful sentence?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Must a GCM/DCM convening order be personally signed by the convening officer?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Does the Indian Reserve Forces Act 1888 narrow or widen the periods during which a reservist is subject to the Army Act?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Is there any repeal or disbandment instrument showing that clauses (d) and (f) of s.2(1) are now empty?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Which instrument fixes the age limits of reserve liability of retired regular officers?",
+   "raised_by": "B"
+  },
+  {
+   "question": "How does a civilian under clause (i) cease to be subject, given that s.2(2) does not list clause (i)?",
+   "raised_by": "B"
+  },
+  {
+   "question": "What does the 1975 notification say about command and superior-officer status of notified civilians?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Is there any authority fixing the start and end of the 'line of march' for s.3(i)(b)?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Which edition of the Defence Service Regulations is applicable and is Regulation 9 correctly stated in the judgment?",
+   "raised_by": "B"
+  },
+  {
+   "question": "From what date is a commission treated as held for the three-whole-year requirement in s.113?",
+   "raised_by": "B"
+  },
+  {
+   "question": "What is the correct printed text of s.3(xxi), whose held version appears corrupted?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does 'regulation' in the Army Act cover the non-statutory Regulations for the Army on which commanding officer identity depends?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does clause (xxv) now read 'Bharatiya Nyaya Sanhita' through a savings or general-clauses provision, or is it silent?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Which rule 37 requirements are conditions of validity of the convening order?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does the officer commanding troops on a ship fall within s.112(c)?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Is a court convened below the minimum a nullity or merely open to dissolution under s.117?",
+   "raised_by": "B"
+  },
+  {
+   "question": "What do rules 38 and 44 say about waiting members and challenges?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Is the rule that service in any of the three services counts, and ante-dating is ignored, found in an instrument?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does a sentencing ceiling make an offence untriable by that court, or may the court try and then be unable to pass the only authorised sentence?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does 'one of either' mean the two attendants may be one officer and one JCO?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Is absence of an attendant fatal to jurisdiction or a curable irregularity?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Which regulation sets who is commanding officer of patients in a hospital or medical unit for s.116?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Which subject persons other than NCOs and sepoys may a summary court-martial try?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Where an officer holding a summary court-martial omits the reference without grave reason, is the trial void or only irregular?",
+   "raised_by": "B"
+  },
+  {
+   "question": "What is the effect on summary courts-martial convened without recorded reasons before 5 July 2016?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Can a commanding officer try a person attached to his unit only for trial after the offence was committed elsewhere?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Is the restriction on the court-holder's evidence found in the Act, the Rules or only practice?",
+   "raised_by": "B"
+  },
+  {
+   "question": "What now governs a criminal trial after a court-martial acquittal or conviction on the same facts?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does administrative discharge for the same facts after summary punishment fall within the s.121 bar?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Is a fresh court-martial after an unconfirmed finding permitted by an express provision, or only by the absence of a bar?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does an acquittal or conviction by an invalidly constituted court count for s.121?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does the s.121 bar follow a first trial that ended in acquittal?",
+   "raised_by": "B"
+  },
+  {
+   "question": "What test identifies 'the same offence' under s.121?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does any dismissal of a charge against an officer at the commanding-officer stage bar trial?",
+   "raised_by": "B"
+  },
+  {
+   "question": "What meaning does 'condoned by competent military authority' have in rule 53(1)(b), and who is competent?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Is the closed-court practice for rules 41 and 42 required by any rule?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Is an unsigned or irregular convening order a nullity or a curable irregularity?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Is the person aggrieved limited to natural persons who are victims, and does the 2022 judgment turn on the offence being against a person, not the Government?",
+   "raised_by": "B"
+  },
+  {
+   "question": "When does knowledge for s.122(1)(b) arise where the authority holds a report that suggests but does not settle culpability?",
+   "raised_by": "B"
+  },
+  {
+   "question": "For s.122(1), does the trial commence on the convening order, on the assembly of the court, or at another step?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Do the Regulations for the Army define exemplary service for s.122(4), and with what period?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does s.122(1) bar a finding of absence without leave that is more than three years old on a desertion charge?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does s.122 apply to summary disposal under ss.80, 83, 84 and 85?",
+   "raised_by": "B"
+  },
+  {
+   "question": "After 2001, is delay beyond the s.122 period a factor for the court to weigh when reviewing s.19 or rule 14 action?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Which limitation period governs a criminal court after a court-martial is barred, and what is the date from which the new code applies?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Is arrest on ceasing to be subject ever mandatory under s.123(1)?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Must both the s.122 and the s.123(2) periods be satisfied for a person who has ceased to be subject?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does a person who again becomes subject to the Act after the s.123(2) period expired regain liability for the earlier offence?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Is the convening officer's territorial jurisdiction a limit on s.124?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Is the choice under s.125 reviewable by the accused or a criminal court beyond the s.126 mechanism?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Which rules govern delivery to the commanding officer, and do they continue after the repeal?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Have the rules made under CrPC s.475 been re-made under BNSS s.521?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does a court-martial conviction or acquittal bar a later criminal trial under BNSS s.337?",
+   "raised_by": "B"
+  },
+  {
+   "question": "How has the Tribunal treated jurisdictional defects such as limitation or non-compliance with the s.120(2) reference?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Which of the 1996 and 2001 views is now authoritative on rule 14 after limitation, and has later authority been held?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Why can an excessive term be varied but an excessive kind of sentence cannot?",
+   "raised_by": "B"
+  },
+  {
+   "question": "What counts as an offence against the officer holding the court for s.120(2)?",
+   "raised_by": "B"
+  }
+ ],
+ "unresolved_questions_kept_private": 4,
+ "searches_recorded": 29,
+ "items_deliberately_not_extracted": 27,
+ "deterministic_step_seconds": 12.5
+}

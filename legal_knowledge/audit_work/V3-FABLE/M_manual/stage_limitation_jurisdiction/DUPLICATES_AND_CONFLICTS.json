@@ -1,0 +1,128 @@
+{
+ "note": "Program output. A duplicate or conflict signal is a prompt for a reader, not a finding. Statements are in the private store.",
+ "summary": {
+  "candidates_examined": 184,
+  "pairs_examined": 461,
+  "duplicate_pairs": 2,
+  "near_pairs": 3,
+  "duplicate_groups": 2,
+  "candidates_in_duplicate_groups": 4,
+  "pairs_with_a_conflict_signal": 3,
+  "signals": {
+   "VERDICT_CONFLICT": 1,
+   "BASIS_DIFFERS": 1,
+   "NEGATION_MISMATCH": 2
+  }
+ },
+ "groups": [
+  [
+   "LJ-064",
+   "LJ-065"
+  ],
+  [
+   "LJ-136",
+   "LJ-159"
+  ]
+ ],
+ "pairs": [
+  {
+   "a": "LJ-064",
+   "b": "LJ-065",
+   "class": "DUPLICATE",
+   "jaccard": 0.74,
+   "shared_evidence": [
+    "mml:aa:s122:n1"
+   ],
+   "signals": [],
+   "verdicts": [
+    "LAW_LATER_THAN_MANUAL",
+    "LAW_LATER_THAN_MANUAL"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "LJ-136",
+   "b": "LJ-159",
+   "class": "DUPLICATE",
+   "jaccard": 0.5,
+   "shared_evidence": [
+    "AA:s.3(xviii)(f)",
+    "mml:aa:s116:n1"
+   ],
+   "signals": [
+    "VERDICT_CONFLICT",
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "MANUAL_INTERPRETATION_STATUTE_SILENT"
+   ],
+   "modalities": [
+    "DEFINES",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "LJ-066",
+   "b": "LJ-180",
+   "class": "NEAR",
+   "jaccard": 0.45,
+   "shared_evidence": [
+    "J:sc-2010-j-s-sekhon-2010insc492",
+    "J:sc-2010-union-of-india-ors-2010insc201"
+   ],
+   "signals": [],
+   "verdicts": [
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "CONSEQUENCE"
+   ]
+  },
+  {
+   "a": "LJ-016",
+   "b": "LJ-062",
+   "class": "NEAR",
+   "jaccard": 0.42,
+   "shared_evidence": [
+    "AA:s.122(1)"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "FOLLOWS_FROM_STATUTE_TEXT",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "DEFINES",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "LJ-004",
+   "b": "LJ-010",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "AA:s.2(2)"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "FOLLOWS_FROM_STATUTE_TEXT",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  }
+ ]
+}

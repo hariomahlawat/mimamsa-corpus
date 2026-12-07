@@ -1,0 +1,29 @@
+{
+ "note": "Process measurement. Finding a planted omission is not evidence that the set is complete.",
+ "units_left_without_any_candidate": 8,
+ "picked": 8,
+ "candidates_removed": 11,
+ "found_exact_unit": 3,
+ "found_same_section_or_rule": 3,
+ "missed": [
+  "AA:s.122(1)",
+  "AA:s.122(2)",
+  "AA:s.60",
+  "AA:s.90(h)",
+  "AR:r.39(2)(c)"
+ ],
+ "units_named_that_were_not_planted": 5,
+ "units_named_that_were_not_planted_note": "Passed to the resolver as possible real gaps. Rule 185 is printed inside the rule 184 block of the held text and the bundle builder did not locate it.",
+ "planted_units_printed_in_the_stage_bundle": 3,
+ "found_of_those": 3,
+ "planted_units_outside_the_bundle": 5,
+ "found_of_those_outside": 0,
+ "reading": "The reviewer was told to walk the provisions printed in the bundle. It found every planted gap inside the bundle and none outside it. A completeness review bounded by the bundle cannot see what the bundle leaves out; bundle scope has to be checked separately.",
+ "units_named_that_were_not_planted_list": [
+  "AR:r.179(3)",
+  "AR:r.184(1)",
+  "AR:r.184(2)",
+  "AR:r.185(1)",
+  "AR:r.185(2)"
+ ]
+}

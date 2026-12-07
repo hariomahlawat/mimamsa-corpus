@@ -2,8 +2,8 @@
  "note": "RESEARCH CANDIDATES, Git copy. Not legal advice, not legally reviewed, not authoritative. Statements appear only where they restate quoted public law; all manual-derived statements, notes and review-item wording are held in the private store and represented here by topic label and hash.",
  "stage": "ARREST_CUSTODY (procedure step PX-01)",
  "format": 2,
- "revision": 3,
- "private_file_sha256_16": "4e43ee987f9c566b",
+ "revision": 4,
+ "private_file_sha256_16": "6229abfc0400adb4",
  "candidates": [
   {
    "id": "AC-01",
@@ -32,7 +32,31 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": null,
-   "has_private_note": false
+   "has_private_note": false,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.101(1)"
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.103"
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AR:r.27(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-02",
@@ -44,7 +68,7 @@
    "disclosure": "PUBLIC_LAW_STATEMENT",
    "statement": "A person subject to the Act who is charged with an offence may be taken into military custody.",
    "statement_sha256_16": "952d3a2ffe99d5fa",
-   "actor": "superior officer",
+   "actor": null,
    "time_limit": null,
    "form": null,
    "manual": [
@@ -53,14 +77,32 @@
    "authority": [
     {
      "src": "AA",
-     "unit": "s.101",
+     "unit": "s.101(1)",
      "quote": "Any person subject to this Act who is charged with an offence may be taken into military custody."
     }
    ],
-   "judicial": [],
+   "judicial": [
+    {
+     "doc_id": "sc-1996-union-of-india-and-ors-1996insc425",
+     "line": 436,
+     "quote": "any person subject to the Act who is charged with an offence",
+     "effect": "RESTATES"
+    }
+   ],
    "editorial_notes_cited": [],
    "review_item": null,
-   "has_private_note": false
+   "has_private_note": false,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-03",
@@ -70,8 +112,8 @@
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "Any officer superior to the person concerned may order him into military custody; 'superior officer' includes a JCO, warrant officer and NCO and, for persons placed under their orders, certain Navy and Air Force ranks. The definition is inclusive.",
-   "statement_sha256_16": "774e57b271e281eb",
+   "statement": "A person subject to the Act who is charged with an offence may be ordered into military custody by any superior officer. In relation to a person subject to the Act, 'superior officer' includes a JCO, warrant officer and NCO and, as regards persons placed under his orders, an officer, warrant officer, petty officer or NCO of the Navy or Air Force. The definition is inclusive.",
+   "statement_sha256_16": "2d0d9043bd41f0c5",
    "actor": "superior officer",
    "time_limit": null,
    "form": null,
@@ -82,26 +124,42 @@
    "authority": [
     {
      "src": "AA",
-     "unit": "s.101",
+     "unit": "s.101(2)",
      "quote": "Any such person may be ordered into military custody by any superior officer."
     },
     {
      "src": "AA",
-     "unit": "s.3",
-     "quote": "includes a junior commissioned officer, warrant officer and a non-commissioned officer"
+     "unit": "s.3(xxiii)",
+     "quote": "\"superior officer\", when used in relation to a person subject to this Act, includes a junior commissioned officer, warrant officer and a non-commissioned officer, and, as regards persons placed under his orders, an officer, warrant officer, petty officer and non-commissioned officer of the Navy or Air Force"
     }
    ],
    "judicial": [
     {
-     "doc_id": "hc-delhi-2020-w-p-c-9332-2020-dlhc010051892020-1-2020-11-24",
-     "line": 232,
-     "quote": "The power of an officer, JCO, WO or NCO",
-     "effect": "QUOTES_REGULATION"
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
+     "line": 547,
+     "quote": "under orders of the superior officer",
+     "effect": "RESTATES"
     }
    ],
    "editorial_notes_cited": [],
    "review_item": null,
-   "has_private_note": true
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.101(2)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-04",
@@ -123,14 +181,37 @@
    "authority": [
     {
      "src": "AA",
-     "unit": "s.101",
+     "unit": "s.101(3)",
      "quote": "An officer may order into military custody any officer, though he may be of a higher rank, engaged in a quarrel, affray or disorder."
     }
    ],
-   "judicial": [],
+   "judicial": [
+    {
+     "doc_id": "sc-1996-union-of-india-and-ors-1996insc425",
+     "line": 444,
+     "quote": "officer may order into military custody of any \"officer\", though he may be",
+     "effect": "RESTATES"
+    }
+   ],
    "editorial_notes_cited": [],
    "review_item": null,
-   "has_private_note": false
+   "has_private_note": false,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.101(2)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-05",
@@ -148,11 +229,33 @@
    "manual": [
     "mml:aa:s101:n2"
    ],
-   "authority": [],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.101(1)",
+     "quote": "who is charged with an offence"
+    }
+   ],
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-1",
-   "has_private_note": true
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.101(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-06",
@@ -180,7 +283,18 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-2",
-   "has_private_note": true
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-07",
@@ -213,7 +327,23 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": null,
-   "has_private_note": true
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.107(3)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-08",
@@ -226,7 +356,7 @@
    "statement": "The commanding officer must see that a person under his command who is charged with an offence is not kept in custody for more than forty-eight hours after the committal is reported to him without the charge being investigated, unless investigation within that time seems to him impracticable having regard to the public service.",
    "statement_sha256_16": "cab1e21618cf7762",
    "actor": "commanding officer",
-   "time_limit": "48 hours",
+   "time_limit": "48 hours from report of the committal to the commanding officer; Sundays and other public holidays excluded (s.102(3))",
    "form": null,
    "manual": [
     "mml:aa:s102:text",
@@ -236,26 +366,47 @@
    "authority": [
     {
      "src": "AA",
-     "unit": "s.102",
+     "unit": "s.102(1)",
      "quote": "It shall be the duty of every commanding officer to take care that a person under his command when charged with an offence"
     },
     {
      "src": "AA",
-     "unit": "s.102",
+     "unit": "s.102(1)",
      "quote": "is not detained in custody for more than forty-eight hours after the committal of such person into custody is reported to him, without the charge being investigated"
+    },
+    {
+     "src": "AA",
+     "unit": "s.102(1)",
+     "quote": "unless investigation within that period seems to him to be impracticable having regard to the public service"
     }
    ],
    "judicial": [
     {
      "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
-     "line": 549,
+     "line": 548,
      "quote": "Section 102 of the Act provides that a Commanding Officer shall ensure that such a person is not detained",
      "effect": "RESTATES"
     }
    ],
    "editorial_notes_cited": [],
    "review_item": null,
-   "has_private_note": true
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.101(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-09",
@@ -284,7 +435,18 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-3",
-   "has_private_note": true
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-10",
@@ -297,7 +459,7 @@
    "statement": "Every case of detention beyond forty-eight hours, with the reason, must be reported by the commanding officer to the officer to whom application would be made to convene a general or district court-martial.",
    "statement_sha256_16": "7116508d3698a7b5",
    "actor": "commanding officer",
-   "time_limit": "48 hours",
+   "time_limit": "on detention beyond 48 hours (whether s.102(3) reckoning applies is open)",
    "form": null,
    "manual": [
     "mml:p1:chIII:para10"
@@ -305,8 +467,8 @@
    "authority": [
     {
      "src": "AA",
-     "unit": "s.102",
-     "quote": "and the reason thereof, shall be reported by the commanding officer to the general or other officer to whom application would be made to convene a general or district"
+     "unit": "s.102(2)",
+     "quote": "The case of every person being detained in custody beyond a period of forty-eight hours, and the reason thereof, shall be reported by the commanding officer to the general or other officer to whom application would be made to convene a general or district court- martial for the trial of the person charged."
     }
    ],
    "judicial": [
@@ -318,8 +480,24 @@
     }
    ],
    "editorial_notes_cited": [],
-   "review_item": null,
-   "has_private_note": true
+   "review_item": "PRIVATE_TEXT:84df02c64c4498d0",
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AA:s.102(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-11",
@@ -341,7 +519,18 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-2",
-   "has_private_note": false
+   "has_private_note": false,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-12",
@@ -362,7 +551,7 @@
    "authority": [
     {
      "src": "AA",
-     "unit": "s.102",
+     "unit": "s.102(3)",
      "quote": "In reckoning the period of forty-eight hours specified in sub-section (1), Sundays and other public holidays shall be excluded."
     }
    ],
@@ -376,7 +565,23 @@
    ],
    "editorial_notes_cited": [],
    "review_item": null,
-   "has_private_note": false
+   "has_private_note": false,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "TIME_LIMIT_FOR",
+     "target": "AA:s.102(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-13",
@@ -404,7 +609,23 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-3",
-   "has_private_note": true
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "HUMAN_REVIEW_QUEUE",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": "LEGAL_QUESTION_ESCALATED",
+   "links": [
+    {
+     "type": "TIME_LIMIT_FOR",
+     "target": "AA:s.102(1)"
+    }
+   ],
+   "review_question_sha256_16": "00883eb59a1d905d",
+   "ai_review_flags": []
   },
   {
    "id": "AC-14",
@@ -437,7 +658,18 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-4",
-   "has_private_note": true
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-15",
@@ -447,11 +679,11 @@
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "Where a person not on active service stays in custody more than eight days without a court-martial being ordered to assemble, the commanding officer must make a special report giving reasons, and repeat it every eight days until a court-martial is assembled or the person is released.",
-   "statement_sha256_16": "2e2838fe4c9afad7",
+   "statement": "Where a person subject to the Act who is charged with an offence (a person mentioned in section 101) and is not on active service remains in custody for more than eight days without a court-martial for his trial being ordered to assemble, a special report giving reasons for the delay must be made by his commanding officer in the prescribed manner, and a similar report must be forwarded at intervals of every eight days until a court-martial is assembled or the person is released from custody.",
+   "statement_sha256_16": "01b3a17d3e0c1bd5",
    "actor": "commanding officer",
    "time_limit": "8 days, recurring",
-   "form": null,
+   "form": "special report giving reasons for the delay, in the manner prescribed (Army Rule 27(1) requires a delay report in the form specified in Appendix III, but the held rule text does not itself state that it is the rule prescribing the manner for section 103)",
    "manual": [
     "mml:aa:s103:n4",
     "mml:p1:chIII:para10"
@@ -460,7 +692,12 @@
     {
      "src": "AA",
      "unit": "s.103",
-     "quote": "a special report giving reasons for the delay shall be made by his commanding officer in the manner prescribed, and a similar report shall be forwarded at intervals of every eight days"
+     "quote": "In every case where any such person as is mentioned in section 101 and as is not on active service remains in such custody for a longer period than eight days, without a court-martial for his trial being ordered to assemble"
+    },
+    {
+     "src": "AA",
+     "unit": "s.103",
+     "quote": "a special report giving reasons for the delay shall be made by his commanding officer in the manner prescribed, and a similar report shall be forwarded at intervals of every eight days until a court- martial is assembled or such person is released from custody."
     }
    ],
    "judicial": [
@@ -473,7 +710,23 @@
    ],
    "editorial_notes_cited": [],
    "review_item": null,
-   "has_private_note": true
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.101(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-16",
@@ -483,11 +736,11 @@
    "modality_basis": "RULE",
    "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "Under the rule the eight-day report is made in the form in Appendix III to the officer empowered to convene a general or district court-martial. It is not required if a section 80 punishment has been awarded, and stops when a court-martial is ordered to assemble, such a punishment is awarded, or the person is released.",
-   "statement_sha256_16": "354a09ddde87c8df",
+   "statement": "Under the rule, where a person subject to the Act who is not on active service is in military custody for longer than eight days without a court-martial for his trial having been ordered to assemble or a section 80 punishment having been awarded, the commanding officer must report in the form in Appendix III to the officer empowered to convene a general or district court-martial for his trial, and repeat the report every eight days until a court-martial is ordered to assemble, a section 80 punishment is awarded, or the person is released.",
+   "statement_sha256_16": "8a2daa6acaf3326d",
    "actor": "commanding officer",
-   "time_limit": null,
-   "form": "Appendix III Part IV (annotated volume PDF p.304)",
+   "time_limit": "after 8 days in custody, then every 8 days",
+   "form": "report in the form specified in Appendix III (the held Rules text names no Part; the form itself was not located in the held text)",
    "manual": [
     "mml:ar:r27:text",
     "mml:aa:s103:n4"
@@ -496,18 +749,34 @@
     {
      "src": "AR",
      "unit": "r.27(1)",
-     "quote": "the commanding officer shall make a report in the form specified in Appendix III"
+     "quote": "In every case where a person subject to the Act, who is not on active service, is in military custody for a period longer that eight days without a court-martial for his trial having been ordered to assemble, or without a punishment having been awarded him under section 80"
     },
     {
      "src": "AR",
      "unit": "r.27(1)",
-     "quote": "or a punishment is awarded"
+     "quote": "the commanding officer shall make a report in the form specified in Appendix III to the officer empowered to convene a general or a district court-martial for the trial of such person."
+    },
+    {
+     "src": "AR",
+     "unit": "r.27(1)",
+     "quote": "at intervals of every eight days until a court-martial is ordered to assemble, or a punishment is awarded under section 80, or such person is released from custody"
     }
    ],
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": null,
-   "has_private_note": true
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-17",
@@ -536,7 +805,23 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": null,
-   "has_private_note": false
+   "has_private_note": false,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.103"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-18",
@@ -571,7 +856,18 @@
     }
    ],
    "review_item": "OQ-AC-3",
-   "has_private_note": true
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-19",
@@ -581,8 +877,8 @@
    "modality_basis": "RULE",
    "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "A copy of every such report made on or after the forty-eighth day of custody must go direct from the commanding officer to the Deputy Judge Advocate General of the command.",
-   "statement_sha256_16": "f13623dd9e45ba1b",
+   "statement": "A copy of every rule 27 delay report made on or after the forty-eighth day of custody must be sent by the commanding officer direct to the Deputy Judge Advocate General of the command in which the person is held in custody.",
+   "statement_sha256_16": "022e808aa6017b5f",
    "actor": "commanding officer",
    "time_limit": "48th day",
    "form": null,
@@ -593,13 +889,29 @@
     {
      "src": "AR",
      "unit": "r.27(2)",
-     "quote": "shall be sent by the commanding officer direct to the Deputy Judge Advocate General of the"
+     "quote": "A copy of every such report made on or after the forty-eighth day of such custody shall be sent by the commanding officer direct to the Deputy Judge Advocate General of the command in which such person is held in custody."
     }
    ],
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": null,
-   "has_private_note": false
+   "has_private_note": false,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.27(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-20",
@@ -609,10 +921,10 @@
    "modality_basis": "RULE",
    "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "Custody beyond two months, where the person is not on active service and no court-martial has been ordered to assemble, needs the sanction of the Chief of the Army Staff or an officer he has authorised with Central Government approval; he may sanction further custody for a specific period, extendable, up to three months in all.",
-   "statement_sha256_16": "3c96304237f6820b",
-   "actor": "commanding officer; sanctioning authority",
-   "time_limit": "2 months; 3 months total",
+   "statement": "Detention in military custody beyond two months of a person subject to the Act who is not on active service, and in whose case a court-martial for trial has not been ordered to assemble, requires the sanction of the Chief of the Army Staff, or of any officer authorised by him in this behalf with the approval of the Central Government; that authority may sanction further detention for a specific period and extend it from time to time, subject to a total period of detention of three months.",
+   "statement_sha256_16": "ca700d392f83c5e6",
+   "actor": null,
+   "time_limit": "beyond 2 months; total 3 months",
    "form": null,
    "manual": [
     "mml:ar:r27:text",
@@ -623,12 +935,7 @@
     {
      "src": "AR",
      "unit": "r.27(3)(i)",
-     "quote": "been ordered to assemble, shall require the sanction of the Chief of the Army Staff"
-    },
-    {
-     "src": "AR",
-     "unit": "r.27(3)(i)",
-     "quote": "subject to a total period of detention of three"
+     "quote": "Detention in military custody beyond two months of a person subject to the Act, who is not on active service and in whose case a court-martial for trial has not been ordered to assemble, shall require the sanction of the Chief of the Army Staff, or any officer authorised by him in this behalf with the approval of the Central Government, who may sanction further detention for a specific period, which he may extend from time to time, subject to a total period of detention of three months."
     }
    ],
    "judicial": [
@@ -640,8 +947,19 @@
     }
    ],
    "editorial_notes_cited": [],
-   "review_item": null,
-   "has_private_note": true
+   "review_item": "PRIVATE_TEXT:bdf1ea8b83fb1507",
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-21",
@@ -651,8 +969,8 @@
    "modality_basis": "RULE",
    "verdict": "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "Custody beyond three months in those circumstances needs the approval of the Central Government.",
-   "statement_sha256_16": "95d5b3fabedec364",
+   "statement": "Detention in military custody beyond three months of a person not on active service in whose case a court-martial for trial has not been ordered to assemble requires the approval of the Central Government.",
+   "statement_sha256_16": "ce22a6a9f73cc3eb",
    "actor": null,
    "time_limit": "3 months",
    "form": null,
@@ -664,7 +982,7 @@
     {
      "src": "AR",
      "unit": "r.27(3)(ii)",
-     "quote": "Any such detention beyond a period of three months shall require the"
+     "quote": "Any such detention beyond a period of three months shall require the approval of the Central Government."
     }
    ],
    "judicial": [
@@ -679,11 +997,28 @@
      "line": 637,
      "quote": "27(3)(ii) of the Rules was illegal",
      "effect": "APPLIES"
+    },
+    {
+     "doc_id": "sc-1996-union-of-india-and-ors-1996insc958",
+     "line": 188,
+     "quote": "detention beyond the period of three months, without taking the approval of the Central Government under Rule 27",
+     "effect": "RESTATES"
     }
    ],
    "editorial_notes_cited": [],
    "review_item": null,
-   "has_private_note": true
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-22",
@@ -716,7 +1051,32 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-5",
-   "has_private_note": false
+   "has_private_note": false,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "HUMAN_REVIEW_QUEUE",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": "EXAMINER_ADDITIONAL_FINDING",
+   "links": [
+    {
+     "type": "REQUIRES_APPROVAL_UNDER",
+     "target": "AR:r.27(3)(i)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": [
+    {
+     "reviewer": "EXAMINER_Claude Sonnet 5.5 (examiner role)",
+     "defect": "Evidence is a printed order, labelled with a rule unit",
+     "severity": "MEDIUM",
+     "confidence": null,
+     "explanation_sha256_16": "de5c3c57106787b2",
+     "disposition": null
+    }
+   ]
   },
   {
    "id": "AC-23",
@@ -751,7 +1111,18 @@
    ],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-6",
-   "has_private_note": true
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-24",
@@ -773,7 +1144,18 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-2",
-   "has_private_note": true
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-25",
@@ -808,7 +1190,23 @@
    ],
    "editorial_notes_cited": [],
    "review_item": null,
-   "has_private_note": true
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "CONSEQUENCE_OF_BREACH_OF",
+     "target": "AR:r.27(3)(ii)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-26",
@@ -830,7 +1228,18 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-7",
-   "has_private_note": true
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-27",
@@ -840,8 +1249,8 @@
    "modality_basis": "JUDGMENT",
    "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "Illegal pre-trial custody does not by itself invalidate a validly convened court-martial, its jurisdiction, the conviction or the sentence.",
-   "statement_sha256_16": "d8a5a85b0407ddc0",
+   "statement": "Detention of a person charged under the Act beyond the prescribed period before his court-martial does not by itself vitiate the constitution or jurisdiction of a validly convened court-martial, the trial, or the conviction and sentence. In the decided case the court-martial's proceedings complied with the Act and Rules.",
+   "statement_sha256_16": "4bc8e0ebba9b9e25",
    "actor": null,
    "time_limit": null,
    "form": null,
@@ -850,7 +1259,25 @@
    "judicial": [
     {
      "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
-     "line": 705,
+     "line": 681,
+     "quote": "would neither vitiate the constitution of the District",
+     "effect": "HOLDS"
+    },
+    {
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
+     "line": 684,
+     "quote": "much less render the conviction and",
+     "effect": "HOLDS"
+    },
+    {
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
+     "line": 690,
+     "quote": "the proceedings of the District Court Martial were held",
+     "effect": "QUALIFIES"
+    },
+    {
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
+     "line": 707,
      "quote": "would not vitiate his trial",
      "effect": "HOLDS"
     },
@@ -863,7 +1290,23 @@
    ],
    "editorial_notes_cited": [],
    "review_item": null,
-   "has_private_note": true
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "CONSEQUENCE_OF_BREACH_OF",
+     "target": "AR:r.27(3)(ii)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-28",
@@ -873,14 +1316,44 @@
    "modality_basis": "JUDGMENT",
    "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "The Supreme Court, or a High Court in writ jurisdiction, may award compensation against the State for illegal pre-trial military custody as a breach of personal liberty under Article 21. In the decided case negligence sufficed; no bad faith was shown.",
-   "statement_sha256_16": "20809d6960e038c2",
+   "statement": "The Supreme Court, which with the High Courts under Article 226 has a limited power of judicial review over court-martial proceedings, awarded compensation for illegal pre-trial military custody as a violation of personal liberty under Article 21, enhancing an inadequate High Court award. In the decided case no bad faith was alleged; the authorities were found negligent.",
+   "statement_sha256_16": "82ca8035722fc23e",
    "actor": null,
    "time_limit": null,
    "form": null,
    "manual": [],
    "authority": [],
    "judicial": [
+    {
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
+     "line": 644,
+     "quote": "No malajide have been alleged",
+     "effect": "APPLIES"
+    },
+    {
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
+     "line": 647,
+     "quote": "authorities appear to have been negligent and have shown scant respect for",
+     "effect": "APPLIES"
+    },
+    {
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
+     "line": 713,
+     "quote": "the award of compensation of Rs. 1,000 by the",
+     "effect": "APPLIES"
+    },
+    {
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
+     "line": 795,
+     "quote": "This Court as also the High Courts under Article 226 have the power",
+     "effect": "HOLDS"
+    },
+    {
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
+     "line": 807,
+     "quote": "for violation of his fundamental right of personal liberty as guaranteed",
+     "effect": "HOLDS"
+    },
     {
      "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
      "line": 810,
@@ -896,7 +1369,23 @@
    ],
    "editorial_notes_cited": [],
    "review_item": null,
-   "has_private_note": false
+   "has_private_note": false,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "CONSEQUENCE_OF_BREACH_OF",
+     "target": "AR:r.27(3)(ii)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-29",
@@ -919,19 +1408,30 @@
    "authority": [
     {
      "src": "AA",
-     "unit": "s.50",
+     "unit": "s.50(a)",
      "quote": "unnecessarily detains a person in arrest or confinement without bringing him to trial, or fails to bring his case before the proper authority for investigation"
     },
     {
      "src": "AA",
      "unit": "s.50",
-     "quote": "be liable to suffer imprisonment for a term which may extend to two years"
+     "quote": "shall, on conviction by court-martial, be liable to suffer imprisonment for a term which may extend to two years or such less punishment as is in this Act mentioned"
     }
    ],
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": null,
-   "has_private_note": false
+   "has_private_note": false,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-30",
@@ -953,7 +1453,18 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-3",
-   "has_private_note": false
+   "has_private_note": false,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-31",
@@ -967,26 +1478,56 @@
    "statement_sha256_16": "2554779fe950491f",
    "actor": "person ordering custody",
    "time_limit": "48 hours",
-   "form": null,
+   "form": "account in writing, signed by the person committing, of the offence charged",
    "manual": [
     "mml:aa:s50:text"
    ],
    "authority": [
     {
      "src": "AA",
-     "unit": "s.50",
-     "quote": "fails without reasonable cause to deliver at the time of such committal, or as soon as practicable, and in any case within forty-eight hours"
+     "unit": "s.50(b)",
+     "quote": "having committed a person to military custody fails without reasonable cause to deliver at the time of such committal, or as soon as practicable, and in any case within forty-eight hours"
+    },
+    {
+     "src": "AA",
+     "unit": "s.50(b)",
+     "quote": "to the officer or other person into whose custody the person arrested is committed, an account in writing signed by himself of the offence with which the person so committed is charged"
     },
     {
      "src": "AA",
      "unit": "s.50",
-     "quote": "an account in writing signed by himself of the offence with which the person so committed is charged"
+     "quote": "shall, on conviction by court-martial, be liable to suffer imprisonment for a term which may extend to two years"
     }
    ],
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": null,
-   "has_private_note": false
+   "has_private_note": false,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "HUMAN_REVIEW_QUEUE",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": "EXAMINER_ADDITIONAL_FINDING",
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AA:s.101(2)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": [
+    {
+     "reviewer": "EXAMINER_Claude Sonnet 5.5 (examiner role)",
+     "defect": "Time start dropped",
+     "severity": "MEDIUM",
+     "confidence": null,
+     "explanation_sha256_16": "74bbc7c921de9589",
+     "disposition": null
+    }
+   ]
   },
   {
    "id": "AC-32",
@@ -995,11 +1536,11 @@
    "modality": "MAY",
    "modality_basis": "RULE",
    "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
-   "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "An accused kept under arrest longer than forty-eight days without being brought to trial, or not given full liberty to prepare his defence, has the right to apply to the Deputy or Assistant Judge Advocate General of the command he is in. Rule 33 is among the rules a convening officer or senior officer on the spot may suspend by signed declaration for military exigencies or necessities of discipline.",
-   "statement_sha256_16": "471127dbefb9244c",
+   "disclosure": "PRIVATE_MANUAL_DERIVED",
+   "statement": null,
+   "statement_sha256_16": "b33a028f0d74c660",
    "actor": "accused",
-   "time_limit": "48 days",
+   "time_limit": null,
    "form": null,
    "manual": [
     "mml:ar:r27:n7"
@@ -1008,18 +1549,39 @@
     {
      "src": "AR",
      "unit": "r.33(6)",
-     "quote": "The accused person shall have the right to address an application to the Deputy or"
+     "quote": "The accused person shall have the right to address an application to the Deputy or Assistant Judge Advocate General of the command within which he for the time being is, if he is kept under arrest longer that forty-eight days with out being brought to trial or is not given full liberty for preparing his defence."
     },
     {
      "src": "AR",
      "unit": "r.36",
      "quote": "render it impossible or inexpedient to observe any of the rules 23, 24, 33 and 34"
+    },
+    {
+     "src": "AR",
+     "unit": "r.36",
+     "quote": "Provided that the accused shall have full opportunity of making his defence, and shall be afforded every facility for preparing it which is practicable, having due regard to the said exigencies or necessities."
     }
    ],
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": null,
-   "has_private_note": true
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AR:r.36"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-33",
@@ -1052,7 +1614,27 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-8",
-   "has_private_note": true
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "HUMAN_REVIEW_QUEUE",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": "EXAMINER_ADDITIONAL_FINDING",
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": [
+    {
+     "reviewer": "EXAMINER_Claude Sonnet 5.5 (examiner role)",
+     "defect": "Universal claim beyond quoted evidence",
+     "severity": "MEDIUM",
+     "confidence": null,
+     "explanation_sha256_16": "cf90b068bed8ed72",
+     "disposition": null
+    }
+   ]
   },
   {
    "id": "AC-34",
@@ -1074,7 +1656,18 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-9",
-   "has_private_note": true
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-35",
@@ -1096,7 +1689,18 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-9",
-   "has_private_note": false
+   "has_private_note": false,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-36",
@@ -1118,7 +1722,18 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-9",
-   "has_private_note": false
+   "has_private_note": false,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-37",
@@ -1141,7 +1756,18 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-9",
-   "has_private_note": false
+   "has_private_note": false,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-38",
@@ -1161,7 +1787,7 @@
     {
      "src": "AA",
      "unit": "s.169A",
-     "quote": "shall be set off against the term of imprisonment imposed upon him"
+     "quote": "When a person or officer subject to this Act is sentenced by a court-martial to a term of imprisonment, not being an imprisonment in default of payment of fine, the period spent by him in civil or military custody during investigation, inquiry or trial of the same case, and before the date of order of such sentence, shall be set off against the term of imprisonment imposed upon him"
     }
    ],
    "judicial": [
@@ -1170,11 +1796,28 @@
      "line": 856,
      "quote": "the benefit of this provision is not available to the appellant",
      "effect": "APPLIES"
+    },
+    {
+     "doc_id": "sc-1996-union-of-india-and-ors-1996insc958",
+     "line": 234,
+     "quote": "the Army Act has been amended in 1992 and Section 169-A has been incorporated",
+     "effect": "RESTATES"
     }
    ],
    "editorial_notes_cited": [],
    "review_item": null,
-   "has_private_note": true
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-36B",
@@ -1196,7 +1839,18 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-9",
-   "has_private_note": false
+   "has_private_note": false,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-36C",
@@ -1218,7 +1872,18 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-9",
-   "has_private_note": false
+   "has_private_note": false,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-39",
@@ -1240,7 +1905,18 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-2",
-   "has_private_note": true
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-40",
@@ -1250,11 +1926,11 @@
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "On a written application signed by the commanding officer, a magistrate or police officer within whose jurisdiction a person accused of an offence under the Act is found must aid in his apprehension and delivery to military custody.",
-   "statement_sha256_16": "3e3d2ec6c05d20b1",
+   "statement": "Where a person subject to the Act who is accused of an offence under the Act is within the jurisdiction of a magistrate or police officer, that magistrate or police officer must aid in his apprehension and delivery to military custody on receiving a written application to that effect signed by the accused's commanding officer.",
+   "statement_sha256_16": "8b2d76e2685c27e3",
    "actor": "magistrate or police officer; commanding officer applies",
    "time_limit": null,
-   "form": null,
+   "form": "written application signed by the accused's commanding officer",
    "manual": [
     "mml:p1:chIII:para1"
    ],
@@ -1262,13 +1938,29 @@
     {
      "src": "AA",
      "unit": "s.104",
-     "quote": "such magistrate or police officer shall aid in the apprehension and delivery to military custody of such person upon receipt of a written application to that effect signed by his commanding officer"
+     "quote": "Whenever any person subject to this Act, who is accused of any offence under this Act, is within the jurisdiction of any magistrate or police officer, such magistrate or police officer shall aid in the apprehension and delivery to military custody of such person upon receipt of a written application to that effect signed by his commanding officer."
     }
    ],
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": null,
-   "has_private_note": false
+   "has_private_note": false,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "USES_FORM_FOR",
+     "target": "AA:s.104"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-41",
@@ -1278,25 +1970,36 @@
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "When a person deserts, his commanding officer must give written information of the desertion to the civil authorities able to help capture him; they must then act as if a warrant had issued and deliver him into military custody.",
-   "statement_sha256_16": "d29d18c8b547aa2d",
-   "actor": "commanding officer",
+   "statement": "When a person subject to the Act deserts, the commanding officer of the corps, department or detachment to which he belongs must give written information of the desertion to such civil authorities as, in his opinion, may be able to help capture the deserter.",
+   "statement_sha256_16": "0254cad41cfae868",
+   "actor": "commanding officer of the deserter's corps, department or detachment",
    "time_limit": null,
-   "form": null,
+   "form": "written information of the desertion",
    "manual": [
     "mml:p1:chIII:para1"
    ],
    "authority": [
     {
      "src": "AA",
-     "unit": "s.105",
-     "quote": "shall give written information of the desertion to such civil authorities as, in his opinion, may be able to afford assistance towards the capture of the deserter"
+     "unit": "s.105(1)",
+     "quote": "Whenever any person subject to this Act deserts, the commanding officer of the corps, department or detachment to which he belongs, shall give written information of the desertion to such civil authorities as, in his opinion, may be able to afford assistance towards the capture of the deserter"
     }
    ],
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": null,
-   "has_private_note": false
+   "has_private_note": false,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-42",
@@ -1306,8 +2009,8 @@
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "The police may, without a warrant, arrest someone they reasonably believe to be subject to the Act and to be a deserter or travelling without authority. They must then take him before the nearest magistrate without delay.",
-   "statement_sha256_16": "0ea7585f30ef97d3",
+   "statement": "Any police officer may arrest without warrant any person reasonably believed to be subject to the Act and to be a deserter or to be travelling without authority.",
+   "statement_sha256_16": "61e4b1578e54beb1",
    "actor": "police officer",
    "time_limit": null,
    "form": null,
@@ -1317,14 +2020,25 @@
    "authority": [
     {
      "src": "AA",
-     "unit": "s.105",
-     "quote": "and shall bring him without delay before the nearest magistrate, to be dealt with according to law"
+     "unit": "s.105(2)",
+     "quote": "Any police officer may arrest without warrant any person reasonably believed to be subject to this Act, and to be a deserter or to be travelling without authority"
     }
    ],
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": null,
-   "has_private_note": false
+   "has_private_note": false,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-43",
@@ -1357,7 +2071,18 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-12",
-   "has_private_note": false
+   "has_private_note": false,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-44",
@@ -1391,7 +2116,18 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-11",
-   "has_private_note": false
+   "has_private_note": false,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-45",
@@ -1413,7 +2149,18 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-7",
-   "has_private_note": true
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-45B",
@@ -1447,7 +2194,23 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": null,
-   "has_private_note": false
+   "has_private_note": false,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "PRESCRIBES_FOR",
+     "target": "AA:s.103"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-46",
@@ -1455,21 +2218,38 @@
    "topic": "Guard commander's duty to receive a prisoner",
    "modality": "INTERPRETS",
    "modality_basis": "MANUAL_COMMENTARY",
-   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
    "disclosure": "PRIVATE_MANUAL_DERIVED",
    "statement": null,
-   "statement_sha256_16": "77075b15430ec077",
-   "actor": null,
+   "statement_sha256_16": "4928e198f3adbbfb",
+   "actor": "commander of a guard, picquet, patrol or post",
    "time_limit": null,
    "form": null,
    "manual": [
     "mml:aa:s50:n4"
    ],
-   "authority": [],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.49(a)",
+     "quote": "when in command of a guard, picquet, patrol or post, releases without proper authority, whether wilfully or without reasonable excuse, any person committed to his charge, or refuses to receive any prisoner or person so committed"
+    }
+   ],
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-3",
-   "has_private_note": true
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-47",
@@ -1479,8 +2259,8 @@
    "modality_basis": "STATUTE",
    "verdict": "CONFIRMED_BY_STATUTE",
    "disclosure": "PUBLIC_LAW_STATEMENT",
-   "statement": "A person who considers himself wronged by his arrest may use the statutory complaint: a person other than an officer complains to the officer under whom he serves or his company commander; an officer, after applying to his commanding officer without redress, may complain to the Central Government.",
-   "statement_sha256_16": "291f46dd60ce7028",
+   "statement": "A person who considers himself wronged by his arrest may use the statutory complaint. A person other than an officer complains to the officer under whose command or orders he serves if not attached to a troop or company, or to the officer commanding the troop or company if attached; where the officer complained against is that officer, to his next superior officer. An officer who does not receive redress on due application to his commanding officer may complain to the Central Government.",
+   "statement_sha256_16": "05eb268986321323",
    "actor": "person arrested",
    "time_limit": null,
    "form": null,
@@ -1490,19 +2270,49 @@
    "authority": [
     {
      "src": "AA",
-     "unit": "s.26",
-     "quote": "who deems himself wronged by any superior or other officer may"
+     "unit": "s.26(1)",
+     "quote": "Any person subject to this Act other than an officer who deems himself wronged by any superior or other officer may, if not attached to a troop or company, complain to the officer under whose command or orders he is serving; and may, if attached to a troop or company, complain to the officer commanding the same."
+    },
+    {
+     "src": "AA",
+     "unit": "s.26(2)",
+     "quote": "When the officer complained against is the officer to whom any complaint should, under sub-section (1), be preferred, the aggrieved person may complain to such officer's next superior officer."
     },
     {
      "src": "AA",
      "unit": "s.27",
-     "quote": "Any officer who deems himself wronged by his commanding officer or any superior officer"
+     "quote": "Any officer who deems himself wronged by his commanding officer or any superior officer and who on due application made to his commanding officer does not receive the redress to which he considers himself entitled, may complain to the Central Government"
     }
    ],
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": null,
-   "has_private_note": true
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "HUMAN_REVIEW_QUEUE",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": "EXAMINER_ADDITIONAL_FINDING",
+   "links": [
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AA:s.101(2)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": [
+    {
+     "reviewer": "EXAMINER_Claude Sonnet 5.5 (examiner role)",
+     "defect": "Condition dropped",
+     "severity": "MEDIUM",
+     "confidence": null,
+     "explanation_sha256_16": "71b371b5dcf3cfc2",
+     "disposition": null
+    }
+   ]
   },
   {
    "id": "AC-48",
@@ -1522,17 +2332,21 @@
     "mml:p1:chIII:para6"
    ],
    "authority": [],
-   "judicial": [
-    {
-     "doc_id": "hc-delhi-2020-w-p-c-9332-2020-dlhc010051892020-1-2020-11-24",
-     "line": 239,
-     "quote": "but he will not ordinarily be placed under arrest by an authority other than",
-     "effect": "QUOTES_REGULATION"
-    }
-   ],
+   "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-2",
-   "has_private_note": false
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_CORRECTED",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-34B",
@@ -1554,7 +2368,18 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-9",
-   "has_private_note": false
+   "has_private_note": false,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-49",
@@ -1587,7 +2412,36 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-13",
-   "has_private_note": true
+   "has_private_note": true,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "HUMAN_REVIEW_QUEUE",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": "EXAMINER_ADDITIONAL_FINDING",
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.103"
+    },
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AR:r.27(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": [
+    {
+     "reviewer": "EXAMINER_Claude Sonnet 5.5 (examiner role)",
+     "defect": "Categorical inference stated as following from the text",
+     "severity": "MEDIUM",
+     "confidence": null,
+     "explanation_sha256_16": "b88f5664045f8574",
+     "disposition": null
+    }
+   ]
   },
   {
    "id": "AC-50",
@@ -1609,7 +2463,18 @@
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-14",
-   "has_private_note": false
+   "has_private_note": false,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   },
   {
    "id": "AC-51",
@@ -1627,11 +2492,583 @@
    "manual": [
     "mml:aa:s101:n3"
    ],
-   "authority": [],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.101(1)",
+     "quote": "who is charged with an offence may be taken into military custody"
+    }
+   ],
    "judicial": [],
    "editorial_notes_cited": [],
    "review_item": "OQ-AC-3",
-   "has_private_note": false
+   "has_private_note": false,
+   "origin": null,
+   "extractors": null,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "HUMAN_REVIEW_QUEUE",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": "EXAMINER_ADDITIONAL_FINDING",
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.101(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": [
+    {
+     "reviewer": "EXAMINER_Claude Sonnet 5.5 (examiner role)",
+     "defect": "Held definition not cited; verdict understates",
+     "severity": "MEDIUM",
+     "confidence": null,
+     "explanation_sha256_16": "c1261e4118682864",
+     "disposition": null
+    }
+   ]
+  },
+  {
+   "id": "AC-052",
+   "kind": "POWER",
+   "topic": "Rules on manner and period of custody",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Subject to the Act, the Central Government may make rules for the manner in which, and the period for which, a person subject to the Act may be taken into and kept in military custody pending trial by any competent authority for any offence committed by him.",
+   "statement_sha256_16": "5f38997b72ad49f5",
+   "actor": "Central Government",
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.102(4)",
+     "quote": "Subject to the provisions of this Act, the Central Government may make rules providing for the manner in which and the period for which any person subject to this Act may be taken into and detained in military custody, pending the trial by any competent authority for any offence committed by him."
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "consolidation"
+   ],
+   "extractors": 0,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
+  },
+  {
+   "id": "AC-053",
+   "kind": "DUTY",
+   "topic": "Civil authorities' action on desertion information",
+   "modality": "MUST",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Civil authorities given written information of a desertion under section 105(1) must take steps to apprehend the deserter as if a magistrate had issued a warrant for his apprehension, and must deliver him, when apprehended, into military custody.",
+   "statement_sha256_16": "6824e216c348aa0a",
+   "actor": "civil authorities informed under s.105(1)",
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.105(1)",
+     "quote": "such authorities shall thereupon take steps for the apprehension of the said deserter in like manner as if he were a person for whose apprehension a warrant had been issued by a magistrate, and shall deliver the deserter, when apprehended, into military custody"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "consolidation"
+   ],
+   "extractors": 0,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AA:s.105(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
+  },
+  {
+   "id": "AC-054",
+   "kind": "DUTY",
+   "topic": "Production of an arrested suspected deserter",
+   "modality": "MUST",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "A police officer who arrests a person under section 105(2) must bring him without delay before the nearest magistrate, to be dealt with according to law.",
+   "statement_sha256_16": "c2fd8b0eae9769a5",
+   "actor": "police officer",
+   "time_limit": "without delay",
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.105(2)",
+     "quote": "and shall bring him without delay before the nearest magistrate, to be dealt with according to law"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "consolidation"
+   ],
+   "extractors": 0,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.105(2)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
+  },
+  {
+   "id": "AC-055",
+   "kind": "DEFINITION",
+   "topic": "Duties of a provost-marshal",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "A provost-marshal's duties are to take charge of persons confined for any offence, to preserve good order and discipline, and to prevent breaches of it by persons serving in or attached to the regular Army.",
+   "statement_sha256_16": "6b0273eacbd770de",
+   "actor": "provost-marshal",
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.107(2)",
+     "quote": "The duties of a provost-marshal are to take charge of persons confined for any offence, to preserve good order and discipline, and to prevent breaches of the same by persons serving in, or attached to, the regular Army."
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "consolidation"
+   ],
+   "extractors": 0,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
+  },
+  {
+   "id": "AC-056",
+   "kind": "DEFINITION",
+   "topic": "Extended meaning of provost-marshal",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "For the purposes of the provost-marshal's duties under section 107(2) and powers under section 107(3), a provost-marshal is deemed to include a provost-marshal appointed under any law for the time being in force relating to the Government of the Navy or Air Force, and any person legally exercising authority under him or on his behalf.",
+   "statement_sha256_16": "a8b5104e1986f66b",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.107(4)",
+     "quote": "For the purposes of sub-sections (2) and (3), a provost-marshal shall be deemed to include a provost-marshal appointed under any law for the time being in force relating to the Government of the Navy or Air Force, and any person legally exercising authority under him or on his behalf."
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "consolidation"
+   ],
+   "extractors": 0,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.107(3)"
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.107(2)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
+  },
+  {
+   "id": "AC-057",
+   "kind": "DEFINITION",
+   "topic": "Meaning of offence for custody powers",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Unless the context otherwise requires, 'offence' in the Act means any act or omission punishable under the Act and includes a civil offence, that is, an offence triable by a criminal court. Section 101 speaks of a person charged with 'an offence', while section 104 speaks of a person accused of 'any offence under this Act'.",
+   "statement_sha256_16": "57119201bb58fa03",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.3(xvii)",
+     "quote": "\"offence\" means any act or omission punishable under this Act and includes a civil offence as hereinbefore defined"
+    },
+    {
+     "src": "AA",
+     "unit": "s.3(ii)",
+     "quote": "\"civil offence\" means an offence which is triable by a Criminal Court"
+    },
+    {
+     "src": "AA",
+     "unit": "s.104",
+     "quote": "who is accused of any offence under this Act"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:48c08758190fb455",
+   "has_private_note": false,
+   "origin": [
+    "consolidation"
+   ],
+   "extractors": 0,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.101(1)"
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.102(1)"
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.104"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
+  },
+  {
+   "id": "AC-058",
+   "kind": "DEFINITION",
+   "topic": "Meaning of active service",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "'Active service', for a person subject to the Act, means the time during which he is attached to or forms part of a force engaged in operations against an enemy; or is engaged in military operations in, or on the line of march to, a country or place wholly or partly occupied by an enemy; or is attached to or forms part of a force in military occupation of a foreign country.",
+   "statement_sha256_16": "4e7a6b52e43cefcb",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.3(i)",
+     "quote": "\"active service\", as applied to a person subject to this Act, means the time during which such person--"
+    },
+    {
+     "src": "AA",
+     "unit": "s.3(i)",
+     "quote": "is attached to, or forms part of, a force which is engaged in operations against an enemy, or"
+    },
+    {
+     "src": "AA",
+     "unit": "s.3(i)",
+     "quote": "is engaged in military operations in, or is on the line of march to, a country or place wholly or partly occupied by an enemy, or"
+    },
+    {
+     "src": "AA",
+     "unit": "s.3(i)",
+     "quote": "is attached to or forms part of a force which is in military occupation of a foreign country"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": false,
+   "origin": [
+    "consolidation"
+   ],
+   "extractors": 0,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.103"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
+  },
+  {
+   "id": "AC-059",
+   "kind": "DEFINITION",
+   "topic": "Deemed active service by notification",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Despite the definition in section 3(i), the Central Government may by notification declare that any person or class of persons subject to the Act shall be deemed to be on active service, with reference to an area in which they serve or to any provision of the Act or other law.",
+   "statement_sha256_16": "31fd42c0b3d7a99c",
+   "actor": "Central Government",
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.9",
+     "quote": "Notwithstanding anything contained in clause (i) of section 3, the Central Government may, by notification, declare that any person or class of persons subject to this Act shall, with reference to any area in which they may be serving or with reference to any provision of this Act or of any other law for the time being in force, be deemed to be on active service within the meaning of this Act."
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "OQ-AC-13",
+   "has_private_note": false,
+   "origin": [
+    "consolidation"
+   ],
+   "extractors": 0,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.103"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
+  },
+  {
+   "id": "AC-060",
+   "kind": "DEFINITION",
+   "topic": "Meaning of commanding officer",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Unless the context otherwise requires, 'commanding officer', used in a provision of the Act with reference to a separate portion of the regular Army or to a department of it, means the officer whose duty it is under the regulations of the regular Army, or in the absence of such regulations by the custom of the service, to discharge for that portion or department the functions of a commanding officer in matters of the description referred to in that provision.",
+   "statement_sha256_16": "63e0feced423b4f3",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AA",
+     "unit": "s.3(v)",
+     "quote": "\"commanding officer\", when used in any provision of this Act, with reference to any separate portion of the regular Army or to any department thereof, means the officer whose duty it is under the regulations of the regular Army,or in the absence of any such regulations, by the custom of the service, to discharge with respect to that portion of the regular Army or that department, as the case may be, the functions of a commanding officer in regard to matters of the description referred to in that provision"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "consolidation"
+   ],
+   "extractors": 0,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.102(1)"
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.102(2)"
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.103"
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.104"
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.105(1)"
+    }
+   ],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
+  },
+  {
+   "id": "AC-061",
+   "kind": "RELATIONSHIP",
+   "topic": "Delay reports and summary general courts-martial",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "Rule 27 (delay report) is among the rules that apply, so far as practicable, as if a summary general court-martial were a district court-martial.",
+   "statement_sha256_16": "d2f78abff270da0c",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [
+    {
+     "src": "AR",
+     "unit": "r.164",
+     "quote": "27 (delay report)"
+    },
+    {
+     "src": "AR",
+     "unit": "r.164",
+     "quote": "shall so far as practicable apply as if a summary general court-martial were a district-court-martial"
+    }
+   ],
+   "judicial": [],
+   "editorial_notes_cited": [],
+   "review_item": "PRIVATE_TEXT:dc0ca87bfaa3dab3",
+   "has_private_note": false,
+   "origin": [
+    "consolidation"
+   ],
+   "extractors": 0,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
+  },
+  {
+   "id": "AC-062",
+   "kind": "RELATIONSHIP",
+   "topic": "Purpose of the custody time limits",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "CONFIRMED_BY_JUDGMENT",
+   "disclosure": "PUBLIC_LAW_STATEMENT",
+   "statement": "The Supreme Court read sections 101 to 103 with rule 27 as aimed at expeditious disposal of court-martial cases and at keeping pre-trial detention to a minimum, so that a person charged is not unnecessarily deprived of liberty because he is accused of an offence triable by court-martial; it said the authorities must strictly observe these requirements.",
+   "statement_sha256_16": "e78238f34b4860e0",
+   "actor": null,
+   "time_limit": null,
+   "form": null,
+   "manual": [],
+   "authority": [],
+   "judicial": [
+    {
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
+     "line": 586,
+     "quote": "The basic object of sections 101-103 of the Act read with",
+     "effect": "HOLDS"
+    },
+    {
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
+     "line": 588,
+     "quote": "expeditiously and to minimise the period of pre-trial detention",
+     "effect": "HOLDS"
+    },
+    {
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
+     "line": 653,
+     "quote": "Rule 27 of the Army Rules is that a person charged under the Act should",
+     "effect": "HOLDS"
+    },
+    {
+     "doc_id": "sc-1993-bhuwneshwar-singh-1993insc280",
+     "line": 672,
+     "quote": "necessary that the authorities under the Army Act strictly follow the",
+     "effect": "HOLDS"
+    }
+   ],
+   "editorial_notes_cited": [],
+   "review_item": null,
+   "has_private_note": true,
+   "origin": [
+    "consolidation"
+   ],
+   "extractors": 0,
+   "extractor_disagreement": null,
+   "ai_review_status": null,
+   "state": "AI_REVIEWED_NO_OPEN_FINDING",
+   "legal_validation": "NONE",
+   "duplicate_of": null,
+   "queue_reason": null,
+   "links": [],
+   "review_question_sha256_16": null,
+   "ai_review_flags": []
   }
  ],
  "review_items": [
@@ -1750,7 +3187,8 @@
    "status": "OPEN_FOR_COMPETENT_HUMAN_VALIDATION",
    "text_sha256_16": "dbdfbc98977f0612",
    "candidates": [
-    "AC-49"
+    "AC-49",
+    "AC-059"
    ]
   },
   {
@@ -2201,11 +3639,399 @@
     "authority"
    ],
    "why": "Q: one quote was from an editorial NOTE printed after rule 27, which the earlier broad window accepted as rule text; removed from authority and recorded as commentary"
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-02",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "actor",
+    "authority",
+    "judicial"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-03",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "judicial",
+    "note",
+    "statement"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-04",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "judicial"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-05",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-08",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "judicial",
+    "time_limit"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-10",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "open_question",
+    "time_limit"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-12",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-13",
+   "action": "ESCALATE",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-15",
+   "action": "AMEND",
+   "decision": "ACCEPT_WITH_CHANGE",
+   "changed": [
+    "authority",
+    "form",
+    "statement"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-16",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "form",
+    "statement",
+    "time_limit"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-19",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "statement"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-20",
+   "action": "AMEND",
+   "decision": "ACCEPT_WITH_CHANGE",
+   "changed": [
+    "actor",
+    "authority",
+    "judicial",
+    "open_question",
+    "statement",
+    "time_limit"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-21",
+   "action": "AMEND",
+   "decision": "ACCEPT_WITH_CHANGE",
+   "changed": [
+    "authority",
+    "judicial",
+    "statement"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-27",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "judicial",
+    "statement"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-28",
+   "action": "AMEND",
+   "decision": "ACCEPT_WITH_CHANGE",
+   "changed": [
+    "judicial",
+    "statement"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-29",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-31",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "form"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-32",
+   "action": "AMEND",
+   "decision": "ACCEPT_WITH_CHANGE",
+   "changed": [
+    "authority",
+    "statement"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-38",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "judicial"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-40",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "form",
+    "statement"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-41",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "actor",
+    "authority",
+    "form",
+    "statement"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-42",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "statement"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-46",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "actor",
+    "authority",
+    "note",
+    "statement",
+    "verdict"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-47",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority",
+    "statement"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-48",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "judicial",
+    "note"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-51",
+   "action": "AMEND",
+   "decision": "ACCEPT",
+   "changed": [
+    "authority"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-25",
+   "action": "KEEP",
+   "decision": "ACCEPT",
+   "changed": []
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-052",
+   "action": "ADD",
+   "decision": "ACCEPT",
+   "changed": [
+    "ADDED"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-053",
+   "action": "ADD",
+   "decision": "ACCEPT",
+   "changed": [
+    "ADDED"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-054",
+   "action": "ADD",
+   "decision": "ACCEPT",
+   "changed": [
+    "ADDED"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-055",
+   "action": "ADD",
+   "decision": "ACCEPT",
+   "changed": [
+    "ADDED"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-056",
+   "action": "ADD",
+   "decision": "ACCEPT_WITH_CHANGE",
+   "changed": [
+    "ADDED"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-057",
+   "action": "ADD",
+   "decision": "ACCEPT_WITH_CHANGE",
+   "changed": [
+    "ADDED"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-058",
+   "action": "ADD",
+   "decision": "ACCEPT",
+   "changed": [
+    "ADDED"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-059",
+   "action": "ADD",
+   "decision": "ACCEPT",
+   "changed": [
+    "ADDED"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-060",
+   "action": "ADD",
+   "decision": "ACCEPT_WITH_CHANGE",
+   "changed": [
+    "ADDED"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-061",
+   "action": "ADD",
+   "decision": "ACCEPT",
+   "changed": [
+    "ADDED"
+   ]
+  },
+  {
+   "revision": 4,
+   "candidate": "AC-062",
+   "action": "ADD",
+   "decision": "ACCEPT",
+   "changed": [
+    "ADDED"
+   ]
+  },
+  {
+   "revision": 4,
+   "changed": "consolidation applied: resolver proposals accepted by an independent examiner; states assigned",
+   "why": "owner direction of 7 December 2026, section 3; AI consolidation, not legal validation"
   }
  ],
+ "counts_by_state": {
+  "AI_REVIEWED_NO_OPEN_FINDING": 37,
+  "AI_REVIEWED_CORRECTED": 22,
+  "HUMAN_REVIEW_QUEUE": 7
+ },
  "counts": {
-  "candidates": 55,
-  "public_law_statements": 28,
-  "private_manual_derived": 27
+  "candidates": 66,
+  "public_law_statements": 38,
+  "private_manual_derived": 28
  }
 }

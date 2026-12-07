@@ -1,0 +1,135 @@
+{
+ "note": "Consolidation result. AI consolidation is not legal validation; every candidate carries legal_validation NONE.",
+ "revision": 2,
+ "resolver": "resolver-fable-post-trial",
+ "examiner": "examiner-sonnet-5.5",
+ "counts": {
+  "proposals": 158,
+  "proposed_KEEP": 42,
+  "kept": 39,
+  "RESOLVER_EXAMINER_DISAGREE": 7,
+  "proposed_AMEND": 66,
+  "amended": 65,
+  "proposed_ESCALATE": 5,
+  "escalated": 5,
+  "proposed_RETIRE_DUPLICATE": 43,
+  "retired_duplicate": 40,
+  "proposed_ADD": 2,
+  "added": 2,
+  "examiner_additional_findings": 8,
+  "links": 3,
+  "links_rejected_by_examiner": 21
+ },
+ "states": {
+  "AI_REVIEWED_NO_OPEN_FINDING": 161,
+  "AI_REVIEWED_CORRECTED": 64,
+  "RETIRED_DUPLICATE": 40,
+  "HUMAN_REVIEW_QUEUE": 19
+ },
+ "active_candidates": 244,
+ "active_passing_deterministic_checks": 244,
+ "human_review_queue": [
+  {
+   "id": "PT-046",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "PT-051",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "PT-114",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "PT-168",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "PT-176",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "PT-222",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "PT-022",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "PT-239",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "PT-280",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "PT-260",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "PT-215",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "PT-072",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "PT-278",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "PT-131",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "PT-046",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "PT-078",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "PT-175",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "PT-142",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "PT-063",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "PT-182",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  }
+ ],
+ "queue_by_reason": {
+  "RESOLVER_EXAMINER_DISAGREE": 7,
+  "LEGAL_QUESTION_ESCALATED": 5,
+  "EXAMINER_ADDITIONAL_FINDING": 8
+ },
+ "missing_sources": [
+  "Regulations for the Army 1987 (paras 364, 365(k), 448, 471-474)",
+  "Central Government confirmation warrants (A-2, A-3 and formation warrants)",
+  "SRO 135-A of 1950 and successors",
+  "Pay and Allowances Regulations",
+  "Prisoners Act 1900",
+  "Appendix IV Part II to the Army Rules (committal warrant forms)",
+  "MoD Gazette Notification E-7 of 17 June 1960",
+  "SRO 169 of 15 May 1987, SRO 17(E) of 1993 and earlier texts of rules 68 and 147",
+  "Rule under the AFT Act prescribing form, manner and time of a s.15(2) appeal",
+  "Authentic text of AFTA s.22(1)(b) and (c)",
+  "Constitution of India, Articles 32, 33, 136(2), 226, 227",
+  "Official Secrets Act 1923, ss.3 and 5",
+  "Army Rule 170 as an addressable unit",
+  "Decision cited as Bajwa in Delhi HC W.P.(C) 1864/2025"
+ ],
+ "unresolved_questions_count": 15
+}

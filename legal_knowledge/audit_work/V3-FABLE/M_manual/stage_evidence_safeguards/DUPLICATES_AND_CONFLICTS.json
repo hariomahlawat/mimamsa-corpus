@@ -1,0 +1,129 @@
+{
+ "note": "Program output. A duplicate or conflict signal is a prompt for a reader, not a finding. Statements are in the private store.",
+ "summary": {
+  "candidates_examined": 292,
+  "pairs_examined": 482,
+  "duplicate_pairs": 1,
+  "near_pairs": 4,
+  "duplicate_groups": 1,
+  "candidates_in_duplicate_groups": 2,
+  "pairs_with_a_conflict_signal": 3,
+  "signals": {
+   "VERDICT_CONFLICT": 3,
+   "NEGATION_MISMATCH": 1,
+   "BASIS_DIFFERS": 3
+  }
+ },
+ "groups": [
+  [
+   "EV-168",
+   "EV-169"
+  ]
+ ],
+ "pairs": [
+  {
+   "a": "EV-168",
+   "b": "EV-169",
+   "class": "DUPLICATE",
+   "jaccard": 0.71,
+   "shared_evidence": [],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "EV-110",
+   "b": "EV-112",
+   "class": "NEAR",
+   "jaccard": 0.42,
+   "shared_evidence": [
+    "mml:ar:r137:n4",
+    "mml:ar:r34:n4"
+   ],
+   "signals": [
+    "VERDICT_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "MANUAL_DIFFERS_FROM_RULE"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "EV-076",
+   "b": "EV-077",
+   "class": "NEAR",
+   "jaccard": 0.37,
+   "shared_evidence": [
+    "mml:ar:r136:n1",
+    "mml:p1:chV:para90"
+   ],
+   "signals": [
+    "VERDICT_CONFLICT",
+    "NEGATION_MISMATCH",
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "MANUAL_INTERPRETATION_STATUTE_SILENT"
+   ],
+   "modalities": [
+    "DEFINES",
+    "SHOULD"
+   ]
+  },
+  {
+   "a": "EV-078",
+   "b": "EV-360",
+   "class": "NEAR",
+   "jaccard": 0.37,
+   "shared_evidence": [
+    "BSA:s.137",
+    "IEA:s.132",
+    "mml:p1:chV:para91"
+   ],
+   "signals": [
+    "VERDICT_CONFLICT",
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "MANUAL_DIFFERS_FROM_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "EV-144",
+   "b": "EV-308",
+   "class": "NEAR",
+   "jaccard": 0.35,
+   "shared_evidence": [
+    "AA:s.142(5)",
+    "mml:aa:s142:n12"
+   ],
+   "signals": [
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "FOLLOWS_FROM_STATUTE_TEXT"
+   ],
+   "modalities": [
+    "DEFINES",
+    "INTERPRETS"
+   ]
+  }
+ ]
+}

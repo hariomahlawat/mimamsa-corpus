@@ -1,0 +1,311 @@
+{
+ "note": "Process measurement only. Agreement between two AI extractors is not evidence of legal correctness.",
+ "stage": "Administrative action, termination of service and discharge",
+ "pairing": "shared evidence item and statement word overlap >= 0.3 (Jaccard), one-to-one",
+ "extractor_A": 117,
+ "extractor_B": 130,
+ "paired": 75,
+ "only_A": 42,
+ "only_B": 55,
+ "share_of_A_also_found_by_B": 0.641,
+ "share_of_B_also_found_by_A": 0.577,
+ "capture_recapture_estimate_of_distinct_statements": 203,
+ "capture_recapture_caveat": "Assumes independent extractors and equal difficulty; both false. Pairing misses reworded duplicates, which inflates the estimate; shared blind spots deflate it. Use as an indication that neither extraction is complete, not as a count.",
+ "within_pairs_agreement": {
+  "kind": 0.68,
+  "modality": 0.76,
+  "modality_basis": 0.933,
+  "verdict": 0.587
+ },
+ "provisions_cited": {
+  "A": 20,
+  "B": 26,
+  "both": 20,
+  "only_A": [],
+  "only_B": [
+   "r.168",
+   "r.19",
+   "r.20",
+   "r.21",
+   "s.121",
+   "s.71"
+  ]
+ },
+ "judgments_cited": {
+  "A": 19,
+  "B": 27,
+  "both": 16,
+  "only_A": [
+   "sc-1983-r-viswan-others-1983insc60",
+   "sc-2011-shish-ram-2011insc817",
+   "sc-2015-union-of-india-ors-2015insc810"
+  ],
+  "only_B": [
+   "hc-allahabad-2024-spla-261-2006-uphc020017122006-1-2024-12-18",
+   "hc-delhi-2008-w-p-c-3068-2003-dlhc010229572003-1-2008-07-04",
+   "hc-jkl-2013-lpasw-63-2011-jkhc020019112011-1-2013-12-11",
+   "hc-jkl-2023-lpasw-137-2010-jkhc020079912010-1-2023-09-12",
+   "hc-ph-2008-cwp-16199-1995-phhc010173201995-1-2008-03-14",
+   "sc-1996-major-radha-krishan-1996insc437",
+   "sc-2005-m-m-malhotra-2005insc473",
+   "sc-2015-union-of-india-anr-2015insc2",
+   "sc-2019-narain-singh-2019insc1064",
+   "sc-2019-smt-sulekha-rani-2019insc769",
+   "sc-2023-union-of-india-ors-2023insc265"
+  ]
+ },
+ "merged_candidates": 144,
+ "merged_from_two_extractors": 69,
+ "merged_with_open_disagreement": 34,
+ "held_back_failed_deterministic_checks": [
+  {
+   "origin": [
+    "A-015"
+   ],
+   "checks_failed": [
+    "M:mml:ar:r14:n2"
+   ]
+  },
+  {
+   "origin": [
+    "A-016"
+   ],
+   "checks_failed": [
+    "M:mml:ar:r14:n2"
+   ]
+  },
+  {
+   "origin": [
+    "A-021",
+    "B-093"
+   ],
+   "checks_failed": [
+    "J:sc-1985-chief-of-the-army-staff-and-ot-1985insc65",
+    "M:mml:ar:r14:n2"
+   ]
+  },
+  {
+   "origin": [
+    "A-025",
+    "B-098"
+   ],
+   "checks_failed": [
+    "D:MANUAL_ANCHOR_MISSING",
+    "M:mml:ar:r14:n2"
+   ]
+  },
+  {
+   "origin": [
+    "A-026"
+   ],
+   "checks_failed": [
+    "M:mml:ar:r14:n2",
+    "D:MANUAL_ANCHOR_MISSING"
+   ]
+  },
+  {
+   "origin": [
+    "A-027",
+    "B-097"
+   ],
+   "checks_failed": [
+    "J:sc-1985-chief-of-the-army-staff-and-ot-1985insc65",
+    "M:mml:ar:r14:n2"
+   ]
+  },
+  {
+   "origin": [
+    "A-033",
+    "B-008"
+   ],
+   "checks_failed": [
+    "M:mml:ar:r13:n7",
+    "M:mml:ar:r14:n4"
+   ]
+  },
+  {
+   "origin": [
+    "A-067"
+   ],
+   "checks_failed": [
+    "D:VERDICT_LAW_LATER_THAN_MANUAL_INCONSISTENT_WITH_BASIS_JUDGMENT"
+   ]
+  },
+  {
+   "origin": [
+    "A-083",
+    "B-040"
+   ],
+   "checks_failed": [
+    "M:mml:ar:r13:n7"
+   ]
+  },
+  {
+   "origin": [
+    "A-113",
+    "B-007"
+   ],
+   "checks_failed": [
+    "M:mml:ar:r13:n7",
+    "M:mml:ar:r14:n4"
+   ]
+  },
+  {
+   "origin": [
+    "B-047"
+   ],
+   "checks_failed": [
+    "D:VERDICT_MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE_INCONSISTENT_WITH_BASIS_STATUTE"
+   ]
+  },
+  {
+   "origin": [
+    "B-078"
+   ],
+   "checks_failed": [
+    "J:hc-jkl-2013-lpasw-63-2011-jkhc020019112011-1-2013-12-11"
+   ]
+  },
+  {
+   "origin": [
+    "B-079"
+   ],
+   "checks_failed": [
+    "J:sc-2015-veerendra-kumar-dubey-2015insc797"
+   ]
+  },
+  {
+   "origin": [
+    "B-080"
+   ],
+   "checks_failed": [
+    "J:sc-2015-veerendra-kumar-dubey-2015insc797",
+    "J:sc-2015-veerendra-kumar-dubey-2015insc797",
+    "D:JUDICIAL_EVIDENCE_MISSING"
+   ]
+  },
+  {
+   "origin": [
+    "B-081"
+   ],
+   "checks_failed": [
+    "J:sc-2015-veerendra-kumar-dubey-2015insc797",
+    "J:sc-2016-vijay-shankar-mishra-2016insc1144",
+    "J:sc-2019-narain-singh-2019insc1064"
+   ]
+  },
+  {
+   "origin": [
+    "B-082"
+   ],
+   "checks_failed": [
+    "J:sc-2016-vijay-shankar-mishra-2016insc1144"
+   ]
+  },
+  {
+   "origin": [
+    "B-083"
+   ],
+   "checks_failed": [
+    "J:sc-2008-union-of-india-ors-2008insc1279",
+    "J:sc-2015-veerendra-kumar-dubey-2015insc797",
+    "D:JUDICIAL_EVIDENCE_MISSING"
+   ]
+  },
+  {
+   "origin": [
+    "B-085"
+   ],
+   "checks_failed": [
+    "J:hc-jkl-2023-lpasw-137-2010-jkhc020079912010-1-2023-09-12",
+    "J:hc-jkl-2023-lpasw-137-2010-jkhc020079912010-1-2023-09-12"
+   ]
+  },
+  {
+   "origin": [
+    "B-086"
+   ],
+   "checks_failed": [
+    "J:sc-2015-union-of-india-anr-2015insc2"
+   ]
+  },
+  {
+   "origin": [
+    "B-088"
+   ],
+   "checks_failed": [
+    "J:hc-jkl-2013-lpasw-63-2011-jkhc020019112011-1-2013-12-11",
+    "D:JUDICIAL_EVIDENCE_MISSING"
+   ]
+  },
+  {
+   "origin": [
+    "B-090"
+   ],
+   "checks_failed": [
+    "D:VERDICT_LAW_LATER_THAN_MANUAL_INCONSISTENT_WITH_BASIS_JUDGMENT"
+   ]
+  },
+  {
+   "origin": [
+    "B-099"
+   ],
+   "checks_failed": [
+    "J:sc-1985-chief-of-the-army-staff-and-ot-1985insc65"
+   ]
+  },
+  {
+   "origin": [
+    "B-101"
+   ],
+   "checks_failed": [
+    "J:sc-1996-major-radha-krishan-1996insc437",
+    "J:sc-2008-union-of-india-anr-2008insc437",
+    "D:JUDICIAL_EVIDENCE_MISSING"
+   ]
+  },
+  {
+   "origin": [
+    "B-114"
+   ],
+   "checks_failed": [
+    "J:sc-2006-union-of-india-and-ors-2006insc444",
+    "M:mml:ar:r13:n7",
+    "D:MANUAL_ANCHOR_MISSING"
+   ]
+  },
+  {
+   "origin": [
+    "B-115"
+   ],
+   "checks_failed": [
+    "J:sc-2006-union-of-india-and-ors-2006insc444",
+    "D:JUDICIAL_EVIDENCE_MISSING"
+   ]
+  },
+  {
+   "origin": [
+    "B-117"
+   ],
+   "checks_failed": [
+    "D:MANUAL_ANCHOR_MISSING"
+   ]
+  },
+  {
+   "origin": [
+    "B-124"
+   ],
+   "checks_failed": [
+    "Q:AR"
+   ]
+  },
+  {
+   "origin": [
+    "B-125"
+   ],
+   "checks_failed": [
+    "J:hc-jkl-2023-lpasw-137-2010-jkhc020079912010-1-2023-09-12"
+   ]
+  }
+ ]
+}

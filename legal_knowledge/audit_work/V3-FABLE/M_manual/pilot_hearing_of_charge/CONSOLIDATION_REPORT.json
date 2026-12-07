@@ -1,0 +1,93 @@
+{
+ "note": "Consolidation result. AI consolidation is not legal validation; every candidate carries legal_validation NONE.",
+ "revision": 4,
+ "resolver": "resolver-opus (consolidation, hoc_soe)",
+ "examiner": "Examiner (Sonnet 5.5)",
+ "counts": {
+  "proposals": 84,
+  "proposed_AMEND": 50,
+  "amended": 50,
+  "proposed_KEEP": 10,
+  "kept": 9,
+  "proposed_RETIRE_DUPLICATE": 8,
+  "RESOLVER_EXAMINER_DISAGREE": 2,
+  "retired_duplicate": 7,
+  "proposed_ESCALATE": 3,
+  "escalated": 3,
+  "proposed_ADD": 13,
+  "added": 12,
+  "add_failed_checks": 1,
+  "examiner_additional_findings": 5,
+  "links": 66,
+  "links_rejected_by_examiner": 7
+ },
+ "states": {
+  "AI_REVIEWED_CORRECTED": 49,
+  "HUMAN_REVIEW_QUEUE": 10,
+  "AI_REVIEWED_NO_OPEN_FINDING": 58,
+  "RETIRED_DUPLICATE": 7
+ },
+ "active_candidates": 117,
+ "active_passing_deterministic_checks": 117,
+ "human_review_queue": [
+  {
+   "id": "HC-006",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "HC-037",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "HC-050",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "HC-051",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "HC-101",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": null,
+   "reason": "ADD_FAILED_CHECKS"
+  },
+  {
+   "id": "HC-071",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "HC-041",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "HC-104",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "HC-060",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "HC-045",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  }
+ ],
+ "queue_by_reason": {
+  "RESOLVER_EXAMINER_DISAGREE": 2,
+  "LEGAL_QUESTION_ESCALATED": 3,
+  "ADD_FAILED_CHECKS": 1,
+  "EXAMINER_ADDITIONAL_FINDING": 5
+ },
+ "missing_sources": [
+  "Authentic (Gazette) text of r.23(3) of the Army Rules 1954 as currently amended",
+  "SRO 17(E) of 6 December 1993 and SRO 258 of 27 November 2002",
+  "Army Order 70/84 (hearing of charge) and any successor order",
+  "Major G.S. Sodhi v Union of India (Supreme Court, 1991)",
+  "Appendix III to the Army Rules (offence report, delay report and summons forms) as currently in force",
+  "Regulations for the Army (paragraphs on specified officers under s.80 and on exemplary service)"
+ ],
+ "unresolved_questions_count": 7
+}

@@ -56,24 +56,25 @@ class Checker:
         self._sec, self._jud = {}, {}
 
     # ---- evidence lookups --------------------------------------------------------------------------------
-    def section(self, unit: str):
+    def section(self, unit: str, src: str = "AA"):
         m = re.match(r"s\.(\d+[A-Z]?)$", unit)
         if not m:
             return None
-        if unit not in self._sec:
-            f = os.path.join(self.corpus, "sections", "act-army-1950", f"s{m.group(1)}.json")
-            self._sec[unit] = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else None
-        return self._sec[unit]
+        key = (src, unit)
+        if key not in self._sec:
+            f = os.path.join(self.corpus, "sections", self.MR["statute_sources"][src]["doc_id"], f"s{m.group(1)}.json")
+            self._sec[key] = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else None
+        return self._sec[key]
 
     def check_quote(self, au: dict) -> tuple[bool, str]:
         src, unit, quote = au.get("src"), au.get("unit") or au.get("provision") or "", au.get("quote") or ""
         if not ws(quote):
             return False, "EMPTY_QUOTE"
-        if src == "AA":
+        if src in self.MR["statute_sources"]:
             m = re.match(r"(s\.\d+[A-Z]?)((?:\([0-9A-Za-z]+\))*)$", unit)
             if not m:
                 return False, "BAD_SECTION_REFERENCE"
-            s = self.section(m.group(1))
+            s = self.section(m.group(1), src)
             if s is None:
                 return False, "SECTION_RECORD_MISSING"
             text, path = s["text"], re.findall(r"\(([0-9A-Za-z]+)\)", m.group(2))
@@ -195,7 +196,7 @@ class Checker:
             if mod not in B["allowed_modalities"]:
                 d.append(f"MODALITY_{mod}_NOT_ALLOWED_ON_{basis}")
             req = B["requires"]
-            good = [au for au, ok, _ in qres if ok and (not req.get("authority_src") or au.get("src") == req["authority_src"])]
+            good = [au for au, ok, _ in qres if ok and (not req.get("authority_src") or au.get("src") in ([req["authority_src"]] if isinstance(req["authority_src"], str) else req["authority_src"]))]
             if len(good) < req.get("min_verified_quotes", 0):
                 d.append("BASIS_EVIDENCE_MISSING")
             if any(not ok for _, ok, _ in qres) and req.get("min_verified_quotes", 0):
@@ -232,6 +233,15 @@ class Checker:
         if leak:
             f.append(("W", "MANUAL_WORDING_RUN_OF_9_WORDS", leak))
         r["checks"]["W_no_manual_wording"] = leak == 0 if self.manual_grams else "NOT_CHECKED_NO_PRIVATE_UNITS"
+
+        # L: links are typed pointers to provisions; vocabulary and target form only (a link is a research pointer, never checked for legal truth)
+        lt, srcs = set(self.MR.get("link_types", [])), set(self.MR["statute_sources"]) | {"AR"}
+        badl = [l for l in c.get("links") or [] if not (isinstance(l, dict) and l.get("type") in lt and re.match(r"(%s):[sr]\.\d+[A-Z]?(\([0-9A-Za-z]+\))*$" % "|".join(sorted(srcs)), l.get("target") or ""))]
+        for l in badl:
+            f.append(("L", "BAD_LINK", json.dumps(l)[:80]))
+        if c.get("links") is not None:
+            r["checks"]["L_links"] = f"{len(c['links']) - len(badl)}/{len(c['links'])}"
+            r["links"] = [l for l in c["links"] if l not in badl]
 
         r["failures"] = [list(x) for x in f]
         r["pass"] = not f

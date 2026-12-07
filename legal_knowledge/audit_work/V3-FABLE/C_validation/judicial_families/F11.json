@@ -1,0 +1,544 @@
+{
+ "note": "Research candidates from an AI reading of held judgments. Evidence locators verified by program; legal_validation NONE. Not for production use.",
+ "family": "F11",
+ "title": "Courts of inquiry: Army Rules 177-184, especially rules 180 and 182",
+ "legal_validation": "NONE",
+ "anchors_read": [
+  "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+  "sc-2013-union-of-india-and-others-2013insc705",
+  "sc-1997-union-of-india-and-others-1997insc793",
+  "sc-2022-union-of-india-and-others-2022insc332",
+  "sc-2019-union-of-india-ors-2019insc1290",
+  "sc-1997-the-general-court-martial-and-1997insc816",
+  "hc-delhi-2007-w-p-c-4393-2007-dlhc010351562007-1-2007-09-03",
+  "hc-delhi-2008-w-p-c-3831-2007-dlhc010345332007-1-2008-06-02",
+  "hc-delhi-2008-w-p-c-6614-2007-dlhc011188712007-1-2008-09-05",
+  "hc-delhi-2011-lpa-603-2002-dlhc010169132002-1-2011-02-17",
+  "hc-delhi-2015-w-p-c-350-2010-dlhc010077432010-1-2015-09-14",
+  "rules-army-rules-1954",
+  "hc-delhi-2016-w-p-c-7123-2016-dlhc011956282016-1-2016-11-04"
+ ],
+ "propositions": [
+  {
+   "pid": "F11-P01",
+   "doc_id": "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+   "court": "SC",
+   "year": 1982,
+   "line": 3651,
+   "quote": "martial is to be held, there is n0 provision which requires that a",
+   "proposition": "No provision requires a court of inquiry to be held before a general court-martial is directed.",
+   "provisions": [
+    "AR:r.177",
+    "AR:r.180"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "A court of inquiry is not a precondition for trial; but if you hold one, rule 180 applies."
+  },
+  {
+   "pid": "F11-P02",
+   "doc_id": "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+   "court": "SC",
+   "year": 1982,
+   "line": 3661,
+   "quote": "reputation is likely to be affected setting up of a Court of inquiry",
+   "proposition": "Rule 180 does not mean that a court of inquiry must be set up whenever a person's character or military reputation may be affected.",
+   "provisions": [
+    "AR:r.180"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F11-P03",
+   "doc_id": "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+   "court": "SC",
+   "year": 1982,
+   "line": 3663,
+   "quote": "Rule 180 merely makes it obligatory that whenver .",
+   "proposition": "Once a court of inquiry is set up and a person's character or military reputation is likely to be affected, he must be given full opportunity to participate.",
+   "provisions": [
+    "AR:r.180"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "Notify any person whose reputation may be affected and let him attend, give evidence and cross-examine."
+  },
+  {
+   "pid": "F11-P04",
+   "doc_id": "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+   "court": "SC",
+   "year": 1982,
+   "line": 3698,
+   "quote": "plea that no specific inquiry was direcied against the person whose",
+   "proposition": "A person whose reputation is likely to be affected in a general inquiry cannot be excluded on the plea that the inquiry was not directed against him.",
+   "provisions": [
+    "AR:r.180"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "A general 'fact-finding' label does not excuse rule 180 compliance once someone is implicated."
+  },
+  {
+   "pid": "F11-P05",
+   "doc_id": "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+   "court": "SC",
+   "year": 1982,
+   "line": 3711,
+   "quote": "court of inquiry is sine ·qua non. Therefore, the contention being",
+   "proposition": "A prior court of inquiry is not a precondition for a hearing under rule 22 or action by a convening officer under rule 37.",
+   "provisions": [
+    "AR:r.22",
+    "AR:r.37",
+    "AR:r.180"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F11-P06",
+   "doc_id": "sc-1997-union-of-india-and-others-1997insc793",
+   "court": "SC",
+   "year": 1997,
+   "line": 831,
+   "quote": "not postulate that an accused is entitled to a copy of the report of court of",
+   "proposition": "Rule 184 does not entitle an accused to a copy of the court of inquiry report; inquiry proceedings are not adversarial.",
+   "provisions": [
+    "AR:r.184"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F11-P07",
+   "doc_id": "sc-1997-union-of-india-and-others-1997insc793",
+   "court": "SC",
+   "year": 1997,
+   "line": 855,
+   "quote": "does not mandate that a court of inquiry must invariably be set up in each D",
+   "proposition": "As recounted from Inder Jit Kumar, rule 177 does not require a court of inquiry in every case before summary of evidence or a court-martial, and natural justice does not apply to inquiry proceedings beyond rule 180's protection.",
+   "provisions": [
+    "AR:r.177",
+    "AR:r.180"
+   ],
+   "passage_is": "SUMMARY_OF_EARLIER_CASE",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F11-P08",
+   "doc_id": "sc-2013-union-of-india-and-others-2013insc705",
+   "court": "SC",
+   "year": 2013,
+   "line": 2101,
+   "quote": "\"really likelihood of bias\". In a COi participation of a delinquent",
+   "proposition": "In a court of inquiry, meaningful participation of an officer whose character or military reputation is likely to be affected is a categorical imperative; rule 180 has statutory force and binds the inquiry.",
+   "provisions": [
+    "AR:r.180"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "Give notice, allow cross-examination and let nothing happen behind the affected person's back."
+  },
+  {
+   "pid": "F11-P09",
+   "doc_id": "sc-2013-union-of-india-and-others-2013insc705",
+   "court": "SC",
+   "year": 2013,
+   "line": 2128,
+   "quote": "authority has exercised the power to hold such an inquiry and",
+   "proposition": "Although a court of inquiry is not essential before a court-martial, once one is held and recommends disciplinary action, its compliance with rule 180 is subject to judicial review.",
+   "provisions": [
+    "AR:r.180"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F11-P10",
+   "doc_id": "sc-2013-union-of-india-and-others-2013insc705",
+   "court": "SC",
+   "year": 2013,
+   "line": 2311,
+   "quote": "of the learned senior counsel and hold that neither the Presiding",
+   "proposition": "Rule 180 does not give a right to cross-examine the presiding officer or members of the court of inquiry, as they are not witnesses.",
+   "provisions": [
+    "AR:r.180"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F11-P11",
+   "doc_id": "sc-2013-union-of-india-and-others-2013insc705",
+   "court": "SC",
+   "year": 2013,
+   "line": 2403,
+   "quote": "their inclusion as the Technical Members is not legally",
+   "proposition": "Officers who compiled the material, drew inferences and prepared the report under inquiry may not sit as members of the court of inquiry, because of real likelihood of bias.",
+   "provisions": [
+    "AR:r.177",
+    "AR:r.180"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "Do not appoint to a court of inquiry anyone who has already investigated or expressed a view on the matter."
+  },
+  {
+   "pid": "F11-P12",
+   "doc_id": "sc-2013-union-of-india-and-others-2013insc705",
+   "court": "SC",
+   "year": 2013,
+   "line": 2492,
+   "quote": "should not be done by the persons who have expressed their",
+   "proposition": "Persons who have expressed written views behind the affected officer's back must not constitute the court of inquiry that recommends disciplinary action against him.",
+   "provisions": [
+    "AR:r.177",
+    "AR:r.180"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F11-P13",
+   "doc_id": "sc-1997-the-general-court-martial-and-1997insc816",
+   "court": "SC",
+   "year": 1997,
+   "line": 524,
+   "quote": "admissibility of Ex. Q-10 in evidence, Rule 182 of the Army Rules is not",
+   "proposition": "Rule 182 does not exclude a letter written after the court of inquiry concluded to an officer who was not a member of it; the rule covers only inquiry proceedings and statements made at the inquiry.",
+   "provisions": [
+    "AR:r.182"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "Statements made at a court of inquiry cannot be used against the person at trial, but later independent documents may be."
+  },
+  {
+   "pid": "F11-P14",
+   "doc_id": "hc-delhi-2007-w-p-c-4393-2007-dlhc010351562007-1-2007-09-03",
+   "court": "HC-Delhi",
+   "year": 2007,
+   "line": 350,
+   "quote": "Rule 180 partakes the proportions of a grundnorm of natural",
+   "proposition": "Rule 180 embodies a basic norm of natural justice and applies even where the officer appeared at the inquiry only as a witness.",
+   "provisions": [
+    "AR:r.180"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F11-P15",
+   "doc_id": "hc-delhi-2007-w-p-c-4393-2007-dlhc010351562007-1-2007-09-03",
+   "court": "HC-Delhi",
+   "year": 2007,
+   "line": 980,
+   "quote": "action against the Petitioner on the basis of the subject Court of",
+   "proposition": "No action may be taken on the basis of a court of inquiry vitiated by non-compliance with rule 180, though the authorities may proceed by other lawful means including rule 22.",
+   "provisions": [
+    "AR:r.180",
+    "AR:r.22"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "If rule 180 was breached, do not rely on that inquiry; start afresh or proceed under rule 22 on independent evidence."
+  },
+  {
+   "pid": "F11-P16",
+   "doc_id": "hc-delhi-2008-w-p-c-3831-2007-dlhc010345332007-1-2008-06-02",
+   "court": "HC-Delhi",
+   "year": 2008,
+   "line": 1647,
+   "quote": "are a result of utter violation of mandatory AR 180.",
+   "proposition": "Administrative action such as recordable censure founded on a court of inquiry held in breach of rule 180 is liable to be quashed.",
+   "provisions": [
+    "AR:r.180"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "Rule 180 compliance matters for administrative censure, not only for trial."
+  },
+  {
+   "pid": "F11-P17",
+   "doc_id": "hc-delhi-2008-w-p-c-6614-2007-dlhc011188712007-1-2008-09-05",
+   "court": "HC-Delhi",
+   "year": 2008,
+   "line": 1370,
+   "quote": "the Court of Inquiry which on account of non-compliance of Rule",
+   "proposition": "A punishment based on findings of a court of inquiry that did not comply with rule 180 cannot stand, but a fresh inquiry giving full rule 180 opportunity may be held.",
+   "provisions": [
+    "AR:r.180"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F11-P18",
+   "doc_id": "hc-delhi-2011-lpa-603-2002-dlhc010169132002-1-2011-02-17",
+   "court": "HC-Delhi",
+   "year": 2011,
+   "line": 872,
+   "quote": "respect of a person in an inquiry only from the time such",
+   "proposition": "Rule 180 applies to a person only from the time the inquiry affects or is likely to affect his character or military reputation.",
+   "provisions": [
+    "AR:r.180"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "From the moment the inquiry turns towards someone, give him rule 180 rights for the rest of it."
+  },
+  {
+   "pid": "F11-P19",
+   "doc_id": "hc-delhi-2011-lpa-603-2002-dlhc010169132002-1-2011-02-17",
+   "court": "HC-Delhi",
+   "year": 2011,
+   "line": 1238,
+   "quote": "natural justice require that the GOC ought to have supplied the",
+   "proposition": "Where court of inquiry findings weigh in awarding an administrative censure, natural justice requires that those findings be supplied with the show-cause notice.",
+   "provisions": [
+    "AR:r.180",
+    "AR:r.184"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "Supply the inquiry findings relied on when issuing a show-cause notice for censure."
+  },
+  {
+   "pid": "F11-P20",
+   "doc_id": "hc-delhi-2011-lpa-603-2002-dlhc010169132002-1-2011-02-17",
+   "court": "HC-Delhi",
+   "year": 2011,
+   "line": 1293,
+   "quote": "learned Single Judge failed to note that Rule 184 is applicable",
+   "proposition": "Rule 184's limits on copies apply only where the person is tried by court-martial, not to administrative action.",
+   "provisions": [
+    "AR:r.184"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F11-P21",
+   "doc_id": "sc-2022-union-of-india-and-others-2022insc332",
+   "court": "SC",
+   "year": 2022,
+   "line": 433,
+   "quote": "Rule 180 of the Rules, as such, they cannot take any further",
+   "proposition": "As quoted by the Supreme Court, the Delhi High Court held that after a rule 180 breach no further proceedings could rest on that inquiry, leaving open rule 180 continuation or rule 22 without relying on it.",
+   "provisions": [
+    "AR:r.180",
+    "AR:r.22"
+   ],
+   "passage_is": "SUMMARY_OF_EARLIER_CASE",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F11-P22",
+   "doc_id": "sc-2022-union-of-india-and-others-2022insc332",
+   "court": "SC",
+   "year": 2022,
+   "line": 453,
+   "quote": "subsequent act of the Army Authorities and held that resorting to Rule",
+   "proposition": "As recounted, the AFT held the resort to rule 22 in place of a fresh rule 180-compliant inquiry illegal and directed a court of inquiry with rule 180 compliance.",
+   "provisions": [
+    "AR:r.180",
+    "AR:r.22"
+   ],
+   "passage_is": "SUMMARY_OF_EARLIER_CASE",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F11-P23",
+   "doc_id": "sc-2019-union-of-india-ors-2019insc1290",
+   "court": "SC",
+   "year": 2019,
+   "line": 260,
+   "quote": "(hereinafter, ‘the Army Rules’) was violated. However, an option was",
+   "proposition": "As recounted, the Delhi High Court quashed a court of inquiry for breach of rule 180 and allowed either a fresh compliant inquiry or direct action without relying on it.",
+   "provisions": [
+    "AR:r.180"
+   ],
+   "passage_is": "SUMMARY_OF_EARLIER_CASE",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  }
+ ],
+ "treatments": [
+  {
+   "tid": "F11-T01",
+   "from_pid": "F11-P09",
+   "to_pid": "F11-P02",
+   "type": "FOLLOWS",
+   "doc_id": "sc-2013-union-of-india-and-others-2013insc705",
+   "line": 2126,
+   "quote": "the COi may not always be essential or sine qua non for",
+   "bench_strength_from": 2,
+   "bench_strength_to": 3,
+   "note": "Sanjay Jethi restates Bedi: a court of inquiry is not a precondition for court-martial; it adds judicial review of compliance once one is held.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Jethi's own para 46 restates that a COI is not always essential and adds judicial review of Rule 180 compliance; the Bedi rule is stated in para 23 summary rather than named at line 2126.",
+    "lines_read": "sc-2013-union-of-india-and-others-2013insc705: 1350-1400, 2085-2155; sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65: 3640-3690"
+   }
+  },
+  {
+   "tid": "F11-T02",
+   "from_pid": "F11-P08",
+   "to_pid": "F11-P03",
+   "type": "FOLLOWS",
+   "doc_id": "sc-2013-union-of-india-and-others-2013insc705",
+   "line": 1375,
+   "quote": "that it not a condition precedent to always hold that a COi for",
+   "bench_strength_from": 2,
+   "bench_strength_to": 3,
+   "note": "Jethi's summary of Bedi and Hussain (participation obligatory once inquiry held) precedes its own holding.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Para 23 summarises Bedi and later cases on participation once a COI is held and para 46 holds it a categorical imperative.",
+    "lines_read": "sc-2013-union-of-india-and-others-2013insc705: 1350-1400, 2085-2155; sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65: 3640-3690"
+   }
+  },
+  {
+   "tid": "F11-T03",
+   "from_pid": "F11-P06",
+   "to_case": "Major General Inder Jit Kumar v. Union of India (1997) 9 SCC 1",
+   "type": "FOLLOWS",
+   "doc_id": "sc-1997-union-of-india-and-others-1997insc793",
+   "line": 839,
+   "quote": "lit Kumar v. Union of India & Ors., [1997] 9 SCC 1, this Court has held that",
+   "bench_strength_from": 2,
+   "bench_strength_to": null,
+   "note": "Hussain adopts Inder Jit Kumar: inquiry is fact-finding, no right to report copy, rule 180 gives the protection.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Hussain relies on Inder Jit Kumar for no right to a COI report and applies Rules 180 and 184 itself.",
+    "lines_read": "sc-1997-union-of-india-and-others-1997insc793: 800-870"
+   }
+  },
+  {
+   "tid": "F11-T04",
+   "from_pid": "F11-P15",
+   "to_case": "Lt. Gen. S.K. Sahni v. Union of India (Delhi High Court DB, 2007)",
+   "type": "FOLLOWS",
+   "doc_id": "hc-delhi-2007-w-p-c-4393-2007-dlhc010351562007-1-2007-09-03",
+   "line": 978,
+   "quote": "in SAHNI were, viz. that the Respondents cannot take any",
+   "bench_strength_from": null,
+   "bench_strength_to": null,
+   "note": "Delhi HC follows the earlier Division Bench in Sahni that no action can rest on a rule 180-defective inquiry.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "The Delhi court says in its own reasoning that it holds the same opinion as the Division Bench in Sahni.",
+    "lines_read": "hc-delhi-2007-w-p-c-4393-2007-dlhc010351562007-1-2007-09-03: 930-1010"
+   }
+  }
+ ],
+ "amendments": [
+  {
+   "provision": "AR:r.180",
+   "change": "No amendment note in the held text of the Army Rules 1954; the rule requires full opportunity whenever an inquiry affects character or military reputation.",
+   "effective": null,
+   "evidence": {
+    "doc_id": "rules-army-rules-1954",
+    "line": 8162,
+    "quote": "of a person subject to the Act, full opportunity must be afforded to such person of being present"
+   },
+   "propositions_affected": [
+    "F11-P03",
+    "F11-P08",
+    "F11-P18",
+    "F11-P14"
+   ],
+   "effect": "UNAFFECTED"
+  },
+  {
+   "provision": "AR:r.182",
+   "change": "No amendment note in the held text; the rule bars use of inquiry proceedings and statements against the person except in a trial for false evidence, with a cross-examination proviso.",
+   "effective": null,
+   "evidence": {
+    "doc_id": "rules-army-rules-1954",
+    "line": 8203,
+    "quote": "shall not be admissible in evidence against a person subject to the Act, nor shall any evidence"
+   },
+   "propositions_affected": [
+    "F11-P13"
+   ],
+   "effect": "UNAFFECTED"
+  },
+  {
+   "provision": "AR:r.22 (proviso)",
+   "change": "Held text contains a proviso letting the CO dispense with the rule 22(1) hearing where the charge arises from a court of inquiry that complied with rule 180; its date of insertion is not recorded in the held text.",
+   "effective": null,
+   "evidence": {
+    "doc_id": "rules-army-rules-1954",
+    "line": 1622,
+    "quote": "investigation by a court of inquiry, wherein the provisions of rule 180 have been complied"
+   },
+   "propositions_affected": [
+    "F11-P05",
+    "F11-P15"
+   ],
+   "effect": "UNCLEAR"
+  }
+ ],
+ "missing": [
+  {
+   "name": "Major General Inder Jit Kumar v. Union of India (1997) 9 SCC 1",
+   "cited_in": "sc-1997-union-of-india-and-others-1997insc793",
+   "why_needed": "Leading case on the fact-finding nature of inquiry and rule 184; relied on by Hussain and distinguished by Delhi HC 2011."
+  },
+  {
+   "name": "Major G.S. Sodhi v. Union of India (1991) 2 SCC 382",
+   "cited_in": "sc-1997-union-of-india-and-others-1997insc793",
+   "why_needed": "Considered in Hussain on supply of the inquiry report."
+  },
+  {
+   "name": "Lt. Gen. S.K. Sahni v. Union of India, Delhi High Court DB 2007 (WP(C) 11839/2006)",
+   "cited_in": "sc-2022-union-of-india-and-others-2022insc332",
+   "why_needed": "Root HC decision on consequences of rule 180 breach followed by later Delhi benches; held only as quoted."
+  },
+  {
+   "name": "AFT Principal Bench order dated 03.09.2009 in S.K. Sahni",
+   "cited_in": "sc-2022-union-of-india-and-others-2022insc332",
+   "why_needed": "Held that resort to rule 22 after a defective inquiry was illegal, apparently contrary to the Delhi HC liberty; text not held."
+  },
+  {
+   "name": "Union of India v. Rajbir Singh Khanna AIR 2001 SC 3327",
+   "cited_in": "hc-delhi-2008-w-p-c-3831-2007-dlhc010345332007-1-2008-06-02",
+   "why_needed": "Cited by Delhi HC 2008 as supporting the mandatory nature of rule 180."
+  }
+ ],
+ "unresolved": [
+  "After a breach of rule 180, may the authorities proceed under rule 22 without a fresh inquiry (Delhi HC liberty in Sahni and Mander) or must they hold a fresh compliant inquiry (AFT in Sahni as recounted in 2022)?",
+  "Does the rule 184 limit on copies, and Hussain's 'no copy of report' holding, extend to administrative censure based on inquiry findings, given Delhi HC 2011 says it does not?",
+  "At what point in a general fact-finding inquiry does a witness become a person 'affected' entitled to rule 180 rights, and what must be redone for the earlier part?",
+  "When was the proviso to rule 22 (dispensing with the hearing after a rule 180-compliant inquiry) inserted, and does it apply to inquiries held before then?",
+  "Does rule 182 exclude documents and admissions made outside the inquiry but prompted by it, or only proceedings and statements made at the inquiry (Dhaliwal's narrow reading)?"
+ ],
+ "withdrawn_after_examination": [
+  {
+   "tid": "F11-T05",
+   "type_as_extracted": "DISTINGUISHES",
+   "from_pid": "F11-P20",
+   "to_pid": null,
+   "to_case": "Major General Inder Jit Kumar v. Union of India (1997) 9 SCC 1",
+   "doc_id": "hc-delhi-2011-lpa-603-2002-dlhc010169132002-1-2011-02-17",
+   "line": 632,
+   "decision": "PASSAGE_NOT_COURTS_OWN",
+   "examiner_suggested": null,
+   "explanation": "Line 632 is appellant's counsel's argument; the Division Bench's own para 37 corrects the single judge's reading of Rule 184 without naming Inder Jit Kumar."
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "note": "Program output. A duplicate or conflict signal is a prompt for a reader, not a finding. Statements are in the private store.",
+ "summary": {
+  "candidates_examined": 201,
+  "pairs_examined": 689,
+  "duplicate_pairs": 1,
+  "near_pairs": 3,
+  "duplicate_groups": 1,
+  "candidates_in_duplicate_groups": 2,
+  "pairs_with_a_conflict_signal": 2,
+  "signals": {
+   "MODALITY_CONFLICT": 2,
+   "NEGATION_MISMATCH": 2
+  }
+ },
+ "groups": [
+  [
+   "SP-053",
+   "SP-158"
+  ]
+ ],
+ "pairs": [
+  {
+   "a": "SP-053",
+   "b": "SP-158",
+   "class": "DUPLICATE",
+   "jaccard": 0.59,
+   "shared_evidence": [
+    "mml:p1:chIII:para21"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "SP-119",
+   "b": "SP-121",
+   "class": "NEAR",
+   "jaccard": 0.43,
+   "shared_evidence": [
+    "mml:p1:chIII:para25"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "SP-026",
+   "b": "SP-028",
+   "class": "NEAR",
+   "jaccard": 0.4,
+   "shared_evidence": [
+    "AR:r.22(1)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT",
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "LAW_LATER_THAN_MANUAL"
+   ],
+   "modalities": [
+    "MUST",
+    "MAY"
+   ]
+  },
+  {
+   "a": "SP-011",
+   "b": "SP-020",
+   "class": "NEAR",
+   "jaccard": 0.36,
+   "shared_evidence": [
+    "mml:aa:s80:n15"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT",
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MUST_NOT"
+   ]
+  }
+ ]
+}

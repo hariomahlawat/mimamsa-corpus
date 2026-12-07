@@ -1,0 +1,317 @@
+{
+ "stage": "Civil offences and concurrent jurisdiction of criminal courts and courts-martial",
+ "units": [
+  {
+   "unit": "mml:p1:chVI:para1",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00974",
+   "sha256_16": "5b2475ae452336d5"
+  },
+  {
+   "unit": "mml:p1:chVI:para2",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00978",
+   "sha256_16": "60f3da01751a4fc3"
+  },
+  {
+   "unit": "mml:p1:chVI:para3",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00981",
+   "sha256_16": "4f7f8399643ddb7b"
+  },
+  {
+   "unit": "mml:p1:chVI:para4",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00989",
+   "sha256_16": "db373c231072db7e"
+  },
+  {
+   "unit": "mml:p1:chVI:para5",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00991",
+   "sha256_16": "66f1822e874f4c02"
+  },
+  {
+   "unit": "mml:p1:chVI:para6",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00998",
+   "sha256_16": "6b221287160901b4"
+  },
+  {
+   "unit": "mml:p1:chVI:para7",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L01004",
+   "sha256_16": "7ce3c08bb345e6d6"
+  },
+  {
+   "unit": "mml:ar:r197A",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.228",
+   "sha256_16": "e3b0c44298fc1c14"
+  },
+  {
+   "unit": "mml:aa:s3",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.2",
+   "sha256_16": "aff3ab2be94c61ca"
+  },
+  {
+   "unit": "mml:aa:s69",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.55",
+   "sha256_16": "e3b0c44298fc1c14"
+  },
+  {
+   "unit": "mml:aa:s70",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.57",
+   "sha256_16": "2fe022c5d92041f5"
+  },
+  {
+   "unit": "mml:aa:s104",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.80",
+   "sha256_16": "af8bcdba50e15169"
+  },
+  {
+   "unit": "mml:aa:s105",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.80",
+   "sha256_16": "ea220b6476d298ec"
+  },
+  {
+   "unit": "mml:aa:s125",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.91",
+   "sha256_16": "54f015917e225d04"
+  },
+  {
+   "unit": "mml:aa:s126",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.92",
+   "sha256_16": "28ff993a752dfa66"
+  },
+  {
+   "unit": "mml:aa:s127",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.92",
+   "sha256_16": "e3b0c44298fc1c14"
+  },
+  {
+   "unit": "r.197A",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "26a5a4234a803888",
+   "omitted": false
+  },
+  {
+   "unit": "india-code-notes:r.197A",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "9408cf14149e56a2"
+  },
+  {
+   "unit": "s.3",
+   "class": "HELD_SECTION",
+   "status": "amended",
+   "sha256_16": "dbcf23677247848c",
+   "amendment_events": 7
+  },
+  {
+   "unit": "s.69",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "cd94ec47ec0590e4",
+   "amendment_events": 0
+  },
+  {
+   "unit": "s.70",
+   "class": "HELD_SECTION",
+   "status": "amended",
+   "sha256_16": "ed4d38ac147b0003",
+   "amendment_events": 1
+  },
+  {
+   "unit": "s.104",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "ca8ea8224893ccde",
+   "amendment_events": 0
+  },
+  {
+   "unit": "s.105",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "a2f15d4d5979dcf5",
+   "amendment_events": 0
+  },
+  {
+   "unit": "s.125",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "d952cef16b2a34c2",
+   "amendment_events": 0
+  },
+  {
+   "unit": "s.126",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "a66b0d60a07b42fd",
+   "amendment_events": 0
+  },
+  {
+   "unit": "s.127",
+   "class": "HELD_SECTION",
+   "status": "omitted",
+   "sha256_16": "6457a040d5374609",
+   "amendment_events": 1
+  },
+  {
+   "unit": "CRPC:s.475",
+   "class": "HELD_SECTION_OTHER_ACT",
+   "status": "repealed",
+   "sha256_16": "08e75404295eeb45"
+  },
+  {
+   "unit": "BNSS:s.521",
+   "class": "HELD_SECTION_OTHER_ACT",
+   "status": "in_force",
+   "sha256_16": "0507f84bc84af9c4"
+  }
+ ],
+ "judgment_leads": {
+  "s.3": {
+   "files_naming_it": 98,
+   "listed": [
+    "sc-2006-kuldip-nayar-2006insc532",
+    "sc-1997-naga-people-s-movement-of-huma-1997insc763",
+    "sc-2023-vivek-narayan-sharma-2023insc2",
+    "sc-2016-extra-judicial-execution-victi-2016insc527",
+    "sc-1978-maneka-gandhi-1978insc16",
+    "sc-2018-lt-col-vijaynath-jha-2018insc540",
+    "sc-2017-mohammed-ansari-2017insc1259",
+    "sc-2019-union-of-india-ors-2019insc1290",
+    "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+    "sc-1983-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+    "sc-1999-union-of-india-and-ors-1999insc189",
+    "sc-2022-ic-56663x-col-anil-kumar-gupta-2022insc1182"
+   ]
+  },
+  "s.69": {
+   "files_naming_it": 49,
+   "listed": [
+    "sc-2025-s-k-jain-2025insc1215",
+    "sc-2002-union-of-india-and-ors-2002insc224",
+    "sc-1999-union-of-india-and-ors-1999insc485",
+    "sc-2020-ex-gunner-virender-prasad-2020insc305",
+    "sc-2010-arun-raj-2010insc320",
+    "sc-1968-som-datt-datta-1968insc246",
+    "sc-1969-som-datt-datta-1968insc246",
+    "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+    "sc-1983-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+    "sc-2013-union-of-india-ors-2013insc206",
+    "sc-2023-joseph-shine-2023insc87",
+    "sc-1996-major-r-s-budhwar-1996insc648"
+   ]
+  },
+  "s.70": {
+   "files_naming_it": 14,
+   "listed": [
+    "sc-2016-extra-judicial-execution-victi-2016insc527",
+    "sc-1968-som-datt-datta-1968insc246",
+    "sc-1969-som-datt-datta-1968insc246",
+    "sc-2010-union-of-india-anr-2010insc99",
+    "sc-2012-general-officer-commanding-2012insc196",
+    "sc-2025-s-k-jain-2025insc1215",
+    "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+    "sc-1983-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+    "sc-2001-union-of-india-and-ors-2001insc202",
+    "sc-2002-union-of-india-and-ors-2002insc224",
+    "sc-2023-joseph-shine-2023insc87",
+    "hc-ph-2013-cwp-4801-2013-phhc010923312013-1-2013-04-11"
+   ]
+  },
+  "s.104": {
+   "files_naming_it": 6,
+   "listed": [
+    "sc-2003-union-of-india-and-ors-2003insc254",
+    "hc-delhi-2008-w-p-c-9509-2004-dlhc010299742004-1-2008-10-22",
+    "hc-jkl-2022-untitled-jkhc020043642016-1-2022-07-01",
+    "hc-jkl-2022-wp-c-1853-2019-jkhc020037532019-1-2022-07-01",
+    "hc-delhi-2009-crl-rev-p-482-2007-dlhc010838732007-1-2009-04-28",
+    "hc-delhi-2013-w-p-c-6563-2011-dlhc011266752011-1-2013-09-23"
+   ]
+  },
+  "s.105": {
+   "files_naming_it": 5,
+   "listed": [
+    "sc-2003-union-of-india-and-ors-2003insc254",
+    "sc-2023-union-of-india-ors-2023insc1074",
+    "hc-jkl-2022-untitled-jkhc020043642016-1-2022-07-01",
+    "hc-jkl-2022-wp-c-1853-2019-jkhc020037532019-1-2022-07-01",
+    "hc-delhi-2008-w-p-c-9509-2004-dlhc010299742004-1-2008-10-22"
+   ]
+  },
+  "s.125": {
+   "files_naming_it": 26,
+   "listed": [
+    "sc-2016-extra-judicial-execution-victi-2016insc527",
+    "sc-2012-general-officer-commanding-2012insc196",
+    "sc-2001-union-of-india-and-ors-2001insc202",
+    "sc-1972-delhi-special-police-establish-1972insc187",
+    "sc-1973-delhi-special-police-establish-1972insc187",
+    "sc-1961-major-e-g-barsy-1961insc177",
+    "sc-1962-major-e-g-barsy-1961insc177",
+    "sc-1968-som-datt-datta-1968insc246",
+    "sc-1969-som-datt-datta-1968insc246",
+    "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+    "sc-1983-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+    "sc-1987-union-of-india-through-major-g-1987insc164"
+   ]
+  },
+  "s.126": {
+   "files_naming_it": 7,
+   "listed": [
+    "sc-2016-extra-judicial-execution-victi-2016insc527",
+    "sc-2012-general-officer-commanding-2012insc196",
+    "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+    "sc-1983-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+    "sc-2015-union-of-india-anr-2015insc2",
+    "hc-allahabad-2025-crlr-5590-2024-uphc015586372024-1-2025-01-02",
+    "hc-delhi-2009-crl-rev-p-482-2007-dlhc010838732007-1-2009-04-28"
+   ]
+  },
+  "s.127": {
+   "files_naming_it": 10,
+   "listed": [
+    "sc-1990-chief-of-army-staff-and-ors-1990insc399",
+    "sc-1996-major-radha-krishan-1996insc437",
+    "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+    "sc-1983-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+    "sc-1985-chief-of-the-army-staff-and-ot-1985insc65",
+    "sc-1987-union-of-india-through-major-g-1987insc164",
+    "sc-2001-union-of-india-and-ors-2001insc202",
+    "sc-2015-union-of-india-anr-2015insc2",
+    "sc-2023-vivek-narayan-sharma-2023insc2",
+    "hc-delhi-2008-w-p-c-17349-2006-dlhc010706402006-1-2008-02-08"
+   ]
+  },
+  "r.197A": {
+   "files_naming_it": 0,
+   "listed": []
+  }
+ },
+ "held_rules_document_sha256_16": "94b464018d4c36fd",
+ "rules_not_located": [
+  "84",
+  "172",
+  "173",
+  "174",
+  "175",
+  "176",
+  "187"
+ ],
+ "missing_sources_declared": [
+  "Criminal Courts and Court-martial (Adjustment of Jurisdiction) Rules 1978 and any successor rules made under BNSS section 521",
+  "Regulations for the Army (paragraphs on trial by civil courts)"
+ ]
+}

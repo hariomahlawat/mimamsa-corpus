@@ -1,7 +1,8 @@
 # Consolidated engineering roadmap for Opus
 
 **From:** Fable (research). **To:** Opus (engineering). **Date:** 7 December 2026.
-**Revision 2 added 7 December 2026 (end of this document): prototype corrections, dependencies, three tracks, new measurements, requests to Opus. Where it differs from sections 1 to 11, revision 2 governs.**
+**Revision 3 added 7 December 2026 (end of this document): owner decisions, deliverables of the consolidation round, new measurements, local models, requirements Q7 to Q18, acceptance tests, dependencies. Where it differs from earlier text, revision 3 governs.**
+**Revision 2 added 7 December 2026 (before revision 3): prototype corrections, dependencies, three tracks, new measurements, requests to Opus. Where it differs from sections 1 to 11, revision 2 governs.**
 
 **Status:** research roadmap. It schedules nothing by itself; the owner schedules. It grants no approval for corpus writes, publication of manual text, AUTH-LEDGER promotion, production activation or merges to `main`.
 
@@ -312,3 +313,122 @@ All are development measurements on small sets. They set the order of work. They
 11. A reviewer's silence is not a finding. A reviewer's catch rate is measured with planted errors before its output is relied on, and is never reported as legal accuracy.
 12. Passing deterministic checks is not legal validation.
 13. Results on the development question sets are not generalised. Each set is reported separately, with intervals.
+
+
+# Revision 3: research consolidation and systematic knowledge construction (7 December 2026)
+
+Follows the owner directive of that name. Where it differs from earlier sections, revision 3 governs. It schedules nothing and grants no approval. Research did not touch engineering branches, the corpus, Hugging Face or shared application state.
+
+## R3.1 Owner decisions now recorded
+
+| Decision | Effect on engineering |
+| --- | --- |
+| Nine acquired Supreme Court judgments approved for governed ingestion | Opus ingests them as **third-party open-data reproductions of court records**, not court-hosted originals. Keep source, rendition, attribution, original bytes and hashes. The reporter's headnote is not judgment text. Hand-over details: `A1_coverage/acquisition/ACQUISITION_RECORD_ADDENDUM_2.md` |
+| Scoped acquisition of four more judgments from verified official Supreme Court hosts | Not done. No Supreme Court host is on the allow-list and the search is behind a CAPTCHA. Needs: a verified host added by engineering, and a direct document address per judgment. Otherwise a person supplies them |
+| e-Gazette TLS problem to be investigated securely | Diagnosed: the server omits two intermediate certificates. Remedy: a bundle of standard roots plus the two intermediates; verification stays on. After the fix the site's robots file returned HTTP 503, so nothing was fetched. Details and fingerprints in the same addendum |
+| Git history preserved | No rewrite. Wider disclosure scan found no passage-length reproduction of manual commentary: `M_manual/DISCLOSURE_ASSESSMENT_WIDE.md`. 32 files in other work streams need a provenance look by their owners |
+| Regulations for the Army | Remains a custodian acquisition requirement. About 60 paragraphs are now listed as needed |
+| Legal Reviewer and evaluation custodian | Pending. 145 candidates wait in the human queue |
+
+## R3.2 What research delivers in this round
+
+| Deliverable | Where | State |
+| --- | --- | --- |
+| Knowledge schema, version 2.1 | `M_manual/knowledge_lib/schema/knowledge_candidate_manifest.v2_1.schema.json` | adds review states, typed links, revision fields |
+| Sanitised candidate manifests, ten procedure sets | `M_manual/pilot_*/candidates.json`, `M_manual/stage_*/candidates.json` | 1,902 candidates; 1,684 active; all pass the acceptance checker |
+| Evidence locators | inside each manifest (`authority`, `judicial`: unit or document, line, quote hash or quote for public law) | every locator verified by program against held text |
+| Review states | `state` on every candidate | none is legally validated |
+| Per-set gap records | `M_manual/stage_*/STAGE_RECORD.json` | missing sources, open questions, held-back counts |
+| Judicial treatment records, six families | `C_validation/judicial_families/` | 147 propositions; 54 treatment edges kept after adversarial examination, 18 withdrawn |
+| Candidate-derived provision graph | `D_graph/CANDIDATE_GRAPH_EDGES.json` | 806 typed edges; research layer |
+| Experimental results | `M_manual/KNOWLEDGE_CONSTRUCTION_RECORD.md`; `D_graph/CANDIDATE_GRAPH_FINDINGS.md`; `D_local_models/LOCAL_MODEL_RESULTS.md`; `C_validation/judicial_families/JUDICIAL_FAMILIES_REPORT.md` | development measurements |
+| Acceptance tests | section R3.6 | runnable with the standard library |
+
+## R3.3 Measurements added (development sets; not accuracy claims)
+
+| Finding | Figure | Consequence |
+| --- | --- | --- |
+| Two independent extractors find the same statement | 45% to 73% of the time | one extractor is never enough; plan for two and a merge |
+| Lexical duplicate detection against duplicates found by reading | about one in ten | duplicate detection needs a reading step or embeddings; do not rely on the lexical program |
+| Proposals rejected by an independent examiner | 45 of 1,081 (4.2%); a further 83 defects found on candidates the first reviewer passed | keep the second reader; route disagreements to the human queue |
+| Planted semantic errors caught by the program | 0 of 24 | the checker proves a quote exists, nothing more |
+| Planted errors caught by a blind AI reviewer | 23 or 24 of 24, no false flags on 96 | useful, but same-vendor and planted errors are easy |
+| Planted omissions found | 3 of 3 inside the bundle; 0 of 5 outside | bundle construction decides completeness |
+| Judicial treatment edges that survived adversarial reading | 50 of 72 as extracted (54 kept after retyping) | every edge had passed the quote check; edges need a reader, and "not noticed" edges are mostly wrong |
+| Typed links rejected where the examiner counted | 90 of about 566 (16%) | treat unread links as unverified |
+| Judgment quotes found in reporters' headnotes | 9 of 781, all corrected | add the headnote scan to the checks; engineering should mark headnote spans at ingestion |
+| Candidate graph completion, consequential recall | 0.351 to 0.468 (+0.117; interval 0.053 to 0.182) | modest; combines with printed cross-references (0.475) |
+| Stage completion with a 3B local model choosing the stage | 0.451, against 0.461 with the author's label | the one clear use of a small model so far |
+| Multi-step agent research | 0.836, with heavy caveats | direction for research; not an offline result |
+
+## R3.4 Local models
+
+Full results: `D_local_models/LOCAL_MODEL_RESULTS.md`. Three models that fit a 4 GB GPU were run on seven tasks (60 questions): Llama 3.2 3B, Qwen 2.5 3B, Phi-4 mini. Larger models (Gemma 3 4B, Qwen 2.5 7B, Llama 3.1 8B at partial offload) and CPU-only timing are reported in section 3 of that document as their runs complete.
+
+| Task | Result | Decision for engineering |
+| --- | --- | --- |
+| Search terms | no model beat the fixed glossary (0.55 recall@10; best glossary + model 0.59, gain inside the interval; worse on the earlier set) | glossary is the default; no model in the query path by default |
+| Stage label | 57% to 65% exact; about 1 second | optional, behind a flag; feeds stage completion |
+| Structured issues | valid JSON 98% to 100%; adds about 0.11 recall for two models, still below the glossary alone | experimental only |
+| Selecting provisions from the contents list | recall@8 of 0.07 to 0.20 | do not build |
+| Naming consequential requirements | recall@8 of 0.07 to 0.16 | do not build; use the graph and stage completion |
+| Answer drafting from supplied passages | 92% to 97% of citations point to supplied passages; some do not | only behind a program that verifies every citation; experimental |
+| Declining when evidence is irrelevant | 0%, 45% and 60% of 60 cases | a model must never be the safeguard; the no-answer rule is deterministic |
+| Resources (3B to 4B, Q4) | 2 to 2.3 GB file; 5.7 to 7.1 GB RAM; 2.3 to 3.6 GB VRAM; 1 to 7 seconds per call on the GPU | fits a 4 GB card or 16 GB RAM |
+
+The deterministic fallback (retrieval, glossary, cross-references, candidate graph, citation checks) needs no model and remains the default path on every machine.
+
+## R3.5 Implementation requirements
+
+Numbering continues the R2 requests. Evidence is in the documents named in R3.2.
+
+| # | Requirement | Track |
+| --- | --- | --- |
+| Q7 | **Rule parser.** Rules printed with a hyphen ("13-A.") and headings containing "etc." were not located. Research fixed both in its own locator (`knowledge_lib/rule_text.py`); port the two patterns. Still not located: rules 84, 170, 172 to 176, 187; rule 186 is therefore unquotable. These are parser gaps, not corpus gaps (corrects an earlier research statement that rules 13A, 15A, 16A to 16C were absent) | 1 |
+| Q8 | **Army Rules appendices and forms** are absent from the held rules text. Add them as separately addressed units. This also clears the eight "passage" hits of the disclosure scan | 1 |
+| Q9 | **Clause addressing.** Lettered and nested clauses (for example rule 16A(5)(f)(ii), Explanations, provisos) need stable addresses. Page-break hyphenation splits words inside quotes; normalise at extraction and keep the raw text | 1 |
+| Q10 | **Apparent text defects in held law** to verify against authentic copies and record as source conflicts, not silently repair: rule 23(3) (missing "not"); rule 26(1) ("twenty for hours"); rule 33(6) ("forty-eight days"); rule 34(1) ("less that"); rule 182; rule 184(1) ("on defence"); rule 185(2) ("loss of theft"); rule 13 table; rule 16A(5)(c); rule 16B(2); Army Act section 3(xxi); AFT Act section 22(1)(b) and (c); BSA sections 131 and 138; BNS section 167 | 1 |
+| Q11 | **Headnote spans.** For Supreme Court Reports renditions, mark the span before the judgment-start marker as headnote at ingestion, and exclude it from holding extraction and from proposition evidence. Reference rule: `knowledge_lib/headnote_scan.py` | 1 |
+| Q12 | **Judgment identity.** Ram Sarup is not found under that name although recorded as held; Jasbir Singh is cited by courts as "State of Assam"; bench strength of the 2016 Vishav Priya Singh decision is stated wrongly by two later courts (header shows two judges). Add aliases and store bench strength from the header | 1 |
+| Q13 | **Candidate store.** Load manifests under schema 2.1 into a research-layer table keyed by candidate id with state, revision and survivor. A retired or queued candidate must not feed any user-facing output. Private (manual-derived) statements stay outside Git and outside the application database until the manual's status is settled | 2 |
+| Q14 | **Completion step.** After retrieval, add related provisions from printed cross-references and from candidate typed links, labelled by relationship type and candidate state, shown as "related provisions to check". Deterministic; no model needed. Optional stage step when a local model or the user supplies the stage | 2 |
+| Q15 | **Judicial treatment table.** Proposition-level edges with type, evidence line, examiner decision and `needs_legal_review`. Withdrawn edges are kept for audit and never shown. No edge is displayed as "overruled" or "disapproved" without legal approval | 3 |
+| Q16 | **Human review queue.** A work list fed by `HUMAN_REVIEW_QUEUE` candidates and flagged edges, showing both AI views where they disagree. Decisions are recorded only through the Legal Reviewer designation, which is not yet appointed | 3 |
+| Q17 | **Temporal fields.** Many candidates turn on 1992 (Act 37), 5 July 2016 (reasons for summary court-martial) and 1 July 2024 (new codes). Section records need version intervals so a candidate can state which text it rests on | 1 |
+| Q18 | **Pre-commit disclosure check** using the wide comparison set, failing on any surviving run of 40 words or more (`knowledge_lib/disclosure_audit_wide.py`) | 1 |
+
+## R3.6 Independent acceptance tests
+
+All run with `python -I` and the standard library. They test form and evidence location, never legal correctness.
+
+| Test | Command (from `M_manual/knowledge_lib` unless stated) | Passes when |
+| --- | --- | --- |
+| Manifest conformance | `check_manifests.py` | zero violations across the ten manifests: schema fields, id pattern, state vocabulary, `legal_validation` is `NONE`, no retired survivor, no private statement in a public file |
+| Evidence checker self-test | `test_verifier.py` | 27 cases pass, including quotes placed in editorial notes, wrong sub-rule, omitted rules, unlocated rules |
+| Candidate evidence | `verify_candidates.py --corpus … --units … --candidates … --out …` | every active candidate passes; needs the private store for manual-derived candidates |
+| Judicial treatment evidence | `C_validation/verify_treatments.py` | every proposition and edge quote is on its stated line; no quote in a headnote |
+| Headnote scan | `headnote_scan.py` | zero flagged quotes |
+| Seeded-error harness | `score_seeded_review.py`, `seed_omissions.py` | reports catch rates; there is no pass mark, and a rate is never reported as legal accuracy |
+
+An engineering port is acceptable when the first five give the same results on the same inputs as the research run recorded in the documents of R3.2.
+
+## R3.7 Dependencies
+
+| Item | Depends on |
+| --- | --- |
+| Any user-facing use of a candidate, link or treatment edge | Legal Reviewer appointment; approval at the tier for the output class |
+| Cross-set consolidation (79 duplicate groups, 101 conflict signals) | research, next round |
+| Completing the queue of 145 | Legal Reviewer |
+| Four Supreme Court judgments | allow-list change by engineering, or supply by a person |
+| Gazette notifications | e-Gazette service availability; certificate bundle adopted by engineering after its own fingerprint check |
+| Regulations for the Army; Army Headquarters letters; 1978 Adjustment Rules; Act 37 of 1992 | custodian or Admin upload route |
+| Forms and Document Studio templates | Q8 (appendices) |
+| Local model features | R3.4; always behind a flag with the deterministic path as default |
+| Protected evaluation | custodian appointment; research has not accessed it |
+
+## R3.8 Standing rules, added
+
+14. A treatment edge between decisions is evidence that words exist on a line. Whether one decision follows, limits or departs from another is a legal reading and needs a reviewer.
+15. Reporter headnotes are never evidence of a holding.
+16. A candidate set is not complete because two extractors and two reviewers agree. Completeness is bounded by the source bundle; the bundle's "not located" and "missing" lists travel with the set.
+17. Candidates do not accumulate unreviewed. A set is published to the research layer only when every candidate has a review state.

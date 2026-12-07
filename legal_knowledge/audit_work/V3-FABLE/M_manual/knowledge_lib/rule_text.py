@@ -18,13 +18,13 @@ from __future__ import annotations
 import re
 
 PAGE = re.compile(r"\[\[page \d+\]\]")
-NUM = re.compile(r"\n[ \t]*(\d{1,3}[A-Z]?)[ \t]*\.(?:[ \t]*\n|[ \t]+(?=[A-Z]))")
+NUM = re.compile(r"\n[ \t]*(\d{1,3}(?:-?[A-Z])?)[ \t]*\.(?:[ \t]*\n|[ \t]+(?=[A-Z]))")
 NOTES = re.compile(r"\n[ \t]*(NOTES?|ORDER)[ \t]*\n")
 SUB = re.compile(r"\n[ \t]*\((\d{1,2}[A-Z]?)\)\.?[ \t]*\n")
 CLAUSE = re.compile(r"\n[ \t]*\(([ivxl]{1,5}|[a-z]{1,2})\)[ \t]*\n")
 BARE = re.compile(r"\n[ \t]*(\d{1,2})\.[ \t]*\n")
 NOTE_START = re.compile(r"(See|For|Under|This|These|If|In|As|When|Where|Sub|Clause|It|An?)\b")
-HEADING = re.compile(r"[ \t]*([A-Z“][^.\n]{2,110}(?:\n[^.\n]{1,60})?)(?:\.(?:\s{2,}|\s*\n)|\s*\n\s*\n(?=[ \t]*\())")
+HEADING = re.compile(r"[ \t]*([A-Z“](?:etc\.|[^.\n]){2,110}(?:\n[^.\n]{1,60})?)(?:\.(?:\s{2,}|\s*\n)|\s*\n\s*\n(?=[ \t]*\())")
 OMITTED = re.compile(r"[ \t]*(Omitted|\[?Omitted|Deleted)\b[^\n]*\n")
 MAX_GAP = 6
 ws = lambda s: re.sub(r"\s+", " ", s).strip()
@@ -77,7 +77,7 @@ class Rules:
     def __init__(self, raw: str):
         t = PAGE.sub("", raw)
         self.t = t
-        marks = [(m.start(), "N", m.group(1), m.end()) for m in NUM.finditer(t)] + [(m.start(), "X", m.group(1), m.end()) for m in NOTES.finditer(t)]
+        marks = [(m.start(), "N", m.group(1).replace("-", ""), m.end()) for m in NUM.finditer(t)] + [(m.start(), "X", m.group(1), m.end()) for m in NOTES.finditer(t)]
         marks.sort()
         cur, in_notes, note_expect = None, False, 1
         starts: list[dict] = []

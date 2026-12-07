@@ -1,0 +1,1002 @@
+{
+ "stage": "Post-trial confirmation, revision, review, petitions and remedies",
+ "units": [
+  {
+   "unit": "mml:p1:chIV:para88",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00456",
+   "sha256_16": "5dc92bf0d294ff2b"
+  },
+  {
+   "unit": "mml:p1:chIV:para89",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00459",
+   "sha256_16": "7dd49c4072f7a23a"
+  },
+  {
+   "unit": "mml:p1:chIV:para90",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00464",
+   "sha256_16": "51e9007bae810a7e"
+  },
+  {
+   "unit": "mml:p1:chIV:para91",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00466",
+   "sha256_16": "2f3914e544ca5121"
+  },
+  {
+   "unit": "mml:p1:chIV:para92",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00471",
+   "sha256_16": "82bf282cfae6f980"
+  },
+  {
+   "unit": "mml:p1:chIV:para93",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00474",
+   "sha256_16": "45b5f6c87808c945"
+  },
+  {
+   "unit": "mml:p1:chIV:para94",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00478",
+   "sha256_16": "3f96138043f5f5a3"
+  },
+  {
+   "unit": "mml:p1:chIV:para95",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00487",
+   "sha256_16": "dd06939598d5cbe6"
+  },
+  {
+   "unit": "mml:p1:chIV:para96",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00491",
+   "sha256_16": "ac5f8266e862831e"
+  },
+  {
+   "unit": "mml:p1:chIV:para97",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00494",
+   "sha256_16": "3e7dac94bc77e62a"
+  },
+  {
+   "unit": "mml:p1:chIV:para98",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00497",
+   "sha256_16": "cea03e451d66e3cb"
+  },
+  {
+   "unit": "mml:p1:chIV:para99",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00499",
+   "sha256_16": "7426acee4a8176af"
+  },
+  {
+   "unit": "mml:p1:chIV:para100",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00501",
+   "sha256_16": "d7f57ac67a3cf46c"
+  },
+  {
+   "unit": "mml:p1:chIV:para101",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00504",
+   "sha256_16": "0542ccc4c8c1025a"
+  },
+  {
+   "unit": "mml:p1:chIV:para118",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00559",
+   "sha256_16": "895ffb6359fc9952"
+  },
+  {
+   "unit": "mml:p1:chIV:para119",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00564",
+   "sha256_16": "28cdf60a1a467263"
+  },
+  {
+   "unit": "mml:p1:chIV:para120",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00579",
+   "sha256_16": "7185fe86af4d93bb"
+  },
+  {
+   "unit": "mml:p1:chIV:para121",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00581",
+   "sha256_16": "bb07a2a2c14e8b43"
+  },
+  {
+   "unit": "mml:p1:chIV:para122",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00583",
+   "sha256_16": "52694e53f7b0cd90"
+  },
+  {
+   "unit": "mml:p1:chIV:para123",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00585",
+   "sha256_16": "2505eb8c2acb9ddc"
+  },
+  {
+   "unit": "mml:ar:r68",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.183",
+   "sha256_16": "af284e35f35e0ad4"
+  },
+  {
+   "unit": "mml:ar:r69",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.184",
+   "sha256_16": "d1c355245735ec7d"
+  },
+  {
+   "unit": "mml:ar:r70",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.184",
+   "sha256_16": "77c7c3292087b2b7"
+  },
+  {
+   "unit": "mml:ar:r71",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.185",
+   "sha256_16": "3a10c87ed92bfbca"
+  },
+  {
+   "unit": "mml:ar:r72",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.185",
+   "sha256_16": "d63b9596ddd11437"
+  },
+  {
+   "unit": "mml:ar:r73",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.185",
+   "sha256_16": "4b504e6fcc8396fa"
+  },
+  {
+   "unit": "mml:ar:r74",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.186",
+   "sha256_16": "3f0e1a3974f932a8"
+  },
+  {
+   "unit": "mml:ar:r131",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.205",
+   "sha256_16": "d5f2cf6d2306a712"
+  },
+  {
+   "unit": "mml:ar:r132",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.205",
+   "sha256_16": "a70a03967e1ce17c"
+  },
+  {
+   "unit": "mml:ar:r133",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.205",
+   "sha256_16": "97139d2ab84bc9d4"
+  },
+  {
+   "unit": "mml:ar:r147",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.210",
+   "sha256_16": "2c3d5696e1712c43"
+  },
+  {
+   "unit": "mml:ar:r147A",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.211",
+   "sha256_16": "8175741e26edc6d4"
+  },
+  {
+   "unit": "mml:ar:r201",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.229",
+   "sha256_16": "e3b0c44298fc1c14"
+  },
+  {
+   "unit": "mml:ar:r202",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.229",
+   "sha256_16": "e3b0c44298fc1c14"
+  },
+  {
+   "unit": "mml:aa:s153",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.106",
+   "sha256_16": "e3b0c44298fc1c14"
+  },
+  {
+   "unit": "mml:aa:s154",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.106",
+   "sha256_16": "77e9997fba20859d"
+  },
+  {
+   "unit": "mml:aa:s157",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.107",
+   "sha256_16": "763fd80bd446d78a"
+  },
+  {
+   "unit": "mml:aa:s158",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.107",
+   "sha256_16": "d8969f45dc00f33c"
+  },
+  {
+   "unit": "mml:aa:s160",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.108",
+   "sha256_16": "49e0b7666b008e85"
+  },
+  {
+   "unit": "mml:aa:s161",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.109",
+   "sha256_16": "2fcc07de2180b59c"
+  },
+  {
+   "unit": "mml:aa:s162",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.109",
+   "sha256_16": "b019c625f7036163"
+  },
+  {
+   "unit": "mml:aa:s163",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.109",
+   "sha256_16": "e3b0c44298fc1c14"
+  },
+  {
+   "unit": "mml:aa:s164",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.110",
+   "sha256_16": "77111f3d7baafe2d"
+  },
+  {
+   "unit": "mml:aa:s165",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.111",
+   "sha256_16": "7951fcf637712b05"
+  },
+  {
+   "unit": "mml:aa:s179",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.116",
+   "sha256_16": "1bbc377ee9ae9c74"
+  },
+  {
+   "unit": "mml:aa:s182",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.117",
+   "sha256_16": "8c7b01bc2b74eac6"
+  },
+  {
+   "unit": "mml:aa:s183",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.118",
+   "sha256_16": "b5836e2d74b7eaa0"
+  },
+  {
+   "unit": "mml:aa:s184",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.118",
+   "sha256_16": "621554c1d628e2d9"
+  },
+  {
+   "unit": "mml:aa:s185",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.118",
+   "sha256_16": "2388bb4d6cd78c80"
+  },
+  {
+   "unit": "mml:aa:s186",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.118",
+   "sha256_16": "e9c20652e3f735c8"
+  },
+  {
+   "unit": "mml:aa:s187",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.119",
+   "sha256_16": "b4a1176e7f631ed8"
+  },
+  {
+   "unit": "mml:aa:s188",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.119",
+   "sha256_16": "6067acdce3079d69"
+  },
+  {
+   "unit": "mml:aa:s190",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.120",
+   "sha256_16": "cc85b1463accc6dd"
+  },
+  {
+   "unit": "r.68",
+   "class": "HELD_RULE",
+   "sub_rules": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "sha256_16": "25fbd8ef9e062425",
+   "omitted": false
+  },
+  {
+   "unit": "r.69",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "7c39b24aa0c53bb9",
+   "omitted": false
+  },
+  {
+   "unit": "r.70",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "99a4e5bfce9726f2",
+   "omitted": false
+  },
+  {
+   "unit": "r.71",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "40333709a666dd33",
+   "omitted": false
+  },
+  {
+   "unit": "r.72",
+   "class": "HELD_RULE",
+   "sub_rules": [
+    "1",
+    "2"
+   ],
+   "sha256_16": "bc98d4b0fcb96726",
+   "omitted": false
+  },
+  {
+   "unit": "r.73",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "926d89a66a03f4b8",
+   "omitted": false
+  },
+  {
+   "unit": "r.74",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "a1f9000c70e30b61",
+   "omitted": false
+  },
+  {
+   "unit": "r.131",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "8081fcef055cd86c",
+   "omitted": false
+  },
+  {
+   "unit": "r.132",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "9d0a8055790f60a2",
+   "omitted": false
+  },
+  {
+   "unit": "r.133",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "eeb5f7a6fdd6c1ea",
+   "omitted": false
+  },
+  {
+   "unit": "r.147",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "4a2706077c289283",
+   "omitted": false
+  },
+  {
+   "unit": "r.147A",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "89adc341e097ae84",
+   "omitted": false
+  },
+  {
+   "unit": "r.201",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "9a15b5f655f34867",
+   "omitted": false
+  },
+  {
+   "unit": "r.202",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "f538306393ae6ae6",
+   "omitted": false
+  },
+  {
+   "unit": "india-code-notes:r.68",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "873139abdfba9ea5"
+  },
+  {
+   "unit": "india-code-notes:r.69",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "8b387c4654de6a84"
+  },
+  {
+   "unit": "india-code-notes:r.70",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "e5c344de0870facc"
+  },
+  {
+   "unit": "india-code-notes:r.71",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "0338a687433f5b07"
+  },
+  {
+   "unit": "india-code-notes:r.72",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "926b12577c01e09e"
+  },
+  {
+   "unit": "india-code-notes:r.73",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "39f36e3322ffc517"
+  },
+  {
+   "unit": "india-code-notes:r.74",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "ffc7b68f9a282126"
+  },
+  {
+   "unit": "india-code-notes:r.131",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "9fc43562670b285a"
+  },
+  {
+   "unit": "india-code-notes:r.132",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "6c0cc20c77026420"
+  },
+  {
+   "unit": "india-code-notes:r.133",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "3780b842f23dd034"
+  },
+  {
+   "unit": "india-code-notes:r.147",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "556bec2c11b736c0"
+  },
+  {
+   "unit": "india-code-notes:r.147A",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "c258073e399260fe"
+  },
+  {
+   "unit": "india-code-notes:r.201",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "9408cf14149e56a2"
+  },
+  {
+   "unit": "india-code-notes:r.202",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "9408cf14149e56a2"
+  },
+  {
+   "unit": "s.153",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "026de242b1410fca",
+   "amendment_events": 0
+  },
+  {
+   "unit": "s.154",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "fbaa805f7d071175",
+   "amendment_events": 0
+  },
+  {
+   "unit": "s.157",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "d350dc6fe8628abb",
+   "amendment_events": 0
+  },
+  {
+   "unit": "s.158",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "6078f341cc94d5e0",
+   "amendment_events": 0
+  },
+  {
+   "unit": "s.160",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "634bd4221a867827",
+   "amendment_events": 0
+  },
+  {
+   "unit": "s.161",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "08c767e514fd2e87",
+   "amendment_events": 0
+  },
+  {
+   "unit": "s.162",
+   "class": "HELD_SECTION",
+   "status": "amended",
+   "sha256_16": "87361ded1005489f",
+   "amendment_events": 1
+  },
+  {
+   "unit": "s.163",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "793f8ba7d97e1a2c",
+   "amendment_events": 0
+  },
+  {
+   "unit": "s.164",
+   "class": "HELD_SECTION",
+   "status": "amended",
+   "sha256_16": "1b364e1c6d2325eb",
+   "amendment_events": 1
+  },
+  {
+   "unit": "s.165",
+   "class": "HELD_SECTION",
+   "status": "amended",
+   "sha256_16": "733f69047ac6ad67",
+   "amendment_events": 1
+  },
+  {
+   "unit": "s.179",
+   "class": "HELD_SECTION",
+   "status": "amended",
+   "sha256_16": "a896857c0c42f182",
+   "amendment_events": 1
+  },
+  {
+   "unit": "s.182",
+   "class": "HELD_SECTION",
+   "status": "amended",
+   "sha256_16": "6eec453d019ad492",
+   "amendment_events": 1
+  },
+  {
+   "unit": "s.183",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "e44b3489cb8d4673",
+   "amendment_events": 0
+  },
+  {
+   "unit": "s.184",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "f0486abe32d65ed7",
+   "amendment_events": 0
+  },
+  {
+   "unit": "s.185",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "62cadc6704794bc4",
+   "amendment_events": 0
+  },
+  {
+   "unit": "s.186",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "68a6581fc07eb194",
+   "amendment_events": 0
+  },
+  {
+   "unit": "s.187",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "bba0b2aec406a659",
+   "amendment_events": 0
+  },
+  {
+   "unit": "s.188",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "98ee10e8e51c512d",
+   "amendment_events": 0
+  },
+  {
+   "unit": "s.190",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "a96c422efcaca3f7",
+   "amendment_events": 0
+  },
+  {
+   "unit": "AFTA:s.3",
+   "class": "HELD_SECTION_OTHER_ACT",
+   "status": "in_force",
+   "sha256_16": "2cc6130f0ff78a61"
+  },
+  {
+   "unit": "AFTA:s.14",
+   "class": "HELD_SECTION_OTHER_ACT",
+   "status": "in_force",
+   "sha256_16": "9b0892566690eb67"
+  },
+  {
+   "unit": "AFTA:s.15",
+   "class": "HELD_SECTION_OTHER_ACT",
+   "status": "in_force",
+   "sha256_16": "93c3b0fb0b752f5c"
+  },
+  {
+   "unit": "AFTA:s.16",
+   "class": "HELD_SECTION_OTHER_ACT",
+   "status": "in_force",
+   "sha256_16": "414f65df18236775"
+  },
+  {
+   "unit": "AFTA:s.17",
+   "class": "HELD_SECTION_OTHER_ACT",
+   "status": "in_force",
+   "sha256_16": "e5a2dcbddc2c2f9b"
+  },
+  {
+   "unit": "AFTA:s.21",
+   "class": "HELD_SECTION_OTHER_ACT",
+   "status": "in_force",
+   "sha256_16": "70dc1d5b3fd7886f"
+  },
+  {
+   "unit": "AFTA:s.22",
+   "class": "HELD_SECTION_OTHER_ACT",
+   "status": "in_force",
+   "sha256_16": "8f4bda0cf8f58f8b"
+  },
+  {
+   "unit": "AFTA:s.30",
+   "class": "HELD_SECTION_OTHER_ACT",
+   "status": "in_force",
+   "sha256_16": "ce1da624e3a41142"
+  },
+  {
+   "unit": "AFTA:s.31",
+   "class": "HELD_SECTION_OTHER_ACT",
+   "status": "in_force",
+   "sha256_16": "284fff3529f01136"
+  }
+ ],
+ "judgment_leads": {
+  "s.153": {
+   "files_naming_it": 20,
+   "listed": [
+    "sc-1985-chief-of-the-army-staff-and-ot-1985insc65",
+    "sc-2000-union-of-india-and-anr-2000insc231",
+    "sc-2001-union-of-india-and-ors-2001insc202",
+    "sc-2015-union-of-india-anr-2015insc2",
+    "sc-1972-captain-harish-uppal-1972insc286",
+    "sc-1973-captain-harish-uppal-1972insc286",
+    "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+    "sc-1983-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+    "sc-1998-union-of-india-and-ors-1998insc109",
+    "sc-1990-s-n-mukherjee-1990insc257",
+    "sc-2006-union-of-india-and-ors-2006insc18",
+    "sc-2008-bachan-singh-2008insc801"
+   ]
+  },
+  "s.154": {
+   "files_naming_it": 7,
+   "listed": [
+    "sc-1997-the-general-court-martial-and-1997insc816",
+    "sc-2008-bachan-singh-2008insc801",
+    "sc-1995-union-of-india-and-ors-1995insc449",
+    "sc-1998-union-of-india-and-ors-1998insc109",
+    "sc-2000-union-of-india-and-anr-2000insc231",
+    "hc-delhi-2009-w-p-c-4788-2008-dlhc010934272008-1-2009-11-30",
+    "hc-delhi-2024-w-p-c-12202-2023-dlhc010366402023-1-2024-03-18"
+   ]
+  },
+  "s.157": {
+   "files_naming_it": 4,
+   "listed": [
+    "sc-1972-captain-harish-uppal-1972insc286",
+    "sc-1973-captain-harish-uppal-1972insc286",
+    "sc-2011-ram-narayan-tiwari-2011insc142",
+    "hc-delhi-2009-w-p-c-4788-2008-dlhc010934272008-1-2009-11-30"
+   ]
+  },
+  "s.158": {
+   "files_naming_it": 4,
+   "listed": [
+    "sc-1990-s-n-mukherjee-1990insc257",
+    "sc-2000-union-of-india-and-anr-2000insc231",
+    "sc-2001-union-of-india-and-ors-2001insc202",
+    "sc-2023-union-of-india-ors-2023insc265"
+   ]
+  },
+  "s.160": {
+   "files_naming_it": 17,
+   "listed": [
+    "sc-1998-union-of-india-and-ors-1998insc109",
+    "sc-2000-union-of-india-and-anr-2000insc231",
+    "sc-1992-union-of-india-and-ors-1992insc270",
+    "sc-1972-captain-harish-uppal-1972insc286",
+    "sc-1973-captain-harish-uppal-1972insc286",
+    "sc-2001-union-of-india-and-ors-2001insc202",
+    "sc-1985-chief-of-the-army-staff-and-ot-1985insc65",
+    "sc-1990-s-n-mukherjee-1990insc257",
+    "sc-1997-naga-people-s-movement-of-huma-1997insc763",
+    "sc-2010-union-of-india-ors-2010insc201",
+    "sc-2020-sanjay-marutirao-patil-2020insc85",
+    "hc-delhi-2013-w-p-c-6563-2011-dlhc011266752011-1-2013-09-23"
+   ]
+  },
+  "s.161": {
+   "files_naming_it": 6,
+   "listed": [
+    "sc-2015-union-of-india-anr-2015insc2",
+    "sc-1961-major-e-g-barsy-1961insc177",
+    "sc-1962-major-e-g-barsy-1961insc177",
+    "sc-2007-union-of-india-2007insc455",
+    "hc-jkl-2018-crr-23-2015-jkhc020054302015-1-2018-11-16",
+    "hc-delhi-2013-w-p-c-6563-2011-dlhc011266752011-1-2013-09-23"
+   ]
+  },
+  "s.162": {
+   "files_naming_it": 12,
+   "listed": [
+    "sc-2015-union-of-india-anr-2015insc2",
+    "sc-1990-s-n-mukherjee-1990insc257",
+    "sc-2003-union-of-india-and-ors-2003insc254",
+    "sc-1968-som-datt-datta-1968insc246",
+    "sc-1969-som-datt-datta-1968insc246",
+    "sc-2000-union-of-india-and-anr-2000insc231",
+    "sc-2010-union-of-india-anr-2010insc99",
+    "sc-2016-union-of-india-ors-2016insc495",
+    "sc-2023-vivek-narayan-sharma-2023insc2",
+    "sc-2025-s-k-jain-2025insc1215",
+    "hc-delhi-2008-w-p-c-9509-2004-dlhc010299742004-1-2008-10-22",
+    "hc-delhi-2013-w-p-c-6563-2011-dlhc011266752011-1-2013-09-23"
+   ]
+  },
+  "s.163": {
+   "files_naming_it": 5,
+   "listed": [
+    "sc-2003-union-of-india-and-ors-2003insc254",
+    "sc-1999-union-of-india-1999insc242",
+    "hc-delhi-2013-w-p-c-6563-2011-dlhc011266752011-1-2013-09-23",
+    "hc-delhi-2024-w-p-c-12202-2023-dlhc010366402023-1-2024-03-18",
+    "hc-delhi-2026-w-p-c-14643-2024-dlhc010716912024-1-2026-04-27"
+   ]
+  },
+  "s.164": {
+   "files_naming_it": 59,
+   "listed": [
+    "sc-1990-s-n-mukherjee-1990insc257",
+    "sc-1996-major-r-s-budhwar-1996insc648",
+    "sc-1991-union-of-india-and-others-1991insc20",
+    "sc-1994-ex-capt-harish-uppal-1994insc132",
+    "sc-2020-sanjay-marutirao-patil-2020insc85",
+    "sc-1972-captain-harish-uppal-1972insc286",
+    "sc-1973-captain-harish-uppal-1972insc286",
+    "sc-2021-union-of-india-and-ors-2021insc817",
+    "sc-1987-ranjit-thakur-1987insc285",
+    "sc-1988-ranjit-thakur-1987insc285",
+    "sc-1994-p-chandramouly-1994insc280",
+    "sc-1998-union-of-india-and-ors-1998insc109"
+   ]
+  },
+  "s.165": {
+   "files_naming_it": 14,
+   "listed": [
+    "sc-2001-union-of-india-and-ors-2001insc202",
+    "sc-2021-union-of-india-and-ors-2021insc817",
+    "sc-1990-s-n-mukherjee-1990insc257",
+    "sc-1994-p-chandramouly-1994insc280",
+    "sc-2018-union-of-india-others-2018insc576",
+    "sc-1961-major-e-g-barsy-1961insc177",
+    "sc-1962-major-e-g-barsy-1961insc177",
+    "sc-1968-som-datt-datta-1968insc246",
+    "sc-1969-som-datt-datta-1968insc246",
+    "sc-2006-union-of-india-and-ors-2006insc163",
+    "sc-2010-union-of-india-anr-2010insc99",
+    "hc-delhi-2017-w-p-c-10892-2017-dlhc014965042017-1-2018-03-06"
+   ]
+  },
+  "s.179": {
+   "files_naming_it": 4,
+   "listed": [
+    "hc-ph-2013-cwp-10610-2012-phhc010666542012-1-2013-09-03",
+    "hc-delhi-2026-w-p-c-14643-2024-dlhc010716912024-1-2026-04-27",
+    "hc-ph-2009-crwp-627-2000-phhc010141902000-1-2009-04-02",
+    "hc-ph-2019-cwp-23793-2018-phhc010951782018-1-2019-09-27"
+   ]
+  },
+  "s.182": {
+   "files_naming_it": 1,
+   "listed": [
+    "hc-jkl-2019-owp-148-2019-jkhc020005372019-1-2019-02-04"
+   ]
+  },
+  "s.183": {
+   "files_naming_it": 1,
+   "listed": [
+    "hc-jkl-2024-crm-m-643-2024-jkhc010054142024-1-2024-11-27"
+   ]
+  },
+  "s.184": {
+   "files_naming_it": 2,
+   "listed": [
+    "sc-2020-union-of-india-ors-2020insc300",
+    "sc-2023-vivek-narayan-sharma-2023insc2"
+   ]
+  },
+  "s.185": {
+   "files_naming_it": 1,
+   "listed": [
+    "sc-2020-union-of-india-ors-2020insc300"
+   ]
+  },
+  "s.186": {
+   "files_naming_it": 1,
+   "listed": [
+    "sc-2023-vivek-narayan-sharma-2023insc2"
+   ]
+  },
+  "s.187": {
+   "files_naming_it": 0,
+   "listed": []
+  },
+  "s.188": {
+   "files_naming_it": 0,
+   "listed": []
+  },
+  "s.190": {
+   "files_naming_it": 3,
+   "listed": [
+    "sc-2012-general-officer-commanding-2012insc196",
+    "sc-1990-chief-of-army-staff-and-ors-1990insc399",
+    "hc-delhi-2020-w-p-c-8889-2020-dlhc010304602020-1-2020-11-10"
+   ]
+  },
+  "r.68": {
+   "files_naming_it": 4,
+   "listed": [
+    "sc-1998-union-of-india-and-ors-1998insc109",
+    "sc-1972-captain-harish-uppal-1972insc286",
+    "sc-1973-captain-harish-uppal-1972insc286",
+    "sc-2020-sanjay-marutirao-patil-2020insc85"
+   ]
+  },
+  "r.69": {
+   "files_naming_it": 28,
+   "listed": [
+    "sc-1990-s-n-mukherjee-1990insc257",
+    "sc-2000-union-of-india-and-anr-2000insc231",
+    "hc-delhi-2025-w-p-c-10384-2024-dlhc010445722024-1-2025-11-11",
+    "hc-delhi-2025-w-p-c-10904-2024-dlhc010482102024-1-2025-11-11",
+    "hc-delhi-2025-w-p-c-10905-2024-dlhc010482112024-1-2025-11-11",
+    "hc-delhi-2025-w-p-c-5080-2024-dlhc010188042024-1-2025-11-11",
+    "hc-delhi-2025-w-p-c-5091-2024-dlhc010188152024-1-2025-11-11",
+    "hc-delhi-2025-w-p-c-5097-2024-dlhc010188212024-1-2025-11-11",
+    "hc-delhi-2025-w-p-c-5101-2024-dlhc010188252024-1-2025-11-11",
+    "hc-delhi-2025-w-p-c-5102-2024-dlhc010188262024-1-2025-11-11",
+    "hc-delhi-2025-w-p-c-5103-2024-dlhc010188272024-1-2025-11-11",
+    "hc-delhi-2025-w-p-c-5104-2024-dlhc010188282024-1-2025-11-11"
+   ]
+  },
+  "r.70": {
+   "files_naming_it": 2,
+   "listed": [
+    "sc-1990-s-n-mukherjee-1990insc257",
+    "sc-2000-union-of-india-and-anr-2000insc231"
+   ]
+  },
+  "r.71": {
+   "files_naming_it": 6,
+   "listed": [
+    "sc-1985-chief-of-the-army-staff-and-ot-1985insc65",
+    "sc-1993-bhuwneshwar-singh-1993insc280",
+    "sc-1990-s-n-mukherjee-1990insc257",
+    "sc-2000-union-of-india-and-anr-2000insc231",
+    "sc-2001-union-of-india-and-ors-2001insc202",
+    "hc-delhi-2019-w-p-c-3010-2010-dlhc010695042010-1-2019-04-12"
+   ]
+  },
+  "r.72": {
+   "files_naming_it": 1,
+   "listed": [
+    "sc-2013-union-of-india-ors-2013insc206"
+   ]
+  },
+  "r.73": {
+   "files_naming_it": 0,
+   "listed": []
+  },
+  "r.74": {
+   "files_naming_it": 0,
+   "listed": []
+  },
+  "r.131": {
+   "files_naming_it": 0,
+   "listed": []
+  },
+  "r.132": {
+   "files_naming_it": 3,
+   "listed": [
+    "sc-2016-vijay-shankar-mishra-2016insc1144",
+    "hc-ph-2026-cwp-11134-2026-phhc010603112026-1-2026-04-10",
+    "hc-ph-2026-cwp-21858-2026-phhc011109852026-1-2026-07-20"
+   ]
+  },
+  "r.133": {
+   "files_naming_it": 3,
+   "listed": [
+    "sc-2015-union-of-india-anr-2015insc2",
+    "sc-2016-union-of-india-ors-2016insc495",
+    "sc-2001-union-of-india-and-anr-2001insc509"
+   ]
+  },
+  "r.147": {
+   "files_naming_it": 7,
+   "listed": [
+    "sc-1990-s-n-mukherjee-1990insc257",
+    "hc-jkl-2026-wp-c-1945-2024-jkhc010043432024-1-2026-05-14",
+    "hc-delhi-2025-w-p-c-1864-2025-dlhc010071302025-1-2025-12-06",
+    "hc-delhi-2025-w-p-c-1865-2025-dlhc010071312025-1-2025-12-06",
+    "hc-delhi-2020-w-p-c-664-2020-dlhc010088632020-1-2020-01-17",
+    "hc-delhi-2015-w-p-c-350-2010-dlhc010077432010-1-2015-09-14",
+    "hc-delhi-2020-w-p-c-11718-2018-dlhc013741082018-1-2020-01-29"
+   ]
+  },
+  "r.147A": {
+   "files_naming_it": 2,
+   "listed": [
+    "hc-delhi-2020-w-p-c-664-2020-dlhc010088632020-1-2020-01-17",
+    "hc-delhi-2020-w-p-c-11718-2018-dlhc013741082018-1-2020-01-29"
+   ]
+  },
+  "r.201": {
+   "files_naming_it": 0,
+   "listed": []
+  },
+  "r.202": {
+   "files_naming_it": 0,
+   "listed": []
+  }
+ },
+ "held_rules_document_sha256_16": "94b464018d4c36fd",
+ "rules_not_located": [
+  "84",
+  "172",
+  "173",
+  "174",
+  "175",
+  "176",
+  "187"
+ ],
+ "missing_sources_declared": [
+  "Regulations for the Army (paragraphs on petitions and post-confirmation review)",
+  "Army Orders on petitions under section 164"
+ ]
+}

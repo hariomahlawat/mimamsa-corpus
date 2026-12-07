@@ -1,0 +1,25 @@
+{
+ "note": "Statements kept out of the Git copy because they share a run of 13 or more words with manual text that is not held public law. Ids and run lengths only. Entries are never removed by the scan.",
+ "withheld": {
+  "AC-32": {
+   "field": "statement",
+   "longest_run_words": 14
+  },
+  "AD-038": {
+   "field": "statement",
+   "longest_run_words": 16
+  },
+  "HC-122": {
+   "field": "statement",
+   "longest_run_words": 16
+  },
+  "LJ-201": {
+   "field": "form",
+   "longest_run_words": 13
+  },
+  "SC-168": {
+   "field": "statement",
+   "longest_run_words": 13
+  }
+ }
+}

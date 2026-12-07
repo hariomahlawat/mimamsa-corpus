@@ -1,0 +1,109 @@
+{
+ "note": "Consolidation result. AI consolidation is not legal validation; every candidate carries legal_validation NONE.",
+ "revision": 2,
+ "resolver": "AI resolver (Claude), consolidation round 1",
+ "examiner": "independent examiner (AI)",
+ "counts": {
+  "proposals": 87,
+  "proposed_RETIRE_DUPLICATE": 20,
+  "retired_duplicate": 20,
+  "proposed_AMEND": 35,
+  "amended": 35,
+  "proposed_KEEP": 23,
+  "kept": 22,
+  "RESOLVER_EXAMINER_DISAGREE": 1,
+  "proposed_ESCALATE": 5,
+  "escalated": 5,
+  "proposed_ADD": 4,
+  "added": 4,
+  "examiner_additional_findings": 8,
+  "links": 39,
+  "links_rejected_by_examiner": 2
+ },
+ "states": {
+  "AI_REVIEWED_NO_OPEN_FINDING": 143,
+  "RETIRED_DUPLICATE": 20,
+  "AI_REVIEWED_CORRECTED": 30,
+  "HUMAN_REVIEW_QUEUE": 11
+ },
+ "active_candidates": 184,
+ "active_passing_deterministic_checks": 184,
+ "human_review_queue": [
+  {
+   "id": "LJ-039",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "LJ-048",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "LJ-069",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "LJ-070",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "LJ-077",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "LJ-180",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "LJ-048",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "LJ-016",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "LJ-091",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "LJ-082",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "LJ-071",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "LJ-082",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "LJ-058",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "LJ-039",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  }
+ ],
+ "queue_by_reason": {
+  "RESOLVER_EXAMINER_DISAGREE": 1,
+  "LEGAL_QUESTION_ESCALATED": 5,
+  "EXAMINER_ADDITIONAL_FINDING": 8
+ },
+ "missing_sources": [
+  "Army (Amendment) Act 1992 (Act 37 of 1992), with commencement and transitional provisions",
+  "Regulations for the Army, authenticated edition (paras 170, 381, 386-387, 449(b), 452(c), 460, 465, 465A)",
+  "Defence Service Regulations (para 16(a)(i), reg 9) and the command-and-control instructions relied on in V.N. Singh (2010)",
+  "Court-martial warrant forms A-1 and B-1 and current warrants under ss.109-110; manual Part IV forms",
+  "Notifications under s.2(1)(i) (frontier posts), s.6 (SRO 325 of 1975), s.9 (active service) and s.70(c)",
+  "Indian Reserve Forces Act 1888 (s.5) and Rules 1925 (r.3B); Territorial Army Act and Rules 1948",
+  "Army Rules 13 and 14 (and amendment history of rule 22)",
+  "Rules under CrPC s.475 / BNSS s.521 (Criminal Courts and Court-Martial (Adjustment of Jurisdiction) Rules)",
+  "Policy letter of 23 March 2007 on arrest of officers and JCOs",
+  "Pension Regulations for the Army, reg 123",
+  "Judgments named in held judgments but not held: Hari Chand Pahwa (1995); M.C. Dhingra (Delhi HC); Gulab Nath Singh (1974 Assam); G.B. Singh (All 1973), Major Manohar Lal (P&H 1971), Subedar Surat Singh (J&K 1970)",
+  "Authentic printed text of Army Act s.3(xxi)"
+ ],
+ "unresolved_questions_count": 17
+}

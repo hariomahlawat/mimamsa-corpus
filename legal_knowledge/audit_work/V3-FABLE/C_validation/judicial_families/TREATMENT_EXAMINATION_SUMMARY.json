@@ -1,0 +1,99 @@
+{
+ "note": "Independent AI examination of treatment edges. A SUPPORTED edge is one a second reader could confirm from the judgment text; it is not a legally validated relationship.",
+ "examined": 72,
+ "by_decision": {
+  "SUPPORTED": 50,
+  "WRONG_TYPE": 9,
+  "NOT_SUPPORTED": 7,
+  "PASSAGE_NOT_COURTS_OWN": 3,
+  "HOLDING_LABEL_DOUBTFUL": 2,
+  "DIFFERENT_STATUTE_OR_FORCE": 1
+ },
+ "families": {
+  "F03": {
+   "kept": 9,
+   "kept_flagged_for_legal_review": 1,
+   "retyped": 1,
+   "withdrawn": 4,
+   "kept_by_type": {
+    "FOLLOWS": 4,
+    "QUALIFIES": 2,
+    "OVERRULES": 1,
+    "EXPLAINS": 1,
+    "APPLIES": 1
+   }
+  },
+  "F04": {
+   "kept": 11,
+   "kept_flagged_for_legal_review": 0,
+   "retyped": 0,
+   "withdrawn": 6,
+   "kept_by_type": {
+    "FOLLOWS": 9,
+    "APPLIES": 1,
+    "DISTINGUISHES": 1
+   }
+  },
+  "F05": {
+   "kept": 7,
+   "kept_flagged_for_legal_review": 1,
+   "retyped": 0,
+   "withdrawn": 2,
+   "kept_by_type": {
+    "FOLLOWS": 2,
+    "EXPLAINS": 2,
+    "DISAPPROVES": 1,
+    "LIMITED_TO_FACTS": 1,
+    "DISTINGUISHES": 1
+   }
+  },
+  "F06": {
+   "kept": 9,
+   "kept_flagged_for_legal_review": 1,
+   "retyped": 1,
+   "withdrawn": 3,
+   "kept_by_type": {
+    "FOLLOWS": 3,
+    "DISAPPROVES": 1,
+    "QUALIFIES": 1,
+    "APPLIES": 2,
+    "LIMITED_TO_FACTS": 1,
+    "DISTINGUISHES": 1
+   }
+  },
+  "F11": {
+   "kept": 4,
+   "kept_flagged_for_legal_review": 0,
+   "retyped": 0,
+   "withdrawn": 1,
+   "kept_by_type": {
+    "FOLLOWS": 4
+   }
+  },
+  "F12": {
+   "kept": 14,
+   "kept_flagged_for_legal_review": 1,
+   "retyped": 0,
+   "withdrawn": 2,
+   "kept_by_type": {
+    "QUALIFIES": 1,
+    "EXPLAINS": 1,
+    "DISTINGUISHES": 3,
+    "CONTRARY_VIEW_EARLIER_CASE_NOT_NOTICED": 2,
+    "DISAPPROVES": 2,
+    "FOLLOWS": 4,
+    "LIMITED_TO_FACTS": 1
+   }
+  }
+ },
+ "examiner_observations": [
+  "P&H CRWP-5492/2025 (F05-P22) misreads V.N. Singh and attributes counsel's submission paras of Rajvir to the Supreme Court; its 'settled' report-submission rule should not be relied on.",
+  "Chain of glosses on Som Datt (SK Jha via Jasbir Singh, GOC 2012, J&K HC 2024) says the option is exercisable only after charge-sheet; Som Datt's own text upheld a s.125-level decision during investigation and applied Rule 3 after charge-sheet. A single judge departs from a Constitution Bench with only an unreasoned 'distinguishable'.",
+  "Sandhu's illustration passages are expressly illustrative and not exhaustive, so HOLDING labels on illustration-derived propositions (F05-P19) are doubtful; Sandhu also says the three-judge Kukrety should have been placed before the two-judge Radha Krishan bench, which hints at per incuriam but is not stated as such.",
+  "The 16 Feb 2017 review clarification makes the recording-of-reasons requirement prospective from 5 July 2016; F06-P02 and F06-P07 wording omits that limit. Randhir and the P&H call Vishav Priya a three-judge bench but its header lists two judges.",
+  "Dubey (2015) displaces Pratap Singh (Delhi LPA 136/2003, 2011); Dubey's disapproval of 'Surinder Singh (2003) 1 SCT 697 (Delhi)' is conditional and that case's identity is unresolved.",
+  "Wording that overstates the court: F03-P18 (Chopra, fact-bound), F03-P21 (omits self-discipline caveat at Parashotam line 1177), F05-P24 (obiter).",
+  "F04-P10 'mandatory' is the Supreme Court's own statement in Loraya at line 307, so that label is fine; Balbir and the J&K HC apply Air Force Act ss.124-125, parallel to Army Act ss.125-126.",
+  "Tooling limitation: output file not written (no Write/Bash available); this JSON must be saved to the stated path."
+ ]
+}

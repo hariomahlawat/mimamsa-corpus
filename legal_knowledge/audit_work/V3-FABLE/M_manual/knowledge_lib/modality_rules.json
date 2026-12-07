@@ -1,6 +1,6 @@
 {
  "note": "Single source of truth for which modality a candidate may carry on which basis, and what evidence each basis requires. Read by verify_candidates.py, sanitise_candidates.py and custody_timeline.py; quoted by MANUAL_KNOWLEDGE_MODEL.md section 4 and the roadmap (K1). Change it here only. These are engineering rules for research candidates; they are not a statement of what binds in law.",
- "version": 2,
+ "version": 3,
  "modalities": [
   "MUST",
   "MUST_NOT",
@@ -23,7 +23,16 @@
     "INTERPRETS"
    ],
    "requires": {
-    "authority_src": "AA",
+    "authority_src": [
+     "AA",
+     "AFTA",
+     "CRPC",
+     "BNSS",
+     "IEA",
+     "BSA",
+     "IPC",
+     "BNS"
+    ],
     "min_verified_quotes": 1
    },
    "display_label": "Required or permitted by the Act",
@@ -218,5 +227,54 @@
   "MANUAL_DIFFERS_FROM_STATUTE",
   "MANUAL_DIFFERS_FROM_RULE",
   "LAW_LATER_THAN_MANUAL"
+ ],
+ "statute_sources": {
+  "AA": {
+   "doc_id": "act-army-1950",
+   "title": "Army Act 1950"
+  },
+  "AFTA": {
+   "doc_id": "act-armed-forces-tribunal-2007",
+   "title": "Armed Forces Tribunal Act 2007"
+  },
+  "CRPC": {
+   "doc_id": "act-crpc-1973",
+   "title": "Code of Criminal Procedure 1973 (repealed 1 July 2024)"
+  },
+  "BNSS": {
+   "doc_id": "act-bnss-2023",
+   "title": "Bharatiya Nagarik Suraksha Sanhita 2023"
+  },
+  "IEA": {
+   "doc_id": "act-evidence-1872",
+   "title": "Indian Evidence Act 1872 (repealed 1 July 2024)"
+  },
+  "BSA": {
+   "doc_id": "act-bsa-2023",
+   "title": "Bharatiya Sakshya Adhiniyam 2023"
+  },
+  "IPC": {
+   "doc_id": "act-ipc-1860",
+   "title": "Indian Penal Code 1860 (repealed 1 July 2024)"
+  },
+  "BNS": {
+   "doc_id": "act-bns-2023",
+   "title": "Bharatiya Nyaya Sanhita 2023"
+  }
+ },
+ "version_note": "v3 (7 Dec 2026): basis STATUTE may rest on a verified quote from any held Act listed in statute_sources, not only the Army Act. Repealed codes are quotable for conduct before 1 July 2024; the candidate must say which code it relies on.",
+ "link_types": [
+  "PRECONDITION_OF",
+  "EXCEPTION_TO",
+  "REQUIRES_APPROVAL_UNDER",
+  "TIME_LIMIT_FOR",
+  "SAFEGUARD_IN",
+  "CONSEQUENCE_OF_BREACH_OF",
+  "REMEDY_AGAINST",
+  "NEXT_STEP_AFTER",
+  "USES_FORM_FOR",
+  "DEFINES_TERM_USED_IN",
+  "PRESCRIBES_FOR",
+  "LIMITS_POWER_UNDER"
  ]
 }

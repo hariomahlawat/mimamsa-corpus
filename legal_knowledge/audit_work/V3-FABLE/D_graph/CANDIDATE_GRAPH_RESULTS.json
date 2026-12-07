@@ -1,0 +1,877 @@
+{
+ "note": "Development measurement on 60 research-written questions. Every edge comes from an unvalidated research candidate; nothing here is legal validation, and a provision outside the question author's lists may still be relevant. Stages ABSENCE_DESERTION and OTHER have no candidate set.",
+ "question_stages_with_a_candidate_set": [
+  "ADMIN_DISCHARGE",
+  "ARREST_CUSTODY",
+  "COURT_OF_INQUIRY",
+  "HEARING_SOE",
+  "LIMITATION_JURISDICTION",
+  "SCM",
+  "SUMMARY_PUNISHMENT"
+ ],
+ "candidate_states": {
+  "AI_REVIEWED_NO_OPEN_FINDING": 1139,
+  "AI_REVIEWED_CORRECTED": 400,
+  "HUMAN_REVIEW_QUEUE": 145
+ },
+ "all_active_candidates": {
+  "candidates_used": 1684,
+  "typed_link_edges": 806,
+  "provisions_with_a_candidate_edge": 229,
+  "provisions_in_index": 410,
+  "oracle_from_primary": {
+   "XREF": {
+    "consequential_reachable_in_one_hop": 0.549,
+    "consequential_elements": 184,
+    "mean_neighbourhood_size": 16.5,
+    "max_neighbourhood_size": 70,
+    "share_of_neighbourhood_in_authors_lists": 0.102,
+    "by_question_stage": {
+     "ABSENCE_DESERTION": 0.583,
+     "ADMIN_DISCHARGE": 0.526,
+     "ARREST_CUSTODY": 0.579,
+     "COURT_OF_INQUIRY": 0.188,
+     "HEARING_SOE": 0.682,
+     "LIMITATION_JURISDICTION": 0.476,
+     "OTHER": 0.583,
+     "SCM": 0.481,
+     "SUMMARY_PUNISHMENT": 0.75
+    }
+   },
+   "LINK": {
+    "consequential_reachable_in_one_hop": 0.375,
+    "consequential_elements": 184,
+    "mean_neighbourhood_size": 9.3,
+    "max_neighbourhood_size": 25,
+    "share_of_neighbourhood_in_authors_lists": 0.124,
+    "by_question_stage": {
+     "ABSENCE_DESERTION": 0.25,
+     "ADMIN_DISCHARGE": 0.421,
+     "ARREST_CUSTODY": 0.263,
+     "COURT_OF_INQUIRY": 0.375,
+     "HEARING_SOE": 0.409,
+     "LIMITATION_JURISDICTION": 0.429,
+     "OTHER": 0.333,
+     "SCM": 0.333,
+     "SUMMARY_PUNISHMENT": 0.542
+    }
+   },
+   "COAUTH": {
+    "consequential_reachable_in_one_hop": 0.163,
+    "consequential_elements": 184,
+    "mean_neighbourhood_size": 3.4,
+    "max_neighbourhood_size": 14,
+    "share_of_neighbourhood_in_authors_lists": 0.147,
+    "by_question_stage": {
+     "ABSENCE_DESERTION": 0.208,
+     "ADMIN_DISCHARGE": 0.105,
+     "ARREST_CUSTODY": 0.211,
+     "COURT_OF_INQUIRY": 0.062,
+     "HEARING_SOE": 0.182,
+     "LIMITATION_JURISDICTION": 0.143,
+     "OTHER": 0.167,
+     "SCM": 0.222,
+     "SUMMARY_PUNISHMENT": 0.125
+    }
+   },
+   "CAND": {
+    "consequential_reachable_in_one_hop": 0.402,
+    "consequential_elements": 184,
+    "mean_neighbourhood_size": 10.1,
+    "max_neighbourhood_size": 29,
+    "share_of_neighbourhood_in_authors_lists": 0.122,
+    "by_question_stage": {
+     "ABSENCE_DESERTION": 0.25,
+     "ADMIN_DISCHARGE": 0.421,
+     "ARREST_CUSTODY": 0.421,
+     "COURT_OF_INQUIRY": 0.375,
+     "HEARING_SOE": 0.409,
+     "LIMITATION_JURISDICTION": 0.429,
+     "OTHER": 0.417,
+     "SCM": 0.37,
+     "SUMMARY_PUNISHMENT": 0.542
+    }
+   },
+   "CAND+XREF": {
+    "consequential_reachable_in_one_hop": 0.603,
+    "consequential_elements": 184,
+    "mean_neighbourhood_size": 20.7,
+    "max_neighbourhood_size": 76,
+    "share_of_neighbourhood_in_authors_lists": 0.09,
+    "by_question_stage": {
+     "ABSENCE_DESERTION": 0.583,
+     "ADMIN_DISCHARGE": 0.579,
+     "ARREST_CUSTODY": 0.632,
+     "COURT_OF_INQUIRY": 0.438,
+     "HEARING_SOE": 0.682,
+     "LIMITATION_JURISDICTION": 0.571,
+     "OTHER": 0.583,
+     "SCM": 0.556,
+     "SUMMARY_PUNISHMENT": 0.75
+    }
+   },
+   "STAGE(author label, top 10)": {
+    "consequential_reachable": 0.277,
+    "list_size": 10,
+    "share_of_list_in_authors_lists": 0.085
+   },
+   "STAGE(author label, top 20)": {
+    "consequential_reachable": 0.364,
+    "list_size": 20,
+    "share_of_list_in_authors_lists": 0.056
+   },
+   "link_types_from_primary": {
+    "CONSEQUENCE_OF_BREACH_OF": {
+     "edges": 26,
+     "edges_reaching_a_consequential_provision": 2,
+     "share": 0.077
+    },
+    "DEFINES_TERM_USED_IN": {
+     "edges": 119,
+     "edges_reaching_a_consequential_provision": 6,
+     "share": 0.05
+    },
+    "EXCEPTION_TO": {
+     "edges": 114,
+     "edges_reaching_a_consequential_provision": 17,
+     "share": 0.149
+    },
+    "LIMITS_POWER_UNDER": {
+     "edges": 203,
+     "edges_reaching_a_consequential_provision": 16,
+     "share": 0.079
+    },
+    "NEXT_STEP_AFTER": {
+     "edges": 173,
+     "edges_reaching_a_consequential_provision": 40,
+     "share": 0.231
+    },
+    "PRECONDITION_OF": {
+     "edges": 105,
+     "edges_reaching_a_consequential_provision": 12,
+     "share": 0.114
+    },
+    "PRESCRIBES_FOR": {
+     "edges": 65,
+     "edges_reaching_a_consequential_provision": 8,
+     "share": 0.123
+    },
+    "REMEDY_AGAINST": {
+     "edges": 48,
+     "edges_reaching_a_consequential_provision": 4,
+     "share": 0.083
+    },
+    "REQUIRES_APPROVAL_UNDER": {
+     "edges": 24,
+     "edges_reaching_a_consequential_provision": 1,
+     "share": 0.042
+    },
+    "SAFEGUARD_IN": {
+     "edges": 95,
+     "edges_reaching_a_consequential_provision": 19,
+     "share": 0.2
+    },
+    "TIME_LIMIT_FOR": {
+     "edges": 47,
+     "edges_reaching_a_consequential_provision": 9,
+     "share": 0.191
+    },
+    "USES_FORM_FOR": {
+     "edges": 40,
+     "edges_reaching_a_consequential_provision": 8,
+     "share": 0.2
+    }
+   }
+  },
+  "end_to_end": {
+   "NONE (retrieved top 20)": {
+    "consequential_recall@20": 0.351,
+    "ci95": [
+     0.269,
+     0.432
+    ],
+    "primary_recall@10": 0.547,
+    "mean_consequential_found_in_places_11_to_20": 0.283,
+    "mean_places_11_to_20_outside_authors_lists": 9.533
+   },
+   "APPEND XREF": {
+    "consequential_recall@20": 0.426,
+    "ci95": [
+     0.342,
+     0.511
+    ],
+    "primary_recall@10": 0.547,
+    "mean_consequential_found_in_places_11_to_20": 0.483,
+    "mean_places_11_to_20_outside_authors_lists": 9.283,
+    "gain_over_none": {
+     "mean": 0.075,
+     "ci95": [
+      0.011,
+      0.149
+     ]
+    }
+   },
+   "APPEND LINK": {
+    "consequential_recall@20": 0.446,
+    "ci95": [
+     0.357,
+     0.533
+    ],
+    "primary_recall@10": 0.547,
+    "mean_consequential_found_in_places_11_to_20": 0.567,
+    "mean_places_11_to_20_outside_authors_lists": 9.183,
+    "gain_over_none": {
+     "mean": 0.095,
+     "ci95": [
+      0.033,
+      0.158
+     ]
+    }
+   },
+   "APPEND CAND": {
+    "consequential_recall@20": 0.468,
+    "ci95": [
+     0.381,
+     0.554
+    ],
+    "primary_recall@10": 0.547,
+    "mean_consequential_found_in_places_11_to_20": 0.617,
+    "mean_places_11_to_20_outside_authors_lists": 9.117,
+    "gain_over_none": {
+     "mean": 0.117,
+     "ci95": [
+      0.053,
+      0.182
+     ]
+    }
+   },
+   "APPEND CAND+XREF": {
+    "consequential_recall@20": 0.475,
+    "ci95": [
+     0.385,
+     0.565
+    ],
+    "primary_recall@10": 0.547,
+    "mean_consequential_found_in_places_11_to_20": 0.633,
+    "mean_places_11_to_20_outside_authors_lists": 9.033,
+    "gain_over_none": {
+     "mean": 0.124,
+     "ci95": [
+      0.058,
+      0.193
+     ]
+    }
+   },
+   "APPEND STAGE (voted from seeds)": {
+    "consequential_recall@20": 0.404,
+    "ci95": [
+     0.321,
+     0.487
+    ],
+    "primary_recall@10": 0.547,
+    "mean_consequential_found_in_places_11_to_20": 0.45,
+    "mean_places_11_to_20_outside_authors_lists": 9.283,
+    "gain_over_none": {
+     "mean": 0.053,
+     "ci95": [
+      -0.014,
+      0.119
+     ]
+    }
+   },
+   "APPEND STAGE (author label)": {
+    "consequential_recall@20": 0.461,
+    "ci95": [
+     0.382,
+     0.543
+    ],
+    "primary_recall@10": 0.547,
+    "mean_consequential_found_in_places_11_to_20": 0.6,
+    "mean_places_11_to_20_outside_authors_lists": 9.083,
+    "gain_over_none": {
+     "mean": 0.11,
+     "ci95": [
+      0.049,
+      0.175
+     ]
+    }
+   },
+   "APPEND STAGE (label by llama32-3b)": {
+    "consequential_recall@20": 0.451,
+    "ci95": [
+     0.368,
+     0.531
+    ],
+    "primary_recall@10": 0.547,
+    "mean_consequential_found_in_places_11_to_20": 0.55,
+    "mean_places_11_to_20_outside_authors_lists": 9.183,
+    "gain_over_none": {
+     "mean": 0.1,
+     "ci95": [
+      0.028,
+      0.172
+     ]
+    }
+   },
+   "APPEND STAGE (label by qwen25-3b)": {
+    "consequential_recall@20": 0.451,
+    "ci95": [
+     0.372,
+     0.528
+    ],
+    "primary_recall@10": 0.547,
+    "mean_consequential_found_in_places_11_to_20": 0.55,
+    "mean_places_11_to_20_outside_authors_lists": 9.167,
+    "gain_over_none": {
+     "mean": 0.1,
+     "ci95": [
+      0.022,
+      0.181
+     ]
+    }
+   },
+   "APPEND CAND + STAGE (voted), interleaved": {
+    "consequential_recall@20": 0.46,
+    "ci95": [
+     0.367,
+     0.551
+    ],
+    "primary_recall@10": 0.547,
+    "mean_consequential_found_in_places_11_to_20": 0.617,
+    "mean_places_11_to_20_outside_authors_lists": 9.05,
+    "gain_over_none": {
+     "mean": 0.109,
+     "ci95": [
+      0.047,
+      0.171
+     ]
+    }
+   },
+   "2-STEP scripted (CAND then re-query on candidate topics)": {
+    "consequential_recall@20": 0.467,
+    "ci95": [
+     0.375,
+     0.556
+    ],
+    "primary_recall@10": 0.547,
+    "mean_consequential_found_in_places_11_to_20": 0.6,
+    "mean_places_11_to_20_outside_authors_lists": 9.133,
+    "gain_over_none": {
+     "mean": 0.116,
+     "ci95": [
+      0.058,
+      0.171
+     ]
+    }
+   },
+   "APPEND agent research (sonnet agent, law text only)": {
+    "consequential_recall@20": 0.836,
+    "ci95": [
+     0.786,
+     0.885
+    ],
+    "primary_recall@10": 0.547,
+    "mean_consequential_found_in_places_11_to_20": 1.767,
+    "mean_places_11_to_20_outside_authors_lists": 8.117,
+    "gain_over_none": {
+     "mean": 0.485,
+     "ci95": [
+      0.408,
+      0.562
+     ]
+    }
+   }
+  },
+  "end_to_end_by_question_stage": {
+   "NONE (retrieved top 20)": {
+    "ABSENCE_DESERTION": 0.333,
+    "ADMIN_DISCHARGE": 0.357,
+    "ARREST_CUSTODY": 0.393,
+    "COURT_OF_INQUIRY": 0.597,
+    "HEARING_SOE": 0.31,
+    "LIMITATION_JURISDICTION": 0.44,
+    "OTHER": 0.25,
+    "SCM": 0.302,
+    "SUMMARY_PUNISHMENT": 0.179
+   },
+   "APPEND XREF": {
+    "ABSENCE_DESERTION": 0.333,
+    "ADMIN_DISCHARGE": 0.357,
+    "ARREST_CUSTODY": 0.631,
+    "COURT_OF_INQUIRY": 0.764,
+    "HEARING_SOE": 0.31,
+    "LIMITATION_JURISDICTION": 0.536,
+    "OTHER": 0.333,
+    "SCM": 0.312,
+    "SUMMARY_PUNISHMENT": 0.286
+   },
+   "APPEND CAND": {
+    "ABSENCE_DESERTION": 0.429,
+    "ADMIN_DISCHARGE": 0.595,
+    "ARREST_CUSTODY": 0.595,
+    "COURT_OF_INQUIRY": 0.792,
+    "HEARING_SOE": 0.31,
+    "LIMITATION_JURISDICTION": 0.619,
+    "OTHER": 0.25,
+    "SCM": 0.323,
+    "SUMMARY_PUNISHMENT": 0.274
+   },
+   "APPEND STAGE (voted from seeds)": {
+    "ABSENCE_DESERTION": 0.25,
+    "ADMIN_DISCHARGE": 0.667,
+    "ARREST_CUSTODY": 0.345,
+    "COURT_OF_INQUIRY": 0.694,
+    "HEARING_SOE": 0.345,
+    "LIMITATION_JURISDICTION": 0.476,
+    "OTHER": 0.167,
+    "SCM": 0.292,
+    "SUMMARY_PUNISHMENT": 0.357
+   },
+   "APPEND CAND + STAGE (voted), interleaved": {
+    "ABSENCE_DESERTION": 0.381,
+    "ADMIN_DISCHARGE": 0.595,
+    "ARREST_CUSTODY": 0.524,
+    "COURT_OF_INQUIRY": 0.792,
+    "HEARING_SOE": 0.345,
+    "LIMITATION_JURISDICTION": 0.548,
+    "OTHER": 0.25,
+    "SCM": 0.354,
+    "SUMMARY_PUNISHMENT": 0.321
+   }
+  },
+  "stage_vote": {
+   "questions_in_a_stage_with_candidates": 49,
+   "vote_matches_author_label": 33
+  }
+ },
+ "ai_reviewed_candidates_only": {
+  "candidates_used": 1539,
+  "typed_link_edges": 746,
+  "provisions_with_a_candidate_edge": 225,
+  "provisions_in_index": 410,
+  "oracle_from_primary": {
+   "XREF": {
+    "consequential_reachable_in_one_hop": 0.549,
+    "consequential_elements": 184,
+    "mean_neighbourhood_size": 16.5,
+    "max_neighbourhood_size": 70,
+    "share_of_neighbourhood_in_authors_lists": 0.102,
+    "by_question_stage": {
+     "ABSENCE_DESERTION": 0.583,
+     "ADMIN_DISCHARGE": 0.526,
+     "ARREST_CUSTODY": 0.579,
+     "COURT_OF_INQUIRY": 0.188,
+     "HEARING_SOE": 0.682,
+     "LIMITATION_JURISDICTION": 0.476,
+     "OTHER": 0.583,
+     "SCM": 0.481,
+     "SUMMARY_PUNISHMENT": 0.75
+    }
+   },
+   "LINK": {
+    "consequential_reachable_in_one_hop": 0.364,
+    "consequential_elements": 184,
+    "mean_neighbourhood_size": 8.6,
+    "max_neighbourhood_size": 24,
+    "share_of_neighbourhood_in_authors_lists": 0.13,
+    "by_question_stage": {
+     "ABSENCE_DESERTION": 0.25,
+     "ADMIN_DISCHARGE": 0.421,
+     "ARREST_CUSTODY": 0.158,
+     "COURT_OF_INQUIRY": 0.375,
+     "HEARING_SOE": 0.409,
+     "LIMITATION_JURISDICTION": 0.429,
+     "OTHER": 0.333,
+     "SCM": 0.333,
+     "SUMMARY_PUNISHMENT": 0.542
+    }
+   },
+   "COAUTH": {
+    "consequential_reachable_in_one_hop": 0.152,
+    "consequential_elements": 184,
+    "mean_neighbourhood_size": 3.1,
+    "max_neighbourhood_size": 13,
+    "share_of_neighbourhood_in_authors_lists": 0.151,
+    "by_question_stage": {
+     "ABSENCE_DESERTION": 0.208,
+     "ADMIN_DISCHARGE": 0.053,
+     "ARREST_CUSTODY": 0.211,
+     "COURT_OF_INQUIRY": 0.062,
+     "HEARING_SOE": 0.182,
+     "LIMITATION_JURISDICTION": 0.143,
+     "OTHER": 0.083,
+     "SCM": 0.222,
+     "SUMMARY_PUNISHMENT": 0.125
+    }
+   },
+   "CAND": {
+    "consequential_reachable_in_one_hop": 0.386,
+    "consequential_elements": 184,
+    "mean_neighbourhood_size": 9.4,
+    "max_neighbourhood_size": 29,
+    "share_of_neighbourhood_in_authors_lists": 0.126,
+    "by_question_stage": {
+     "ABSENCE_DESERTION": 0.25,
+     "ADMIN_DISCHARGE": 0.421,
+     "ARREST_CUSTODY": 0.316,
+     "COURT_OF_INQUIRY": 0.375,
+     "HEARING_SOE": 0.409,
+     "LIMITATION_JURISDICTION": 0.429,
+     "OTHER": 0.333,
+     "SCM": 0.37,
+     "SUMMARY_PUNISHMENT": 0.542
+    }
+   },
+   "CAND+XREF": {
+    "consequential_reachable_in_one_hop": 0.603,
+    "consequential_elements": 184,
+    "mean_neighbourhood_size": 20.2,
+    "max_neighbourhood_size": 74,
+    "share_of_neighbourhood_in_authors_lists": 0.092,
+    "by_question_stage": {
+     "ABSENCE_DESERTION": 0.583,
+     "ADMIN_DISCHARGE": 0.579,
+     "ARREST_CUSTODY": 0.632,
+     "COURT_OF_INQUIRY": 0.438,
+     "HEARING_SOE": 0.682,
+     "LIMITATION_JURISDICTION": 0.571,
+     "OTHER": 0.583,
+     "SCM": 0.556,
+     "SUMMARY_PUNISHMENT": 0.75
+    }
+   },
+   "STAGE(author label, top 10)": {
+    "consequential_reachable": 0.261,
+    "list_size": 10,
+    "share_of_list_in_authors_lists": 0.08
+   },
+   "STAGE(author label, top 20)": {
+    "consequential_reachable": 0.348,
+    "list_size": 20,
+    "share_of_list_in_authors_lists": 0.053
+   },
+   "link_types_from_primary": {
+    "CONSEQUENCE_OF_BREACH_OF": {
+     "edges": 8,
+     "edges_reaching_a_consequential_provision": 0,
+     "share": 0.0
+    },
+    "DEFINES_TERM_USED_IN": {
+     "edges": 119,
+     "edges_reaching_a_consequential_provision": 6,
+     "share": 0.05
+    },
+    "EXCEPTION_TO": {
+     "edges": 103,
+     "edges_reaching_a_consequential_provision": 17,
+     "share": 0.165
+    },
+    "LIMITS_POWER_UNDER": {
+     "edges": 194,
+     "edges_reaching_a_consequential_provision": 15,
+     "share": 0.077
+    },
+    "NEXT_STEP_AFTER": {
+     "edges": 155,
+     "edges_reaching_a_consequential_provision": 38,
+     "share": 0.245
+    },
+    "PRECONDITION_OF": {
+     "edges": 104,
+     "edges_reaching_a_consequential_provision": 12,
+     "share": 0.115
+    },
+    "PRESCRIBES_FOR": {
+     "edges": 53,
+     "edges_reaching_a_consequential_provision": 8,
+     "share": 0.151
+    },
+    "REMEDY_AGAINST": {
+     "edges": 43,
+     "edges_reaching_a_consequential_provision": 4,
+     "share": 0.093
+    },
+    "REQUIRES_APPROVAL_UNDER": {
+     "edges": 24,
+     "edges_reaching_a_consequential_provision": 1,
+     "share": 0.042
+    },
+    "SAFEGUARD_IN": {
+     "edges": 93,
+     "edges_reaching_a_consequential_provision": 19,
+     "share": 0.204
+    },
+    "TIME_LIMIT_FOR": {
+     "edges": 44,
+     "edges_reaching_a_consequential_provision": 8,
+     "share": 0.182
+    },
+    "USES_FORM_FOR": {
+     "edges": 37,
+     "edges_reaching_a_consequential_provision": 8,
+     "share": 0.216
+    }
+   }
+  },
+  "end_to_end": {
+   "NONE (retrieved top 20)": {
+    "consequential_recall@20": 0.351,
+    "ci95": [
+     0.269,
+     0.432
+    ],
+    "primary_recall@10": 0.547,
+    "mean_consequential_found_in_places_11_to_20": 0.283,
+    "mean_places_11_to_20_outside_authors_lists": 9.533
+   },
+   "APPEND XREF": {
+    "consequential_recall@20": 0.426,
+    "ci95": [
+     0.342,
+     0.511
+    ],
+    "primary_recall@10": 0.547,
+    "mean_consequential_found_in_places_11_to_20": 0.483,
+    "mean_places_11_to_20_outside_authors_lists": 9.283,
+    "gain_over_none": {
+     "mean": 0.075,
+     "ci95": [
+      0.011,
+      0.149
+     ]
+    }
+   },
+   "APPEND LINK": {
+    "consequential_recall@20": 0.443,
+    "ci95": [
+     0.354,
+     0.532
+    ],
+    "primary_recall@10": 0.547,
+    "mean_consequential_found_in_places_11_to_20": 0.567,
+    "mean_places_11_to_20_outside_authors_lists": 9.2,
+    "gain_over_none": {
+     "mean": 0.092,
+     "ci95": [
+      0.022,
+      0.161
+     ]
+    }
+   },
+   "APPEND CAND": {
+    "consequential_recall@20": 0.46,
+    "ci95": [
+     0.369,
+     0.547
+    ],
+    "primary_recall@10": 0.547,
+    "mean_consequential_found_in_places_11_to_20": 0.6,
+    "mean_places_11_to_20_outside_authors_lists": 9.15,
+    "gain_over_none": {
+     "mean": 0.109,
+     "ci95": [
+      0.036,
+      0.179
+     ]
+    }
+   },
+   "APPEND CAND+XREF": {
+    "consequential_recall@20": 0.475,
+    "ci95": [
+     0.385,
+     0.565
+    ],
+    "primary_recall@10": 0.547,
+    "mean_consequential_found_in_places_11_to_20": 0.633,
+    "mean_places_11_to_20_outside_authors_lists": 9.033,
+    "gain_over_none": {
+     "mean": 0.124,
+     "ci95": [
+      0.058,
+      0.193
+     ]
+    }
+   },
+   "APPEND STAGE (voted from seeds)": {
+    "consequential_recall@20": 0.396,
+    "ci95": [
+     0.315,
+     0.479
+    ],
+    "primary_recall@10": 0.547,
+    "mean_consequential_found_in_places_11_to_20": 0.433,
+    "mean_places_11_to_20_outside_authors_lists": 9.267,
+    "gain_over_none": {
+     "mean": 0.045,
+     "ci95": [
+      -0.021,
+      0.11
+     ]
+    }
+   },
+   "APPEND STAGE (author label)": {
+    "consequential_recall@20": 0.447,
+    "ci95": [
+     0.367,
+     0.528
+    ],
+    "primary_recall@10": 0.547,
+    "mean_consequential_found_in_places_11_to_20": 0.567,
+    "mean_places_11_to_20_outside_authors_lists": 9.067,
+    "gain_over_none": {
+     "mean": 0.096,
+     "ci95": [
+      0.04,
+      0.156
+     ]
+    }
+   },
+   "APPEND STAGE (label by llama32-3b)": {
+    "consequential_recall@20": 0.438,
+    "ci95": [
+     0.354,
+     0.515
+    ],
+    "primary_recall@10": 0.547,
+    "mean_consequential_found_in_places_11_to_20": 0.517,
+    "mean_places_11_to_20_outside_authors_lists": 9.183,
+    "gain_over_none": {
+     "mean": 0.087,
+     "ci95": [
+      0.018,
+      0.154
+     ]
+    }
+   },
+   "APPEND STAGE (label by qwen25-3b)": {
+    "consequential_recall@20": 0.438,
+    "ci95": [
+     0.358,
+     0.518
+    ],
+    "primary_recall@10": 0.547,
+    "mean_consequential_found_in_places_11_to_20": 0.517,
+    "mean_places_11_to_20_outside_authors_lists": 9.133,
+    "gain_over_none": {
+     "mean": 0.087,
+     "ci95": [
+      0.015,
+      0.16
+     ]
+    }
+   },
+   "APPEND CAND + STAGE (voted), interleaved": {
+    "consequential_recall@20": 0.44,
+    "ci95": [
+     0.347,
+     0.533
+    ],
+    "primary_recall@10": 0.547,
+    "mean_consequential_found_in_places_11_to_20": 0.567,
+    "mean_places_11_to_20_outside_authors_lists": 9.117,
+    "gain_over_none": {
+     "mean": 0.089,
+     "ci95": [
+      0.025,
+      0.151
+     ]
+    }
+   },
+   "2-STEP scripted (CAND then re-query on candidate topics)": {
+    "consequential_recall@20": 0.46,
+    "ci95": [
+     0.367,
+     0.549
+    ],
+    "primary_recall@10": 0.547,
+    "mean_consequential_found_in_places_11_to_20": 0.583,
+    "mean_places_11_to_20_outside_authors_lists": 9.117,
+    "gain_over_none": {
+     "mean": 0.109,
+     "ci95": [
+      0.047,
+      0.176
+     ]
+    }
+   },
+   "APPEND agent research (sonnet agent, law text only)": {
+    "consequential_recall@20": 0.836,
+    "ci95": [
+     0.786,
+     0.885
+    ],
+    "primary_recall@10": 0.547,
+    "mean_consequential_found_in_places_11_to_20": 1.767,
+    "mean_places_11_to_20_outside_authors_lists": 8.117,
+    "gain_over_none": {
+     "mean": 0.485,
+     "ci95": [
+      0.408,
+      0.562
+     ]
+    }
+   }
+  },
+  "end_to_end_by_question_stage": {
+   "NONE (retrieved top 20)": {
+    "ABSENCE_DESERTION": 0.333,
+    "ADMIN_DISCHARGE": 0.357,
+    "ARREST_CUSTODY": 0.393,
+    "COURT_OF_INQUIRY": 0.597,
+    "HEARING_SOE": 0.31,
+    "LIMITATION_JURISDICTION": 0.44,
+    "OTHER": 0.25,
+    "SCM": 0.302,
+    "SUMMARY_PUNISHMENT": 0.179
+   },
+   "APPEND XREF": {
+    "ABSENCE_DESERTION": 0.333,
+    "ADMIN_DISCHARGE": 0.357,
+    "ARREST_CUSTODY": 0.631,
+    "COURT_OF_INQUIRY": 0.764,
+    "HEARING_SOE": 0.31,
+    "LIMITATION_JURISDICTION": 0.536,
+    "OTHER": 0.333,
+    "SCM": 0.312,
+    "SUMMARY_PUNISHMENT": 0.286
+   },
+   "APPEND CAND": {
+    "ABSENCE_DESERTION": 0.429,
+    "ADMIN_DISCHARGE": 0.595,
+    "ARREST_CUSTODY": 0.524,
+    "COURT_OF_INQUIRY": 0.792,
+    "HEARING_SOE": 0.31,
+    "LIMITATION_JURISDICTION": 0.619,
+    "OTHER": 0.25,
+    "SCM": 0.323,
+    "SUMMARY_PUNISHMENT": 0.274
+   },
+   "APPEND STAGE (voted from seeds)": {
+    "ABSENCE_DESERTION": 0.25,
+    "ADMIN_DISCHARGE": 0.595,
+    "ARREST_CUSTODY": 0.345,
+    "COURT_OF_INQUIRY": 0.694,
+    "HEARING_SOE": 0.345,
+    "LIMITATION_JURISDICTION": 0.476,
+    "OTHER": 0.167,
+    "SCM": 0.26,
+    "SUMMARY_PUNISHMENT": 0.393
+   },
+   "APPEND CAND + STAGE (voted), interleaved": {
+    "ABSENCE_DESERTION": 0.381,
+    "ADMIN_DISCHARGE": 0.595,
+    "ARREST_CUSTODY": 0.452,
+    "COURT_OF_INQUIRY": 0.736,
+    "HEARING_SOE": 0.345,
+    "LIMITATION_JURISDICTION": 0.548,
+    "OTHER": 0.25,
+    "SCM": 0.354,
+    "SUMMARY_PUNISHMENT": 0.274
+   }
+  },
+  "stage_vote": {
+   "questions_in_a_stage_with_candidates": 49,
+   "vote_matches_author_label": 33
+  }
+ }
+}

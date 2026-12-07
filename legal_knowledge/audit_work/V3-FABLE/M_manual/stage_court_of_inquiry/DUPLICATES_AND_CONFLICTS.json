@@ -1,0 +1,57 @@
+{
+ "note": "Program output. A duplicate or conflict signal is a prompt for a reader, not a finding. Statements are in the private store.",
+ "summary": {
+  "candidates_examined": 129,
+  "pairs_examined": 390,
+  "duplicate_pairs": 0,
+  "near_pairs": 2,
+  "duplicate_groups": 0,
+  "candidates_in_duplicate_groups": 0,
+  "pairs_with_a_conflict_signal": 1,
+  "signals": {
+   "MODALITY_CONFLICT": 1
+  }
+ },
+ "groups": [],
+ "pairs": [
+  {
+   "a": "CI-052",
+   "b": "CI-055",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "AR:r.22(1)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MAY",
+    "MUST"
+   ]
+  },
+  {
+   "a": "CI-030",
+   "b": "CI-031",
+   "class": "NEAR",
+   "jaccard": 0.35,
+   "shared_evidence": [
+    "AR:r.180",
+    "mml:ar:r180:n1"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  }
+ ]
+}

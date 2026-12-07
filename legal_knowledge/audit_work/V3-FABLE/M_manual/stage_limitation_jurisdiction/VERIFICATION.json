@@ -1,0 +1,7836 @@
+{
+ "note": "Deterministic checks only. A pass means the cited evidence exists at the exact place stated and the labels obey modality_rules.json. It is not a finding of legal correctness, completeness or currency.",
+ "modality_rules_version": 3,
+ "held_rules_document_sha256_16": "94b464018d4c36fd",
+ "rules_not_located_in_held_text": [
+  "84",
+  "172",
+  "173",
+  "174",
+  "175",
+  "176",
+  "187"
+ ],
+ "candidates": 204,
+ "passed": 204,
+ "failures": [],
+ "by_verdict": {
+  "CONFIRMED_BY_STATUTE": 51,
+  "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL": 44,
+  "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED": 24,
+  "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND": 23,
+  "MANUAL_INTERPRETATION_STATUTE_SILENT": 18,
+  "FOLLOWS_FROM_STATUTE_TEXT": 10,
+  "LAW_LATER_THAN_MANUAL": 10,
+  "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE": 9,
+  "REGULATION_NOT_HELD": 6,
+  "MANUAL_DIFFERS_FROM_STATUTE": 5,
+  "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED": 2,
+  "CONFIRMED_BY_JUDGMENT": 1,
+  "MANUAL_WIDER_THAN_CITED_AUTHORITY": 1
+ },
+ "by_modality_basis": {
+  "STATUTE": 72,
+  "JUDGMENT": 45,
+  "MANUAL_COMMENTARY": 43,
+  "RULE": 24,
+  "MANUAL_ADVICE": 14,
+  "CUSTOM_OR_UNAUTHENTICATED_REGULATION": 6
+ },
+ "by_kind": {
+  "CONDITION": 59,
+  "CONSEQUENCE": 38,
+  "PROCEDURE_STEP": 29,
+  "DEFINITION": 28,
+  "POWER": 14,
+  "RELATIONSHIP": 10,
+  "EXCEPTION": 8,
+  "RIGHT": 8,
+  "DUTY": 8,
+  "EVIDENCE_REQUIREMENT": 2
+ },
+ "rows": [
+  {
+   "id": "LJ-001",
+   "topic": "Territorial reach of subjection to the Act",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "3/3"
+   },
+   "authority_units": [
+    "AA:s.2(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s2:n1",
+     "locator": "MML 2.pdf PDF p.1",
+     "note_block_sha256_16": "66dfd6f6cc72e0c1"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.118",
+     "both": false
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.124",
+     "both": true
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.69",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "3b4f1cab86d43379"
+  },
+  {
+   "id": "LJ-002",
+   "topic": "Regular Army officers and enrolled persons as subject persons",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "3/3"
+   },
+   "authority_units": [
+    "AA:s.2(1)(a)",
+    "AA:s.2(1)(b)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s2:n2",
+     "locator": "MML 2.pdf PDF p.1",
+     "note_block_sha256_16": "66dfd6f6cc72e0c1"
+    },
+    {
+     "unit": "mml:aa:s2:n3",
+     "locator": "MML 2.pdf PDF p.1",
+     "note_block_sha256_16": "66dfd6f6cc72e0c1"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.118",
+     "both": false
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.119",
+     "both": true
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.120(3)",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "8ffc72e01bf6465f"
+  },
+  {
+   "id": "LJ-003",
+   "topic": "Enrolled persons subject",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.2(1)(b)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s2:n3",
+     "locator": "MML 2.pdf PDF p.1",
+     "note_block_sha256_16": "66dfd6f6cc72e0c1"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.120(3)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "cfa12ab3bd365536"
+  },
+  {
+   "id": "LJ-004",
+   "topic": "Indian Reserve Forces members subject",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "FOLLOWS_FROM_STATUTE_TEXT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.2(1)(c)",
+    "AA:s.2(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s2:n4",
+     "locator": "MML 2.pdf PDF p.1",
+     "note_block_sha256_16": "66dfd6f6cc72e0c1"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "998e0f63a07dcd2b"
+  },
+  {
+   "id": "LJ-005",
+   "topic": "Territorial Army personnel: when subject",
+   "kind": "CONDITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.2(1)(e)",
+    "AA:s.2(1)(e)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s2:n6",
+     "locator": "MML 2.pdf PDF p.1",
+     "note_block_sha256_16": "66dfd6f6cc72e0c1"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.3(xii)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "eae1c5aae66926de"
+  },
+  {
+   "id": "LJ-006",
+   "topic": "Reserve officer lists: when subject",
+   "kind": "CONDITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "FOLLOWS_FROM_STATUTE_TEXT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "5/5",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.2(1)(f)",
+    "AA:s.2(1)(f)",
+    "AA:s.2(1)(g)",
+    "AA:s.2(1)(g)",
+    "AA:s.2(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s2:n8",
+     "locator": "MML 2.pdf PDF p.1",
+     "note_block_sha256_16": "66dfd6f6cc72e0c1"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "a18be7a4bc3eea37"
+  },
+  {
+   "id": "LJ-007",
+   "topic": "Civilians and followers with the Army",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "3/3"
+   },
+   "authority_units": [
+    "AA:s.2(1)(i)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s2:n9",
+     "locator": "MML 2.pdf PDF p.1",
+     "note_block_sha256_16": "66dfd6f6cc72e0c1"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.3(i)",
+     "both": false
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.6",
+     "both": false
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.6(1)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "ceabf3aa33c70df8"
+  },
+  {
+   "id": "LJ-008",
+   "topic": "Rank status of civilians subject to Act",
+   "kind": "RELATIONSHIP",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.6(1)",
+    "AA:s.6(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s2:n9",
+     "locator": "MML 2.pdf PDF p.1",
+     "note_block_sha256_16": "66dfd6f6cc72e0c1"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.120(3)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "7a4bbe85dbc92e7c"
+  },
+  {
+   "id": "LJ-009",
+   "topic": "Civilian employees: departmental or military procedure",
+   "kind": "PROCEDURE_STEP",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s2:n9",
+     "locator": "MML 2.pdf PDF p.1",
+     "note_block_sha256_16": "66dfd6f6cc72e0c1"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "dd1cf19ae5958da7"
+  },
+  {
+   "id": "LJ-010",
+   "topic": "End of subjection for clauses (a) to (g)",
+   "kind": "CONDITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.2(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s2:n11",
+     "locator": "MML 2.pdf PDF p.1",
+     "note_block_sha256_16": "66dfd6f6cc72e0c1"
+    },
+    {
+     "unit": "mml:aa:s2:n12",
+     "locator": "MML 2.pdf PDF p.1",
+     "note_block_sha256_16": "66dfd6f6cc72e0c1"
+    }
+   ],
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AA:s.123(1)",
+     "both": true
+    },
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AA:s.123(2)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "2111faa0db649292"
+  },
+  {
+   "id": "LJ-011",
+   "topic": "Clause (i) persons and continuation of subjection",
+   "kind": "CONDITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "FOLLOWS_FROM_STATUTE_TEXT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.2(2)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "29cbf3a2946336f5"
+  },
+  {
+   "id": "LJ-012",
+   "topic": "Retirement and amenability to court-martial",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.123(1)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.2(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "f3835d9b4f6fe932"
+  },
+  {
+   "id": "LJ-013",
+   "topic": "Active service",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "4/4",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "4/4"
+   },
+   "authority_units": [
+    "AA:s.3(i)(a)",
+    "AA:s.3(i)(b)",
+    "AA:s.3(i)(b)",
+    "AA:s.3(i)(c)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s2:n10",
+     "locator": "MML 2.pdf PDF p.1",
+     "note_block_sha256_16": "66dfd6f6cc72e0c1"
+    },
+    {
+     "unit": "mml:aa:s3:n2",
+     "locator": "MML 2.pdf PDF p.2",
+     "note_block_sha256_16": "aff3ab2be94c61ca"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.112"
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.122(4)"
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.2(1)(i)"
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.70"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d27b1446eb368b97"
+  },
+  {
+   "id": "LJ-014",
+   "topic": "Start and end of the line of march",
+   "kind": "DEFINITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.3(i)(b)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s3:n2",
+     "locator": "MML 2.pdf PDF p.2",
+     "note_block_sha256_16": "aff3ab2be94c61ca"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "5d7ff51d002efdc3"
+  },
+  {
+   "id": "LJ-015",
+   "topic": "Government declaration of active service",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "4/4"
+   },
+   "authority_units": [
+    "AA:s.9",
+    "AA:s.9"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s3:n3",
+     "locator": "MML 2.pdf PDF p.2",
+     "note_block_sha256_16": "aff3ab2be94c61ca"
+    },
+    {
+     "unit": "mml:aa:s2:n10",
+     "locator": "MML 2.pdf PDF p.1",
+     "note_block_sha256_16": "66dfd6f6cc72e0c1"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.112"
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.122(4)"
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.2(1)(i)"
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.70"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "c581745df74697b2"
+  },
+  {
+   "id": "LJ-016",
+   "topic": "Section 122 and civil offences tried by court-martial",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "FOLLOWS_FROM_STATUTE_TEXT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "4/4",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.3(xvii)",
+    "AA:s.122(1)",
+    "AA:s.122(1)",
+    "AA:s.122(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s3:n20",
+     "locator": "MML 2.pdf PDF p.2",
+     "note_block_sha256_16": "aff3ab2be94c61ca"
+    },
+    {
+     "unit": "mml:aa:s122:n4",
+     "locator": "MML 2.pdf PDF p.89",
+     "note_block_sha256_16": "01eae5f2851027c1"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.122(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "9782b4cce58584ab"
+  },
+  {
+   "id": "LJ-017",
+   "topic": "Criminal Court",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.3(viii)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s3:n11",
+     "locator": "MML 2.pdf PDF p.2",
+     "note_block_sha256_16": "aff3ab2be94c61ca"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.121"
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.123(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "6b7806dcf9865ccc"
+  },
+  {
+   "id": "LJ-018",
+   "topic": "Definition of junior commissioned officer",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "FOLLOWS_FROM_STATUTE_TEXT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.3(xii)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s3:n14",
+     "locator": "MML 2.pdf PDF p.2",
+     "note_block_sha256_16": "aff3ab2be94c61ca"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.119",
+     "both": true
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.120(3)",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "35baed2c7d11e0af"
+  },
+  {
+   "id": "LJ-019",
+   "topic": "Scope of the term officer",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.3(xviii)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s3:n21",
+     "locator": "MML 2.pdf PDF p.2",
+     "note_block_sha256_16": "aff3ab2be94c61ca"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.119"
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.122(4)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "99ca459893635847"
+  },
+  {
+   "id": "LJ-020",
+   "topic": "Reservists and TA in regular Army",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.3(xxi)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s3:n22",
+     "locator": "MML 2.pdf PDF p.2",
+     "note_block_sha256_16": "aff3ab2be94c61ca"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.116(1)",
+     "both": false
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.122(4)",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "33259d0d6ac3ae72"
+  },
+  {
+   "id": "LJ-021",
+   "topic": "Undefined words and Penal Code meanings",
+   "kind": "RELATIONSHIP",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "LAW_LATER_THAN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.3(xxv)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.69",
+     "both": false
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.70",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "696dccbfba7ec9a6"
+  },
+  {
+   "id": "LJ-022",
+   "topic": "Four kinds of court-martial",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "3/3"
+   },
+   "authority_units": [
+    "AA:s.108"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s108:n1",
+     "locator": "MML 2.pdf PDF p.83",
+     "note_block_sha256_16": "173f6507bf186c03"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.118",
+     "both": false
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.119",
+     "both": false
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.120(1)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "96c3ed97ea2b7732"
+  },
+  {
+   "id": "LJ-023",
+   "topic": "Who may convene a general court-martial",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.109"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s109:n1",
+     "locator": "MML 2.pdf PDF p.83",
+     "note_block_sha256_16": "95ec58e537c1496e"
+    }
+   ],
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.41(1)(a)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "df5d21f90683056f"
+  },
+  {
+   "id": "LJ-024",
+   "topic": "Warrant: communication and revocation",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s109:n2",
+     "locator": "MML 2.pdf PDF p.83",
+     "note_block_sha256_16": "95ec58e537c1496e"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "0d307d43e22d7d4b"
+  },
+  {
+   "id": "LJ-025",
+   "topic": "Investigating officer as convening officer",
+   "kind": "CONDITION",
+   "modality": "SHOULD",
+   "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
+   "verdict": "REGULATION_NOT_HELD",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s109:n3",
+     "locator": "MML 2.pdf PDF p.83",
+     "note_block_sha256_16": "95ec58e537c1496e"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "87b28a6c5b8e002e"
+  },
+  {
+   "id": "LJ-026",
+   "topic": "Who may convene a district court-martial",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.110"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s110:n1",
+     "locator": "MML 2.pdf PDF p.84",
+     "note_block_sha256_16": "2f266b162187e883"
+    }
+   ],
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.41(1)(a)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "94ae169a0ffb6756"
+  },
+  {
+   "id": "LJ-027",
+   "topic": "Minimum composition of a general court-martial",
+   "kind": "CONDITION",
+   "modality": "MUST",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.113"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s113:n2",
+     "locator": "MML 2.pdf PDF p.84",
+     "note_block_sha256_16": "5c79b38d4026391c"
+    },
+    {
+     "unit": "mml:aa:s113:n4",
+     "locator": "MML 2.pdf PDF p.84",
+     "note_block_sha256_16": "5c79b38d4026391c"
+    }
+   ],
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.41(1)(b)"
+    },
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.41(1)(d)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "6fe0e932358cab63"
+  },
+  {
+   "id": "LJ-028",
+   "topic": "Effect of court below legal minimum",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "3/3",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "3/3",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.117(1)",
+    "AR:r.41(1)(b)",
+    "AA:s.113"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s113:n2",
+     "locator": "MML 2.pdf PDF p.84",
+     "note_block_sha256_16": "5c79b38d4026391c"
+    },
+    {
+     "unit": "mml:aa:s113:n3",
+     "locator": "MML 2.pdf PDF p.84",
+     "note_block_sha256_16": "5c79b38d4026391c"
+    },
+    {
+     "unit": "mml:aa:s121:n2",
+     "locator": "MML 2.pdf PDF p.88",
+     "note_block_sha256_16": "b535a63c25870b8f"
+    }
+   ],
+   "links": [
+    {
+     "type": "CONSEQUENCE_OF_BREACH_OF",
+     "target": "AA:s.113"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "9ef19c4af2f733d2"
+  },
+  {
+   "id": "LJ-029",
+   "topic": "Who holds a summary court-martial",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "3/3"
+   },
+   "authority_units": [
+    "AA:s.116(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s116:n1",
+     "locator": "MML 2.pdf PDF p.85",
+     "note_block_sha256_16": "40cf8f3efc886b67"
+    },
+    {
+     "unit": "mml:aa:s116:n2",
+     "locator": "MML 2.pdf PDF p.85",
+     "note_block_sha256_16": "40cf8f3efc886b67"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.3(v)",
+     "both": false
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.3(vi)",
+     "both": false
+    },
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AA:s.120",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "59eeb283707036e0"
+  },
+  {
+   "id": "LJ-030",
+   "topic": "Jurisdiction of GCM and SGCM",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.118"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIV:para10",
+     "locator": "MML 1.doc L00180",
+     "unit_sha256_16": "fe63ce55e58a789f"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "f5a225991f900f88"
+  },
+  {
+   "id": "LJ-031",
+   "topic": "Murder, culpable homicide and rape against non-subject persons",
+   "kind": "EXCEPTION",
+   "modality": "EXEMPTS",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "5/5",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "3/3",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "4/4"
+   },
+   "authority_units": [
+    "AA:s.70",
+    "AA:s.70",
+    "AA:s.70",
+    "AA:s.70",
+    "AA:s.70"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIV:para10",
+     "locator": "MML 1.doc L00180",
+     "unit_sha256_16": "fe63ce55e58a789f"
+    },
+    {
+     "unit": "mml:p1:chIV:para11",
+     "locator": "MML 1.doc L00182",
+     "unit_sha256_16": "17271f03cdbc0cef"
+    },
+    {
+     "unit": "mml:p1:chIV:para12",
+     "locator": "MML 1.doc L00184",
+     "unit_sha256_16": "bb1a4f064f6a5006"
+    }
+   ],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.69",
+     "both": false
+    },
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.118",
+     "both": true
+    },
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.119",
+     "both": true
+    },
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.120(1)",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d127ea92d6d2e533"
+  },
+  {
+   "id": "LJ-032",
+   "topic": "Death sentence vote thresholds",
+   "kind": "CONDITION",
+   "modality": "MUST_NOT",
+   "modality_basis": "STATUTE",
+   "verdict": "MANUAL_DIFFERS_FROM_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.132(2)",
+    "AA:s.132(3)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s118:n1",
+     "locator": "MML 2.pdf PDF p.87",
+     "note_block_sha256_16": "2ed670c2c05924d9"
+    }
+   ],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.118",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "04df9ab2057a9d25"
+  },
+  {
+   "id": "LJ-033",
+   "topic": "DCM sentence ceiling",
+   "kind": "CONDITION",
+   "modality": "MUST_NOT",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.119",
+    "AA:s.119"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIV:para11",
+     "locator": "MML 1.doc L00182",
+     "unit_sha256_16": "17271f03cdbc0cef"
+    },
+    {
+     "unit": "mml:aa:s119:n1",
+     "locator": "MML 2.pdf PDF p.87",
+     "note_block_sha256_16": "3dd9ee726acb3b4e"
+    }
+   ],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.110",
+     "both": false
+    },
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.119",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "da830e294542f0d9"
+  },
+  {
+   "id": "LJ-034",
+   "topic": "DCM, SCM and murder charges",
+   "kind": "CONSEQUENCE",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "STATUTE",
+   "verdict": "FOLLOWS_FROM_STATUTE_TEXT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "3/3",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "IPC:s.302",
+    "BNS:s.103(1)",
+    "AA:s.120(4)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIV:para11",
+     "locator": "MML 1.doc L00182",
+     "unit_sha256_16": "17271f03cdbc0cef"
+    },
+    {
+     "unit": "mml:p1:chIV:para12",
+     "locator": "MML 1.doc L00184",
+     "unit_sha256_16": "bb1a4f064f6a5006"
+    }
+   ],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.119"
+    },
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.120(4)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "e3c68a3b21b4c8e0"
+  },
+  {
+   "id": "LJ-035",
+   "topic": "Summary court-martial offences and persons",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "3/3",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.120(1)",
+    "AA:s.120(3)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIV:para12",
+     "locator": "MML 1.doc L00184",
+     "unit_sha256_16": "bb1a4f064f6a5006"
+    },
+    {
+     "unit": "mml:aa:s120:n2",
+     "locator": "MML 2.pdf PDF p.87",
+     "note_block_sha256_16": "39c0aa5a32aa8f51"
+    },
+    {
+     "unit": "mml:aa:s120:n3",
+     "locator": "MML 2.pdf PDF p.87",
+     "note_block_sha256_16": "39c0aa5a32aa8f51"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.3(xii)",
+     "both": false
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.3(xviii)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "6d19f9bf86b12cf1"
+  },
+  {
+   "id": "LJ-036",
+   "topic": "Offences not triable by summary court-martial without reference",
+   "kind": "CONDITION",
+   "modality": "MUST_NOT",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "3/3"
+   },
+   "authority_units": [
+    "AA:s.120(2)",
+    "AA:s.120(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIV:para12",
+     "locator": "MML 1.doc L00184",
+     "unit_sha256_16": "bb1a4f064f6a5006"
+    },
+    {
+     "unit": "mml:aa:s120:n2",
+     "locator": "MML 2.pdf PDF p.87",
+     "note_block_sha256_16": "39c0aa5a32aa8f51"
+    }
+   ],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.120(1)",
+     "both": true
+    },
+    {
+     "type": "REQUIRES_APPROVAL_UNDER",
+     "target": "AA:s.110",
+     "both": true
+    },
+    {
+     "type": "REQUIRES_APPROVAL_UNDER",
+     "target": "AA:s.112",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "50baf492f5e88278"
+  },
+  {
+   "id": "LJ-037",
+   "topic": "SCM without reference or urgency",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "6/6",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.120(2)",
+    "AA:s.120(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s120:n2",
+     "locator": "MML 2.pdf PDF p.87",
+     "note_block_sha256_16": "39c0aa5a32aa8f51"
+    }
+   ],
+   "links": [
+    {
+     "type": "CONSEQUENCE_OF_BREACH_OF",
+     "target": "AA:s.120(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "e90cc9761b5ae2f3"
+  },
+  {
+   "id": "LJ-038",
+   "topic": "Rule 22 proviso and certificate on trying without reference",
+   "kind": "RELATIONSHIP",
+   "modality": "MUST_NOT",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.22(2)",
+    "AR:r.130"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s120:n2",
+     "locator": "MML 2.pdf PDF p.87",
+     "note_block_sha256_16": "39c0aa5a32aa8f51"
+    }
+   ],
+   "links": [
+    {
+     "type": "USES_FORM_FOR",
+     "target": "AA:s.120(2)"
+    },
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AR:r.22(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "1ce7e2027cd3a3a6"
+  },
+  {
+   "id": "LJ-039",
+   "topic": "Offences against the officer holding SCM",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.120(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s120:n2",
+     "locator": "MML 2.pdf PDF p.87",
+     "note_block_sha256_16": "39c0aa5a32aa8f51"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.120(2)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "3a2129e70e526d1f"
+  },
+  {
+   "id": "LJ-040",
+   "topic": "Persons triable by SCM",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.120(3)",
+    "AA:s.120(3)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIV:para12",
+     "locator": "MML 1.doc L00184",
+     "unit_sha256_16": "bb1a4f064f6a5006"
+    },
+    {
+     "unit": "mml:aa:s120:n3",
+     "locator": "MML 2.pdf PDF p.87",
+     "note_block_sha256_16": "39c0aa5a32aa8f51"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "f9902b4e00a6e1c9"
+  },
+  {
+   "id": "LJ-041",
+   "topic": "Meaning of under command for SCM",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.120(3)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s120:n4",
+     "locator": "MML 2.pdf PDF p.87",
+     "note_block_sha256_16": "39c0aa5a32aa8f51"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "1bdab54db3e0b6f5"
+  },
+  {
+   "id": "LJ-042",
+   "topic": "Sentence ceiling of a summary court-martial",
+   "kind": "CONDITION",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.120(4)",
+    "AA:s.120(5)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIV:para12",
+     "locator": "MML 1.doc L00184",
+     "unit_sha256_16": "bb1a4f064f6a5006"
+    },
+    {
+     "unit": "mml:aa:s120:n6",
+     "locator": "MML 2.pdf PDF p.87",
+     "note_block_sha256_16": "39c0aa5a32aa8f51"
+    }
+   ],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.120(1)",
+     "both": false
+    },
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.120(4)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "8a795fa5ab309ed6"
+  },
+  {
+   "id": "LJ-043",
+   "topic": "SCM and offences only officers commit",
+   "kind": "CONDITION",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "STATUTE",
+   "verdict": "FOLLOWS_FROM_STATUTE_TEXT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.45",
+    "AA:s.120(3)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIV:para12",
+     "locator": "MML 1.doc L00184",
+     "unit_sha256_16": "bb1a4f064f6a5006"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "6eedba9d1e1fb091"
+  },
+  {
+   "id": "LJ-044",
+   "topic": "SCM as normal tool versus exception",
+   "kind": "RELATIONSHIP",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s120:n1",
+     "locator": "MML 2.pdf PDF p.87",
+     "note_block_sha256_16": "39c0aa5a32aa8f51"
+    },
+    {
+     "unit": "mml:aa:s120:n2",
+     "locator": "MML 2.pdf PDF p.87",
+     "note_block_sha256_16": "39c0aa5a32aa8f51"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "b3b95f53ffbe39e5"
+  },
+  {
+   "id": "LJ-045",
+   "topic": "Bar on second court-martial for same offence",
+   "kind": "RIGHT",
+   "modality": "MUST_NOT",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "8/8"
+   },
+   "authority_units": [
+    "AA:s.121"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIV:para13",
+     "locator": "MML 1.doc L00187",
+     "unit_sha256_16": "94b62a69859d4540"
+    },
+    {
+     "unit": "mml:aa:s121:n6",
+     "locator": "MML 2.pdf PDF p.88",
+     "note_block_sha256_16": "b535a63c25870b8f"
+    }
+   ],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.118",
+     "both": false
+    },
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.80",
+     "both": false
+    },
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.83",
+     "both": false
+    },
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.84",
+     "both": false
+    },
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.85",
+     "both": false
+    },
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.53(1)(a)",
+     "both": false
+    },
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.118",
+     "both": false
+    },
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.80",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "39b3644b6b659aa3"
+  },
+  {
+   "id": "LJ-046",
+   "topic": "Manual reading that s.121 also bars a criminal-court retrial",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_DIFFERS_FROM_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "3/3",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.121"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s121:n6",
+     "locator": "MML 2.pdf PDF p.88",
+     "note_block_sha256_16": "b535a63c25870b8f"
+    },
+    {
+     "unit": "mml:aa:s121:n3",
+     "locator": "MML 2.pdf PDF p.88",
+     "note_block_sha256_16": "b535a63c25870b8f"
+    }
+   ],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.121",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "1a0e9b06639d7574"
+  },
+  {
+   "id": "LJ-047",
+   "topic": "Criminal procedure double-trial bar",
+   "kind": "RIGHT",
+   "modality": "MUST_NOT",
+   "modality_basis": "STATUTE",
+   "verdict": "LAW_LATER_THAN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "CRPC:s.300(1)",
+    "BNSS:s.337(1)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "11b01c9365e41b07"
+  },
+  {
+   "id": "LJ-048",
+   "topic": "Unconfirmed finding and retrial",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "4/4",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.153",
+    "AA:s.117(4)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIV:para13",
+     "locator": "MML 1.doc L00187",
+     "unit_sha256_16": "94b62a69859d4540"
+    },
+    {
+     "unit": "mml:aa:s121:n1",
+     "locator": "MML 2.pdf PDF p.88",
+     "note_block_sha256_16": "b535a63c25870b8f"
+    }
+   ],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.121"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "f16925f0b0d88ad8"
+  },
+  {
+   "id": "LJ-049",
+   "topic": "Conditions for ordering retrial",
+   "kind": "PROCEDURE_STEP",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIV:para13",
+     "locator": "MML 1.doc L00187",
+     "unit_sha256_16": "94b62a69859d4540"
+    },
+    {
+     "unit": "mml:aa:s121:n1",
+     "locator": "MML 2.pdf PDF p.88",
+     "note_block_sha256_16": "b535a63c25870b8f"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "2356c63c74d44b10"
+  },
+  {
+   "id": "LJ-050",
+   "topic": "Court reduced below the legal minimum",
+   "kind": "CONSEQUENCE",
+   "modality": "MUST",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "3/3"
+   },
+   "authority_units": [
+    "AA:s.117(1)",
+    "AA:s.117(4)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s113:n2",
+     "locator": "MML 2.pdf PDF p.84",
+     "note_block_sha256_16": "5c79b38d4026391c"
+    }
+   ],
+   "links": [
+    {
+     "type": "CONSEQUENCE_OF_BREACH_OF",
+     "target": "AA:s.113",
+     "both": false
+    },
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.121",
+     "both": true
+    },
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AA:s.117(1)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "30dc5a47bf9a8bd1"
+  },
+  {
+   "id": "LJ-051",
+   "topic": "Court not legally constituted: no trial in law",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.113",
+    "AA:s.117(4)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s121:n2",
+     "locator": "MML 2.pdf PDF p.88",
+     "note_block_sha256_16": "b535a63c25870b8f"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "b439fbc87c36cbd9"
+  },
+  {
+   "id": "LJ-052",
+   "topic": "Test of 'same offence'",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.139(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s121:n3",
+     "locator": "MML 2.pdf PDF p.88",
+     "note_block_sha256_16": "b535a63c25870b8f"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.121",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "7eff5b0bb23f2939"
+  },
+  {
+   "id": "LJ-053",
+   "topic": "Retrial: earlier members disqualified",
+   "kind": "PROCEDURE_STEP",
+   "modality": "DEFINES",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.39(2)",
+    "AR:r.39(2)(c)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s121:n5",
+     "locator": "MML 2.pdf PDF p.88",
+     "note_block_sha256_16": "b535a63c25870b8f"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "3789d6a4e7e072b1"
+  },
+  {
+   "id": "LJ-054",
+   "topic": "Section 121 where no prior verdict",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "CONFIRMED_BY_JUDGMENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.121"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d4807c0747e740d4"
+  },
+  {
+   "id": "LJ-055",
+   "topic": "Administrative discharge after summary punishment",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.121"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "97f93cfe8896237d"
+  },
+  {
+   "id": "LJ-056",
+   "topic": "Acquittal within section 121 protection",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.121"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "73a0c58d1b9ffbf1"
+  },
+  {
+   "id": "LJ-057",
+   "topic": "Plea in bar: dismissed charge",
+   "kind": "RIGHT",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.53(1)(a)",
+    "AR:r.22(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIV:para13",
+     "locator": "MML 1.doc L00187",
+     "unit_sha256_16": "94b62a69859d4540"
+    },
+    {
+     "unit": "mml:ar:r53:n2",
+     "locator": "MML 2.pdf PDF p.172",
+     "note_block_sha256_16": "33c14b592ecc02d8"
+    }
+   ],
+   "links": [
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AR:r.22(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "2864c72f0e33e7f4"
+  },
+  {
+   "id": "LJ-058",
+   "topic": "Officers and the dismissed-charge plea",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "3/3",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.22(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r53:n2",
+     "locator": "MML 2.pdf PDF p.172",
+     "note_block_sha256_16": "33c14b592ecc02d8"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "f8ff42ceac99cc90"
+  },
+  {
+   "id": "LJ-059",
+   "topic": "Plea in bar: pardon or condonation",
+   "kind": "RIGHT",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.53(1)(b)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIV:para13",
+     "locator": "MML 1.doc L00187",
+     "unit_sha256_16": "94b62a69859d4540"
+    },
+    {
+     "unit": "mml:ar:r51:n2",
+     "locator": "MML 2.pdf PDF p.171",
+     "note_block_sha256_16": "0905ffecc04d9226"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "c4eaf4edbe0154ce"
+  },
+  {
+   "id": "LJ-060",
+   "topic": "Condonation as a bar to trial",
+   "kind": "CONDITION",
+   "modality": "SHOULD",
+   "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
+   "verdict": "REGULATION_NOT_HELD",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.53(1)(b)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r53:n3",
+     "locator": "MML 2.pdf PDF p.172",
+     "note_block_sha256_16": "33c14b592ecc02d8"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "c2c2200d42bbaa68"
+  },
+  {
+   "id": "LJ-061",
+   "topic": "Recovery of money and condonation",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.53(1)(b)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AR:r.53(1)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d21f0e50420f20a1"
+  },
+  {
+   "id": "LJ-062",
+   "topic": "Three-year bar on commencing a trial by court-martial",
+   "kind": "CONDITION",
+   "modality": "MUST_NOT",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "3/3",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "4/4"
+   },
+   "authority_units": [
+    "AA:s.122(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s122:n1",
+     "locator": "MML 2.pdf PDF p.89",
+     "note_block_sha256_16": "01eae5f2851027c1"
+    },
+    {
+     "unit": "mml:p1:chIV:para14",
+     "locator": "MML 1.doc L00191",
+     "unit_sha256_16": "f21492f2e90a96f0"
+    }
+   ],
+   "links": [
+    {
+     "type": "TIME_LIMIT_FOR",
+     "target": "AA:s.109"
+    },
+    {
+     "type": "TIME_LIMIT_FOR",
+     "target": "AA:s.110"
+    },
+    {
+     "type": "TIME_LIMIT_FOR",
+     "target": "AA:s.112"
+    },
+    {
+     "type": "TIME_LIMIT_FOR",
+     "target": "AA:s.116(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "77761961de434286"
+  },
+  {
+   "id": "LJ-063",
+   "topic": "Start point: date of offence",
+   "kind": "CONDITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.122(1)(a)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIV:para14",
+     "locator": "MML 1.doc L00191",
+     "unit_sha256_16": "f21492f2e90a96f0"
+    },
+    {
+     "unit": "mml:aa:s122:n1",
+     "locator": "MML 2.pdf PDF p.89",
+     "note_block_sha256_16": "01eae5f2851027c1"
+    }
+   ],
+   "links": [
+    {
+     "type": "TIME_LIMIT_FOR",
+     "target": "AA:s.122(1)",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "ea1fe294ab7e4107"
+  },
+  {
+   "id": "LJ-064",
+   "topic": "Start of time: knowledge of the offence",
+   "kind": "CONDITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "LAW_LATER_THAN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "3/3",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.122(1)(b)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s122:n1",
+     "locator": "MML 2.pdf PDF p.89",
+     "note_block_sha256_16": "01eae5f2851027c1"
+    },
+    {
+     "unit": "mml:p1:chIV:para14",
+     "locator": "MML 1.doc L00191",
+     "unit_sha256_16": "f21492f2e90a96f0"
+    },
+    {
+     "unit": "mml:ar:r53:n1",
+     "locator": "MML 2.pdf PDF p.172",
+     "note_block_sha256_16": "33c14b592ecc02d8"
+    }
+   ],
+   "links": [
+    {
+     "type": "TIME_LIMIT_FOR",
+     "target": "AA:s.122(1)",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "4aaf60541c9b2848"
+  },
+  {
+   "id": "LJ-065",
+   "topic": "Start of time: knowledge of the offender's identity",
+   "kind": "CONDITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "LAW_LATER_THAN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.122(1)(c)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s122:n1",
+     "locator": "MML 2.pdf PDF p.89",
+     "note_block_sha256_16": "01eae5f2851027c1"
+    }
+   ],
+   "links": [
+    {
+     "type": "TIME_LIMIT_FOR",
+     "target": "AA:s.122(1)",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "1d902f95a978cb86"
+  },
+  {
+   "id": "LJ-066",
+   "topic": "Person aggrieved and competent authority",
+   "kind": "DEFINITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "3/3",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.122(1)(b)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.122(1)",
+     "both": false
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.122(1)(b)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d9d5439931361c0e"
+  },
+  {
+   "id": "LJ-067",
+   "topic": "Knowledge date versus direction date",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "3/3",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.122(1)(b)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.122(1)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "9a9454902cd938c0"
+  },
+  {
+   "id": "LJ-068",
+   "topic": "Knowledge of natural-person victim",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.122(1)(b)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "217bd4e4f8bdc0cb"
+  },
+  {
+   "id": "LJ-069",
+   "topic": "What degree of knowledge starts time",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "7/7",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.122(1)(b)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "fdf1bc697d742cb9"
+  },
+  {
+   "id": "LJ-070",
+   "topic": "Meaning of 'trial commenced'",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "3/3",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.122(1)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "TIME_LIMIT_FOR",
+     "target": "AA:s.122(1)",
+     "both": false
+    },
+    {
+     "type": "TIME_LIMIT_FOR",
+     "target": "AA:s.123(2)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "5212ff274d46db4c"
+  },
+  {
+   "id": "LJ-071",
+   "topic": "Effect of trial commenced out of time",
+   "kind": "CONSEQUENCE",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "6/6",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.122(1)",
+    "BNSS:s.519"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "CONSEQUENCE_OF_BREACH_OF",
+     "target": "AA:s.122(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "1436eda226d687b3"
+  },
+  {
+   "id": "LJ-072",
+   "topic": "Nature of limitation question and forum",
+   "kind": "PROCEDURE_STEP",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "3/3",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.53(1)(c)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AA:s.122(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "817a8b9daabe12ec"
+  },
+  {
+   "id": "LJ-073",
+   "topic": "Limitation bar and pre-trial stages",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.122(1)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "448d207da92b88fd"
+  },
+  {
+   "id": "LJ-074",
+   "topic": "Offences outside the limitation period",
+   "kind": "EXCEPTION",
+   "modality": "EXEMPTS",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "3/3",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.122(2)",
+    "AA:s.37(e)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIV:para14",
+     "locator": "MML 1.doc L00191",
+     "unit_sha256_16": "f21492f2e90a96f0"
+    },
+    {
+     "unit": "mml:aa:s122:n1",
+     "locator": "MML 2.pdf PDF p.89",
+     "note_block_sha256_16": "01eae5f2851027c1"
+    },
+    {
+     "unit": "mml:aa:s122:n3",
+     "locator": "MML 2.pdf PDF p.89",
+     "note_block_sha256_16": "01eae5f2851027c1"
+    }
+   ],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.122(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "eedbf91175d77175"
+  },
+  {
+   "id": "LJ-075",
+   "topic": "Charge of desertion beyond three years: absence offence limited",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.139(1)",
+    "AA:s.122(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s122:n1",
+     "locator": "MML 2.pdf PDF p.89",
+     "note_block_sha256_16": "01eae5f2851027c1"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "7f74d3987f62a523"
+  },
+  {
+   "id": "LJ-076",
+   "topic": "Exclusions from section 122 period",
+   "kind": "EXCEPTION",
+   "modality": "EXEMPTS",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.122(3)",
+    "AA:s.122(3)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s122:n6",
+     "locator": "MML 2.pdf PDF p.89",
+     "note_block_sha256_16": "01eae5f2851027c1"
+    }
+   ],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.122(1)",
+     "both": false
+    },
+    {
+     "type": "TIME_LIMIT_FOR",
+     "target": "AA:s.122(1)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "cdc95dc55df6b562"
+  },
+  {
+   "id": "LJ-077",
+   "topic": "Court stays and section 122 computation",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.123(2)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "e1b3d9446c587aaf"
+  },
+  {
+   "id": "LJ-078",
+   "topic": "Exemplary service and desertion or enrolment",
+   "kind": "EXCEPTION",
+   "modality": "MUST_NOT",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "3/3",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "3/3",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.122(4)",
+    "AA:s.122(4)",
+    "AA:s.122(4)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIV:para14",
+     "locator": "MML 1.doc L00191",
+     "unit_sha256_16": "f21492f2e90a96f0"
+    },
+    {
+     "unit": "mml:aa:s122:n3",
+     "locator": "MML 2.pdf PDF p.89",
+     "note_block_sha256_16": "01eae5f2851027c1"
+    },
+    {
+     "unit": "mml:aa:s122:n9",
+     "locator": "MML 2.pdf PDF p.89",
+     "note_block_sha256_16": "01eae5f2851027c1"
+    }
+   ],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.122(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "eb8f63e88e937bf1"
+  },
+  {
+   "id": "LJ-079",
+   "topic": "Meaning of exemplary service",
+   "kind": "DEFINITION",
+   "modality": "MAY",
+   "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
+   "verdict": "REGULATION_NOT_HELD",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.122(4)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s122:n3",
+     "locator": "MML 2.pdf PDF p.89",
+     "note_block_sha256_16": "01eae5f2851027c1"
+    },
+    {
+     "unit": "mml:p1:chIV:para14",
+     "locator": "MML 1.doc L00191",
+     "unit_sha256_16": "f21492f2e90a96f0"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "be541db298dbadad"
+  },
+  {
+   "id": "LJ-080",
+   "topic": "Administrative dismissal for fraudulent enrolment",
+   "kind": "RELATIONSHIP",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.20(3)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "0d7a046cf32f77d4"
+  },
+  {
+   "id": "LJ-081",
+   "topic": "Dismissal or removal under s.19 and rule 14 after the period has expired",
+   "kind": "CONSEQUENCE",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "6/6",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d95e62b319a2b0a5"
+  },
+  {
+   "id": "LJ-082",
+   "topic": "Status of Radha Krishan decision",
+   "kind": "RELATIONSHIP",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "4/4",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.122(1)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "5b5a7deb79aa497f"
+  },
+  {
+   "id": "LJ-083",
+   "topic": "Other proceedings after time-barred court-martial",
+   "kind": "CONSEQUENCE",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.122(1)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "49d912bf567cf7db"
+  },
+  {
+   "id": "LJ-084",
+   "topic": "Administrative or pay action after limitation for trial has expired",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "3/3",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.122(1)",
+    "AA:s.90(a)",
+    "AA:s.91(a)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s122:n2",
+     "locator": "MML 2.pdf PDF p.89",
+     "note_block_sha256_16": "01eae5f2851027c1"
+    }
+   ],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.122(1)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "497ea75cc247af58"
+  },
+  {
+   "id": "LJ-085",
+   "topic": "Civil offence barred for court-martial and criminal court limits",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_DIFFERS_FROM_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "4/4",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "CRPC:s.468(1)",
+    "CRPC:s.468(2)(c)",
+    "BNSS:s.514(1)",
+    "BNSS:s.514(2)(c)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s122:n4",
+     "locator": "MML 2.pdf PDF p.89",
+     "note_block_sha256_16": "01eae5f2851027c1"
+    }
+   ],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.122(1)",
+     "both": false
+    },
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AA:s.122(1)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "18c7e69d640cf577"
+  },
+  {
+   "id": "LJ-086",
+   "topic": "Plea in bar: limitation expired",
+   "kind": "RIGHT",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.53(1)(c)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s122:n1",
+     "locator": "MML 2.pdf PDF p.89",
+     "note_block_sha256_16": "01eae5f2851027c1"
+    },
+    {
+     "unit": "mml:ar:r51:n2",
+     "locator": "MML 2.pdf PDF p.171",
+     "note_block_sha256_16": "0905ffecc04d9226"
+    }
+   ],
+   "links": [
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.122(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "f4183a524415d7b0"
+  },
+  {
+   "id": "LJ-087",
+   "topic": "Continuing liability after subjection to the Act has ended",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.123(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s123:n1",
+     "locator": "MML 2.pdf PDF p.90",
+     "note_block_sha256_16": "d1f90d5943f3181c"
+    },
+    {
+     "unit": "mml:p1:chIV:para15",
+     "locator": "MML 1.doc L00194",
+     "unit_sha256_16": "36493b5eef151583"
+    }
+   ],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.2(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "61a680b151a433b7"
+  },
+  {
+   "id": "LJ-088",
+   "topic": "Custody under section 123",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.123(1)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.123(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "c07cf8301ef78975"
+  },
+  {
+   "id": "LJ-089",
+   "topic": "Time limit after leaving the Act",
+   "kind": "CONDITION",
+   "modality": "MUST_NOT",
+   "modality_basis": "STATUTE",
+   "verdict": "LAW_LATER_THAN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.123(2)",
+    "AA:s.123(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIV:para15",
+     "locator": "MML 1.doc L00194",
+     "unit_sha256_16": "36493b5eef151583"
+    },
+    {
+     "unit": "mml:aa:s123:n2",
+     "locator": "MML 2.pdf PDF p.90",
+     "note_block_sha256_16": "d1f90d5943f3181c"
+    }
+   ],
+   "links": [
+    {
+     "type": "TIME_LIMIT_FOR",
+     "target": "AA:s.123(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "165bf0e15da76a80"
+  },
+  {
+   "id": "LJ-090",
+   "topic": "Exclusions from section 123 period",
+   "kind": "EXCEPTION",
+   "modality": "EXEMPTS",
+   "modality_basis": "STATUTE",
+   "verdict": "LAW_LATER_THAN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.123(2)",
+    "AA:s.123(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s123:n2",
+     "locator": "MML 2.pdf PDF p.90",
+     "note_block_sha256_16": "d1f90d5943f3181c"
+    }
+   ],
+   "links": [
+    {
+     "type": "TIME_LIMIT_FOR",
+     "target": "AA:s.123(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "683f97343d9cac41"
+  },
+  {
+   "id": "LJ-091",
+   "topic": "When a section 123 trial commences",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "3/3",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.123(2)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "TIME_LIMIT_FOR",
+     "target": "AA:s.123(2)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d4e82ee066a2892b"
+  },
+  {
+   "id": "LJ-092",
+   "topic": "Exemptions from the s.123(2) limit and criminal-court jurisdiction",
+   "kind": "EXCEPTION",
+   "modality": "EXEMPTS",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.123(2)",
+    "AA:s.123(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s123:n2",
+     "locator": "MML 2.pdf PDF p.90",
+     "note_block_sha256_16": "d1f90d5943f3181c"
+    },
+    {
+     "unit": "mml:p1:chIV:para15",
+     "locator": "MML 1.doc L00194",
+     "unit_sha256_16": "36493b5eef151583"
+    }
+   ],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.123(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "5a156356b8b9bf63"
+  },
+  {
+   "id": "LJ-093",
+   "topic": "Both limits apply to a person who has ceased to be subject",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.123(1)",
+    "AA:s.122(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s123:n2",
+     "locator": "MML 2.pdf PDF p.90",
+     "note_block_sha256_16": "d1f90d5943f3181c"
+    }
+   ],
+   "links": [
+    {
+     "type": "TIME_LIMIT_FOR",
+     "target": "AA:s.122(1)",
+     "both": false
+    },
+    {
+     "type": "TIME_LIMIT_FOR",
+     "target": "AA:s.123(2)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "ed539f49614d9dae"
+  },
+  {
+   "id": "LJ-094",
+   "topic": "Liability not revived on resubjection",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.123(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s123:n2",
+     "locator": "MML 2.pdf PDF p.90",
+     "note_block_sha256_16": "d1f90d5943f3181c"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "f23f6991b037f93e"
+  },
+  {
+   "id": "LJ-095",
+   "topic": "Application of Act during sentence term",
+   "kind": "CONDITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "MANUAL_DIFFERS_FROM_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.123(3)",
+    "AA:s.123(3)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s123:n3",
+     "locator": "MML 2.pdf PDF p.90",
+     "note_block_sha256_16": "d1f90d5943f3181c"
+    }
+   ],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.2(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "063fa2d18e04d8a2"
+  },
+  {
+   "id": "LJ-096",
+   "topic": "Trial for offences while serving sentence",
+   "kind": "CONSEQUENCE",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "STATUTE",
+   "verdict": "FOLLOWS_FROM_STATUTE_TEXT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.123(3)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s123:n3",
+     "locator": "MML 2.pdf PDF p.90",
+     "note_block_sha256_16": "d1f90d5943f3181c"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "6866980941b4fbad"
+  },
+  {
+   "id": "LJ-097",
+   "topic": "Application of Act after death sentence",
+   "kind": "CONDITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.123(4)",
+    "AA:s.123(4)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.2(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "091a210e7971d449"
+  },
+  {
+   "id": "LJ-098",
+   "topic": "Meaning of 'transportation' after IPC repeal",
+   "kind": "RELATIONSHIP",
+   "modality": "INTERPRETS",
+   "modality_basis": "STATUTE",
+   "verdict": "LAW_LATER_THAN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "IPC:s.53A(1)",
+    "AA:s.123(3)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "81c29badf4dfe640"
+  },
+  {
+   "id": "LJ-099",
+   "topic": "Place of trial",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.124"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIV:para16",
+     "locator": "MML 1.doc L00196",
+     "unit_sha256_16": "6c27334bce8618a8"
+    },
+    {
+     "unit": "mml:aa:s124:n2",
+     "locator": "MML 2.pdf PDF p.91",
+     "note_block_sha256_16": "74aeb34032308621"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "3fdc6daabfe1c800"
+  },
+  {
+   "id": "LJ-100",
+   "topic": "Court's inquiry into its legal constitution at assembly",
+   "kind": "DUTY",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "7/7",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "4/4",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.41(1)",
+    "AR:r.41(1)",
+    "AR:r.41(1)",
+    "AR:r.41(1)(a)",
+    "AR:r.41(1)(c)",
+    "AR:r.41(1)(d)",
+    "AR:r.41(1)(b)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r41:n2",
+     "locator": "MML 2.pdf PDF p.165",
+     "note_block_sha256_16": "7b6d812076604a5c"
+    },
+    {
+     "unit": "mml:ar:r41:n4",
+     "locator": "MML 2.pdf PDF p.165",
+     "note_block_sha256_16": "7b6d812076604a5c"
+    },
+    {
+     "unit": "mml:ar:r41:n7",
+     "locator": "MML 2.pdf PDF p.165",
+     "note_block_sha256_16": "7b6d812076604a5c"
+    },
+    {
+     "unit": "mml:ar:r41:n8",
+     "locator": "MML 2.pdf PDF p.165",
+     "note_block_sha256_16": "7b6d812076604a5c"
+    }
+   ],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AA:s.109"
+    },
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AA:s.110"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "53431b33aec989df"
+  },
+  {
+   "id": "LJ-101",
+   "topic": "Judge advocate appointment check",
+   "kind": "DUTY",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.41(2)",
+    "AR:r.41(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r41:n10",
+     "locator": "MML 2.pdf PDF p.165",
+     "note_block_sha256_16": "7b6d812076604a5c"
+    }
+   ],
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AA:s.129",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "b2212d5d9a615694"
+  },
+  {
+   "id": "LJ-102",
+   "topic": "Report on doubtful constitution",
+   "kind": "PROCEDURE_STEP",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.41(3)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "CONSEQUENCE_OF_BREACH_OF",
+     "target": "AR:r.41(1)",
+     "both": false
+    },
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.41(1)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "cfaf7a1a71fab3e7"
+  },
+  {
+   "id": "LJ-103",
+   "topic": "Constitution inquiry in closed court",
+   "kind": "PROCEDURE_STEP",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "3/3",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r41:n1",
+     "locator": "MML 2.pdf PDF p.165",
+     "note_block_sha256_16": "7b6d812076604a5c"
+    },
+    {
+     "unit": "mml:ar:r41:n6",
+     "locator": "MML 2.pdf PDF p.165",
+     "note_block_sha256_16": "7b6d812076604a5c"
+    },
+    {
+     "unit": "mml:ar:r42:n1",
+     "locator": "MML 2.pdf PDF p.165",
+     "note_block_sha256_16": "c01b20583eb08876"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "3bbdf2680313c78d"
+  },
+  {
+   "id": "LJ-104",
+   "topic": "Signature of convening order",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r41:n5",
+     "locator": "MML 2.pdf PDF p.165",
+     "note_block_sha256_16": "7b6d812076604a5c"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "93b0101b9be42192"
+  },
+  {
+   "id": "LJ-105",
+   "topic": "Court's inquiry into amenability and charges",
+   "kind": "DUTY",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "3/3",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "5/5"
+   },
+   "authority_units": [
+    "AR:r.42(1)(a)",
+    "AR:r.42(1)(b)",
+    "AR:r.42(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r42:n2",
+     "locator": "MML 2.pdf PDF p.165",
+     "note_block_sha256_16": "c01b20583eb08876"
+    },
+    {
+     "unit": "mml:ar:r42:n3",
+     "locator": "MML 2.pdf PDF p.165",
+     "note_block_sha256_16": "c01b20583eb08876"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.119",
+     "both": false
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.120(3)",
+     "both": false
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.2(1)",
+     "both": false
+    },
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.41(1)",
+     "both": false
+    },
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.51(1)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "81b33104a14f325d"
+  },
+  {
+   "id": "LJ-106",
+   "topic": "Special plea to general jurisdiction",
+   "kind": "RIGHT",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "4/4"
+   },
+   "authority_units": [
+    "AR:r.51(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r51:n1",
+     "locator": "MML 2.pdf PDF p.171",
+     "note_block_sha256_16": "0905ffecc04d9226"
+    },
+    {
+     "unit": "mml:ar:r51:n2",
+     "locator": "MML 2.pdf PDF p.171",
+     "note_block_sha256_16": "0905ffecc04d9226"
+    }
+   ],
+   "links": [
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.118",
+     "both": false
+    },
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.119",
+     "both": true
+    },
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.120(3)",
+     "both": false
+    },
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.2(1)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "28888497e67c7af1"
+  },
+  {
+   "id": "LJ-107",
+   "topic": "Hearing the special plea",
+   "kind": "PROCEDURE_STEP",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.51(1)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "03db6d8b1f6fab5b"
+  },
+  {
+   "id": "LJ-108",
+   "topic": "Oath for evidence on pleas",
+   "kind": "EVIDENCE_REQUIREMENT",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r51:n3",
+     "locator": "MML 2.pdf PDF p.171",
+     "note_block_sha256_16": "0905ffecc04d9226"
+    },
+    {
+     "unit": "mml:ar:r53:n4",
+     "locator": "MML 2.pdf PDF p.172",
+     "note_block_sha256_16": "33c14b592ecc02d8"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "db058959ba12bcaf"
+  },
+  {
+   "id": "LJ-109",
+   "topic": "Special plea overruled",
+   "kind": "PROCEDURE_STEP",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.51(2)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.51(1)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "3a4f3b3ad8ce68e1"
+  },
+  {
+   "id": "LJ-110",
+   "topic": "Special plea allowed",
+   "kind": "PROCEDURE_STEP",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "3/3",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.51(3)",
+    "AR:r.51(3)",
+    "AR:r.51(3)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r51:n5",
+     "locator": "MML 2.pdf PDF p.171",
+     "note_block_sha256_16": "0905ffecc04d9226"
+    }
+   ],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.153",
+     "both": false
+    },
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.51(1)",
+     "both": true
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "8457d1b695665045"
+  },
+  {
+   "id": "LJ-111",
+   "topic": "Court in doubt on special plea",
+   "kind": "PROCEDURE_STEP",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.51(4)",
+    "AR:r.51(4)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r51:n6",
+     "locator": "MML 2.pdf PDF p.171",
+     "note_block_sha256_16": "0905ffecc04d9226"
+    }
+   ],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.51(1)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "3ce2ec79b195b2c0"
+  },
+  {
+   "id": "LJ-112",
+   "topic": "Confirming officer and a special plea overruled",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.51(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r51:n4",
+     "locator": "MML 2.pdf PDF p.171",
+     "note_block_sha256_16": "0905ffecc04d9226"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "9eedfcbd11d78ba3"
+  },
+  {
+   "id": "LJ-113",
+   "topic": "Timing of jurisdiction objection",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.51(1)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "9996c89f3f9a95e7"
+  },
+  {
+   "id": "LJ-114",
+   "topic": "Recording and hearing plea in bar",
+   "kind": "PROCEDURE_STEP",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.53(2)",
+    "AR:r.53(2)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.53(3)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "4ba23d482d4bf53b"
+  },
+  {
+   "id": "LJ-115",
+   "topic": "Plea in bar found proved",
+   "kind": "PROCEDURE_STEP",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.53(3)",
+    "AR:r.53(3)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.53(2)",
+     "both": true
+    },
+    {
+     "type": "REQUIRES_APPROVAL_UNDER",
+     "target": "AA:s.153",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "4084a2fcc52dd913"
+  },
+  {
+   "id": "LJ-116",
+   "topic": "Plea in bar not confirmed: court may be reassembled",
+   "kind": "CONSEQUENCE",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.53(4)",
+    "AR:r.53(4)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r53:n5",
+     "locator": "MML 2.pdf PDF p.172",
+     "note_block_sha256_16": "33c14b592ecc02d8"
+    }
+   ],
+   "links": [
+    {
+     "type": "CONSEQUENCE_OF_BREACH_OF",
+     "target": "AR:r.53(3)",
+     "both": false
+    },
+    {
+     "type": "REQUIRES_APPROVAL_UNDER",
+     "target": "AA:s.153",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "acf74acedb1fce4f"
+  },
+  {
+   "id": "LJ-117",
+   "topic": "Plea in bar found not proved",
+   "kind": "PROCEDURE_STEP",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.53(5)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r53:n5",
+     "locator": "MML 2.pdf PDF p.172",
+     "note_block_sha256_16": "33c14b592ecc02d8"
+    }
+   ],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AR:r.53(2)",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "b1ab419ae1703964"
+  },
+  {
+   "id": "LJ-118",
+   "topic": "Effect of confirmed plea in bar",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.53(3)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r53:n5",
+     "locator": "MML 2.pdf PDF p.172",
+     "note_block_sha256_16": "33c14b592ecc02d8"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "28d619a97a25444d"
+  },
+  {
+   "id": "LJ-119",
+   "topic": "Pleas at summary court-martial",
+   "kind": "PROCEDURE_STEP",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "3/3"
+   },
+   "authority_units": [
+    "AR:r.114",
+    "AR:r.114"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r114:n1",
+     "locator": "MML 2.pdf PDF p.200",
+     "note_block_sha256_16": "df0c193046eb779b"
+    }
+   ],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AR:r.51(3)",
+     "both": false
+    },
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AR:r.53(3)",
+     "both": false
+    },
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.116",
+     "both": false
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "de650a1f40683c42"
+  },
+  {
+   "id": "LJ-120",
+   "topic": "Special plea at summary general court-martial",
+   "kind": "PROCEDURE_STEP",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.157",
+    "AR:r.164"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r157:n1",
+     "locator": "MML 2.pdf PDF p.215",
+     "note_block_sha256_16": "bf12ddbb5ef3a2f4"
+    }
+   ],
+   "links": [
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.112"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "b3798202280f5038"
+  },
+  {
+   "id": "LJ-121",
+   "topic": "Appeal to Armed Forces Tribunal",
+   "kind": "RIGHT",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "LAW_LATER_THAN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "3/3"
+   },
+   "authority_units": [
+    "AFTA:s.15(1)",
+    "AFTA:s.15(2)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AA:s.118"
+    },
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AA:s.119"
+    },
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AA:s.120(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "ea598295d191732b"
+  },
+  {
+   "id": "LJ-122",
+   "topic": "Supplementary Reserve and Army in India Reserve clauses",
+   "kind": "DEFINITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.2(1)(d)",
+    "AA:s.2(1)(f)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s2:n5",
+     "locator": "MML 2.pdf PDF p.1",
+     "note_block_sha256_16": "66dfd6f6cc72e0c1"
+    },
+    {
+     "unit": "mml:aa:s2:n7",
+     "locator": "MML 2.pdf PDF p.1",
+     "note_block_sha256_16": "66dfd6f6cc72e0c1"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "66ea32ba20b57f5f"
+  },
+  {
+   "id": "LJ-123",
+   "topic": "Reserve officers subject only when ordered on duty",
+   "kind": "CONDITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.2(1)(g)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s2:n8",
+     "locator": "MML 2.pdf PDF p.1",
+     "note_block_sha256_16": "66dfd6f6cc72e0c1"
+    }
+   ],
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AA:s.2(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "f5ecda1485285999"
+  },
+  {
+   "id": "LJ-124",
+   "topic": "Retired regular officers' reserve liability age limits",
+   "kind": "CONDITION",
+   "modality": "SHOULD",
+   "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
+   "verdict": "REGULATION_NOT_HELD",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s2:n8",
+     "locator": "MML 2.pdf PDF p.1",
+     "note_block_sha256_16": "66dfd6f6cc72e0c1"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "f15651d99bca2aa3"
+  },
+  {
+   "id": "LJ-125",
+   "topic": "Personal status conferred on civilian government servants",
+   "kind": "DEFINITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s2:n9",
+     "locator": "MML 2.pdf PDF p.1",
+     "note_block_sha256_16": "66dfd6f6cc72e0c1"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "0adfbd7655e311b3"
+  },
+  {
+   "id": "LJ-126",
+   "topic": "Disciplinary route for civilians under the Act",
+   "kind": "CONSEQUENCE",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s2:n9",
+     "locator": "MML 2.pdf PDF p.1",
+     "note_block_sha256_16": "66dfd6f6cc72e0c1"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d8415f740add6217"
+  },
+  {
+   "id": "LJ-127",
+   "topic": "Unilateral exit from subjection",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.2(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s2:n11",
+     "locator": "MML 2.pdf PDF p.1",
+     "note_block_sha256_16": "66dfd6f6cc72e0c1"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "4e000a9a05804984"
+  },
+  {
+   "id": "LJ-128",
+   "topic": "Dismissal timing where imprisonment is suspended",
+   "kind": "EVIDENCE_REQUIREMENT",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.190(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s2:n12",
+     "locator": "MML 2.pdf PDF p.1",
+     "note_block_sha256_16": "66dfd6f6cc72e0c1"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "a6811d46c2dd108d"
+  },
+  {
+   "id": "LJ-129",
+   "topic": "Active service before embarkation",
+   "kind": "DEFINITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.3(i)(a)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s3:n2",
+     "locator": "MML 2.pdf PDF p.2",
+     "note_block_sha256_16": "aff3ab2be94c61ca"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "f89fe8a6c02312ae"
+  },
+  {
+   "id": "LJ-130",
+   "topic": "Start and end of the line of march",
+   "kind": "DEFINITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.3(i)(b)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s3:n2",
+     "locator": "MML 2.pdf PDF p.2",
+     "note_block_sha256_16": "aff3ab2be94c61ca"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "8272fc3d5a08e27a"
+  },
+  {
+   "id": "LJ-131",
+   "topic": "Occupation continuing after war ends",
+   "kind": "DEFINITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.3(i)(c)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s3:n3",
+     "locator": "MML 2.pdf PDF p.2",
+     "note_block_sha256_16": "aff3ab2be94c61ca"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "b6007f7c8eccd6fe"
+  },
+  {
+   "id": "LJ-132",
+   "topic": "Civil offence and criminal court",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "3/3",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "3/3",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "4/4"
+   },
+   "authority_units": [
+    "AA:s.3(ii)",
+    "AA:s.3(viii)",
+    "AA:s.3(xvii)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s3:n4",
+     "locator": "MML 2.pdf PDF p.2",
+     "note_block_sha256_16": "aff3ab2be94c61ca"
+    },
+    {
+     "unit": "mml:aa:s3:n11",
+     "locator": "MML 2.pdf PDF p.2",
+     "note_block_sha256_16": "aff3ab2be94c61ca"
+    },
+    {
+     "unit": "mml:aa:s3:n20",
+     "locator": "MML 2.pdf PDF p.2",
+     "note_block_sha256_16": "aff3ab2be94c61ca"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.121"
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.122(1)"
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.69"
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.123(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "1c65f26257517d3c"
+  },
+  {
+   "id": "LJ-133",
+   "topic": "Three exceptions to the s.70 bar",
+   "kind": "EXCEPTION",
+   "modality": "EXEMPTS",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "3/3",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.70(a)",
+    "AA:s.70(b)",
+    "AA:s.70(c)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.70"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "f4c480ad2e24f5b6"
+  },
+  {
+   "id": "LJ-134",
+   "topic": "Commanding officer defined by regulation or custom",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.3(v)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s3:n8",
+     "locator": "MML 2.pdf PDF p.2",
+     "note_block_sha256_16": "aff3ab2be94c61ca"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.116(1)"
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.120(3)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "b6aa26a8a5603c12"
+  },
+  {
+   "id": "LJ-135",
+   "topic": "Commanding officer for a unit to which an accused is attached",
+   "kind": "DEFINITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.116(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "3dbf8b4ba39d3a2f"
+  },
+  {
+   "id": "LJ-136",
+   "topic": "Officer includes certain Navy and Air Force officers",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.3(xviii)(f)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s3:n21",
+     "locator": "MML 2.pdf PDF p.2",
+     "note_block_sha256_16": "aff3ab2be94c61ca"
+    },
+    {
+     "unit": "mml:aa:s116:n1",
+     "locator": "MML 2.pdf PDF p.85",
+     "note_block_sha256_16": "40cf8f3efc886b67"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.119"
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.120(3)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "67382da7bb4cf395"
+  },
+  {
+   "id": "LJ-137",
+   "topic": "Commission date for an officer",
+   "kind": "DEFINITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.3(xviii)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s3:n21",
+     "locator": "MML 2.pdf PDF p.2",
+     "note_block_sha256_16": "aff3ab2be94c61ca"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "f79ef4418d399b2a"
+  },
+  {
+   "id": "LJ-138",
+   "topic": "Meaning of regulation includes non-statutory regulation",
+   "kind": "DEFINITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.3(xxii)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s3:n23",
+     "locator": "MML 2.pdf PDF p.2",
+     "note_block_sha256_16": "aff3ab2be94c61ca"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "20a9580e6985626e"
+  },
+  {
+   "id": "LJ-139",
+   "topic": "Cross-reference table of sections by court type",
+   "kind": "RELATIONSHIP",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.114",
+    "AA:s.115"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s108:n1",
+     "locator": "MML 2.pdf PDF p.83",
+     "note_block_sha256_16": "173f6507bf186c03"
+    }
+   ],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AA:s.153"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "f2a199e8777fbd7c"
+  },
+  {
+   "id": "LJ-140",
+   "topic": "Practice of issuing the A-1 warrant",
+   "kind": "PROCEDURE_STEP",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.8(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s109:n1",
+     "locator": "MML 2.pdf PDF p.83",
+     "note_block_sha256_16": "95ec58e537c1496e"
+    }
+   ],
+   "links": [
+    {
+     "type": "PRESCRIBES_FOR",
+     "target": "AA:s.109"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "ba9ce7c709ab589e"
+  },
+  {
+   "id": "LJ-141",
+   "topic": "Devolution of a warrant power to the officer next in command",
+   "kind": "CONDITION",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s109:n3",
+     "locator": "MML 2.pdf PDF p.83",
+     "note_block_sha256_16": "95ec58e537c1496e"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "1964ee0eb20eb8c7"
+  },
+  {
+   "id": "LJ-142",
+   "topic": "Convening officer's territorial command",
+   "kind": "CONDITION",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s109:n4",
+     "locator": "MML 2.pdf PDF p.83",
+     "note_block_sha256_16": "95ec58e537c1496e"
+    }
+   ],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.109"
+    },
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.110"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "8dd50a88afa2692d"
+  },
+  {
+   "id": "LJ-143",
+   "topic": "Prior duty of the convening officer",
+   "kind": "DUTY",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s109:n5",
+     "locator": "MML 2.pdf PDF p.83",
+     "note_block_sha256_16": "95ec58e537c1496e"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d5624b28a6f4e81e"
+  },
+  {
+   "id": "LJ-144",
+   "topic": "Practice of issuing the B-1 warrant",
+   "kind": "PROCEDURE_STEP",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s110:n1",
+     "locator": "MML 2.pdf PDF p.84",
+     "note_block_sha256_16": "2f266b162187e883"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "f3df3c79493bd97e"
+  },
+  {
+   "id": "LJ-145",
+   "topic": "Purpose and offence coverage of summary general court-martial",
+   "kind": "DEFINITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.118"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s112:n1",
+     "locator": "MML 2.pdf PDF p.84",
+     "note_block_sha256_16": "aa2155fa0609b54b"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "14144a4daa686dda"
+  },
+  {
+   "id": "LJ-146",
+   "topic": "Limits imposed by the Commander of the Forces on SGCM convening",
+   "kind": "PROCEDURE_STEP",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s112:n2",
+     "locator": "MML 2.pdf PDF p.84",
+     "note_block_sha256_16": "aa2155fa0609b54b"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d4f5d0e8bbf777c7"
+  },
+  {
+   "id": "LJ-147",
+   "topic": "Commanding officer of troops on ship as convening officer",
+   "kind": "PROCEDURE_STEP",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.112(c)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s112:n3",
+     "locator": "MML 2.pdf PDF p.84",
+     "note_block_sha256_16": "aa2155fa0609b54b"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "fe54c104be4eea70"
+  },
+  {
+   "id": "LJ-148",
+   "topic": "Minimum composition of a district court-martial",
+   "kind": "CONDITION",
+   "modality": "MUST",
+   "modality_basis": "STATUTE",
+   "verdict": "FOLLOWS_FROM_STATUTE_TEXT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.114"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.41(1)(b)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "3a7db09469948c34"
+  },
+  {
+   "id": "LJ-149",
+   "topic": "Minimum composition of a summary general court-martial",
+   "kind": "CONDITION",
+   "modality": "MUST",
+   "modality_basis": "STATUTE",
+   "verdict": "FOLLOWS_FROM_STATUTE_TEXT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.115"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.41(1)(b)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "8351f6babc85f65f"
+  },
+  {
+   "id": "LJ-150",
+   "topic": "Convening below the minimum makes proceedings void",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.113"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s113:n2",
+     "locator": "MML 2.pdf PDF p.84",
+     "note_block_sha256_16": "5c79b38d4026391c"
+    },
+    {
+     "unit": "mml:aa:s113:n3",
+     "locator": "MML 2.pdf PDF p.84",
+     "note_block_sha256_16": "5c79b38d4026391c"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "ed0c6152e9c5d5d9"
+  },
+  {
+   "id": "LJ-151",
+   "topic": "Presiding officer is the senior member",
+   "kind": "PROCEDURE_STEP",
+   "modality": "MUST",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.128"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s113:n6",
+     "locator": "MML 2.pdf PDF p.84",
+     "note_block_sha256_16": "5c79b38d4026391c"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "1a5791d8fa707453"
+  },
+  {
+   "id": "LJ-152",
+   "topic": "Waiting members and adjournment before arraignment",
+   "kind": "PROCEDURE_STEP",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.41(1)(b)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s113:n2",
+     "locator": "MML 2.pdf PDF p.84",
+     "note_block_sha256_16": "5c79b38d4026391c"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "3b945d38c2ed02ca"
+  },
+  {
+   "id": "LJ-153",
+   "topic": "Even number of members and counting of earlier commissions",
+   "kind": "PROCEDURE_STEP",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s113:n2",
+     "locator": "MML 2.pdf PDF p.84",
+     "note_block_sha256_16": "5c79b38d4026391c"
+    },
+    {
+     "unit": "mml:aa:s113:n3",
+     "locator": "MML 2.pdf PDF p.84",
+     "note_block_sha256_16": "5c79b38d4026391c"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "afb28fc832f6cc0c"
+  },
+  {
+   "id": "LJ-154",
+   "topic": "Persons a district court-martial may try",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.119"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIV:para11",
+     "locator": "MML 1.doc L00182",
+     "unit_sha256_16": "17271f03cdbc0cef"
+    },
+    {
+     "unit": "mml:aa:s119:n1",
+     "locator": "MML 2.pdf PDF p.87",
+     "note_block_sha256_16": "3dd9ee726acb3b4e"
+    }
+   ],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.70"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "982026e39bab1883"
+  },
+  {
+   "id": "LJ-155",
+   "topic": "Whether a DCM or SCM can try murder",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "5/5",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.119",
+    "AA:s.119",
+    "IPC:s.302",
+    "BNS:s.103(1)",
+    "AA:s.120(4)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIV:para11",
+     "locator": "MML 1.doc L00182",
+     "unit_sha256_16": "17271f03cdbc0cef"
+    },
+    {
+     "unit": "mml:p1:chIV:para12",
+     "locator": "MML 1.doc L00184",
+     "unit_sha256_16": "bb1a4f064f6a5006"
+    }
+   ],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.119"
+    },
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.120(4)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "b7de56a37b045adb"
+  },
+  {
+   "id": "LJ-156",
+   "topic": "Illegal sentence by a district court-martial",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.163(2)",
+    "AA:s.160(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s119:n1",
+     "locator": "MML 2.pdf PDF p.87",
+     "note_block_sha256_16": "3dd9ee726acb3b4e"
+    }
+   ],
+   "links": [
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AA:s.119"
+    },
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AA:s.153"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "3fcb129800a6c1af"
+  },
+  {
+   "id": "LJ-157",
+   "topic": "No jurisdiction if the attendants are absent",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.116(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s116:n3",
+     "locator": "MML 2.pdf PDF p.85",
+     "note_block_sha256_16": "40cf8f3efc886b67"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "4eb594ba9cdc6b49"
+  },
+  {
+   "id": "LJ-158",
+   "topic": "Medical officer commanding a hospital as commanding officer",
+   "kind": "CONDITION",
+   "modality": "SHOULD",
+   "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
+   "verdict": "REGULATION_NOT_HELD",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s116:n1",
+     "locator": "MML 2.pdf PDF p.85",
+     "note_block_sha256_16": "40cf8f3efc886b67"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "121facc661fed074"
+  },
+  {
+   "id": "LJ-159",
+   "topic": "Navy or Air Force officer as commanding officer",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_STATUTE_SILENT",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.3(xviii)(f)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s116:n1",
+     "locator": "MML 2.pdf PDF p.85",
+     "note_block_sha256_16": "40cf8f3efc886b67"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "c34f8749cb77ff6f"
+  },
+  {
+   "id": "LJ-160",
+   "topic": "Interpreter at a summary court-martial and deserter trials",
+   "kind": "PROCEDURE_STEP",
+   "modality": "MAY",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s116:n4",
+     "locator": "MML 2.pdf PDF p.85",
+     "note_block_sha256_16": "40cf8f3efc886b67"
+    },
+    {
+     "unit": "mml:aa:s116:n5",
+     "locator": "MML 2.pdf PDF p.85",
+     "note_block_sha256_16": "40cf8f3efc886b67"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "6d4e38a8842d02d8"
+  },
+  {
+   "id": "LJ-161",
+   "topic": "Persons a summary court-martial may try",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_DIFFERS_FROM_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.120(3)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s120:n3",
+     "locator": "MML 2.pdf PDF p.87",
+     "note_block_sha256_16": "39c0aa5a32aa8f51"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "034e9aa7b9f00cdb"
+  },
+  {
+   "id": "LJ-162",
+   "topic": "Effect of trying without the s.120(2) reference",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_WIDER_THAN_CITED_AUTHORITY",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "3/3",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.120(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s120:n2",
+     "locator": "MML 2.pdf PDF p.87",
+     "note_block_sha256_16": "39c0aa5a32aa8f51"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "512b1069371f13c7"
+  },
+  {
+   "id": "LJ-163",
+   "topic": "Summary court-martial without reference is without jurisdiction",
+   "kind": "CONSEQUENCE",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "CONSEQUENCE_OF_BREACH_OF",
+     "target": "AA:s.120(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "223d963c1b1a7c08"
+  },
+  {
+   "id": "LJ-164",
+   "topic": "Recorded reasons for convening a summary court-martial",
+   "kind": "DUTY",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "4/4",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AA:s.116(1)"
+    },
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.120(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "ee7f86ad84113ac1"
+  },
+  {
+   "id": "LJ-165",
+   "topic": "Offences within summary court-martial jurisdiction beyond ss.34, 37, 69",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.120(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "0cdca352320a4fcc"
+  },
+  {
+   "id": "LJ-166",
+   "topic": "Advice to commanding officers on use of summary court-martial",
+   "kind": "PROCEDURE_STEP",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s120:n1",
+     "locator": "MML 2.pdf PDF p.87",
+     "note_block_sha256_16": "39c0aa5a32aa8f51"
+    },
+    {
+     "unit": "mml:aa:s120:n2",
+     "locator": "MML 2.pdf PDF p.87",
+     "note_block_sha256_16": "39c0aa5a32aa8f51"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "3aff99c8d047fcbd"
+  },
+  {
+   "id": "LJ-167",
+   "topic": "Officer holding summary court-martial and evidence",
+   "kind": "PROCEDURE_STEP",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s120:n2",
+     "locator": "MML 2.pdf PDF p.87",
+     "note_block_sha256_16": "39c0aa5a32aa8f51"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "679a370a02f61047"
+  },
+  {
+   "id": "LJ-168",
+   "topic": "Successive trial by criminal court after court-martial under s.127 (omitted)",
+   "kind": "CONSEQUENCE",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "STATUTE",
+   "verdict": "LAW_LATER_THAN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "4/4",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.127"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s121:n6",
+     "locator": "MML 2.pdf PDF p.88",
+     "note_block_sha256_16": "b535a63c25870b8f"
+    }
+   ],
+   "links": [
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AA:s.121"
+    },
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.121"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "5327d06e810d3bba"
+  },
+  {
+   "id": "LJ-169",
+   "topic": "Dealt with summarily counts as a bar",
+   "kind": "PROCEDURE_STEP",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.53(1)(a)",
+    "AR:r.53(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s121:n7",
+     "locator": "MML 2.pdf PDF p.88",
+     "note_block_sha256_16": "b535a63c25870b8f"
+    },
+    {
+     "unit": "mml:p1:chIV:para13",
+     "locator": "MML 1.doc L00187",
+     "unit_sha256_16": "94b62a69859d4540"
+    }
+   ],
+   "links": [
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.121"
+    },
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.53(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "8c020370e72f8ef3"
+  },
+  {
+   "id": "LJ-170",
+   "topic": "Unconfirmed finding is not an acquittal or conviction",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.153",
+    "AA:s.117(4)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s121:n1",
+     "locator": "MML 2.pdf PDF p.88",
+     "note_block_sha256_16": "b535a63c25870b8f"
+    },
+    {
+     "unit": "mml:p1:chIV:para13",
+     "locator": "MML 1.doc L00187",
+     "unit_sha256_16": "94b62a69859d4540"
+    }
+   ],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.121"
+    },
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AA:s.153"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "25e20c86af4734e7"
+  },
+  {
+   "id": "LJ-171",
+   "topic": "Manual limits on retrial: consultation, sanction, punishment, membership",
+   "kind": "CONSEQUENCE",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "4/4",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:p1:chIV:para13",
+     "locator": "MML 1.doc L00187",
+     "unit_sha256_16": "94b62a69859d4540"
+    },
+    {
+     "unit": "mml:aa:s121:n1",
+     "locator": "MML 2.pdf PDF p.88",
+     "note_block_sha256_16": "b535a63c25870b8f"
+    },
+    {
+     "unit": "mml:aa:s121:n4",
+     "locator": "MML 2.pdf PDF p.88",
+     "note_block_sha256_16": "b535a63c25870b8f"
+    },
+    {
+     "unit": "mml:aa:s121:n5",
+     "locator": "MML 2.pdf PDF p.88",
+     "note_block_sha256_16": "b535a63c25870b8f"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "4e0e3d7f195a0c82"
+  },
+  {
+   "id": "LJ-172",
+   "topic": "Quashed after confirmation for a trial defect is still a trial",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s121:n2",
+     "locator": "MML 2.pdf PDF p.88",
+     "note_block_sha256_16": "b535a63c25870b8f"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "7839a437ad450054"
+  },
+  {
+   "id": "LJ-173",
+   "topic": "Fundamental right against double jeopardy and s.121",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s121:n3",
+     "locator": "MML 2.pdf PDF p.88",
+     "note_block_sha256_16": "b535a63c25870b8f"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.121"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "2be17d74dd797d58"
+  },
+  {
+   "id": "LJ-174",
+   "topic": "Court of inquiry or commanding officer's inquiry is not a prior trial",
+   "kind": "CONDITION",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r53:n2",
+     "locator": "MML 2.pdf PDF p.172",
+     "note_block_sha256_16": "33c14b592ecc02d8"
+    }
+   ],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AR:r.53(1)(a)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "0b40fed1ea1d741c"
+  },
+  {
+   "id": "LJ-175",
+   "topic": "Rule 53 note on limitation misses the 1992 knowledge starts",
+   "kind": "RELATIONSHIP",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "LAW_LATER_THAN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "3/3",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.122(1)(b)",
+    "AA:s.122(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r53:n1",
+     "locator": "MML 2.pdf PDF p.172",
+     "note_block_sha256_16": "33c14b592ecc02d8"
+    },
+    {
+     "unit": "mml:ar:r51:n2",
+     "locator": "MML 2.pdf PDF p.171",
+     "note_block_sha256_16": "0905ffecc04d9226"
+    },
+    {
+     "unit": "mml:p1:chIV:para14",
+     "locator": "MML 1.doc L00191",
+     "unit_sha256_16": "f21492f2e90a96f0"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AR:r.53(1)(c)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "327cc351e2528c25"
+  },
+  {
+   "id": "LJ-176",
+   "topic": "Number of members and minimum under r.41(1)(b)",
+   "kind": "DUTY",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AR:r.41(1)(b)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r41:n7",
+     "locator": "MML 2.pdf PDF p.165",
+     "note_block_sha256_16": "7b6d812076604a5c"
+    }
+   ],
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AA:s.113"
+    },
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AA:s.117(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "2636e76797dc3ca4"
+  },
+  {
+   "id": "LJ-177",
+   "topic": "Failure at the r.42 inquiry: report to convening authority",
+   "kind": "PROCEDURE_STEP",
+   "modality": "MUST",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.42(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r42:n1",
+     "locator": "MML 2.pdf PDF p.165",
+     "note_block_sha256_16": "c01b20583eb08876"
+    }
+   ],
+   "links": [
+    {
+     "type": "CONSEQUENCE_OF_BREACH_OF",
+     "target": "AR:r.42(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "f604a8079389b3ae"
+  },
+  {
+   "id": "LJ-178",
+   "topic": "Defects in the convening order",
+   "kind": "CONDITION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AR:r.41(1)(a)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r41:n3",
+     "locator": "MML 2.pdf PDF p.165",
+     "note_block_sha256_16": "7b6d812076604a5c"
+    },
+    {
+     "unit": "mml:ar:r41:n5",
+     "locator": "MML 2.pdf PDF p.165",
+     "note_block_sha256_16": "7b6d812076604a5c"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "ec0622e253469a41"
+  },
+  {
+   "id": "LJ-179",
+   "topic": "Court of inquiry certificate at assembly",
+   "kind": "PROCEDURE_STEP",
+   "modality": "SHOULD",
+   "modality_basis": "MANUAL_ADVICE",
+   "verdict": "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r41:n9",
+     "locator": "MML 2.pdf PDF p.165",
+     "note_block_sha256_16": "7b6d812076604a5c"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "c4ebca6aa1a58042"
+  },
+  {
+   "id": "LJ-180",
+   "topic": "Meaning of 'the person aggrieved' in s.122(1)(b)",
+   "kind": "CONDITION",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "5/5",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.122(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "60c5395f9949aaa6"
+  },
+  {
+   "id": "LJ-181",
+   "topic": "Court of inquiry findings do not postpone knowledge",
+   "kind": "CONDITION",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "3/3",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.122(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "c59791f60f537983"
+  },
+  {
+   "id": "LJ-182",
+   "topic": "No extension of time; trial after limitation is illegal",
+   "kind": "CONDITION",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "CONSEQUENCE_OF_BREACH_OF",
+     "target": "AA:s.122(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "19828663dd18aada"
+  },
+  {
+   "id": "LJ-183",
+   "topic": "Time before convening spent on rule 22 hearings still counts",
+   "kind": "CONDITION",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "TIME_LIMIT_FOR",
+     "target": "AA:s.122(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "27d671beb2dbbbd6"
+  },
+  {
+   "id": "LJ-184",
+   "topic": "Court-martial alone decides whether the bar applies",
+   "kind": "CONDITION",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "3/3",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "97f1a98186961bcc"
+  },
+  {
+   "id": "LJ-185",
+   "topic": "Desertion on active service and s.37 offences remain triable at any time",
+   "kind": "EXCEPTION",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.122(2)",
+    "AA:s.122(4)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s122:n3",
+     "locator": "MML 2.pdf PDF p.89",
+     "note_block_sha256_16": "01eae5f2851027c1"
+    }
+   ],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.37"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "e69c457da13399a4"
+  },
+  {
+   "id": "LJ-186",
+   "topic": "Wrongly confirmed time-barred finding may be substituted",
+   "kind": "CONSEQUENCE",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.163(1)",
+    "AA:s.163(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s122:n1",
+     "locator": "MML 2.pdf PDF p.89",
+     "note_block_sha256_16": "01eae5f2851027c1"
+    }
+   ],
+   "links": [
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AA:s.122(1)"
+    },
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.163"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "7c9f200a20b67799"
+  },
+  {
+   "id": "LJ-187",
+   "topic": "Counsel's argument that limitation implies no s.19 action",
+   "kind": "CONSEQUENCE",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AA:s.19"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "e472fa0b5eec597e"
+  },
+  {
+   "id": "LJ-188",
+   "topic": "Fresh court-martial where action under rule 14 was used instead",
+   "kind": "CONSEQUENCE",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AA:s.153"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "d08e3a6646db5253"
+  },
+  {
+   "id": "LJ-189",
+   "topic": "Pension forfeiture for desertion and fraudulent enrolment",
+   "kind": "RELATIONSHIP",
+   "modality": "SHOULD",
+   "modality_basis": "CUSTOM_OR_UNAUTHENTICATED_REGULATION",
+   "verdict": "REGULATION_NOT_HELD",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s122:n5",
+     "locator": "MML 2.pdf PDF p.89",
+     "note_block_sha256_16": "01eae5f2851027c1"
+    }
+   ],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "57af648bd6f25bb6"
+  },
+  {
+   "id": "LJ-190",
+   "topic": "Military custody under s.123(1) is discretionary",
+   "kind": "CONDITION",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.123(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "49a1c93c8425c51f"
+  },
+  {
+   "id": "LJ-191",
+   "topic": "Absconding and the maxim against profiting from one's own wrong",
+   "kind": "CONSEQUENCE",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.123(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "0138452966751946"
+  },
+  {
+   "id": "LJ-192",
+   "topic": "Choice between criminal court and court-martial",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AA:s.125",
+    "AA:s.125"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "b33ab6d3d60d8311"
+  },
+  {
+   "id": "LJ-193",
+   "topic": "Criminal court may require delivery of the offender",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.126(1)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.125"
+    },
+    {
+     "type": "REQUIRES_APPROVAL_UNDER",
+     "target": "AA:s.126(2)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "a8182971c4695913"
+  },
+  {
+   "id": "LJ-194",
+   "topic": "Officer must comply or refer to the Central Government",
+   "kind": "DUTY",
+   "modality": "MUST",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "2/2",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.126(2)",
+    "AA:s.126(2)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "NEXT_STEP_AFTER",
+     "target": "AA:s.126(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "ffb666229969f31d"
+  },
+  {
+   "id": "LJ-195",
+   "topic": "Single forum: simultaneous trials not contemplated",
+   "kind": "CONSEQUENCE",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "LIMITS_POWER_UNDER",
+     "target": "AA:s.125"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "6694ca4278c9b227"
+  },
+  {
+   "id": "LJ-196",
+   "topic": "Concurrent jurisdiction not excluded by the Act",
+   "kind": "CONSEQUENCE",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "1/1",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.125"
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.126"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "c6fdf9e8e4db0d72"
+  },
+  {
+   "id": "LJ-197",
+   "topic": "Magistrate must hand over to the commanding officer in proper cases (BNSS s.521)",
+   "kind": "CONSEQUENCE",
+   "modality": "MUST",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "3/3",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "BNSS:s.521(1)",
+    "BNSS:s.521(1)",
+    "BNSS:s.521(1)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "f837e2fad7d8ef56"
+  },
+  {
+   "id": "LJ-198",
+   "topic": "Tribunal may substitute findings or reduce sentences",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "3/3",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "0/0"
+   },
+   "authority_units": [
+    "AFTA:s.15(6)(a)",
+    "AFTA:s.15(6)(a)",
+    "AFTA:s.15(6)(a)"
+   ],
+   "manual_locators": [],
+   "links": [],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "8c4aebe8340111b8"
+  },
+  {
+   "id": "LJ-199",
+   "topic": "Earlier view: expiry of limitation also barred action under rule 14",
+   "kind": "CONSEQUENCE",
+   "modality": "CONSEQUENCE",
+   "modality_basis": "JUDGMENT",
+   "verdict": "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "0/0",
+    "J_judgment_quotes": "2/2",
+    "J_court_own_reasoning": "NOT_MACHINE_CHECKED",
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "REMEDY_AGAINST",
+     "target": "AA:s.19"
+    },
+    {
+     "type": "EXCEPTION_TO",
+     "target": "AA:s.122(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "70b0c7955cc18f64"
+  },
+  {
+   "id": "LJ-200",
+   "topic": "Detailing members by name or by rank and unit",
+   "kind": "PROCEDURE_STEP",
+   "modality": "INTERPRETS",
+   "modality_basis": "MANUAL_COMMENTARY",
+   "verdict": "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.41(1)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s113:n6",
+     "locator": "MML 2.pdf PDF p.84",
+     "note_block_sha256_16": "5c79b38d4026391c"
+    }
+   ],
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.41(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "1ad1f93061749a53"
+  },
+  {
+   "id": "LJ-201",
+   "topic": "Who may convene a summary general court-martial",
+   "kind": "POWER",
+   "modality": "MAY",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "5/5",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.112",
+    "AA:s.112(a)",
+    "AA:s.112(a)",
+    "AA:s.112(b)",
+    "AA:s.112(c)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s112:n1",
+     "locator": "MML 2.pdf PDF p.84",
+     "note_block_sha256_16": "aa2155fa0609b54b"
+    }
+   ],
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AR:r.41(1)(a)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "ce9652af23c10e8e"
+  },
+  {
+   "id": "LJ-202",
+   "topic": "Attendance at a summary court-martial",
+   "kind": "DUTY",
+   "modality": "MUST",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "1/1",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "1/1",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AA:s.116(2)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:aa:s116:n3",
+     "locator": "MML 2.pdf PDF p.85",
+     "note_block_sha256_16": "40cf8f3efc886b67"
+    }
+   ],
+   "links": [
+    {
+     "type": "PRECONDITION_OF",
+     "target": "AA:s.116(1)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "92a468b97d6f2ce7"
+  },
+  {
+   "id": "LJ-203",
+   "topic": "Plea in bar: previous conviction or acquittal",
+   "kind": "RIGHT",
+   "modality": "MAY",
+   "modality_basis": "RULE",
+   "verdict": "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "3/3",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "2/2",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "1/1"
+   },
+   "authority_units": [
+    "AR:r.53(1)",
+    "AR:r.53(1)",
+    "AR:r.53(1)(a)"
+   ],
+   "manual_locators": [
+    {
+     "unit": "mml:ar:r53:n1",
+     "locator": "MML 2.pdf PDF p.172",
+     "note_block_sha256_16": "33c14b592ecc02d8"
+    },
+    {
+     "unit": "mml:p1:chIV:para13",
+     "locator": "MML 1.doc L00187",
+     "unit_sha256_16": "94b62a69859d4540"
+    }
+   ],
+   "links": [
+    {
+     "type": "SAFEGUARD_IN",
+     "target": "AA:s.121"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "37ad53f1d288585d"
+  },
+  {
+   "id": "LJ-204",
+   "topic": "Definition of warrant officer",
+   "kind": "DEFINITION",
+   "modality": "DEFINES",
+   "modality_basis": "STATUTE",
+   "verdict": "CONFIRMED_BY_STATUTE",
+   "checks": {
+    "S_shape": true,
+    "Q_quotes": "3/3",
+    "J_judgment_quotes": "0/0",
+    "J_court_own_reasoning": null,
+    "M_manual_anchors": "0/0",
+    "D_modality_discipline": true,
+    "V_verdict_vocabulary": true,
+    "W_no_manual_wording": true,
+    "L_links": "2/2"
+   },
+   "authority_units": [
+    "AA:s.3(xxiv)",
+    "AA:s.3(xxiv)",
+    "AA:s.3(xxiv)"
+   ],
+   "manual_locators": [],
+   "links": [
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.119"
+    },
+    {
+     "type": "DEFINES_TERM_USED_IN",
+     "target": "AA:s.120(3)"
+    }
+   ],
+   "failures": [],
+   "pass": true,
+   "statement_sha256_16": "5223020c3190cb06"
+  }
+ ]
+}
