@@ -29,6 +29,18 @@ V7 = {
     "files": ["records.jsonl", "pages.jsonl.gz", "portable-manifest.json", "source-manifest.json"],
 }
 RESEARCH = [{"path": "legal_knowledge/reference_data/abbreviations/v1.0/army_abbreviations_versioned_union_v1.0.json", "as": "abbreviations"}]
+_HEX = set("0123456789abcdef")
+
+
+def parse_transport_arg(arg: str, default_revision: str) -> tuple[Path, str]:
+    """`FILE` or `FILE@REVISION`: a successor generation's receipts archive may live at a later HF commit than the
+    canonical pin. REVISION must be a full 40-hex commit id (no branch names: the plan pins, it does not follow)."""
+    if "@" in arg:
+        f, rev = arg.rsplit("@", 1)
+        if len(rev) != 40 or not set(rev) <= _HEX:
+            raise SystemExit(f"{arg}: the transport revision must be a full 40-hex commit id")
+        return Path(f), rev
+    return Path(arg), default_revision
 
 
 def main() -> int:
@@ -43,9 +55,9 @@ def main() -> int:
     ap.add_argument("--manifest-sha256", nargs=2, action="append", metavar=("PATH", "SHA256"), default=[])
     ap.add_argument("--manifest-addition", nargs=2, action="append", metavar=("PATH", "SHA256"), default=[],
                     help="a data/manifest_additions/<name>_manifest.csv or _raw_manifest.csv the adapter reads (pinned)")
-    ap.add_argument("--receipts-transport", type=Path, action="append", default=[],
+    ap.add_argument("--receipts-transport", action="append", default=[], metavar="FILE[@REVISION]",
                     help="a git-held HF_TRANSPORT_<batch>.json: the producer generation's receipts are read from its archive "
-                         "at --revision (receipts_transport; contract 2.1 unchanged)")
+                         "at REVISION (a full 40-hex HF commit; default --revision) (receipts_transport; contract 2.1 unchanged)")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     if sum(map(bool, (a.sample, a.population, a.doc_ids))) != 1:
@@ -86,12 +98,13 @@ def main() -> int:
         plan["canonical"]["manifest_additions"] = dict(sorted((p, s) for p, s in a.manifest_addition))
     if a.receipts_transport:
         plan["producer_generation_transport"] = []
-        for f in a.receipts_transport:
+        for arg in a.receipts_transport:
+            f, t_rev = parse_transport_arg(arg, revision)
             t = json.loads(f.read_text(encoding="utf-8"))
             if t.get("record_kind") != "v3_streamA_hf_receipts_transport" or t.get("contract_unchanged") is not True:
                 raise SystemExit(f"{f}: not a receipts transport manifest")
             plan["producer_generation_transport"].append({
-                "corpus_generation_id": t["corpus_generation_id"], "hf_repo": HF_REPO, "hf_revision": revision,
+                "corpus_generation_id": t["corpus_generation_id"], "hf_repo": HF_REPO, "hf_revision": t_rev,
                 "archive_path": t["archive_path"], "archive_sha256": t["archive_sha256"],
                 "receipt_list_path": t["receipt_list_path"], "receipt_list_sha256": t["receipt_list_sha256"],
                 "receipt_count": t["receipt_count"], "transport_manifest": f.resolve().relative_to(REPO).as_posix()})
