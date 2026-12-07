@@ -2,8 +2,8 @@
  "note": "RESEARCH CANDIDATES, Git copy. Not legal advice, not legally reviewed, not authoritative. Statements appear only where they restate quoted public law; all manual-derived statements, notes and review-item wording are held in the private store and represented here by topic label and hash.",
  "stage": "HEARING_OF_CHARGE_AND_SUMMARY_OF_EVIDENCE",
  "format": 2,
- "revision": 2,
- "private_file_sha256_16": "41e7eebd278cc3e1",
+ "revision": 3,
+ "private_file_sha256_16": "1f863a7d5d3e4bf9",
  "candidates": [
   {
    "id": "HC-001",
@@ -72,8 +72,16 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
-   "ai_review_flags": []
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "C1_sonnet_clean_pass",
+     "defect": "CONDITION_OR_SCOPE",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "e89c3f19f43d8a71"
+    }
+   ]
   },
   {
    "id": "HC-003",
@@ -388,7 +396,7 @@
      "LAW_LATER_THAN_MANUAL"
     ]
    },
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
    "ai_review_flags": []
   },
   {
@@ -697,8 +705,16 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
-   "ai_review_flags": []
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "C1_sonnet_clean_pass",
+     "defect": "CONDITION_OR_SCOPE",
+     "severity": "HIGH",
+     "confidence": "HIGH",
+     "explanation_sha256_16": "bf8ea26360fc9284"
+    }
+   ]
   },
   {
    "id": "HC-016",
@@ -906,8 +922,16 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
-   "ai_review_flags": []
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "C1_sonnet_clean_pass",
+     "defect": "CONDITION_OR_SCOPE",
+     "severity": "LOW",
+     "confidence": "HIGH",
+     "explanation_sha256_16": "1912462eec962265"
+    }
+   ]
   },
   {
    "id": "HC-020",
@@ -1045,8 +1069,23 @@
    ],
    "extractors": 1,
    "extractor_disagreement": null,
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
-   "ai_review_flags": []
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "C1_sonnet_clean_pass",
+     "defect": "JUDGMENT_EFFECT",
+     "severity": "MEDIUM",
+     "confidence": "LOW",
+     "explanation_sha256_16": "d966d729fbe6351c"
+    },
+    {
+     "reviewer": "C1_sonnet_clean_pass",
+     "defect": "CONDITION_OR_SCOPE",
+     "severity": "MEDIUM",
+     "confidence": "HIGH",
+     "explanation_sha256_16": "fc3d047a1abd4ec2"
+    }
+   ]
   },
   {
    "id": "HC-023",
@@ -1178,8 +1217,23 @@
      "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE"
     ]
    },
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
-   "ai_review_flags": []
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "C1_sonnet_clean_pass",
+     "defect": "VERDICT",
+     "severity": "MEDIUM",
+     "confidence": "HIGH",
+     "explanation_sha256_16": "0d698945adf25a01"
+    },
+    {
+     "reviewer": "C1_sonnet_clean_pass",
+     "defect": "NUMBER_OR_TIME",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "ce50a899a13aefc6"
+    }
+   ]
   },
   {
    "id": "HC-026",
@@ -1340,7 +1394,7 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
    "ai_review_flags": []
   },
   {
@@ -1381,8 +1435,16 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
-   "ai_review_flags": []
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "C1_sonnet_clean_pass",
+     "defect": "CONDITION_OR_SCOPE",
+     "severity": "HIGH",
+     "confidence": "HIGH",
+     "explanation_sha256_16": "a3f0ccdc22c39edc"
+    }
+   ]
   },
   {
    "id": "HC-031",
@@ -1523,8 +1585,16 @@
    ],
    "extractors": 1,
    "extractor_disagreement": null,
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
-   "ai_review_flags": []
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "C1_sonnet_clean_pass",
+     "defect": "ACTOR",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "402be4302e34a891"
+    }
+   ]
   },
   {
    "id": "HC-034",
@@ -1609,8 +1679,16 @@
      "MANUAL_INTERPRETATION_STATUTE_SILENT"
     ]
    },
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
-   "ai_review_flags": []
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "C1_sonnet_clean_pass",
+     "defect": "CONDITION_OR_SCOPE",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "23b0850835389850"
+    }
+   ]
   },
   {
    "id": "HC-036",
@@ -1741,8 +1819,16 @@
      "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE"
     ]
    },
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
-   "ai_review_flags": []
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "C1_sonnet_clean_pass",
+     "defect": "BASIS",
+     "severity": "MEDIUM",
+     "confidence": "HIGH",
+     "explanation_sha256_16": "181c23b673eacee7"
+    }
+   ]
   },
   {
    "id": "HC-039",
@@ -1849,8 +1935,16 @@
      "LAW_LATER_THAN_MANUAL"
     ]
    },
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
-   "ai_review_flags": []
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "C1_sonnet_clean_pass",
+     "defect": "JUDGMENT_EFFECT",
+     "severity": "MEDIUM",
+     "confidence": "HIGH",
+     "explanation_sha256_16": "4258412c1b68b6d8"
+    }
+   ]
   },
   {
    "id": "HC-041",
@@ -1980,8 +2074,16 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
-   "ai_review_flags": []
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "C1_sonnet_clean_pass",
+     "defect": "POLARITY",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "128c8fe25c11b2ac"
+    }
+   ]
   },
   {
    "id": "HC-044",
@@ -2044,8 +2146,16 @@
    ],
    "extractors": 1,
    "extractor_disagreement": null,
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
-   "ai_review_flags": []
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "C1_sonnet_clean_pass",
+     "defect": "CONDITION_OR_SCOPE",
+     "severity": "MEDIUM",
+     "confidence": "HIGH",
+     "explanation_sha256_16": "473cc52a7f1a90a0"
+    }
+   ]
   },
   {
    "id": "HC-046",
@@ -2104,7 +2214,7 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
    "ai_review_flags": []
   },
   {
@@ -2181,8 +2291,16 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
-   "ai_review_flags": []
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "C1_sonnet_clean_pass",
+     "defect": "JUDGMENT_EFFECT",
+     "severity": "MEDIUM",
+     "confidence": "HIGH",
+     "explanation_sha256_16": "258c7a133cfb0593"
+    }
+   ]
   },
   {
    "id": "HC-050",
@@ -2523,7 +2641,7 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
    "ai_review_flags": []
   },
   {
@@ -2643,8 +2761,16 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
-   "ai_review_flags": []
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "C1_sonnet_clean_pass",
+     "defect": "CONTRADICTING_LAW_IGNORED",
+     "severity": "MEDIUM",
+     "confidence": "LOW",
+     "explanation_sha256_16": "623636904d4cc486"
+    }
+   ]
   },
   {
    "id": "HC-060",
@@ -2764,7 +2890,7 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
    "ai_review_flags": []
   },
   {
@@ -2833,7 +2959,7 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
    "ai_review_flags": []
   },
   {
@@ -2946,7 +3072,7 @@
      "MANUAL_INTERPRETATION_STATUTE_SILENT"
     ]
    },
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
    "ai_review_flags": []
   },
   {
@@ -3045,8 +3171,16 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
-   "ai_review_flags": []
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "C1_sonnet_clean_pass",
+     "defect": "JUDGMENT_EFFECT",
+     "severity": "LOW",
+     "confidence": "HIGH",
+     "explanation_sha256_16": "b605d057206e9596"
+    }
+   ]
   },
   {
    "id": "HC-070",
@@ -3204,7 +3338,7 @@
    ],
    "extractors": 1,
    "extractor_disagreement": null,
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
    "ai_review_flags": []
   },
   {
@@ -3305,7 +3439,7 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
    "ai_review_flags": []
   },
   {
@@ -3707,8 +3841,23 @@
    ],
    "extractors": 2,
    "extractor_disagreement": null,
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
-   "ai_review_flags": []
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "C1_sonnet_clean_pass",
+     "defect": "MODALITY",
+     "severity": "MEDIUM",
+     "confidence": "HIGH",
+     "explanation_sha256_16": "a9ddf1f1c742ac75"
+    },
+    {
+     "reviewer": "C1_sonnet_clean_pass",
+     "defect": "ACTOR",
+     "severity": "LOW",
+     "confidence": "MEDIUM",
+     "explanation_sha256_16": "508b674ec1a43d67"
+    }
+   ]
   },
   {
    "id": "HC-086",
@@ -3825,7 +3974,7 @@
    ],
    "extractors": 1,
    "extractor_disagreement": null,
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
    "ai_review_flags": []
   },
   {
@@ -3858,7 +4007,7 @@
    ],
    "extractors": 1,
    "extractor_disagreement": null,
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
+   "ai_review_status": "NO_FLAG_RAISED_NOT_A_FINDING_OF_CORRECTNESS",
    "ai_review_flags": []
   },
   {
@@ -4278,8 +4427,16 @@
    ],
    "extractors": 1,
    "extractor_disagreement": null,
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
-   "ai_review_flags": []
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "C1_sonnet_clean_pass",
+     "defect": "CONDITION_OR_SCOPE",
+     "severity": "LOW",
+     "confidence": "HIGH",
+     "explanation_sha256_16": "682e6d5ca869004e"
+    }
+   ]
   },
   {
    "id": "HC-100",
@@ -4427,8 +4584,16 @@
    ],
    "extractors": 1,
    "extractor_disagreement": null,
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
-   "ai_review_flags": []
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "C1_sonnet_clean_pass",
+     "defect": "MODALITY",
+     "severity": "MEDIUM",
+     "confidence": "HIGH",
+     "explanation_sha256_16": "d075ec40b24d2cba"
+    }
+   ]
   },
   {
    "id": "HC-104",
@@ -4690,8 +4855,23 @@
    ],
    "extractors": 1,
    "extractor_disagreement": null,
-   "ai_review_status": "NOT_REVIEWED_CLEAN_COPY_WAS_SEEDED_IN_EXPERIMENT",
-   "ai_review_flags": []
+   "ai_review_status": "FLAGGED_OPEN",
+   "ai_review_flags": [
+    {
+     "reviewer": "C1_sonnet_clean_pass",
+     "defect": "JUDGMENT_EFFECT",
+     "severity": "MEDIUM",
+     "confidence": "HIGH",
+     "explanation_sha256_16": "460af018f809ebd1"
+    },
+    {
+     "reviewer": "C1_sonnet_clean_pass",
+     "defect": "CONTRADICTING_LAW_IGNORED",
+     "severity": "MEDIUM",
+     "confidence": "HIGH",
+     "explanation_sha256_16": "ad7e366782d75639"
+    }
+   ]
   },
   {
    "id": "HC-111",
@@ -4788,6 +4968,11 @@
    "revision": 2,
    "changed": "AI review flags attached; no statement changed",
    "why": "blind adversarial review; flags are open items for competent human review"
+  },
+  {
+   "revision": 3,
+   "changed": "clean review pass for the 30 candidates used in the seeded experiment; flags attached; no statement changed",
+   "why": "they had been reviewed only in seeded form"
   }
  ],
  "counts": {

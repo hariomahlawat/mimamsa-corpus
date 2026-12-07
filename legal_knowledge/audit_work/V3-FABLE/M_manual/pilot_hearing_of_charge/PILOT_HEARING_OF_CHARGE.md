@@ -14,7 +14,8 @@
 | Pairing and merge | program | 69 pairs; 24 only in A; 26 only in B; **112 merged**; 7 held back |
 | Deterministic checks | program | 112 of 112 pass |
 | Seeded-error experiment with two blind reviewers | seeder agent, two reviewer agents, program scoring | `SEEDED_ERROR_EXPERIMENT.md` |
-| Review flags on unseeded candidates | from the same two reviews | 30 candidates carry an open AI review flag; 30 seeded candidates are marked not reviewed in clean form; 52 drew no flag |
+| Review flags on the 82 unseeded candidates | from the same two reviews | 30 flagged; 52 drew no flag |
+| Clean review of the 30 candidates used for seeding | a third reviewer, with an added step to tick every condition and proviso against the statement | 19 flagged (23 findings: 2 high, 12 medium, 9 low); 11 drew no flag |
 | Corrections | none applied automatically | flags and disagreements are open items |
 
 ## 2. Agreement between the two extractors
@@ -80,8 +81,8 @@ Research observations, not conclusions of law. Wording of the manual side is pri
 
 ## 6. Open items
 
-- 30 open AI review flags (`candidates.json`, field `ai_review_flags`).
-- 30 candidates not reviewed in clean form, because their copies carried planted errors in the experiment (`ai_review_status`). They need a clean review pass.
+- **49 candidates carry open AI review flags** (`candidates.json`, field `ai_review_flags`): 64 findings, of which 2 high (HC-015, HC-030: both a condition or scope problem), 20 medium, 42 low. 63 candidates drew no flag, which is not a finding that they are correct.
+- The flag rate depends on the reviewer and prompt: the two experiment reviewers flagged 18% and 32% of unseeded candidates; the clean pass, whose prompt added the condition-ticking step, flagged 63% of its 30. None of these is an error rate until a person adjudicates a sample.
 - 20 candidates with an unresolved extractor disagreement on a label.
 - 7 candidates held back for failing deterministic checks (`EXTRACTOR_AGREEMENT.json`).
 - Legal questions recorded as review items: effect of breach (point 5); "will" in rule 23(3); the Explanation to rule 22 ("shall ... may be complied with"); whether an additional summary of evidence has a basis in rules 22 to 24; the caution wording (point 1).
@@ -93,6 +94,7 @@ Research observations, not conclusions of law. Wording of the manual side is pri
 - Amendment state of the Rules is unresolved; every rule confirmation carries that qualifier.
 - Extractors, reviewers and seeder are models of one family.
 - Judgments were read from held text; subsequent treatment was not checked.
+- Process incident, recorded for completeness: the clean-pass reviewer mistakenly ran another reviewer's leftover script, which rewrote the summary court-martial review file. The rewritten file was compared with the flags already applied from the original (33 findings, identical). Reviewer agents now need separate working folders.
 - No legal adviser has seen any of this.
 
 Files: `candidates.json` (sanitised), `VERIFICATION.json`, `EXTRACTOR_AGREEMENT.json`, `SEEDED_ERROR_RESULTS.json`, `SEEDED_ERROR_EXPERIMENT.md`, `BUNDLE_MANIFEST.json`.

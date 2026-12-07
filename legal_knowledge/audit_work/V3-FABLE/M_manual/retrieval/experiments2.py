@@ -16,7 +16,9 @@ What is compared
   hybrid       reciprocal-rank fusion of a lexical and a semantic list
   rerank       local cross-encoder over the top 30 of a hybrid list
   graph        one-hop completion along printed cross-references and along Part I paragraphs that cite two provisions
-               together; measured both with oracle seeds (the primary gold: an upper bound) and with retrieved seeds
+               together; measured with oracle seeds (the primary gold: an upper bound) and with retrieved seeds, in
+               two forms: GRAPH fuses neighbours into the ranking; APPEND keeps the top 10 as retrieved and gives
+               places 11 to 20 to neighbours of the top 5
 No constant was tuned on either set. The reranked hybrid uses bge-m3, chosen before any result was seen.
 
 Reads private manual-derived units; writes aggregates only.
@@ -178,6 +180,18 @@ def complete(ranked, mode, seeds=5):
     return rrf(ranked, g)
 
 
+def append_completion(ranked, mode, keep=10, seeds=5, add=10):
+    """Completion that never displaces a retrieved result: positions 1..keep stay as retrieved; the next `add` places
+    go to one-hop neighbours of the top seeds; the rest of the retrieved list follows."""
+    sc = collections.Counter()
+    for r, k in enumerate(ranked[:seeds]):
+        for x in neighbours(k, mode):
+            sc[x] += (1.0 / (r + 1)) / math.log(2 + INDEG[x] + len(COCITE.get(x, ())))
+    head = ranked[:keep]
+    extra = [k for k, _ in sorted(sc.items(), key=lambda x: (-x[1], x[0])) if k not in head][:add]
+    return head + extra + [k for k in ranked[keep:] if k not in extra]
+
+
 # ---- embeddings (ONNX, offline) -------------------------------------------------------------------------------------
 EMB_MODELS = {
     "e5-small": ("multilingual-e5-small", "onnx/model.onnx", "onnx/tokenizer.json", "mean", "query: ", "passage: "),
@@ -290,6 +304,10 @@ def run_question(q):
         base = off = "LEXN[HOSTED]"
     for mode in ("XREF_OUT", "XREF_BOTH", "COCITE", "ALL"):
         R[f"GRAPH:{mode}({base})"] = complete(R[base], mode)
+    for mode in ("XREF_BOTH", "ALL"):
+        R[f"APPEND:{mode}({base})"] = append_completion(R[base], mode)
+    R[f"APPEND:ALL({off})"] = append_completion(R[off], "ALL")
+    R["APPEND:ALL(LEX[HOSTED])"] = append_completion(R["LEX[HOSTED]"], "ALL")
     R[f"GRAPH:ALL({off})"] = complete(R[off], "ALL")
     R["GRAPH:ALL(LEX[RAW])"] = complete(R["LEX[RAW]"], "ALL")
     return R

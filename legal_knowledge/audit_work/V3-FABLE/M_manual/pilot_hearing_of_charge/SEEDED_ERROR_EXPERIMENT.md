@@ -65,10 +65,10 @@ Supported, for this set and these prompts:
 
 Not supported:
 
-- **No claim about natural errors.** Planted errors are clean, single and local. Natural errors found in the pilots are of other kinds: law outside the bundle that qualifies a statement, an obiter remark read as a holding, omissions. An omission cannot be planted by editing a candidate, and this experiment does not measure omission detection.
+- **No claim about natural errors.** Planted errors are clean, single and local. Natural errors found in the pilots are of other kinds: law outside the bundle that qualifies a statement, an obiter remark read as a holding, omissions. An omission cannot be planted by editing a candidate; section 6 reports a separate, small omission test.
 - **No claim of independence from the seeder.** Seeder, extractors and reviewers are models of one family. Errors a model finds plausible to plant may be the ones a sibling model finds easy to spot.
 - **No general rate.** One set, 30 seeds, one prompt per reviewer. The interval on 27 of 30 is wide (74% to 98% by an exact binomial calculation; 83% to 100% for 29 of 30). A different stage, prompt or model needs its own run.
-- **No legal validity.** A reviewer that finds every planted error has not validated the unplanted candidates. The 30 seeded candidates were reviewed only in seeded form and are marked as not reviewed in their clean form.
+- **No legal validity.** A reviewer that finds every planted error has not validated the unplanted candidates. The 30 seeded candidates were afterwards reviewed in clean form by a third reviewer whose prompt added the condition-ticking step: it flagged 19 of them, two at high severity, both for a condition or scope problem. So the statement that no unseeded candidate drew a HIGH finding holds for the two experiment reviewers on the 82, and not for the set as a whole.
 
 ## 5. Consequences for the method
 
@@ -78,7 +78,19 @@ Not supported:
 | Every new reviewer prompt or model is run on a seeded set before its output is relied on; the harness is committed | Results differ by reviewer; rates do not transfer |
 | HIGH and MEDIUM flags go to the human review queue first | Result 4 |
 | Reviewer prompts get an explicit step: "list each condition, proviso and exception in the quoted text and tick it against the statement" | Dropped conditions were the weakest class |
-| Omission detection needs its own experiment: delete candidates and ask what is missing by provision | Not measured here |
+| Omission detection: first test run (section 6); bundles must include every provision a candidate cites | Section 6 |
 | A sample of unseeded flags must be adjudicated by a person to turn the upper bound into a rate | Section 3 |
+
+## 6. Omission-detection test (added the same day)
+
+Planted errors cannot test whether a reviewer notices what is missing. A second, smaller test did: eight provision units were chosen at random and every candidate resting on any of them was deleted (24 of 112 candidates), leaving nine units with no candidate. A blind completeness reviewer was given the reduced set and the bundle and asked which provisions are not covered.
+
+| Deleted units | Count | Reported by the reviewer |
+| --- | --- | --- |
+| Inside the reviewer's bundle (rules 22(3), 22(3)(a), 23(2), 23(5); section 80) | 5 | **5 of 5** (four as not covered, one as partly covered) |
+| Outside the bundle (sections 50(a), 83, 85, 120(3): cited by candidates, but their text was not in the bundle) | 4 | **0 of 4** |
+| Units not deleted but reported | 1 (rule 23(3), partly covered) | not adjudicated |
+
+Reading: a completeness review finds gaps against the text it is given and is blind to anything outside it. This matches the natural finding in the summary court-martial pilot, where provisions outside the bundle answered questions the candidates had left open. **Bundle scope, not reviewer skill, is the binding limit on completeness.** The method change: build each bundle from every provision any candidate cites, then re-run the completeness review. Five units is a very small test; it shows the mechanism, not a rate. Result file: `OMISSION_TEST_RESULTS.json`.
 
 Files: `SEEDED_ERROR_RESULTS.json` (aggregates and seeded ids with class; no wording). Seeded set, key and reviewer findings are in the private store.

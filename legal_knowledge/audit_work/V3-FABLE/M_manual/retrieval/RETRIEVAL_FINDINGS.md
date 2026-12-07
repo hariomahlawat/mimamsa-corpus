@@ -1,5 +1,8 @@
 # Finding the right provisions and records from a commander's own words: measured comparison
 
+> **Superseded in part (7 December 2026).** See `RETRIEVAL_FINDINGS_ROUND2.md`: a second independent question set, five stronger embedding models, a local model, a glossary and graph completion. In particular the statement below that fusion lowers recall after rewriting was specific to the small embedding model used here and is withdrawn as a general finding.
+
+
 **Status:** development measurement. Thirty-six questions written by the lead author, who had read the manual. Not a protected holdout, not legally reviewed. Figures describe these questions only; do not extrapolate them.
 
 **Why this was needed.** The twelve earlier demonstrations used provision lists I chose by hand. They showed a brief can be assembled. They did not show the system can find the provisions itself.

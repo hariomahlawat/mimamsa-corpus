@@ -1,6 +1,8 @@
 # Consolidated engineering roadmap for Opus
 
 **From:** Fable (research). **To:** Opus (engineering). **Date:** 7 December 2026.
+**Revision 2 added 7 December 2026 (end of this document): prototype corrections, dependencies, three tracks, new measurements, requests to Opus. Where it differs from sections 1 to 11, revision 2 governs.**
+
 **Status:** research roadmap. It schedules nothing by itself; the owner schedules. It grants no approval for corpus writes, publication of manual text, AUTH-LEDGER promotion, production activation or merges to `main`.
 
 This document supersedes, as the single ordered list, `J_instructions/ENGINEERING_INSTRUCTIONS_FOR_CLAUDE.md` and section 11 of `M_manual/OPUS_DIRECTIVE_MANUAL_INCORPORATION.md`. Those remain the detailed specifications; item numbers there are cited here.
@@ -70,7 +72,7 @@ All are development measurements on small sets written by one author. They justi
 | H3 | A | Stage-based **completion**, not ranking: after core provisions are confirmed, list "also consider for this stage" provisions, labelled | Consequential provisions missed in the research run (pay, review, limits) appear in the completion list |
 | H4 | A | Authority prior in judgment ranking (J P2-2) | No loss on situation queries; Supreme Court and larger benches first among equals |
 
-Finding to respect: once the query is in legal vocabulary, adding semantic or graph signals **lowered** top-10 recall in the research run. Do not fuse by default.
+Finding to respect (revised in revision 2, R2.4): graph neighbours fused into a ranking lower primary recall; dense fusion after rewriting was neutral with stronger models. The earlier "do not fuse by default" applied to the small model then tested.
 
 ## 4. Structured legal knowledge
 
@@ -185,3 +187,128 @@ Finding to respect: ranking by graph expansion over the manual's cross-reference
 7. Protected evaluation material is not read by development agents; ask the custodian for scores.
 8. Agreement between models is not correctness. Small-set figures are not accuracy rates.
 9. Corrections append; nothing is overwritten. AUTH-LEDGER stays at v0.
+
+---
+
+# Revision 2: after owner acceptance (7 December 2026)
+
+The owner accepted the consolidated direction "subject to technical corrections and existing authority gates". This revision adds the corrections Opus must carry into any port of the research prototypes, the dependencies between items, and a re-cut of the work into three tracks. Sections 1 to 11 above stand; where this revision differs, this revision governs.
+
+**Ownership.** Opus owns MKR-2 and all corpus engineering (ingestion, splitting, records, the Hugging Face dataset). Research did not modify engineering branches, did not process the corpus and did not upload anything. Items below that touch the corpus are requests to Opus, not work done.
+
+## R2.1 Prototype corrections (required before any port)
+
+Each correction is implemented and tested in the research prototype. A port that reproduces the earlier behaviour is a defect.
+
+| # | Prototype | Defect in the reviewed package | Correction | Where | Acceptance for the port |
+| --- | --- | --- | --- | --- | --- |
+| PC1 | Quote verifier | Rule quotes were accepted if found in a window of text around the rule. Editorial notes and a printed order were accepted as rule text (two real cases: AC-18, AC-22) | Verify only inside the exact provision, sub-rule or clause named. Editorial notes and printed orders are separate units and never satisfy a rule quote. Fail closed where a boundary cannot be located | `M_manual/knowledge_lib/rule_text.py`, `verify_candidates.py` | The 27 verifier tests; a note quote offered as rule text is rejected; rules not located (84, 172 to 176, 185, 187) refuse all quotes |
+| PC2 | Rule parser | Not present | 201 of 212 rules located in the held annotated text; sub-rules addressable, including those printed without brackets; implicit first sub-rule handled | `rule_text.py` | C1 (rule-level records) must reach at least this, and expose every sub-rule: the pilots lost propositions where rules 109(1) and 115(2) were not addressable |
+| PC3 | Custody timeline | Calculations did not match the documented counting assumptions; no input validation | Eight assumptions (A1 to A8) stated and followed exactly; contradictory inputs rejected with a named error (release before committal, report before committal, trial events out of order, horizon before start, naive or mixed time zones) | `M_manual/pilot_arrest_custody/custody_timeline.py` | 45 tests, including boundary and negative tests written from the statutory text |
+| PC4 | Modality and authority | Knowledge model, verifier and roadmap stated the MUST rule differently (the model allowed MUST "as held" for judgments) | One file governs: `modality_rules.json` v2. MUST or MUST_NOT only on statute or rule with a verified quote containing a word of obligation; never from a judgment, commentary, advice, custom or direction; basis and verdict must agree | `M_manual/knowledge_lib/modality_rules.json` | K3 enforces the file, not a copy of its text. Standing rule 5 is amended accordingly |
+| PC5 | Reasoning engine | The final branch returned a default conclusion when no rule matched | No default conclusion. The engine returns `NO_DIRECT_DECISION` with what is and is not held; unknown polarity is its own state | `B_pilot/engine.py` | 22 pilot tests and 28 integrity tests |
+| PC6 | Historical replay | The knowledge log could be edited without detection; replay used current values of edited entries | Hash-chained, sealed log; replay reconstructs entries as ingested at the knowledge date; a broken chain raises `ReplayIntegrityError`; earlier unlogged edits were back-filled as explicit entries | `B_pilot/engine.py`, `seal_log.py`, `evidence/knowledge_log.chain.json` | E1 stores the chain; replay refuses a log that fails verification |
+| PC7 | Disclosure | Short manual-derived statements were in Git | Mechanical split: public only where basis is public law and verdict is confirmed; check W rejects nine consecutive words of manual-only wording | `sanitise_candidates.py`; `M_manual/DISCLOSURE_FINDINGS.md` | K1 stores statement text in the private store by the same rule |
+
+**What the corrections showed.** The stricter boundary check found five defective candidates in a set that had passed every earlier check and an AI review. One of them the AI reviewer had listed as "no issue found". Deterministic boundary checks and AI review catch different things (R2.3), and neither is legal validation.
+
+## R2.2 Dependencies
+
+An arrow means "cannot be accepted until".
+
+| Item | Depends on | Why |
+| --- | --- | --- |
+| K2 quote verifier | C1 with sub-rule addressing (PC2) | A quote is verified against a unit; without rule records there is no unit |
+| K3 modality constraint | K1, PC4 | The constraint reads the rules file |
+| K1 candidate tables | C4 private store, PC7 | Private statements need the store |
+| M3 India Code notes | C1 notes field; provenance and reuse check (owner decision 2) | Notes must be separable before they can be labelled |
+| S3 provision index | C1 | No Army Rule is findable from held records today |
+| S7 glossary, S6 query understanding | S3 | They expand queries against the provision index |
+| H1, H2 | S3; S1 measured | Fusion is judged against measured lexical search |
+| H3, G3 completion | S3; G2 deterministic edges; T2 stage list | Completion walks edges from confirmed provisions |
+| R2 custody timeline | K1, K2, PC3 | Each duty cites a verified candidate |
+| D2 delay report | R2, D1 | Dates come from the timeline |
+| K4 extraction at scale | K2, PC1, K5 | Unverified or unreviewed candidates must not accumulate |
+| K5 review as a standing step | Seeded-error harness (R2.3) | A reviewer's catch rate must be measured per model and prompt before it is relied on |
+| E4 role segmenter | E1 | Reviewers repeatedly flagged passages recorded as holdings that are not |
+| Any tier C item | Legal Reviewer appointment; the item's own blocker | Unchanged |
+| C6, C7 | Acquisition record (R2.5); allow-list decisions | |
+
+Critical path for the commander use case: **C1 → S3 → (S7, S6) → K2 → K1/K3 → R2 → H3**. Nothing on it needs a model in the serving path.
+
+## R2.3 Three tracks
+
+The tiers above remain. This table re-cuts the same items by the kind of work, as the owner asked.
+
+### Track 1: immediate deterministic engineering (no model in the loop, no approval outstanding)
+
+| Order | Items | Note |
+| --- | --- | --- |
+| 1 | C1 with PC2, C2, C4 | Rule-level and sub-rule records are the first dependency of everything else |
+| 2 | S1, S2, S3, S5, S7 | Measure, then index provisions; glossary is a table, not a model |
+| 3 | K1, K2 (PC1), K3 (PC4), PC7 | Verifier and modality rules as services |
+| 4 | E1 (PC6), E2, R1 (PC5), R2 (PC3) | Evidence log with chain; engine without default branch; timeline |
+| 5 | M1, M2, G1, G2, T1, T2, H3, D1 | Locator-only manual pages; deterministic edges; stage completion list |
+| also | Seeded-error harness: `knowledge_lib/score_seeded_review.py` and a seeding step | Deterministic scoring of a non-deterministic reviewer |
+
+### Track 2: experimental AI work (behind a flag, measured, never in the default path)
+
+| Items | Current evidence | Promotion test |
+| --- | --- | --- |
+| S6 local-model query understanding | Run at 1.5B on CPU: no reliable gain alone (primary recall at 10: 0.38 and 0.47 against 0.38 and 0.41); stage label right for 33 of 60; copies prompt examples | Unchanged: recover at least half the hosted gain. **Failed at 1.5B.** Re-run at 3B to 8B and as a selector over the table of contents (S8) before any build |
+| H1 hybrid, H2 rerank | Run with five embedding models. Un-rewritten questions: bge-m3 fused with the notes index 0.61 and 0.65 against 0.38 and 0.41 lexical. After hosted rewriting: no reliable change. Reranker held on the machine: harmful after rewriting (0.85 to 0.62; 0.86 to 0.69) | Paired interval above zero against lexical with the glossary, on both question sets and on a set engineering writes |
+| G3 graph-assisted completion | Run. One-hop ceiling from correct seeds: 55% of consequential provisions. Appended completion: 0.60 to 0.64 consequential recall at 20 with primary recall unchanged; fused completion costs primary recall (0.86 to 0.72) | Consequential recall at fixed list length beats the stage list (H3) |
+| K4 extraction by two independent extractors, K5 adversarial review | Two stages run. Extractors agree on modality in 94 to 97% of paired statements and on verdict in 70 to 82%; each misses 17 to 29% of what the other finds. Planted errors: checker 13 of 30, one reviewer 27 to 29, two reviewers 30. Omissions: found inside the bundle (5 of 5), invisible outside it (0 of 4) | Catch rate on planted errors reported per model and prompt; unseeded flags adjudicated by a person on a sample |
+| E4, E5, G4, G5, AG1 to AG3, T3, D2, D3, R3 | As in sections 5 to 11 | As stated there |
+
+### Track 3: legally gated (design may proceed; nothing user-facing)
+
+| Items | Gate |
+| --- | --- |
+| K6, G6, R4, AG4, D4 | Legal Reviewer appointment and approval artefacts (pending; owner decision 5) |
+| M6 manual text to users; M7 edition authentication | Owner access and redistribution decisions; edition evidence. Manual publication remains locator-only |
+| M3 India Code notes display | Owner decision 2 allows separate indexing and display **after** provenance and permitted-reuse verification; engineering to verify and record |
+| Grading of G4, AG3 on protected items | Protected evaluation custodian (pending). Research has not accessed protected evaluations |
+| C5 Regulations for the Army | Custodian supply with access marking |
+| Any AUTH-LEDGER promotion | AUTH-LEDGER stays at v0 |
+
+## R2.4 New measurements (development sets; not accuracy claims)
+
+| Measurement | Result | Source |
+| --- | --- | --- |
+| Provision discovery, independent second set (60 questions), plain lexical | Primary recall at 10: 0.41 (first set 0.38) | `M_manual/retrieval/RETRIEVAL_FINDINGS_ROUND2.md` |
+| Same, with hosted-model legal terms | 0.87 (first set 0.83): the earlier result replicates | same |
+| Same, fixed glossary of 84 entries, no model | 0.55 (0.54): reliable gain on both sets | same |
+| Same, 1.5B local model terms | 0.47 (0.38): no reliable gain; fails the S6 promotion test at this size | same |
+| Same, fully offline stack (glossary, local terms, notes index, bge-m3) | 0.73 (0.66) | same |
+| Dense fusion after rewriting | No reliable change in primary recall with any of five models; the earlier "fusion lowers recall" was specific to a small model | same |
+| General cross-encoder rerank after rewriting | Lowers primary recall at 10 by about 0.2 on both sets | same |
+| Consequential provisions (what the question does not mention) | Best: 64% in the top 20; everything needed in the top 20 for 16 of 60 questions | same |
+| Graph completion ceiling | 55% of consequential provisions lie within one printed hop of the correct primary provisions | same |
+| Two independent extractors, two stages | Same modality in 94 to 97% of paired statements; same verdict in 70 to 82%; each misses 17 to 29% of the other's statements | `M_manual/pilot_hearing_of_charge/`, `pilot_summary_court_martial/` |
+| Planted errors (30 in 112 candidates) | Deterministic checker 13 (all structural, no semantic); single reviewer 27 and 29; two reviewers 30 | `pilot_hearing_of_charge/SEEDED_ERROR_EXPERIMENT.md` |
+| Deleted provisions (omission test) | Found 5 of 5 inside the reviewer's bundle; 0 of 4 outside it | same |
+| Stricter boundary check on the custody set | 5 defective candidates among 55 that had passed earlier checks and AI review | `pilot_arrest_custody/PILOT_ARREST_CUSTODY.md` section 9 |
+| Open AI review flags awaiting a person | Hearing of charge: 49 of 112 candidates; summary court-martial: 33 of 168 | pilot reports |
+| Verbatim manual wording in the research folder | No extended passage; short statements moved to the private store | `M_manual/DISCLOSURE_FINDINGS.md` |
+
+All are development measurements on small sets. They set the order of work. They are not accuracy claims and are not to be generalised.
+
+## R2.5 Requests to Opus arising from this round
+
+| # | Request | Evidence |
+| --- | --- | --- |
+| Q1 | Ingest the nine Supreme Court judgments acquired from the allow-listed open-data source, once the owner confirms the source class. Research holds original bytes, hashes and the request log; nothing was uploaded | `A1_coverage/acquisition/` |
+| Q2 | **Held Army Rules text, rule 23(3): the caution to the accused reads "You are obliged to say anything unless you wish to do so", without "not".** A held Supreme Court judgment (2015 INSC 491) reproduces the sub-rule with "not obliged". Check the source PDF; record as an extraction or source defect; do not silently correct | held text line 1785; pilot candidate on rule 23(3) |
+| Q3 | Two identifiers hold byte-identical text of 1987 INSC 285 (`sc-1987-ranjit-thakur…`, `sc-1988-ranjit-thakur…`); likewise 1982 INSC 65 appears under 1982 and 1983 identifiers. De-duplicate with aliases | pilots |
+| Q4 | Rule records must expose every sub-rule, including rules 109(1) and 115(2), and rule 25 as omitted (S.R.O. 17(E), 1993) | pilot omissions |
+| Q5 | Re-run the disclosure scan with a wider public comparison set (appendices, other Acts, held judgments) and review the top folders by provenance | `M_manual/DISCLOSURE_FINDINGS.md` section 4 |
+| Q6 | Golden register: two judgments are held under garbled titles (Barsay; Ratan Singh). Add aliases | acquisition record |
+
+## R2.6 Standing rules, amended
+
+5. MUST or MUST_NOT only from statute or rule with a verified quote containing a word of obligation or prohibition, as `modality_rules.json` states. An authenticated binding regulation would qualify; none is held.
+10. A quote is verified against the exact unit it names. Editorial notes and printed orders are never rule text.
+11. A reviewer's silence is not a finding. A reviewer's catch rate is measured with planted errors before its output is relied on, and is never reported as legal accuracy.
+12. Passing deterministic checks is not legal validation.
+13. Results on the development question sets are not generalised. Each set is reported separately, with intervals.

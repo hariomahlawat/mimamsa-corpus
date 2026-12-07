@@ -13,6 +13,9 @@ Branch `claude/mimamsa-v3-legal-reasoning-395718`. Research only. Start with `MO
 | 5 | A2 retrieval framework, developer queries, baseline; A3 protected evaluation design (package outside Git); E feedback framework; I recommendations; J engineering instructions; dossier; morning report | `42750bcd` |
 | 6 | M Manual of Military Law: eight originals examined read-only (hashes 8 of 8); strategy; directive for Opus; demonstrations | `bd4b911f` |
 | 7 | M refinements after owner review: access-marking evidence; knowledge model with evidence axes and duty basis; measured provision discovery and record selection (36 questions); arrest and custody knowledge pilot (55 candidates, deterministic checks, independent review, timeline); consolidated roadmap for Opus | `eae768dc` and the commit after it |
+| 8 | R1: prototype corrections after owner acceptance. Exact rule and sub-rule boundaries excluding editorial notes; custody timeline reconciled with its assumptions and validated; modality rules in one file; engine default branch removed; sealed replay log; custody candidates sanitised (revision 3); second question set | `38838de7` |
+| 9 | R2: hearing-of-charge and summary court-martial pilots (two independent extractors each, program merge, checks, blind review); seeded-error experiment; disclosure findings; scoped acquisition record; modality harmonised in the knowledge model | `ee3b21a5` |
+| 10 | R3: retrieval experiments round 2 (two question sets, glossary, local model, five embedding models, hybrid, rerank, graph completion); roadmap revision 2; clean review of the 30 seeded candidates | this commit |
 
 ## Folder map
 
@@ -47,24 +50,29 @@ The extraction trial outputs and the curated taxonomy files are local and not in
 
 ## Next
 
-1. Owner: appoint a legal adviser; relocate the protected package; decide first-edition scope.
-2. Claude: Priority 1 items in `J_instructions/`.
-3. Research: family F02 (disability pension) through steps 2 to 7 of the ten-family method; read the 12 held High Court judgments naming Parashotam Dass; obtain NC Isaac in full from the official source, with approval for the download.
-4. Verify the 21 recalled judgments in the golden register against official sources.
+Owner decisions outstanding (none blocks the research listed after them):
 
-5. Owner decisions on the manuals: access marking, text display, restricted register, edition evidence, Regulations edition (see `M_manual/OPUS_DIRECTIVE_MANUAL_INCORPORATION.md` section 12).
-6. Army Rules rule-level statute records: the first dependency for the manual layer.
+1. Source class for the nine acquired Supreme Court judgments, and instruction to engineering to ingest them.
+2. Allow-listing of the Supreme Court hosts needed for four further judgments; the e-Gazette certificate problem; Regulations for the Army through the custodian.
+3. History: leave the earlier custody statements in Git history (recommended) or approve a rewrite.
+4. Legal Reviewer and protected evaluation custodian appointments (pending).
+5. Manual access, redistribution and edition evidence (unchanged).
 
-7. Experiments that decide the shape of search: a local model on question rewriting and on provision selection (roadmap S6, S8).
-8. Next manual stages for candidate extraction: hearing of charge and summary of evidence; summary powers; court of inquiry; summary court-martial; administrative discharge; limitation and jurisdiction.
+Research, in order:
+
+1. Clean review pass and human adjudication sample for the open AI review flags (hearing of charge 30 + 30; summary court-martial 33).
+2. Next stages by the same method: summary powers (sections 80 to 85); court of inquiry (rules 177 to 185); administrative discharge; limitation and jurisdiction. Widen each bundle to every held rule the stage touches.
+3. Omission-detection experiment (delete candidates; ask what is missing by provision).
+4. Retrieval: a third question set written by engineering or the owner; local model at 3B to 8B size; stage-conditioned completion against graph completion.
+5. Family F02 (disability pension) through the ten-family method; read the acquired judgments.
 
 ## Not done
 
-- Manual knowledge candidates for any stage other than arrest and custody. Seeded-error test of the AI reviewer. Local-model retrieval experiments. Parsing of the manual's general index.
-
-- Manual: no full read of all files, no page-image checks in this pass, no legal review; note counts are lower bounds.
-
-- Nine of ten families.
-- Provision, citation, treatment, negative and cross-instrument query classes in the retrieval set.
-- A deterministic role segmenter.
-- Any legal review.
+- Any legal review. Every candidate, flag and observation is a research candidate. AUTH-LEDGER is at v0.
+- Adjudication of AI review flags by a person; corrections to flagged candidates (flags are attached, statements unchanged).
+- Manual stages other than arrest and custody, hearing of charge and summary of evidence, and summary court-martial.
+- Omission-detection experiment. Local models larger than 1.5B. Parsing of the manual's general index.
+- Manual: no full read of all files, no page-image checks, edition authentication unchanged at NONE.
+- Protected evaluation: not accessed. Reasoning quality on protected items is ungraded.
+- Nine of ten judgment families.
+- Ingestion of acquired judgments (engineering's work).
