@@ -18,7 +18,8 @@ public sealed record SearchResult(string State, string Mode, IReadOnlyList<Chip>
                                   int TotalPassages, int TotalDocuments, IReadOnlyDictionary<string, IReadOnlyList<FacetValue>> Facets,
                                   string? Error, int? ErrorPosition, IReadOnlyList<string> HighlightTerms,
                                   IReadOnlyList<IReadOnlyList<string>> HighlightPhrases, IReadOnlyList<string> Notes,
-                                  string? Service = null, IReadOnlyList<ProvisionHit>? Provisions = null);
+                                  string? Service = null, IReadOnlyList<ProvisionHit>? Provisions = null,
+                                  GlossaryUse? ProvisionGlossary = null, IReadOnlyList<RelatedProvision>? RelatedProvisions = null);
 
 public sealed class SearchService
 {
@@ -41,6 +42,12 @@ public sealed class SearchService
     public bool CaseNameExactOrder { get; init; } = true;
     /// V3 S3: provision index; when set, plain queries also return a separate provision list (passages unchanged).
     public ProvisionIndex? Provisions { get; init; }
+    /// V3 S7: glossary expansion of the provision-list query (off when null). Passage ranking is not affected.
+    public LegalGlossary? Glossary { get; init; }
+    /// V3 H1 (Tier B experiment): embedding order fused into the provision list (off when null; never a default).
+    public IProvisionSemantic? ProvisionSemantic { get; init; }
+    /// V3 Q14: separate "related provisions to check" list from printed cross-references of the top provisions.
+    public bool RelatedProvisions { get; init; }
 
     sealed class Ctx
     {
@@ -228,10 +235,18 @@ public sealed class SearchService
         var filtered = ordered.ToHitList();
         var state = filtered.Count > 0 ? "results" : "empty";
         // All filtered hits are returned in relevance order; the HTTP layer pages them by document (C14 F10).
-        IReadOnlyList<ProvisionHit>? provisions = Provisions is not null && q.Plain && !q.Exact && !plainAfterConfirmation
-            ? Provisions.Search(q.Raw, _ix.Resolver, _docHidden) : null;
+        IReadOnlyList<ProvisionHit>? provisions = null;
+        GlossaryUse? gloss = null;
+        IReadOnlyList<RelatedProvision>? related = null;
+        if (Provisions is not null && q.Plain && !q.Exact && !plainAfterConfirmation)
+        {
+            gloss = Glossary?.Match(q.Raw);
+            provisions = Provisions.Search(q.Raw, _ix.Resolver, _docHidden, ProvisionIndex.DefaultTake,
+                new ProvisionQuery(gloss is { Matches.Count: > 0 } ? gloss.Terms : null, ProvisionSemantic));
+            if (RelatedProvisions) related = Provisions.Related(provisions, _docHidden);
+        }
         return new SearchResult(state, mode, ctx.Chips, filtered, filtered.Count, docs, facets, null, null,
-            ctx.Highlight.ToList(), ctx.Phrases, notes, service, provisions);
+            ctx.Highlight.ToList(), ctx.Phrases, notes, service, provisions, gloss, related);
     }
 
     // ------------------------------------------------------------------ V3 S2: citation count for case-name order

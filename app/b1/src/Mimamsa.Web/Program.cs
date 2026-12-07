@@ -125,6 +125,22 @@ if (conf.GetValue("Mimamsa:Hybrid:Reranker:Enabled", false))
         conf["Mimamsa:Hybrid:Reranker:OnnxFile"] ?? "onnx/model.onnx",
         conf["Mimamsa:Hybrid:Reranker:Sha256"] ?? throw new InvalidOperationException("Mimamsa:Hybrid:Reranker:Sha256 is required when the reranker is enabled"),
         conf.GetValue("Mimamsa:Hybrid:Threads", 0)) { MaxTokens = conf.GetValue("Mimamsa:Hybrid:Reranker:MaxTokens", 256) };
+// V3 S3/S7/Q14/H1: provision list and its options. Every flag is off by default (see
+// legal_knowledge/audit_work/V3-S1/REVIEW.md for the switch-on conditions).
+ProvisionIndex? provisionIndex = conf.GetValue("Mimamsa:Search:ProvisionIndex", false)
+    ? ProvisionIndex.Build(index, conf.GetValue("Mimamsa:Search:ProvisionIndexNotes", false)) : null;
+IProvisionSemantic? provisionSemantic = null;
+if (provisionIndex is not null && conf.GetValue("Mimamsa:Search:ProvisionHybrid:Enabled", false))
+{
+    // Tier B experiment (H1): never in the default path. Uses a locally held ONNX model with a pinned SHA-256.
+    var pemb = new Mimamsa.Hybrid.E5Embedder(conf["Mimamsa:Search:ProvisionHybrid:ModelDir"] ?? throw new InvalidOperationException("Mimamsa:Search:ProvisionHybrid:ModelDir is required when the provision hybrid is enabled"),
+        conf.GetValue("Mimamsa:Hybrid:Threads", 0), false,
+        conf["Mimamsa:Search:ProvisionHybrid:ModelSha256"] ?? throw new InvalidOperationException("Mimamsa:Search:ProvisionHybrid:ModelSha256 is required when the provision hybrid is enabled"),
+        onnxFile: conf["Mimamsa:Search:ProvisionHybrid:OnnxFile"] ?? "onnx/model.onnx", pooling: conf["Mimamsa:Search:ProvisionHybrid:Pooling"] ?? "mean")
+    { QueryPrefix = conf["Mimamsa:Search:ProvisionHybrid:QueryPrefix"] ?? "", PassagePrefix = conf["Mimamsa:Search:ProvisionHybrid:PassagePrefix"] ?? "" };
+    provisionSemantic = Mimamsa.Hybrid.ProvisionDenseIndex.Build(provisionIndex, pemb, conf["Mimamsa:Search:ProvisionHybrid:CacheDir"],
+        conf["Mimamsa:Search:ProvisionHybrid:ModelLabel"] ?? "embedding model", log: Console.WriteLine);
+}
 var search = new SearchService(index, docId => appRef!.VisibleDocument(docId) is null)
 {
     Semantic = semantic,
@@ -133,9 +149,14 @@ var search = new SearchService(index, docId => appRef!.VisibleDocument(docId) is
     Headings = conf.GetValue("Mimamsa:Search:ProvisionHeadings", true) ? ProvisionHeadings.Build(index) : null,
     // V3 S2: exact case-name order among judgments pinned by party names (on by default; false = C14 date order).
     CaseNameExactOrder = conf.GetValue("Mimamsa:Search:CaseNameExactOrder", true),
-    // V3 S3: provision index and the separate provision list in search responses. Off by default until the result page
-    // renders the list; ProvisionIndexNotes (printed NOTES field searchable) stays off pending roadmap M3.
-    Provisions = conf.GetValue("Mimamsa:Search:ProvisionIndex", false) ? ProvisionIndex.Build(index, conf.GetValue("Mimamsa:Search:ProvisionIndexNotes", false)) : null,
+    // V3 S3: provision index and the separate provision list in search responses (off by default pending review of the
+    // V3-S1 package); ProvisionIndexNotes (printed NOTES field searchable, NOTES cross-references used) off pending M3.
+    Provisions = provisionIndex,
+    // V3 S7: glossary expansion of the provision-list query (off by default).
+    Glossary = provisionIndex is not null && conf.GetValue("Mimamsa:Search:Glossary", false) ? LegalGlossary.LoadBuiltIn() : null,
+    // V3 Q14: "related provisions to check" from printed cross-references (off by default).
+    RelatedProvisions = conf.GetValue("Mimamsa:Search:RelatedProvisions", false),
+    ProvisionSemantic = provisionSemantic,
     // MinSimilarity: a passage enters through the dense layer only at or above this cosine similarity. The value is
     // calibrated on the C14 walkthrough queries over the real sample (HybridBench calibrate), never on oracle data.
     Hybrid = new HybridOptions(conf.GetValue("Mimamsa:Hybrid:LexicalDepth", 200), conf.GetValue("Mimamsa:Hybrid:DenseDepth", 100), conf.GetValue("Mimamsa:Hybrid:RrfK", 60),

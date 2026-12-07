@@ -12,5 +12,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Mimamsa.Core\Mimamsa.Core.csproj" />
+    <!-- V3 H1 experiment only (provision embedding order; model-dir option); never loaded without that option -->
+    <ProjectReference Include="..\..\src\Mimamsa.Hybrid\Mimamsa.Hybrid.csproj" />
   </ItemGroup>
 </Project>

@@ -12,6 +12,7 @@ using Mimamsa.Core.Generation;
 using Mimamsa.Core.Search;
 
 string? Arg(string n) { var i = Array.IndexOf(args, n); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }
+if (args.Contains("--provision-experiment")) { Environment.ExitCode = ProvisionExperiment.Run(args); return; }   // V3 S7/Q14/H1/S6, see ProvisionExperiment.cs
 if (Arg("--segment-text") is { } segFile)
 {
     // development aid: segment a derived text file ([[page N]] markers) and print numbers and headings (no body text)

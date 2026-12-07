@@ -26,13 +26,21 @@ public sealed class E5Embedder : IDisposable
     // XLM-R (fairseq) vocabulary = SentencePiece ids shifted by one, with <s>=0, <pad>=1, </s>=2, <unk>=3.
     internal const long Bos = 0, Pad = 1, Eos = 2, Unk = 3;
 
-    public E5Embedder(string modelDir, int threads = 0, bool tryCuda = false, string? expectedModelSha256 = null, bool tryDirectMl = false)
+    /// V3 H1: "mean" (E5) or "cls" (first-token pooling, e.g. bge-m3). Same XLM-R SentencePiece vocabulary either way.
+    public string Pooling { get; }
+
+    public E5Embedder(string modelDir, int threads = 0, bool tryCuda = false, string? expectedModelSha256 = null, bool tryDirectMl = false,
+                      string onnxFile = "onnx/model.onnx", string pooling = "mean")
     {
-        var onnx = Path.Combine(modelDir, "onnx", "model.onnx");
+        if (pooling is not ("mean" or "cls")) throw new ArgumentException("pooling must be mean or cls", nameof(pooling));
+        Pooling = pooling;
+        var onnx = Path.Combine(modelDir, onnxFile);
         ModelSha256 = Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(onnx)));
         if (expectedModelSha256 is not null && !string.Equals(ModelSha256, expectedModelSha256, StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("Hybrid model file does not match the pinned SHA-256 (app/b1/hybrid/MODEL_MANIFEST.json).");
-        using (var spm = File.OpenRead(Path.Combine(modelDir, "onnx", "sentencepiece.bpe.model")))
+        var spmPath = Path.Combine(modelDir, "onnx", "sentencepiece.bpe.model");
+        if (!File.Exists(spmPath)) spmPath = Path.Combine(modelDir, "sentencepiece.bpe.model");   // bge-m3 layout
+        using (var spm = File.OpenRead(spmPath))
             _tok = SentencePieceTokenizer.Create(spm, false, false, null);
         var so = new SessionOptions { GraphOptimizationLevel = GraphOptimizationLevel.ORT_ENABLE_ALL };
         if (threads > 0) so.IntraOpNumThreads = threads;
@@ -93,7 +101,7 @@ public sealed class E5Embedder : IDisposable
         for (int i = 0; i < b; i++)
         {
             var v = new float[Dim];
-            int n = enc[i].Length;
+            int n = Pooling == "cls" ? 1 : enc[i].Length;
             for (int j = 0; j < n; j++)
                 for (int k = 0; k < Dim; k++) v[k] += h[i, j, k];
             double norm = 0;

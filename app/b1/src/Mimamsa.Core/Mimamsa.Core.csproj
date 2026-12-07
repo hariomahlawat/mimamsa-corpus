@@ -11,4 +11,8 @@
     <!-- C15 WP1 persistent search index (ADR-0008). MIT; bundles SQLitePCLRaw e_sqlite3 natives (Apache-2.0 / SQLite public domain). -->
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.15" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- V3 S7: versioned search glossary (per-entry provenance); see Search/LegalGlossary.cs -->
+    <EmbeddedResource Include="Search\Data\military_glossary.v1.json" LogicalName="Mimamsa.Core.Search.Data.military_glossary.v1.json" />
+  </ItemGroup>
 </Project>

@@ -1,5 +1,7 @@
 # V3-S1: application search measured, then S2 and S3 (roadmap Tier A)
 
+> **Update 7 December 2026 (owner direction):** S3 result-page panel, S7 glossary, Q14 related provisions, H1 hybrid and local-model term experiments are reported in [`REVIEW.md`](REVIEW.md). The figures below are unchanged.
+
 **Status:** development measurement and engineering on branch `claude/v3-s1-retrieval-7beecd`. Development query files only (`queries/`, copied from `e9c5777f`, see `queries/SOURCE.md`). Small sets written by one author: every figure below is a count on these queries, not an accuracy rate. Relevance lists are known items only. Nothing here is a legal finding.
 
 ## What was run
@@ -72,7 +74,7 @@ With the SYN fixture site (built in scratch with `app/b1/build/build_fixture_sit
 ## Not done, and next
 
 - Database-backed tests not run (needs a disposable dev database).
-- The result page does not render the `provisions` list; switching `ProvisionIndex` on is an owner decision once it does.
+- The result page now renders the `provisions` list (see `REVIEW.md` for the switch-on condition).
 - Situation-query rank 1 (2 of 30): S4 and H4.
 - Plain-language provision questions: S7 and S6, measured with this harness (`--flags`); a Tier B experiment goes behind a new flag, off by default.
 - C1 (rule-level records with amendment footnotes) can reuse `ProvisionSegmenter`; its NOTES split and omission flags already meet the C1 checks for rules 25 and 172 to 176.

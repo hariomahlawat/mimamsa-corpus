@@ -192,6 +192,7 @@ function renderResults() {
         h("select#service", { onchange: (e) => { R.service = e.target.value; runSearch(); } },
           [["", "All services"], ["army", "Army"], ["navy", "Navy"], ["airforce", "Air Force"]].map(([v, l]) => h("option", { value: v, selected: R.service === v }, l)))),
       h("label", h("input", { type: "checkbox", checked: R.flat, onchange: (e) => { R.flat = e.target.checked; renderResults(); } }), " Flat passages")) : null);
+  if ((r.page || 1) === 1) { const pp = provisionPanel(r); if (pp) add(list, pp); }
   if (r.state === "empty") {
     add(list, h("div.empty", h("h2", "No published documents match"),
       h("p", "Try fewer filters, or search the words without the section number."),
@@ -258,6 +259,34 @@ function renderResults() {
     add(list, li);
   }
   if (r.page_count > 1) add(list, pager(r));
+}
+
+// V3 S3/S7/Q14: separate provision list (split automatically from the held text), the glossary terms that widened it,
+// and related provisions linked by printed cross-references. Shown above the passage results on page 1 only; absent
+// when the server has the features off. Nothing here re-orders the passages below.
+export function provisionPanel(r) {
+  const provs = r.provisions || [], rel = r.related_provisions || [], gl = r.provision_glossary;
+  if (!provs.length && !rel.length) return null;
+  const open = (x) => openDocument({ docId: x.doc_id, page: x.open_page, passage: x.passage_id, copy: null }, {});
+  const item = (x, why, extra) => h("li.prov-item", { "data-testid": "provision-item", "data-id": x.id },
+    h("a", { href: x.link, onclick: (e) => { e.preventDefault(); open(x); } }, `${x.label}`, x.heading ? ` · ${x.heading}` : ""),
+    h("span.muted", ` ${x.title}`),
+    x.omitted_as_printed ? h("span", " ", chip("warning", "Printed as omitted", "The held text prints this provision as omitted")) : null,
+    extra || null,
+    why ? h("div.why.muted", why) : null);
+  const shown = provs.slice(0, 10);
+  return h("section.prov-panel", { "aria-label": "Provisions", "data-testid": "provision-panel" },
+    h("details", { open: true },
+      h("summary", h("strong", "Provisions"), h("span.muted", ` · ${provs.length} listed · split automatically from the held text; headings as printed; not verified`)),
+      gl && gl.entries?.length ? h("p.muted.prov-gloss", { "data-testid": "provision-glossary", title: gl.state },
+        `Search glossary v${gl.version} (not legally reviewed) added terms: `,
+        gl.entries.map((e, k) => [k ? "; " : "", h("span", { title: `${e.id} · ${e.source} · ${e.review_state}` }, `${e.key} → ${e.terms.join(", ")}`)])) : null,
+      shown.length ? h("ol.prov-list", shown.map((x) => item(x, x.reasons.join("; "),
+        h("span", " ", x.tier === "reference" ? chip("checked", "Provision reference", x.reasons[0]) : chip("reason", "Ranked", x.reasons.join("; ")))))) : null,
+      rel.length ? h("div.prov-related", { "data-testid": "related-provisions" },
+        h("h3", "Related provisions to check"),
+        h("p.muted", "Linked to the provisions above by a cross-reference printed in the held text. A lead to read, not a legal requirement; provisions that matter may have no printed link."),
+        h("ul.prov-list", rel.map((x) => item(x, x.relation_text, h("span", " ", chip("reason", "Printed cross-reference", x.state)))))) : null));
 }
 
 function pager(r) {

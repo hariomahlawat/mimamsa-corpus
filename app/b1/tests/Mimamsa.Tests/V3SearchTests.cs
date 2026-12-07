@@ -87,4 +87,60 @@ public class V3SearchTests
         Assert.Equal(0, LegalIdentifierResolver.CourtLevel(docs[0]));
         Assert.Equal(1, LegalIdentifierResolver.CourtLevel(docs[1]));
     }
+
+    // ------------------------------------------------------------------ V3 S7 glossary, Q14 printed references, S3 view
+    [Fact] public void BuiltInGlossaryIsVersionedWithPerEntryProvenance()
+    {
+        var g = LegalGlossary.LoadBuiltIn();
+        Assert.Equal("1", g.Version);
+        Assert.Equal(84, g.Entries.Count);
+        Assert.Equal(g.Entries.Count, g.Entries.Select(e => e.Id).Distinct().Count());
+        Assert.All(g.Entries, e =>
+        {
+            Assert.Contains("@9eb55bd5", e.Source);
+            Assert.Equal("not legally reviewed", e.ReviewState);
+            Assert.NotEmpty(e.Terms);
+        });
+        Assert.Equal(64, g.SourceSha256.Length);
+    }
+
+    [Fact] public void GlossaryFiresOnlyWhenEveryKeyWordOccurs()
+    {
+        var g = LegalGlossary.LoadBuiltIn();
+        var use = g.Match("He was put in the Quarter Guard on Friday");
+        Assert.Contains(use.Matches, m => m.Key == "quarter guard");
+        Assert.Contains("military custody", use.Terms);
+        Assert.DoesNotContain(g.Match("the quarter ended").Matches, m => m.Key == "quarter guard");   // one key word only
+        Assert.Contains(g.Match("Sepoy is AWL since Monday").Matches, m => m.Key == "awl");             // case-insensitive
+        Assert.Empty(LegalGlossary.Parse("""{"glossary_id":"t","version":"x","entries":[{"id":"T1","key":"zeppelin","terms":["airship"]}]}""").Match("no match here").Matches);
+    }
+
+    [Fact] public void PrintedReferencesAreParsedWithRangesAndInstruments()
+    {
+        var r = ProvisionIndex.ParseReferences(
+            "as provided in section 102 of this Act, and sections 101 and 103; see rules 22 to 25; under section 3 of the Example Penal Code; " +
+            "sub-section (2) applies; vide AA s. 69 and rule 7(1).");
+        Assert.Contains(r, x => x.Word == "section" && x.Numbers.SequenceEqual(new[] { "102" }) && x.Instrument == "this Act");
+        Assert.Contains(r, x => x.Word == "section" && x.Numbers.SequenceEqual(new[] { "101", "103" }) && x.Instrument is null);
+        Assert.Contains(r, x => x.Word == "rule" && x.Numbers.SequenceEqual(new[] { "22", "23", "24", "25" }));
+        Assert.Contains(r, x => x.Word == "section" && x.Numbers.SequenceEqual(new[] { "3" }) && x.Instrument == "the Example Penal Code");
+        Assert.Contains(r, x => x.Word == "AA" && x.Numbers.SequenceEqual(new[] { "69" }));
+        Assert.Contains(r, x => x.Word == "rule" && x.Numbers.SequenceEqual(new[] { "7" }) && x.Printed == "rule 7(1)");
+        Assert.DoesNotContain(r, x => x.Printed.StartsWith("sub-section"));
+        Assert.Equal(6, r.Count);
+    }
+
+    [Fact] public void ProvisionViewIsAbsentWhenTheFeaturesAreOff()
+    {
+        var r = new SearchResult("results", "lexical", Array.Empty<Chip>(), Array.Empty<Hit>(), 0, 0,
+            new Dictionary<string, IReadOnlyList<FacetValue>>(), null, null, Array.Empty<string>(), Array.Empty<IReadOnlyList<string>>(), Array.Empty<string>());
+        Assert.Null(Mimamsa.Web.ProvisionView.List(r, null!));
+        Assert.Null(Mimamsa.Web.ProvisionView.Glossary(r));
+        Assert.Null(Mimamsa.Web.ProvisionView.Related(r, null!));
+        var g = LegalGlossary.LoadBuiltIn().Match("locked up in the quarter guard");
+        var view = System.Text.Json.JsonSerializer.SerializeToNode(Mimamsa.Web.ProvisionView.Glossary(r with { ProvisionGlossary = g }))!;
+        Assert.Equal("1", view["version"]!.GetValue<string>());
+        Assert.Contains("not legally reviewed", view["state"]!.GetValue<string>());
+        Assert.Equal(g.Matches.Count, view["entries"]!.AsArray().Count);
+    }
 }

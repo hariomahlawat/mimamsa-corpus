@@ -386,13 +386,11 @@ public static partial class Api
             run = new { mode_label = r.Mode == "identifier" ? "Identifier match first, then lexical" : r.Mode == "lexical" ? "Lexical (BM25)" : r.Mode == "hybrid" ? "Hybrid (BM25 + embedding similarity, PoC)" : "Not run",                         semantic = s.Search.Semantic is null ? "not part of B1" : "PoC on: " + s.Search.Semantic.Description, release_id = s.Generation.Release.ReleaseId, elapsed_ms = Math.Round(ms, 1),                         service = r.Service, service_label = r.Service is { } sv2 && Mimamsa.Core.Legal.LegalIdentifierResolver.ServiceLabels.TryGetValue(sv2, out var sl) ? sl : null },
             notes = r.Notes,
             // V3 S3: separate provision list (null when the provision index is off). Units are split from the held text.
-            provisions = r.Provisions?.Take(20).Select(h => new
-            {
-                id = h.Unit.Id, doc_id = h.Unit.DocId, title = h.Unit.DocTitle, kind = h.Unit.Kind, number = h.Unit.Number, heading = h.Unit.Heading,
-                omitted_as_printed = h.Unit.Omitted, page = h.Unit.StartPage, tier = h.Tier, reasons = h.Reasons,
-                state = "Provision record split automatically from the held text; heading as printed; not verified",
-                link = $"/d/{Uri.EscapeDataString(h.Unit.DocId)}?p={ix.Passages[h.Unit.FirstPassage].Page}&a={ix.Passages[h.Unit.FirstPassage].PassageId}&copy={ix.Docs[h.Unit.Doc].CopySha[..12]}",
-            }),
+            provisions = ProvisionView.List(r, ix),
+            // V3 S7: glossary entries that fired for the provision list (null when the glossary is off).
+            provision_glossary = ProvisionView.Glossary(r),
+            // V3 Q14: related provisions to check, from printed cross-references (null when off).
+            related_provisions = ProvisionView.Related(r, ix),
         };
     }
 
