@@ -1,5 +1,14 @@
 # Progress
 
+## 2026-12-07: Stream A WP-2, F-1C derivative reconciliation (prepared, not published)
+
+- **Root cause.** F-1C is a layout defect, not missing bytes. Route B 1.0.0 named every page-rederive derivative by the source copy sha256. B01, the build's S1 and the site look derivatives up by their own sha256.
+- **The 113 copies.** All 113 are `IN_GENERATION_PATH_BY_COPY_SHA_REPRODUCIBLE`, with bytes in `e4732b81` at HF `2a9eeef4`. Report: `legal_knowledge/audit_work/V3-STREAM-A/WP2/WP2_REPORT.md`.
+- **Reproducibility.** The pinned generation rebuilds byte for byte from `8c5b237b` under two conditions: PyMuPDF 1.26.6, and the CRLF renderings of two registers.
+- **Successor.** `CG-20261207-streama-c14-95dfc4c6` was built locally at `0fe8f519`, with derivatives at their by-hash paths and processing history. It is strict-valid and its `--check` is byte-identical.
+- **Site verification (simulated).** G06 verifies for all 113 copies: 35 are fully verifiable, and 78 are refused only on G07 (F-1B, WP-1).
+- **Next.** Producer and coordinator decisions D-1 to D-5. The HF write follows the route in report section 8.
+
 ## 2026-12-07 — Stream A: HF batch 2 verified at `2a9eeef4` via receipts transport archive; MKR-2 pin updated
 
 - **Blocker.** Hugging Face allows at most 10,000 files per folder, while contract 2.1 requires all receipts in the flat `registers/receipts/` folder. Generation `e4732b81` has 10,028 receipts, so part 7 of the upload was refused; nothing from it landed.

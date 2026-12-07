@@ -1,0 +1,1375 @@
+{
+ "admissions": 3635,
+ "consumer": {
+  "derivatives_found_by_name": 1745,
+  "derivatives_missing": 1063,
+  "derivatives_needed": 2808
+ },
+ "corpus_generation_id": "CG-20261206-streama-c14-e4732b81",
+ "derivative_files_named_by_own_sha256": 2516,
+ "derivative_files_not_named_by_own_sha256": {
+  "derivatives": 2383
+ },
+ "eligible": 1069,
+ "generation_manifest_sha256": "0591ee5b58fb2b4bbb93c3f37b0866f3fd6772e3a6ad3d3f8b983328ffc7806e",
+ "identities": 2383,
+ "population": {
+  "copies": 113,
+  "copies_detail": [
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2014-cwp-21217-2011-phhc010756072011-1-2014-06-30",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "5d58b5b00724696ace19a6013f526864142639e8c1e15f06530dd5a2927f401b",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2017-cwp-11014-2017-phhc010791372017-1-2017-05-22",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "f01e556f16e7230ab419514f56e460f933d2a3af4825c832e08214d556f68c3d",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2017-cwp-12715-2017-phhc010810112017-1-2017-06-01",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "e751759926d5ec3c4ef0b8b3cb1da83bb6e34d464528fb511af368f60ab8c36f",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2017-cwp-17881-2017-phhc010867212017-1-2017-08-18",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "3d081dfde18cc068899c181f1a3ae1f9a86fced27cf80160fb53e48e42a2f939",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2017-cwp-21334-2016-phhc010866042016-1-2017-01-19",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "c43756cd352a1e01207e9fce1f66e736a41ec8e03abc6f416e4153d530871f94",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2017-cwp-22278-2016-phhc010876462016-1-2017-02-20",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "cdcb596a331224c78e8514c00d5ed42f76d567aef61efec757acb9ca2bee6097",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2017-cwp-3246-2017-phhc011004892017-1-2017-02-20",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "48cbafe8024ac8797e04f11229d040179d65e160a1466b4a6f90f4062ef0f8d7",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2019-cwp-28464-2018-phhc011540562018-1-2019-09-13",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "8324331bd90891d5be57f33c22c9ccfee0bcb3fc882f5d78e11051ab08ced0ca",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2020-crwp-5313-2020-phhc010557012020-1-2020-08-13",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "a1ab1f134e2611356129b605cfa20241b9738552a2a33727599da2c43d6acaec",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2020-cwp-12390-2020-phhc010623992020-1-2020-08-24",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "768fd6bdbac8284fc9c15944db14a65e6def17ad231d83615ef64380e64489b4",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2020-cwp-36055-2019-phhc011501872019-1-2020-02-11",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "d3b5df50d3f1f803dc7c6aa95dedf94cd0620350a56b79e770a87a3554ac038b",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2022-cwp-13874-2022-phhc010669872022-1-2022-07-04",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "1ab0e9d7c39ced023543795b04a50d3b21575a2c54a227f7523173e065bce891",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2022-cwp-23739-2022-phhc011173512022-1-2022-10-17",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "2294f7a1897f57aa1dc79483516d400c4651788422e163e01676691e996f29ac",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2022-cwp-3709-2022-phhc010150532022-1-2022-02-25",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "64b0f3630ee5b3bac39a2a6ca5742cb414f3dc7e9fcf7e7b64554d970a95e5d0",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2023-cwp-10405-2023-phhc010618532023-1-2023-05-19",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "fe61d96cc9548d40d1eefde49a89c98b8d9b54a687fa22bf0d0653509ec49604",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2023-cwp-13517-2023-phhc010788822023-1-2023-07-17",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "8e2b1e623de4e065b422824ba666fe25e41119dafa90734dd5c4d1930ebcb0fb",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-11688-1999-phhc010175681999-1-2024-10-18",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "8b0c0c4be1fccf28558c334cbf28bf5eaf0919cdc036abe1f07d47a8ee7076e0",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-14751-2024-phhc010818682024-1-2024-11-27",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "65c09d6febc797b458f120b4cb4deb7ad597de9ae098c7182ec2446ba1b3651c",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-16651-2024-phhc010909682024-1-2024-10-24",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "de1f5890316749909f97a91d8cf023ce497907c71fe5e4a2ca3779011379745e",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-16671-2024-phhc010893062024-1-2024-11-29",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "009d1f62e94278e052489a8a38ed0e25959d3e332ba4c5808216e74121f38d89",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-16678-2024-phhc010902292024-1-2024-10-24",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "b0446a8790b2a1f6f200e0256f27dc63b3e696e73554c6b247828f77ac900cc4",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-16781-2024-phhc010910392024-1-2024-12-17",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "c4331bf2838508e35966eda7954377198e30365d6b225be054d82bc7bc88f0d8",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-16802-2024-phhc010913432024-1-2024-12-19",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "84fd829f3454abb4b3b0606afa90674cf879c3bd962659c771c1f738cadeb7e6",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-17833-2024-phhc010947922024-1-2024-11-07",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "52d4d0406950884339e8bcbb76f51dc9bb0f8c0dbed74b825c88001a946b1fc9",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-18161-2024-phhc010978862024-1-2024-11-05",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "2bcaa01a67720fc17ba9f49f53d71e209a132a1dcec83695bd37e06bd6436223",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-18575-2024-phhc011008442024-1-2024-11-12",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "6315c2398e28a0d170526e69438302c562488f245ad6e40a9fa6f25e7446cdf6",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-19879-2024-phhc011067772024-1-2024-11-27",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "720bb43757b9e2bcbc8332ad265388f5471ef4bf944c9fcadbd263d2b90ac957",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-20059-2024-phhc011052542024-1-2024-12-17",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "dd73306a7cc62c6993b9c3bcea207902d9545742e874c383d8adb7e456f96afd",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-22353-2024-phhc011183692024-1-2024-12-11",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "a3e2e52369f25e5d96a4d8ec557385dad82fbb06ca6e9b2ab24a55c85fb125e3",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-23997-2024-phhc011068702024-1-2024-11-07",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "275135dbd7a42d1200744eb668c1119f76926b163b201177e4e8221039be6e0f",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-24836-2024-phhc011289522024-1-2024-11-21",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "0b76ce4b4fbec52422064a518f685b91af77297c698be21f5f7e036dc90f9edf",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-26257-2024-phhc011368052024-1-2024-11-29",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "3ab471f741c0e23a25c5926deeaf95e82e00be21b40154ced24920903c701b67",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-28301-2024-phhc011420252024-1-2024-10-24",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "71680abff0b48ad2c4402b3230cfedcad773ed7bb95e1b76707a1ba16c52d6b5",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-28861-2023-phhc011659072023-1-2024-10-23",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "698e89abb6006a308c2eb16a599545d5a7a2ef6b1b1e7fc7c98278e97f5336b4",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-29179-2024-phhc011443722024-1-2024-11-29",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "44561b8940a711ac3c02bb47b627c9c7ad040e394f666362f979488f29dbdf79",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-29201-2023-phhc011644722023-1-2024-04-03",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "68cfd1c4d920a1a5269a2f31754d0c885b8da14f3e0c899e1e68cf6917751618",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-30173-2024-phhc011535732024-1-2024-11-07",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "1f155e7343b9d635d8fc34e7af48657eadead832f39f5904a65a87b161c3ebf6",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-30626-2024-phhc011390792024-1-2024-11-13",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "926cbc37419cf6e23f6c5c7778d3c8f77ce3fe820387e0913e6036435ee88270",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-30711-2024-phhc011570122024-1-2024-12-19",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "7d6589c5d0ff1e49402ae7b50807709faf97e4715e52476f434732c64337325a",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-31300-2024-phhc011107912024-1-2024-12-17",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "a0779f490cac411818fdc67f6e8ad034d70867ccc14232109b3b71e187cfa468",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-31850-2024-phhc011524612024-1-2024-11-29",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "555d1d005cfd9b09072d31c735740c8ac7597f69998f1649fd475e773404a718",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-31940-2024-phhc011646912024-1-2024-11-29",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "ca20c00b339278396c2cff2d54533489531a03df93f843c3ef6338f13345336f",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-33829-2024-phhc011757962024-1-2024-12-18",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "2f3e3cb09ccc8366509c146ac9c8b424339a02f1d735ff6e38b84527f9f1405f",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-33992-2024-phhc011734302024-1-2024-12-17",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "cc75c01d463f6342bc524dd87d15d9edd16ea6ba702de2cbe153352445d6b9ab",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-34459-2024-phhc011760802024-1-2024-12-19",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "76bc8f0f1a062a2f0a954a298f4e02ec96cf6b6b23094924161d28f03e3f487a",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-3909-2024-phhc010231312024-1-2024-03-06",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "dbfc4eba9404f91bf3f36ae53053c71d4b68d1346239c3c188828d244980b12e",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-4091-2024-phhc010240832024-1-2024-02-22",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "06552543830a44c1ededd17bfb4cf45ede0e4791bc0f41642f8f6be57886dd41",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-5705-2024-phhc010299472024-1-2024-03-12",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "488d93379782cdec26a9cc793c27cb87939c52613279996583bef43caae6e49f",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-6308-2024-phhc010351912024-1-2024-03-18",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "8afa030bb1d8923f0743139e81867e54b2644f6e09433b86cc2e1e43b573b825",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-cwp-8832-2024-phhc010447272024-1-2024-11-18",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "10d2fb1c25a0923f13e38bdd44896b0bda89a6fa55ef9aab2ab25037a1b2b981",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2024-untitled-phhc010274602024-1-2024-04-19",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "d2a52e4693af7ab318c6930b2b78c2ac74dc11b1263fa090ddcf4c1c3c8363d9",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-20060-2024-phhc011052602024-1-2025-01-13",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "c3c3fcf16f7cf710c0a9db9d9a0cbeedadff50e0be83297d3ec5cab38d77dbf5",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-20062-2024-phhc011049532024-1-2025-01-13",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "b756ebbac0b4b1845689dcbb7d1a249d12e0fdaa39c5e93e63c7d45800378d3a",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-20070-2024-phhc011052262024-1-2025-01-13",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "cbc09a789ec15e8502e5524c5d391e504e8f3b5ddb607ccede94171de9961b4e",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-20080-2024-phhc011050012024-1-2025-01-13",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "5cffcf5976df1fa4be6e711523fe77c5f7d77f998d5c4e92ea5d3e7c43f3acf1",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-20604-2024-phhc011037672024-1-2025-11-11",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "b16f85f2333050383c0f11ddeb8033adef9e03a54173c0ec5bedb04ad7dd1d5a",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-20772-2024-phhc011037382024-1-2025-11-12",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "6a18b3a88888aea58c0b0fabb8c532e2e32c63a14d3f6c9df2404a13a4d3ec53",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-21971-2024-phhc011036242024-1-2025-01-13",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "eeefb2e5ade5c0a444999835a701a751b50d571a98a9b6f936ff1e9ce7a1f7cf",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-21976-2024-phhc011053842024-1-2025-01-13",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "8ab1ec1e223b62e6db933f532278e7cc1e76aa539fb50955a23ee9998c87d0c3",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-23968-2024-phhc011226182024-1-2025-01-20",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "272ce7f43a54e99e25af29f52c185aa449c2103ebc12d71181f2328f53ec8800",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-27842-2025-phhc011497252025-1-2025-11-03",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "4f5dd7f1333026f8a1ec7c3cc367fa915a9fb932f8a6c8e7fd58e9283a8efa4b",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-29368-2025-phhc011543462025-1-2025-09-30",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "d7a41f5f008c9ca821ff8690ec028dde91f0ca884b9fcc6e8fb56b32d5795b04",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-29369-2025-phhc011543502025-1-2025-09-30",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "4e85aec7a32802d606d95a9f7ae79b6deaab9af5e40fba61f9a5dcfedd766d12",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-30298-2024-phhc011498192024-1-2025-10-30",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "6161b6e74cdbbcccc384a1ec18213745e8d7fa4467d887576b11b3bd77918fe7",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-308-2025-phhc010015412025-1-2025-12-08",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "510a2ffa8082e2cafe81ed29656b4d60db337b9cb806ec35ea7bc84513f0df47",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-32555-2024-phhc011675472024-1-2025-11-18",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "22c74788f8dd17981dea57956f85a873006ddb8851c703d7d8b384aacb85f97e",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-32937-2024-phhc011693032024-1-2025-11-11",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "2d165eee827e1c64b575f2e123c750a5e1ff857ba5d6230469254054c2f49f7e",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-33904-2025-phhc011841302025-1-2025-11-28",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "7d59ed8830046ff0416e4e69ecd06edbbfd9169ff4633c3cdbb29ce39d0ea944",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-33951-2024-phhc011765572024-1-2025-11-20",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "6aa50eeeb20cc93e44e3869d15d355c6a3a6df1a0e69442175c08117997a80c9",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-34487-2024-phhc011791512024-1-2025-11-20",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "b1a04d69dd0fdd2c5a4dea282bfbde32e240ad367fa945b16f18cfa8cd99f195",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-34878-2024-phhc011731022024-1-2025-01-14",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "35d69f3451ebc5dd6ef8f91e558f1713508505e887c151277c092031894ba786",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-34926-2024-phhc011783392024-1-2025-01-07",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "591c029a5dcd5ad6cc4ff6f6abe8b3505d7ed91e60a39a69c549c1e8a8ecd6b8",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-34935-2024-phhc011807942024-1-2025-01-14",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "5484dc08ec85e213be0febd8d3ea9baae85efcb7b126814a105549e8d818163f",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-34968-2024-phhc011798502024-1-2025-01-14",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "334bbdfe1bdd5f4b2e29ea98f5ec9100d11eb4c29ff43cb4f615236e4170dbbd",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-35165-2024-phhc011810722024-1-2025-11-20",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "7ccbea20a84b57842c2910bcc04c4877e8b69a5824976c1297fce978764e72a1",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-35848-2025-phhc011923022025-1-2025-12-02",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "df847058fe8e6d431d95061684318ce287731fd4931a35432dd9ab47ec72213f",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-36886-2025-phhc011994972025-1-2025-12-24",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "c7485636cfc7bf8a86770adf9a8c4061356305a73f7b9185e7ead39398755d9b",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-37257-2025-phhc011905372025-1-2025-12-12",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "23f89fa89792a65cb70e6764d7d38294ad3d7d244763b7b36fc61c19b39c655b",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-cwp-542-2025-phhc010036082025-1-2025-01-13",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "44cdaa9fcc3ebca6002c9ff579ef493c2302968037065921355182aa08056757",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2025-untitled-phhc011489732025-1-2025-11-21",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "32e2e80310ea624cba160803e1658382866a49c68ccef285fd69cdfc441bdfb9",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-10016-2026-phhc010530822026-1-2026-04-06",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "4d2645bcc18d55124c1823e5dc5c11caa99e7904818b63a5a2bb27c6d4d3711f",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-10138-2026-phhc010526202026-1-2026-04-06",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "98ca359d9c21050fa64e8e1708aa1d2ceacfc41227a457dbad8cb4d1923975f8",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-11766-2026-phhc010614552026-1-2026-04-20",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "3df49eacd0e48833be5bce7aaf694c4eb4603b42c13e5a669e0f2544c757c121",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-12335-2026-phhc010669552026-1-2026-04-23",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "abb50c22472a9518145141044394376cd2594609c752e1cd9e0559e68d90ac4b",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-12447-2026-phhc010644512026-1-2026-04-24",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "32b05db1379145ac5e1706aa67004dba74d0e2b6bafe23ef40238d5a48307681",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-13456-2026-phhc010726212026-1-2026-05-04",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "8fac5e5dd0aaea470035228b6538d52b51e81a086e4333059fa9d9397964460b",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-14318-2026-phhc010754892026-1-2026-05-08",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "dde0eee5310b812b22dc57d3a8d61be8751b747d33d13dc36bc643ef06833006",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-14693-2026-phhc010786602026-1-2026-05-12",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "2696b6059259b453500faf2f48fccb23b4e034478d845b3c433dbb91bcf9c258",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-14701-2026-phhc010754842026-1-2026-05-12",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "fb86d79725c0843215884eb7f1b97f133d41bc9d8548791cef8f413eb384d87b",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-14703-2026-phhc010786732026-1-2026-05-12",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "c39c7b313ad7f7ce6f6bbde82eb243f4ae60e8002755af8c749a2c3b96f106f7",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-14706-2026-phhc010754762026-1-2026-05-12",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "8e23d0c526e1d663f28e29f04d671c8848f14651b0f29b90e46ec275286c8c59",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-14707-2026-phhc010754782026-1-2026-05-12",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "a6ecfacc5fb3578df7d60270e9c7a6a70a11d6248edbbf9813a96702cf68c867",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-14984-2026-phhc010811732026-1-2026-05-14",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "e2343b23af09b06c780c2ea6f6cc36f02af61b428138381bcb8e62eb797b0c05",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-15421-2024-phhc010859492024-1-2026-02-17",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "94f20d1bf1357a54a69eab313bba1b93f5cab308d238caa80e5cfe3db90b4307",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-17348-2025-phhc010950312025-1-2026-03-25",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "6b273ee30627be32fc9b4fecd30b65639281c1e23771cc0da1f35da399e52ad2",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-25064-2022-phhc011230002022-1-2026-02-19",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "28c2860ed8e602a9c91a3619943e5f87bcede4974b4332c9e11a650929989768",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-34614-2024-phhc011781972024-1-2026-01-15",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "38406fc94834380e340082a7d219ece419acd831a5c2258c01c1dcff25d8edee",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-6418-2026-phhc010349822026-1-2026-03-05",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "8925ecd9b8cc82838da6a669573aa9b402b176fe7677ab111c3c78a554abd49c",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-6825-2026-phhc010363612026-1-2026-03-09",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "0d3430f3bec6b53518b2be195f0e64af2b36a60051551a2a6f61d53bb7291704",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-6919-2026-phhc010351772026-1-2026-03-09",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "e296cfea91c5df7c555a2ac5e6141fa3ca1eec1c4a7d29c44e0d03b2d82ecd2f",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-7091-2026-phhc010395442026-1-2026-03-10",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "2f465857e6753819ca944089955ea392c09573469ff3a1a52bcef1795883008e",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-7143-2026-phhc010389392026-1-2026-03-10",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "9502fc7b915e05466094b15bcb301879ed43da038758526c9ccd5c865a21a436",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-7311-2026-phhc010373972026-1-2026-03-11",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "d324e59d359c2d8f966e22fe5c52f0393dda596883a6edbde35a26cba563a0a3",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-7665-2026-phhc010400822026-1-2026-03-13",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "ca39aaeb069cffd54bae96ac763e74ff2924fde3dbfa27ba3bbb4c6fcf378cda",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-8449-2025-phhc010435822025-1-2026-04-08",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "55b838f101b82ce859c778fbc203e7107f211c96962ee1c88f8e33dbe43e0fd5",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-8947-2026-phhc010483952026-1-2026-03-24",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "d3e4bd831d5023ecc3338c45239c65caca8b59dc7a043198fd4c9d066e4f5715",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-8984-2026-phhc011847212025-1-2026-03-24",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "70127c31b00cf96539bae778968f406285293a41ce81ec4f8d51c2220c14338e",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-8991-2026-phhc010480482026-1-2026-03-24",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED"
+    ],
+    "source_copy_sha256": "b01f7d8f3fb916210f15df918235c6e8b30899d5b16ca69b4aaf03d55728e7c7",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-9107-2026-phhc010441442026-1-2026-03-25",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "0a505a97017a434f2f2b827fc56beae826ea39fd3f5546aa674bd64c3363e872",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-9303-2026-phhc010452442026-1-2026-03-27",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "62f3bcad87943455c1ffb25b8e2a5386d54a0c6dd5785b96e6a7a7c67d561132",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-9531-2025-phhc010523832025-1-2026-05-21",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "6ad4546aa2c058e774bb77c2f7590e760a01143e46a70f2a68090df2fba8389c",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-cwp-9849-2026-phhc010537732026-1-2026-04-02",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "b36892a1e8d99ad6949013782a83593068f0bb1a3dd090894f9f05e87c7db9fb",
+    "verdict": "REFUSED"
+   },
+   {
+    "byte_issues": [],
+    "doc_id": "hc-ph-2026-untitled-phhc010478932026-1-2026-03-27",
+    "g06": null,
+    "g06_derivative_shipped": false,
+    "receipt_issue_codes": [
+     "C16_RECEIPT_UNVERIFIABLE@G06_TEXT_DERIVATIVE_VERIFIED",
+     "C16_RECEIPT_UNVERIFIABLE@G07_EMBEDDED_IMAGES_ACCOUNTED"
+    ],
+    "source_copy_sha256": "26aefef889ecd3f37fb8c09b5dfc22e6308cbeea5ab1468ab5a6e5827be44d8b",
+    "verdict": "REFUSED"
+   }
+  ],
+  "outcome": {
+   "G06_NOT_VERIFIED": 113,
+   "REFUSED": 113
+  }
+ },
+ "receipt_artefacts": 10028,
+ "record_kind": "v3_streamA_wp2_generation_validation",
+ "strict": {
+  "exchange_issues": [],
+  "identity_record_issues": 0,
+  "originals_missing": 0,
+  "receipt_issue_codes": {
+   "C16_RECEIPT_UNVERIFIABLE": 1069
+  },
+  "receipt_issue_examples": [
+   "ERROR C16_RECEIPT_UNVERIFIABLE [ADM-00307c057823ffa4d0132b26:G06_TEXT_DERIVATIVE_VERIFIED]: the site supplied no recomputed fact for a site-recomputable receipt",
+   "ERROR C16_RECEIPT_UNVERIFIABLE [ADM-008bc3aee9a0d0be96fb09f8:G06_TEXT_DERIVATIVE_VERIFIED]: the site supplied no recomputed fact for a site-recomputable receipt",
+   "ERROR C16_RECEIPT_UNVERIFIABLE [ADM-008f1fd7f2103b1a20bd529a:G06_TEXT_DERIVATIVE_VERIFIED]: the site supplied no recomputed fact for a site-recomputable receipt",
+   "ERROR C16_RECEIPT_UNVERIFIABLE [ADM-00afcd8b87d6a8d61b149ab9:G06_TEXT_DERIVATIVE_VERIFIED]: the site supplied no recomputed fact for a site-recomputable receipt",
+   "ERROR C16_RECEIPT_UNVERIFIABLE [ADM-00b22eed1f10a07e567c67cc:G06_TEXT_DERIVATIVE_VERIFIED]: the site supplied no recomputed fact for a site-recomputable receipt",
+   "ERROR C16_RECEIPT_UNVERIFIABLE [ADM-01258ca99e41795b0ee5a66e:G06_TEXT_DERIVATIVE_VERIFIED]: the site supplied no recomputed fact for a site-recomputable receipt",
+   "ERROR C16_RECEIPT_UNVERIFIABLE [ADM-014dd799d4a69abc84c45398:G06_TEXT_DERIVATIVE_VERIFIED]: the site supplied no recomputed fact for a site-recomputable receipt",
+   "ERROR C16_RECEIPT_UNVERIFIABLE [ADM-015c1c574d3e7313613f02b7:G06_TEXT_DERIVATIVE_VERIFIED]: the site supplied no recomputed fact for a site-recomputable receipt",
+   "ERROR C16_RECEIPT_UNVERIFIABLE [ADM-0160eb71cac26abcce39742d:G06_TEXT_DERIVATIVE_VERIFIED]: the site supplied no recomputed fact for a site-recomputable receipt",
+   "ERROR C16_RECEIPT_UNVERIFIABLE [ADM-01ee81e7bfec16f1b5329f99:G06_TEXT_DERIVATIVE_VERIFIED]: the site supplied no recomputed fact for a site-recomputable receipt"
+  ],
+  "receipt_issues": 1069,
+  "receipt_verification": {
+   "ASSERTED_BOUND": 3207,
+   "SITE_VERIFIED": 5752
+  },
+  "strict_valid": false
+ },
+ "validator": "mimamsa_contract.c16 rules.exchange_issues(mode=strict), rules.record_issues, receipts.recompute_site_facts, receipts.resolve_receipts (unchanged); site: mimamsa_importer.c16 byte_issues, site_facts (unchanged); build S1: mimamsa_kbuild.release.c16_derivative_needs"
+}
