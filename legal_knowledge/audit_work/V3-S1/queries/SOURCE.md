@@ -9,3 +9,5 @@ Developer-visible development sets, copied unchanged (byte for byte) from commit
 | `dev_questions.json` | `legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/dev_questions.json` | `bfd29e9154eff2607a8e276cff78531cf489bab5d3b32df6f92215afede141a3` |
 
 Never edit these copies; a newer set gets a new file and a new row here.
+
+The JSON copies carry `-text` (`.gitattributes`) so the working copy keeps the source bytes on every platform and the SHA-256 above holds.

@@ -2,13 +2,16 @@
   "label": "baseline",
   "record_kind": "v3_s1_retrieval_measurement",
   "note": "Development query files only (not protected). Small sets written by one author; figures are counts on these queries, not accuracy rates. Relevance lists are known items only.",
-  "code_commit": "5bdc8e68abf564f7a1c1765f0319d4f4e90738ab",
+  "code_commit": "5b6bcca7919e09b93d8423aa8b8d55779372b86e",
   "flags": [],
   "configuration": {
     "provision_headings": true,
     "semantic": false,
     "reranker": false,
-    "service_preference": null
+    "service_preference": null,
+    "case_name_exact_order": false,
+    "provision_index": false,
+    "provision_index_notes": null
   },
   "index": {
     "engine": "memory",
@@ -18,9 +21,9 @@
     "documents_indexed": 4297,
     "passages": 266832,
     "vocabulary": 126704,
-    "load_ms": 23814,
-    "index_build_ms": 30032,
-    "extras_build_ms": 1325,
+    "load_ms": 18570,
+    "index_build_ms": 20222,
+    "extras_build_ms": 355,
     "provision_units": null
   },
   "query_files": {
@@ -52,9 +55,9 @@
       }
     },
     "latency_ms": {
-      "p50": 48.79,
-      "p95": 146.13,
-      "max": 2961.39
+      "p50": 41.14,
+      "p95": 107.8,
+      "max": 143.96
     },
     "rows": [
       {
@@ -72,7 +75,7 @@
         "mode": "lexical",
         "top1": "hc-ph-2015-cwp-6958-2012-phhc010887172012-1-2015-05-18",
         "tier_of_first_hit": "lexical",
-        "median_ms": 146.13,
+        "median_ms": 131.6,
         "superseded_ranked_above_current": true
       },
       {
@@ -88,7 +91,7 @@
         "mode": "lexical",
         "top1": "sc-2019-ex-lac-yogesh-pathania-2019insc33",
         "tier_of_first_hit": "lexical",
-        "median_ms": 161.84
+        "median_ms": 102.61
       },
       {
         "id": "RD03",
@@ -104,7 +107,7 @@
         "mode": "lexical",
         "top1": "act-army-1950",
         "tier_of_first_hit": "lexical",
-        "median_ms": 59.05
+        "median_ms": 60.31
       },
       {
         "id": "RD04",
@@ -120,7 +123,7 @@
         "mode": "lexical",
         "top1": "sc-2003-union-of-india-and-ors-2003insc254",
         "tier_of_first_hit": "lexical",
-        "median_ms": 94.05
+        "median_ms": 38.48
       },
       {
         "id": "RD05",
@@ -136,7 +139,7 @@
         "mode": "lexical",
         "top1": "sc-2004-union-of-india-and-ors-2004insc205",
         "tier_of_first_hit": "lexical",
-        "median_ms": 82.97
+        "median_ms": 52.86
       },
       {
         "id": "RD06",
@@ -151,7 +154,7 @@
         "mode": "lexical",
         "top1": "sc-2024-union-of-india-ors-2024insc672",
         "tier_of_first_hit": "lexical",
-        "median_ms": 53.35
+        "median_ms": 55.08
       },
       {
         "id": "RD07",
@@ -166,7 +169,7 @@
         "mode": "lexical",
         "top1": "act-bnss-2023|act-bnss-2023-alt-60d145",
         "tier_of_first_hit": "lexical",
-        "median_ms": 61.28
+        "median_ms": 55.51
       },
       {
         "id": "RD08",
@@ -183,7 +186,7 @@
         "mode": "lexical",
         "top1": "hc-delhi-2009-crl-rev-p-482-2007-dlhc010838732007-1-2009-04-28",
         "tier_of_first_hit": "lexical",
-        "median_ms": 58.23
+        "median_ms": 65.47
       },
       {
         "id": "RD09",
@@ -200,7 +203,7 @@
         "mode": "lexical",
         "top1": "sc-2018-ex-sig-man-kanhaiya-kumar-2018insc13",
         "tier_of_first_hit": "lexical",
-        "median_ms": 65.69
+        "median_ms": 49.39
       },
       {
         "id": "RD10",
@@ -216,7 +219,7 @@
         "mode": "lexical",
         "top1": "sc-2010-j-s-sekhon-2010insc492",
         "tier_of_first_hit": "lexical",
-        "median_ms": 47.19
+        "median_ms": 51.75
       },
       {
         "id": "RD11",
@@ -231,7 +234,7 @@
         "mode": "lexical",
         "top1": "sc-2003-union-of-india-and-ors-2003insc254",
         "tier_of_first_hit": "lexical",
-        "median_ms": 42.97
+        "median_ms": 40.04
       },
       {
         "id": "RD12",
@@ -246,7 +249,7 @@
         "mode": "lexical",
         "top1": "sc-2012-union-of-india-ors-2012insc497",
         "tier_of_first_hit": "lexical",
-        "median_ms": 44.88
+        "median_ms": 67.77
       },
       {
         "id": "RD13",
@@ -261,7 +264,7 @@
         "mode": "lexical",
         "top1": "act-army-1950",
         "tier_of_first_hit": "lexical",
-        "median_ms": 69.39
+        "median_ms": 89.41
       },
       {
         "id": "RD14",
@@ -276,7 +279,7 @@
         "mode": "lexical",
         "top1": "sc-2019-narain-singh-2019insc1064",
         "tier_of_first_hit": "lexical",
-        "median_ms": 32.31
+        "median_ms": 65.27
       },
       {
         "id": "RD15",
@@ -292,7 +295,7 @@
         "mode": "lexical",
         "top1": "sc-2017-union-of-india-and-ors-2017insc732",
         "tier_of_first_hit": "lexical",
-        "median_ms": 16.1
+        "median_ms": 33.91
       },
       {
         "id": "RD16",
@@ -307,7 +310,7 @@
         "mode": "lexical",
         "top1": "rules-army-rules-1954",
         "tier_of_first_hit": "lexical",
-        "median_ms": 52.83
+        "median_ms": 55.38
       },
       {
         "id": "RD17",
@@ -324,7 +327,7 @@
         "mode": "lexical",
         "top1": "hc-ph-2024-cwp-17048-2018-phhc010877112018-1-2024-03-13",
         "tier_of_first_hit": "lexical",
-        "median_ms": 34.71
+        "median_ms": 32.1
       },
       {
         "id": "RD18",
@@ -341,7 +344,7 @@
         "mode": "lexical",
         "top1": "sc-2016-extra-judicial-execution-victi-2016insc527",
         "tier_of_first_hit": "lexical",
-        "median_ms": 26.06
+        "median_ms": 39.51
       },
       {
         "id": "RD19",
@@ -358,7 +361,7 @@
         "mode": "lexical",
         "top1": "hc-ph-2025-cwp-25953-2025-phhc011227432025-1-2025-09-02",
         "tier_of_first_hit": "lexical",
-        "median_ms": 139.88
+        "median_ms": 107.8
       },
       {
         "id": "RD20",
@@ -375,7 +378,7 @@
         "mode": "lexical",
         "top1": "hc-ph-2011-lpa-57-2011-phhc010977242011-1-2011-02-03",
         "tier_of_first_hit": "lexical",
-        "median_ms": 114.02
+        "median_ms": 71.03
       },
       {
         "id": "RD21",
@@ -390,7 +393,7 @@
         "mode": "lexical",
         "top1": "regs-the-navy-pension-regulations-1964",
         "tier_of_first_hit": "lexical",
-        "median_ms": 67.19
+        "median_ms": 59.77
       },
       {
         "id": "RD22",
@@ -405,7 +408,7 @@
         "mode": "lexical",
         "top1": "sc-2007-union-of-india-and-ors-2007insc446",
         "tier_of_first_hit": "lexical",
-        "median_ms": 35.04
+        "median_ms": 29.75
       },
       {
         "id": "RD23",
@@ -421,7 +424,7 @@
         "mode": "lexical",
         "top1": "hc-ph-2013-cwp-6014-2012-phhc010876722012-1-2013-01-25",
         "tier_of_first_hit": "lexical",
-        "median_ms": 64.53
+        "median_ms": 40.62
       },
       {
         "id": "RD24",
@@ -436,7 +439,7 @@
         "mode": "lexical",
         "top1": "hc-delhi-2025-w-p-c-6466-2019-dlhc010261742019-1-2025-05-19",
         "tier_of_first_hit": "lexical",
-        "median_ms": 47.06
+        "median_ms": 41.57
       },
       {
         "id": "RD25",
@@ -451,7 +454,7 @@
         "mode": "lexical",
         "top1": "sc-2011-union-of-india-ors-2011insc672",
         "tier_of_first_hit": "lexical",
-        "median_ms": 83.27
+        "median_ms": 37.7
       },
       {
         "id": "RD26",
@@ -468,7 +471,7 @@
         "mode": "lexical",
         "top1": "hc-delhi-2018-w-p-c-10498-2015-dlhc015368942015-1-2018-01-05",
         "tier_of_first_hit": "lexical",
-        "median_ms": 66.1
+        "median_ms": 34.11
       },
       {
         "id": "RD27",
@@ -483,7 +486,7 @@
         "mode": "lexical",
         "top1": "sc-2021-lt-col-nitisha-ors-2021insc210",
         "tier_of_first_hit": "lexical",
-        "median_ms": 53.42
+        "median_ms": 34.59
       },
       {
         "id": "RD28",
@@ -499,7 +502,7 @@
         "mode": "lexical",
         "top1": "hc-delhi-2023-w-p-c-11613-2023-dlhc010345032023-1-2023-09-22",
         "tier_of_first_hit": "lexical",
-        "median_ms": 27.87
+        "median_ms": 39.98
       },
       {
         "id": "RD29",
@@ -514,7 +517,7 @@
         "mode": "lexical",
         "top1": "sc-2022-vijay-madanlal-choudhary-ors-2022insc757",
         "tier_of_first_hit": "lexical",
-        "median_ms": 53.18
+        "median_ms": 36.75
       },
       {
         "id": "RD30",
@@ -529,7 +532,7 @@
         "mode": "lexical",
         "top1": "sc-2007-p-k-kapur-2007insc89",
         "tier_of_first_hit": "lexical",
-        "median_ms": 49.36
+        "median_ms": 38.62
       },
       {
         "id": "RN01",
@@ -544,7 +547,7 @@
         "mode": "identifier",
         "top1": "sc-2023-union-of-india-ors-2023insc265",
         "tier_of_first_hit": "case_name",
-        "median_ms": 1.35
+        "median_ms": 1.42
       },
       {
         "id": "RN02",
@@ -559,7 +562,7 @@
         "mode": "identifier",
         "top1": "sc-2015-union-of-india-ors-2015insc206",
         "tier_of_first_hit": "case_name",
-        "median_ms": 12.84
+        "median_ms": 13.82
       },
       {
         "id": "RN03",
@@ -574,7 +577,7 @@
         "mode": "identifier",
         "top1": "hc-delhi-2026-w-p-c-1181-2025-dlhc011038082024-1-2026-04-20",
         "tier_of_first_hit": "case_name",
-        "median_ms": 38.48
+        "median_ms": 40.58
       },
       {
         "id": "RN04",
@@ -589,7 +592,7 @@
         "mode": "identifier",
         "top1": "sc-1987-ranjit-thakur-1987insc285",
         "tier_of_first_hit": "case_name",
-        "median_ms": 2.29
+        "median_ms": 1.22
       },
       {
         "id": "RN05",
@@ -604,7 +607,7 @@
         "mode": "identifier",
         "top1": "sc-2016-union-of-india-ors-2016insc495",
         "tier_of_first_hit": "case_name",
-        "median_ms": 19.06
+        "median_ms": 13.12
       },
       {
         "id": "RN06",
@@ -619,7 +622,7 @@
         "mode": "identifier",
         "top1": "sc-2015-veerendra-kumar-dubey-2015insc797",
         "tier_of_first_hit": "case_name",
-        "median_ms": 10.13
+        "median_ms": 9.77
       },
       {
         "id": "RN07",
@@ -634,7 +637,7 @@
         "mode": "identifier",
         "top1": "sc-2020-the-secretary-ministry-of-defe-2020insc198",
         "tier_of_first_hit": "case_name",
-        "median_ms": 0.93
+        "median_ms": 1.97
       },
       {
         "id": "RN08",
@@ -649,7 +652,7 @@
         "mode": "identifier",
         "top1": "sc-1996-union-of-india-and-ors-1996insc425",
         "tier_of_first_hit": "case_name",
-        "median_ms": 2.72
+        "median_ms": 2.3
       }
     ]
   },
@@ -671,9 +674,9 @@
       }
     },
     "latency_ms": {
-      "p50": 24.56,
-      "p95": 67.36,
-      "max": 163.26
+      "p50": 22.05,
+      "p95": 56.74,
+      "max": 1017.36
     },
     "rows": [
       {
@@ -689,7 +692,7 @@
           "s.97",
           "r.195"
         ],
-        "median_ms": 20.69,
+        "median_ms": 18.06,
         "unfiltered_first_gold_passage_rank": 29,
         "passages_type_filter": {
           "ranks": {
@@ -727,7 +730,7 @@
           "s.105",
           "s.142"
         ],
-        "median_ms": 11.92,
+        "median_ms": 10.69,
         "unfiltered_first_gold_passage_rank": 9,
         "passages_type_filter": {
           "ranks": {
@@ -761,7 +764,7 @@
           "s.103",
           "r.27"
         ],
-        "median_ms": 17.03,
+        "median_ms": 11.22,
         "unfiltered_first_gold_passage_rank": 218,
         "passages_type_filter": {
           "ranks": {
@@ -794,7 +797,7 @@
           "s.87",
           "s.88"
         ],
-        "median_ms": 11.46,
+        "median_ms": 8.33,
         "unfiltered_first_gold_passage_rank": 1,
         "passages_type_filter": {
           "ranks": {
@@ -826,7 +829,7 @@
           "r.24",
           "r.22"
         ],
-        "median_ms": 44.94,
+        "median_ms": 24.78,
         "unfiltered_first_gold_passage_rank": 1,
         "passages_type_filter": {
           "ranks": {
@@ -856,7 +859,7 @@
           "s.54",
           "s.106"
         ],
-        "median_ms": 5.44,
+        "median_ms": 4.27,
         "unfiltered_first_gold_passage_rank": 1,
         "passages_type_filter": {
           "ranks": {
@@ -889,7 +892,7 @@
           "s.104",
           "s.105"
         ],
-        "median_ms": 16.34,
+        "median_ms": 13.18,
         "unfiltered_first_gold_passage_rank": 4,
         "passages_type_filter": {
           "ranks": {
@@ -923,7 +926,7 @@
           "s.80",
           "r.172"
         ],
-        "median_ms": 63.5,
+        "median_ms": 38.93,
         "unfiltered_first_gold_passage_rank": 12,
         "passages_type_filter": {
           "ranks": {
@@ -957,7 +960,7 @@
           "r.106",
           "r.130"
         ],
-        "median_ms": 42.59,
+        "median_ms": 20.13,
         "unfiltered_first_gold_passage_rank": 3,
         "passages_type_filter": {
           "ranks": {
@@ -991,7 +994,7 @@
           "r.182",
           "r.184"
         ],
-        "median_ms": 76.41,
+        "median_ms": 39.79,
         "unfiltered_first_gold_passage_rank": 158,
         "passages_type_filter": {
           "ranks": {
@@ -1024,7 +1027,7 @@
           "s.22",
           "s.23"
         ],
-        "median_ms": 66.15,
+        "median_ms": 23.79,
         "unfiltered_first_gold_passage_rank": 252,
         "passages_type_filter": {
           "ranks": {
@@ -1054,7 +1057,7 @@
           "s.122",
           "s.123"
         ],
-        "median_ms": 43.56,
+        "median_ms": 28.33,
         "unfiltered_first_gold_passage_rank": null,
         "passages_type_filter": {
           "ranks": {
@@ -1083,7 +1086,7 @@
           "s.81",
           "r.22"
         ],
-        "median_ms": 24.23,
+        "median_ms": 21.98,
         "unfiltered_first_gold_passage_rank": 52,
         "passages_type_filter": {
           "ranks": {
@@ -1112,7 +1115,7 @@
           "s.26",
           "s.47"
         ],
-        "median_ms": 24.89,
+        "median_ms": 18.16,
         "unfiltered_first_gold_passage_rank": null,
         "passages_type_filter": {
           "ranks": {
@@ -1142,7 +1145,7 @@
           "s.25",
           "r.205"
         ],
-        "median_ms": 33.71,
+        "median_ms": 26.28,
         "unfiltered_first_gold_passage_rank": 4,
         "passages_type_filter": {
           "ranks": {
@@ -1171,7 +1174,7 @@
         "gold": [
           "r.129"
         ],
-        "median_ms": 21.64,
+        "median_ms": 17.5,
         "unfiltered_first_gold_passage_rank": 1,
         "passages_type_filter": {
           "ranks": {
@@ -1197,7 +1200,7 @@
           "s.116",
           "r.109"
         ],
-        "median_ms": 30.23,
+        "median_ms": 23.88,
         "unfiltered_first_gold_passage_rank": 5,
         "passages_type_filter": {
           "ranks": {
@@ -1224,7 +1227,7 @@
           "r.115",
           "r.116"
         ],
-        "median_ms": 45.53,
+        "median_ms": 70.62,
         "unfiltered_first_gold_passage_rank": 456,
         "passages_type_filter": {
           "ranks": {
@@ -1253,7 +1256,7 @@
           "s.162",
           "r.133"
         ],
-        "median_ms": 20.04,
+        "median_ms": 47.1,
         "unfiltered_first_gold_passage_rank": 1,
         "passages_type_filter": {
           "ranks": {
@@ -1283,7 +1286,7 @@
           "s.162",
           "s.163"
         ],
-        "median_ms": 19.91,
+        "median_ms": 21.11,
         "unfiltered_first_gold_passage_rank": 1,
         "passages_type_filter": {
           "ranks": {
@@ -1311,7 +1314,7 @@
           "r.181",
           "r.182"
         ],
-        "median_ms": 37.54,
+        "median_ms": 61.08,
         "unfiltered_first_gold_passage_rank": 1,
         "passages_type_filter": {
           "ranks": {
@@ -1338,7 +1341,7 @@
           "r.177",
           "r.178"
         ],
-        "median_ms": 44,
+        "median_ms": 53.04,
         "unfiltered_first_gold_passage_rank": 2,
         "passages_type_filter": {
           "ranks": {
@@ -1367,7 +1370,7 @@
           "s.122",
           "s.106"
         ],
-        "median_ms": 15.63,
+        "median_ms": 15.16,
         "unfiltered_first_gold_passage_rank": null,
         "passages_type_filter": {
           "ranks": {
@@ -1397,7 +1400,7 @@
           "r.27",
           "s.102"
         ],
-        "median_ms": 19.98,
+        "median_ms": 18.04,
         "unfiltered_first_gold_passage_rank": 6,
         "passages_type_filter": {
           "ranks": {
@@ -1424,7 +1427,7 @@
         "gold": [
           "s.101"
         ],
-        "median_ms": 20.34,
+        "median_ms": 19.99,
         "unfiltered_first_gold_passage_rank": null,
         "passages_type_filter": {
           "ranks": {
@@ -1450,7 +1453,7 @@
           "s.49",
           "s.51"
         ],
-        "median_ms": 14.52,
+        "median_ms": 12.39,
         "unfiltered_first_gold_passage_rank": 96,
         "passages_type_filter": {
           "ranks": {
@@ -1476,7 +1479,7 @@
         "gold": [
           "r.22"
         ],
-        "median_ms": 18.77,
+        "median_ms": 13.99,
         "unfiltered_first_gold_passage_rank": 17,
         "passages_type_filter": {
           "ranks": {
@@ -1503,7 +1506,7 @@
           "r.23",
           "r.22"
         ],
-        "median_ms": 30.07,
+        "median_ms": 27.56,
         "unfiltered_first_gold_passage_rank": 6,
         "passages_type_filter": {
           "ranks": {
@@ -1533,7 +1536,7 @@
           "r.30",
           "r.31"
         ],
-        "median_ms": 18.32,
+        "median_ms": 17.34,
         "unfiltered_first_gold_passage_rank": 6,
         "passages_type_filter": {
           "ranks": {
@@ -1562,7 +1565,7 @@
           "s.20",
           "r.17"
         ],
-        "median_ms": 33.84,
+        "median_ms": 34.02,
         "unfiltered_first_gold_passage_rank": 21,
         "passages_type_filter": {
           "ranks": {
@@ -1589,7 +1592,7 @@
           "s.43",
           "s.44"
         ],
-        "median_ms": 11.95,
+        "median_ms": 11.08,
         "unfiltered_first_gold_passage_rank": null,
         "passages_type_filter": {
           "ranks": {
@@ -1617,7 +1620,7 @@
           "r.12",
           "r.11"
         ],
-        "median_ms": 56.25,
+        "median_ms": 51.44,
         "unfiltered_first_gold_passage_rank": null,
         "passages_type_filter": {
           "ranks": {
@@ -1645,7 +1648,7 @@
           "s.123",
           "s.122"
         ],
-        "median_ms": 26.66,
+        "median_ms": 22.41,
         "unfiltered_first_gold_passage_rank": null,
         "passages_type_filter": {
           "ranks": {
@@ -1672,7 +1675,7 @@
           "s.121",
           "r.53"
         ],
-        "median_ms": 31.47,
+        "median_ms": 26.43,
         "unfiltered_first_gold_passage_rank": null,
         "passages_type_filter": {
           "ranks": {
@@ -1700,7 +1703,7 @@
           "s.69",
           "s.125"
         ],
-        "median_ms": 6.53,
+        "median_ms": 5.91,
         "unfiltered_first_gold_passage_rank": 140,
         "passages_type_filter": {
           "ranks": {
@@ -1728,7 +1731,7 @@
           "s.125",
           "s.126"
         ],
-        "median_ms": 44.08,
+        "median_ms": 40.45,
         "unfiltered_first_gold_passage_rank": null,
         "passages_type_filter": {
           "ranks": {
@@ -1750,6 +1753,721 @@
       }
     ]
   },
+  "lookups": {
+    "note": "Derived deterministically from the development files: citations recorded in the metadata of the name-query targets; one provision query per distinct gold element.",
+    "summary": {
+      "citation_queries": 16,
+      "citation_target_at_rank_1": 16,
+      "provision_queries": 84,
+      "provision_first_passage_contains_target": 76,
+      "provision_first_passage_is_target_only": 15,
+      "provision_record_at_rank_1": null
+    },
+    "citation_rows": [
+      {
+        "from": "RN01",
+        "query": "2023 INSC 265",
+        "target": "sc-2023-union-of-india-ors-2023insc265",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN01",
+        "query": "[2023] 3 S.C.R. 598",
+        "target": "sc-2023-union-of-india-ors-2023insc265",
+        "rank": 1,
+        "tier_of_first_hit": "identifier"
+      },
+      {
+        "from": "RN02",
+        "query": "2015 INSC 206",
+        "target": "sc-2015-union-of-india-ors-2015insc206",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN02",
+        "query": "[2015] 4 S.C.R. 676",
+        "target": "sc-2015-union-of-india-ors-2015insc206",
+        "rank": 1,
+        "tier_of_first_hit": "identifier"
+      },
+      {
+        "from": "RN03",
+        "query": "2013 INSC 408",
+        "target": "sc-2013-dharamvir-singh-2013insc408",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN03",
+        "query": "[2013] 8 S.C.R. 1119",
+        "target": "sc-2013-dharamvir-singh-2013insc408",
+        "rank": 1,
+        "tier_of_first_hit": "identifier"
+      },
+      {
+        "from": "RN04",
+        "query": "1987 INSC 285",
+        "target": "sc-1987-ranjit-thakur-1987insc285",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN04",
+        "query": "[1988] 1 S.C.R. 512",
+        "target": "sc-1987-ranjit-thakur-1987insc285",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN05",
+        "query": "2016 INSC 495",
+        "target": "sc-2016-union-of-india-ors-2016insc495",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN05",
+        "query": "[2016] 5 S.C.R. 473",
+        "target": "sc-2016-union-of-india-ors-2016insc495",
+        "rank": 1,
+        "tier_of_first_hit": "identifier"
+      },
+      {
+        "from": "RN06",
+        "query": "2015 INSC 797",
+        "target": "sc-2015-veerendra-kumar-dubey-2015insc797",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN06",
+        "query": "[2015] 10 S.C.R. 1013",
+        "target": "sc-2015-veerendra-kumar-dubey-2015insc797",
+        "rank": 1,
+        "tier_of_first_hit": "identifier"
+      },
+      {
+        "from": "RN07",
+        "query": "2020 INSC 198",
+        "target": "sc-2020-the-secretary-ministry-of-defe-2020insc198",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN07",
+        "query": "[2020] 3 S.C.R. 833",
+        "target": "sc-2020-the-secretary-ministry-of-defe-2020insc198",
+        "rank": 1,
+        "tier_of_first_hit": "identifier"
+      },
+      {
+        "from": "RN08",
+        "query": "1996 INSC 425",
+        "target": "sc-1996-union-of-india-and-ors-1996insc425",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN08",
+        "query": "[1996] 3 S.C.R. 785",
+        "target": "sc-1996-union-of-india-and-ors-1996insc425",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      }
+    ],
+    "provision_rows": [
+      {
+        "gold": "r.106",
+        "query": "Army Rules rule 106",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "r.109",
+        "query": "Army Rules rule 109",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "r.11",
+        "query": "Army Rules rule 11",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "r.115",
+        "query": "Army Rules rule 115",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "r.116",
+        "query": "Army Rules rule 116",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "r.12",
+        "query": "Army Rules rule 12",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1
+      },
+      {
+        "gold": "r.129",
+        "query": "Army Rules rule 129",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 3
+      },
+      {
+        "gold": "r.13",
+        "query": "Army Rules rule 13",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1
+      },
+      {
+        "gold": "r.130",
+        "query": "Army Rules rule 130",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1
+      },
+      {
+        "gold": "r.133",
+        "query": "Army Rules rule 133",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "r.17",
+        "query": "Army Rules rule 17",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": false,
+        "passage_attribution_rank": 3
+      },
+      {
+        "gold": "r.172",
+        "query": "Army Rules rule 172",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": false,
+        "passage_attribution_rank": null
+      },
+      {
+        "gold": "r.177",
+        "query": "Army Rules rule 177",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 7
+      },
+      {
+        "gold": "r.178",
+        "query": "Army Rules rule 178",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "r.179",
+        "query": "Army Rules rule 179",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1
+      },
+      {
+        "gold": "r.180",
+        "query": "Army Rules rule 180",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "r.181",
+        "query": "Army Rules rule 181",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1
+      },
+      {
+        "gold": "r.182",
+        "query": "Army Rules rule 182",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "r.183",
+        "query": "Army Rules rule 183",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "r.184",
+        "query": "Army Rules rule 184",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "r.186",
+        "query": "Army Rules rule 186",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "r.195",
+        "query": "Army Rules rule 195",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "r.205",
+        "query": "Army Rules rule 205",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "r.22",
+        "query": "Army Rules rule 22",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "r.23",
+        "query": "Army Rules rule 23",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "r.24",
+        "query": "Army Rules rule 24",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "r.26",
+        "query": "Army Rules rule 26",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 3
+      },
+      {
+        "gold": "r.27",
+        "query": "Army Rules rule 27",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1
+      },
+      {
+        "gold": "r.28",
+        "query": "Army Rules rule 28",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "r.29",
+        "query": "Army Rules rule 29",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "r.30",
+        "query": "Army Rules rule 30",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "r.31",
+        "query": "Army Rules rule 31",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "r.53",
+        "query": "Army Rules rule 53",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": false,
+        "passage_attribution_rank": 3
+      },
+      {
+        "gold": "s.101",
+        "query": "Army Act section 101",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.102",
+        "query": "Army Act section 102",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1
+      },
+      {
+        "gold": "s.103",
+        "query": "Army Act section 103",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.104",
+        "query": "Army Act section 104",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1
+      },
+      {
+        "gold": "s.105",
+        "query": "Army Act section 105",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.106",
+        "query": "Army Act section 106",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.116",
+        "query": "Army Act section 116",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 3
+      },
+      {
+        "gold": "s.120",
+        "query": "Army Act section 120",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.121",
+        "query": "Army Act section 121",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.122",
+        "query": "Army Act section 122",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 3
+      },
+      {
+        "gold": "s.123",
+        "query": "Army Act section 123",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1
+      },
+      {
+        "gold": "s.125",
+        "query": "Army Act section 125",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 3
+      },
+      {
+        "gold": "s.126",
+        "query": "Army Act section 126",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1
+      },
+      {
+        "gold": "s.142",
+        "query": "Army Act section 142",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.161",
+        "query": "Army Act section 161",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1
+      },
+      {
+        "gold": "s.162",
+        "query": "Army Act section 162",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.163",
+        "query": "Army Act section 163",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1
+      },
+      {
+        "gold": "s.164",
+        "query": "Army Act section 164",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.20",
+        "query": "Army Act section 20",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.22",
+        "query": "Army Act section 22",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.23",
+        "query": "Army Act section 23",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1
+      },
+      {
+        "gold": "s.25",
+        "query": "Army Act section 25",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.26",
+        "query": "Army Act section 26",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1
+      },
+      {
+        "gold": "s.38",
+        "query": "Army Act section 38",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.39",
+        "query": "Army Act section 39",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.40",
+        "query": "Army Act section 40",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1
+      },
+      {
+        "gold": "s.41",
+        "query": "Army Act section 41",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1
+      },
+      {
+        "gold": "s.43",
+        "query": "Army Act section 43",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.44",
+        "query": "Army Act section 44",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.47",
+        "query": "Army Act section 47",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1
+      },
+      {
+        "gold": "s.48",
+        "query": "Army Act section 48",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.49",
+        "query": "Army Act section 49",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.51",
+        "query": "Army Act section 51",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1
+      },
+      {
+        "gold": "s.54",
+        "query": "Army Act section 54",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1
+      },
+      {
+        "gold": "s.69",
+        "query": "Army Act section 69",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1
+      },
+      {
+        "gold": "s.70",
+        "query": "Army Act section 70",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.75",
+        "query": "Army Act section 75",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": false,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.76",
+        "query": "Army Act section 76",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": false,
+        "passage_attribution_rank": 3
+      },
+      {
+        "gold": "s.77",
+        "query": "Army Act section 77",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": false,
+        "passage_attribution_rank": 4
+      },
+      {
+        "gold": "s.80",
+        "query": "Army Act section 80",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": false,
+        "passage_attribution_rank": 1
+      },
+      {
+        "gold": "s.81",
+        "query": "Army Act section 81",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.82",
+        "query": "Army Act section 82",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.84",
+        "query": "Army Act section 84",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": false,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.85",
+        "query": "Army Act section 85",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.87",
+        "query": "Army Act section 87",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1
+      },
+      {
+        "gold": "s.88",
+        "query": "Army Act section 88",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.89",
+        "query": "Army Act section 89",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.91",
+        "query": "Army Act section 91",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.92",
+        "query": "Army Act section 92",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.94",
+        "query": "Army Act section 94",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2
+      },
+      {
+        "gold": "s.97",
+        "query": "Army Act section 97",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1
+      }
+    ]
+  },
   "segmentation": {
     "act-army-1950": {
       "units": 196,
@@ -1760,7 +2478,7 @@
     },
     "rules-army-rules-1954": {
       "units": 215,
-      "omitted_units": 0,
+      "omitted_units": 6,
       "highest_number": 205,
       "numbers_not_found": [],
       "units_with_notes": 158
