@@ -70,3 +70,10 @@ Types: `KnowledgeCandidate` (MANUAL_KNOWLEDGE_MODEL §2), `PropositionCandidate`
 `ReviewQueue` is the only place candidates go. Its complete list of write operations: `propose`, `recheck`, `record_review_finding`, `append_correction`, `withdraw`. States: `PROPOSED_CHECKS_NOT_RUN`, `CHECKS_FAILED`, `CHECKS_INCOMPLETE`, `CHECKS_PASSED_AWAITING_REVIEW`, `REVIEW_FINDINGS_RECORDED`, `WITHDRAWN` (a correction appends a new version whose checks set the state; earlier versions stay in the history). None means accepted, approved, published or authoritative, and every display label reads "Research candidate, not validated (…)". The queue is a hash-chained JSONL file: editing, deleting or reordering any line is detected on load; corrections append a new version; it refuses to live under `AUTH-LEDGER`, `curated_originals` or the data originals.
 
 Modality discipline (K3, enforced at admission): MUST / MUST_NOT only on `STATUTE`, `RULE` or `BINDING_REGULATION_AUTHENTICATED` with at least one authority quote, otherwise rejected and not appended. `BINDING_REGULATION_AUTHENTICATED` is rejected unless a register of authenticated regulation editions is supplied; none exists. A MUST reaches `CHECKS_PASSED_AWAITING_REVIEW` only after its quotes pass K2. Model, person and program proposers face the same rules.
+
+## Addendum (7 December 2026): research store, ports, research-edition draft
+
+- `evstate/research_store.py`: the Q13 candidate store, Q15 judicial treatment table and Q16 review queue. Only the research-edition feed reads from it. The legal gate and the decision path are closed.
+- `evstate/ports/`: ports of the Fable research tools at commit 9eb55bd5, parity-tested against the originals (`tests/test_ports_parity.py`, `tests/test_verifier_port.py`).
+- `RESEARCH_EDITION_ACCEPTANCE.md`: draft criteria for a research edition. It does not replace the formal legal-authority gates.
+- `REVIEW.md`: brief for independent review, covering scope, test results, risks and dependencies.
