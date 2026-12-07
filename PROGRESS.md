@@ -1,5 +1,28 @@
 # Progress
 
+## 2026-12-08: Stream A, corrected MKR-2 build (WP-1 + WP-2 successor + F-2)
+
+- **Inputs.** `app/kbuild/specs/mkr2c-78d21136.{spec,fetch}.json`, plan `a291a55b…`. Producer generations: the predecessor `e4732b81` at `2a9eeef4`, then the successor `95dfc4c6` at HF `78d21136`.
+  - `make_fetch_plan.py --receipts-transport` now takes `FILE@REVISION`.
+  - The baseline plan reproduces `fb21ed98…` byte for byte.
+- **Two S1 refusals, fixed.** The successor has no loose `registers/receipts/`. Under the build's httpx2 client a 404 came through as a raw `HTTPStatusError`.
+  - `2e0d8815` adds bounded retries.
+  - `1cf71059` treats a 404 as empty only when `X-Error-Code` is `EntryNotFound`. RevisionNotFound and RepoNotFound are still refused.
+  - kbuild suite: 192 passed.
+- **Result (r3, `1cf71059`).** BUILT and S9 passed, with final manifest `65bcd1c9…`.
+  - Bundle: 22,419 files, SHA256SUMS `9649484f…`.
+  - Peak 2.605 GiB (65%); wall time 5,689 s.
+  - **5,458 served** (4,390 v1 + 1,068 C16), against 5,017 in the baseline.
+  - UNVERIFIABLE 442 → 1. The one is the `/Matte` J&K HC copy, quarantined (R4).
+  - Per copy: WP-1 406 of 407 have G07 site-verified; WP-2 113 of 113 have G06 site-verified.
+  - 22 are marked `TRUNCATED_AT_SOURCE`.
+  - Record: `legal_knowledge/audit_work/V3-STREAM-A/P2/mkr2/corrected/MKR2_CORRECTED_BUILD_RECORD.md`.
+- **Next.**
+  - Reproducibility rebuild with a fresh HF cache (running).
+  - Codex independent verification (package updated).
+  - Owner decisions: WP-1 R1, R2, R4 and R7; WP-2 D-3 to D-5; DHC7/F-2 item review and re-fetch.
+- **Resource note.** E: is below its 10 GiB floor (8.7 GiB) after about 20 GiB of model downloads under `v3-fable`, written by another session. The builds use C: only.
+
 ## 2026-12-07: Stream A WP-2, F-1C derivative reconciliation (prepared, not published)
 
 - **Root cause.** F-1C is a layout defect, not missing bytes. Route B 1.0.0 named every page-rederive derivative by the source copy sha256. B01, the build's S1 and the site look derivatives up by their own sha256.

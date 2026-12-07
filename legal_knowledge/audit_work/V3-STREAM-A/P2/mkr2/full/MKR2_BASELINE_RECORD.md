@@ -48,8 +48,8 @@ Evidence: `RUN_mkr2-full.json`, `RUN_mkr2-full-rebuild.json` (local paths replac
 
 | Id | Deficiency | Remedy | State |
 |---|---|---|---|
-| F-1B | 407 eligible PDF copies refused: the site importer cannot recompute PDF image accounting | WP-1 (`../../WP1/WP1_REPORT.md`) | implemented on its own branch; P1b re-import served 955 C16 copies instead of 627 |
-| F-1C | 113 eligible copies refused: route B 1.0.0 stored page-rederive derivatives under the source copy sha256 | WP-2 successor generation `CG-20261207-streama-c14-95dfc4c6` (`../../WP2/WP2_REPORT.md`) | reproduced and validated locally; HF write pending |
-| F-1B residual | 1 copy (image soft mask with `/Matte`) fails closed after WP-1 | owner decision R4 in WP-1 | open |
-| F-2 | 7 Delhi HC originals unopenable, 11 more truncated but converted | truncation check at S1/S2; item review; manual official re-fetch for the two AFT writs (`../../DHC7/DHC7_REPORT.md`) | open |
+| F-1B | 407 eligible PDF copies refused: the site importer cannot recompute PDF image accounting | WP-1 (`../../WP1/WP1_REPORT.md`, `1b919228`) | **closed in the corrected build** (`../corrected/MKR2_CORRECTED_BUILD_RECORD.md`): 406 of 407 served with G07 site-verified |
+| F-1C | 113 eligible copies refused: route B 1.0.0 stored page-rederive derivatives under the source copy sha256 | WP-2 successor generation `CG-20261207-streama-c14-95dfc4c6` (`../../WP2/WP2_REPORT.md`), on HF at `78d21136` | **closed in the corrected build**: all 113 served with G06 site-verified |
+| F-1B residual | 1 copy (image soft mask with `/Matte`) fails closed after WP-1 | owner decision R4 in WP-1 | open (quarantined in the corrected build, as designed) |
+| F-2 | 7 Delhi HC originals unopenable; 22 PDF originals truncated at source in all | `13daae7e` flags them `TRUNCATED_AT_SOURCE` at S2; item review; manual official re-fetch for the two AFT writs (`../../DHC7/DHC7_REPORT.md`, `../../F2/F2_REPORT.md`) | flagged in the corrected build (22); item review and re-fetch open |
 | C-2 | out-of-memory child reported as generic `BUILD_ACCEL_FAILED` | distinct code | open, minor |

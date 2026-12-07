@@ -38,9 +38,24 @@ Placeholders: `<REPO>` repository root, `<PY>` a Python 3.11+ interpreter with `
 
 | Package | Report | State |
 |---|---|---|
-| WP-1 PDF image accounting | `WP1/WP1_REPORT.md` (branch `worktree-agent-a85098de503fd73ee`, `cf1c2a33`; not yet merged into this branch) | 406 of 407 verify on P1b; 17 negatives fail closed; an independent re-import served 955 C16 copies |
-| WP-2 derivative reconciliation | `WP2/WP2_REPORT.md`, `WP2/WP2_INVENTORY.jsonl`, `WP2/HF_UPLOAD_DRYRUN_wp2_2026-12-07.json` | successor `CG-20261207-streama-c14-95dfc4c6` (GENERATION.json `e7cb8225…`) reproduced byte for byte; HF write pending |
-| Delhi HC originals | `DHC7/DHC7_REPORT.md` | 7 truncated downloads; 11 more truncated but converted (F-2) |
+| WP-1 PDF image accounting | `WP1/WP1_REPORT.md`; code `1b919228` (`app/importer/mimamsa_importer/pdf_images.py`, `c16.py`, `tests/test_c16_pdf_images.py`) | merged into this branch; 406 of 407 verify on P1b; 17 negatives fail closed; an independent re-import served 955 C16 copies. Open owner decisions R1, R2, R4, R7 |
+| WP-2 derivative reconciliation | `WP2/WP2_REPORT.md`, `WP2/WP2_INVENTORY.jsonl`, `WP2/HF_PUBLICATION_RECORD_wp2.md`, `WP2/HF_WRITE_RECORD_wp2_2026-12-07.json`, `WP2/VALIDATION_SUCCESSOR_HF_78d21136.json` | successor `CG-20261207-streama-c14-95dfc4c6` (GENERATION.json `e7cb8225…`) reproduced byte for byte; published on HF branch `stream-a-mkr2` at `78d21136` (new paths only on `2a9eeef4`; `main` unchanged) and verified by re-download |
+| Delhi HC originals | `DHC7/DHC7_REPORT.md`, `F2/F2_REPORT.md` | 7 unopenable downloads; F-2 (`13daae7e`) flags 22 PDF originals truncated at source as `TRUNCATED_AT_SOURCE` at S2 |
+
+## Corrected MKR-2 build (for comprehensive corpus acceptance)
+
+| Item | Value |
+|---|---|
+| Read | `P2/mkr2/corrected/MKR2_CORRECTED_BUILD_RECORD.md`, `P2/mkr2/corrected/RUN_mkr2c-full-r3.json` |
+| Inputs | `app/kbuild/specs/mkr2c-78d21136.spec.json`, `app/kbuild/specs/mkr2c-78d21136.fetch.json` (sha256 `a291a55b…`), commit `84298ba1`; built at `1cf71059` |
+| Change from the baseline | producer generations: predecessor at `2a9eeef4`, then the successor at `78d21136` (ships); same 5,471-document selection and canonical pin; code adds WP-1, F-2 |
+| Plan tool | `make_fetch_plan.py --receipts-transport FILE@REVISION`; regenerating the baseline plan with its original arguments reproduces `fb21ed98…` byte for byte |
+| Expected | 1,068 of 1,069 eligible C16 copies served (1 `/Matte` copy fails closed, R4); 22 originals marked `TRUNCATED_AT_SOURCE` |
+| Result | BUILT, S9 passed; final stage manifest `65bcd1c9…`; bundle 22,419 files, SHA256SUMS `9649484f…`; **5,458 served** (4,390 v1 + 1,068 C16); `C16_RECEIPT_UNVERIFIABLE` 1 (the `/Matte` copy); 22 `TRUNCATED_AT_SOURCE`; peak 2.605 GiB |
+| Code changes to check | `1b919228` (WP-1), `13daae7e` (F-2), `84298ba1` (plan tool), `2e0d8815` and `1cf71059` (S1 listing: retries; a 404 counts as an empty listing only when `X-Error-Code` is `EntryNotFound`) |
+| Questions for the reviewer | Does `_absent_entry` accept anything except a path missing at a valid revision? Do 406 PDF image accountings recompute independently of `pdf_images.py` (for example with another PDF library)? Do the 113 successor derivatives match the predecessor's bytes apart from path? |
+
+The spec files are `-text` in git, so a checkout keeps their bytes, and the pinned plan sha256 holds on any platform.
 
 Requested of Codex: re-derive rather than re-read; in particular, an independent PDF image enumeration for WP-1 (not
 PyMuPDF-backed tests written by the same author), and an independent check that the WP-2 successor differs from the
