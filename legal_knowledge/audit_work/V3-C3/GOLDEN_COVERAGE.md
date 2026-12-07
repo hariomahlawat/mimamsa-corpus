@@ -124,6 +124,91 @@ Not downloaded by this work. Acquire only from official sources (India Code, MoD
 | P2 | GS-0033 | BPR&D comparison tables BNS-IPC, BNSS-CrPC, BSA-IEA | ref-bprd-comparison-bns-ipc; Correspondence Table and Comparison Summary of the BNS, 2023 and the IPC, 1860; None | doc_id exists but the record's title/number do not corroborate ['bprd', 'comparison', 'bns', 'ipc']; reviewer to confirm |
 | P2 | GS-0066 | AFT bench jurisdiction notifications | notif-jurisdiction-of-jabalpur; Jurisdiction of Jabalpur; None | doc_id exists but the record's title/number do not corroborate ['aft', 'jurisdiction', 'notifications']; reviewer to confirm |
 
+## Second view: MKR-1 plus Stream A candidates (NOT YET RELEASED)
+
+The primary result above is unchanged. This section re-examines only the MISSING rows against Stream A candidates that are not part of any release: route A records marked READY_FOR_STAGING and route B copies that are application-eligible (ADMITTED_AS_PRIMARY, no holds). Candidate evidence is weaker (acquisition-manifest description, no neutral citation), so no candidate reaches VERIFIED.
+
+Route A READY_FOR_STAGING: 88 (60 with a manifest description usable as identity text; 28 without, so unmatchable here). Route B: 2383 copies, 682 application-eligible. Route B registers carry doc_ids and hashes but no title or neutral citation; identity cannot be judged from them here (doc_id slugs are not used as identity evidence). Needs the v7 records' title/neutral_citation fields.
+
+Route B Supreme Court copies (22) that may correspond to missing P1/P2 judgments cannot be confirmed from the register; they are listed in the JSON as `route_b_supreme_court_copies_unmatched` for Stream A to supply title/neutral citation. No identity is claimed.
+
+| Candidate status of the MKR-1 MISSING rows | Count |
+| --- | --- |
+| STILL_MISSING | 70 |
+
+| Tier | Source id | Citation | Candidate status | Candidate (doc_id; evidence) |
+| --- | --- | --- | --- | --- |
+| P1 | GS-0003 | Regulations for the Army (Defence Service Regulations), revised edition 1987 | STILL_MISSING |  |
+| P1 | GS-0006 | Criminal Courts and Court-Martial (Adjustment of Jurisdiction) Rules 1978 | STILL_MISSING |  |
+| P1 | GS-0011 | Air Force Rules 1969 | STILL_MISSING |  |
+| P1 | GS-0015 | Navy (Discipline and Miscellaneous Provisions) Regulations 1965 | STILL_MISSING |  |
+| P1 | GS-0020 | Inter-Services Organisations (Command, Control and Discipline) Act 2023 | STILL_MISSING |  |
+| P1 | GS-0021 | Inter-Services Organisations (Command, Control and Discipline) Rules 2025 | STILL_MISSING |  |
+| P1 | GS-0032 | Commencement notifications for BNS, BNSS and BSA (in force 1 July 2024) | STILL_MISSING |  |
+| P1 | GS-0037 | General Clauses Act 1897 | STILL_MISSING |  |
+| P1 | GS-0038 | Constitution of India (Arts 21, 33, 34, 136(2), 226, 227(4), 309-311) | STILL_MISSING |  |
+| P1 | GS-0039 | Armed Forces (Special Powers) Act 1958 | STILL_MISSING |  |
+| P1 | GS-0040 | Armed Forces (Jammu and Kashmir) Special Powers Act 1990 | STILL_MISSING |  |
+| P1 | GS-0052 | Pension Regulations for the Army 1961 (Parts I and II) | STILL_MISSING |  |
+| P1 | GS-0053 | Pension Regulations for the Army 2008 (Parts I and II) | STILL_MISSING |  |
+| P1 | GS-0054 | Entitlement Rules for Casualty Pensionary Awards 1982 | STILL_MISSING |  |
+| P1 | GS-0055 | Entitlement Rules for Casualty Pensionary Awards to Armed Forces Personnel 2008 | STILL_MISSING |  |
+| P1 | GS-0056 | Guide to Medical Officers (Military Pensions) 2002 and 2008 amendment | STILL_MISSING |  |
+| P1 | GS-0061 | Notifications under Army Act s.9 declaring persons to be on active service (incl. SRO 17E of 1977, J&K) | STILL_MISSING |  |
+| P1 | GS-0067 | Manual of Military Law (India), current edition, Vols I-III | STILL_MISSING |  |
+| P1 | GS-0139 | L. Chandra Kumar v. Union of India (1997) | STILL_MISSING |  |
+| P1 | GS-0142 | Rojer Mathew v. South Indian Bank Ltd (2019) | STILL_MISSING |  |
+| P1 | GS-0164 | Ram Sarup v. Union of India (1963) | STILL_MISSING |  |
+| P1 | GS-0165 | Major E.G. Barsay v. State of Bombay (1961) | STILL_MISSING |  |
+| P1 | GS-0167 | Joginder Singh v. State of Himachal Pradesh (1970) | STILL_MISSING |  |
+| P1 | GS-0168 | Balbir Singh v. State of Punjab (1994) | STILL_MISSING |  |
+| P1 | GS-0170 | State of Sikkim v. Jasbir Singh (2022) | STILL_MISSING |  |
+| P1 | GS-0203 | Union of India v. Ram Avtar (2014) | STILL_MISSING |  |
+| P1 | GS-0205 | Union of India v. Col. NC Isaac (Retd.) (2026) | STILL_MISSING |  |
+| P1 | GS-0207 | D.S. Nakara v. Union of India (1982) | STILL_MISSING |  |
+| P2 | GS-0007 | Army (Amendment) Act 1992 (Act 37 of 1992) | STILL_MISSING |  |
+| P2 | GS-0008 | Territorial Army Act 1948 | STILL_MISSING |  |
+| P2 | GS-0012 | Regulations for the Air Force 1964 | STILL_MISSING |  |
+| P2 | GS-0041 | Official Secrets Act 1923 | STILL_MISSING |  |
+| P2 | GS-0042 | Right to Information Act 2005 | STILL_MISSING |  |
+| P2 | GS-0043 | Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act 2013 | STILL_MISSING |  |
+| P2 | GS-0044 | Protection of Human Rights Act 1993 | STILL_MISSING |  |
+| P2 | GS-0045 | Prevention of Corruption Act 1988 | STILL_MISSING |  |
+| P2 | GS-0046 | Rights of Persons with Disabilities Act 2016 and exemption notification for armed forces | STILL_MISSING |  |
+| P2 | GS-0057 | Pension Regulations for the Air Force 1961 | STILL_MISSING |  |
+| P2 | GS-0059 | MoD letter 31 Jan 2001 (broad-banding / rounding off of disability element) | STILL_MISSING |  |
+| P2 | GS-0062 | AFSPA disturbed-area notifications (current and historical) | STILL_MISSING |  |
+| P2 | GS-0063 | Commencement notification of the Inter-Services Organisations Act 2023 | STILL_MISSING |  |
+| P2 | GS-0064 | Commencement notification of the Army (Amendment) Act 1992 | STILL_MISSING |  |
+| P2 | GS-0065 | Army Rules amendment notifications (SROs), 1954 to date | STILL_MISSING |  |
+| P2 | GS-0068 | Manual of Air Force Law | STILL_MISSING |  |
+| P2 | GS-0069 | Manual of Naval Law | STILL_MISSING |  |
+| P2 | GS-0146 | Union of India v. Thomas Vaidyan M. (CA 5327/2015) (2023) | STILL_MISSING |  |
+| P2 | GS-0159 | Major G.S. Sodhi v. Union of India (1991) | STILL_MISSING |  |
+| P2 | GS-0160 | Major General Inder Jit Kumar v. Union of India (1997) | STILL_MISSING |  |
+| P2 | GS-0183 | Ex-Havildar Ratan Singh v. Union of India (1991) | STILL_MISSING |  |
+| P2 | GS-0208 | Union of India v. SPS Vains (2008) | STILL_MISSING |  |
+| P2 | GS-0209 | Indian Ex-Servicemen Movement v. Union of India (2022) | STILL_MISSING |  |
+| P2 | GS-0211 | Major (Retd) Hari Chand Pahwa v. Union of India (1994) | STILL_MISSING |  |
+| P2 | GS-0216 | Union of India v. Lt Gen Rajendra Singh Kadyan (2000) | STILL_MISSING |  |
+| P2 | GS-0217 | Major General I.P.S. Dewan v. Union of India (1995) | STILL_MISSING |  |
+| P2 | GS-0218 | Union of India v. Major Bahadur Singh (2005) | STILL_MISSING |  |
+| P2 | GS-0219 | Sukhdev Singh v. Union of India (2013) | STILL_MISSING |  |
+| P2 | GS-0220 | Union of India v. Colonel G.S. Grewal (2014) | STILL_MISSING |  |
+| P3 | GS-0009 | Territorial Army Rules 1948 | STILL_MISSING |  |
+| P3 | GS-0013 | Reserve and Auxiliary Air Forces Act 1952 | STILL_MISSING |  |
+| P3 | GS-0047 | Cantonments Act 2006 | STILL_MISSING |  |
+| P3 | GS-0048 | Indian Soldiers (Litigation) Act 1925 | STILL_MISSING |  |
+| P3 | GS-0049 | Works of Defence Act 1903 | STILL_MISSING |  |
+| P3 | GS-0050 | Manoeuvres, Field Firing and Artillery Practice Act 1938 | STILL_MISSING |  |
+| P3 | GS-0051 | National Cadet Corps Act 1948 | STILL_MISSING |  |
+| P3 | GS-0060 | Pensions Act 1871 | STILL_MISSING |  |
+| P3 | GS-0070 | Indian Army Act 1911 | STILL_MISSING |  |
+| P3 | GS-0071 | Indian Air Force Act 1932 | STILL_MISSING |  |
+| P3 | GS-0072 | Navy (Discipline) Act 1934 | STILL_MISSING |  |
+| P3 | GS-0073 | Criminal Courts and Court-Martial (Adjustment of Jurisdiction) Rules 1952 | STILL_MISSING |  |
+| P3 | GS-0074 | Code of Criminal Procedure 1898 (s.549) | STILL_MISSING |  |
+
 ## Reproduce and compare
 
 `python -I golden_coverage.py --register GOLDEN_SOURCE_REGISTER.jsonl --citations GOLDEN_SOURCE_REGISTER.citations.json --meta-dir <canonical metadata records of the pinned corpus> --outcome-register <MKR-1 OUTCOME_REGISTER.json> --out-json GOLDEN_COVERAGE.json --out-md GOLDEN_COVERAGE.md` (read-only; the register and its citations file are copied unchanged from the A1 coverage folder at e9c5777f).

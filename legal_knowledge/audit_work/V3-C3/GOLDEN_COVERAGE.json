@@ -38,6 +38,186 @@
    "PRESENT_VERIFIED": 2
   }
  },
+ "candidates_not_released": {
+  "by_candidate_status": {
+   "STILL_MISSING": 70
+  },
+  "route_a_matched_to_manifest_description": 60,
+  "route_a_ready_for_staging": 88,
+  "route_a_without_identity_text": 28,
+  "route_b_application_eligible_no_holds": 682,
+  "route_b_copies": 2383,
+  "route_b_note": "Route B registers carry doc_ids and hashes but no title or neutral citation; identity cannot be judged from them here (doc_id slugs are not used as identity evidence). Needs the v7 records' title/neutral_citation fields.",
+  "route_b_supreme_court_copies_unmatched": [
+   {
+    "doc_id": "sc-1975-state-of-maharashtra-ors-1975insc27",
+    "final_decision": "REJECTED_NON_RELEVANT",
+    "holds": [
+     "HELD_OCR_REQUIRED",
+     "HELD_RELEVANCE_UNRESOLVED"
+    ]
+   },
+   {
+    "doc_id": "sc-1973-hari-singh-and-ors-1972insc135",
+    "final_decision": "REJECTED_NON_RELEVANT",
+    "holds": [
+     "HELD_OCR_REQUIRED",
+     "HELD_RELEVANCE_UNRESOLVED"
+    ]
+   },
+   {
+    "doc_id": "sc-rojer-mathew",
+    "final_decision": "HELD_RELEVANCE_UNRESOLVED",
+    "holds": [
+     "HELD_RELEVANCE_UNRESOLVED"
+    ]
+   },
+   {
+    "doc_id": "sc-2023-m-s-shree-vishnu-constructions-2023insc508",
+    "final_decision": "REJECTED_NON_RELEVANT",
+    "holds": [
+     "HELD_RELEVANCE_UNRESOLVED"
+    ]
+   },
+   {
+    "doc_id": "sc-1979-colonel-his-highness-sawai-tej-1978insc199",
+    "final_decision": "REJECTED_NON_RELEVANT",
+    "holds": [
+     "HELD_OCR_REQUIRED",
+     "HELD_RELEVANCE_UNRESOLVED"
+    ]
+   },
+   {
+    "doc_id": "sc-1996-national-ex-servicemen-co-ordi-1996insc1014",
+    "final_decision": "ADMITTED_AS_PRIMARY",
+    "holds": [
+     "HELD_RELEVANCE_UNRESOLVED"
+    ]
+   },
+   {
+    "doc_id": "sc-2010-new-okhla-industrial-developme-2010insc598",
+    "final_decision": "REJECTED_NON_RELEVANT",
+    "holds": [
+     "HELD_OCR_REQUIRED",
+     "HELD_RELEVANCE_UNRESOLVED"
+    ]
+   },
+   {
+    "doc_id": "sc-2024-army-welfare-education-society-2024insc501",
+    "final_decision": "REJECTED_NON_RELEVANT",
+    "holds": [
+     "HELD_RELEVANCE_UNRESOLVED"
+    ]
+   },
+   {
+    "doc_id": "sc-1988-all-india-sainik-schools-emplo-1988insc310",
+    "final_decision": "REJECTED_NON_RELEVANT",
+    "holds": [
+     "HELD_OCR_REQUIRED",
+     "HELD_RELEVANCE_UNRESOLVED"
+    ]
+   },
+   {
+    "doc_id": "sc-2022-indian-ex-servicemen-movement-2022insc315",
+    "final_decision": "ADMITTED_AS_PRIMARY",
+    "holds": [
+     "HELD_RELEVANCE_UNRESOLVED"
+    ]
+   },
+   {
+    "doc_id": "sc-2014-purshottam-das-tandon-dead-by-2014insc541",
+    "final_decision": "REJECTED_NON_RELEVANT",
+    "holds": [
+     "HELD_OCR_REQUIRED",
+     "HELD_RELEVANCE_UNRESOLVED"
+    ]
+   },
+   {
+    "doc_id": "sc-2003-m-d-army-welfare-housing-organ-2003insc528",
+    "final_decision": "REJECTED_NON_RELEVANT",
+    "holds": [
+     "HELD_OCR_REQUIRED",
+     "HELD_RELEVANCE_UNRESOLVED"
+    ]
+   },
+   {
+    "doc_id": "sc-2003-commandant-11-th-battalion-a-p-2003insc255",
+    "final_decision": "REJECTED_NON_RELEVANT",
+    "holds": [
+     "HELD_OCR_REQUIRED",
+     "HELD_RELEVANCE_UNRESOLVED"
+    ]
+   },
+   {
+    "doc_id": "sc-2011-the-commandant-22-battalion-cr-2011insc774",
+    "final_decision": "REJECTED_NON_RELEVANT",
+    "holds": [
+     "HELD_RELEVANCE_UNRESOLVED"
+    ]
+   },
+   {
+    "doc_id": "sc-1995-brig-retd-d-k-jetley-1995insc346",
+    "final_decision": "HELD_RELEVANCE_UNRESOLVED",
+    "holds": [
+     "HELD_RELEVANCE_UNRESOLVED"
+    ]
+   },
+   {
+    "doc_id": "sc-1969-mohd-usman-military-contractor-1968insc252",
+    "final_decision": "REJECTED_NON_RELEVANT",
+    "holds": [
+     "HELD_OCR_REQUIRED",
+     "HELD_RELEVANCE_UNRESOLVED"
+    ]
+   },
+   {
+    "doc_id": "sc-1994-g-ramachandra-reddy-and-co-1994insc181",
+    "final_decision": "REJECTED_NON_RELEVANT",
+    "holds": [
+     "HELD_OCR_REQUIRED",
+     "HELD_RELEVANCE_UNRESOLVED"
+    ]
+   },
+   {
+    "doc_id": "sc-2006-m-s-klassic-construction-pvt-l-2006insc363",
+    "final_decision": "REJECTED_NON_RELEVANT",
+    "holds": [
+     "HELD_OCR_REQUIRED",
+     "HELD_RELEVANCE_UNRESOLVED"
+    ]
+   },
+   {
+    "doc_id": "sc-2022-atlanta-limited-thr-its-managi-2022insc50",
+    "final_decision": "REJECTED_NON_RELEVANT",
+    "holds": [
+     "HELD_OCR_REQUIRED",
+     "HELD_RELEVANCE_UNRESOLVED"
+    ]
+   },
+   {
+    "doc_id": "sc-2021-estate-officer-2021insc635",
+    "final_decision": "HELD_RELEVANCE_UNRESOLVED",
+    "holds": [
+     "HELD_RELEVANCE_UNRESOLVED"
+    ]
+   },
+   {
+    "doc_id": "sc-1990-special-military-estates-offic-1990insc2",
+    "final_decision": "REJECTED_NON_RELEVANT",
+    "holds": [
+     "HELD_OCR_REQUIRED",
+     "HELD_RELEVANCE_UNRESOLVED"
+    ]
+   },
+   {
+    "doc_id": "sc-2023-union-of-india-2023insc152",
+    "final_decision": "REJECTED_NON_RELEVANT",
+    "holds": [
+     "HELD_RELEVANCE_UNRESOLVED"
+    ]
+   }
+  ]
+ },
  "corpus": {
   "metadata_records_read": 4314,
   "outcome_register_sha256": "22e507763709e1d049115f2042f1e45df8df431c1297af0ec0cb90b934b4d786",
@@ -124,6 +304,7 @@
   },
   {
    "bundle": "GS-ST-ARMY",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "regulations",
    "essential": true,
    "evidence_notes": [
@@ -213,6 +394,7 @@
   },
   {
    "bundle": "GS-ST-ARMY",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "rules",
    "essential": true,
    "evidence_notes": [
@@ -234,6 +416,7 @@
   },
   {
    "bundle": "GS-ST-ARMY",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "act",
    "essential": false,
    "evidence_notes": [
@@ -255,6 +438,7 @@
   },
   {
    "bundle": "GS-ST-ARMY",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "act",
    "essential": false,
    "evidence_notes": [
@@ -276,6 +460,7 @@
   },
   {
    "bundle": "GS-ST-ARMY",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "rules",
    "essential": false,
    "evidence_notes": [
@@ -331,6 +516,7 @@
   },
   {
    "bundle": "GS-ST-AF",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "rules",
    "essential": true,
    "evidence_notes": [
@@ -352,6 +538,7 @@
   },
   {
    "bundle": "GS-ST-AF",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "regulations",
    "essential": false,
    "evidence_notes": [
@@ -373,6 +560,7 @@
   },
   {
    "bundle": "GS-ST-AF",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "act",
    "essential": false,
    "evidence_notes": [
@@ -428,6 +616,7 @@
   },
   {
    "bundle": "GS-ST-NAVY",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "regulations",
    "essential": true,
    "evidence_notes": [
@@ -585,6 +774,7 @@
   },
   {
    "bundle": "GS-ST-JOINT",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "act",
    "essential": true,
    "evidence_notes": [
@@ -606,6 +796,7 @@
   },
   {
    "bundle": "GS-ST-JOINT",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "rules",
    "essential": true,
    "evidence_notes": [
@@ -967,6 +1158,7 @@
   },
   {
    "bundle": "GS-ST-CRIM-NEW",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "notification",
    "essential": true,
    "evidence_notes": [
@@ -1124,6 +1316,7 @@
   },
   {
    "bundle": "GS-ST-CRIM-OLD",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "act",
    "essential": true,
    "evidence_notes": [
@@ -1145,6 +1338,7 @@
   },
   {
    "bundle": "GS-ST-CONST",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "other",
    "essential": true,
    "evidence_notes": [
@@ -1166,6 +1360,7 @@
   },
   {
    "bundle": "GS-ST-ANC",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "act",
    "essential": true,
    "evidence_notes": [
@@ -1187,6 +1382,7 @@
   },
   {
    "bundle": "GS-ST-ANC",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "act",
    "essential": true,
    "evidence_notes": [
@@ -1208,6 +1404,7 @@
   },
   {
    "bundle": "GS-ST-ANC",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "act",
    "essential": false,
    "evidence_notes": [
@@ -1229,6 +1426,7 @@
   },
   {
    "bundle": "GS-ST-ANC",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "act",
    "essential": false,
    "evidence_notes": [
@@ -1250,6 +1448,7 @@
   },
   {
    "bundle": "GS-ST-ANC",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "act",
    "essential": false,
    "evidence_notes": [
@@ -1271,6 +1470,7 @@
   },
   {
    "bundle": "GS-ST-ANC",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "act",
    "essential": false,
    "evidence_notes": [
@@ -1292,6 +1492,7 @@
   },
   {
    "bundle": "GS-ST-ANC",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "act",
    "essential": false,
    "evidence_notes": [
@@ -1313,6 +1514,7 @@
   },
   {
    "bundle": "GS-ST-ANC",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "act",
    "essential": false,
    "evidence_notes": [
@@ -1334,6 +1536,7 @@
   },
   {
    "bundle": "GS-ST-ANC",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "act",
    "essential": false,
    "evidence_notes": [
@@ -1355,6 +1558,7 @@
   },
   {
    "bundle": "GS-ST-ANC",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "act",
    "essential": false,
    "evidence_notes": [
@@ -1376,6 +1580,7 @@
   },
   {
    "bundle": "GS-ST-ANC",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "act",
    "essential": false,
    "evidence_notes": [
@@ -1397,6 +1602,7 @@
   },
   {
    "bundle": "GS-ST-ANC",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "act",
    "essential": false,
    "evidence_notes": [
@@ -1418,6 +1624,7 @@
   },
   {
    "bundle": "GS-ST-ANC",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "act",
    "essential": false,
    "evidence_notes": [
@@ -1439,6 +1646,7 @@
   },
   {
    "bundle": "GS-RG-PENSION",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "regulations",
    "essential": true,
    "evidence_notes": [
@@ -1460,6 +1668,7 @@
   },
   {
    "bundle": "GS-RG-PENSION",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "regulations",
    "essential": true,
    "evidence_notes": [
@@ -1481,6 +1690,7 @@
   },
   {
    "bundle": "GS-RG-PENSION",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "rules",
    "essential": true,
    "evidence_notes": [
@@ -1502,6 +1712,7 @@
   },
   {
    "bundle": "GS-RG-PENSION",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "rules",
    "essential": true,
    "evidence_notes": [
@@ -1523,6 +1734,7 @@
   },
   {
    "bundle": "GS-RG-PENSION",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "manual",
    "essential": true,
    "evidence_notes": [
@@ -1544,6 +1756,7 @@
   },
   {
    "bundle": "GS-RG-PENSION",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "regulations",
    "essential": false,
    "evidence_notes": [
@@ -1599,6 +1812,7 @@
   },
   {
    "bundle": "GS-RG-PENSION",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "notification",
    "essential": false,
    "evidence_notes": [
@@ -1620,6 +1834,7 @@
   },
   {
    "bundle": "GS-RG-PENSION",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "act",
    "essential": false,
    "evidence_notes": [
@@ -1641,6 +1856,7 @@
   },
   {
    "bundle": "GS-NT",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "notification",
    "essential": true,
    "evidence_notes": [
@@ -1662,6 +1878,7 @@
   },
   {
    "bundle": "GS-NT",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "notification",
    "essential": false,
    "evidence_notes": [
@@ -1683,6 +1900,7 @@
   },
   {
    "bundle": "GS-NT",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "notification",
    "essential": false,
    "evidence_notes": [
@@ -1704,6 +1922,7 @@
   },
   {
    "bundle": "GS-NT",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "notification",
    "essential": false,
    "evidence_notes": [
@@ -1725,6 +1944,7 @@
   },
   {
    "bundle": "GS-NT",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "notification",
    "essential": false,
    "evidence_notes": [
@@ -1780,6 +2000,7 @@
   },
   {
    "bundle": "GS-MAN",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "manual",
    "essential": true,
    "evidence_notes": [
@@ -1801,6 +2022,7 @@
   },
   {
    "bundle": "GS-MAN",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "manual",
    "essential": false,
    "evidence_notes": [
@@ -1822,6 +2044,7 @@
   },
   {
    "bundle": "GS-MAN",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "manual",
    "essential": false,
    "evidence_notes": [
@@ -1843,6 +2066,7 @@
   },
   {
    "bundle": "GS-ST-HIST",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "act",
    "essential": false,
    "evidence_notes": [
@@ -1864,6 +2088,7 @@
   },
   {
    "bundle": "GS-ST-HIST",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "act",
    "essential": false,
    "evidence_notes": [
@@ -1885,6 +2110,7 @@
   },
   {
    "bundle": "GS-ST-HIST",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "act",
    "essential": false,
    "evidence_notes": [
@@ -1906,6 +2132,7 @@
   },
   {
    "bundle": "GS-ST-HIST",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "rules",
    "essential": false,
    "evidence_notes": [
@@ -1927,6 +2154,7 @@
   },
   {
    "bundle": "GS-ST-HIST",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "act",
    "essential": false,
    "evidence_notes": [
@@ -4188,6 +4416,7 @@
   },
   {
    "bundle": "GS-J-AFTWRIT",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "judgment",
    "essential": true,
    "evidence_notes": [
@@ -4279,6 +4508,7 @@
   },
   {
    "bundle": "GS-J-AFTWRIT",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "judgment",
    "essential": true,
    "evidence_notes": [
@@ -4405,6 +4635,7 @@
   },
   {
    "bundle": "GS-J-AFTWRIT",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "judgment",
    "essential": false,
    "evidence_notes": [
@@ -4849,6 +5080,7 @@
   },
   {
    "bundle": "GS-J-CMREVIEW",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "judgment",
    "essential": false,
    "evidence_notes": [
@@ -4870,6 +5102,7 @@
   },
   {
    "bundle": "GS-J-CMREVIEW",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "judgment",
    "essential": false,
    "evidence_notes": [
@@ -4996,6 +5229,7 @@
   },
   {
    "bundle": "GS-J-JURIS125",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "judgment",
    "essential": true,
    "evidence_notes": [
@@ -5017,6 +5251,7 @@
   },
   {
    "bundle": "GS-J-JURIS125",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "judgment",
    "essential": true,
    "evidence_notes": [
@@ -5073,6 +5308,7 @@
   },
   {
    "bundle": "GS-J-JURIS125",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "judgment",
    "essential": true,
    "evidence_notes": [
@@ -5094,6 +5330,7 @@
   },
   {
    "bundle": "GS-J-JURIS125",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "judgment",
    "essential": true,
    "evidence_notes": [
@@ -5150,6 +5387,7 @@
   },
   {
    "bundle": "GS-J-JURIS125",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "judgment",
    "essential": true,
    "evidence_notes": [
@@ -5591,6 +5829,7 @@
   },
   {
    "bundle": "GS-J-SCM",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "judgment",
    "essential": false,
    "evidence_notes": [
@@ -6277,6 +6516,7 @@
   },
   {
    "bundle": "GS-J-DISABILITY",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "judgment",
    "essential": true,
    "evidence_notes": [
@@ -6333,6 +6573,7 @@
   },
   {
    "bundle": "GS-J-DISABILITY",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "judgment",
    "essential": true,
    "evidence_notes": [
@@ -6389,6 +6630,7 @@
   },
   {
    "bundle": "GS-J-PENSION",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "judgment",
    "essential": true,
    "evidence_notes": [
@@ -6410,6 +6652,7 @@
   },
   {
    "bundle": "GS-J-PENSION",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "judgment",
    "essential": false,
    "evidence_notes": [
@@ -6431,6 +6674,7 @@
   },
   {
    "bundle": "GS-J-PENSION",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "judgment",
    "essential": false,
    "evidence_notes": [
@@ -6487,6 +6731,7 @@
   },
   {
    "bundle": "GS-J-PENSION",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "judgment",
    "essential": false,
    "evidence_notes": [
@@ -6648,6 +6893,7 @@
   },
   {
    "bundle": "GS-J-PROMO",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "judgment",
    "essential": false,
    "evidence_notes": [
@@ -6669,6 +6915,7 @@
   },
   {
    "bundle": "GS-J-PROMO",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "judgment",
    "essential": false,
    "evidence_notes": [
@@ -6690,6 +6937,7 @@
   },
   {
    "bundle": "GS-J-PROMO",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "judgment",
    "essential": false,
    "evidence_notes": [
@@ -6711,6 +6959,7 @@
   },
   {
    "bundle": "GS-J-PROMO",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "judgment",
    "essential": false,
    "evidence_notes": [
@@ -6732,6 +6981,7 @@
   },
   {
    "bundle": "GS-J-PROMO",
+   "candidate_status": "STILL_MISSING",
    "citation_type": "judgment",
    "essential": false,
    "evidence_notes": [

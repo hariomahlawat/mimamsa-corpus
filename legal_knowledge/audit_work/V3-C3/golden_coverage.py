@@ -195,7 +195,57 @@ def assess_instrument(c, corp, by_id):
     return "AMBIGUOUS", [ev(r) for r in cands[:10]], [f"{len(cands)} records fit {want}; none chosen"], None
 
 
-def run(register, citations_path, meta_dir, outcome_path):
+DESC_RE = re.compile(r"^(.*?)\s(\d{4}-\d{2}-\d{2})\s(.*)$")
+
+
+def load_candidates(route_a, manifest, route_b):
+    """Stream A candidates (NOT RELEASED). Identity text comes from the acquisition manifest's description of the same
+    sha256 (court, date, title as listed by the official source), never from a doc_id slug."""
+    import csv
+    man = {r["sha256"]: r for r in csv.DictReader(open(manifest, encoding="utf-8")) if r.get("sha256")}
+    A = [json.loads(x) for x in route_a.read_text(encoding="utf-8").splitlines() if x.strip()]
+    ready = [a for a in A if a["route_a_outcome"] == "READY_FOR_STAGING"]
+    recs, no_meta = [], []
+    for a in ready:
+        m = man.get(a["sha256"])
+        if not m:
+            no_meta.append(a)
+            continue
+        d = m["description"]
+        mm = DESC_RE.match(d) if a["doc_type"] == "judgment" else None
+        recs.append({"doc_id": a["doc_id"], "sha256": a["sha256"], "doc_type": a["doc_type"],
+                     "_served": "CANDIDATE_NOT_RELEASED(route A, READY_FOR_STAGING)", "language": "en",
+                     "title": mm.group(3) if mm else d, "court": mm.group(1) if mm else None,
+                     "issue_date": mm.group(2) if mm else None, "parties": {}, "number": None, "neutral_citation": None,
+                     "_evidence": "acquisition-manifest description: " + d[:160]})
+    B = [json.loads(x) for x in route_b.read_text(encoding="utf-8").splitlines() if x.strip()]
+    elig = [b for b in B if b["final_decision"] == "ADMITTED_AS_PRIMARY" and not b["holds"]]
+    return recs, ready, no_meta, B, elig
+
+
+def candidate_pass(rows, cands, reg_by_id):
+    recs = cands[0]
+    by_id = {r["doc_id"]: r for r in recs}
+    for r in rows:
+        if r["status"] != "MISSING":
+            continue
+        reg = reg_by_id[r["source_id"]]["citation"]
+        c = {"citation_type": r["citation_type"], "raw": r["raw"], "instrument": reg.get("instrument") or r["raw"],
+             "court": reg.get("court"), "neutral_citation": reg.get("neutral_citation")}
+        if r["citation_type"] == "judgment":
+            st, ms, notes, _ = assess_judgment(c, recs)
+        else:
+            st, ms, notes, _ = assess_instrument(c, recs, by_id)
+        if st == "MISSING":
+            r["candidate_status"] = "STILL_MISSING"
+        else:
+            r["candidate_status"] = "CANDIDATE_AMBIGUOUS" if st == "AMBIGUOUS" else "CANDIDATE_IDENTITY_UNCHECKED"
+            ev_by = {x["doc_id"]: x["_evidence"] for x in recs}
+            r["candidate_matches"] = [{"doc_id": m["doc_id"], "sha256": m["sha256"], "evidence": ev_by.get(m["doc_id"])} for m in ms[:5]]
+            r["candidate_notes"] = notes + ["weaker than MKR-1 evidence: manifest description, no neutral citation or document-internal metadata"]
+
+
+def run(register, citations_path, meta_dir, outcome_path, cand_args=None):
     low = str(register).lower() + str(citations_path).lower()
     if any(w in low for w in PROTECTED_WORDS):
         raise SystemExit("REFUSED: path names a protected set")
@@ -233,7 +283,18 @@ def run(register, citations_path, meta_dir, outcome_path):
     by_kind = collections.defaultdict(collections.Counter)
     for r in rows:
         by_kind[r["kind"]][r["status"]] += 1
+    cand = None
+    if cand_args:
+        cand = load_candidates(*cand_args)
+        candidate_pass(rows, cand, {e["source_id"]: e for e in reg})
     return {
+        "candidates_not_released": None if not cand else {
+            "route_a_ready_for_staging": len(cand[1]), "route_a_matched_to_manifest_description": len(cand[0]),
+            "route_a_without_identity_text": len(cand[2]),
+            "route_b_copies": len(cand[3]), "route_b_application_eligible_no_holds": len(cand[4]),
+            "route_b_note": "Route B registers carry doc_ids and hashes but no title or neutral citation; identity cannot be judged from them here (doc_id slugs are not used as identity evidence). Needs the v7 records' title/neutral_citation fields.",
+            "route_b_supreme_court_copies_unmatched": [{"doc_id": b["doc_id"], "final_decision": b["final_decision"], "holds": b["holds"]} for b in cand[3] if b["doc_id"].startswith("sc-")],
+            "by_candidate_status": dict(collections.Counter(r["candidate_status"] for r in rows if "candidate_status" in r))},
         "schema": "mimamsa.v3.c3.golden-coverage/1",
         "purpose": "CORPUS_COVERAGE (source presence and identity only; not an evaluation of answers; no legal validation)",
         "register": {"file": "GOLDEN_SOURCE_REGISTER.jsonl", "sha256": hashlib.sha256(register.read_bytes()).hexdigest(), "sources": len(reg), "protected": False},
@@ -276,6 +337,19 @@ def md(rep):
         for r in sorted(grp, key=lambda r: (r["tier"], r["source_id"])):
             cand = "<br>".join(f"{m['doc_id']}; {m['title']}; {m['neutral_citation']}" for m in r["matched"][:5])
             L.append(f"| {r['tier']} | {r['source_id']} | {r['raw']} | {cand} | {'; '.join(r['evidence_notes'])} |")
+    cn = rep.get("candidates_not_released")
+    if cn:
+        L += ["", "## Second view: MKR-1 plus Stream A candidates (NOT YET RELEASED)", "",
+              "The primary result above is unchanged. This section re-examines only the MISSING rows against Stream A candidates that are not part of any release: route A records marked READY_FOR_STAGING and route B copies that are application-eligible (ADMITTED_AS_PRIMARY, no holds). Candidate evidence is weaker (acquisition-manifest description, no neutral citation), so no candidate reaches VERIFIED.", "",
+              f"Route A READY_FOR_STAGING: {cn['route_a_ready_for_staging']} ({cn['route_a_matched_to_manifest_description']} with a manifest description usable as identity text; {cn['route_a_without_identity_text']} without, so unmatchable here). Route B: {cn['route_b_copies']} copies, {cn['route_b_application_eligible_no_holds']} application-eligible. {cn['route_b_note']}", "",
+              "Route B Supreme Court copies (22) that may correspond to missing P1/P2 judgments cannot be confirmed from the register; they are listed in the JSON as `route_b_supreme_court_copies_unmatched` for Stream A to supply title/neutral citation. No identity is claimed.", "",
+              "| Candidate status of the MKR-1 MISSING rows | Count |", "| --- | --- |"]
+        for k, v in sorted(cn["by_candidate_status"].items()):
+            L.append(f"| {k} | {v} |")
+        L += ["", "| Tier | Source id | Citation | Candidate status | Candidate (doc_id; evidence) |", "| --- | --- | --- | --- | --- |"]
+        for r in sorted([r for r in rep["rows"] if "candidate_status" in r], key=lambda r: (r["candidate_status"] == "STILL_MISSING", r["tier"], r["source_id"])):
+            cm = "<br>".join(f"{m['doc_id']}; {m['evidence']}" for m in r.get("candidate_matches", []))
+            L.append(f"| {r['tier']} | {r['source_id']} | {r['raw']} | {r['candidate_status']} | {cm} |")
     L += ["", "## Reproduce and compare", "",
           "`python -I golden_coverage.py --register GOLDEN_SOURCE_REGISTER.jsonl --citations GOLDEN_SOURCE_REGISTER.citations.json --meta-dir <canonical metadata records of the pinned corpus> --outcome-register <MKR-1 OUTCOME_REGISTER.json> --out-json GOLDEN_COVERAGE.json --out-md GOLDEN_COVERAGE.md` (read-only; the register and its citations file are copied unchanged from the A1 coverage folder at e9c5777f).",
           "Research baseline (Stream A tool on the same register): 152 present, 37 NOT_FOUND, 33 INSUFFICIENT_IDENTIFIER. Here: present (verified + identity unchecked) and MISSING (not found + insufficient identifier) give the same split, 152 and 70; the difference is that every present row now carries metadata evidence, and 5 rows are held back as identity unchecked rather than counted served.",
@@ -295,8 +369,12 @@ def main():
     ap.add_argument("--outcome-register", required=True, type=Path)
     ap.add_argument("--out-json", required=True, type=Path)
     ap.add_argument("--out-md", required=True, type=Path)
+    ap.add_argument("--route-a", type=Path)
+    ap.add_argument("--route-b", type=Path)
+    ap.add_argument("--c13-manifest", type=Path)
     a = ap.parse_args()
-    rep = run(a.register, a.citations, a.meta_dir, a.outcome_register)
+    ca = (a.route_a, a.c13_manifest, a.route_b) if a.route_a and a.route_b and a.c13_manifest else None
+    rep = run(a.register, a.citations, a.meta_dir, a.outcome_register, ca)
     a.out_json.write_text(json.dumps(rep, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     a.out_md.write_text(md(rep), encoding="utf-8")
     print(json.dumps({k: rep[k] for k in ("by_status", "by_tier")}))
