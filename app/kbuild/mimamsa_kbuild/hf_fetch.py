@@ -202,19 +202,25 @@ class PinnedRepo:
             else:
                 _install_hub_client(self.transfer.timeout_seconds)
                 from huggingface_hub import HfApi
-                found = {}
-                try:
-                    for e in HfApi().list_repo_tree(self.repo, path_in_repo=prefix.rstrip("/"), recursive=True,
-                                                    repo_type="dataset", revision=self.revision):
-                        if getattr(e, "blob_id", None) is not None and getattr(e, "size", None) is not None:
-                            lfs = getattr(e, "lfs", None)
-                            found[e.path] = {"size": int(e.size), "blob_id": e.blob_id, "lfs_sha256": lfs.sha256 if lfs else None}
-                except Exception as exc:
-                    if type(exc).__name__ in ("EntryNotFoundError", "RemoteEntryNotFoundError"):
-                        found = {}
-                    else:
-                        _refuse("BUILD_FETCH_FAILED", f"listing failed at the pinned revision: {type(exc).__name__}")
-                self.stats.requests += 1
+                for attempt in range(self.transfer.retries + 1):   # same bounded retries with backoff as _list
+                    found = {}
+                    try:
+                        for e in HfApi().list_repo_tree(self.repo, path_in_repo=prefix.rstrip("/"), recursive=True,
+                                                        repo_type="dataset", revision=self.revision):
+                            if getattr(e, "blob_id", None) is not None and getattr(e, "size", None) is not None:
+                                lfs = getattr(e, "lfs", None)
+                                found[e.path] = {"size": int(e.size), "blob_id": e.blob_id, "lfs_sha256": lfs.sha256 if lfs else None}
+                        self.stats.requests += 1
+                        break
+                    except Exception as exc:
+                        if type(exc).__name__ in ("EntryNotFoundError", "RemoteEntryNotFoundError"):
+                            found = {}   # an absent folder is an empty listing, not a network failure
+                            self.stats.requests += 1
+                            break
+                        if attempt == self.transfer.retries:
+                            _refuse("BUILD_FETCH_FAILED", f"listing failed at the pinned revision: {type(exc).__name__}")
+                        self.stats.retries += 1
+                        time.sleep(min(30, 2 ** attempt))
             self._tree.update({p: v for p, v in found.items() if not p.startswith("prefix:")})
             self._tree[key] = {"files": sorted(p for p in found if not p.startswith("prefix:"))}
             self._save()
