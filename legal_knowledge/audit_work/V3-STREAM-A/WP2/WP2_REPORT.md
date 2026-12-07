@@ -206,7 +206,7 @@ through their v1 text no longer depend on it.
 
 ## 8. Publication (for the coordinator)
 
-Nothing below was done. It is the governed route (ADR-0004, `docs/governance/CORPUS_REPOSITORY_GOVERNANCE.md` section 2)
+Steps 1, 2 (tooling and dry run only) and 4 (prepared) are now done locally; see section 9. No HF write was made. It is the governed route (ADR-0004, `docs/governance/CORPUS_REPOSITORY_GOVERNANCE.md` section 2)
 for a routine HF write, after D-1.
 
 1. **Rebuild and check** on the publishing machine from this branch's commit `0fe8f519` (tool) with PyMuPDF 1.26.6:
@@ -234,7 +234,158 @@ for a routine HF write, after D-1.
    the new HF revision and a receipts transport entry in the fetch plan. Then confirm with a pilot that the site serves
    the 35 and refuses the 78 only on G07.
 
-## 9. Files
+## 9. Section 8 steps 1, 2 and 4: done locally, no network writes
+
+### 9.1 Step 1: fresh reproduction (result)
+
+A fresh rebuild of the successor from tool commit `0fe8f519` was run into an empty directory (`<SCRATCH>/repro2`),
+not the earlier stage, with PyMuPDF 1.26.6 and the same inputs. It reproduced the successor byte for byte:
+
+- GENERATION.json sha256 is `e7cb8225e0e15833f1b2504ad38654f61e0471b9219ec69e5c8266f4a118a3f7`.
+- 14,875 of 14,875 files equal `SUCCESSOR_SHA256SUMS`, with 0 mismatched, missing or extra.
+- The stage's own SHA256SUMS is identical, and the register is byte-identical to `SUCCESSOR_REGISTER.jsonl`.
+- The build reported `strict_valid: true`, with 6,821 SITE_VERIFIED and 3,207 ASSERTED_BOUND receipts.
+
+An independent second run with `--check` gave `check: OK` with no differences. The unchanged strict validator on the
+fresh stage reported:
+
+- 0 exchange, identity and receipt issues, and 0 missing originals;
+- 6,821 SITE_VERIFIED and 3,207 ASSERTED_BOUND receipts, `strict_valid: true`;
+- for the 113: G06 SITE_VERIFIED for all 113, 35 site-verifiable, and 78 refused only on G07 image accounting.
+
+Its output is identical to the committed `VALIDATION_SUCCESSOR.json`. The comparison with the HF-materialised
+predecessor reported `only_intended_differences: true`, and its output is identical to the committed
+`COMPARISON_PREDECESSOR_SUCCESSOR.json`.
+
+PyMuPDF printed "cannot create appearance stream" warnings on stderr. The same warnings appear in the earlier runs,
+and they have no effect on the output bytes.
+
+### 9.2 Command recipe (repeatable verbatim)
+
+Placeholders:
+
+- `<REPO>` is a checkout of this branch.
+- `<SCRATCH>` is an empty scratch directory.
+- `<PY126>` is a Python 3.11+ interpreter with PyMuPDF 1.26.6, which the byte-identical build requires (R-2).
+- `<PY>` is any interpreter with the project requirements and pytest.
+- The pinned inputs are local copies fetched from HF, each identified by its hash:
+
+| Placeholder | What it is |
+|---|---|
+| `<INDEX>` | HF file index of `main` at `f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9` (C14 originals) |
+| `<CAS>` | content-addressed cache holding those originals |
+| `<V7_RECORDS>` | v7 `records.jsonl`, sha256 `f4f1e4c3e91a50e0a87185c499382c6871281093bb96378d4805fab816ea87e2` (HF `217020db`) |
+| `<V7_PAGES>` | v7 `pages.jsonl.gz`, sha256 `929c58b49574f1fdfa5c4b38aab8ce5a9780a7395ea02a56c7faa479a47aac9f` (HF `217020db`) |
+| `<IMAGE_OCR_DIR>`, `<PAGE_OCR_DIR>` | the Stream A image-OCR and page-OCR text folders the committed P2 registers list |
+| `<PRED_GEN>` | the predecessor GENERATION.json at HF `2a9eeef4`, sha256 `0591ee5b58fb2b4bbb93c3f37b0866f3fd6772e3a6ad3d3f8b983328ffc7806e` |
+| `<PRED_STAGE>` | the predecessor downloaded at HF `2a9eeef4` and materialised in stage layout (`hf_receipts_transport.materialise`; exchange files under `exchange/`) |
+| `<PARENT_TREE>` | a tree listing of HF `2a9eeef4` (`hf_branch_write.py tree --batch wp2_2026-12-07 --out <PARENT_TREE>`, read-only) |
+
+Run every command from `<REPO>`. Each one is a single line.
+
+```
+# 1a. build (route B 1.1.0 at 0fe8f519, git archive into <SCRATCH>/src-0fe8f51903da)
+<PY126> -I legal_knowledge/audit_work/V3-STREAM-A/WP2/reproduce_route_b.py --repo <REPO> --commit 0fe8f519 --workdir <SCRATCH> -- --index <INDEX> --cas <CAS> --v7-records <V7_RECORDS> --v7-pages <V7_PAGES> --out <SCRATCH>/stage --register-out <SCRATCH>/SUCCESSOR_REGISTER.jsonl --relevance-decisions @P2/RELEVANCE_DECISIONS.jsonl --decorative-images @P2crlf/DECORATIVE_IMAGES.json --image-ocr @P2crlf/IMAGE_OCR_REGISTER.jsonl --image-ocr-summary @P2/IMAGE_OCR_SUMMARY.json --image-ocr-dir <IMAGE_OCR_DIR> --page-ocr @P2/PAGE_OCR_REGISTER.jsonl --page-ocr-summary @P2/PAGE_OCR_SUMMARY.json --page-ocr-dir <PAGE_OCR_DIR> --successor-of <PRED_GEN> --predecessor-hf-revision 2a9eeef413b85f845af8b34748a2db59d4754906
+
+# 1b. independent rebuild compared byte for byte with 1a (prints "check": "OK")
+<PY126> -I legal_knowledge/audit_work/V3-STREAM-A/WP2/reproduce_route_b.py --repo <REPO> --commit 0fe8f519 --workdir <SCRATCH> -- --index <INDEX> --cas <CAS> --v7-records <V7_RECORDS> --v7-pages <V7_PAGES> --out <SCRATCH>/stage --register-out <SCRATCH>/SUCCESSOR_REGISTER.jsonl --relevance-decisions @P2/RELEVANCE_DECISIONS.jsonl --decorative-images @P2crlf/DECORATIVE_IMAGES.json --image-ocr @P2crlf/IMAGE_OCR_REGISTER.jsonl --image-ocr-summary @P2/IMAGE_OCR_SUMMARY.json --image-ocr-dir <IMAGE_OCR_DIR> --page-ocr @P2/PAGE_OCR_REGISTER.jsonl --page-ocr-summary @P2/PAGE_OCR_SUMMARY.json --page-ocr-dir <PAGE_OCR_DIR> --successor-of <PRED_GEN> --predecessor-hf-revision 2a9eeef413b85f845af8b34748a2db59d4754906 --check
+
+# 1c. against the git-held manifest: GENERATION.json sha256, every file, the register
+#     (sha256sum -c reads the stage-relative paths of SUCCESSOR_SHA256SUMS; 14,875 lines OK)
+cd <SCRATCH>/stage && sha256sum -c <REPO>/legal_knowledge/audit_work/V3-STREAM-A/WP2/SUCCESSOR_SHA256SUMS --quiet && cd <REPO>
+sha256sum <SCRATCH>/stage/exchange/GENERATION.json        # e7cb8225e0e15833f1b2504ad38654f61e0471b9219ec69e5c8266f4a118a3f7
+cmp <SCRATCH>/SUCCESSOR_REGISTER.jsonl legal_knowledge/audit_work/V3-STREAM-A/WP2/SUCCESSOR_REGISTER.jsonl
+
+# 1d. unchanged strict validator with the B01 by-hash lookup, and site simulation (repo = the export of 1a)
+<PY> -I legal_knowledge/audit_work/V3-STREAM-A/WP2/wp2_validate_generation.py --repo <SCRATCH>/src-0fe8f51903da --stage <SCRATCH>/stage --cas <CAS> --decorative-images <SCRATCH>/src-0fe8f51903da/legal_knowledge/audit_work/V3-STREAM-A/P2/DECORATIVE_IMAGES.json --image-ocr <SCRATCH>/src-0fe8f51903da/legal_knowledge/audit_work/V3-STREAM-A/P2/IMAGE_OCR_REGISTER.jsonl.crlf --image-ocr-summary <SCRATCH>/src-0fe8f51903da/legal_knowledge/audit_work/V3-STREAM-A/P2/IMAGE_OCR_SUMMARY.json --population legal_knowledge/audit_work/V3-STREAM-A/WP2/WP2_INVENTORY.jsonl --ledger 0 --out <SCRATCH>/VALIDATION_SUCCESSOR.json
+
+# 1e. successor differs from the predecessor only where intended
+<PY> -I legal_knowledge/audit_work/V3-STREAM-A/WP2/wp2_compare_generations.py --predecessor <PRED_STAGE> --successor <SCRATCH>/stage --out <SCRATCH>/COMPARISON_PREDECESSOR_SUCCESSOR.json
+
+# 2a. upload plan (dry run; writes WP2/HF_UPLOAD_MANIFEST_*, WP2/HF_UPLOAD_PLAN_*; local paths only in <SCRATCH>/hfplan)
+<PY> -I legal_knowledge/audit_work/V3-STREAM-A/P2/hf_branch_write.py plan --batch wp2_2026-12-07 --repo <REPO> --stage-b <SCRATCH>/stage --parent-tree <PARENT_TREE> --parent-tree-kind provided --work <SCRATCH>/hfplan
+<PY> -I legal_knowledge/audit_work/V3-STREAM-A/P2/hf_branch_write.py plan --batch wp2_2026-12-07 --repo <REPO> --stage-b <SCRATCH>/stage --parent-tree <PARENT_TREE> --parent-tree-kind provided --work <SCRATCH>/hfplan --check
+
+# 2b. receipts transport (writes WP2/HF_TRANSPORT_*, WP2/HF_UPLOAD_PHYSICAL_*, WP2/HF_UPLOAD_DRYRUN_*; archive in <SCRATCH>/hfplan/transport)
+<PY> -I legal_knowledge/audit_work/V3-STREAM-A/P2/hf_receipts_transport.py build --batch wp2_2026-12-07 --stage <SCRATCH>/stage --work <SCRATCH>/hfplan
+
+# 2c. tests
+<PY> -I -m pytest -q legal_knowledge/audit_work/V3-STREAM-A/P2/test_hf_wp2_batch.py legal_knowledge/audit_work/V3-STREAM-A/P2/test_hf_receipts_transport.py legal_knowledge/audit_work/V3-STREAM-A/P2/test_cover_metadata.py legal_knowledge/audit_work/V3-STREAM-A/WP2/test_wp2.py
+```
+
+In this run, 1d and 1e used the `<SCRATCH>/repro2` stage and export, and both wrote outputs equal to the committed
+`VALIDATION_SUCCESSOR.json` and `COMPARISON_PREDECESSOR_SUCCESSOR.json` (see 9.1).
+
+### 9.3 Step 2: upload tooling and the dry-run plan (nothing sent)
+
+- **`P2/hf_branch_write.py`.** New batch `wp2_2026-12-07` (generation-only, receipts via transport, git-held files in
+  `WP2/`).
+  - **Parent.** The parent is `2a9eeef4`. Selecting the batch requires that batch `v3a_2026-12-07` is verified and
+    ends there.
+  - **What `plan` checks.**
+    - The stage equals the git-held `SUCCESSOR_SHA256SUMS` exactly, and GENERATION.json equals the committed report.
+    - Every declared exchange file is present.
+    - No identity matches the restricted register.
+    - Every target path, and the whole generation and transport folders, is absent from the parent tree.
+  - **Parent-tree listing.** The tool's only tree listing is the read-only `tree` command (a network read). This dry run
+    therefore used the provided cached listing of `2a9eeef4` (34,334 paths, sha256 `6c50fe77…`) and recorded it as
+    `parent_tree.kind: provided`.
+  - **Upload guard.** `upload` refuses unless the plan was rebuilt from a live `tree` listing
+    (`--parent-tree-kind live`). That re-plan is a required precondition of the write.
+  - **What `upload` sends.** It sends the physical list only, which is the non-receipt files plus the three transport
+    files. It sends new paths only, in commits of at most 2,500 files, each pinned to the previous head starting at
+    `2a9eeef4`.
+  - **Verify.** `verify` for this batch is `hf_receipts_transport.py verify`.
+- **`P2/hf_receipts_transport.py`.**
+  - Its files now live in the batch's folder.
+  - For a generation-only batch, `build` also writes the physical list and the dry-run summary, and records the
+    loose receipts as `NONE`.
+  - `_transport_files` checks the physical list against the hash the transport manifest records.
+  - `verify` downloads exactly the physical list, with no loose receipts and no v1 records, then materialises and
+    checks every logical file. It takes `--threads`.
+  - Its own `upload` refuses this batch.
+- **Line endings.** `WP2/.gitattributes` marks `HF_*` and `SUCCESSOR_*` as `-text`, so every checkout has the exact
+  bytes the hashes pin. This matters because `core.autocrlf=true` is in use here, and the P2 transport files of batch 2
+  are CRLF in this checkout.
+- **Tests.** `P2/test_hf_wp2_batch.py` has 13 tests. P2 has 55 passing, including the existing transport and cover
+  tests, and `WP2/test_wp2.py` has 7 passing.
+
+**Dry-run upload plan.** The files are `WP2/HF_UPLOAD_PLAN_wp2_2026-12-07.json`, `HF_UPLOAD_MANIFEST_…tsv`,
+`HF_UPLOAD_PHYSICAL_…tsv`, `HF_TRANSPORT_…json` and `.tsv`, and `HF_UPLOAD_DRYRUN_…json`.
+
+| | Files | Bytes | sha256 |
+|---|---|---|---|
+| Logical generation (`HF_UPLOAD_MANIFEST`) | 14,875 | 55,528,708 | manifest `9d430e7c…` |
+| of which receipts (travel in the archive) | 10,028 | 10,985,767 | |
+| Physical upload (`HF_UPLOAD_PHYSICAL`) | **4,850** | **65,072,745** | list `4992fa78…` |
+| derivatives / exchange / image_ocr / page_ocr | 2,324 / 7 / 2,237 / 279 | 16,597,619 / 23,026,077 / 2,659,656 / 2,259,589 | |
+| transport: `registers_receipts.tar` | 1 | 18,237,440 | `9fc8a8f82f04de71ab6a44b45ed669f5bbe597fd021d0d8950e56ede43815406` |
+| transport: `HF_TRANSPORT_RECEIPTS.tsv` | 1 | 2,290,515 | `0b6e67fb4293546f261fc7efec929ca22cc3fb0a8976b59a5ac18fc3dad86070` |
+| transport: `HF_TRANSPORT.json` | 1 | 1,849 | `84d6c407…` |
+| Commits (2,500 files each) | 2 | | |
+
+The archive rebuilds byte-identically. The tool builds it twice in each run and compares the results, and a second
+`build` wrote identical files.
+
+**Write order for the owner:**
+
+1. `hf_branch_write.py tree --batch wp2_2026-12-07 --out <PARENT_TREE>`
+2. `plan … --parent-tree-kind live`. The manifest must still hash to `9d430e7c…`, because the plan's parent-tree record
+   is the only thing that changes.
+3. `hf_receipts_transport.py build`
+4. `hf_branch_write.py upload --batch wp2_2026-12-07 --work <SCRATCH>/hfplan`
+5. `hf_receipts_transport.py verify --batch wp2_2026-12-07 --work <SCRATCH>/hfplan --download-root <fresh> --recon <fresh> --threads 2`
+6. Run `wp2_validate_generation.py` on the reconstruction, then commit the write record.
+
+### 9.4 Step 4: prepared, not run
+
+`MKR2_SUCCESSOR_SPEC_NOTE.md` holds the spec and fetch-plan additions:
+
+- The successor goes after the predecessor, with manifest `e7cb8225…`, HF revision placeholder `<R_WP2>` and a
+  transport entry.
+- It also records the `make_fetch_plan.py` single-revision gap.
+
+## 10. Files
 
 | File | What |
 |---|---|
@@ -247,3 +398,9 @@ for a routine HF write, after D-1.
 | `wp2_compare_generations.py`, `COMPARISON_PREDECESSOR_SUCCESSOR.json` | successor differs from the predecessor only where intended |
 | `SUCCESSOR_REPORT.json`, `SUCCESSOR_REGISTER.jsonl`, `SUCCESSOR_SHA256SUMS` | successor build record and manifest (git-held authority for an HF write) |
 | `test_wp2.py` | 7 tests |
+| `HF_UPLOAD_PLAN_wp2_2026-12-07.json`, `HF_UPLOAD_MANIFEST_wp2_2026-12-07.tsv` | dry-run upload plan and logical manifest (section 9.3) |
+| `HF_UPLOAD_PHYSICAL_wp2_2026-12-07.tsv`, `HF_UPLOAD_DRYRUN_wp2_2026-12-07.json` | the files that physically travel; dry-run totals |
+| `HF_TRANSPORT_wp2_2026-12-07.json`, `HF_TRANSPORT_RECEIPTS_wp2_2026-12-07.tsv` | receipts transport manifest and receipt list (archive built locally, not committed) |
+| `MKR2_SUCCESSOR_SPEC_NOTE.md` | step 4 spec and fetch-plan additions, prepared, not applied |
+| `.gitattributes` | byte-exact checkout of the HF upload authorities |
+| `../P2/hf_branch_write.py`, `../P2/hf_receipts_transport.py`, `../P2/test_hf_wp2_batch.py` | batch `wp2_2026-12-07` tooling and its 13 tests |

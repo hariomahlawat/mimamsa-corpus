@@ -197,8 +197,12 @@ def materialise(loose: dict[str, Path], archive: bytes, receipts_expected: dict[
 # ===================================================================================== commands
 
 def paths_for(batch: str) -> tuple[Path, Path]:
-    s = hbw.BATCHES[batch]["suffix"]
-    return HERE / f"HF_TRANSPORT{s}.json", HERE / f"HF_TRANSPORT_RECEIPTS{s}.tsv"
+    s, d = hbw.BATCHES[batch]["suffix"], hbw.batch_dir(batch)
+    return d / f"HF_TRANSPORT{s}.json", d / f"HF_TRANSPORT_RECEIPTS{s}.tsv"
+
+
+def generation_only() -> bool:
+    return bool(hbw.BATCHES[hbw.BATCH_ID].get("generation_only"))
 
 
 def logical_generation(plan: dict) -> dict[str, str]:
@@ -235,15 +239,75 @@ def cmd_build(a) -> int:
            "loose_receipts": {"status": LOOSE_STATUS, "note": "receipts sent as loose files by the batch's parts "
                               "before the folder limit was reached; byte-identical copies, not a separate receipt "
                               "population; the archive is the transport source for every receipt"}}
-    mb = (json.dumps(man, indent=1) + "\n").encode("utf-8")
     jp, tp = paths_for(hbw.BATCH_ID)
+    phys = dry = None
+    if generation_only():
+        # nothing was ever sent loose: the physical upload is the non-receipt files plus the three transport files
+        man["loose_receipts"] = {"status": "NONE", "count": 0, "note": "generation-only batch planned with the "
+                                 "transport from the start; no receipt travels as a loose file"}
+        base = [{"path": man["archive_path"], "sha256": sha(arc), "bytes": len(arc)},
+                {"path": man["receipt_list_path"], "sha256": sha(tsv), "bytes": len(tsv)}]
+        entries = hbw.load_manifest()
+        # the transport manifest cannot hold the hash of a list that contains the manifest itself: it records the
+        # hash of the physical list without its own entry, and the list is then completed with the manifest's bytes
+        pre = hbw.physical_entries(entries, gdir, base)
+        man["physical_list"] = {"path_in_git": hbw.PHYSICAL.name, "files_excluding_this_manifest": len(pre),
+                                "sha256_excluding_this_manifest": sha(hbw.manifest_bytes(pre)),
+                                "note": "every file that travels: the non-receipt generation files, the archive, the "
+                                        "receipt list and this manifest"}
+        mb = (json.dumps(man, indent=1) + "\n").encode("utf-8")
+        phys = hbw.physical_entries(entries, gdir, base + [{"path": tdir + "HF_TRANSPORT.json", "sha256": sha(mb),
+                                                            "bytes": len(mb)}])
+        pb = hbw.manifest_bytes(phys)
+        dry = dry_run_summary(plan, man, entries, phys, pb)
+    else:
+        mb = (json.dumps(man, indent=1) + "\n").encode("utf-8")
     jp.write_bytes(mb)
     tp.write_bytes(tsv)
+    if phys is not None:
+        hbw.PHYSICAL.write_bytes(pb)
+        dp = hbw.batch_dir(hbw.BATCH_ID) / f"HF_UPLOAD_DRYRUN{hbw.BATCHES[hbw.BATCH_ID]['suffix']}.json"
+        dp.write_text(json.dumps(dry, indent=1) + "\n", encoding="utf-8", newline="\n")
     w = Path(a.work)
     (w / "transport").mkdir(parents=True, exist_ok=True)
     (w / "transport/registers_receipts.tar").write_bytes(arc)
-    print(json.dumps({k: man[k] for k in ("archive_sha256", "archive_bytes", "receipt_count", "receipt_list_sha256")}))
+    out = {k: man[k] for k in ("archive_sha256", "archive_bytes", "receipt_count", "receipt_list_sha256")}
+    if dry is not None:
+        out["dry_run"] = dry["totals"]
+    print(json.dumps(out, indent=1))
     return 0
+
+
+def dry_run_summary(plan: dict, man: dict, logical: list[dict], phys: list[dict], phys_bytes: bytes) -> dict:
+    """The full upload plan of a generation-only batch, written for review; nothing is sent."""
+    gdir = plan["generation_dir"]
+    by: dict[str, list[int]] = {}
+    for e in phys:
+        k = "transport" if e["path"].startswith(TRANSPORT_ROOT) else hbw.area(e["path"][len(gdir):])
+        by.setdefault(k, [0, 0])
+        by[k][0] += 1
+        by[k][1] += e["bytes"]
+    n = len(phys)
+    commits = -(-n // hbw.BATCH_FILES)
+    return {"record_kind": "v3_streamA_hf_upload_dry_run", "batch_id": hbw.BATCH_ID, "dry_run": True,
+            "network_writes": "none; the owner performs the write after review",
+            "repo": hbw.REPO_ID, "branch": hbw.BRANCH, "parent_revision": hbw.PARENT,
+            "corpus_generation_id": plan["corpus_generation_id"], "generation_dir": gdir,
+            "transport_dir": man["archive_path"].rsplit("/", 1)[0] + "/",
+            "generation_manifest_sha256": plan["generation_manifest_sha256"],
+            "parent_tree": plan["parent_tree"],
+            "logical": {"manifest": hbw.MANIFEST.name, "manifest_sha256": plan["manifest_sha256"],
+                        "files": len(logical), "bytes": sum(e["bytes"] for e in logical), "by_area": plan["by_area"]},
+            "physical": {"manifest": hbw.PHYSICAL.name, "manifest_sha256": sha(phys_bytes), "files": n,
+                         "bytes": sum(e["bytes"] for e in phys),
+                         "by_area": {k: {"files": v[0], "bytes": v[1]} for k, v in sorted(by.items())}},
+            "transport": {k: man[k] for k in ("archive_path", "archive_sha256", "archive_bytes", "receipt_count",
+                                              "receipt_list_path", "receipt_list_sha256")},
+            "commits_planned": {"files_per_commit": hbw.BATCH_FILES, "commits": commits},
+            "totals": {"logical_files": len(logical), "logical_bytes": sum(e["bytes"] for e in logical),
+                       "physical_files": n, "physical_bytes": sum(e["bytes"] for e in phys),
+                       "receipts_in_archive": man["receipt_count"], "archive_sha256": man["archive_sha256"],
+                       "commits": commits}}
 
 
 def _transport_files(a) -> tuple[dict, dict[str, Path]]:
@@ -253,10 +317,23 @@ def _transport_files(a) -> tuple[dict, dict[str, Path]]:
     if hbw.sha_file(arc) != man["archive_sha256"] or hbw.sha_file(tp) != man["receipt_list_sha256"]:
         raise TransportError("local archive or receipt list differs from the git-held transport manifest")
     tdir = man["archive_path"].rsplit("/", 1)[0] + "/"
-    return man, {man["archive_path"]: arc, man["receipt_list_path"]: tp, tdir + "HF_TRANSPORT.json": jp}
+    tfiles = {man["archive_path"]: arc, man["receipt_list_path"]: tp, tdir + "HF_TRANSPORT.json": jp}
+    if generation_only():
+        # the git-held physical list must be the one the manifest records, and list these exact transport bytes
+        phys = hbw.load_manifest(hbw.PHYSICAL)
+        pre = [e for e in phys if e["path"] != tdir + "HF_TRANSPORT.json"]
+        if hbw.sha(hbw.manifest_bytes(pre)) != man["physical_list"]["sha256_excluding_this_manifest"]:
+            raise TransportError("physical upload list differs from the one the transport manifest records")
+        listed = {e["path"]: e["sha256"] for e in phys}
+        if any(listed.get(p) != hbw.sha_file(f) for p, f in tfiles.items()):
+            raise TransportError("physical upload list does not list the local transport files")
+        man = {**man, "physical_manifest_sha256": hbw.sha_file(hbw.PHYSICAL)}
+    return man, tfiles
 
 
 def cmd_upload(a) -> int:
+    if generation_only():
+        raise SystemExit(f"batch {hbw.BATCH_ID}: upload with hf_branch_write.py upload (physical list, new paths only)")
     hbw.ipv4_only()
     from huggingface_hub import CommitOperationAdd, HfApi
     plan = json.loads(hbw.PLAN.read_text(encoding="utf-8"))
@@ -329,16 +406,21 @@ def cmd_verify(a) -> int:
     root.mkdir(parents=True, exist_ok=True)
     entries = hbw.load_manifest()
     is_receipt = lambda p: p.startswith(gdir) and RECEIPT_NAME.fullmatch(p[len(gdir):]) is not None  # noqa: E731
-    start_physical = sum(c["files"] for c in rec["commits"] if not c.get("transport"))
-    sent_loose = {e["path"] for e in entries[:start_physical] if is_receipt(e["path"])}
-    physical = [e for e in entries if not is_receipt(e["path"]) or e["path"] in sent_loose]
-    tsums = {p: hbw.sha_file(f) for p, f in tfiles.items()}
-    physical += [{"path": p, "sha256": h, "bytes": tfiles[p].stat().st_size} for p, h in sorted(tsums.items())]
-    # batch-1 v1 paths this batch did not re-send (unchanged); fetched too so the v1 check reads only HF bytes
-    b1 = hbw.earlier_manifest("v3a_2026-12-06")
-    sent = {e["path"] for e in entries}
-    unchanged_v1 = [{"path": p, "sha256": h, "bytes": None} for p, h in sorted(b1.items())
-                    if p.startswith(("data/meta/", "data/text/")) and p not in sent]
+    if generation_only():
+        # nothing loose, no v1 records: exactly the git-held physical list (transport files included)
+        physical = hbw.load_manifest(hbw.PHYSICAL)
+        unchanged_v1: list[dict] = []
+    else:
+        start_physical = sum(c["files"] for c in rec["commits"] if not c.get("transport"))
+        sent_loose = {e["path"] for e in entries[:start_physical] if is_receipt(e["path"])}
+        physical = [e for e in entries if not is_receipt(e["path"]) or e["path"] in sent_loose]
+        tsums = {p: hbw.sha_file(f) for p, f in tfiles.items()}
+        physical += [{"path": p, "sha256": h, "bytes": tfiles[p].stat().st_size} for p, h in sorted(tsums.items())]
+        # batch-1 v1 paths this batch did not re-send (unchanged); fetched too so the v1 check reads only HF bytes
+        b1 = hbw.earlier_manifest("v3a_2026-12-06")
+        sent = {e["path"] for e in entries}
+        unchanged_v1 = [{"path": p, "sha256": h, "bytes": None} for p, h in sorted(b1.items())
+                        if p.startswith(("data/meta/", "data/text/")) and p not in sent]
 
     def one(e):
         local = root / e["path"]
@@ -353,7 +435,7 @@ def cmd_verify(a) -> int:
             except Exception as exc:  # noqa: BLE001
                 err = type(exc).__name__
         return e["path"], f"DOWNLOAD_FAILED:{err}"
-    with ThreadPoolExecutor(max_workers=8) as ex:
+    with ThreadPoolExecutor(max_workers=a.threads) as ex:
         res = list(ex.map(one, physical + unchanged_v1))
     bad = [(p, r) for p, r in res if r is not True]
     # tree delta against the parent
@@ -430,6 +512,7 @@ def main(argv=None) -> int:
     for k in ("work", "download-root", "recon"):
         v.add_argument(f"--{k}", required=True)
     v.add_argument("--resume", action="store_true")
+    v.add_argument("--threads", type=int, default=8)
     for s in (b, u, v):
         s.add_argument("--batch", required=True, choices=sorted(hbw.BATCHES))
     a = ap.parse_args(argv)

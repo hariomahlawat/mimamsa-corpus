@@ -1,0 +1,54 @@
+{
+ "record_kind": "v3_streamA_hf_upload_plan",
+ "repo": "hariomahlawat/mimamsa-corpus",
+ "repo_type": "dataset",
+ "branch": "stream-a-mkr2",
+ "parent_revision": "2a9eeef413b85f845af8b34748a2db59d4754906",
+ "batch_id": "wp2_2026-12-07",
+ "dry_run": true,
+ "corpus_generation_id": "CG-20261207-streama-c14-95dfc4c6",
+ "generation_dir": "legal_knowledge/producer_generations/CG-20261207-streama-c14-95dfc4c6/",
+ "transport_dir": "legal_knowledge/producer_generations_transport/CG-20261207-streama-c14-95dfc4c6/",
+ "generation_manifest_sha256": "e7cb8225e0e15833f1b2504ad38654f61e0471b9219ec69e5c8266f4a118a3f7",
+ "successor_sha256sums_sha256": "9d8f01492d3b83d5340ad0c756778d16143a07dd07afacd755b1694562815ff5",
+ "restricted_register_sha256": "fc7ea07e62e7e41f348639973f19187540593e7b3237933758f64e865b95b2b6",
+ "files": 14875,
+ "bytes": 55528708,
+ "by_area": {
+  "derivatives": {
+   "files": 2324,
+   "bytes": 16597619
+  },
+  "exchange": {
+   "files": 7,
+   "bytes": 23026077
+  },
+  "image_ocr": {
+   "files": 2237,
+   "bytes": 2659656
+  },
+  "page_ocr": {
+   "files": 279,
+   "bytes": 2259589
+  },
+  "receipts": {
+   "files": 10028,
+   "bytes": 10985767
+  }
+ },
+ "receipts_via_transport": true,
+ "physical_files_excluding_transport": 4847,
+ "physical_bytes_excluding_transport": 44542941,
+ "parent_tree": {
+  "kind": "provided",
+  "paths": 34334,
+  "sha256": "6c50fe77b9257060372bca6c9d14c68d197aac2443f5c3afd44ed3397da3dbeb",
+  "precondition": "upload requires a plan whose parent tree is a live listing written by `hf_branch_write.py tree --batch wp2_2026-12-07` (read-only)"
+ },
+ "v1_records": null,
+ "metadata_record_updates": 0,
+ "unchanged_paths_not_resent": 0,
+ "updates_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "problems": [],
+ "manifest_sha256": "9d430e7c58ca7280e8d4aefa061e20b50abeeb2faa21a5fac972b8d17336f1ad"
+}

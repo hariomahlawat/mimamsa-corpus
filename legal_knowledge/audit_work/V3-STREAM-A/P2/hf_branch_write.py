@@ -30,6 +30,16 @@ from this same dataset (every one is preserved on `main`); no local-only materia
     python -I hf_branch_write.py tree   --out <json>            (live tree of the batch parent, for plan)
 Every command takes --batch <id> (default the first batch). Batch 2 (v3a_2026-12-07) is parented on the verified
 batch-1 revision and may also replace, as versioned corrections, v1 metadata records batch 1 added (HF_UPDATE_PATHS_*).
+
+Batch wp2_2026-12-07 (WP-2 successor generation) is GENERATION-ONLY: no v1 records, no manifest additions, no
+replacements. Its plan (`plan --batch wp2_2026-12-07 --repo <REPO> --stage-b <successor stage> --parent-tree <json>
+--parent-tree-kind live|provided --work <dir>`) reads WP2/SUCCESSOR_REPORT.json and the git-held
+WP2/SUCCESSOR_SHA256SUMS, requires every staged byte to equal that manifest and every target path (and the whole
+generation and transport folders) to be absent from the parent tree at 2a9eeef4. Its receipts never travel loose: the
+physical upload is the non-receipt files plus the receipts transport archive (hf_receipts_transport.py build), listed in
+WP2/HF_UPLOAD_PHYSICAL_wp2_2026-12-07.tsv. `upload` refuses unless the plan's parent tree came from the read-only
+`tree` command (`--parent-tree-kind live`) and the transport files are built; `verify` for this batch is
+`hf_receipts_transport.py verify`. Its git-held files live in WP2/.
 """
 from __future__ import annotations
 
@@ -57,18 +67,33 @@ BATCHES = {
     "v3a_2026-12-06": {"parent": MAIN_REV, "suffix": "", "create_branch": True, "update_from": []},
     "v3a_2026-12-07": {"parent": "7575e44c72246ec82e89e19a29999d2ab53d650c", "suffix": "_v3a_2026-12-07",
                        "create_branch": False, "update_from": ["v3a_2026-12-06"]},
+    # WP-2 successor generation (CG-20261207-streama-c14-95dfc4c6): generation only, receipts via transport archive
+    "wp2_2026-12-07": {"parent": "2a9eeef413b85f845af8b34748a2db59d4754906", "suffix": "_wp2_2026-12-07",
+                       "create_branch": False, "update_from": [], "parent_batch": "v3a_2026-12-07",
+                       "generation_only": True, "receipts_via_transport": True, "dir": "WP2",
+                       "report": "WP2/SUCCESSOR_REPORT.json", "sums": "WP2/SUCCESSOR_SHA256SUMS"},
 }
-PARENT = BATCH_ID = MANIFEST = PLAN = RECORD = UPDATES = None    # set by select_batch()
+PARENT = BATCH_ID = MANIFEST = PLAN = RECORD = UPDATES = PHYSICAL = None    # set by select_batch()
+AUDIT = HERE.parent                                                         # legal_knowledge/audit_work/V3-STREAM-A
+
+
+def batch_dir(batch_id: str) -> Path:
+    """Folder of a batch's git-held files (P2 unless the batch names another folder under V3-STREAM-A)."""
+    d = BATCHES[batch_id].get("dir")
+    return AUDIT / d if d else HERE
 
 
 def select_batch(batch_id: str) -> dict:
-    global PARENT, BATCH_ID, MANIFEST, PLAN, RECORD, UPDATES
+    global PARENT, BATCH_ID, MANIFEST, PLAN, RECORD, UPDATES, PHYSICAL
     cfg = BATCHES[batch_id]
     BATCH_ID, PARENT, s = batch_id, cfg["parent"], cfg["suffix"]
-    MANIFEST, PLAN, RECORD = HERE / f"HF_UPLOAD_MANIFEST{s}.tsv", HERE / f"HF_UPLOAD_PLAN{s}.json", HERE / f"HF_WRITE_RECORD{s}.json"
-    UPDATES = HERE / f"HF_UPDATE_PATHS{s}.tsv"
-    for prev in cfg["update_from"]:              # a later batch sits on the previous batch's verified final revision
-        pr = json.loads((HERE / f"HF_WRITE_RECORD{BATCHES[prev]['suffix']}.json").read_text(encoding="utf-8"))
+    d = batch_dir(batch_id)
+    MANIFEST, PLAN, RECORD = d / f"HF_UPLOAD_MANIFEST{s}.tsv", d / f"HF_UPLOAD_PLAN{s}.json", d / f"HF_WRITE_RECORD{s}.json"
+    UPDATES = d / f"HF_UPDATE_PATHS{s}.tsv"
+    PHYSICAL = d / f"HF_UPLOAD_PHYSICAL{s}.tsv"
+    for prev in cfg["update_from"] + ([cfg["parent_batch"]] if cfg.get("parent_batch") else []):
+        # a later batch sits on the previous batch's verified final revision
+        pr = json.loads((batch_dir(prev) / f"HF_WRITE_RECORD{BATCHES[prev]['suffix']}.json").read_text(encoding="utf-8"))
         if not (pr.get("verification") or {}).get("all_ok") or pr.get("final_revision") != PARENT:
             raise SystemExit(f"batch {batch_id}: parent is not the verified final revision of batch {prev}")
     return cfg
@@ -77,7 +102,7 @@ def select_batch(batch_id: str) -> dict:
 def earlier_manifest(batch_id: str) -> dict[str, str]:
     s = BATCHES[batch_id]["suffix"]
     out = {}
-    for line in (HERE / f"HF_UPLOAD_MANIFEST{s}.tsv").read_text(encoding="utf-8").splitlines():
+    for line in (batch_dir(batch_id) / f"HF_UPLOAD_MANIFEST{s}.tsv").read_text(encoding="utf-8").splitlines():
         h, _b, p = line.split("\t")
         out[p] = h
     return out
@@ -309,6 +334,130 @@ def plan(a) -> tuple[list[dict], dict, list[dict]]:
     return entries, summary, updates
 
 
+RECEIPT_REL = "registers/receipts/"
+PARENT_TREE_KINDS = ("live", "provided")      # live: written by `tree` (read-only listing of the batch parent)
+
+
+def stage_to_hf(stage_path: str) -> str:
+    """Route B stage path -> generation-relative HF path (exchange files sit at the generation folder root)."""
+    return stage_path[len("exchange/"):] if stage_path.startswith("exchange/") else stage_path
+
+
+def area(rel: str) -> str:
+    if rel.startswith(RECEIPT_REL):
+        return "receipts"
+    top = rel.split("/", 1)[0]
+    return top if "/" in rel else "exchange"
+
+
+def parse_sums(data: bytes) -> dict[str, str]:
+    """SHA256SUMS (`<sha256>  <stage path>`, LF or CRLF) -> {stage path: sha256}; refuses duplicates and bad lines."""
+    out: dict[str, str] = {}
+    for line in data.decode("utf-8").splitlines():
+        h, sep, p = line.partition("  ")
+        if not sep or len(h) != 64 or any(c not in "0123456789abcdef" for c in h) or not p or p in out:
+            raise SystemExit(f"bad or duplicate SHA256SUMS line: {line[:80]!r}")
+        out[p] = h
+    return out
+
+
+def absence_problems(targets: list[str], parent_tree: dict, prefixes: list[str]) -> list[str]:
+    """New paths only: no target path, and no path under any of the given folders, may exist in the parent tree."""
+    probs = [f"{p}: already exists at the parent revision" for p in targets if p in parent_tree]
+    for pre in prefixes:
+        hit = next((p for p in parent_tree if p.startswith(pre)), None)
+        if hit:
+            probs.append(f"{pre}: folder already present at the parent revision (first: {hit})")
+    return probs
+
+
+def plan_generation(a) -> tuple[list[dict], dict, list[dict]]:
+    """Generation-only batch (WP-2 successor): the staged generation exactly as the git-held SHA256SUMS lists it."""
+    cfg = BATCHES[BATCH_ID]
+    repo = Path(a.repo)
+    sys.path[:0] = [str(repo / "app" / "contract")]
+    from mimamsa_contract.restricted import register_from_bytes
+    reg_bytes = (repo / "config/restricted_material.json").read_bytes()
+    register = register_from_bytes(reg_bytes)
+    if a.parent_tree_kind not in PARENT_TREE_KINDS:
+        raise SystemExit(f"--parent-tree-kind must be one of {PARENT_TREE_KINDS}")
+    tree_bytes = Path(a.parent_tree).read_bytes()
+    parent_tree = json.loads(tree_bytes)
+    problems: list[str] = []
+    report = json.loads((AUDIT / cfg["report"]).read_text(encoding="utf-8"))
+    sums_git_bytes = (AUDIT / cfg["sums"]).read_bytes()
+    sums = parse_sums(sums_git_bytes)
+    gen_id = report["corpus_generation_id"]
+    stage = Path(a.stage_b)
+    gman_bytes = (stage / "exchange/GENERATION.json").read_bytes()
+    gman = json.loads(gman_bytes)
+    if gman["corpus_generation_id"] != gen_id:
+        problems.append("staged GENERATION.json is not the committed report's generation")
+    if sha(gman_bytes) != report["generation_manifest_sha256"] or sums.get("exchange/GENERATION.json") != sha(gman_bytes):
+        problems.append("staged GENERATION.json does not hash to the committed report and SHA256SUMS")
+    if (stage / "SHA256SUMS").is_file() and parse_sums((stage / "SHA256SUMS").read_bytes()) != sums:
+        problems.append("the stage's own SHA256SUMS differs from the git-held SUCCESSOR_SHA256SUMS")
+    declared = {f["path"]: f["sha256"] for f in gman["files"]}
+    for rel, h in declared.items():
+        if sums.get("exchange/" + rel) != h:
+            problems.append(f"exchange/{rel}: not as GENERATION.json declares")
+    staged_files = {p.relative_to(stage).as_posix() for p in stage.rglob("*") if p.is_file()} - {"SHA256SUMS"}
+    if staged_files != set(sums):
+        problems.append("the stage does not hold exactly the files SUCCESSOR_SHA256SUMS lists")
+    # restricted register: no identity of the generation may match it (copies, doc ids, any string in the record)
+    for line in (stage / "exchange/identities.jsonl").read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            ident = json.loads(line)
+            if register.match(sha256=ident["source_copy"]["sha256"], doc_id=ident["doc_id"]) or register.deep_match(ident):
+                problems.append(f"{ident['doc_id']}: matches the restricted register")
+    gdir = f"legal_knowledge/producer_generations/{gen_id}/"
+    tdir = f"legal_knowledge/producer_generations_transport/{gen_id}/"
+    entries: list[dict] = []
+    for p, h in sorted(sums.items()):
+        src = stage / p
+        if not src.is_file():
+            continue
+        got = sha_file(src)
+        if got != h:
+            problems.append(f"{p}: staged bytes differ from SUCCESSOR_SHA256SUMS")
+        entries.append({"path": gdir + stage_to_hf(p), "sha256": got, "bytes": src.stat().st_size, "source": str(src)})
+    entries.sort(key=lambda e: e["path"])
+    paths = [e["path"] for e in entries]
+    if len(paths) != len(set(paths)):
+        problems.append("a path appears twice in the batch")
+    problems += absence_problems(paths, parent_tree, [gdir, tdir])
+    by: dict[str, list[int]] = {}
+    for e in entries:
+        k = area(e["path"][len(gdir):])
+        by.setdefault(k, [0, 0])
+        by[k][0] += 1
+        by[k][1] += e["bytes"]
+    receipts = by.get("receipts", [0, 0])
+    summary = {"record_kind": "v3_streamA_hf_upload_plan", "repo": REPO_ID, "repo_type": "dataset", "branch": BRANCH,
+               "parent_revision": PARENT, "batch_id": BATCH_ID, "dry_run": True, "corpus_generation_id": gen_id,
+               "generation_dir": gdir, "transport_dir": tdir, "generation_manifest_sha256": sha(gman_bytes),
+               "successor_sha256sums_sha256": sha(sums_git_bytes),
+               "restricted_register_sha256": sha(reg_bytes), "files": len(entries),
+               "bytes": sum(e["bytes"] for e in entries),
+               "by_area": {k: {"files": v[0], "bytes": v[1]} for k, v in sorted(by.items())},
+               "receipts_via_transport": True,
+               "physical_files_excluding_transport": len(entries) - receipts[0],
+               "physical_bytes_excluding_transport": sum(e["bytes"] for e in entries) - receipts[1],
+               "parent_tree": {"kind": a.parent_tree_kind, "paths": len(parent_tree), "sha256": sha(tree_bytes),
+                               "precondition": "upload requires a plan whose parent tree is a live listing written by "
+                                               "`hf_branch_write.py tree --batch wp2_2026-12-07` (read-only)"},
+               "v1_records": None, "metadata_record_updates": 0, "unchanged_paths_not_resent": 0,
+               "updates_sha256": sha(b""), "problems": problems}
+    return entries, summary, []
+
+
+def physical_entries(entries: list[dict], gdir: str, transport: list[dict]) -> list[dict]:
+    """The files that physically travel for a receipts-via-transport batch: every logical generation file except the
+    receipts (sorted), then the transport files (archive, receipt list, transport manifest)."""
+    gen = [e for e in entries if not (e["path"].startswith(gdir) and e["path"][len(gdir):].startswith(RECEIPT_REL))]
+    return sorted(gen, key=lambda e: e["path"]) + sorted(transport, key=lambda e: e["path"])
+
+
 def manifest_bytes(entries: list[dict]) -> bytes:
     return "".join(f"{e['sha256']}\t{e['bytes']}\t{e['path']}\n" for e in entries).encode("utf-8")
 
@@ -328,7 +477,13 @@ def load_updates() -> dict[str, dict]:
 
 
 def cmd_plan(a) -> int:
-    entries, summary, updates = plan(a)
+    if BATCHES[BATCH_ID].get("generation_only"):
+        entries, summary, updates = plan_generation(a)
+    else:
+        missing = [k for k in ("v1_b", "v1_a", "canonical_manifest", "canonical_raw_manifest", "cas") if not getattr(a, k)]
+        if missing:
+            raise SystemExit(f"plan --batch {BATCH_ID} needs --{', --'.join(m.replace('_', '-') for m in missing)}")
+        entries, summary, updates = plan(a)
     mb = manifest_bytes(entries)
     ub = updates_bytes(updates)
     summary["manifest_sha256"] = sha(mb)
@@ -351,9 +506,9 @@ def cmd_plan(a) -> int:
 
 # ===================================================================================== upload
 
-def load_manifest() -> list[dict]:
+def load_manifest(path: Path | None = None) -> list[dict]:
     out = []
-    for line in MANIFEST.read_text(encoding="utf-8").splitlines():
+    for line in (path or MANIFEST).read_text(encoding="utf-8").splitlines():
         h, b, p = line.split("\t")
         out.append({"sha256": h, "bytes": int(b), "path": p})
     return out
@@ -364,8 +519,6 @@ def now() -> str:
 
 
 def cmd_upload(a) -> int:
-    ipv4_only()
-    from huggingface_hub import CommitOperationAdd, HfApi
     plan_ = json.loads(PLAN.read_text(encoding="utf-8"))
     if plan_["problems"]:
         raise SystemExit("the plan has problems; refusing")
@@ -373,9 +526,24 @@ def cmd_upload(a) -> int:
     if sha(MANIFEST.read_bytes()) != plan_["manifest_sha256"]:
         raise SystemExit("manifest does not hash to the plan")
     sources = json.loads((Path(a.work) / "sources.json").read_text(encoding="utf-8"))
+    transport = None
+    if BATCHES[BATCH_ID].get("receipts_via_transport"):
+        # receipts never travel loose: upload the physical list (non-receipt files + the transport archive and lists)
+        if (plan_.get("parent_tree") or {}).get("kind") != "live":
+            raise SystemExit("the plan's parent tree is not a live `tree` listing; re-plan with --parent-tree-kind live")
+        import hf_receipts_transport as hrt
+        if not BATCHES[BATCH_ID].get("generation_only"):
+            raise SystemExit("transport upload through this command is for generation-only batches")
+        transport, tfiles = hrt._transport_files(a)
+        if not PHYSICAL.is_file() or sha(PHYSICAL.read_bytes()) != transport.get("physical_manifest_sha256"):
+            raise SystemExit("physical upload list missing or not the one the transport manifest records")
+        entries = load_manifest(PHYSICAL)
+        sources = {**sources, **{p: str(f) for p, f in tfiles.items()}}
     for e in entries:                                      # hash before upload
         if sha_file(Path(sources[e["path"]])) != e["sha256"]:
             raise SystemExit(f"{e['path']}: source bytes changed since the plan")
+    ipv4_only()                                            # every local precondition holds; only now touch the network
+    from huggingface_hub import CommitOperationAdd, HfApi
     api = HfApi()
     rec = json.loads(RECORD.read_text(encoding="utf-8")) if RECORD.is_file() else {
         "record_kind": "v3_streamA_hf_write_record", "repo": REPO_ID, "repo_type": "dataset", "branch": BRANCH,
@@ -415,13 +583,22 @@ def cmd_upload(a) -> int:
         n = len(rec["commits"]) + 1
         ops = [CommitOperationAdd(path_in_repo=e["path"], path_or_fileobj=sources[e["path"]]) for e in chunk]
         nu = sum(1 for e in chunk if e["path"] in updates)
-        msg = (f"V3 Stream A ({BATCH_ID}) part {n}: add {len(chunk) - nu} new files, correct {nu} v1 metadata records "
-               f"(generation {plan_['corpus_generation_id']}, v1 records and manifest additions)")
-        desc = ("Parent " + PARENT + " on branch stream-a-mkr2. New paths, plus in-place versioned corrections of v1 "
-                "metadata records an earlier batch added (listed with old and new sha256 in GitHub). Why: MKR-2 admission inputs "
-                "(contract 2.1 producer generation and canonical v1 records) for revision-pinned building and "
-                f"verification. Upload manifest sha256 {plan_['manifest_sha256']} held in GitHub "
-                "(legal_knowledge/audit_work/V3-STREAM-A/P2/HF_UPLOAD_MANIFEST.tsv). T0_RESEARCH_ONLY; nothing released.")
+        if transport is not None:
+            msg = (f"V3 Stream A ({BATCH_ID}) part {n}: add {len(chunk)} new files (successor generation "
+                   f"{plan_['corpus_generation_id']}; receipts in the transport archive)")
+            desc = ("Parent " + PARENT + " on branch stream-a-mkr2. New paths only; nothing replaced. WP-2 successor "
+                    "producer generation (F-1C: page-rederive derivatives at their own-sha path). Contract 2.1 unchanged; "
+                    "receipts travel as one deterministic archive (sha256 " + transport["archive_sha256"] + "). "
+                    f"Logical manifest sha256 {plan_['manifest_sha256']} and physical list held in GitHub "
+                    "(legal_knowledge/audit_work/V3-STREAM-A/WP2/). T0_RESEARCH_ONLY; nothing released.")
+        else:
+            msg = (f"V3 Stream A ({BATCH_ID}) part {n}: add {len(chunk) - nu} new files, correct {nu} v1 metadata records "
+                   f"(generation {plan_['corpus_generation_id']}, v1 records and manifest additions)")
+            desc = ("Parent " + PARENT + " on branch stream-a-mkr2. New paths, plus in-place versioned corrections of v1 "
+                    "metadata records an earlier batch added (listed with old and new sha256 in GitHub). Why: MKR-2 admission inputs "
+                    "(contract 2.1 producer generation and canonical v1 records) for revision-pinned building and "
+                    f"verification. Upload manifest sha256 {plan_['manifest_sha256']} held in GitHub "
+                    "(legal_knowledge/audit_work/V3-STREAM-A/P2/HF_UPLOAD_MANIFEST.tsv). T0_RESEARCH_ONLY; nothing released.")
         info = api.create_commit(REPO_ID, repo_type="dataset", operations=ops, commit_message=msg,
                                  commit_description=desc, revision=BRANCH, parent_commit=head)
         new = info.oid
@@ -432,6 +609,10 @@ def cmd_upload(a) -> int:
         RECORD.write_text(json.dumps(rec, indent=1) + "\n", encoding="utf-8")
         print(json.dumps({"part": n, "commit": new, "files": len(chunk)}), flush=True)
     rec["final_revision"] = head
+    if transport is not None:
+        rec["transport"] = {"archive_path": transport["archive_path"], "archive_sha256": transport["archive_sha256"],
+                            "receipt_count": transport["receipt_count"], "loose_receipts_on_branch": 0,
+                            "physical_manifest_sha256": transport["physical_manifest_sha256"]}
     rec["main_unchanged_after_upload"] = api.dataset_info(REPO_ID, revision="main").sha == MAIN_REV
     RECORD.write_text(json.dumps(rec, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({"final_revision": head, "main_unchanged": rec["main_unchanged_after_upload"]}))
@@ -441,6 +622,8 @@ def cmd_upload(a) -> int:
 # ===================================================================================== verify
 
 def cmd_verify(a) -> int:
+    if BATCHES[BATCH_ID].get("receipts_via_transport"):
+        raise SystemExit(f"batch {BATCH_ID}: verify with hf_receipts_transport.py verify (receipts travel in the archive)")
     ipv4_only()
     from concurrent.futures import ThreadPoolExecutor
     from huggingface_hub import HfApi, hf_hub_download
@@ -530,9 +713,13 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("plan")
-    for k in ("repo", "stage-b", "v1-b", "v1-a", "parent-tree", "canonical-manifest", "canonical-raw-manifest", "work"):
+    for k in ("repo", "stage-b", "parent-tree", "work"):
         p.add_argument(f"--{k}", required=True)
-    p.add_argument("--cas", action="append", required=True)
+    for k in ("v1-b", "v1-a", "canonical-manifest", "canonical-raw-manifest"):     # required except generation-only
+        p.add_argument(f"--{k}")
+    p.add_argument("--cas", action="append")
+    p.add_argument("--parent-tree-kind", choices=PARENT_TREE_KINDS,
+                   help="generation-only batches (required): live = written by `tree`; provided = any other listing")
     p.add_argument("--check", action="store_true")
     u = sub.add_parser("upload")
     u.add_argument("--work", required=True)

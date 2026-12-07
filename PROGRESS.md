@@ -8,6 +8,20 @@
 - **Successor.** `CG-20261207-streama-c14-95dfc4c6` was built locally at `0fe8f519`, with derivatives at their by-hash paths and processing history. It is strict-valid and its `--check` is byte-identical.
 - **Site verification (simulated).** G06 verifies for all 113 copies: 35 are fully verifiable, and 78 are refused only on G07 (F-1B, WP-1).
 - **Next.** Producer and coordinator decisions D-1 to D-5. The HF write follows the route in report section 8.
+- **Section 8 follow-up (D-2 = successor; no network writes).**
+  - **Step 1, fresh rebuild.** A fresh rebuild at `0fe8f519` (PyMuPDF 1.26.6) was byte-identical:
+    - GENERATION.json `e7cb8225…`;
+    - 14,875 of 14,875 files and the register match;
+    - `--check` OK;
+    - validation and comparison outputs are identical to the committed ones.
+    The command recipe is in report section 9.2.
+  - **Step 2, tooling and dry run.** Batch `wp2_2026-12-07` was added to `P2/hf_branch_write.py` and `P2/hf_receipts_transport.py`, with 13 new tests. The dry-run plan is in `WP2/HF_UPLOAD_*_wp2_2026-12-07.*`:
+    - 14,875 logical files;
+    - 4,850 physical files (65,072,745 bytes);
+    - archive `9fc8a8f8…`;
+    - 2 commits.
+    The upload requires a re-plan against a live `tree` listing.
+  - **Step 4, prepared only.** `WP2/MKR2_SUCCESSOR_SPEC_NOTE.md`.
 
 ## 2026-12-07 — Stream A: HF batch 2 verified at `2a9eeef4` via receipts transport archive; MKR-2 pin updated
 
