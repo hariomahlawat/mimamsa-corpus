@@ -131,8 +131,17 @@ def classify(canon: PinnedRepo, *, register, v7_shas: set[str], read_additions: 
     for p in canon.list_prefix("data/manifest_additions"):
         if p.endswith("_ocr_overlays.csv"):
             ocr_overlay_ids |= {r["doc_id"] for r in _csv(canon.read(p))}
+    # one row per doc_id: additions files may restate rows (a later batch's file is a superset of an earlier one);
+    # a restatement that disagrees is refused, exactly as the adapter (real_corpus.canonical_rows) refuses it
+    uniq: dict[str, dict] = {}
+    for a in adds:
+        if a["doc_id"] in base_ids:
+            continue
+        if a["doc_id"] in uniq and uniq[a["doc_id"]] != a:
+            _refuse("DRY_RUN_ADDITION_CONFLICT", "two manifest additions disagree on one doc_id")
+        uniq.setdefault(a["doc_id"], a)
     rows = []
-    for r in base + [a for a in adds if a["doc_id"] not in base_ids]:
+    for r in base + list(uniq.values()):
         did, sha = r["doc_id"], r["sha256"]
         mp = f"data/meta/{did}.json"
         meta = None
@@ -174,6 +183,7 @@ def classify(canon: PinnedRepo, *, register, v7_shas: set[str], read_additions: 
             row = {"decision": "EXCLUDED_RESTRICTED", "pages": 0, "original_bytes": 0, "text_bytes": 0, "meta_bytes": 0}
         rows.append(row)
     facts = {"base_manifest_rows": len(base), "addition_rows": len(adds), "addition_rows_not_in_base": len([a for a in adds if a["doc_id"] not in base_ids]),
+             **({"addition_documents_not_in_base": len(uniq)} if len(uniq) != len([a for a in adds if a["doc_id"] not in base_ids]) else {}),
              "meta_files_listed": len(canon.list_prefix("data/meta")), "text_files_listed": len(canon.list_prefix("data/text")),
              "raw_files_listed": len(canon.list_prefix("data/raw"))}
     return rows, facts

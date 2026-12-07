@@ -36,6 +36,7 @@ def main() -> int:
     ap.add_argument("--name", required=True)
     ap.add_argument("--sample", type=Path, help="a committed sample manifest listing doc_ids (documents[].doc_id)")
     ap.add_argument("--population", type=Path, help="a committed population dry run (kbuild_population_dry_run): its eligible_doc_ids")
+    ap.add_argument("--doc-ids", type=Path, help="a committed file, one doc_id per line: the explicit selection")
     ap.add_argument("--revision", help="canonical revision (40-hex); default the B1 sample revision")
     ap.add_argument("--pin-record", type=Path, help="JSON object recorded verbatim in the plan as canonical.pin_record")
     ap.add_argument("--extra-doc-ids", type=Path, help="optional file, one doc_id per line, added to the selection")
@@ -47,10 +48,13 @@ def main() -> int:
                          "at --revision (receipts_transport; contract 2.1 unchanged)")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
-    if bool(a.sample) == bool(a.population):
-        raise SystemExit("give exactly one of --sample or --population")
+    if sum(map(bool, (a.sample, a.population, a.doc_ids))) != 1:
+        raise SystemExit("give exactly one of --sample, --population or --doc-ids")
     revision = a.revision or CANONICAL_REVISION
-    if a.sample:
+    if a.doc_ids:
+        ids = {x.strip() for x in a.doc_ids.read_text(encoding="utf-8").splitlines() if x.strip()}
+        basis_src = a.doc_ids
+    elif a.sample:
         ids = {d["doc_id"] for d in json.loads(a.sample.read_text(encoding="utf-8"))["documents"]}
         basis_src = a.sample
     else:
@@ -72,7 +76,7 @@ def main() -> int:
         "record_kind": "kbuild_fetch_plan", "format": "mimamsa-kbuild-fetch-plan/1", "name": a.name,
         "canonical": {"repo": HF_REPO, "revision": revision, "layout": "HF_CANONICAL_V1",
                       "manifests": dict(sorted(man.items())), "doc_ids": sorted(ids), "research": RESEARCH,
-                      "selection_basis": f"{'doc_ids' if a.sample else 'eligible_doc_ids'} of {basis_src.as_posix()}" + (f" plus {a.extra_doc_ids.as_posix()}" if a.extra_doc_ids else "")},
+                      "selection_basis": f"{'doc_ids' if (a.sample or a.doc_ids) else 'eligible_doc_ids'} of {basis_src.as_posix()}" + (f" plus {a.extra_doc_ids.as_posix()}" if a.extra_doc_ids else "")},
         "v7": [v7],
         "transfer": {"max_workers": 2, "max_bytes_per_second": 8388608, "min_free_disk_bytes": 10737418240, "retries": 4, "timeout_seconds": 120},
     }

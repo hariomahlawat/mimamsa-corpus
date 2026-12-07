@@ -1,0 +1,14 @@
+{
+ "record_kind": "owner_revision_pin",
+ "repo": "hariomahlawat/mimamsa-corpus",
+ "revision": "2a9eeef413b85f845af8b34748a2db59d4754906",
+ "branch": "stream-a-mkr2",
+ "revision_status": "pinned_by_owner",
+ "decided_by": "owner",
+ "decided_on": "2026-12-07",
+ "decision_text": "MKR-2 construction from pinned HF revision 2a9eeef4 (Mimamsa V3.0 Engineering Continuation Directive)",
+ "scope": "second candidate release (MKR-2, development signing): MKR-1's 4,314 canonical documents (base manifests unchanged from f8a46dfa) plus the 1,157 documents of data/manifest_additions/v3a_2026-12-07 (88 route A; 1,069 route B served only through their eligible admissions in producer generation CG-20261206-streama-c14-e4732b81, whose receipts are read from the receipts transport archive)",
+ "population_ref": "legal_knowledge/audit_work/V3-STREAM-A/P2/mkr2/DRY_RUN_POPULATION_2a9eeef4.json (read_additions; 5,502 canonical, 4,408 eligible by the v1-path rule; the 1,069 route B copies are v7 candidates held under SG-1 by that rule and become servable only through C16 eligibility)",
+ "excluded": "the 18 additions-only documents of earlier additions files (left undecided at the MKR-1 pin): not selected and their additions file is not pinned",
+ "not": "not production approval, legal authority promotion, acceptance, merge permission or production activation"
+}
