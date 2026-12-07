@@ -248,6 +248,8 @@ def main(argv=None) -> int:
         cfg["successor_rule"] = (f"successor of {pred['corpus_generation_id']} (GENERATION.json sha256 {sha(pred_bytes)[:16]}): "
                                  "same inputs and gate rules; page-rederive derivatives staged by their own sha256 "
                                  "(derivatives/<sha[:2]>/<sha>.txt, B01 section 1); processing history per derivative")
+        # the predecessor reproduces byte for byte only under PyMuPDF 1.26.6 (WP-2 finding R-2): record the runtime
+        cfg["pymupdf"] = pymupdf.VersionBind
     config_sha = sha(canonical.canonical_bytes(cfg))
     OCR_IMAGE_CFG = None if not ocr_cfg else {
         "engine": ocr_cfg["engine"], "engine_version": ocr_cfg["engine_version"][:64], "languages": ocr_cfg["languages"],
@@ -732,6 +734,7 @@ def main(argv=None) -> int:
         report["predecessor"] = {"corpus_generation_id": pred["corpus_generation_id"], "generation_manifest_sha256": sha(pred_bytes),
                                  "hf_revision": a.predecessor_hf_revision}
         report["tool_version"] = tool["version"]
+        report["pymupdf"] = pymupdf.VersionBind
     out = Path(a.out)
     staged = {f"exchange/{k}": v for k, v in files.items()}
     staged.update({k: v for k, v in artefacts.items()})
