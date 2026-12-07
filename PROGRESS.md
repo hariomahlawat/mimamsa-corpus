@@ -1,5 +1,24 @@
 # Progress
 
+## 2026-12-07 — Stream A: HF batch 2 verified at `2a9eeef4` via receipts transport archive; MKR-2 pin updated
+
+- **Blocker.** Hugging Face allows at most 10,000 files per folder, while contract 2.1 requires all receipts in the flat `registers/receipts/` folder. Generation `e4732b81` has 10,028 receipts, so part 7 of the upload was refused; nothing from it landed.
+- **Owner decision, option 1.** A deterministic receipts archive, used strictly as a transport and storage adaptation; contract 2.1 is unchanged.
+  - Implementation: `P2/hf_receipts_transport.py`, covering the archive, the fail-closed reader and the clean-directory materialiser. 32 tests pass.
+  - Git-held manifests: `P2/HF_TRANSPORT_*_v3a_2026-12-07.*`.
+  - The 8,137 loose receipts already uploaded stay on the branch as a redundant partial transport copy.
+- **Batch 2 is on `stream-a-mkr2`** in 7 commits (`7575e44c` → `2a9eeef4`), and main is unchanged.
+  - 443 new v1 records, 628 versioned v1 metadata corrections, generation `e4732b81`, and the archive.
+- **Verification at `2a9eeef4`.**
+  - Every physical file was re-downloaded and matches.
+  - The tree delta is exactly the new paths plus the listed corrections.
+  - All 14,934 logical generation files were reconstructed, including all 10,028 receipts, and the reconstruction's `SHA256SUMS` is byte-identical to the producer stage's.
+  - On the reconstruction, the unchanged strict validation is clean, negatives are 19/19, and the v1 check is all_ok.
+- **Records.**
+  - Evidence for Codex H-G1/H-G2: `P2/HF_TRANSPORT_EVIDENCE.md`.
+  - Build pin: `P2/MKR2_BUILD_INPUTS.json` is now version 1.1, pinning `2a9eeef4`.
+- **Disk.** E: went down to its 10 GiB floor, mainly from preparation-session output; it is back at about 11 GiB after that session removed its own regenerable build output. All transport work used C:.
+
 ## 2026-12-07 — Stream A: P2-7 reassessment, page OCR, route B e4732b81 (1,069 eligible)
 
 - **Image OCR, HC/SC.** 3,766 images in 504 OCR-held copies; 0 failed (3 recovered by an image-area render fallback).

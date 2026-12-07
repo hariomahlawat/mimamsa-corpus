@@ -79,9 +79,63 @@
     "legal_knowledge/producer_generations/CG-20261206-streama-c14-e4732b81/registers/receipts/cf05a4ee8599918ce6dc28a07eef22acca692868b209976ba00919a881ea3f73.json"
    ],
    "at": "2026-12-07T00:39:45+00:00"
+  },
+  {
+   "part": 7,
+   "commit": "2a9eeef413b85f845af8b34748a2db59d4754906",
+   "parent": "a10e32810857fa93f2a0639d5aeb615afc4659e0",
+   "files": 6,
+   "bytes": 20529571,
+   "transport": true,
+   "logical_files_sent": 3,
+   "transport_files": [
+    "legal_knowledge/producer_generations_transport/CG-20261206-streama-c14-e4732b81/HF_TRANSPORT.json",
+    "legal_knowledge/producer_generations_transport/CG-20261206-streama-c14-e4732b81/HF_TRANSPORT_RECEIPTS.tsv",
+    "legal_knowledge/producer_generations_transport/CG-20261206-streama-c14-e4732b81/registers_receipts.tar"
+   ],
+   "at": "2026-12-07T05:36:49+00:00"
   }
  ],
- "final_revision": null,
+ "final_revision": "2a9eeef413b85f845af8b34748a2db59d4754906",
  "network": "process-scoped IPv4 resolution; xet transfer disabled in this process",
- "verification": null
+ "verification": {
+  "at": "2026-12-07T06:11:58+00:00",
+  "revision": "2a9eeef413b85f845af8b34748a2db59d4754906",
+  "method": "fresh-directory download at the pinned revision of every physical file (sha256 and size against the git-held manifests), the unchanged batch-1 v1 meta and text, a full tree comparison with the parent, then fail-closed materialisation of the contract 2.1 stage layout from the archive and the loose files, every logical file compared with the upload manifest",
+  "physical_files": 15006,
+  "unchanged_v1_files_fetched": 800,
+  "mismatched_or_failed": 0,
+  "first_failures": [],
+  "parent_paths": 31255,
+  "parent_paths_changed_or_missing": 0,
+  "first_changed": [],
+  "paths_added": 14378,
+  "added_equals_physical_new_paths": true,
+  "metadata_records_replaced": 628,
+  "replaced_equals_update_list": true,
+  "attributes_file_change": {
+   "append_only": true,
+   "lines_appended": 255,
+   "all_lfs_rules_for_physical_paths": true
+  },
+  "reconstruction": {
+   "logical_files": 14934,
+   "receipts_from_archive": 10028,
+   "loose_receipts_compared_identical": 8137,
+   "sha256sums_sha256": "7ece4fe8b3774f5d96c7a9f34de78a5f4bbb10401278c086a477b51ac154c2d1"
+  },
+  "main_revision": "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9",
+  "main_unchanged": true,
+  "all_ok": true
+ },
+ "transport": {
+  "manifest": "HF_TRANSPORT_v3a_2026-12-07.json",
+  "archive_path": "legal_knowledge/producer_generations_transport/CG-20261206-streama-c14-e4732b81/registers_receipts.tar",
+  "archive_sha256": "701fa388dd2582343542ed2acc0d390b3333c82077914edfa49914d8d79131d4",
+  "receipt_count": 10028,
+  "loose_receipts_on_branch": 8137,
+  "loose_receipts_status": "REDUNDANT_PARTIAL_TRANSPORT_COPY",
+  "part7_rejected_attempt": "the first attempt at part 7 (2,500 files incl. loose receipts) was refused by Hugging Face (10,000 files per folder); nothing from it landed"
+ },
+ "main_unchanged_after_upload": true
 }

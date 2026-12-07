@@ -1,0 +1,21 @@
+{
+ "record_kind": "v3_streamA_reconstructed_generation_validation",
+ "corpus_generation_id": "CG-20261206-streama-c14-e4732b81",
+ "generation_manifest_sha256": "0591ee5b58fb2b4bbb93c3f37b0866f3fd6772e3a6ad3d3f8b983328ffc7806e",
+ "validator": "mimamsa_contract.c16 rules.exchange_issues(mode=strict), rules.record_issues, receipts.recompute_site_facts, receipts.resolve_receipts (unchanged)",
+ "identities": 2383,
+ "admissions": 3635,
+ "eligible": 1069,
+ "receipt_artefacts": 10028,
+ "exchange_issues": [],
+ "identity_record_issues": 0,
+ "receipt_issues": [],
+ "originals_rehashed": 2383,
+ "originals_hash_mismatch": 0,
+ "matches_producer_report": {
+  "generation_id": true,
+  "eligible": true,
+  "receipt_artefacts": true
+ },
+ "strict_valid": true
+}

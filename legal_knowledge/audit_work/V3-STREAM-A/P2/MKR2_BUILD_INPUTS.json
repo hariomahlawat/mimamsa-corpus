@@ -1,19 +1,36 @@
 {
  "record_kind": "v3_streamA_mkr2_build_inputs",
- "version": "1.0",
+ "version": "1.1",
  "status": "T0_RESEARCH_ONLY; build input pin for the MKR-2 capacity pilot and construction. Not a release, not an acceptance.",
  "producer_generation": {
-  "corpus_generation_id": "CG-20261206-streama-c14-5be469e2",
-  "generation_manifest_sha256": "1330956d405d818339ea16c491bc7644b27eb320aa2cf5af4bc0c3d2d34ca28e",
+  "corpus_generation_id": "CG-20261206-streama-c14-e4732b81",
+  "generation_manifest_sha256": "0591ee5b58fb2b4bbb93c3f37b0866f3fd6772e3a6ad3d3f8b983328ffc7806e",
   "hf_repo": "hariomahlawat/mimamsa-corpus",
-  "hf_revision": "7575e44c72246ec82e89e19a29999d2ab53d650c",
-  "path": "legal_knowledge/producer_generations/CG-20261206-streama-c14-5be469e2/"
+  "hf_revision": "2a9eeef413b85f845af8b34748a2db59d4754906",
+  "path": "legal_knowledge/producer_generations/CG-20261206-streama-c14-e4732b81/",
+  "receipts_transport": {
+   "manifest": "legal_knowledge/audit_work/V3-STREAM-A/P2/HF_TRANSPORT_v3a_2026-12-07.json",
+   "receipt_list": "legal_knowledge/audit_work/V3-STREAM-A/P2/HF_TRANSPORT_RECEIPTS_v3a_2026-12-07.tsv",
+   "archive_path": "legal_knowledge/producer_generations_transport/CG-20261206-streama-c14-e4732b81/registers_receipts.tar",
+   "archive_sha256": "701fa388dd2582343542ed2acc0d390b3333c82077914edfa49914d8d79131d4",
+   "receipt_count": 10028,
+   "read_rule": "Readers materialise the generation with hf_receipts_transport.materialise into a clean directory (fail closed) and read receipts only from the reconstruction. The 8,137 loose receipts under the generation path are a redundant partial transport copy, not a receipt population."
+  }
  },
  "hf_branch": "stream-a-mkr2",
- "hf_parent_revision": "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9",
- "upload_manifest": "legal_knowledge/audit_work/V3-STREAM-A/P2/HF_UPLOAD_MANIFEST.tsv",
- "upload_manifest_sha256": "b04e72d9378314a71e6d2623a679a48b2dc692e871aeeece42e204652bc08e4a",
- "write_record": "legal_knowledge/audit_work/V3-STREAM-A/P2/HF_WRITE_RECORD.json",
- "verification": "All 10,226 manifest files re-downloaded at the pinned revision into a fresh directory; sha256 and size equal the manifest; no parent path changed or removed; added paths equal the manifest; the attributes file changed only by 117 appended LFS rules for manifest paths; main still at the parent revision.",
- "superseded_by_next_generation": "A later route B generation (image OCR register, P2-7 relevance decisions) will be written as a new batch with its own pin; this pin stays valid for its revision."
+ "hf_parent_revision": "7575e44c72246ec82e89e19a29999d2ab53d650c",
+ "main_revision": "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9",
+ "upload_manifest": "legal_knowledge/audit_work/V3-STREAM-A/P2/HF_UPLOAD_MANIFEST_v3a_2026-12-07.tsv",
+ "upload_manifest_sha256": "6472fe1341b9ee01038cd45d0edbba204b536eb8fe8e8a22ba98a5c4aa22dd00",
+ "metadata_updates": "legal_knowledge/audit_work/V3-STREAM-A/P2/HF_UPDATE_PATHS_v3a_2026-12-07.tsv",
+ "write_record": "legal_knowledge/audit_work/V3-STREAM-A/P2/HF_WRITE_RECORD_v3a_2026-12-07.json",
+ "verification": "At the pinned revision: all 15,006 physical files and the 800 unchanged batch-1 v1 meta and text files re-downloaded into a fresh directory and equal to the git-held manifests; no parent path changed except the 628 listed v1 metadata corrections; added paths equal the physical new paths; the attributes file changed only by 255 appended LFS rules for uploaded paths; main unchanged. Fail-closed materialisation rebuilt all 14,934 logical generation files (10,028 receipts from the archive, 8,137 loose copies identical), and the reconstruction's SHA256SUMS is byte-identical to the producer stage's. On the reconstruction: the unchanged contract 2.1 strict validation is clean (RECON_VALIDATION_v3a_2026-12-07.json), route B negatives 19/19 (RECON_NEGATIVES_v3a_2026-12-07.json), and the v1 check over the downloaded route B records is all_ok (RECON_V1_CHECK_v3a_2026-12-07.json).",
+ "previous_pins": [
+  {"corpus_generation_id": "CG-20261206-streama-c14-5be469e2",
+   "generation_manifest_sha256": "1330956d405d818339ea16c491bc7644b27eb320aa2cf5af4bc0c3d2d34ca28e",
+   "hf_revision": "7575e44c72246ec82e89e19a29999d2ab53d650c",
+   "upload_manifest_sha256": "b04e72d9378314a71e6d2623a679a48b2dc692e871aeeece42e204652bc08e4a",
+   "write_record": "legal_knowledge/audit_work/V3-STREAM-A/P2/HF_WRITE_RECORD.json",
+   "note": "superseded as the build input by e4732b81; still valid for its own revision"}
+ ]
 }
