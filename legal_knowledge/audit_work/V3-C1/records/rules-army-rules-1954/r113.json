@@ -1,0 +1,122 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r113",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "113",
+  "number_as_printed": "113.",
+  "heading": "Amendment of charge.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 120,
+  "text": "(1)\nAt any time during the trial if it appears to the court that there is any mistake in the\nname or description of the accused in the charge-sheet, it may amend the charge-sheet so\nas to correct that mistake.\n\n(2)\nIf on the trial of any charge it appears to the court at any time before it has begun to\nexamine the witnesses, that in the interests of justice any addition to, omission from, or\nalteration in, the charge is required, it may amend such charge and may, after due notice to\nthe accused, and with the sanction of the officer empowered to convene a district court-\nmartial or on active service a summary general court-martial for the trial of the accused if\nthe amended charge requires such sanction, proceed with the trial on such amended charge.",
+  "record_source": "compilation",
+  "text_normalised": "(1) At any time during the trial if it appears to the court that there is any mistake in the name or description of the accused in the charge-sheet, it may amend the charge-sheet so as to correct that mistake. (2) If on the trial of any charge it appears to the court at any time before it has begun to examine the witnesses, that in the interests of justice any addition to, omission from, or alteration in, the charge is required, it may amend such charge and may, after due notice to the accused, and with the sanction of the officer empowered to convene a district court-martial or on active service a summary general court-martial for the trial of the accused if the amended charge requires such sanction, proceed with the trial on such amended charge.",
+  "clauses": [
+    {
+      "address": "r113(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 209,
+      "source_char_start": 265311,
+      "source_char_end": 265520,
+      "text_normalised": "(1) At any time during the trial if it appears to the court that there is any mistake in the name or description of the accused in the charge-sheet, it may amend the charge-sheet so as to correct that mistake.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r113(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 211,
+      "rel_end": 759,
+      "source_char_start": 265522,
+      "source_char_end": 266070,
+      "text_normalised": "(2) If on the trial of any charge it appears to the court at any time before it has begun to examine the witnesses, that in the interests of justice any addition to, omission from, or alteration in, the charge is required, it may amend such charge and may, after due notice to the accused, and with the sanction of the officer empowered to convene a district court-martial or on active service a summary general court-martial for the trial of the accused if the amended charge requires such sanction, proceed with the trial on such amended charge.",
+      "hyphen_joins": 1
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 152,
+  "page_end": 153,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "See notes to AR 50.",
+      "page": 152,
+      "caption_printed": true,
+      "source_char_start": 266082,
+      "source_char_end": 266101,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "See AA.s. 120(2) and notes thereto.  If the amended charge is one requiring\nreference to superior authority and the officer holding the trial considers that there is grave\nreason for immediate action and that such reference cannot be made without detriment to\ndiscipline, he should attach an explanatory memorandum (AR 130) to the proceedings and\nafter giving the accused sufficient notice of the amendments, proceed with the trial.",
+      "page": 153,
+      "caption_printed": true,
+      "source_char_start": 266119,
+      "source_char_end": 266551,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 3 – SUMMARY COURTS-MARTIAL",
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 265311,
+    "text_char_end": 266070,
+    "unit_char_start": 265284,
+    "unit_char_end": 266551,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

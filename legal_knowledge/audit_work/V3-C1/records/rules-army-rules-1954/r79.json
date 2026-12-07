@@ -1,0 +1,245 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r79",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "79",
+  "number_as_printed": "79.",
+  "heading": "Separate charge-sheets.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 85,
+  "text": "(1)\nThe convening officer may direct any charges against an accused person to be\ninserted in different charge-sheets, and when he so directs, the accused shall be arraigned\nand until after the finding tried, upon each charge-sheet separately, and the procedure in\nrules 48 to 62, both inclusive, shall, until after finding, be followed in respect of each charge-\nsheet, as if it contained the whole of the charges against the accused.\n\n(2)\nThe trials upon the several charge-sheets shall be in such order as the convening\nofficer directs.\n\n(3)\nWhen the court have tried the accused upon all the charge-sheets they shall, in the\ncase of the finding being “Not guilty” on all the charges, proceed as directed by rule 63, and\nin case of the finding on any one or more of the charges being “Guilty” proceed as directed\nby rules 54 and 64 to 67, both inclusive, in like manner in each case as if all the charges in\nthe different charge-sheets had been contained in one charge-sheet, and the sentence\npassed shall be of the same effect as if all the charges had been contained in one charge-\nsheet.\n\n(4)\nIf the convening officer directs that, in the event of the conviction of an accused\nperson upon a charge in any charge-sheet , he need not be tried upon the subsequent\ncharge-sheets the court in such event may, without trying the accused upon any of the\nsubsequent charge-sheets proceed as provided in sub-rule (3).\n\n[[page 123]]\n5.\nWhere a charge-sheet contains more than one charge, the accused may, before\npleading, claim to be tried separately in respect of any charge or charges in that charge-\nsheet, on the ground that he will be embarrassed in his defence if he is no so tried\nseparately; and in such case the court, unless they think his claim unreasonable, shall arraign\nand try the accused in like manner as if the convening officer had inserted the said charge or\ncharges in different charge-sheets.\n\n6.\nIf a plea of “Guilty”, to any charge in a charge-sheet has been recorded as the finding\nof the court, the provisions of sub-rule (3) and (4) of rule 54 shall not be complied with until\nafter the court had arrived at its finding on all the charge-sheets.",
+  "record_source": "compilation",
+  "text_normalised": "(1) The convening officer may direct any charges against an accused person to be inserted in different charge-sheets, and when he so directs, the accused shall be arraigned and until after the finding tried, upon each charge-sheet separately, and the procedure in rules 48 to 62, both inclusive, shall, until after finding, be followed in respect of each charge-sheet, as if it contained the whole of the charges against the accused. (2) The trials upon the several charge-sheets shall be in such order as the convening officer directs. (3) When the court have tried the accused upon all the charge-sheets they shall, in the case of the finding being “Not guilty” on all the charges, proceed as directed by rule 63, and in case of the finding on any one or more of the charges being “Guilty” proceed as directed by rules 54 and 64 to 67, both inclusive, in like manner in each case as if all the charges in the different charge-sheets had been contained in one charge-sheet, and the sentence passed shall be of the same effect as if all the charges had been contained in one charge-sheet. (4) If the convening officer directs that, in the event of the conviction of an accused person upon a charge in any charge-sheet , he need not be tried upon the subsequent charge-sheets the court in such event may, without trying the accused upon any of the subsequent charge-sheets proceed as provided in sub-rule (3). 5. Where a charge-sheet contains more than one charge, the accused may, before pleading, claim to be tried separately in respect of any charge or charges in that charge-sheet, on the ground that he will be embarrassed in his defence if he is no so tried separately; and in such case the court, unless they think his claim unreasonable, shall arraign and try the accused in like manner as if the convening officer had inserted the said charge or charges in different charge-sheets. 6. If a plea of “Guilty”, to any charge in a charge-sheet has been recorded as the finding of the court, the provisions of sub-rule (3) and (4) of rule 54 shall not be complied with until after the court had arrived at its finding on all the charge-sheets.",
+  "clauses": [
+    {
+      "address": "r79(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 434,
+      "source_char_start": 212041,
+      "source_char_end": 212475,
+      "text_normalised": "(1) The convening officer may direct any charges against an accused person to be inserted in different charge-sheets, and when he so directs, the accused shall be arraigned and until after the finding tried, upon each charge-sheet separately, and the procedure in rules 48 to 62, both inclusive, shall, until after finding, be followed in respect of each charge-sheet, as if it contained the whole of the charges against the accused.",
+      "hyphen_joins": 1
+    },
+    {
+      "address": "r79(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 436,
+      "rel_end": 538,
+      "source_char_start": 212477,
+      "source_char_end": 212579,
+      "text_normalised": "(2) The trials upon the several charge-sheets shall be in such order as the convening officer directs.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r79(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 540,
+      "rel_end": 1092,
+      "source_char_start": 212581,
+      "source_char_end": 213133,
+      "text_normalised": "(3) When the court have tried the accused upon all the charge-sheets they shall, in the case of the finding being “Not guilty” on all the charges, proceed as directed by rule 63, and in case of the finding on any one or more of the charges being “Guilty” proceed as directed by rules 54 and 64 to 67, both inclusive, in like manner in each case as if all the charges in the different charge-sheets had been contained in one charge-sheet, and the sentence passed shall be of the same effect as if all the charges had been contained in one charge-sheet.",
+      "hyphen_joins": 1
+    },
+    {
+      "address": "r79(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 1094,
+      "rel_end": 2167,
+      "source_char_start": 213135,
+      "source_char_end": 214208,
+      "text_normalised": "(4) If the convening officer directs that, in the event of the conviction of an accused person upon a charge in any charge-sheet , he need not be tried upon the subsequent charge-sheets the court in such event may, without trying the accused upon any of the subsequent charge-sheets proceed as provided in sub-rule (3). 5. Where a charge-sheet contains more than one charge, the accused may, before pleading, claim to be tried separately in respect of any charge or charges in that charge-sheet, on the ground that he will be embarrassed in his defence if he is no so tried separately; and in such case the court, unless they think his claim unreasonable, shall arraign and try the accused in like manner as if the convening officer had inserted the said charge or charges in different charge-sheets. 6. If a plea of “Guilty”, to any charge in a charge-sheet has been recorded as the finding of the court, the provisions of sub-rule (3) and (4) of rule 54 shall not be complied with until after the court had arrived at its finding on all the charge-sheets.",
+      "hyphen_joins": 1
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 122,
+  "page_end": 125,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "Most of the ordinary cases which come before courts-martial are so simple in their\nfacts that an accused person is not likely to be embarrassed by being tried upon several\ncharges at the same time.  But if the charges are complicated, or if the alleged offences were\ncommitted at different times, or if different sets of witnesses are required to prove the\ndifferent charges, embarrassment is likely  to arise, and in such cases the convening officer\nshould cause the charges to be inserted in separate charge-sheets, numbered consecutively\nin the order in which he directs them to be tried.",
+      "page": 123,
+      "caption_printed": true,
+      "source_char_start": 214220,
+      "source_char_end": 214811,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "It is difficult to lay down for the guidance of convening officers any definite rules as\nto the placing of the charges in different charges; much will depend upon the circumstances\nof each particular case.  But the following general principles may be laid down:-\n\n(a)\nAlternative charges must not be placed in different charge-sheets.\n\n(b)\nA series of offences forming part of one escapade should normally be placed\nin a single charge-sheet, e.g., escape from custody following by resistance to escort\nupon re-arrest and gross insubordination to the guard commander after re-\ncommittal to confinement.  Multiplicity of charges arising out of the same\ntransaction should, however, be avoided, though in some cases it is necessary to\nallege a series of offences, e.g., to prove some particular intent, or to guide the court\nin determining the proper punishment to be awarded.\n\n[[page 124]]\n(c)\nRepeated instance of offences of the same or similar character should be\nincluded in a single charge-sheet; e.g., a series of barrack-room thefts from\ncomrades during a short space of time.\n\n(d)\nOffences of different description should be entered in separate charge-\nsheets except where they form part of or are relevant to one transaction, or where\nthe facts of each case are simple, e.g., where a soldier is charged with desertion and\nwith using criminal force to his superior officer after he had been handed over to the\nescort, the charges should normally be inserted in separate charge-sheets, unless\nthe facts are simple.  But if immediately before the alleged desertion, accused made\naway with his Army clothing, a charge in respect of the latter offence is relevant to\nthe intent of the accused in leaving his unit and should be inserted in the same\ncharge-sheet as the charge of desertion.",
+      "page": 123,
+      "caption_printed": true,
+      "source_char_start": 214816,
+      "source_char_end": 216606,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "Even if the convening officer has directed all charges to be inserted in a single\ncharge-sheet, the accused under sub-rule (5) has the right to apply for separate trial.",
+      "page": 124,
+      "caption_printed": true,
+      "source_char_start": 216611,
+      "source_char_end": 216780,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "Where the accused is arraigned on separate charge-sheets, the court must arrive at\nits finding upon one charge-sheet before the next charge-sheet is proceeded with.",
+      "page": 124,
+      "caption_printed": true,
+      "source_char_start": 216785,
+      "source_char_end": 216949,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "Where any evidence given upon the trial of an accused on one charge-sheet is\nrequired to be given on the trial of the same accused person on a subsequent charge-sheet,\nit must be given afresh, but the witness giving such evidence need not be sworn/affirmed\nagain, but he should be reminded of his previous oath/affirmation.",
+      "page": 124,
+      "caption_printed": true,
+      "source_char_start": 216954,
+      "source_char_end": 217277,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "6",
+      "text": "Generally speaking, the convening officer will regulate the order for the trial of\ndifferent charge-sheets according to the date of the respective offences.  But where the\ngravity of the various offences differs, it may be desirable to insert the charge involving the\ngravest offence in the first charge-sheet, as, if the accused is convicted, he will be sufficiently\npunished without trying him in respect of the minor offences; see sub-rule (4).  Occasionally\nit will be desirable to direct that a charge which necessitates the calling of a large number of\nwitnesses should be inserted in the first charge-sheet, so that the attendance of such\nwitnesses can be dispensed with after the trial on that charge-sheet has been completed.",
+      "page": 124,
+      "caption_printed": true,
+      "source_char_start": 217282,
+      "source_char_end": 218016,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "7",
+      "text": "After the finding of the court upon all the charge-sheets has been arrived at, the\nprocedure will be the same as if all the charges had been inserted in one charge-sheet.\nUnless, therefore, the convening officer directs that the accused need not be tried upon any\n\n[[page 125]]\nsubsequent charge-sheet, the court will not proceed to sentence until it has arrived at a\nfinding on all the charge-sheets, and will then award one sentence in respect of all of them.",
+      "page": 124,
+      "caption_printed": true,
+      "source_char_start": 218021,
+      "source_char_end": 218482,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "8",
+      "text": "It will often be unnecessary, if the accused is convicted of a grave charge contained\nin one charge-sheet, to proceed with any other or minor offences contained in the other\ncharge-sheets.  On the other hand, it may be desirable to try the upon the other charge-\nsheets in order that a more severe sentence may be awarded, if justified.",
+      "page": 125,
+      "caption_printed": true,
+      "source_char_start": 218487,
+      "source_char_end": 218823,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "9",
+      "text": "The powers given to the convening officer under sub-rule (4) cannot be exercised by\nthe prosecutor on his own initiative or by the court.",
+      "page": 125,
+      "caption_printed": true,
+      "source_char_start": 218828,
+      "source_char_end": 218965,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "10",
+      "text": "The court should always, unless it thinks the claim to be unreasonable, accede to a\ndemand to be tried separately in respect of any particular charge.",
+      "page": 125,
+      "caption_printed": true,
+      "source_char_start": 218971,
+      "source_char_end": 219121,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "11",
+      "text": "Under sub-rule (6) where an accused has pleaded guilty to a charge entered in one\nof several charge-sheets, the summary or abstract of evidence relating thereto and any\nstatement which he may make in reference to the charge or in mitigation of punishment will\nnot be read or recorded until after the finding of the court on all the charge-sheets has been\narrived at.  But for this provision, the fair trial of the accused upon the other charge-sheets\nmight be prejudiced, especially if he stated, in mitigation of punishment, anything which\nmight point to his guilt on any charge in a charge-sheet which has not yet been tried.",
+      "page": 125,
+      "caption_printed": true,
+      "source_char_start": 219127,
+      "source_char_end": 219754,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Proceedings of General and District Court-Martial"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 212041,
+    "text_char_end": 214208,
+    "unit_char_start": 212012,
+    "unit_char_end": 219754,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

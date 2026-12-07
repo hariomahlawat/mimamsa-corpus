@@ -1,0 +1,86 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r180",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "180",
+  "number_as_printed": "180.",
+  "heading": "Procedure when character of a person subject to the Act is involved.",
+  "chapter": {
+    "number": "VI",
+    "title": "COURTS OF INQUIRY"
+  },
+  "order": 190,
+  "text": "Save in the case of a\nprisoner of war who is still absent whenever any inquiry affects the character or military reputation\nof a person subject to the Act, full opportunity must be afforded to such person of being present\nthroughout the inquiry and of making any statement, and of giving any evidence he may wish to\nmake or give, and of cross-examining any witness whose evidence, in his opinion, affects his\ncharacter or military reputation and producing any witnesses in defence of his character and military\nreputation.  The presiding officer of the court shall take such steps as may be necessary to ensure\n\n[[page 197]]\nthat any such person so affected and not previously notified receives notice of and fully understands\nhis rights, under this rule.",
+  "record_source": "compilation",
+  "text_normalised": "Save in the case of a prisoner of war who is still absent whenever any inquiry affects the character or military reputation of a person subject to the Act, full opportunity must be afforded to such person of being present throughout the inquiry and of making any statement, and of giving any evidence he may wish to make or give, and of cross-examining any witness whose evidence, in his opinion, affects his character or military reputation and producing any witnesses in defence of his character and military reputation. The presiding officer of the court shall take such steps as may be necessary to ensure that any such person so affected and not previously notified receives notice of and fully understands his rights, under this rule.",
+  "clauses": [],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 196,
+  "page_end": 197,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": null,
+      "text": "Whenever it appears possible that the character or military reputation of a person\nsubject to AA may be affected as the result of the court of inquiry, the authority who\nassembles the court of inquiry will take all necessary steps to secure that the provisions of\nthis rule are observed.  The ultimate responsibility of ensuring that they are observed in\nevery case will, however, rest upon the presiding officer of the court of inquiry, and should it\ntranspire during the sitting of the court that the character or military reputation of any\nperson subject to AA is affected by the evidence put forward, the presiding officer, will\nimmediately arrange for such person to be afforded the full facilities of the rule, adjourning\nthe court if necessary for the purpose of securing his attendance.",
+      "page": 197,
+      "caption_printed": true,
+      "source_char_start": 349307,
+      "source_char_end": 350101,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": null,
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 348544,
+    "text_char_end": 349299,
+    "unit_char_start": 348468,
+    "unit_char_end": 350101,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

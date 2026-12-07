@@ -4,8 +4,8 @@ Two layers.
   * Always run: the record logic on a synthetic line stream (invented wording, no manual or source
     text), the schema extension (0.3.0 additive; 0.2.0 records still valid), and the committed
     manifest / build report (counts, omitted rules, manual-index coverage).
-  * Run when the built records are available on this host (set MIMAMSA_C1_RECORDS_DIR to the
-    builder's --out directory, and optionally MIMAMSA_C1_HELD_TEXT to the held text file):
+  * On the records committed under V3-C1/records/ (or a fresh build: set MIMAMSA_C1_RECORDS_DIR to
+    the builder's --out directory; set MIMAMSA_C1_HELD_TEXT to the held text file to verify slices):
     the roadmap C1 acceptance test on the real records - every rule in the manual provision index
     has a record or a recorded reason; rules 25 and 172 to 176 are omitted with the evidence note;
     explanatory notes never appear in the rule-text field; every record validates; every slice is
@@ -36,7 +36,8 @@ sys.modules["c1_builder"] = b
 _spec.loader.exec_module(b)
 
 OMITTED = ["25", "172", "173", "174", "175", "176"]
-RECORDS_DIR = os.environ.get("MIMAMSA_C1_RECORDS_DIR")
+LOCAL_PATH = r"(?<![A-Za-z])[A-Za-z]:[\\/]|Users[\\/]|Mimamsa-Data"
+RECORDS_DIR = os.environ.get("MIMAMSA_C1_RECORDS_DIR") or str(C1 / "records")
 HELD_TEXT = os.environ.get("MIMAMSA_C1_HELD_TEXT")
 
 
@@ -212,6 +213,58 @@ class RecordLogic(unittest.TestCase):
             self.assertEqual(schemas.errors("section", r), [], r["section_id"])
 
 
+class OwnerDirectionLogic(unittest.TestCase):
+    """Synthetic checks of note classes, gazette-sourced records and clause addressing."""
+
+    NCL = {"default": {"note_class": "explanatory", "note_class_basis": "default"},
+           "items": [{"section_id": "rules-army-rules-1954#r2", "source_char_start": None,
+                      "note_class": "statutory_origin_not_reenacted_1993", "note_class_basis": "exam X"}]}
+    GAZ = {"number": "2A", "after": "2", "heading_in_instrument": "Invented heading.", "status": "omitted",
+           "status_note": "invented", "candidate_relations": [],
+           "history": [{"action": "inserted", "by_ref_raw": "SRO 1/2000", "effective_date": None,
+                        "effective_date_raw": "not stated", "footnote_text": "invented insertion"},
+                       {"action": "omitted", "by_ref_raw": "SRO 2/2001", "effective_date": "2001-01-01",
+                        "effective_date_raw": "stated", "footnote_text": "invented omission"}],
+           "gazette_evidence": [{"instrument": "SRO 1/2000", "file_sha256": "0" * 64, "pdf_pages": [1],
+                                 "check": "synthetic"}],
+           "version_interval": {"valid_from": "2001-01-01", "valid_from_basis": "synthetic"}}
+
+    def test_note_class_by_offset_and_default(self):
+        full, lines = stream(SYNTH)
+        units, _ = b.segment(full, lines)
+        plain = b.build_records(full, lines, copy.deepcopy(units), PROV)
+        target = plain[1]["explanatory_notes"][1]["source_char_start"]
+        ncl = copy.deepcopy(self.NCL)
+        ncl["items"][0]["source_char_start"] = target
+        recs = {r["number"]: r for r in b.build_records(full, lines, units, PROV, None, None, ncl)}
+        self.assertEqual([n["note_class"] for n in recs["2"]["explanatory_notes"]],
+                         ["explanatory", "statutory_origin_not_reenacted_1993"])
+        for r in recs.values():
+            self.assertEqual(schemas.errors("section", r), [], r["section_id"])
+
+    def test_gazette_record_inserted_in_order(self):
+        recs = b.insert_gazette_records(synth_records()[1], [self.GAZ], PROV["source_record"])
+        self.assertEqual([r["number"] for r in recs], ["1", "2", "2A", "3", "4", "5", "5A", "6"])
+        self.assertEqual([r["order"] for r in recs], list(range(1, 9)))
+        g = recs[2]
+        self.assertEqual((g["text"], g["record_source"], g["status"]), (None, "gazette", "omitted"))
+        self.assertEqual(schemas.errors("section", g), [])
+        with self.assertRaises(ValueError):
+            b.insert_gazette_records(recs, [dict(self.GAZ, number="2")], None)
+
+    def test_clause_addresses(self):
+        text = ("(1) A thing shall be done.\nProvided that it is not done twice.\n(2) The officer\nshall\n"
+                "(a) keep the regis-\nter; and\n(b) sign it.\nExplanation.-A register means a book.")
+        cl = b.clause_units("r9", text, 1000)
+        self.assertEqual([c["address"] for c in cl],
+                         ["r9(1)", "r9(1)-proviso-1", "r9(2)", "r9(2)(a)", "r9(2)(b)", "r9(2)-explanation"])
+        a = next(c for c in cl if c["address"] == "r9(2)(a)")
+        self.assertEqual(a["text_normalised"], "(a) keep the regis-ter; and")
+        self.assertEqual(a["hyphen_joins"], 1)
+        self.assertIn("regis-\nter", text[a["rel_start"]:a["rel_end"]])     # raw text kept
+        self.assertEqual((a["source_char_start"] - 1000, a["source_char_end"] - 1000), (a["rel_start"], a["rel_end"]))
+
+
 class SchemaExtension(unittest.TestCase):
     def test_existing_020_fixture_still_valid(self):
         rec = json.loads((ROOT / "tests" / "fixtures" / "section_army_1950_s75.json").read_text(encoding="utf-8"))
@@ -238,6 +291,28 @@ class CommittedEvidence(unittest.TestCase):
         cls.manual = json.loads((C1 / "manual_provision_rule_ids.json").read_text(encoding="utf-8"))
         cls.reasons = json.loads((C1 / "no_record_reasons.json").read_text(encoding="utf-8"))["reasons"]
 
+    def test_q10_register(self):
+        items = json.loads((C1 / "SOURCE_DEFECTS_Q10.json").read_text(encoding="utf-8"))["items"]
+        allowed = {"SOURCE_CONFLICT", "EXTRACTION_DEFECT", "APPARENT_SOURCE_DEFECT_UNVERIFIED", "NOT_ASSESSED"}
+        self.assertTrue(items)
+        for it in items:
+            self.assertIn(it["classification"], allowed, it["provision"])
+        self.assertEqual(len({it["provision"] for it in items}), len(items))
+
+    def test_q8_appendix_register(self):
+        ap = json.loads((C1 / "APPENDIX_UNITS.json").read_text(encoding="utf-8"))
+        self.assertTrue(ap["missing_from_held_compilation"])
+        self.assertEqual([u["address"].rsplit("-", 1)[1] for u in ap["units"]], ["i", "ii", "iii", "iv", "v"])
+        for u in ap["units"]:
+            self.assertEqual(u["state"], "LOCATED_1954_ORIGINAL_ONLY")
+            self.assertNotIn("text", u)                       # locators only, no cut text
+
+    def test_superseded_reason_kept(self):
+        d = json.loads((C1 / "no_record_reasons.json").read_text(encoding="utf-8"))
+        self.assertIn("r.59A", d["superseded"])
+        self.assertNotIn("r.59A", d["reasons"])
+        self.assertIn("r59a", d["superseded"]["r.59A"]["by"])
+
     def test_c1_acceptance_on_manifest(self):
         have = {row["number"].lower() for row in self.manifest}
         for pid in self.manual["ids"]:
@@ -260,7 +335,9 @@ class CommittedEvidence(unittest.TestCase):
         for p in C1.iterdir():
             if p.suffix in {".json", ".csv", ".md", ".py"}:
                 t = p.read_text(encoding="utf-8")
-                self.assertIsNone(re.search(r"[A-Za-z]:[\/]|Users[\/]|Mimamsa-Data", t), p.name)
+                self.assertIsNone(re.search(LOCAL_PATH, t), p.name)
+        for p in (C1 / "records").rglob("*.json"):
+            self.assertIsNone(re.search(LOCAL_PATH, p.read_text(encoding="utf-8")), p.name)
 
 
 @unittest.skipUnless(RECORDS_DIR and Path(RECORDS_DIR).is_dir(), "built C1 records not available on this host")
@@ -298,7 +375,7 @@ class BuiltRecords(unittest.TestCase):
         for r in self.recs:
             t = r["text"] or ""
             self.assertEqual(b.notes_style_suspects(t), [], r["section_id"])
-            p = r["source_provenance"]
+            p = r["source_provenance"] or {"text_char_start": None}
             for n in r["explanatory_notes"] + r["editorial_notes"] + r["appended_material"]:
                 self.assertNotIn(n["text"], t, r["section_id"])
                 if p["text_char_start"] is not None:      # no overlap of character ranges
@@ -329,7 +406,74 @@ class BuiltRecords(unittest.TestCase):
             for n in r["explanatory_notes"] + r["editorial_notes"] + r["appended_material"]:
                 self.assertEqual(full[n["source_char_start"]:n["source_char_end"]], n["text"], r["section_id"])
             for h in r["amendment_history"]:
-                self.assertIn(h["footnote_text"], full, r["section_id"])
+                if h.get("origin") != "gazette":         # gazette quotes are checked against the Gazette files
+                    self.assertIn(h["footnote_text"], full, r["section_id"])
+            for c in r["clauses"]:
+                self.assertEqual(b.normalise(full[c["source_char_start"]:c["source_char_end"]])[0],
+                                 c["text_normalised"], c["address"])
+
+    # ---- roadmap Q4 / Q7 / Q9 / Q17 and owner decision 2 on the real records
+
+    def test_q4_subrules_addressed(self):
+        addrs = {c["address"] for r in self.recs for c in r["clauses"]}
+        for a in ("r109(1)", "r115(2)", "r22(1)-proviso-1", "r22(4)-explanation", "r16a(5)(c)"):
+            self.assertIn(a, addrs)
+        self.assertEqual(self.by["25"]["status"], "omitted")
+        self.assertEqual(self.by["25"]["clauses"], [])
+
+    def test_q9_clause_addresses_unique_and_inside_text(self):
+        for r in self.recs:
+            seen = [c["address"] for c in r["clauses"]]
+            self.assertEqual(len(seen), len(set(seen)), r["section_id"])
+            p = r["source_provenance"]
+            for c in r["clauses"]:
+                self.assertTrue(c["address"].startswith(r["section_id"].split("#")[1]), c["address"])
+                self.assertTrue(p["text_char_start"] <= c["source_char_start"] < c["source_char_end"]
+                                <= p["text_char_end"], c["address"])
+                self.assertEqual(c["source_char_start"] - p["text_char_start"], c["rel_start"], c["address"])
+                self.assertEqual(c["source_char_end"] - p["text_char_start"], c["rel_end"], c["address"])
+            if r["text"] is not None:
+                self.assertEqual(b.normalise(r["text"])[0], r["text_normalised"], r["section_id"])
+
+    def test_q7_rules_located(self):
+        for n in ("13A", "84", "170", "172", "173", "174", "175", "176", "186", "187"):
+            r = self.by[n]
+            self.assertEqual(r["record_source"], "compilation", n)
+            self.assertIsNotNone(r["page_start"], n)
+        self.assertEqual(self.by["13A"]["number_as_printed"].replace(" ", ""), "13-A.")
+        etc = {r["number"] for r in self.recs if r["heading"] and "etc." in r["heading"]}
+        self.assertTrue({"21", "155", "185"} <= etc, etc)
+
+    def test_q17_version_intervals(self):
+        dated = {r["number"] for r in self.recs if r["version_interval"]["valid_from"] is not None}
+        self.assertEqual(dated, {"25", "59A"})       # only rows with a commencement stated in the instrument
+        self.assertEqual(self.by["25"]["version_interval"]["valid_from"], "1993-12-06")
+        self.assertIn("AR-029", self.by["25"]["version_interval"]["valid_from_basis"])
+        self.assertEqual(self.by["59A"]["version_interval"]["valid_from"], "1993-12-06")
+        for r in self.recs:
+            self.assertIsNone(r["version_interval"]["valid_to"], r["section_id"])
+
+    def test_r59a_gazette_sourced_omitted_record(self):
+        r = self.by["59A"]
+        self.assertEqual((r["record_source"], r["status"], r["text"]), ("gazette", "omitted", None))
+        self.assertIsNone(r["source_provenance"])
+        self.assertEqual([(h["action"], h["by_ref_raw"], h["effective_date"], h["origin"])
+                          for h in r["amendment_history"]],
+                         [("inserted", "S.R.O. 246/1982", None, "gazette"),
+                          ("omitted", "S.R.O. 17(E)/1993", "1993-12-06", "gazette")])
+        self.assertEqual({e["file_sha256"][:8] for e in r["gazette_evidence"]}, {"d283767e", "e9bf2114"})
+        order = [x["number"] for x in sorted(self.recs, key=lambda x: x["order"])]
+        i = order.index("59A")
+        self.assertEqual(order[i - 1:i + 2], ["59", "59A", "60"])
+        self.assertEqual(sorted(x["order"] for x in self.recs), list(range(1, len(self.recs) + 1)))
+
+    def test_r16a_notes_classified_and_outside_text(self):
+        r = self.by["16A"]
+        self.assertEqual([n["note_class"] for n in r["explanatory_notes"]], ["statutory_origin_not_reenacted_1993"])
+        self.assertIn("EXAMINATIONS_R16A_R59A.md", r["explanatory_notes"][0]["note_class_basis"])
+        self.assertNotIn("will be retained in service that rank upto 3 years", r["text"])
+        others = {n["note_class"] for x in self.recs if x["number"] != "16A" for n in x["explanatory_notes"]}
+        self.assertEqual(others, {"explanatory"})
 
 
 if __name__ == "__main__":

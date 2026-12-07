@@ -1,0 +1,216 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r39",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "39",
+  "number_as_printed": "39.",
+  "heading": "Ineligibility and disqualification of officers for court-martial.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 44,
+  "text": "(1)\nAn officer is not eligible for serving on a court-martial if he is not subject to the Act.\n\n(2)\nAn officer is disqualified for serving on a general or district court-martial if he -\n\n(a)\nis an officer who convened the court; or\n\n(b)\nis the prosecutor or a witness for the prosecution; or\n\n[[page 69]]\n(c)\ninvestigated the charges before trial, or took town the summary of\nevidence, or was a member of a court of inquiry respecting the matters on which the\ncharges against the accused are founded, or was the squadron, battery, company, or\nother commander, who made preliminary inquiry into the case, or was a member of\na previous court-martial which tried the accused in respect of the same offence; or\n\n(d)\nis the commanding officer of the accused, or the corps to which the accused\nbelongs; or\n\n(e)\nhas a personal interest in the case.\n\n(3)\nThe provost-martial or assistant provost-marshal is disqualified from serving on a\ngeneral\ncourt-martial or district court-martial.",
+  "record_source": "compilation",
+  "text_normalised": "(1) An officer is not eligible for serving on a court-martial if he is not subject to the Act. (2) An officer is disqualified for serving on a general or district court-martial if he - (a) is an officer who convened the court; or (b) is the prosecutor or a witness for the prosecution; or (c) investigated the charges before trial, or took town the summary of evidence, or was a member of a court of inquiry respecting the matters on which the charges against the accused are founded, or was the squadron, battery, company, or other commander, who made preliminary inquiry into the case, or was a member of a previous court-martial which tried the accused in respect of the same offence; or (d) is the commanding officer of the accused, or the corps to which the accused belongs; or (e) has a personal interest in the case. (3) The provost-martial or assistant provost-marshal is disqualified from serving on a general court-martial or district court-martial.",
+  "clauses": [
+    {
+      "address": "r39(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 94,
+      "source_char_start": 112377,
+      "source_char_end": 112471,
+      "text_normalised": "(1) An officer is not eligible for serving on a court-martial if he is not subject to the Act.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r39(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 96,
+      "rel_end": 841,
+      "source_char_start": 112473,
+      "source_char_end": 113218,
+      "text_normalised": "(2) An officer is disqualified for serving on a general or district court-martial if he - (a) is an officer who convened the court; or (b) is the prosecutor or a witness for the prosecution; or (c) investigated the charges before trial, or took town the summary of evidence, or was a member of a court of inquiry respecting the matters on which the charges against the accused are founded, or was the squadron, battery, company, or other commander, who made preliminary inquiry into the case, or was a member of a previous court-martial which tried the accused in respect of the same offence; or (d) is the commanding officer of the accused, or the corps to which the accused belongs; or (e) has a personal interest in the case.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r39(2)(a)",
+      "kind": "clause",
+      "label_as_printed": "(a)",
+      "level": 2,
+      "rel_start": 187,
+      "rel_end": 231,
+      "source_char_start": 112564,
+      "source_char_end": 112608,
+      "text_normalised": "(a) is an officer who convened the court; or",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r39(2)(b)",
+      "kind": "clause",
+      "label_as_printed": "(b)",
+      "level": 2,
+      "rel_start": 233,
+      "rel_end": 291,
+      "source_char_start": 112610,
+      "source_char_end": 112668,
+      "text_normalised": "(b) is the prosecutor or a witness for the prosecution; or",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r39(2)(c)",
+      "kind": "clause",
+      "label_as_printed": "(c)",
+      "level": 2,
+      "rel_start": 305,
+      "rel_end": 706,
+      "source_char_start": 112682,
+      "source_char_end": 113083,
+      "text_normalised": "(c) investigated the charges before trial, or took town the summary of evidence, or was a member of a court of inquiry respecting the matters on which the charges against the accused are founded, or was the squadron, battery, company, or other commander, who made preliminary inquiry into the case, or was a member of a previous court-martial which tried the accused in respect of the same offence; or",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r39(2)(d)",
+      "kind": "clause",
+      "label_as_printed": "(d)",
+      "level": 2,
+      "rel_start": 708,
+      "rel_end": 799,
+      "source_char_start": 113085,
+      "source_char_end": 113176,
+      "text_normalised": "(d) is the commanding officer of the accused, or the corps to which the accused belongs; or",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r39(2)(e)",
+      "kind": "clause",
+      "label_as_printed": "(e)",
+      "level": 2,
+      "rel_start": 801,
+      "rel_end": 841,
+      "source_char_start": 113178,
+      "source_char_end": 113218,
+      "text_normalised": "(e) has a personal interest in the case.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r39(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 843,
+      "rel_end": 978,
+      "source_char_start": 113220,
+      "source_char_end": 113355,
+      "text_normalised": "(3) The provost-martial or assistant provost-marshal is disqualified from serving on a general court-martial or district court-martial.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 68,
+  "page_end": 69,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "The term “eligible” is used with reference to an officer being subject to AA and of\nthe necessary standing; that is to say, it refers to the status of the officer, and involves no\npersonal considerations.",
+      "page": 69,
+      "caption_printed": true,
+      "source_char_start": 113367,
+      "source_char_end": 113571,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "The term “disqualified” is used with reference to the personal qualification of an\nofficer.  Except so far as is provided by AR 40, the corps to which an officer belongs is\nimmaterial as regards his eligibility or qualification to serve on a court-martial.",
+      "page": 69,
+      "caption_printed": true,
+      "source_char_start": 113576,
+      "source_char_end": 113832,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "The term “personal interest”  will extent to even a remote or very small interest,\ne.g., in a charge relating to the theft of a sum of money, however small, belonging to an\nofficers’ mess, or a club, every officer of that mess or club has a personal interest, and is\ntherefore disqualified.  A merely technical interest has been held to disqualify a person from\nholding a judicial position, e.g., a person who holds, as trustee or otherwise on  behalf of\nothers money in which he has no beneficial share himself, nevertheless has a personal\ninterest in any charge relating to that money.",
+      "page": 69,
+      "caption_printed": true,
+      "source_char_start": 113837,
+      "source_char_end": 114424,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "An officer should not be detailed to sit on nay court-martial until regarded by his CO\nas competent authority  to perform so important a duty.",
+      "page": 69,
+      "caption_printed": true,
+      "source_char_start": 114429,
+      "source_char_end": 114571,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Convening the Court"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 112377,
+    "text_char_end": 113355,
+    "unit_char_start": 112306,
+    "unit_char_end": 114571,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

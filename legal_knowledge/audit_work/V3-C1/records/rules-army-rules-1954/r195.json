@@ -1,0 +1,111 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r195",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "195",
+  "number_as_printed": "195.",
+  "heading": "Prescribed Authorities under Section 97.",
+  "chapter": {
+    "number": "VII",
+    "title": "PRRECRIBED OFFICERS, AUTHORITIES AND OTHER MATTERS"
+  },
+  "order": 205,
+  "text": "Any penal deduction from the pay and\nallowances of a person subject to the Act, made under Chapter VIII thereof, may be remitted as\nhereinafter provided, that is to say:-\n\n(a)\na penal deduction from the pay and allowances of any such person  may be remitted\nby the Central Government,\n\n(b)\nthe commanding officer of any such person, other than an officer, who has been\nabsent without leave for a period not exceeding five days may, unless the person is\n\n[[page 210]]\nconvicted by a court-martial on a charge for such absence, remit the forfeiture of pay and\nallowances to which that absence renders him liable.\n\n(c)\na forfeiture of pay and allowances incurred by any such person owing to his absence\nas a prisoner of war may, (unless it shall have been proved before a court of inquiry that he\nwas taken prisoner through his own wilful neglect of duty, or that he served with or under,\nor aided, the enemy or that he did not, as soon as possible, return to the service) be\nremitted by the Chief of the Army Staff, by the officer commanding an army, army corps,\ndivision or independent brigade, or by the officer commanding the forces in the field.",
+  "record_source": "compilation",
+  "text_normalised": "Any penal deduction from the pay and allowances of a person subject to the Act, made under Chapter VIII thereof, may be remitted as hereinafter provided, that is to say:- (a) a penal deduction from the pay and allowances of any such person may be remitted by the Central Government, (b) the commanding officer of any such person, other than an officer, who has been absent without leave for a period not exceeding five days may, unless the person is convicted by a court-martial on a charge for such absence, remit the forfeiture of pay and allowances to which that absence renders him liable. (c) a forfeiture of pay and allowances incurred by any such person owing to his absence as a prisoner of war may, (unless it shall have been proved before a court of inquiry that he was taken prisoner through his own wilful neglect of duty, or that he served with or under, or aided, the enemy or that he did not, as soon as possible, return to the service) be remitted by the Chief of the Army Staff, by the officer commanding an army, army corps, division or independent brigade, or by the officer commanding the forces in the field.",
+  "clauses": [
+    {
+      "address": "r195(a)",
+      "kind": "clause",
+      "label_as_printed": "(a)",
+      "level": 2,
+      "rel_start": 172,
+      "rel_end": 284,
+      "source_char_start": 365096,
+      "source_char_end": 365208,
+      "text_normalised": "(a) a penal deduction from the pay and allowances of any such person may be remitted by the Central Government,",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r195(b)",
+      "kind": "clause",
+      "label_as_printed": "(b)",
+      "level": 2,
+      "rel_start": 286,
+      "rel_end": 610,
+      "source_char_start": 365210,
+      "source_char_end": 365534,
+      "text_normalised": "(b) the commanding officer of any such person, other than an officer, who has been absent without leave for a period not exceeding five days may, unless the person is convicted by a court-martial on a charge for such absence, remit the forfeiture of pay and allowances to which that absence renders him liable.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r195(c)",
+      "kind": "clause",
+      "label_as_printed": "(c)",
+      "level": 2,
+      "rel_start": 612,
+      "rel_end": 1147,
+      "source_char_start": 365536,
+      "source_char_end": 366071,
+      "text_normalised": "(c) a forfeiture of pay and allowances incurred by any such person owing to his absence as a prisoner of war may, (unless it shall have been proved before a court of inquiry that he was taken prisoner through his own wilful neglect of duty, or that he served with or under, or aided, the enemy or that he did not, as soon as possible, return to the service) be remitted by the Chief of the Army Staff, by the officer commanding an army, army corps, division or independent brigade, or by the officer commanding the forces in the field.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 209,
+  "page_end": 210,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": null,
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 364924,
+    "text_char_end": 366071,
+    "unit_char_start": 364878,
+    "unit_char_end": 366071,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

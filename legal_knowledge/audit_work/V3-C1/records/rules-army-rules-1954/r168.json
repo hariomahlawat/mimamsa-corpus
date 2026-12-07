@@ -1,0 +1,167 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r168",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "168",
+  "number_as_printed": "168.",
+  "heading": "Sentence of Cashiering or Dismissal.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 176,
+  "text": "(1)\nA sentence of cashiering or dismissal awarded by a court-martial shall take effect\nfrom the date on which the sentence is promulgated to the person under sentence, or\nexcept in the case of an officer, from such subsequent date as may be specified by the\ncommanding officer at the time of such promulgation.\n\n(2)\nWhen dismissal is combined with imprisonment which is to be carried out in a\nmilitary prison or in military custody or with field punishment, the dismissal shall not take\neffect until the date on which the prisoner is released from a military prison or from military-\ncustody, or until the completion of the field punishment, unless such field punishment is\nremitted by a competent authority.\n\n(3)\nWhen cashiering or dismissal is combined with imprisonment for life or with\nimprisonment which is to be carried out in a civil prison, the cashiering or dismissal shall not\ntake effect until the date on which the prisoner is received into a civil prison.",
+  "record_source": "compilation",
+  "text_normalised": "(1) A sentence of cashiering or dismissal awarded by a court-martial shall take effect from the date on which the sentence is promulgated to the person under sentence, or except in the case of an officer, from such subsequent date as may be specified by the commanding officer at the time of such promulgation. (2) When dismissal is combined with imprisonment which is to be carried out in a military prison or in military custody or with field punishment, the dismissal shall not take effect until the date on which the prisoner is released from a military prison or from military-custody, or until the completion of the field punishment, unless such field punishment is remitted by a competent authority. (3) When cashiering or dismissal is combined with imprisonment for life or with imprisonment which is to be carried out in a civil prison, the cashiering or dismissal shall not take effect until the date on which the prisoner is received into a civil prison.",
+  "clauses": [
+    {
+      "address": "r168(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 310,
+      "source_char_start": 334546,
+      "source_char_end": 334856,
+      "text_normalised": "(1) A sentence of cashiering or dismissal awarded by a court-martial shall take effect from the date on which the sentence is promulgated to the person under sentence, or except in the case of an officer, from such subsequent date as may be specified by the commanding officer at the time of such promulgation.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r168(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 312,
+      "rel_end": 708,
+      "source_char_start": 334858,
+      "source_char_end": 335254,
+      "text_normalised": "(2) When dismissal is combined with imprisonment which is to be carried out in a military prison or in military custody or with field punishment, the dismissal shall not take effect until the date on which the prisoner is released from a military prison or from military-custody, or until the completion of the field punishment, unless such field punishment is remitted by a competent authority.",
+      "hyphen_joins": 1
+    },
+    {
+      "address": "r168(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 710,
+      "rel_end": 968,
+      "source_char_start": 335256,
+      "source_char_end": 335514,
+      "text_normalised": "(3) When cashiering or dismissal is combined with imprisonment for life or with imprisonment which is to be carried out in a civil prison, the cashiering or dismissal shall not take effect until the date on which the prisoner is received into a civil prison.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 189,
+  "page_end": 190,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "Under AA.s. 23, a discharge certificate must be furnished to every JCO, WO or\nenrolled person who is dismissed from the service (see also AR 12).  An officer is not\nfurnished with a discharge certificate.",
+      "page": 190,
+      "caption_printed": true,
+      "source_char_start": 335539,
+      "source_char_end": 335743,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "A sentence of cashiering or dismissal awarded a court-martial to an officer takes\neffect from the date of promulgation, or when combined with imprisonment, from the date\non which the prisoner is received into a civil prison.  The sentence is notified in the gazette\nof India.",
+      "page": 190,
+      "caption_printed": true,
+      "source_char_start": 335748,
+      "source_char_end": 336023,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "It may sometimes be expedient for a CO, in order to keep a person sentenced to\ndismissal (other than an officer) subject to AA for a short period, to specify a date\nsubsequent to the date of promulgation.  If he considers such action desirable he must do so\nat the time of the promulgation of the sentence to the person and he should record the date\nhe specified in the minute of promulgation.  When a CO exercises this option of specifying a\nsubsequent date, the date specified must be strictly limited by the requirement of the case.\nFor instance, in the case of a person sentenced out of India to dismissal alone, or to dismissal\ncombined with imprisonment which is carried out locally either in military custody or for\nspecial reasons in local civil custody (AA.s. 171), the subsequent date might be “date of\ndisembarkation” of “date of embarkation” according to whether the intention is to despatch\nthe person to India on a transport or by a private vessel.  It is obviously desirable to keep the\nperson subject to military discipline while traveling on a transport or until he can be\ndespatched to India.  If the person is to be sent by a transport, the CO can enter in the\ndischarge certificate “date of disembarkation” as the date from which the dismissal takes\neffect.",
+      "page": 190,
+      "caption_printed": true,
+      "source_char_start": 336028,
+      "source_char_end": 337305,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "The effect of sub-rule (3) is that a prisoner under sentence of cashiering or dismissal\ncombined with imprisonment which is carried out in a civil prison remains subject to AA until\nhe is received into a civil prison. The CO should enter on the discharge certificate the date of\nadmission into a civil prison as the date from which the dismissal takes effect, or in the case\nof any officer, report the date of admission to the proper military authority.",
+      "page": 190,
+      "caption_printed": true,
+      "source_char_start": 337310,
+      "source_char_end": 337763,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "AA will apply to an offender who upon conviction by court-martial is sentenced to\nimprisonment and committed to a civil prison, during the term of his imprisonment, through\nhe is cashiered or dismissed from the regular Army or otherwise has ceased to be subject to\nAA and he may be kept, removed, imprisoned and punished as if he continued to be subject\nof AA; see AA.s. 123 and noted thereto.",
+      "page": 190,
+      "caption_printed": true,
+      "source_char_start": 337768,
+      "source_char_end": 338161,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 6 – EXECUTION OF SENTENCES",
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 334546,
+    "text_char_end": 335514,
+    "unit_char_start": 334503,
+    "unit_char_end": 338161,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

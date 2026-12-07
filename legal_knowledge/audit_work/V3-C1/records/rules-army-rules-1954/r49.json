@@ -1,0 +1,119 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r49",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "49",
+  "number_as_printed": "49.",
+  "heading": "Objection by accused to charge.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 54,
+  "text": "The accused, when required to plead to any charge, may\nobject to the charge on the ground that it does not disclose an offence under the Act, or is not in\naccordance with these rules.  The court after hearing any submission which may be made by the\nprosecutor or by or on behalf of the accused, shall consider the objection in closed court and shall\neither disallow it and proceed with the trial, or allow it and adjourn to report to the convening\nauthority or, if it is in doubt, it may adjourn to consult the convening authority.",
+  "record_source": "compilation",
+  "text_normalised": "The accused, when required to plead to any charge, may object to the charge on the ground that it does not disclose an offence under the Act, or is not in accordance with these rules. The court after hearing any submission which may be made by the prosecutor or by or on behalf of the accused, shall consider the objection in closed court and shall either disallow it and proceed with the trial, or allow it and adjourn to report to the convening authority or, if it is in doubt, it may adjourn to consult the convening authority.",
+  "clauses": [],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 82,
+  "page_end": 83,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "A charge laid under AA.s. 54 (b) for losing by neglect the property of a comrade\nwould not disclose an offence under that section of the Act.",
+      "page": 83,
+      "caption_printed": true,
+      "source_char_start": 137176,
+      "source_char_end": 137317,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "As to framing of charges see ARs 28 to 32.",
+      "page": 83,
+      "caption_printed": true,
+      "source_char_start": 137322,
+      "source_char_end": 137364,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "As to joint charges see AR 35 and notes thereto.",
+      "page": 83,
+      "caption_printed": true,
+      "source_char_start": 137369,
+      "source_char_end": 137417,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "For procedure where  it appears that the accused is, by reason of insanity, unfit to\nstand his trial, see AR 145.",
+      "page": 83,
+      "caption_printed": true,
+      "source_char_start": 137422,
+      "source_char_end": 137535,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Prosecution, Defence and Summing-up"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 136621,
+    "text_char_end": 137152,
+    "unit_char_start": 136584,
+    "unit_char_end": 137535,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

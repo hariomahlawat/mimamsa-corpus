@@ -1,24 +1,24 @@
 {
   "builder": "V3-C1/build_army_rule_records.py",
-  "builder_version": "1",
+  "builder_version": "2",
   "schema_version": "0.3.0",
   "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
   "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
   "rebuilt_text_identical": true,
   "units": 211,
-  "records": 215,
+  "records": 216,
   "status_counts": {
     "amended": 1,
     "in_force": 208,
-    "omitted": 6
+    "omitted": 7
   },
   "records_with_explanatory_notes": 160,
   "explanatory_note_items": 631,
-  "records_with_amendment_history": 11,
+  "records_with_amendment_history": 12,
   "amendment_actions": {
     "authority_cited": 5,
-    "inserted": 1,
-    "omitted": 6
+    "inserted": 2,
+    "omitted": 7
   },
   "records_with_editorial_notes": [
     "rules-army-rules-1954#r147a"
@@ -145,12 +145,33 @@
   ],
   "records_without_heading": [
     "rules-army-rules-1954#r25",
+    "rules-army-rules-1954#r59a",
     "rules-army-rules-1954#r172",
     "rules-army-rules-1954#r173",
     "rules-army-rules-1954#r174",
     "rules-army-rules-1954#r175",
     "rules-army-rules-1954#r176"
   ],
+  "record_sources": {
+    "compilation": 215,
+    "gazette": 1
+  },
+  "clauses": 545,
+  "clause_kinds": {
+    "clause": 170,
+    "explanation": 6,
+    "proviso": 25,
+    "subclause": 4,
+    "subrule": 340
+  },
+  "records_with_valid_from": [
+    "rules-army-rules-1954#r25",
+    "rules-army-rules-1954#r59a"
+  ],
+  "note_classes": {
+    "explanatory": 630,
+    "statutory_origin_not_reenacted_1993": 1
+  },
   "records_with_uncaptioned_notes": [
     "rules-army-rules-1954#r65",
     "rules-army-rules-1954#r91"
@@ -209,17 +230,9 @@
     "ids": 212,
     "source": "commit e9c5777f, legal_knowledge/audit_work/V3-FABLE/M_manual/PROVISION_EVIDENCE_STATES.csv, column 'provision', rows beginning 'r.' (identifiers only; no manual wording)",
     "states": {
-      "NO_RECORD_REASON_RECORDED": 1,
-      "RECORD_HELD": 211
+      "RECORD_HELD": 212
     },
-    "no_record": [
-      {
-        "provision": "r.59A",
-        "state": "NO_RECORD_REASON_RECORDED",
-        "section_id": "",
-        "reason": "NOT_PRINTED_IN_HELD_SOURCE: the held India Code compilation (sha256 48f52219...) prints no rule 59A (rule 59 is followed by rule 60). ARMY-RULES-CHAIN-01/army_rules_provision_chronology.csv records r.59A inserted by S.R.O. 246/1982 and omitted by S.R.O. 17(E)/1993 (image-checked). No record is cut because the held source prints nothing to cut; whether to add a gazette-sourced 'omitted' record is for human review (roadmap C6)."
-      }
-    ]
+    "no_record": []
   },
   "records_not_in_manual_index": [
     "rules-army-rules-1954#r173",
@@ -227,5 +240,5 @@
     "rules-army-rules-1954#r175",
     "rules-army-rules-1954#r176"
   ],
-  "manifest_sha256": "54ff469ee0b81264759fd2956e306945a1a59455a94cbc13de222e94bd1fcb68"
+  "manifest_sha256": "b19cca44e784f730a0869d3eb91027600dab56738f6c8f55c9c3b77a7c079929"
 }

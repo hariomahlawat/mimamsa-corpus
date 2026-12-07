@@ -1,0 +1,224 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r183",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "183",
+  "number_as_printed": "183.",
+  "heading": "Court of inquiry as to illegal absence under Section 106.",
+  "chapter": {
+    "number": "VI",
+    "title": "COURTS OF INQUIRY"
+  },
+  "order": 193,
+  "text": "(1)\nA court of inquiry under section 106 shall, when assembled, require the attendance\nof such witnesses as it thinks sufficient to prove the absence and other facts specified as\nmatters of inquiry in that section.\n\n(2)\nIt shall taken down the evidence given it in writing and at the end of the proceedings\nshall make a declaration of the conclusions at which it has arrived in respect of the facts it is\nassembled to inquire into.\n\n(3)\nThe commanding officer of the absent person shall enter in the court-martial book\nof the corps or department a record of the declaration of the court, and the original\nproceedings will be destroyed,.\n\n(4)\nThe court of inquiry shall examine all witnesses who may be desirous of coming\nforward on behalf of the absentee, and shall put such questions to them as may be desirable\nfor testing the truth or accuracy of any evidence they have given and otherwise for eliciting\nthe truth, and the court in making its declaration shall give due weight to the evidence of all\nsuch witnesses.\n\n(5)\nAn oath or affirmation shall be administered to the witnesses in the manner\nspecified in rule 181.",
+  "record_source": "compilation",
+  "text_normalised": "(1) A court of inquiry under section 106 shall, when assembled, require the attendance of such witnesses as it thinks sufficient to prove the absence and other facts specified as matters of inquiry in that section. (2) It shall taken down the evidence given it in writing and at the end of the proceedings shall make a declaration of the conclusions at which it has arrived in respect of the facts it is assembled to inquire into. (3) The commanding officer of the absent person shall enter in the court-martial book of the corps or department a record of the declaration of the court, and the original proceedings will be destroyed,. (4) The court of inquiry shall examine all witnesses who may be desirous of coming forward on behalf of the absentee, and shall put such questions to them as may be desirable for testing the truth or accuracy of any evidence they have given and otherwise for eliciting the truth, and the court in making its declaration shall give due weight to the evidence of all such witnesses. (5) An oath or affirmation shall be administered to the witnesses in the manner specified in rule 181.",
+  "clauses": [
+    {
+      "address": "r183(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 214,
+      "source_char_start": 351267,
+      "source_char_end": 351481,
+      "text_normalised": "(1) A court of inquiry under section 106 shall, when assembled, require the attendance of such witnesses as it thinks sufficient to prove the absence and other facts specified as matters of inquiry in that section.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r183(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 216,
+      "rel_end": 431,
+      "source_char_start": 351483,
+      "source_char_end": 351698,
+      "text_normalised": "(2) It shall taken down the evidence given it in writing and at the end of the proceedings shall make a declaration of the conclusions at which it has arrived in respect of the facts it is assembled to inquire into.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r183(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 433,
+      "rel_end": 636,
+      "source_char_start": 351700,
+      "source_char_end": 351903,
+      "text_normalised": "(3) The commanding officer of the absent person shall enter in the court-martial book of the corps or department a record of the declaration of the court, and the original proceedings will be destroyed,.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r183(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 638,
+      "rel_end": 1018,
+      "source_char_start": 351905,
+      "source_char_end": 352285,
+      "text_normalised": "(4) The court of inquiry shall examine all witnesses who may be desirous of coming forward on behalf of the absentee, and shall put such questions to them as may be desirable for testing the truth or accuracy of any evidence they have given and otherwise for eliciting the truth, and the court in making its declaration shall give due weight to the evidence of all such witnesses.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r183(5)",
+      "kind": "subrule",
+      "label_as_printed": "(5)",
+      "level": 1,
+      "rel_start": 1020,
+      "rel_end": 1122,
+      "source_char_start": 352287,
+      "source_char_end": 352389,
+      "text_normalised": "(5) An oath or affirmation shall be administered to the witnesses in the manner specified in rule 181.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 198,
+  "page_end": 200,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "See notes to AA.s. 106.",
+      "page": 199,
+      "caption_printed": true,
+      "source_char_start": 352414,
+      "source_char_end": 352437,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "See notes to AR 177.",
+      "page": 199,
+      "caption_printed": true,
+      "source_char_start": 352442,
+      "source_char_end": 352462,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "The court of inquiry declares that (number, rank, name) illegally absented himself\nfor a period of 30 clear days, excluding the day on which the absence commenced and that\non which the court of inquiry assembles.",
+      "page": 199,
+      "caption_printed": true,
+      "source_char_start": 352467,
+      "source_char_end": 352679,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "The court of inquiry in making its declaration will follow the wording shown below.\nAs exact reproduction of the declaration will be entered in the court-martial book.  It should\nbe free from alteration or erasure.\n\nDECLARATION\n\nThe court declares that (number, rank, name and unit) ………………….. illegally\nabsented himself without leave (or other sufficient cause) at ……………………....station\nor place) on the ……………………… ; that he is still so absent, and that on the (date on\nwhich the inventory of kit was taken) …………………… he was deficient, and that he is\nstill deficient of the following articles (value of equipment and clothing to be stated).\n\n_____________ Value Rs. _____________\n\n_____________ Value Rs. _____________\n\n[[page 200]]\nName of the\n\nPresiding Officer\nPresiding Officer\n\nand members\nMembers",
+      "page": 199,
+      "caption_printed": true,
+      "source_char_start": 352684,
+      "source_char_end": 353482,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "In framing a charge of losing by neglect under AA.s. 54(b), the date of taking the\ninventory should be averred in the particulars.",
+      "page": 200,
+      "caption_printed": true,
+      "source_char_start": 353487,
+      "source_char_end": 353617,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "6",
+      "text": "Before a court of inquiry is entitled to find deficiencies, it will require evidence:-\n\n(a)\nthat the absentee has been at some time previously in possession of a\ncomplete kit, or at any rate, of the articles alleged to be deficient.\n\n(b)\nthat an inventory of his kit has been taken, and at the taking of the\ninventory certain specified articles were deficient;\n\n(c)\nthat none of the articles have since been recovered (any articles recovered\nwill, of course, be omitted).",
+      "page": 200,
+      "caption_printed": true,
+      "source_char_start": 353622,
+      "source_char_end": 354093,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "7",
+      "text": "When the declaration is to be produced in evidence at a court-martial, a copy will be\nmade on IAFD-918 which is admissible under AA.s. 142(4), and will be produced instead of\nthe court-martial book.  IAFD-918 must be a correct extract from the court-martial book and\nfree from alteration or erasure.",
+      "page": 200,
+      "caption_printed": true,
+      "source_char_start": 354098,
+      "source_char_end": 354397,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "8",
+      "text": "As to form of oath see AR 140.",
+      "page": 200,
+      "caption_printed": true,
+      "source_char_start": 354402,
+      "source_char_end": 354432,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": null,
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 351267,
+    "text_char_end": 352389,
+    "unit_char_start": 351203,
+    "unit_char_end": 354432,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

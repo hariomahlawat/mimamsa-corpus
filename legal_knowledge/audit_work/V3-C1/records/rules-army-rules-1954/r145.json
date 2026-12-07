@@ -1,0 +1,122 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r145",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "145",
+  "number_as_printed": "145.",
+  "heading": "Finding of insanity.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 152,
+  "text": "(1)\nWhere the court finds either that the accused by reason of unsoundness of mind, is\nincapable of making his defence; or that he committed the act alleged but was reason of\nunsoundness of mind incapable of knowing the nature of the act or that it was wrong or\ncontrary to law, the court shall give brief reasons in support thereof.  The judge advocate, if\nany, or the presiding officer or in the case of summary court-martial, the officer holding the\ntrial shall record or cause to be recorded such brief reasons in the proceedings.\n\n(2)\nThe presiding officer or in the case of summary court-martial, the officer holding the\ntrial, shall date and sign the above record, and the proceedings, upon being signed by the\njudge-advocate, if any, shall at once be transmitted to the confirming officer or to the\nauthority empowered to deal with its finding under section 162, as the case may be.",
+  "record_source": "compilation",
+  "text_normalised": "(1) Where the court finds either that the accused by reason of unsoundness of mind, is incapable of making his defence; or that he committed the act alleged but was reason of unsoundness of mind incapable of knowing the nature of the act or that it was wrong or contrary to law, the court shall give brief reasons in support thereof. The judge advocate, if any, or the presiding officer or in the case of summary court-martial, the officer holding the trial shall record or cause to be recorded such brief reasons in the proceedings. (2) The presiding officer or in the case of summary court-martial, the officer holding the trial, shall date and sign the above record, and the proceedings, upon being signed by the judge-advocate, if any, shall at once be transmitted to the confirming officer or to the authority empowered to deal with its finding under section 162, as the case may be.",
+  "clauses": [
+    {
+      "address": "r145(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 534,
+      "source_char_start": 303829,
+      "source_char_end": 304363,
+      "text_normalised": "(1) Where the court finds either that the accused by reason of unsoundness of mind, is incapable of making his defence; or that he committed the act alleged but was reason of unsoundness of mind incapable of knowing the nature of the act or that it was wrong or contrary to law, the court shall give brief reasons in support thereof. The judge advocate, if any, or the presiding officer or in the case of summary court-martial, the officer holding the trial shall record or cause to be recorded such brief reasons in the proceedings.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r145(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 536,
+      "rel_end": 890,
+      "source_char_start": 304365,
+      "source_char_end": 304719,
+      "text_normalised": "(2) The presiding officer or in the case of summary court-martial, the officer holding the trial, shall date and sign the above record, and the proceedings, upon being signed by the judge-advocate, if any, shall at once be transmitted to the confirming officer or to the authority empowered to deal with its finding under section 162, as the case may be.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 173,
+  "page_end": 174,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "See AA.ss. 145 and 146 and notes thereto.",
+      "page": 174,
+      "caption_printed": true,
+      "source_char_start": 304745,
+      "source_char_end": 304786,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "For form of finding see page ………….",
+      "page": 174,
+      "caption_printed": true,
+      "source_char_start": 304791,
+      "source_char_end": 304825,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 4 – GENERAL PROVISIONS",
+    "heading": "Addresses"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 303829,
+    "text_char_end": 304719,
+    "unit_char_start": 303802,
+    "unit_char_end": 304825,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

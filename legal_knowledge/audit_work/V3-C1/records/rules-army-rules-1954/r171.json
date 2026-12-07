@@ -1,0 +1,99 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r171",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "171",
+  "number_as_printed": "171.",
+  "heading": "Procedure or Commutation of Sentence of Death.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 181,
+  "text": "If a sentence of death is commuted\nunder the Act or if the person sentenced to death is pardoned, and\n\n(a)\nif he has been committed to a civil prison under a warrant issued under rule 169, a\nfurther warrant  in one of the forms given in Appendix V shall be issued by the commanding\nofficer of such person.\n\n[[page 194]]\n(b)\nif he has been detained in military custody, any warrant which may be necessary to\ngive effect to the sentence as so commuted, shall be issued in one of the forms given in\nAppendix IV.",
+  "record_source": "compilation",
+  "text_normalised": "If a sentence of death is commuted under the Act or if the person sentenced to death is pardoned, and (a) if he has been committed to a civil prison under a warrant issued under rule 169, a further warrant in one of the forms given in Appendix V shall be issued by the commanding officer of such person. (b) if he has been detained in military custody, any warrant which may be necessary to give effect to the sentence as so commuted, shall be issued in one of the forms given in Appendix IV.",
+  "clauses": [
+    {
+      "address": "r171(a)",
+      "kind": "clause",
+      "label_as_printed": "(a)",
+      "level": 2,
+      "rel_start": 103,
+      "rel_end": 305,
+      "source_char_start": 343440,
+      "source_char_end": 343642,
+      "text_normalised": "(a) if he has been committed to a civil prison under a warrant issued under rule 169, a further warrant in one of the forms given in Appendix V shall be issued by the commanding officer of such person.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r171(b)",
+      "kind": "clause",
+      "label_as_printed": "(b)",
+      "level": 2,
+      "rel_start": 320,
+      "rel_end": 508,
+      "source_char_start": 343657,
+      "source_char_end": 343845,
+      "text_normalised": "(b) if he has been detained in military custody, any warrant which may be necessary to give effect to the sentence as so commuted, shall be issued in one of the forms given in Appendix IV.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 193,
+  "page_end": 194,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 6 – EXECUTION OF SENTENCES",
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 343337,
+    "text_char_end": 343845,
+    "unit_char_start": 343283,
+    "unit_char_end": 343845,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

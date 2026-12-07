@@ -1,0 +1,133 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r38",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "38",
+  "number_as_printed": "38.",
+  "heading": "Adjournment for insufficient number of officers.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 43,
+  "text": "(1)\nIf, before the accused is arraigned, the full number of officers detailed are not\navailable to serve, by reason of no-eligibility, disqualification, challenge or otherwise, and if\nthere are not a sufficient number of officers in waiting to take the place of those unable to\nserve, the court shall ordinarily adjourn for purpose of fresh members being appointed, but\nif the court is of opinion that in the interest of justice, and for the good of the service, it is\ninexpedient so to adjourn, it may, if not reduced in number below the legal minimum,\nproceed, after recording their reasons for so doing.\n\n[[page 68]]\n(2)\nIf the court adjourns for the purpose of the appointment of fresh members, whether\nunder these rules or otherwise the convening officer may, if he thinks fit, convene another\ncourt.",
+  "record_source": "compilation",
+  "text_normalised": "(1) If, before the accused is arraigned, the full number of officers detailed are not available to serve, by reason of no-eligibility, disqualification, challenge or otherwise, and if there are not a sufficient number of officers in waiting to take the place of those unable to serve, the court shall ordinarily adjourn for purpose of fresh members being appointed, but if the court is of opinion that in the interest of justice, and for the good of the service, it is inexpedient so to adjourn, it may, if not reduced in number below the legal minimum, proceed, after recording their reasons for so doing. (2) If the court adjourns for the purpose of the appointment of fresh members, whether under these rules or otherwise the convening officer may, if he thinks fit, convene another court.",
+  "clauses": [
+    {
+      "address": "r38(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 606,
+      "source_char_start": 110456,
+      "source_char_end": 111062,
+      "text_normalised": "(1) If, before the accused is arraigned, the full number of officers detailed are not available to serve, by reason of no-eligibility, disqualification, challenge or otherwise, and if there are not a sufficient number of officers in waiting to take the place of those unable to serve, the court shall ordinarily adjourn for purpose of fresh members being appointed, but if the court is of opinion that in the interest of justice, and for the good of the service, it is inexpedient so to adjourn, it may, if not reduced in number below the legal minimum, proceed, after recording their reasons for so doing.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r38(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 620,
+      "rel_end": 805,
+      "source_char_start": 111076,
+      "source_char_end": 111261,
+      "text_normalised": "(2) If the court adjourns for the purpose of the appointment of fresh members, whether under these rules or otherwise the convening officer may, if he thinks fit, convene another court.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 67,
+  "page_end": 68,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "A GCM for which, say, seven members have been detailed, should not ordinarily\nbegin the trial with less that seven.  It may be assumed that the convening officer, in\ndetailing seven members  when five would have legally sufficed, had in view the possible\nprolongation of the trial or the desirability, in the circumstances of the case, of submitting\nthe issues to be decided to the arbitration of a larger tribunal.  But under this rule, the court\nmay proceed, unless reduced below the legal minimum (see notes to AR 37).",
+      "page": 68,
+      "caption_printed": true,
+      "source_char_start": 111273,
+      "source_char_end": 111794,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "No court can be formed if the number of officers is, from whatever cause, below the\nlegal minimum, nor can the proceedings even, if properly commenced, be continued.  In\neither case a report of the circumstances must be made to the convening officer by the\nsenior officer present.  For legal minimum, see AA.ss. 113 and 114.",
+      "page": 68,
+      "caption_printed": true,
+      "source_char_start": 111799,
+      "source_char_end": 112123,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "After the trial has once  begun, fresh members cannot be appointed in any\ncircumstances.  See AA.s. 117 (1).  The trial is said to have commenced with the accused is\narraigned.",
+      "page": 68,
+      "caption_printed": true,
+      "source_char_start": 112128,
+      "source_char_end": 112304,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Convening the Court"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 110456,
+    "text_char_end": 111261,
+    "unit_char_start": 110402,
+    "unit_char_end": 112304,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

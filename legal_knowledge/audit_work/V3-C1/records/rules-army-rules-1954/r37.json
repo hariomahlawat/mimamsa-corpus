@@ -1,0 +1,267 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r37",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "37",
+  "number_as_printed": "37.",
+  "heading": "Convening of General and District Court-Martial.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 42,
+  "text": "(1)\nAn officer before convening a general or district court-martial shall first satisfy\nhimself that the charges to be tried by the court are for offences within the meaning of the\nAct, and that the evidence justified a trial on those charges, and if not so satisfied, shall\norder the release of the accused, or refer the case to superior authority.\n\n(2)\nHe shall also satisfy himself that the case is a proper one to be tried by the kind of\ncourt-martial which he proposes to convene.\n\n(3)\nThe officer convening a court-martial shall appoint or detail the officers to form the\ncourt and, may also appoint or detail such waiting officers as he thinks expedient.  He may\nalso, where he considers the services of an interpreter to be necessary, appoint or detail an\ninterpreter to the court.\n\n(4)\nThe officer convening a court-martial shall furnish to the senior member of the court\nwith the original charge-sheet on which the accused is to be tried and, where no judge-\nadvocate has been appointed, also with a copy of the summary of evidence and the order\nfor the assembly of the court-martial.  He shall also send, to all the other members, copies of\nthe charge sheet and to the judge-advocate when one has been appointed, a copy of the\ncharge sheet and a copy of the summary of evidence.",
+  "record_source": "compilation",
+  "text_normalised": "(1) An officer before convening a general or district court-martial shall first satisfy himself that the charges to be tried by the court are for offences within the meaning of the Act, and that the evidence justified a trial on those charges, and if not so satisfied, shall order the release of the accused, or refer the case to superior authority. (2) He shall also satisfy himself that the case is a proper one to be tried by the kind of court-martial which he proposes to convene. (3) The officer convening a court-martial shall appoint or detail the officers to form the court and, may also appoint or detail such waiting officers as he thinks expedient. He may also, where he considers the services of an interpreter to be necessary, appoint or detail an interpreter to the court. (4) The officer convening a court-martial shall furnish to the senior member of the court with the original charge-sheet on which the accused is to be tried and, where no judge-advocate has been appointed, also with a copy of the summary of evidence and the order for the assembly of the court-martial. He shall also send, to all the other members, copies of the charge sheet and to the judge-advocate when one has been appointed, a copy of the charge sheet and a copy of the summary of evidence.",
+  "clauses": [
+    {
+      "address": "r37(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 349,
+      "source_char_start": 104831,
+      "source_char_end": 105180,
+      "text_normalised": "(1) An officer before convening a general or district court-martial shall first satisfy himself that the charges to be tried by the court are for offences within the meaning of the Act, and that the evidence justified a trial on those charges, and if not so satisfied, shall order the release of the accused, or refer the case to superior authority.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r37(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 351,
+      "rel_end": 485,
+      "source_char_start": 105182,
+      "source_char_end": 105316,
+      "text_normalised": "(2) He shall also satisfy himself that the case is a proper one to be tried by the kind of court-martial which he proposes to convene.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r37(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 487,
+      "rel_end": 789,
+      "source_char_start": 105318,
+      "source_char_end": 105620,
+      "text_normalised": "(3) The officer convening a court-martial shall appoint or detail the officers to form the court and, may also appoint or detail such waiting officers as he thinks expedient. He may also, where he considers the services of an interpreter to be necessary, appoint or detail an interpreter to the court.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r37(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 791,
+      "rel_end": 1289,
+      "source_char_start": 105622,
+      "source_char_end": 106120,
+      "text_normalised": "(4) The officer convening a court-martial shall furnish to the senior member of the court with the original charge-sheet on which the accused is to be tried and, where no judge-advocate has been appointed, also with a copy of the summary of evidence and the order for the assembly of the court-martial. He shall also send, to all the other members, copies of the charge sheet and to the judge-advocate when one has been appointed, a copy of the charge sheet and a copy of the summary of evidence.",
+      "hyphen_joins": 1
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 65,
+  "page_end": 67,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "With respect of the duties of the convening officer, see paras 10 to 13 of\nmemoranda at page 440 to 441.  The convening officer must ensure that he holds the\nnecessary court-martial warrant empowering him to convene the description of court\nmartial that he considers appropriate.  A court martial convened by an officer who is not\nempowered to do so will lack jurisdiction.",
+      "page": 65,
+      "caption_printed": true,
+      "source_char_start": 106133,
+      "source_char_end": 106506,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "Where the convening officer finds it impracticable to follow the ordinary rules as to\nappointing members from different corps (AR 40(1), or as to the rank of members (AR 40(2),\nhe should state his opinion in the convening order.",
+      "page": 66,
+      "caption_printed": true,
+      "source_char_start": 106523,
+      "source_char_end": 106751,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "The declaration as to military exigencies dispensing with certain rules (AR 36),\nshould be in a separate order.  For form of declaration see page 398.",
+      "page": 66,
+      "caption_printed": true,
+      "source_char_start": 106756,
+      "source_char_end": 106906,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "Under AA.s. 117(1) a court-martial which, after commencement of the trial, is\nreduced below the legal minimum, is dissolved.  If, therefore, the trial is likely to be\nprolonged, the number of members detailed to serve should be in excess of the legal\nminimum required.  Additional members should also be detailed to serve in doubtful or\ncomplicated cases.",
+      "page": 66,
+      "caption_printed": true,
+      "source_char_start": 106911,
+      "source_char_end": 107266,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "It will usually be desirable, in the case of both GCM and DCM to add two or more\nwaiting members, in order to fill the places of officers retiring on challenge or unable to\nattend owing to illness, etc.",
+      "page": 66,
+      "caption_printed": true,
+      "source_char_start": 107271,
+      "source_char_end": 107473,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "6",
+      "text": "In almost every case an interpreter in the language of the accused person will be\nnecessary and should be detailed; see AR 91 and note.",
+      "page": 66,
+      "caption_printed": true,
+      "source_char_start": 107478,
+      "source_char_end": 107613,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "7",
+      "text": "Where several persons are to be tried separately by the same court, a copy of\nconvening order should be prepared for each accused.  The original charge-sheet and\nconvening order will subsequently be annexed to the proceedings.",
+      "page": 66,
+      "caption_printed": true,
+      "source_char_start": 107618,
+      "source_char_end": 107844,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "8",
+      "text": "The object of sub-rule (4) is to enable the presiding officer and members of the\ncourt-martial to have an idea of the charge/charges on which the accused is to be arraigned.\nIf any amendment to the charge(s) is considered necessary by the presiding officer, he\nshould communicate his views to the convening officer before the trial begins.  Only when a\nJA is not appointed, a copy of the summary or abstract of evidence and convening order is to\nbe sent to the presiding officer.  A copy of the summary of evidence or abstract of evidence\nsent to the presiding officer should have the portions of evidence which being inadmissible\nor irrelevant, are not being led at the trial, completely expurgated.  The JA is responsible to\ninform the convening officer of any informality or defect in the charge or in the constitution\nof the court; see AR 105(3).",
+      "page": 66,
+      "caption_printed": true,
+      "source_char_start": 107849,
+      "source_char_end": 108699,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "9",
+      "text": "The summary or abstract of evidence must be read in court if the accused pleads\nguilty, and may be used for determining the sentence.  (AR 54(3)).  It may be used at the trial\nfor the purpose of showing that a witness had previously made a particular statement, or is\ngiving evidence which differs from that given by him when the summary was taken.  Any\nstatement of the accused contained in the summary may be read to the court as evidence at\nthe close of the prosecution case, but before reading such statement formal proof should be\ngiven that it was made voluntarily; see AR 23 (3).  Except in the above instances, the\nsummary cannot be used as evidence.",
+      "page": 67,
+      "caption_printed": true,
+      "source_char_start": 108716,
+      "source_char_end": 109374,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "10",
+      "text": "During the trial the presiding officer should compare the evidence given by each\nwitness with his statement contained in the summary of evidence and, if there is any\nmaterial variation, should question him thereon.",
+      "page": 67,
+      "caption_printed": true,
+      "source_char_start": 109380,
+      "source_char_end": 109594,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "11",
+      "text": "Members of the court must take care that they are not unduly influenced by any\nstatement appearing in the summary of evidence, through they will naturally have regard in\ntesting the credibility of a witness, to the fact that his evidence given at the trial is\ncontradictory to his statement at the summary.  It is usually expedient that the presiding\nofficer alone should refer to the summary.",
+      "page": 67,
+      "caption_printed": true,
+      "source_char_start": 109600,
+      "source_char_end": 109993,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "12",
+      "text": "Where the accused pleads guilty, the summary of evidence is to be annexed to the\nproceedings (AR 54(3) and form of proceedings at page 404).  If the accused pleads “not\nguilty”, the summary should be enclosed with the proceedings when sent to the confirming\nofficers, but it should only be annexed to the proceedings if it has been used in evidence.",
+      "page": 67,
+      "caption_printed": true,
+      "source_char_start": 109999,
+      "source_char_end": 110348,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "13",
+      "text": "As to an “abstract of evidence”, see AR 25(2).",
+      "page": 67,
+      "caption_printed": true,
+      "source_char_start": 110354,
+      "source_char_end": 110400,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Convening the Court"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 104831,
+    "text_char_end": 106120,
+    "unit_char_start": 104777,
+    "unit_char_end": 110400,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

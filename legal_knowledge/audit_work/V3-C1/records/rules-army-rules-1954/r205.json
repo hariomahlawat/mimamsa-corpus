@@ -1,0 +1,158 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r205",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "205",
+  "number_as_printed": "205.",
+  "heading": "Authorised Deductions.",
+  "chapter": {
+    "number": "VII",
+    "title": "PRRECRIBED OFFICERS, AUTHORITIES AND OTHER MATTERS"
+  },
+  "order": 216,
+  "text": "The following deductions may be made from the pay, non-\neffective pay and all other emoluments payable to a person subject to the Act, namely:-\n\n(a)\nupon the general or special order of the Central Government, any sum required to\nmeet any public claim there may be against him, any regimental debt  that may be due from\nhim or any regimental claim;\n\n(b)\nany sum required to meet compulsory contributions to any provident fund or any\nbenevolent or other fund approved by the Central Government.\n\nExplanation:-\n\n(i)\n“Public Claim” means any public debt or disallowances including any over-\nissue; or a deficiency or irregular expenditure of public money or store of which,\nafter due investigation, no explanation satisfactory to the Central Government is\ngiven by the person who is responsible for the same.\n\n(ii)\nThe aforesaid deductions shall be in addition to those specified in the Act.",
+  "record_source": "compilation",
+  "text_normalised": "The following deductions may be made from the pay, non-effective pay and all other emoluments payable to a person subject to the Act, namely:- (a) upon the general or special order of the Central Government, any sum required to meet any public claim there may be against him, any regimental debt that may be due from him or any regimental claim; (b) any sum required to meet compulsory contributions to any provident fund or any benevolent or other fund approved by the Central Government. Explanation:- (i) “Public Claim” means any public debt or disallowances including any over-issue; or a deficiency or irregular expenditure of public money or store of which, after due investigation, no explanation satisfactory to the Central Government is given by the person who is responsible for the same. (ii) The aforesaid deductions shall be in addition to those specified in the Act.",
+  "clauses": [
+    {
+      "address": "r205(a)",
+      "kind": "clause",
+      "label_as_printed": "(a)",
+      "level": 2,
+      "rel_start": 145,
+      "rel_end": 348,
+      "source_char_start": 371612,
+      "source_char_end": 371815,
+      "text_normalised": "(a) upon the general or special order of the Central Government, any sum required to meet any public claim there may be against him, any regimental debt that may be due from him or any regimental claim;",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r205(b)",
+      "kind": "clause",
+      "label_as_printed": "(b)",
+      "level": 2,
+      "rel_start": 350,
+      "rel_end": 493,
+      "source_char_start": 371817,
+      "source_char_end": 371960,
+      "text_normalised": "(b) any sum required to meet compulsory contributions to any provident fund or any benevolent or other fund approved by the Central Government.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r205-explanation",
+      "kind": "explanation",
+      "label_as_printed": "Explanation",
+      "level": 1,
+      "rel_start": 495,
+      "rel_end": 888,
+      "source_char_start": 371962,
+      "source_char_end": 372355,
+      "text_normalised": "Explanation:- (i) “Public Claim” means any public debt or disallowances including any over-issue; or a deficiency or irregular expenditure of public money or store of which, after due investigation, no explanation satisfactory to the Central Government is given by the person who is responsible for the same. (ii) The aforesaid deductions shall be in addition to those specified in the Act.",
+      "hyphen_joins": 1
+    },
+    {
+      "address": "r205-explanation(i)",
+      "kind": "clause",
+      "label_as_printed": "(i)",
+      "level": 2,
+      "rel_start": 510,
+      "rel_end": 805,
+      "source_char_start": 371977,
+      "source_char_end": 372272,
+      "text_normalised": "(i) “Public Claim” means any public debt or disallowances including any over-issue; or a deficiency or irregular expenditure of public money or store of which, after due investigation, no explanation satisfactory to the Central Government is given by the person who is responsible for the same.",
+      "hyphen_joins": 1
+    },
+    {
+      "address": "r205-explanation(ii)",
+      "kind": "clause",
+      "label_as_printed": "(ii)",
+      "level": 2,
+      "rel_start": 807,
+      "rel_end": 888,
+      "source_char_start": 372274,
+      "source_char_end": 372355,
+      "text_normalised": "(ii) The aforesaid deductions shall be in addition to those specified in the Act.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 213,
+  "page_end": 213,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "When a person subject to AA accepts his liability in respect of regimental dues, it\nbecomes a regimental debt.  When he does not so accept his liability, it becomes a\nregimental claim.",
+      "page": 213,
+      "caption_printed": true,
+      "source_char_start": 372367,
+      "source_char_end": 372551,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "See AA.s. 25 and notes thereto.  This rule lays down the deduction authorised under\nAA.",
+      "page": 213,
+      "caption_printed": true,
+      "source_char_start": 372556,
+      "source_char_end": 372643,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": null,
+    "heading": "Authorised Deductions"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 371467,
+    "text_char_end": 372355,
+    "unit_char_start": 371436,
+    "unit_char_end": 372643,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

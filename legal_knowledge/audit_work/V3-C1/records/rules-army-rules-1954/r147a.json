@@ -1,0 +1,165 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r147a",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "147A",
+  "number_as_printed": "147A.",
+  "heading": "Copy of proceedings not to be given in certain cases.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 155,
+  "text": "Notwithstanding anything contained\nin rule 147, if the Central Government certifies that it is against the interests of the security of the\nState or friendly relations with foreign States to supply a copy of the proceedings or any part thereof\nunder the said rule, he shall not be furnished with such copy:\n\nProvided that if the Central Government is satisfied that the person demanding the copy is\ndesirous of submitting a petition in accordance with the Act or instituting any action in a court of law\nin relation to the finding or sentence, it shall permit inspection of the proceedings to such person or\nhis legal adviser, if any, on the following conditions, namely:-\n\n(a)\nthe inspection shall be made at such times and such places as the Central\nGovernment or any authority authorized by it may direct; and\n\n(b)\nthe person allowed to inspect the proceedings shall, before such inspection,\nfurnish:-\n\n(i)\nan undertaking, in writing, that he shall not make copies of the proceedings\nor any part thereof and that the information or documents contained in such\nproceedings shall not be used by him, for any purpose whatsoever other than for\nthe purpose of submitting a petition in accordance with the Act or instituting an\naction in a court of law in relation to the said finding or sentence; and\n\n(ii)\na certificate that he is aware that he may render himself liable to\nprosecution under sections 3 and 5 of the Indian Official Secrets Act, 1923 (19 of\n1923) if he commits any act specified in the said sections in relation to the\ndocuments or information contained in the said proceedings.",
+  "record_source": "compilation",
+  "text_normalised": "Notwithstanding anything contained in rule 147, if the Central Government certifies that it is against the interests of the security of the State or friendly relations with foreign States to supply a copy of the proceedings or any part thereof under the said rule, he shall not be furnished with such copy: Provided that if the Central Government is satisfied that the person demanding the copy is desirous of submitting a petition in accordance with the Act or instituting any action in a court of law in relation to the finding or sentence, it shall permit inspection of the proceedings to such person or his legal adviser, if any, on the following conditions, namely:- (a) the inspection shall be made at such times and such places as the Central Government or any authority authorized by it may direct; and (b) the person allowed to inspect the proceedings shall, before such inspection, furnish:- (i) an undertaking, in writing, that he shall not make copies of the proceedings or any part thereof and that the information or documents contained in such proceedings shall not be used by him, for any purpose whatsoever other than for the purpose of submitting a petition in accordance with the Act or instituting an action in a court of law in relation to the said finding or sentence; and (ii) a certificate that he is aware that he may render himself liable to prosecution under sections 3 and 5 of the Indian Official Secrets Act, 1923 (19 of 1923) if he commits any act specified in the said sections in relation to the documents or information contained in the said proceedings.",
+  "clauses": [
+    {
+      "address": "r147a-proviso-1",
+      "kind": "proviso",
+      "label_as_printed": "Provided",
+      "level": 1,
+      "rel_start": 308,
+      "rel_end": 1593,
+      "source_char_start": 306944,
+      "source_char_end": 308229,
+      "text_normalised": "Provided that if the Central Government is satisfied that the person demanding the copy is desirous of submitting a petition in accordance with the Act or instituting any action in a court of law in relation to the finding or sentence, it shall permit inspection of the proceedings to such person or his legal adviser, if any, on the following conditions, namely:- (a) the inspection shall be made at such times and such places as the Central Government or any authority authorized by it may direct; and (b) the person allowed to inspect the proceedings shall, before such inspection, furnish:- (i) an undertaking, in writing, that he shall not make copies of the proceedings or any part thereof and that the information or documents contained in such proceedings shall not be used by him, for any purpose whatsoever other than for the purpose of submitting a petition in accordance with the Act or instituting an action in a court of law in relation to the said finding or sentence; and (ii) a certificate that he is aware that he may render himself liable to prosecution under sections 3 and 5 of the Indian Official Secrets Act, 1923 (19 of 1923) if he commits any act specified in the said sections in relation to the documents or information contained in the said proceedings.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r147a-proviso-1(a)",
+      "kind": "clause",
+      "label_as_printed": "(a)",
+      "level": 2,
+      "rel_start": 674,
+      "rel_end": 812,
+      "source_char_start": 307310,
+      "source_char_end": 307448,
+      "text_normalised": "(a) the inspection shall be made at such times and such places as the Central Government or any authority authorized by it may direct; and",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r147a-proviso-1(b)",
+      "kind": "clause",
+      "label_as_printed": "(b)",
+      "level": 2,
+      "rel_start": 814,
+      "rel_end": 904,
+      "source_char_start": 307450,
+      "source_char_end": 307540,
+      "text_normalised": "(b) the person allowed to inspect the proceedings shall, before such inspection, furnish:-",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r147a-proviso-1(i)",
+      "kind": "clause",
+      "label_as_printed": "(i)",
+      "level": 2,
+      "rel_start": 906,
+      "rel_end": 1298,
+      "source_char_start": 307542,
+      "source_char_end": 307934,
+      "text_normalised": "(i) an undertaking, in writing, that he shall not make copies of the proceedings or any part thereof and that the information or documents contained in such proceedings shall not be used by him, for any purpose whatsoever other than for the purpose of submitting a petition in accordance with the Act or instituting an action in a court of law in relation to the said finding or sentence; and",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r147a-proviso-1(ii)",
+      "kind": "clause",
+      "label_as_printed": "(ii)",
+      "level": 2,
+      "rel_start": 1300,
+      "rel_end": 1593,
+      "source_char_start": 307936,
+      "source_char_end": 308229,
+      "text_normalised": "(ii) a certificate that he is aware that he may render himself liable to prosecution under sections 3 and 5 of the Indian Official Secrets Act, 1923 (19 of 1923) if he commits any act specified in the said sections in relation to the documents or information contained in the said proceedings.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 175,
+  "page_end": 176,
+  "status": "amended",
+  "status_note": "Editorial note in the held compilation records insertion, deemed always to have been inserted. State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [
+    {
+      "action": "inserted",
+      "by_ref_raw": "Ministry of Defence Gazette Notification No E-7 dated 17th June 1960",
+      "by_doc_id": null,
+      "effective_date": null,
+      "effective_date_raw": null,
+      "footnote_text": "NOTE : This rule shall be deemed always to have been inserted in the Arm Rules.\nMinistry of Defence Gazette Notification No E-7 dated 17th June 1960 published in\nExtra-ordinary Gazette Pt I Sec. 3 dated 20th June, 1960, refers.",
+      "confidence": "extracted",
+      "origin": "inline"
+    }
+  ],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": null,
+      "text": "The accused or his legal adviser will be liable to be prosecuted for contravening\nsection 3 or 5 of the Official Secrets Act, 1923, if they communicate any information\nobtained during the inspection of the proceedings to unauthorised persons or make\nunauthorized use of such information.",
+      "page": 176,
+      "caption_printed": true,
+      "source_char_start": 308479,
+      "source_char_end": 308766,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [
+    {
+      "label": "editorial note printed with the rule in the official publication; not rule text",
+      "text": "NOTE : This rule shall be deemed always to have been inserted in the Arm Rules.\nMinistry of Defence Gazette Notification No E-7 dated 17th June 1960 published in\nExtra-ordinary Gazette Pt I Sec. 3 dated 20th June, 1960, refers.",
+      "source_char_start": 308231,
+      "source_char_end": 308458
+    }
+  ],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 4 – GENERAL PROVISIONS",
+    "heading": "Preservation of proceedings"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 306636,
+    "text_char_end": 308229,
+    "unit_char_start": 306575,
+    "unit_char_end": 308766,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

@@ -1,3 +1,7 @@
 # Hash-pinned: a release pins this file's SHA-256 (RELEASE.json restricted_material.config_sha256), so its bytes
 # must not change with the checkout platform (core.autocrlf on Windows rewrote LF to CRLF).
 config/restricted_material.json -text
+
+# V3-C1 rule records: the committed manifest pins each file's SHA-256, so bytes must not change with the platform.
+legal_knowledge/audit_work/V3-C1/records/** -text
+legal_knowledge/audit_work/V3-C1/RULE_RECORDS_MANIFEST.csv -text

@@ -1,0 +1,182 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r116",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "116",
+  "number_as_printed": "116.",
+  "heading": "Procedure after plea of “Guilty”.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 123,
+  "text": "(1)\nUpon the record of the plea of “Guilty”, if there are other charges in the same\ncharge-sheet to which the plea is “Not guilty”, the trial shall first proceed with respect to the\nlatter charges, and, after the finding of those charges, shall proceed with the charges on\nwhich a plea of “Guilty” has been entered; but if they are alternative charges, the court may\neither proceed with respect to all the charges as if the accused had not pleaded “Guilty” to\nany charge, or may, instead of trying him, record a finding upon any one of the alternative\ncharges to which he has pleaded “Guilty” and a finding or “Not guilty” upon all the other\nalternative charges.\n\n(2)\nAfter the record of the plea of “Guilty” on a charge (if the trial does not proceed on\nany other charges), the court shall read the summary of evidence, and annex it to the\nproceedings or if there is no such summary, shall take and record sufficient evidence to\nenable it to determine the sentence, and the reviewing officer to know all the circumstances\nconnected with the offence.  The evidence shall be taken in like manner as is directed by\nthese rules in case of a plea of “Not guilty”.\n\n[[page 155]]\n(3)\nAfter such evidence has been taken, or the summary of evidence has been read, as\nthe case may be, the accused may address the court in reference to the charge and in\nmitigation of punishment and may call witnesses as to his character.\n\n(4)\nIf from the statement of the accused, or from the summary of evidence, or\notherwise, it appears to the court that the accused did not understand the effect of his plea\nof “Guilty”, the court shall after the record and enter a plea of “Not guilty”, and proceed\nwith the trial accordingly.\n\n(5)\nIf a plea of “Guilty” is recorded and the trial proceeds with respect to other charges\nin the same charge-sheet, the proceedings under sub-rules (2) and (3) shall take place when\nthe findings on the other charges in the same charge-sheet are recorded.\n\n(6)\nWhen the accused states anything in mitigation of punishment which in the opinion\nof the court requires to be proved, and would, if proved, affect the amount of punishment,\nthe court may permit the accused to call witnesses to prove the same.\n\n(7)\nIn any case where the court is empowered by section 139 to find the accused guilty\nof an offence other that that charged, or guilty of committing an offence in circumstances\ninvolving a less degree of punishment, or where it could, after hearing the evidence, have\nmade a special finding of guilty subject to exceptions or variations in accordance with sub-\nrule (3) of rule 121, it may if it is satisfied of the justice of such course, accept and record a\nplea of guilty of such other offence, or of the offence as having been committed in\ncircumstances involving such less degree of punishment, or of the offence charged subject\nto such exceptions or variations.",
+  "record_source": "compilation",
+  "text_normalised": "(1) Upon the record of the plea of “Guilty”, if there are other charges in the same charge-sheet to which the plea is “Not guilty”, the trial shall first proceed with respect to the latter charges, and, after the finding of those charges, shall proceed with the charges on which a plea of “Guilty” has been entered; but if they are alternative charges, the court may either proceed with respect to all the charges as if the accused had not pleaded “Guilty” to any charge, or may, instead of trying him, record a finding upon any one of the alternative charges to which he has pleaded “Guilty” and a finding or “Not guilty” upon all the other alternative charges. (2) After the record of the plea of “Guilty” on a charge (if the trial does not proceed on any other charges), the court shall read the summary of evidence, and annex it to the proceedings or if there is no such summary, shall take and record sufficient evidence to enable it to determine the sentence, and the reviewing officer to know all the circumstances connected with the offence. The evidence shall be taken in like manner as is directed by these rules in case of a plea of “Not guilty”. (3) After such evidence has been taken, or the summary of evidence has been read, as the case may be, the accused may address the court in reference to the charge and in mitigation of punishment and may call witnesses as to his character. (4) If from the statement of the accused, or from the summary of evidence, or otherwise, it appears to the court that the accused did not understand the effect of his plea of “Guilty”, the court shall after the record and enter a plea of “Not guilty”, and proceed with the trial accordingly. (5) If a plea of “Guilty” is recorded and the trial proceeds with respect to other charges in the same charge-sheet, the proceedings under sub-rules (2) and (3) shall take place when the findings on the other charges in the same charge-sheet are recorded. (6) When the accused states anything in mitigation of punishment which in the opinion of the court requires to be proved, and would, if proved, affect the amount of punishment, the court may permit the accused to call witnesses to prove the same. (7) In any case where the court is empowered by section 139 to find the accused guilty of an offence other that that charged, or guilty of committing an offence in circumstances involving a less degree of punishment, or where it could, after hearing the evidence, have made a special finding of guilty subject to exceptions or variations in accordance with sub-rule (3) of rule 121, it may if it is satisfied of the justice of such course, accept and record a plea of guilty of such other offence, or of the offence as having been committed in circumstances involving such less degree of punishment, or of the offence charged subject to such exceptions or variations.",
+  "clauses": [
+    {
+      "address": "r116(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 662,
+      "source_char_start": 269104,
+      "source_char_end": 269766,
+      "text_normalised": "(1) Upon the record of the plea of “Guilty”, if there are other charges in the same charge-sheet to which the plea is “Not guilty”, the trial shall first proceed with respect to the latter charges, and, after the finding of those charges, shall proceed with the charges on which a plea of “Guilty” has been entered; but if they are alternative charges, the court may either proceed with respect to all the charges as if the accused had not pleaded “Guilty” to any charge, or may, instead of trying him, record a finding upon any one of the alternative charges to which he has pleaded “Guilty” and a finding or “Not guilty” upon all the other alternative charges.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r116(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 664,
+      "rel_end": 1159,
+      "source_char_start": 269768,
+      "source_char_end": 270263,
+      "text_normalised": "(2) After the record of the plea of “Guilty” on a charge (if the trial does not proceed on any other charges), the court shall read the summary of evidence, and annex it to the proceedings or if there is no such summary, shall take and record sufficient evidence to enable it to determine the sentence, and the reviewing officer to know all the circumstances connected with the offence. The evidence shall be taken in like manner as is directed by these rules in case of a plea of “Not guilty”.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r116(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 1174,
+      "rel_end": 1412,
+      "source_char_start": 270278,
+      "source_char_end": 270516,
+      "text_normalised": "(3) After such evidence has been taken, or the summary of evidence has been read, as the case may be, the accused may address the court in reference to the charge and in mitigation of punishment and may call witnesses as to his character.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r116(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 1414,
+      "rel_end": 1705,
+      "source_char_start": 270518,
+      "source_char_end": 270809,
+      "text_normalised": "(4) If from the statement of the accused, or from the summary of evidence, or otherwise, it appears to the court that the accused did not understand the effect of his plea of “Guilty”, the court shall after the record and enter a plea of “Not guilty”, and proceed with the trial accordingly.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r116(5)",
+      "kind": "subrule",
+      "label_as_printed": "(5)",
+      "level": 1,
+      "rel_start": 1707,
+      "rel_end": 1962,
+      "source_char_start": 270811,
+      "source_char_end": 271066,
+      "text_normalised": "(5) If a plea of “Guilty” is recorded and the trial proceeds with respect to other charges in the same charge-sheet, the proceedings under sub-rules (2) and (3) shall take place when the findings on the other charges in the same charge-sheet are recorded.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r116(6)",
+      "kind": "subrule",
+      "label_as_printed": "(6)",
+      "level": 1,
+      "rel_start": 1964,
+      "rel_end": 2210,
+      "source_char_start": 271068,
+      "source_char_end": 271314,
+      "text_normalised": "(6) When the accused states anything in mitigation of punishment which in the opinion of the court requires to be proved, and would, if proved, affect the amount of punishment, the court may permit the accused to call witnesses to prove the same.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r116(7)",
+      "kind": "subrule",
+      "label_as_printed": "(7)",
+      "level": 1,
+      "rel_start": 2212,
+      "rel_end": 2880,
+      "source_char_start": 271316,
+      "source_char_end": 271984,
+      "text_normalised": "(7) In any case where the court is empowered by section 139 to find the accused guilty of an offence other that that charged, or guilty of committing an offence in circumstances involving a less degree of punishment, or where it could, after hearing the evidence, have made a special finding of guilty subject to exceptions or variations in accordance with sub-rule (3) of rule 121, it may if it is satisfied of the justice of such course, accept and record a plea of guilty of such other offence, or of the offence as having been committed in circumstances involving such less degree of punishment, or of the offence charged subject to such exceptions or variations.",
+      "hyphen_joins": 1
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 154,
+  "page_end": 155,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "See notes to AR 54.",
+      "page": 155,
+      "caption_printed": true,
+      "source_char_start": 271996,
+      "source_char_end": 272015,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "Sub-rule (7) provides for acceptance by the court of a qualified plea of guilty; see\nnote 9 to AR 62.  The court may accept the qualified plea of guilty, if it is satisfied of the\njustice of such a course.",
+      "page": 155,
+      "caption_printed": true,
+      "source_char_start": 272020,
+      "source_char_end": 272225,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 3 – SUMMARY COURTS-MARTIAL",
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 269104,
+    "text_char_end": 271984,
+    "unit_char_start": 269065,
+    "unit_char_end": 272225,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

@@ -51,7 +51,7 @@ from pathlib import Path
 PARENT = "rules-army-rules-1954"
 SCHEMA_VERSION = "0.3.0"
 BUILDER = "V3-C1/build_army_rule_records.py"
-BUILDER_VERSION = "1"
+BUILDER_VERSION = "2"
 PDF_SHA256 = "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727"
 TEXT_SHA256 = "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976"
 NOTES_LABEL = "notes printed in the official publication; not rule text"
@@ -370,8 +370,26 @@ def _history(action, by, note_text, origin):
             "origin": origin}
 
 
+def version_interval(status: str, number: str, chronology: dict | None) -> dict:
+    """Q17. The interval of the text this record holds. Nothing is inferred: a date is filled only from
+    an ARMY-RULES-CHAIN-01 chronology row whose commencement is stated in the instrument."""
+    out = {"text_basis": "India Code compilation as held (sha256 48f52219...)", "known_as_of": "2026-11-21",
+           "valid_from": None, "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+           "valid_to": None, "valid_to_basis": "OPEN (no later change known to this build)"}
+    if status == "omitted":
+        row = (chronology or {}).get(("r." + number, "omitted"))
+        if row and row["effective_date"] and row["effective_date_status"].startswith("STATED_IN_INSTRUMENT"):
+            out["valid_from"] = row["effective_date"]
+            out["valid_from_basis"] = (f"omitted state in force from the commencement stated in {row['instrument']} "
+                                       f"(ARMY-RULES-CHAIN-01 {row['instrument_id']}, {row['evidence_level']})")
+        else:
+            out["valid_from_basis"] = "NOT_DETERMINED (omitting instrument named as printed; commencement not verified for this rule)"
+    return out
+
+
 def build_records(full: str, lines: list[Line], units: list[dict], provenance: dict,
-                  uncaptioned: dict | None = None) -> list[dict]:
+                  uncaptioned: dict | None = None, chronology: dict | None = None,
+                  note_classes: dict | None = None) -> list[dict]:
     """uncaptioned: {rule number: held-text offset where captionless notes start} (reviewed list)."""
     records = []
     by_start = {ln.start: ln.idx for ln in lines}
@@ -456,6 +474,11 @@ def build_records(full: str, lines: list[Line], units: list[dict], provenance: d
         if u["notes_line"] is not None:
             first = u.get("notes_first", u["notes_line"] + 1)
             notes = split_notes(full, lines, first, u["end_line"], u["notes_caption_printed"])
+        if note_classes is not None:
+            b0, l0 = u["numbers"][0]
+            for n in notes:
+                n.update(classify_note(note_classes, f"{PARENT}#r{b0}{(l0 or '').lower()}",
+                                       n["source_char_start"]))
 
         page_start, page_end = _pages(full, start_ln.start, (body or {"end": start_ln.end})["end"], start_ln.page)
         if notes:
@@ -476,6 +499,10 @@ def build_records(full: str, lines: list[Line], units: list[dict], provenance: d
                 "chapter": dict(u["chapter"]) if u["chapter"] else None,
                 "order": len(records) + 1,
                 "text": text,
+                "record_source": "compilation",
+                "text_normalised": normalise(text)[0],
+                "clauses": clause_units(key, text, body["start"] if body else 0),
+                "version_interval": version_interval(status, number, chronology),
                 "page_start": page_start,
                 "page_end": page_end,
                 "status": status,
@@ -505,10 +532,199 @@ def build_records(full: str, lines: list[Line], units: list[dict], provenance: d
                 "field_provenance": {"text": "rule", "heading": "rule", "chapter": "rule", "status": "rule",
                                      "amendment_history": "rule", "explanatory_notes": "rule",
                                      "editorial_notes": "rule", "appended_material": "rule",
-                                     "group_headings": "rule"},
+                                     "group_headings": "rule", "clauses": "rule", "text_normalised": "rule",
+                                     "version_interval": "rule", "record_source": "rule"},
             }
             records.append(rec)
     return records
+
+
+def classify_note(note_classes: dict, section_id: str, start: int) -> dict:
+    """Owner decision 2: the class of a note item, from the committed note_classes.json (default otherwise)."""
+    for it in note_classes["items"]:
+        if it["section_id"] == section_id and it["source_char_start"] == start:
+            return {"note_class": it["note_class"], "note_class_basis": it["note_class_basis"]}
+    return dict(note_classes["default"])
+
+
+def gazette_record(spec: dict, source_record: dict | None) -> dict:
+    """A record for a rule the compilation does not print, from gazette_sourced_records.json.
+    No rule text is reconstructed: text stays null and the evidence is the held Gazette files."""
+    number = spec["number"]
+    hist = [{"action": h["action"], "by_ref_raw": h["by_ref_raw"], "by_doc_id": None,
+             "effective_date": h["effective_date"], "effective_date_raw": h["effective_date_raw"],
+             "footnote_text": h["footnote_text"], "confidence": "extracted", "origin": "gazette"}
+            for h in spec["history"]]
+    vi = {"text_basis": "no text held: rule not printed in the India Code compilation (sha256 48f52219...)",
+          "known_as_of": "2026-12-07", "valid_from": spec["version_interval"]["valid_from"],
+          "valid_from_basis": spec["version_interval"]["valid_from_basis"],
+          "valid_to": None, "valid_to_basis": "OPEN (no later change known to this build)"}
+    return {
+        "schema_version": SCHEMA_VERSION, "section_id": f"{PARENT}#r{number.lower()}", "parent_doc_id": PARENT,
+        "unit": "rule", "number": number, "number_as_printed": None, "heading": None, "chapter": None,
+        "order": 0, "text": None, "record_source": "gazette", "text_normalised": None, "clauses": [],
+        "version_interval": vi, "page_start": None, "page_end": None, "status": spec["status"],
+        "status_note": spec["status_note"], "amendment_history": hist, "explanatory_notes": [],
+        "editorial_notes": [], "appended_material": [], "group_headings": None,
+        "notes": [f"Heading in the inserting instrument (OCR text layer; not rule text held by this record): "
+                  f"'{spec['heading_in_instrument']}'"] + list(spec.get("candidate_relations", [])),
+        "source_record": source_record, "source_provenance": None,
+        "gazette_evidence": [dict(e) for e in spec["gazette_evidence"]],
+        "field_provenance": {"status": "rule", "amendment_history": "rule", "record_source": "rule",
+                             "gazette_evidence": "rule", "version_interval": "rule"},
+    }
+
+
+def insert_gazette_records(records: list[dict], specs: list[dict], source_record: dict | None) -> list[dict]:
+    out = list(records)
+    for spec in specs:
+        sid = f"{PARENT}#r{spec['number'].lower()}"
+        if any(r["section_id"] == sid for r in out):
+            raise ValueError(f"gazette-sourced record {sid} would duplicate a compilation record")
+        after = f"{PARENT}#r{spec['after'].lower()}"
+        i = next(k for k, r in enumerate(out) if r["section_id"] == after)
+        g = gazette_record(spec, source_record)
+        g["chapter"] = dict(out[i]["chapter"]) if out[i]["chapter"] else None
+        g["group_headings"] = dict(out[i]["group_headings"]) if out[i]["group_headings"] else None
+        out.insert(i + 1, g)
+    for k, r in enumerate(out, 1):
+        r["order"] = k
+    return out
+
+
+# ---------------------------------------------------------------- clause addressing (Q4, Q9)
+
+SUBRULE_MARK = re.compile(r"^\((\d{1,2})\.?([A-Z]?)\)\.?(?=\s|$)")
+WRAPPED_XREF = re.compile(r"(?:\bsub-rules?|\brules?|\bclauses?|\bsub-clauses?|\bsections?|\bof|\band|\bor|\bto|\bin|\bunder)\s*$", re.I)
+LIST_JOIN = re.compile(r"[;,:.]\s*(?:and|or)\s*$", re.I)
+BARE_SUBRULE_MARK = re.compile(r"^(\d{1,2})\.(?=\s|$)")
+ALPHA_MARK = re.compile(r"^\(([a-z]{1,4})\)\.?(?=\s|$)")
+EXPLANATION_MARK = re.compile(r"^Explanation\b\s*([IVX0-9]+)?", re.I)
+PROVISO_MARK = re.compile(r"^Provided\b")
+ROMAN = {"i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv", "xv",
+         "xvi", "xvii", "xviii", "xix", "xx"}
+
+
+def normalise(raw: str | None) -> tuple[str | None, int]:
+    """Text for search and quoting: page markers removed, a word broken across a line or page by a
+    trailing hyphen rejoined (the hyphen is kept: it cannot be told from a real compound), all
+    whitespace collapsed. Returns (text, number of hyphen joins). The raw text is kept unchanged."""
+    if raw is None:
+        return None, 0
+    t = PAGE_MARK.sub(" ", raw)
+    t, joins = re.subn(r"(?<=[A-Za-z])-\s*\n\s*(?=[a-z])", "-", t)
+    return re.sub(r"\s+", " ", t).strip(), joins
+
+
+def _next_letter(c: str | None) -> str | None:
+    return chr(ord(c) + 1) if c and len(c) == 1 and c < "z" else None
+
+
+def clause_units(key: str, text: str | None, base: int) -> list[dict]:
+    """Stable addresses for sub-rules, clauses, sub-clauses, Explanations and provisos of one rule.
+
+    key: the rule key ('r16a'); text: the rule text; base: offset of text in the held text.
+    Addresses: r16a(5), r16a(5)(f), r16a(5)(f)(ii), r16a(5)-proviso-1, r16a-explanation, r16a-explanation-ii.
+    Layout-based: a marker counts only at the start of a line. '(i)' after '(h)' is a clause; otherwise a
+    roman numeral is a sub-clause when a lettered clause is open, else a clause. Each unit runs to the next
+    unit of the same or a higher level. A bare 'N.' line counts as a sub-rule only as the next sub-rule in
+    sequence and only in a rule that uses no '(N)' markers."""
+    if not text:
+        return []
+    lines, pos = [], 0
+    for ln in text.split("\n"):
+        lines.append((pos, ln.strip()))
+        pos += len(ln) + 1
+    uses_paren = any(SUBRULE_MARK.match(t) for _, t in lines)  # noqa: F841 (wrap check below is per line)
+    nodes: list[dict] = []
+    sub = clause = subclause = None          # current address parts
+    last_letter, bare_next, series, inner = None, 1, None, None
+    prov_count: dict = {}
+    expl_count: dict = {}
+    prev = ""
+    for rel, t in lines:
+        if not t or PAGE_MARK.fullmatch(t):
+            continue
+        # '(2) of this rule' continuing 'compliance of sub-rule'; but '...; and' / '...; or' closes a list item
+        wrapped = bool(WRAPPED_XREF.search(prev)) and not LIST_JOIN.search(prev)
+        prev = t
+        if wrapped:
+            continue
+        m = SUBRULE_MARK.match(t)
+        kind = label = None
+        if m:
+            kind, label = "subrule", t[:m.end()].rstrip(".")
+            sub, clause, subclause, last_letter, series, inner = (m.group(1) + m.group(2)).lower(), None, None, None, None, None
+        elif not uses_paren and (mb := BARE_SUBRULE_MARK.match(t)) and int(mb.group(1)) == bare_next:
+            kind, label = "subrule", f"{mb.group(1)}."
+            sub, clause, subclause, last_letter, series = mb.group(1), None, None, None, None
+            bare_next += 1
+        elif inner and (ma := ALPHA_MARK.match(t)) and ma.group(1) != _next_letter(last_letter):
+            # a lettered list inside an Explanation or proviso: nested under it, outer state untouched
+            tok = ma.group(1)
+            nodes.append({"address": f"{inner[0]}({tok})", "kind": "clause", "label_as_printed": f"({tok})",
+                          "level": inner[1] + 1, "rel_start": rel})
+            continue
+        elif (ma := ALPHA_MARK.match(t)):
+            inner = None
+            tok = ma.group(1)
+            roman_tok = tok in ROMAN and tok != _next_letter(last_letter)
+            if roman_tok and clause is not None and series == "alpha":
+                kind, label, subclause = "subclause", f"({tok})", tok
+            else:
+                kind, label, clause, subclause = "clause", f"({tok})", tok, None
+                if roman_tok and (series == "roman" or (last_letter is None and tok == "i")):
+                    series = "roman"
+                else:
+                    series, last_letter = "alpha", tok
+        elif EXPLANATION_MARK.match(t):
+            kind = "explanation"
+            label = EXPLANATION_MARK.match(t).group(0).strip()
+        elif PROVISO_MARK.match(t):
+            kind = "proviso"
+            label = "Provided"
+        if kind is None:
+            continue
+        parent = key + (f"({sub})" if sub else "")
+        if kind == "subrule":
+            addr, level = parent, 1
+        elif kind == "clause":
+            addr, level = parent + f"({clause})", 2
+        elif kind == "subclause":
+            addr, level = parent + f"({clause})({subclause})", 3
+        elif kind == "proviso":
+            host = parent + (f"({clause})" if clause and subclause is None else "") + \
+                (f"({clause})({subclause})" if subclause else "")
+            prov_count[host] = prov_count.get(host, 0) + 1
+            addr, level = f"{host}-proviso-{prov_count[host]}", (3 if subclause else 2 if clause else 1 if sub else 0) + 1
+        else:
+            num = EXPLANATION_MARK.match(t).group(1)
+            host = parent
+            expl_count[host] = expl_count.get(host, 0) + 1
+            addr = f"{host}-explanation" + (f"-{num.lower()}" if num else
+                                              (f"-{expl_count[host]}" if expl_count[host] > 1 else ""))
+            level = (1 if sub else 0) + 1
+        nodes.append({"address": addr, "kind": kind, "label_as_printed": label, "level": level, "rel_start": rel})
+        if kind in ("explanation", "proviso"):
+            inner = (addr, level)
+    for i, n in enumerate(nodes):
+        end = len(text)
+        for m in nodes[i + 1:]:
+            if m["level"] <= n["level"]:
+                end = m["rel_start"]
+                break
+        seg = text[n["rel_start"]:end].rstrip()
+        seg = re.sub(r"(\s*\[\[page \d+\]\])+$", "", seg)
+        n["rel_end"] = n["rel_start"] + len(seg)
+        n["source_char_start"], n["source_char_end"] = base + n["rel_start"], base + n["rel_end"]
+        n["text_normalised"], n["hyphen_joins"] = normalise(seg)
+    seen: dict = {}
+    for n in nodes:                              # duplicate addresses (source irregularities) stay distinct
+        seen[n["address"]] = seen.get(n["address"], 0) + 1
+        if seen[n["address"]] > 1:
+            n["address"] = f"{n['address']}~{seen[n['address']]}"
+            n["address_duplicate"] = True
+    return nodes
 
 
 # ---------------------------------------------------------------- run
@@ -571,8 +787,24 @@ def main(argv=None) -> int:
     if unc["text_sha256"] != TEXT_SHA256:
         print("refusing: uncaptioned_notes.json was reviewed against a different text", file=sys.stderr)
         return 2
+    chron_path = here.parent / "ARMY-RULES-CHAIN-01" / "army_rules_provision_chronology.csv"
+    chronology = {(r["provision"], r["event"].split(" ")[0]): r
+                  for r in csv.DictReader(chron_path.open(encoding="utf-8"))}
+    ncl = json.loads((here / "note_classes.json").read_text(encoding="utf-8"))
+    if ncl["text_sha256"] != TEXT_SHA256:
+        print("refusing: note_classes.json was reviewed against a different text", file=sys.stderr)
+        return 2
     records = build_records(full, lines, units, provenance,
-                            {i["rule"]: i["notes_start_offset"] for i in unc["items"]})
+                            {i["rule"]: i["notes_start_offset"] for i in unc["items"]}, chronology, ncl)
+    for it in ncl["items"]:
+        hit = [n for r in records if r["section_id"] == it["section_id"] for n in r["explanatory_notes"]
+               if n["source_char_start"] == it["source_char_start"]]
+        if len(hit) != 1:
+            print(f"refusing: note_classes.json item {it['section_id']}@{it['source_char_start']} not found",
+                  file=sys.stderr)
+            return 2
+    gaz = json.loads((here / "gazette_sourced_records.json").read_text(encoding="utf-8"))
+    records = insert_gazette_records(records, gaz["records"], provenance["source_record"])
 
     out_dir = a.out / PARENT
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -591,8 +823,11 @@ def main(argv=None) -> int:
                          "explanatory_note_items": len(r["explanatory_notes"]),
                          "editorial_notes": len(r["editorial_notes"]),
                          "text_chars": len(r["text"] or ""),
-                         "text_char_start": r["source_provenance"]["text_char_start"],
-                         "text_char_end": r["source_provenance"]["text_char_end"],
+                         "record_source": r["record_source"],
+                         "clauses": len(r["clauses"]),
+                         "valid_from": r["version_interval"]["valid_from"] or "",
+                         "text_char_start": (r["source_provenance"] or {}).get("text_char_start"),
+                         "text_char_end": (r["source_provenance"] or {}).get("text_char_end"),
                          "record_sha256": hashlib.sha256(data).hexdigest()})
     if stale:
         print(f"note: {len(stale)} file(s) in the output directory were not produced by this run "
@@ -601,7 +836,7 @@ def main(argv=None) -> int:
     w = csv.DictWriter(buf, fieldnames=list(manifest[0]), lineterminator="\n")
     w.writeheader()
     w.writerows(manifest)
-    (a.out / "manifest.csv").write_text(buf.getvalue(), encoding="utf-8")
+    (a.out / "manifest.csv").write_text(buf.getvalue(), encoding="utf-8", newline="\n")
 
     manual_ids = json.loads((here / "manual_provision_rule_ids.json").read_text(encoding="utf-8"))
     reasons = json.loads((here / "no_record_reasons.json").read_text(encoding="utf-8"))
@@ -619,6 +854,11 @@ def main(argv=None) -> int:
         "records_with_appended_material": [r["section_id"] for r in records if r["appended_material"]],
         "group_headings": diag["group_headings"],
         "records_without_heading": [r["section_id"] for r in records if not r["heading"]],
+        "record_sources": _count(r["record_source"] for r in records),
+        "clauses": len([c for r in records for c in r["clauses"]]),
+        "clause_kinds": _count(c["kind"] for r in records for c in r["clauses"]),
+        "records_with_valid_from": [r["section_id"] for r in records if r["version_interval"]["valid_from"]],
+        "note_classes": _count(n["note_class"] for r in records for n in r["explanatory_notes"]),
         "records_with_uncaptioned_notes": [r["section_id"] for r in records
                                            if any(not n["caption_printed"] for n in r["explanatory_notes"])],
         "notes_style_suspects_in_rule_text": {r["section_id"]: notes_style_suspects(r["text"]) for r in records
@@ -635,7 +875,7 @@ def main(argv=None) -> int:
         "manifest_sha256": hashlib.sha256(buf.getvalue().encode("utf-8")).hexdigest(),
     }
     (a.out / "build_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",
-                                             encoding="utf-8")
+                                             encoding="utf-8", newline="\n")
     print(json.dumps({k: report[k] for k in ("units", "records", "status_counts", "explanatory_note_items",
                                              "amendment_actions")}, ensure_ascii=False))
     return 0

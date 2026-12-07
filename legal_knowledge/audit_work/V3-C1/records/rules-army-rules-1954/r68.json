@@ -1,0 +1,279 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r68",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "68",
+  "number_as_printed": "68.",
+  "heading": "Revision.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 74,
+  "text": "(1)\nWhere the finding is sent back for revision under section 160, the court shall re-\nassemble in open court, the revision order shall be read, and if the court is directed to take\nfresh evidence, such evidence shall also be taken in open court.\n\n(2)\nExcept where the court is directed to take fresh evidence, no fresh evidence shall be\nadduced.\n\n(3)\nThe court may, on a request from the prosecutor, in the interest of justice, allow a\nwitness to be called or re-called for the purpose of rebutting any material statement made\nby a witness for the defence during revision.\n\n[[page 113]]\n(4)\nAfter the revision order has been read in open court, whether the revision is of\nfinding or sentence and the evidence, if any, in accordance with sub-rule (1), (2) and (3) has\nbeen taken, the prosecutor and the accused shall be given a further opportunity to address\nthe court in the order as laid down in rule 59.  If necessary, the judge-advocate, if any, may\nsum up the (additional) evidence and advise the court upon the law relating to the case.  The\ncourt shall then deliberate on its finding or the sentence, as the case may be, in closed court.\n\n(5)\nWhere the finding is sent back for revision and the court does not adhere to its\nformer finding, it shall revoke the finding and sentence, and record the new finding, in the\nmanner laid down in rule 62, and if such new finding involves a sentence, pass sentence\nafresh, after complying with rule 64.\n\n6.\nWhere the sentence alone is sent back for revision, the court shall not revise the\nfinding.\n\n7.\nAfter the revision, the presiding officer shall date and sign the decision of the court,\nand the proceedings, upon being signed by the judge-advocate, if any, shall at once be\ntransmitted for confirmation.",
+  "record_source": "compilation",
+  "text_normalised": "(1) Where the finding is sent back for revision under section 160, the court shall re-assemble in open court, the revision order shall be read, and if the court is directed to take fresh evidence, such evidence shall also be taken in open court. (2) Except where the court is directed to take fresh evidence, no fresh evidence shall be adduced. (3) The court may, on a request from the prosecutor, in the interest of justice, allow a witness to be called or re-called for the purpose of rebutting any material statement made by a witness for the defence during revision. (4) After the revision order has been read in open court, whether the revision is of finding or sentence and the evidence, if any, in accordance with sub-rule (1), (2) and (3) has been taken, the prosecutor and the accused shall be given a further opportunity to address the court in the order as laid down in rule 59. If necessary, the judge-advocate, if any, may sum up the (additional) evidence and advise the court upon the law relating to the case. The court shall then deliberate on its finding or the sentence, as the case may be, in closed court. (5) Where the finding is sent back for revision and the court does not adhere to its former finding, it shall revoke the finding and sentence, and record the new finding, in the manner laid down in rule 62, and if such new finding involves a sentence, pass sentence afresh, after complying with rule 64. 6. Where the sentence alone is sent back for revision, the court shall not revise the finding. 7. After the revision, the presiding officer shall date and sign the decision of the court, and the proceedings, upon being signed by the judge-advocate, if any, shall at once be transmitted for confirmation.",
+  "clauses": [
+    {
+      "address": "r68(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 246,
+      "source_char_start": 193220,
+      "source_char_end": 193466,
+      "text_normalised": "(1) Where the finding is sent back for revision under section 160, the court shall re-assemble in open court, the revision order shall be read, and if the court is directed to take fresh evidence, such evidence shall also be taken in open court.",
+      "hyphen_joins": 1
+    },
+    {
+      "address": "r68(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 248,
+      "rel_end": 346,
+      "source_char_start": 193468,
+      "source_char_end": 193566,
+      "text_normalised": "(2) Except where the court is directed to take fresh evidence, no fresh evidence shall be adduced.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r68(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 348,
+      "rel_end": 573,
+      "source_char_start": 193568,
+      "source_char_end": 193793,
+      "text_normalised": "(3) The court may, on a request from the prosecutor, in the interest of justice, allow a witness to be called or re-called for the purpose of rebutting any material statement made by a witness for the defence during revision.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r68(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 588,
+      "rel_end": 1144,
+      "source_char_start": 193808,
+      "source_char_end": 194364,
+      "text_normalised": "(4) After the revision order has been read in open court, whether the revision is of finding or sentence and the evidence, if any, in accordance with sub-rule (1), (2) and (3) has been taken, the prosecutor and the accused shall be given a further opportunity to address the court in the order as laid down in rule 59. If necessary, the judge-advocate, if any, may sum up the (additional) evidence and advise the court upon the law relating to the case. The court shall then deliberate on its finding or the sentence, as the case may be, in closed court.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r68(5)",
+      "kind": "subrule",
+      "label_as_printed": "(5)",
+      "level": 1,
+      "rel_start": 1146,
+      "rel_end": 1755,
+      "source_char_start": 194366,
+      "source_char_end": 194975,
+      "text_normalised": "(5) Where the finding is sent back for revision and the court does not adhere to its former finding, it shall revoke the finding and sentence, and record the new finding, in the manner laid down in rule 62, and if such new finding involves a sentence, pass sentence afresh, after complying with rule 64. 6. Where the sentence alone is sent back for revision, the court shall not revise the finding. 7. After the revision, the presiding officer shall date and sign the decision of the court, and the proceedings, upon being signed by the judge-advocate, if any, shall at once be transmitted for confirmation.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 112,
+  "page_end": 115,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "Under the military law in force, a finding of acquittal can be revised and the accused\nfound guilty and sentenced, a sentence can be increased on revision, the fresh evidence can\n(if so ordered) be taken on revision.",
+      "page": 113,
+      "caption_printed": true,
+      "source_char_start": 194987,
+      "source_char_end": 195203,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "A court cannot be re-assembled more than once for revision, whether of finding or\nof sentence.",
+      "page": 113,
+      "caption_printed": true,
+      "source_char_start": 195208,
+      "source_char_end": 195302,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "The object of revision will generally be to cure defects in the finding or sentence, or\nboth.  The confirming officer, however, by partial confirmation or by exercising his powers\nunder AR 72(1)  or 73 can often correct mistakes made by the court, and thus obviate the\ninconvenience of re-assembling the court for revision.",
+      "page": 113,
+      "caption_printed": true,
+      "source_char_start": 195307,
+      "source_char_end": 195630,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "If the sentence originally awarded by the court is wholly illegal, e.g., a sentence of\nrigorous imprisonment awarded to a WO by a DCM, or a sentence of reduction to ranks\nawarded to a lance-naik, or a sentence of confinement to lines awarded to a sepoy, it is null\n(see note 2 to AR 73), and the court, on revision, may award any legal sentence; in such a\ncase the confirming officer cannot pass a valid sentence; but see AA.s. 163 for alteration of\nsentence after confirmation.",
+      "page": 114,
+      "caption_printed": true,
+      "source_char_start": 195648,
+      "source_char_end": 196126,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "Where a special finding should have been recorded under AA.s. 139 or AR 62(4), the\nfinding should be sent back for revision.  A confirming officer cannot substitute a special\nfinding on any charge for the court’s finding; but see AA.s. 163 for substitution or a finding\nafter confirmation.",
+      "page": 114,
+      "caption_printed": true,
+      "source_char_start": 196132,
+      "source_char_end": 196421,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "6",
+      "text": "If a court brings in a finding of “not guilty” against the weight of evidence, the court\nmay be re-assembled and the confirming officer may give his views on the evidence,\ndirecting the attention of the court to any special points which it appears to have failed to\nappreciate.",
+      "page": 114,
+      "caption_printed": true,
+      "source_char_start": 196426,
+      "source_char_end": 196703,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "7",
+      "text": "A finding of insanity may also be sent back for revision.",
+      "page": 114,
+      "caption_printed": true,
+      "source_char_start": 196708,
+      "source_char_end": 196765,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "8",
+      "text": "A confirming officer cannot sent back part of a finding or sentence: if he thinks that a\npart only requires revision, he must return the whole, pointing out the part which, in his\nopinion, requires revision.",
+      "page": 114,
+      "caption_printed": true,
+      "source_char_start": 196770,
+      "source_char_end": 196977,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "9",
+      "text": "The court should be re-assembled as soon as practicable.  If the court upon re-\nassembly is reduced, by death or otherwise, below the legal minimum [see AA.s. 160(2) and\n(3)], it cannot proceed with the revision, and the proceedings must be returned to the\nconfirming authority.  In such cases, as no revision has taken place, the original finding and\nsentence will stand and will be dealt with by the confirming authority.",
+      "page": 114,
+      "caption_printed": true,
+      "source_char_start": 196982,
+      "source_char_end": 197405,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "10",
+      "text": "Under AA.s. 167, the term of imprisonment commences on the date of the original\nsentence.  Also see notes to AA.s. 167.",
+      "page": 114,
+      "caption_printed": true,
+      "source_char_start": 197411,
+      "source_char_end": 197530,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "11",
+      "text": "Where the finding is sent back for revision and the court adheres to the finding, it\ncan nevertheless revise the sentence.",
+      "page": 114,
+      "caption_printed": true,
+      "source_char_start": 197536,
+      "source_char_end": 197658,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "12",
+      "text": "If the revised finding is an acquittal or a finding of insanity, no sentence is involved.\nIf a court, on revision, revokes its original finding on any charge, the original sentence, if any,\nautomatically falls to the ground, and, if the revised finding entails a sentence, the court\nmust pass sentence afresh; if the court omits to do so, the accused is not legally under any\nsentence and the confirming officer may return the proceedings with directions to the court\nto complete the revision and pass sentence.  This will not be a second revision, which is\nprohibited by AA.s. 160(1).",
+      "page": 115,
+      "caption_printed": true,
+      "source_char_start": 197677,
+      "source_char_end": 198262,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "13",
+      "text": "If the original finding was acquittal and the revised finding is “Guilty”, the court will\n(whether ordered to take fresh evidence or not) proceed as directed by AR 64.  The evidence\nreferred to in sub-rule (1) is evidence of the facts relating to the charge, and must not be\ntaken on revision unless specially ordered AA.s. 160(1).",
+      "page": 115,
+      "caption_printed": true,
+      "source_char_start": 198268,
+      "source_char_end": 198599,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Confirmation and Revision"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 193220,
+    "text_char_end": 194975,
+    "unit_char_start": 193205,
+    "unit_char_end": 198599,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

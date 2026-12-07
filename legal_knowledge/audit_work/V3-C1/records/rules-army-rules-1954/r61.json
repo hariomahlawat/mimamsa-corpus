@@ -1,0 +1,177 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r61",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "61",
+  "number_as_printed": "61.",
+  "heading": "Consideration of finding.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 67,
+  "text": "(1)\nThe court shall deliberate on its finding in closed court in the presence of the judge-\nadvocate.\n\n(2).\nThe opinion of each member of the court as to the finding shall be given by word of\nmouth on charge separately.",
+  "record_source": "compilation",
+  "text_normalised": "(1) The court shall deliberate on its finding in closed court in the presence of the judge-advocate. (2). The opinion of each member of the court as to the finding shall be given by word of mouth on charge separately.",
+  "clauses": [
+    {
+      "address": "r61(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 101,
+      "source_char_start": 172695,
+      "source_char_end": 172796,
+      "text_normalised": "(1) The court shall deliberate on its finding in closed court in the presence of the judge-advocate.",
+      "hyphen_joins": 1
+    },
+    {
+      "address": "r61(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 103,
+      "rel_end": 219,
+      "source_char_start": 172798,
+      "source_char_end": 172914,
+      "text_normalised": "(2). The opinion of each member of the court as to the finding shall be given by word of mouth on charge separately.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 102,
+  "page_end": 103,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "For sitting in closed court see AR 80.",
+      "page": 102,
+      "caption_printed": true,
+      "source_char_start": 172927,
+      "source_char_end": 172965,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "The presiding officer should initiate the deliberations of the court by a statement of\nthe questions to be considered and the order in which they should be considered.  If, for\nexample, the charge is laid under AA.s. 41 (2), he will ask the members to discuss the bearing\nof the evidence upon the following questions:\n\n(a)\nwas a command given?  (b)\nwas it a lawful command : (c)  was it given\nby the superior officer of the accused?  (d)  was it disobeyed by the accused?  (e)  did\nthe accused know that the person giving the order was his superior officer?\n\nSimilarly, where the charge laid is under AA.s. 63, the questions to be considered\nshould be:\n\n(a)\nhave the facts alleged in the particulars of the charge been proved in\nevidence?  if they have,\n\n[[page 103]]\n(b)\ndo such facts amount to an act (or omission) prejudicial to good order and\nmilitary discipline?",
+      "page": 102,
+      "caption_printed": true,
+      "source_char_start": 172970,
+      "source_char_end": 173837,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "If the court is doubtful whether the actual offence charged is proved or whether the\nparticulars of the charge have been satisfactorily established in evidence, they must consider\ntheir powers of making a special finding, either under AA.s. 139 or under AR 62 (4).",
+      "page": 103,
+      "caption_printed": true,
+      "source_char_start": 173842,
+      "source_char_end": 174106,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "The members of courts-martial must remember that (a) it is a fundamental maxim of\nlaw  that an accused person is presumed to be innocent until he has been proved to be\nguilty, and (b) that their finding must be based upon the evidence given before them.  See\nAR 45 for form of oath/affirmation for members.  It should be remembered that the accused\ncannot give evidence on oath, and therefore any statement made by him must be carefully\nconsidered.  Though not given an oath and subject to the fact of cross-examination, it will\noften be of value, particularly if\n\nit is in any respect corroborated by evidence from other sources (see note 4 to AR 58).",
+      "page": 103,
+      "caption_printed": true,
+      "source_char_start": 174111,
+      "source_char_end": 174763,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "At any time before the finding has been arrived at the court may be reopened to\nenable a witness to be called or recalled and examined by it through the presiding officer or\nJA : see AR 143(4).",
+      "page": 103,
+      "caption_printed": true,
+      "source_char_start": 174768,
+      "source_char_end": 174961,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "6",
+      "text": "As to form and record of finding, see AR 62.",
+      "page": 103,
+      "caption_printed": true,
+      "source_char_start": 174966,
+      "source_char_end": 175010,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "7",
+      "text": "The opinion of members must be given orally.  As to taking opinions see AR 87 and\nnotes thereto.",
+      "page": 103,
+      "caption_printed": true,
+      "source_char_start": 175015,
+      "source_char_end": 175111,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Finding and sentence"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 172695,
+    "text_char_end": 172914,
+    "unit_char_start": 172664,
+    "unit_char_end": 175111,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

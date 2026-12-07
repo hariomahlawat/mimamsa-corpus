@@ -1,0 +1,74 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r178",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "178",
+  "number_as_printed": "178.",
+  "heading": "Members of Court not to be Sworn or Affirmed.",
+  "chapter": {
+    "number": "VI",
+    "title": "COURTS OF INQUIRY"
+  },
+  "order": 188,
+  "text": "The members of the court shall not be\nsworn or affirmed, but when the court is a court of inquiry on recovered prisoners of war, the\nmembers shall make the following declaration-\n\n“I do declare upon my honour that I will duly and impartially inquire into and give\nmy opinion as to the circumstances in which …………………….. become a prisoner or war,\naccording to the true spirit and meaning of the regulations of the regular Army; and I do\nfurther declare, upon my honour that I will not on my account, or at any time disclose or\ndiscover my own vote or opinion or that of any particular member of the court, unless\nrequired to do so by competent authority”.",
+  "record_source": "compilation",
+  "text_normalised": "The members of the court shall not be sworn or affirmed, but when the court is a court of inquiry on recovered prisoners of war, the members shall make the following declaration- “I do declare upon my honour that I will duly and impartially inquire into and give my opinion as to the circumstances in which …………………….. become a prisoner or war, according to the true spirit and meaning of the regulations of the regular Army; and I do further declare, upon my honour that I will not on my account, or at any time disclose or discover my own vote or opinion or that of any particular member of the court, unless required to do so by competent authority”.",
+  "clauses": [],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 195,
+  "page_end": 195,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": null,
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 345078,
+    "text_char_end": 345731,
+    "unit_char_start": 345025,
+    "unit_char_end": 345731,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r51",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "51",
+  "number_as_printed": "51.",
+  "heading": "Special plea to the jurisdiction.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 56,
+  "text": "(1)\nThe accused, before pleading to a charge, may offer a special plea to the general\njurisdiction of the court, and if he does so, and the court consider that anything stated in\nsuch plea shows that the court has no jurisdiction it shall receive any evidence offered in\nsupport, together with any evidence officered by the prosecutor in disproof or qualification\nthereof, and any address by or on behalf of the accused and reply by the prosecutor in\nreference thereto.\n\n(2)\nIf the court overrules the special plea, it shall proceed with the trial.\n\n(3)\nIf the court allows the special plea, it shall record its decision and the reasons for it,\nand report it to the convening authority and adjourn; such decision shall not require any\nconfirmation, and the convening authority shall either forthwith convene another court for\nthe trial of the accused, or order the accused to be released.\n\n(4)\nIf the court is in doubt as to the validity of the plea, it may refer the matter to the\nconvening authority, and may adjourn for that purpose or may record a special decision with\nrespect to such plea, and proceed with the trial.",
+  "record_source": "compilation",
+  "text_normalised": "(1) The accused, before pleading to a charge, may offer a special plea to the general jurisdiction of the court, and if he does so, and the court consider that anything stated in such plea shows that the court has no jurisdiction it shall receive any evidence offered in support, together with any evidence officered by the prosecutor in disproof or qualification thereof, and any address by or on behalf of the accused and reply by the prosecutor in reference thereto. (2) If the court overrules the special plea, it shall proceed with the trial. (3) If the court allows the special plea, it shall record its decision and the reasons for it, and report it to the convening authority and adjourn; such decision shall not require any confirmation, and the convening authority shall either forthwith convene another court for the trial of the accused, or order the accused to be released. (4) If the court is in doubt as to the validity of the plea, it may refer the matter to the convening authority, and may adjourn for that purpose or may record a special decision with respect to such plea, and proceed with the trial.",
+  "clauses": [
+    {
+      "address": "r51(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 469,
+      "source_char_start": 139609,
+      "source_char_end": 140078,
+      "text_normalised": "(1) The accused, before pleading to a charge, may offer a special plea to the general jurisdiction of the court, and if he does so, and the court consider that anything stated in such plea shows that the court has no jurisdiction it shall receive any evidence offered in support, together with any evidence officered by the prosecutor in disproof or qualification thereof, and any address by or on behalf of the accused and reply by the prosecutor in reference thereto.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r51(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 471,
+      "rel_end": 548,
+      "source_char_start": 140080,
+      "source_char_end": 140157,
+      "text_normalised": "(2) If the court overrules the special plea, it shall proceed with the trial.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r51(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 550,
+      "rel_end": 888,
+      "source_char_start": 140159,
+      "source_char_end": 140497,
+      "text_normalised": "(3) If the court allows the special plea, it shall record its decision and the reasons for it, and report it to the convening authority and adjourn; such decision shall not require any confirmation, and the convening authority shall either forthwith convene another court for the trial of the accused, or order the accused to be released.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r51(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 890,
+      "rel_end": 1123,
+      "source_char_start": 140499,
+      "source_char_end": 140732,
+      "text_normalised": "(4) If the court is in doubt as to the validity of the plea, it may refer the matter to the convening authority, and may adjourn for that purpose or may record a special decision with respect to such plea, and proceed with the trial.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 84,
+  "page_end": 85,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "A plea to the general jurisdiction, that is, to the right of the court generally to try the\naccused on any charge at all, is here kept distinct from any plea which relates only to the\nparticular charge on which the accused is brought before the court.  Under the former he\nmay plead, for example, that the court is improperly constituted in respect of the members,\nor that he is not amenable to the court, either as not being subject to AA or not subject to\nthat description of the court; as for instance in the case of a JCO being brought for trial\nbefore a DCM.",
+      "page": 85,
+      "caption_printed": true,
+      "source_char_start": 140756,
+      "source_char_end": 141319,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "A plea relating to the particular charge, and raising the defence of previous\nconviction or acquittal by a court-martial or criminal court, summary punishment by the CO,\npardon of the offence or its condonation by the deliberate act of some superior authority or\nof the lapse of more than three years since the date of the offence (AA.s. 122) will be raised\nbyway of plea in bar of trial, under AR 53.",
+      "page": 85,
+      "caption_printed": true,
+      "source_char_start": 141325,
+      "source_char_end": 141726,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "Evidence must be taken on oath or affirmation.",
+      "page": 85,
+      "caption_printed": true,
+      "source_char_start": 141731,
+      "source_char_end": 141777,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "The confirmation of the finding, after a plea to the jurisdiction has been overruled,\nwill have the effect of confirming the decision of the court in overruling the plea.  If,\nhowever, the confirming officer is of opinion that the plea is valid and should have been\nallowed, he must refuse to confirm the finding of the court and another court may legally be\nconvened.",
+      "page": 85,
+      "caption_printed": true,
+      "source_char_start": 141782,
+      "source_char_end": 142150,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "If the court allows the plea, the decision of the court cannot be over-ruled, but\nanother court may legally be convened.",
+      "page": 85,
+      "caption_printed": true,
+      "source_char_start": 142155,
+      "source_char_end": 142275,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "6",
+      "text": "If a special plea to the jurisdiction is raised, e.g., on the ground that the accused is\nnot subject to AA, and the court is in doubt as to the validity of the plea, it may record a\nspecial decision to that effect, and state that it has nevertheless decided to proceed with the\ntrial.  This procedure, in effect, transfers the decision as to the validity of the plea to the\nconfirming officer, who should act as if the plea has been over-ruled.",
+      "page": 85,
+      "caption_printed": true,
+      "source_char_start": 142280,
+      "source_char_end": 142724,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Prosecution, Defence and Summing-up"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 139609,
+    "text_char_end": 140732,
+    "unit_char_start": 139570,
+    "unit_char_end": 142724,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

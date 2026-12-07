@@ -1,0 +1,134 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r109",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "109",
+  "number_as_printed": "109.",
+  "heading": "Swearing or affirming of court and interpreter.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 116,
+  "text": "(1)  The court shall make oath or\naffirmation in one of the following forms or in such other form to the same purport as may be\naccording to its religion or otherwise binding on its conscience.\n\nForm of Oath\n\n[[page 149]]\n“I …………………………… swear by Almighty God that I will well and truly try the accused (or\naccused persons) before the court according to the evidence, and that I will duly administer justice\naccording to the Army Act without partiality, favour or affection; and if any doubt shall arise, then,\naccording to my conscience, the best of my understanding and the custom of war in the like cases”.\n\nForm of Affirmation\n\n“I ………………………………. do solemnly, sincerely and truly declare and affirm that I will well\nand truly try the accused (or accused persons) before the court according to the evidence, and that I\nwill duly administer justice according to the Army Act without partiality, favour or affection; and if\nany doubt shall arise, then according to my conscience the best of my understanding, and the\ncustom of war in the like cases”.\n\n(2)\nAfter which the court, or some person empowered by it, shall administer to the\ninterpreter (if any), an oath or affirmation in one of the following forms, or in such other\nform to the same purport as the court ascertains to be according to his religion or otherwise\nbinding on his conscience.\n\nForm of Oath\n\n“I…………………………….. swear by Almighty God that I will faithfully interpret and\ntranslate, as I shall be required to do, touching the matter before this court-martial.\n\nForm of Affirmation\n\n“I ……………………………. solemnly, sincerely and truly declare and affirm that I will\nfaithfully interpret and translate, as I shall be required to do, touching the matter before this\ncourt-martial.\n\n(3)\nAfter the oaths and affirmations have been administered, all witnesses shall\nwithdraw from the court.",
+  "record_source": "compilation",
+  "text_normalised": "(1) The court shall make oath or affirmation in one of the following forms or in such other form to the same purport as may be according to its religion or otherwise binding on its conscience. Form of Oath “I …………………………… swear by Almighty God that I will well and truly try the accused (or accused persons) before the court according to the evidence, and that I will duly administer justice according to the Army Act without partiality, favour or affection; and if any doubt shall arise, then, according to my conscience, the best of my understanding and the custom of war in the like cases”. Form of Affirmation “I ………………………………. do solemnly, sincerely and truly declare and affirm that I will well and truly try the accused (or accused persons) before the court according to the evidence, and that I will duly administer justice according to the Army Act without partiality, favour or affection; and if any doubt shall arise, then according to my conscience the best of my understanding, and the custom of war in the like cases”. (2) After which the court, or some person empowered by it, shall administer to the interpreter (if any), an oath or affirmation in one of the following forms, or in such other form to the same purport as the court ascertains to be according to his religion or otherwise binding on his conscience. Form of Oath “I…………………………….. swear by Almighty God that I will faithfully interpret and translate, as I shall be required to do, touching the matter before this court-martial. Form of Affirmation “I ……………………………. solemnly, sincerely and truly declare and affirm that I will faithfully interpret and translate, as I shall be required to do, touching the matter before this court-martial. (3) After the oaths and affirmations have been administered, all witnesses shall withdraw from the court.",
+  "clauses": [
+    {
+      "address": "r109(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 1048,
+      "source_char_start": 260061,
+      "source_char_end": 261109,
+      "text_normalised": "(1) The court shall make oath or affirmation in one of the following forms or in such other form to the same purport as may be according to its religion or otherwise binding on its conscience. Form of Oath “I …………………………… swear by Almighty God that I will well and truly try the accused (or accused persons) before the court according to the evidence, and that I will duly administer justice according to the Army Act without partiality, favour or affection; and if any doubt shall arise, then, according to my conscience, the best of my understanding and the custom of war in the like cases”. Form of Affirmation “I ………………………………. do solemnly, sincerely and truly declare and affirm that I will well and truly try the accused (or accused persons) before the court according to the evidence, and that I will duly administer justice according to the Army Act without partiality, favour or affection; and if any doubt shall arise, then according to my conscience the best of my understanding, and the custom of war in the like cases”.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r109(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 1050,
+      "rel_end": 1736,
+      "source_char_start": 261111,
+      "source_char_end": 261797,
+      "text_normalised": "(2) After which the court, or some person empowered by it, shall administer to the interpreter (if any), an oath or affirmation in one of the following forms, or in such other form to the same purport as the court ascertains to be according to his religion or otherwise binding on his conscience. Form of Oath “I…………………………….. swear by Almighty God that I will faithfully interpret and translate, as I shall be required to do, touching the matter before this court-martial. Form of Affirmation “I ……………………………. solemnly, sincerely and truly declare and affirm that I will faithfully interpret and translate, as I shall be required to do, touching the matter before this court-martial.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r109(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 1738,
+      "rel_end": 1843,
+      "source_char_start": 261799,
+      "source_char_end": 261904,
+      "text_normalised": "(3) After the oaths and affirmations have been administered, all witnesses shall withdraw from the court.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 148,
+  "page_end": 150,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "See notes to AR 45 and 47 which apply mutatis mutandis to the oaths and\naffirmations referred to in this rule.",
+      "page": 150,
+      "caption_printed": true,
+      "source_char_start": 261929,
+      "source_char_end": 262039,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "The “court” is the officer holding the trial.  Two other officers of JCOs or one of\neither must attend the trial, but they do not form part of the court and are not as such\nsworn or affirmed; see AA.s. 116 (2).",
+      "page": 150,
+      "caption_printed": true,
+      "source_char_start": 262044,
+      "source_char_end": 262254,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 3 – SUMMARY COURTS-MARTIAL",
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 260061,
+    "text_char_end": 261904,
+    "unit_char_start": 260007,
+    "unit_char_end": 262254,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}
