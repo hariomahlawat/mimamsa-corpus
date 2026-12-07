@@ -531,6 +531,10 @@ def cmd_upload(a) -> int:
         # receipts never travel loose: upload the physical list (non-receipt files + the transport archive and lists)
         if (plan_.get("parent_tree") or {}).get("kind") != "live":
             raise SystemExit("the plan's parent tree is not a live `tree` listing; re-plan with --parent-tree-kind live")
+        # run as a script under `python -I`, this folder is not on sys.path, and hf_receipts_transport imports this
+        # module by name: alias the running module so it sees this run's selected batch, not a fresh default copy
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        sys.modules.setdefault("hf_branch_write", sys.modules[__name__])
         import hf_receipts_transport as hrt
         if not BATCHES[BATCH_ID].get("generation_only"):
             raise SystemExit("transport upload through this command is for generation-only batches")
