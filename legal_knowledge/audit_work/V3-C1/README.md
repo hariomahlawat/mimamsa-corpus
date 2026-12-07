@@ -10,6 +10,7 @@
 | `BUILD_REPORT.json` | Counts, chapters, group headings, anomalies, manual-index coverage. |
 | `manual_provision_rule_ids.json` | The 212 `r.*` ids of the manual provision index (ids only), from `V3-FABLE/M_manual/PROVISION_EVIDENCE_STATES.csv` at e9c5777f. |
 | `no_record_reasons.json` | Recorded reason for each indexed rule without a record. |
+| `PROPOSED_INSTRUMENT_LINKS.json` | Candidate links from the instruments cited in the records to doc_ids in the Stream A route A register (read-only, `claude/v3-streamA-exec` @ cce3ed25). Review candidates; `by_doc_id` stays null. |
 | `uncaptioned_notes.json` | Reviewed list (offsets only) of notes printed without a NOTES caption. |
 | `tests/test_v3_c1_army_rule_records.py` | Synthetic logic tests, schema tests, committed-evidence tests; real-record acceptance when `MIMAMSA_C1_RECORDS_DIR` (and `MIMAMSA_C1_HELD_TEXT`) are set. |
 
@@ -36,6 +37,6 @@ python -I legal_knowledge/audit_work/V3-C1/build_army_rule_records.py --pdf <hel
 4. **r.27**: an Army HQ ORDER (1987) under r.27(3) printed after the rule is held in `appended_material`, not rule text.
 5. **r.59A**: no record; chain register says inserted 1982, omitted 1993. Whether to add a gazette-sourced omitted record is open.
 6. r.55's heading wraps onto a bold "52." line; kept as heading text (reported as out-of-sequence number).
-7. Status is the compilation's state (read 2026-11-21), not verified to the present. Omission instrument "SRO 17(E)/1993" is not resolved to a doc_id.
+7. Status is the compilation's state (read 2026-11-21), not verified to the present. The cited instruments are not resolved in the records; `PROPOSED_INSTRUMENT_LINKS.json` proposes S.R.O. 17(E)/1993, 188/1979 and 116/1965 against Stream A's staged notifications. E-7/1960 is not in that register.
 
 No source was downloaded; nothing written to Hugging Face or to any corpus directory.
