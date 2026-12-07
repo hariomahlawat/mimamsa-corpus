@@ -112,8 +112,11 @@ def _totals(rows: list[dict]) -> dict:
             "text_bytes": sum(r["text_bytes"] for r in rows), "meta_bytes": sum(r["meta_bytes"] for r in rows)}
 
 
-def classify(canon: PinnedRepo, *, register, v7_shas: set[str]) -> tuple[list[dict], dict]:
-    """One row per canonical document (base manifest + additions), with its decision and aggregates-only facts."""
+def classify(canon: PinnedRepo, *, register, v7_shas: set[str], read_additions: bool = False) -> tuple[list[dict], dict]:
+    """One row per canonical document (base manifest + additions), with its decision and aggregates-only facts.
+    read_additions: the adapter reads pinned manifest additions (real_corpus.canonical_rows, fetch plan
+    canonical.manifest_additions), so additions-only documents are classified by the same rules; off by default so a
+    population computed before the extension reproduces unchanged."""
     base = _csv(canon.read("data/manifest.csv"))
     raw_rows = {r["sha256"]: r for r in _csv(canon.read("data/raw_manifest.csv"))}
     adds, add_raw = [], {}
@@ -147,7 +150,7 @@ def classify(canon: PinnedRepo, *, register, v7_shas: set[str]) -> tuple[list[di
         pc = (meta or {}).get("page_count")
         if register.is_restricted(sha256=sha, doc_id=did, path=raw):
             row["decision"] = "EXCLUDED_RESTRICTED"
-        elif did not in base_ids:
+        elif did not in base_ids and not read_additions:
             row["decision"] = "UNRESOLVED_ADDITION_NOT_READ_BY_ADAPTER"
         elif meta is None or meta.get("sha256") != sha or not raw:
             row["decision"] = "NOT_ELIGIBLE_META_MANIFEST_DISAGREE"
@@ -296,7 +299,8 @@ def compare_samples(rows: list[dict], revision: str) -> dict:
 
 
 def dry_run(*, cache_root: Path, revision: str | None = None, repo: str = CANONICAL_REPO, register=None, transfer=None,
-            lister=None, opener=None, refs=None, plan_path: Path = DEFAULT_PLAN, now: str | None = None) -> dict:
+            lister=None, opener=None, refs=None, plan_path: Path = DEFAULT_PLAN, now: str | None = None,
+            read_additions: bool = False) -> dict:
     from mimamsa_contract.restricted import load_register
     from .hf_fetch import FetchStats, Transfer
     register = register or load_register()
@@ -315,7 +319,9 @@ def dry_run(*, cache_root: Path, revision: str | None = None, repo: str = CANONI
     overlay = sorted(p for p in canon.list_prefix("data/meta_ocr") if p.endswith(".json"))
     fetch_metadata(canon, ["data/manifest.csv", "data/raw_manifest.csv"] + adds + metas + overlay, register)
     v7, v7info = v7_shas_at(cache_root, plan_path, register=register, transfer=transfer, lister=lister, opener=opener, stats=stats)
-    rows, facts = classify(canon, register=register, v7_shas=v7)
+    rows, facts = classify(canon, register=register, v7_shas=v7, read_additions=read_additions)
+    if read_additions:   # recorded only when set, so a default run's output is unchanged
+        facts["additions_read_by_adapter"] = True
     elig = [r for r in rows if r["decision"] == "ELIGIBLE"]
     named = [r for r in rows if "doc_id" in r]
     total = _totals(named) | {"documents": len(rows)}

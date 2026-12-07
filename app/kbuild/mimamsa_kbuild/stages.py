@@ -148,6 +148,36 @@ def _mirror_sources(ctx: BuildContext) -> tuple[list, dict, dict]:
     return hf_out, listing, blobs
 
 
+def _transported_receipts(repo, t: dict, base: str, register, stats) -> dict[str, dict]:
+    """Receipts of one producer generation from its pinned transport archive (receipts_transport, fail closed).
+    Returns {canonical HF receipt path: {sha256, bytes}} with every receipt placed in the content-addressed cache, plus
+    the archive and receipt list themselves (recorded in the inventory as fetched files)."""
+    from . import receipts_transport as rt
+    pins = {t["archive_path"]: t["archive_sha256"], t["receipt_list_path"]: t["receipt_list_sha256"]}
+    got = repo.fetch(sorted(pins), expected_sha256=pins, register=register)
+    if set(got) != set(pins):
+        rt._refuse("receipts archive or receipt list not fetched (absent or restricted)")
+    expected = rt.parse_receipt_list(repo.read(t["receipt_list_path"]), base)
+    if len(expected) != t["receipt_count"]:
+        rt._refuse("receipt list count differs from the pinned receipt_count")
+    receipts = rt.read_archive(repo.read(t["archive_path"]), expected, t["archive_sha256"])
+    loose_paths = repo.list_prefix(f"{base}registers/receipts")
+    tree = repo.tree(loose_paths)
+    if set(tree) != set(loose_paths):
+        rt._refuse("a loose receipt listed at the pinned revision has no tree entry")
+    rt.check_loose(tree, receipts, base)
+    out = dict(got)
+    for name, data in receipts.items():
+        sha = expected[name][0]
+        dst = repo.cas_path(sha)
+        if not (dst.is_file() and sha256_file(dst) == sha):
+            write_bytes(dst, data)
+        out[base + name] = {"sha256": sha, "bytes": len(data)}
+    stats.log.append({"path": t["archive_path"], "status": "RECEIPTS_TRANSPORT", "bytes": 0, "receipts": len(receipts),
+                      "loose_copies_checked": len(loose_paths)})
+    return out
+
+
 def _real_sources(ctx: BuildContext, plan: dict, *, offline: bool) -> tuple[list, dict, dict, dict]:
     """Fetch (or, offline, re-read from the verified cache) everything the pinned plan and the producer-generation
     pins name. Returns (hf_out, listing, blobs, layout)."""
@@ -168,7 +198,9 @@ def _real_sources(ctx: BuildContext, plan: dict, *, offline: bool) -> tuple[list
         ({"lister": ctx.hf_transport[0], "opener": ctx.hf_transport[1]} if ctx.hf_transport else {})
     got = real_corpus.fetch_sources(plan, cache_root=ctx.hf_cache, register=register, transfer=transfer, stats=stats, **kw)
     # producer generations at pinned revisions: GENERATION.json, every declared file, and the receipt artefacts the
-    # pinned tree lists under <generation dir>/registers/receipts/ (fetched by the paths GENERATION.json implies)
+    # pinned tree lists under <generation dir>/registers/receipts/ (fetched by the paths GENERATION.json implies), or,
+    # when the fetch plan pins a receipts transport for the generation, the receipts read from its archive
+    transports = {t["corpus_generation_id"]: t for t in plan.get("producer_generation_transport") or []}
     for g in ctx.spec["inputs"]["producer_generations"]:
         repo = PinnedRepo(g["hf_repo"], g["hf_revision"], ctx.hf_cache, transfer=transfer, stats=stats, **kw)
         files = got["hf"].setdefault((g["hf_repo"], g["hf_revision"]), {})
@@ -179,7 +211,11 @@ def _real_sources(ctx: BuildContext, plan: dict, *, offline: bool) -> tuple[list
         base = g["path"].rsplit("/", 1)[0] + "/" if "/" in g["path"] else ""
         files.update(repo.fetch([base + f["path"] for f in man.get("files", [])], register=register,
                                 expected_sha256={base + f["path"]: f["sha256"] for f in man.get("files", [])}))
-        files.update(repo.fetch(repo.list_prefix(f"{base}registers/receipts"), register=register))
+        t = transports.get(g["corpus_generation_id"])
+        if t is None:
+            files.update(repo.fetch(repo.list_prefix(f"{base}registers/receipts"), register=register))
+        else:
+            files.update(_transported_receipts(repo, t, base, register, stats))
     blobs: dict[str, Path] = {}
     hf_out, listing = [], {}
     purposes = {(h["repo"], h["revision"]): h["purpose"] for h in ctx.spec["inputs"]["hf"]}

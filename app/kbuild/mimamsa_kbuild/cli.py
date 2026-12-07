@@ -202,7 +202,7 @@ def _real_corpus(a) -> int:
 
     from .population import dry_run, render_markdown
     try:
-        res = dry_run(cache_root=a.hf_cache.resolve(), revision=a.revision,
+        res = dry_run(cache_root=a.hf_cache.resolve(), revision=a.revision, read_additions=a.read_additions,
                       now=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     except BuildRefused as exc:
         print(json.dumps({"outcome": "REFUSED", **exc.as_dict()}, indent=1), file=sys.stderr)
@@ -270,6 +270,8 @@ def main(argv=None) -> int:
     rc.add_argument("--dry-run", action="store_true", help="required: only the dry run is implemented here (a build uses `build --spec`)")
     rc.add_argument("--hf-cache", type=Path, required=True)
     rc.add_argument("--revision", help="a 40-hex commit id; default: resolve the dataset's main branch once and record it")
+    rc.add_argument("--read-additions", action="store_true",
+                    help="classify additions-only documents by the same rules (the adapter reads pinned manifest additions)")
     rc.add_argument("--out-json", type=Path, required=True)
     rc.add_argument("--out-md", type=Path)
     a = ap.parse_args(argv)

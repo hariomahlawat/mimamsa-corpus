@@ -40,6 +40,11 @@ def main() -> int:
     ap.add_argument("--pin-record", type=Path, help="JSON object recorded verbatim in the plan as canonical.pin_record")
     ap.add_argument("--extra-doc-ids", type=Path, help="optional file, one doc_id per line, added to the selection")
     ap.add_argument("--manifest-sha256", nargs=2, action="append", metavar=("PATH", "SHA256"), default=[])
+    ap.add_argument("--manifest-addition", nargs=2, action="append", metavar=("PATH", "SHA256"), default=[],
+                    help="a data/manifest_additions/<name>_manifest.csv or _raw_manifest.csv the adapter reads (pinned)")
+    ap.add_argument("--receipts-transport", type=Path, action="append", default=[],
+                    help="a git-held HF_TRANSPORT_<batch>.json: the producer generation's receipts are read from its archive "
+                         "at --revision (receipts_transport; contract 2.1 unchanged)")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     if bool(a.sample) == bool(a.population):
@@ -73,6 +78,19 @@ def main() -> int:
     }
     if a.pin_record:
         plan["canonical"]["pin_record"] = json.loads(a.pin_record.read_text(encoding="utf-8"))
+    if a.manifest_addition:
+        plan["canonical"]["manifest_additions"] = dict(sorted((p, s) for p, s in a.manifest_addition))
+    if a.receipts_transport:
+        plan["producer_generation_transport"] = []
+        for f in a.receipts_transport:
+            t = json.loads(f.read_text(encoding="utf-8"))
+            if t.get("record_kind") != "v3_streamA_hf_receipts_transport" or t.get("contract_unchanged") is not True:
+                raise SystemExit(f"{f}: not a receipts transport manifest")
+            plan["producer_generation_transport"].append({
+                "corpus_generation_id": t["corpus_generation_id"], "hf_repo": HF_REPO, "hf_revision": revision,
+                "archive_path": t["archive_path"], "archive_sha256": t["archive_sha256"],
+                "receipt_list_path": t["receipt_list_path"], "receipt_list_sha256": t["receipt_list_sha256"],
+                "receipt_count": t["receipt_count"], "transport_manifest": f.resolve().relative_to(REPO).as_posix()})
     a.out.write_bytes((json.dumps(plan, indent=1, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8"))
     print(a.out, len(ids))
     return 0

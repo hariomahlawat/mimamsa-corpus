@@ -22,6 +22,7 @@ import csv
 import gzip
 import io
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -33,6 +34,8 @@ from .fsutil import sha256_bytes
 PLAN_TOOL = "mimamsa_kbuild.fetch_plan"
 PLAN_FORMAT = "mimamsa-kbuild-fetch-plan/1"
 V7_SET_PREFIX = "v7/candidate_sets/"
+ADDITION_PATH = re.compile(r"data/manifest_additions/[A-Za-z0-9._-]+_(?:raw_)?manifest\.csv")
+SHA_HEX = re.compile(r"[0-9a-f]{64}")
 # committed inputs the canonical conversion reads (build_sample's candidate and research sources), hashed into S1
 CONVERSION_LOCAL_INPUTS = [
     ("a2_outcomes_v4", "legal_knowledge/audit_work/C13-A2-OUTCOME/outputs/OUTCOMES_V4.csv"),
@@ -88,6 +91,12 @@ def plan_issues(plan: dict, spec: dict) -> list[str]:
         out.append("doc_ids must be a non-empty sorted unique list")
     if any(v is None for v in (c.get("manifests") or {}).values()) or set(c.get("manifests") or {}) != {"data/manifest.csv", "data/raw_manifest.csv"}:
         out.append("both canonical manifests need a pinned sha256")
+    adds = c.get("manifest_additions") or {}
+    if not isinstance(adds, dict) or any(not (isinstance(p, str) and ADDITION_PATH.fullmatch(p) and isinstance(s, str)
+                                              and SHA_HEX.fullmatch(s)) for p, s in adds.items()):
+        out.append("manifest_additions maps data/manifest_additions/<name>_manifest.csv or _raw_manifest.csv to a pinned sha256")
+    elif adds and sum(1 for p in adds if not p.endswith("_raw_manifest.csv")) == 0:
+        out.append("manifest_additions pins raw manifests without a document manifest")
     names = set()
     for v in plan.get("v7") or []:
         if (v.get("repo"), v.get("revision")) not in pins:
@@ -99,6 +108,8 @@ def plan_issues(plan: dict, spec: dict) -> list[str]:
         if v.get("name") in names:
             out.append("v7 package names must be unique")
         names.add(v.get("name"))
+    from .receipts_transport import transport_issues
+    out += transport_issues(plan.get("producer_generation_transport"), spec)
     return out
 
 
@@ -115,6 +126,31 @@ def transfer_from_plan(plan: dict, spec: dict, budget_workers: int):
 
 def _csv_rows(data: bytes) -> list[dict]:
     return list(csv.DictReader(io.StringIO(data.decode("utf-8"))))
+
+
+def canonical_rows(c: dict, read) -> tuple[dict[str, dict], dict[str, dict]]:
+    """({doc_id: manifest row}, {sha256: raw manifest row}) from the base manifests plus the plan's pinned
+    manifest_additions (in path order). A doc_id or raw sha256 listed twice must carry the same row; an addition may not
+    restate a base doc_id. Anything else refuses (BUILD_INPUT_CONFLICT): rows are never silently overridden."""
+    rows = {r["doc_id"]: r for r in _csv_rows(read("data/manifest.csv"))}
+    raw_rows = {r["sha256"]: r for r in _csv_rows(read("data/raw_manifest.csv"))}
+    base_ids = set(rows)
+    for p in sorted(c.get("manifest_additions") or {}):
+        data = read(p)
+        if data is None:
+            _refuse("BUILD_INPUT_MISSING", f"pinned manifest addition {p} was not fetched")
+        raw = p.endswith("_raw_manifest.csv")
+        for r in _csv_rows(data):
+            if raw:
+                k, into = r["sha256"], raw_rows
+            else:
+                k, into = r["doc_id"], rows
+                if k in base_ids:
+                    _refuse("BUILD_INPUT_CONFLICT", "a manifest addition restates a base manifest doc_id", details=[{"path": p}])
+            if k in into and into[k] != r:
+                _refuse("BUILD_INPUT_CONFLICT", "two pinned manifests disagree on one row", details=[{"path": p}])
+            into[k] = r
+    return rows, raw_rows
 
 
 def plan_counts(plan: dict) -> list[dict]:
@@ -147,9 +183,9 @@ def fetch_sources(plan: dict, *, cache_root: Path, register, transfer, stats=Non
     c = plan["canonical"]
     cr = repo(c["repo"], c["revision"])
     files = got.setdefault((c["repo"], c["revision"]), {})
-    files.update(cr.fetch(sorted(c["manifests"]), expected_sha256=c["manifests"], register=register))
-    rows = {r["doc_id"]: r for r in _csv_rows(cr.read("data/manifest.csv"))}
-    raw_rows = {r["sha256"]: r for r in _csv_rows(cr.read("data/raw_manifest.csv"))}
+    pinned = {**c["manifests"], **(c.get("manifest_additions") or {})}
+    files.update(cr.fetch(sorted(pinned), expected_sha256=pinned, register=register))
+    rows, raw_rows = canonical_rows(c, lambda p: cr.read(p) if p in files else None)
     dropped = []
     wanted = []
     for did in c["doc_ids"]:
@@ -215,8 +251,7 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
     from mimamsa_importer.importer import _split_pages
     c = plan["canonical"]
     rev = c["revision"]
-    rows = {r["doc_id"]: r for r in _csv_rows(read("data/manifest.csv"))}
-    raw_rows = {r["sha256"]: r for r in _csv_rows(read("data/raw_manifest.csv"))}
+    rows, raw_rows = canonical_rows(c, read)
     out: dict[str, bytes] = {}
     docs, derived, sample, dropped, staged_v7 = [], [], [], [], []
     derived_by_doc = {}
