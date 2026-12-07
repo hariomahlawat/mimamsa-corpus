@@ -18,6 +18,14 @@ signal alone is never PASS) until a recorded decision exists (P2-3). Non-officia
 Run (paths are local and passed as arguments; none is committed):
   python -I build_route_b.py --repo <REPO> --index <pinned index json> --cas <cas dir> --v7-records <file>
          --v7-pages <file> --out <stage dir> --register-out <REPO>/.../P2/ROUTE_B_REGISTER.jsonl [--check]
+
+Successor mode (WP-2, finding F-1C; tool version 1.1.0): `--successor-of <predecessor GENERATION.json>
+--predecessor-hf-revision <rev>` builds a NEW generation (new corpus_generation_id, the predecessor untouched) from
+the same inputs and the same gate rules, with two differences only: (1) the page-rederive derivative is staged as
+derivatives/<derivative sha256[:2]>/<derivative sha256>.txt, the B01 section 1 layout the central build and the site
+read by hash (version 1.0.0 named it by the SOURCE COPY sha256, so no consumer found it by its hash); (2) every
+identity's provenance.processing_history records how each declared derivative was produced (tool, configuration,
+input and output sha256). The manifest pins the predecessor. Without these options the tool behaves exactly as 1.0.0.
 """
 from __future__ import annotations
 
@@ -37,6 +45,10 @@ HF_REPO = "hariomahlawat/mimamsa-corpus"
 HF_REVISION = "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9"
 C21 = "mimamsa-corpus-contract/2.1"
 TOOL = {"name": "v3-streamA-route-b", "version": "1.0.0"}
+SUCCESSOR_TOOL_VERSION = "1.1.0"           # successor mode (WP-2): derivatives by their own sha256, processing history
+SUCCESSOR_DATE = "20261207"
+PAGE_REDERIVE_TOOL = ("mimamsa_kbuild.page_rederive", "mimamsa-kbuild-page-rederive/1")
+PAGE_OCR_TOOL = ("v3a-image-ocr-pages", "image_ocr.py pages")
 DERIV_PIPE = ("c15-candidate-v7-pagelist", "page-rederive-1")   # v7 page text, re-serialised to [[page N]]
 PAGE_OCR_PIPE = ("v3a-page-ocr", "tesseract-eng-psm1-300dpi-1")  # image_ocr.py pages, [[page N]]
 OFFICIAL_HOSTS = {"aftrbghy.nic.in": "ISSUING_AUTHORITY"}
@@ -156,6 +168,27 @@ def site_occurrences(original: bytes, decorative: dict[str, str], ocr: dict | No
     return occ
 
 
+def derivative_paths(texts: dict[str, bytes], *, by_own_sha256: bool) -> dict[str, bytes]:
+    """Staged paths of the page-rederive derivatives ({source copy sha256: bytes}). 1.0.0 named each file by the SOURCE
+    COPY sha256; the B01 section 1 layout (successor mode) names it by the derivative's own sha256, which is what the
+    G06 receipt, the central build (S1) and the site look up."""
+    if not by_own_sha256:
+        return {f"derivatives/{h[:2]}/{h}.txt": d for h, d in texts.items()}
+    out = {}
+    for d in texts.values():
+        s = sha(d)
+        out[f"derivatives/{s[:2]}/{s}.txt"] = d
+    return out
+
+
+def successor_generation_id(input_bytes: bytes, predecessor_manifest: bytes, version: str) -> str:
+    """A successor never reuses an id: the predecessor manifest bytes and the tool version enter the hash."""
+    gid = f"CG-{SUCCESSOR_DATE}-streama-c14-{sha(input_bytes + predecessor_manifest + version.encode())[:8]}"
+    if gid == json.loads(predecessor_manifest).get("corpus_generation_id"):
+        raise SystemExit("successor generation id equals the predecessor's")
+    return gid
+
+
 def git_head(repo: Path) -> str:
     return subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
 
@@ -173,7 +206,14 @@ def main(argv=None) -> int:
     ap.add_argument("--page-ocr-summary", help="its summary (P2/PAGE_OCR_SUMMARY.json)")
     ap.add_argument("--page-ocr-dir", help="directory of the content-addressed page-OCR texts")
     ap.add_argument("--check", action="store_true", help="rebuild in memory and compare with the staged output")
+    ap.add_argument("--successor-of", help="predecessor GENERATION.json: build a successor generation (WP-2, tool 1.1.0)")
+    ap.add_argument("--predecessor-hf-revision", help="HF revision at which the predecessor generation is preserved")
     a = ap.parse_args(argv)
+    pred_bytes = Path(a.successor_of).read_bytes() if a.successor_of else b""
+    pred = json.loads(pred_bytes) if pred_bytes else None
+    if pred is not None and (pred.get("contract") != C21 or not re.fullmatch(r"[0-9a-f]{40}", a.predecessor_hf_revision or "")):
+        raise SystemExit("--successor-of needs a contract 2.1 GENERATION.json and --predecessor-hf-revision (40-hex)")
+    tool = {**TOOL, "version": SUCCESSOR_TOOL_VERSION} if pred is not None else TOOL
     decorative, deco_bytes = load_decorative(a.decorative_images)
     ocr, ocr_cfg, ocr_bytes, ocr_texts = load_image_ocr(a.image_ocr, a.image_ocr_summary, a.image_ocr_dir)
     pocr, pocr_cfg, pocr_bytes = load_page_ocr(a.page_ocr, a.page_ocr_summary, a.page_ocr_dir)
@@ -190,7 +230,7 @@ def main(argv=None) -> int:
     reg_sha = sha(reg_bytes)
     page_cfg_bytes = (repo / "app/kbuild/config/page_rederive.json").read_bytes()
     page_cfg = page_format.load_config(page_cfg_bytes)
-    cfg = {"tool": TOOL, "hf": [HF_REPO, HF_REVISION], "page_rederive_config_sha256": sha(page_cfg_bytes),
+    cfg = {"tool": tool, "hf": [HF_REPO, HF_REVISION], "page_rederive_config_sha256": sha(page_cfg_bytes),
            "marking_pattern": MARKING_ANY_PAGE.pattern,
            "image_rule": ("any embedded image holds the copy (G07 not run)" if not decorative else
                           "an embedded image holds the copy unless the reviewed decorative register names it (sha256 "
@@ -204,6 +244,10 @@ def main(argv=None) -> int:
                                  "is screened for access markings (G04)")
         cfg["derivative_method_rule"] = ("pages with no PDF text layer whose text is C14 Tesseract OCR, and pages whose only "
                                          "text is an invisible OCR layer under a page image, make the derivative OCR_PAGE_IMAGE")
+    if pred is not None:
+        cfg["successor_rule"] = (f"successor of {pred['corpus_generation_id']} (GENERATION.json sha256 {sha(pred_bytes)[:16]}): "
+                                 "same inputs and gate rules; page-rederive derivatives staged by their own sha256 "
+                                 "(derivatives/<sha[:2]>/<sha>.txt, B01 section 1); processing history per derivative")
     config_sha = sha(canonical.canonical_bytes(cfg))
     OCR_IMAGE_CFG = None if not ocr_cfg else {
         "engine": ocr_cfg["engine"], "engine_version": ocr_cfg["engine_version"][:64], "languages": ocr_cfg["languages"],
@@ -266,6 +310,9 @@ def main(argv=None) -> int:
                 reviews[(d["doc_id"], d["sha256"])] = d
     commit = git_head(repo)
     gen_id = f"CG-20261206-streama-c14-{sha(v7_bytes + pages_bytes + reg_bytes + page_cfg_bytes + rev_bytes + deco_bytes + ocr_bytes + pocr_bytes)[:8]}"
+    if pred is not None:
+        gen_id = successor_generation_id(v7_bytes + pages_bytes + reg_bytes + page_cfg_bytes + rev_bytes + deco_bytes + ocr_bytes
+                                         + pocr_bytes, pred_bytes, tool["version"])
     used_reviews = set()
 
     identities, admissions, artefacts, register_rows, texts = [], [], {}, [], {}
@@ -436,6 +483,27 @@ def main(argv=None) -> int:
             if not ptext.strip():
                 raise SystemExit(f"{doc_id}: empty page OCR chosen as the readable derivative")
         hf_path = orig_path.get(h)
+        history = []
+        if pred is not None:
+            # successor: how each declared derivative was produced (contract processing_step; inputs/outputs by sha256)
+            if deriv is not None:
+                history.append({"seq": len(history) + 1, "operation": "EXTRACT_TEXT",
+                                "tool": {"name": PAGE_REDERIVE_TOOL[0], "version": PAGE_REDERIVE_TOOL[1], "commit": commit,
+                                         "config_sha256": sha(page_cfg_bytes)},
+                                "inputs": [h, sha(v7_bytes), sha(pages_bytes)], "outputs": [dsha], "actor_kind": "AUTOMATED",
+                                "result": "OK" if g06_ok else "PARTIAL",
+                                "note": (f"Cycle 15 v7 page list of {v7_id} (records.jsonl and pages.jsonl.gz, HF "
+                                         "217020db) re-serialised to [[page N]] without normalisation; "
+                                         + ("every page equals the v7 page_text_sha256" if g06_ok else
+                                            "pages do not all equal the v7 page_text_sha256"))})
+            if page_ocr:
+                history.append({"seq": len(history) + 1, "operation": "OCR",
+                                "tool": {"name": PAGE_OCR_TOOL[0], "version": PAGE_OCR_PIPE[1], "commit": None,
+                                         "config_sha256": pocr_cfg["configuration_sha256"]},
+                                "inputs": [h], "outputs": [page_ocr["page_ocr_sha256"]], "actor_kind": "AUTOMATED",
+                                "result": "OK",
+                                "note": (f"whole-copy page OCR ({PAGE_OCR_TOOL[1]}), pinned page-OCR register sha256 "
+                                         f"{sha(pocr_bytes)[:16]}; mean page confidence {page_ocr['mean_page_confidence']}")[:500]})
         ident = {
             "contract": adapters.CONTRACT_ID, "record_kind": "document_identity", "doc_id": doc_id,
             "source_copy": {"sha256": h, "bytes": len(data), "mime_type": "application/pdf" if g02 else "application/octet-stream",
@@ -458,7 +526,7 @@ def main(argv=None) -> int:
                                            "source_system": "c14-collection", "source_record_id": v7_id,
                                            "original_filename": None,
                                            "hf": {"repo": HF_REPO, "revision": HF_REVISION, "path": hf_path} if hf_path else None},
-                           "carrier_provenance": carrier, "observations": [], "processing_history": []},
+                           "carrier_provenance": carrier, "observations": [], "processing_history": history},
             "restriction": ({"access_marking": None, "eligibility": "ELIGIBLE_ALL_USERS", "restriction_id": None,
                              "decided_by": "v3-streamA-route-b G03+G04", "basis": "not in the restricted-material register; no access marking on any page"}
                             if g04 else {"access_marking": hits[0] if hits else None, "eligibility": "NOT_ASSESSED", "restriction_id": None}),
@@ -534,7 +602,7 @@ def main(argv=None) -> int:
                                "rule": {"id": "streama-route-b-" + g[:3].lower(), "version": "1.0"}, "config_sha256": config_sha,
                                "register_sha256": reg_sha if g == "G03_RESTRICTED_REGISTER" else None, "outcome": "PASS",
                                "revision": 1, "supersedes_receipt_sha256": None,
-                               "producer": {**TOOL, "commit": commit[:8], "config_sha256": config_sha}, "payload": pl[g]}
+                               "producer": {**tool, "commit": commit[:8], "config_sha256": config_sha}, "payload": pl[g]}
                         rs = receipts.artefact_sha256(art)
                         artefacts[receipts.artefact_path(art)] = receipts.artefact_bytes(art)
                         entry["receipt"] = {"receipt_kind": art["receipt_kind"], "subject_sha256": h, "derivative_sha256": art["derivative_sha256"],
@@ -611,12 +679,19 @@ def main(argv=None) -> int:
                                           if ocr_bytes else []) +
                                          ([{"commit": commit, "purpose": f"P2 page-OCR register ({len(pocr)} copies, sha256 {sha(pocr_bytes)[:16]}, "
                                                                          f"OCR configuration {pocr_cfg['configuration_sha256'][:16]})"}]
-                                          if pocr_bytes else []),
+                                          if pocr_bytes else []) +
+                                         ([{"commit": commit, "purpose": f"WP-2 successor of {pred['corpus_generation_id']} "
+                                                                         f"(GENERATION.json sha256 {sha(pred_bytes)[:16]}): page-rederive "
+                                                                         "derivatives by their own sha256, processing history"}]
+                                          if pred is not None else []),
                                   "hf": [{"repo": HF_REPO, "revision": HF_REVISION, "purpose": "C14 originals (P1 pinned read)"},
                                          {"repo": HF_REPO, "revision": "217020dbd969e14c2373697f4094fa00557962a6",
-                                          "purpose": "Cycle 15 v7 package (records.jsonl, pages.jsonl.gz)"}],
+                                          "purpose": "Cycle 15 v7 package (records.jsonl, pages.jsonl.gz)"}] +
+                                        ([{"repo": HF_REPO, "revision": a.predecessor_hf_revision,
+                                           "purpose": f"predecessor generation {pred['corpus_generation_id']} (retained, unchanged)"}]
+                                         if pred is not None else []),
                                   "restricted_register_sha256": reg_sha,
-                                  "tools": [{**TOOL, "commit": commit[:8], "config_sha256": config_sha}]},
+                                  "tools": [{**tool, "commit": commit[:8], "config_sha256": config_sha}]},
                 "registries": {"instrument_codes": sorted(adapters.ABBREVIATIONS[k]["code"] for k in adapters.ABBREVIATIONS if adapters.ABBREVIATIONS[k]["code"]),
                                "external_judgments": []}}
     files["GENERATION.json"] = (json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
@@ -653,10 +728,14 @@ def main(argv=None) -> int:
                          "page_ocr_configuration_sha256": pocr_cfg["configuration_sha256"] if pocr_cfg else None,
                          "native_unreadable_overlap_threshold": NATIVE_UNREADABLE_OVERLAP},
               "strict_valid": not issues and not r_issues}
+    if pred is not None:
+        report["predecessor"] = {"corpus_generation_id": pred["corpus_generation_id"], "generation_manifest_sha256": sha(pred_bytes),
+                                 "hf_revision": a.predecessor_hf_revision}
+        report["tool_version"] = tool["version"]
     out = Path(a.out)
     staged = {f"exchange/{k}": v for k, v in files.items()}
     staged.update({k: v for k, v in artefacts.items()})
-    staged.update({f"derivatives/{h[:2]}/{h}.txt": d for h, d in texts.items()})
+    staged.update(derivative_paths(texts, by_own_sha256=pred is not None))
     used_ocr = {i["ocr_derivative_sha256"] for x in identities for i in x["embedded_images"] if i["ocr_derivative_sha256"]}
     staged.update({f"image_ocr/{o[:2]}/{o}.txt": ocr_texts[o] for o in sorted(used_ocr)})
     used_pocr = {d["derivative_text_sha256"] for x in identities for d in x["text_derivatives"]
@@ -675,7 +754,7 @@ def main(argv=None) -> int:
     sums = "".join(f"{sha(d)}  {p}\n" for p, d in sorted(staged.items()))
     (out / "SHA256SUMS").write_text(sums, encoding="utf-8")
     Path(a.register_out).write_bytes(reg_out)
-    rep_path = Path(a.register_out).with_name("ROUTE_B_REPORT.json")
+    rep_path = Path(a.register_out).with_name("ROUTE_B_REPORT.json" if pred is None else "SUCCESSOR_REPORT.json")
     rep_path.write_text(json.dumps(report, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({k: report[k] for k in ("corpus_generation_id", "population", "identities", "eligible", "by_decision",
                                              "receipt_artefacts", "receipt_verification", "strict_valid")}, indent=1))
