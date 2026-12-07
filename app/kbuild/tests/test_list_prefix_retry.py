@@ -54,6 +54,25 @@ def test_absent_folder_is_an_empty_listing_without_retry(tmp_path, monkeypatch):
     assert r.list_prefix("g/x") == [] and len(calls) == 1 and r.stats.retries == 0
 
 
+def _raw404(code):
+    e = HTTPStatusError("404")
+    e.response = types.SimpleNamespace(status_code=404, headers={"X-Error-Code": code})
+    return e
+
+
+def test_raw_404_entry_not_found_is_an_empty_listing(tmp_path, monkeypatch):
+    # under the installed httpx2 client the hub raises the raw HTTPStatusError, not RemoteEntryNotFoundError
+    r, calls = _repo(tmp_path, monkeypatch, [_raw404("EntryNotFound")])
+    assert r.list_prefix("g/x") == [] and len(calls) == 1
+
+
+@pytest.mark.parametrize("code", ["RevisionNotFound", "RepoNotFound", None])
+def test_raw_404_for_a_missing_revision_or_repo_is_refused(tmp_path, monkeypatch, code):
+    r, calls = _repo(tmp_path, monkeypatch, [_raw404(code)], retries=1)
+    with pytest.raises(BuildRefused):
+        r.list_prefix("g/x")
+
+
 def test_refuses_after_bounded_retries(tmp_path, monkeypatch):
     r, calls = _repo(tmp_path, monkeypatch, [HTTPStatusError("503")], retries=2)
     with pytest.raises(BuildRefused) as e:

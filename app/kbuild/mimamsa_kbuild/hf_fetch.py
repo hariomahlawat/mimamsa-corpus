@@ -126,6 +126,17 @@ def _install_hub_client(timeout: int) -> None:
         pass
 
 
+def _absent_entry(exc: Exception) -> bool:
+    """True only for "this path does not exist at the revision". Under the installed httpx2 client the hub does not
+    translate a 404 into RemoteEntryNotFoundError, so the raw response's X-Error-Code is read as well. A missing
+    revision (RevisionNotFound) or repository (RepoNotFound) is also a 404 and is NOT an absent entry."""
+    if type(exc).__name__ in ("EntryNotFoundError", "RemoteEntryNotFoundError"):
+        return True
+    r = getattr(exc, "response", None)
+    headers = getattr(r, "headers", None) or {}
+    return getattr(r, "status_code", None) == 404 and headers.get("X-Error-Code") == "EntryNotFound"
+
+
 class PinnedRepo:
     """One dataset repository at one pinned revision. Read-only."""
 
@@ -213,7 +224,7 @@ class PinnedRepo:
                         self.stats.requests += 1
                         break
                     except Exception as exc:
-                        if type(exc).__name__ in ("EntryNotFoundError", "RemoteEntryNotFoundError"):
+                        if _absent_entry(exc):
                             found = {}   # an absent folder is an empty listing, not a network failure
                             self.stats.requests += 1
                             break
