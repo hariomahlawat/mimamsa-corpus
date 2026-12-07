@@ -55,7 +55,7 @@ BATCH_FILES = 2500
 # revision. Originals (data/raw), texts and every path not added by an earlier batch are never replaced.
 BATCHES = {
     "v3a_2026-12-06": {"parent": MAIN_REV, "suffix": "", "create_branch": True, "update_from": []},
-    "v3a_2026-12-07": {"parent": "7575e44cc3bdc6f2fbbf39cd09bd1fdec1d7da72", "suffix": "_v3a_2026-12-07",
+    "v3a_2026-12-07": {"parent": "7575e44c72246ec82e89e19a29999d2ab53d650c", "suffix": "_v3a_2026-12-07",
                        "create_branch": False, "update_from": ["v3a_2026-12-06"]},
 }
 PARENT = BATCH_ID = MANIFEST = PLAN = RECORD = UPDATES = None    # set by select_batch()
@@ -67,6 +67,10 @@ def select_batch(batch_id: str) -> dict:
     BATCH_ID, PARENT, s = batch_id, cfg["parent"], cfg["suffix"]
     MANIFEST, PLAN, RECORD = HERE / f"HF_UPLOAD_MANIFEST{s}.tsv", HERE / f"HF_UPLOAD_PLAN{s}.json", HERE / f"HF_WRITE_RECORD{s}.json"
     UPDATES = HERE / f"HF_UPDATE_PATHS{s}.tsv"
+    for prev in cfg["update_from"]:              # a later batch sits on the previous batch's verified final revision
+        pr = json.loads((HERE / f"HF_WRITE_RECORD{BATCHES[prev]['suffix']}.json").read_text(encoding="utf-8"))
+        if not (pr.get("verification") or {}).get("all_ok") or pr.get("final_revision") != PARENT:
+            raise SystemExit(f"batch {batch_id}: parent is not the verified final revision of batch {prev}")
     return cfg
 
 
