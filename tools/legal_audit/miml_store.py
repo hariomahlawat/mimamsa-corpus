@@ -285,9 +285,11 @@ class PrivateTextStore:
         out: dict[str, dict] = {}
         for e in self.events():
             if e.get("kind") == "ADMIT_ORIGINAL":
-                out.setdefault(e["rendition_id"], {"original_sha256": e["sha256"], "derived_sha256": None})
+                out.setdefault(e["rendition_id"], {"original_sha256": e["sha256"], "derived_sha256": None,
+                                                   "filename": e.get("filename"), "derivation": None})
             elif e.get("kind") == "ADMIT_DERIVED":
                 out[e["rendition_id"]]["derived_sha256"] = e["sha256"]
+                out[e["rendition_id"]]["derivation"] = e.get("derivation", "PINNED_TOOLCHAIN")
         return out
 
     def state(self, subject_id: str, axis: str, default: str) -> str:
@@ -474,6 +476,67 @@ def admit_derived(store: PrivateTextStore, rendition_id: str, derived_path: Path
     return obj.sha256
 
 
+LOCAL_DERIVATION = "LOCAL_EXTRACTION_UNPINNED"
+
+
+def _tool_version(cmd: list[str]) -> str | None:
+    import subprocess
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
+    except FileNotFoundError:
+        return None
+    lines = [l.strip() for l in (r.stdout + r.stderr).splitlines() if l.strip()]
+    return lines[0][:80] if lines else None
+
+
+def extract_local_derived(store: PrivateTextStore, rendition_id: str) -> str:
+    """Derive text from the STORED original (not from any outside copy) with the tools available on this machine:
+    ``pdftotext -layout`` for PDF and ``antiword -w 0`` for DOC. Working files live only in the store's tmp folder
+    and are removed afterwards. Tool output (stderr) is discarded, never logged. The derivation is recorded as
+    LOCAL_EXTRACTION_UNPINNED: its locators are NOT guaranteed to match the committed PILOT-01 indices, which
+    need the pinned toolchain (pdftotext 24.02 + LibreOffice) of MML_REPRODUCIBILITY.md."""
+    import subprocess
+    r = store.renditions().get(rendition_id)
+    if not r:
+        raise StoreRefused(f"{rendition_id}: original not admitted")
+    data = store._read_verified(r["original_sha256"])
+    is_pdf = (r.get("filename") or "").lower().endswith(".pdf") or data[:5] == b"%PDF-"
+    fd, src = tempfile.mkstemp(dir=store.root / "tmp", suffix=".pdf" if is_pdf else ".doc")
+    try:
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(data)
+        cmd = ["pdftotext", "-layout", "-enc", "UTF-8", src, "-"] if is_pdf else ["antiword", "-w", "0", "-m", "UTF-8.txt", src]
+        res = subprocess.run(cmd, capture_output=True)
+        if res.returncode != 0 or not res.stdout:
+            raise StoreRefused(f"{rendition_id}: extraction failed (exit {res.returncode}); tool output withheld")
+        text = res.stdout.decode("utf-8", errors="replace").replace("\r\n", "\n")
+    finally:
+        os.unlink(src)
+    obj = store.put_bytes(text.encode("utf-8"))
+    tool = "pdftotext" if is_pdf else "antiword"
+    store.append_event({"kind": "ADMIT_DERIVED", "rendition_id": rendition_id, "sha256": obj.sha256, "bytes": obj.size,
+                        "derivation": LOCAL_DERIVATION, "locator_format": "PDF_FORMFEED_PAGES" if is_pdf else "DOC_PLAIN_LINES",
+                        "tool": "pdftotext -layout -enc UTF-8" if is_pdf else "antiword -w 0 -m UTF-8.txt",
+                        "tool_versions": {tool: _tool_version(["pdftotext", "-v"]) if is_pdf
+                                          else "antiword (binary reports no version)"},
+                        "set_by_role": "ADMIN"})
+    return obj.sha256
+
+
+def restrict_windows_acl(root: Path) -> list[str]:
+    """Owner-only ACL on Windows: remove inherited entries and grant full control to the current account and
+    SYSTEM (for backup) only. Returns the icacls arguments used (account names are not echoed)."""
+    import subprocess
+    user = os.environ.get("USERNAME")
+    if os.name != "nt" or not user:
+        raise StoreRefused("Windows ACL restriction is only available on Windows")
+    args = ["icacls", str(root), "/inheritance:r", "/grant:r", f"{user}:(OI)(CI)F", "/grant:r", "*S-1-5-18:(OI)(CI)F", "/T", "/Q"]
+    res = subprocess.run(args, capture_output=True, text=True, errors="replace")
+    if res.returncode != 0:
+        raise StoreRefused(f"icacls failed (exit {res.returncode})")
+    return ["/inheritance:r", "/grant:r <current account>:(OI)(CI)F", "/grant:r SYSTEM:(OI)(CI)F", "/T"]
+
+
 def committed_records(manifest_path: Path | None = None, derived_manifest_path: Path | None = None) -> list[dict]:
     """Metadata records compiled ONLY from already-committed registers (no file is read). admitted_from is
     NOT_YET_ADMITTED; the derived block repeats the PILOT-01 derived manifest."""
@@ -511,7 +574,9 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--root", help=f"store root outside every Git tree (or env {STORE_ENV})")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("init")
+    it = sub.add_parser("init")
+    it.add_argument("--restrict-acl", action="store_true", help="Windows: owner-only ACL (current account + SYSTEM)")
+    sub.add_parser("extract-derived", help="derive text from the stored originals with local tools (unpinned)")
     ad = sub.add_parser("admit", help="verify all originals against the manifest, then admit them")
     ad.add_argument("--originals", type=Path, required=True)
     ad.add_argument("--admitted-from", default="LOCAL_AUTHORISED_COPY", choices=["PINNED_DATASET_COMMIT", "LOCAL_AUTHORISED_COPY"])
@@ -532,7 +597,12 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     store = PrivateTextStore(_root(a), create=(a.cmd == "init"))
     if a.cmd == "init":
-        print(json.dumps({"store": "initialised", "format": STORE_FORMAT}))
+        acl = restrict_windows_acl(store.root) if a.restrict_acl else None
+        print(json.dumps({"store": "initialised", "format": STORE_FORMAT, "acl": acl}))
+        return 0
+    if a.cmd == "extract-derived":
+        done = {rid: extract_local_derived(store, rid)[:12] for rid in store.renditions()}
+        print(json.dumps({"derived_admitted": len(done), "derived_sha12": done}))
         return 0
     if a.cmd == "admit":
         try:

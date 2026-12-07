@@ -5,7 +5,7 @@
 **Not done or changed by this work:**
 - No corpus write, Hugging Face read or write, external download, or acquisition.
 - No manual file was opened. No manual wording is in this branch.
-- AUTH-LEDGER is still at v0. No acceptance oracle, release-of-record evidence, protected holdout, active installation or `E:\Mimamsa-Data` original was touched.
+- AUTH-LEDGER is still at v0. No acceptance oracle, release-of-record evidence, protected holdout, active installation or protected data-root original was touched.
 - Nothing was merged, and no PR was opened.
 
 ## 1. What was built
@@ -40,7 +40,7 @@
 
 | Test | Status | Evidence |
 | --- | --- | --- |
-| C4 "8 of 8 hashes" | **Not run on the real files.** Tool, verify command and tests are ready | The originals are reachable here only under `E:\Mimamsa-Data`, which this work must not touch, or from the private HF dataset, which would be an external fetch, and no new acquisition was allowed. With synthetic files the same code path reports `N of N` and stops on any mismatch before storing anything (tests `Admission.*`) |
+| C4 "8 of 8 hashes" | **Not run on the real files.** Tool, verify command and tests are ready | The originals are reachable here only under the protected data root, which this work must not touch, or from the private HF dataset, which would be an external fetch, and no new acquisition was allowed. With synthetic files the same code path reports `N of N` and stops on any mismatch before storing anything (tests `Admission.*`) |
 | C4 "no manual text in Git, logs or fixtures" | **Partly evidenced.** Structural and file-hash checks pass on all 3,236 tracked files (about 12 s). The fingerprint check is ready but needs the private store | `RepositoryGuard.test_no_derived_manual_layout_or_file_copy_is_tracked` passes. `test_no_manual_shingle_in_tracked_files` skips unless `MIMAMSA_MIML_STORE` is set |
 | Directive M1 (8 of 8 rendition hashes match) | Same as C4 above | |
 | Directive M4 (repository scan) | Same as row 2. Headings of 60 characters or fewer are shorter than a 12-word shingle, so they pass | `Fingerprints.test_public_statute_text_short_heading_and_clean_text_pass` |
@@ -89,3 +89,31 @@ Windows ACL: run `icacls` as described in ADR §3a. Then delete the ad hoc priva
 - Run the admission (section 4) after owner approval. That closes C4's "8 of 8" and enables P1 to P4 (M1 parsing into units, occurrences and pointers, tests M2 and M3).
 - Wire the fingerprint scan into the release checklist for any snapshot that carries the optional manual component.
 - Unit, occurrence and pointer tables in the app database (directive §3), reusing `miml-1.0.0` state rules. Append-only `manual_state` enforced in the database.
+
+## 7. Update, 2026-12-07: owner decision 4 (relayed by the coordinating session)
+
+**The decision.** Controlled local admission of the eight originals is approved. Publication stays locator-only.
+
+**What changed for it:**
+- `miml_store.py init --restrict-acl` sets an owner-only Windows ACL: inheritance removed, full control for the current account and SYSTEM only.
+- `miml_store.py extract-derived` derives text from the **stored** originals with the local tools (`pdftotext -layout`, `antiword -w 0`). Working files stay in the store's own tmp folder. The result is recorded as `LOCAL_EXTRACTION_UNPINNED`, because the pinned DOC toolchain (LibreOffice) is not installed here. Its locators are not guaranteed to match the committed PILOT-01 indices.
+
+**Store location.** a dedicated folder at the root of drive C:, as the decision suggests (exact path kept out of Git):
+- C: has about 249 GB free; E: is near its 10 GiB floor.
+- The folder is outside every Git tree.
+- The originals add about 13 MB, and derived text a similar amount.
+
+**Admission was not executed.** The run needs to read the originals, and the only local copy is under the protected data root. The session's permission controls denied the read: this session's brief excluded that root, and a relayed decision is not approval inside this session. No file was read, copied or written, and the store was not created.
+
+**Command to run once permitted** (the source path is the authorised local copy):
+
+```
+set MIMAMSA_MIML_STORE=<store folder on C:>
+python tools/legal_audit/miml_store.py init --restrict-acl
+python tools/legal_audit/miml_store.py admit --originals <authorised local copy of the 8 originals> --admitted-from LOCAL_AUTHORISED_COPY --records-out legal_knowledge/audit_work/V3-C4/MIML_ADMITTED_RENDITION_RECORDS.json
+python tools/legal_audit/miml_store.py extract-derived
+python tools/legal_audit/miml_store.py verify           # expect "8 of 8", objects_bad 0
+python tools/legal_audit/miml_disclosure_check.py build-index --public ...   # see Q5_Q18_DISCLOSURE.md section 2
+```
+
+**How the application reads the store.** It uses the single access-checked path in ADR §3–4: `read_text(rendition, role, purpose)`. Under `LOCATOR_ONLY`, no display or model-context read succeeds for any role. The published layer carries only rendition ids, hashes and locators.
