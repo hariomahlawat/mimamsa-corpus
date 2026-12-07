@@ -1,0 +1,824 @@
+{
+ "note": "Q5 wide re-scan of this branch's tree. Manual text from the private store (8 admitted renditions, local unpinned extraction); public comparison set: held statute sections, all held Act/rules/regulations/notification/reference texts, 4,256 held judgments, OCR judgment texts and 9 acquired judgment texts. Paths, run lengths and region counts only; no wording, no run hashes.",
+ "method": "tools/legal_audit/miml_disclosure_check.py (9-word runs, after Fable's disclosure_audit_wide.py); region = manual region of the majority of a run's 9-grams (APPENDIX_FORMS = typeset volume PDF pp. 232-327)",
+ "index_stats": {
+  "manual_9grams": 395658,
+  "removed_by_public_class": {
+   "STATUTE_SECTION": 89332,
+   "ACT_FULL_TEXT": 6567,
+   "JUDGMENT": 10478,
+   "OTHER_PUBLIC_INSTRUMENT": 53240
+  },
+  "surviving_9grams": 236041,
+  "surviving_by_region": {
+   "BODY": 202039,
+   "APPENDIX_FORMS": 30712,
+   "GENERAL_INDEX": 3290
+  }
+ },
+ "summary": {
+  "files_scanned": 2985,
+  "files_with_runs": 156,
+  "files_by_class": {
+   "PASSAGE": 8,
+   "SENTENCE": 31,
+   "SHORT": 117
+  },
+  "by_top_folder": {
+   "legal_knowledge/audit_work/C13-A6-FORMS": {
+    "PASSAGE": 6,
+    "SENTENCE": 2,
+    "SHORT": 5
+   },
+   "legal_knowledge/audit_work/C12-CONSOLIDATION": {
+    "PASSAGE": 2,
+    "SENTENCE": 4,
+    "SHORT": 12
+   },
+   "legal_knowledge/audit_work/WS-C-MML": {
+    "SENTENCE": 5,
+    "SHORT": 7
+   },
+   "legal_knowledge/audit_work/WS-A-STATUTORY": {
+    "SENTENCE": 4,
+    "SHORT": 3
+   },
+   "legal_knowledge/audit_work/C13-A4-STATUTORY": {
+    "SENTENCE": 3
+   },
+   "legal_knowledge/audit_work/C8-EVIDENCE": {
+    "SENTENCE": 3,
+    "SHORT": 16
+   },
+   "legal_knowledge/audit_work/CALIBRATION-02": {
+    "SENTENCE": 3,
+    "SHORT": 5
+   },
+   "legal_knowledge/audit_work/PILOT-01": {
+    "SENTENCE": 2,
+    "SHORT": 21
+   },
+   "legal_knowledge/audit_work/ARMY-RULES-CHAIN-01": {
+    "SENTENCE": 1
+   },
+   "legal_knowledge/audit_work/AUTH-LEDGER": {
+    "SENTENCE": 1,
+    "SHORT": 2
+   },
+   "legal_knowledge/audit_work/R23-VERIFY-01": {
+    "SENTENCE": 1,
+    "SHORT": 2
+   },
+   "legal_knowledge/audit_work/SOURCE-LIBRARY-C5": {
+    "SENTENCE": 1,
+    "SHORT": 5
+   },
+   "legal_knowledge/verification_batches/v2.5": {
+    "SENTENCE": 1
+   },
+   "legal_knowledge/audit_work/ACQ-01": {
+    "SHORT": 1
+   },
+   "legal_knowledge/audit_work/ACQ-02": {
+    "SHORT": 1
+   },
+   "legal_knowledge/audit_work/C10-RECONCILIATION": {
+    "SHORT": 5
+   },
+   "legal_knowledge/audit_work/C11-JUDICIAL-QUALITY": {
+    "SHORT": 1
+   },
+   "legal_knowledge/audit_work/C13-A1-OCR": {
+    "SHORT": 1
+   },
+   "legal_knowledge/audit_work/C13-A3-HOLDINGS": {
+    "SHORT": 2
+   },
+   "legal_knowledge/audit_work/C13-A8-ADVISER": {
+    "SHORT": 3
+   },
+   "legal_knowledge/audit_work/C6-01-PROVENANCE": {
+    "SHORT": 1
+   },
+   "legal_knowledge/audit_work/C6-PREP": {
+    "SHORT": 1
+   },
+   "legal_knowledge/audit_work/C8-SOURCES": {
+    "SHORT": 6
+   },
+   "legal_knowledge/audit_work/C9-LEGAL-EVIDENCE": {
+    "SHORT": 4
+   },
+   "legal_knowledge/audit_work/COORDINATION": {
+    "SHORT": 4
+   },
+   "legal_knowledge/audit_work/PILOT-01-PROPOSAL": {
+    "SHORT": 1
+   },
+   "legal_knowledge/audit_work/SOURCE-CONFLICTS-01": {
+    "SHORT": 3
+   },
+   "legal_knowledge/curated_originals/knowledge_base": {
+    "SHORT": 1
+   },
+   "legal_knowledge/reconciliation/v2.3": {
+    "SHORT": 1
+   },
+   "tests/test_legal_audit_provenance_controls.py": {
+    "SHORT": 1
+   },
+   "tests/test_legal_audit_register_semantics.py": {
+    "SHORT": 1
+   },
+   "tools/legal_audit/check_provenance.py": {
+    "SHORT": 1
+   }
+  }
+ },
+ "with_allow_region_APPENDIX_FORMS": {
+  "files_by_class": {
+   "SENTENCE": 38,
+   "SHORT": 112
+  },
+  "failing": 0
+ },
+ "dropped_since_fable_scan": [
+  "legal_knowledge/audit_work/C13-A1-OCR/ocr_text/hc-ph-2014-cwp-20380-2012-phhc010774422012-1-2014-05-21.txt"
+ ],
+ "files": [
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/outputs/FORM_FIELDS_C13_v2.csv",
+   "class": "PASSAGE",
+   "longest_run": 53,
+   "words_in_runs": 4510,
+   "appendix_forms_share": 0.81,
+   "general_index_share": 0.0,
+   "q5_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION",
+   "fable_class": "PASSAGE",
+   "added_by_commit": "1b05490f|2026-11-25|C13 A6: R04 comparison, expanded tri-service register, versioned field file, source-derived oracle, ",
+   "runs_15plus": 108,
+   "runs_15plus_by_majority_region": {
+    "BODY": 13,
+    "APPENDIX_FORMS": 95
+   },
+   "runs_40plus": 7,
+   "runs_40plus_appendix": 7
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/outputs/R04_COMPARISON.csv",
+   "class": "PASSAGE",
+   "longest_run": 53,
+   "words_in_runs": 4478,
+   "appendix_forms_share": 0.84,
+   "general_index_share": 0.0,
+   "q5_bucket": "C_MIXED_FORMS_OR_REVIEW",
+   "fable_class": "PASSAGE",
+   "added_by_commit": "1b05490f|2026-11-25|C13 A6: R04 comparison, expanded tri-service register, versioned field file, source-derived oracle, ",
+   "runs_15plus": 109,
+   "runs_15plus_by_majority_region": {
+    "BODY": 11,
+    "APPENDIX_FORMS": 98
+   },
+   "runs_40plus": 7,
+   "runs_40plus_appendix": 7
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/outputs/OFFICIAL_TRANSCRIPTIONS.csv",
+   "class": "PASSAGE",
+   "longest_run": 53,
+   "words_in_runs": 4083,
+   "appendix_forms_share": 0.83,
+   "general_index_share": 0.0,
+   "q5_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION",
+   "fable_class": "PASSAGE",
+   "added_by_commit": "1b05490f|2026-11-25|C13 A6: R04 comparison, expanded tri-service register, versioned field file, source-derived oracle, ",
+   "runs_15plus": 104,
+   "runs_15plus_by_majority_region": {
+    "APPENDIX_FORMS": 93,
+    "BODY": 11
+   },
+   "runs_40plus": 7,
+   "runs_40plus_appendix": 7
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/tools/spec_transcriptions.py",
+   "class": "PASSAGE",
+   "longest_run": 53,
+   "words_in_runs": 4071,
+   "appendix_forms_share": 0.83,
+   "general_index_share": 0.0,
+   "q5_bucket": "C_MIXED_FORMS_OR_REVIEW",
+   "fable_class": "PASSAGE",
+   "added_by_commit": "f59d40d2|2026-11-25|C13 A6: renderer, restricted-material guard and first official-copy transcriptions (Gazette pp.72-79",
+   "runs_15plus": 102,
+   "runs_15plus_by_majority_region": {
+    "APPENDIX_FORMS": 91,
+    "BODY": 11
+   },
+   "runs_40plus": 7,
+   "runs_40plus_appendix": 7
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/outputs/ORACLE_CASES.jsonl",
+   "class": "PASSAGE",
+   "longest_run": 52,
+   "words_in_runs": 9619,
+   "appendix_forms_share": 0.79,
+   "general_index_share": 0.0,
+   "q5_bucket": "C_MIXED_FORMS_OR_REVIEW",
+   "fable_class": "PASSAGE",
+   "added_by_commit": "1b05490f|2026-11-25|C13 A6: R04 comparison, expanded tri-service register, versioned field file, source-derived oracle, ",
+   "runs_15plus": 261,
+   "runs_15plus_by_majority_region": {
+    "APPENDIX_FORMS": 211,
+    "BODY": 50
+   },
+   "runs_40plus": 9,
+   "runs_40plus_appendix": 9
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/forms_registry/outputs/FORM_DISCOVERY_REGISTER.csv",
+   "class": "PASSAGE",
+   "longest_run": 45,
+   "words_in_runs": 7120,
+   "appendix_forms_share": 0.7,
+   "general_index_share": 0.0,
+   "q5_bucket": "B_MANUAL_READING_REGISTER",
+   "fable_class": "PASSAGE",
+   "added_by_commit": "ceb737d2|2026-11-24|C12 WS-G: form discovery and coverage register (67 forms, 215 source occurrences, 541 field rows; di",
+   "runs_15plus": 151,
+   "runs_15plus_by_majority_region": {
+    "APPENDIX_FORMS": 124,
+    "BODY": 27
+   },
+   "runs_40plus": 8,
+   "runs_40plus_appendix": 8
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/forms_registry/tools/spec_forms.py",
+   "class": "PASSAGE",
+   "longest_run": 45,
+   "words_in_runs": 2634,
+   "appendix_forms_share": 0.73,
+   "general_index_share": 0.0,
+   "q5_bucket": "B_MANUAL_READING_REGISTER",
+   "fable_class": "PASSAGE",
+   "added_by_commit": "ceb737d2|2026-11-24|C12 WS-G: form discovery and coverage register (67 forms, 215 source occurrences, 541 field rows; di",
+   "runs_15plus": 59,
+   "runs_15plus_by_majority_region": {
+    "APPENDIX_FORMS": 45,
+    "BODY": 14
+   },
+   "runs_40plus": 2,
+   "runs_40plus_appendix": 2
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/outputs/FORM_REGISTER_C13.csv",
+   "class": "PASSAGE",
+   "longest_run": 45,
+   "words_in_runs": 1796,
+   "appendix_forms_share": 0.67,
+   "general_index_share": 0.0,
+   "q5_bucket": "B_MANUAL_READING_REGISTER",
+   "fable_class": "PASSAGE",
+   "added_by_commit": "1b05490f|2026-11-25|C13 A6: R04 comparison, expanded tri-service register, versioned field file, source-derived oracle, ",
+   "runs_15plus": 42,
+   "runs_15plus_by_majority_region": {
+    "APPENDIX_FORMS": 31,
+    "BODY": 11
+   },
+   "runs_40plus": 2,
+   "runs_40plus_appendix": 2
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-A-STATUTORY/identity_transcription_register.csv",
+   "class": "SENTENCE",
+   "longest_run": 36,
+   "words_in_runs": 337,
+   "appendix_forms_share": 0.12,
+   "general_index_share": 0.0,
+   "q5_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "84196221|2026-11-22|WS-A: itemise S.R.O. 17(E)/1993, r.193/194 chronology, Army Act chain, search inventory, ACQ-03",
+   "runs_15plus": 9,
+   "runs_15plus_by_majority_region": {
+    "BODY": 8,
+    "APPENDIX_FORMS": 1
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/SOURCE-LIBRARY-C5/registers/provision_amendment_chain.csv",
+   "class": "SENTENCE",
+   "longest_run": 36,
+   "words_in_runs": 225,
+   "appendix_forms_share": 0.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "52b88705|2026-11-23|Cycle 5 SOURCE-LIBRARY-C5: baseline, discovery, source registers D1-D6 (no downloads)",
+   "runs_15plus": 6,
+   "runs_15plus_by_majority_region": {
+    "BODY": 6
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-A-STATUTORY/provision_change_log.csv",
+   "class": "SENTENCE",
+   "longest_run": 36,
+   "words_in_runs": 225,
+   "appendix_forms_share": 0.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "84196221|2026-11-22|WS-A: itemise S.R.O. 17(E)/1993, r.193/194 chronology, Army Act chain, search inventory, ACQ-03",
+   "runs_15plus": 6,
+   "runs_15plus_by_majority_region": {
+    "BODY": 6
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A4-STATUTORY/records/PROVISION_VERSIONS_C13.jsonl",
+   "class": "SENTENCE",
+   "longest_run": 36,
+   "words_in_runs": 174,
+   "appendix_forms_share": 0.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "47ffc4a9|2026-11-25|C13 A4: provision-level temporal version model (schema, 490 version records over 20 families), tempo",
+   "runs_15plus": 5,
+   "runs_15plus_by_majority_region": {
+    "BODY": 5
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/AUTH-LEDGER/tranches/T1-GAZETTE/evidence_verification_matrix.csv",
+   "class": "SENTENCE",
+   "longest_run": 36,
+   "words_in_runs": 55,
+   "appendix_forms_share": 0.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "924047b1|2026-11-23|AUTH-LEDGER-02: Gazette tranche 1 and SC tranche 2 preparation, rule decision pack",
+   "runs_15plus": 1,
+   "runs_15plus_by_majority_region": {
+    "BODY": 1
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/hf_verification_c12/MARKING_HITS.csv",
+   "class": "SENTENCE",
+   "longest_run": 29,
+   "words_in_runs": 170,
+   "appendix_forms_share": 0.16,
+   "general_index_share": 0.0,
+   "q5_bucket": "C_MIXED_FORMS_OR_REVIEW",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "dcd165e3|2026-11-24|C12: complete revision-pinned byte verification of the HF corpus (5524c3d9): 15,971 files / 1.99 GB,",
+   "runs_15plus": 7,
+   "runs_15plus_by_majority_region": {
+    "APPENDIX_FORMS": 2,
+    "BODY": 5
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/sources/independent-reviewer-C.json",
+   "class": "SENTENCE",
+   "longest_run": 27,
+   "words_in_runs": 78,
+   "appendix_forms_share": 0.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "B_MANUAL_READING_REGISTER",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "2820c86e|2026-11-22|PILOT-01 final controls (audit paths only): code inventory v3, reviewer C review, current validation",
+   "runs_15plus": 3,
+   "runs_15plus_by_majority_region": {
+    "BODY": 3
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/statutory_citations/outputs/PRIORITY_VERIFICATION.csv",
+   "class": "SENTENCE",
+   "longest_run": 24,
+   "words_in_runs": 3729,
+   "appendix_forms_share": 0.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "29b18490|2026-11-24|C12 WS-F: statutory citation improvement matrix, priority verification, cross-volume issues, 117 cor",
+   "runs_15plus": 147,
+   "runs_15plus_by_majority_region": {
+    "BODY": 147
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A4-STATUTORY/outputs/VERIFICATION_CHANGED_ITEMS_C13.csv",
+   "class": "SENTENCE",
+   "longest_run": 24,
+   "words_in_runs": 1444,
+   "appendix_forms_share": 0.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "a79cf157|2026-11-25|C13 A4: 21 page-image checks (1954 Gazette, S.R.O. 17(E)/1993 from HF preservation copies); evidence",
+   "runs_15plus": 51,
+   "runs_15plus_by_majority_region": {
+    "BODY": 51
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/statutory_citations/tools/page_evidence_c12.csv",
+   "class": "SENTENCE",
+   "longest_run": 24,
+   "words_in_runs": 200,
+   "appendix_forms_share": 0.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "29b18490|2026-11-24|C12 WS-F: statutory citation improvement matrix, priority verification, cross-volume issues, 117 cor",
+   "runs_15plus": 8,
+   "runs_15plus_by_majority_region": {
+    "BODY": 8
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-C-MML/page_image_checks_wsc.csv",
+   "class": "SENTENCE",
+   "longest_run": 21,
+   "words_in_runs": 506,
+   "appendix_forms_share": 0.02,
+   "general_index_share": 0.0,
+   "q5_bucket": "B_MANUAL_READING_REGISTER",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "28de184c|2026-11-22|WS-C-MML: input manifest, MML edition status, WS-C page-image checks (incl. MML 2 p.227 r.193/r.194)",
+   "runs_15plus": 14,
+   "runs_15plus_by_majority_region": {
+    "BODY": 14
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/verification_batches/v2.5/02_Page_Source_Anchors.csv",
+   "class": "SENTENCE",
+   "longest_run": 21,
+   "words_in_runs": 98,
+   "appendix_forms_share": 0.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "B_MANUAL_READING_REGISTER",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "61fde44d|2026-11-22|Stage MML Rules 22, 23, 180, 182 verification batch v2.5 (unapproved)",
+   "runs_15plus": 3,
+   "runs_15plus_by_majority_region": {
+    "BODY": 3
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/forms_registry/outputs/FORM_FIELDS.csv",
+   "class": "SENTENCE",
+   "longest_run": 20,
+   "words_in_runs": 815,
+   "appendix_forms_share": 0.67,
+   "general_index_share": 0.0,
+   "q5_bucket": "B_MANUAL_READING_REGISTER",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "ceb737d2|2026-11-24|C12 WS-G: form discovery and coverage register (67 forms, 215 source occurrences, 541 field rows; di",
+   "runs_15plus": 12,
+   "runs_15plus_by_majority_region": {
+    "APPENDIX_FORMS": 9,
+    "BODY": 3
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-C-MML/procedural_contradictions_cycle3.csv",
+   "class": "SENTENCE",
+   "longest_run": 20,
+   "words_in_runs": 109,
+   "appendix_forms_share": 0.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "B_MANUAL_READING_REGISTER",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "5940ca95|2026-11-22|WS-C-MML cycle 3: procedural contradictions for independent review (20), WSC-PIC-109, README/STATUS",
+   "runs_15plus": 3,
+   "runs_15plus_by_majority_region": {
+    "BODY": 3
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-C-MML/mml1_para_index.csv",
+   "class": "SENTENCE",
+   "longest_run": 18,
+   "words_in_runs": 1215,
+   "appendix_forms_share": 0.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "B_MANUAL_READING_REGISTER",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "28de184c|2026-11-22|WS-C-MML: input manifest, MML edition status, WS-C page-image checks (incl. MML 2 p.227 r.193/r.194)",
+   "runs_15plus": 8,
+   "runs_15plus_by_majority_region": {
+    "BODY": 8
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/page_image_checks_c8.csv",
+   "class": "SENTENCE",
+   "longest_run": 18,
+   "words_in_runs": 233,
+   "appendix_forms_share": 0.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "b78b11de|2026-11-23|C9-EVIDENCE-CLEAN: tree transfer of reviewed C8-EVIDENCE files onto integrated staging",
+   "runs_15plus": 1,
+   "runs_15plus_by_majority_region": {
+    "BODY": 1
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/tools/readings_notes.txt",
+   "class": "SENTENCE",
+   "longest_run": 18,
+   "words_in_runs": 233,
+   "appendix_forms_share": 0.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "b78b11de|2026-11-23|C9-EVIDENCE-CLEAN: tree transfer of reviewed C8-EVIDENCE files onto integrated staging",
+   "runs_15plus": 1,
+   "runs_15plus_by_majority_region": {
+    "BODY": 1
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-A-STATUTORY/identity_transcription_register_cycle3.csv",
+   "class": "SENTENCE",
+   "longest_run": 18,
+   "words_in_runs": 70,
+   "appendix_forms_share": 0.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "a50fcc87|2026-11-22|WS-A cycle 3: statutory completeness (r.15 trace, r.187(1) dossier, s.129, completeness table, comme",
+   "runs_15plus": 1,
+   "runs_15plus_by_majority_region": {
+    "BODY": 1
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/evidence/T1-16.md",
+   "class": "SENTENCE",
+   "longest_run": 18,
+   "words_in_runs": 52,
+   "appendix_forms_share": 0.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "b78b11de|2026-11-23|C9-EVIDENCE-CLEAN: tree transfer of reviewed C8-EVIDENCE files onto integrated staging",
+   "runs_15plus": 1,
+   "runs_15plus_by_majority_region": {
+    "BODY": 1
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/R23-VERIFY-01/registers/page_image_checks.csv",
+   "class": "SENTENCE",
+   "longest_run": 18,
+   "words_in_runs": 42,
+   "appendix_forms_share": 0.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "11834fc8|2026-11-22|Integrate amendment-search review proposal from claude/gifted-bardeen-byeim6@03da610a (5 files; upst",
+   "runs_15plus": 1,
+   "runs_15plus_by_majority_region": {
+    "BODY": 1
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/ARMY-RULES-CHAIN-01/statutory_version_register_seed.csv",
+   "class": "SENTENCE",
+   "longest_run": 18,
+   "words_in_runs": 38,
+   "appendix_forms_share": 0.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "e5c2aa50|2026-11-22|Next-stage proposal as of fd01b234 + b20843d6 (unchanged): ACQ-02, ARMY-RULES-CHAIN-01, SOURCE-CONFL",
+   "runs_15plus": 1,
+   "runs_15plus_by_majority_region": {
+    "BODY": 1
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/findings/remediation-orchestrator.json",
+   "class": "SENTENCE",
+   "longest_run": 18,
+   "words_in_runs": 29,
+   "appendix_forms_share": 0.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "B_MANUAL_READING_REGISTER",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "245dd04f|2026-11-22|PILOT-01 audit work and remediation (audit paths only, on top of the PR 5 kit)",
+   "runs_15plus": 1,
+   "runs_15plus_by_majority_region": {
+    "BODY": 1
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-C-MML/doc_pdf_fidelity_register.csv",
+   "class": "SENTENCE",
+   "longest_run": 17,
+   "words_in_runs": 107,
+   "appendix_forms_share": 0.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "B_MANUAL_READING_REGISTER",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "99db4830|2026-11-22|WS-C-MML cycle 2: DOC/PDF fidelity register (13), WS-A 17(E)/1993 cross-check (27), page-image check",
+   "runs_15plus": 3,
+   "runs_15plus_by_majority_region": {
+    "BODY": 3
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/tools/spec_oracle.py",
+   "class": "SENTENCE",
+   "longest_run": 17,
+   "words_in_runs": 83,
+   "appendix_forms_share": 1.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "C_MIXED_FORMS_OR_REVIEW",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "1b05490f|2026-11-25|C13 A6: R04 comparison, expanded tri-service register, versioned field file, source-derived oracle, ",
+   "runs_15plus": 1,
+   "runs_15plus_by_majority_region": {
+    "APPENDIX_FORMS": 1
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/CALIBRATION-02/reviews/C/build_findings_C.py",
+   "class": "SENTENCE",
+   "longest_run": 17,
+   "words_in_runs": 49,
+   "appendix_forms_share": 0.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "C_MIXED_FORMS_OR_REVIEW",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "2c47a3d1|2026-11-23|CALIBRATION-02 Reviewer C: procedure findings for 382 propositions",
+   "runs_15plus": 1,
+   "runs_15plus_by_majority_region": {
+    "BODY": 1
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/CALIBRATION-02/reviews/C/page_image_checks_C.csv",
+   "class": "SENTENCE",
+   "longest_run": 17,
+   "words_in_runs": 49,
+   "appendix_forms_share": 0.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "C_MIXED_FORMS_OR_REVIEW",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "2c47a3d1|2026-11-23|CALIBRATION-02 Reviewer C: procedure findings for 382 propositions",
+   "runs_15plus": 1,
+   "runs_15plus_by_majority_region": {
+    "BODY": 1
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A4-STATUTORY/inputs/page_evidence_c13.csv",
+   "class": "SENTENCE",
+   "longest_run": 16,
+   "words_in_runs": 122,
+   "appendix_forms_share": 0.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "a79cf157|2026-11-25|C13 A4: 21 page-image checks (1954 Gazette, S.R.O. 17(E)/1993 from HF preservation copies); evidence",
+   "runs_15plus": 4,
+   "runs_15plus_by_majority_region": {
+    "BODY": 4
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/tools/spec_register.py",
+   "class": "SENTENCE",
+   "longest_run": 16,
+   "words_in_runs": 58,
+   "appendix_forms_share": 0.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "C_MIXED_FORMS_OR_REVIEW",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "1b05490f|2026-11-25|C13 A6: R04 comparison, expanded tri-service register, versioned field file, source-derived oracle, ",
+   "runs_15plus": 1,
+   "runs_15plus_by_majority_region": {
+    "BODY": 1
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/CALIBRATION-02/reviews/A/page_image_checks_A.csv",
+   "class": "SENTENCE",
+   "longest_run": 16,
+   "words_in_runs": 28,
+   "appendix_forms_share": 0.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "22808e7f|2026-11-23|CALIBRATION-02 Reviewer A: statutory review of 382 propositions",
+   "runs_15plus": 1,
+   "runs_15plus_by_majority_region": {
+    "BODY": 1
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-A-STATUTORY/r187_evidence_dossier_cycle3.md",
+   "class": "SENTENCE",
+   "longest_run": 16,
+   "words_in_runs": 27,
+   "appendix_forms_share": 0.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "C_MIXED_FORMS_OR_REVIEW",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "a50fcc87|2026-11-22|WS-A cycle 3: statutory completeness (r.15 trace, r.187(1) dossier, s.129, completeness table, comme",
+   "runs_15plus": 1,
+   "runs_15plus_by_majority_region": {
+    "BODY": 1
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-C-MML/mml_edition_status.csv",
+   "class": "SENTENCE",
+   "longest_run": 15,
+   "words_in_runs": 68,
+   "appendix_forms_share": 0.0,
+   "general_index_share": 0.0,
+   "q5_bucket": "B_MANUAL_READING_REGISTER",
+   "fable_class": "SENTENCE",
+   "added_by_commit": "28de184c|2026-11-22|WS-C-MML: input manifest, MML edition status, WS-C page-image checks (incl. MML 2 p.227 r.193/r.194)",
+   "runs_15plus": 1,
+   "runs_15plus_by_majority_region": {
+    "BODY": 1
+   },
+   "runs_40plus": 0,
+   "runs_40plus_appendix": 0
+  }
+ ]
+}

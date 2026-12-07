@@ -117,3 +117,29 @@ python tools/legal_audit/miml_disclosure_check.py build-index --public ...   # s
 ```
 
 **How the application reads the store.** It uses the single access-checked path in ADR §3–4: `read_text(rendition, role, purpose)`. Under `LOCATOR_ONLY`, no display or model-context read succeeds for any role. The published layer carries only rendition ids, hashes and locators.
+
+## 8. Admission executed (2026-12-07, owner approval given directly in this session)
+
+**Store and verification:**
+- **Location:** a dedicated folder at the root of drive C:, outside every Git tree. The exact path is kept out of Git.
+- **ACL:** owner-only, meaning the current account by SID plus SYSTEM, with inheritance removed. Children inherit only those two entries.
+- **Hash check:** all 8 originals matched the manifest before anything was stored. `verify` reports `"manifest_originals_admitted": "8 of 8"`, `objects_ok 16`, `objects_bad 0`. **C4 "8 of 8 hashes": met.**
+- **Source copy:** read only. Nothing was copied anywhere except into the store, and nothing was moved or deleted.
+- **Size:** about 20 MB.
+
+**Records.** `MIML_ADMITTED_RENDITION_RECORDS.json` holds the 8 rendition records, without wording or local paths:
+- they validate against `miml-1.0.0`;
+- `admitted_from LOCAL_AUTHORISED_COPY`, `integrity_check MANIFEST_MATCH`;
+- `edition_authentication NONE`, `authenticity_state UNVERIFIED`, `access_marking NOT_YET_ASSESSED`, `publication LOCATOR_ONLY`;
+- `may_support_statement_of_law false`.
+
+**Derived text.** 8 renditions were extracted locally from the stored originals, recorded as `LOCAL_EXTRACTION_UNPINNED`. The typeset volume keeps its 339 page breaks, so the region tags work. These are **not** the pinned-toolchain renditions: locators may differ from PILOT-01, so M1 P1 to P4 parsing still needs the pinned toolchain or a re-mapping.
+
+**Fix found on the real run.** The first ACL attempt used the account's display name with `/T`. That left the files with an empty ACL, locking out the owner account itself; nothing was exposed. `restrict_windows_acl` now:
+1. grants by SID **before** removing inheritance;
+2. resets the children so they inherit;
+3. checks that the store is still readable.
+
+**Disclosure index.** Built in the store; see `Q5_Q18_DISCLOSURE.md` §5.
+
+**Not built:** the 12-word leak-guard fingerprints. The 40-word disclosure check is the gate the roadmap asks for. The 12-word tripwire would also flag every SENTENCE file, which belongs in the folder-owner review rather than a failing test.

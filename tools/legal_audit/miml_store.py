@@ -527,14 +527,27 @@ def restrict_windows_acl(root: Path) -> list[str]:
     """Owner-only ACL on Windows: remove inherited entries and grant full control to the current account and
     SYSTEM (for backup) only. Returns the icacls arguments used (account names are not echoed)."""
     import subprocess
-    user = os.environ.get("USERNAME")
-    if os.name != "nt" or not user:
+    if os.name != "nt":
         raise StoreRefused("Windows ACL restriction is only available on Windows")
-    args = ["icacls", str(root), "/inheritance:r", "/grant:r", f"{user}:(OI)(CI)F", "/grant:r", "*S-1-5-18:(OI)(CI)F", "/T", "/Q"]
-    res = subprocess.run(args, capture_output=True, text=True, errors="replace")
-    if res.returncode != 0:
-        raise StoreRefused(f"icacls failed (exit {res.returncode})")
-    return ["/inheritance:r", "/grant:r <current account>:(OI)(CI)F", "/grant:r SYSTEM:(OI)(CI)F", "/T"]
+    # The current account by SID (a display name can resolve to a different principal; seen in testing).
+    who = subprocess.run(["whoami", "/user", "/fo", "csv", "/nh"], capture_output=True, text=True, errors="replace")
+    sid = who.stdout.strip().rsplit(",", 1)[-1].strip('"') if who.returncode == 0 else ""
+    if not sid.startswith("S-1-"):
+        raise StoreRefused("could not determine the current account SID")
+    steps = [
+        # 1. grant first (so removing inheritance can never lock the owner out); container+object inherit
+        [str(root), "/grant:r", f"*{sid}:(OI)(CI)F", "/grant:r", "*S-1-5-18:(OI)(CI)F", "/Q"],
+        # 2. drop inherited entries on the root only
+        [str(root), "/inheritance:r", "/Q"],
+        # 3. children carry no explicit entries: they inherit exactly the root's two entries
+        [str(root / "*"), "/reset", "/T", "/C", "/Q"],
+    ]
+    for s in steps:
+        res = subprocess.run(["icacls", *s], capture_output=True, text=True, errors="replace")
+        if res.returncode != 0 and s[1] != "/reset":
+            raise StoreRefused(f"icacls failed (exit {res.returncode})")
+    (root / "STORE.json").read_bytes()  # the owner must still be able to read the store
+    return ["grant <current account SID>:(OI)(CI)F and SYSTEM:(OI)(CI)F", "/inheritance:r on root", "children /reset (inherit)"]
 
 
 def committed_records(manifest_path: Path | None = None, derived_manifest_path: Path | None = None) -> list[dict]:

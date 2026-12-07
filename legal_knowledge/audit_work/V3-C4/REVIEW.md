@@ -15,12 +15,19 @@
 - A provenance screen of Fable's disclosure findings.
 - Rendition metadata compiled from committed registers.
 
+**Executed on 2026-12-07** (owner approval given directly in this session):
+- Admission of the eight originals into the private store on C:. Result: 8 of 8 hashes, 16 objects intact, owner-only ACL.
+- Local derived text.
+- The disclosure index.
+- The real Q5 wide re-scan.
+
+The results are in `C4_M1_REPORT.md` §8 and `Q5_Q18_DISCLOSURE.md` §5.
+
 **Out of scope or not done:**
-- **The real admission of the eight originals.** The tooling is ready, but this session's permission controls blocked the read; see `C4_M1_REPORT.md` §7.
-- **The real wide re-scan (Q5).** It needs the admission first.
-- P1 to P4 unit parsing (M1 units, occurrences, pointers).
+- P1 to P4 unit parsing (M1 units, occurrences, pointers). It needs pinned-toolchain renditions or a re-mapping of the locators.
 - Any application (C#) integration.
 - Installing the pre-commit hook.
+- The 12-word fingerprint build.
 
 ## 2. Files
 
@@ -34,6 +41,8 @@
 | `scripts/hooks/miml-pre-commit` | Hook wrapper. Not installed |
 | `tests/test_miml_store.py`, `tests/test_miml_leak_guard.py`, `tests/test_miml_disclosure_check.py` | 42 tests, synthetic stand-in text only |
 | `legal_knowledge/audit_work/V3-C4/MIML_RENDITION_RECORDS.json` | 8 rendition records from committed registers only, all at default states |
+| `legal_knowledge/audit_work/V3-C4/MIML_ADMITTED_RENDITION_RECORDS.json` | 8 records from the real admission (no wording, no local paths), all at default states |
+| `legal_knowledge/audit_work/V3-C4/Q5_RESCAN_RESULT.json` | Real re-scan: 39 SENTENCE/PASSAGE files, run lengths, manual-region attribution of runs; no wording |
 | `legal_knowledge/audit_work/V3-C4/Q5_PROVENANCE_SCREEN.json` | 40 flagged files: source-marker counts and review-priority bucket; no wording |
 | `legal_knowledge/audit_work/V3-C4/C4_M1_REPORT.md`, `Q5_Q18_DISCLOSURE.md` | Reports and runbooks |
 
@@ -47,8 +56,10 @@ python -m unittest tests.test_miml_store tests.test_miml_leak_guard tests.test_m
 
 | Run | Result |
 | --- | --- |
-| System Python 3.13 (no `jsonschema`) | Ran 42, OK, skipped 2: the schema test, and the private-store fingerprint scan |
-| Project virtual environment with the pinned `jsonschema==4.26.0` | Ran 42, OK, skipped 1: the private-store fingerprint scan |
+| System Python 3.13 (no `jsonschema`) | Ran 43, OK, skipped 2: the schema test, and the private-store fingerprint scan |
+| Project virtual environment with the pinned `jsonschema==4.26.0` | Ran 43, OK, skipped 1: the private-store fingerprint scan (fingerprints not built; see risks) |
+| Real store: `miml_store.py verify` | `8 of 8`, objects_ok 16, objects_bad 0 |
+| Real disclosure check, `--rev HEAD` | 2,985 files; 8 PASSAGE (all 51 long runs in the appendix-forms region), 31 SENTENCE, 117 SHORT; fails 8 by default, 0 with `--allow-region APPENDIX_FORMS` |
 | `python tools/legal_audit/miml_leak_guard.py scan --structural-only` | 3,249 tracked files, 0 findings (about 12 s) |
 
 **What the tests cover:**
@@ -84,11 +95,14 @@ python -m unittest tests.test_miml_store tests.test_miml_leak_guard tests.test_m
 | Windows ACL and encryption at rest depend on the operator | `--restrict-acl` applies the ACL. Volume encryption is an operator step (ADR §1) |
 | Manifest hash differs between platforms (autocrlf) | Tools hash committed text LF-normalised. Other pinning tools should do the same |
 | Q5 provenance buckets are a heuristic from marker counts | They set a review priority only; they are not findings |
+| The pre-commit check blocks edits to the 8 forms files by default | Forms exemption (`--allow-region APPENDIX_FORMS`) is an owner policy choice; a held Gazette appendix text would resolve it on the merits |
+| Derived renditions are a local unpinned extraction | Recorded as `LOCAL_EXTRACTION_UNPINNED`; region tags rely on page breaks, which are verified intact (339 pages) |
+| The store holds restricted-status-undecided material on C: | Owner-only ACL; volume encryption and the backup medium are still operator steps (ADR §1, §5) |
 | An ADR number could collide with parallel work | The ADR is deliberately unnumbered until accepted |
 
 ## 5. Dependencies and blockers
 
-1. **Read access to the manual originals in this session**, or the owner running the runbook. This blocks C4 "8 of 8", Q5's real re-scan and M1 parsing.
+1. ~~Read access to the originals~~: resolved; admission done. Still open: encryption at rest and a backup of the store.
 2. The pinned toolchain (LibreOffice 24.2.7.2) for locators that match PILOT-01. Installing it is a system package and needs approval.
 3. A held Gazette copy of the Army Rules appendices, to widen the comparison set (Fable's recommendation 3; a corpus item).
 4. Owner acceptance of the ADR. The access, redistribution and restricted-register decisions keep publication at `LOCATOR_ONLY`.

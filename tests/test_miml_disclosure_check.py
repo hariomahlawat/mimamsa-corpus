@@ -132,6 +132,16 @@ class PreCommit(unittest.TestCase):
         self.assertEqual(self.check(root=False), 0)
         self.assertEqual(self.check("--require-index", root=False), 2)
 
+    def test_allow_region_is_opt_in(self):
+        pages = ["\n".join(uniq_words(i, 60)) for i in range(1, 300)]
+        grams = D.manual_grams("\f".join(pages), KEY, D.TYPESET_SHA)
+        D.save_index(self.store.root / D.INDEX_NAME, grams, KEY, {}, [])
+        self.stage("form.csv", " ".join(pages[250 - 1].split()[:45]))  # appendix-forms page
+        self.assertEqual(self.check(), 1)
+        self.assertEqual(self.check("--allow-region", "APPENDIX_FORMS"), 0)
+        self.stage("body.csv", " ".join(pages[10].split()[:45]))       # body page still fails
+        self.assertEqual(self.check("--allow-region", "APPENDIX_FORMS"), 1)
+
     def test_rev_scan_with_provenance(self):
         self.stage("bad.md", " ".join(self.manual_words[0:45]))
         subprocess.run(["git", "-C", str(self.repo), "commit", "-q", "-m", "synthetic"], check=True, capture_output=True)

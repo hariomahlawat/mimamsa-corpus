@@ -1,0 +1,530 @@
+[
+  {
+    "schema_version": "miml-1.0.0",
+    "record_kind": "manual_rendition",
+    "rendition_id": "mml-rend-3a2e3a4f7066",
+    "work_id": "mml-work-part1",
+    "filename_as_supplied": "MML 1.doc",
+    "format": "DOC",
+    "bytes": 845312,
+    "pages": null,
+    "lines": null,
+    "source": {
+      "sha256": "3a2e3a4f70669483678cdb96e1dd29d901c6c0ffc43a04a794a00d3ef0c3d1ed",
+      "manifest_path": "legal_knowledge/manual_sources/MML_Originals_Manifest.csv",
+      "manifest_sha256": "182e24da3900da59ef5d1ab7d4be5964eca7bcbc361bd8ad576a343e6464bab1"
+    },
+    "acquisition": {
+      "source_class": "manual_user_upload",
+      "carrier_provenance": "USER_SUPPLIED",
+      "receipt_ref": "legal_knowledge/manual_sources/UPLOAD_RECEIPT_2026-11-22.md",
+      "preserved_copy": {
+        "location_class": "HF_PRIVATE_DATASET",
+        "dataset_path": "legal_knowledge/manual_sources/originals/MML 1.doc",
+        "pinned_commit": null
+      },
+      "admitted_from": "LOCAL_AUTHORISED_COPY",
+      "admitted_at": "2026-12-07T15:02:56Z",
+      "admitted_by_role": "ADMIN",
+      "integrity_check": "MANIFEST_MATCH"
+    },
+    "authority": {
+      "document_authority": "UNVERIFIED_MANUAL",
+      "review_status": "UNVERIFIED",
+      "copy_fidelity": "HASH_ONLY",
+      "amendment_chain_status": "NOT_CHECKED",
+      "legal_review": "NONE",
+      "may_support_statement_of_law": false
+    },
+    "edition": {
+      "edition_as_shown": null,
+      "edition_authentication": "NONE",
+      "decision_ref": null,
+      "evidence_ref": "legal_knowledge/audit_work/WS-C-MML/mml_edition_status.csv#ES-01"
+    },
+    "verification": {
+      "authenticity_state": "UNVERIFIED",
+      "decision_ref": null
+    },
+    "access": {
+      "access_marking": "NOT_YET_ASSESSED",
+      "marking_observed_60": null,
+      "restricted_register": "NOT_DECIDED",
+      "decision_ref": null,
+      "evidence_ref": "legal_knowledge/audit_work/V3-FABLE/M_manual/ACCESS_MARKING_EVIDENCE.md"
+    },
+    "publication": {
+      "mode": "LOCATOR_ONLY",
+      "decision_ref": null
+    },
+    "derived": null,
+    "provenance_refs": [
+      "legal_knowledge/manual_sources/MML_Originals_Manifest.csv",
+      "legal_knowledge/manual_sources/UPLOAD_RECEIPT_2026-11-22.md",
+      "legal_knowledge/audit_work/PILOT-01/mml_derived_manifest.json",
+      "legal_knowledge/audit_work/WS-C-MML/mml_edition_status.csv"
+    ]
+  },
+  {
+    "schema_version": "miml-1.0.0",
+    "record_kind": "manual_rendition",
+    "rendition_id": "mml-rend-db2119182ed2",
+    "work_id": "mml-work-annotated-typeset",
+    "filename_as_supplied": "MML 2.pdf",
+    "format": "PDF",
+    "bytes": 2443874,
+    "pages": null,
+    "lines": null,
+    "source": {
+      "sha256": "db2119182ed2e4ccca22dd225d955327f6398ee98303e1c94615ba85b4396f65",
+      "manifest_path": "legal_knowledge/manual_sources/MML_Originals_Manifest.csv",
+      "manifest_sha256": "182e24da3900da59ef5d1ab7d4be5964eca7bcbc361bd8ad576a343e6464bab1"
+    },
+    "acquisition": {
+      "source_class": "manual_user_upload",
+      "carrier_provenance": "USER_SUPPLIED",
+      "receipt_ref": "legal_knowledge/manual_sources/UPLOAD_RECEIPT_2026-11-22.md",
+      "preserved_copy": {
+        "location_class": "HF_PRIVATE_DATASET",
+        "dataset_path": "legal_knowledge/manual_sources/originals/MML 2.pdf",
+        "pinned_commit": null
+      },
+      "admitted_from": "LOCAL_AUTHORISED_COPY",
+      "admitted_at": "2026-12-07T15:02:56Z",
+      "admitted_by_role": "ADMIN",
+      "integrity_check": "MANIFEST_MATCH"
+    },
+    "authority": {
+      "document_authority": "UNVERIFIED_MANUAL",
+      "review_status": "UNVERIFIED",
+      "copy_fidelity": "HASH_ONLY",
+      "amendment_chain_status": "NOT_CHECKED",
+      "legal_review": "NONE",
+      "may_support_statement_of_law": false
+    },
+    "edition": {
+      "edition_as_shown": null,
+      "edition_authentication": "NONE",
+      "decision_ref": null,
+      "evidence_ref": "legal_knowledge/audit_work/WS-C-MML/mml_edition_status.csv#ES-02"
+    },
+    "verification": {
+      "authenticity_state": "UNVERIFIED",
+      "decision_ref": null
+    },
+    "access": {
+      "access_marking": "NOT_YET_ASSESSED",
+      "marking_observed_60": null,
+      "restricted_register": "NOT_DECIDED",
+      "decision_ref": null,
+      "evidence_ref": "legal_knowledge/audit_work/V3-FABLE/M_manual/ACCESS_MARKING_EVIDENCE.md"
+    },
+    "publication": {
+      "mode": "LOCATOR_ONLY",
+      "decision_ref": null
+    },
+    "derived": null,
+    "provenance_refs": [
+      "legal_knowledge/manual_sources/MML_Originals_Manifest.csv",
+      "legal_knowledge/manual_sources/UPLOAD_RECEIPT_2026-11-22.md",
+      "legal_knowledge/audit_work/PILOT-01/mml_derived_manifest.json",
+      "legal_knowledge/audit_work/WS-C-MML/mml_edition_status.csv"
+    ]
+  },
+  {
+    "schema_version": "miml-1.0.0",
+    "record_kind": "manual_rendition",
+    "rendition_id": "mml-rend-73fd304227ca",
+    "work_id": "mml-work-annotated-transcription",
+    "filename_as_supplied": "MML vol 2(AA).doc.doc",
+    "format": "DOC",
+    "bytes": 1202176,
+    "pages": null,
+    "lines": null,
+    "source": {
+      "sha256": "73fd304227ca680ebf3c8512dfd4aafa0eb2e16952558bb8b1c1edee637a455d",
+      "manifest_path": "legal_knowledge/manual_sources/MML_Originals_Manifest.csv",
+      "manifest_sha256": "182e24da3900da59ef5d1ab7d4be5964eca7bcbc361bd8ad576a343e6464bab1"
+    },
+    "acquisition": {
+      "source_class": "manual_user_upload",
+      "carrier_provenance": "USER_SUPPLIED",
+      "receipt_ref": "legal_knowledge/manual_sources/UPLOAD_RECEIPT_2026-11-22.md",
+      "preserved_copy": {
+        "location_class": "HF_PRIVATE_DATASET",
+        "dataset_path": "legal_knowledge/manual_sources/originals/MML vol 2(AA).doc.doc",
+        "pinned_commit": null
+      },
+      "admitted_from": "LOCAL_AUTHORISED_COPY",
+      "admitted_at": "2026-12-07T15:02:56Z",
+      "admitted_by_role": "ADMIN",
+      "integrity_check": "MANIFEST_MATCH"
+    },
+    "authority": {
+      "document_authority": "UNVERIFIED_MANUAL",
+      "review_status": "UNVERIFIED",
+      "copy_fidelity": "HASH_ONLY",
+      "amendment_chain_status": "NOT_CHECKED",
+      "legal_review": "NONE",
+      "may_support_statement_of_law": false
+    },
+    "edition": {
+      "edition_as_shown": null,
+      "edition_authentication": "NONE",
+      "decision_ref": null,
+      "evidence_ref": "legal_knowledge/audit_work/WS-C-MML/mml_edition_status.csv#ES-03"
+    },
+    "verification": {
+      "authenticity_state": "UNVERIFIED",
+      "decision_ref": null
+    },
+    "access": {
+      "access_marking": "NOT_YET_ASSESSED",
+      "marking_observed_60": null,
+      "restricted_register": "NOT_DECIDED",
+      "decision_ref": null,
+      "evidence_ref": "legal_knowledge/audit_work/V3-FABLE/M_manual/ACCESS_MARKING_EVIDENCE.md"
+    },
+    "publication": {
+      "mode": "LOCATOR_ONLY",
+      "decision_ref": null
+    },
+    "derived": null,
+    "provenance_refs": [
+      "legal_knowledge/manual_sources/MML_Originals_Manifest.csv",
+      "legal_knowledge/manual_sources/UPLOAD_RECEIPT_2026-11-22.md",
+      "legal_knowledge/audit_work/PILOT-01/mml_derived_manifest.json",
+      "legal_knowledge/audit_work/WS-C-MML/mml_edition_status.csv"
+    ]
+  },
+  {
+    "schema_version": "miml-1.0.0",
+    "record_kind": "manual_rendition",
+    "rendition_id": "mml-rend-c8a791a1e3a4",
+    "work_id": "mml-work-annotated-transcription",
+    "filename_as_supplied": "MML vol 2(AA).pdf",
+    "format": "PDF",
+    "bytes": 1521514,
+    "pages": null,
+    "lines": null,
+    "source": {
+      "sha256": "c8a791a1e3a4d8fee412cae1b0c2daa4517438bf926c9f9e27fffd81cada1ec9",
+      "manifest_path": "legal_knowledge/manual_sources/MML_Originals_Manifest.csv",
+      "manifest_sha256": "182e24da3900da59ef5d1ab7d4be5964eca7bcbc361bd8ad576a343e6464bab1"
+    },
+    "acquisition": {
+      "source_class": "manual_user_upload",
+      "carrier_provenance": "USER_SUPPLIED",
+      "receipt_ref": "legal_knowledge/manual_sources/UPLOAD_RECEIPT_2026-11-22.md",
+      "preserved_copy": {
+        "location_class": "HF_PRIVATE_DATASET",
+        "dataset_path": "legal_knowledge/manual_sources/originals/MML vol 2(AA).pdf",
+        "pinned_commit": null
+      },
+      "admitted_from": "LOCAL_AUTHORISED_COPY",
+      "admitted_at": "2026-12-07T15:02:56Z",
+      "admitted_by_role": "ADMIN",
+      "integrity_check": "MANIFEST_MATCH"
+    },
+    "authority": {
+      "document_authority": "UNVERIFIED_MANUAL",
+      "review_status": "UNVERIFIED",
+      "copy_fidelity": "HASH_ONLY",
+      "amendment_chain_status": "NOT_CHECKED",
+      "legal_review": "NONE",
+      "may_support_statement_of_law": false
+    },
+    "edition": {
+      "edition_as_shown": null,
+      "edition_authentication": "NONE",
+      "decision_ref": null,
+      "evidence_ref": "legal_knowledge/audit_work/WS-C-MML/mml_edition_status.csv#ES-04"
+    },
+    "verification": {
+      "authenticity_state": "UNVERIFIED",
+      "decision_ref": null
+    },
+    "access": {
+      "access_marking": "NOT_YET_ASSESSED",
+      "marking_observed_60": null,
+      "restricted_register": "NOT_DECIDED",
+      "decision_ref": null,
+      "evidence_ref": "legal_knowledge/audit_work/V3-FABLE/M_manual/ACCESS_MARKING_EVIDENCE.md"
+    },
+    "publication": {
+      "mode": "LOCATOR_ONLY",
+      "decision_ref": null
+    },
+    "derived": null,
+    "provenance_refs": [
+      "legal_knowledge/manual_sources/MML_Originals_Manifest.csv",
+      "legal_knowledge/manual_sources/UPLOAD_RECEIPT_2026-11-22.md",
+      "legal_knowledge/audit_work/PILOT-01/mml_derived_manifest.json",
+      "legal_knowledge/audit_work/WS-C-MML/mml_edition_status.csv"
+    ]
+  },
+  {
+    "schema_version": "miml-1.0.0",
+    "record_kind": "manual_rendition",
+    "rendition_id": "mml-rend-8bb17d8255ea",
+    "work_id": "mml-work-annotated-transcription",
+    "filename_as_supplied": "MML vol 2(AR).doc-1.doc",
+    "format": "DOC",
+    "bytes": 1499136,
+    "pages": null,
+    "lines": null,
+    "source": {
+      "sha256": "8bb17d8255ea1be2b975a96b3c739d002264df3da8a56086d29d2a1961f3a162",
+      "manifest_path": "legal_knowledge/manual_sources/MML_Originals_Manifest.csv",
+      "manifest_sha256": "182e24da3900da59ef5d1ab7d4be5964eca7bcbc361bd8ad576a343e6464bab1"
+    },
+    "acquisition": {
+      "source_class": "manual_user_upload",
+      "carrier_provenance": "USER_SUPPLIED",
+      "receipt_ref": "legal_knowledge/manual_sources/UPLOAD_RECEIPT_2026-11-22.md",
+      "preserved_copy": {
+        "location_class": "HF_PRIVATE_DATASET",
+        "dataset_path": "legal_knowledge/manual_sources/originals/MML vol 2(AR).doc-1.doc",
+        "pinned_commit": null
+      },
+      "admitted_from": "LOCAL_AUTHORISED_COPY",
+      "admitted_at": "2026-12-07T15:02:56Z",
+      "admitted_by_role": "ADMIN",
+      "integrity_check": "MANIFEST_MATCH"
+    },
+    "authority": {
+      "document_authority": "UNVERIFIED_MANUAL",
+      "review_status": "UNVERIFIED",
+      "copy_fidelity": "HASH_ONLY",
+      "amendment_chain_status": "NOT_CHECKED",
+      "legal_review": "NONE",
+      "may_support_statement_of_law": false
+    },
+    "edition": {
+      "edition_as_shown": null,
+      "edition_authentication": "NONE",
+      "decision_ref": null,
+      "evidence_ref": "legal_knowledge/audit_work/WS-C-MML/mml_edition_status.csv#ES-05"
+    },
+    "verification": {
+      "authenticity_state": "UNVERIFIED",
+      "decision_ref": null
+    },
+    "access": {
+      "access_marking": "NOT_YET_ASSESSED",
+      "marking_observed_60": null,
+      "restricted_register": "NOT_DECIDED",
+      "decision_ref": null,
+      "evidence_ref": "legal_knowledge/audit_work/V3-FABLE/M_manual/ACCESS_MARKING_EVIDENCE.md"
+    },
+    "publication": {
+      "mode": "LOCATOR_ONLY",
+      "decision_ref": null
+    },
+    "derived": null,
+    "provenance_refs": [
+      "legal_knowledge/manual_sources/MML_Originals_Manifest.csv",
+      "legal_knowledge/manual_sources/UPLOAD_RECEIPT_2026-11-22.md",
+      "legal_knowledge/audit_work/PILOT-01/mml_derived_manifest.json",
+      "legal_knowledge/audit_work/WS-C-MML/mml_edition_status.csv"
+    ]
+  },
+  {
+    "schema_version": "miml-1.0.0",
+    "record_kind": "manual_rendition",
+    "rendition_id": "mml-rend-ed1d8a7fc1f4",
+    "work_id": "mml-work-annotated-transcription",
+    "filename_as_supplied": "MML vol 2(AR).doc.doc",
+    "format": "DOC",
+    "bytes": 1302016,
+    "pages": null,
+    "lines": null,
+    "source": {
+      "sha256": "ed1d8a7fc1f4088f8d0fb7db6855c195b205b251874a70f611ced5c3fdb494a2",
+      "manifest_path": "legal_knowledge/manual_sources/MML_Originals_Manifest.csv",
+      "manifest_sha256": "182e24da3900da59ef5d1ab7d4be5964eca7bcbc361bd8ad576a343e6464bab1"
+    },
+    "acquisition": {
+      "source_class": "manual_user_upload",
+      "carrier_provenance": "USER_SUPPLIED",
+      "receipt_ref": "legal_knowledge/manual_sources/UPLOAD_RECEIPT_2026-11-22.md",
+      "preserved_copy": {
+        "location_class": "HF_PRIVATE_DATASET",
+        "dataset_path": "legal_knowledge/manual_sources/originals/MML vol 2(AR).doc.doc",
+        "pinned_commit": null
+      },
+      "admitted_from": "LOCAL_AUTHORISED_COPY",
+      "admitted_at": "2026-12-07T15:02:56Z",
+      "admitted_by_role": "ADMIN",
+      "integrity_check": "MANIFEST_MATCH"
+    },
+    "authority": {
+      "document_authority": "UNVERIFIED_MANUAL",
+      "review_status": "UNVERIFIED",
+      "copy_fidelity": "HASH_ONLY",
+      "amendment_chain_status": "NOT_CHECKED",
+      "legal_review": "NONE",
+      "may_support_statement_of_law": false
+    },
+    "edition": {
+      "edition_as_shown": null,
+      "edition_authentication": "NONE",
+      "decision_ref": null,
+      "evidence_ref": "legal_knowledge/audit_work/WS-C-MML/mml_edition_status.csv#ES-06"
+    },
+    "verification": {
+      "authenticity_state": "UNVERIFIED",
+      "decision_ref": null
+    },
+    "access": {
+      "access_marking": "NOT_YET_ASSESSED",
+      "marking_observed_60": null,
+      "restricted_register": "NOT_DECIDED",
+      "decision_ref": null,
+      "evidence_ref": "legal_knowledge/audit_work/V3-FABLE/M_manual/ACCESS_MARKING_EVIDENCE.md"
+    },
+    "publication": {
+      "mode": "LOCATOR_ONLY",
+      "decision_ref": null
+    },
+    "derived": null,
+    "provenance_refs": [
+      "legal_knowledge/manual_sources/MML_Originals_Manifest.csv",
+      "legal_knowledge/manual_sources/UPLOAD_RECEIPT_2026-11-22.md",
+      "legal_knowledge/audit_work/PILOT-01/mml_derived_manifest.json",
+      "legal_knowledge/audit_work/WS-C-MML/mml_edition_status.csv"
+    ]
+  },
+  {
+    "schema_version": "miml-1.0.0",
+    "record_kind": "manual_rendition",
+    "rendition_id": "mml-rend-67d788b31e8e",
+    "work_id": "mml-work-vol3",
+    "filename_as_supplied": "MML vol 3.doc.doc",
+    "format": "DOC",
+    "bytes": 2074112,
+    "pages": null,
+    "lines": null,
+    "source": {
+      "sha256": "67d788b31e8e2b618bf98b18606b6263a8c497d1ce40c4f9d0a171c3ea1bcad8",
+      "manifest_path": "legal_knowledge/manual_sources/MML_Originals_Manifest.csv",
+      "manifest_sha256": "182e24da3900da59ef5d1ab7d4be5964eca7bcbc361bd8ad576a343e6464bab1"
+    },
+    "acquisition": {
+      "source_class": "manual_user_upload",
+      "carrier_provenance": "USER_SUPPLIED",
+      "receipt_ref": "legal_knowledge/manual_sources/UPLOAD_RECEIPT_2026-11-22.md",
+      "preserved_copy": {
+        "location_class": "HF_PRIVATE_DATASET",
+        "dataset_path": "legal_knowledge/manual_sources/originals/MML vol 3.doc.doc",
+        "pinned_commit": null
+      },
+      "admitted_from": "LOCAL_AUTHORISED_COPY",
+      "admitted_at": "2026-12-07T15:02:56Z",
+      "admitted_by_role": "ADMIN",
+      "integrity_check": "MANIFEST_MATCH"
+    },
+    "authority": {
+      "document_authority": "UNVERIFIED_MANUAL",
+      "review_status": "UNVERIFIED",
+      "copy_fidelity": "HASH_ONLY",
+      "amendment_chain_status": "NOT_CHECKED",
+      "legal_review": "NONE",
+      "may_support_statement_of_law": false
+    },
+    "edition": {
+      "edition_as_shown": null,
+      "edition_authentication": "NONE",
+      "decision_ref": null,
+      "evidence_ref": "legal_knowledge/audit_work/WS-C-MML/mml_edition_status.csv#ES-07"
+    },
+    "verification": {
+      "authenticity_state": "UNVERIFIED",
+      "decision_ref": null
+    },
+    "access": {
+      "access_marking": "NOT_YET_ASSESSED",
+      "marking_observed_60": null,
+      "restricted_register": "NOT_DECIDED",
+      "decision_ref": null,
+      "evidence_ref": "legal_knowledge/audit_work/V3-FABLE/M_manual/ACCESS_MARKING_EVIDENCE.md"
+    },
+    "publication": {
+      "mode": "LOCATOR_ONLY",
+      "decision_ref": null
+    },
+    "derived": null,
+    "provenance_refs": [
+      "legal_knowledge/manual_sources/MML_Originals_Manifest.csv",
+      "legal_knowledge/manual_sources/UPLOAD_RECEIPT_2026-11-22.md",
+      "legal_knowledge/audit_work/PILOT-01/mml_derived_manifest.json",
+      "legal_knowledge/audit_work/WS-C-MML/mml_edition_status.csv"
+    ]
+  },
+  {
+    "schema_version": "miml-1.0.0",
+    "record_kind": "manual_rendition",
+    "rendition_id": "mml-rend-dfce01c1267d",
+    "work_id": "mml-work-vol3",
+    "filename_as_supplied": "MML vol 3.pdf.pdf",
+    "format": "PDF",
+    "bytes": 2409359,
+    "pages": null,
+    "lines": null,
+    "source": {
+      "sha256": "dfce01c1267dc321acead765aae79764a1a2b45838ac0ba183f1dfec729c68e3",
+      "manifest_path": "legal_knowledge/manual_sources/MML_Originals_Manifest.csv",
+      "manifest_sha256": "182e24da3900da59ef5d1ab7d4be5964eca7bcbc361bd8ad576a343e6464bab1"
+    },
+    "acquisition": {
+      "source_class": "manual_user_upload",
+      "carrier_provenance": "USER_SUPPLIED",
+      "receipt_ref": "legal_knowledge/manual_sources/UPLOAD_RECEIPT_2026-11-22.md",
+      "preserved_copy": {
+        "location_class": "HF_PRIVATE_DATASET",
+        "dataset_path": "legal_knowledge/manual_sources/originals/MML vol 3.pdf.pdf",
+        "pinned_commit": null
+      },
+      "admitted_from": "LOCAL_AUTHORISED_COPY",
+      "admitted_at": "2026-12-07T15:02:56Z",
+      "admitted_by_role": "ADMIN",
+      "integrity_check": "MANIFEST_MATCH"
+    },
+    "authority": {
+      "document_authority": "UNVERIFIED_MANUAL",
+      "review_status": "UNVERIFIED",
+      "copy_fidelity": "HASH_ONLY",
+      "amendment_chain_status": "NOT_CHECKED",
+      "legal_review": "NONE",
+      "may_support_statement_of_law": false
+    },
+    "edition": {
+      "edition_as_shown": null,
+      "edition_authentication": "NONE",
+      "decision_ref": null,
+      "evidence_ref": "legal_knowledge/audit_work/WS-C-MML/mml_edition_status.csv#ES-08"
+    },
+    "verification": {
+      "authenticity_state": "UNVERIFIED",
+      "decision_ref": null
+    },
+    "access": {
+      "access_marking": "NOT_YET_ASSESSED",
+      "marking_observed_60": null,
+      "restricted_register": "NOT_DECIDED",
+      "decision_ref": null,
+      "evidence_ref": "legal_knowledge/audit_work/V3-FABLE/M_manual/ACCESS_MARKING_EVIDENCE.md"
+    },
+    "publication": {
+      "mode": "LOCATOR_ONLY",
+      "decision_ref": null
+    },
+    "derived": null,
+    "provenance_refs": [
+      "legal_knowledge/manual_sources/MML_Originals_Manifest.csv",
+      "legal_knowledge/manual_sources/UPLOAD_RECEIPT_2026-11-22.md",
+      "legal_knowledge/audit_work/PILOT-01/mml_derived_manifest.json",
+      "legal_knowledge/audit_work/WS-C-MML/mml_edition_status.csv"
+    ]
+  }
+]

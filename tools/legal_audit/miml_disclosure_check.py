@@ -226,6 +226,9 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--require-index", action="store_true", help="fail (exit 2) when no private index is available")
     c.add_argument("--out", type=Path, help="write the full JSON report (paths, lengths, hashes only)")
     c.add_argument("--provenance", action="store_true", help="with --rev: add the commit that added each SENTENCE/PASSAGE file")
+    c.add_argument("--allow-region", action="append", default=[], choices=["APPENDIX_FORMS", "GENERAL_INDEX"],
+                   help="ignore manual runs from this region (e.g. statutory forms also printed in the Gazette). "
+                        "Off by default; using it is an owner policy choice and is recorded in the report")
     a = ap.parse_args(argv)
     root = a.root or os.environ.get(miml_store.STORE_ENV)
 
@@ -246,6 +249,9 @@ def main(argv: list[str] | None = None) -> int:
         print(msg, file=sys.stderr)
         return 2 if a.require_index else 0
     grams, key = load_index(idx)
+    if a.allow_region:
+        grams = {h: r for h, r in grams.items() if r not in a.allow_region}
+        print(f"note: runs from {','.join(a.allow_region)} are not counted (--allow-region)", file=sys.stderr)
     if a.staged:
         files = staged_files(a.repo)
     elif a.rev:
