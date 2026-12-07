@@ -95,7 +95,7 @@ python -m unittest tests.test_miml_store tests.test_miml_leak_guard tests.test_m
 | Windows ACL and encryption at rest depend on the operator | `--restrict-acl` applies the ACL. Volume encryption is an operator step (ADR §1) |
 | Manifest hash differs between platforms (autocrlf) | Tools hash committed text LF-normalised. Other pinning tools should do the same |
 | Q5 provenance buckets are a heuristic from marker counts | They set a review priority only; they are not findings |
-| The pre-commit check blocks edits to the 8 forms files by default | Forms exemption (`--allow-region APPENDIX_FORMS`) is an owner policy choice; a held Gazette appendix text would resolve it on the merits |
+| The pre-commit check blocks edits to the 8 forms files | **Owner decision 2026-12-07: keep it strict.** Do not set `--allow-region` or `MIML_ALLOW_REGIONS`. Fix by locators and hashes, or by adding a held Gazette appendix text to the public set (`Q5_Q18_DISCLOSURE.md` §6) |
 | Derived renditions are a local unpinned extraction | Recorded as `LOCAL_EXTRACTION_UNPINNED`; region tags rely on page breaks, which are verified intact (339 pages) |
 | The store holds restricted-status-undecided material on C: | Owner-only ACL; volume encryption and the backup medium are still operator steps (ADR §1, §5) |
 | An ADR number could collide with parallel work | The ADR is deliberately unnumbered until accepted |

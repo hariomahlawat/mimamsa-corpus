@@ -125,3 +125,11 @@ Nothing was read, copied or written.
 2. **Corpus:** add a held Gazette text of the Army Rules appendices. That would remove the forms runs from the comparison on their own merits, without any exemption.
 3. **Folder owners:** review the bucket-B SENTENCE files, `WS-C-MML` first. Where a run proves to be manual commentary, replace it with a locator and hash in a new commit.
 4. **Owner:** leave Git history unchanged.
+
+## 6. Owner decision on the forms exemption (2026-12-07)
+
+**Keep it strict.** The owner gave this answer directly in this session. The pre-commit check counts runs from the appendix-forms region like any other. `--allow-region` and `MIML_ALLOW_REGIONS` stay available, but they must not be set in the hook configuration, in CI or in any release check without a new owner decision.
+
+**Consequence:** a commit that re-stages any of the 8 forms files will fail until one of these happens:
+- the long form-text runs in that file are replaced by locators and hashes, or
+- a held Gazette text of the Army Rules appendices joins the public comparison set, after which the index is rebuilt.
