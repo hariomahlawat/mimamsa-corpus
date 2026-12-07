@@ -42,25 +42,39 @@ fetched. S1 now fetches exactly those (sha256 = file name, refused otherwise) an
 P1b: 1,745 fetched, 1,633 shipped (112 were already v1 texts). `C16_IMAGE_OCR_DERIVATIVE_MISSING` fell from 504 to 60.
 This did not change the served count, because every affected copy is also blocked by F-1B or F-1C.
 
-**F-1B (open, site importer).** For a PDF with embedded images the importer recomputes no image occurrences (it does so
+**F-1B (open, site importer; WP-1 implemented on its own branch, not yet in the baseline build).** For a PDF with embedded images the importer recomputes no image occurrences (it does so
 only for DOCX containers), so the `IMAGE_ACCOUNTING` receipt is unverifiable and the copy fails closed
 (`C16_RECEIPT_UNVERIFIABLE`). Affects 407 of the 442 (329 alone, 78 together with F-1C). Closing it requires the
 importer to extract and hash PDF images exactly as the producer did; the producer's method must be confirmed first.
 This is a design item for the importer, not a build defect, and does not block MKR-2: those copies are refused, as the
 contract requires.
 
-**F-1C (open, producer).** 113 eligible copies declare a G06 derivative (`...@c15-candidate-v7-pagelist/page-rederive-1`)
-whose bytes are only in the v7 package, not in the generation. Shipping v7 text would contradict "v7 derivatives never
-shipped", so `DERIVATIVE_VERIFICATION` stays unverifiable (78 overlap F-1B; 35 alone). Needs a producer decision.
+**F-1C (open, producer; corrected 2026-12-07 by WP-2).** 113 eligible copies (all Punjab and Haryana High Court) have a G06
+receipt naming a page-rederive derivative (`...@c15-candidate-v7-pagelist/page-rederive-1`) that the site cannot find,
+so `DERIVATIVE_VERIFICATION` stays unverifiable (78 overlap F-1B; 35 alone). The first diagnosis here (bytes only in
+the v7 package) was wrong. Route B 1.0.0 stored every page-rederive derivative in the generation as
+`derivatives/<source copy sha256>.txt` instead of by its own sha256, so no consumer finds it by hash. For the other
+eligible copies the same bytes happen to ship as the v1 text; for these 113 the v1 text is the page-OCR text.
+Independently checked: all 113 files are present at the copy-sha path and hash to the receipt's derivative. Remedy
+(WP-2): a governed successor generation with derivatives at their by-hash paths; see `../../WP2/WP2_REPORT.md`.
 
 P1b reference import: activated; documents verified 2,865 (2,238 legacy v1 plus 627 C16); unresolved 0. Codes:
 `C16_SUBJECT_NOT_SERVABLE` 1,756 (1,314 not eligible plus the 442), `C16_RECEIPT_UNVERIFIABLE` 442,
 `C16_IMAGE_OCR_DERIVATIVE_MISSING` 60.
 
+**WP-1 independent check (2026-12-07).** Re-importing the P1b bundle with the WP-1 importer (branch commit `cf1c2a33`)
+into a scratch site: activated; served 3,193 documents (2,238 v1 plus 955 C16, up from 627); `C16_RECEIPT_UNVERIFIABLE`
+114 (the 113 of F-1C plus one PDF whose image soft mask carries `/Matte`, which fails closed). The 60 remaining
+`C16_IMAGE_OCR_DERIVATIVE_MISSING` copies are all among copies not eligible for serving.
+
 ## Conversion drops
 
 P1 conversion dropped 7 documents as `PDF_UNOPENABLE` (Delhi High Court, 2025). MKR-1 evidence records the same class
 of drop. They are recorded in the build's conversion record, not served, and not counted as served documents.
+Investigation (`../../DHC7/DHC7_REPORT.md`): all seven are truncated downloads from a third-party mirror (no xref, trailer
+or final `%%EOF`), byte-identical to the manifests; two are military-relevant AFT disability-pension writs. A further 11
+Delhi HC 2025 originals from the same mirror are truncated but carry an earlier `%%EOF`, so they open and are converted:
+finding F-2, a truncation check at S1/S2 for the corrected build, and item review of those 11.
 
 ## Next
 
