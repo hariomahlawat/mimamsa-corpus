@@ -363,20 +363,21 @@ Follows the owner directive of that name. Where it differs from earlier sections
 
 ## R3.4 Local models
 
-Full results: `D_local_models/LOCAL_MODEL_RESULTS.md`. Three models that fit a 4 GB GPU were run on seven tasks (60 questions): Llama 3.2 3B, Qwen 2.5 3B, Phi-4 mini. Larger models (Gemma 3 4B, Qwen 2.5 7B, Llama 3.1 8B at partial offload) and CPU-only timing are reported in section 3 of that document as their runs complete.
+Full results: `D_local_models/LOCAL_MODEL_RESULTS.md`. Six models were run on seven tasks (60 questions): Llama 3.2 3B, Qwen 2.5 3B, Phi-4 mini and Gemma 3 4B fully on a 4 GB GPU; Qwen 2.5 7B and Llama 3.1 8B at partial offload; two CPU-only timing samples.
 
 | Task | Result | Decision for engineering |
 | --- | --- | --- |
-| Search terms | no model beat the fixed glossary (0.55 recall@10; best glossary + model 0.59, gain inside the interval; worse on the earlier set) | glossary is the default; no model in the query path by default |
-| Stage label | 57% to 65% exact; about 1 second | optional, behind a flag; feeds stage completion |
-| Structured issues | valid JSON 98% to 100%; adds about 0.11 recall for two models, still below the glossary alone | experimental only |
-| Selecting provisions from the contents list | recall@8 of 0.07 to 0.20 | do not build |
-| Naming consequential requirements | recall@8 of 0.07 to 0.16 | do not build; use the graph and stage completion |
-| Answer drafting from supplied passages | 92% to 97% of citations point to supplied passages; some do not | only behind a program that verifies every citation; experimental |
-| Declining when evidence is irrelevant | 0%, 45% and 60% of 60 cases | a model must never be the safeguard; the no-answer rule is deterministic |
-| Resources (3B to 4B, Q4) | 2 to 2.3 GB file; 5.7 to 7.1 GB RAM; 2.3 to 3.6 GB VRAM; 1 to 7 seconds per call on the GPU | fits a 4 GB card or 16 GB RAM |
+| Search terms | model terms alone never beat the fixed glossary (0.55 recall@10). Added to the glossary, Gemma 3 4B and Qwen 2.5 7B gave +0.10 and +0.09 (intervals exclude zero); the other four gave nothing | glossary is the default; model term expansion is optional, behind a flag, on top of the glossary |
+| Stage label | 57% to 65% for 3B-class models; 72% to 75% for Gemma 3 4B and larger; 1 to 3 seconds on the GPU | optional, behind a flag; feeds stage completion |
+| Structured issues | valid JSON 98% to 100%; raises recall from 0.41 to about 0.53, no better than the glossary alone | experimental only |
+| Selecting provisions from the contents list | recall@8 of 0.07 to 0.45, six or more wrong picks of eight | do not build |
+| Naming consequential requirements | recall@8 of 0.07 to 0.18 | do not build; use the graph and stage completion |
+| Answer drafting from supplied passages | 92% to 100% of citations point to supplied passages; five of six models cited something not supplied at least once | only behind a program that verifies every citation; experimental |
+| Declining when evidence is irrelevant | 0% to 72% of 60 cases; the best model still answered in 17 of 60 | a model must never be the safeguard; the no-answer rule is deterministic |
+| Size against quality | Gemma 3 4B matched or beat the 7B and 8B models on most tasks at a quarter to a half of their latency on this machine | start with a 4B-class model; measure 7B to 8B only on a machine that holds them fully |
+| Resources | 3B to 4B at Q4: 1.9 to 2.3 GB file, 5.7 to 8.3 GB RAM, 2.3 to 3.6 GB VRAM, 1 to 10 seconds per call on the GPU. CPU only: about 2 seconds for a stage label, 12 to 33 seconds for longer outputs | GPU with 4 GB for interactive use; CPU-only machines run the deterministic path, with a stage label at most |
 
-The deterministic fallback (retrieval, glossary, cross-references, candidate graph, citation checks) needs no model and remains the default path on every machine.
+The deterministic fallback (retrieval, glossary, cross-references, candidate graph, citation checks) needs no model and remains the default path on every machine. Model licences were not verified by research and must be confirmed before bundling.
 
 ## R3.5 Implementation requirements
 

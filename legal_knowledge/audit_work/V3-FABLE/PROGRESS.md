@@ -62,7 +62,7 @@ Start with `M_manual/KNOWLEDGE_CONSTRUCTION_RECORD.md`, then revision 3 of the r
 | Headnote scan | new check; 9 of 781 judgment quotes were in headnotes, all corrected | `M_manual/HEADNOTE_SCAN.json` |
 | Judicial families | six families, 147 propositions; 72 treatment edges examined adversarially, 54 kept, 18 withdrawn | `C_validation/judicial_families/` |
 | Candidate graph | 806 typed edges; completion adds about 12 points of consequential recall; multi-step agent far ahead with caveats | `D_graph/CANDIDATE_GRAPH_FINDINGS.md` |
-| Local models | 3B to 8B models on seven tasks, CPU and GPU | `D_local_models/LOCAL_MODEL_RESULTS.md` |
+| Local models | six models from 3B to 8B on seven tasks; GPU, partial offload and CPU-only timing | `D_local_models/LOCAL_MODEL_RESULTS.md` |
 | Disclosure | wider scan of the whole tree; no passage-length manual commentary found; history left as it is | `M_manual/DISCLOSURE_ASSESSMENT_WIDE.md` |
 | Acquisition | nine judgments handed to engineering for ingestion; four not acquired; e-Gazette certificate problem diagnosed with a secure remedy | `A1_coverage/acquisition/ACQUISITION_RECORD_ADDENDUM_2.md` |
 | Roadmap | revision 3: deliverables, measurements, requirements Q7 to Q18, acceptance tests, dependencies | `ROADMAP/CONSOLIDATED_ENGINEERING_ROADMAP_FOR_OPUS.md` |

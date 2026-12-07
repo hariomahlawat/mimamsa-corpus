@@ -24,7 +24,7 @@ Tasks, each scored by program:
 | Answer | draft an answer from supplied passages, citing them, or decline | citations point to supplied passages; declines when the needed provision was not supplied |
 | No-evidence | same, but only irrelevant passages are supplied | declines |
 
-## 2. Results: models that fit fully on the 4 GB GPU
+## 2. Results: three 3B-class models, fully on the 4 GB GPU
 
 | Measure | Llama 3.2 3B | Qwen 2.5 3B | Phi-4 mini (3.8B) |
 | --- | --- | --- | --- |
@@ -60,29 +60,67 @@ On the earlier 36-question set, adding model terms to the glossary did not help 
 
 ## 3. Larger models and CPU-only timing
 
-Runs for Llama 3.1 8B (20 layers on the GPU, the rest on CPU), Gemma 3 4B, Qwen 2.5 7B and CPU-only samples were still in progress when this document was first committed. This section will be completed from those runs in a follow-up commit.
+Gemma 3 4B fits the GPU fully. The 7B and 8B models do not fit 4 GB of VRAM, so 20 layers ran on the GPU and the rest on the CPU. The two CPU-only runs used 8 questions and are for timing only; their quality figures are not reported.
 
-First measured figure: the 8B model at partial offload took 10.7 seconds per call on the terms task, against 2.2 to 2.6 seconds for the 3B models fully on the GPU. A 7B or 8B model is therefore four to five times slower on this machine before any quality difference is considered.
+| Measure | Gemma 3 4B, GPU | Qwen 2.5 7B, 20 layers on GPU | Llama 3.1 8B, 20 layers on GPU |
+| --- | --- | --- | --- |
+| File size, GB | 2.32 | 4.36 | 4.58 |
+| Peak RAM, MB | 8,330 | 6,016 | 7,006 |
+| Peak VRAM, MB | 2,879 | 3,573 | 3,645 |
+| Seconds per call: stage label | 1.8 | 2.7 | 7.8 |
+| Seconds per call: issues | 6.2 | 16.7 | 19.7 |
+| Seconds per call: selection from contents | 2.4 | 8.1 | 8.5 |
+| Seconds per call: answer draft | 9.7 | 15.5 | 18.8 |
+| **Stage** accuracy | 0.73 | 0.72 | 0.75 |
+| **Terms**: model terms only (glossary alone is 0.55) | 0.55 | 0.51 | 0.38 |
+| Terms: glossary + model terms | 0.65 | 0.63 | 0.53 |
+| Terms: gain over glossary alone (95% interval) | +0.10 (0.02 to 0.19) | +0.09 (0.02 to 0.16) | −0.02 (−0.12 to 0.07) |
+| **Issues**: valid JSON, all fields | 1.00 | 1.00 | 1.00 |
+| Issues: recall@10 with issues added (plain query 0.41) | 0.54 | 0.53 | 0.52 |
+| **Selection** from contents: recall@8 | 0.25 | 0.12 | 0.45 |
+| Selection: items returned outside the author's lists (of about 8) | 7.1 | 7.3 | 6.3 |
+| **Consequential** requirements: recall@8 | 0.14 | 0.18 | 0.09 |
+| **Answer**: declined (of 60) | 9 | 17 | 15 |
+| Answer: declined although the primary provision was supplied (of 41) | 4 | 7 | 8 |
+| Answer: declined where it was not supplied (of 19) | 5 | 10 | 7 |
+| Answer: answers citing a supplied primary provision | 0.97 | 0.82 | 0.85 |
+| Answer: share of citations pointing to a supplied passage | 0.99 | 1.00 | 0.99 |
+| Answer: citations to passages not supplied (total) | 5 | 0 | 1 |
+| **No-evidence** test: declined (of 60) | 27 | 43 | 35 |
+
+CPU only (6 threads, no GPU layers, 8 questions):
+
+| Seconds per call | Llama 3.2 3B, CPU | Llama 3.1 8B, CPU | For comparison: 3B on GPU |
+| --- | --- | --- | --- |
+| Stage label | 1.8 | 4.3 | 1.3 |
+| Terms | 11.6 | 22.3 | 2.2 |
+| Issues | 17.7 | 33.4 | 4.1 |
+| Selection from contents (prompt cached after the first call) | 11.3 | 21.3 | 2.1 |
+| Answer draft | 15.2 | 25.0 | 6.2 |
+| Peak RAM, MB | 5,515 | 7,120 | 5,830 |
+
+Partial offload gave the 8B model little: it was only about a quarter faster than CPU alone on generation, and slower on the short stage call.
 
 ## 4. Reading
 
-1. **No model beat the fixed glossary for search terms.** Model terms alone are worse than the glossary (0.33 to 0.46 against 0.55). Added to the glossary they give at most +0.04, inside the interval, and on the earlier set they hurt. The glossary costs nothing at run time and is the default.
-2. **Stage classification works well enough to be useful.** 57% to 65% exact match on a fixed list in about one second, and the label is good enough to drive stage completion (0.451 consequential recall against 0.461 with the author's label, `D_graph/CANDIDATE_GRAPH_FINDINGS.md`).
-3. **Structured issue extraction is reliable in form and helps retrieval for two of three models.** JSON was valid in 98% to 100% of calls. Adding the issues to the query raised recall@10 from 0.41 to about 0.52 for Qwen and Phi (intervals exclude zero). That is still below the glossary alone (0.55); issues plus glossary was not measured.
-4. **Picking provisions from the contents list fails.** Recall@8 of 0.07 to 0.20 with five to seven wrong picks of eight. Retrieval does this far better. The same holds for naming consequential requirements from memory and the contents list (0.07 to 0.16).
-5. **Abstention is the weak point and it differs sharply by model.** Llama 3.2 3B never declined when given only irrelevant passages (0 of 60), so it cannot be used for answer drafting. Qwen and Phi declined in 45% and 60% of those cases, which is still an answer from irrelevant evidence four to five times in ten. They also declined in a third of cases where the right provision was in front of them. None of these models can be the safeguard against unsupported answers. That check must be deterministic: no answer text unless a supplied passage is cited and the citation resolves.
-6. **Citations mostly stay within the supplied passages** (92% to 97%), but each model produced some citations to passages it was not given. A program must verify every citation.
-7. **Review of candidates by a local model** (the cross-model diversity question) was not tested as a task. Given points 4 and 5, a 3B to 4B model is unlikely to be a useful adversarial reviewer of legal statements; a larger local model would need its own seeded-error test before any reliance.
+1. **Search terms: the glossary remains the default, but two models add to it.** Model terms alone never beat the fixed glossary (0.33 to 0.55 against 0.55). Added to the glossary, Gemma 3 4B and Qwen 2.5 7B gave +0.10 and +0.09 with intervals that exclude zero; the three 3B-class models and the 8B model gave nothing. This is one question set and one run, so it justifies an optional step behind a flag, not a default.
+2. **Stage classification is the most dependable use.** 57% to 65% for the 3B-class models and 72% to 75% for Gemma 3 4B and the larger models, in one to three seconds on the GPU. The label is good enough to drive stage completion (`D_graph/CANDIDATE_GRAPH_FINDINGS.md`).
+3. **Structured issue extraction is reliable in form.** JSON was valid in 98% to 100% of calls for every model. Adding the issues to the query raised recall@10 from 0.41 to 0.52 to 0.54 for every model except Llama 3.2 3B. That is no better than the glossary alone (0.55); issues plus glossary was not measured.
+4. **Picking provisions from the contents list is not usable.** The best model (Llama 3.1 8B) reached recall@8 of 0.45 with six wrong picks of eight; the others 0.07 to 0.25. Retrieval does this better and cheaper. Naming consequential requirements was worse still (0.07 to 0.18 for every model).
+5. **No model is a safeguard against unsupported answers.** Given only irrelevant passages, the models declined in 0% (Llama 3.2 3B), 45%, 45%, 58%, 60% and at best 72% (Qwen 2.5 7B) of cases. The best model still answered from irrelevant evidence in 17 of 60 cases. Models that decline more also decline more often when the right provision is in front of them (7 to 15 of 41). The no-answer rule must be deterministic: no answer text unless a supplied passage is cited and the citation resolves, and no answer when retrieval finds nothing above threshold.
+6. **Citations mostly stay within the supplied passages** (92% to 100%), but five of six models produced at least one citation to a passage they were not given. A program must verify every citation.
+7. **Bigger is not uniformly better here.** Gemma 3 4B matched or beat the 7B and 8B models on stage, terms, issues and answer citation, at a quarter to a half of their latency on this machine. The 8B model was best only at selection from contents.
+8. **Review of candidates by a local model** (the cross-model diversity question) was not tested as a task. Given points 4 and 5, a model of this size is unlikely to be a useful adversarial reviewer of legal statements; any such use needs its own seeded-error test first.
 
 ## 5. Practical configurations
 
-| Machine | Configuration | What it gives |
-| --- | --- | --- |
-| Any (deterministic fallback, no model) | lexical and embedding retrieval, fixed glossary, printed cross-references, candidate graph, citation checks | every core function. This is the default path and must keep working with no model present |
-| CPU only, 8 GB RAM | no language model, or a 3B model for stage labels only | see section 3 for measured CPU speed |
-| CPU only, 16 GB RAM | Qwen 2.5 3B (Q4_K_M, about 2 GB file, under 6 GB RAM) for stage label and issue extraction | optional query help; no answer drafting |
-| GPU, 4 GB VRAM | Qwen 2.5 3B or Phi-4 mini fully on GPU: 1 to 5 seconds per call | stage label, issue extraction; answer drafting only behind the deterministic citation check and marked as experimental |
-| GPU, 8 GB VRAM or more | 7B to 8B models fully on GPU | not measurable on this machine at full offload; section 3 reports partial offload |
+| Machine | Configuration | What it gives | Measured speed |
+| --- | --- | --- | --- |
+| Any (deterministic fallback, no model) | lexical and embedding retrieval, fixed glossary, printed cross-references, candidate graph, citation checks | every core function. This is the default path and must keep working with no model present | no model latency |
+| CPU only, 8 GB RAM | no language model | the fallback | |
+| CPU only, 16 GB RAM | a 3B-class model for the stage label only | optional stage completion | about 2 seconds for a stage label; 12 to 18 seconds for anything longer, which is too slow for interactive use |
+| GPU, 4 GB VRAM | Gemma 3 4B fully on GPU (2.9 GB VRAM, 8.3 GB RAM); Qwen 2.5 3B where RAM is tight (2.3 GB VRAM, 5.7 GB RAM) | stage label; optional term expansion on top of the glossary; issue extraction; answer drafting only behind the deterministic citation and no-answer checks, marked experimental | 2 to 10 seconds per call |
+| GPU, 8 GB VRAM or more | 7B to 8B fully on GPU | not measured: this machine cannot hold them. At partial offload they took 8 to 20 seconds per call and were not better than Gemma 3 4B on most tasks | to be measured on such a machine |
 
 Deployment needs: one runtime executable and one model file per model, no Python at inference, no network. Model licences differ by model and by size, and some restrict use. Research did not verify them. Engineering must confirm the licence of the exact files before bundling any model.
 
@@ -91,4 +129,5 @@ Deployment needs: one runtime executable and one model file per model, no Python
 - One run per model, one quantisation, one prompt per task. Different prompts could change the ordering.
 - 60 questions by one AI author. Intervals are wide. Nothing here generalises beyond these sets.
 - Abstention was tested with one kind of irrelevant evidence.
-- The 4 GB card cannot hold a 7B or 8B model. Speeds for those are for partial offload on this machine only.
+- The 4 GB card cannot hold a 7B or 8B model. Speeds for those are for partial offload on this machine only, and their quality at Q4 quantisation may differ from full precision.
+- CPU-only runs used 8 questions: timing only.
