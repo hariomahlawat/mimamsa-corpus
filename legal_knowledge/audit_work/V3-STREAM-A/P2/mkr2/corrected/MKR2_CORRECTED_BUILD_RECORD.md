@@ -97,6 +97,23 @@ Contract 2.1, receipt verification and the admission gates are unchanged. The se
 now recompute PDF image accounting (WP-1) and find the successor's derivatives at their own sha (WP-2). No gate was
 relaxed.
 
+## Population reconciliation (5,471 selected against 5,458 served)
+
+`reconcile_population.py` derives every count from the build's own records, and its output is
+`POPULATION_RECONCILIATION.json`. It refuses (exit 1) if its served count differs from the S9 site importer's, or if
+any selected document is unbundled without a recorded reason.
+
+| State | Documents |
+|---|---|
+| Served | **5,458**: 4,390 by their v1 record only, 1,068 through a C16 copy (equal to the S9 site importer count) |
+| Dropped at S2, `PDF_UNOPENABLE` | 12. All Delhi HC, all truncated downloads from the third-party mirror, the same 12 as MKR-1 `UNOPENABLE_ORIGINALS.json` (MKR1-SRC-01) and as the baseline. DHC7 examined the 7 of them that pilot P1 selected |
+| Bundled, C16 copy quarantined | 1 (`/Matte`, above) |
+| **Total** | **5,471** (0 bundled documents outside the selection) |
+
+The 22 originals flagged `TRUNCATED_AT_SOURCE` are among the 5,458 served, carrying that flag. Together with the 12
+dropped, **34 truncated originals** need recovery from a verified source, not the 22 named in the 2026-12-08
+direction. The recovery register is in `../../../RECOVERY/`.
+
 ## Deficiency states
 
 | Id | Deficiency | State after this build |
