@@ -196,6 +196,32 @@ public sealed partial class LegalIdentifierResolver
         return new CaseNameMatch(hits.Count > MaxCaseNamePins ? Array.Empty<int>() : hits, hits.Count, hits.Count > MaxCaseNamePins, all);
     }
 
+    /// V3 S2: how exactly a judgment's recorded parties equal the query's party words. Name-like words only (generic
+    /// words such as "Union", "India", "Ors" are ignored on both sides). 3 = "X v Y" with X the recorded petitioner and Y
+    /// the respondent (the case name as printed); 2 = both sides equal in the reverse order (e.g. a later appeal by the
+    /// other party), or a query without "v" equals one party; 1 = one side of an "X v Y" query equals one party; 0 = otherwise.
+    public int PartyExactness(int d, IReadOnlyList<string> words)
+    {
+        if (!_petitioner.TryGetValue(d, out var pet)) return 0;
+        var res = _respondent[d];
+        var toks = words.SelectMany(w => Text.Tokenize(w)).Select(t => t.Term).ToList();
+        int vs = toks.FindIndex(t => t is "v" or "vs" or "versus");
+        HashSet<string> N(IEnumerable<string> ts) => ts.Where(t => !Text.Stopwords.Contains(t) && !GenericPartyWords.Contains(t)).ToHashSet(StringComparer.Ordinal);
+        var p = N(pet); var r = N(res);
+        if (vs < 0) { var all = N(toks); return all.Count > 0 && (all.SetEquals(p) || all.SetEquals(r)) ? 2 : 0; }
+        var left = N(toks.Take(vs)); var right = N(toks.Skip(vs + 1));
+        bool Eq(HashSet<string> q, HashSet<string> s) => q.Count == 0 ? s.Count == 0 : q.SetEquals(s);
+        if (Eq(left, p) && Eq(right, r)) return 3;
+        if (Eq(left, r) && Eq(right, p)) return 2;
+        return (left.Count > 0 && (left.SetEquals(p) || left.SetEquals(r))) || (right.Count > 0 && (right.SetEquals(p) || right.SetEquals(r))) ? 1 : 0;
+    }
+
+    /// V3 S2: court level for ordering among judgments that match a case name equally: 0 Supreme Court, 1 High Court,
+    /// 2 other or unrecorded. An ordering aid between exact matches, not a statement of precedential weight.
+    public static int CourtLevel(DocumentRecord d) =>
+        d.Judicial?.Court is not { } c ? 2 : c.Contains("Supreme Court", StringComparison.OrdinalIgnoreCase) ? 0
+        : c.Contains("High Court", StringComparison.OrdinalIgnoreCase) ? 1 : 2;
+
     public string CaseLabel(int d)
     {
         var j = _docs[d].Judicial!;

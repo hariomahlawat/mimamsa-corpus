@@ -108,7 +108,7 @@ public static partial class ProvisionSegmenter
                 ParagraphStart(text, m.Index, offsets), !m.Groups["dot"].Success));
         }
         bool Omission(Cand c) => c.Head.StartsWith('[') && Regex.IsMatch(c.Head, @"\]\s*(Omitted|Rep\.)") || c.Head.Contains("Omitted by", StringComparison.Ordinal)
-                                 || Regex.IsMatch(c.Head, @"^\[?(Omitted|Cancelled|Deleted)", RegexOptions.IgnoreCase);
+                                 || Regex.IsMatch(c.Head, @"^\[?(Omitted|Cancelled|Deleted)\b", RegexOptions.IgnoreCase);
         bool dash = cands.Count(c => text.IndexOf('—', c.Pos, Math.Min(400, text.Length - c.Pos)) >= 0) >= 10 && d.DocType == "act";
         if (dash)
         {

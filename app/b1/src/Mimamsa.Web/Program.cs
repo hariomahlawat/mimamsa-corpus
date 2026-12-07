@@ -131,6 +131,11 @@ var search = new SearchService(index, docId => appRef!.VisibleDocument(docId) is
     Reranker = reranker,
     // C15 WP2/WP7: provision-heading boost for procedural plain-language queries (see ProvisionHeadings).
     Headings = conf.GetValue("Mimamsa:Search:ProvisionHeadings", true) ? ProvisionHeadings.Build(index) : null,
+    // V3 S2: exact case-name order among judgments pinned by party names (on by default; false = C14 date order).
+    CaseNameExactOrder = conf.GetValue("Mimamsa:Search:CaseNameExactOrder", true),
+    // V3 S3: provision index and the separate provision list in search responses. Off by default until the result page
+    // renders the list; ProvisionIndexNotes (printed NOTES field searchable) stays off pending roadmap M3.
+    Provisions = conf.GetValue("Mimamsa:Search:ProvisionIndex", false) ? ProvisionIndex.Build(index, conf.GetValue("Mimamsa:Search:ProvisionIndexNotes", false)) : null,
     // MinSimilarity: a passage enters through the dense layer only at or above this cosine similarity. The value is
     // calibrated on the C14 walkthrough queries over the real sample (HybridBench calibrate), never on oracle data.
     Hybrid = new HybridOptions(conf.GetValue("Mimamsa:Hybrid:LexicalDepth", 200), conf.GetValue("Mimamsa:Hybrid:DenseDepth", 100), conf.GetValue("Mimamsa:Hybrid:RrfK", 60),

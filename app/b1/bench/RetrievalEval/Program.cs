@@ -16,8 +16,7 @@ if (Arg("--segment-text") is { } segFile)
 {
     // development aid: segment a derived text file ([[page N]] markers) and print numbers and headings (no body text)
     var dr = new DocumentRecord { DocId = "probe", DocType = Arg("--doc-type") ?? "act", CopySha = "", Provenance = new(), StatusAxes = new(), Restriction = new(), FieldOrigin = new() };
-    var parts = System.Text.RegularExpressions.Regex.Split(File.ReadAllText(segFile), @"\[\[page (\d+)\]\]?
-");
+    var parts = System.Text.RegularExpressions.Regex.Split(File.ReadAllText(segFile), @"\[\[page (\d+)\]\]\r?\n");
     for (int i = 1; i + 1 < parts.Length; i += 2) dr.Pages[int.Parse(parts[i])] = new PageText(int.Parse(parts[i]), parts[i + 1], "probe", false, null);
     var sdp = ProvisionSegmenter.Segment(dr);
     foreach (var p in sdp.Provisions) Console.WriteLine($"{p.Number}	{(p.Omitted ? "OMITTED" : "")}	p{p.StartPage}	{p.End - p.Start}	{p.End - p.NotesStart}	{p.Heading}");
@@ -203,6 +202,56 @@ foreach (var m in methods)
     };
 }
 
+// ---------------------------------------------------------------- derived lookup sets (S2, S3), generated deterministically
+// Citation lookup: every neutral and reported citation recorded in the metadata of each name-query target judgment.
+var cRows = new JsonArray();
+foreach (var q in jq["queries"]!.AsArray().Where(x => x!["class"]!.GetValue<string>() == "name"))
+    foreach (var target in q!["relevant"]!.AsArray().Select(x => x!.GetValue<string>()))
+    {
+        if (!gen.Documents.TryGetValue(target, out var td) || td.Judicial is not { } tj) continue;
+        foreach (var cite in new[] { tj.NeutralCitation }.Concat(tj.ReportedCitations).Where(c => !string.IsNullOrWhiteSpace(c)).Distinct())
+        {
+            var r = svc.Search(cite!, none);
+            cRows.Add(new JsonObject { ["from"] = q["id"]!.GetValue<string>(), ["query"] = cite, ["target"] = target, ["rank"] = RankOf(DocOrder(r, 100), target),
+                                       ["tier_of_first_hit"] = r.Hits.Count > 0 ? r.Hits[0].Tier : null });
+        }
+    }
+// Provision lookup: "Army Act section N" / "Army Rules rule N" for every distinct gold element of the provision questions.
+var lRows = new JsonArray();
+var goldKeys = pq["questions"]!.AsArray().SelectMany(q => q!["gold_author"]!.AsArray().Select(x => x!.GetValue<string>())).Distinct().OrderBy(x => x, StringComparer.Ordinal).ToList();
+foreach (var g in goldKeys)
+{
+    var n = g[2..];
+    var query = g.StartsWith("s.") ? $"Army Act section {n}" : $"Army Rules rule {n}";
+    var r = svc.Search(query, none);
+    var via = new List<string>();
+    for (int i = 0; i < r.Hits.Count && via.Count < 50; i++)
+        foreach (var k in ProvisionsOfPassage(r.Hits[i].PassageIndex)) if (!via.Contains(k)) via.Add(k);
+    var firstHit = r.Hits.Count > 0 ? ProvisionsOfPassage(r.Hits[0].PassageIndex) : new();
+    var row = new JsonObject
+    {
+        ["gold"] = g, ["query"] = query,
+        ["first_passage_is_target_only"] = firstHit.Count == 1 && firstHit[0] == g,
+        ["first_passage_contains_target"] = firstHit.Contains(g),
+        ["passage_attribution_rank"] = via.IndexOf(g) is var vi && vi >= 0 ? vi + 1 : null,
+    };
+    if (Configure.ProvisionKeys(svc, r, ArmyAct, ArmyRules) is { } pk)
+    {
+        row["provision_rank"] = pk.All.IndexOf(g) is var pi && pi >= 0 ? pi + 1 : null;
+        row["provision_first_tier"] = r.Provisions is { Count: > 0 } pv ? pv[0].Tier : null;
+    }
+    lRows.Add(row);
+}
+JsonObject LookupSummary() => new()
+{
+    ["citation_queries"] = cRows.Count,
+    ["citation_target_at_rank_1"] = cRows.Count(x => x!["rank"]?.GetValue<int>() == 1),
+    ["provision_queries"] = lRows.Count,
+    ["provision_first_passage_contains_target"] = lRows.Count(x => x!["first_passage_is_target_only"]!.GetValue<bool>() || x!["first_passage_contains_target"]!.GetValue<bool>()),
+    ["provision_first_passage_is_target_only"] = lRows.Count(x => x!["first_passage_is_target_only"]!.GetValue<bool>()),
+    ["provision_record_at_rank_1"] = Configure.HasProvisions(svc) ? lRows.Count(x => x!["provision_rank"]?.GetValue<int>() == 1) : null,
+};
+
 // ---------------------------------------------------------------- segmentation report (measurement aid)
 var segReport = new JsonObject();
 foreach (var (id, sd) in seg)
@@ -248,7 +297,12 @@ var outObj = new JsonObject
         ["latency_ms"] = new JsonObject { ["p50"] = Math.Round(Median(pLat), 2), ["p95"] = Math.Round(Pct(pLat, 0.95), 2), ["max"] = Math.Round(pLat.Max(), 2) },
         ["rows"] = pRows,
     },
+    ["lookups"] = new JsonObject
+    {
+        ["note"] = "Derived deterministically from the development files: citations recorded in the metadata of the name-query targets; one provision query per distinct gold element.",
+        ["summary"] = LookupSummary(), ["citation_rows"] = cRows, ["provision_rows"] = lRows,
+    },
     ["segmentation"] = segReport,
 };
 File.WriteAllText(outPath, outObj.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
-Console.WriteLine(JsonSerializer.Serialize(new { label, judgments = jSummary, provisions = pSummary }, new JsonSerializerOptions { WriteIndented = true }));
+Console.WriteLine(JsonSerializer.Serialize(new { label, judgments = jSummary, provisions = pSummary, lookups = LookupSummary() }, new JsonSerializerOptions { WriteIndented = true }));
