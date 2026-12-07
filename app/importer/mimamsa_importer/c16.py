@@ -23,7 +23,7 @@ Bundle level (refuse the whole bundle):
 Item level (the copy is kept out of service and counted, never guessed or repaired):
   - receipt resolution for every eligible effective admission (`receipts.resolve_receipts`, I-1, FG-RECEIPTS)
     with facts the site recomputes from the bundled bytes (hash, format, register scan, identity and copy-record
-    validation, derivative units, DOCX image inventory); marking, relevance and duplicate receipts are recorded
+    validation, derivative units, DOCX and PDF image inventories); marking, relevance and duplicate receipts are recorded
     ASSERTED_BOUND, never site-verified;
   - byte checks (I4): size, format, PDF page count, DOCX images through the safe archive reader, derivative units
     and coverage, reconstructed-page mapping origin;
@@ -46,7 +46,7 @@ from mimamsa_contract.c16 import accounting, adapters, canonical, evidence, lega
 from mimamsa_contract.c16.rules import component_inventory_issues, exchange_issues, record_issues
 from mimamsa_contract.issues import Issue
 
-from . import safe_archive
+from . import pdf_images, safe_archive
 from .streaming import BlobChanged, BlobIndex, VerifiedFile, read_verified, sha256_path
 
 C16_PREFIX = "corpus-v2/"
@@ -362,6 +362,30 @@ def byte_issues(ident: dict, original: bytes | None, derivatives: dict[str, byte
     return sorted(set(codes))
 
 
+def _pdf_occurrences(ident: dict, original: bytes, derivatives) -> list[dict] | None:
+    """IMAGE_ACCOUNTING occurrences of a PDF, recomputed from its bytes (WP-1, `pdf_images`): the sequence and each
+    image's hash come from the PDF alone (occurrence k is IMG:<sha256 of these bytes>:k), never from the identity.
+    Only the OCR state is the producer's (the site holds neither the decorative register nor the OCR run); it is
+    bound by the identity's own sequence id, and DONE keeps its derivative hash only when those bytes are bundled,
+    as for DOCX. None (no fact: the receipt is UNVERIFIABLE) when the PDF or any image cannot be reproduced."""
+    hashes = pdf_images.image_hashes(original)
+    if hashes is None:
+        return None
+    copy_sha = _sha(original)
+    claimed: dict[str, list[dict]] = {}
+    for i in ident["embedded_images"]:
+        claimed.setdefault(i.get("image_sequence_id"), []).append(i)
+    occ = []
+    for k, h in enumerate(hashes, 1):
+        sid = f"IMG:{copy_sha}:{k}"
+        c = claimed.get(sid) or []
+        c = c[0] if len(c) == 1 else {}          # an unclaimed or twice-claimed position has no OCR state
+        st, od = c.get("ocr_state"), c.get("ocr_derivative_sha256")
+        occ.append({"image_sequence_id": sid, "image_sha256": h, "ocr_state": st,
+                    "ocr_derivative_sha256": (od if od in derivatives else None) if st == "DONE" else od})
+    return occ
+
+
 def site_facts(ident: dict, *, original: bytes | None, derivative: bytes | None, derivatives: dict[str, bytes], register,
                exclusion_register, ledger: int, anchors: list[dict], relationships: list[dict], admissions: list[dict],
                exchange_issue_count: int) -> dict:
@@ -394,6 +418,8 @@ def site_facts(ident: dict, *, original: bytes | None, derivative: bytes | None,
                             "ocr_derivative_sha256": (od if od in derivatives else None) if i["ocr_state"] == "DONE" else od})
         except safe_archive.UnsafeArchive:
             occ = None
+    elif isinstance(imgs, list) and _detect(original) == "PDF":
+        occ = _pdf_occurrences(ident, original, derivatives)
     facts = receipts.recompute_site_facts(
         original=original, derivative=derivative, register_matches=matches,
         identity_issues=len(record_issues(ident, auth_ledger_version=ledger, register=register)),

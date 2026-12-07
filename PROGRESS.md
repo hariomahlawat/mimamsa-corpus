@@ -22,6 +22,20 @@
     - 2 commits.
     The upload requires a re-plan against a live `tree` listing.
   - **Step 4, prepared only.** `WP2/MKR2_SUCCESSOR_SPEC_NOTE.md`.
+## 2026-12-07 — Stream A WP-1: site-side PDF image accounting (C16 IMAGE_ACCOUNTING receipts)
+
+- **What changed.** `app/importer/mimamsa_importer/pdf_images.py` is new. It recomputes the producer's PyMuPDF image enumeration and image bytes without PyMuPDF, using only pypdfium2 and the standard library.
+  - `c16.site_facts` now supplies `occurrences` for PDF copies.
+  - Contract 2.1, receipts and the gates are unchanged.
+  - 33 new tests are in `tests/test_c16_pdf_images.py`.
+- **Results on P1b** (read only):
+  - 406 of the 407 PDF receipts that were previously refused as UNVERIFIABLE now resolve SITE_VERIFIED. 78 of these copies are still blocked by WP-2.
+  - 0 mismatches.
+  - 1 remains UNVERIFIABLE: an SMask with `/Matte`, which fails closed.
+  - All 17 negative cases fail closed.
+- **Tests.** The importer suite passes 335 of 335. The contract suite passes 539 of 548; the 9 failures are pre-existing Windows filesystem cases in `test_bundle.py`.
+- **Report.** `legal_knowledge/audit_work/V3-STREAM-A/WP1/WP1_REPORT.md`, with residual risks R1 to R8.
+- **Next.** Owner and producer decisions on R1 (encoder dependence of PNG hashes), R2 (PyMuPDF version pin) and R3 (ocr_state is asserted, not recomputed).
 
 ## 2026-12-07 — Stream A: HF batch 2 verified at `2a9eeef4` via receipts transport archive; MKR-2 pin updated
 
