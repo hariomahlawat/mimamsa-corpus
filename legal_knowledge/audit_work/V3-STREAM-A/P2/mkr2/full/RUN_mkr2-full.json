@@ -1,0 +1,194 @@
+{
+ "base_bundle": null,
+ "build_record": {
+  "budget": {
+   "applied": {
+    "io_priority_set_status": 0,
+    "job": {
+     "assigned": true,
+     "cpu_rate_hard_cap_percent": 16.66,
+     "error": null,
+     "job_memory_limit_bytes": 4294967296,
+     "priority_class": "BELOW_NORMAL",
+     "set_cpu_rate": true,
+     "set_limits": true
+    },
+    "platform": "windows",
+    "process_io_priority": "LOW",
+    "process_priority_class": "BELOW_NORMAL"
+   },
+   "cpu_priority": "BELOW_NORMAL",
+   "disk_bytes": 34359738368,
+   "io_priority": "LOW",
+   "measured_now": {
+    "free_disk_bytes": 246431858688,
+    "logical_cpus": 12,
+    "memory_bytes": 16929980416
+   },
+   "memory_bytes": 4294967296,
+   "shared_host": true,
+   "workers": 2
+  },
+  "chain_valid": true,
+  "final_stage_manifest_sha256": "8ef43da0a2f7235d19ae16d76d14154e2761292b36e26d3bb7e3a211d0129b66",
+  "resources_observed": {
+   "build_root_bytes": 13182994225,
+   "cpu_seconds": 1767.2,
+   "peak_working_set_bytes": 1539883008
+  },
+  "stage_timings": {
+   "S0": {
+    "build_tree_bytes": 5048,
+    "memory": {
+     "job_peak_committed_bytes": 24555520,
+     "process_committed_bytes": 22982656,
+     "process_peak_committed_bytes": 28463104
+    },
+    "seconds": 0.08,
+    "volume_free_bytes": 246431383552
+   },
+   "S1": {
+    "build_tree_bytes": 2251512131,
+    "memory": {
+     "job_peak_committed_bytes": 214310912,
+     "process_committed_bytes": 88207360,
+     "process_peak_committed_bytes": 214310912
+    },
+    "seconds": 1285.901,
+    "volume_free_bytes": 244799184896
+   },
+   "S2": {
+    "build_tree_bytes": 2432721234,
+    "memory": {
+     "job_peak_committed_bytes": 1523367936,
+     "process_committed_bytes": 365662208,
+     "process_peak_committed_bytes": 1523367936
+    },
+    "seconds": 482.394,
+    "volume_free_bytes": 244348317696
+   },
+   "S3": {
+    "build_tree_bytes": 2705400032,
+    "memory": {
+     "job_peak_committed_bytes": 1523367936,
+     "process_committed_bytes": 360296448,
+     "process_peak_committed_bytes": 1523367936
+    },
+    "seconds": 140.336,
+    "volume_free_bytes": 244056842240
+   },
+   "S4": {
+    "build_tree_bytes": 5122138034,
+    "memory": {
+     "job_peak_committed_bytes": 1523367936,
+     "process_committed_bytes": 348274688,
+     "process_peak_committed_bytes": 1523367936
+    },
+    "seconds": 273.581,
+    "volume_free_bytes": 243614232576
+   },
+   "S5": {
+    "build_tree_bytes": 7472789304,
+    "memory": {
+     "job_peak_committed_bytes": 1523367936,
+     "process_committed_bytes": 250851328,
+     "process_peak_committed_bytes": 1523367936
+    },
+    "seconds": 1320.635,
+    "volume_free_bytes": 240245821440
+   },
+   "S6": {
+    "build_tree_bytes": 7759726450,
+    "memory": {
+     "job_peak_committed_bytes": 1970839552,
+     "process_committed_bytes": 331808768,
+     "process_peak_committed_bytes": 1523367936
+    },
+    "seconds": 200.569,
+    "volume_free_bytes": 239927267328
+   },
+   "S7": {
+    "build_tree_bytes": 10471367663,
+    "memory": {
+     "job_peak_committed_bytes": 1970839552,
+     "process_committed_bytes": 259440640,
+     "process_peak_committed_bytes": 1523367936
+    },
+    "seconds": 312.477,
+    "volume_free_bytes": 239896707072
+   },
+   "S8": {
+    "build_tree_bytes": 13182987987,
+    "memory": {
+     "job_peak_committed_bytes": 1970839552,
+     "process_committed_bytes": 271695872,
+     "process_peak_committed_bytes": 1523367936
+    },
+    "seconds": 56.145,
+    "volume_free_bytes": 239873933312
+   },
+   "S9": {
+    "build_tree_bytes": 13182994225,
+    "memory": {
+     "job_peak_committed_bytes": 2479554560,
+     "process_committed_bytes": 360697856,
+     "process_peak_committed_bytes": 1523367936
+    },
+    "seconds": 874.594,
+    "volume_free_bytes": 239636635648
+   }
+  },
+  "stages_ran": [
+   "S0",
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "S5",
+   "S6",
+   "S7",
+   "S8",
+   "S9"
+  ],
+  "stages_reused": []
+ },
+ "ended_at": "2026-12-07T17:19:16+00:00",
+ "exit_code": 0,
+ "from_stage": null,
+ "git_commit": "2c0fffed995bd6c10256122b0857167ff8d71bbb",
+ "level": "FULL-CORPUS (development build; not acceptance)",
+ "name": "mkr2-full",
+ "outcome": {
+  "bundle": "<BUILD>/full/build/B-20261207-mkr2-2a9eeef4/S8/bundle",
+  "outcome": "BUILT",
+  "ran": [
+   "S0",
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "S5",
+   "S6",
+   "S7",
+   "S8",
+   "S9"
+  ],
+  "record": "<BUILD>/full/build/B-20261207-mkr2-2a9eeef4/BUILD_RECORD.json",
+  "reused": []
+ },
+ "peak_disk_bytes": {
+  "build_tree": 16350821538,
+  "hf_cache": 2229247312
+ },
+ "peak_process_tree_rss_bytes": 2467823616,
+ "places": {
+  "hf_cache": "<BUILD>/cache",
+  "log": "<BUILD>/full/mkr2-full.log",
+  "out_root": "<BUILD>/full"
+ },
+ "python": "3.13.14",
+ "record_kind": "c16_mkr1_build_run",
+ "spec": "app/kbuild/specs/mkr2-2a9eeef4.spec.json",
+ "started_at": "2026-12-07T15:53:19+00:00",
+ "wall_seconds": 5156.3
+}
