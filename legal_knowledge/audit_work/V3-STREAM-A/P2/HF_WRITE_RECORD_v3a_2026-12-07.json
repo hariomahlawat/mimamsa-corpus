@@ -1,0 +1,87 @@
+{
+ "record_kind": "v3_streamA_hf_write_record",
+ "repo": "hariomahlawat/mimamsa-corpus",
+ "repo_type": "dataset",
+ "branch": "stream-a-mkr2",
+ "batch_id": "v3a_2026-12-07",
+ "parent_revision": "7575e44c72246ec82e89e19a29999d2ab53d650c",
+ "manifest_sha256": "6472fe1341b9ee01038cd45d0edbba204b536eb8fe8e8a22ba98a5c4aa22dd00",
+ "updates_sha256": "1c1c038f9e6640efcc35b48e844da68b542e895cea3993641c4c517e9aa78c25",
+ "commits": [
+  {
+   "part": 1,
+   "commit": "2044c0f9dce292bd7632ab7395751c39c4d85765",
+   "parent": "7575e44c72246ec82e89e19a29999d2ab53d650c",
+   "files": 2500,
+   "bytes": 397108881,
+   "paths_first_last": [
+    "data/manifest_additions/v3a_2026-12-07_README.md",
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-e4732b81/derivatives/36/366146a8d56c4f1ce856baa0eb1956265ebcacd7534b62bceb09f372084685af.txt"
+   ],
+   "at": "2026-12-07T00:38:07+00:00"
+  },
+  {
+   "part": 2,
+   "commit": "d4434ea74409cc2484a0bb368101fa001390aa20",
+   "parent": "2044c0f9dce292bd7632ab7395751c39c4d85765",
+   "files": 2500,
+   "bytes": 25826278,
+   "paths_first_last": [
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-e4732b81/derivatives/36/367ce10ed312852309e094979a71c6afecc32642df8f80c1b793fe8e99a68376.txt",
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-e4732b81/image_ocr/49/49afbcee4940fce17af64f5634d152de78ada974431e7ddbb6f6e6b1dbf4b1e3.txt"
+   ],
+   "at": "2026-12-07T00:38:30+00:00"
+  },
+  {
+   "part": 3,
+   "commit": "8293c3fc939739f9fd2c41444903413273a3c9f5",
+   "parent": "d4434ea74409cc2484a0bb368101fa001390aa20",
+   "files": 2500,
+   "bytes": 4813614,
+   "paths_first_last": [
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-e4732b81/image_ocr/49/49b4da04fc68dbb5770e343e11c88602690a461da5fe4ac84aff97d444b7a314.txt",
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-e4732b81/registers/receipts/0fc86a7f45af0b4c34daba1770877ccbfdeed4d6834d75a7b8d9db3ba3e8775b.json"
+   ],
+   "at": "2026-12-07T00:38:52+00:00"
+  },
+  {
+   "part": 4,
+   "commit": "c2aab608df147aa7b0bf457f75ba2021c0ef05ab",
+   "parent": "8293c3fc939739f9fd2c41444903413273a3c9f5",
+   "files": 2500,
+   "bytes": 2726387,
+   "paths_first_last": [
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-e4732b81/registers/receipts/0fd37c691ebb486e0f6502bf69ba1010489b57a68e331204eca988c0bbecb565.json",
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-e4732b81/registers/receipts/4fcb1f5228c0f494983bcb25318198dc3a294f211779a554de335d3f15a557c7.json"
+   ],
+   "at": "2026-12-07T00:39:09+00:00"
+  },
+  {
+   "part": 5,
+   "commit": "88ff21e2fa3ed66889452dfda816d98e4b999617",
+   "parent": "c2aab608df147aa7b0bf457f75ba2021c0ef05ab",
+   "files": 2500,
+   "bytes": 2763341,
+   "paths_first_last": [
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-e4732b81/registers/receipts/4fd30bcd3776b63ef3037ad864ab4091738cb4b8a1cb500fd557ffad15d44b68.json",
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-e4732b81/registers/receipts/8f20ccce6dd2a181cbd70dc0dfc1324c63679dcee0534ccb23e235fc20fa45f3.json"
+   ],
+   "at": "2026-12-07T00:39:27+00:00"
+  },
+  {
+   "part": 6,
+   "commit": "a10e32810857fa93f2a0639d5aeb615afc4659e0",
+   "parent": "88ff21e2fa3ed66889452dfda816d98e4b999617",
+   "files": 2500,
+   "bytes": 2733989,
+   "paths_first_last": [
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-e4732b81/registers/receipts/8f36bd322aa6b4a2660e51d032bf99215a288ea3a3554a0b56bcd222ac136e2a.json",
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-e4732b81/registers/receipts/cf05a4ee8599918ce6dc28a07eef22acca692868b209976ba00919a881ea3f73.json"
+   ],
+   "at": "2026-12-07T00:39:45+00:00"
+  }
+ ],
+ "final_revision": null,
+ "network": "process-scoped IPv4 resolution; xet transfer disabled in this process",
+ "verification": null
+}
