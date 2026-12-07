@@ -50,6 +50,30 @@ def eligible_c16_keys(admissions: list[dict]) -> set[tuple[str, str]]:
             if a.get("application_eligible") is True}
 
 
+C16_DERIVATIVE_DIRS = ("derivatives", "image_ocr", "page_ocr")   # producer generation folders of <sha256>.txt texts
+
+
+def c16_derivative_needs(identities: list[dict], admissions: list[dict]) -> set[str]:
+    """sha256 of every derivative text a site needs to verify the ELIGIBLE copies of one generation: each identity's
+    text derivatives, the OCR derivative of each embedded image whose OCR is DONE, and each gate receipt's derivative
+    (G06). Held, rejected and restricted copies are not served, so their derivatives are not shipped."""
+    elig = eligible_c16_keys(admissions)
+    eff = {(a["subject"]["doc_id"], a["subject"]["source_copy_sha256"]): a for a in effective_admissions(admissions)}
+    out: set[str] = set()
+    for i in identities:
+        key = (i["doc_id"], i["source_copy"]["sha256"])
+        if key not in elig:
+            continue
+        out |= {t["derivative_text_sha256"] for t in i.get("text_derivatives") or [] if t.get("derivative_text_sha256")}
+        out |= {im["ocr_derivative_sha256"] for im in i.get("embedded_images") or []
+                if isinstance(im, dict) and im.get("ocr_state") == "DONE" and im.get("ocr_derivative_sha256")}
+        for g in eff[key].get("gates") or []:
+            d = (g.get("receipt") or {}).get("derivative_sha256")
+            if isinstance(d, str):
+                out.add(d)
+    return out
+
+
 def legacy_issues(v1_docs: list[dict], identities: list[dict], admissions: list[dict], hf_pins: set[tuple[str, str]],
                   v7_shas: set[str] | None = None) -> list[dict]:
     """SG-1: a copy is served on the v1 path only if independently established. Any C16 identity or admission for the

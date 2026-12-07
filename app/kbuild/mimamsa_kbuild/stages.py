@@ -35,7 +35,7 @@ from .engine import BuildContext
 from .errors import BuildRefused
 from .fixture_mirror import revision_root
 from .fsutil import copy_file, files_under, json_pretty, link_or_copy, rmtree, sha256_bytes, sha256_file, write_bytes
-from .release import (SIG, SUMS, concat_digest, eligible_c16_keys, file_entries, hashset_digest, integrity_rows, legacy_issues, parse_jsonl,
+from .release import (C16_DERIVATIVE_DIRS, SIG, SUMS, c16_derivative_needs, concat_digest, eligible_c16_keys, file_entries, hashset_digest, integrity_rows, legacy_issues, parse_jsonl,
                       rows_component_digest, source_accounting, sums_bytes, v1_jsonl, v1_servable_reason, write_release_tree)
 from .resources import child_creationflags, child_env, stage_workers
 from . import verify   # C16 S3-B: central B04 checks (S9)
@@ -178,6 +178,28 @@ def _transported_receipts(repo, t: dict, base: str, register, stats) -> dict[str
     return out
 
 
+def _generation_derivatives(repo, man: dict, base: str, files: dict, register) -> dict[str, dict]:
+    """The derivative texts (<generation>/{derivatives,image_ocr,page_ocr}/**/<sha256>.txt) the eligible copies of
+    this generation need for site verification (release.c16_derivative_needs), fetched with sha256 = the file name.
+    A needed derivative the pinned tree lacks is not fetched: the site then fails that copy closed (counted in S2)."""
+    by = {f["path"]: base + f["path"] for f in man.get("files", [])}
+
+    def rows(name):
+        p = by.get(name)
+        return parse_jsonl(repo.read(p)) if p in files else []
+    need = c16_derivative_needs(rows("identities.jsonl"), rows("admissions.jsonl"))
+    if not need:
+        return {}
+    where = {}
+    for d in C16_DERIVATIVE_DIRS:
+        for p in repo.list_prefix(f"{base}{d}"):
+            stem = p.rsplit("/", 1)[-1]
+            if stem.endswith(".txt") and stem[:-4] in need:
+                where.setdefault(stem[:-4], p)
+    want = {p: s for s, p in where.items()}
+    return repo.fetch(sorted(want), expected_sha256=want, register=register)
+
+
 def _real_sources(ctx: BuildContext, plan: dict, *, offline: bool) -> tuple[list, dict, dict, dict]:
     """Fetch (or, offline, re-read from the verified cache) everything the pinned plan and the producer-generation
     pins name. Returns (hf_out, listing, blobs, layout)."""
@@ -216,6 +238,7 @@ def _real_sources(ctx: BuildContext, plan: dict, *, offline: bool) -> tuple[list
             files.update(repo.fetch(repo.list_prefix(f"{base}registers/receipts"), register=register))
         else:
             files.update(_transported_receipts(repo, t, base, register, stats))
+        files.update(_generation_derivatives(repo, man, base, files, register))
     blobs: dict[str, Path] = {}
     hf_out, listing = [], {}
     purposes = {(h["repo"], h["revision"]): h["purpose"] for h in ctx.spec["inputs"]["hf"]}
@@ -273,8 +296,14 @@ def collect_inventory(ctx: BuildContext, *, dry_run: bool = False, offline: bool
             declared.append({"name": f["path"], "path": base + f["path"], "sha256": f["sha256"]})
         rec = sorted(({"name": p[len(base):], "path": p, "sha256": x["sha256"]} for p, x in lst.items()
                       if p.startswith(base + "registers/receipts/")), key=lambda x: x["path"])
+        der = sorted(({"name": p[len(base):], "path": p, "sha256": x["sha256"]} for p, x in lst.items()
+                      if any(p.startswith(f"{base}{d}/") for d in C16_DERIVATIVE_DIRS)), key=lambda x: x["path"])
+        for d in der:   # derivative texts are content-addressed: <sha256>.txt
+            if d["path"].rsplit("/", 1)[-1] != d["sha256"] + ".txt":
+                _refuse("BUILD_INPUT_HASH", f"generation derivative {d['name']} does not hash to its name", "S1")
         gens.append({"corpus_generation_id": g["corpus_generation_id"], "hf_repo": g["hf_repo"], "hf_revision": g["hf_revision"],
-                     "path": g["path"], "generation_manifest_sha256": gm["sha256"], "declared_files": declared, "receipts": rec})
+                     "path": g["path"], "generation_manifest_sha256": gm["sha256"], "declared_files": declared, "receipts": rec,
+                     **({"derivatives": der} if der else {})})
     local = []
     page_pin = real_corpus.plan_pin(spec, page_format.TOOL)
     wanted = list(LOCAL_INPUTS) + ([PAGE_CONFIG] if page_pin else []) + (real_corpus.CONVERSION_LOCAL_INPUTS if plan else [])
@@ -398,6 +427,8 @@ class Inputs:
             self.generation, self.exchange, self.receipts = m["inv"], m["exchange"], m["receipts"]
         else:
             self.generation, self.exchange, self.receipts = None, {}, {}
+        # derivative texts of the shipping generation, by sha256 (paths only; S4 links them, never loads them)
+        self.derivatives = {d["sha256"]: self.blob_path(d["sha256"]) for d in (self.generation or {}).get("derivatives", [])}
         self.gen_manifest = json.loads(self.exchange["GENERATION.json"]) if self.exchange else None
 
     def v1_records(self) -> dict[str, list[dict]]:
@@ -740,12 +771,21 @@ def _accounting(ctx: BuildContext, inp: "Inputs", docs: list[dict], pop: dict, s
     return accounting.register_bytes(reg)
 
 
+def _c16_derivative_texts(inp: "Inputs", pop: dict, derived_text: list[dict]) -> dict[str, Path]:
+    """text/<sha256>.txt for each derivative an eligible C16 copy needs (release.c16_derivative_needs) that the v1
+    texts do not already ship and the pinned generation carries; the site verifies them by hash (kind "text")."""
+    need = c16_derivative_needs(pop.get("identities", []), pop.get("admissions", []))
+    shipped = {d.get("text_sha256") for d in derived_text}
+    return {f"text/{s}.txt": inp.derivatives[s] for s in sorted(need - shipped) if s in inp.derivatives}
+
+
 def s4_bundle(ctx: BuildContext, work: Path) -> None:
     inp = Inputs(ctx)
     recs = inp.v1_records()
     pop = inp.population()
     originals = inp.originals()
     texts = {p.relative_to(ctx.stage_dir("S3")).as_posix(): p for p in files_under(ctx.stage_dir("S3") / "text")}
+    texts.update(_c16_derivative_texts(inp, pop, recs["derived_text"]))
     c16 = {f"corpus-v2/{name}": data for name, data in inp.exchange.items()}
     c16.update({f"registers/receipts/{k.split('/')[-1]}": v for k, v in inp.receipts.items()})
     src = f"hf:{inp.v1_source['hf_repo']}@{inp.v1_source['hf_revision']}"
