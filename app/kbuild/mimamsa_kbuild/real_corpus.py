@@ -27,7 +27,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from . import REPO
+from . import REPO, pdf_completeness
 from .errors import BuildRefused
 from .fsutil import sha256_bytes
 
@@ -244,7 +244,9 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
     of a canonical path (None when it was not fetched); `local_path(name)` the S1-cached path of a committed input.
 
     Drops (reported, never silently): restricted (by register, again), a printed access marking, non-PDF media, an
-    unopenable PDF, a derivative not in [[page N]] format or with pages outside the physical pages. A copy whose
+    unopenable PDF, a derivative not in [[page N]] format or with pages outside the physical pages. An opened PDF
+    truncated at source (F-2, `pdf_completeness`) is converted with completeness and source_integrity
+    TRUNCATED_AT_SOURCE and listed in the report (`completeness_flagged`, reason PDF_TRUNCATED_AT_SOURCE). A copy whose
     sha256 is a v7 candidate is emitted NOT servable (publication STAGED, SG-1: never relabelled as a servable v1
     record); its accounting then shows it quarantined, exactly as the site's I-5 check will."""
     bs = _build_sample()
@@ -253,7 +255,7 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
     rev = c["revision"]
     rows, raw_rows = canonical_rows(c, read)
     out: dict[str, bytes] = {}
-    docs, derived, sample, dropped, staged_v7 = [], [], [], [], []
+    docs, derived, sample, dropped, staged_v7, flagged, trailing = [], [], [], [], [], [], []
     derived_by_doc = {}
     for did in c["doc_ids"]:
         r = rows.get(did)
@@ -293,6 +295,13 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
             continue
         h = r["sha256"]
         doc = bs.document_record(meta, data, phys, raw, rev)
+        tail = pdf_completeness.classify(data)
+        if tail["class"] == pdf_completeness.TRUNCATED:
+            pdf_completeness.mark_truncated(doc, tail)
+            flagged.append({"doc_id": did, "sha256": h, "pages_opened": phys, **pdf_completeness.flag_record(tail)})
+        elif tail["class"] == pdf_completeness.TRAILING_DATA:   # reported only: the record is not changed
+            trailing.append({"doc_id": did, "sha256": h, "bytes": tail["bytes"], "last_eof_offset": tail["last_eof_offset"],
+                             "bytes_after_last_eof": tail["bytes_after_last_eof"]})
         if h in v7_shas and (did, h) not in eligible_c16:
             doc["status_axes"]["publication"] = {"value": "STAGED", "basis": "SG-1 (I-5): the copy is a Cycle 15 v7 candidate "
                                                  "original; it is not independently established and is never served on the v1 path"}
@@ -329,12 +338,17 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
     rep = {"selected": len(c["doc_ids"]), "converted": len(docs), "dropped": sorted(dropped, key=lambda x: x["doc_id"]),
            "dropped_by_reason": dict(sorted(Counter(x["reason"] for x in dropped).items())),
            "v7_overlap_staged_not_servable": sorted(staged_v7),
+           "completeness_rule": pdf_completeness.RULE,
+           "completeness_flagged": sorted(flagged, key=lambda x: x["doc_id"]),
+           "completeness_flagged_by_reason": dict(sorted(Counter(x["reason"] for x in flagged).items())),
+           "pdf_trailing_data_not_flagged": sorted(trailing, key=lambda x: x["doc_id"]),
            "candidates": {"total": len(cands), "a2_outcomes": sum(x["candidate_type"] == "outcome" for x in cands),
                           "a5_graph_edges": sum(x["candidate_type"] == "graph_edge" for x in cands)},
            "research": {"a4_provision_versions": len(a4)},
            "by_type": dict(sorted(Counter(s["doc_type"] for s in sample).items())),
            "pages": sum(s["pages"] for s in sample), "original_bytes": sum(s["bytes"] for s in sample),
-           "logic": "app/b1/build/build_sample.py document_record / derived_record / a2_candidates / a5_candidates (unchanged)"}
+           "logic": "app/b1/build/build_sample.py document_record / derived_record / a2_candidates / a5_candidates (unchanged); "
+                    "F-2 truncation: app/kbuild/mimamsa_kbuild/pdf_completeness.py"}
     return out, rep
 
 
