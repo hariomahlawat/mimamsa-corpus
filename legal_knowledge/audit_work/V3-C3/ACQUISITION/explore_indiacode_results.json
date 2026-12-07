@@ -1,0 +1,401 @@
+{
+ "GS-0070": {
+  "query": "Indian Army Act",
+  "results": []
+ },
+ "GS-0071": {
+  "query": "Indian Air Force Act",
+  "results": [
+   {
+    "uuid": "e2cf41b3-2777-4a30-9401-ddcc49796044",
+    "name": "The Indian Air Force Act 1932, 14 of 1932, (Rep., pt Act 45 of 1950)",
+    "collection": null,
+    "state": null,
+    "year": null,
+    "repealed": null
+   }
+  ]
+ },
+ "GS-0072": {
+  "query": "Navy Discipline Act",
+  "results": [
+   {
+    "uuid": "1f53dc3f-0325-4ea0-b79b-4f9c42aec5a3",
+    "name": "The Indian Navy (Discipline) Act, 1934, 34 of 1934 (Rep., Act 62 of 1957)",
+    "collection": null,
+    "state": null,
+    "year": null,
+    "repealed": null
+   }
+  ]
+ },
+ "GS-0074": {
+  "query": "Code of Criminal Procedure 1898",
+  "results": [
+   {
+    "uuid": "d48cf432-4e76-4612-a506-57f6cbd26659",
+    "name": "Amendments to Code of Criminal Procedure, 1898.",
+    "collection": "SECTION",
+    "state": "CENTRAL",
+    "year": "1969",
+    "repealed": "false"
+   },
+   {
+    "uuid": "51d3782c-3af5-4d0d-9c62-60a97b019eb8",
+    "name": "Constitution of references to Code of Criminal Procedure, 1898.",
+    "collection": "SECTION",
+    "state": "CENTRAL",
+    "year": "1972",
+    "repealed": "false"
+   },
+   {
+    "uuid": "e4f5ef30-1a86-4de2-9786-5420b814faf1",
+    "name": "Application of the Code of Criminal Procedure, 1898 to warrants and searches",
+    "collection": "SECTION",
+    "state": "Rajasthan",
+    "year": "1950",
+    "repealed": "false"
+   },
+   {
+    "uuid": "362fdd9b-152d-4cac-b6ce-0988df592c2c",
+    "name": "Application of Section 562 of the Code of Criminal Procedure, 1898, and of the Probation of Offenders Act, 1958.",
+    "collection": "SECTION",
+    "state": "CENTRAL",
+    "year": "1944",
+    "repealed": "false"
+   },
+   {
+    "uuid": "37b19b4d-6853-49a1-af70-19eae1a669a5",
+    "name": "Application of section 562 of the Code of Criminal Procedure, 1898, and of the Probation of Offenders Act, 1958.",
+    "collection": "SECTION",
+    "state": "CENTRAL",
+    "year": "1962",
+    "repealed": "false"
+   },
+   {
+    "uuid": "5c72bc58-44c5-41f0-812d-b25feb258699",
+    "name": "Bombay Probation of Offenders Act, 1938, and section 562 of Code of Criminal Procedure, 1898, not to apply to persons convicted of offence under this Act.",
+    "collection": "SECTION",
+    "state": "Maharashtra",
+    "year": "1949",
+    "repealed": "false"
+   }
+  ]
+ },
+ "GS-0038": {
+  "query": "Constitution of India",
+  "results": [
+   {
+    "uuid": "2e59df9f-e2a4-4151-82e4-2c08bd9b86ba",
+    "name": "The Constitution of India",
+    "collection": "ACT",
+    "state": "Andaman and Nicobar Islands",
+    "year": "1950",
+    "repealed": "false"
+   },
+   {
+    "uuid": "696c2513-731e-44b8-bf1d-032d6aafeba3",
+    "name": "THE CONSTITUTION OF INDIA",
+    "collection": "ACT",
+    "state": "puducherry",
+    "year": "1950",
+    "repealed": "false"
+   },
+   {
+    "uuid": "a3c94581-22d9-4baf-9314-6b58606c7829",
+    "name": "The Constitution of India",
+    "collection": "ACT",
+    "state": "Dadra and Nagar Haveli and Daman and Diu",
+    "year": "1975",
+    "repealed": "false"
+   },
+   {
+    "uuid": "bef9888a-5aa2-4251-9069-243283c04d1b",
+    "name": "THE CONSTITUTION OF INDIA",
+    "collection": "ACT",
+    "state": "Rajasthan",
+    "year": "1950",
+    "repealed": "false"
+   },
+   {
+    "uuid": "f40a005b-a97e-46fc-869c-4342433e6de9",
+    "name": "The Constitution of India",
+    "collection": "ACT",
+    "state": "Andaman and Nicobar Islands",
+    "year": "1950",
+    "repealed": "false"
+   },
+   {
+    "uuid": "d5475e8d-1998-4ac8-8694-82f941074bb7",
+    "name": "Constitution of India",
+    "collection": null,
+    "state": null,
+    "year": null,
+    "repealed": null
+   },
+   {
+    "uuid": "097c43a3-79b3-460f-8ffc-876df8052802",
+    "name": "The Constitution of India in telugu",
+    "collection": null,
+    "state": null,
+    "year": null,
+    "repealed": null
+   },
+   {
+    "uuid": "00ec2125-c493-4545-b2ad-f8c173c60a74",
+    "name": "The Constitution of India in Marathi",
+    "collection": null,
+    "state": null,
+    "year": null,
+    "repealed": null
+   },
+   {
+    "uuid": "58e289d9-d2a4-4c69-b863-b789ad8c1957",
+    "name": "The Constitution of India in Maithili",
+    "collection": null,
+    "state": null,
+    "year": null,
+    "repealed": null
+   },
+   {
+    "uuid": "4a0826a2-1ac4-46ae-b635-e7732ecd4d11",
+    "name": "The Constitution of India in Nepali",
+    "collection": null,
+    "state": null,
+    "year": null,
+    "repealed": null
+   },
+   {
+    "uuid": "325421cb-a9a8-49be-994a-218d57e4a280",
+    "name": "The Constitution of India in Tamil",
+    "collection": null,
+    "state": null,
+    "year": null,
+    "repealed": null
+   },
+   {
+    "uuid": "69b92480-aa4d-420f-9714-c4f1e5b3dbb6",
+    "name": "The Constitution of India in Dogri",
+    "collection": null,
+    "state": null,
+    "year": null,
+    "repealed": null
+   },
+   {
+    "uuid": "3c585f25-5703-4979-a673-dfd8f91012eb",
+    "name": "The Constitution of India in Malayalam",
+    "collection": null,
+    "state": null,
+    "year": null,
+    "repealed": null
+   },
+   {
+    "uuid": "9c432588-d1b7-4580-ab51-439d999e6f47",
+    "name": "The Constitution of India in Assamese",
+    "collection": null,
+    "state": null,
+    "year": null,
+    "repealed": null
+   },
+   {
+    "uuid": "b48cd116-c827-4d1a-9752-1f67ee4bcbc2",
+    "name": "The Constitution of India in Kannada",
+    "collection": null,
+    "state": null,
+    "year": null,
+    "repealed": null
+   }
+  ]
+ },
+ "GS-0011": {
+  "query": "Air Force Rules",
+  "results": [
+   {
+    "uuid": "8468b5a9-eb33-4815-ae15-d408fe155f4f",
+    "name": "Air Force Rules 1969",
+    "collection": "RULE",
+    "state": "CENTRAL",
+    "year": "1950",
+    "repealed": "false"
+   },
+   {
+    "uuid": "ff22c80c-ba16-4453-b2ab-8b7712687023",
+    "name": "The Indian Tolls (Army and Air Force) Rules, 1942",
+    "collection": "RULE",
+    "state": "CENTRAL",
+    "year": "1901",
+    "repealed": "false"
+   }
+  ]
+ },
+ "GS-0006": {
+  "query": "Criminal Courts and Court-Martial Adjustment of Jurisdiction Rules",
+  "results": []
+ },
+ "GS-0009": {
+  "query": "Territorial Army Rules",
+  "results": []
+ },
+ "GS-0021": {
+  "query": "Inter-Services Organisations Rules",
+  "results": []
+ },
+ "GS-0015": {
+  "query": "Navy Discipline and Miscellaneous Provisions Regulations",
+  "results": []
+ },
+ "GS-0052": {
+  "query": "Pension Regulations",
+  "results": [
+   {
+    "uuid": "a1a782a4-8441-4028-83b5-2217509d6a5e",
+    "name": "THE NAVY (PENSION) REGULATIONS, 1964",
+    "collection": "REGULATION",
+    "state": "CENTRAL",
+    "year": "1957",
+    "repealed": "false"
+   },
+   {
+    "uuid": "90deb221-02bb-494b-a9f0-56daaa26cfab",
+    "name": "NABARD Pension Regulations, 1993",
+    "collection": "REGULATION",
+    "state": "CENTRAL",
+    "year": "1981",
+    "repealed": "false"
+   },
+   {
+    "uuid": "0f069d82-37e9-443f-8e7b-d76dac047bf0",
+    "name": "SBI Employee Pension Regulations, 2014",
+    "collection": "RULE",
+    "state": "CENTRAL",
+    "year": "1955",
+    "repealed": "false"
+   },
+   {
+    "uuid": "226c9501-d5de-45da-931d-fdcd16217972",
+    "name": "RSWC Employees Pension Regulations, 1990",
+    "collection": "REGULATION",
+    "state": "Rajasthan",
+    "year": "1999",
+    "repealed": "false"
+   },
+   {
+    "uuid": "dc9e1a79-229c-4467-b1ae-40215c0f0bca",
+    "name": "Vijaya Bank Pension Regulation 1995",
+    "collection": "REGULATION",
+    "state": "CENTRAL",
+    "year": "1980",
+    "repealed": "false"
+   },
+   {
+    "uuid": "59725bb3-6b6e-4717-91eb-5e47700370c3",
+    "name": "UCO Bank (Employees\u2019) Pension Regulation, 1995",
+    "collection": "REGULATION",
+    "state": "CENTRAL",
+    "year": "1970",
+    "repealed": "false"
+   },
+   {
+    "uuid": "364dc322-c284-4020-9d99-1fcfb84093ec",
+    "name": "Canara Bank Employees' Pension Regulations, 1995",
+    "collection": "REGULATION",
+    "state": "CENTRAL",
+    "year": "1970",
+    "repealed": "false"
+   },
+   {
+    "uuid": "4084335d-8ec9-4de4-bc3e-ac62df43d3e9",
+    "name": "Allahabad Bank (Employees') Pension Regulations, 1995",
+    "collection": "REGULATION",
+    "state": "CENTRAL",
+    "year": "1970",
+    "repealed": "false"
+   },
+   {
+    "uuid": "4f976d35-6ec5-4648-8273-4dacb257d845",
+    "name": "Canara Bank Employees' Pension Regulations, 1995",
+    "collection": "REGULATION",
+    "state": "CENTRAL",
+    "year": "1970",
+    "repealed": "false"
+   },
+   {
+    "uuid": "346d0512-fb7a-4d45-adb1-896c437ec943",
+    "name": "UCO Bank (Employees\u2019) Pensions Regulations, 1995",
+    "collection": "REGULATION",
+    "state": "CENTRAL",
+    "year": "1980",
+    "repealed": "false"
+   },
+   {
+    "uuid": "88872265-8537-4698-ba8f-5250f39f5250",
+    "name": "Bank Of Baroda (Employees') Pension Regulations, 1995",
+    "collection": "REGULATION",
+    "state": "CENTRAL",
+    "year": "1970",
+    "repealed": "false"
+   },
+   {
+    "uuid": "80104c79-1993-49d9-9766-562ebb159975",
+    "name": "Bank of Baroda Employees' Pension Regulation, 1995",
+    "collection": "REGULATION",
+    "state": "CENTRAL",
+    "year": "1980",
+    "repealed": "false"
+   },
+   {
+    "uuid": "c314f855-d596-4a77-aa75-9400ab91b48d",
+    "name": "UCO Bannk (Employees\u2019) Pension Regulations, 1995",
+    "collection": "REGULATION",
+    "state": "CENTRAL",
+    "year": "1970",
+    "repealed": "false"
+   },
+   {
+    "uuid": "f4595bde-502b-4422-873e-dad18bbb2cbb",
+    "name": "Syndicate Bank (Employees\u2019) Pension Regulations, 1995",
+    "collection": "REGULATION",
+    "state": "CENTRAL",
+    "year": "1970",
+    "repealed": "false"
+   },
+   {
+    "uuid": "dc185548-0f9a-4452-87bf-eb8d1d1ac9f6",
+    "name": "Bank of India (Employees\u2019) Pension Regulations, 1995",
+    "collection": "REGULATION",
+    "state": "CENTRAL",
+    "year": "1980",
+    "repealed": "false"
+   }
+  ]
+ },
+ "ROUTEA-5": {
+  "query": "Air Force and Army Laws (Amendment) Act, 1975",
+  "results": [
+   {
+    "uuid": "b76d8b1b-b2aa-423e-bb73-42324b612451",
+    "name": "The Air Force and Army Laws (Amendment) Act, 1975",
+    "collection": "ACT_AMENDMENT",
+    "state": null,
+    "year": "1950",
+    "repealed": null
+   },
+   {
+    "uuid": "eff2c36e-1e1a-4b16-8b58-043bcb86e596",
+    "name": "The Air Force and Army Laws (Amendment)Act, 1975",
+    "collection": "ACT_AMENDMENT",
+    "state": null,
+    "year": "1950",
+    "repealed": null
+   },
+   {
+    "uuid": "83da9287-1a3e-40d6-8542-9e38de918290",
+    "name": "The Air Force and Army Laws (Amendment) Act 1975, 13 of 1975 (Rep., Act 38 of 1978)",
+    "collection": null,
+    "state": null,
+    "year": null,
+    "repealed": null
+   }
+  ]
+ }
+}

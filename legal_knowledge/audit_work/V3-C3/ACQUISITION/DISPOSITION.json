@@ -1,0 +1,492 @@
+[
+ {
+  "golden_id": "GS-0003",
+  "tier": "P1",
+  "citation": "Regulations for the Army (Defence Service Regulations), revised edition 1987",
+  "disposition": "NOT_OBTAINED",
+  "detail": "Not on any official site (Fable); custodian request A4-ACQ-041. Suspected restricted uploads deliberately not acquired"
+ },
+ {
+  "golden_id": "GS-0006",
+  "tier": "P1",
+  "citation": "Criminal Courts and Court-Martial (Adjustment of Jurisdiction) Rules 1978",
+  "disposition": "NOT_OBTAINED",
+  "detail": "Searched India Code (title search, all collections): no record. No other allow-listed source tried"
+ },
+ {
+  "golden_id": "GS-0007",
+  "tier": "P2",
+  "citation": "Army (Amendment) Act 1992 (Act 37 of 1992)",
+  "disposition": "OBTAINED",
+  "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT"
+ },
+ {
+  "golden_id": "GS-0008",
+  "tier": "P2",
+  "citation": "Territorial Army Act 1948",
+  "disposition": "OBTAINED",
+  "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT"
+ },
+ {
+  "golden_id": "GS-0009",
+  "tier": "P3",
+  "citation": "Territorial Army Rules 1948",
+  "disposition": "NOT_OBTAINED",
+  "detail": "Searched India Code (title search, all collections): no record. No other allow-listed source tried"
+ },
+ {
+  "golden_id": "GS-0011",
+  "tier": "P1",
+  "citation": "Air Force Rules 1969",
+  "disposition": "NOT_OBTAINED",
+  "detail": "India Code record 'Air Force Rules 1969' exists but has no downloadable file (empty ORIGINAL bundle)"
+ },
+ {
+  "golden_id": "GS-0012",
+  "tier": "P2",
+  "citation": "Regulations for the Air Force 1964",
+  "disposition": "NOT_OBTAINED",
+  "detail": "Not on India Code. The MoD acts/rules page is a JavaScript-rendered shell with no document links in its HTML (Fable); listing cannot be enumerated without running site scripts, which I did not do"
+ },
+ {
+  "golden_id": "GS-0013",
+  "tier": "P3",
+  "citation": "Reserve and Auxiliary Air Forces Act 1952",
+  "disposition": "OBTAINED",
+  "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT"
+ },
+ {
+  "golden_id": "GS-0015",
+  "tier": "P1",
+  "citation": "Navy (Discipline and Miscellaneous Provisions) Regulations 1965",
+  "disposition": "NOT_OBTAINED",
+  "detail": "Searched India Code (title search, all collections): no record. No other allow-listed source tried"
+ },
+ {
+  "golden_id": "GS-0020",
+  "tier": "P1",
+  "citation": "Inter-Services Organisations (Command, Control and Discipline) Act 2023",
+  "disposition": "OBTAINED",
+  "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT"
+ },
+ {
+  "golden_id": "GS-0021",
+  "tier": "P1",
+  "citation": "Inter-Services Organisations (Command, Control and Discipline) Rules 2025",
+  "disposition": "NOT_OBTAINED",
+  "detail": "Searched India Code (title search, all collections): no record. No other allow-listed source tried"
+ },
+ {
+  "golden_id": "GS-0032",
+  "tier": "P1",
+  "citation": "Commencement notifications for BNS, BNSS and BSA (in force 1 July 2024)",
+  "disposition": "NOT_OBTAINED",
+  "detail": "e-Gazette: robots.txt unavailable (503 per Fable on 6-7 Dec; one retry this session with the Let's Encrypt chain bundle timed out). Stop-rule applies; retry outside working hours"
+ },
+ {
+  "golden_id": "GS-0037",
+  "tier": "P1",
+  "citation": "General Clauses Act 1897",
+  "disposition": "OBTAINED",
+  "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT"
+ },
+ {
+  "golden_id": "GS-0038",
+  "tier": "P1",
+  "citation": "Constitution of India (Arts 21, 33, 34, 136(2), 226, 227(4), 309-311)",
+  "disposition": "NOT_OBTAINED",
+  "detail": "India Code record 'Constitution of India' exists but has no downloadable file (empty ORIGINAL bundle); the legislative.gov.in Constitution text was not tried"
+ },
+ {
+  "golden_id": "GS-0039",
+  "tier": "P1",
+  "citation": "Armed Forces (Special Powers) Act 1958",
+  "disposition": "OBTAINED",
+  "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT"
+ },
+ {
+  "golden_id": "GS-0040",
+  "tier": "P1",
+  "citation": "Armed Forces (Jammu and Kashmir) Special Powers Act 1990",
+  "disposition": "OBTAINED",
+  "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT"
+ },
+ {
+  "golden_id": "GS-0041",
+  "tier": "P2",
+  "citation": "Official Secrets Act 1923",
+  "disposition": "OBTAINED",
+  "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT"
+ },
+ {
+  "golden_id": "GS-0042",
+  "tier": "P2",
+  "citation": "Right to Information Act 2005",
+  "disposition": "OBTAINED",
+  "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT"
+ },
+ {
+  "golden_id": "GS-0043",
+  "tier": "P2",
+  "citation": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act 2013",
+  "disposition": "OBTAINED",
+  "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT"
+ },
+ {
+  "golden_id": "GS-0044",
+  "tier": "P2",
+  "citation": "Protection of Human Rights Act 1993",
+  "disposition": "OBTAINED",
+  "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT"
+ },
+ {
+  "golden_id": "GS-0045",
+  "tier": "P2",
+  "citation": "Prevention of Corruption Act 1988",
+  "disposition": "OBTAINED",
+  "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT"
+ },
+ {
+  "golden_id": "GS-0046",
+  "tier": "P2",
+  "citation": "Rights of Persons with Disabilities Act 2016 and exemption notification for armed forces",
+  "disposition": "OBTAINED",
+  "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT"
+ },
+ {
+  "golden_id": "GS-0047",
+  "tier": "P3",
+  "citation": "Cantonments Act 2006",
+  "disposition": "OBTAINED",
+  "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT"
+ },
+ {
+  "golden_id": "GS-0048",
+  "tier": "P3",
+  "citation": "Indian Soldiers (Litigation) Act 1925",
+  "disposition": "OBTAINED",
+  "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT"
+ },
+ {
+  "golden_id": "GS-0049",
+  "tier": "P3",
+  "citation": "Works of Defence Act 1903",
+  "disposition": "OBTAINED",
+  "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT"
+ },
+ {
+  "golden_id": "GS-0050",
+  "tier": "P3",
+  "citation": "Manoeuvres, Field Firing and Artillery Practice Act 1938",
+  "disposition": "OBTAINED",
+  "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT"
+ },
+ {
+  "golden_id": "GS-0051",
+  "tier": "P3",
+  "citation": "National Cadet Corps Act 1948",
+  "disposition": "OBTAINED",
+  "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT"
+ },
+ {
+  "golden_id": "GS-0052",
+  "tier": "P1",
+  "citation": "Pension Regulations for the Army 1961 (Parts I and II)",
+  "disposition": "NOT_OBTAINED",
+  "detail": "Not on India Code. The MoD acts/rules page is a JavaScript-rendered shell with no document links in its HTML (Fable); listing cannot be enumerated without running site scripts, which I did not do"
+ },
+ {
+  "golden_id": "GS-0053",
+  "tier": "P1",
+  "citation": "Pension Regulations for the Army 2008 (Parts I and II)",
+  "disposition": "NOT_OBTAINED",
+  "detail": "Not on India Code. The MoD acts/rules page is a JavaScript-rendered shell with no document links in its HTML (Fable); listing cannot be enumerated without running site scripts, which I did not do"
+ },
+ {
+  "golden_id": "GS-0054",
+  "tier": "P1",
+  "citation": "Entitlement Rules for Casualty Pensionary Awards 1982",
+  "disposition": "NOT_OBTAINED",
+  "detail": "Not on India Code. The MoD acts/rules page is a JavaScript-rendered shell with no document links in its HTML (Fable); listing cannot be enumerated without running site scripts, which I did not do"
+ },
+ {
+  "golden_id": "GS-0055",
+  "tier": "P1",
+  "citation": "Entitlement Rules for Casualty Pensionary Awards to Armed Forces Personnel 2008",
+  "disposition": "NOT_OBTAINED",
+  "detail": "Not on India Code. The MoD acts/rules page is a JavaScript-rendered shell with no document links in its HTML (Fable); listing cannot be enumerated without running site scripts, which I did not do"
+ },
+ {
+  "golden_id": "GS-0056",
+  "tier": "P1",
+  "citation": "Guide to Medical Officers (Military Pensions) 2002 and 2008 amendment",
+  "disposition": "NOT_OBTAINED",
+  "detail": "Not on India Code. The MoD acts/rules page is a JavaScript-rendered shell with no document links in its HTML (Fable); listing cannot be enumerated without running site scripts, which I did not do"
+ },
+ {
+  "golden_id": "GS-0057",
+  "tier": "P2",
+  "citation": "Pension Regulations for the Air Force 1961",
+  "disposition": "NOT_OBTAINED",
+  "detail": "Not on India Code. The MoD acts/rules page is a JavaScript-rendered shell with no document links in its HTML (Fable); listing cannot be enumerated without running site scripts, which I did not do"
+ },
+ {
+  "golden_id": "GS-0059",
+  "tier": "P2",
+  "citation": "MoD letter 31 Jan 2001 (broad-banding / rounding off of disability element)",
+  "disposition": "NOT_OBTAINED",
+  "detail": "Not on India Code. The MoD acts/rules page is a JavaScript-rendered shell with no document links in its HTML (Fable); listing cannot be enumerated without running site scripts, which I did not do"
+ },
+ {
+  "golden_id": "GS-0060",
+  "tier": "P3",
+  "citation": "Pensions Act 1871",
+  "disposition": "OBTAINED",
+  "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT"
+ },
+ {
+  "golden_id": "GS-0061",
+  "tier": "P1",
+  "citation": "Notifications under Army Act s.9 declaring persons to be on active service (incl. SRO 17E of 1977, J&K)",
+  "disposition": "NOT_OBTAINED",
+  "detail": "e-Gazette: robots.txt unavailable (503 per Fable on 6-7 Dec; one retry this session with the Let's Encrypt chain bundle timed out). Stop-rule applies; retry outside working hours"
+ },
+ {
+  "golden_id": "GS-0062",
+  "tier": "P2",
+  "citation": "AFSPA disturbed-area notifications (current and historical)",
+  "disposition": "NOT_OBTAINED",
+  "detail": "e-Gazette: robots.txt unavailable (503 per Fable on 6-7 Dec; one retry this session with the Let's Encrypt chain bundle timed out). Stop-rule applies; retry outside working hours"
+ },
+ {
+  "golden_id": "GS-0063",
+  "tier": "P2",
+  "citation": "Commencement notification of the Inter-Services Organisations Act 2023",
+  "disposition": "NOT_OBTAINED",
+  "detail": "e-Gazette: robots.txt unavailable (503 per Fable on 6-7 Dec; one retry this session with the Let's Encrypt chain bundle timed out). Stop-rule applies; retry outside working hours"
+ },
+ {
+  "golden_id": "GS-0064",
+  "tier": "P2",
+  "citation": "Commencement notification of the Army (Amendment) Act 1992",
+  "disposition": "NOT_OBTAINED",
+  "detail": "e-Gazette: robots.txt unavailable (503 per Fable on 6-7 Dec; one retry this session with the Let's Encrypt chain bundle timed out). Stop-rule applies; retry outside working hours"
+ },
+ {
+  "golden_id": "GS-0065",
+  "tier": "P2",
+  "citation": "Army Rules amendment notifications (SROs), 1954 to date",
+  "disposition": "NOT_OBTAINED",
+  "detail": "e-Gazette: robots.txt unavailable (503 per Fable on 6-7 Dec; one retry this session with the Let's Encrypt chain bundle timed out). Stop-rule applies; retry outside working hours"
+ },
+ {
+  "golden_id": "GS-0067",
+  "tier": "P1",
+  "citation": "Manual of Military Law (India), current edition, Vols I-III",
+  "disposition": "NOT_OBTAINED",
+  "detail": "Not on India Code. The MoD acts/rules page is a JavaScript-rendered shell with no document links in its HTML (Fable); listing cannot be enumerated without running site scripts, which I did not do"
+ },
+ {
+  "golden_id": "GS-0068",
+  "tier": "P2",
+  "citation": "Manual of Air Force Law",
+  "disposition": "NOT_OBTAINED",
+  "detail": "Not on India Code. The MoD acts/rules page is a JavaScript-rendered shell with no document links in its HTML (Fable); listing cannot be enumerated without running site scripts, which I did not do"
+ },
+ {
+  "golden_id": "GS-0069",
+  "tier": "P2",
+  "citation": "Manual of Naval Law",
+  "disposition": "NOT_OBTAINED",
+  "detail": "Not on India Code. The MoD acts/rules page is a JavaScript-rendered shell with no document links in its HTML (Fable); listing cannot be enumerated without running site scripts, which I did not do"
+ },
+ {
+  "golden_id": "GS-0070",
+  "tier": "P3",
+  "citation": "Indian Army Act 1911",
+  "disposition": "NOT_OBTAINED",
+  "detail": "Not on India Code (0 search results). Archive.org is allow-listed but was not searched"
+ },
+ {
+  "golden_id": "GS-0071",
+  "tier": "P3",
+  "citation": "Indian Air Force Act 1932",
+  "disposition": "OBTAINED_IDENTITY_UNVERIFIED",
+  "detail": "PDF has no usable text layer (scanned); identity rests on the India Code record title only; needs OCR before it is treated as verified"
+ },
+ {
+  "golden_id": "GS-0072",
+  "tier": "P3",
+  "citation": "Navy (Discipline) Act 1934",
+  "disposition": "OBTAINED",
+  "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT"
+ },
+ {
+  "golden_id": "GS-0073",
+  "tier": "P3",
+  "citation": "Criminal Courts and Court-Martial (Adjustment of Jurisdiction) Rules 1952",
+  "disposition": "NOT_OBTAINED",
+  "detail": "Searched India Code (title search, all collections): no record. No other allow-listed source tried"
+ },
+ {
+  "golden_id": "GS-0074",
+  "tier": "P3",
+  "citation": "Code of Criminal Procedure 1898 (s.549)",
+  "disposition": "NOT_OBTAINED",
+  "detail": "CrPC 1898: India Code returned only section-level records referring to it, no Act record"
+ },
+ {
+  "golden_id": "GS-0139",
+  "tier": "P1",
+  "citation": "L. Chandra Kumar v. Union of India (1997)",
+  "disposition": "HELD_BY_RESEARCH",
+  "detail": "sha256 in HELD_BY_RESEARCH.json"
+ },
+ {
+  "golden_id": "GS-0142",
+  "tier": "P1",
+  "citation": "Rojer Mathew v. South Indian Bank Ltd (2019)",
+  "disposition": "HELD_BY_RESEARCH",
+  "detail": "sha256 in HELD_BY_RESEARCH.json"
+ },
+ {
+  "golden_id": "GS-0146",
+  "tier": "P2",
+  "citation": "Union of India v. Thomas Vaidyan M. (CA 5327/2015) (2023)",
+  "disposition": "HELD_ELSEWHERE_PER_RESEARCH",
+  "detail": "Fable's record: already in the held corpus or the engineering working store (not in MKR-1 under the golden identity; register alias needed, roadmap Q6/Q12). Not re-fetched"
+ },
+ {
+  "golden_id": "GS-0159",
+  "tier": "P2",
+  "citation": "Major G.S. Sodhi v. Union of India (1991)",
+  "disposition": "NOT_OBTAINED",
+  "detail": "Supreme Court host needed; none on the allow-list (config/sources.yaml); bucket year index has no matching reported judgment (Fable addendum 2). Owner must add a verified court host and a direct document address, or a person supplies it"
+ },
+ {
+  "golden_id": "GS-0160",
+  "tier": "P2",
+  "citation": "Major General Inder Jit Kumar v. Union of India (1997)",
+  "disposition": "NOT_OBTAINED",
+  "detail": "as GS-0159"
+ },
+ {
+  "golden_id": "GS-0164",
+  "tier": "P1",
+  "citation": "Ram Sarup v. Union of India (1963)",
+  "disposition": "HELD_ELSEWHERE_PER_RESEARCH",
+  "detail": "Fable's record: already in the held corpus or the engineering working store (not in MKR-1 under the golden identity; register alias needed, roadmap Q6/Q12). Not re-fetched"
+ },
+ {
+  "golden_id": "GS-0165",
+  "tier": "P1",
+  "citation": "Major E.G. Barsay v. State of Bombay (1961)",
+  "disposition": "HELD_ELSEWHERE_PER_RESEARCH",
+  "detail": "Fable's record: already in the held corpus or the engineering working store (not in MKR-1 under the golden identity; register alias needed, roadmap Q6/Q12). Not re-fetched"
+ },
+ {
+  "golden_id": "GS-0167",
+  "tier": "P1",
+  "citation": "Joginder Singh v. State of Himachal Pradesh (1970)",
+  "disposition": "HELD_BY_RESEARCH",
+  "detail": "sha256 in HELD_BY_RESEARCH.json"
+ },
+ {
+  "golden_id": "GS-0168",
+  "tier": "P1",
+  "citation": "Balbir Singh v. State of Punjab (1994)",
+  "disposition": "HELD_BY_RESEARCH",
+  "detail": "sha256 in HELD_BY_RESEARCH.json"
+ },
+ {
+  "golden_id": "GS-0170",
+  "tier": "P1",
+  "citation": "State of Sikkim v. Jasbir Singh (2022)",
+  "disposition": "HELD_ELSEWHERE_PER_RESEARCH",
+  "detail": "Fable's record: already in the held corpus or the engineering working store (not in MKR-1 under the golden identity; register alias needed, roadmap Q6/Q12). Not re-fetched"
+ },
+ {
+  "golden_id": "GS-0183",
+  "tier": "P2",
+  "citation": "Ex-Havildar Ratan Singh v. Union of India (1991)",
+  "disposition": "HELD_ELSEWHERE_PER_RESEARCH",
+  "detail": "Fable's record: already in the held corpus or the engineering working store (not in MKR-1 under the golden identity; register alias needed, roadmap Q6/Q12). Not re-fetched"
+ },
+ {
+  "golden_id": "GS-0203",
+  "tier": "P1",
+  "citation": "Union of India v. Ram Avtar (2014)",
+  "disposition": "NOT_OBTAINED",
+  "detail": "Not located: the bucket's year index carries only paths and neutral citations (no titles) and I have no Parquet reader (pyarrow not installed; installing is a system change I did not make). The 2014 order may not be a reported judgment, so it may not be in the bucket at all"
+ },
+ {
+  "golden_id": "GS-0205",
+  "tier": "P1",
+  "citation": "Union of India v. Col. NC Isaac (Retd.) (2026)",
+  "disposition": "HELD_ELSEWHERE_PER_RESEARCH",
+  "detail": "Fable's record: already in the held corpus or the engineering working store (not in MKR-1 under the golden identity; register alias needed, roadmap Q6/Q12). Not re-fetched"
+ },
+ {
+  "golden_id": "GS-0207",
+  "tier": "P1",
+  "citation": "D.S. Nakara v. Union of India (1982)",
+  "disposition": "HELD_BY_RESEARCH",
+  "detail": "sha256 in HELD_BY_RESEARCH.json"
+ },
+ {
+  "golden_id": "GS-0208",
+  "tier": "P2",
+  "citation": "Union of India v. SPS Vains (2008)",
+  "disposition": "HELD_BY_RESEARCH",
+  "detail": "sha256 in HELD_BY_RESEARCH.json"
+ },
+ {
+  "golden_id": "GS-0209",
+  "tier": "P2",
+  "citation": "Indian Ex-Servicemen Movement v. Union of India (2022)",
+  "disposition": "OBTAINED",
+  "detail": "open-data bucket; identity VERIFIED_FROM_OWN_TEXT"
+ },
+ {
+  "golden_id": "GS-0211",
+  "tier": "P2",
+  "citation": "Major (Retd) Hari Chand Pahwa v. Union of India (1994)",
+  "disposition": "NOT_OBTAINED",
+  "detail": "as GS-0159"
+ },
+ {
+  "golden_id": "GS-0216",
+  "tier": "P2",
+  "citation": "Union of India v. Lt Gen Rajendra Singh Kadyan (2000)",
+  "disposition": "OBTAINED",
+  "detail": "open-data bucket; identity VERIFIED_FROM_OWN_TEXT"
+ },
+ {
+  "golden_id": "GS-0217",
+  "tier": "P2",
+  "citation": "Major General I.P.S. Dewan v. Union of India (1995)",
+  "disposition": "HELD_BY_RESEARCH",
+  "detail": "sha256 in HELD_BY_RESEARCH.json"
+ },
+ {
+  "golden_id": "GS-0218",
+  "tier": "P2",
+  "citation": "Union of India v. Major Bahadur Singh (2005)",
+  "disposition": "HELD_BY_RESEARCH",
+  "detail": "sha256 in HELD_BY_RESEARCH.json"
+ },
+ {
+  "golden_id": "GS-0219",
+  "tier": "P2",
+  "citation": "Sukhdev Singh v. Union of India (2013)",
+  "disposition": "HELD_BY_RESEARCH",
+  "detail": "sha256 in HELD_BY_RESEARCH.json"
+ },
+ {
+  "golden_id": "GS-0220",
+  "tier": "P2",
+  "citation": "Union of India v. Colonel G.S. Grewal (2014)",
+  "disposition": "NOT_OBTAINED",
+  "detail": "as GS-0159"
+ }
+]

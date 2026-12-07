@@ -1,0 +1,136 @@
+[
+ {
+  "golden_id": "GS-0071",
+  "record_uuid": "e2cf41b3-2777-4a30-9401-ddcc49796044",
+  "record_api_url": "https://indiacode.gov.in/server/api/core/items/e2cf41b3-2777-4a30-9401-ddcc49796044",
+  "files": [
+   {
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/f94b2d21-d749-499c-8020-0becf856f09f/content",
+    "status": 200,
+    "bytes": 2963302,
+    "retrieved_at": "2026-12-07T15:06:56+00:00",
+    "sha256": "dd3a039bf5a2935d55ea0afdb6e0081cb1912e52668bf98adcbae0434702179f",
+    "tokens_in_own_text": {
+     "indian air force act": false,
+     "1932": false
+    },
+    "pdf_text_chars": 5749,
+    "equals_engineering_held_copy": null
+   }
+  ],
+  "record_title": "The Indian Air Force Act 1932, 14 of 1932, (Rep., pt Act 45 of 1950)",
+  "record_collection": null,
+  "record_page": "https://indiacode.gov.in/handle/123456789/489847"
+ },
+ {
+  "golden_id": "GS-0072",
+  "record_uuid": "1f53dc3f-0325-4ea0-b79b-4f9c42aec5a3",
+  "record_api_url": "https://indiacode.gov.in/server/api/core/items/1f53dc3f-0325-4ea0-b79b-4f9c42aec5a3",
+  "files": [
+   {
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/466a867f-8a93-4932-8ec1-714aa90b5e24/content",
+    "status": 200,
+    "bytes": 2291331,
+    "retrieved_at": "2026-12-07T15:07:02+00:00",
+    "sha256": "d9318c61e563f52bf3403a8288ade8ab794f1cbc6aebd7cfd8136a6f4667c7c4",
+    "tokens_in_own_text": {
+     "navy": true,
+     "discipline": true,
+     "1934": true
+    },
+    "pdf_text_chars": 10012,
+    "equals_engineering_held_copy": null
+   }
+  ],
+  "record_title": "The Indian Navy (Discipline) Act, 1934, 34 of 1934 (Rep., Act 62 of 1957)",
+  "record_collection": null,
+  "record_page": "https://indiacode.gov.in/handle/123456789/489914"
+ },
+ {
+  "golden_id": "GS-0011",
+  "record_uuid": "8468b5a9-eb33-4815-ae15-d408fe155f4f",
+  "record_api_url": "https://indiacode.gov.in/server/api/core/items/8468b5a9-eb33-4815-ae15-d408fe155f4f",
+  "files": [],
+  "record_title": "Air Force Rules 1969",
+  "record_collection": "RULE",
+  "record_page": "https://indiacode.gov.in/handle/123456789/509255"
+ },
+ {
+  "golden_id": "GS-0038",
+  "record_uuid": "d5475e8d-1998-4ac8-8694-82f941074bb7",
+  "record_api_url": "https://indiacode.gov.in/server/api/core/items/d5475e8d-1998-4ac8-8694-82f941074bb7",
+  "files": [],
+  "record_title": null,
+  "record_collection": null,
+  "record_page": null
+ },
+ {
+  "golden_id": "ROUTEA-ACT13-1975",
+  "record_uuid": "b76d8b1b-b2aa-423e-bb73-42324b612451",
+  "record_api_url": "https://indiacode.gov.in/server/api/core/items/b76d8b1b-b2aa-423e-bb73-42324b612451",
+  "files": [
+   {
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/e9ccb558-76ad-4053-b78e-3a71b57c574c/content",
+    "status": 200,
+    "bytes": 69521,
+    "retrieved_at": "2026-12-07T15:07:16+00:00",
+    "sha256": "9cf9eb3432cf1c658a58a43f095318432288492c68551ef5f3df26357779f83f",
+    "tokens_in_own_text": {
+     "air force and army laws": true,
+     "1975": true
+    },
+    "pdf_text_chars": 3374,
+    "equals_engineering_held_copy": false
+   }
+  ],
+  "record_title": "The Air Force and Army Laws (Amendment) Act, 1975",
+  "record_collection": "ACT_AMENDMENT",
+  "record_page": "https://indiacode.gov.in/handle/123456789/616514"
+ },
+ {
+  "golden_id": "ROUTEA-ACT13-1975",
+  "record_uuid": "eff2c36e-1e1a-4b16-8b58-043bcb86e596",
+  "record_api_url": "https://indiacode.gov.in/server/api/core/items/eff2c36e-1e1a-4b16-8b58-043bcb86e596",
+  "files": [
+   {
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/d4cb2142-ec1d-46ca-88b1-6ae2b9c603d7/content",
+    "status": 200,
+    "bytes": 69521,
+    "retrieved_at": "2026-12-07T15:07:22+00:00",
+    "sha256": "2cae00b0132a62fd51c474a90c62ea08e9939322266b2b9e04ed79443e76b27d",
+    "tokens_in_own_text": {
+     "air force and army laws": true,
+     "1975": true
+    },
+    "pdf_text_chars": 3374,
+    "equals_engineering_held_copy": false
+   }
+  ],
+  "record_title": "The Air Force and Army Laws (Amendment)Act, 1975",
+  "record_collection": "ACT_AMENDMENT",
+  "record_page": "https://indiacode.gov.in/handle/123456789/616517"
+ },
+ {
+  "golden_id": "ROUTEA-ACT13-1975",
+  "record_uuid": "83da9287-1a3e-40d6-8542-9e38de918290",
+  "record_api_url": "https://indiacode.gov.in/server/api/core/items/83da9287-1a3e-40d6-8542-9e38de918290",
+  "files": [
+   {
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/50f544c3-5182-40a6-b013-b3f01fa42180/content",
+    "status": 200,
+    "bytes": 69891,
+    "retrieved_at": "2026-12-07T15:07:28+00:00",
+    "sha256": "50a2e1d6227191a822e05dfb07aa1d3a5f8122c8e8609480c0e0ca4888f46979",
+    "tokens_in_own_text": {
+     "air force and army laws": true,
+     "1975": true
+    },
+    "pdf_text_chars": 2692,
+    "equals_engineering_held_copy": false
+   }
+  ],
+  "record_title": "The Air Force and Army Laws (Amendment) Act 1975, 13 of 1975 (Rep., Act 38 of 1978)",
+  "record_collection": null,
+  "record_page": "https://indiacode.gov.in/handle/123456789/491215"
+ }
+]

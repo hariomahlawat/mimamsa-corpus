@@ -1,0 +1,47 @@
+[
+ {
+  "golden_id": "GS-0209",
+  "wanted": "Indian Ex-Servicemen Movement v. Union of India (2022)",
+  "source": "indian-supreme-court-judgments open-data bucket (third-party reproduction of the court's e-SCR record)",
+  "result": "OBTAINED",
+  "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2022/english/2022_9_885_943_EN.pdf",
+  "sha256": "72788fbf4bff9b857680639327adbccc42bde92e6e0b4991353b52a436f8ff78",
+  "bytes": 1604533,
+  "retrieved_at": "2026-12-07T15:04:58+00:00",
+  "identity_status": "VERIFIED_FROM_OWN_TEXT",
+  "identity_evidence": {
+   "neutral_citation_in_bucket_index": "2022INSC315",
+   "tokens_in_pdf_first_4_pages": {
+    "indian": true,
+    "ex": true,
+    "servicemen": true,
+    "movement": true,
+    "union of india": true
+   },
+   "pdf_text_chars": 10178,
+   "year_token_present": true
+  },
+  "rendition_note": "reporter rendition (SCR) with possible headnote before the judgment; headnote is not the judgment"
+ },
+ {
+  "golden_id": "GS-0216",
+  "wanted": "Union of India v. Lt Gen Rajendra Singh Kadyan (2000)",
+  "source": "indian-supreme-court-judgments open-data bucket (third-party reproduction of the court's e-SCR record)",
+  "result": "OBTAINED",
+  "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2000/english/S_2000_1_722_744_EN.pdf",
+  "sha256": "3e1c9fca080223e746055a4871c60e0f9fefee06662d107b21c69f6eda3c0e01",
+  "bytes": 779051,
+  "retrieved_at": "2026-12-07T15:05:01+00:00",
+  "identity_status": "VERIFIED_FROM_OWN_TEXT",
+  "identity_evidence": {
+   "neutral_citation_in_bucket_index": "2000INSC358",
+   "tokens_in_pdf_first_4_pages": {
+    "kadyan": true,
+    "union of india": true
+   },
+   "pdf_text_chars": 10225,
+   "year_token_present": true
+  },
+  "rendition_note": "reporter rendition (SCR) with possible headnote before the judgment; headnote is not the judgment"
+ }
+]
