@@ -1,0 +1,1291 @@
+{
+ "inputs": [
+  {
+   "code_commit": "a0c8df617e6c876a813ebad2b3c70b018ebf1d2e",
+   "site_release": "R16-real-full-f8a46dfa-20261205-d4b30c9c",
+   "units": 3127,
+   "army_units": 411,
+   "printed_references": 2710,
+   "army_reference_edges": 671,
+   "unresolved_references": 287,
+   "glossary": {
+    "id": "mimamsa-military-search-glossary",
+    "version": "1",
+    "source_sha256": "559eac4f18bc52b83b9e1ed5be33f38d543a4d1aeab6168463f226e8798a86a6",
+    "entries": 84
+   },
+   "local_terms": {
+    "model_file": "google_gemma-3-4b-it-Q4_K_M.gguf",
+    "source_sha256": "7f9309de9c43b35771e8c449ede9d99f86731aec5cb3204a9aba7da2633fd77b"
+   },
+   "embedding": {
+    "description": "bge-m3@4de13258 int8 (CPU)",
+    "chunks": 4644,
+    "embedded_now": 4644,
+    "build_seconds": 1961.6
+   },
+   "gold_keys_not_in_index": [],
+   "lexical_latency_ms_p50": 1.2
+  }
+ ],
+ "bootstrap": {
+  "resamples": 2000,
+  "seed": 20261207
+ },
+ "sets": {
+  "SET1": {
+   "LEX[RAW]": {
+    "primary_recall_10": 0.396,
+    "primary_recall_10_interval": [
+     0.299,
+     0.499
+    ],
+    "primary_recall_20": 0.468,
+    "mrr_first_primary": 0.443,
+    "consequential_recall_20": null,
+    "consequential_recall_50": null,
+    "questions_everything_in_top20": 7,
+    "questions": 36,
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": -0.109,
+     "interval": [
+      -0.234,
+      0.026
+     ]
+    }
+   },
+   "LEX[GLOSS]": {
+    "primary_recall_10": 0.505,
+    "primary_recall_10_interval": [
+     0.385,
+     0.622
+    ],
+    "primary_recall_20": 0.642,
+    "mrr_first_primary": 0.521,
+    "consequential_recall_20": null,
+    "consequential_recall_50": null,
+    "questions_everything_in_top20": 12,
+    "questions": 36,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.109,
+     "interval": [
+      -0.026,
+      0.234
+     ]
+    }
+   },
+   "ALL:LEX[RAW]": {
+    "primary_recall_10": 0.24,
+    "primary_recall_10_interval": [
+     0.161,
+     0.333
+    ],
+    "primary_recall_20": 0.364,
+    "mrr_first_primary": 0.308,
+    "consequential_recall_20": null,
+    "consequential_recall_50": null,
+    "questions_everything_in_top20": 5,
+    "questions": 36,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": -0.156,
+     "interval": [
+      -0.238,
+      -0.082
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": -0.266,
+     "interval": [
+      -0.407,
+      -0.114
+     ]
+    }
+   },
+   "ALL:LEX[GLOSS]": {
+    "primary_recall_10": 0.344,
+    "primary_recall_10_interval": [
+     0.243,
+     0.446
+    ],
+    "primary_recall_20": 0.466,
+    "mrr_first_primary": 0.365,
+    "consequential_recall_20": null,
+    "consequential_recall_50": null,
+    "questions_everything_in_top20": 9,
+    "questions": 36,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": -0.053,
+     "interval": [
+      -0.18,
+      0.07
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": -0.162,
+     "interval": [
+      -0.246,
+      -0.087
+     ]
+    }
+   },
+   "LEXN[RAW]": {
+    "primary_recall_10": 0.38,
+    "primary_recall_10_interval": [
+     0.286,
+     0.483
+    ],
+    "primary_recall_20": 0.459,
+    "mrr_first_primary": 0.474,
+    "consequential_recall_20": null,
+    "consequential_recall_50": null,
+    "questions_everything_in_top20": 6,
+    "questions": 36,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": -0.016,
+     "interval": [
+      -0.063,
+      0.029
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": -0.125,
+     "interval": [
+      -0.266,
+      0.017
+     ]
+    }
+   },
+   "LEXN[GLOSS]": {
+    "primary_recall_10": 0.449,
+    "primary_recall_10_interval": [
+     0.34,
+     0.556
+    ],
+    "primary_recall_20": 0.588,
+    "mrr_first_primary": 0.536,
+    "consequential_recall_20": null,
+    "consequential_recall_50": null,
+    "questions_everything_in_top20": 10,
+    "questions": 36,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.053,
+     "interval": [
+      -0.083,
+      0.178
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": -0.056,
+     "interval": [
+      -0.116,
+      -0.005
+     ]
+    }
+   },
+   "APPEND:XREF(LEX[RAW])": {
+    "primary_recall_10": 0.396,
+    "primary_recall_10_interval": [
+     0.299,
+     0.499
+    ],
+    "primary_recall_20": 0.517,
+    "mrr_first_primary": 0.447,
+    "consequential_recall_20": null,
+    "consequential_recall_50": null,
+    "questions_everything_in_top20": 8,
+    "questions": 36,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": -0.109,
+     "interval": [
+      -0.234,
+      0.026
+     ]
+    }
+   },
+   "APPEND:XREF(LEX[GLOSS])": {
+    "primary_recall_10": 0.505,
+    "primary_recall_10_interval": [
+     0.385,
+     0.622
+    ],
+    "primary_recall_20": 0.628,
+    "mrr_first_primary": 0.522,
+    "consequential_recall_20": null,
+    "consequential_recall_50": null,
+    "questions_everything_in_top20": 12,
+    "questions": 36,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.109,
+     "interval": [
+      -0.026,
+      0.234
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "APPEND:XREF+NOTES(LEXN[GLOSS])": {
+    "primary_recall_10": 0.449,
+    "primary_recall_10_interval": [
+     0.34,
+     0.556
+    ],
+    "primary_recall_20": 0.547,
+    "mrr_first_primary": 0.536,
+    "consequential_recall_20": null,
+    "consequential_recall_50": null,
+    "questions_everything_in_top20": 8,
+    "questions": 36,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.053,
+     "interval": [
+      -0.083,
+      0.178
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": -0.056,
+     "interval": [
+      -0.116,
+      -0.005
+     ]
+    }
+   },
+   "LEX[GLOSS_LOCAL]": {
+    "primary_recall_10": 0.476,
+    "primary_recall_10_interval": [
+     0.356,
+     0.592
+    ],
+    "primary_recall_20": 0.586,
+    "mrr_first_primary": 0.472,
+    "consequential_recall_20": null,
+    "consequential_recall_50": null,
+    "questions_everything_in_top20": 10,
+    "questions": 36,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.079,
+     "interval": [
+      -0.042,
+      0.199
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": -0.03,
+     "interval": [
+      -0.129,
+      0.072
+     ]
+    }
+   },
+   "LEXN[GLOSS_LOCAL]": {
+    "primary_recall_10": 0.403,
+    "primary_recall_10_interval": [
+     0.3,
+     0.513
+    ],
+    "primary_recall_20": 0.528,
+    "mrr_first_primary": 0.44,
+    "consequential_recall_20": null,
+    "consequential_recall_50": null,
+    "questions_everything_in_top20": 8,
+    "questions": 36,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.007,
+     "interval": [
+      -0.133,
+      0.149
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": -0.102,
+     "interval": [
+      -0.223,
+      0.014
+     ]
+    }
+   },
+   "HYB(LEXN[GLOSS_LOCAL])": {
+    "primary_recall_10": 0.552,
+    "primary_recall_10_interval": [
+     0.454,
+     0.647
+    ],
+    "primary_recall_20": 0.703,
+    "mrr_first_primary": 0.629,
+    "consequential_recall_20": null,
+    "consequential_recall_50": null,
+    "questions_everything_in_top20": 13,
+    "questions": 36,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.155,
+     "interval": [
+      0.049,
+      0.264
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": 0.046,
+     "interval": [
+      -0.052,
+      0.145
+     ]
+    }
+   },
+   "SEM[RAW]": {
+    "primary_recall_10": 0.531,
+    "primary_recall_10_interval": [
+     0.421,
+     0.643
+    ],
+    "primary_recall_20": 0.668,
+    "mrr_first_primary": 0.5,
+    "consequential_recall_20": null,
+    "consequential_recall_50": null,
+    "questions_everything_in_top20": 13,
+    "questions": 36,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.134,
+     "interval": [
+      0.02,
+      0.245
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": 0.025,
+     "interval": [
+      -0.132,
+      0.181
+     ]
+    }
+   },
+   "SEM[GLOSS]": {
+    "primary_recall_10": 0.64,
+    "primary_recall_10_interval": [
+     0.535,
+     0.746
+    ],
+    "primary_recall_20": 0.724,
+    "mrr_first_primary": 0.687,
+    "consequential_recall_20": null,
+    "consequential_recall_50": null,
+    "questions_everything_in_top20": 16,
+    "questions": 36,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.244,
+     "interval": [
+      0.131,
+      0.361
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": 0.134,
+     "interval": [
+      0.005,
+      0.262
+     ]
+    }
+   },
+   "HYB(LEX[RAW])": {
+    "primary_recall_10": 0.5,
+    "primary_recall_10_interval": [
+     0.401,
+     0.606
+    ],
+    "primary_recall_20": 0.655,
+    "mrr_first_primary": 0.552,
+    "consequential_recall_20": null,
+    "consequential_recall_50": null,
+    "questions_everything_in_top20": 12,
+    "questions": 36,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.104,
+     "interval": [
+      0.037,
+      0.181
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": -0.005,
+     "interval": [
+      -0.15,
+      0.141
+     ]
+    }
+   },
+   "HYB(LEX[GLOSS])": {
+    "primary_recall_10": 0.599,
+    "primary_recall_10_interval": [
+     0.506,
+     0.695
+    ],
+    "primary_recall_20": 0.708,
+    "mrr_first_primary": 0.648,
+    "consequential_recall_20": null,
+    "consequential_recall_50": null,
+    "questions_everything_in_top20": 13,
+    "questions": 36,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.203,
+     "interval": [
+      0.112,
+      0.302
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": 0.094,
+     "interval": [
+      0.007,
+      0.189
+     ]
+    }
+   },
+   "HYB(LEXN[RAW])": {
+    "primary_recall_10": 0.497,
+    "primary_recall_10_interval": [
+     0.397,
+     0.601
+    ],
+    "primary_recall_20": 0.618,
+    "mrr_first_primary": 0.597,
+    "consequential_recall_20": null,
+    "consequential_recall_50": null,
+    "questions_everything_in_top20": 11,
+    "questions": 36,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.101,
+     "interval": [
+      0.036,
+      0.175
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": -0.008,
+     "interval": [
+      -0.154,
+      0.143
+     ]
+    }
+   },
+   "HYB(LEXN[GLOSS])": {
+    "primary_recall_10": 0.593,
+    "primary_recall_10_interval": [
+     0.498,
+     0.691
+    ],
+    "primary_recall_20": 0.688,
+    "mrr_first_primary": 0.66,
+    "consequential_recall_20": null,
+    "consequential_recall_50": null,
+    "questions_everything_in_top20": 12,
+    "questions": 36,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.197,
+     "interval": [
+      0.114,
+      0.294
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": 0.088,
+     "interval": [
+      -0.016,
+      0.19
+     ]
+    }
+   },
+   "APPEND:XREF(HYB(LEX[GLOSS]))": {
+    "primary_recall_10": 0.599,
+    "primary_recall_10_interval": [
+     0.506,
+     0.695
+    ],
+    "primary_recall_20": 0.668,
+    "mrr_first_primary": 0.648,
+    "consequential_recall_20": null,
+    "consequential_recall_50": null,
+    "questions_everything_in_top20": 12,
+    "questions": 36,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.203,
+     "interval": [
+      0.112,
+      0.302
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": 0.094,
+     "interval": [
+      0.007,
+      0.189
+     ]
+    }
+   }
+  },
+  "SET2": {
+   "LEX[RAW]": {
+    "primary_recall_10": 0.422,
+    "primary_recall_10_interval": [
+     0.319,
+     0.531
+    ],
+    "primary_recall_20": 0.489,
+    "mrr_first_primary": 0.389,
+    "consequential_recall_20": 0.249,
+    "consequential_recall_50": 0.399,
+    "questions_everything_in_top20": 0,
+    "questions": 60,
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": -0.161,
+     "interval": [
+      -0.267,
+      -0.053
+     ]
+    },
+    "vs LEX[GLOSS] consequential_recall_20": {
+     "mean": -0.075,
+     "interval": [
+      -0.161,
+      0.013
+     ]
+    }
+   },
+   "LEX[GLOSS]": {
+    "primary_recall_10": 0.583,
+    "primary_recall_10_interval": [
+     0.478,
+     0.681
+    ],
+    "primary_recall_20": 0.664,
+    "mrr_first_primary": 0.425,
+    "consequential_recall_20": 0.324,
+    "consequential_recall_50": 0.481,
+    "questions_everything_in_top20": 2,
+    "questions": 60,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.161,
+     "interval": [
+      0.053,
+      0.267
+     ]
+    },
+    "vs LEX[RAW] consequential_recall_20": {
+     "mean": 0.075,
+     "interval": [
+      -0.013,
+      0.161
+     ]
+    }
+   },
+   "ALL:LEX[RAW]": {
+    "primary_recall_10": 0.261,
+    "primary_recall_10_interval": [
+     0.169,
+     0.356
+    ],
+    "primary_recall_20": 0.325,
+    "mrr_first_primary": 0.244,
+    "consequential_recall_20": 0.097,
+    "consequential_recall_50": 0.21,
+    "questions_everything_in_top20": 0,
+    "questions": 60,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": -0.161,
+     "interval": [
+      -0.242,
+      -0.092
+     ]
+    },
+    "vs LEX[RAW] consequential_recall_20": {
+     "mean": -0.151,
+     "interval": [
+      -0.204,
+      -0.1
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": -0.322,
+     "interval": [
+      -0.431,
+      -0.214
+     ]
+    },
+    "vs LEX[GLOSS] consequential_recall_20": {
+     "mean": -0.226,
+     "interval": [
+      -0.304,
+      -0.143
+     ]
+    }
+   },
+   "ALL:LEX[GLOSS]": {
+    "primary_recall_10": 0.443,
+    "primary_recall_10_interval": [
+     0.339,
+     0.547
+    ],
+    "primary_recall_20": 0.557,
+    "mrr_first_primary": 0.311,
+    "consequential_recall_20": 0.221,
+    "consequential_recall_50": 0.315,
+    "questions_everything_in_top20": 0,
+    "questions": 60,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.021,
+     "interval": [
+      -0.103,
+      0.138
+     ]
+    },
+    "vs LEX[RAW] consequential_recall_20": {
+     "mean": -0.028,
+     "interval": [
+      -0.107,
+      0.056
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": -0.14,
+     "interval": [
+      -0.211,
+      -0.075
+     ]
+    },
+    "vs LEX[GLOSS] consequential_recall_20": {
+     "mean": -0.103,
+     "interval": [
+      -0.149,
+      -0.058
+     ]
+    }
+   },
+   "LEXN[RAW]": {
+    "primary_recall_10": 0.444,
+    "primary_recall_10_interval": [
+     0.344,
+     0.547
+    ],
+    "primary_recall_20": 0.494,
+    "mrr_first_primary": 0.365,
+    "consequential_recall_20": 0.228,
+    "consequential_recall_50": 0.374,
+    "questions_everything_in_top20": 0,
+    "questions": 60,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.022,
+     "interval": [
+      -0.042,
+      0.083
+     ]
+    },
+    "vs LEX[RAW] consequential_recall_20": {
+     "mean": -0.021,
+     "interval": [
+      -0.06,
+      0.015
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": -0.139,
+     "interval": [
+      -0.247,
+      -0.028
+     ]
+    },
+    "vs LEX[GLOSS] consequential_recall_20": {
+     "mean": -0.096,
+     "interval": [
+      -0.185,
+      -0.004
+     ]
+    }
+   },
+   "LEXN[GLOSS]": {
+    "primary_recall_10": 0.561,
+    "primary_recall_10_interval": [
+     0.458,
+     0.653
+    ],
+    "primary_recall_20": 0.642,
+    "mrr_first_primary": 0.435,
+    "consequential_recall_20": 0.382,
+    "consequential_recall_50": 0.508,
+    "questions_everything_in_top20": 3,
+    "questions": 60,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.139,
+     "interval": [
+      0.017,
+      0.256
+     ]
+    },
+    "vs LEX[RAW] consequential_recall_20": {
+     "mean": 0.133,
+     "interval": [
+      0.05,
+      0.219
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": -0.022,
+     "interval": [
+      -0.069,
+      0.031
+     ]
+    },
+    "vs LEX[GLOSS] consequential_recall_20": {
+     "mean": 0.058,
+     "interval": [
+      0.01,
+      0.11
+     ]
+    }
+   },
+   "APPEND:XREF(LEX[RAW])": {
+    "primary_recall_10": 0.422,
+    "primary_recall_10_interval": [
+     0.319,
+     0.531
+    ],
+    "primary_recall_20": 0.533,
+    "mrr_first_primary": 0.389,
+    "consequential_recall_20": 0.242,
+    "consequential_recall_50": 0.4,
+    "questions_everything_in_top20": 1,
+    "questions": 60,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "vs LEX[RAW] consequential_recall_20": {
+     "mean": -0.007,
+     "interval": [
+      -0.067,
+      0.056
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": -0.161,
+     "interval": [
+      -0.267,
+      -0.053
+     ]
+    },
+    "vs LEX[GLOSS] consequential_recall_20": {
+     "mean": -0.082,
+     "interval": [
+      -0.171,
+      0.011
+     ]
+    }
+   },
+   "APPEND:XREF(LEX[GLOSS])": {
+    "primary_recall_10": 0.583,
+    "primary_recall_10_interval": [
+     0.478,
+     0.681
+    ],
+    "primary_recall_20": 0.692,
+    "mrr_first_primary": 0.423,
+    "consequential_recall_20": 0.362,
+    "consequential_recall_50": 0.546,
+    "questions_everything_in_top20": 1,
+    "questions": 60,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.161,
+     "interval": [
+      0.053,
+      0.267
+     ]
+    },
+    "vs LEX[RAW] consequential_recall_20": {
+     "mean": 0.114,
+     "interval": [
+      0.018,
+      0.208
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ]
+    },
+    "vs LEX[GLOSS] consequential_recall_20": {
+     "mean": 0.039,
+     "interval": [
+      -0.022,
+      0.107
+     ]
+    }
+   },
+   "APPEND:XREF+NOTES(LEXN[GLOSS])": {
+    "primary_recall_10": 0.561,
+    "primary_recall_10_interval": [
+     0.458,
+     0.653
+    ],
+    "primary_recall_20": 0.613,
+    "mrr_first_primary": 0.433,
+    "consequential_recall_20": 0.369,
+    "consequential_recall_50": 0.54,
+    "questions_everything_in_top20": 1,
+    "questions": 60,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.139,
+     "interval": [
+      0.017,
+      0.256
+     ]
+    },
+    "vs LEX[RAW] consequential_recall_20": {
+     "mean": 0.121,
+     "interval": [
+      0.037,
+      0.208
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": -0.022,
+     "interval": [
+      -0.069,
+      0.031
+     ]
+    },
+    "vs LEX[GLOSS] consequential_recall_20": {
+     "mean": 0.046,
+     "interval": [
+      -0.032,
+      0.129
+     ]
+    }
+   },
+   "LEX[GLOSS_LOCAL]": {
+    "primary_recall_10": 0.604,
+    "primary_recall_10_interval": [
+     0.499,
+     0.7
+    ],
+    "primary_recall_20": 0.69,
+    "mrr_first_primary": 0.447,
+    "consequential_recall_20": 0.338,
+    "consequential_recall_50": 0.557,
+    "questions_everything_in_top20": 2,
+    "questions": 60,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.182,
+     "interval": [
+      0.06,
+      0.303
+     ]
+    },
+    "vs LEX[RAW] consequential_recall_20": {
+     "mean": 0.089,
+     "interval": [
+      -0.004,
+      0.175
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": 0.021,
+     "interval": [
+      -0.056,
+      0.096
+     ]
+    },
+    "vs LEX[GLOSS] consequential_recall_20": {
+     "mean": 0.014,
+     "interval": [
+      -0.049,
+      0.078
+     ]
+    }
+   },
+   "LEXN[GLOSS_LOCAL]": {
+    "primary_recall_10": 0.535,
+    "primary_recall_10_interval": [
+     0.436,
+     0.632
+    ],
+    "primary_recall_20": 0.613,
+    "mrr_first_primary": 0.418,
+    "consequential_recall_20": 0.339,
+    "consequential_recall_50": 0.542,
+    "questions_everything_in_top20": 1,
+    "questions": 60,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.113,
+     "interval": [
+      -0.026,
+      0.251
+     ]
+    },
+    "vs LEX[RAW] consequential_recall_20": {
+     "mean": 0.09,
+     "interval": [
+      0.011,
+      0.167
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": -0.049,
+     "interval": [
+      -0.136,
+      0.031
+     ]
+    },
+    "vs LEX[GLOSS] consequential_recall_20": {
+     "mean": 0.015,
+     "interval": [
+      -0.067,
+      0.097
+     ]
+    }
+   },
+   "HYB(LEXN[GLOSS_LOCAL])": {
+    "primary_recall_10": 0.646,
+    "primary_recall_10_interval": [
+     0.551,
+     0.736
+    ],
+    "primary_recall_20": 0.754,
+    "mrr_first_primary": 0.629,
+    "consequential_recall_20": 0.456,
+    "consequential_recall_50": 0.667,
+    "questions_everything_in_top20": 4,
+    "questions": 60,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.224,
+     "interval": [
+      0.097,
+      0.35
+     ]
+    },
+    "vs LEX[RAW] consequential_recall_20": {
+     "mean": 0.207,
+     "interval": [
+      0.111,
+      0.306
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": 0.062,
+     "interval": [
+      -0.025,
+      0.149
+     ]
+    },
+    "vs LEX[GLOSS] consequential_recall_20": {
+     "mean": 0.132,
+     "interval": [
+      0.058,
+      0.211
+     ]
+    }
+   },
+   "SEM[RAW]": {
+    "primary_recall_10": 0.608,
+    "primary_recall_10_interval": [
+     0.5,
+     0.711
+    ],
+    "primary_recall_20": 0.717,
+    "mrr_first_primary": 0.514,
+    "consequential_recall_20": 0.324,
+    "consequential_recall_50": 0.511,
+    "questions_everything_in_top20": 1,
+    "questions": 60,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.186,
+     "interval": [
+      0.083,
+      0.289
+     ]
+    },
+    "vs LEX[RAW] consequential_recall_20": {
+     "mean": 0.075,
+     "interval": [
+      -0.0,
+      0.158
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": 0.025,
+     "interval": [
+      -0.119,
+      0.169
+     ]
+    },
+    "vs LEX[GLOSS] consequential_recall_20": {
+     "mean": -0.0,
+     "interval": [
+      -0.092,
+      0.099
+     ]
+    }
+   },
+   "SEM[GLOSS]": {
+    "primary_recall_10": 0.667,
+    "primary_recall_10_interval": [
+     0.567,
+     0.764
+    ],
+    "primary_recall_20": 0.79,
+    "mrr_first_primary": 0.594,
+    "consequential_recall_20": 0.369,
+    "consequential_recall_50": 0.575,
+    "questions_everything_in_top20": 4,
+    "questions": 60,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.244,
+     "interval": [
+      0.111,
+      0.378
+     ]
+    },
+    "vs LEX[RAW] consequential_recall_20": {
+     "mean": 0.121,
+     "interval": [
+      0.031,
+      0.21
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": 0.083,
+     "interval": [
+      -0.019,
+      0.181
+     ]
+    },
+    "vs LEX[GLOSS] consequential_recall_20": {
+     "mean": 0.046,
+     "interval": [
+      -0.021,
+      0.121
+     ]
+    }
+   },
+   "HYB(LEX[RAW])": {
+    "primary_recall_10": 0.572,
+    "primary_recall_10_interval": [
+     0.469,
+     0.672
+    ],
+    "primary_recall_20": 0.711,
+    "mrr_first_primary": 0.525,
+    "consequential_recall_20": 0.326,
+    "consequential_recall_50": 0.507,
+    "questions_everything_in_top20": 2,
+    "questions": 60,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.15,
+     "interval": [
+      0.067,
+      0.236
+     ]
+    },
+    "vs LEX[RAW] consequential_recall_20": {
+     "mean": 0.078,
+     "interval": [
+      0.029,
+      0.133
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": -0.011,
+     "interval": [
+      -0.144,
+      0.125
+     ]
+    },
+    "vs LEX[GLOSS] consequential_recall_20": {
+     "mean": 0.003,
+     "interval": [
+      -0.082,
+      0.089
+     ]
+    }
+   },
+   "HYB(LEX[GLOSS])": {
+    "primary_recall_10": 0.654,
+    "primary_recall_10_interval": [
+     0.561,
+     0.742
+    ],
+    "primary_recall_20": 0.787,
+    "mrr_first_primary": 0.605,
+    "consequential_recall_20": 0.386,
+    "consequential_recall_50": 0.574,
+    "questions_everything_in_top20": 6,
+    "questions": 60,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.232,
+     "interval": [
+      0.114,
+      0.353
+     ]
+    },
+    "vs LEX[RAW] consequential_recall_20": {
+     "mean": 0.138,
+     "interval": [
+      0.051,
+      0.224
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": 0.071,
+     "interval": [
+      0.003,
+      0.144
+     ]
+    },
+    "vs LEX[GLOSS] consequential_recall_20": {
+     "mean": 0.062,
+     "interval": [
+      0.014,
+      0.111
+     ]
+    }
+   },
+   "HYB(LEXN[RAW])": {
+    "primary_recall_10": 0.608,
+    "primary_recall_10_interval": [
+     0.514,
+     0.706
+    ],
+    "primary_recall_20": 0.726,
+    "mrr_first_primary": 0.543,
+    "consequential_recall_20": 0.286,
+    "consequential_recall_50": 0.515,
+    "questions_everything_in_top20": 1,
+    "questions": 60,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.186,
+     "interval": [
+      0.1,
+      0.283
+     ]
+    },
+    "vs LEX[RAW] consequential_recall_20": {
+     "mean": 0.037,
+     "interval": [
+      -0.006,
+      0.082
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": 0.025,
+     "interval": [
+      -0.111,
+      0.161
+     ]
+    },
+    "vs LEX[GLOSS] consequential_recall_20": {
+     "mean": -0.037,
+     "interval": [
+      -0.121,
+      0.047
+     ]
+    }
+   },
+   "HYB(LEXN[GLOSS])": {
+    "primary_recall_10": 0.674,
+    "primary_recall_10_interval": [
+     0.583,
+     0.756
+    ],
+    "primary_recall_20": 0.785,
+    "mrr_first_primary": 0.627,
+    "consequential_recall_20": 0.4,
+    "consequential_recall_50": 0.585,
+    "questions_everything_in_top20": 5,
+    "questions": 60,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.251,
+     "interval": [
+      0.131,
+      0.375
+     ]
+    },
+    "vs LEX[RAW] consequential_recall_20": {
+     "mean": 0.151,
+     "interval": [
+      0.067,
+      0.235
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": 0.09,
+     "interval": [
+      0.013,
+      0.171
+     ]
+    },
+    "vs LEX[GLOSS] consequential_recall_20": {
+     "mean": 0.076,
+     "interval": [
+      0.024,
+      0.132
+     ]
+    }
+   },
+   "APPEND:XREF(HYB(LEX[GLOSS]))": {
+    "primary_recall_10": 0.654,
+    "primary_recall_10_interval": [
+     0.561,
+     0.742
+    ],
+    "primary_recall_20": 0.799,
+    "mrr_first_primary": 0.605,
+    "consequential_recall_20": 0.422,
+    "consequential_recall_50": 0.628,
+    "questions_everything_in_top20": 4,
+    "questions": 60,
+    "vs LEX[RAW] primary_recall_10": {
+     "mean": 0.232,
+     "interval": [
+      0.114,
+      0.353
+     ]
+    },
+    "vs LEX[RAW] consequential_recall_20": {
+     "mean": 0.174,
+     "interval": [
+      0.075,
+      0.268
+     ]
+    },
+    "vs LEX[GLOSS] primary_recall_10": {
+     "mean": 0.071,
+     "interval": [
+      0.003,
+      0.144
+     ]
+    },
+    "vs LEX[GLOSS] consequential_recall_20": {
+     "mean": 0.099,
+     "interval": [
+      0.043,
+      0.158
+     ]
+    }
+   }
+  }
+ }
+}

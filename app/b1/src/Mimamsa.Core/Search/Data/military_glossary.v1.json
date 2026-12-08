@@ -1,0 +1,1554 @@
+{
+ "glossary_id": "mimamsa-military-search-glossary",
+ "version": "1",
+ "state": "research aid for search only: adds search terms to a query. It states no law and is not legally reviewed.",
+ "source": {
+  "path": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json",
+  "commit": "9eb55bd5d0d8c6b27fec474bb0a355561a0c59b1",
+  "blob_sha256": "559eac4f18bc52b83b9e1ed5be33f38d543a4d1aeab6168463f226e8798a86a6",
+  "source_note": "Fixed colloquial-to-statutory glossary for query expansion. Written from general knowledge of Indian Army usage before any retrieval run on question set 2; the author had seen the 36 questions of set 1 and one question (NQ01) of set 2. Not derived from the manual. Not legally reviewed. A key matches when all its words occur in the question (case-insensitive, simple stemming)."
+ },
+ "matching": "An entry fires when every word of its key occurs in the query (application tokenizer, stop words dropped, light stemming). Its terms are added to the provision-list query; nothing is removed.",
+ "corrections": "Append-only: a change is a new version of this file with the old entry kept and marked superseded.",
+ "entries": [
+  {
+   "id": "G001",
+   "key": "quarter guard",
+   "terms": [
+    "military custody",
+    "arrest",
+    "detention",
+    "delay report"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "quarter guard",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G002",
+   "key": "locked up",
+   "terms": [
+    "military custody",
+    "arrest",
+    "detention"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "locked up",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G003",
+   "key": "guard room",
+   "terms": [
+    "military custody",
+    "detention"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "guard room",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G004",
+   "key": "close arrest",
+   "terms": [
+    "military custody",
+    "arrest"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "close arrest",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G005",
+   "key": "open arrest",
+   "terms": [
+    "arrest",
+    "custody"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "open arrest",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G006",
+   "key": "awl",
+   "terms": [
+    "absence without leave",
+    "overstaying leave"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "awl",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G007",
+   "key": "overstayed leave",
+   "terms": [
+    "absence without leave",
+    "overstaying leave",
+    "without sufficient cause"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "overstayed leave",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G008",
+   "key": "not returned",
+   "terms": [
+    "absence without leave",
+    "desertion",
+    "court of inquiry on absence"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "not returned",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G009",
+   "key": "run away",
+   "terms": [
+    "desertion",
+    "absence without leave",
+    "deserter"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "run away",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G010",
+   "key": "ran away",
+   "terms": [
+    "desertion",
+    "absence without leave",
+    "deserter"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "ran away",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G011",
+   "key": "missing",
+   "terms": [
+    "absence without leave",
+    "court of inquiry",
+    "deserter",
+    "deficiency"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "missing",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G012",
+   "key": "orderly room",
+   "terms": [
+    "hearing of charge",
+    "investigation of charges by commanding officer",
+    "punishment otherwise than by court-martial"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "orderly room",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G013",
+   "key": "marched up",
+   "terms": [
+    "hearing of charge",
+    "charge heard in presence of accused",
+    "commanding officer"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "marched up",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G014",
+   "key": "hear the charge",
+   "terms": [
+    "hearing of charge",
+    "investigation of charges",
+    "cross-examine witness",
+    "call witness in defence"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "hear the charge",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G015",
+   "key": "tentative charge",
+   "terms": [
+    "charge sheet",
+    "hearing of charge",
+    "framing of charge"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "tentative charge",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G016",
+   "key": "soe",
+   "terms": [
+    "summary of evidence",
+    "evidence reduced to writing",
+    "statement of accused",
+    "caution"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "soe",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G017",
+   "key": "summary of evidence",
+   "terms": [
+    "evidence reduced to writing",
+    "statement of accused",
+    "cross-examine",
+    "remand for trial"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "summary of evidence",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G018",
+   "key": "scm",
+   "terms": [
+    "summary court-martial",
+    "friend of the accused",
+    "officer holding the trial",
+    "immediate action"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "scm",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G019",
+   "key": "summary court martial",
+   "terms": [
+    "summary court-martial",
+    "friend of the accused",
+    "powers of summary court-martial",
+    "promulgation",
+    "review of proceedings"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "summary court martial",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G020",
+   "key": "gcm",
+   "terms": [
+    "general court-martial",
+    "convening",
+    "confirmation"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "gcm",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G021",
+   "key": "dcm",
+   "terms": [
+    "district court-martial",
+    "convening",
+    "confirmation"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "dcm",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G022",
+   "key": "coi",
+   "terms": [
+    "court of inquiry",
+    "character or military reputation",
+    "presence throughout inquiry",
+    "copy of proceedings"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "coi",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G023",
+   "key": "inquiry",
+   "terms": [
+    "court of inquiry",
+    "assembly",
+    "evidence on oath",
+    "character or military reputation"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "inquiry",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G024",
+   "key": "reputation",
+   "terms": [
+    "character or military reputation",
+    "court of inquiry",
+    "full opportunity of being present"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "reputation",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G025",
+   "key": "sack",
+   "terms": [
+    "dismissal",
+    "discharge",
+    "removal from service",
+    "show cause notice"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "sack",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G026",
+   "key": "throw out",
+   "terms": [
+    "dismissal",
+    "discharge",
+    "removal from service",
+    "show cause notice"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "throw out",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G027",
+   "key": "get rid",
+   "terms": [
+    "discharge",
+    "dismissal",
+    "undesirable",
+    "services no longer required",
+    "show cause notice"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "get rid",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G028",
+   "key": "show cause",
+   "terms": [
+    "show cause notice",
+    "dismissal or removal",
+    "discharge",
+    "termination of service"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "show cause",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G029",
+   "key": "red ink",
+   "terms": [
+    "punishment",
+    "conduct sheet",
+    "discharge",
+    "undesirable"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "red ink",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G030",
+   "key": "habitual offender",
+   "terms": [
+    "discharge",
+    "undesirable",
+    "services no longer required"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "habitual offender",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G031",
+   "key": "stripes",
+   "terms": [
+    "reduction to the ranks",
+    "reduction to a lower rank",
+    "non-commissioned officer"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "stripes",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G032",
+   "key": "busted",
+   "terms": [
+    "reduction to the ranks",
+    "reduction to a lower rank"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "busted",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G033",
+   "key": "demote",
+   "terms": [
+    "reduction to the ranks",
+    "reduction to a lower rank",
+    "forfeiture of seniority"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "demote",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G034",
+   "key": "pay cut",
+   "terms": [
+    "stoppages of pay and allowances",
+    "forfeiture of pay",
+    "deductions from pay",
+    "fine"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "pay cut",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G035",
+   "key": "fine",
+   "terms": [
+    "fine",
+    "stoppages of pay",
+    "deductions from pay and allowances"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "fine",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G036",
+   "key": "recover",
+   "terms": [
+    "stoppages",
+    "deductions from pay and allowances",
+    "make good loss or damage"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "recover",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G037",
+   "key": "lost weapon",
+   "terms": [
+    "losing by neglect",
+    "arms ammunition equipment",
+    "court of inquiry",
+    "deficiency"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "lost weapon",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G038",
+   "key": "lost rifle",
+   "terms": [
+    "losing by neglect",
+    "arms ammunition equipment",
+    "court of inquiry"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "lost rifle",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G039",
+   "key": "drunk",
+   "terms": [
+    "intoxication",
+    "state of intoxication"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "drunk",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G040",
+   "key": "drinking",
+   "terms": [
+    "intoxication",
+    "state of intoxication"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "drinking",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G041",
+   "key": "hit",
+   "terms": [
+    "using criminal force",
+    "assault",
+    "striking",
+    "superior officer",
+    "ill-treating subordinate"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "hit",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G042",
+   "key": "slapped",
+   "terms": [
+    "using criminal force",
+    "assault",
+    "striking",
+    "ill-treating subordinate"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "slapped",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G043",
+   "key": "refused order",
+   "terms": [
+    "disobedience of lawful command",
+    "insubordination",
+    "superior officer"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "refused order",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G044",
+   "key": "disobeyed",
+   "terms": [
+    "disobedience of lawful command",
+    "superior officer",
+    "neglect to obey orders"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "disobeyed",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G045",
+   "key": "talked back",
+   "terms": [
+    "insubordinate language",
+    "threatening language",
+    "superior officer"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "talked back",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G046",
+   "key": "sleeping sentry",
+   "terms": [
+    "sentry sleeping upon his post",
+    "leaving post without being relieved"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "sleeping sentry",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G047",
+   "key": "stole",
+   "terms": [
+    "theft",
+    "dishonest misappropriation",
+    "property belonging to government or comrade"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "stole",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G048",
+   "key": "theft",
+   "terms": [
+    "theft",
+    "dishonest misappropriation",
+    "criminal breach of trust"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "theft",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G049",
+   "key": "false claim",
+   "terms": [
+    "falsifying official document",
+    "false declaration",
+    "intent to defraud"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "false claim",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G050",
+   "key": "fudged",
+   "terms": [
+    "falsifying official document",
+    "false entry",
+    "intent to defraud"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "fudged",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G051",
+   "key": "police",
+   "terms": [
+    "civil offence",
+    "criminal court",
+    "delivery to civil authorities",
+    "choice between criminal court and court-martial",
+    "adjustment of jurisdiction"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "police",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G052",
+   "key": "fir",
+   "terms": [
+    "civil offence",
+    "criminal court",
+    "choice between criminal court and court-martial",
+    "magistrate"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "fir",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G053",
+   "key": "civil court",
+   "terms": [
+    "criminal court",
+    "concurrent jurisdiction",
+    "choice between criminal court and court-martial",
+    "successive trials"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "civil court",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G054",
+   "key": "magistrate",
+   "terms": [
+    "criminal court",
+    "power of criminal court to require delivery of offender",
+    "choice between criminal court and court-martial"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "magistrate",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G055",
+   "key": "too late",
+   "terms": [
+    "period of limitation for trial",
+    "three years",
+    "date of offence",
+    "knowledge of competent authority"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "too late",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G056",
+   "key": "years ago",
+   "terms": [
+    "period of limitation for trial",
+    "three years",
+    "liability of offender who ceases to be subject to Act"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "years ago",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G057",
+   "key": "retired",
+   "terms": [
+    "ceases to be subject to this Act",
+    "liability of offender",
+    "period of limitation"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "retired",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G058",
+   "key": "left service",
+   "terms": [
+    "ceases to be subject to this Act",
+    "liability of offender",
+    "period of limitation"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "left service",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G059",
+   "key": "tried twice",
+   "terms": [
+    "prohibition of second trial",
+    "previously convicted or acquitted",
+    "dealt with summarily"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "tried twice",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G060",
+   "key": "already punished",
+   "terms": [
+    "prohibition of second trial",
+    "dealt with summarily",
+    "previous conviction"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "already punished",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G061",
+   "key": "lawyer",
+   "terms": [
+    "friend of the accused",
+    "counsel",
+    "defending officer",
+    "assistance in defence"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "lawyer",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G062",
+   "key": "defend him",
+   "terms": [
+    "friend of the accused",
+    "defending officer",
+    "preparation of defence"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "defend him",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G063",
+   "key": "witness",
+   "terms": [
+    "summoning witnesses",
+    "examination of witness",
+    "cross-examine",
+    "oath or affirmation"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "witness",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G064",
+   "key": "confessed",
+   "terms": [
+    "plea of guilty",
+    "confession",
+    "statement of accused",
+    "caution"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "confessed",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G065",
+   "key": "pleads guilty",
+   "terms": [
+    "plea of guilty",
+    "record of plea",
+    "summary of evidence read",
+    "statement in mitigation"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "pleads guilty",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G066",
+   "key": "attached",
+   "terms": [
+    "attachment",
+    "commanding officer of unit to which attached",
+    "corps department or detachment"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "attached",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G067",
+   "key": "another unit",
+   "terms": [
+    "attachment",
+    "commanding officer",
+    "corps department or detachment"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "another unit",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G068",
+   "key": "appeal",
+   "terms": [
+    "petition",
+    "remedy against order finding or sentence",
+    "review",
+    "annulment",
+    "redress of grievance"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "appeal",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G069",
+   "key": "complaint",
+   "terms": [
+    "remedy of aggrieved persons other than officers",
+    "redress",
+    "complaint to superior officer"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "complaint",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G070",
+   "key": "unfair",
+   "terms": [
+    "remedy of aggrieved",
+    "petition",
+    "redress of grievance"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "unfair",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G071",
+   "key": "set aside",
+   "terms": [
+    "annulment of proceedings",
+    "review of proceedings",
+    "petition",
+    "substitution of finding",
+    "mitigation remission commutation"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "set aside",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G072",
+   "key": "reduce the sentence",
+   "terms": [
+    "mitigation remission and commutation of sentences",
+    "pardon",
+    "review of proceedings"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "reduce the sentence",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G073",
+   "key": "jco",
+   "terms": [
+    "junior commissioned officer",
+    "punishment of officers junior commissioned officers and warrant officers"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "jco",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G074",
+   "key": "nco",
+   "terms": [
+    "non-commissioned officer",
+    "reduction to the ranks",
+    "reprimand"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "nco",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G075",
+   "key": "officer misconduct",
+   "terms": [
+    "unbecoming conduct",
+    "summary punishment of officers",
+    "dismissal or removal by central government"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "officer misconduct",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G076",
+   "key": "mental",
+   "terms": [
+    "lunacy",
+    "unsound mind",
+    "unfit to stand trial"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "mental",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G077",
+   "key": "unsound mind",
+   "terms": [
+    "lunacy of accused",
+    "unfit to make defence"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "unsound mind",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G078",
+   "key": "field",
+   "terms": [
+    "active service",
+    "field punishment",
+    "summary court-martial without reference"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "field",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G079",
+   "key": "operations",
+   "terms": [
+    "active service",
+    "offences in relation to the enemy"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "operations",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G080",
+   "key": "pension",
+   "terms": [
+    "forfeiture",
+    "dismissal",
+    "pension regulations"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "pension",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G081",
+   "key": "property of deserter",
+   "terms": [
+    "deserter",
+    "forfeiture of pay",
+    "disposal of property"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "property of deserter",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G082",
+   "key": "superior approval",
+   "terms": [
+    "reference to superior authority",
+    "prior sanction",
+    "officer empowered to convene district court-martial"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "superior approval",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G083",
+   "key": "report",
+   "terms": [
+    "report to superior authority",
+    "delay report",
+    "special report",
+    "eight days"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "report",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  },
+  {
+   "id": "G084",
+   "key": "how long",
+   "terms": [
+    "period",
+    "within",
+    "days",
+    "hours",
+    "limitation",
+    "report of delay"
+   ],
+   "provenance": {
+    "source": "legal_knowledge/audit_work/V3-FABLE/M_manual/retrieval/legal_glossary.json@9eb55bd5",
+    "source_key": "how long",
+    "author": "V3-FABLE research agent",
+    "basis": "general knowledge of service usage; not derived from the manual; written before any run on question set 2",
+    "added_in_version": "1",
+    "added": "2026-12-07",
+    "review_state": "not legally reviewed"
+   }
+  }
+ ]
+}

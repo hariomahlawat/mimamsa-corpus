@@ -36,11 +36,15 @@ public sealed class E5Embedder : IDisposable, Mimamsa.Core.ComponentVerification
     internal const long Bos = 0, Pad = 1, Eos = 2, Unk = 3;
 
     /// C16 S3-E: "mean" (E5 family, default) or "cls" (first-token pooling: bge-m3). Same XLM-R vocabulary either way.
+    /// V3 H1 (S1): may also be given as the constructor's `pooling` argument, which is checked (mean or cls); an object
+    /// initializer (C16 S3-E callers) still sets it afterwards, unchanged.
     public string Pooling { get; init; } = "mean";
 
     public E5Embedder(string modelDir, int threads = 0, bool tryCuda = false, string? expectedModelSha256 = null, bool tryDirectMl = false,
-                      string onnxFile = "onnx/model.onnx", string? sentencePieceModel = null)
+                      string onnxFile = "onnx/model.onnx", string? sentencePieceModel = null, string pooling = "mean")
     {
+        if (pooling is not ("mean" or "cls")) throw new ArgumentException("pooling must be mean or cls", nameof(pooling));
+        Pooling = pooling;
         var onnx = Path.Combine(modelDir, onnxFile);
         var onnxBytes = File.ReadAllBytes(onnx);
         ModelSha256 = Convert.ToHexStringLower(SHA256.HashData(onnxBytes));

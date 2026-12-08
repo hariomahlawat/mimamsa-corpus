@@ -16,4 +16,8 @@
     <InternalsVisibleTo Include="Mimamsa.Tests" />
     <InternalsVisibleTo Include="C16Calibration" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- V3 S7: versioned search glossary (per-entry provenance); see Search/LegalGlossary.cs -->
+    <EmbeddedResource Include="Search\Data\military_glossary.v1.json" LogicalName="Mimamsa.Core.Search.Data.military_glossary.v1.json" />
+  </ItemGroup>
 </Project>

@@ -195,12 +195,46 @@ HybridOptions HybridOpts() =>
         // C16 S3-E: dense admission rule ("floor" = unchanged default) and the rank depth used by "gate_rank".
         Admission = conf["Mimamsa:Hybrid:Admission"] ?? "floor", AdmitK = conf.GetValue("Mimamsa:Hybrid:AdmitK", 10),
     };
+// V3 S3/S7/Q14/H1: provision list and its options. Every flag is off by default (see
+// legal_knowledge/audit_work/V3-S1/REVIEW.md for the switch-on conditions).
+// V3 integration: one definition for the start-up generation and every in-process swap (C16 Stage 3), like HybridOpts,
+// so a swapped-in generation does not silently lose the provision list, glossary or case-name order.
+ProvisionIndex? ProvisionsFor(SearchIndex ix) => conf.GetValue("Mimamsa:Search:ProvisionIndex", false)
+    ? ProvisionIndex.Build(ix, conf.GetValue("Mimamsa:Search:ProvisionIndexNotes", false)) : null;
+LegalGlossary? GlossaryFor(ProvisionIndex? p) => p is not null && conf.GetValue("Mimamsa:Search:Glossary", false) ? LegalGlossary.LoadBuiltIn() : null;
+// V3 integration: the H1 provision hybrid embeds provision text on site; owner safeguard SG (C16 S3-B) refuses any
+// on-site embedding under activation, so the two settings together refuse to start (activation off: unchanged).
+if (activationConf && conf.GetValue("Mimamsa:Search:ProvisionHybrid:Enabled", false))
+    throw new InvalidOperationException("SITE_EMBEDDING_REFUSED: Mimamsa:Search:ProvisionHybrid:Enabled embeds provision text on site; with activation enabled vectors come only from verified vector packs (remove the setting)");
+ProvisionIndex? provisionIndex = ProvisionsFor(index);
+IProvisionSemantic? provisionSemantic = null;
+if (provisionIndex is not null && conf.GetValue("Mimamsa:Search:ProvisionHybrid:Enabled", false))
+{
+    // Tier B experiment (H1): never in the default path. Uses a locally held ONNX model with a pinned SHA-256.
+    var pemb = new Mimamsa.Hybrid.E5Embedder(conf["Mimamsa:Search:ProvisionHybrid:ModelDir"] ?? throw new InvalidOperationException("Mimamsa:Search:ProvisionHybrid:ModelDir is required when the provision hybrid is enabled"),
+        conf.GetValue("Mimamsa:Hybrid:Threads", 0), false,
+        conf["Mimamsa:Search:ProvisionHybrid:ModelSha256"] ?? throw new InvalidOperationException("Mimamsa:Search:ProvisionHybrid:ModelSha256 is required when the provision hybrid is enabled"),
+        onnxFile: conf["Mimamsa:Search:ProvisionHybrid:OnnxFile"] ?? "onnx/model.onnx", pooling: conf["Mimamsa:Search:ProvisionHybrid:Pooling"] ?? "mean")
+    { QueryPrefix = conf["Mimamsa:Search:ProvisionHybrid:QueryPrefix"] ?? "", PassagePrefix = conf["Mimamsa:Search:ProvisionHybrid:PassagePrefix"] ?? "" };
+    provisionSemantic = Mimamsa.Hybrid.ProvisionDenseIndex.Build(provisionIndex, pemb, conf["Mimamsa:Search:ProvisionHybrid:CacheDir"],
+        conf["Mimamsa:Search:ProvisionHybrid:ModelLabel"] ?? "embedding model", log: Console.WriteLine);
+}
 var search = new SearchService(index, HiddenVia(appBox))
 {
     Semantic = semantic,
     Reranker = reranker,
     // C15 WP2/WP7: provision-heading boost for procedural plain-language queries (see ProvisionHeadings).
     Headings = conf.GetValue("Mimamsa:Search:ProvisionHeadings", true) ? ProvisionHeadings.Build(index) : null,
+    // V3 S2: exact case-name order among judgments pinned by party names (on by default; false = C14 date order).
+    CaseNameExactOrder = conf.GetValue("Mimamsa:Search:CaseNameExactOrder", true),
+    // V3 S3: provision index and the separate provision list in search responses (off by default pending review of the
+    // V3-S1 package); ProvisionIndexNotes (printed NOTES field searchable, NOTES cross-references used) off pending M3.
+    Provisions = provisionIndex,
+    // V3 S7: glossary expansion of the provision-list query (off by default).
+    Glossary = GlossaryFor(provisionIndex),
+    // V3 Q14: "related provisions to check" from printed cross-references (off by default).
+    RelatedProvisions = conf.GetValue("Mimamsa:Search:RelatedProvisions", false),
+    ProvisionSemantic = provisionSemantic,
     // MinSimilarity: a passage enters through the dense layer only at or above this cosine similarity. The value is
     // calibrated on the C14 walkthrough queries over the real sample (HybridBench calibrate), never on oracle data.
     Hybrid = HybridOpts(),
@@ -452,6 +486,7 @@ if (activationConf)
             // S3-B: only a verified vector pack; never passage embedding (lexical-only otherwise)
             ISemanticScorer? sem = embedder is null ? null : VerifiedScorer(g, ix, embedder, models);
             var box = new System.Runtime.CompilerServices.StrongBox<AppServices?>();
+            var pix = ProvisionsFor(ix);
             var ss = new SearchService(ix, HiddenVia(box))
             {
                 Semantic = sem, Reranker = reranker,
@@ -459,6 +494,12 @@ if (activationConf)
                 // C16 integration (S3-D x S3-E): the same options as at start-up, including S3-E's Admission/AdmitK
                 // (previously a swapped-in generation silently fell back to the "floor" rule)
                 Hybrid = HybridOpts(),
+                // V3 integration (S1 x C16 Stage 3): the same V3 S2/S3/S7/Q14 search options as at start-up, over this
+                // generation's index. No provision hybrid here: it is refused under activation (see ProvisionsFor above).
+                CaseNameExactOrder = conf.GetValue("Mimamsa:Search:CaseNameExactOrder", true),
+                Provisions = pix,
+                Glossary = GlossaryFor(pix),
+                RelatedProvisions = conf.GetValue("Mimamsa:Search:RelatedProvisions", false),
             };
             var svc = box.Value = new AppServices
             {
@@ -614,6 +655,7 @@ if (activationEnabled)
     // C16 Stage 3: drop every start-up reference to the first generation, so that once it is swapped out and its last
     // request is gone, the GenerationHost's release frees it (the host's slot is then its only owner).
     generation = null!; index = null!; app0 = null!; search = null!; eligibility = null!; appBox = null!; semantic = null;
+    provisionIndex = null; provisionSemantic = null;   // V3 integration: S1's start-up provision index holds the first index
 }
 app.Run();
 return 0;

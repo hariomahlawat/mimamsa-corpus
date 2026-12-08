@@ -414,6 +414,12 @@ public static partial class Api
             facets = r.Facets.ToDictionary(kv => kv.Key, kv => kv.Value.Select(v => new { value = v.Value, count = v.Count })),
             run = new { mode_label = r.Mode == "identifier" ? "Identifier match first, then lexical" : r.Mode == "lexical" ? "Lexical (BM25)" : r.Mode == "hybrid" ? "Hybrid (BM25 + embedding similarity, PoC)" : "Not run",                         semantic = s.Search.ActiveSemantic is null ? "not part of B1" : "PoC on: " + s.Search.ActiveSemantic.Description, release_id = s.Generation.Release.ReleaseId, elapsed_ms = Math.Round(ms, 1),                         service = r.Service, service_label = r.Service is { } sv2 && Mimamsa.Core.Legal.LegalIdentifierResolver.ServiceLabels.TryGetValue(sv2, out var sl) ? sl : null },
             notes = r.Notes,
+            // V3 S3: separate provision list (null when the provision index is off). Units are split from the held text.
+            provisions = ProvisionView.List(r, ix),
+            // V3 S7: glossary entries that fired for the provision list (null when the glossary is off).
+            provision_glossary = ProvisionView.Glossary(r),
+            // V3 Q14: related provisions to check, from printed cross-references (null when off).
+            related_provisions = ProvisionView.Related(r, ix),
         };
     }
 
