@@ -49,10 +49,54 @@ run `dotnet test -c Release`).
 - **Suggested remedy, for the owning stream:** move the G2 steps, from the transition through the assertion, into a
   `NoInlining` helper as well. Not changed here: integration edits only what the merges require.
 
+## Item 3: real-corpus and MIML fingerprint tests
+
+Same checkout. Python `<DATA>/venv` (3.13, PyMuPDF 1.26.6, jsonschema). Private locations are given as placeholders: per
+the C2 review, these paths are never committed.
+
+| Suite | Held material supplied | Result |
+|---|---|---|
+| `tests/test_v3_c1_army_rule_records.py` | `MIMAMSA_C1_HELD_TEXT` = held Army Rules 1954 text | **34 / 34 passed**; earlier 33 passed, 1 skipped |
+| `tests/test_legal_audit_v3_c2.py` | `MIMAMSA_HELD_CORPUS` = held corpus `data/`; `MIMAMSA_PRIVATE_UNITS` = private manual units | **129 / 129 passed, 0 skipped**; earlier 99 passed, 30 skipped |
+| `miml_store.py verify` | `MIMAMSA_MIML_STORE` = the private store on C: | objects_ok 16, objects_bad 0, originals admitted 8 of 8 |
+| `tests/test_miml_*` (C4) | the store, with fingerprints built (below) | 42 passed, **1 failed**: `test_no_manual_shingle_in_tracked_files` |
+
+**Fingerprint build.** The store had no `fingerprints.json`, so the scan test had never actually run.
+- Built with `miml_leak_guard.py build` in the private store. The key is random; the tool prints counts only, and no
+  text left the store.
+- **Without public subtraction:** 417,014 fingerprints; the scan of 4,402 tracked files gives 1,459 findings. Most are
+  Army Act and Army Rules text, which the Manual reproduces.
+- **With the documented subtraction** (`--public` held `data/sections`, `data/text`, `data/text_ocr`): 260,875
+  fingerprints; **287 findings in 125 files**. The scan caps at 5 per file, and reports locations and fingerprint ids
+  only.
+- **Not yet subtracted:** the C4 recipe's fourth input, "acquired judgment texts". Its local location was not
+  established.
+
+**Where the 287 findings are:**
+- **77 files predate V3** and have been on `main` since November 2026: WS-C-MML crosswalks and paragraph index
+  (MML-indexing registers by design); C12/C13 forms registry and transcriptions; PILOT-01 and CALIBRATION findings;
+  C8 gazette evidence; statutory registers.
+- **48 files are V3:** 47 C1 Army Rules section records, plus `V3-C2/fixtures/fable_e9c5777f/candidates.json`.
+
+**What this shows.** These are 12-word keyed shingle matches against Manual text after removing the held statute
+text. They are not a classification.
+- Likely benign causes:
+  - statute wording in another version or OCR form than the held text (e.g. amended rule text the Manual prints);
+  - official form text the Manual reproduces;
+  - short quotations in registers built to index the Manual.
+- Telling these apart from real Manual wording needs the C4 disclosure process: its region and class review, or an
+  authorised reader of the private text. Integration does not have that.
+- **The strict C4 disclosure check, the acceptance gate that was used, is unaffected:** 0 failing at both tips.
+
+**Not done (stopped, not escalated into edits):** no tracked file was changed or removed. **Decision needed from the
+owner or C4 reviewer:**
+1. classify the 125 files: subtract further public sources, accept as quotation, or remediate;
+2. then decide whether the fingerprint test becomes a gate.
+`fingerprints.json` stays in the private store for that review.
+
 ## Remaining integration items
 
-Items 3–7 of the directive:
-- real-corpus and MIML fingerprint tests;
+Items 4–7 of the directive:
 - integrated S5–S9 verification;
 - an isolated research installation;
 - safeguard verification;
