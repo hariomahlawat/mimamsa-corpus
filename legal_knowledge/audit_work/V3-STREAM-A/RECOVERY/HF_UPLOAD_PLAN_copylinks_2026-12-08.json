@@ -1,0 +1,39 @@
+{
+ "record_kind": "v3_streamA_hf_upload_plan",
+ "repo": "hariomahlawat/mimamsa-corpus",
+ "repo_type": "dataset",
+ "branch": "stream-a-mkr2",
+ "parent_revision": "78d211362c7b41e16929c8e9497c3d5a82b6eaf6",
+ "batch_id": "copylinks_2026-12-08",
+ "dry_run": true,
+ "additions_only": true,
+ "stem": "v3a_2026-12-08",
+ "copy_link_records": 9,
+ "restricted_register_sha256": "fc7ea07e62e7e41f348639973f19187540593e7b3237933758f64e865b95b2b6",
+ "files": 2,
+ "bytes": 133168,
+ "paths": {
+  "data/manifest_additions/v3a_2026-12-08_README.md": {
+   "sha256": "e6a78669d63202ae768119a483947805b337805e1f78c5d4686e8c04bb895be0",
+   "bytes": 1979,
+   "git_path": "legal_knowledge/audit_work/V3-STREAM-A/RECOVERY/v3a_2026-12-08_README.md"
+  },
+  "data/manifest_additions/v3a_2026-12-08_copy_links.jsonl": {
+   "sha256": "5310d62c45f8760051eb80418a054910e9851b7f9cd7690e9cef7df3c34ef806",
+   "bytes": 131189,
+   "git_path": "legal_knowledge/audit_work/V3-STREAM-A/RECOVERY/v3a_2026-12-08_copy_links.jsonl"
+  }
+ },
+ "existing_files_changed": 0,
+ "parent_tree": {
+  "kind": "live",
+  "paths": 50483,
+  "sha256": "b2dcad94dffb3362a3bc5dddf8244fe3dd54daf7397807bfeebacb109382050b"
+ },
+ "v1_records": null,
+ "metadata_record_updates": 0,
+ "unchanged_paths_not_resent": 0,
+ "updates_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "problems": [],
+ "manifest_sha256": "9fb38341b9f0058b85213109be2ae31d27d0bfa698983085ec2a1b58a3288d61"
+}

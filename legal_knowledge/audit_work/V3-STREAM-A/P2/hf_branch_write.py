@@ -40,6 +40,15 @@ physical upload is the non-receipt files plus the receipts transport archive (hf
 WP2/HF_UPLOAD_PHYSICAL_wp2_2026-12-07.tsv. `upload` refuses unless the plan's parent tree came from the read-only
 `tree` command (`--parent-tree-kind live`) and the transport files are built; `verify` for this batch is
 `hf_receipts_transport.py verify`. Its git-held files live in WP2/.
+
+Batch copylinks_2026-12-08 (copy links) is ADDITIONS-ONLY: it adds exactly the git-held files its BATCHES entry lists
+(RECOVERY/v3a_2026-12-08_copy_links.jsonl and the batch note RECOVERY/v3a_2026-12-08_README.md) as new paths under
+data/manifest_additions/, parented on the verified wp2_2026-12-07 revision. Its plan (`plan --batch copylinks_2026-12-08
+--repo <REPO> --parent-tree <json> --parent-tree-kind live --work <dir>`) requires every target path to be absent from
+the live parent tree, every copy-link record to validate against schema/copy_link.schema.json, and no copy, doc_id or
+record string to match the restricted register. No existing file (README.md included) is changed: the shared README is
+not edited in place by this tool, so the new kind is described by the batch note. `upload` and `verify` are the
+standard commands. Its git-held files live in RECOVERY/.
 """
 from __future__ import annotations
 
@@ -72,6 +81,14 @@ BATCHES = {
                        "create_branch": False, "update_from": [], "parent_batch": "v3a_2026-12-07",
                        "generation_only": True, "receipts_via_transport": True, "dir": "WP2",
                        "report": "WP2/SUCCESSOR_REPORT.json", "sums": "WP2/SUCCESSOR_SHA256SUMS"},
+    # Copy links (owner directive 2026-12-08): two new additions files only; nothing replaced
+    "copylinks_2026-12-08": {"parent": "78d211362c7b41e16929c8e9497c3d5a82b6eaf6", "suffix": "_copylinks_2026-12-08",
+                             "create_branch": False, "update_from": [], "parent_batch": "wp2_2026-12-07",
+                             "additions_only": True, "dir": "RECOVERY", "stem": "v3a_2026-12-08",
+                             "files": {"data/manifest_additions/v3a_2026-12-08_copy_links.jsonl":
+                                           "RECOVERY/v3a_2026-12-08_copy_links.jsonl",
+                                       "data/manifest_additions/v3a_2026-12-08_README.md":
+                                           "RECOVERY/v3a_2026-12-08_README.md"}},
 }
 PARENT = BATCH_ID = MANIFEST = PLAN = RECORD = UPDATES = PHYSICAL = None    # set by select_batch()
 AUDIT = HERE.parent                                                         # legal_knowledge/audit_work/V3-STREAM-A
@@ -451,6 +468,66 @@ def plan_generation(a) -> tuple[list[dict], dict, list[dict]]:
     return entries, summary, []
 
 
+def plan_additions(a) -> tuple[list[dict], dict, list[dict]]:
+    """Additions-only batch: the git-held files the batch lists, as new data/manifest_additions/ paths."""
+    cfg = BATCHES[BATCH_ID]
+    repo = Path(a.repo)
+    sys.path[:0] = [str(repo / "app" / "contract"), str(repo)]
+    from mimamsa_contract.restricted import register_from_bytes
+    from pipeline.schemas import errors as schema_errors
+    reg_bytes = (repo / "config/restricted_material.json").read_bytes()
+    register = register_from_bytes(reg_bytes)
+    if a.parent_tree_kind != "live":
+        raise SystemExit("additions-only batches need --parent-tree-kind live (a `tree` listing of the batch parent)")
+    tree_bytes = Path(a.parent_tree).read_bytes()
+    parent_tree = json.loads(tree_bytes)
+    problems: list[str] = []
+    entries: list[dict] = []
+    stem = cfg["stem"]
+    records = 0
+    for hf_path, rel in sorted(cfg["files"].items()):
+        src = AUDIT / rel
+        name = hf_path.rsplit("/", 1)[-1]
+        if not hf_path.startswith("data/manifest_additions/") or not name.startswith(stem + "_") or name == "README.md":
+            problems.append(f"{hf_path}: not a new <stem>_<kind> additions path")
+        data = src.read_bytes()
+        if b"\r\n" in data:
+            problems.append(f"{rel}: CRLF line endings (git-held bytes must be LF)")
+        if hf_path.endswith("_copy_links.jsonl"):
+            for i, line in enumerate(data.decode("utf-8").splitlines(), 1):
+                rec = json.loads(line)
+                records += 1
+                errs = schema_errors("copy_link", rec)
+                if errs:
+                    problems.append(f"{rel}:{i}: schema: {errs[:2]}")
+                t, c = rec.get("truncated_copy") or {}, rec.get("complete_copy") or {}
+                hits = [register.match(sha256=t.get("sha256"), doc_id=t.get("doc_id"), path=t.get("raw_path")),
+                        register.match(sha256=c.get("sha256"), path=c.get("raw_path"))]
+                hits += [register.match(doc_id=d) for d in c.get("doc_ids") or []]
+                if any(hits) or register.deep_match(rec):
+                    problems.append(f"{rel}:{i}: matches the restricted register")
+        elif register.match_text(data.decode("utf-8")):
+            problems.append(f"{rel}: matches the restricted register")
+        entries.append({"path": hf_path, "sha256": sha(data), "bytes": len(data), "source": str(src)})
+    if not records:
+        problems.append("no copy-link records")
+    paths = [e["path"] for e in entries]
+    problems += absence_problems(paths, parent_tree, [])
+    summary = {"record_kind": "v3_streamA_hf_upload_plan", "repo": REPO_ID, "repo_type": "dataset", "branch": BRANCH,
+               "parent_revision": PARENT, "batch_id": BATCH_ID, "dry_run": True, "additions_only": True,
+               "stem": stem, "copy_link_records": records,
+               "restricted_register_sha256": sha(reg_bytes), "files": len(entries),
+               "bytes": sum(e["bytes"] for e in entries),
+               "paths": {e["path"]: {"sha256": e["sha256"], "bytes": e["bytes"],
+                                     "git_path": "legal_knowledge/audit_work/V3-STREAM-A/" + cfg["files"][e["path"]]}
+                         for e in entries},
+               "existing_files_changed": 0,
+               "parent_tree": {"kind": a.parent_tree_kind, "paths": len(parent_tree), "sha256": sha(tree_bytes)},
+               "v1_records": None, "metadata_record_updates": 0, "unchanged_paths_not_resent": 0,
+               "updates_sha256": sha(b""), "problems": problems}
+    return entries, summary, []
+
+
 def physical_entries(entries: list[dict], gdir: str, transport: list[dict]) -> list[dict]:
     """The files that physically travel for a receipts-via-transport batch: every logical generation file except the
     receipts (sorted), then the transport files (archive, receipt list, transport manifest)."""
@@ -477,10 +554,15 @@ def load_updates() -> dict[str, dict]:
 
 
 def cmd_plan(a) -> int:
-    if BATCHES[BATCH_ID].get("generation_only"):
+    if BATCHES[BATCH_ID].get("additions_only"):
+        entries, summary, updates = plan_additions(a)
+    elif BATCHES[BATCH_ID].get("generation_only"):
+        if not a.stage_b:
+            raise SystemExit(f"plan --batch {BATCH_ID} needs --stage-b")
         entries, summary, updates = plan_generation(a)
     else:
-        missing = [k for k in ("v1_b", "v1_a", "canonical_manifest", "canonical_raw_manifest", "cas") if not getattr(a, k)]
+        missing = [k for k in ("stage_b", "v1_b", "v1_a", "canonical_manifest", "canonical_raw_manifest", "cas")
+                   if not getattr(a, k)]
         if missing:
             raise SystemExit(f"plan --batch {BATCH_ID} needs --{', --'.join(m.replace('_', '-') for m in missing)}")
         entries, summary, updates = plan(a)
@@ -543,6 +625,8 @@ def cmd_upload(a) -> int:
             raise SystemExit("physical upload list missing or not the one the transport manifest records")
         entries = load_manifest(PHYSICAL)
         sources = {**sources, **{p: str(f) for p, f in tfiles.items()}}
+    if BATCHES[BATCH_ID].get("additions_only") and (plan_.get("parent_tree") or {}).get("kind") != "live":
+        raise SystemExit("the plan's parent tree is not a live `tree` listing; re-plan with --parent-tree-kind live")
     for e in entries:                                      # hash before upload
         if sha_file(Path(sources[e["path"]])) != e["sha256"]:
             raise SystemExit(f"{e['path']}: source bytes changed since the plan")
@@ -587,7 +671,15 @@ def cmd_upload(a) -> int:
         n = len(rec["commits"]) + 1
         ops = [CommitOperationAdd(path_in_repo=e["path"], path_or_fileobj=sources[e["path"]]) for e in chunk]
         nu = sum(1 for e in chunk if e["path"] in updates)
-        if transport is not None:
+        if BATCHES[BATCH_ID].get("additions_only"):
+            msg = (f"V3 Stream A ({BATCH_ID}): add {len(chunk)} new manifest-additions files "
+                   f"({BATCHES[BATCH_ID]['stem']}_copy_links.jsonl and its batch note)")
+            desc = ("Parent " + PARENT + " on branch stream-a-mkr2. New paths only; nothing replaced or deleted. Copy "
+                    f"links: {plan_['copy_link_records']} truncated-at-source originals linked (never merged) to verified "
+                    "complete copies already in the corpus; no identity, hash, record or provenance changed. Upload "
+                    f"manifest sha256 {plan_['manifest_sha256']} held in GitHub "
+                    "(legal_knowledge/audit_work/V3-STREAM-A/RECOVERY/). T0_RESEARCH_ONLY; nothing released.")
+        elif transport is not None:
             msg = (f"V3 Stream A ({BATCH_ID}) part {n}: add {len(chunk)} new files (successor generation "
                    f"{plan_['corpus_generation_id']}; receipts in the transport archive)")
             desc = ("Parent " + PARENT + " on branch stream-a-mkr2. New paths only; nothing replaced. WP-2 successor "
@@ -717,9 +809,9 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("plan")
-    for k in ("repo", "stage-b", "parent-tree", "work"):
+    for k in ("repo", "parent-tree", "work"):
         p.add_argument(f"--{k}", required=True)
-    for k in ("v1-b", "v1-a", "canonical-manifest", "canonical-raw-manifest"):     # required except generation-only
+    for k in ("stage-b", "v1-b", "v1-a", "canonical-manifest", "canonical-raw-manifest"):  # required by batch kind
         p.add_argument(f"--{k}")
     p.add_argument("--cas", action="append")
     p.add_argument("--parent-tree-kind", choices=PARENT_TREE_KINDS,
