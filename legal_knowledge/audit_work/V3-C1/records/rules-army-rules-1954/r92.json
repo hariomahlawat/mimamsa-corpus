@@ -1,0 +1,259 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r92",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "92",
+  "number_as_printed": "92.",
+  "heading": "Record in proceedings of transaction of court-martial.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 99,
+  "text": "(1)\nAt a court-martial the judge-advocate, or, if there is none, the presiding officer shall\nrecord, or cause to be recorded  in the Hindi or English language, all transactions of the\ncourt, and shall be responsible for the accuracy of the record (in these rules referred to as\nthe proceedings) ; and if the judge-advocate is called as a witness by the accused, the\npresiding officer shall be responsible for the accuracy of the record in the proceedings of the\nevidence of the judge-advocate.\n\n(2)\nThe evidence shall be taken down  in the narrative form in as nearly as possible the\nwords used, but in any case where the prosecutor, the accused person, the judge-advocate,\nor the court considers it material, the question and answer shall be taken verbatim.\n\n(3)\nWhere an objection has been taken to any question or to the admission of the\nevidence or to the procedure of  the court,  such objection shall, if the prosecutor or accused\nso requests or the court thinks fit,  be entered upon  the proceedings together with the\ngrounds of the objection and the decision of the court thereon.\n\n(4)\nWhere any address by, or on behalf of, the prosecutor the accused, is not in writing,\nit shall not be necessary to record the sam4 in the proceedings further or otherwise than the\ncourt thinks proper, except that :-\n\n(a)\nthe court shall in every case make such record of the defence made by the\naccused as will enable the confirming officer to judge of the reply made by, or on\nbehalf of, the accused to each charge against him; and\n\n(b)\nthe court shall also  record any particular matters in the address by or on\nbehalf of, the prosecutor or the accused which the prosecutor or the accused, as the\ncase may be, may require.\n\n(5)\nThe court shall not enter in the proceedings any comment or anything not before\nthe court, or any report of any fact not forming part of the trial, but if any such comment or\nreport seems to the court necessary, the court may forward it to the proper military\nauthority in a separate document, signed by the presiding officer.",
+  "record_source": "compilation",
+  "text_normalised": "(1) At a court-martial the judge-advocate, or, if there is none, the presiding officer shall record, or cause to be recorded in the Hindi or English language, all transactions of the court, and shall be responsible for the accuracy of the record (in these rules referred to as the proceedings) ; and if the judge-advocate is called as a witness by the accused, the presiding officer shall be responsible for the accuracy of the record in the proceedings of the evidence of the judge-advocate. (2) The evidence shall be taken down in the narrative form in as nearly as possible the words used, but in any case where the prosecutor, the accused person, the judge-advocate, or the court considers it material, the question and answer shall be taken verbatim. (3) Where an objection has been taken to any question or to the admission of the evidence or to the procedure of the court, such objection shall, if the prosecutor or accused so requests or the court thinks fit, be entered upon the proceedings together with the grounds of the objection and the decision of the court thereon. (4) Where any address by, or on behalf of, the prosecutor the accused, is not in writing, it shall not be necessary to record the sam4 in the proceedings further or otherwise than the court thinks proper, except that :- (a) the court shall in every case make such record of the defence made by the accused as will enable the confirming officer to judge of the reply made by, or on behalf of, the accused to each charge against him; and (b) the court shall also record any particular matters in the address by or on behalf of, the prosecutor or the accused which the prosecutor or the accused, as the case may be, may require. (5) The court shall not enter in the proceedings any comment or anything not before the court, or any report of any fact not forming part of the trial, but if any such comment or report seems to the court necessary, the court may forward it to the proper military authority in a separate document, signed by the presiding officer.",
+  "clauses": [
+    {
+      "address": "r92(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 493,
+      "source_char_start": 238687,
+      "source_char_end": 239180,
+      "text_normalised": "(1) At a court-martial the judge-advocate, or, if there is none, the presiding officer shall record, or cause to be recorded in the Hindi or English language, all transactions of the court, and shall be responsible for the accuracy of the record (in these rules referred to as the proceedings) ; and if the judge-advocate is called as a witness by the accused, the presiding officer shall be responsible for the accuracy of the record in the proceedings of the evidence of the judge-advocate.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r92(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 495,
+      "rel_end": 758,
+      "source_char_start": 239182,
+      "source_char_end": 239445,
+      "text_normalised": "(2) The evidence shall be taken down in the narrative form in as nearly as possible the words used, but in any case where the prosecutor, the accused person, the judge-advocate, or the court considers it material, the question and answer shall be taken verbatim.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r92(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 760,
+      "rel_end": 1089,
+      "source_char_start": 239447,
+      "source_char_end": 239776,
+      "text_normalised": "(3) Where an objection has been taken to any question or to the admission of the evidence or to the procedure of the court, such objection shall, if the prosecutor or accused so requests or the court thinks fit, be entered upon the proceedings together with the grounds of the objection and the decision of the court thereon.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r92(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 1091,
+      "rel_end": 1719,
+      "source_char_start": 239778,
+      "source_char_end": 240406,
+      "text_normalised": "(4) Where any address by, or on behalf of, the prosecutor the accused, is not in writing, it shall not be necessary to record the sam4 in the proceedings further or otherwise than the court thinks proper, except that :- (a) the court shall in every case make such record of the defence made by the accused as will enable the confirming officer to judge of the reply made by, or on behalf of, the accused to each charge against him; and (b) the court shall also record any particular matters in the address by or on behalf of, the prosecutor or the accused which the prosecutor or the accused, as the case may be, may require.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r92(4)(a)",
+      "kind": "clause",
+      "label_as_printed": "(a)",
+      "level": 2,
+      "rel_start": 1312,
+      "rel_end": 1527,
+      "source_char_start": 239999,
+      "source_char_end": 240214,
+      "text_normalised": "(a) the court shall in every case make such record of the defence made by the accused as will enable the confirming officer to judge of the reply made by, or on behalf of, the accused to each charge against him; and",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r92(4)(b)",
+      "kind": "clause",
+      "label_as_printed": "(b)",
+      "level": 2,
+      "rel_start": 1529,
+      "rel_end": 1719,
+      "source_char_start": 240216,
+      "source_char_end": 240406,
+      "text_normalised": "(b) the court shall also record any particular matters in the address by or on behalf of, the prosecutor or the accused which the prosecutor or the accused, as the case may be, may require.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r92(5)",
+      "kind": "subrule",
+      "label_as_printed": "(5)",
+      "level": 1,
+      "rel_start": 1721,
+      "rel_end": 2051,
+      "source_char_start": 240408,
+      "source_char_end": 240738,
+      "text_normalised": "(5) The court shall not enter in the proceedings any comment or anything not before the court, or any report of any fact not forming part of the trial, but if any such comment or report seems to the court necessary, the court may forward it to the proper military authority in a separate document, signed by the presiding officer.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 136,
+  "page_end": 139,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "The  record, where no shorthand writer is employed, must be taken in a clear and\nlegible hand and should be typed.  Interlineations and corrections must be avoided as much\nas possible;  if made they should be initialed by the presiding officer or JA, if any. If desired, a\ntyped copy may be substituted for the original manuscript record; if so substituted it must\nbe checked with the original by the officer responsible for the accuracy of the proceedings.\nThe pages should be numbered and the various sheets fastened together, sheets not used\nbeing removed. Sufficient space must be left below these signature of the presiding officer\nfor the decision of the confirming authority.  The  place and date of the signing of the\nsentence by the presiding officer must be inserted.",
+      "page": 138,
+      "caption_printed": true,
+      "source_char_start": 240763,
+      "source_char_end": 241540,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "No corrections or additions may be made to the proceedings of a court-martial after\npromulgation.  When  an obvious oversight has been made in the record, such as the\nomission of the words, “the presiding officer and members are duly sworn/affirmed”.  A\ncertificate, signed by the presiding officer, to the effect that they were duly sworn/affirmed\nshould be attached.  But see note 1 to AR 67 as to signing and dating the sentence after\npromulgation.",
+      "page": 138,
+      "caption_printed": true,
+      "source_char_start": 241545,
+      "source_char_end": 241996,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "While recording evidence in the narrative form, the material effect of the question\nand answer will be written down; e.g., where the question is “what did the accused to\nnext”? and the answer is “HE left the room”; the evidence as recorded, would read, “The\naccused then left the room”.",
+      "page": 138,
+      "caption_printed": true,
+      "source_char_start": 242001,
+      "source_char_end": 242287,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "Documentary evidence will be read by the presiding office or JA, if any,; it should\nthen be marked with a distinguishing letter or figure and attached to the proceedings. In\nmany cases it will be sufficient to attach copies of documents which must, however, be\ncompared with the originals by the court and certified under the hand of the presiding\nofficer to be true copies (see note 3 to AR 67).",
+      "page": 138,
+      "caption_printed": true,
+      "source_char_start": 242292,
+      "source_char_end": 242688,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "If a shorthand writer is employed the evidence is usually taken down verbatim by\nhim.  If the evidence of a witness is not given in English, the material effect of question and\nanswer interpreted in English will be recorded.",
+      "page": 138,
+      "caption_printed": true,
+      "source_char_start": 242693,
+      "source_char_end": 242917,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "6",
+      "text": "Sub-rule (2) applies to questions and answers given in cross-examination and re-\nexamination as well as in examination-in-chief.",
+      "page": 138,
+      "caption_printed": true,
+      "source_char_start": 242922,
+      "source_char_end": 243050,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "7",
+      "text": "The court can make in a separate document any remark it thinks proper on the\nconduct of any person who appeared before it, or on the manner in which a particular\nwitness has given his evidence, or on the  in which the  prosecution has been conducted;\nalso, if it thinks the evidence shows that the accused has committed some offence not\n\n[[page 139]]\ncharged; e.g., if he is charged with desertion in August, and the evidence shows that he\ndeserted in June, it must acquit him, but may report separately the offence of June.",
+      "page": 138,
+      "caption_printed": true,
+      "source_char_start": 243055,
+      "source_char_end": 243579,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "8",
+      "text": "The court can scarcely be too guarded in expressing censure on individuals not\nbefore it for trial; indeed, cases justifying such expression will be rare and exceptional.",
+      "page": 139,
+      "caption_printed": true,
+      "source_char_start": 243584,
+      "source_char_end": 243754,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "9",
+      "text": "It will usually be desirable to make a separate note at the time of any matter upon\nwhich the court intends to make any such comments or report; although it will not be\ncorrect to enter such matter in the proceedings.",
+      "page": 139,
+      "caption_printed": true,
+      "source_char_start": 243759,
+      "source_char_end": 243976,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Proceedings of General and District Court-Martial"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 238687,
+    "text_char_end": 240738,
+    "unit_char_start": 238614,
+    "unit_char_end": 243976,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

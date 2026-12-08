@@ -1,0 +1,86 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r88",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "88",
+  "number_as_printed": "88.",
+  "heading": "Procedure on incidental questions.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 95,
+  "text": "If any objection is raised on any matter of law,\nevidence, or procedure by the prosecutor or by or on behalf of the accused during the trial, the\nprosecutor or the accused or counsel or the defending officer (as the case may be) shall have a right\nto answer the same and the person raising the objection shall have a right of reply.",
+  "record_source": "compilation",
+  "text_normalised": "If any objection is raised on any matter of law, evidence, or procedure by the prosecutor or by or on behalf of the accused during the trial, the prosecutor or the accused or counsel or the defending officer (as the case may be) shall have a right to answer the same and the person raising the objection shall have a right of reply.",
+  "clauses": [],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 133,
+  "page_end": 133,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": null,
+      "text": "This rule will apply to such questions as the admissibility of evidence, the propriety\nof any question or the recalling of a witness.  It will also apply to a submission, which may\nalways be made by or on behalf of the accused at the close of the case for the prosecution,\nthat no case has been made out justifying the court in putting the accused upon his defence;\nsee note to AR 57.",
+      "page": 133,
+      "caption_printed": true,
+      "source_char_start": 232621,
+      "source_char_end": 233005,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Proceedings of General and District Court-Martial"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 232281,
+    "text_char_end": 232613,
+    "unit_char_start": 232240,
+    "unit_char_end": 233005,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

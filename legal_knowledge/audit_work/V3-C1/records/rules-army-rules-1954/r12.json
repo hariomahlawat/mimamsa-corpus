@@ -1,0 +1,144 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r12",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "12",
+  "number_as_printed": "12.",
+  "heading": "Discharge Certificate.",
+  "chapter": {
+    "number": "III",
+    "title": "DISMISSAL, DISCHARGE, ETC."
+  },
+  "order": 12,
+  "text": "(1)\nA certificate required to be furnished under the provisions of section23 is\nhereinafter called a “discharge certificate”.\n\n(2)\nA discharge certificate may be furnished either by personal delivery thereof by or on\nbehalf of the commanding officer to the person dismissed, removed, discharged or released,\nor by the same to such person by registered post.",
+  "record_source": "compilation",
+  "text_normalised": "(1) A certificate required to be furnished under the provisions of section23 is hereinafter called a “discharge certificate”. (2) A discharge certificate may be furnished either by personal delivery thereof by or on behalf of the commanding officer to the person dismissed, removed, discharged or released, or by the same to such person by registered post.",
+  "clauses": [
+    {
+      "address": "r12(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 125,
+      "source_char_start": 11041,
+      "source_char_end": 11166,
+      "text_normalised": "(1) A certificate required to be furnished under the provisions of section23 is hereinafter called a “discharge certificate”.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r12(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 127,
+      "rel_end": 357,
+      "source_char_start": 11168,
+      "source_char_end": 11398,
+      "text_normalised": "(2) A discharge certificate may be furnished either by personal delivery thereof by or on behalf of the commanding officer to the person dismissed, removed, discharged or released, or by the same to such person by registered post.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 8,
+  "page_end": 8,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": null,
+      "text": "1.       See AA. s. 23 and note thereto.",
+      "page": 8,
+      "caption_printed": true,
+      "source_char_start": 11407,
+      "source_char_end": 11447,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "The proper form to use is IAFY 1964, but any certificate which complies with\nAA. s. 23 would be legally sufficient.  See also Regs Army, Paras 169 and 170.",
+      "page": 8,
+      "caption_printed": true,
+      "source_char_start": 11452,
+      "source_char_end": 11607,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "An officer not being an enrolled person is not furnished with a discharge\ncertificate.",
+      "page": 8,
+      "caption_printed": true,
+      "source_char_start": 11612,
+      "source_char_end": 11698,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "When a discharge certificate is sent by post, it should be registered.",
+      "page": 8,
+      "caption_printed": true,
+      "source_char_start": 11703,
+      "source_char_end": 11773,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": null,
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 11041,
+    "text_char_end": 11398,
+    "unit_char_start": 11013,
+    "unit_char_end": 11773,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r137",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "137",
+  "number_as_printed": "137.",
+  "heading": "Procuring attendance of witnesses.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 144,
+  "text": "(1)\nIn the case of trials by general or district court-martial, the commanding officer of\nthe accused, the convening officer or, after assembly of the court, the presiding officer, shall\ntake proper steps to procure the attendance of the witnesses whom the prosecutor  or\naccused desires to call, and whose attendance can reasonably be procured,  but the person\nrequiring the attendance of a witness may be required to undertake to defray the cost (if\nany) of their attendance.\n\n(2)\nThe court shall, in the case of trials by summary court-martial, take proper steps to\nprocure the attendance of the witnesses whom the accused desires to call and whose\nattendance can reasonably be procured, but the accused may be required to undertake to\ndefray the cost (if any) of their attendance.",
+  "record_source": "compilation",
+  "text_normalised": "(1) In the case of trials by general or district court-martial, the commanding officer of the accused, the convening officer or, after assembly of the court, the presiding officer, shall take proper steps to procure the attendance of the witnesses whom the prosecutor or accused desires to call, and whose attendance can reasonably be procured, but the person requiring the attendance of a witness may be required to undertake to defray the cost (if any) of their attendance. (2) The court shall, in the case of trials by summary court-martial, take proper steps to procure the attendance of the witnesses whom the accused desires to call and whose attendance can reasonably be procured, but the accused may be required to undertake to defray the cost (if any) of their attendance.",
+  "clauses": [
+    {
+      "address": "r137(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 477,
+      "source_char_start": 288471,
+      "source_char_end": 288948,
+      "text_normalised": "(1) In the case of trials by general or district court-martial, the commanding officer of the accused, the convening officer or, after assembly of the court, the presiding officer, shall take proper steps to procure the attendance of the witnesses whom the prosecutor or accused desires to call, and whose attendance can reasonably be procured, but the person requiring the attendance of a witness may be required to undertake to defray the cost (if any) of their attendance.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r137(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 479,
+      "rel_end": 784,
+      "source_char_start": 288950,
+      "source_char_end": 289255,
+      "text_normalised": "(2) The court shall, in the case of trials by summary court-martial, take proper steps to procure the attendance of the witnesses whom the accused desires to call and whose attendance can reasonably be procured, but the accused may be required to undertake to defray the cost (if any) of their attendance.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 165,
+  "page_end": 166,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "See AA.s 135 as to summoning witnesses.",
+      "page": 165,
+      "caption_printed": true,
+      "source_char_start": 289267,
+      "source_char_end": 289306,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "Form of summons, see Appendix III, Part III to AR.",
+      "page": 165,
+      "caption_printed": true,
+      "source_char_start": 289311,
+      "source_char_end": 289361,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "Witnesses who are subject to AA should be ordered by the proper authority to\nattend without the issue of a formal summons.  The appropriate naval or air force\nauthorities should be approached for the attendance of witness subject to naval or air force\nlaw.",
+      "page": 165,
+      "caption_printed": true,
+      "source_char_start": 289366,
+      "source_char_end": 289622,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "An accused person can have no technical ground of complaint if the attendance of a\nwitness from distant parts cannot be procured, but it is the duty of the CO or convening\nofficer, or after the assembly of the court, the presiding officer, or, in the case of trial by\nSCM, the court, to take all reasonable steps to secure the attendance of any witness whom\nthere is any ground to suppose to be material to the defence, and AR 138 makes provision\nfor the adjournment of the court if the attendance of such witness is essential.",
+      "page": 165,
+      "caption_printed": true,
+      "source_char_start": 289627,
+      "source_char_end": 290154,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "The power to require the person calling a witness to undertake to defray the cost of\nhis attendance is given in order to prevent an unreasonable demand by prosecutors or\naccused persons for the attendance of witnesses.  In the case of the prosecutor, the cost will\nusually be defrayed as part of the expenses of the prosecution.  In the case of the accused,\nthis provision should not be allowed to interfere with the calling of a witness who appears to\nbe material.  The absence of a material witness might afterwards be held to invalidate the\nproceedings of a court-martial, even though, if the witness had been called, the court would\nprobably have arrived at the same decision, inasmuch as it is impossible to tell what effect\nthe evidence of such a witness might have had upon the court.",
+      "page": 166,
+      "caption_printed": true,
+      "source_char_start": 290172,
+      "source_char_end": 290963,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "6",
+      "text": "As to expenses of witnesses, see Travel Regulations.",
+      "page": 166,
+      "caption_printed": true,
+      "source_char_start": 290968,
+      "source_char_end": 291020,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "7",
+      "text": "If a civilian witness had in his possession or under his control any books, accounts,\nletters, returns, papers, or other documents which are considered necessary for the trial,\ncare must be taken in summoning him to require him to bring them with him; the witness\nwould be justified in declining to acknowledge a mere oral request.",
+      "page": 166,
+      "caption_printed": true,
+      "source_char_start": 291025,
+      "source_char_end": 291356,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "8",
+      "text": "For action where a civilian witness, who has been duly summoned and whose\nexpenses have been tendered, makes default in attending, see AR 150(3) and notes thereto.\nAs to privilege from arrest under civil or revenue process of a witness summoned to attend\nbefore a court-martial, see AA.s. 30.",
+      "page": 166,
+      "caption_printed": true,
+      "source_char_start": 291361,
+      "source_char_end": 291653,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 4 – GENERAL PROVISIONS",
+    "heading": "Witnesses and evidence"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 288471,
+    "text_char_end": 289255,
+    "unit_char_start": 288430,
+    "unit_char_end": 291653,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

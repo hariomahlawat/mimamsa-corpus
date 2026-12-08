@@ -1,0 +1,166 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r87",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "87",
+  "number_as_printed": "87.",
+  "heading": "Taking of opinions of members of court.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 94,
+  "text": "(1)\nEvery member of a court must give his opinion by word of mouth on every question\nwhich the court has to decide, and must give his opinion as to the sentence, notwithstanding\nthat he has given his opinion in favour of acquittal.\n\n(2)\nThe opinion of the members of the court shall be taken in succession, beginning with\nthe member lowest in rank.",
+  "record_source": "compilation",
+  "text_normalised": "(1) Every member of a court must give his opinion by word of mouth on every question which the court has to decide, and must give his opinion as to the sentence, notwithstanding that he has given his opinion in favour of acquittal. (2) The opinion of the members of the court shall be taken in succession, beginning with the member lowest in rank.",
+  "clauses": [
+    {
+      "address": "r87(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 231,
+      "source_char_start": 229547,
+      "source_char_end": 229778,
+      "text_normalised": "(1) Every member of a court must give his opinion by word of mouth on every question which the court has to decide, and must give his opinion as to the sentence, notwithstanding that he has given his opinion in favour of acquittal.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r87(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 233,
+      "rel_end": 348,
+      "source_char_start": 229780,
+      "source_char_end": 229895,
+      "text_normalised": "(2) The opinion of the members of the court shall be taken in succession, beginning with the member lowest in rank.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 132,
+  "page_end": 133,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "Opinions must be given orally; see AR 61(2).  The oath or affirmation taken by\nmembers of the court operates, save as therein provided, to prevent the opinions of\nindividual members from being disclosed; see AR 45.",
+      "page": 132,
+      "caption_printed": true,
+      "source_char_start": 229907,
+      "source_char_end": 230121,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "AA.s. 132 (1) required all decisions to be passed by an absolute majority, except in\nthe case of a sentence of death passed by a GCM which requires a two-third majority (AA.s.\n132 (2)) and  a sentence of death passed by SGCM which requires the concurrence of all the\nmembers (AA.s. 132(3).  The presiding officer has no second or casting vote in the case of a\nsentence of death; not where there is an equality of vote of challenge, finding or sentence.",
+      "page": 132,
+      "caption_printed": true,
+      "source_char_start": 230126,
+      "source_char_end": 230578,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "In order to obtain an absolute majority in respect of the sentence, every member\nmust vote, even if he had voted for an acquittal on the finding.  It is desirable that the nature\nof the punishment to be awarded should first be considered.\n\nThe procedure to be adopted will best be illustrated by the following example:-\n\nAt a GCM consisting of seven members, three are in favour of a sentence of\nimprisonment for life, two in favour of imprisonment, and two in favour of dismissal\n(without imprisonment).  The most lenient punishment will be first put to the vote and will\n\n[[page 133]]\nbe rejected by 5 votes to 2.  The next most lenient punishment will then be put to the vote,\nviz., imprisonment.  All seven members must vote again and the two members who had\npreviously voted in favour of dismissal will naturally give their votes for imprisonment rather\nthan imprisonment for life.  The result will be absolute majority of 4 votes to 3 in favour of\nimprisonment.  The quantum or length of the imprisonment to be awarded will be arrived at\nin the same manner, the most lenient proposal being put to the vote first.",
+      "page": 132,
+      "caption_printed": true,
+      "source_char_start": 230583,
+      "source_char_end": 231701,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "It is improper to strike an average between the various sentences suggested by the\nmembers of the court, but it may often happen that, in the course of further discussion,\nmembers who had originally made different proposals will arrive at a unanimous decision as\nto the proper sentence to be awarded.",
+      "page": 133,
+      "caption_printed": true,
+      "source_char_start": 231706,
+      "source_char_end": 232006,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "The opinion of each member on the finding must be taken separately upon each\ncharge upon which the accused is arraigned [see AR 61(2)].",
+      "page": 133,
+      "caption_printed": true,
+      "source_char_start": 232011,
+      "source_char_end": 232146,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "6",
+      "text": "“lowest in rank” means lowest in the rank in which members take their seats; see AR",
+      "page": 133,
+      "caption_printed": true,
+      "source_char_start": 232151,
+      "source_char_end": 232234,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Proceedings of General and District Court-Martial"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 229547,
+    "text_char_end": 229895,
+    "unit_char_start": 229502,
+    "unit_char_end": 232238,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

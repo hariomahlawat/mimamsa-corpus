@@ -1,0 +1,121 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r17",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "17",
+  "number_as_printed": "17.",
+  "heading": "Dismissal or removal by Chief of the Army Staff and by other officers.",
+  "chapter": {
+    "number": "III",
+    "title": "DISMISSAL, DISCHARGE, ETC."
+  },
+  "order": 22,
+  "text": "Save in the case\nwhere a person is dismissed or removed from service on the ground of conduct which has led to his\nconviction by a criminal court or a court martial, no person shall be dismissed or removed under sub-\nsection (1) or sub-section (3), of section 20, unless he has been informed of the particulars of the\n\n[[page 33]]\ncause of action against him and allowed reasonable time to state in writing any reasons he may have\nto urge against his dismissal or removal from the service.\n\nProvided that if in the opinion of the officer competent to order the dismissal or removal, it\nis not expedient or reasonably practicable to comply with the provisions of this rule, he may, after\ncertifying to that effect, order the dismissal or removal without complying with the procedure set\nout in his rule.  All cases of dismissal or removal under this rule where the prescribed procedure has\nnot been complied with shall be reported to the Central Government.",
+  "record_source": "compilation",
+  "text_normalised": "Save in the case where a person is dismissed or removed from service on the ground of conduct which has led to his conviction by a criminal court or a court martial, no person shall be dismissed or removed under sub-section (1) or sub-section (3), of section 20, unless he has been informed of the particulars of the cause of action against him and allowed reasonable time to state in writing any reasons he may have to urge against his dismissal or removal from the service. Provided that if in the opinion of the officer competent to order the dismissal or removal, it is not expedient or reasonably practicable to comply with the provisions of this rule, he may, after certifying to that effect, order the dismissal or removal without complying with the procedure set out in his rule. All cases of dismissal or removal under this rule where the prescribed procedure has not been complied with shall be reported to the Central Government.",
+  "clauses": [
+    {
+      "address": "r17-proviso-1",
+      "kind": "proviso",
+      "label_as_printed": "Provided",
+      "level": 1,
+      "rel_start": 491,
+      "rel_end": 956,
+      "source_char_start": 44323,
+      "source_char_end": 44788,
+      "text_normalised": "Provided that if in the opinion of the officer competent to order the dismissal or removal, it is not expedient or reasonably practicable to comply with the provisions of this rule, he may, after certifying to that effect, order the dismissal or removal without complying with the procedure set out in his rule. All cases of dismissal or removal under this rule where the prescribed procedure has not been complied with shall be reported to the Central Government.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 32,
+  "page_end": 33,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "A show cause notice is required to be given under this rule to the individual whose\ndismissal or removal from service is contemplated, except when the authority competent to\norder such dismissal or removal considers it inexpedient or impracticable to give such notice\nas stipulated in the proviso to the rule.\n\nShow cause notice will not be necessary when  the dismissal or removal is sought on\ngrounds of misconduct for which the person has already been convicted by a criminal court\nor court-martial.",
+      "page": 33,
+      "caption_printed": true,
+      "source_char_start": 44800,
+      "source_char_end": 45302,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "When a dismissal or removal of a person is sought on grounds of misconduct for\nwhich he has not been convicted by a criminal court or a court-martial, the authority\ncompetent to order such dismissal or removal should satisfy itself that trial by court-martial\nof such a person is inexpedient or impracticable for reasons other than probable failure to\nestablish the charge, and that further retention in service of the individual is undesirable.",
+      "page": 33,
+      "caption_printed": true,
+      "source_char_start": 45307,
+      "source_char_end": 45752,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "All cases of dismissal/removal under this rule where the prescribed procedure has\nnot been followed are to be reported to the Central Government.",
+      "page": 33,
+      "caption_printed": true,
+      "source_char_start": 45757,
+      "source_char_end": 45902,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": null,
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 43832,
+    "text_char_end": 44788,
+    "unit_char_start": 43755,
+    "unit_char_end": 45902,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

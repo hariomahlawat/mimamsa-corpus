@@ -1,0 +1,269 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r56",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "56",
+  "number_as_printed": "56.",
+  "heading": "Plea of “Not Guilty”, application for adjournment, and case for the prosecution.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 61,
+  "text": "After the\nplea of “Not Guilty” to any charge is recorded, the trial shall proceed as follows, that is to say:-\n\n(1)\nthe court shall ask the accused whether he wishes to apply for an\nadjournment on the ground that any of the rules relating to procedure before trial\nhave not been complied with, and that he has been prejudiced thereby or on the\n\n[[page 94]]\nground that he has not had sufficient opportunity for preparing his defence, and\nshall record his answer;\n\n(2)\nif the accused shall make any such  application, the court shall hear any\nstatement of evidence which he may desire to adduce in support thereof, and any\nstatement of the prosecutor or evidence in answer thereto; and if it shall appear to\nthe court that the accused has been prejudiced by an non-compliance with any of\nsuch rules relating to procedure or that he has not had sufficient opportunity of\npreparing  his defene , it may grant such adjournment as may appear to it in the\ncircumstances to be proper;\n\n(3)\nthe prosecutor may, if he desires, and shall, if so required by the court make\nan opening address, and shall state therein the substance of the charge against the\naccused and the nature and general effect of the evidence which  he proposes to\nadduce in the support of it with out entering into any unnecessary detail;\n\n(4)\nthe evidence for the prosecution shall the be taken;\n\n(5)\nIf it should be necessary for the prosecutor to give evidence to give evidence\nfor the prosecution on the facts of the case, he shall give it after the delivery of his\naddress (if any), and must be sworn or affirmed, as the case may be, and give his\nevidence in detail; and\n\n(6)\nhe may be cross-examined by or on behalf of the accused and afterwards\nmay make any statement which might be made by a witness or re-examination.",
+  "record_source": "compilation",
+  "text_normalised": "After the plea of “Not Guilty” to any charge is recorded, the trial shall proceed as follows, that is to say:- (1) the court shall ask the accused whether he wishes to apply for an adjournment on the ground that any of the rules relating to procedure before trial have not been complied with, and that he has been prejudiced thereby or on the ground that he has not had sufficient opportunity for preparing his defence, and shall record his answer; (2) if the accused shall make any such application, the court shall hear any statement of evidence which he may desire to adduce in support thereof, and any statement of the prosecutor or evidence in answer thereto; and if it shall appear to the court that the accused has been prejudiced by an non-compliance with any of such rules relating to procedure or that he has not had sufficient opportunity of preparing his defene , it may grant such adjournment as may appear to it in the circumstances to be proper; (3) the prosecutor may, if he desires, and shall, if so required by the court make an opening address, and shall state therein the substance of the charge against the accused and the nature and general effect of the evidence which he proposes to adduce in the support of it with out entering into any unnecessary detail; (4) the evidence for the prosecution shall the be taken; (5) If it should be necessary for the prosecutor to give evidence to give evidence for the prosecution on the facts of the case, he shall give it after the delivery of his address (if any), and must be sworn or affirmed, as the case may be, and give his evidence in detail; and (6) he may be cross-examined by or on behalf of the accused and afterwards may make any statement which might be made by a witness or re-examination.",
+  "clauses": [
+    {
+      "address": "r56(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 112,
+      "rel_end": 462,
+      "source_char_start": 158985,
+      "source_char_end": 159335,
+      "text_normalised": "(1) the court shall ask the accused whether he wishes to apply for an adjournment on the ground that any of the rules relating to procedure before trial have not been complied with, and that he has been prejudiced thereby or on the ground that he has not had sufficient opportunity for preparing his defence, and shall record his answer;",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r56(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 464,
+      "rel_end": 977,
+      "source_char_start": 159337,
+      "source_char_end": 159850,
+      "text_normalised": "(2) if the accused shall make any such application, the court shall hear any statement of evidence which he may desire to adduce in support thereof, and any statement of the prosecutor or evidence in answer thereto; and if it shall appear to the court that the accused has been prejudiced by an non-compliance with any of such rules relating to procedure or that he has not had sufficient opportunity of preparing his defene , it may grant such adjournment as may appear to it in the circumstances to be proper;",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r56(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 979,
+      "rel_end": 1300,
+      "source_char_start": 159852,
+      "source_char_end": 160173,
+      "text_normalised": "(3) the prosecutor may, if he desires, and shall, if so required by the court make an opening address, and shall state therein the substance of the charge against the accused and the nature and general effect of the evidence which he proposes to adduce in the support of it with out entering into any unnecessary detail;",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r56(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 1302,
+      "rel_end": 1358,
+      "source_char_start": 160175,
+      "source_char_end": 160231,
+      "text_normalised": "(4) the evidence for the prosecution shall the be taken;",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r56(5)",
+      "kind": "subrule",
+      "label_as_printed": "(5)",
+      "level": 1,
+      "rel_start": 1360,
+      "rel_end": 1637,
+      "source_char_start": 160233,
+      "source_char_end": 160510,
+      "text_normalised": "(5) If it should be necessary for the prosecutor to give evidence to give evidence for the prosecution on the facts of the case, he shall give it after the delivery of his address (if any), and must be sworn or affirmed, as the case may be, and give his evidence in detail; and",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r56(6)",
+      "kind": "subrule",
+      "label_as_printed": "(6)",
+      "level": 1,
+      "rel_start": 1639,
+      "rel_end": 1788,
+      "source_char_start": 160512,
+      "source_char_end": 160661,
+      "text_normalised": "(6) he may be cross-examined by or on behalf of the accused and afterwards may make any statement which might be made by a witness or re-examination.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 93,
+  "page_end": 96,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "As to the rights of the accused to prepare his defence, see AR 33 and notes\nthereto.  As to warning of accused for trial see AR 34 and notes thereto.",
+      "page": 94,
+      "caption_printed": true,
+      "source_char_start": 160673,
+      "source_char_end": 160822,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "For adjournment see AR 82.  The court must adjourn if it appears to it that\nthe accused is likely to be prejudiced by non-compliance with any of the rules\n\n[[page 95]]\nrelating to procedure before trial or that he did not have sufficient time to prepare\nhis defence.",
+      "page": 94,
+      "caption_printed": true,
+      "source_char_start": 160827,
+      "source_char_end": 161093,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "As to the duties of the prosecutor see AR 77, and notes, and memoranda on\npage 437.",
+      "page": 95,
+      "caption_printed": true,
+      "source_char_start": 161098,
+      "source_char_end": 161181,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "In case of complexity the prosecutor should always make an opening\naddress, so that the members of the court may be enabled to understand the\ngeneral nature of the allegations.  He  must be careful to refrain form making any\nassertions which he does not propose to substantiate by evidence.  The address of\nthe prosecutor may be in writing in such a case it should be read by him and handed\nto the court for attachment to the proceedings.  If  the address is made orally see AR\n92 (4).",
+      "page": 95,
+      "caption_printed": true,
+      "source_char_start": 161186,
+      "source_char_end": 161671,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "For General provisions as to witnesses and evidence, see ARs 134 to 143.\nThe evidence will be taken by question and answer, or the witness may be asked to\ntell his own story, question being subsequently asked to make good any omission\n(see AR 92(2).  It is the duty of the prosecutor to conduct the examination of the\nwitnesses for the prosecution  and to see that all facts essential to constitute the\noffence are proved; e.g., on a charge laid under AA.s. 56(a) for making a false\naccusation against Havildar A it must be proved:-\n\n(a)\nthat the accused made the accusation in question against Havildar\nA.\n\n(b)\nthat it was false.\n\n(c)\nthat the accused made it knowing it to be false.\n\nThe prosecutor must be careful, in examining his witnesses, to avoid putting\nleading or suggestive question,",
+      "page": 95,
+      "caption_printed": true,
+      "source_char_start": 161676,
+      "source_char_end": 162470,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "6",
+      "text": "Documentary evidence will be read by the presiding officer or JA; it will then\nbe marked with a distinguishing letter or figure and attached to the proceedings.  As\na rule, it will be sufficient to attach copies of documents which must, however, be\n\n[[page 96]]\ncompared with the originals by the court and certified under the hand or the\npresiding officer to be true copies; see note 3 to AR 67.",
+      "page": 95,
+      "caption_printed": true,
+      "source_char_start": 162475,
+      "source_char_end": 162871,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "7",
+      "text": "For the duties of the presiding officer, see AR 76.",
+      "page": 96,
+      "caption_printed": true,
+      "source_char_start": 162876,
+      "source_char_end": 162927,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "8",
+      "text": "If the same person gives evidence in more than one case tried by the same\ncourt, he must be sworn (or affirmed) as a witness in each case, even if all such cases\nare tried on a single day.",
+      "page": 96,
+      "caption_printed": true,
+      "source_char_start": 162932,
+      "source_char_end": 163120,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "9",
+      "text": "The prosecutor should never give evidence for the prosecution, unless it be\nevidence of a merely formal nature, or for the purpose of producing documents\nwhich are in his possession.  In exceptional cases, however (e.g., active service), no\nprosecutor may be available except an officer who is a material witness as to the\nfacts for the prosecution.  In such a case the prosecutor must give his evidence\nbefore any other witness for the prosecution, and must not, after delivering an\naddress, be allowed to answer generally as to the  truth of the statements contained\nin such address.",
+      "page": 96,
+      "caption_printed": true,
+      "source_char_start": 163125,
+      "source_char_end": 163710,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "10",
+      "text": "When counsel appears on behalf of the prosecutor, sub-rule (5) and (6) of\nthis rule do not apply.",
+      "page": 96,
+      "caption_printed": true,
+      "source_char_start": 163716,
+      "source_char_end": 163813,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "11",
+      "text": "As to questions by the court see ARs 142 and 143.",
+      "page": 96,
+      "caption_printed": true,
+      "source_char_start": 163819,
+      "source_char_end": 163868,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Prosecution, Defence and Summing-up"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 158873,
+    "text_char_end": 160661,
+    "unit_char_start": 158787,
+    "unit_char_end": 163868,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

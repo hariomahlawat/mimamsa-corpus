@@ -1,0 +1,235 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r52",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "52",
+  "number_as_printed": "52.",
+  "heading": "General plea of “guilty” or “not guilty”.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 57,
+  "text": "(1)\nIf no special plea to the general jurisdiction of the court is offered, or if such plea\nbeing offered, is over-ruled, or is dealt with by a special decision under sub-rule (4) of rule\n51, the accused person’s plea “Guilty” or “Not guilty” (or if he refuses to plead, or does not\nplead intelligibly either one or the other a plea of “Not guilty”) shall be recorded on each\ncharge.\n\n(2)\nIf an accused person pleads,\\ “Guilty”, the plea shall be recorded as the finding of\nthe court; but before it is recorded, the presiding officer or judge advocate, on behalf of the\ncourt, shall ascertain that the accused understands the nature of the charge to which he has\npleaded guilty and shall inform him of the general effect of that plea, and in particular of the\nmeaning of the charge to which he has pleaded guilty, and of the difference in procedure\nwhich will be made by the plea of guilty, and shall advise him to withdraw that plea if it\nappears from the summary of evidence that the accused ought to plead “Not guilty”.\n\n(2.A)\nWhere an accused pleads Guilty, such plea and the factum of compliance of sub-rule\n(2) of this rule, shall be recorded by the court in the following manner:-\n\nBefore recording the plea of Guilty of the accused, the court explained to\nthe accused the meaning of the charge(s) to which he had pleaded Guilty and\nascertained that the accused had understood the nature of the charge(s) to which\nhe had pleaded Guilty.  The court also informed the accused the general effect of\nthe plea and the difference in procedure, which will be followed consequent to the\nsaid plea.  The court having satisfied itself that the accused understands the\ncharge(s) and the effect of his plea of Guilty, accepts and records the same. The\nprovisions of rule 52 (2) are thus complied with.\n\n(3)\nWhere an accused person pleads “Guilty”, to the first of two or more charges laid in\nthe alternative, the prosecutor may, after sub-rule (2) has been complied with by the court\nand before the accused is arraigned on the alternative charge or charges, withdraw such\nalternative charge or charges without requiring the accused to plead thereto and a record to\nthat effect shall be made upon the proceedings of the court.\n\n(4)\nA plea of “Guilty” shall not be accepted in cases where the accused is liable, if\nconvicted to be sentenced to death, and where such plea is offered, a plea of “Not\nGuilty” shall be recorded and the trial shall proceed accordingly.",
+  "record_source": "compilation",
+  "text_normalised": "(1) If no special plea to the general jurisdiction of the court is offered, or if such plea being offered, is over-ruled, or is dealt with by a special decision under sub-rule (4) of rule 51, the accused person’s plea “Guilty” or “Not guilty” (or if he refuses to plead, or does not plead intelligibly either one or the other a plea of “Not guilty”) shall be recorded on each charge. (2) If an accused person pleads,\\ “Guilty”, the plea shall be recorded as the finding of the court; but before it is recorded, the presiding officer or judge advocate, on behalf of the court, shall ascertain that the accused understands the nature of the charge to which he has pleaded guilty and shall inform him of the general effect of that plea, and in particular of the meaning of the charge to which he has pleaded guilty, and of the difference in procedure which will be made by the plea of guilty, and shall advise him to withdraw that plea if it appears from the summary of evidence that the accused ought to plead “Not guilty”. (2.A) Where an accused pleads Guilty, such plea and the factum of compliance of sub-rule (2) of this rule, shall be recorded by the court in the following manner:- Before recording the plea of Guilty of the accused, the court explained to the accused the meaning of the charge(s) to which he had pleaded Guilty and ascertained that the accused had understood the nature of the charge(s) to which he had pleaded Guilty. The court also informed the accused the general effect of the plea and the difference in procedure, which will be followed consequent to the said plea. The court having satisfied itself that the accused understands the charge(s) and the effect of his plea of Guilty, accepts and records the same. The provisions of rule 52 (2) are thus complied with. (3) Where an accused person pleads “Guilty”, to the first of two or more charges laid in the alternative, the prosecutor may, after sub-rule (2) has been complied with by the court and before the accused is arraigned on the alternative charge or charges, withdraw such alternative charge or charges without requiring the accused to plead thereto and a record to that effect shall be made upon the proceedings of the court. (4) A plea of “Guilty” shall not be accepted in cases where the accused is liable, if convicted to be sentenced to death, and where such plea is offered, a plea of “Not Guilty” shall be recorded and the trial shall proceed accordingly.",
+  "clauses": [
+    {
+      "address": "r52(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 383,
+      "source_char_start": 142785,
+      "source_char_end": 143168,
+      "text_normalised": "(1) If no special plea to the general jurisdiction of the court is offered, or if such plea being offered, is over-ruled, or is dealt with by a special decision under sub-rule (4) of rule 51, the accused person’s plea “Guilty” or “Not guilty” (or if he refuses to plead, or does not plead intelligibly either one or the other a plea of “Not guilty”) shall be recorded on each charge.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r52(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 385,
+      "rel_end": 1022,
+      "source_char_start": 143170,
+      "source_char_end": 143807,
+      "text_normalised": "(2) If an accused person pleads,\\ “Guilty”, the plea shall be recorded as the finding of the court; but before it is recorded, the presiding officer or judge advocate, on behalf of the court, shall ascertain that the accused understands the nature of the charge to which he has pleaded guilty and shall inform him of the general effect of that plea, and in particular of the meaning of the charge to which he has pleaded guilty, and of the difference in procedure which will be made by the plea of guilty, and shall advise him to withdraw that plea if it appears from the summary of evidence that the accused ought to plead “Not guilty”.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r52(2a)",
+      "kind": "subrule",
+      "label_as_printed": "(2.A)",
+      "level": 1,
+      "rel_start": 1024,
+      "rel_end": 1796,
+      "source_char_start": 143809,
+      "source_char_end": 144581,
+      "text_normalised": "(2.A) Where an accused pleads Guilty, such plea and the factum of compliance of sub-rule (2) of this rule, shall be recorded by the court in the following manner:- Before recording the plea of Guilty of the accused, the court explained to the accused the meaning of the charge(s) to which he had pleaded Guilty and ascertained that the accused had understood the nature of the charge(s) to which he had pleaded Guilty. The court also informed the accused the general effect of the plea and the difference in procedure, which will be followed consequent to the said plea. The court having satisfied itself that the accused understands the charge(s) and the effect of his plea of Guilty, accepts and records the same. The provisions of rule 52 (2) are thus complied with.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r52(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 1798,
+      "rel_end": 2220,
+      "source_char_start": 144583,
+      "source_char_end": 145005,
+      "text_normalised": "(3) Where an accused person pleads “Guilty”, to the first of two or more charges laid in the alternative, the prosecutor may, after sub-rule (2) has been complied with by the court and before the accused is arraigned on the alternative charge or charges, withdraw such alternative charge or charges without requiring the accused to plead thereto and a record to that effect shall be made upon the proceedings of the court.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r52(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 2222,
+      "rel_end": 2457,
+      "source_char_start": 145007,
+      "source_char_end": 145242,
+      "text_normalised": "(4) A plea of “Guilty” shall not be accepted in cases where the accused is liable, if convicted to be sentenced to death, and where such plea is offered, a plea of “Not Guilty” shall be recorded and the trial shall proceed accordingly.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 85,
+  "page_end": 88,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "If the accused pleads in some language not understood by the court, or\ninarticulately, he will not have pleaded intelligibly, and the plea of “Not guilty” will be\nentered.",
+      "page": 87,
+      "caption_printed": true,
+      "source_char_start": 145266,
+      "source_char_end": 145437,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "Sub-rule (2) is qualified by sub-rule (4).",
+      "page": 87,
+      "caption_printed": true,
+      "source_char_start": 145442,
+      "source_char_end": 145484,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "The object of sub-rule (2) is to prevent the accused from pleading guilty under a\nmisapprehension; e.g., a man charged with willfully injuring government property may,\nunder a misapprehension, plead guilty because the property has been actually injured,\nthough not willfully; or a man charged with receiving property, knowing it to have been\nstolen may, under a misapprehension, plead “guilty” because the property was in fact\nstolen, though when he received it, he did not know it to have been stolen.  So again, on a\ncharge for desertion, the plea “Guilty, but I intended to return” amounts to a plea of “Not\nGuilty”, as the intention not to return is generally an essential element in the offence of\ndesertion. In such cases the presiding officer must explain to the accused that he must plead\n“Not guilty”.",
+      "page": 87,
+      "caption_printed": true,
+      "source_char_start": 145489,
+      "source_char_end": 146299,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "A Plea of “Guilty” is to be taken to the extent to which it is pleaded.  Thus a sepoy\narraigned upon a charge of losing by neglect a number of articles, who pleads guilty in\nrespect of some of those articles only, must be taken to have offered a “qualified” plea of\nguilty. The court may accept such a qualified plea of guilty, if it is satisfied of the justice of\nsuch course and if the concurrence of the convening officer is signified by the prosecutor,\nand come to a special finding under AR 62 (4) and (5), subject to the exceptions in relation to\nthe articles to which he has not pleaded guilty, see AR 62 (9).",
+      "page": 87,
+      "caption_printed": true,
+      "source_char_start": 146304,
+      "source_char_end": 146920,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "If the accused pleads guilty, a statement that the requirements of AR 52 (2) have\nbeen complied with must be recorded.",
+      "page": 87,
+      "caption_printed": true,
+      "source_char_start": 146925,
+      "source_char_end": 147043,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "6",
+      "text": "It must be recollected that there is nothing untrue in a person pleading not guilty\neven though he committed the offence, as the plea merely amounts to claim, which he is\nentitled to make, that the charge against him shall be formally proved.  Indeed; where the\naccused, while admitting the offence, wishes to show that it was committed under\ncircumstances of great provocation and does not deserve severe punishment, he must plead\n\n[[page 88]]\nnot guilty if he wishes to prove the existence of such provocation out of the mouths of\nwitnesses for the prosecution, who would not be called to given evidence if he pleaded\nguilty; (see AR 54(7) as to the power of the court.",
+      "page": 87,
+      "caption_printed": true,
+      "source_char_start": 147048,
+      "source_char_end": 147719,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "7",
+      "text": "As to procedure where it appears at a later stage of the proceeding that the plea of\nguilty was offered under a misapprehension, see AR 54(5).",
+      "page": 88,
+      "caption_printed": true,
+      "source_char_start": 147724,
+      "source_char_end": 147866,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "8",
+      "text": "If the prosecutor adopts the procedure provided by sub-rule (3), the accused will not\nbe entitled to a verdict on the alternative charges, as he will not have been arraigned upon\nthem.  The convening officer must take care that the most serious of two or more\nalternative charges are placed first in the charge-sheet.  As to the procedure to be followed\nin other case where there are alternative charges, see AR 54(1).",
+      "page": 88,
+      "caption_printed": true,
+      "source_char_start": 147871,
+      "source_char_end": 148289,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "9",
+      "text": "Sub-rule (4) is intended to ensure that a person charged with an offence for which\ndeath penalty can be awarded shall not be convicted without a full trial.",
+      "page": 88,
+      "caption_printed": true,
+      "source_char_start": 148294,
+      "source_char_end": 148450,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Prosecution, Defence and Summing-up"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 142785,
+    "text_char_end": 145242,
+    "unit_char_start": 142726,
+    "unit_char_end": 148450,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

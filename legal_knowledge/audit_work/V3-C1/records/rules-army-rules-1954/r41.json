@@ -1,0 +1,270 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r41",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "41",
+  "number_as_printed": "41.",
+  "heading": "Inquiry by court as to legal constitution.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 46,
+  "text": "(1)\nOn the court-assembling, the order convening the court shall be laid before it\ntogether with the charge sheet and the summary of evidence or a true copy thereof, and\nalso the ranks, names, and corps of the officers appointed to serve on the court;  and the\ncourt shall satisfy itself that it is legally constituted; that is to say -\n\n[[page 71]]\n(a)\nthat, so far as the court can ascertain, the court has been convened in\naccordance with the provisions of the Act and these rules.\n\n(b)\nthat the court consists of a number of officers, not less that the minimum\nrequired by law and, save as mentioned in rule 38, not less that the number\ndetailed;\n\n(c)\nthat each of the officers so assembled is eligible and not disqualified for\nserving on that court-martial; and\n\n(d)\nthat in the case of general court-martial, the officers are of the required\nrank.\n\n(2)\nThe court shall, further, if it is a general or district court-martial to which a judge-\nadvocate has been appointed, ascertain that the judge-advocate is duly appointed and is not\ndisqualified for sitting on that court-martial.\n\n(3)\nThe court, if not satisfied with regard to the compliance with the aforesaid\nprovisions shall report its opinion to the convening authority, and may adjourn for that\npurpose.",
+  "record_source": "compilation",
+  "text_normalised": "(1) On the court-assembling, the order convening the court shall be laid before it together with the charge sheet and the summary of evidence or a true copy thereof, and also the ranks, names, and corps of the officers appointed to serve on the court; and the court shall satisfy itself that it is legally constituted; that is to say - (a) that, so far as the court can ascertain, the court has been convened in accordance with the provisions of the Act and these rules. (b) that the court consists of a number of officers, not less that the minimum required by law and, save as mentioned in rule 38, not less that the number detailed; (c) that each of the officers so assembled is eligible and not disqualified for serving on that court-martial; and (d) that in the case of general court-martial, the officers are of the required rank. (2) The court shall, further, if it is a general or district court-martial to which a judge-advocate has been appointed, ascertain that the judge-advocate is duly appointed and is not disqualified for sitting on that court-martial. (3) The court, if not satisfied with regard to the compliance with the aforesaid provisions shall report its opinion to the convening authority, and may adjourn for that purpose.",
+  "clauses": [
+    {
+      "address": "r41(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 853,
+      "source_char_start": 115819,
+      "source_char_end": 116672,
+      "text_normalised": "(1) On the court-assembling, the order convening the court shall be laid before it together with the charge sheet and the summary of evidence or a true copy thereof, and also the ranks, names, and corps of the officers appointed to serve on the court; and the court shall satisfy itself that it is legally constituted; that is to say - (a) that, so far as the court can ascertain, the court has been convened in accordance with the provisions of the Act and these rules. (b) that the court consists of a number of officers, not less that the minimum required by law and, save as mentioned in rule 38, not less that the number detailed; (c) that each of the officers so assembled is eligible and not disqualified for serving on that court-martial; and (d) that in the case of general court-martial, the officers are of the required rank.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r41(1)(a)",
+      "kind": "clause",
+      "label_as_printed": "(a)",
+      "level": 2,
+      "rel_start": 350,
+      "rel_end": 484,
+      "source_char_start": 116169,
+      "source_char_end": 116303,
+      "text_normalised": "(a) that, so far as the court can ascertain, the court has been convened in accordance with the provisions of the Act and these rules.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r41(1)(b)",
+      "kind": "clause",
+      "label_as_printed": "(b)",
+      "level": 2,
+      "rel_start": 486,
+      "rel_end": 650,
+      "source_char_start": 116305,
+      "source_char_end": 116469,
+      "text_normalised": "(b) that the court consists of a number of officers, not less that the minimum required by law and, save as mentioned in rule 38, not less that the number detailed;",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r41(1)(c)",
+      "kind": "clause",
+      "label_as_printed": "(c)",
+      "level": 2,
+      "rel_start": 652,
+      "rel_end": 766,
+      "source_char_start": 116471,
+      "source_char_end": 116585,
+      "text_normalised": "(c) that each of the officers so assembled is eligible and not disqualified for serving on that court-martial; and",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r41(1)(d)",
+      "kind": "clause",
+      "label_as_printed": "(d)",
+      "level": 2,
+      "rel_start": 768,
+      "rel_end": 853,
+      "source_char_start": 116587,
+      "source_char_end": 116672,
+      "text_normalised": "(d) that in the case of general court-martial, the officers are of the required rank.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r41(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 855,
+      "rel_end": 1087,
+      "source_char_start": 116674,
+      "source_char_end": 116906,
+      "text_normalised": "(2) The court shall, further, if it is a general or district court-martial to which a judge-advocate has been appointed, ascertain that the judge-advocate is duly appointed and is not disqualified for sitting on that court-martial.",
+      "hyphen_joins": 1
+    },
+    {
+      "address": "r41(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 1089,
+      "rel_end": 1267,
+      "source_char_start": 116908,
+      "source_char_end": 117086,
+      "text_normalised": "(3) The court, if not satisfied with regard to the compliance with the aforesaid provisions shall report its opinion to the convening authority, and may adjourn for that purpose.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 70,
+  "page_end": 72,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "The inquires necessitated by this and the following rule should be conducted in\nclosed court.  The court is not “open” at this stage, and the accused has not yet been\nbrought before it.",
+      "page": 71,
+      "caption_printed": true,
+      "source_char_start": 117098,
+      "source_char_end": 117283,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "The convening order, charge-sheet and the summary or abstract of evidence are to\nbe placed before the court.",
+      "page": 71,
+      "caption_printed": true,
+      "source_char_start": 117289,
+      "source_char_end": 117397,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "Where members are detailed by rank and corps and not by name, then only officers\nof the actual rank and corps stated in the convening order can serve as members.",
+      "page": 71,
+      "caption_printed": true,
+      "source_char_start": 117402,
+      "source_char_end": 117563,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "It is essential that the court should ascertain, as far as it lies in its power, that it has\njurisdiction.  For form of convening order see page 397.",
+      "page": 72,
+      "caption_printed": true,
+      "source_char_start": 117580,
+      "source_char_end": 117729,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "In the case of a GCM of DCM, the convening order must be signed by the convening\nofficer or “for” him by a staff officer or by a staff officer as such. The absence of a properly\nsigned convening order is a fatal flaw although an order for trial is endorsed on the charge-\nsheet.  Apart  from the specific requirements of this rule, the court must be satisfied that it is\nconstituted strictly in accordance with the convening order.",
+      "page": 72,
+      "caption_printed": true,
+      "source_char_start": 117734,
+      "source_char_end": 118165,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "6",
+      "text": "The court, in considering whether it is convened in accordance with the AA and AR,\ncan only look at the convening order.  The convening officer is responsible that he holds the\nnecessary court-martial warrant empowering him to convene the court and the court is not\nrequired to satisfy itself in this respect.",
+      "page": 72,
+      "caption_printed": true,
+      "source_char_start": 118170,
+      "source_char_end": 118479,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "7",
+      "text": "For legal minimum and for rank of members of the court, see AA.ss. 113 and 114\nand AR 40.  (Also see Regs Army para 459).",
+      "page": 72,
+      "caption_printed": true,
+      "source_char_start": 118484,
+      "source_char_end": 118605,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "8",
+      "text": "For eligibility and disqualification, see AA.ss 113 and 114 and AR 39.",
+      "page": 72,
+      "caption_printed": true,
+      "source_char_start": 118610,
+      "source_char_end": 118680,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "9",
+      "text": "When a court of inquiry has been held respecting a matter upon which a charge\nagainst the accused is founded, the presiding officer should insert and sign the certificate\nshown in the note on page 399.",
+      "page": 72,
+      "caption_printed": true,
+      "source_char_start": 118685,
+      "source_char_end": 118886,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "10",
+      "text": "For the appointment of JA, see AA.s 129 and AR 103.  For disqualification of JA, see\nAR 102.",
+      "page": 72,
+      "caption_printed": true,
+      "source_char_start": 118892,
+      "source_char_end": 118984,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Procedure at Trial – Constitution of Court"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 115819,
+    "text_char_end": 117086,
+    "unit_char_start": 115771,
+    "unit_char_end": 118984,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

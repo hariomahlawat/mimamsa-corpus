@@ -1,0 +1,183 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r57",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "57",
+  "number_as_printed": "57.",
+  "heading": "Plea of no case.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 62,
+  "text": "(1)\nAt the close of the case for the prosecution, the accused may offer a plea that the\nevidence given on behalf of the prosecution, in respect of any one or more charges, has not\nestablished a prima-facie case against him and that he would not, therefore, be called upon\nto make his defence to that charge or charges.\n\n(2)\nWhere the accused taken such a plea, the prosecutor may address the court in\nanswer thereto and the accused may reply.\n\n[[page 97]]\n(3)\nThe court shall consider the plea in closed court and shall not allow the plea unless\nsatisfied that:-\n\n(a)\nthe prosecution has not established a prime-facie case on the charge or\ncharge or charges as laid; and\n\n(b)\nit is not open to it on the evidence adduced to make a special finding either\nunder section 139 or sub-rule (4) of rule 62.\n\n(4)\nIf the court allows the plea, it shall record a finding of “Not Guilty” on the charge or\ncharges, to which the plea relates, and shall announce the finding forthwith in open court as\nsubject to confirmation.\n\n(5)\nIf the court over rules the plea, it shall proceed with the trial.\n\n(6)\nIf the court has any doubt as to the validity of the plea, it may refer the matter to\nthe convening authority, and adjourn for that purpose.\n\n(7)\nThe court may, of its own motion, after the close of the case for the prosecution,\nand after hearing the prosecutor find the accused “Not Guilty” of the charge, and announce\nthe finding forthwith in open court as subject to confirmation.\n\n8.\nThe court shall record brief reasons while arriving at the finding on the plea, in\naccordance with sub-rule (1) of rule 62.",
+  "record_source": "compilation",
+  "text_normalised": "(1) At the close of the case for the prosecution, the accused may offer a plea that the evidence given on behalf of the prosecution, in respect of any one or more charges, has not established a prima-facie case against him and that he would not, therefore, be called upon to make his defence to that charge or charges. (2) Where the accused taken such a plea, the prosecutor may address the court in answer thereto and the accused may reply. (3) The court shall consider the plea in closed court and shall not allow the plea unless satisfied that:- (a) the prosecution has not established a prime-facie case on the charge or charge or charges as laid; and (b) it is not open to it on the evidence adduced to make a special finding either under section 139 or sub-rule (4) of rule 62. (4) If the court allows the plea, it shall record a finding of “Not Guilty” on the charge or charges, to which the plea relates, and shall announce the finding forthwith in open court as subject to confirmation. (5) If the court over rules the plea, it shall proceed with the trial. (6) If the court has any doubt as to the validity of the plea, it may refer the matter to the convening authority, and adjourn for that purpose. (7) The court may, of its own motion, after the close of the case for the prosecution, and after hearing the prosecutor find the accused “Not Guilty” of the charge, and announce the finding forthwith in open court as subject to confirmation. 8. The court shall record brief reasons while arriving at the finding on the plea, in accordance with sub-rule (1) of rule 62.",
+  "clauses": [
+    {
+      "address": "r57(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 318,
+      "source_char_start": 163892,
+      "source_char_end": 164210,
+      "text_normalised": "(1) At the close of the case for the prosecution, the accused may offer a plea that the evidence given on behalf of the prosecution, in respect of any one or more charges, has not established a prima-facie case against him and that he would not, therefore, be called upon to make his defence to that charge or charges.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r57(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 320,
+      "rel_end": 442,
+      "source_char_start": 164212,
+      "source_char_end": 164334,
+      "text_normalised": "(2) Where the accused taken such a plea, the prosecutor may address the court in answer thereto and the accused may reply.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r57(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 456,
+      "rel_end": 799,
+      "source_char_start": 164348,
+      "source_char_end": 164691,
+      "text_normalised": "(3) The court shall consider the plea in closed court and shall not allow the plea unless satisfied that:- (a) the prosecution has not established a prime-facie case on the charge or charge or charges as laid; and (b) it is not open to it on the evidence adduced to make a special finding either under section 139 or sub-rule (4) of rule 62.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r57(3)(a)",
+      "kind": "clause",
+      "label_as_printed": "(a)",
+      "level": 2,
+      "rel_start": 564,
+      "rel_end": 670,
+      "source_char_start": 164456,
+      "source_char_end": 164562,
+      "text_normalised": "(a) the prosecution has not established a prime-facie case on the charge or charge or charges as laid; and",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r57(3)(b)",
+      "kind": "clause",
+      "label_as_printed": "(b)",
+      "level": 2,
+      "rel_start": 672,
+      "rel_end": 799,
+      "source_char_start": 164564,
+      "source_char_end": 164691,
+      "text_normalised": "(b) it is not open to it on the evidence adduced to make a special finding either under section 139 or sub-rule (4) of rule 62.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r57(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 801,
+      "rel_end": 1012,
+      "source_char_start": 164693,
+      "source_char_end": 164904,
+      "text_normalised": "(4) If the court allows the plea, it shall record a finding of “Not Guilty” on the charge or charges, to which the plea relates, and shall announce the finding forthwith in open court as subject to confirmation.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r57(5)",
+      "kind": "subrule",
+      "label_as_printed": "(5)",
+      "level": 1,
+      "rel_start": 1014,
+      "rel_end": 1084,
+      "source_char_start": 164906,
+      "source_char_end": 164976,
+      "text_normalised": "(5) If the court over rules the plea, it shall proceed with the trial.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r57(6)",
+      "kind": "subrule",
+      "label_as_printed": "(6)",
+      "level": 1,
+      "rel_start": 1086,
+      "rel_end": 1230,
+      "source_char_start": 164978,
+      "source_char_end": 165122,
+      "text_normalised": "(6) If the court has any doubt as to the validity of the plea, it may refer the matter to the convening authority, and adjourn for that purpose.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r57(7)",
+      "kind": "subrule",
+      "label_as_printed": "(7)",
+      "level": 1,
+      "rel_start": 1232,
+      "rel_end": 1601,
+      "source_char_start": 165124,
+      "source_char_end": 165493,
+      "text_normalised": "(7) The court may, of its own motion, after the close of the case for the prosecution, and after hearing the prosecutor find the accused “Not Guilty” of the charge, and announce the finding forthwith in open court as subject to confirmation. 8. The court shall record brief reasons while arriving at the finding on the plea, in accordance with sub-rule (1) of rule 62.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 96,
+  "page_end": 97,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Prosecution, Defence and Summing-up"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 163892,
+    "text_char_end": 165493,
+    "unit_char_start": 163870,
+    "unit_char_end": 165493,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

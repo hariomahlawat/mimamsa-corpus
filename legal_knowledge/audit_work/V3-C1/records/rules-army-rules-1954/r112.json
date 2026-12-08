@@ -1,0 +1,108 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r112",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "112",
+  "number_as_printed": "112.",
+  "heading": "Objection by accused to charge.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 119,
+  "text": "The accused, when required to plead to any charge, may\nobject to the charge on the ground that it does not disclose an offence under the Act, or is not in\naccordance with these rules.",
+  "record_source": "compilation",
+  "text_normalised": "The accused, when required to plead to any charge, may object to the charge on the ground that it does not disclose an offence under the Act, or is not in accordance with these rules.",
+  "clauses": [],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 152,
+  "page_end": 152,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "A charge lay under AA.s. 54(b) for losing by neglect the property of a comrade would\nnot disclose an offence under that section of the Act.",
+      "page": 152,
+      "caption_printed": true,
+      "source_char_start": 264981,
+      "source_char_end": 265120,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "For framing of charges see ARs 28 to 32.",
+      "page": 152,
+      "caption_printed": true,
+      "source_char_start": 265125,
+      "source_char_end": 265165,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "For procedure where it appears that the accused is, by reason of insanity, unfit to\nstand his trial, see AR 145.",
+      "page": 152,
+      "caption_printed": true,
+      "source_char_start": 265170,
+      "source_char_end": 265282,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 3 – SUMMARY COURTS-MARTIAL",
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 264786,
+    "text_char_end": 264969,
+    "unit_char_start": 264748,
+    "unit_char_end": 265282,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

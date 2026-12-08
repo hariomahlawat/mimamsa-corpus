@@ -1,0 +1,167 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r90",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "90",
+  "number_as_printed": "90.",
+  "heading": "Swearing of interpreter and shorthand writer.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 97,
+  "text": "(1)\nAt any time during the trial an impartial person may, if the court thinks it necessary\nand shall, if either the prosecutor or the accused requests it on any reasonable ground, be\nsworn or affirmed to act as interpreter.\n\n(2)\nAm impartial person may at any time of the trial, if the court thinks it desirable, be\nsworn or affirmed to act as a shorthand writer.\n\n(3)\nBefore a person is sworn or affirmed as an interpreter or shorthand writer the\naccused shall be informed of the person who is proposed to be sworn or affirmed, and may\nobject to the person as not being impartial or for any reasonable course; and the court, if it\nthinks that the objection is reasonable, shall not swear or affirm that persons as interpreter\nor shorthand writer.",
+  "record_source": "compilation",
+  "text_normalised": "(1) At any time during the trial an impartial person may, if the court thinks it necessary and shall, if either the prosecutor or the accused requests it on any reasonable ground, be sworn or affirmed to act as interpreter. (2) Am impartial person may at any time of the trial, if the court thinks it desirable, be sworn or affirmed to act as a shorthand writer. (3) Before a person is sworn or affirmed as an interpreter or shorthand writer the accused shall be informed of the person who is proposed to be sworn or affirmed, and may object to the person as not being impartial or for any reasonable course; and the court, if it thinks that the objection is reasonable, shall not swear or affirm that persons as interpreter or shorthand writer.",
+  "clauses": [
+    {
+      "address": "r90(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 223,
+      "source_char_start": 235811,
+      "source_char_end": 236034,
+      "text_normalised": "(1) At any time during the trial an impartial person may, if the court thinks it necessary and shall, if either the prosecutor or the accused requests it on any reasonable ground, be sworn or affirmed to act as interpreter.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r90(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 225,
+      "rel_end": 363,
+      "source_char_start": 236036,
+      "source_char_end": 236174,
+      "text_normalised": "(2) Am impartial person may at any time of the trial, if the court thinks it desirable, be sworn or affirmed to act as a shorthand writer.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r90(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 365,
+      "rel_end": 747,
+      "source_char_start": 236176,
+      "source_char_end": 236558,
+      "text_normalised": "(3) Before a person is sworn or affirmed as an interpreter or shorthand writer the accused shall be informed of the person who is proposed to be sworn or affirmed, and may object to the person as not being impartial or for any reasonable course; and the court, if it thinks that the objection is reasonable, shall not swear or affirm that persons as interpreter or shorthand writer.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 135,
+  "page_end": 136,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "An interpreter or shorthand writer is usually sworn or affirmed after the\ncommencement of the trial.",
+      "page": 135,
+      "caption_printed": true,
+      "source_char_start": 236570,
+      "source_char_end": 236670,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "For the occasions when an interpreter must be employed see AR 91.",
+      "page": 136,
+      "caption_printed": true,
+      "source_char_start": 236688,
+      "source_char_end": 236753,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "An interpreter may either be appointed by the convening authority (AR 37(3) or by\nthe court under this rule.  If a member of the court is appointed interpreter, he must take\nthe interpreter’s oath or affirmation in addition to the oath/affirmation prescribed for a\nmember of the court in AR 45.  A member of JA should not normally act as an interpreter\nwhere the trial is likely to be prolonged.",
+      "page": 136,
+      "caption_printed": true,
+      "source_char_start": 236758,
+      "source_char_end": 237153,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "For form of oath and affirmation see  AR 46.",
+      "page": 136,
+      "caption_printed": true,
+      "source_char_start": 237158,
+      "source_char_end": 237202,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "The accused has a right to object to the shorthand writer or the interpreter.  When\nsuch an objection is raised, the same procedure will be followed as in the case of an\nobjection to a member of the court.",
+      "page": 136,
+      "caption_printed": true,
+      "source_char_start": 237207,
+      "source_char_end": 237412,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Proceedings of General and District Court-Martial"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 235811,
+    "text_char_end": 236558,
+    "unit_char_start": 235760,
+    "unit_char_end": 237412,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

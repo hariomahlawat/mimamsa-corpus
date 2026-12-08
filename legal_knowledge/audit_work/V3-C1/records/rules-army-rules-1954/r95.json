@@ -1,0 +1,179 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r95",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "95",
+  "number_as_printed": "95.",
+  "heading": "Defending Officer and friend of accused.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 102,
+  "text": "(1)\nAt any general or district court-martial, an accused person may be represented by\nany officer subject to the Act who shall be called “the defending officer” or assisted by any\nperson whose services he may be able to procure and who shall be called “the friend of the\naccused”.\n\n(2)\nIt shall be the duty of the convening officer to ascertain whether an accused person\ndesires to have a defending officer assigned to represent him at his trial and, if he does so\ndesire, the convening officer shall use his best endeavours to ensure that the accused shall\nbe so represented by a suitable officer.  If owing to military exigencies, or for any other\nreason, there shall in the opinion of the convening officer, be no such officer available for\nthe purpose, the convening officer shall give a written notice to the presiding officer of the\ncourt-martial, and such notice shall be attached to the proceedings.\n\n(3)\nThe defending officer shall have the same right and duties as ascertain to counsel\nunder these rules and shall be under the like obligations.\n\n(4)\nThe friend of the accused may advise the accused on all points and suggest the\nquestions to be put to the witnesses, but he shall not examine or cross-examine the\nwitnesses or address the court.",
+  "record_source": "compilation",
+  "text_normalised": "(1) At any general or district court-martial, an accused person may be represented by any officer subject to the Act who shall be called “the defending officer” or assisted by any person whose services he may be able to procure and who shall be called “the friend of the accused”. (2) It shall be the duty of the convening officer to ascertain whether an accused person desires to have a defending officer assigned to represent him at his trial and, if he does so desire, the convening officer shall use his best endeavours to ensure that the accused shall be so represented by a suitable officer. If owing to military exigencies, or for any other reason, there shall in the opinion of the convening officer, be no such officer available for the purpose, the convening officer shall give a written notice to the presiding officer of the court-martial, and such notice shall be attached to the proceedings. (3) The defending officer shall have the same right and duties as ascertain to counsel under these rules and shall be under the like obligations. (4) The friend of the accused may advise the accused on all points and suggest the questions to be put to the witnesses, but he shall not examine or cross-examine the witnesses or address the court.",
+  "clauses": [
+    {
+      "address": "r95(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 280,
+      "source_char_start": 244995,
+      "source_char_end": 245275,
+      "text_normalised": "(1) At any general or district court-martial, an accused person may be represented by any officer subject to the Act who shall be called “the defending officer” or assisted by any person whose services he may be able to procure and who shall be called “the friend of the accused”.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r95(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 282,
+      "rel_end": 907,
+      "source_char_start": 245277,
+      "source_char_end": 245902,
+      "text_normalised": "(2) It shall be the duty of the convening officer to ascertain whether an accused person desires to have a defending officer assigned to represent him at his trial and, if he does so desire, the convening officer shall use his best endeavours to ensure that the accused shall be so represented by a suitable officer. If owing to military exigencies, or for any other reason, there shall in the opinion of the convening officer, be no such officer available for the purpose, the convening officer shall give a written notice to the presiding officer of the court-martial, and such notice shall be attached to the proceedings.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r95(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 909,
+      "rel_end": 1054,
+      "source_char_start": 245904,
+      "source_char_end": 246049,
+      "text_normalised": "(3) The defending officer shall have the same right and duties as ascertain to counsel under these rules and shall be under the like obligations.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r95(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 1056,
+      "rel_end": 1254,
+      "source_char_start": 246051,
+      "source_char_end": 246249,
+      "text_normalised": "(4) The friend of the accused may advise the accused on all points and suggest the questions to be put to the witnesses, but he shall not examine or cross-examine the witnesses or address the court.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 139,
+  "page_end": 141,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "Under AR 33 the accused, after he has been ordered to be tried by court-martial is\nto be allowed free communication with his “friend”, defending officer, or legal adviser.",
+      "page": 140,
+      "caption_printed": true,
+      "source_char_start": 246261,
+      "source_char_end": 246432,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "As to the duties of the defending officer, see memoranda on page…………..",
+      "page": 140,
+      "caption_printed": true,
+      "source_char_start": 246437,
+      "source_char_end": 246507,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "Every effort should be made to secure the services of a competent officer as a\ndefending officer, and he should be allowed time and opportunity for properly preparing the\ndefence of the accused.",
+      "page": 140,
+      "caption_printed": true,
+      "source_char_start": 246513,
+      "source_char_end": 246707,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "AR 36 empowers dispening with sub-rule (2) in the event of military exigencies, etc.",
+      "page": 141,
+      "caption_printed": true,
+      "source_char_start": 246725,
+      "source_char_end": 246809,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "The defending officer must conduct the case as representing the accused, see AR\n97(3), 99 and 100.",
+      "page": 141,
+      "caption_printed": true,
+      "source_char_start": 246814,
+      "source_char_end": 246912,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Defending Officer, Friend of Accused and Counsel"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 244995,
+    "text_char_end": 246249,
+    "unit_char_start": 244936,
+    "unit_char_end": 246912,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

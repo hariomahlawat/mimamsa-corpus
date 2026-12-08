@@ -1,0 +1,163 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r45",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "45",
+  "number_as_printed": "45.",
+  "heading": "Swerving or affirming of members.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 50,
+  "text": "As soon as the court is constituted with the proper\nnumber of officers who are not objected to, or objections in respect of who have been over-ruled,\nan oath or affirmation shall be administrated to every member in one of the following forms or in\nsuch other form to the same purport as the court ascertains to be according to his religion or\notherwise binding on his conscience.\n\nForm of oath\n\n[[page 77]]\n“I ………………………. Swear by Almighty God that I will well and truly try the accused (or\naccused persons) before the Court according to the evidence, and that I will duly administer justice\naccording to the Army Act without partiality, favour or affection and if any doubt shall arise, then,\naccording to my conscience, the best of my understanding and the custom of war in the like cases;\nand I do further swear that I will not on any account at any time, whatsoever, disclose or discover\nthe vote or opinion of any particular member of this court-martial, unless required to give evidence\nthereof by a court of justice or a court-martial in due course of law”.\n\nForm of Affirmation\n\n“I ………………………… do solemnly, sincerely and truly declare and affirm that I will well and\ntruly try the accused (or accused persons) before the Court according to the evidence, and that I will\nduly administer justice according to the Army Act without partiality, favour or affection; and if any\ndoubt shall arise, then, according to my conscience, the best of my understanding and the custom of\nwar in the like case; and I do further solemnly, sincerely and truly declare and affirm that I will not,\non any account at any time, whatsoever, disclose or discover the vote or opinion of any particular\nmember of this court-martial, unless required to give evidence thereof by a court of justice or a\ncourt-martial in due course of law”.",
+  "record_source": "compilation",
+  "text_normalised": "As soon as the court is constituted with the proper number of officers who are not objected to, or objections in respect of who have been over-ruled, an oath or affirmation shall be administrated to every member in one of the following forms or in such other form to the same purport as the court ascertains to be according to his religion or otherwise binding on his conscience. Form of oath “I ………………………. Swear by Almighty God that I will well and truly try the accused (or accused persons) before the Court according to the evidence, and that I will duly administer justice according to the Army Act without partiality, favour or affection and if any doubt shall arise, then, according to my conscience, the best of my understanding and the custom of war in the like cases; and I do further swear that I will not on any account at any time, whatsoever, disclose or discover the vote or opinion of any particular member of this court-martial, unless required to give evidence thereof by a court of justice or a court-martial in due course of law”. Form of Affirmation “I ………………………… do solemnly, sincerely and truly declare and affirm that I will well and truly try the accused (or accused persons) before the Court according to the evidence, and that I will duly administer justice according to the Army Act without partiality, favour or affection; and if any doubt shall arise, then, according to my conscience, the best of my understanding and the custom of war in the like case; and I do further solemnly, sincerely and truly declare and affirm that I will not, on any account at any time, whatsoever, disclose or discover the vote or opinion of any particular member of this court-martial, unless required to give evidence thereof by a court of justice or a court-martial in due course of law”.",
+  "clauses": [],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 76,
+  "page_end": 78,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "Christians and Sikhs are generally sworn, the former of the New Testament or some\nbook containing it, and the latter on the Granth.  Hindus and Muslims are generally affirmed.\nJews are sworn on the Old Testament.",
+      "page": 77,
+      "caption_printed": true,
+      "source_char_start": 128229,
+      "source_char_end": 128441,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "As to the person to administer the oath or affirmation, see AR 47.",
+      "page": 77,
+      "caption_printed": true,
+      "source_char_start": 128446,
+      "source_char_end": 128512,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "As to swearing the court to try several persons, see AR 89.",
+      "page": 77,
+      "caption_printed": true,
+      "source_char_start": 128517,
+      "source_char_end": 128576,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "A person taking the oath will hold the book (New Testament, Old Testament or\nGranth) in his uplifted hand and will say or repeat the oath after the person administering it.\nThe oath must be administered and taken with solemnity.  It is not necessary to kiss the\nbook. Members may be sworn separately or collectively.",
+      "page": 77,
+      "caption_printed": true,
+      "source_char_start": 128581,
+      "source_char_end": 128897,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "If a person desires to be sworn in the Scottish form, no question as to his religious\nbelief is to be asked nor is he required to hold or kiss the Bible while being sworn. He will be\nsworn standing and holding up his right hand, and the oath will commence in these terms “I\nswear by Almighty God as I shall answer to God at the Great Day of Judgment ……………………",
+      "page": 78,
+      "caption_printed": true,
+      "source_char_start": 128914,
+      "source_char_end": 129272,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "6",
+      "text": "Affirmations are repeated by the person making affirmation after the person\nadministering it.",
+      "page": 78,
+      "caption_printed": true,
+      "source_char_start": 129277,
+      "source_char_end": 129370,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "7",
+      "text": "In addition to providing a prescribed form of oath or affirmation, the rule permits an\noath or affirmation to be administrated to the person to be sworn or affirmed in such form\nto the same purport as the court ascertains to be according to his religion or otherwise,\nbinding on his conscience.",
+      "page": 78,
+      "caption_printed": true,
+      "source_char_start": 129375,
+      "source_char_end": 129669,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "8",
+      "text": "The oath or affirmation taken by the members implies that, as a general rule, the\nopinions of the individual members ought not to be stated, and consequently the court\nought not to disclose whether the decision was unanimous or by a majority.  The decision is\nthe decision of the court as a whole, and the fact of its being unanimous or not is usually\nimmaterial. The qualification at the end of the oath or affirmation “unless required to give\nevidence thereof, etc,” only applies to such cases where members of the court are charged\nindividually with partiality or bribery, and thus in a court of justice or a court-martial it\nwould, or might, be necessary to make disclosures regarding individual votes  to the court\ntrying the members so charged.",
+      "page": 78,
+      "caption_printed": true,
+      "source_char_start": 129674,
+      "source_char_end": 130424,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Procedure at Trial – Challenge and Swearing"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 126401,
+    "text_char_end": 128217,
+    "unit_char_start": 126361,
+    "unit_char_end": 130424,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

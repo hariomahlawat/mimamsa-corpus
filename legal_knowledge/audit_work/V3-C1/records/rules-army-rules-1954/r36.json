@@ -1,0 +1,176 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r36",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "36",
+  "number_as_printed": "36.",
+  "heading": "Suspension of rules on the ground of military exigencies or the necessities of discipline.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 41,
+  "text": "Where it appears to the officer convening a court-martial, or to the senior officer on the spot, that\nmilitary exigencies , or the necessities of discipline  render it impossible or inexpedient to observe\nany of the rules 23, 24, 33 and 34 and sub-rule (2) of rule 95, he may, by order under his hand, make\na declaration to that effect specifying the nature of such exigencies or necessities, and thereupon\nthe trial or other proceedings shall be as valid as if the rule mentioned in such declaration had not\nbeen contained herein; and such declaration may be made with respect of any or all of the rules\naforesaid in the case of the same court-martial:\n\nProvided that the accused shall have full opportunity of making his defence, and shall be\nafforded every facility for preparing it which is practicable, having due regard to the said exigencies\nor necessities.",
+  "record_source": "compilation",
+  "text_normalised": "Where it appears to the officer convening a court-martial, or to the senior officer on the spot, that military exigencies , or the necessities of discipline render it impossible or inexpedient to observe any of the rules 23, 24, 33 and 34 and sub-rule (2) of rule 95, he may, by order under his hand, make a declaration to that effect specifying the nature of such exigencies or necessities, and thereupon the trial or other proceedings shall be as valid as if the rule mentioned in such declaration had not been contained herein; and such declaration may be made with respect of any or all of the rules aforesaid in the case of the same court-martial: Provided that the accused shall have full opportunity of making his defence, and shall be afforded every facility for preparing it which is practicable, having due regard to the said exigencies or necessities.",
+  "clauses": [
+    {
+      "address": "r36-proviso-1",
+      "kind": "proviso",
+      "label_as_printed": "Provided",
+      "level": 1,
+      "rel_start": 655,
+      "rel_end": 864,
+      "source_char_start": 102066,
+      "source_char_end": 102275,
+      "text_normalised": "Provided that the accused shall have full opportunity of making his defence, and shall be afforded every facility for preparing it which is practicable, having due regard to the said exigencies or necessities.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 63,
+  "page_end": 64,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "For form of declaration see page 404.",
+      "page": 63,
+      "caption_printed": true,
+      "source_char_start": 102287,
+      "source_char_end": 102324,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "The power conferred by this rule should rarely be exercised except on active service\nand then only if absolutely necessary. Occasionally it may be necessary to resort to it in the\ncase of embarkation or on the line of march, or possibly in an extreme case where\nnecessities of discipline require speedy trial and punishment.",
+      "page": 63,
+      "caption_printed": true,
+      "source_char_start": 102329,
+      "source_char_end": 102653,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "In exercising the powers conferred by this rule, it is not necessary to dispense with\nall the provisions mentioned, e.g.,  it may be expedient to comply with the relevant\nprovisions of AR 23 but not with AR 33.",
+      "page": 64,
+      "caption_printed": true,
+      "source_char_start": 102670,
+      "source_char_end": 102880,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "If AR 23 is suspended, steps must be taken to inform the accused before hand of the\nnature of the charge, the names of the witnesses and the effect of their evidence, and the\ncourt must take care that the accused is not prejudiced by reason of the suspension, as, for\ninstance, by not having received a summary of evidence.",
+      "page": 64,
+      "caption_printed": true,
+      "source_char_start": 102885,
+      "source_char_end": 103208,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "The power of dispensing with AR 33 is only intended to be exercised where it is\nnecessary to try a person before he can communicate with a witness or friend at a distance.\nThe said rule should never be dispensed with except in extreme cases and even then the\naccused must be allowed free communication with any witness or friend on the spot.",
+      "page": 64,
+      "caption_printed": true,
+      "source_char_start": 103213,
+      "source_char_end": 103554,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "6",
+      "text": "Rule 34(3) should always be complied with the sub-rules (1) and (2) of the said rule,\nif not complied with within the time therein mentioned, should be complied with as long as\npossible before the court assembles.",
+      "page": 64,
+      "caption_printed": true,
+      "source_char_start": 103559,
+      "source_char_end": 103772,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "7",
+      "text": "The accused will not have full opportunity of making his defence unless he receives\nin reasonable time the information mentioned above;  and if he requests a reasonable\nadjournment in order to consider the witnesses evidence; or to acquaint himself with the\ncharge, or requests the postponement of cross-examination of a witness, the court should\ngrant the request, and may adjourn for the purpose.  A refusal to do so might be held to be\nnon-compliance with the proviso to the rule and thus to invalidate the trial.  For the same\nreason the court, even in the absence of any such request, must take care that the accused\nis not prejudiced, by being taken by surprise, either by the charge or the evidence or\nwitnesses.",
+      "page": 64,
+      "caption_printed": true,
+      "source_char_start": 103777,
+      "source_char_end": 104496,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "8",
+      "text": "When any of the provisions of ARs 33 or 34 have not been complied with, the\naccused has a right to ask for an adjournment if he has been prejudiced by such non-\ndefence; see AR 56 (1) and (2).",
+      "page": 64,
+      "caption_printed": true,
+      "source_char_start": 104501,
+      "source_char_end": 104693,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION I – INVESTIGATION OF CHARGES AND REMAND FOR TRIAL",
+    "heading": "Preparation for defence by accused person"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 101411,
+    "text_char_end": 102275,
+    "unit_char_start": 101316,
+    "unit_char_end": 104693,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

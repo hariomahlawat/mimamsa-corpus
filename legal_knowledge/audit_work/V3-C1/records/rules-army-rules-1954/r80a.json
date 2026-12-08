@@ -1,0 +1,132 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r80a",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "80A",
+  "number_as_printed": "80A.",
+  "heading": "Courts Martial to be public.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 87,
+  "text": "Subject to rule 80, the place in which a court martial is held for\nthe purpose of trying an offence under the act shall be deemed to be an open court to which the\npublic generally may have access, so far as the same can conveniently contain them:\n\nProvided that, if the court is satisfied that it is necessary or expedient in the public interest\nor for the ends of justice so to do, the court may at any stage of the trial or any particular case order\nthat the public generally or any portion thereof or any particular person shall not have access to, or\nbe or remain in, the place in which the court is held.",
+  "record_source": "compilation",
+  "text_normalised": "Subject to rule 80, the place in which a court martial is held for the purpose of trying an offence under the act shall be deemed to be an open court to which the public generally may have access, so far as the same can conveniently contain them: Provided that, if the court is satisfied that it is necessary or expedient in the public interest or for the ends of justice so to do, the court may at any stage of the trial or any particular case order that the public generally or any portion thereof or any particular person shall not have access to, or be or remain in, the place in which the court is held.",
+  "clauses": [
+    {
+      "address": "r80a-proviso-1",
+      "kind": "proviso",
+      "label_as_printed": "Provided",
+      "level": 1,
+      "rel_start": 248,
+      "rel_end": 609,
+      "source_char_start": 220948,
+      "source_char_end": 221309,
+      "text_normalised": "Provided that, if the court is satisfied that it is necessary or expedient in the public interest or for the ends of justice so to do, the court may at any stage of the trial or any particular case order that the public generally or any portion thereof or any particular person shall not have access to, or be or remain in, the place in which the court is held.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 126,
+  "page_end": 127,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "If more convenient, the court may withdraw for deliberations.",
+      "page": 126,
+      "caption_printed": true,
+      "source_char_start": 221321,
+      "source_char_end": 221382,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "All the members of the court, and the JA, where one is appointed, must be present\nin the closed court.  The officers under instructions should also be present.  If for any reason\nan officer under instruction is not present to attend the deliberations in closed court, his\nabsence will not affect the validity of such deliberations.",
+      "page": 126,
+      "caption_printed": true,
+      "source_char_start": 221387,
+      "source_char_end": 221718,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "All the members of the court, the JA where one is appointed, and the accused must\nbe present at the “view”.  The prosecutor, and the defence counsel or defending officer\nshould also be present.",
+      "page": 126,
+      "caption_printed": true,
+      "source_char_start": 221723,
+      "source_char_end": 221916,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "This rule does not affect the power of the court to exclude any person, other than\nthe accused, who interferes with the proceedings; a power which every court possess for the\nproper conduct of its proceedings.  A court-martial has inherent power to sit “in camera” if\nnecessary for the proper administration of justice.  A court-martial may sit “in camera” if\nevidence of a secret or top secret nature is led at the trial.",
+      "page": 127,
+      "caption_printed": true,
+      "source_char_start": 221934,
+      "source_char_end": 222356,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Proceedings of General and District Court-Martial"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 220700,
+    "text_char_end": 221309,
+    "unit_char_start": 220665,
+    "unit_char_end": 222356,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

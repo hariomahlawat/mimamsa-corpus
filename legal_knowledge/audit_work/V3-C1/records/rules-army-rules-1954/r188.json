@@ -1,0 +1,158 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r188",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "188",
+  "number_as_printed": "188.",
+  "heading": "Conditions prescribed under Section 3(Xviii) (f).",
+  "chapter": {
+    "number": "VII",
+    "title": "PRRECRIBED OFFICERS, AUTHORITIES AND OTHER MATTERS"
+  },
+  "order": 198,
+  "text": "In the Act and in these rules, the\nexpression ‘officer’, in relation to a person subject to the Act, includes a person holding a\ncommission in the Indian Navy or the Air Force, when he is serving under any of the following\nconditions, namely:-\n\n(a)\nWhen he a member of a body of the regular Army, acting with a body of the Indian\nNavy or the Air Force which is on active service;\n\n[[page 208]]\n(b)\nWhen he is being conveyed on any vessel or aircraft employed as a transport or\ntroop ship.\n\n(c)\nWhen a serving in or is a patient in any hospital or medical unit in which any officer\nof the Indian Navy or the Air Force is on duty or is a patient.\n\n(d)\nWhen he is a member of a body of the regular Army acting in an emergency with a\nbody of the Indian Navy or the Air Force and an order in wiring is made by the officers\ncommanding the bodies concerned stating that an emergency exists and that it is necessary\nfor officers of the Indian Navy or the Air Force to exercise command over persons subject to\nthe Act.  A copy of every such order shall forthwith  be sent to the Central government.\n\n(e)\nWhen he is serving in any place in which or with any body of the regular Army with\nwhich, there is present any officer of the Indian Navy or the Air Force and the Central\nGovernment has by special order declared that it is necessary for officers of the Indian Navy\nor the Air Force to exercise command over persons subject to the Act in that place or with\nthat body of the regular Army.",
+  "record_source": "compilation",
+  "text_normalised": "In the Act and in these rules, the expression ‘officer’, in relation to a person subject to the Act, includes a person holding a commission in the Indian Navy or the Air Force, when he is serving under any of the following conditions, namely:- (a) When he a member of a body of the regular Army, acting with a body of the Indian Navy or the Air Force which is on active service; (b) When he is being conveyed on any vessel or aircraft employed as a transport or troop ship. (c) When a serving in or is a patient in any hospital or medical unit in which any officer of the Indian Navy or the Air Force is on duty or is a patient. (d) When he is a member of a body of the regular Army acting in an emergency with a body of the Indian Navy or the Air Force and an order in wiring is made by the officers commanding the bodies concerned stating that an emergency exists and that it is necessary for officers of the Indian Navy or the Air Force to exercise command over persons subject to the Act. A copy of every such order shall forthwith be sent to the Central government. (e) When he is serving in any place in which or with any body of the regular Army with which, there is present any officer of the Indian Navy or the Air Force and the Central Government has by special order declared that it is necessary for officers of the Indian Navy or the Air Force to exercise command over persons subject to the Act in that place or with that body of the regular Army.",
+  "clauses": [
+    {
+      "address": "r188(a)",
+      "kind": "clause",
+      "label_as_printed": "(a)",
+      "level": 2,
+      "rel_start": 245,
+      "rel_end": 379,
+      "source_char_start": 361493,
+      "source_char_end": 361627,
+      "text_normalised": "(a) When he a member of a body of the regular Army, acting with a body of the Indian Navy or the Air Force which is on active service;",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r188(b)",
+      "kind": "clause",
+      "label_as_printed": "(b)",
+      "level": 2,
+      "rel_start": 394,
+      "rel_end": 488,
+      "source_char_start": 361642,
+      "source_char_end": 361736,
+      "text_normalised": "(b) When he is being conveyed on any vessel or aircraft employed as a transport or troop ship.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r188(c)",
+      "kind": "clause",
+      "label_as_printed": "(c)",
+      "level": 2,
+      "rel_start": 490,
+      "rel_end": 644,
+      "source_char_start": 361738,
+      "source_char_end": 361892,
+      "text_normalised": "(c) When a serving in or is a patient in any hospital or medical unit in which any officer of the Indian Navy or the Air Force is on duty or is a patient.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r188(d)",
+      "kind": "clause",
+      "label_as_printed": "(d)",
+      "level": 2,
+      "rel_start": 646,
+      "rel_end": 1089,
+      "source_char_start": 361894,
+      "source_char_end": 362337,
+      "text_normalised": "(d) When he is a member of a body of the regular Army acting in an emergency with a body of the Indian Navy or the Air Force and an order in wiring is made by the officers commanding the bodies concerned stating that an emergency exists and that it is necessary for officers of the Indian Navy or the Air Force to exercise command over persons subject to the Act. A copy of every such order shall forthwith be sent to the Central government.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r188(e)",
+      "kind": "clause",
+      "label_as_printed": "(e)",
+      "level": 2,
+      "rel_start": 1091,
+      "rel_end": 1481,
+      "source_char_start": 362339,
+      "source_char_end": 362729,
+      "text_normalised": "(e) When he is serving in any place in which or with any body of the regular Army with which, there is present any officer of the Indian Navy or the Air Force and the Central Government has by special order declared that it is necessary for officers of the Indian Navy or the Air Force to exercise command over persons subject to the Act in that place or with that body of the regular Army.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 207,
+  "page_end": 208,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "For active service see AA.ss. 3 (i) and 9.",
+      "page": 208,
+      "caption_printed": true,
+      "source_char_start": 362741,
+      "source_char_end": 362783,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "For the declaration made, by the Central Government under clause (e) see\nGovernment of India, Ministry of Defence, SRO No 34 dated 19 Jan 63.",
+      "page": 208,
+      "caption_printed": true,
+      "source_char_start": 362788,
+      "source_char_end": 362929,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": null,
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 361248,
+    "text_char_end": 362729,
+    "unit_char_start": 361191,
+    "unit_char_end": 362929,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r97",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "97",
+  "number_as_printed": "97.",
+  "heading": "Requirements for appearance of counsel.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 104,
+  "text": "(1)\nAn accused person intending to be represented by a counsel shall give to his\ncommanding officer or to the convening officer the earliest practicable notice of such\nintention and, if no sufficient notice has been given, the court may, if it thinks fit, on the\napplication of the prosecutor, adjourn to enable him to obtain a counsel on behalf of the\nprosecutor at the trial.\n\n(2)\nIf the convening officer so directs, counsel may appear on behalf of the prosecutor,\nbut in that case, unless the notice referred to in sub-rule (1)  has been given by the accused,\n\n[[page 142]]\nnotice of the direction for counsel to appear shall be given to the accused at such time (not\nin any case less than seven days) before the trial, as would, in the opinion of the court, have\nenabled the accused to obtain counsel to assist him at the trial.\n\n(3)\nThe counsel, who appears before a court-martial on behalf of the prosecutor or\naccused, shall have the same right as the prosecutor or accused for whom he appears, to\ncall, and orally examine, cross-examine, and re-examine witnesses, to make an objection or\nstatement, to address the court, to put in any plea, and to inspect the proceedings, and shall\nhave the right otherwise to act in the course of the trial in the place of the person on whose\nbehalf he appears, and he shall comply with these rules as if he were that person and in such\ncase that person shall not have the right himself to do any of the aforesaid matters except as\nregards the statement allowed by clause (a)  of sub-rule (2) of rule 58 and clause (b) of rule\n59 or except so far as the court permits him so to do.\n\n(4)\nWhen counsel appears on behalf of the prosecutor, the prosecutor, if called as a\nwitness, may be examined and re-examined as any other witness and sub-rule (5) and (6) of\nrule 56 shall not apply.",
+  "record_source": "compilation",
+  "text_normalised": "(1) An accused person intending to be represented by a counsel shall give to his commanding officer or to the convening officer the earliest practicable notice of such intention and, if no sufficient notice has been given, the court may, if it thinks fit, on the application of the prosecutor, adjourn to enable him to obtain a counsel on behalf of the prosecutor at the trial. (2) If the convening officer so directs, counsel may appear on behalf of the prosecutor, but in that case, unless the notice referred to in sub-rule (1) has been given by the accused, notice of the direction for counsel to appear shall be given to the accused at such time (not in any case less than seven days) before the trial, as would, in the opinion of the court, have enabled the accused to obtain counsel to assist him at the trial. (3) The counsel, who appears before a court-martial on behalf of the prosecutor or accused, shall have the same right as the prosecutor or accused for whom he appears, to call, and orally examine, cross-examine, and re-examine witnesses, to make an objection or statement, to address the court, to put in any plea, and to inspect the proceedings, and shall have the right otherwise to act in the course of the trial in the place of the person on whose behalf he appears, and he shall comply with these rules as if he were that person and in such case that person shall not have the right himself to do any of the aforesaid matters except as regards the statement allowed by clause (a) of sub-rule (2) of rule 58 and clause (b) of rule 59 or except so far as the court permits him so to do. (4) When counsel appears on behalf of the prosecutor, the prosecutor, if called as a witness, may be examined and re-examined as any other witness and sub-rule (5) and (6) of rule 56 shall not apply.",
+  "clauses": [
+    {
+      "address": "r97(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 377,
+      "source_char_start": 248121,
+      "source_char_end": 248498,
+      "text_normalised": "(1) An accused person intending to be represented by a counsel shall give to his commanding officer or to the convening officer the earliest practicable notice of such intention and, if no sufficient notice has been given, the court may, if it thinks fit, on the application of the prosecutor, adjourn to enable him to obtain a counsel on behalf of the prosecutor at the trial.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r97(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 379,
+      "rel_end": 833,
+      "source_char_start": 248500,
+      "source_char_end": 248954,
+      "text_normalised": "(2) If the convening officer so directs, counsel may appear on behalf of the prosecutor, but in that case, unless the notice referred to in sub-rule (1) has been given by the accused, notice of the direction for counsel to appear shall be given to the accused at such time (not in any case less than seven days) before the trial, as would, in the opinion of the court, have enabled the accused to obtain counsel to assist him at the trial.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r97(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 835,
+      "rel_end": 1625,
+      "source_char_start": 248956,
+      "source_char_end": 249746,
+      "text_normalised": "(3) The counsel, who appears before a court-martial on behalf of the prosecutor or accused, shall have the same right as the prosecutor or accused for whom he appears, to call, and orally examine, cross-examine, and re-examine witnesses, to make an objection or statement, to address the court, to put in any plea, and to inspect the proceedings, and shall have the right otherwise to act in the course of the trial in the place of the person on whose behalf he appears, and he shall comply with these rules as if he were that person and in such case that person shall not have the right himself to do any of the aforesaid matters except as regards the statement allowed by clause (a) of sub-rule (2) of rule 58 and clause (b) of rule 59 or except so far as the court permits him so to do.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r97(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 1627,
+      "rel_end": 1826,
+      "source_char_start": 249748,
+      "source_char_end": 249947,
+      "text_normalised": "(4) When counsel appears on behalf of the prosecutor, the prosecutor, if called as a witness, may be examined and re-examined as any other witness and sub-rule (5) and (6) of rule 56 shall not apply.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 141,
+  "page_end": 142,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": null,
+      "text": "When the convening officer intends to appoint or apply for the services of an officer\nof the JAG’s Department or an officer holding legal qualifications to act as prosecutor, similar\nnotice should be given to the accused to enable him, if he so desires, to obtain counsel to\nrepresent him at the trial.",
+      "page": 142,
+      "caption_printed": true,
+      "source_char_start": 249955,
+      "source_char_end": 250257,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Defending Officer, Friend of Accused and Counsel"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 248121,
+    "text_char_end": 249947,
+    "unit_char_start": 248076,
+    "unit_char_end": 250257,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

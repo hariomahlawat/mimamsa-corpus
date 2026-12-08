@@ -1,0 +1,99 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r192",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "192",
+  "number_as_printed": "192.",
+  "heading": "Prescribed extend of Punishment under Section 80.",
+  "chapter": {
+    "number": "VII",
+    "title": "PRRECRIBED OFFICERS, AUTHORITIES AND OTHER MATTERS"
+  },
+  "order": 202,
+  "text": "Subject to the other provisions of the\nAct, a commanding officer or other officer as is specified under section 80, may -\n\n(i)\nif not below field rank, award punishments specified in section 80 to the full extent;\n\n(ii)\nif below field rank, award imprisonment and detention upto seven days and other\npunishments to the full extent.  An officer having power not less than an officer\ncommanding a division may, however, empower such officer to award imprisonment and\ndetention to the full extent.",
+  "record_source": "compilation",
+  "text_normalised": "Subject to the other provisions of the Act, a commanding officer or other officer as is specified under section 80, may - (i) if not below field rank, award punishments specified in section 80 to the full extent; (ii) if below field rank, award imprisonment and detention upto seven days and other punishments to the full extent. An officer having power not less than an officer commanding a division may, however, empower such officer to award imprisonment and detention to the full extent.",
+  "clauses": [
+    {
+      "address": "r192(i)",
+      "kind": "clause",
+      "label_as_printed": "(i)",
+      "level": 2,
+      "rel_start": 123,
+      "rel_end": 213,
+      "source_char_start": 364002,
+      "source_char_end": 364092,
+      "text_normalised": "(i) if not below field rank, award punishments specified in section 80 to the full extent;",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r192(ii)",
+      "kind": "clause",
+      "label_as_printed": "(ii)",
+      "level": 2,
+      "rel_start": 215,
+      "rel_end": 494,
+      "source_char_start": 364094,
+      "source_char_end": 364373,
+      "text_normalised": "(ii) if below field rank, award imprisonment and detention upto seven days and other punishments to the full extent. An officer having power not less than an officer commanding a division may, however, empower such officer to award imprisonment and detention to the full extent.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 209,
+  "page_end": 209,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": null,
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 363879,
+    "text_char_end": 364373,
+    "unit_char_start": 363822,
+    "unit_char_end": 364373,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

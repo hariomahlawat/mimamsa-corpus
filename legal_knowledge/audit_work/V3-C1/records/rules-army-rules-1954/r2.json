@@ -1,0 +1,192 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r2",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "2",
+  "number_as_printed": "2.",
+  "heading": "Definition.",
+  "chapter": {
+    "number": "I",
+    "title": "PRELIMINARY"
+  },
+  "order": 2,
+  "text": "In these rules, unless the context otherwise requires, -\n\n(a)\n“the Act” means the Army Act, 1950 (XL VI of 1950);\n\n(b)\n“Appendix” means an appendix set forth in these rules;\n\n(c)\n“Field Officer” includes an officer, not being a general officer, of any rank (including\nbrevet rank) above the rank of Captain;\n\n(Authority: SRO 188 of 4 Jun 1979)\n\n[[page 2]]\n(d)\n“proper military authority”, when used in relation to any power, duty, act or matter,\nsuch military authority as, in pursuance of these rules or the regulations made under the Act\nor the usages of the service, exercises or performs that power or duty or is concerned with\nthe act or matter;\n\n(di)\n“reckonable commissioned service” means service from the date of\npermanent commission, or the date of seniority for promotion fixed on\ngrant of the commission including any ante date for seniority granted under\nthe rules in force on grant of commission ;\n\nProvided that periods of service forfeited by sentence of court-martial by summary\naward under the Act and periods of absence without leave, shall be excluded but\nperiods during which furlough rates of pay are drawn and periods of capacity on\nprisoners of war rates of pay shall be included.\n\n(Authority: SRO 188 of 4 Jun 1979)\n\n(d)\n“Section” means a section of the Act.\n\n(e)\nall words and expressions used in these rules and not defined, but defined in the Act\nshall have the same meanings as in the Act.",
+  "record_source": "compilation",
+  "text_normalised": "In these rules, unless the context otherwise requires, - (a) “the Act” means the Army Act, 1950 (XL VI of 1950); (b) “Appendix” means an appendix set forth in these rules; (c) “Field Officer” includes an officer, not being a general officer, of any rank (including brevet rank) above the rank of Captain; (Authority: SRO 188 of 4 Jun 1979) (d) “proper military authority”, when used in relation to any power, duty, act or matter, such military authority as, in pursuance of these rules or the regulations made under the Act or the usages of the service, exercises or performs that power or duty or is concerned with the act or matter; (di) “reckonable commissioned service” means service from the date of permanent commission, or the date of seniority for promotion fixed on grant of the commission including any ante date for seniority granted under the rules in force on grant of commission ; Provided that periods of service forfeited by sentence of court-martial by summary award under the Act and periods of absence without leave, shall be excluded but periods during which furlough rates of pay are drawn and periods of capacity on prisoners of war rates of pay shall be included. (Authority: SRO 188 of 4 Jun 1979) (d) “Section” means a section of the Act. (e) all words and expressions used in these rules and not defined, but defined in the Act shall have the same meanings as in the Act.",
+  "clauses": [
+    {
+      "address": "r2(a)",
+      "kind": "clause",
+      "label_as_printed": "(a)",
+      "level": 2,
+      "rel_start": 58,
+      "rel_end": 113,
+      "source_char_start": 758,
+      "source_char_end": 813,
+      "text_normalised": "(a) “the Act” means the Army Act, 1950 (XL VI of 1950);",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r2(b)",
+      "kind": "clause",
+      "label_as_printed": "(b)",
+      "level": 2,
+      "rel_start": 115,
+      "rel_end": 173,
+      "source_char_start": 815,
+      "source_char_end": 873,
+      "text_normalised": "(b) “Appendix” means an appendix set forth in these rules;",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r2(c)",
+      "kind": "clause",
+      "label_as_printed": "(c)",
+      "level": 2,
+      "rel_start": 175,
+      "rel_end": 343,
+      "source_char_start": 875,
+      "source_char_end": 1043,
+      "text_normalised": "(c) “Field Officer” includes an officer, not being a general officer, of any rank (including brevet rank) above the rank of Captain; (Authority: SRO 188 of 4 Jun 1979)",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r2(d)",
+      "kind": "clause",
+      "label_as_printed": "(d)",
+      "level": 2,
+      "rel_start": 356,
+      "rel_end": 650,
+      "source_char_start": 1056,
+      "source_char_end": 1350,
+      "text_normalised": "(d) “proper military authority”, when used in relation to any power, duty, act or matter, such military authority as, in pursuance of these rules or the regulations made under the Act or the usages of the service, exercises or performs that power or duty or is concerned with the act or matter;",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r2(di)",
+      "kind": "clause",
+      "label_as_printed": "(di)",
+      "level": 2,
+      "rel_start": 652,
+      "rel_end": 1418,
+      "source_char_start": 1352,
+      "source_char_end": 2118,
+      "text_normalised": "(di) “reckonable commissioned service” means service from the date of permanent commission, or the date of seniority for promotion fixed on grant of the commission including any ante date for seniority granted under the rules in force on grant of commission ; Provided that periods of service forfeited by sentence of court-martial by summary award under the Act and periods of absence without leave, shall be excluded but periods during which furlough rates of pay are drawn and periods of capacity on prisoners of war rates of pay shall be included. (Authority: SRO 188 of 4 Jun 1979) (d) “Section” means a section of the Act. (e) all words and expressions used in these rules and not defined, but defined in the Act shall have the same meanings as in the Act.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r2(di)-proviso-1",
+      "kind": "proviso",
+      "label_as_printed": "Provided",
+      "level": 3,
+      "rel_start": 913,
+      "rel_end": 1418,
+      "source_char_start": 1613,
+      "source_char_end": 2118,
+      "text_normalised": "Provided that periods of service forfeited by sentence of court-martial by summary award under the Act and periods of absence without leave, shall be excluded but periods during which furlough rates of pay are drawn and periods of capacity on prisoners of war rates of pay shall be included. (Authority: SRO 188 of 4 Jun 1979) (d) “Section” means a section of the Act. (e) all words and expressions used in these rules and not defined, but defined in the Act shall have the same meanings as in the Act.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r2(di)-proviso-1(d)",
+      "kind": "clause",
+      "label_as_printed": "(d)",
+      "level": 4,
+      "rel_start": 1242,
+      "rel_end": 1283,
+      "source_char_start": 1942,
+      "source_char_end": 1983,
+      "text_normalised": "(d) “Section” means a section of the Act.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r2(di)-proviso-1(e)",
+      "kind": "clause",
+      "label_as_printed": "(e)",
+      "level": 4,
+      "rel_start": 1285,
+      "rel_end": 1418,
+      "source_char_start": 1985,
+      "source_char_end": 2118,
+      "text_normalised": "(e) all words and expressions used in these rules and not defined, but defined in the Act shall have the same meanings as in the Act.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 1,
+  "page_end": 2,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [
+    {
+      "action": "authority_cited",
+      "by_ref_raw": "SRO 188 of 4 Jun 1979",
+      "by_doc_id": null,
+      "effective_date": null,
+      "effective_date_raw": null,
+      "footnote_text": "(Authority: SRO 188 of 4 Jun 1979)\n\n",
+      "confidence": "extracted",
+      "origin": "inline"
+    },
+    {
+      "action": "authority_cited",
+      "by_ref_raw": "SRO 188 of 4 Jun 1979",
+      "by_doc_id": null,
+      "effective_date": null,
+      "effective_date_raw": null,
+      "footnote_text": "(Authority: SRO 188 of 4 Jun 1979)\n\n",
+      "confidence": "extracted",
+      "origin": "inline"
+    }
+  ],
+  "explanatory_notes": [],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": null,
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 700,
+    "text_char_end": 2118,
+    "unit_char_start": 684,
+    "unit_char_end": 2118,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

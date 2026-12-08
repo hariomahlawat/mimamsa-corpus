@@ -1,0 +1,190 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r89",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "89",
+  "number_as_printed": "89.",
+  "heading": "Swearing of court to try several accused persons.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 96,
+  "text": "(1)\nA court may  be sworn or affirmed at one time to try any number of accused persons\nthen present before it, whether those persons are to be tried collectively or separately, and\neach accused person shall have power to object to the members of the court, and shall be\nasked separately whether he objects to any member.\n\n(2)\nIn the case of several accused persons to be tried separately, the court, upon one of\nthose persons objecting to a member, may, according as it thinks fit, proceed to determine\nthat objection or postpone the case of that person and swear or affirm the members of the\ncourt for the trial of the others alone.\n\n(3)\nIn the case of several accused persons to be tried separately, the court when sworn\nor affirmed, shall proceed with one case postponing the other cases, and taking them\nafterwards in succession.\n\n(4)\nWhere several accused persons are tried separately by the same court upon charges\narising out of the same transaction, the court may, if it considers it to be desirable in the\ninterest of justice, postpone consideration of any sentence to be awarded to any one or\nmore of such accused persons until the trials of all such accused persons have been\ncompleted.",
+  "record_source": "compilation",
+  "text_normalised": "(1) A court may be sworn or affirmed at one time to try any number of accused persons then present before it, whether those persons are to be tried collectively or separately, and each accused person shall have power to object to the members of the court, and shall be asked separately whether he objects to any member. (2) In the case of several accused persons to be tried separately, the court, upon one of those persons objecting to a member, may, according as it thinks fit, proceed to determine that objection or postpone the case of that person and swear or affirm the members of the court for the trial of the others alone. (3) In the case of several accused persons to be tried separately, the court when sworn or affirmed, shall proceed with one case postponing the other cases, and taking them afterwards in succession. (4) Where several accused persons are tried separately by the same court upon charges arising out of the same transaction, the court may, if it considers it to be desirable in the interest of justice, postpone consideration of any sentence to be awarded to any one or more of such accused persons until the trials of all such accused persons have been completed.",
+  "clauses": [
+    {
+      "address": "r89(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 320,
+      "source_char_start": 233075,
+      "source_char_end": 233395,
+      "text_normalised": "(1) A court may be sworn or affirmed at one time to try any number of accused persons then present before it, whether those persons are to be tried collectively or separately, and each accused person shall have power to object to the members of the court, and shall be asked separately whether he objects to any member.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r89(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 322,
+      "rel_end": 633,
+      "source_char_start": 233397,
+      "source_char_end": 233708,
+      "text_normalised": "(2) In the case of several accused persons to be tried separately, the court, upon one of those persons objecting to a member, may, according as it thinks fit, proceed to determine that objection or postpone the case of that person and swear or affirm the members of the court for the trial of the others alone.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r89(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 635,
+      "rel_end": 833,
+      "source_char_start": 233710,
+      "source_char_end": 233908,
+      "text_normalised": "(3) In the case of several accused persons to be tried separately, the court when sworn or affirmed, shall proceed with one case postponing the other cases, and taking them afterwards in succession.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r89(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 835,
+      "rel_end": 1197,
+      "source_char_start": 233910,
+      "source_char_end": 234272,
+      "text_normalised": "(4) Where several accused persons are tried separately by the same court upon charges arising out of the same transaction, the court may, if it considers it to be desirable in the interest of justice, postpone consideration of any sentence to be awarded to any one or more of such accused persons until the trials of all such accused persons have been completed.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 133,
+  "page_end": 135,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "Notwithstanding that, under this rule, the members of the court, are sworn only\nonce to try the persons before them, they will constitute a separate court for the trial of\neach case, and the swearing of the court will be mentioned in the proceedings of each case.",
+      "page": 134,
+      "caption_printed": true,
+      "source_char_start": 234285,
+      "source_char_end": 234548,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "When, in consequence of an objection raised by one or several persons jointly\ncharged, a new officer serves, the other accused persons, who had previously raised no\nobjection to the members of the court, will have the right to object to the new officer.",
+      "page": 134,
+      "caption_printed": true,
+      "source_char_start": 234553,
+      "source_char_end": 234806,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "Where two or more accused persons are tried separately by the same court and the\nobjection of one accused to a member is allowed, that member must still sit as a member of\nthe court for the trial of the accused who did not object to be tried by him.",
+      "page": 134,
+      "caption_printed": true,
+      "source_char_start": 234811,
+      "source_char_end": 235060,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "The finding and sentence (except where the court decides to act under sub-rule (4)\nmust be arrived at before the next case is tried.",
+      "page": 135,
+      "caption_printed": true,
+      "source_char_start": 235078,
+      "source_char_end": 235210,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "It is very desirable that the court should, where several persons are separately tried\nand convicted in respect of the same transaction, be in a position to apportion the proper\nsentences to be awarded to all the accused persons.",
+      "page": 135,
+      "caption_printed": true,
+      "source_char_start": 235215,
+      "source_char_end": 235444,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "6",
+      "text": "In as much as a sentence of imprisonment will under AA. s. 167 commence upon the\nday upon which it is eventually signed, the court, in awarding sentence, should take into\nconsideration in favour of an accused person any postponement of sentence which has been\noccasioned through the operation of sub-rule (4).",
+      "page": 135,
+      "caption_printed": true,
+      "source_char_start": 235449,
+      "source_char_end": 235758,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Proceedings of General and District Court-Martial"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 233075,
+    "text_char_end": 234272,
+    "unit_char_start": 233007,
+    "unit_char_end": 235758,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

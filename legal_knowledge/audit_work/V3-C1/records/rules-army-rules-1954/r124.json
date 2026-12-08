@@ -1,0 +1,141 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r124",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "124",
+  "number_as_printed": "124.",
+  "heading": "Sentence.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 131,
+  "text": "The court shall award one sentence in respect of all the offences of which the\naccused is found guilty.",
+  "record_source": "compilation",
+  "text_normalised": "The court shall award one sentence in respect of all the offences of which the accused is found guilty.",
+  "clauses": [],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 159,
+  "page_end": 160,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "See notes to AR 65.",
+      "page": 159,
+      "caption_printed": true,
+      "source_char_start": 279285,
+      "source_char_end": 279304,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "Sentences, unless for one year exactly, should, if for one month or upwards be\nrecorded in months.  Sentences consisting partly of months and partly of days should be\nrecorded in months and days.  A month means a calendar month.",
+      "page": 160,
+      "caption_printed": true,
+      "source_char_start": 279322,
+      "source_char_end": 279550,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "When a SCM awards a sentence of imprisonment f a period not exceeding three\nmonths, to which no sentence of dismissal is added, the court should enter a direction,\nwhich should form part of the sentence, that the imprisonment will be carried out by\nconfinement in military custody (AA.s. 169(3)).  Unless such a direction is given, the offender\nhas to be committed to a civil prison, which is most undesirable in the case of a person who\nis to return to duty after undergoing his punishment.  On active service, however, the officer\ncommanding the forces in the field can, under, AA.s. 169 (4), appoint places in which\nsentence of imprisonment of any length may be carried out.",
+      "page": 160,
+      "caption_printed": true,
+      "source_char_start": 279555,
+      "source_char_end": 280232,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "For the date of sentence of dismissal awarded by a court-martial takes effect, see AR\n168.  Sentences of imprisonment combined with dismissal should, as a rule, be carried out\nby confinement in a civil prison.",
+      "page": 160,
+      "caption_printed": true,
+      "source_char_start": 280237,
+      "source_char_end": 280446,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "Sentences of simple imprisonment are inexpedient and inconvenient of execution.",
+      "page": 160,
+      "caption_printed": true,
+      "source_char_start": 280451,
+      "source_char_end": 280530,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "6",
+      "text": "As to suspension of sentences of imprisonment, see AA.s. 182 and notes thereto.",
+      "page": 160,
+      "caption_printed": true,
+      "source_char_start": 280535,
+      "source_char_end": 280614,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 3 – SUMMARY COURTS-MARTIAL",
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 279170,
+    "text_char_end": 279273,
+    "unit_char_start": 279153,
+    "unit_char_end": 280614,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

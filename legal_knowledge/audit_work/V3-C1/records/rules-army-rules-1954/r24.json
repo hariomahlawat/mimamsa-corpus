@@ -1,0 +1,202 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r24",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "24",
+  "number_as_printed": "24.",
+  "heading": "Remand of accused.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 29,
+  "text": "(1)\nThe evidence and statement (if any) taken down in writing in pursuance of rule 23\n(hereinafter referred to as the “summary of evidence”), shall be considered by the\ncommanding officer, who thereupon shall either -\n\n(a)\nremand the accused for trial by a court-martial: or\n\n(b)\nrefer to case to the proper superior military authority; or\n\n(c)\nif he thinks it desirable, re-hear the case and either dismiss the charge or\ndispose o\nof it summarily.\n\n(2)\nIf the accused is remanded for trial by a court-martial, the commanding officer shall\nwithout unnecessary delay either assemble a summary court martial (after referring to the\nofficer empowered to convene a district court-martial or on active service a summary\ngeneral court-martial when such reference is necessary or apply to the proper military\nauthority to convene a court-martial, as the case may require.",
+  "record_source": "compilation",
+  "text_normalised": "(1) The evidence and statement (if any) taken down in writing in pursuance of rule 23 (hereinafter referred to as the “summary of evidence”), shall be considered by the commanding officer, who thereupon shall either - (a) remand the accused for trial by a court-martial: or (b) refer to case to the proper superior military authority; or (c) if he thinks it desirable, re-hear the case and either dismiss the charge or dispose o of it summarily. (2) If the accused is remanded for trial by a court-martial, the commanding officer shall without unnecessary delay either assemble a summary court martial (after referring to the officer empowered to convene a district court-martial or on active service a summary general court-martial when such reference is necessary or apply to the proper military authority to convene a court-martial, as the case may require.",
+  "clauses": [
+    {
+      "address": "r24(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 448,
+      "source_char_start": 64973,
+      "source_char_end": 65421,
+      "text_normalised": "(1) The evidence and statement (if any) taken down in writing in pursuance of rule 23 (hereinafter referred to as the “summary of evidence”), shall be considered by the commanding officer, who thereupon shall either - (a) remand the accused for trial by a court-martial: or (b) refer to case to the proper superior military authority; or (c) if he thinks it desirable, re-hear the case and either dismiss the charge or dispose o of it summarily.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r24(1)(a)",
+      "kind": "clause",
+      "label_as_printed": "(a)",
+      "level": 2,
+      "rel_start": 219,
+      "rel_end": 274,
+      "source_char_start": 65192,
+      "source_char_end": 65247,
+      "text_normalised": "(a) remand the accused for trial by a court-martial: or",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r24(1)(b)",
+      "kind": "clause",
+      "label_as_printed": "(b)",
+      "level": 2,
+      "rel_start": 276,
+      "rel_end": 339,
+      "source_char_start": 65249,
+      "source_char_end": 65312,
+      "text_normalised": "(b) refer to case to the proper superior military authority; or",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r24(1)(c)",
+      "kind": "clause",
+      "label_as_printed": "(c)",
+      "level": 2,
+      "rel_start": 341,
+      "rel_end": 448,
+      "source_char_start": 65314,
+      "source_char_end": 65421,
+      "text_normalised": "(c) if he thinks it desirable, re-hear the case and either dismiss the charge or dispose o of it summarily.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r24(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 450,
+      "rel_end": 864,
+      "source_char_start": 65423,
+      "source_char_end": 65837,
+      "text_normalised": "(2) If the accused is remanded for trial by a court-martial, the commanding officer shall without unnecessary delay either assemble a summary court martial (after referring to the officer empowered to convene a district court-martial or on active service a summary general court-martial when such reference is necessary or apply to the proper military authority to convene a court-martial, as the case may require.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 44,
+  "page_end": 45,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "For memoranda for the guidance of COs see pages 433 to 434.",
+      "page": 44,
+      "caption_printed": true,
+      "source_char_start": 65849,
+      "source_char_end": 65908,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "For power to dispense with this rule, see AR 36.",
+      "page": 45,
+      "caption_printed": true,
+      "source_char_start": 65925,
+      "source_char_end": 65973,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "The evidence in the summary may not correspond with that given at the original\ninvestigation and the case may appear in a new aspect.  The CO may, therefore, decide to re-\nhear the case, and, if he thinks fit, dispose it of summarily or try it by SCM, if he has\njurisdiction to do so.  He can dismiss the case on re-hearing it.",
+      "page": 45,
+      "caption_printed": true,
+      "source_char_start": 65978,
+      "source_char_end": 66305,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "Where precise information as to the locality of the offence is likely to be of use in\nunderstanding a case, a plan drawn to scale should accompany a summary of evidence\nsubmitted to superior authority.  If it is considered necessary that matters of evidence\nshould be shown on this plan, (e.g., place where the body was found in a murder case, or\nposition of accused or a witness) the plan should be in duplicate, and these matters should\nonly appear on one copy, if the plan is subsequently produced at the trial, the unmarked\ncopy will be used, being put in and sworn/affirmed to by the person who made it.  These\nmatters of evidence will then (if necessary) be marked on it, in accordance with the evidence\ngiven at the trial, and a note to that effect made in the proceedings.",
+      "page": 45,
+      "caption_printed": true,
+      "source_char_start": 66310,
+      "source_char_end": 67090,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "Vernacular documents attached to a summary of evidence should be accompanied\nby a translation in English.",
+      "page": 45,
+      "caption_printed": true,
+      "source_char_start": 67095,
+      "source_char_end": 67200,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "6",
+      "text": "The delay in assembling a SCM should be avoided. The accused should be warned\nfor trial at least 96 hours before hand, except on active service when he should be so\nwarned at least 24 hours before the trial commences,  See AR 34 and notes thereto.",
+      "page": 45,
+      "caption_printed": true,
+      "source_char_start": 67205,
+      "source_char_end": 67452,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION I – INVESTIGATION OF CHARGES AND REMAND FOR TRIAL",
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 64973,
+    "text_char_end": 65837,
+    "unit_char_start": 64949,
+    "unit_char_end": 67452,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

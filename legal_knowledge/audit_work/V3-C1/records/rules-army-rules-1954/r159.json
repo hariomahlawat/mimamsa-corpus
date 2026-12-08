@@ -1,0 +1,133 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r159",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "159",
+  "number_as_printed": "159.",
+  "heading": "Defence.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 167,
+  "text": "(1)\nThe accused shall be asked what he has to say in his defence, and shall be allowed to\nmake his defence.  He may be allowed to have any person to assist him during the trial.\n\n(2)\nThe court or  the judge-advocate, if any, may question the accused on the case for\nthe purpose of enabling him to explain any circumstances appearing in his statement or in\nthe evidence against him.  The accused shall not render himself liable to punishment by\nrefusing to answer such questions, or by giving answers to them which he knows not be\ntrue.",
+  "record_source": "compilation",
+  "text_normalised": "(1) The accused shall be asked what he has to say in his defence, and shall be allowed to make his defence. He may be allowed to have any person to assist him during the trial. (2) The court or the judge-advocate, if any, may question the accused on the case for the purpose of enabling him to explain any circumstances appearing in his statement or in the evidence against him. The accused shall not render himself liable to punishment by refusing to answer such questions, or by giving answers to them which he knows not be true.",
+  "clauses": [
+    {
+      "address": "r159(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 177,
+      "source_char_start": 327222,
+      "source_char_end": 327399,
+      "text_normalised": "(1) The accused shall be asked what he has to say in his defence, and shall be allowed to make his defence. He may be allowed to have any person to assist him during the trial.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r159(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 179,
+      "rel_end": 535,
+      "source_char_start": 327401,
+      "source_char_end": 327757,
+      "text_normalised": "(2) The court or the judge-advocate, if any, may question the accused on the case for the purpose of enabling him to explain any circumstances appearing in his statement or in the evidence against him. The accused shall not render himself liable to punishment by refusing to answer such questions, or by giving answers to them which he knows not be true.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 185,
+  "page_end": 185,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "See note to AR 158.",
+      "page": 185,
+      "caption_printed": true,
+      "source_char_start": 327769,
+      "source_char_end": 327788,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "As to rights of the accused to prepare his defence, see AR 33 which by AR 164 is\napplied, so far as practicable, to a SGCM.",
+      "page": 185,
+      "caption_printed": true,
+      "source_char_start": 327793,
+      "source_char_end": 327916,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "See ARs 95 to 101.  If the person assisting is an officer subject to AA or a counsel (see\nAR 10(2)), he may be allowed full privileges of address, etc.",
+      "page": 185,
+      "caption_printed": true,
+      "source_char_start": 327921,
+      "source_char_end": 328072,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 4 – GENERAL PROVISIONS",
+    "heading": "Offences of witnesses and others"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 327222,
+    "text_char_end": 327757,
+    "unit_char_start": 327207,
+    "unit_char_end": 328072,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

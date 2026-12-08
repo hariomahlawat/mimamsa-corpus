@@ -1,0 +1,135 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r80",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "80",
+  "number_as_printed": "80.",
+  "heading": "Sitting in closed court.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 86,
+  "text": "(1)\nA court-martial, where it is so directed by these rules, and may in any other case on\nany deliberation amongst the members, sit in closed court.\n\n(2)\nNo person shall be present in closed court except the members of the court, the\njudge-advocate (if nay) and any officers under jurisdiction.\n\n[[page 126]]\n(3)\nFor the purpose of giving effect to the foregoing provisions of this rule, the court-\nmartial may either retire or cause the place where they sit to be cleared of all other persons\nnot entitled to be present.\n\n(4)\nExcept as hereinbefore mentioned all proceedings, including the view of any place,\nshall be in open court and in the presence of the accused subject to sub-rule (5).\n\n(5)\nThe court shall have the power to exclude from the court any witness who has yet to\ngive evidence or any other person, other than the accused, who interferes with its\nproceedings.",
+  "record_source": "compilation",
+  "text_normalised": "(1) A court-martial, where it is so directed by these rules, and may in any other case on any deliberation amongst the members, sit in closed court. (2) No person shall be present in closed court except the members of the court, the judge-advocate (if nay) and any officers under jurisdiction. (3) For the purpose of giving effect to the foregoing provisions of this rule, the court-martial may either retire or cause the place where they sit to be cleared of all other persons not entitled to be present. (4) Except as hereinbefore mentioned all proceedings, including the view of any place, shall be in open court and in the presence of the accused subject to sub-rule (5). (5) The court shall have the power to exclude from the court any witness who has yet to give evidence or any other person, other than the accused, who interferes with its proceedings.",
+  "clauses": [
+    {
+      "address": "r80(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 148,
+      "source_char_start": 219786,
+      "source_char_end": 219934,
+      "text_normalised": "(1) A court-martial, where it is so directed by these rules, and may in any other case on any deliberation amongst the members, sit in closed court.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r80(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 150,
+      "rel_end": 294,
+      "source_char_start": 219936,
+      "source_char_end": 220080,
+      "text_normalised": "(2) No person shall be present in closed court except the members of the court, the judge-advocate (if nay) and any officers under jurisdiction.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r80(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 309,
+      "rel_end": 521,
+      "source_char_start": 220095,
+      "source_char_end": 220307,
+      "text_normalised": "(3) For the purpose of giving effect to the foregoing provisions of this rule, the court-martial may either retire or cause the place where they sit to be cleared of all other persons not entitled to be present.",
+      "hyphen_joins": 1
+    },
+    {
+      "address": "r80(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 523,
+      "rel_end": 692,
+      "source_char_start": 220309,
+      "source_char_end": 220478,
+      "text_normalised": "(4) Except as hereinbefore mentioned all proceedings, including the view of any place, shall be in open court and in the presence of the accused subject to sub-rule (5).",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r80(5)",
+      "kind": "subrule",
+      "label_as_printed": "(5)",
+      "level": 1,
+      "rel_start": 694,
+      "rel_end": 877,
+      "source_char_start": 220480,
+      "source_char_end": 220663,
+      "text_normalised": "(5) The court shall have the power to exclude from the court any witness who has yet to give evidence or any other person, other than the accused, who interferes with its proceedings.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 125,
+  "page_end": 126,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Proceedings of General and District Court-Martial"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 219786,
+    "text_char_end": 220663,
+    "unit_char_start": 219756,
+    "unit_char_end": 220663,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

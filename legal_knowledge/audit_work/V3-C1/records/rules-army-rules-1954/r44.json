@@ -1,0 +1,292 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r44",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "44",
+  "number_as_printed": "44.",
+  "heading": "Proceedings for challenges of members of court.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 49,
+  "text": "The order convening the court and the\nnames of the presiding officer and the members of the court shall then be read over to the accused\nand he shall be asked, as required by section 130, whether he has any objection to being tried by any\nofficer sitting on the court.  Any such objection shall be disposed of in accordance with the\nprovisions of the aforesaid section :\n\nProvided that –\n\n(a)\nthe accused shall state the names of all the officers constituting the court in respect\nof whom he has objection, before any objection is disposed of,\n\n(b)\nthe accused may call any person to give evidence in support of his objection and\nsuch person may be questioned by the accused and by the court.\n\n(c)\nif more than one officer is objected to, the objection to each officer shall be\ndisposed of separately, and the objection in respect of the officers of the lowest in rank shall\nbe disposed of first; and on an objection to an officer, the remaining officers of the court\nshall, in the absence of the challenged officer, vote  on the disposal of such objection,\nnotwithstanding that objections have also been made to any of those officers.\n\n(d)\nwhen an objection in respect of an officer is allowed, that officer shall forthwith\nretire, and take no further part in the proceedings.\n\n(e)\nwhen an officer so retires or is not available to serve owning to any cause, which the\ncourt may deem to be sufficient, and there are any officers in waiting detailed as such, the\npresiding officer shall appoint one of such officers to fill the vacancy.  If there is no officer in\nwaiting  available, the court shall proceed as required by rule 38.\n\n[[page 75]]\n(f)\nthe eligibility, absence of disqualification, and freedom from objection of an officer\nfilling a vacancy shall be ascertained by the court, as in the case of other officers appointed\nto serve on the court.",
+  "record_source": "compilation",
+  "text_normalised": "The order convening the court and the names of the presiding officer and the members of the court shall then be read over to the accused and he shall be asked, as required by section 130, whether he has any objection to being tried by any officer sitting on the court. Any such objection shall be disposed of in accordance with the provisions of the aforesaid section : Provided that – (a) the accused shall state the names of all the officers constituting the court in respect of whom he has objection, before any objection is disposed of, (b) the accused may call any person to give evidence in support of his objection and such person may be questioned by the accused and by the court. (c) if more than one officer is objected to, the objection to each officer shall be disposed of separately, and the objection in respect of the officers of the lowest in rank shall be disposed of first; and on an objection to an officer, the remaining officers of the court shall, in the absence of the challenged officer, vote on the disposal of such objection, notwithstanding that objections have also been made to any of those officers. (d) when an objection in respect of an officer is allowed, that officer shall forthwith retire, and take no further part in the proceedings. (e) when an officer so retires or is not available to serve owning to any cause, which the court may deem to be sufficient, and there are any officers in waiting detailed as such, the presiding officer shall appoint one of such officers to fill the vacancy. If there is no officer in waiting available, the court shall proceed as required by rule 38. (f) the eligibility, absence of disqualification, and freedom from objection of an officer filling a vacancy shall be ascertained by the court, as in the case of other officers appointed to serve on the court.",
+  "clauses": [
+    {
+      "address": "r44-proviso-1",
+      "kind": "proviso",
+      "label_as_printed": "Provided",
+      "level": 1,
+      "rel_start": 372,
+      "rel_end": 1854,
+      "source_char_start": 121522,
+      "source_char_end": 123004,
+      "text_normalised": "Provided that – (a) the accused shall state the names of all the officers constituting the court in respect of whom he has objection, before any objection is disposed of, (b) the accused may call any person to give evidence in support of his objection and such person may be questioned by the accused and by the court. (c) if more than one officer is objected to, the objection to each officer shall be disposed of separately, and the objection in respect of the officers of the lowest in rank shall be disposed of first; and on an objection to an officer, the remaining officers of the court shall, in the absence of the challenged officer, vote on the disposal of such objection, notwithstanding that objections have also been made to any of those officers. (d) when an objection in respect of an officer is allowed, that officer shall forthwith retire, and take no further part in the proceedings. (e) when an officer so retires or is not available to serve owning to any cause, which the court may deem to be sufficient, and there are any officers in waiting detailed as such, the presiding officer shall appoint one of such officers to fill the vacancy. If there is no officer in waiting available, the court shall proceed as required by rule 38. (f) the eligibility, absence of disqualification, and freedom from objection of an officer filling a vacancy shall be ascertained by the court, as in the case of other officers appointed to serve on the court.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r44-proviso-1(a)",
+      "kind": "clause",
+      "label_as_printed": "(a)",
+      "level": 2,
+      "rel_start": 389,
+      "rel_end": 543,
+      "source_char_start": 121539,
+      "source_char_end": 121693,
+      "text_normalised": "(a) the accused shall state the names of all the officers constituting the court in respect of whom he has objection, before any objection is disposed of,",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r44-proviso-1(b)",
+      "kind": "clause",
+      "label_as_printed": "(b)",
+      "level": 2,
+      "rel_start": 545,
+      "rel_end": 692,
+      "source_char_start": 121695,
+      "source_char_end": 121842,
+      "text_normalised": "(b) the accused may call any person to give evidence in support of his objection and such person may be questioned by the accused and by the court.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r44-proviso-1(c)",
+      "kind": "clause",
+      "label_as_printed": "(c)",
+      "level": 2,
+      "rel_start": 694,
+      "rel_end": 1135,
+      "source_char_start": 121844,
+      "source_char_end": 122285,
+      "text_normalised": "(c) if more than one officer is objected to, the objection to each officer shall be disposed of separately, and the objection in respect of the officers of the lowest in rank shall be disposed of first; and on an objection to an officer, the remaining officers of the court shall, in the absence of the challenged officer, vote on the disposal of such objection, notwithstanding that objections have also been made to any of those officers.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r44-proviso-1(d)",
+      "kind": "clause",
+      "label_as_printed": "(d)",
+      "level": 2,
+      "rel_start": 1137,
+      "rel_end": 1277,
+      "source_char_start": 122287,
+      "source_char_end": 122427,
+      "text_normalised": "(d) when an objection in respect of an officer is allowed, that officer shall forthwith retire, and take no further part in the proceedings.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r44-proviso-1(e)",
+      "kind": "clause",
+      "label_as_printed": "(e)",
+      "level": 2,
+      "rel_start": 1279,
+      "rel_end": 1631,
+      "source_char_start": 122429,
+      "source_char_end": 122781,
+      "text_normalised": "(e) when an officer so retires or is not available to serve owning to any cause, which the court may deem to be sufficient, and there are any officers in waiting detailed as such, the presiding officer shall appoint one of such officers to fill the vacancy. If there is no officer in waiting available, the court shall proceed as required by rule 38.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r44-proviso-1(f)",
+      "kind": "clause",
+      "label_as_printed": "(f)",
+      "level": 2,
+      "rel_start": 1645,
+      "rel_end": 1854,
+      "source_char_start": 122795,
+      "source_char_end": 123004,
+      "text_normalised": "(f) the eligibility, absence of disqualification, and freedom from objection of an officer filling a vacancy shall be ascertained by the court, as in the case of other officers appointed to serve on the court.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 74,
+  "page_end": 76,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "See AA.s. 130 and notes thereto.",
+      "page": 75,
+      "caption_printed": true,
+      "source_char_start": 123016,
+      "source_char_end": 123048,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "Each member should answer to his name as it is called, so that the accused can\nidentify each member who is to try him.",
+      "page": 75,
+      "caption_printed": true,
+      "source_char_start": 123053,
+      "source_char_end": 123171,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "The accused must make each objection separately: he cannot object to the court\ncollectively, except upon a plea to the jurisdiction, under AR 51.  If the accused persists in\nobjection to the court collectively, the court should treat the objection as made to all the\nmembers individually, and the procedure provided by this rule should be strictly followed.\nIn practice an objection to a member may be equivalent to a plea to the jurisdiction, as for\nexample when on the trial of a field officer one of the members is objected to because he is\nbelow the rank or Captain.  In such case the objection should be dealt with under this rule,\nalthough it might more properly have been raised under AR 51.",
+      "page": 75,
+      "caption_printed": true,
+      "source_char_start": 123176,
+      "source_char_end": 123874,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "The accused has no right to object to the prosecutor or JA.",
+      "page": 75,
+      "caption_printed": true,
+      "source_char_start": 123879,
+      "source_char_end": 123938,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "An officer objected to on the ground of personal enmity, prejudice, or malice or for\nhaving formed and expressed an opinion  on the case, should, unless the objection is\nobviously groundless, request and be permitted to retire. An officer successfully objected to\non the ground of personal interest is disqualified from serving as a member.  See AR 39\n(2)(e).",
+      "page": 75,
+      "caption_printed": true,
+      "source_char_start": 123943,
+      "source_char_end": 124302,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "6",
+      "text": "The court may be closed to consider each objection.",
+      "page": 75,
+      "caption_printed": true,
+      "source_char_start": 124307,
+      "source_char_end": 124358,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "7",
+      "text": "The witnesses called by the accused in support of his plea cannot be examined on\noath or affirmation since the court is not yet sworn or affirmed, but provision of AR 141  will\nsubstantially apply.",
+      "page": 75,
+      "caption_printed": true,
+      "source_char_start": 124363,
+      "source_char_end": 124560,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "8",
+      "text": "The officer objected to must not be present in the closed court when the objection\nin his respect is being considered by the court, but all the other members present, i.e. who\nhave not retired upon objection to them being allowed, must vote on the disposal of the\nobjection.",
+      "page": 76,
+      "caption_printed": true,
+      "source_char_start": 124577,
+      "source_char_end": 124851,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "9",
+      "text": "Clause (e) prescribes the manner of filling vacancy created either by a successful\nobjection or through non-attendance of an officer detailed.  Where any waiting members\nare detailed, it is the duty of the presiding officer to appoint one of those members to fill of\ncorresponding rank to the retiring or absent officer.  If  the presiding officer is himself\nsuccessfully objected to the senior remaining member will take his place (AA.s. 128) and will\nthen proceed to fill the vacancy in the court in the manner indicated above.",
+      "page": 76,
+      "caption_printed": true,
+      "source_char_start": 124857,
+      "source_char_end": 125386,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "10",
+      "text": "If there is no officer in waiting available and the court is reduced in number below\nthe legal minimum , it must adjourn for the purpose of appointment of fresh members; and\nthough not so reduced, it should ordinarily adjourn unless it is of opinion that, in the\ninterests of justice and for the good of the service, it is not expedient to do so.  (AR 38)",
+      "page": 76,
+      "caption_printed": true,
+      "source_char_start": 125392,
+      "source_char_end": 125747,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "11",
+      "text": "It is desirable to ascertain before the accused brought before the court whether a\nwaiting member is eligible and qualified to serve if called upon.  An objection to a waiting\nmember called upon to serve will be dealt with immediately, if he is junior to any other\nofficers who have been objected to; if he is not, the objection to junior officers will first be\ndisposed of and he will have to vote on such objections.",
+      "page": 76,
+      "caption_printed": true,
+      "source_char_start": 125753,
+      "source_char_end": 126171,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "12",
+      "text": "In a doubtful case an objection should always be allowed.  It is very important that\nthe court should not only be impartial, but be believed by the accused and his comrades to\nbe so.",
+      "page": 76,
+      "caption_printed": true,
+      "source_char_start": 126177,
+      "source_char_end": 126359,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Procedure at Trial – Challenge and Swearing"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 121150,
+    "text_char_end": 123004,
+    "unit_char_start": 121096,
+    "unit_char_end": 126359,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

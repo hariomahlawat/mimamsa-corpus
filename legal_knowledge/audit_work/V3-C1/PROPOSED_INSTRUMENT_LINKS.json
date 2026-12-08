@@ -1,0 +1,10 @@
+{
+  "purpose": "Proposed resolution of instrument references printed in the C1 records (amendment_history.by_ref_raw) to doc_ids in the Stream A route A register. CANDIDATES for review only: by_doc_id stays null in the records because these documents are READY_FOR_STAGING, not served, and the match is by S.R.O. number and year as printed.",
+  "register": "claude/v3-streamA-exec @ cce3ed25, legal_knowledge/audit_work/V3-STREAM-A/P2/ROUTE_A_REGISTER.jsonl (read with git show; not modified)",
+  "proposals": [
+    {"by_ref_raw": ["SRO 17.E dated 6.12.93", "SRO 17E dt 06 Dec 93", "SRO 17E dt 6 Dec 93"], "records": ["r25", "r172", "r173", "r174", "r175", "r176", "r16a"], "proposed_doc_id": "notification-army-amendment-rules-1993-s-r-o-17-e-1993", "route_a_outcome": "READY_FOR_STAGING", "state": "PROPOSED_UNVERIFIED"},
+    {"by_ref_raw": ["SRO 188 of 4 Jun 1979"], "records": ["r2", "r16c"], "proposed_doc_id": "notification-army-amendment-rules-1979-s-r-o-188-1979", "route_a_outcome": "READY_FOR_STAGING", "state": "PROPOSED_UNVERIFIED"},
+    {"by_ref_raw": ["SRO 116/65"], "records": ["r13"], "proposed_doc_id": "notification-army-1st-amendment-rules-1965-s-r-o-116-1965", "route_a_outcome": "READY_FOR_STAGING", "state": "PROPOSED_UNVERIFIED"},
+    {"by_ref_raw": ["Ministry of Defence Gazette Notification No E-7 dated 17th June 1960"], "records": ["r147a"], "proposed_doc_id": null, "route_a_outcome": null, "state": "NOT_IN_REGISTER (ARMY-RULES-CHAIN-01 AR-001: not found)"}
+  ]
+}

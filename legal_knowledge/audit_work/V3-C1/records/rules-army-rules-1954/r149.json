@@ -1,0 +1,130 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r149",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "149",
+  "number_as_printed": "149.",
+  "heading": "Validity of irregular procedure in certain cases.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 157,
+  "text": "Whenever, it appears that a court-martial\nhad jurisdiction to try any person and make a finding and that there is legal evidence or a plea of\nguilty to justify such finding, such finding and any sentence which the court-martial had jurisdiction\nto pass thereon may be confirmed, and shall, if so confirmed and in the case of a summary court-\nmartial where confirmation is not necessary, be valid, notwithstanding any deviation from these\nrules or notwithstanding that the charge-sheet has not been signed by the commanding officer or\nthe convening officer, provided that the charges have, in fact, before trial been approved by the\ncommanding officer and the convening officer or notwithstanding any defect or objection, technical\nor other, unless it appears that any injustice has been done to the offender, and where any finding\nand sentence are otherwise valid they shall not be invalid by reason only of a failure to administer an\noath or affirmation to the interpreter or shorthand writer; but nothing in this rule shall relieve an\nofficer from any responsibility for any willful or negligent disregard of any of these rules.",
+  "record_source": "compilation",
+  "text_normalised": "Whenever, it appears that a court-martial had jurisdiction to try any person and make a finding and that there is legal evidence or a plea of guilty to justify such finding, such finding and any sentence which the court-martial had jurisdiction to pass thereon may be confirmed, and shall, if so confirmed and in the case of a summary court-martial where confirmation is not necessary, be valid, notwithstanding any deviation from these rules or notwithstanding that the charge-sheet has not been signed by the commanding officer or the convening officer, provided that the charges have, in fact, before trial been approved by the commanding officer and the convening officer or notwithstanding any defect or objection, technical or other, unless it appears that any injustice has been done to the offender, and where any finding and sentence are otherwise valid they shall not be invalid by reason only of a failure to administer an oath or affirmation to the interpreter or shorthand writer; but nothing in this rule shall relieve an officer from any responsibility for any willful or negligent disregard of any of these rules.",
+  "clauses": [],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 177,
+  "page_end": 178,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "This rule is intended to prevent a miscarriage of justice in consequence of defects,\nusually of a technical nature, in matters of procedure which do not affect the real merits of\nthe case; but before acting upon this rule the confirming officer must be satisfied that the\naccused has not suffered any injustice through any deviation from the AR or through any\ndefect or objection.  Whether or not a deviation, etc., is of a substantial nature will often\n\n[[page 178]]\ndepend upon the circumstances.  The court should not allow any technicality to interfere\nwith the accused in the making of his defence.",
+      "page": 177,
+      "caption_printed": true,
+      "source_char_start": 312029,
+      "source_char_end": 312632,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "The confirming officer should always direct the attention of all officers concerned to\ndeviations and defects which have been observed and for which they are responsible.",
+      "page": 178,
+      "caption_printed": true,
+      "source_char_start": 312637,
+      "source_char_end": 312807,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "It may be convenient to note here that if, after confirmation, the charges or findings\nthereon are declared to be invalid, the trial must be treated as null, the conviction set aside,\nthe person convicted relieved of all consequences of his trial and the record of conviction\nerased.",
+      "page": 178,
+      "caption_printed": true,
+      "source_char_start": 312812,
+      "source_char_end": 313095,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "As to the substitution of valid finding and sentence for invalid finding and sentence,\nsee AA.s. 163.",
+      "page": 178,
+      "caption_printed": true,
+      "source_char_start": 313100,
+      "source_char_end": 313201,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "As to review of SCsM, see AA.s. 162 and notes to AR 133.",
+      "page": 178,
+      "caption_printed": true,
+      "source_char_start": 313206,
+      "source_char_end": 313262,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 4 – GENERAL PROVISIONS",
+    "heading": "Irregular Procedure when no injustice is done"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 310887,
+    "text_char_end": 312017,
+    "unit_char_start": 310830,
+    "unit_char_end": 313262,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

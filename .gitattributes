@@ -5,3 +5,7 @@ config/restricted_material.json -text
 # sample/selection files feed those plans, so their bytes must not change with the checkout platform either.
 app/kbuild/specs/*.fetch.json -text
 app/kbuild/specs/*.sample.json -text
+
+# V3-C1 rule records: the committed manifest pins each file's SHA-256, so bytes must not change with the platform.
+legal_knowledge/audit_work/V3-C1/records/** -text
+legal_knowledge/audit_work/V3-C1/RULE_RECORDS_MANIFEST.csv -text

@@ -1,0 +1,145 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r177",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "177",
+  "number_as_printed": "177.",
+  "heading": "Courts of Inquiry.",
+  "chapter": {
+    "number": "VI",
+    "title": "COURTS OF INQUIRY"
+  },
+  "order": 187,
+  "text": "(1)\nA court of inquiry is an assembly of officers or of officers and junior commissioned\nofficers or warrant officers or non-commissioned officers directed to collect evidence, and, if\nso required, to report with regard to any matter which may be referred to them.\n\n(2)\nThe court may consist of any number of officers of any rank, or of one or more\nofficers together with one or more junior commissioned officers or warrant officers or non-\ncommissioned officers.  The members of court may belong to any branch or department of\nthe service, according to the nature of the investigation.\n\n(3)\nA court of inquiry may be assembled by the officer in command of any body of\ntroops, whether belonging to one or more corps.",
+  "record_source": "compilation",
+  "text_normalised": "(1) A court of inquiry is an assembly of officers or of officers and junior commissioned officers or warrant officers or non-commissioned officers directed to collect evidence, and, if so required, to report with regard to any matter which may be referred to them. (2) The court may consist of any number of officers of any rank, or of one or more officers together with one or more junior commissioned officers or warrant officers or non-commissioned officers. The members of court may belong to any branch or department of the service, according to the nature of the investigation. (3) A court of inquiry may be assembled by the officer in command of any body of troops, whether belonging to one or more corps.",
+  "clauses": [
+    {
+      "address": "r177(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 264,
+      "source_char_start": 343953,
+      "source_char_end": 344217,
+      "text_normalised": "(1) A court of inquiry is an assembly of officers or of officers and junior commissioned officers or warrant officers or non-commissioned officers directed to collect evidence, and, if so required, to report with regard to any matter which may be referred to them.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r177(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 266,
+      "rel_end": 586,
+      "source_char_start": 344219,
+      "source_char_end": 344539,
+      "text_normalised": "(2) The court may consist of any number of officers of any rank, or of one or more officers together with one or more junior commissioned officers or warrant officers or non-commissioned officers. The members of court may belong to any branch or department of the service, according to the nature of the investigation.",
+      "hyphen_joins": 1
+    },
+    {
+      "address": "r177(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 588,
+      "rel_end": 716,
+      "source_char_start": 344541,
+      "source_char_end": 344669,
+      "text_normalised": "(3) A court of inquiry may be assembled by the officer in command of any body of troops, whether belonging to one or more corps.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 194,
+  "page_end": 195,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "See generally as to courts of inquiry Regs Army paras 516 to 526.  For\ndisqualification of members of courts of inquiry for serving on subsequent courts-martial,\nsee AR 39(2)(c).",
+      "page": 194,
+      "caption_printed": true,
+      "source_char_start": 344681,
+      "source_char_end": 344859,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "A court of inquiry has no poser to compel the attendance of civilian witnesses.",
+      "page": 195,
+      "caption_printed": true,
+      "source_char_start": 344877,
+      "source_char_end": 344956,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "The court of inquiry should normally consist of three members.",
+      "page": 195,
+      "caption_printed": true,
+      "source_char_start": 344961,
+      "source_char_end": 345023,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": null,
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 343953,
+    "text_char_end": 344669,
+    "unit_char_start": 343928,
+    "unit_char_end": 345023,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

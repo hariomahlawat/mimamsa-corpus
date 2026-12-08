@@ -1,0 +1,123 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r170",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "170",
+  "number_as_printed": "170.",
+  "heading": "Opportunity for petition against sentence of death.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 178,
+  "text": "(1)\nWhile confirming the sentence of death, the confirming authority shall specify the\nperiod within which the person sentenced may, after the sentence has been promulgated to\nhim, submit a petition against the finding or sentence against him of the court-martial.\n\n(2)\nA person against whom a sentence of death has been confirmed shall at the time of\npromulgation, be informed of his rights under sub-section (2) of section 164 and of the\nperiod specified by the confirming authority within which he may, if he so wishes to do,\nsubmit a petition against the finding or sentence of the court-martial.\n\n(3)\nEvery petition against a finding or sentence submitted by a person against whom a\nsentence of death has been confirmed, and every order in respect of such petition shall be\ntransmitted, where the confirming authority is the Chief of the Army Staff or the Central\nGovernment, through the Adjutant General at the Army Headquarters and in any other case,\nthrough the confirming officer.\n\n(4)\nA sentence of death shall not be carried into the effect until the expiry of the period\nspecified by the confirming authority under sub-rule (1) or if, within the period as specified,\nthe person under sentence submits a petition against the finding or sentence of the court\nmartial, until the authority legally competent to dispose of such petition finally, after\nconsidering the petition, orders that the sentence of death may be carried into effect.",
+  "record_source": "compilation",
+  "text_normalised": "(1) While confirming the sentence of death, the confirming authority shall specify the period within which the person sentenced may, after the sentence has been promulgated to him, submit a petition against the finding or sentence against him of the court-martial. (2) A person against whom a sentence of death has been confirmed shall at the time of promulgation, be informed of his rights under sub-section (2) of section 164 and of the period specified by the confirming authority within which he may, if he so wishes to do, submit a petition against the finding or sentence of the court-martial. (3) Every petition against a finding or sentence submitted by a person against whom a sentence of death has been confirmed, and every order in respect of such petition shall be transmitted, where the confirming authority is the Chief of the Army Staff or the Central Government, through the Adjutant General at the Army Headquarters and in any other case, through the confirming officer. (4) A sentence of death shall not be carried into the effect until the expiry of the period specified by the confirming authority under sub-rule (1) or if, within the period as specified, the person under sentence submits a petition against the finding or sentence of the court martial, until the authority legally competent to dispose of such petition finally, after considering the petition, orders that the sentence of death may be carried into effect.",
+  "clauses": [
+    {
+      "address": "r170(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 264,
+      "source_char_start": 338594,
+      "source_char_end": 338858,
+      "text_normalised": "(1) While confirming the sentence of death, the confirming authority shall specify the period within which the person sentenced may, after the sentence has been promulgated to him, submit a petition against the finding or sentence against him of the court-martial.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r170(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 266,
+      "rel_end": 600,
+      "source_char_start": 338860,
+      "source_char_end": 339194,
+      "text_normalised": "(2) A person against whom a sentence of death has been confirmed shall at the time of promulgation, be informed of his rights under sub-section (2) of section 164 and of the period specified by the confirming authority within which he may, if he so wishes to do, submit a petition against the finding or sentence of the court-martial.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r170(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 602,
+      "rel_end": 989,
+      "source_char_start": 339196,
+      "source_char_end": 339583,
+      "text_normalised": "(3) Every petition against a finding or sentence submitted by a person against whom a sentence of death has been confirmed, and every order in respect of such petition shall be transmitted, where the confirming authority is the Chief of the Army Staff or the Central Government, through the Adjutant General at the Army Headquarters and in any other case, through the confirming officer.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r170(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 991,
+      "rel_end": 1446,
+      "source_char_start": 339585,
+      "source_char_end": 340040,
+      "text_normalised": "(4) A sentence of death shall not be carried into the effect until the expiry of the period specified by the confirming authority under sub-rule (1) or if, within the period as specified, the person under sentence submits a petition against the finding or sentence of the court martial, until the authority legally competent to dispose of such petition finally, after considering the petition, orders that the sentence of death may be carried into effect.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 191,
+  "page_end": 191,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 6 – EXECUTION OF SENTENCES",
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 338594,
+    "text_char_end": 340040,
+    "unit_char_start": 338535,
+    "unit_char_end": 340040,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

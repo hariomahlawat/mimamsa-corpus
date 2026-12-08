@@ -1,0 +1,99 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r184",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "184",
+  "number_as_printed": "184.",
+  "heading": "Right of certain persons to copies of statement and documents.",
+  "chapter": {
+    "number": "VI",
+    "title": "COURTS OF INQUIRY"
+  },
+  "order": 194,
+  "text": "(1)\nAny person subject to the Act who is tried by a court-martial shall be entitled to\ncopies of such statements and documents contained in the proceedings of a court of inquiry,\nas are relevant to his prosecution on defence at his trial.\n\n[[page 201]]\n(2)\nAny person subject to the Act whose character or Military reputation is affected by\nthe evidence before a court of inquiry shall be entitled to copies of such statements and\ndocuments as have a bearing on his character or Military reputation as aforesaid, unless the\nChief of the Army Staff for reasons recorded by him in writing, orders otherwise.",
+  "record_source": "compilation",
+  "text_normalised": "(1) Any person subject to the Act who is tried by a court-martial shall be entitled to copies of such statements and documents contained in the proceedings of a court of inquiry, as are relevant to his prosecution on defence at his trial. (2) Any person subject to the Act whose character or Military reputation is affected by the evidence before a court of inquiry shall be entitled to copies of such statements and documents as have a bearing on his character or Military reputation as aforesaid, unless the Chief of the Army Staff for reasons recorded by him in writing, orders otherwise.",
+  "clauses": [
+    {
+      "address": "r184(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 238,
+      "source_char_start": 354503,
+      "source_char_end": 354741,
+      "text_normalised": "(1) Any person subject to the Act who is tried by a court-martial shall be entitled to copies of such statements and documents contained in the proceedings of a court of inquiry, as are relevant to his prosecution on defence at his trial.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r184(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 253,
+      "rel_end": 605,
+      "source_char_start": 354756,
+      "source_char_end": 355108,
+      "text_normalised": "(2) Any person subject to the Act whose character or Military reputation is affected by the evidence before a court of inquiry shall be entitled to copies of such statements and documents as have a bearing on his character or Military reputation as aforesaid, unless the Chief of the Army Staff for reasons recorded by him in writing, orders otherwise.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 200,
+  "page_end": 201,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": null,
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 354503,
+    "text_char_end": 355108,
+    "unit_char_start": 354434,
+    "unit_char_end": 355108,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r32",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "32",
+  "number_as_printed": "32.",
+  "heading": "Validity of charge-sheet.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 37,
+  "text": "(1)\nA charge-sheet shall not be invalid merely by reasons of the fact that it contains any\nmistake in the name or description of the person charged, provided that he does not object\nto the charge-sheet during the trial, and that no substantial injustice has been done to the\nperson charged.\n\n(2)\nIn the construction of a charge-sheet or charge, there shall be presumed in favour of\nsupporting the same every proposition which may reasonably be presumed to be impliedly\nincluded though not expressed therein.",
+  "record_source": "compilation",
+  "text_normalised": "(1) A charge-sheet shall not be invalid merely by reasons of the fact that it contains any mistake in the name or description of the person charged, provided that he does not object to the charge-sheet during the trial, and that no substantial injustice has been done to the person charged. (2) In the construction of a charge-sheet or charge, there shall be presumed in favour of supporting the same every proposition which may reasonably be presumed to be impliedly included though not expressed therein.",
+  "clauses": [
+    {
+      "address": "r32(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 290,
+      "source_char_start": 88276,
+      "source_char_end": 88566,
+      "text_normalised": "(1) A charge-sheet shall not be invalid merely by reasons of the fact that it contains any mistake in the name or description of the person charged, provided that he does not object to the charge-sheet during the trial, and that no substantial injustice has been done to the person charged.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r32(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 292,
+      "rel_end": 507,
+      "source_char_start": 88568,
+      "source_char_end": 88783,
+      "text_normalised": "(2) In the construction of a charge-sheet or charge, there shall be presumed in favour of supporting the same every proposition which may reasonably be presumed to be impliedly included though not expressed therein.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 57,
+  "page_end": 57,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "Although the trial of an offender is not invalid on account of mistake in the name of\nthe accused, such mistakes are dangerous, in so far as they may lead to mistakes of\nsubstance.  Where, however, a person has been enrolled and in commonly known under an\nassumed name, he may be described by that name.  The court has power to amend the\ncharge by correcting any mistake in the name or description of an accused person ,under AR\n50 or 113.",
+      "page": 57,
+      "caption_printed": true,
+      "source_char_start": 88795,
+      "source_char_end": 89234,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "Sub-rule (2) must not be relied upon as an excuse for carelessness in the preparation\nof charge-sheets.  This sub-rule  enables a court-martial, or any authority dealing with the\ncase summarily under AA.s. 80, 83, 84 or 85, to presume matters which, though not stated in\nthe charge are necessary to support its validity, and can reasonably be implied from it.",
+      "page": 57,
+      "caption_printed": true,
+      "source_char_start": 89239,
+      "source_char_end": 89598,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION I – INVESTIGATION OF CHARGES AND REMAND FOR TRIAL",
+    "heading": "Framing Charges"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 88276,
+    "text_char_end": 88783,
+    "unit_char_start": 88245,
+    "unit_char_end": 89598,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

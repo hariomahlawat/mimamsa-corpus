@@ -1,0 +1,180 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r148",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "148",
+  "number_as_printed": "148.",
+  "heading": "Loss of proceedings.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 156,
+  "text": "(1)\nIf, before confirmation, the original proceedings of a court-martial which require\nconfirmation or any part thereof, are lost, a copy thereof, if any, certified by the presiding\nofficer of or the judge-advocate at the court-martial may be accepted in lieu of original.\n\n(2)\nIf there is no such copy, and sufficient evidence of the charge, finding, sentence, and\ntransactions of the court can be procured, that evidence may, with the assent of the\naccused, be accepted in lieu of the original proceedings, or part thereof, which have been\nlost.\n\n(3)\nIn any case above in this rule mentioned, the finding and sentence may be\nconfirmed, and shall be as valid as if the original proceedings, or part thereof, had not been\nlost.\n\n(4)\nIf the accused refuses the assent referred to in sub-rule (2), he may be tried again,\nand the finding and sentence of the previous court of which the proceedings have been lost\nshall be void.\n\n(5)\nIf, after confirmation or in any case where confirmation is not required, the original\nproceedings of a court-martial or any part thereof are lost, and there is sufficient evidence of\nthe charge, finding, sentence, and transactions of the court and of the confirmation (if\nrequired) of the finding and sentence, that evidence shall be a valid and sufficient record of\nthe trial for all purposes.",
+  "record_source": "compilation",
+  "text_normalised": "(1) If, before confirmation, the original proceedings of a court-martial which require confirmation or any part thereof, are lost, a copy thereof, if any, certified by the presiding officer of or the judge-advocate at the court-martial may be accepted in lieu of original. (2) If there is no such copy, and sufficient evidence of the charge, finding, sentence, and transactions of the court can be procured, that evidence may, with the assent of the accused, be accepted in lieu of the original proceedings, or part thereof, which have been lost. (3) In any case above in this rule mentioned, the finding and sentence may be confirmed, and shall be as valid as if the original proceedings, or part thereof, had not been lost. (4) If the accused refuses the assent referred to in sub-rule (2), he may be tried again, and the finding and sentence of the previous court of which the proceedings have been lost shall be void. (5) If, after confirmation or in any case where confirmation is not required, the original proceedings of a court-martial or any part thereof are lost, and there is sufficient evidence of the charge, finding, sentence, and transactions of the court and of the confirmation (if required) of the finding and sentence, that evidence shall be a valid and sufficient record of the trial for all purposes.",
+  "clauses": [
+    {
+      "address": "r148(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 272,
+      "source_char_start": 308795,
+      "source_char_end": 309067,
+      "text_normalised": "(1) If, before confirmation, the original proceedings of a court-martial which require confirmation or any part thereof, are lost, a copy thereof, if any, certified by the presiding officer of or the judge-advocate at the court-martial may be accepted in lieu of original.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r148(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 274,
+      "rel_end": 547,
+      "source_char_start": 309069,
+      "source_char_end": 309342,
+      "text_normalised": "(2) If there is no such copy, and sufficient evidence of the charge, finding, sentence, and transactions of the court can be procured, that evidence may, with the assent of the accused, be accepted in lieu of the original proceedings, or part thereof, which have been lost.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r148(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 549,
+      "rel_end": 727,
+      "source_char_start": 309344,
+      "source_char_end": 309522,
+      "text_normalised": "(3) In any case above in this rule mentioned, the finding and sentence may be confirmed, and shall be as valid as if the original proceedings, or part thereof, had not been lost.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r148(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 729,
+      "rel_end": 924,
+      "source_char_start": 309524,
+      "source_char_end": 309719,
+      "text_normalised": "(4) If the accused refuses the assent referred to in sub-rule (2), he may be tried again, and the finding and sentence of the previous court of which the proceedings have been lost shall be void.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r148(5)",
+      "kind": "subrule",
+      "label_as_printed": "(5)",
+      "level": 1,
+      "rel_start": 926,
+      "rel_end": 1325,
+      "source_char_start": 309721,
+      "source_char_end": 310120,
+      "text_normalised": "(5) If, after confirmation or in any case where confirmation is not required, the original proceedings of a court-martial or any part thereof are lost, and there is sufficient evidence of the charge, finding, sentence, and transactions of the court and of the confirmation (if required) of the finding and sentence, that evidence shall be a valid and sufficient record of the trial for all purposes.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 176,
+  "page_end": 177,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "Confirmation is not complete until the finding and sentence have been promulgated,\nsee AR 71.",
+      "page": 177,
+      "caption_printed": true,
+      "source_char_start": 310145,
+      "source_char_end": 310238,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "As to annexure to the proceedings of original documents, see note 3 to AR 67.",
+      "page": 177,
+      "caption_printed": true,
+      "source_char_start": 310243,
+      "source_char_end": 310320,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "The evidence may be obtained by the presiding officer or some member of the court\nwriting out from memory the substance of the charge, finding, sentence and transactions of\nthe court, which should be authenticated by the signatures of the members.  A copy of the\ncharge, however, should always be procured if possible.",
+      "page": 177,
+      "caption_printed": true,
+      "source_char_start": 310325,
+      "source_char_end": 310643,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "As soon as it is known that the proceedings have been lost; steps should be taken to\nobtain and preserve the best evidence available.",
+      "page": 177,
+      "caption_printed": true,
+      "source_char_start": 310648,
+      "source_char_end": 310781,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 4 – GENERAL PROVISIONS",
+    "heading": "Preservation of proceedings"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 308795,
+    "text_char_end": 310120,
+    "unit_char_start": 308768,
+    "unit_char_end": 310781,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

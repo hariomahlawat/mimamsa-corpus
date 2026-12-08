@@ -1,0 +1,121 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r59",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "59",
+  "number_as_printed": "59.",
+  "heading": "Closing Address.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 64,
+  "text": "After the examination of the witnesses, the prosecutor may make a closing\naddress and the accused or his counsel or the defending officer, as the case may be, shall be entitled\nto reply:\n\n[[page 101]]\nProvided that where any point of law is raised by the accused, the prosecutor may,\nwith the permission of the court.",
+  "record_source": "compilation",
+  "text_normalised": "After the examination of the witnesses, the prosecutor may make a closing address and the accused or his counsel or the defending officer, as the case may be, shall be entitled to reply: Provided that where any point of law is raised by the accused, the prosecutor may, with the permission of the court.",
+  "clauses": [
+    {
+      "address": "r59-proviso-1",
+      "kind": "proviso",
+      "label_as_printed": "Provided",
+      "level": 1,
+      "rel_start": 201,
+      "rel_end": 317,
+      "source_char_start": 171440,
+      "source_char_end": 171556,
+      "text_normalised": "Provided that where any point of law is raised by the accused, the prosecutor may, with the permission of the court.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 100,
+  "page_end": 101,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "The notes to the preceding rule should be referred to generally.",
+      "page": 101,
+      "caption_printed": true,
+      "source_char_start": 171568,
+      "source_char_end": 171632,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "Counsel (AR 100) and defending officer (AR 95(3) are not permitted, in an opening\naddress to state as facts matters which they do not intend to prove in evidence.",
+      "page": 101,
+      "caption_printed": true,
+      "source_char_start": 171637,
+      "source_char_end": 171799,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "As to order of addresses in joint trials, see AR 78.",
+      "page": 101,
+      "caption_printed": true,
+      "source_char_start": 171804,
+      "source_char_end": 171856,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Prosecution, Defence and Summing-up"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 171239,
+    "text_char_end": 171556,
+    "unit_char_start": 171217,
+    "unit_char_end": 171856,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

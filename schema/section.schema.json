@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://mimamsa.local/schema/section.schema.json",
   "title": "Mimamsa section-level record (Acts, Rules, Regulations)",
-  "description": "One file per section: data/sections/<doc_id>/<section_key>.json. Carries its own status and amendment history, so an omitted section is marked even when the parent Act is in force.",
+  "description": "One file per section: data/sections/<doc_id>/<section_key>.json. Carries its own status and amendment history, so an omitted section is marked even when the parent Act is in force. Schema 0.3.0 (V3 roadmap C1, additive): optional fields for rule-level records cut from a typeset compilation - number_as_printed, explanatory_notes (printed NOTES blocks, never rule text), editorial_notes, appended_material, group_headings, source_provenance - and the amendment action 'authority_cited'. Every 0.2.0 record remains valid. Further additive 0.3.0 fields (V3 roadmap Q4/Q9/Q17, owner decision 2): text_normalised, clauses, version_interval, record_source, gazette_evidence, explanatory_notes[].note_class/note_class_basis, amendment_history[].origin 'gazette'.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -24,7 +24,11 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "0.2.0"
+      "enum": [
+        "0.2.0",
+        "0.3.0"
+      ],
+      "description": "0.2.0: original section records. 0.3.0: adds the optional C1 fields; additive, 0.2.0 records stay valid."
     },
     "section_id": {
       "$ref": "document.schema.json#/$defs/section_id"
@@ -146,8 +150,10 @@
               "omitted",
               "amended",
               "renumbered",
-              "repealed"
-            ]
+              "repealed",
+              "authority_cited"
+            ],
+            "description": "'authority_cited': the source prints an authority line naming an instrument (e.g. '(Authority: SRO 188 of 4 Jun 1979)') without saying what it changed; no kind of change is inferred (0.3.0)."
           },
           "by_ref_raw": {
             "type": [
@@ -187,9 +193,10 @@
           "origin": {
             "enum": [
               "footnote",
-              "inline"
+              "inline",
+              "gazette"
             ],
-            "description": "Where the note sits in the source: the footnote field or the section text itself."
+            "description": "Where the note sits in the source: the footnote field or the section text itself. 'gazette': taken from a held Gazette instrument because the compilation prints nothing (0.3.0)."
           },
           "effective_date_raw": {
             "type": [
@@ -264,6 +271,414 @@
         }
       ],
       "description": "The document whose file the section text was cut from, when that is not the parent document's own file."
+    },
+    "number_as_printed": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The number exactly as printed, e.g. '13-A.', '172 to 176.' ('number' holds the normalised form '13A', '172'). (0.3.0)"
+    },
+    "explanatory_notes": {
+      "type": "array",
+      "description": "Explanatory NOTES printed after the unit in the official publication. Never part of 'text'. Each item is an exact slice of the held text at the given offsets. (0.3.0)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "number",
+          "text",
+          "page",
+          "caption_printed",
+          "source_char_start",
+          "source_char_end"
+        ],
+        "properties": {
+          "label": {
+            "const": "notes printed in the official publication; not rule text"
+          },
+          "number": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Item number as printed ('1'), or null for an unnumbered note."
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "page": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "caption_printed": {
+            "type": "boolean",
+            "description": "false when the publication prints the notes without a NOTES caption (identified from a reviewed exception list)."
+          },
+          "source_char_start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "source_char_end": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "note_class": {
+            "enum": [
+              "explanatory",
+              "statutory_origin_not_reenacted_1993"
+            ],
+            "description": "'explanatory': compilation default, not individually verified. Other classes come from a recorded examination (note_class_basis). Not legal validation. (0.3.0)"
+          },
+          "note_class_basis": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "editorial_notes": {
+      "type": "array",
+      "description": "Editorial notes printed with the unit (e.g. 'NOTE : This rule shall be deemed always to have been inserted ...'). Not unit text. (0.3.0)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "text",
+          "source_char_start",
+          "source_char_end"
+        ],
+        "properties": {
+          "label": {
+            "const": "editorial note printed with the rule in the official publication; not rule text"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_char_start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "source_char_end": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "appended_material": {
+      "type": "array",
+      "description": "Other material printed after the unit (e.g. an ORDER issued under the rule). Not unit text. (0.3.0)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "text",
+          "page",
+          "source_char_start",
+          "source_char_end"
+        ],
+        "properties": {
+          "label": {
+            "const": "material printed after the rule in the official publication; not rule text"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "page": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "source_char_start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "source_char_end": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "group_headings": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "section",
+        "heading"
+      ],
+      "description": "Printed group captions in force at this unit (carried forward until the next caption): 'SECTION 2 - GENERAL AND DISTRICT COURTS-MARTIAL', 'Framing Charges'. (0.3.0)",
+      "properties": {
+        "section": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "heading": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "source_provenance": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "source_doc_id",
+        "source_sha256",
+        "text_sha256",
+        "text_path",
+        "source_url",
+        "retrieved_at",
+        "text_char_start",
+        "text_char_end",
+        "unit_char_start",
+        "unit_char_end",
+        "builder",
+        "builder_version"
+      ],
+      "description": "Where the unit was cut from: the raw file hash, the held text hash and the character offsets of 'text' in the held text, so every quote can be machine-verified. (0.3.0)",
+      "properties": {
+        "source_doc_id": {
+          "$ref": "document.schema.json#/$defs/doc_id"
+        },
+        "source_sha256": {
+          "$ref": "document.schema.json#/$defs/sha256"
+        },
+        "text_sha256": {
+          "$ref": "document.schema.json#/$defs/sha256"
+        },
+        "text_path": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "text_char_start": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "text_char_end": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "unit_char_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unit_char_end": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "builder": {
+          "type": "string"
+        },
+        "builder_version": {
+          "type": "string"
+        }
+      }
+    },
+    "text_normalised": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "'text' with line-end hyphenation joined and whitespace runs collapsed, for search. 'text' stays the exact source slice. (0.3.0)"
+    },
+    "clauses": {
+      "type": "array",
+      "description": "Addressed sub-units of 'text' (sub-rules, clauses, sub-clauses, provisos, Explanations). Offsets index the held text. (0.3.0)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "address",
+          "kind",
+          "label_as_printed",
+          "level",
+          "rel_start",
+          "rel_end",
+          "source_char_start",
+          "source_char_end",
+          "text_normalised",
+          "hyphen_joins"
+        ],
+        "properties": {
+          "address": {
+            "type": "string",
+            "pattern": "^r[0-9]+[a-z]?(\\(|-|~|$)"
+          },
+          "kind": {
+            "enum": [
+              "subrule",
+              "clause",
+              "subclause",
+              "item",
+              "proviso",
+              "explanation"
+            ]
+          },
+          "label_as_printed": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "rel_start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "rel_end": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "source_char_start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "source_char_end": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "text_normalised": {
+            "type": "string"
+          },
+          "hyphen_joins": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "address_duplicate": {
+            "const": true,
+            "description": "Set when the source prints the same marker twice under one parent; the address carries a '~n' suffix."
+          }
+        }
+      }
+    },
+    "version_interval": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "description": "Interval of validity of the text held in this record. Dates only from a chronology row whose commencement is stated in the instrument; otherwise null with a basis. (0.3.0)",
+      "required": [
+        "text_basis",
+        "known_as_of",
+        "valid_from",
+        "valid_from_basis",
+        "valid_to",
+        "valid_to_basis"
+      ],
+      "properties": {
+        "text_basis": {
+          "type": "string"
+        },
+        "known_as_of": {
+          "type": "string",
+          "format": "date"
+        },
+        "valid_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "valid_from_basis": {
+          "type": "string"
+        },
+        "valid_to": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "valid_to_basis": {
+          "type": "string"
+        }
+      }
+    },
+    "record_source": {
+      "enum": [
+        "compilation",
+        "gazette"
+      ],
+      "description": "'gazette': the compilation prints nothing for this unit; the record is built from held Gazette instruments (gazette_evidence) and 'text' is null. (0.3.0)"
+    },
+    "gazette_evidence": {
+      "type": "array",
+      "description": "Held Gazette files a gazette-sourced record rests on. (0.3.0)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "instrument",
+          "file_sha256",
+          "pdf_pages",
+          "check"
+        ],
+        "properties": {
+          "instrument": {
+            "type": "string"
+          },
+          "file_sha256": {
+            "$ref": "document.schema.json#/$defs/sha256"
+          },
+          "pdf_pages": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "minItems": 1
+          },
+          "check": {
+            "type": "string"
+          },
+          "candidate_relations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
     }
   }
 }

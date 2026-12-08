@@ -1,0 +1,86 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r164",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "164",
+  "number_as_printed": "164.",
+  "heading": "Application of rules.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 172,
+  "text": "The foregoing rules, namely rules 22 (hearing of charge), 23\n(procedure for taking down the summary of evidence), 24 (remand of accused), 25 (procedure on\ncharge against officer), 27 (delay report), 33 (rights of accused to prepare defence), 34 (warning of\naccused for trial),  36 (suspension of rules on grounds of military exigencies or the necessities of\ndiscipline), 38 (adjournment for insufficient number of officers), 49 (objection by accused to charge),\n51 (special plea to the jurisdiction), 52 (general plea of ‘Guilty’ or ‘Not guilty’), 53 (plea in bar), 54\n(procedure after plea of “Guilty”), 55 (withdrawal of plea of ‘Not guilty’), 61 (consideration of\nfinding), 62 (form, record and announcement of finding), 64 (procedure on conviction), 65\n(sentence), 66 (recommendation of mercy), 67 (announcement of sentence), 71 (promulgation), 72\n(mitigation of sentence on partial confirmation), 73 (confirmation notwithstanding informality in, or\n\n[[page 188]]\nexcess of, punishment), 74 (member or prosecutor not to confirm proceedings), 76 (responsibility of\npresiding officer), 77 (power of court over addressor prosecutor and accused), 78 (procedure on trial\nof accused persons together), 80 (sitting in closed court), 84 ( proceedings on death or illness of\naccused), 85 (death, retirement or absence of presiding officer), 86 (presence throughout of all\nmembers of the court), 94 (transmission of proceedings after finding), 95 (defending officer and\nfriend of accused), 96 (counsel allowed in certain general and district court martial), 97 (requirement\nfor appearance of counsel), 98 (counsel for prosecution), 99 (counsel for accused), 100 (general rules\nas to counsel), 101 (qualification of counsel), 102 (disqualification of judge-advocate), 103 (invalidity\nin the appointment of judge-advocate), 104 (substitute on death, illness, or absence of judge-\nadvocate), 105 (powers and duties of judge-advocate), 145 (finding of insanity), 146 (preservation of\nproceedings), 147 (right of person tried to copies of proceedings), 148 (loss of proceedings), 149\n(validity of irregular procedure in certain cases), shall so far as practicable apply as if a summary\ngeneral court-martial were a district-court-martial.",
+  "record_source": "compilation",
+  "text_normalised": "The foregoing rules, namely rules 22 (hearing of charge), 23 (procedure for taking down the summary of evidence), 24 (remand of accused), 25 (procedure on charge against officer), 27 (delay report), 33 (rights of accused to prepare defence), 34 (warning of accused for trial), 36 (suspension of rules on grounds of military exigencies or the necessities of discipline), 38 (adjournment for insufficient number of officers), 49 (objection by accused to charge), 51 (special plea to the jurisdiction), 52 (general plea of ‘Guilty’ or ‘Not guilty’), 53 (plea in bar), 54 (procedure after plea of “Guilty”), 55 (withdrawal of plea of ‘Not guilty’), 61 (consideration of finding), 62 (form, record and announcement of finding), 64 (procedure on conviction), 65 (sentence), 66 (recommendation of mercy), 67 (announcement of sentence), 71 (promulgation), 72 (mitigation of sentence on partial confirmation), 73 (confirmation notwithstanding informality in, or excess of, punishment), 74 (member or prosecutor not to confirm proceedings), 76 (responsibility of presiding officer), 77 (power of court over addressor prosecutor and accused), 78 (procedure on trial of accused persons together), 80 (sitting in closed court), 84 ( proceedings on death or illness of accused), 85 (death, retirement or absence of presiding officer), 86 (presence throughout of all members of the court), 94 (transmission of proceedings after finding), 95 (defending officer and friend of accused), 96 (counsel allowed in certain general and district court martial), 97 (requirement for appearance of counsel), 98 (counsel for prosecution), 99 (counsel for accused), 100 (general rules as to counsel), 101 (qualification of counsel), 102 (disqualification of judge-advocate), 103 (invalidity in the appointment of judge-advocate), 104 (substitute on death, illness, or absence of judge-advocate), 105 (powers and duties of judge-advocate), 145 (finding of insanity), 146 (preservation of proceedings), 147 (right of person tried to copies of proceedings), 148 (loss of proceedings), 149 (validity of irregular procedure in certain cases), shall so far as practicable apply as if a summary general court-martial were a district-court-martial.",
+  "clauses": [],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 187,
+  "page_end": 188,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": null,
+      "text": "See also ARs 152, 154(2), 155 and 158(2).",
+      "page": 188,
+      "caption_printed": true,
+      "source_char_start": 333178,
+      "source_char_end": 333219,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 4 – GENERAL PROVISIONS",
+    "heading": "Offences of witnesses and others"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 330942,
+    "text_char_end": 333169,
+    "unit_char_start": 330913,
+    "unit_char_end": 333219,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}
