@@ -1,0 +1,634 @@
+{
+ "note": "Provenance screen of the 8 PASSAGE and 32 SENTENCE files in Fable's wide disclosure scan (DISCLOSURE_AUDIT_WIDE.json at research commit 9eb55bd5, scanned revision b912beb5). Counts of source-marker strings per file only; no file wording. A bucket is a review priority, not a determination.",
+ "source_scan": "9eb55bd5:legal_knowledge/audit_work/V3-FABLE/M_manual/DISCLOSURE_AUDIT_WIDE.json",
+ "compared_with": "5bdc8e68 (this branch's base)",
+ "marker_patterns": {
+  "gazette": "gazette|AR54-GAZ|S.R.O. n",
+  "official_ocr_or_indiacode": "india code|AR54-IC|official",
+  "manual": "MML|manual of military law|UNVERIFIED_MANUAL",
+  "page_image": "page image|PIC-"
+ },
+ "bucket_rules": "D if a judgment text file; B if manual markers >= max(5, gazette markers); A if manual markers <= max(2, gazette/50); else C",
+ "counts": {
+  "at_base": {
+   "UNCHANGED": 40
+  },
+  "by_bucket": {
+   "B_MANUAL_READING_REGISTER": 12,
+   "C_MIXED_FORMS_OR_REVIEW": 9,
+   "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION": 18,
+   "D_PUBLIC_JUDGMENT_TEXT": 1
+  },
+  "by_bucket_and_class": {
+   "B_MANUAL_READING_REGISTER|PASSAGE": 3,
+   "B_MANUAL_READING_REGISTER|SENTENCE": 9,
+   "C_MIXED_FORMS_OR_REVIEW|PASSAGE": 3,
+   "C_MIXED_FORMS_OR_REVIEW|SENTENCE": 6,
+   "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION|PASSAGE": 2,
+   "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION|SENTENCE": 16,
+   "D_PUBLIC_JUDGMENT_TEXT|SENTENCE": 1
+  }
+ },
+ "files": [
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/forms_registry/outputs/FORM_DISCOVERY_REGISTER.csv",
+   "class": "PASSAGE",
+   "longest": 45,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/C12-CONSOLIDATION",
+   "markers": {
+    "gazette": 897,
+    "official_ocr_or_indiacode": 1162,
+    "manual": 2252,
+    "page_image": 185
+   },
+   "added_by": "ceb737d2",
+   "provenance_bucket": "B_MANUAL_READING_REGISTER"
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/forms_registry/tools/spec_forms.py",
+   "class": "PASSAGE",
+   "longest": 45,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/C12-CONSOLIDATION",
+   "markers": {
+    "gazette": 80,
+    "official_ocr_or_indiacode": 64,
+    "manual": 143,
+    "page_image": 16
+   },
+   "added_by": "ceb737d2",
+   "provenance_bucket": "B_MANUAL_READING_REGISTER"
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/outputs/FORM_REGISTER_C13.csv",
+   "class": "PASSAGE",
+   "longest": 45,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/C13-A6-FORMS",
+   "markers": {
+    "gazette": 318,
+    "official_ocr_or_indiacode": 550,
+    "manual": 342,
+    "page_image": 296
+   },
+   "added_by": "1b05490f",
+   "provenance_bucket": "B_MANUAL_READING_REGISTER"
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/sources/independent-reviewer-C.json",
+   "class": "SENTENCE",
+   "longest": 27,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/PILOT-01",
+   "markers": {
+    "gazette": 7,
+    "official_ocr_or_indiacode": 18,
+    "manual": 17,
+    "page_image": 1
+   },
+   "added_by": "2820c86e",
+   "provenance_bucket": "B_MANUAL_READING_REGISTER"
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-C-MML/page_image_checks_wsc.csv",
+   "class": "SENTENCE",
+   "longest": 21,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/WS-C-MML",
+   "markers": {
+    "gazette": 20,
+    "official_ocr_or_indiacode": 0,
+    "manual": 110,
+    "page_image": 121
+   },
+   "added_by": "28de184c",
+   "provenance_bucket": "B_MANUAL_READING_REGISTER"
+  },
+  {
+   "path": "legal_knowledge/verification_batches/v2.5/02_Page_Source_Anchors.csv",
+   "class": "SENTENCE",
+   "longest": 21,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/verification_batches/v2.5",
+   "markers": {
+    "gazette": 0,
+    "official_ocr_or_indiacode": 0,
+    "manual": 5,
+    "page_image": 0
+   },
+   "added_by": "61fde44d",
+   "provenance_bucket": "B_MANUAL_READING_REGISTER"
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/forms_registry/outputs/FORM_FIELDS.csv",
+   "class": "SENTENCE",
+   "longest": 20,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/C12-CONSOLIDATION",
+   "markers": {
+    "gazette": 655,
+    "official_ocr_or_indiacode": 923,
+    "manual": 768,
+    "page_image": 2
+   },
+   "added_by": "ceb737d2",
+   "provenance_bucket": "B_MANUAL_READING_REGISTER"
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-C-MML/procedural_contradictions_cycle3.csv",
+   "class": "SENTENCE",
+   "longest": 20,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/WS-C-MML",
+   "markers": {
+    "gazette": 34,
+    "official_ocr_or_indiacode": 6,
+    "manual": 62,
+    "page_image": 40
+   },
+   "added_by": "5940ca95",
+   "provenance_bucket": "B_MANUAL_READING_REGISTER"
+  },
+  {
+   "path": "legal_knowledge/audit_work/PILOT-01/findings/remediation-orchestrator.json",
+   "class": "SENTENCE",
+   "longest": 18,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/PILOT-01",
+   "markers": {
+    "gazette": 9,
+    "official_ocr_or_indiacode": 8,
+    "manual": 11,
+    "page_image": 2
+   },
+   "added_by": "245dd04f",
+   "provenance_bucket": "B_MANUAL_READING_REGISTER"
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-C-MML/mml1_para_index.csv",
+   "class": "SENTENCE",
+   "longest": 18,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/WS-C-MML",
+   "markers": {
+    "gazette": 0,
+    "official_ocr_or_indiacode": 1,
+    "manual": 352,
+    "page_image": 0
+   },
+   "added_by": "28de184c",
+   "provenance_bucket": "B_MANUAL_READING_REGISTER"
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-C-MML/doc_pdf_fidelity_register.csv",
+   "class": "SENTENCE",
+   "longest": 17,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/WS-C-MML",
+   "markers": {
+    "gazette": 3,
+    "official_ocr_or_indiacode": 0,
+    "manual": 43,
+    "page_image": 2
+   },
+   "added_by": "99db4830",
+   "provenance_bucket": "B_MANUAL_READING_REGISTER"
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-C-MML/mml_edition_status.csv",
+   "class": "SENTENCE",
+   "longest": 15,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/WS-C-MML",
+   "markers": {
+    "gazette": 7,
+    "official_ocr_or_indiacode": 3,
+    "manual": 19,
+    "page_image": 18
+   },
+   "added_by": "28de184c",
+   "provenance_bucket": "B_MANUAL_READING_REGISTER"
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/outputs/R04_COMPARISON.csv",
+   "class": "PASSAGE",
+   "longest": 53,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/C13-A6-FORMS",
+   "markers": {
+    "gazette": 1092,
+    "official_ocr_or_indiacode": 1733,
+    "manual": 874,
+    "page_image": 31
+   },
+   "added_by": "1b05490f",
+   "provenance_bucket": "C_MIXED_FORMS_OR_REVIEW"
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/tools/spec_transcriptions.py",
+   "class": "PASSAGE",
+   "longest": 53,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/C13-A6-FORMS",
+   "markers": {
+    "gazette": 75,
+    "official_ocr_or_indiacode": 9,
+    "manual": 4,
+    "page_image": 7
+   },
+   "added_by": "f59d40d2",
+   "provenance_bucket": "C_MIXED_FORMS_OR_REVIEW"
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/outputs/ORACLE_CASES.jsonl",
+   "class": "PASSAGE",
+   "longest": 52,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/C13-A6-FORMS",
+   "markers": {
+    "gazette": 118,
+    "official_ocr_or_indiacode": 93,
+    "manual": 4,
+    "page_image": 79
+   },
+   "added_by": "1b05490f",
+   "provenance_bucket": "C_MIXED_FORMS_OR_REVIEW"
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/hf_verification_c12/MARKING_HITS.csv",
+   "class": "SENTENCE",
+   "longest": 29,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/C12-CONSOLIDATION",
+   "markers": {
+    "gazette": 4,
+    "official_ocr_or_indiacode": 38,
+    "manual": 3,
+    "page_image": 0
+   },
+   "added_by": "dcd165e3",
+   "provenance_bucket": "C_MIXED_FORMS_OR_REVIEW"
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/tools/spec_oracle.py",
+   "class": "SENTENCE",
+   "longest": 17,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/C13-A6-FORMS",
+   "markers": {
+    "gazette": 8,
+    "official_ocr_or_indiacode": 14,
+    "manual": 4,
+    "page_image": 4
+   },
+   "added_by": "1b05490f",
+   "provenance_bucket": "C_MIXED_FORMS_OR_REVIEW"
+  },
+  {
+   "path": "legal_knowledge/audit_work/CALIBRATION-02/reviews/C/build_findings_C.py",
+   "class": "SENTENCE",
+   "longest": 17,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/CALIBRATION-02",
+   "markers": {
+    "gazette": 60,
+    "official_ocr_or_indiacode": 14,
+    "manual": 12,
+    "page_image": 141
+   },
+   "added_by": "2c47a3d1",
+   "provenance_bucket": "C_MIXED_FORMS_OR_REVIEW"
+  },
+  {
+   "path": "legal_knowledge/audit_work/CALIBRATION-02/reviews/C/page_image_checks_C.csv",
+   "class": "SENTENCE",
+   "longest": 17,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/CALIBRATION-02",
+   "markers": {
+    "gazette": 24,
+    "official_ocr_or_indiacode": 14,
+    "manual": 6,
+    "page_image": 19
+   },
+   "added_by": "2c47a3d1",
+   "provenance_bucket": "C_MIXED_FORMS_OR_REVIEW"
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/tools/spec_register.py",
+   "class": "SENTENCE",
+   "longest": 16,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/C13-A6-FORMS",
+   "markers": {
+    "gazette": 30,
+    "official_ocr_or_indiacode": 22,
+    "manual": 8,
+    "page_image": 7
+   },
+   "added_by": "1b05490f",
+   "provenance_bucket": "C_MIXED_FORMS_OR_REVIEW"
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-A-STATUTORY/r187_evidence_dossier_cycle3.md",
+   "class": "SENTENCE",
+   "longest": 16,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/WS-A-STATUTORY",
+   "markers": {
+    "gazette": 14,
+    "official_ocr_or_indiacode": 0,
+    "manual": 6,
+    "page_image": 8
+   },
+   "added_by": "a50fcc87",
+   "provenance_bucket": "C_MIXED_FORMS_OR_REVIEW"
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/outputs/FORM_FIELDS_C13_v2.csv",
+   "class": "PASSAGE",
+   "longest": 53,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/C13-A6-FORMS",
+   "markers": {
+    "gazette": 1510,
+    "official_ocr_or_indiacode": 1412,
+    "manual": 28,
+    "page_image": 987
+   },
+   "added_by": "1b05490f",
+   "provenance_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION"
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A6-FORMS/outputs/OFFICIAL_TRANSCRIPTIONS.csv",
+   "class": "PASSAGE",
+   "longest": 53,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/C13-A6-FORMS",
+   "markers": {
+    "gazette": 741,
+    "official_ocr_or_indiacode": 1,
+    "manual": 0,
+    "page_image": 987
+   },
+   "added_by": "1b05490f",
+   "provenance_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION"
+  },
+  {
+   "path": "legal_knowledge/audit_work/AUTH-LEDGER/tranches/T1-GAZETTE/evidence_verification_matrix.csv",
+   "class": "SENTENCE",
+   "longest": 36,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/AUTH-LEDGER",
+   "markers": {
+    "gazette": 273,
+    "official_ocr_or_indiacode": 5,
+    "manual": 0,
+    "page_image": 44
+   },
+   "added_by": "924047b1",
+   "provenance_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION"
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A4-STATUTORY/records/PROVISION_VERSIONS_C13.jsonl",
+   "class": "SENTENCE",
+   "longest": 36,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/C13-A4-STATUTORY",
+   "markers": {
+    "gazette": 2958,
+    "official_ocr_or_indiacode": 624,
+    "manual": 0,
+    "page_image": 318
+   },
+   "added_by": "47ffc4a9",
+   "provenance_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION"
+  },
+  {
+   "path": "legal_knowledge/audit_work/SOURCE-LIBRARY-C5/registers/provision_amendment_chain.csv",
+   "class": "SENTENCE",
+   "longest": 36,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/SOURCE-LIBRARY-C5",
+   "markers": {
+    "gazette": 240,
+    "official_ocr_or_indiacode": 3,
+    "manual": 0,
+    "page_image": 261
+   },
+   "added_by": "52b88705",
+   "provenance_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION"
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-A-STATUTORY/identity_transcription_register.csv",
+   "class": "SENTENCE",
+   "longest": 36,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/WS-A-STATUTORY",
+   "markers": {
+    "gazette": 229,
+    "official_ocr_or_indiacode": 27,
+    "manual": 0,
+    "page_image": 113
+   },
+   "added_by": "84196221",
+   "provenance_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION"
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-A-STATUTORY/provision_change_log.csv",
+   "class": "SENTENCE",
+   "longest": 36,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/WS-A-STATUTORY",
+   "markers": {
+    "gazette": 382,
+    "official_ocr_or_indiacode": 58,
+    "manual": 2,
+    "page_image": 317
+   },
+   "added_by": "84196221",
+   "provenance_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION"
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/statutory_citations/outputs/PRIORITY_VERIFICATION.csv",
+   "class": "SENTENCE",
+   "longest": 24,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/C12-CONSOLIDATION",
+   "markers": {
+    "gazette": 2936,
+    "official_ocr_or_indiacode": 1248,
+    "manual": 35,
+    "page_image": 54
+   },
+   "added_by": "29b18490",
+   "provenance_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION"
+  },
+  {
+   "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/statutory_citations/tools/page_evidence_c12.csv",
+   "class": "SENTENCE",
+   "longest": 24,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/C12-CONSOLIDATION",
+   "markers": {
+    "gazette": 3,
+    "official_ocr_or_indiacode": 1,
+    "manual": 0,
+    "page_image": 23
+   },
+   "added_by": "29b18490",
+   "provenance_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION"
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A4-STATUTORY/outputs/VERIFICATION_CHANGED_ITEMS_C13.csv",
+   "class": "SENTENCE",
+   "longest": 24,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/C13-A4-STATUTORY",
+   "markers": {
+    "gazette": 730,
+    "official_ocr_or_indiacode": 0,
+    "manual": 1,
+    "page_image": 0
+   },
+   "added_by": "a79cf157",
+   "provenance_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION"
+  },
+  {
+   "path": "legal_knowledge/audit_work/ARMY-RULES-CHAIN-01/statutory_version_register_seed.csv",
+   "class": "SENTENCE",
+   "longest": 18,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/ARMY-RULES-CHAIN-01",
+   "markers": {
+    "gazette": 20,
+    "official_ocr_or_indiacode": 1,
+    "manual": 0,
+    "page_image": 7
+   },
+   "added_by": "e5c2aa50",
+   "provenance_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION"
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/evidence/T1-16.md",
+   "class": "SENTENCE",
+   "longest": 18,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/C8-EVIDENCE",
+   "markers": {
+    "gazette": 23,
+    "official_ocr_or_indiacode": 0,
+    "manual": 0,
+    "page_image": 9
+   },
+   "added_by": "b78b11de",
+   "provenance_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION"
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/page_image_checks_c8.csv",
+   "class": "SENTENCE",
+   "longest": 18,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/C8-EVIDENCE",
+   "markers": {
+    "gazette": 210,
+    "official_ocr_or_indiacode": 8,
+    "manual": 0,
+    "page_image": 45
+   },
+   "added_by": "b78b11de",
+   "provenance_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION"
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/tools/readings_notes.txt",
+   "class": "SENTENCE",
+   "longest": 18,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/C8-EVIDENCE",
+   "markers": {
+    "gazette": 164,
+    "official_ocr_or_indiacode": 8,
+    "manual": 0,
+    "page_image": 0
+   },
+   "added_by": "b78b11de",
+   "provenance_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION"
+  },
+  {
+   "path": "legal_knowledge/audit_work/R23-VERIFY-01/registers/page_image_checks.csv",
+   "class": "SENTENCE",
+   "longest": 18,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/R23-VERIFY-01",
+   "markers": {
+    "gazette": 3,
+    "official_ocr_or_indiacode": 1,
+    "manual": 0,
+    "page_image": 1
+   },
+   "added_by": "11834fc8",
+   "provenance_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION"
+  },
+  {
+   "path": "legal_knowledge/audit_work/WS-A-STATUTORY/identity_transcription_register_cycle3.csv",
+   "class": "SENTENCE",
+   "longest": 18,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/WS-A-STATUTORY",
+   "markers": {
+    "gazette": 15,
+    "official_ocr_or_indiacode": 2,
+    "manual": 0,
+    "page_image": 12
+   },
+   "added_by": "a50fcc87",
+   "provenance_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION"
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A4-STATUTORY/inputs/page_evidence_c13.csv",
+   "class": "SENTENCE",
+   "longest": 16,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/C13-A4-STATUTORY",
+   "markers": {
+    "gazette": 3,
+    "official_ocr_or_indiacode": 0,
+    "manual": 0,
+    "page_image": 0
+   },
+   "added_by": "a79cf157",
+   "provenance_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION"
+  },
+  {
+   "path": "legal_knowledge/audit_work/CALIBRATION-02/reviews/A/page_image_checks_A.csv",
+   "class": "SENTENCE",
+   "longest": 16,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/CALIBRATION-02",
+   "markers": {
+    "gazette": 23,
+    "official_ocr_or_indiacode": 2,
+    "manual": 0,
+    "page_image": 44
+   },
+   "added_by": "22808e7f",
+   "provenance_bucket": "A_GAZETTE_OR_OFFICIAL_TRANSCRIPTION"
+  },
+  {
+   "path": "legal_knowledge/audit_work/C13-A1-OCR/ocr_text/hc-ph-2014-cwp-20380-2012-phhc010774422012-1-2014-05-21.txt",
+   "class": "SENTENCE",
+   "longest": 16,
+   "at_head": "UNCHANGED",
+   "folder": "legal_knowledge/audit_work/C13-A1-OCR",
+   "markers": {
+    "gazette": 0,
+    "official_ocr_or_indiacode": 1,
+    "manual": 0,
+    "page_image": 0
+   },
+   "added_by": "7710eb96",
+   "provenance_bucket": "D_PUBLIC_JUDGMENT_TEXT"
+  }
+ ]
+}
