@@ -11,7 +11,7 @@ Reason: E: was below the approved 10 GiB free-space floor (8.8 GiB free). Owner 
 | SHA-256 of the six GGUF files against the hashes recorded at download (`MODEL_RECORD.json`) | 6 of 6 identical |
 | Path references | `MODEL_RECORD.json`: six `path` values changed from `E:/Mimamsa-Data/…` to `C:/Mimamsa-Data/…`. No other committed file holds a model path; the run scripts take the model path as an argument |
 | Function | each of the six GGUF models loaded from C: and completed a two-question stage and answer run through `run_local_tasks.py` |
-| Removal of the E: copies | **not done**; awaiting the owner's confirmation in the research session |
+| Removal of the E: copies | done after owner approval; see Completion |
 
 ## GGUF hashes (C: copy = E: original = recorded download hash)
 
@@ -31,7 +31,15 @@ The other 24 files are the earlier 1.5B model folder (`Qwen2.5-1.5B-Instruct`, a
 - The runtime (`runtime\llamacpp-b13041`, including 0.7 GiB of download zips) and the Python environment (2.2 GiB) remain on E:. `run_local_tasks.py` still defaults to the E: runtime path.
 - Removing the E: model folder frees about 20.6 GiB, which takes E: to about 29 GiB free, above the floor. Moving the runtime or environment is therefore not needed for the floor.
 
-## To finish after confirmation
+## Completion (8 December 2026)
 
-1. Remove `E:\Mimamsa-Data\v3-fable\models`.
-2. Confirm E: free space is at or above 10 GiB and record it here.
+The owner approved the removal in the research session.
+
+| Check | Result |
+| --- | --- |
+| Processes using the E: model files before removal | none (no runtime or Python process running) |
+| C: copies re-hashed immediately before removal | 30 of 30 identical to the hashes taken after the copy |
+| `E:\Mimamsa-Data3-fable\models` | removed |
+| E: free space | 29 GiB (was 8.4 GiB immediately before); above the 10 GiB floor |
+| C: free space | 185 GiB |
+| Retained on E: | runtime, Python environment, research outputs, acquisition files and all provenance records; nothing else was removed |
