@@ -39,7 +39,7 @@ The owner approved the removal in the research session.
 | --- | --- |
 | Processes using the E: model files before removal | none (no runtime or Python process running) |
 | C: copies re-hashed immediately before removal | 30 of 30 identical to the hashes taken after the copy |
-| `E:\Mimamsa-Data3-fable\models` | removed |
+| `E:\Mimamsa-Data\v3-fable\models` | removed |
 | E: free space | 29 GiB (was 8.4 GiB immediately before); above the 10 GiB floor |
 | C: free space | 185 GiB |
 | Retained on E: | runtime, Python environment, research outputs, acquisition files and all provenance records; nothing else was removed |
