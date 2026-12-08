@@ -72,6 +72,12 @@ BATCHES = {
                        "create_branch": False, "update_from": [], "parent_batch": "v3a_2026-12-07",
                        "generation_only": True, "receipts_via_transport": True, "dir": "WP2",
                        "report": "WP2/SUCCESSOR_REPORT.json", "sums": "WP2/SUCCESSOR_SHA256SUMS"},
+    # D-3 successor generation (route B 1.2.0, G06 binds the served derivative): generation only, receipts via transport,
+    # parented on the verified WP-2 head. PREPARED: dry-run plan only until the owner's review; no write has been made.
+    "d3_2026-12-08": {"parent": "78d211362c7b41e16929c8e9497c3d5a82b6eaf6", "suffix": "_d3_2026-12-08",
+                      "create_branch": False, "update_from": [], "parent_batch": "wp2_2026-12-07",
+                      "generation_only": True, "receipts_via_transport": True, "dir": "D3",
+                      "report": "D3/D3_SUCCESSOR_REPORT.json", "sums": "D3/D3_SUCCESSOR_SHA256SUMS"},
 }
 PARENT = BATCH_ID = MANIFEST = PLAN = RECORD = UPDATES = PHYSICAL = None    # set by select_batch()
 AUDIT = HERE.parent                                                         # legal_knowledge/audit_work/V3-STREAM-A
@@ -445,7 +451,7 @@ def plan_generation(a) -> tuple[list[dict], dict, list[dict]]:
                "physical_bytes_excluding_transport": sum(e["bytes"] for e in entries) - receipts[1],
                "parent_tree": {"kind": a.parent_tree_kind, "paths": len(parent_tree), "sha256": sha(tree_bytes),
                                "precondition": "upload requires a plan whose parent tree is a live listing written by "
-                                               "`hf_branch_write.py tree --batch wp2_2026-12-07` (read-only)"},
+                                               f"`hf_branch_write.py tree --batch {BATCH_ID}` (read-only)"},
                "v1_records": None, "metadata_record_updates": 0, "unchanged_paths_not_resent": 0,
                "updates_sha256": sha(b""), "problems": problems}
     return entries, summary, []
