@@ -1,0 +1,146 @@
+using Mimamsa.Core.Generation;
+using Mimamsa.Core.Legal;
+using Mimamsa.Core.Search;
+
+namespace Mimamsa.Tests;
+
+/// V3 S2 (exact case-name order) and S3 (provision segmentation). Synthetic text only; no held or manual wording.
+public class V3SearchTests
+{
+    static DocumentRecord Doc(string id, string type, Judicial? j = null, params string[] pages)
+    {
+        var d = new DocumentRecord { DocId = id, DocType = type, Title = id, Language = "en", Judicial = j, CopySha = new string('0', 64),
+                                     Provenance = new(), StatusAxes = new(), Restriction = new(), FieldOrigin = new() };
+        for (int i = 0; i < pages.Length; i++) d.Pages[i + 1] = new PageText(i + 1, pages[i], "pdf_text", false, null);
+        return d;
+    }
+    static Judicial J(string court, string pet, string res) => new(court, null, Array.Empty<string>(), null, Array.Empty<string>(), pet, res, Array.Empty<string>());
+
+    const string ActText =
+        "ARRANGEMENT OF SECTIONS\n1. Short title.\n2. Persons subject.\n3. Definitions.\n4. Absence.\n5. [Omitted.]\n\n" +
+        "1. Short title.—(1) This Act may be called the Example Act.\n\n" +
+        "2. Persons subject.—The following persons are subject to this Act.\n" +
+        "3. Definitions.—In this Act, unless the context otherwise requires, words have their meaning.\n\n" +
+        "1. Subs. by Act 1 of 2000, s. 2.\n\n" +
+        "2[3A. Inserted provision.—Text of an inserted provision.]\n\n" +
+        "4. Absence.—Any person who is absent shall be punished.\n\n" +
+        "5. [Old punishment.] Omitted by the Example (Amendment) Act, 1992.\n\nTHE SCHEDULE\nForms.\n";
+
+    [Fact] public void ActIsSplitIntoBodySectionsSkippingTheArrangementListAndFootnotes()
+    {
+        var s = ProvisionSegmenter.Segment(Doc("act-example", "act", null, ActText));
+        Assert.Equal(new[] { "1", "2", "3", "3A", "4", "5" }, s.Provisions.Select(p => p.Number));
+        Assert.Equal("Absence", s.Provisions.Single(p => p.Number == "4").Heading);
+        var five = s.Provisions.Single(p => p.Number == "5");
+        Assert.True(five.Omitted);
+        Assert.Equal("[Old punishment.]", five.Heading);
+        Assert.DoesNotContain("SCHEDULE", s.ProvisionText(five));       // the last unit stops at the schedule
+        Assert.All(s.Provisions, p => Assert.Equal(p.End, p.NotesStart)); // Acts carry no NOTES field
+    }
+
+    const string RulesText =
+        "THE EXAMPLE RULES\n\n1.\nShort title.  These rules may be called the Example Rules.\n\n" +
+        "2.\nHearing.  The charge shall be heard in the presence of the accused.\n\nNOTES\n\n1.\nSee the Act and a note thereto.\n\n" +
+        "3.\nRemand.  The accused may be remanded under section\n4.  This line continues a sentence and is not a rule.\n\n" +
+        "4.\nOmitted vide SRO 1 of 1993.\n\n" +
+        "5\nRule printed without a full stop.  Its text.\n\n" +
+        "6 to 8.\nCancelled vide SRO 2 of 1993.\n\n" +
+        "9.\n‘Corps’ prescribed.  Its text.\n\nAPPENDIX I\nForm.\n";
+
+    [Fact] public void RulesAreSplitWithNotesSeparatedRangesExpandedAndOmissionsFlagged()
+    {
+        var s = ProvisionSegmenter.Segment(Doc("rules-example", "rules", null, RulesText));
+        Assert.Equal(new[] { "1", "2", "3", "4", "5", "6", "7", "8", "9" }, s.Provisions.Select(p => p.Number));
+        var two = s.Provisions.Single(p => p.Number == "2");
+        Assert.Equal("Hearing", two.Heading);
+        Assert.DoesNotContain("a note thereto", s.ProvisionText(two));   // notes never in the rule-text field
+        Assert.Contains("a note thereto", s.NotesText(two));
+        Assert.True(s.Provisions.Single(p => p.Number == "4").Omitted);
+        Assert.All(s.Provisions.Where(p => p.Number is "6" or "7" or "8"), p => Assert.True(p.Omitted));
+        Assert.False(s.Provisions.Single(p => p.Number == "3").Omitted);
+        Assert.DoesNotContain("APPENDIX", s.ProvisionText(s.Provisions.Single(p => p.Number == "9")));
+    }
+
+    [Fact] public void OverlappingMapsPageOffsetsToProvisions()
+    {
+        var s = ProvisionSegmenter.Segment(Doc("act-example", "act", null, "front matter\n", ActText));
+        int a = s.Global(2, ActText.IndexOf("4. Absence.—", StringComparison.Ordinal));
+        Assert.Equal("4", s.Provisions[s.Overlapping(a, a + 5).Single()].Number);
+        Assert.Equal(-1, s.Global(9, 0));
+    }
+
+    [Fact] public void PartyExactnessAndCourtLevelOrderEqualNameMatches()
+    {
+        var docs = new List<DocumentRecord>
+        {
+            Doc("sc", "judgment", J("Supreme Court of India", "DHARAMVIR SINGH", "UNION OF INDIA & ORS.")),
+            Doc("hc", "judgment", J("High Court of Delhi", "DHARAMVIR SINGH", "UNION OF INDIA AND ORS")),
+            Doc("other", "judgment", J("High Court of Delhi", "UNION OF INDIA", "EX HAV DHARAMVIR PILANIA")),
+        };
+        var r = new LegalIdentifierResolver(docs, docs.Select(_ => new HashSet<string>()).ToList());
+        var q = "Dharamvir Singh v Union of India".Split(' ');
+        Assert.Equal(3, r.PartyExactness(0, q));
+        Assert.Equal(3, r.PartyExactness(1, q));
+        Assert.Equal(2, r.PartyExactness(0, "Union of India v Dharamvir Singh".Split(' ')));   // reverse order
+        Assert.Equal(0, r.PartyExactness(2, q));
+        Assert.Equal(2, r.PartyExactness(0, new[] { "Dharamvir", "Singh" }));
+        Assert.Equal(0, LegalIdentifierResolver.CourtLevel(docs[0]));
+        Assert.Equal(1, LegalIdentifierResolver.CourtLevel(docs[1]));
+    }
+
+    // ------------------------------------------------------------------ V3 S7 glossary, Q14 printed references, S3 view
+    [Fact] public void BuiltInGlossaryIsVersionedWithPerEntryProvenance()
+    {
+        var g = LegalGlossary.LoadBuiltIn();
+        Assert.Equal("1", g.Version);
+        Assert.Equal(84, g.Entries.Count);
+        Assert.Equal(g.Entries.Count, g.Entries.Select(e => e.Id).Distinct().Count());
+        Assert.All(g.Entries, e =>
+        {
+            Assert.Contains("@9eb55bd5", e.Source);
+            Assert.Equal("not legally reviewed", e.ReviewState);
+            Assert.NotEmpty(e.Terms);
+        });
+        Assert.Equal(64, g.SourceSha256.Length);
+    }
+
+    [Fact] public void GlossaryFiresOnlyWhenEveryKeyWordOccurs()
+    {
+        var g = LegalGlossary.LoadBuiltIn();
+        var use = g.Match("He was put in the Quarter Guard on Friday");
+        Assert.Contains(use.Matches, m => m.Key == "quarter guard");
+        Assert.Contains("military custody", use.Terms);
+        Assert.DoesNotContain(g.Match("the quarter ended").Matches, m => m.Key == "quarter guard");   // one key word only
+        Assert.Contains(g.Match("Sepoy is AWL since Monday").Matches, m => m.Key == "awl");             // case-insensitive
+        Assert.Empty(LegalGlossary.Parse("""{"glossary_id":"t","version":"x","entries":[{"id":"T1","key":"zeppelin","terms":["airship"]}]}""").Match("no match here").Matches);
+    }
+
+    [Fact] public void PrintedReferencesAreParsedWithRangesAndInstruments()
+    {
+        var r = ProvisionIndex.ParseReferences(
+            "as provided in section 102 of this Act, and sections 101 and 103; see rules 22 to 25; under section 3 of the Example Penal Code; " +
+            "sub-section (2) applies; vide AA s. 69 and rule 7(1).");
+        Assert.Contains(r, x => x.Word == "section" && x.Numbers.SequenceEqual(new[] { "102" }) && x.Instrument == "this Act");
+        Assert.Contains(r, x => x.Word == "section" && x.Numbers.SequenceEqual(new[] { "101", "103" }) && x.Instrument is null);
+        Assert.Contains(r, x => x.Word == "rule" && x.Numbers.SequenceEqual(new[] { "22", "23", "24", "25" }));
+        Assert.Contains(r, x => x.Word == "section" && x.Numbers.SequenceEqual(new[] { "3" }) && x.Instrument == "the Example Penal Code");
+        Assert.Contains(r, x => x.Word == "AA" && x.Numbers.SequenceEqual(new[] { "69" }));
+        Assert.Contains(r, x => x.Word == "rule" && x.Numbers.SequenceEqual(new[] { "7" }) && x.Printed == "rule 7(1)");
+        Assert.DoesNotContain(r, x => x.Printed.StartsWith("sub-section"));
+        Assert.Equal(6, r.Count);
+    }
+
+    [Fact] public void ProvisionViewIsAbsentWhenTheFeaturesAreOff()
+    {
+        var r = new SearchResult("results", "lexical", Array.Empty<Chip>(), Array.Empty<Hit>(), 0, 0,
+            new Dictionary<string, IReadOnlyList<FacetValue>>(), null, null, Array.Empty<string>(), Array.Empty<IReadOnlyList<string>>(), Array.Empty<string>());
+        Assert.Null(Mimamsa.Web.ProvisionView.List(r, null!));
+        Assert.Null(Mimamsa.Web.ProvisionView.Glossary(r));
+        Assert.Null(Mimamsa.Web.ProvisionView.Related(r, null!));
+        var g = LegalGlossary.LoadBuiltIn().Match("locked up in the quarter guard");
+        var view = System.Text.Json.JsonSerializer.SerializeToNode(Mimamsa.Web.ProvisionView.Glossary(r with { ProvisionGlossary = g }))!;
+        Assert.Equal("1", view["version"]!.GetValue<string>());
+        Assert.Contains("not legally reviewed", view["state"]!.GetValue<string>());
+        Assert.Equal(g.Matches.Count, view["entries"]!.AsArray().Count);
+    }
+}

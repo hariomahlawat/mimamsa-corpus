@@ -18,7 +18,8 @@ public sealed record SearchResult(string State, string Mode, IReadOnlyList<Chip>
                                   int TotalPassages, int TotalDocuments, IReadOnlyDictionary<string, IReadOnlyList<FacetValue>> Facets,
                                   string? Error, int? ErrorPosition, IReadOnlyList<string> HighlightTerms,
                                   IReadOnlyList<IReadOnlyList<string>> HighlightPhrases, IReadOnlyList<string> Notes,
-                                  string? Service = null);
+                                  string? Service = null, IReadOnlyList<ProvisionHit>? Provisions = null,
+                                  GlossaryUse? ProvisionGlossary = null, IReadOnlyList<RelatedProvision>? RelatedProvisions = null);
 
 public sealed class SearchService
 {
@@ -40,6 +41,18 @@ public sealed class SearchService
     /// C15 WP2/WP7: provision-heading boost for procedural queries (off when null).
     public ProvisionHeadings? Headings { get; init; }
     public HybridOptions Hybrid { get; init; } = new();
+    /// V3 S2: order judgments pinned by a case name by exact party match, then by the number of other held judgments
+    /// that print the judgment's own neutral or reported citation, then court level, then date (newest first). False =
+    /// the C14 order (date, newest first). The order and the counts are shown in the hit reasons.
+    public bool CaseNameExactOrder { get; init; } = true;
+    /// V3 S3: provision index; when set, plain queries also return a separate provision list (passages unchanged).
+    public ProvisionIndex? Provisions { get; init; }
+    /// V3 S7: glossary expansion of the provision-list query (off when null). Passage ranking is not affected.
+    public LegalGlossary? Glossary { get; init; }
+    /// V3 H1 (Tier B experiment): embedding order fused into the provision list (off when null; never a default).
+    public IProvisionSemantic? ProvisionSemantic { get; init; }
+    /// V3 Q14: separate "related provisions to check" list from printed cross-references of the top provisions.
+    public bool RelatedProvisions { get; init; }
 
     sealed class Ctx
     {
@@ -111,9 +124,18 @@ public sealed class SearchService
                 {
                     ctx.Chips.Add(new Chip("case_name", cn.Docs.Count == 1 ? $"Case name · {_ix.Resolver.CaseLabel(cn.Docs[0])}" : $"Case name · {cn.Docs.Count} judgments with these parties",
                         "Matched against the parties recorded in the judgment metadata (crawler, not verified). Judgments that only cite the case follow as ranked results."));
-                    foreach (var d in cn.Docs)
+                    var cnDocs = cn.Docs.ToList();
+                    if (CaseNameExactOrder && cnDocs.Count > 1)
+                        cnDocs = cnDocs.Select((d, i) => (d, i, ex: _ix.Resolver.PartyExactness(d, rest), cited: CitedBy(d), court: Legal.LegalIdentifierResolver.CourtLevel(_ix.Docs[d])))
+                                       .OrderByDescending(x => x.ex).ThenByDescending(x => x.cited).ThenBy(x => x.court).ThenBy(x => x.i).Select(x => x.d).ToList();
+                    foreach (var d in cnDocs)
                         if (seen.Add(_ix.DocPassages[d][0]))
-                            ordered.Add(new Hit(_ix.DocPassages[d][0], "case_name", 1e9, new[] { $"Case name: parties {_ix.Resolver.CaseLabel(d)} (metadata, not verified)" }));
+                        {
+                            var why = new List<string> { $"Case name: parties {_ix.Resolver.CaseLabel(d)} (metadata, not verified)" };
+                            if (CaseNameExactOrder && cnDocs.Count > 1)
+                                why.Add($"Order among {cnDocs.Count} judgments with these parties: party match {_ix.Resolver.PartyExactness(d, rest) switch { 3 => "exact, in the printed order", 2 => "exact", _ => "partial" }}; its own citation printed in {CitedBy(d)} other held judgment(s); court level; date. Citation counts are text matches, not treatment");
+                            ordered.Add(new Hit(_ix.DocPassages[d][0], "case_name", 1e9, why));
+                        }
                 }
             }
             if (ordered.Count > 0) mode = "identifier";
@@ -229,9 +251,39 @@ public sealed class SearchService
         var filtered = ordered.ToHitList();
         var state = filtered.Count > 0 ? "results" : "empty";
         // All filtered hits are returned in relevance order; the HTTP layer pages them by document (C14 F10).
+        IReadOnlyList<ProvisionHit>? provisions = null;
+        GlossaryUse? gloss = null;
+        IReadOnlyList<RelatedProvision>? related = null;
+        if (Provisions is not null && q.Plain && !q.Exact && !plainAfterConfirmation)
+        {
+            gloss = Glossary?.Match(q.Raw);
+            provisions = Provisions.Search(q.Raw, _ix.Resolver, _docHidden, ProvisionIndex.DefaultTake,
+                new ProvisionQuery(gloss is { Matches.Count: > 0 } ? gloss.Terms : null, ProvisionSemantic));
+            if (RelatedProvisions) related = Provisions.Related(provisions, _docHidden);
+        }
         return new SearchResult(state, mode, ctx.Chips, filtered, filtered.Count, docs, facets, null, null,
-            ctx.Highlight.ToList(), ctx.Phrases, notes, service);
+            ctx.Highlight.ToList(), ctx.Phrases, notes, service, provisions, gloss, related);
     }
+
+    // ------------------------------------------------------------------ V3 S2: citation count for case-name order
+    readonly System.Collections.Concurrent.ConcurrentDictionary<int, int> _citedBy = new();
+
+    /// Number of other held documents with a passage printing this judgment's own neutral or reported citation
+    /// (phrase match on the citation's tokens). A count of text occurrences, not of treatment or approval.
+    public int CitedBy(int d) => _citedBy.GetOrAdd(d, doc =>
+    {
+        if (_ix.Docs[doc].Judicial is not { } j) return 0;
+        var cites = new List<string>(j.ReportedCitations);
+        if (j.NeutralCitation is { } nc) cites.Add(nc);
+        var docs = new HashSet<int>();
+        foreach (var c in cites)
+        {
+            var toks = Text.Tokenize(c).Select(t => t.Term).ToList();
+            if (toks.Count < 3) continue;   // too short to be a citation phrase
+            foreach (var (p, _) in PhraseOccurrences(toks).Pairs()) if (_ix.DocOf(p) != doc) docs.Add(_ix.DocOf(p));
+        }
+        return docs.Count;
+    });
 
     // ------------------------------------------------------------------ service preference (C14 F09, short term)
     public const double SameServiceBoost = 1.6, OtherServicePenalty = 0.5;

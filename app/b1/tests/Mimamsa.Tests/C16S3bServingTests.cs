@@ -158,9 +158,28 @@ public class C16S3bServingTests
         // the web start-up calls the guard before any model is loaded (Program.cs)
         var program = File.ReadAllText(TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Program.cs"));
         Assert.Contains("VerifiedVectors.RefuseSiteEmbedding(activationConf", program);
-        Assert.Equal(1, program.Split("DenseIndex.Build(").Length - 1);      // only the default-mode (activation off) path builds and embeds
+        // only the default-mode (activation off) path builds and embeds passages; the left boundary excludes the V3 S1
+        // provision call ProvisionDenseIndex.Build( (owner decision "Narrow the check"), checked in the next test
+        Assert.Equal(1, System.Text.RegularExpressions.Regex.Matches(program, @"(?<![A-Za-z0-9_])DenseIndex\.Build\(").Count);
         Assert.Contains("activationConf ? InitialBoundScorer(emb)", program);                         // start-up (C16-IR97-01: bound)
         Assert.Contains("try { return VerifiedScorer(generation, index, e, initialModels); }", program);
         Assert.Contains("embedder is null ? null : VerifiedScorer(g, ix, embedder, models)", program);   // S3-D LoadSlot (in-process swap)
+    }
+
+    [Fact]
+    public void AProvisionHybridThatWouldEmbedProvisionsUnderActivationIsRefusedAtStartUp()
+    {
+        // V3 S1 x C16 S3-B (owner decision "Narrow the check"): the H1 provision hybrid embeds provision text on site,
+        // so with activation on it is refused; activation off or provision hybrid off is unchanged.
+        var e = Assert.Throws<InvalidOperationException>(() => VerifiedVectors.RefuseProvisionSiteEmbedding(true, true));
+        Assert.StartsWith("SITE_EMBEDDING_REFUSED", e.Message);
+        VerifiedVectors.RefuseProvisionSiteEmbedding(false, true);   // activation off: the V3 S1 experiment is unchanged
+        VerifiedVectors.RefuseProvisionSiteEmbedding(true, false);   // provision hybrid off: nothing is embedded
+        VerifiedVectors.RefuseProvisionSiteEmbedding(false, false);
+        // the web start-up calls the guard, and the provision embedding has exactly one call site (Program.cs)
+        var program = File.ReadAllText(TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Program.cs"));
+        Assert.Contains("VerifiedVectors.RefuseProvisionSiteEmbedding(activationConf, conf.GetValue(\"Mimamsa:Search:ProvisionHybrid:Enabled\", false))", program);
+        Assert.Equal(1, program.Split("ProvisionDenseIndex.Build(").Length - 1);
+        Assert.True(program.IndexOf("VerifiedVectors.RefuseProvisionSiteEmbedding(", StringComparison.Ordinal) < program.IndexOf("ProvisionDenseIndex.Build(", StringComparison.Ordinal));
     }
 }

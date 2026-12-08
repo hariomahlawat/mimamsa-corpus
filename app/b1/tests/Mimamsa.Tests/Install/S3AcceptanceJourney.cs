@@ -556,7 +556,12 @@ internal static class S3Acc
             var top = r.Scorer?.TopK(Query, 5) ?? [];
             check($"acc_vectors_{label}_only_the_query_is_embedded", top.Count > 0 && emb.Calls == 1, $"calls {emb.Calls}");
             ev["passages"] = ix.Passages.Count; ev["passage_embeds_on_site"] = 0; ev["query_embeds"] = emb.Calls;
-            ev["program_one_densebuild_default_path_only"] = File.ReadAllText(TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Program.cs")).Split("DenseIndex.Build(").Length - 1 == 1;
+            // owner decision "Narrow the check": the left boundary counts only the passage-index call, not V3 S1's
+            // ProvisionDenseIndex.Build( (its own key below); still exactly one, on the default-mode (activation off) path
+            var programSrc = File.ReadAllText(TestDirs.RepoFile("app", "b1", "src", "Mimamsa.Web", "Program.cs"));
+            ev["program_one_densebuild_default_path_only"] = System.Text.RegularExpressions.Regex.Matches(programSrc, @"(?<![A-Za-z0-9_])DenseIndex\.Build\(").Count == 1;
+            ev["program_one_provision_densebuild_activation_off_only"] = programSrc.Split("ProvisionDenseIndex.Build(").Length - 1 == 1
+                && programSrc.Contains("VerifiedVectors.RefuseProvisionSiteEmbedding(activationConf", StringComparison.Ordinal);
 
             // ---- serving-time refusals: lexical-only, never a silent mismatch, never a passage embed
             void Serve(string id, string klass, IPassageEmbedder e, VerifiedVectors.QueryEmbedding q, string expect)
