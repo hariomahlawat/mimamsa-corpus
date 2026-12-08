@@ -1,0 +1,11 @@
+{
+ "bundle_identities": "identities.jsonl",
+ "counts": {
+  "consistent_empty": 1458,
+  "pdf_identity_lists_no_images": 1458,
+  "pdf_with_listed_images": 925
+ },
+ "record_kind": "v3_streamA_r7_full_population_measurement",
+ "site_inventory_unreproducible": [],
+ "would_refuse": []
+}
