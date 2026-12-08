@@ -50,6 +50,14 @@ public static class VerifiedVectors
             throw new InvalidOperationException("SITE_EMBEDDING_REFUSED: Mimamsa:Hybrid:CacheDir would embed missing passages; with activation enabled vectors come only from verified vector packs (remove the setting)");
     }
 
+    /// V3 integration (S1 x C16 S3-B, owner decision "Narrow the check"): the V3 H1 provision hybrid
+    /// (Mimamsa:Search:ProvisionHybrid:Enabled) embeds provision text on site, so it is refused with activation enabled.
+    public static void RefuseProvisionSiteEmbedding(bool activationEnabled, bool provisionHybridEnabled)
+    {
+        if (activationEnabled && provisionHybridEnabled)
+            throw new InvalidOperationException("SITE_EMBEDDING_REFUSED: Mimamsa:Search:ProvisionHybrid:Enabled embeds provision text on site; with activation enabled vectors come only from verified vector packs (remove the setting)");
+    }
+
     static string? S(JsonNode? n) => n is JsonValue v && v.TryGetValue<string>(out var s) ? s : null;
 
     /// The verified pack for generation g and the embedder's model, as a scorer; or none, with why (content-free).

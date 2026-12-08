@@ -204,8 +204,7 @@ ProvisionIndex? ProvisionsFor(SearchIndex ix) => conf.GetValue("Mimamsa:Search:P
 LegalGlossary? GlossaryFor(ProvisionIndex? p) => p is not null && conf.GetValue("Mimamsa:Search:Glossary", false) ? LegalGlossary.LoadBuiltIn() : null;
 // V3 integration: the H1 provision hybrid embeds provision text on site; owner safeguard SG (C16 S3-B) refuses any
 // on-site embedding under activation, so the two settings together refuse to start (activation off: unchanged).
-if (activationConf && conf.GetValue("Mimamsa:Search:ProvisionHybrid:Enabled", false))
-    throw new InvalidOperationException("SITE_EMBEDDING_REFUSED: Mimamsa:Search:ProvisionHybrid:Enabled embeds provision text on site; with activation enabled vectors come only from verified vector packs (remove the setting)");
+Mimamsa.Hybrid.VerifiedVectors.RefuseProvisionSiteEmbedding(activationConf, conf.GetValue("Mimamsa:Search:ProvisionHybrid:Enabled", false));
 ProvisionIndex? provisionIndex = ProvisionsFor(index);
 IProvisionSemantic? provisionSemantic = null;
 if (provisionIndex is not null && conf.GetValue("Mimamsa:Search:ProvisionHybrid:Enabled", false))
