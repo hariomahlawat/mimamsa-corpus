@@ -110,7 +110,8 @@ def fixture_accounting(exchange: dict[str, bytes], release_id=STAGE_RELEASE):
     return accounting.register_bytes(decl)
 
 
-def run_stage(tmp: Path, exchange: dict[str, bytes], artefacts: dict[str, bytes], *, unlisted=(), facts=None, accounting=None):
+def run_stage(tmp: Path, exchange: dict[str, bytes], artefacts: dict[str, bytes], *, unlisted=(), facts=None, accounting=None,
+              served_texts=None):
     """The C16 stage alone over an unsigned directory (signature and v1 checks are the import path's job)."""
     b = tmp / "bundle"
     files = []
@@ -124,7 +125,8 @@ def run_stage(tmp: Path, exchange: dict[str, bytes], artefacts: dict[str, bytes]
     site = tmp / "site"
     site.mkdir(exist_ok=True)
     return c16.run(bundle=b, manifest={"files": files, "release_id": STAGE_RELEASE}, sums={}, site=site, docs=[], verified_docs={},
-                   originals={}, copy_pages={}, register=FixtureRegister(), site_facts_override=facts if facts is not None else fixture_facts())
+                   originals={}, copy_pages={}, register=FixtureRegister(), site_facts_override=facts if facts is not None else fixture_facts(),
+                   served_texts=served_texts)
 
 
 def official(res):
@@ -879,3 +881,63 @@ def test_committed_e2e_site_is_the_importers_output():
     fixture = HERE.parent / "b1" / "tests" / "Mimamsa.Tests" / "fixtures" / "c16_b01"
     out = subprocess.run([sys.executable, "-I", str(HERE / "c16_cases.py"), str(fixture), "--check"], capture_output=True, text=True)
     assert out.returncode == 0, out.stdout + out.stderr
+
+
+# ----------------------------------------------------------------------------------------------- D-3 IR-1 / IR-2
+
+def _official_g06_derivative(exchange):
+    adms = [json.loads(x) for n, b in exchange.items() if n.startswith("admissions") for x in b.decode("utf-8").splitlines() if x]
+    eff = c16._effective(adms)
+    a = next(v for k, v in eff.items() if k[0] == OFFICIAL)
+    return (a["subject"]["doc_id"], a["subject"]["source_copy_sha256"]), next(
+        g for g in a["gates"] if g["gate_id"] == "G06_TEXT_DERIVATIVE_VERIFIED")["receipt"]["derivative_sha256"]
+
+
+def test_ir1_served_text_bound_by_g06_stays_eligible(tmp_path):
+    ex = fixture_exchange()
+    key, der = _official_g06_derivative(ex)
+    c = official(run_stage(tmp_path, ex, fixture_artefacts(), served_texts={key: {der}}))
+    assert c["outcome"] == "ELIGIBLE" and "C16_SERVED_TEXT_NOT_G06_BOUND" not in c["codes"]
+
+
+@pytest.mark.parametrize("name", ["another text", "G06 text plus another", "one byte different"])
+def test_ir1_served_text_not_bound_by_g06_is_quarantined(tmp_path, name):
+    """D-3 B: G06 must bind the derivative actually served; anything else served is refused (the 113 route B copies of
+    95dfc4c6, where G06 bound the native layer but the page-OCR text was served)."""
+    ex = fixture_exchange()
+    key, der = _official_g06_derivative(ex)
+    other = hashlib.sha256(b"x").hexdigest()
+    flipped = der[:-1] + ("0" if der[-1] != "0" else "1")
+    served = {"another text": {other}, "G06 text plus another": {der, other}, "one byte different": {flipped}}[name]
+    c = official(run_stage(tmp_path, ex, fixture_artefacts(), served_texts={key: served}))
+    assert c["outcome"] == "QUARANTINED" and not c["served"]
+    assert "C16_SERVED_TEXT_NOT_G06_BOUND" in c["codes"]
+
+
+def test_ir1_no_served_text_or_fixture_path_is_unaffected(tmp_path):
+    ex = fixture_exchange()
+    assert official(run_stage(tmp_path, ex, fixture_artefacts(), served_texts={}))["outcome"] == "ELIGIBLE"
+    assert official(run_stage(tmp_path / "b", ex, fixture_artefacts()))["outcome"] == "ELIGIBLE"
+
+
+def test_ir1_unit():
+    adm = {"gates": [{"gate_id": "G06_TEXT_DERIVATIVE_VERIFIED", "receipt": {"derivative_sha256": "a" * 64}}]}
+    assert not c16._served_text_unbound(adm, None) and not c16._served_text_unbound(adm, set())
+    assert not c16._served_text_unbound(adm, {"a" * 64})
+    assert c16._served_text_unbound(adm, {"b" * 64}) and c16._served_text_unbound(adm, {"a" * 64, "b" * 64})
+    assert c16._served_text_unbound({"gates": []}, {"a" * 64})            # served text but no G06 derivative named
+
+
+def _ocr_done_identity():
+    ident = {"source_copy": {"bytes": 0, "detected_format": "TXT", "sha256": "0" * 64}, "text_derivatives": [],
+             "embedded_images": [{"image_sequence_id": "IMG:x:1", "ocr_state": "DONE", "ocr_derivative_sha256": "f" * 64}]}
+    return ident
+
+
+def test_ir2_image_ocr_presence_checked_only_for_eligible_copies():
+    """A build ships derivatives only for eligible copies (the 60 BUILD_SCOPE_INELIGIBLE_COPY_NOT_SHIPPED copies)."""
+    ident = _ocr_done_identity()
+    assert "C16_IMAGE_OCR_DERIVATIVE_MISSING" in c16.byte_issues(ident, None, {}, eligible=True)
+    assert "C16_IMAGE_OCR_DERIVATIVE_MISSING" in c16.byte_issues(ident, None, {})          # default: checked
+    assert "C16_IMAGE_OCR_DERIVATIVE_MISSING" not in c16.byte_issues(ident, None, {}, eligible=False)
+    assert "C16_IMAGE_OCR_DERIVATIVE_MISSING" not in c16.byte_issues(ident, None, {"f" * 64: b"t"}, eligible=True)

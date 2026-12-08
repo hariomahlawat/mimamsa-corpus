@@ -781,6 +781,7 @@ def _import_release(bundle: Path, site: Path, *, store: RecordStore, work: Path,
     # 3 derivatives (C16 S4-02: verified derivatives indexed on disk; their passages re-read on demand)
     verified_derivs = _VerifiedDerivatives(store)
     item_document = {"documents": verified_doc_items, "derived_text": {}, "candidates": {}}
+    served_texts: dict[tuple, set] = {}     # (doc_id, source copy sha256) -> verified served text sha256s (C16 IR-1)
     for rec_id, t in _records(store, manifest, "derived_text_jsonl"):
         key = (t["source_copy_sha256"], t["pipeline"]["name"], t["pipeline"]["version"], t["text_sha256"])
         reasons = []
@@ -820,6 +821,7 @@ def _import_release(bundle: Path, site: Path, *, store: RecordStore, work: Path,
         else:
             res.verified["derived_text"].append(did)
             item_document["derived_text"][did] = [t["doc_id"], t["source_copy_sha256"]]
+            served_texts.setdefault((t["doc_id"], t["source_copy_sha256"]), set()).add(t["text_sha256"])
             # pages are not kept for the whole corpus: an anchor check re-reads (and re-verifies) them through a small LRU
             verified_derivs.add(key, rec_id, t["text_path"])
 
@@ -890,7 +892,7 @@ def _import_release(bundle: Path, site: Path, *, store: RecordStore, work: Path,
     try:
         c16res = c16mod.run(bundle=root, manifest=manifest, sums=sums, site=site, docs=None, verified_docs=doc_by_id,
                             originals=originals, copy_pages=copy_pages, register=register or load_register(),
-                            exclusions=exclusions, signed=sums)
+                            exclusions=exclusions, signed=sums, served_texts=served_texts)
     except c16mod.C16SiteError as exc:
         raise ImporterError(str(exc)) from exc
     res.c16 = c16res.report()
