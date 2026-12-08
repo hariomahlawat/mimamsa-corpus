@@ -1,0 +1,676 @@
+[
+ {
+  "golden_id": "GS-0007",
+  "wanted": "Army (Amendment) Act, 1992",
+  "source": "indiacode.gov.in REST API",
+  "record": {
+   "uuid": "53aa36bb-a143-4324-9717-ac946144e169",
+   "title": "The Army (Amendment) Act, 1992",
+   "act_number": "46",
+   "act_year": "1950",
+   "enact_date": null,
+   "enforcement_date": null,
+   "repealed": null,
+   "ministry": null,
+   "state": null
+  },
+  "result": "OBTAINED",
+  "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/7a05a1f5-506a-4e9c-afae-c2e4fc1e989e/content",
+  "sha256": "b9f759e8f5d2923bb0885f653ceaa2e57e207b65f1383b85721bb6585a09fd87",
+  "bytes": 165367,
+  "retrieved_at": "2026-12-07T15:03:52+00:00",
+  "file_name_not_used_for_identity": "1992-37.pdf",
+  "server_md5_matches": false,
+  "identity_status": "VERIFIED_FROM_OWN_TEXT",
+  "identity_evidence": {
+   "title_words_in_pdf_first_3_pages": true,
+   "year_in_pdf_text": true,
+   "pdf_text_chars_first_3_pages": 9910,
+   "latin_ratio": 1.0,
+   "record_title_equals_target": true
+  },
+  "other_files_in_record": []
+ },
+ {
+  "golden_id": "GS-0008",
+  "wanted": "Territorial Army Act, 1948",
+  "source": "indiacode.gov.in REST API",
+  "record": {
+   "uuid": "b8db3705-aa6d-4b2f-b700-d29d91b8de44",
+   "title": "The Territorial Army Act, 1948",
+   "act_number": "56",
+   "act_year": "1948",
+   "enact_date": "1948-09-10",
+   "enforcement_date": "10-09-1948",
+   "repealed": "false",
+   "ministry": "Ministry of Defence",
+   "state": "CENTRAL"
+  },
+  "result": "OBTAINED",
+  "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/79aac818-52f2-406d-8753-fe86042eed38/content",
+  "sha256": "3c7f1ac7d95ae5ff806b9b5221bd2ce26b87399815a3f15d7b4b46df8dc0f947",
+  "bytes": 202178,
+  "retrieved_at": "2026-12-07T15:03:58+00:00",
+  "file_name_not_used_for_identity": "a1948-56.pdf",
+  "server_md5_matches": false,
+  "identity_status": "VERIFIED_FROM_OWN_TEXT",
+  "identity_evidence": {
+   "title_words_in_pdf_first_3_pages": true,
+   "year_in_pdf_text": true,
+   "pdf_text_chars_first_3_pages": 8992,
+   "latin_ratio": 1.0,
+   "record_title_equals_target": true
+  },
+  "other_files_in_record": [
+   "H1948-56.pdf"
+  ]
+ },
+ {
+  "golden_id": "GS-0013",
+  "wanted": "Reserve and Auxiliary Air Forces Act, 1952",
+  "source": "indiacode.gov.in REST API",
+  "record": {
+   "uuid": "243ae348-2690-4157-aa4e-17eb23949b99",
+   "title": "The Reserve and Auxiliary Air Forces Act, 1952",
+   "act_number": "62",
+   "act_year": "1952",
+   "enact_date": "1952-08-22",
+   "enforcement_date": "15-08-1955",
+   "repealed": "false",
+   "ministry": "Ministry of Defence",
+   "state": "CENTRAL"
+  },
+  "result": "OBTAINED",
+  "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/14ce9f48-d2a2-4bd0-a6c0-c8c4dab6eb01/content",
+  "sha256": "5092fb47929cb4dcbb81bc9a77a792ba44008970601454554322290f65346e50",
+  "bytes": 293900,
+  "retrieved_at": "2026-12-07T15:04:04+00:00",
+  "file_name_not_used_for_identity": "A1952-62.pdf",
+  "server_md5_matches": false,
+  "identity_status": "VERIFIED_FROM_OWN_TEXT",
+  "identity_evidence": {
+   "title_words_in_pdf_first_3_pages": true,
+   "year_in_pdf_text": true,
+   "pdf_text_chars_first_3_pages": 2758,
+   "latin_ratio": 1.0,
+   "record_title_equals_target": true
+  },
+  "other_files_in_record": [
+   "H195262.pdf"
+  ]
+ },
+ {
+  "golden_id": "GS-0020",
+  "wanted": "Inter-Services Organisations (Command, Control and Discipline) Act, 2023",
+  "source": "indiacode.gov.in REST API",
+  "record": {
+   "uuid": "eb894a2b-5d22-4b2e-9304-ab392ea42b7f",
+   "title": "The Inter-Services Organisations (Command, Control and Discipline) Act, 2023",
+   "act_number": "28",
+   "act_year": "2023",
+   "enact_date": "2023-08-15",
+   "enforcement_date": "10-05-2023",
+   "repealed": "false",
+   "ministry": "Ministry of Defence",
+   "state": "CENTRAL"
+  },
+  "result": "OBTAINED",
+  "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/13d7b38f-28e1-460b-99c6-77880b89d8f3/content",
+  "sha256": "7e57bc9795a7443371ad428da97e746bb014fbd68983625505662649a8bcb284",
+  "bytes": 267041,
+  "retrieved_at": "2026-12-07T15:04:10+00:00",
+  "file_name_not_used_for_identity": "A2023-28.pdf",
+  "server_md5_matches": false,
+  "identity_status": "VERIFIED_FROM_OWN_TEXT",
+  "identity_evidence": {
+   "title_words_in_pdf_first_3_pages": true,
+   "year_in_pdf_text": true,
+   "pdf_text_chars_first_3_pages": 2105,
+   "latin_ratio": 1.0,
+   "record_title_equals_target": true
+  },
+  "other_files_in_record": [
+   "H2023-28.pdf"
+  ]
+ },
+ {
+  "golden_id": "GS-0037",
+  "wanted": "General Clauses Act, 1897",
+  "source": "indiacode.gov.in REST API",
+  "record": {
+   "uuid": "9ce13761-0b81-44c8-b84e-8b42207ba88f",
+   "title": "The General Clauses Act, 1897",
+   "act_number": "10",
+   "act_year": "1897",
+   "enact_date": "1897-03-11",
+   "enforcement_date": "1897-03-11",
+   "repealed": "false",
+   "ministry": "Ministry of Law and Justice",
+   "state": "CENTRAL"
+  },
+  "result": "OBTAINED",
+  "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/aa44ec9f-8753-466b-9889-a53a4868733a/content",
+  "sha256": "d7d0ecef3be849698690ffae1679a3ec8bc31ec4ad138a8be9c3256e14e2befb",
+  "bytes": 555335,
+  "retrieved_at": "2026-12-07T15:04:16+00:00",
+  "file_name_not_used_for_identity": "a1897-10.pdf",
+  "server_md5_matches": false,
+  "identity_status": "VERIFIED_FROM_OWN_TEXT",
+  "identity_evidence": {
+   "title_words_in_pdf_first_3_pages": true,
+   "year_in_pdf_text": true,
+   "pdf_text_chars_first_3_pages": 6793,
+   "latin_ratio": 1.0,
+   "record_title_equals_target": true
+  },
+  "other_files_in_record": [
+   "hH1897-10.pdf"
+  ]
+ },
+ {
+  "golden_id": "GS-0039",
+  "wanted": "Armed Forces (Special Powers) Act, 1958",
+  "source": "indiacode.gov.in REST API",
+  "record": {
+   "uuid": "14da6411-be34-44df-9f03-71a6ec270c75",
+   "title": "The Armed Forces (Special Powers) Act, 1958",
+   "act_number": "28",
+   "act_year": "1958",
+   "enact_date": "1958-09-11",
+   "enforcement_date": "11-09-1958",
+   "repealed": "false",
+   "ministry": "Ministry of Home Affairs",
+   "state": "CENTRAL"
+  },
+  "result": "OBTAINED",
+  "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/8fd8807b-9c1a-4250-a75f-82073c945c49/content",
+  "sha256": "bc6dd3eacb3ad34dddf3f223c133c1ec608d210977d6a61d5dbdbfb33c988a27",
+  "bytes": 242996,
+  "retrieved_at": "2026-12-07T15:04:22+00:00",
+  "file_name_not_used_for_identity": "A1958-28.pdf",
+  "server_md5_matches": false,
+  "identity_status": "VERIFIED_FROM_OWN_TEXT",
+  "identity_evidence": {
+   "title_words_in_pdf_first_3_pages": true,
+   "year_in_pdf_text": true,
+   "pdf_text_chars_first_3_pages": 1591,
+   "latin_ratio": 1.0,
+   "record_title_equals_target": true
+  },
+  "other_files_in_record": [
+   "H1958-28.pdf"
+  ]
+ },
+ {
+  "golden_id": "GS-0040",
+  "wanted": "Armed Forces (Jammu and Kashmir) Special Powers Act, 1990",
+  "source": "indiacode.gov.in REST API",
+  "record": {
+   "uuid": "a15c889d-0991-416a-8843-7e3054954b22",
+   "title": "The Armed Forces (Jammu and Kashmir) Special Powers Act, 1990",
+   "act_number": "21",
+   "act_year": "1990",
+   "enact_date": "1990-09-10",
+   "enforcement_date": "05-07-1990",
+   "repealed": "false",
+   "ministry": "Ministry of Home Affairs",
+   "state": "CENTRAL"
+  },
+  "result": "OBTAINED",
+  "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/ef57fe96-ab29-4dac-a695-df2946ff3d06/content",
+  "sha256": "e3c5bb206fa46fb83c96f1739b9719929ae57151150b4423bc0557aa24ad241b",
+  "bytes": 260665,
+  "retrieved_at": "2026-12-07T15:04:28+00:00",
+  "file_name_not_used_for_identity": "a1990-21.pdf",
+  "server_md5_matches": false,
+  "identity_status": "VERIFIED_FROM_OWN_TEXT",
+  "identity_evidence": {
+   "title_words_in_pdf_first_3_pages": true,
+   "year_in_pdf_text": true,
+   "pdf_text_chars_first_3_pages": 1482,
+   "latin_ratio": 1.0,
+   "record_title_equals_target": true
+  },
+  "other_files_in_record": [
+   "h199021.pdf"
+  ]
+ },
+ {
+  "golden_id": "GS-0041",
+  "wanted": "Official Secrets Act, 1923",
+  "source": "indiacode.gov.in REST API",
+  "record": {
+   "uuid": "1f3a00a8-2f8a-4646-9e0d-cef239b84b27",
+   "title": "The Official Secrets Act, 1923",
+   "act_number": "19",
+   "act_year": "1923",
+   "enact_date": "1923-04-02",
+   "enforcement_date": "1923-04-02",
+   "repealed": "false",
+   "ministry": "Ministry of Home Affairs",
+   "state": "CENTRAL"
+  },
+  "result": "OBTAINED",
+  "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/b02ea6d6-6262-4089-a5d9-89436ce79e74/content",
+  "sha256": "081cf7023abe2af60cc51d7ecadfe260d07effa0fd893def723558ffcd5935a0",
+  "bytes": 346161,
+  "retrieved_at": "2026-12-07T15:04:34+00:00",
+  "file_name_not_used_for_identity": "a1923-19.pdf",
+  "server_md5_matches": false,
+  "identity_status": "VERIFIED_FROM_OWN_TEXT",
+  "identity_evidence": {
+   "title_words_in_pdf_first_3_pages": true,
+   "year_in_pdf_text": true,
+   "pdf_text_chars_first_3_pages": 7548,
+   "latin_ratio": 1.0,
+   "record_title_equals_target": true
+  },
+  "other_files_in_record": [
+   "H1923-19.pdf"
+  ]
+ },
+ {
+  "golden_id": "GS-0042",
+  "wanted": "Right to Information Act, 2005",
+  "source": "indiacode.gov.in REST API",
+  "record": {
+   "uuid": "37520cf3-5c3f-4c0b-aa4a-5985e6f522bf",
+   "title": "The Right to Information Act, 2005",
+   "act_number": "22",
+   "act_year": "2005",
+   "enact_date": "2005-06-15",
+   "enforcement_date": "Ss. 4(1), 5(1) (2), 12, 13, 15, 16, 24, 27, 28 (15-06-2005) and rest provisions on 120th day of its enactment.",
+   "repealed": "false",
+   "ministry": "Ministry of Personnel, Public Grievances and Pensions",
+   "state": "CENTRAL"
+  },
+  "result": "OBTAINED",
+  "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/78f68a27-8902-4081-8d53-a3932264ca52/content",
+  "sha256": "c1ef189ec4f34d4f346886d6c2fc4a6e8aec2da0eedcfeff9c10401ec9cfb2f5",
+  "bytes": 447103,
+  "retrieved_at": "2026-12-07T15:04:40+00:00",
+  "file_name_not_used_for_identity": "A2005-22.pdf",
+  "server_md5_matches": false,
+  "identity_status": "VERIFIED_FROM_OWN_TEXT",
+  "identity_evidence": {
+   "title_words_in_pdf_first_3_pages": true,
+   "year_in_pdf_text": true,
+   "pdf_text_chars_first_3_pages": 3076,
+   "latin_ratio": 1.0,
+   "record_title_equals_target": true
+  },
+  "other_files_in_record": [
+   "H2005-22.pdf"
+  ]
+ },
+ {
+  "golden_id": "GS-0043",
+  "wanted": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
+  "source": "indiacode.gov.in REST API",
+  "record": {
+   "uuid": "6497706b-d8a5-4486-a968-9975498de966",
+   "title": "The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
+   "act_number": "14",
+   "act_year": "2013",
+   "enact_date": "2013-04-22",
+   "enforcement_date": "09-12-2013",
+   "repealed": "false",
+   "ministry": "Ministry of Women and Child Development",
+   "state": "CENTRAL"
+  },
+  "result": "OBTAINED",
+  "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/2a5ab29a-5f3e-4893-803e-a29aba53f640/content",
+  "sha256": "e212dcd55dbb418f0a3ae0a12f3203e67d5466da1238d18a3cb4317971afa9e2",
+  "bytes": 354751,
+  "retrieved_at": "2026-12-07T15:04:46+00:00",
+  "file_name_not_used_for_identity": "A2013-14.pdf",
+  "server_md5_matches": false,
+  "identity_status": "VERIFIED_FROM_OWN_TEXT",
+  "identity_evidence": {
+   "title_words_in_pdf_first_3_pages": true,
+   "year_in_pdf_text": true,
+   "pdf_text_chars_first_3_pages": 3002,
+   "latin_ratio": 1.0,
+   "record_title_equals_target": true
+  },
+  "other_files_in_record": [
+   "H2013-14.pdf"
+  ]
+ },
+ {
+  "golden_id": "GS-0044",
+  "wanted": "Protection of Human Rights Act, 1993",
+  "source": "indiacode.gov.in REST API",
+  "record": {
+   "uuid": "d6e9c3c9-5ac2-413f-90a9-0f49c462c648",
+   "title": "The Protection of Human Rights Act, 1993",
+   "act_number": "10",
+   "act_year": "1994",
+   "enact_date": "1994-01-08",
+   "enforcement_date": "28-09-1993",
+   "repealed": "false",
+   "ministry": "Ministry of Home Affairs",
+   "state": "CENTRAL"
+  },
+  "result": "OBTAINED",
+  "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/7400c487-8064-4728-b6ff-7af971e4e164/content",
+  "sha256": "f1f45722c942240de893349b8906c7655523c20b7b195395c826b471c4f60cff",
+  "bytes": 512357,
+  "retrieved_at": "2026-12-07T15:04:52+00:00",
+  "file_name_not_used_for_identity": "A1994-10.pdf",
+  "server_md5_matches": false,
+  "identity_status": "VERIFIED_FROM_OWN_TEXT",
+  "identity_evidence": {
+   "title_words_in_pdf_first_3_pages": true,
+   "year_in_pdf_text": true,
+   "pdf_text_chars_first_3_pages": 3498,
+   "latin_ratio": 1.0,
+   "record_title_equals_target": true
+  },
+  "other_files_in_record": []
+ },
+ {
+  "golden_id": "GS-0045",
+  "wanted": "Prevention of Corruption Act, 1988",
+  "source": "indiacode.gov.in REST API",
+  "record": {
+   "uuid": "5b300920-4878-4e39-8d87-fa87d4953f09",
+   "title": "The Prevention of Corruption Act, 1988",
+   "act_number": "49",
+   "act_year": "1988",
+   "enact_date": "1988-09-09",
+   "enforcement_date": "09-09-1988",
+   "repealed": "false",
+   "ministry": "Ministry of Personnel, Public Grievances and Pensions",
+   "state": "CENTRAL"
+  },
+  "result": "OBTAINED",
+  "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/54dfd58e-7946-4041-b25d-5e0c85ba9aca/content",
+  "sha256": "7696d19f33678c31a805f8acb05ac115f73229a0c75b0c0ca134dc34f3effca7",
+  "bytes": 472793,
+  "retrieved_at": "2026-12-07T15:04:58+00:00",
+  "file_name_not_used_for_identity": "a1988-49.pdf",
+  "server_md5_matches": false,
+  "identity_status": "VERIFIED_FROM_OWN_TEXT",
+  "identity_evidence": {
+   "title_words_in_pdf_first_3_pages": true,
+   "year_in_pdf_text": true,
+   "pdf_text_chars_first_3_pages": 3377,
+   "latin_ratio": 1.0,
+   "record_title_equals_target": true
+  },
+  "other_files_in_record": [
+   "HH198849.pdf"
+  ]
+ },
+ {
+  "golden_id": "GS-0046",
+  "wanted": "Rights of Persons with Disabilities Act, 2016",
+  "source": "indiacode.gov.in REST API",
+  "record": {
+   "uuid": "a2ccc006-552f-4598-886f-217d79088b9d",
+   "title": "The Rights of Persons with Disabilities Act, 2016.",
+   "act_number": "49",
+   "act_year": "2016",
+   "enact_date": "2016-12-27",
+   "enforcement_date": "19-04-2017",
+   "repealed": "false",
+   "ministry": "Ministry of Social Justice and Empowerment",
+   "state": "CENTRAL"
+  },
+  "result": "OBTAINED",
+  "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/017c6ff1-388e-4442-8b3e-6a3b0d995224/content",
+  "sha256": "52b7527a80195912b79c34e52d181e71792ff7a62a485ad38b61379f89502d97",
+  "bytes": 505969,
+  "retrieved_at": "2026-12-07T15:05:04+00:00",
+  "file_name_not_used_for_identity": "A2016-49.pdf",
+  "server_md5_matches": false,
+  "identity_status": "VERIFIED_FROM_OWN_TEXT",
+  "identity_evidence": {
+   "title_words_in_pdf_first_3_pages": true,
+   "year_in_pdf_text": true,
+   "pdf_text_chars_first_3_pages": 3102,
+   "latin_ratio": 1.0,
+   "record_title_equals_target": true
+  },
+  "other_files_in_record": [
+   "H2016-49.pdf"
+  ]
+ },
+ {
+  "golden_id": "GS-0047",
+  "wanted": "Cantonments Act, 2006",
+  "source": "indiacode.gov.in REST API",
+  "record": {
+   "uuid": "9398cc83-b9d0-4cfc-bf79-d58c2a22b071",
+   "title": "The Cantonments Act, 2006",
+   "act_number": "41",
+   "act_year": "2006",
+   "enact_date": "2006-09-13",
+   "enforcement_date": "18-12-2006",
+   "repealed": "false",
+   "ministry": "Ministry of Defence",
+   "state": "CENTRAL"
+  },
+  "result": "OBTAINED",
+  "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/70e9942e-07c0-47f1-89a6-b053075412cb/content",
+  "sha256": "2438874052a4dbdaa702b64dd117d0ac89483565a42b1c841da28e80b20d34d6",
+  "bytes": 1474824,
+  "retrieved_at": "2026-12-07T15:05:10+00:00",
+  "file_name_not_used_for_identity": "A2006-41.pdf",
+  "server_md5_matches": false,
+  "identity_status": "VERIFIED_FROM_OWN_TEXT",
+  "identity_evidence": {
+   "title_words_in_pdf_first_3_pages": true,
+   "year_in_pdf_text": true,
+   "pdf_text_chars_first_3_pages": 2909,
+   "latin_ratio": 1.0,
+   "record_title_equals_target": true
+  },
+  "other_files_in_record": [
+   "h2006.pdf"
+  ]
+ },
+ {
+  "golden_id": "GS-0048",
+  "wanted": "Indian Soldiers (Litigation) Act, 1925",
+  "source": "indiacode.gov.in REST API",
+  "record": {
+   "uuid": "57918ee4-abb5-402a-b23f-639b79636634",
+   "title": "The Indian Soldiers (Litigation) Act, 1925",
+   "act_number": "4",
+   "act_year": "1925",
+   "enact_date": "1925-02-26",
+   "enforcement_date": "1925-04-01",
+   "repealed": "false",
+   "ministry": "Ministry of Defence",
+   "state": "CENTRAL"
+  },
+  "result": "OBTAINED",
+  "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/ec25d251-8d88-46dc-98ce-96b20ad2eb50/content",
+  "sha256": "255883477d7531d9e64c7813081d56e380a99b83c5eef30b0c8d2a2a05d4bb22",
+  "bytes": 265008,
+  "retrieved_at": "2026-12-07T15:05:16+00:00",
+  "file_name_not_used_for_identity": "A1925-04.pdf",
+  "server_md5_matches": false,
+  "identity_status": "VERIFIED_FROM_OWN_TEXT",
+  "identity_evidence": {
+   "title_words_in_pdf_first_3_pages": true,
+   "year_in_pdf_text": true,
+   "pdf_text_chars_first_3_pages": 9100,
+   "latin_ratio": 1.0,
+   "record_title_equals_target": true
+  },
+  "other_files_in_record": [
+   "H1925-4.pdf"
+  ]
+ },
+ {
+  "golden_id": "GS-0049",
+  "wanted": "Works of Defence Act, 1903",
+  "source": "indiacode.gov.in REST API",
+  "record": {
+   "uuid": "b4349321-618c-4d07-8dcf-aa5ddf1f8800",
+   "title": "The Works of Defence Act, 1903",
+   "act_number": "7",
+   "act_year": "1903",
+   "enact_date": "1903-03-20",
+   "enforcement_date": "1903-03-20",
+   "repealed": "false",
+   "ministry": "Ministry of Defence",
+   "state": "CENTRAL"
+  },
+  "result": "OBTAINED",
+  "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/f7da3e67-6a64-4c3a-afb4-daa2cd7eedf7/content",
+  "sha256": "c1312d46dcb8ce51b033e7bfa1a6f8f5509c2ba4518162f931fcfd7aab0fc993",
+  "bytes": 470962,
+  "retrieved_at": "2026-12-07T15:05:22+00:00",
+  "file_name_not_used_for_identity": "A1903-07.pdf",
+  "server_md5_matches": false,
+  "identity_status": "VERIFIED_FROM_OWN_TEXT",
+  "identity_evidence": {
+   "title_words_in_pdf_first_3_pages": true,
+   "year_in_pdf_text": true,
+   "pdf_text_chars_first_3_pages": 3239,
+   "latin_ratio": 1.0,
+   "record_title_equals_target": true
+  },
+  "other_files_in_record": [
+   "h1903-07.pdf"
+  ]
+ },
+ {
+  "golden_id": "GS-0050",
+  "wanted": "Manoeuvres, Field Firing and Artillery Practice Act, 1938",
+  "source": "indiacode.gov.in REST API",
+  "record": {
+   "uuid": "7a14d6b0-4b7d-41fb-a6ae-fa3bb210be65",
+   "title": "The Manoeuvres, Field Firing and Artillery Practice Act, 1938",
+   "act_number": "5",
+   "act_year": "1938",
+   "enact_date": "1938-03-12",
+   "enforcement_date": "12-03-1938",
+   "repealed": "false",
+   "ministry": "Ministry of Defence",
+   "state": "CENTRAL"
+  },
+  "result": "OBTAINED",
+  "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/e8d7d1bd-7603-4a96-a074-83bbc2d6213e/content",
+  "sha256": "d31ce77622e530ad36d154cc5bf3b6818bc3e4c975e045234bb00b61997cc1ca",
+  "bytes": 168856,
+  "retrieved_at": "2026-12-07T15:05:28+00:00",
+  "file_name_not_used_for_identity": "a1938-5.pdf",
+  "server_md5_matches": false,
+  "identity_status": "VERIFIED_FROM_OWN_TEXT",
+  "identity_evidence": {
+   "title_words_in_pdf_first_3_pages": true,
+   "year_in_pdf_text": true,
+   "pdf_text_chars_first_3_pages": 8947,
+   "latin_ratio": 1.0,
+   "record_title_equals_target": true
+  },
+  "other_files_in_record": [
+   "H1938-5.pdf"
+  ]
+ },
+ {
+  "golden_id": "GS-0051",
+  "wanted": "National Cadet Corps Act, 1948",
+  "source": "indiacode.gov.in REST API",
+  "record": {
+   "uuid": "d7215253-67b5-4d34-a90d-24a8fdf2d671",
+   "title": "The National Cadet Corps Act, 1948",
+   "act_number": "31",
+   "act_year": "1948",
+   "enact_date": "1948-04-16",
+   "enforcement_date": "16-04-1948",
+   "repealed": "false",
+   "ministry": "Ministry of Defence",
+   "state": "CENTRAL"
+  },
+  "result": "OBTAINED",
+  "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/022cbc71-8e42-4703-aba5-f353202a4c60/content",
+  "sha256": "2c4fbfeb9293afb05a5ed7e8ce45228adca95872ea3a11a92a620ae0e59696a4",
+  "bytes": 244401,
+  "retrieved_at": "2026-12-07T15:05:34+00:00",
+  "file_name_not_used_for_identity": "A1948-31.pdf",
+  "server_md5_matches": false,
+  "identity_status": "VERIFIED_FROM_OWN_TEXT",
+  "identity_evidence": {
+   "title_words_in_pdf_first_3_pages": true,
+   "year_in_pdf_text": true,
+   "pdf_text_chars_first_3_pages": 8380,
+   "latin_ratio": 1.0,
+   "record_title_equals_target": true
+  },
+  "other_files_in_record": [
+   "H1948-31.pdf"
+  ]
+ },
+ {
+  "golden_id": "GS-0060",
+  "wanted": "Pensions Act, 1871",
+  "source": "indiacode.gov.in REST API",
+  "record": {
+   "uuid": "32fbc3a7-1902-4012-89fb-c0aaf849bc92",
+   "title": "The Pensions Act, 1871",
+   "act_number": "23",
+   "act_year": "1871",
+   "enact_date": "1871-08-18",
+   "enforcement_date": "1871-08-18",
+   "repealed": "false",
+   "ministry": "Ministry of Personnel, Public Grievances and Pensions",
+   "state": "CENTRAL"
+  },
+  "result": "OBTAINED",
+  "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/611ce72a-6abb-4b36-ab6d-0d1d105e74b8/content",
+  "sha256": "09ccb34865962a0a4cc751d759eadc7a27e18d4e35bf9897cb02540d58fc0549",
+  "bytes": 166686,
+  "retrieved_at": "2026-12-07T15:05:40+00:00",
+  "file_name_not_used_for_identity": "a1871-23.pdf",
+  "server_md5_matches": false,
+  "identity_status": "VERIFIED_FROM_OWN_TEXT",
+  "identity_evidence": {
+   "title_words_in_pdf_first_3_pages": true,
+   "year_in_pdf_text": true,
+   "pdf_text_chars_first_3_pages": 9752,
+   "latin_ratio": 1.0,
+   "record_title_equals_target": true
+  },
+  "other_files_in_record": [
+   "H1871-23.pdf"
+  ]
+ },
+ {
+  "golden_id": "GS-0070",
+  "wanted": "Indian Army Act, 1911",
+  "source": "indiacode.gov.in REST API",
+  "result": "NOT_OBTAINED",
+  "reason": "0 exact-title matches among 0 search results",
+  "candidates": []
+ },
+ {
+  "golden_id": "GS-0071",
+  "wanted": "Indian Air Force Act, 1932",
+  "source": "indiacode.gov.in REST API",
+  "result": "NOT_OBTAINED",
+  "reason": "0 exact-title matches among 0 search results",
+  "candidates": []
+ },
+ {
+  "golden_id": "GS-0072",
+  "wanted": "Navy (Discipline) Act, 1934",
+  "source": "indiacode.gov.in REST API",
+  "result": "NOT_OBTAINED",
+  "reason": "0 exact-title matches among 0 search results",
+  "candidates": []
+ },
+ {
+  "golden_id": "GS-0074",
+  "wanted": "Code of Criminal Procedure, 1898",
+  "source": "indiacode.gov.in REST API",
+  "result": "NOT_OBTAINED",
+  "reason": "0 exact-title matches among 0 search results",
+  "candidates": []
+ }
+]
