@@ -1,0 +1,175 @@
+{
+ "schema_version": "miml_access_matrix.v1",
+ "source": "tools/legal_audit/miml_store.py may_read_text",
+ "note": "Shared truth table. Checked against may_read_text by tests/test_miml_app_access_parity.py and against MimlTextGate.Decide by V3ResearchIntegrationTests.cs. Contains no manual wording.",
+ "rows": [
+  {
+   "role": "ADMIN",
+   "purpose": "LOCAL_BUILD",
+   "publication": "LOCATOR_ONLY",
+   "allowed": true,
+   "reason": "OK_LOCAL_BUILD"
+  },
+  {
+   "role": "ADMIN",
+   "purpose": "DISPLAY",
+   "publication": "LOCATOR_ONLY",
+   "allowed": false,
+   "reason": "LOCATOR_ONLY"
+  },
+  {
+   "role": "ADMIN",
+   "purpose": "LOCAL_MODEL_CONTEXT",
+   "publication": "LOCATOR_ONLY",
+   "allowed": false,
+   "reason": "LOCATOR_ONLY"
+  },
+  {
+   "role": "USER",
+   "purpose": "LOCAL_BUILD",
+   "publication": "LOCATOR_ONLY",
+   "allowed": false,
+   "reason": "BUILD_REQUIRES_ADMIN"
+  },
+  {
+   "role": "USER",
+   "purpose": "DISPLAY",
+   "publication": "LOCATOR_ONLY",
+   "allowed": false,
+   "reason": "LOCATOR_ONLY"
+  },
+  {
+   "role": "USER",
+   "purpose": "LOCAL_MODEL_CONTEXT",
+   "publication": "LOCATOR_ONLY",
+   "allowed": false,
+   "reason": "LOCATOR_ONLY"
+  },
+  {
+   "role": "ADMIN",
+   "purpose": "LOCAL_BUILD",
+   "publication": "TEXT_ADMIN",
+   "allowed": true,
+   "reason": "OK_LOCAL_BUILD"
+  },
+  {
+   "role": "ADMIN",
+   "purpose": "DISPLAY",
+   "publication": "TEXT_ADMIN",
+   "allowed": true,
+   "reason": "OK_TEXT_ADMIN"
+  },
+  {
+   "role": "ADMIN",
+   "purpose": "LOCAL_MODEL_CONTEXT",
+   "publication": "TEXT_ADMIN",
+   "allowed": true,
+   "reason": "OK_TEXT_ADMIN"
+  },
+  {
+   "role": "USER",
+   "purpose": "LOCAL_BUILD",
+   "publication": "TEXT_ADMIN",
+   "allowed": false,
+   "reason": "BUILD_REQUIRES_ADMIN"
+  },
+  {
+   "role": "USER",
+   "purpose": "DISPLAY",
+   "publication": "TEXT_ADMIN",
+   "allowed": false,
+   "reason": "TEXT_ADMIN_ONLY"
+  },
+  {
+   "role": "USER",
+   "purpose": "LOCAL_MODEL_CONTEXT",
+   "publication": "TEXT_ADMIN",
+   "allowed": false,
+   "reason": "TEXT_ADMIN_ONLY"
+  },
+  {
+   "role": "ADMIN",
+   "purpose": "LOCAL_BUILD",
+   "publication": "TEXT_ALL_USERS",
+   "allowed": true,
+   "reason": "OK_LOCAL_BUILD"
+  },
+  {
+   "role": "ADMIN",
+   "purpose": "DISPLAY",
+   "publication": "TEXT_ALL_USERS",
+   "allowed": true,
+   "reason": "OK_TEXT_ALL_USERS"
+  },
+  {
+   "role": "ADMIN",
+   "purpose": "LOCAL_MODEL_CONTEXT",
+   "publication": "TEXT_ALL_USERS",
+   "allowed": true,
+   "reason": "OK_TEXT_ALL_USERS"
+  },
+  {
+   "role": "USER",
+   "purpose": "LOCAL_BUILD",
+   "publication": "TEXT_ALL_USERS",
+   "allowed": false,
+   "reason": "BUILD_REQUIRES_ADMIN"
+  },
+  {
+   "role": "USER",
+   "purpose": "DISPLAY",
+   "publication": "TEXT_ALL_USERS",
+   "allowed": true,
+   "reason": "OK_TEXT_ALL_USERS"
+  },
+  {
+   "role": "USER",
+   "purpose": "LOCAL_MODEL_CONTEXT",
+   "publication": "TEXT_ALL_USERS",
+   "allowed": true,
+   "reason": "OK_TEXT_ALL_USERS"
+  },
+  {
+   "role": "ADMIN",
+   "purpose": "LOCAL_BUILD",
+   "publication": "WITHDRAWN",
+   "allowed": false,
+   "reason": "WITHDRAWN"
+  },
+  {
+   "role": "ADMIN",
+   "purpose": "DISPLAY",
+   "publication": "WITHDRAWN",
+   "allowed": false,
+   "reason": "WITHDRAWN"
+  },
+  {
+   "role": "ADMIN",
+   "purpose": "LOCAL_MODEL_CONTEXT",
+   "publication": "WITHDRAWN",
+   "allowed": false,
+   "reason": "WITHDRAWN"
+  },
+  {
+   "role": "USER",
+   "purpose": "LOCAL_BUILD",
+   "publication": "WITHDRAWN",
+   "allowed": false,
+   "reason": "WITHDRAWN"
+  },
+  {
+   "role": "USER",
+   "purpose": "DISPLAY",
+   "publication": "WITHDRAWN",
+   "allowed": false,
+   "reason": "WITHDRAWN"
+  },
+  {
+   "role": "USER",
+   "purpose": "LOCAL_MODEL_CONTEXT",
+   "publication": "WITHDRAWN",
+   "allowed": false,
+   "reason": "WITHDRAWN"
+  }
+ ]
+}
