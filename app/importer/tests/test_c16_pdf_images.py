@@ -340,7 +340,7 @@ def _claim(data: bytes, hashes: list[str]):
     return ident, text
 
 
-def _resolve(ident, data: bytes, text: bytes, *, ocr_bundled=True, edit_claim=None):
+def _resolve(ident, data: bytes, text: bytes, *, ocr_bundled=True, edit_claim=None, image_runtime="UNRECORDED"):
     """The producer's records (identity, G07 receipt, admission) follow `ident` after `edit_claim`; the site's fact
     comes from `data` through c16.site_facts; the receipt is resolved by receipts.resolve_receipts."""
     if edit_claim:
@@ -353,7 +353,7 @@ def _resolve(ident, data: bytes, text: bytes, *, ocr_bundled=True, edit_claim=No
     derivatives = {cc.h(text): text, **({cc.h(OCR_TEXT): OCR_TEXT} if ocr_bundled else {})}
     facts = c16.site_facts(ident, original=data, derivative=text, derivatives=derivatives, register=cc.REGISTER,
                            exclusion_register=None, ledger=0, anchors=[], relationships=[], admissions=[adm],
-                           exchange_issue_count=0)
+                           exchange_issue_count=0, image_runtime=image_runtime)
     issues, verification = receipts.resolve_receipts(
         admissions=[adm], identities=[ident], anchors=[], relationships=[],
         artefacts={receipts.artefact_path(a): receipts.artefact_bytes(a) for a in arts.values()},
@@ -433,3 +433,59 @@ def test_unreadable_pdf_is_unverifiable(name):
     g07, state, facts = _resolve(ident, data, text)
     assert (cc.h(data), "IMAGE_ACCOUNTING") not in facts
     assert g07 == ["C16_RECEIPT_UNVERIFIABLE"] and state is None
+
+
+# ----------------------------------------------------------------------------------------------- R1 / R2 runtimes
+
+def _gen(*tools):
+    return {"pinned_inputs": {"tools": [{"name": "mimamsa-producer", "version": "1"}, *tools]}}
+
+
+PYMUPDF, MUPDF = {"name": "PyMuPDF", "version": "1.26.6"}, {"name": "MuPDF", "version": "1.26.11"}
+
+RUNTIME_CASES = {
+    "verified pair": (_gen(PYMUPDF, MUPDF), "VERIFIED"),
+    "nothing recorded (pre-R2 generation)": (_gen(), "UNRECORDED"),
+    "no manifest": (None, "UNRECORDED"),
+    "other PyMuPDF release": (_gen(dict(PYMUPDF, version="1.26.7"), MUPDF), "UNVERIFIED"),
+    "other MuPDF release": (_gen(PYMUPDF, dict(MUPDF, version="1.27.0")), "UNVERIFIED"),
+    "PyMuPDF without MuPDF": (_gen(PYMUPDF), "UNVERIFIED"),
+    "MuPDF without PyMuPDF": (_gen(MUPDF), "UNVERIFIED"),
+    "PyMuPDF recorded twice, different versions": (_gen(PYMUPDF, dict(PYMUPDF, version="1.25.0"), MUPDF), "UNVERIFIED"),
+}
+
+
+@pytest.mark.parametrize("name", sorted(RUNTIME_CASES))
+def test_extraction_runtime_state(name):
+    manifest, want = RUNTIME_CASES[name]
+    assert pdf_images.extraction_runtime_state(manifest) == want
+
+
+def test_this_site_runs_a_verified_zlib():
+    """The oracle hashes in this file were produced with zlib 1.3.1; a site on another zlib fails closed (below)."""
+    assert pdf_images.zlib_runtime_verified(), zlib.ZLIB_RUNTIME_VERSION
+
+
+@pytest.mark.parametrize("state", ["VERIFIED", "UNRECORDED"])
+def test_verified_or_legacy_runtime_still_site_verifies(state):
+    ident, text = _claim(MIXED, oracle(ORDER_MIXED))
+    g07, verified, _ = _resolve(ident, MIXED, text, image_runtime=state)
+    assert g07 == [] and verified == "SITE_VERIFIED"
+
+
+def test_unverified_extraction_runtime_is_unverifiable():
+    """R2: a true claim from an unverified PyMuPDF/MuPDF release is not site-verified: no fact, fail closed."""
+    ident, text = _claim(MIXED, oracle(ORDER_MIXED))
+    g07, verified, facts = _resolve(ident, MIXED, text, image_runtime="UNVERIFIED")
+    assert (cc.h(MIXED), "IMAGE_ACCOUNTING") not in facts
+    assert g07 == ["C16_RECEIPT_UNVERIFIABLE"] and verified is None
+
+
+def test_unverified_zlib_fails_closed(monkeypatch):
+    """R1: on an unverified zlib the site cannot reproduce re-encoded PNG bytes, so it supplies no fact."""
+    monkeypatch.setattr(pdf_images, "VERIFIED_ZLIB_RUNTIMES", frozenset({"0.0.0-not-this-one"}))
+    assert pdf_images.image_hashes(MIXED) is None
+    ident, text = _claim(MIXED, oracle(ORDER_MIXED))
+    g07, verified, facts = _resolve(ident, MIXED, text)
+    assert (cc.h(MIXED), "IMAGE_ACCOUNTING") not in facts
+    assert g07 == ["C16_RECEIPT_UNVERIFIABLE"] and verified is None

@@ -388,9 +388,11 @@ def _pdf_occurrences(ident: dict, original: bytes, derivatives) -> list[dict] | 
 
 def site_facts(ident: dict, *, original: bytes | None, derivative: bytes | None, derivatives: dict[str, bytes], register,
                exclusion_register, ledger: int, anchors: list[dict], relationships: list[dict], admissions: list[dict],
-               exchange_issue_count: int) -> dict:
+               exchange_issue_count: int, image_runtime: str = "UNRECORDED") -> dict:
     """The site's own recomputation for one copy, keyed (sha256, receipt_kind) as `receipts.resolve_receipts` takes it.
-    Nothing is recomputed without the copy's own bytes (fail closed: the receipt is then UNVERIFIABLE)."""
+    Nothing is recomputed without the copy's own bytes (fail closed: the receipt is then UNVERIFIABLE).
+    `image_runtime` is `pdf_images.extraction_runtime_state` of the generation (R2): UNVERIFIED gives no PDF image
+    fact, so a PDF's IMAGE_ACCOUNTING receipt is UNVERIFIABLE; an empty inventory and DOCX are unaffected."""
     if original is None:
         return {}
     sha, doc = ident["source_copy"]["sha256"], ident["doc_id"]
@@ -419,7 +421,7 @@ def site_facts(ident: dict, *, original: bytes | None, derivative: bytes | None,
         except safe_archive.UnsafeArchive:
             occ = None
     elif isinstance(imgs, list) and _detect(original) == "PDF":
-        occ = _pdf_occurrences(ident, original, derivatives)
+        occ = None if image_runtime == "UNVERIFIED" else _pdf_occurrences(ident, original, derivatives)
     facts = receipts.recompute_site_facts(
         original=original, derivative=derivative, register_matches=matches,
         identity_issues=len(record_issues(ident, auth_ledger_version=ledger, register=register)),
@@ -723,7 +725,8 @@ def run(*, bundle: Path, manifest: dict, sums: dict[str, str], site: Path, docs:
                                     derivatives=texts, register=register,
                                     exclusion_register=exclusions.register if exclusions is not None else None, ledger=ledger,
                                     anchors=mine_a, relationships=mine_r, admissions=mine_m,
-                                    exchange_issue_count=0))  # strict re-validation above found none (else refused)
+                                    exchange_issue_count=0,  # strict re-validation above found none (else refused)
+                                    image_runtime=pdf_images.extraction_runtime_state(gen_manifest)))
     site_register = getattr(register, "config_sha256", None)
     manifest_register = (gen_manifest or {}).get("pinned_inputs", {}).get("restricted_register_sha256")
     r_issues, verification = receipts.resolve_receipts(

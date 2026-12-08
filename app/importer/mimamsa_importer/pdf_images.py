@@ -43,6 +43,40 @@ MAX_PIXELS = 100_000_000            # per image
 MAX_FORM_DEPTH = 32
 PNG_PPM = 3780                      # 96 dpi in pixels per metre, as MuPDF writes pHYs for PDF images
 
+# Runtime compatibility (owner decisions R1 B and R2 B, 2026-12-08). The re-encoded PNG bytes depend on the zlib
+# deflate implementation, and the producer's enumeration and image bytes depend on the PyMuPDF/MuPDF release. Only
+# the combinations below were verified byte for byte against the producer (WP-1, V3 Stream A); anything else gives no
+# fact, never a guess. Adding a version is a verification exercise, not a configuration change.
+VERIFIED_ZLIB_RUNTIMES = frozenset({"1.3.1"})
+VERIFIED_EXTRACTION_RUNTIMES = frozenset({(("PyMuPDF", "1.26.6"), ("MuPDF", "1.26.11"))})
+EXTRACTION_TOOL_NAMES = ("PyMuPDF", "MuPDF")
+
+
+def zlib_runtime_verified() -> bool:
+    """R1 B: the site's zlib is one the PNG re-encoding was verified with (`zlib.ZLIB_RUNTIME_VERSION`)."""
+    return getattr(zlib, "ZLIB_RUNTIME_VERSION", None) in VERIFIED_ZLIB_RUNTIMES
+
+
+def extraction_runtime_state(generation_manifest) -> str:
+    """R2 B: the producer's image-extraction runtime as the corpus generation records it, as `pinned_inputs.tools`
+    entries named PyMuPDF and MuPDF (contract 2.1 `tool` objects; receipts themselves carry no configuration body).
+      VERIFIED    both recorded, and the pair is in VERIFIED_EXTRACTION_RUNTIMES;
+      UNVERIFIED  either recorded, but not a verified pair (including one recorded without the other, or a name
+                  recorded twice with different versions): the site gives no PDF image fact (fail closed);
+      UNRECORDED  neither recorded (generations produced before R2): the site recomputes as before; this legacy case
+                  is documented, not silently promoted."""
+    tools = ((generation_manifest or {}).get("pinned_inputs") or {}).get("tools") if isinstance(generation_manifest, dict) else None
+    seen: dict[str, set] = {}
+    for t in tools if isinstance(tools, list) else []:
+        if isinstance(t, dict) and t.get("name") in EXTRACTION_TOOL_NAMES:
+            seen.setdefault(t["name"], set()).add(t.get("version"))
+    if not seen:
+        return "UNRECORDED"
+    if any(len(v) != 1 for v in seen.values()) or set(seen) != set(EXTRACTION_TOOL_NAMES):
+        return "UNVERIFIED"
+    pair = tuple((n, next(iter(seen[n]))) for n in EXTRACTION_TOOL_NAMES)
+    return "VERIFIED" if pair in VERIFIED_EXTRACTION_RUNTIMES else "UNVERIFIED"
+
 
 class PdfError(ValueError):
     """The PDF cannot be read exactly: no fact (fail closed)."""
@@ -740,6 +774,9 @@ def _jpeg_components(data: bytes) -> int | None:
 
 
 def _png(w: int, h: int, ct: int, pixels: bytes, ch: int) -> bytes:
+    if not zlib_runtime_verified():
+        raise Unsupported("zlib runtime not verified for PNG re-encoding (R1)")
+
     def chunk(t: bytes, body: bytes) -> bytes:
         return struct.pack(">I", len(body)) + t + body + struct.pack(">I", zlib.crc32(t + body) & 0xFFFFFFFF)
     stride = w * ch
