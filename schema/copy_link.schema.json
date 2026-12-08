@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mimamsa.local/schema/copy_link.schema.json",
+  "title": "Mimamsa copy link (a truncated copy linked to a verified complete copy of the same work)",
+  "description": "One line of data/manifest_additions/<stem>_copy_links.jsonl. Linked, never merged: the record changes neither copy's doc_id, sha256, bytes, metadata record or provenance. It is not a legal relation (see relation.schema.json) and asserts nothing about status, authority, relevance or legal identity beyond the extracted byte and identity checks it records. Aligned with the contract 2.1 vocabulary (C16 DOCUMENT_IDENTITY_SCHEMA alternate_copies and representation.completeness TRUNCATED_AT_SOURCE).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_kind",
+    "link_id",
+    "truncated_copy",
+    "complete_copy",
+    "relation",
+    "evidence",
+    "verification",
+    "c16_alternate_copy",
+    "truncated_copy_history",
+    "source_register",
+    "produced_by",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "record_kind": {
+      "const": "copy_link"
+    },
+    "link_id": {
+      "description": "<truncated sha256>-><complete sha256>",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}->[0-9a-f]{64}$"
+    },
+    "truncated_copy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["doc_id", "sha256", "bytes", "completeness", "raw_path"],
+      "properties": {
+        "doc_id": {"$ref": "document.schema.json#/$defs/doc_id"},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "bytes": {"type": "integer", "minimum": 1},
+        "completeness": {"const": "TRUNCATED_AT_SOURCE"},
+        "raw_path": {"type": "string", "pattern": "^data/raw/[a-z0-9_]+/[0-9]{4}/[0-9a-f]{64}\\.[a-z0-9]+$"}
+      }
+    },
+    "complete_copy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha256", "bytes", "doc_ids", "raw_path"],
+      "properties": {
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "bytes": {"type": "integer", "minimum": 1},
+        "doc_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "document.schema.json#/$defs/doc_id"}
+        },
+        "raw_path": {"type": "string", "pattern": "^data/raw/[a-z0-9_]+/[0-9]{4}/[0-9a-f]{64}\\.[a-z0-9]+$"}
+      }
+    },
+    "relation": {
+      "description": "Copy relation, not a legal relation. COMPLETE_COPY_OF_SAME_WORK: the truncated copy's bytes are a strict prefix of the complete copy's bytes and the complete copy's records carry the truncated copy's case number and date.",
+      "enum": ["COMPLETE_COPY_OF_SAME_WORK"]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["byte_prefix", "truncated_sha256_recomputed", "complete_sha256_recomputed", "complete_copy_f2",
+                   "truncated_copy_f2", "complete_copy_pdfium_pages", "truncated_copy_pdfium_pages", "identity_basis",
+                   "signature_byterange", "rule_module", "rule_module_sha256"],
+      "properties": {
+        "byte_prefix": {"const": true, "description": "complete[:len(truncated)] == truncated and len(complete) > len(truncated)"},
+        "truncated_sha256_recomputed": {"const": true},
+        "complete_sha256_recomputed": {"const": true},
+        "complete_copy_f2": {"$ref": "#/$defs/f2"},
+        "truncated_copy_f2": {"$ref": "#/$defs/f2"},
+        "complete_copy_pdfium_pages": {"type": "integer", "minimum": 1},
+        "truncated_copy_pdfium_pages": {"type": ["integer", "null"], "minimum": 0},
+        "identity_basis": {
+          "description": "Per complete-copy doc_id: the truncated copy's case number found in that doc_id's text, and its issue_date equal in metadata. At least one doc_id must carry both. Filenames are never used.",
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/identity"},
+          "contains": {
+            "type": "object",
+            "required": ["case_number_source", "date_source"],
+            "properties": {
+              "case_number_source": {"enum": ["text"]},
+              "date_source": {"enum": ["metadata"]}
+            }
+          }
+        },
+        "signature_byterange": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["truncated_declares_bytes", "complete_declares_bytes", "agrees_with_complete_bytes"],
+          "properties": {
+            "truncated_declares_bytes": {"type": ["integer", "null"]},
+            "complete_declares_bytes": {"type": ["integer", "null"]},
+            "agrees_with_complete_bytes": {
+              "description": "true when every /ByteRange present (c + d of the last one) equals the complete copy's size; null when neither copy has one; false is never written (the generator fails instead).",
+              "type": ["boolean", "null"],
+              "enum": [true, null]
+            }
+          }
+        },
+        "rule_module": {"const": "app/kbuild/mimamsa_kbuild/pdf_completeness.py"},
+        "rule_module_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "verification": {
+      "description": "Automated extraction only. Not human_verified, not DOCUMENTARY_CHECKED, not LEGAL_REVIEWED: there is no human legal review.",
+      "enum": ["EXTRACTED_BYTE_AND_IDENTITY_CHECKED"]
+    },
+    "c16_alternate_copy": {
+      "description": "The same link in the contract 2.1 alternate_copies item vocabulary, as it would sit on the truncated copy's identity record. The contract has no complete-copy relation, so the nearest automated values are used.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha256", "relation", "verification", "basis"],
+      "properties": {
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "relation": {"const": "SAME_WORK_CANDIDATE"},
+        "verification": {"const": "EXTRACTED_STRUCTURE"},
+        "basis": {"type": "string", "minLength": 3, "maxLength": 500}
+      }
+    },
+    "truncated_copy_history": {
+      "description": "Existing records of the truncated copy, copied verbatim. Local paths are written as placeholders.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["register_row", "v1_meta_provenance", "build_conversion_flag", "build_bundle_record", "build_changes"],
+      "properties": {
+        "register_row": {
+          "description": "Fields of the source register row, verbatim.",
+          "type": "object",
+          "required": ["doc_id", "sha256", "bytes", "build_reason", "disposition", "disposition_basis", "_provenance"],
+          "properties": {
+            "doc_id": {"$ref": "document.schema.json#/$defs/doc_id"},
+            "sha256": {"$ref": "#/$defs/sha256"},
+            "bytes": {"type": "integer"},
+            "build_reason": {"const": "PDF_TRUNCATED_AT_SOURCE"},
+            "disposition": {"const": "RECOVERED_IN_CORPUS"},
+            "disposition_basis": {"type": "string"},
+            "_provenance": {"type": "object"}
+          }
+        },
+        "v1_meta_provenance": {
+          "description": "Provenance fields of data/meta/<doc_id>.json at the record revision, verbatim, with that record's sha256.",
+          "type": "object",
+          "required": ["revision", "path", "meta_sha256", "fields"],
+          "properties": {
+            "revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+            "path": {"type": "string"},
+            "meta_sha256": {"$ref": "#/$defs/sha256"},
+            "fields": {"type": "object"}
+          }
+        },
+        "build_conversion_flag": {
+          "description": "The S2 CONVERTED.json report.canonical.completeness_flagged entry, verbatim.",
+          "type": "object",
+          "required": ["build_id", "record", "entry"],
+          "properties": {
+            "build_id": {"type": "string"},
+            "record": {"type": "string"},
+            "record_sha256": {"$ref": "#/$defs/sha256"},
+            "entry": {"type": "object", "required": ["reason"], "properties": {"reason": {"const": "PDF_TRUNCATED_AT_SOURCE"}}}
+          }
+        },
+        "build_bundle_record": {
+          "description": "provenance, source_copy and restriction of the truncated copy's S8 bundle documents.jsonl record, verbatim (null if not in the bundle).",
+          "type": ["object", "null"]
+        },
+        "build_changes": {
+          "description": "Lists of the S8 bundle CHANGES.json (added, updated, newly_superseded, withdrawn, status_changed) that name the doc_id.",
+          "type": "object",
+          "required": ["record", "lists_naming_doc_id", "withdrawn"],
+          "properties": {
+            "record": {"type": "string"},
+            "record_sha256": {"$ref": "#/$defs/sha256"},
+            "lists_naming_doc_id": {"type": "array", "items": {"type": "string"}},
+            "withdrawn": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "source_register": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string"},
+        "sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "produced_by": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tool", "tool_sha256", "repo_commit"],
+      "properties": {
+        "tool": {"type": "string"},
+        "tool_sha256": {"$ref": "#/$defs/sha256"},
+        "repo_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+      }
+    },
+    "created_at": {"type": "string", "format": "date-time"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "f2": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["class", "eof_markers", "bytes_after_last_eof"],
+      "properties": {
+        "class": {"enum": ["COMPLETE_TAIL", "TRAILING_DATA", "TRUNCATED"]},
+        "eof_markers": {"type": "integer", "minimum": 0},
+        "bytes_after_last_eof": {"type": ["integer", "null"], "minimum": 0},
+        "follows": {"type": ["string", "null"]}
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["doc_id", "copy_tie", "case_number", "case_number_source", "case_number_text_snippet", "issue_date",
+                   "date_source"],
+      "properties": {
+        "doc_id": {"$ref": "document.schema.json#/$defs/doc_id"},
+        "copy_tie": {
+          "description": "How this doc_id is tied to the complete copy's sha256 in existing records.",
+          "enum": ["v1_meta_sha256", "bundle_source_copy", "bundle_alternate_copy"]
+        },
+        "case_number": {"type": "string"},
+        "case_number_source": {"enum": ["text", null]},
+        "case_number_text_snippet": {"type": ["string", "null"]},
+        "issue_date": {"type": ["string", "null"], "format": "date"},
+        "date_source": {"enum": ["metadata", null]}
+      }
+    }
+  }
+}
