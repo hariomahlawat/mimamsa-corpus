@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mimamsa:v3-c2/candidates/v1",
+  "title": "Research candidates and review-queue entries (K1/E1), version 1",
+  "description": "Language-neutral mirror of evstate/candidates.py. Every candidate is a research candidate. There is no field that makes a candidate accepted, authoritative, a finding, a requirement or an AUTH-LEDGER entry, and no queue state that means any of those. Unknown fields are rejected.",
+  "oneOf": [{"$ref": "#/$defs/queue_entry"}],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,79}$"},
+    "doc_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,199}$"},
+    "provision": {"type": "string", "pattern": "^[sr]\\.[0-9]+[A-Z]*$"},
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "statement": {"type": "string", "minLength": 1, "maxLength": 600},
+    "authority_quote": {
+      "type": "object", "additionalProperties": false, "required": ["source_kind", "doc_id", "provision", "quote"],
+      "properties": {
+        "source_kind": {"enum": ["STATUTE", "RULE", "REGULATION"]},
+        "doc_id": {"anyOf": [{"$ref": "#/$defs/doc_id"}, {"type": "null"}]},
+        "provision": {"$ref": "#/$defs/provision"},
+        "quote": {"type": "string", "minLength": 1}
+      }
+    },
+    "judicial_quote": {
+      "type": "object", "additionalProperties": false, "required": ["doc_id", "line", "quote", "effect"],
+      "properties": {
+        "doc_id": {"$ref": "#/$defs/doc_id"},
+        "line": {"type": "integer", "minimum": 1},
+        "quote": {"type": "string", "minLength": 1},
+        "effect": {"type": "string", "pattern": "^[A-Z][A-Z_]{2,60}$"}
+      }
+    },
+    "knowledge_candidate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["candidate_type", "candidate_id", "kind", "statement", "modality", "modality_basis", "verdict", "manual", "authority", "judicial"],
+      "properties": {
+        "candidate_type": {"const": "KNOWLEDGE"},
+        "candidate_id": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["DEFINITION", "POWER", "DUTY", "RIGHT", "CONDITION", "EXCEPTION", "PROCEDURE_STEP", "EVIDENCE_REQUIREMENT", "CONSEQUENCE", "RELATIONSHIP"]},
+        "statement": {"$ref": "#/$defs/statement"},
+        "modality": {"enum": ["MUST", "MUST_NOT", "MAY", "SHOULD", "DEFINES", "EXEMPTS", "INTERPRETS", "CONSEQUENCE"]},
+        "modality_basis": {"enum": ["STATUTE", "RULE", "BINDING_REGULATION_AUTHENTICATED", "ADMINISTRATIVE_ORDER_UNDER_RULE", "ADMINISTRATIVE_DIRECTION", "JUDGMENT", "MANUAL_COMMENTARY", "MANUAL_ADVICE", "CUSTOM_OR_UNAUTHENTICATED_REGULATION"]},
+        "verdict": {"enum": ["CONFIRMED_BY_STATUTE", "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED", "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT", "CONFIRMED_BY_JUDGMENT", "CONFIRMED_BY_STATUTE_AND_JUDGMENT_PART_I_PREDATES", "FOLLOWS_FROM_RULE_TEXT", "MANUAL_INTERPRETATION_STATUTE_SILENT", "MANUAL_INTERPRETATION_CONSISTENT_WITH_DEFINITION", "MANUAL_ONLY", "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE", "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND", "MANUAL_WIDER_THAN_CITED_AUTHORITY", "SOURCES_DIFFER_ON_INSTRUMENT", "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL", "FOLLOWS_FROM_STATUTE_TEXT", "STATUTE_RULE_DIFFERENCE", "MANUAL_DIFFERS_FROM_STATUTE", "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE", "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED", "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED", "REGULATION_NOT_HELD"]},
+        "manual": {"type": "array", "items": {"type": "string", "pattern": "^mml:[a-z0-9]+(:[A-Za-z0-9.]+)+$"}},
+        "authority": {"type": "array", "items": {"$ref": "#/$defs/authority_quote"}},
+        "judicial": {"type": "array", "items": {"$ref": "#/$defs/judicial_quote"}},
+        "actor": {"type": ["string", "null"]},
+        "time_limit": {"type": ["string", "null"]},
+        "form": {"type": ["string", "null"]},
+        "temporal": {"type": ["string", "null"]},
+        "searched": {"type": ["string", "null"]},
+        "open_question": {"type": ["string", "null"]},
+        "note": {"type": ["string", "null"]},
+        "source_modality": {"type": ["string", "null"]}
+      },
+      "allOf": [
+        {
+          "description": "Modality discipline (K3): MUST / MUST_NOT only from statute, rule or authenticated binding regulation, with at least one authority quote.",
+          "if": {"properties": {"modality": {"enum": ["MUST", "MUST_NOT"]}}},
+          "then": {"properties": {"modality_basis": {"enum": ["STATUTE", "RULE", "BINDING_REGULATION_AUTHENTICATED"]}, "authority": {"minItems": 1}}}
+        }
+      ]
+    },
+    "proposition_candidate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["candidate_type", "candidate_id", "source_doc_id", "kind", "sub_issue", "statement", "support", "polarity"],
+      "properties": {
+        "candidate_type": {"const": "PROPOSITION"},
+        "candidate_id": {"$ref": "#/$defs/id"},
+        "source_doc_id": {"$ref": "#/$defs/doc_id"},
+        "kind": {"enum": ["COURT", "COURT_ORDER", "COURT_RESERVATION", "EDITORIAL", "SUBMISSION", "QUOTED", "STATUTE"]},
+        "sub_issue": {"type": "string", "minLength": 1},
+        "statement": {"$ref": "#/$defs/statement"},
+        "support": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/id"}},
+        "polarity": {"enum": ["PERMITS", "RESTRICTS", "PRESERVES", "NEUTRAL"]},
+        "note": {"type": ["string", "null"]}
+      }
+    },
+    "treatment_candidate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["candidate_type", "candidate_id", "treating_doc_id", "treated_doc_id", "treated_raw_citation", "proposed_treatment", "cue", "window_quote", "window_line"],
+      "properties": {
+        "candidate_type": {"const": "TREATMENT"},
+        "candidate_id": {"$ref": "#/$defs/id"},
+        "treating_doc_id": {"$ref": "#/$defs/doc_id"},
+        "treated_doc_id": {"anyOf": [{"$ref": "#/$defs/doc_id"}, {"type": "null"}]},
+        "treated_raw_citation": {"type": "string", "minLength": 1},
+        "proposed_treatment": {"enum": ["FOLLOWS", "APPLIES", "DISTINGUISHES", "DOUBTS", "DISAPPROVES", "BASIS_DISAPPROVED", "HELD_NOT_CORRECT_LAW", "OVERRULES", "REFERS"]},
+        "cue": {"type": "string"},
+        "window_quote": {"type": "string", "minLength": 1},
+        "window_line": {"type": "integer", "minimum": 1}
+      }
+    },
+    "edge_candidate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["candidate_type", "candidate_id", "edge_type", "source_doc_id", "target_doc_id", "target_raw_reference", "evidence_doc_id", "evidence_quote", "confidence", "is_finding", "authoritative"],
+      "properties": {
+        "candidate_type": {"const": "EDGE"},
+        "candidate_id": {"$ref": "#/$defs/id"},
+        "edge_type": {"enum": ["amends", "amended_by", "supersedes", "superseded_by", "repeals", "overrules", "overruled_by", "follows", "distinguishes", "cites", "implements"]},
+        "source_doc_id": {"$ref": "#/$defs/doc_id"},
+        "target_doc_id": {"anyOf": [{"$ref": "#/$defs/doc_id"}, {"type": "null"}]},
+        "target_raw_reference": {"type": "string", "minLength": 1},
+        "evidence_doc_id": {"$ref": "#/$defs/doc_id"},
+        "evidence_quote": {"type": "string", "minLength": 1},
+        "evidence_line": {"type": ["integer", "null"], "minimum": 1},
+        "evidence_provision": {"anyOf": [{"$ref": "#/$defs/provision"}, {"type": "null"}]},
+        "effective_date": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+        "confidence": {"enum": ["extracted", "llm_proposed"], "description": "'human_verified' cannot be set through the candidate interface"},
+        "is_finding": {"const": false},
+        "authoritative": {"const": false}
+      }
+    },
+    "evidence_span": {
+      "type": "object", "additionalProperties": false,
+      "required": ["span_id", "doc_id", "text_sha256", "char_start", "char_end", "line_start", "line_end", "quote", "quote_sha256", "role", "speaker"],
+      "properties": {
+        "span_id": {"$ref": "#/$defs/id"},
+        "doc_id": {"$ref": "#/$defs/doc_id"},
+        "text_sha256": {"$ref": "#/$defs/sha256"},
+        "char_start": {"type": "integer", "minimum": 0},
+        "char_end": {"type": "integer", "minimum": 1},
+        "line_start": {"type": "integer", "minimum": 1},
+        "line_end": {"type": "integer", "minimum": 1},
+        "page": {"type": ["integer", "null"]},
+        "para": {"type": ["string", "null"]},
+        "quote": {"type": "string", "minLength": 1},
+        "quote_sha256": {"$ref": "#/$defs/sha256"},
+        "role": {"enum": ["COURT_REASONING", "COURT_CONCLUSION", "COURT_ISSUE", "OPERATIVE_ORDER", "COURT_RESERVATION", "EDITORIAL_HEADNOTE", "EDITORIAL_TREATMENT_TABLE", "PARTY_SUBMISSION", "QUOTED_AUTHORITY", "STATUTE_TEXT", "BENCH_LINE"]},
+        "speaker": {"type": "string"}
+      }
+    },
+    "candidate": {"oneOf": [
+      {"$ref": "#/$defs/knowledge_candidate"}, {"$ref": "#/$defs/proposition_candidate"},
+      {"$ref": "#/$defs/treatment_candidate"}, {"$ref": "#/$defs/edge_candidate"}
+    ]},
+    "actor": {
+      "type": "object", "additionalProperties": false, "required": ["actor_type", "actor_id"],
+      "properties": {"actor_type": {"enum": ["MODEL", "HUMAN", "PROGRAM"]}, "actor_id": {"$ref": "#/$defs/id"}}
+    },
+    "queue_state": {"enum": ["PROPOSED_CHECKS_NOT_RUN", "CHECKS_FAILED", "CHECKS_INCOMPLETE", "CHECKS_PASSED_AWAITING_REVIEW", "REVIEW_FINDINGS_RECORDED", "WITHDRAWN"]},
+    "queue_entry": {
+      "type": "object",
+      "required": ["seq", "recorded_at", "prev_entry_sha256", "entry_sha256", "op"],
+      "properties": {
+        "seq": {"type": "integer", "minimum": 0},
+        "recorded_at": {"type": "string"},
+        "prev_entry_sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+        "entry_sha256": {"$ref": "#/$defs/sha256"},
+        "op": {"enum": ["QUEUE_HEADER", "PROPOSE", "CHECK_RESULT", "REVIEW_FINDING", "CORRECTION", "WITHDRAW"]},
+        "state": {"$ref": "#/$defs/queue_state"},
+        "candidate": {"$ref": "#/$defs/candidate"},
+        "actor": {"$ref": "#/$defs/actor"}
+      },
+      "allOf": [
+        {"if": {"properties": {"op": {"not": {"const": "QUEUE_HEADER"}}}}, "then": {"required": ["candidate_id", "state", "actor"]}},
+        {"if": {"properties": {"op": {"enum": ["PROPOSE", "CORRECTION"]}}}, "then": {"required": ["candidate", "checks", "version"]}}
+      ]
+    }
+  }
+}

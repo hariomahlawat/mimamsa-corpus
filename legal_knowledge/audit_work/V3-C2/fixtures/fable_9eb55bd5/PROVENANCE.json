@@ -1,0 +1,17 @@
+{
+ "note": "Byte-identical copies of the governing research files. modality_rules.json is the single source of truth for modality discipline (PC4); it is vendored unchanged and checked against the pinned commit, never edited here. The candidate manifests are NOT copied: they are read from the pinned commit (evstate/ports/fable_source.py).",
+ "source_commit": "9eb55bd5d0d8c6b27fec474bb0a355561a0c59b1",
+ "source_root": "legal_knowledge/audit_work/V3-FABLE/",
+ "files": {
+  "modality_rules.json": {
+   "source_path": "M_manual/knowledge_lib/modality_rules.json",
+   "bytes": 7931,
+   "sha256": "a7b552c767cf35f3b1e37f86f2d5cc6ca3954546e717dcddc9160d2125061282"
+  },
+  "knowledge_candidate_manifest.v2_1.schema.json": {
+   "source_path": "M_manual/knowledge_lib/schema/knowledge_candidate_manifest.v2_1.schema.json",
+   "bytes": 9061,
+   "sha256": "191a7917f02beba9a2ffa8ae76629cc9e74f45b6073e0044124d52a874f54273"
+  }
+ }
+}

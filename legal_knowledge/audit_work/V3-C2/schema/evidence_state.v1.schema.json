@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mimamsa:v3-c2/evidence_state/v1",
+  "title": "Provision evidence state (C2), version 1",
+  "description": "One record per provision. Each axis answers one question and takes exactly one named value. A missing record is a state of its own (NOT_VERIFIABLE_RECORD_MISSING) on every axis that depends on a record; it is never 'no issue'. The display state is derived by fixed rules in evstate/evidence_state.py and is checked here only for the invariants that must never be broken. Nothing in this record is legal validation; legal review is not recordable in v1 (no Legal Reviewer is appointed).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "provision", "instrument_id", "axes", "display", "derivation"],
+  "properties": {
+    "schema_version": {"const": "evidence_state.v1"},
+    "provision": {"type": "string", "pattern": "^[sr]\\.[0-9]+[A-Z]*$", "description": "s.N for Army Act sections, r.N for Army Rules"},
+    "instrument_id": {"type": "string", "minLength": 1},
+    "axes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["instrument", "record", "temporal", "source_authenticity", "verification", "issue", "issue_basis", "review", "legal_review", "manual", "part_one", "judgments"],
+      "properties": {
+        "instrument": {"enum": ["INSTRUMENT_HELD_SPLIT", "INSTRUMENT_HELD_UNSPLIT", "INSTRUMENT_NOT_HELD"],
+          "description": "Do we hold the Act, Rules or Regulations at all, and in provision-level form?"},
+        "record": {"enum": ["RECORD_HELD", "RECORD_MISSING", "PROVISION_OMITTED_OR_REPEALED"],
+          "description": "Is there a held provision-level record?"},
+        "temporal": {"enum": ["VERSION_HISTORY_ON_RECORD", "VERSION_UNRESOLVED", "NOT_VERIFIABLE_RECORD_MISSING"],
+          "description": "Temporal applicability: can we say what the provision said on a given date? VERSION_HISTORY_ON_RECORD means amendment footnotes are held for the record; it is not a checked amendment chain (see source_authenticity.amendment_chain_status)."},
+        "source_authenticity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["document_authority", "carrier_provenance", "copy_fidelity", "amendment_chain_status", "basis"],
+          "description": "Instrument-level fields from SOURCE_AUTHORITY_POLICY v1. Hashes prove byte integrity only.",
+          "properties": {
+            "document_authority": {"enum": ["ENACTED_OR_NOTIFIED_PRIMARY", "OFFICIAL_JUDICIAL_DECISION", "GOVERNMENT_COMPILATION", "GOVERNMENT_ISSUED_MANUAL", "UNVERIFIED_MANUAL", "THIRD_PARTY_COMMENTARY", "UNKNOWN"]},
+            "carrier_provenance": {"enum": ["ISSUING_AUTHORITY", "GOVERNMENT_HOSTED_COPY", "THIRD_PARTY_ARCHIVAL_FACSIMILE", "USER_SUPPLIED", "THIRD_PARTY_TRANSCRIPTION", "UNKNOWN"]},
+            "copy_fidelity": {"enum": ["NOT_CHECKED", "HASH_ONLY", "PAGE_IMAGE_CHECKED", "CUSTODIAN_AUTHENTICATED"]},
+            "amendment_chain_status": {"enum": ["NOT_CHECKED", "PARTIAL", "CHECKED_FOR_RELEVANT_PERIOD", "NOT_APPLICABLE"]},
+            "basis": {"type": "string", "minLength": 1, "description": "Where these values came from"}
+          }
+        },
+        "verification": {"enum": ["RECORD_TEXT_NOT_CHECKED_AGAINST_ISSUED", "RECORD_TEXT_CHECKED_AGAINST_ISSUED", "NOT_VERIFIABLE_RECORD_MISSING"],
+          "description": "Has this provision's held text been compared with the issued instrument (not just hashed)?"},
+        "issue": {"enum": ["P1_CONFLICT_RECORDED", "ISSUE_RECORDED", "NONE_RECORDED"],
+          "description": "Has a conflict or defect been recorded in the audit registers?"},
+        "issue_basis": {"enum": ["COMPARED_WITH_HELD_RECORD", "NOT_VERIFIABLE_RECORD_MISSING"],
+          "description": "Could a defect have been found? Without a record there was nothing to compare with."},
+        "review": {"enum": ["NOT_REVIEWED", "RESEARCH_AUDIT_RECORDED", "MODEL_REVIEW_ONLY"],
+          "description": "Research review only. Agreement between models is not correctness."},
+        "legal_review": {"const": "NOT_AVAILABLE_NO_LEGAL_REVIEWER_APPOINTED",
+          "description": "Fixed in v1. A schema version 2 is required before any legal-review value can be recorded, and only after a Legal Reviewer is appointed."},
+        "manual": {"enum": ["ANNOTATED_WITH_NOTES", "REPRODUCED_NO_NOTES", "NOT_LOCATED", "NOT_PROFILED"]},
+        "part_one": {"enum": ["CITED_IN_PART_I", "NOT_CITED"]},
+        "judgments": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["state", "files_mentioning", "search_basis"],
+          "properties": {
+            "state": {"enum": ["MENTIONS_FOUND", "SEARCHED_NONE_FOUND", "NOT_SEARCHED"],
+              "description": "SEARCHED_NONE_FOUND is a lower-bound pattern result, never a finding that no decision exists."},
+            "files_mentioning": {"type": ["integer", "null"], "minimum": 0},
+            "search_basis": {"type": "string", "minLength": 1}
+          }
+        }
+      }
+    },
+    "issue_refs": {"type": "array", "items": {"type": "string"}},
+    "display": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "label", "qualifiers"],
+      "properties": {
+        "state": {"enum": ["HISTORICAL_PROVISION_OMITTED", "BLOCKED_RECORDED_CONFLICT", "QUALIFIED_RECORDED_ISSUE", "NOT_VERIFIABLE_RECORD_MISSING", "UNVERIFIED_NO_ISSUE_RECORDED"]},
+        "label": {"type": "string", "minLength": 1},
+        "qualifiers": {"type": "array", "uniqueItems": true, "items": {"enum": ["RECORD_MISSING_NOT_VERIFIABLE", "VERSION_UNRESOLVED", "INSTRUMENT_NOT_HELD", "AMENDMENT_CHAIN_NOT_CHECKED", "NOT_LEGALLY_REVIEWED", "JUDGMENT_SEARCH_LOWER_BOUND"]}}
+      }
+    },
+    "derivation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rules_version", "input"],
+      "properties": {
+        "rules_version": {"const": "display-rules.v1"},
+        "input": {"type": "string", "minLength": 1, "description": "Input file and commit the axes were read from"}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "description": "A missing record makes every record-dependent axis NOT_VERIFIABLE_RECORD_MISSING and the display can never claim 'no issue'.",
+      "if": {"properties": {"axes": {"properties": {"record": {"const": "RECORD_MISSING"}}}}},
+      "then": {
+        "properties": {
+          "axes": {"properties": {
+            "temporal": {"const": "NOT_VERIFIABLE_RECORD_MISSING"},
+            "issue_basis": {"const": "NOT_VERIFIABLE_RECORD_MISSING"},
+            "verification": {"const": "NOT_VERIFIABLE_RECORD_MISSING"}
+          }},
+          "display": {
+            "properties": {
+              "state": {"not": {"const": "UNVERIFIED_NO_ISSUE_RECORDED"}},
+              "qualifiers": {"contains": {"const": "RECORD_MISSING_NOT_VERIFIABLE"}}
+            }
+          }
+        }
+      }
+    },
+    {
+      "description": "The record-missing axis value may only appear when the record is actually missing.",
+      "if": {"properties": {"axes": {"properties": {"record": {"enum": ["RECORD_HELD", "PROVISION_OMITTED_OR_REPEALED"]}}}}},
+      "then": {"properties": {"axes": {"properties": {
+        "temporal": {"not": {"const": "NOT_VERIFIABLE_RECORD_MISSING"}},
+        "issue_basis": {"const": "COMPARED_WITH_HELD_RECORD"},
+        "verification": {"not": {"const": "NOT_VERIFIABLE_RECORD_MISSING"}}
+      }}}}
+    },
+    {
+      "description": "'No issue recorded' may be displayed only where a held record was available to compare with.",
+      "if": {"properties": {"display": {"properties": {"state": {"const": "UNVERIFIED_NO_ISSUE_RECORDED"}}}}},
+      "then": {"properties": {"axes": {"properties": {
+        "record": {"const": "RECORD_HELD"},
+        "issue": {"const": "NONE_RECORDED"},
+        "issue_basis": {"const": "COMPARED_WITH_HELD_RECORD"}
+      }}}}
+    },
+    {
+      "description": "Record missing and no issue recorded: the display is exactly NOT_VERIFIABLE_RECORD_MISSING.",
+      "if": {"properties": {"axes": {"properties": {"record": {"const": "RECORD_MISSING"}, "issue": {"const": "NONE_RECORDED"}}}}},
+      "then": {"properties": {"display": {"properties": {"state": {"const": "NOT_VERIFIABLE_RECORD_MISSING"}}}}}
+    },
+    {
+      "description": "Every record carries the not-legally-reviewed qualifier in v1.",
+      "properties": {"display": {"properties": {"qualifiers": {"contains": {"const": "NOT_LEGALLY_REVIEWED"}}}}}
+    }
+  ]
+}
