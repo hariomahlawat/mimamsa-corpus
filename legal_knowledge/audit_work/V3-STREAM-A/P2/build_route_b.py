@@ -26,6 +26,24 @@ derivatives/<derivative sha256[:2]>/<derivative sha256>.txt, the B01 section 1 l
 read by hash (version 1.0.0 named it by the SOURCE COPY sha256, so no consumer found it by its hash); (2) every
 identity's provenance.processing_history records how each declared derivative was produced (tool, configuration,
 input and output sha256). The manifest pins the predecessor. Without these options the tool behaves exactly as 1.0.0.
+
+D-3 successor mode (owner decisions D-3, D-4, D-5 and R2 of 2026-12-08; tool version 1.2.0): `--d3-successor
+--successor-of <95dfc4c6 GENERATION.json> --predecessor-hf-revision <rev> --original-generation <e4732b81
+GENERATION.json> --original-hf-revision <rev> --input-repo <REPO> --input-commit <sha>` builds a NEW generation from the
+same population and decisions, with:
+  (1) G06 rule 2.0 (gate definition in the admission revision record, rule set c16-admission 1.2): for every eligible
+      copy, G06 binds the derivative the document actually serves (G06_SELECTION_RULE). Where that differs from the
+      derivative G06 rule 1.0 bound (the page-OCR derivative chosen because the native text layer is unreadable), the
+      copy gets a new admission revision whose G06 receipt (revision 2, rule 2.0) supersedes the rule 1.0 receipt;
+  (2) native derivative provenance preserved: the native page-rederive derivative stays declared, staged and verified
+      by its rule 1.0 receipt, and its processing step records that it is retained and why it is not served;
+  (3) the extraction runtime (PyMuPDF and MuPDF versions of the run) in GENERATION.json pinned_inputs.tools, and the
+      run refused unless PyMuPDF is the pinned 1.26.6 (D-5, R2);
+  (4) a machine-readable succession record (predecessor 95dfc4c6, original e4732b81; D-4) in the producer
+      configuration that GENERATION.json and every receipt bind by config_sha256, published content-addressed at
+      producer_config/<sha256>.json, and both predecessors pinned in pinned_inputs.hf;
+  (5) every repository input read from git blobs at --input-commit (`git show <commit>:<path>`), never the working
+      tree; a working-tree file passed for a pinned input is refused unless its bytes equal the blob (D-5).
 """
 from __future__ import annotations
 
@@ -66,15 +84,84 @@ AFT_BASIS = ("Owner brief (CLAUDE.md, Processing pipeline step 3): AFT judgments
              "copy acquired from the AFT Regional Bench Guwahati judgment listing (aftrbghy.nic.in/judgements.asp)")
 
 
+# ---- D-3 successor mode (tool 1.2.0)
+D3_TOOL_VERSION = "1.2.0"
+D3_DATE = "20261208"
+PYMUPDF_PIN = "1.26.6"                       # D-5: the version every Stream A producer run used; the site emulates it
+G06_RULE_V1 = ("streama-route-b-g06", "1.0")
+G06_RULE_V2 = ("streama-route-b-g06", "2.0")
+RULE_SET_V11 = {"id": "c16-admission", "version": "1.1"}
+RULE_SET_V12 = {"id": "c16-admission", "version": "1.2"}
+G06_SELECTION_RULE = (
+    "G06 rule 2.0 (owner decision D-3, 2026-12-08): G06 binds the text derivative the document actually serves. Served "
+    "derivative: the page-OCR derivative (v3a-page-ocr/tesseract-eng-psm1-300dpi-1) where route B declares it because "
+    "the native text layer is unreadable (vocabulary overlap with the complete 300-dpi page OCR below 0.5); otherwise "
+    "the page-rederive derivative (c15-candidate-v7-pagelist/page-rederive-1). G06 PASS: the served derivative's bytes "
+    "hash to the receipt's derivative_sha256, split into exactly one [[page N]] unit per physical page with text on at "
+    "least one, and the receipt lists each unit's sha256; for page-rederive every unit also equals the v7 "
+    "page_text_sha256; for page OCR the bytes are the pinned page-OCR register's text with no failed page. Non-served "
+    "derivatives stay declared with their processing history (native provenance).")
+SERVED_TAG = "G06 rule 2.0: served derivative. "
+RETAINED_TAG = "G06 rule 2.0: retained, not served. "
+P2_REL = "legal_knowledge/audit_work/V3-STREAM-A/P2/"
+PINNED_REPO_INPUTS = {
+    "restricted_register": "config/restricted_material.json",
+    "page_rederive_config": "app/kbuild/config/page_rederive.json",
+    "binary_register": "legal_knowledge/audit_work/V3-STREAM-A/P1/BINARY_REGISTER.jsonl",
+    "relevance_decisions": P2_REL + "RELEVANCE_DECISIONS.jsonl",
+    "decorative_images": P2_REL + "DECORATIVE_IMAGES.json",
+    "image_ocr": P2_REL + "IMAGE_OCR_REGISTER.jsonl",
+    "image_ocr_summary": P2_REL + "IMAGE_OCR_SUMMARY.json",
+    "page_ocr": P2_REL + "PAGE_OCR_REGISTER.jsonl",
+    "page_ocr_summary": P2_REL + "PAGE_OCR_SUMMARY.json",
+}
+
+
 def sha(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
 
-def load_decorative(path: str | None) -> tuple[dict[str, str], bytes]:
+def git_blob(repo: Path, commit: str, path: str) -> bytes:
+    """The committed bytes of a repository input (`git show <commit>:<path>`), independent of the checkout."""
+    r = subprocess.run(["git", "-C", str(repo), "show", f"{commit}:{path}"], capture_output=True)
+    if r.returncode != 0:
+        raise SystemExit(f"pinned input {path} not found at {commit[:12]}")
+    return r.stdout
+
+
+def pinned_input(repo: Path, commit: str, path: str, given: str | None = None) -> bytes:
+    """D-5: a pinned repository input is its git blob at the input commit. A file passed explicitly (e.g. a working-tree
+    copy) is accepted only when its bytes equal that blob; a CRLF working-tree rendering is refused."""
+    b = git_blob(repo, commit, path)
+    if given is not None and Path(given).read_bytes() != b:
+        raise SystemExit(f"pinned input {path}: the file given differs from its git blob at {commit[:12]} "
+                         "(working-tree rendering, e.g. CRLF?); producer inputs are read from git blobs")
+    return b
+
+
+def extraction_runtime(pymupdf_mod) -> list[dict]:
+    """GENERATION.json pinned_inputs.tools entries of the run's extraction runtime (owner R2; importer
+    pdf_images.extraction_runtime_state reads exactly these two names)."""
+    return [{"name": "PyMuPDF", "version": pymupdf_mod.VersionBind, "commit": None, "config_sha256": None},
+            {"name": "MuPDF", "version": pymupdf_mod.VersionFitz, "commit": None, "config_sha256": None}]
+
+
+def served_derivative(ident: dict) -> dict | None:
+    """G06 rule 2.0 selection from the identity: the page-OCR derivative where declared, else the page-rederive one."""
+    ders = ident.get("text_derivatives") or []
+    return (next((d for d in ders if d["pipeline_name"] == PAGE_OCR_PIPE[0]), None)
+            or next((d for d in ders if d["pipeline_name"] == DERIV_PIPE[0]), None))
+
+
+def crlf(b: bytes) -> bytes:
+    return b.replace(b"\n", b"\r\n")
+
+
+def load_decorative(path: str | None, data: bytes | None = None) -> tuple[dict[str, str], bytes]:
     """The reviewed decorative-image register: image sha256 -> decorative_basis (P2/DECORATIVE_IMAGES.json)."""
     if not path:
         return {}, b""
-    b = Path(path).read_bytes()
+    b = Path(path).read_bytes() if data is None else data
     d = json.loads(b)
     out = {e["image_sha256"]: e["decorative_basis"] for e in d["images"]}
     if len(out) != len(d["images"]) or any(len(v) < 3 or len(v) > 300 for v in out.values()):
@@ -82,14 +169,17 @@ def load_decorative(path: str | None) -> tuple[dict[str, str], bytes]:
     return out, b
 
 
-def load_image_ocr(register: str | None, summary: str | None, ocr_dir: str | None):
+def load_image_ocr(register: str | None, summary: str | None, ocr_dir: str | None, *, register_bytes: bytes | None = None,
+                   summary_bytes: bytes | None = None, accept_crlf_binding: bool = False):
     """The targeted image-OCR register (P2/IMAGE_OCR_REGISTER.jsonl, image_ocr.py): (copy sha, image sequence) -> row,
-    the OCR configuration, the register bytes, and the OCR derivative bytes by sha256 (each re-hashed)."""
+    the OCR configuration, the register bytes, and the OCR derivative bytes by sha256 (each re-hashed).
+    accept_crlf_binding (D-3 mode, git-blob inputs): the committed summary pins the CRLF rendering of the committed LF
+    register (WP-2 finding R-1); the binding is then checked through that deterministic rendering."""
     if not register:
         return {}, None, b"", {}
-    rb = Path(register).read_bytes()
-    s = json.loads(Path(summary).read_text(encoding="utf-8"))
-    if s["register_sha256"] != sha(rb):
+    rb = Path(register).read_bytes() if register_bytes is None else register_bytes
+    s = json.loads(Path(summary).read_text(encoding="utf-8") if summary_bytes is None else summary_bytes.decode("utf-8"))
+    if s["register_sha256"] != sha(rb) and not (accept_crlf_binding and s["register_sha256"] == sha(crlf(rb))):
         raise SystemExit("image OCR summary does not belong to this register")
     rows, texts = {}, {}
     for line in rb.decode("utf-8").splitlines():
@@ -104,13 +194,14 @@ def load_image_ocr(register: str | None, summary: str | None, ocr_dir: str | Non
     return rows, s["configuration"], rb, texts
 
 
-def load_page_ocr(register: str | None, summary: str | None, ocr_dir: str | None):
+def load_page_ocr(register: str | None, summary: str | None, ocr_dir: str | None, *, register_bytes: bytes | None = None,
+                  summary_bytes: bytes | None = None):
     """The whole-copy page-OCR register (P2/PAGE_OCR_REGISTER.jsonl, image_ocr.py pages): copy sha -> row (with the
     page-OCR text bytes, re-hashed), the OCR configuration and the register bytes."""
     if not register:
         return {}, None, b""
-    rb = Path(register).read_bytes()
-    s = json.loads(Path(summary).read_text(encoding="utf-8"))
+    rb = Path(register).read_bytes() if register_bytes is None else register_bytes
+    s = json.loads(Path(summary).read_text(encoding="utf-8") if summary_bytes is None else summary_bytes.decode("utf-8"))
     if s["register_sha256"] != sha(rb):
         raise SystemExit("page OCR summary does not belong to this register")
     rows = {}
@@ -181,11 +272,13 @@ def derivative_paths(texts: dict[str, bytes], *, by_own_sha256: bool) -> dict[st
     return out
 
 
-def successor_generation_id(input_bytes: bytes, predecessor_manifest: bytes, version: str) -> str:
-    """A successor never reuses an id: the predecessor manifest bytes and the tool version enter the hash."""
-    gid = f"CG-{SUCCESSOR_DATE}-streama-c14-{sha(input_bytes + predecessor_manifest + version.encode())[:8]}"
-    if gid == json.loads(predecessor_manifest).get("corpus_generation_id"):
-        raise SystemExit("successor generation id equals the predecessor's")
+def successor_generation_id(input_bytes: bytes, predecessor_manifest: bytes, version: str, date: str = SUCCESSOR_DATE,
+                            earlier: tuple[bytes, ...] = ()) -> str:
+    """A successor never reuses an id: the predecessor manifest bytes (and those of any earlier generation it
+    succeeds) and the tool version enter the hash."""
+    gid = f"CG-{date}-streama-c14-{sha(input_bytes + predecessor_manifest + b''.join(earlier) + version.encode())[:8]}"
+    if gid in {json.loads(m).get("corpus_generation_id") for m in (predecessor_manifest, *earlier)}:
+        raise SystemExit("successor generation id equals a predecessor's")
     return gid
 
 
@@ -208,27 +301,62 @@ def main(argv=None) -> int:
     ap.add_argument("--check", action="store_true", help="rebuild in memory and compare with the staged output")
     ap.add_argument("--successor-of", help="predecessor GENERATION.json: build a successor generation (WP-2, tool 1.1.0)")
     ap.add_argument("--predecessor-hf-revision", help="HF revision at which the predecessor generation is preserved")
+    ap.add_argument("--d3-successor", action="store_true", help="D-3 successor mode (tool 1.2.0; see module docstring)")
+    ap.add_argument("--original-generation", help="D-3: GENERATION.json of the original generation (e4732b81)")
+    ap.add_argument("--original-hf-revision", help="D-3: HF revision at which the original generation is preserved")
+    ap.add_argument("--input-repo", help="D-3: git repository whose blobs at --input-commit are the pinned inputs")
+    ap.add_argument("--input-commit", help="D-3: commit of the pinned repository inputs (and of the producer)")
     a = ap.parse_args(argv)
     pred_bytes = Path(a.successor_of).read_bytes() if a.successor_of else b""
     pred = json.loads(pred_bytes) if pred_bytes else None
     if pred is not None and (pred.get("contract") != C21 or not re.fullmatch(r"[0-9a-f]{40}", a.predecessor_hf_revision or "")):
         raise SystemExit("--successor-of needs a contract 2.1 GENERATION.json and --predecessor-hf-revision (40-hex)")
-    tool = {**TOOL, "version": SUCCESSOR_TOOL_VERSION} if pred is not None else TOOL
-    decorative, deco_bytes = load_decorative(a.decorative_images)
-    ocr, ocr_cfg, ocr_bytes, ocr_texts = load_image_ocr(a.image_ocr, a.image_ocr_summary, a.image_ocr_dir)
-    pocr, pocr_cfg, pocr_bytes = load_page_ocr(a.page_ocr, a.page_ocr_summary, a.page_ocr_dir)
+    d3 = bool(a.d3_successor)
+    orig_bytes, orig = b"", None
+    if d3:
+        if pred is None or not a.original_generation or not re.fullmatch(r"[0-9a-f]{40}", a.original_hf_revision or "") \
+                or not re.fullmatch(r"[0-9a-f]{40}", a.input_commit or ""):
+            raise SystemExit("--d3-successor needs --successor-of, --predecessor-hf-revision, --original-generation, "
+                             "--original-hf-revision and --input-commit (40-hex)")
+        orig_bytes = Path(a.original_generation).read_bytes()
+        orig = json.loads(orig_bytes)
+        if orig.get("contract") != C21 or orig["corpus_generation_id"] == pred["corpus_generation_id"]:
+            raise SystemExit("--original-generation must be another contract 2.1 generation")
+    tool = ({**TOOL, "version": D3_TOOL_VERSION} if d3 else {**TOOL, "version": SUCCESSOR_TOOL_VERSION} if pred is not None
+            else TOOL)
     repo = Path(a.repo)
+    in_repo = Path(a.input_repo or a.repo)
+    blobs: dict[str, bytes] = {}
+    if d3:
+        given = {"relevance_decisions": a.relevance_decisions, "decorative_images": a.decorative_images,
+                 "image_ocr": a.image_ocr, "image_ocr_summary": a.image_ocr_summary, "page_ocr": a.page_ocr,
+                 "page_ocr_summary": a.page_ocr_summary}
+        blobs = {k: pinned_input(in_repo, a.input_commit, p, given.get(k)) for k, p in PINNED_REPO_INPUTS.items()}
+        g = lambda k: "git:" + PINNED_REPO_INPUTS[k]  # noqa: E731 (truthy label of a blob input)
+        decorative, deco_bytes = load_decorative(g("decorative_images"), blobs["decorative_images"])
+        ocr, ocr_cfg, ocr_bytes, ocr_texts = load_image_ocr(g("image_ocr"), g("image_ocr_summary"), a.image_ocr_dir,
+                                                            register_bytes=blobs["image_ocr"],
+                                                            summary_bytes=blobs["image_ocr_summary"], accept_crlf_binding=True)
+        pocr, pocr_cfg, pocr_bytes = load_page_ocr(g("page_ocr"), g("page_ocr_summary"), a.page_ocr_dir,
+                                                   register_bytes=blobs["page_ocr"], summary_bytes=blobs["page_ocr_summary"])
+    else:
+        decorative, deco_bytes = load_decorative(a.decorative_images)
+        ocr, ocr_cfg, ocr_bytes, ocr_texts = load_image_ocr(a.image_ocr, a.image_ocr_summary, a.image_ocr_dir)
+        pocr, pocr_cfg, pocr_bytes = load_page_ocr(a.page_ocr, a.page_ocr_summary, a.page_ocr_dir)
     sys.path[:0] = [str(repo / "app" / "contract"), str(repo / "app" / "kbuild"), str(repo)]
     import pymupdf
     from mimamsa_contract.c16 import adapters, canonical, receipts, rules
+    from mimamsa_contract.c16.evidence import split_pages
     from mimamsa_contract.restricted import register_from_bytes
     from mimamsa_kbuild import page_format
+    if d3 and pymupdf.VersionBind != PYMUPDF_PIN:
+        raise SystemExit(f"D-3 successor mode needs PyMuPDF {PYMUPDF_PIN} (pinned, D-5); this runtime has {pymupdf.VersionBind}")
 
     UNRES = adapters.UNRESOLVED
-    reg_bytes = (repo / "config/restricted_material.json").read_bytes()
+    reg_bytes = blobs["restricted_register"] if d3 else (repo / "config/restricted_material.json").read_bytes()
     register = register_from_bytes(reg_bytes)
     reg_sha = sha(reg_bytes)
-    page_cfg_bytes = (repo / "app/kbuild/config/page_rederive.json").read_bytes()
+    page_cfg_bytes = blobs["page_rederive_config"] if d3 else (repo / "app/kbuild/config/page_rederive.json").read_bytes()
     page_cfg = page_format.load_config(page_cfg_bytes)
     cfg = {"tool": tool, "hf": [HF_REPO, HF_REVISION], "page_rederive_config_sha256": sha(page_cfg_bytes),
            "marking_pattern": MARKING_ANY_PAGE.pattern,
@@ -244,12 +372,36 @@ def main(argv=None) -> int:
                                  "is screened for access markings (G04)")
         cfg["derivative_method_rule"] = ("pages with no PDF text layer whose text is C14 Tesseract OCR, and pages whose only "
                                          "text is an invisible OCR layer under a page image, make the derivative OCR_PAGE_IMAGE")
-    if pred is not None:
+    if pred is not None and not d3:
         cfg["successor_rule"] = (f"successor of {pred['corpus_generation_id']} (GENERATION.json sha256 {sha(pred_bytes)[:16]}): "
                                  "same inputs and gate rules; page-rederive derivatives staged by their own sha256 "
                                  "(derivatives/<sha[:2]>/<sha>.txt, B01 section 1); processing history per derivative")
         # the predecessor reproduces byte for byte only under PyMuPDF 1.26.6 (WP-2 finding R-2): record the runtime
         cfg["pymupdf"] = pymupdf.VersionBind
+    if d3:
+        gen_ref = lambda m, mb, rev: {"corpus_generation_id": m["corpus_generation_id"],  # noqa: E731
+                                      "generation_manifest_sha256": sha(mb), "hf_repo": HF_REPO, "hf_revision": rev,
+                                      "path": f"legal_knowledge/producer_generations/{m['corpus_generation_id']}/GENERATION.json"}
+        cfg["successor_rule"] = ("D-3 successor: same population, inputs and decisions as the predecessor; G06 rule 2.0 binds "
+                                 "the served derivative (new admission revision where the bound derivative changes); "
+                                 "derivatives by their own sha256; processing history per derivative; pinned inputs from "
+                                 "git blobs")
+        cfg["g06_rule"] = {"id": G06_RULE_V2[0], "version": G06_RULE_V2[1], "supersedes_version": G06_RULE_V1[1],
+                           "admission_rule_set": RULE_SET_V12, "text": G06_SELECTION_RULE}
+        # D-4: machine-readable predecessor pointers (this generation succeeds 95dfc4c6, which succeeded e4732b81)
+        cfg["succession"] = {"predecessor_generation": gen_ref(pred, pred_bytes, a.predecessor_hf_revision),
+                             "original_generation": gen_ref(orig, orig_bytes, a.original_hf_revision),
+                             "supersedes": [pred["corpus_generation_id"], orig["corpus_generation_id"]],
+                             "predecessors_retained": True,
+                             "route_b_v1_records": {"records": 628, "cite_generation": orig["corpus_generation_id"],
+                                                    "disposition": "left unchanged (owner decision D-4 option B); the "
+                                                                   "cited generation is retained and pinned; this "
+                                                                   "record points from it to this successor"}}
+        cfg["pinned_inputs_source"] = "git blobs (git show <commit>:<path>) at the producer commit; never the working tree"
+        if ocr_bytes and json.loads(blobs["image_ocr_summary"])["register_sha256"] != sha(ocr_bytes):
+            cfg["image_ocr_register_binding"] = ("the committed image-OCR summary pins the CRLF rendering "
+                                                 f"({sha(crlf(ocr_bytes))[:16]}) of the committed LF register blob "
+                                                 f"({sha(ocr_bytes)[:16]}); checked through that rendering (WP-2 R-1)")
     config_sha = sha(canonical.canonical_bytes(cfg))
     OCR_IMAGE_CFG = None if not ocr_cfg else {
         "engine": ocr_cfg["engine"], "engine_version": ocr_cfg["engine_version"][:64], "languages": ocr_cfg["languages"],
@@ -287,7 +439,9 @@ def main(argv=None) -> int:
                 did, pg, text = json.loads(line)
                 pages.setdefault(did, {})[int(pg)] = text
     population = set()
-    for line in open(repo / "legal_knowledge/audit_work/V3-STREAM-A/P1/BINARY_REGISTER.jsonl", encoding="utf-8"):
+    bin_lines = (blobs["binary_register"].decode("utf-8").splitlines() if d3 else
+                 open(repo / "legal_knowledge/audit_work/V3-STREAM-A/P1/BINARY_REGISTER.jsonl", encoding="utf-8"))
+    for line in bin_lines:
         r = json.loads(line)
         if r["p1_outcome"] == "MKR2_ADMISSION_CANDIDATE" and "C15_V7_CANDIDATE" in r["memberships"]:
             population.add(r["sha256"])
@@ -300,8 +454,8 @@ def main(argv=None) -> int:
     if len(recs) != len(population) or len(population) != 2383:
         raise SystemExit(f"population mismatch: v7 {len(recs)} / P1 {len(population)}")
     reviews, rev_bytes = {}, b""
-    if a.relevance_decisions:
-        rev_bytes = Path(a.relevance_decisions).read_bytes()
+    if a.relevance_decisions or d3:
+        rev_bytes = blobs["relevance_decisions"] if d3 else Path(a.relevance_decisions).read_bytes()
         for line in rev_bytes.decode("utf-8").splitlines():
             if line.strip():
                 d = json.loads(line)
@@ -311,13 +465,20 @@ def main(argv=None) -> int:
                     raise SystemExit(f"duplicate review: {d['doc_id']}")
                 reviews[(d["doc_id"], d["sha256"])] = d
     commit = git_head(repo)
+    if d3 and commit != a.input_commit:
+        raise SystemExit(f"producer commit {commit[:12]} is not the --input-commit {a.input_commit[:12]}")
     gen_id = f"CG-20261206-streama-c14-{sha(v7_bytes + pages_bytes + reg_bytes + page_cfg_bytes + rev_bytes + deco_bytes + ocr_bytes + pocr_bytes)[:8]}"
-    if pred is not None:
+    if d3:
+        gen_id = successor_generation_id(v7_bytes + pages_bytes + reg_bytes + page_cfg_bytes + rev_bytes + deco_bytes + ocr_bytes
+                                         + pocr_bytes, pred_bytes, tool["version"], date=D3_DATE, earlier=(orig_bytes,))
+    elif pred is not None:
         gen_id = successor_generation_id(v7_bytes + pages_bytes + reg_bytes + page_cfg_bytes + rev_bytes + deco_bytes + ocr_bytes
                                          + pocr_bytes, pred_bytes, tool["version"])
     used_reviews = set()
 
     identities, admissions, artefacts, register_rows, texts = [], [], {}, [], {}
+    rule2_count = 0
+    served_texts: dict[str, bytes] = {}          # D-3: copy sha -> served derivative where it is not the page-rederive one
     reasons_count = collections.Counter()
     for r in sorted(recs, key=lambda x: x["original_sha256"]):
         h, v7_id = r["original_sha256"], r["doc_id"]
@@ -383,7 +544,7 @@ def main(argv=None) -> int:
             g06_ok = False
             notes.append("derivative has no text on any page")
         # native text layer readable? (vocabulary overlap with the whole-copy page OCR, where that OCR was run)
-        page_ocr = None
+        page_ocr = ov = None
         if deriv is not None and h in pocr:
             pr = pocr[h]
             ov = vocabulary_overlap(deriv.decode("utf-8"), pr["text"].decode("utf-8"))
@@ -488,24 +649,30 @@ def main(argv=None) -> int:
         history = []
         if pred is not None:
             # successor: how each declared derivative was produced (contract processing_step; inputs/outputs by sha256)
+            # D-3: each step also says whether its derivative is the served one (G06 rule 2.0) or retained, and why
+            native_tag = "" if not d3 else (
+                RETAINED_TAG + f"native text layer unreadable (vocabulary overlap {ov:.2f} with the page OCR, threshold "
+                f"{NATIVE_UNREADABLE_OVERLAP}); kept with its provenance; G06 rule 1.0 verified it (revision 1 receipt). "
+                if page_ocr else SERVED_TAG)
             if deriv is not None:
                 history.append({"seq": len(history) + 1, "operation": "EXTRACT_TEXT",
                                 "tool": {"name": PAGE_REDERIVE_TOOL[0], "version": PAGE_REDERIVE_TOOL[1], "commit": commit,
                                          "config_sha256": sha(page_cfg_bytes)},
                                 "inputs": [h, sha(v7_bytes), sha(pages_bytes)], "outputs": [dsha], "actor_kind": "AUTOMATED",
                                 "result": "OK" if g06_ok else "PARTIAL",
-                                "note": (f"Cycle 15 v7 page list of {v7_id} (records.jsonl and pages.jsonl.gz, HF "
+                                "note": (native_tag + f"Cycle 15 v7 page list of {v7_id} (records.jsonl and pages.jsonl.gz, HF "
                                          "217020db) re-serialised to [[page N]] without normalisation; "
                                          + ("every page equals the v7 page_text_sha256" if g06_ok else
-                                            "pages do not all equal the v7 page_text_sha256"))})
+                                            "pages do not all equal the v7 page_text_sha256"))[:500]})
             if page_ocr:
                 history.append({"seq": len(history) + 1, "operation": "OCR",
                                 "tool": {"name": PAGE_OCR_TOOL[0], "version": PAGE_OCR_PIPE[1], "commit": None,
                                          "config_sha256": pocr_cfg["configuration_sha256"]},
                                 "inputs": [h], "outputs": [page_ocr["page_ocr_sha256"]], "actor_kind": "AUTOMATED",
                                 "result": "OK",
-                                "note": (f"whole-copy page OCR ({PAGE_OCR_TOOL[1]}), pinned page-OCR register sha256 "
-                                         f"{sha(pocr_bytes)[:16]}; mean page confidence {page_ocr['mean_page_confidence']}")[:500]})
+                                "note": ((SERVED_TAG if d3 else "") + f"whole-copy page OCR ({PAGE_OCR_TOOL[1]}), pinned "
+                                         f"page-OCR register sha256 {sha(pocr_bytes)[:16]}; mean page confidence "
+                                         f"{page_ocr['mean_page_confidence']}")[:500]})
         ident = {
             "contract": adapters.CONTRACT_ID, "record_kind": "document_identity", "doc_id": doc_id,
             "source_copy": {"sha256": h, "bytes": len(data), "mime_type": "application/pdf" if g02 else "application/octet-stream",
@@ -613,13 +780,13 @@ def main(argv=None) -> int:
                 out_g.append(entry)
             return out_g
 
-        def make_adm(rev, dec, elig, gts, by, why, supersedes=None):
+        def make_adm(rev, dec, elig, gts, by, why, supersedes=None, rule_set=RULE_SET_V11):
             x = {"contract": adapters.CONTRACT_ID, "record_kind": "corpus_admission", "admission_id": "", "revision": rev,
                  "supersedes_admission_id": supersedes, "subject": {"doc_id": doc_id, "source_copy_sha256": h},
                  "corpus_generation_id": gen_id, "decision": dec, "source_disposition": None, "duplicate_of": None,
                  "restriction_id": None, "gates": gts, "application_eligible": elig,
                  "service_scope": "SEARCHABLE" if elig else "NONE", "publication_effect": "NONE", "legal_effect": "NONE",
-                 "decided_by": by, "decided_at": None, "rule_set": {"id": "c16-admission", "version": "1.1"}, "reasons": why}
+                 "decided_by": by, "decided_at": None, "rule_set": dict(rule_set), "reasons": why}
             x["admission_id"] = canonical.admission_id(x)
             return x
 
@@ -650,8 +817,55 @@ def main(argv=None) -> int:
                                        [f"{stage_lbl} item-level relevance review: {review['decision']} ({review['criterion']})"] +
                                        ([] if elig2 or final == "REJECTED_NON_RELEVANT" else sorted(set(holds) - {"HELD_RELEVANCE_UNRESOLVED"})),
                                        supersedes=adm1["admission_id"]))
+        # D-3: G06 rule 2.0 for an eligible copy whose served derivative is not the one G06 rule 1.0 bound
+        served_sha = dsha
+        g06_rule2 = False
+        head = admissions[-1]
+        if d3 and page_ocr and head["application_eligible"]:
+            ptext_b = page_ocr["text"]
+            ppages = split_pages(ptext_b.decode("utf-8")) or {}
+            p_uwt = sum(1 for p in page_ocr["page_detail"] if p["words"])
+            if not (sha(ptext_b) == page_ocr["page_ocr_sha256"] and sorted(ppages) == list(range(1, n + 1))
+                    and page_ocr["pages"] == n and not page_ocr["failed_pages"] and 0 < p_uwt
+                    and p_uwt <= sum(1 for t in ppages.values() if t.strip())):
+                raise SystemExit(f"{doc_id}: the served page-OCR derivative does not pass G06 rule 2.0 (decision would change)")
+            old = next(gg for gg in head["gates"] if gg["gate_id"] == "G06_TEXT_DERIVATIVE_VERIFIED")["receipt"]
+            pocr_sha = page_ocr["page_ocr_sha256"]
+            art = {"contract": C21, "record_kind": "gate_receipt_artefact", "gate_id": "G06_TEXT_DERIVATIVE_VERIFIED",
+                   "receipt_kind": "DERIVATIVE_VERIFICATION", "verification_class": "SITE_RECOMPUTABLE",
+                   "subject": {"doc_id": doc_id, "source_copy_sha256": h}, "corpus_generation_id": gen_id,
+                   "derivative_sha256": pocr_sha, "rule": {"id": G06_RULE_V2[0], "version": G06_RULE_V2[1]},
+                   "config_sha256": config_sha, "register_sha256": None, "outcome": "PASS", "revision": 2,
+                   "supersedes_receipt_sha256": old["receipt_sha256"],
+                   "producer": {**tool, "commit": commit[:8], "config_sha256": config_sha},
+                   "payload": {"units_total": n, "units_with_text": p_uwt,
+                               "unit_text_sha256": [sha(ppages[k].encode("utf-8")) for k in sorted(ppages)]}}
+            rs = receipts.artefact_sha256(art)
+            artefacts[receipts.artefact_path(art)] = receipts.artefact_bytes(art)
+            gts = json.loads(json.dumps(head["gates"]))
+            for gg in gts:
+                if gg["gate_id"] == "G06_TEXT_DERIVATIVE_VERIFIED":
+                    gg["evidence_ref"] = "route B G06 receipt, rule 2.0 (served page-OCR derivative)"
+                    gg["receipt"] = {"receipt_kind": "DERIVATIVE_VERIFICATION", "subject_sha256": h,
+                                     "derivative_sha256": pocr_sha, "rule_id": G06_RULE_V2[0], "rule_version": G06_RULE_V2[1],
+                                     "config_sha256": config_sha, "register_sha256": None, "outcome": "PASS",
+                                     "receipt_sha256": rs}
+            why3 = ["D-3 admission revision (owner decision 2026-12-08): rule set c16-admission 1.2 changes the G06 gate "
+                    "definition to G06 rule 2.0, which binds the derivative the document actually serves",
+                    f"served derivative: page OCR {pocr_sha[:16]} (v3a-page-ocr/tesseract-eng-psm1-300dpi-1), {n} pages; "
+                    f"the native text layer is unreadable (vocabulary overlap {ov:.2f} < {NATIVE_UNREADABLE_OVERLAP})",
+                    f"native page-rederive derivative {dsha[:16]} retained with its processing history; G06 rule 1.0 "
+                    f"verified it (receipt {old['receipt_sha256'][:16]}, superseded by the rule 2.0 receipt {rs[:16]})",
+                    "decision, eligibility and every other gate unchanged"]
+            admissions.append(make_adm(head["revision"] + 1, head["decision"], True, gts,
+                                       {"kind": "AUTOMATED_RULE", "id": "v3-streamA-route-b"}, why3,
+                                       supersedes=head["admission_id"], rule_set=RULE_SET_V12))
+            served_sha, g06_rule2 = pocr_sha, True
+            served_texts[h] = ptext_b
         reasons_count["final:" + final] += 1
+        rule2_count += int(g06_rule2)
         register_rows.append({"sha256": h, "doc_id": doc_id, "v7_doc_id": v7_id, "decision": decision, "final_decision": final,
+                              **({"served_derivative_sha256": served_sha, "g06_rule2_revision": g06_rule2} if d3 else {}),
                               "relevance_review": ({k: review[k] for k in ("decision", "criterion")} if review else None),
                               "holds": sorted(set(holds)), "pages": n, "images": len(image_list), "marking_hits": hits,
                               "carrier": carrier, "derivative_sha256": dsha,
@@ -685,15 +899,23 @@ def main(argv=None) -> int:
                                          ([{"commit": commit, "purpose": f"WP-2 successor of {pred['corpus_generation_id']} "
                                                                          f"(GENERATION.json sha256 {sha(pred_bytes)[:16]}): page-rederive "
                                                                          "derivatives by their own sha256, processing history"}]
-                                          if pred is not None else []),
+                                          if pred is not None and not d3 else []) +
+                                         ([{"commit": commit, "purpose": f"D-3 successor of {pred['corpus_generation_id']} "
+                                                                         f"(GENERATION.json sha256 {sha(pred_bytes)[:16]}): G06 rule 2.0 "
+                                                                         "binds the served derivative; pinned inputs read from git blobs"}]
+                                          if d3 else []),
                                   "hf": [{"repo": HF_REPO, "revision": HF_REVISION, "purpose": "C14 originals (P1 pinned read)"},
                                          {"repo": HF_REPO, "revision": "217020dbd969e14c2373697f4094fa00557962a6",
                                           "purpose": "Cycle 15 v7 package (records.jsonl, pages.jsonl.gz)"}] +
                                         ([{"repo": HF_REPO, "revision": a.predecessor_hf_revision,
                                            "purpose": f"predecessor generation {pred['corpus_generation_id']} (retained, unchanged)"}]
-                                         if pred is not None else []),
+                                         if pred is not None else []) +
+                                        ([{"repo": HF_REPO, "revision": a.original_hf_revision,
+                                           "purpose": f"original generation {orig['corpus_generation_id']} (retained, unchanged)"}]
+                                         if d3 else []),
                                   "restricted_register_sha256": reg_sha,
-                                  "tools": [{**tool, "commit": commit[:8], "config_sha256": config_sha}]},
+                                  "tools": [{**tool, "commit": commit[:8], "config_sha256": config_sha}]
+                                           + (extraction_runtime(pymupdf) if d3 else [])},
                 "registries": {"instrument_codes": sorted(adapters.ABBREVIATIONS[k]["code"] for k in adapters.ABBREVIATIONS if adapters.ABBREVIATIONS[k]["code"]),
                                "external_judgments": []}}
     files["GENERATION.json"] = (json.dumps(manifest, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
@@ -702,7 +924,8 @@ def main(argv=None) -> int:
     facts = {}
     for ident in identities:
         h = ident["source_copy"]["sha256"]
-        f = receipts.recompute_site_facts(original=(cas / h[:2] / h).read_bytes(), derivative=texts.get(h), register_matches=0,
+        f = receipts.recompute_site_facts(original=(cas / h[:2] / h).read_bytes(), derivative=served_texts.get(h, texts.get(h)),
+                                          register_matches=0,
                                           identity_issues=len(rules.record_issues(ident, register=register)),
                                           exchange_issues=len(issues),
                                           occurrences=site_occurrences((cas / h[:2] / h).read_bytes(), decorative, ocr))
@@ -735,8 +958,24 @@ def main(argv=None) -> int:
                                  "hf_revision": a.predecessor_hf_revision}
         report["tool_version"] = tool["version"]
         report["pymupdf"] = pymupdf.VersionBind
+    if d3:
+        import platform
+        import zlib
+        report["original"] = {"corpus_generation_id": orig["corpus_generation_id"], "generation_manifest_sha256": sha(orig_bytes),
+                              "hf_revision": a.original_hf_revision}
+        report["extraction_runtime"] = extraction_runtime(pymupdf)
+        report["runtime"] = {"python": f"{platform.python_implementation()} {platform.python_version()}",
+                             "zlib": zlib.ZLIB_RUNTIME_VERSION, "pymupdf": pymupdf.VersionBind, "mupdf": pymupdf.VersionFitz}
+        report["g06_rule2_revisions"] = rule2_count
+        report["producer_config_sha256"] = config_sha
+        report["input_commit"] = a.input_commit
+        report["pinned_repo_inputs"] = {k: {"path": p, "sha256": sha(blobs[k])} for k, p in PINNED_REPO_INPUTS.items()}
     out = Path(a.out)
     staged = {f"exchange/{k}": v for k, v in files.items()}
+    if d3:
+        # the producer configuration that GENERATION.json (tools[0]) and every receipt bind by config_sha256, holding the
+        # G06 rule 2.0 text and the D-4 succession record; content-addressed
+        staged[f"producer_config/{config_sha}.json"] = canonical.canonical_bytes(cfg)
     staged.update({k: v for k, v in artefacts.items()})
     staged.update(derivative_paths(texts, by_own_sha256=pred is not None))
     used_ocr = {i["ocr_derivative_sha256"] for x in identities for i in x["embedded_images"] if i["ocr_derivative_sha256"]}
@@ -757,7 +996,8 @@ def main(argv=None) -> int:
     sums = "".join(f"{sha(d)}  {p}\n" for p, d in sorted(staged.items()))
     (out / "SHA256SUMS").write_text(sums, encoding="utf-8")
     Path(a.register_out).write_bytes(reg_out)
-    rep_path = Path(a.register_out).with_name("ROUTE_B_REPORT.json" if pred is None else "SUCCESSOR_REPORT.json")
+    rep_path = Path(a.register_out).with_name("ROUTE_B_REPORT.json" if pred is None else
+                                              "D3_SUCCESSOR_REPORT.json" if d3 else "SUCCESSOR_REPORT.json")
     rep_path.write_text(json.dumps(report, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({k: report[k] for k in ("corpus_generation_id", "population", "identities", "eligible", "by_decision",
                                              "receipt_artefacts", "receipt_verification", "strict_valid")}, indent=1))
