@@ -52,8 +52,17 @@ Placeholders: `<REPO>` repository root, `<PY>` a Python 3.11+ interpreter with `
 | Plan tool | `make_fetch_plan.py --receipts-transport FILE@REVISION`; regenerating the baseline plan with its original arguments reproduces `fb21ed98…` byte for byte |
 | Expected | 1,068 of 1,069 eligible C16 copies served (1 `/Matte` copy fails closed, R4); 22 originals marked `TRUNCATED_AT_SOURCE` |
 | Result | BUILT, S9 passed; final stage manifest `65bcd1c9…`; bundle 22,419 files, SHA256SUMS `9649484f…`; **5,458 served** (4,390 v1 + 1,068 C16); `C16_RECEIPT_UNVERIFIABLE` 1 (the `/Matte` copy); 22 `TRUNCATED_AT_SOURCE`; peak 2.605 GiB |
+| Reproducibility | fresh-cache rebuild byte-identical: final manifest, all 10 stage manifests, 22,419 bundle files, reference import and S9 records (`P2/mkr2/corrected/REBUILD_COMPARISON_mkr2c.json`) |
+| Population | 5,471 selected = 5,458 served + 12 dropped `PDF_UNOPENABLE` + 1 quarantined (`P2/mkr2/corrected/reconcile_population.py`, `POPULATION_RECONCILIATION.json`) |
+| Reproduce | `<PY> -I app/b1/build/c16_mkr1_run.py --name <n> --spec app/kbuild/specs/mkr2c-78d21136.spec.json --fetch-plan app/kbuild/specs/mkr2c-78d21136.fetch.json --out-root <SCRATCH> --hf-cache <SCRATCH>/cache --dev-key <a development key> --evidence <SCRATCH>/RUN.json` at `1cf71059` or later with no `app/` change; expect final stage manifest `65bcd1c9…` and SHA256SUMS `9649484f…` (compare SHA256SUMS, not SIGNATURE, under another key) |
 | Code changes to check | `1b919228` (WP-1), `13daae7e` (F-2), `84298ba1` (plan tool), `2e0d8815` and `1cf71059` (S1 listing: retries; a 404 counts as an empty listing only when `X-Error-Code` is `EntryNotFound`) |
 | Questions for the reviewer | Does `_absent_entry` accept anything except a path missing at a valid revision? Do 406 PDF image accountings recompute independently of `pdf_images.py` (for example with another PDF library)? Do the 113 successor derivatives match the predecessor's bytes apart from path? |
+
+Also for review:
+- `DECISIONS_WP1_WP2_2026-12-08.md`, the open decisions;
+- `RECOVERY/TRUNCATED_RECOVERY_REGISTER.md`, 34 truncated originals: 9 recovered in the corpus and 25 needing manual
+  official download;
+- `V3_INTEGRATION_PLAN_2026-12-08.md`, which asks Codex to accept each of the five V3 branches before it is merged.
 
 The spec files are `-text` in git, so a checkout keeps their bytes, and the pinned plan sha256 holds on any platform.
 

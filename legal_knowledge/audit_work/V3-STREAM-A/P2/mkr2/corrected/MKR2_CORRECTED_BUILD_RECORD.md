@@ -41,13 +41,19 @@ failed closed; the refused attempts' build trees are kept.
 
 | | Corrected build (r3) | Rebuild | Baseline, for comparison |
 |---|---|---|---|
-| Code commit | `1cf71059` | REBUILD_COMMIT | `2c0fffed` |
-| HF cache | shared (baseline cache plus the successor) | REBUILD_CACHE | shared pilot cache |
-| Outcome | BUILT, S9 passed, stage chain valid | REBUILD_OUTCOME | BUILT |
-| Wall time | 5,689 s | REBUILD_WALL | 5,156 s |
-| Job peak | 2.605 GiB (S9), 65% of budget | REBUILD_PEAK | 2.309 GiB |
-| Final stage manifest | `65bcd1c917ccb23c7a7887d94dd7122d5fca4196bcae216e543b2bd98ee1fb19` | REBUILD_FINAL | `8ef43da0…` |
-| Signed bundle | 22,419 files, SHA256SUMS `9649484faa6439389ab6881d9715a1f46fb68890f31ddf983c7405a14a13e3cf` | REBUILD_BUNDLE | 22,307 files, `3b43a5cb…` |
+| Code commit | `1cf71059` | `1cf71059` | `2c0fffed` |
+| HF cache | shared (baseline cache plus the successor) | **fresh, empty** (independent re-download) | shared pilot cache |
+| Outcome | BUILT, S9 passed, stage chain valid | BUILT, S9 passed | BUILT |
+| Wall time | 5,689 s | 7,058 s | 5,156 s |
+| Job peak | 2.605 GiB (S9), 65% of budget | 2.539 GiB (S9), 63% | 2.309 GiB |
+| Final stage manifest | `65bcd1c917ccb23c7a7887d94dd7122d5fca4196bcae216e543b2bd98ee1fb19` | **identical** | `8ef43da0…` |
+| Stage manifests S0-S9 | | **all 10 identical** | |
+| Signed bundle | 22,419 files, SHA256SUMS `9649484faa6439389ab6881d9715a1f46fb68890f31ddf983c7405a14a13e3cf` | **0 differing paths** | 22,307 files, `3b43a5cb…` |
+| Reference import, S9 verify records | | **identical** | |
+
+**Reproducibility: established.** The rebuild started from an empty HF cache and re-downloaded every input at the
+pinned revisions. Every stage manifest, every signed bundle file, the reference import record and the S9 verification
+record are byte-identical (`REBUILD_COMPARISON_mkr2c.json`).
 
 Release id `R16-mkr2c-78d21136-20261208-a291a55b`. Declared service level DEGRADED_LEXICAL_ONLY. Acceptance level as
 recorded by the tool: REAL-SAMPLE (SG-5), closing no FG gate.
@@ -124,5 +130,8 @@ direction. The recovery register is in `../../../RECOVERY/`.
 | S1-404 | an absent HF folder read as a network failure under the httpx2 client | fixed in `1cf71059` |
 | C-2 | out-of-memory child reported as generic `BUILD_ACCEL_FAILED` | open, minor |
 
-Evidence: `RUN_mkr2c-full.json`, `RUN_mkr2c-full-r2.json`, `RUN_mkr2c-full-r3.json` (local paths replaced), plus the
-rebuild files listed above once written.
+Evidence (local paths replaced):
+- `RUN_mkr2c-full.json`, `RUN_mkr2c-full-r2.json`, `RUN_mkr2c-full-r3.json`;
+- `RUN_mkr2c-full-rebuild.json`;
+- `REBUILD_COMPARISON_mkr2c.json`;
+- `POPULATION_RECONCILIATION.json`.

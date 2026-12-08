@@ -17,9 +17,14 @@
   - Per copy: WP-1 406 of 407 have G07 site-verified; WP-2 113 of 113 have G06 site-verified.
   - 22 are marked `TRUNCATED_AT_SOURCE`.
   - Record: `legal_knowledge/audit_work/V3-STREAM-A/P2/mkr2/corrected/MKR2_CORRECTED_BUILD_RECORD.md`.
+- **Reproducibility: established.** The fresh-cache rebuild is byte-identical: final manifest, all 10 stage manifests, 22,419 bundle files, the reference import and the S9 records.
+- **Population.** 5,471 selected = 5,458 served + 12 dropped `PDF_UNOPENABLE` + 1 quarantined.
+- **Recovery.** 34 truncated originals: 9 recovered in the corpus; 25 (22 judgments) need manual download from the official portals by the owner; the mirror holds the same truncated bytes.
+- **Push.** The branch and the producer tag `wp2-successor-tool-0fe8f519` were pushed, as approved.
+- **Models.** Fable copied the models to C: and verified them; removal of the E: copies awaits owner confirmation in Fable's session.
 - **Next.**
-  - Reproducibility rebuild with a fresh HF cache (running).
-  - Codex independent verification (package updated).
+  - Codex independent acceptance (package updated).
+  - V3 integration per `V3_INTEGRATION_PLAN_2026-12-08.md`.
   - Owner decisions: WP-1 R1, R2, R4 and R7; WP-2 D-3 to D-5; DHC7/F-2 item review and re-fetch.
 - **Resource note.** E: is below its 10 GiB floor (8.7 GiB) after about 20 GiB of model downloads under `v3-fable`, written by another session. The builds use C: only.
 
