@@ -9,9 +9,9 @@ Paths: `<REPO>` is the repository worktree, `<DATA>` the data root, `<SCRATCH>` 
 
 ## Outcome
 
-**The sequence stopped at merge 5 (S1).** `claude/v3-integration` holds four merges (C2, C3, C4 and C1) plus this record.
+**All five branches are merged** (update, same day; section 7). The S1 merge (`de2de5b8`) went in after the owner decided the safeguard-test conflict: "Narrow the check". The five-merge tip is the commit that adds this update; `de2de5b8` is the last merge.
 
-S1's merge resolves and builds, but it fails one .NET gate. That failure is a real conflict between S1 and the Stream A C16 S3-B safeguard tests (section 3). The resolved S1 merge is kept for review on a separate local branch, `claude/v3-integration-s1-candidate` (commit `644b9c93`). It is not part of the integration branch.
+First run, kept as history: the sequence stopped at merge 5. S1's merge resolved and built, but it failed one .NET gate, a real conflict between S1 and the Stream A C16 S3-B safeguard tests (section 3). The resolved merge was held on `claude/v3-integration-s1-candidate` (`644b9c93`).
 
 ## 1. Branch tips verified before merging
 
@@ -32,7 +32,7 @@ S1's merge resolves and builds, but it fails one .NET gate. That failure is a re
 | 2 | C3 | `d530c685` | none |
 | 3 | C4 | `0cc87a63` | none |
 | 4 | C1 | `aaa05fa1` | `.gitattributes` (resolved) |
-| 5 | S1 | not merged; candidate `644b9c93` on `claude/v3-integration-s1-candidate` | 3 .NET files (resolved); gate failed |
+| 5 | S1 | `de2de5b8` (merges candidate `4924f703` = resolution `644b9c93` + owner-approved check narrowing) | 3 .NET files (resolved); first gate run failed, passes after narrowing (section 7) |
 
 ### C1: `.gitattributes`
 
@@ -116,7 +116,7 @@ Notes:
 
 ## 5. Not run, and why
 
-- **S1-dependent gates on a five-merge integration tip.** The sequence stopped at S1, so there is no five-merge tip. kbuild, importer, .NET and the fixture-site build ran on the S1 candidate tree and, for .NET, on the base.
+- **S1-dependent gates on a five-merge integration tip (first run).** The first run stopped at S1. Superseded: section 7 reruns them on the narrowed candidate, whose tree equals the five-merge tip apart from this record.
 - **Plan step 5, the corrected-build S5–S9 rerun with `--from-stage`.** Not in this brief's scope, and blocked by S1.
 - **.NET tests that need a database** (HttpTests, plus 57 others that need `MIMAMSA_TEST_DB`). No disposable DB was provided, and `mimamsa_b1*` databases must not be touched.
 - **The 25 .NET tests that depend on the in-repository build layout.** They need a build inside `<REPO>` on E:, which is below its disk floor.
@@ -130,3 +130,34 @@ Notes:
 - No acceptance oracle, golden set, legal content or evidence record was edited.
 - No push, no HF write, no network acquisition.
 - C3's acquisition package remains a proposal.
+
+## 7. Update: owner decision on the S1 safeguard conflict, and the fifth merge
+
+**Decision.** The owner was offered two options: "narrow the check" (match the exact passage-index call, and add a second check that the provision embedding runs only with activation off), or "hold S1". The decision, relayed by the coordinating session, verbatim: "Narrow the check".
+
+**Change** (commit `4924f703`, on top of the resolution `644b9c93`):
+- **Narrowed passage-index check, in both places:**
+  - `C16S3bServingTests.AConfigurationThatWouldEmbedPassagesUnderActivationIsRefusedAtStartUp`;
+  - `S3AcceptanceJourney`, key `program_one_densebuild_default_path_only` (key name kept).
+
+  Both now count `(?<![A-Za-z0-9_])DenseIndex\.Build\(`. The count must still be exactly 1, and it still means that only the default-mode (activation off) path builds and embeds passages. Nothing else in either check changed.
+- **New provision check:**
+  - Source: `ProvisionDenseIndex.Build(` occurs exactly once in `Program.cs`, and the start-up guard is called. This is in the new unit test and in the new journey key `program_one_provision_densebuild_activation_off_only`.
+  - Behaviour: the "provision hybrid + activation" refusal is factored into `VerifiedVectors.RefuseProvisionSiteEmbedding(activationEnabled, provisionHybridEnabled)`, with the same config keys and the `SITE_EMBEDDING_REFUSED` message. `Program.cs` calls it.
+  - New test `C16S3bServingTests.AProvisionHybridThatWouldEmbedProvisionsUnderActivationIsRefusedAtStartUp`: it throws with activation on and provision hybrid on; it does not throw with activation off or provision hybrid off; and the guard comes before the single provision embedding call.
+- **`app/b1/evidence/c16_s3_integration/INTEGRATION_REPORT.md`:** only the "No passage embedding on the site under activation" row was updated.
+- **Not edited:** the recorded journey evidence JSON files from earlier runs.
+
+**Merge.** `de2de5b8` merges `claude/v3-integration-s1-candidate` (`4924f703`) with `--no-ff`. It is clean: apart from this record, its tree equals the candidate's tree.
+
+**Gates** (same environment as section 4):
+
+| Gate | Result |
+|---|---|
+| `dotnet build app/b1/Mimamsa.B1.slnx` (artifacts under `<SCRATCH>\root\artifacts-s1n`) | 0 errors |
+| .NET tests, `FullyQualifiedName!~HttpTests` | 627 total, 545 passed, 82 failed. The failure set is identical to the base's 82 (57 `MIMAMSA_TEST_DB`, 25 out-of-repo build layout); nothing new fails. Both refusal tests pass |
+| `app/kbuild/tests` | 192 passed |
+| `app/importer/tests` | 335 passed |
+| Strict C4 disclosure check on the five-merge tip (`check --require-index --paths`, the 354 files changed since `4e3cfc03`; no `--allow-region`) | failing 0 (SENTENCE 31, SHORT 17) |
+
+**Still not run:** the database-backed tests, the in-repository-layout tests and plan step 5's S5–S9 rerun, for the reasons in section 5.
