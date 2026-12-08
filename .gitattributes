@@ -5,3 +5,12 @@ config/restricted_material.json -text
 # sample/selection files feed those plans, so their bytes must not change with the checkout platform either.
 app/kbuild/specs/*.fetch.json -text
 app/kbuild/specs/*.sample.json -text
+# Hash-pinned producer inputs (V3 Stream A route B; owner decision D-5, 2026-12-08): generations hash these registers,
+# so every checkout must hold the committed bytes (WP-2 finding R-1: a core.autocrlf=true checkout rendered them CRLF).
+legal_knowledge/audit_work/V3-STREAM-A/P1/BINARY_REGISTER.jsonl -text
+legal_knowledge/audit_work/V3-STREAM-A/P2/RELEVANCE_DECISIONS.jsonl -text
+legal_knowledge/audit_work/V3-STREAM-A/P2/DECORATIVE_IMAGES.json -text
+legal_knowledge/audit_work/V3-STREAM-A/P2/IMAGE_OCR_REGISTER.jsonl -text
+legal_knowledge/audit_work/V3-STREAM-A/P2/IMAGE_OCR_SUMMARY.json -text
+legal_knowledge/audit_work/V3-STREAM-A/P2/PAGE_OCR_REGISTER.jsonl -text
+legal_knowledge/audit_work/V3-STREAM-A/P2/PAGE_OCR_SUMMARY.json -text
