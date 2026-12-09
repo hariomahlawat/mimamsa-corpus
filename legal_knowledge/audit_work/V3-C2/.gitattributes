@@ -1,3 +1,5 @@
 # Fixtures are hash-pinned in fixtures/*/PROVENANCE.json; keep bytes identical on every platform.
 fixtures/** -text
 outputs/** -text
+# Generated schema; manifest_schema.py --check compares exact bytes.
+schema/knowledge_candidate_manifest.v2_1.c2.schema.json -text
