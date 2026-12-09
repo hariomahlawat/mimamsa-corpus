@@ -2,6 +2,8 @@
 
 Prepared overnight under the owner's instruction of 2026-12-09: "Continue autonomously within the existing approved scope … adopt the conservative, reversible and fail-closed option wherever already authorised. Record your assumptions and continue unaffected work. Consolidate genuinely owner-dependent decisions for my review tomorrow morning."
 
+**Update 2026-12-10:** the owner decided A (AUTH-LEDGER stays v0; a decision paper for A1–A7), B1–B10, C1–C3 and D (approval in principle, staged). See `CLOSURE_REGISTER.md`, section "Owner decisions, 2026-12-10". The text below is the overnight digest as submitted.
+
 Nothing below has been decided for the owner. Where work continued, it used the default shown, and that default can be reversed. No merge into `main`, production activation, legal-authority promotion, destructive operation or relaxation of an acceptance gate was made.
 
 ## A. Authentication ledger: C6-01 v1 addendum (blocks R-v0001 and D-v0001)

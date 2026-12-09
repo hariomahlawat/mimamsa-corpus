@@ -144,3 +144,26 @@ The "pushed" entries are confirmed in the commit that adds this register.
 | 4 | Reconcile the 93-file referral population with the 159 classified rows, recording unique files, individual matches and classification counts separately. | C4 |
 | 5 | Publish sanitised classification and corrective evidence for Codex; no Manual text, fingerprint material or confirmed unauthorised content. | The coordinator screens each C4 commit before pushing |
 | 6 | Update this register against all 16 findings. | This revision |
+
+## Owner decisions, 2026-12-10 (on `OWNER_DECISIONS_PENDING_2026-12-10.md`)
+
+Decided by the owner in chat on 2026-12-10. Producer work goes to development branches based on replacement r1 `305d045b`, then into a consolidated replacement r2. No merge into `main`, production activation, legal-authority promotion or protected evaluation. Codex keeps every acceptance disposition.
+
+| # | Decision (owner wording, condensed) | Package / action | Status |
+|---|---|---|---|
+| B1 | Refuse quotation for all 763 copies with conflicting permission flags until reconciled; uncertainty confers no quotation permission | R2-B1 (serving gate) | IN PROGRESS |
+| B2 | Fail closed where the soft-mask contribution is not independently bound; measure the affected population before regenerating evidence | R2-B2 (WP-1 mask rule; measurement before any regeneration) | IN PROGRESS |
+| B3 | Controlled rebuild of the private MIML indexes; authenticated index pins; administrator attestation through the authorised process; previous indexes preserved | R2-B3/C3 (with C3) | IN PROGRESS |
+| B4 | Targeted re-fetch of the 19 sources with upstream MD5 discrepancies, with complete provenance and response metadata | R2-ACQ (with C1, C2) | IN PROGRESS |
+| B5 | GS-0209/0216 stay on hold pending Codex's disposition | hold kept | HELD for Codex |
+| B6 | Web/wwwroot and other application assets bound to a separate application-release fingerprint; included in corpus-build fingerprints wherever they influence construction or derived outputs; dependency boundary documented | R2-B6 (kbuild) | IN PROGRESS |
+| B7 | Production-equivalent lifecycle testing, repeated generation switches, native resource-retention investigation | window stage 2 on the exact release; harness preparation now | IN PROGRESS (prep) |
+| B8 | `TEXT_NOT_BOUND` and the stricter combined gate approved; undetermined or unchecked completeness stays discovery-only unless established | gate on r1; R2-B1 extends it to UNDETERMINED / NOT_CHECKED | IN PROGRESS |
+| B9 | Earlier approval stands (`399de8b3`) | — | DECIDED |
+| B10 | Narrow correction of the `CommittedPin` false positive, keeping the private-path and disclosure safeguards; Codex to verify independently | R2-B10 | IN PROGRESS |
+| C1 | Source-specific allow-listing of archive.org storage hosts for the identified public Gazette facsimiles | R2-ACQ | IN PROGRESS |
+| C2 | Normal eGazette public-search form interactions; no CAPTCHA, authentication or access-restriction circumvention | R2-ACQ | IN PROGRESS |
+| C3 | Add D02/D04/D06 to the public comparison set after provenance verification, excluding editorial notes and restricted content | R2-B3/C3 | IN PROGRESS |
+| D | Exclusive window approved in principle. Staged: (1) build the replacement signed development release; (2) independent reviewer-controlled reproduction and exact-release lifecycle verification. All RAM, disk, isolation and disclosure safeguards kept | window plan | IN PROGRESS (prerequisites) |
+| A1–A7 | AUTH-LEDGER stays at v0 and must not block unrelated engineering; a separate decision paper with rule alternatives, recommendations, affected source identities and implications | decision paper | IN PROGRESS |
+| A8 | Personal owner action | — | owner only |
