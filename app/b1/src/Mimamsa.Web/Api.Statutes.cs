@@ -40,7 +40,9 @@ public static partial class Api
     static object? EvidenceDto(RelationEvidence? e, AppServices s) =>
         e is null ? null : s.VisibleDocument(e.DocId) is null
             ? new { doc_id = (string?)null, page = (int?)null, quote = (string?)null, title = (string?)null, resolution = "COPY_NOT_AVAILABLE_IN_THIS_INSTALLATION" }
-            : new { doc_id = (string?)e.DocId, page = (int?)e.Page, quote = (string?)e.Quote, title = s.Generation.Documents[e.DocId].Title, resolution = "RESOLVED_TO_VERIFIED_COPY" };
+            // V3A-03 (and the OCR rule): a quotation is passed on only where the source copy permits quoting
+            : new { doc_id = (string?)e.DocId, page = (int?)e.Page, quote = s.VisibleDocument(e.DocId)!.QuotingPermitted ? (string?)e.Quote : null,
+                    title = s.Generation.Documents[e.DocId].Title, resolution = "RESOLVED_TO_VERIFIED_COPY" };
 
     static void MapStatutes(WebApplication app)
     {
@@ -51,7 +53,8 @@ public static partial class Api
             var list = s.Generation.Documents.Values.Where(d => d.IsStatute && s.VisibleDocument(d.DocId) is not null)
                 .OrderBy(d => d.DocType).ThenBy(d => d.Title, StringComparer.OrdinalIgnoreCase)
                 .Select(d => new { doc_id = d.DocId, title = d.Title, type = d.DocType, number = d.Number, issue_date = d.IssueDate, corpus_status = d.CorpusStatus,
-                                   language = d.Language, page_count = d.PageCount, text_reliability = d.TextAssessment?.Reliability });
+                                   language = d.Language, page_count = d.PageCount, text_reliability = d.TextAssessment?.Reliability,
+                                   source_incomplete = d.SourceIncomplete });
             var rel = s.Generation.Relations;
             return Json(new
             {
@@ -102,6 +105,7 @@ public static partial class Api
             {
                 doc_id = d.DocId,
                 instrument = InstrumentDto(inst, s),
+                source_completeness = CompletenessDto(d, s, ctx),
                 sections,
                 notices,
                 correspondence = corr,

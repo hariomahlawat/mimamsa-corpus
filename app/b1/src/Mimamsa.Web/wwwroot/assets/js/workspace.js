@@ -63,7 +63,8 @@ export async function commanderPage(main, nav, id) {
     h("section.ws-sect", { "data-sect": "forms" }, h("h2", "Forms and procedural references ", candidateChip("Search results, not a form registry")),
       h("p.muted", d.forms_note),
       d.forms.length ? d.forms.map((f) => h("div.ws-group", h("h3.mono", f.query),
-        f.results.length ? h("ul.ws-list", f.results.map((r) => h("li", h("a", { href: r.link, onclick: go(nav, r.link) }, `${r.title} · p.${r.page}`), h("div.muted.ws-snip", r.snippet))))
+        f.results.length ? h("ul.ws-list", f.results.map((r) => h("li", h("a", { href: r.link, onclick: go(nav, r.link) }, `${r.title} · p.${r.page}`), h("div.muted.ws-snip", r.snippet),
+          r.discovery_only ? h("div.muted.ws-na", r.source_notice) : null)))
           : h("p.muted", "No match in the held Acts, Rules or Regulations.")))
         : h("p.muted", "No form search is defined for this task area.")),
     h("section.ws-sect", { "data-sect": "questions" }, h("h2", "Questions requiring legal review"), h("p.muted", d.review_note),
@@ -181,7 +182,7 @@ function blockView(b, i, ed) {
     const body = b.available
       ? [b.type === "quote" ? (b.quote_available ? h("blockquote.ws-excerpt", b.quote) : h("p.ws-na", b.quote_notice)) : null,
          h("p.ws-cite", b.citation), h("p.muted.mono", b.internal_reference, " ", h("a", { href: b.permalink }, "Open cited page")),
-         b.edition_note ? h("p.muted", b.edition_note) : null]
+         b.edition_note ? h("p.muted", b.edition_note) : null, b.completeness_notice ? h("p.ws-na", { "data-source-completeness": "INCOMPLETE_AT_SOURCE" }, b.completeness_notice) : null]
       : [h("p.ws-na", { "data-unavailable": "" }, b.notice)];
     return h("div.ws-block.corpus", { "data-type": b.type }, h("div.ws-block-head", origin, tools), body);
   }

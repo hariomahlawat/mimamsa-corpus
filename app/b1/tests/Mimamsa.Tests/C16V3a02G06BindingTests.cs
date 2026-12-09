@@ -158,7 +158,7 @@ public class C16V3a02G06BindingTests
         {
             DocId = "x", DocType = "judgment", CopySha = new string('a', 64), Provenance = new JsonObject(), StatusAxes = new JsonObject(),
             Restriction = new JsonObject(), FieldOrigin = new JsonObject(),
-            DerivativeId = "x@p/1", DerivativeTextSha = new string('b', 64), QuotingPermitted = producerFlag, TextBinding = binding,
+            DerivativeId = "x@p/1", DerivativeTextSha = new string('b', 64), DerivativeQuotingPermitted = producerFlag, TextBinding = binding,
         };
         Assert.Equal(quotable, d.QuotableText);
         var proj = JsonSerializer.SerializeToNode(Api.DerivativeProjection(d))!;

@@ -104,14 +104,32 @@ public sealed class DocumentRecord
     public string? DerivativeTextSha { get; set; }
     public string? PipelineName { get; set; }
     public string? PipelineVersion { get; set; }
-    public bool QuotingPermitted { get; set; } = true;
+    /// Quoting permission recorded on the verified derivative (false for OCR text). Not the serving decision.
+    public bool DerivativeQuotingPermitted { get; set; } = true;
     /// V3A-02: how the served derivative is bound. G06_BOUND: a served C16 copy whose derivative is exactly the one its
     /// effective G06 receipt verified; NOT_C16_GOVERNED: a v1 copy without C16 governance; null: no derivative loaded;
     /// UNBOUND: never served (GenerationStore removes the document).
     public string? TextBinding { get; set; }
-    /// The only quotation gate for derived text: the producer's quoting permission AND a bound derivative. A document
-    /// without derived text keeps the producer flag (nothing of its text is offered).
-    public bool QuotableText => QuotingPermitted && (DerivativeTextSha is null || TextBinding is "G06_BOUND" or "NOT_C16_GOVERNED");
+    /// V3A-02: the served derived text is the bound derivative (or there is no derived text, so nothing of it is offered).
+    public bool DerivativeBound => DerivativeTextSha is null || TextBinding is "G06_BOUND" or "NOT_C16_GOVERNED";
+    /// V3A-03: the copy is known to be incomplete or damaged at source (SourceCompleteness.IsIncomplete).
+    public bool SourceIncomplete => SourceCompleteness.IsIncomplete(Completeness, SourceCompleteness.IntegrityValue(StatusAxes));
+    /// The serving decision (V3A-02 + V3A-03, fail closed): text may be offered as a quotation only when the derivative
+    /// permits it AND the copy is not known to be incomplete at source AND the derivative is bound. Every surface
+    /// (snippet, detail, citation, export, graph, API) reads this.
+    public bool QuotingPermitted => DerivativeQuotingPermitted && !SourceIncomplete && DerivativeBound;
+    /// V3A-02 name for the same single quotation gate.
+    public bool QuotableText => QuotingPermitted;
+    /// Whole-work inference (disposition, absence of a provision or record) may rest on this copy only when it is not
+    /// known to be incomplete. Discovery (search, navigation) is unaffected.
+    public bool WholeWorkInferencePermitted => !SourceIncomplete;
+    /// Why quotation is refused (SourceCompleteness.RefusalIncomplete, RefusalUnbound or RefusalOcr), or null when it is
+    /// permitted. Non-null exactly when QuotingPermitted is false.
+    public string? QuoteRefusal => SourceIncomplete ? SourceCompleteness.RefusalIncomplete
+        : !DerivativeBound ? SourceCompleteness.RefusalUnbound
+        : !DerivativeQuotingPermitted ? SourceCompleteness.RefusalOcr : null;
+    /// Verified copy links from this incomplete copy to complete copies of the same work (never merged; never quotable here).
+    public List<CopyLink> CompleteCopies { get; } = new();
     public Dictionary<int, PageText> Pages { get; } = new();
     public List<Passage> Passages { get; } = new();
     public List<Candidate> Candidates { get; } = new();

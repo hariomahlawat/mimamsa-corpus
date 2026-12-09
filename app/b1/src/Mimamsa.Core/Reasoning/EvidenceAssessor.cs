@@ -169,6 +169,34 @@ public sealed class EvidenceAssessor(GenerationStore g, LegalGraph graph, Func<s
         return Result("procedure", t.Task, inputs, f, missing, gate.Blockers.ToList());
     }
 
+    // ------------------------------------------------------------------ V3A-03: incomplete sources
+    public const string IncompleteSubjectBlocker = "The held copy of this instrument is incomplete at source: a provision, version record, omission mark " +
+        "or conflict that is absent from it is not evidence of absence, and nothing about the whole instrument is inferred from it.";
+
+    /// Fail closed on whole-work inference from copies incomplete at source: a finding resting on such a copy, or (when a
+    /// subject copy is incomplete) a finding that rests on absence, becomes INSUFFICIENT_INFORMATION with the reason in
+    /// its basis; quotations from such copies are removed. Findings on complete copies are unchanged.
+    public static Assessment QualifyIncompleteSources(Assessment a, Func<string, bool> incomplete, IEnumerable<string?> subjectDocIds)
+    {
+        bool subjectIncomplete = subjectDocIds.Any(id => id is not null && incomplete(id));
+        bool changed = false;
+        var findings = a.Findings.Select(f =>
+        {
+            bool onIncomplete = f.Evidence.Any(e => e.DocId.Length > 0 && incomplete(e.DocId));
+            bool restsOnAbsence = subjectIncomplete && f.Evidence.Count == 0 && f.State != EvidenceState.INSUFFICIENT_INFORMATION;
+            if (!onIncomplete && !restsOnAbsence) return f;
+            changed = true;
+            var ev = f.Evidence.Select(e => e.DocId.Length > 0 && incomplete(e.DocId) && e.Quote is not null ? e with { Quote = null } : e).ToList();
+            return f with { State = EvidenceState.INSUFFICIENT_INFORMATION, Evidence = ev,
+                            Basis = (f.Basis.Length > 0 ? f.Basis + " " : "") + Generation.SourceCompleteness.InferenceBasis };
+        }).ToList();
+        if (!changed && !subjectIncomplete) return a;
+        var blockers = a.Blockers.ToList();
+        if (subjectIncomplete && !blockers.Contains(IncompleteSubjectBlocker)) blockers.Add(IncompleteSubjectBlocker);
+        var overall = changed || subjectIncomplete ? EvidenceState.INSUFFICIENT_INFORMATION : a.Overall;
+        return a with { Findings = findings, Blockers = blockers, Overall = overall };
+    }
+
     // ------------------------------------------------------------------ conflicting and unresolved records
     public Assessment Conflicts(string code, string prefix, string section)
     {

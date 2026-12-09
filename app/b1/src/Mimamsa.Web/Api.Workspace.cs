@@ -7,6 +7,7 @@ using System.Text;
 using System.Text.Json.Nodes;
 using Mimamsa.Core.Citation;
 using Mimamsa.Core.Commander;
+using Mimamsa.Core.Generation;
 using Mimamsa.Core.Identity;
 using Mimamsa.Core.Search;
 using Mimamsa.Core.Studio;
@@ -42,12 +43,17 @@ public static partial class Api
         return vd is not null
             ? new { kind = pr.Kind, number = pr.Number, found = true, doc_id = (string?)r!.DocId, copy = (string?)vd.CopySha[..12], instrument = (string?)r.Instrument, heading = r.Heading, page = r.Page,
                     passage_id = r.PassageId, omitted_as_printed = r.Omitted,
-                    // Codex review of PR #75: OCR text (QuotingPermitted=false) is never shown as a printed excerpt
-                    excerpt = vd.QuotableText ? r.Excerpt : null,
-                    excerpt_notice = vd.QuotableText || r.Excerpt is null ? null : "This text includes OCR: read the provision on the original page.",
+                    // Codex review of PR #75: OCR text (QuotingPermitted=false) is never shown as a printed excerpt;
+                    // V3A-03: nor is the text of a copy incomplete at source; V3A-02: nor an unbound derivative
+                    excerpt = vd.QuotingPermitted ? r.Excerpt : null,
+                    excerpt_notice = vd.QuotingPermitted || r.Excerpt is null ? null
+                        : vd.QuoteRefusal == SourceCompleteness.RefusalIncomplete ? SourceCompleteness.QuoteNotice
+                        : vd.QuoteRefusal == SourceCompleteness.RefusalUnbound ? SourceCompleteness.UnboundQuoteNotice
+                        : "This text includes OCR: read the provision on the original page.",
+                    source_incomplete = vd.SourceIncomplete,
                     link = (string?)$"/s/{r.DocId}/{Uri.EscapeDataString(pr.Number)}" }
             : new { kind = pr.Kind, number = pr.Number, found = false, doc_id = (string?)null, copy = (string?)null, instrument = (string?)null, heading = (string?)null, page = (int?)null,
-                    passage_id = (string?)null, omitted_as_printed = false, excerpt = (string?)null, excerpt_notice = (string?)null, link = (string?)null };
+                    passage_id = (string?)null, omitted_as_printed = false, excerpt = (string?)null, excerpt_notice = (string?)null, source_incomplete = false, link = (string?)null };
     }
 
     static object FormHits(string query, AppServices s)
@@ -62,6 +68,8 @@ public static partial class Api
             if (!seen.Add(p.DocId + "|" + p.Page) || s.VisibleDocument(p.DocId) is not { } d) continue;
             var snip = System.Text.RegularExpressions.Regex.Replace(p.Text, @"\s+", " ").Trim();
             hits.Add(new { doc_id = d.DocId, title = d.Title, page = p.Page, snippet = snip.Length > 240 ? snip[..240] + "…" : snip,
+                           // V3A-03: a snippet of a copy incomplete at source is a discovery lead, labelled as such
+                           discovery_only = d.SourceIncomplete, source_notice = d.SourceIncomplete ? SourceCompleteness.Notice : null,
                            link = $"/d/{d.DocId}?p={p.Page}&a={Uri.EscapeDataString(p.PassageId)}" });
             if (hits.Count == 5) break;
         }
@@ -92,7 +100,10 @@ public static partial class Api
         var rel = s.Generation.Release.ReleaseId;
         b["available"] = true;
         b["title"] = d.Title;
-        b["citation"] = CitationFor(d, page, para);
+        // V3A-03: completeness is decided for the current copy only; an earlier edition's copy is not known to be complete
+        bool current = res.State == "CITED_COPY_ELIGIBLE" && d.CopySha.StartsWith(copy, StringComparison.Ordinal);
+        b["citation"] = current ? QualifiedCitationFor(d, page, para) : CitationFor(d, page, para);
+        if (current && d.SourceIncomplete) { b["source_incomplete"] = true; b["completeness_notice"] = SourceCompleteness.Notice; }
         b["permalink"] = $"/cite/{rel}/{doc}/{copy}/{page}" + (para is null ? "" : $"?para={Uri.EscapeDataString(para)}");
         b["internal_reference"] = $"[{doc} · copy {copy} · p.{page} · {rel}]";
         if (res.State == "CITED_COPY_ELIGIBLE_NOT_CURRENT") b["edition_note"] = "This copy is not the current edition in the library.";
@@ -102,7 +113,9 @@ public static partial class Api
             var passage = res.State == "CITED_COPY_ELIGIBLE" ? d.Passages.FirstOrDefault(x => x.PassageId == pid && x.Page == page) : null;
             if (passage is null) { b["quote_available"] = false; b["quote_notice"] = "The quoted passage is not available for this copy."; }
             // C15 security review M1: OCR text (QuotingPermitted=false) is for search only and is never exported as a quotation.
-            else if (!d.QuotableText) { b["quote_available"] = false; b["quote_notice"] = "This text includes OCR: quote from the original page."; }
+            // V3A-03: neither is the text of a copy incomplete at source; V3A-02: nor an unbound derivative (the refusal names
+            // which reason applies).
+            else if (!d.QuotingPermitted) { b["quote_available"] = false; b["quote_notice"] = SourceCompleteness.QuoteRefusalNotice(d); }
             else { b["quote_available"] = true; b["quote"] = passage.Text.Length > 1500 ? passage.Text[..1500] + "…" : passage.Text; }
         }
         return b;
@@ -136,6 +149,8 @@ public static partial class Api
                         if (b["available"]?.GetValue<bool>() != true) { sb.AppendLine($"> [From the library] {SourceUnavailable}").AppendLine(); break; }
                         if (type == "quote" && b["quote_available"]?.GetValue<bool>() == true)
                             foreach (var line in b["quote"]!.GetValue<string>().Split('\n')) sb.Append("> ").AppendLine(line);
+                        else if (type == "quote" && b["quote_notice"]?.GetValue<string>() is { } qn) sb.AppendLine($"> [{qn}]  ");
+                        if (b["completeness_notice"]?.GetValue<string>() is { } cn) sb.AppendLine($"> [{cn}]  ");
                         sb.AppendLine($"> — {b["citation"]!.GetValue<string>()}  ").AppendLine($"> {b["internal_reference"]!.GetValue<string>()} {b["permalink"]!.GetValue<string>()}").AppendLine();
                         break;
                     default:
@@ -166,6 +181,8 @@ public static partial class Api
                 case "citation" or "quote":
                     if (b["available"]?.GetValue<bool>() != true) { h.Append("<p class=\"na\">").Append(E(SourceUnavailable)).Append("</p>"); break; }
                     if (type == "quote" && b["quote_available"]?.GetValue<bool>() == true) h.Append("<blockquote>").Append(E(b["quote"]!.GetValue<string>()).Replace("\n", "<br>")).Append("</blockquote>");
+                    else if (type == "quote" && b["quote_notice"]?.GetValue<string>() is { } qn) h.Append("<p class=\"na\">").Append(E(qn)).Append("</p>");
+                    if (b["completeness_notice"]?.GetValue<string>() is { } cn) h.Append("<p class=\"na\">").Append(E(cn)).Append("</p>");
                     h.Append("<p class=\"cite\">").Append(E(b["citation"]!.GetValue<string>())).Append("<br>").Append(E(b["internal_reference"]!.GetValue<string>())).Append(' ')
                      .Append(E(b["permalink"]!.GetValue<string>())).Append("</p>");
                     break;
@@ -334,7 +351,8 @@ public static partial class Api
                     {
                         id = n.Id, text = n.Text, created_at = n.CreatedAt, has_reference = hasRef,
                         reference = !hasRef ? null : d is null ? new { available = false, notice = (string?)SourceUnavailable, title = (string?)null, citation = (string?)null, link = (string?)null }
-                            : new { available = true, notice = (string?)null, title = (string?)d.Title, citation = (string?)CitationFor(d, n.RefPage!.Value, null),
+                            : new { available = true, notice = (string?)null, title = (string?)d.Title,
+                                    citation = (string?)(res!.State == "CITED_COPY_ELIGIBLE" ? QualifiedCitationFor(d, n.RefPage!.Value, null) : CitationFor(d, n.RefPage!.Value, null)),
                                     link = (string?)$"/cite/{s.Generation.Release.ReleaseId}/{n.RefDoc}/{n.RefCopy}/{n.RefPage}" },
                     };
                 }),

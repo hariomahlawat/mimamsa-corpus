@@ -95,7 +95,7 @@ public static partial class Api
             var res = s.Search.Search(raw, filters, q["plain"] == "1", service);
             var pg = s.Search.Page(res, Int(q["page"]) ?? 1, Int(q["page_size"]) ?? SearchService.DefaultPageSize, q["sort"].ToString());
             var ms = sw.Elapsed.TotalMilliseconds;
-            return Json(SearchDto(res, pg, q["sort"].ToString() is { Length: > 0 } so ? so : "relevance", s, ms));
+            return Json(SearchDto(res, pg, q["sort"].ToString() is { Length: > 0 } so ? so : "relevance", s, ms, ctx));
         });
 
         app.MapGet("/api/documents/{docId}", async (HttpContext ctx, string docId, AppServices s) =>
@@ -104,7 +104,7 @@ public static partial class Api
             if (p is null) return Json(new { error = "auth" }, 401);
             var d = s.VisibleDocument(docId);
             if (d is not null && s.BoundaryExcluded(ctx, d.DocId, d.CopySha)) d = null;
-            return d is null ? Json(new { state = "unavailable", notice = NotAvailable }, 404) : Json(DocumentDto(d, s, p));
+            return d is null ? Json(new { state = "unavailable", notice = NotAvailable }, 404) : Json(DocumentDto(d, s, p, ctx));
         });
 
         app.MapGet("/api/documents/{docId}/text", async (HttpContext ctx, string docId, int? from, int? to, AppServices s) =>
@@ -120,7 +120,8 @@ public static partial class Api
                                    passages = d.Passages.Where(ps => ps.Page == x.Page).Select(ps => new { id = ps.PassageId, start = ps.CharStart, end = ps.CharEnd, para = ps.ParagraphLabel }) });
             return Json(new { doc_id = d.DocId, copy_sha256 = d.CopySha, page_count = d.PageCount, from = a, to = b,
                               derivative = DerivativeProjection(d),
-                              text_pages = d.Pages.Keys.Order().ToArray(), text_reliability = TextReliabilityDto(d), pages });
+                              text_pages = d.Pages.Keys.Order().ToArray(), text_reliability = TextReliabilityDto(d),
+                              source_completeness = CompletenessDto(d, s, ctx), pages });
         });
 
         app.MapGet("/api/documents/{docId}/sections", async (HttpContext ctx, string docId, AppServices s) =>
@@ -143,8 +144,11 @@ public static partial class Api
             var rel = s.Generation.Release.ReleaseId;
             var permalink = LegalCitation.Permalink(rel, d.DocId, d.CopySha, page, label);
             bool ocr = d.Pages.TryGetValue(page, out var pg) && pg.Method == "ocr";
-            return Json(new { legal = CitationFor(d, page, para), internal_reference = LegalCitation.InternalReference(d.DocId, d.CopySha, page, rel) + " " + permalink,
-                              permalink, ocr_page = ocr, ocr_note = ocr ? "OCR text: for search only. Quote from the original page." : null });
+            // V3A-03: the citation of a copy incomplete at source carries the qualifier in the copied text itself
+            return Json(new { legal = QualifiedCitationFor(d, page, para), internal_reference = LegalCitation.InternalReference(d.DocId, d.CopySha, page, rel) + " " + permalink,
+                              permalink, ocr_page = ocr, ocr_note = ocr ? "OCR text: for search only. Quote from the original page." : null,
+                              quotation_permitted = d.QuotingPermitted, completeness_note = d.SourceIncomplete ? SourceCompleteness.Notice : null,
+                              source_completeness = CompletenessDto(d, s, ctx) });
         });
 
         app.MapGet("/api/cite", async (HttpContext ctx, string doc, string sha, int page, AppServices s) =>
@@ -158,10 +162,14 @@ public static partial class Api
                                                      || (r.CurrentCopy is { } cc && s.BoundaryExcluded(ctx, doc, cc))))
                 return Json(new { state = "unavailable", notice = NotAvailable }, 404);
             var held = r.Copy is null ? null : s.Generation.HeldCopies.GetValueOrDefault(r.Copy + "|" + doc);
+            // V3A-03: completeness is recorded for the current edition's copy only; an earlier copy's is not known here
+            var cur = r.State == "CITED_COPY_ELIGIBLE" && s.VisibleDocument(doc) is { } cd && cd.CopySha == r.Copy ? cd : null;
             return Json(new { state = r.State, notice = r.Notice, copy = r.Copy, page = r.Page, doc_id = r.Copy is null ? null : doc,
                               current_copy = r.State == "CITED_COPY_ELIGIBLE_NOT_CURRENT" ? r.CurrentCopy : null,
                               copy_pages = held?.PageCount, first_release = held?.FirstRelease,
-                              text_available = r.State == "CITED_COPY_ELIGIBLE" });
+                              text_available = r.State == "CITED_COPY_ELIGIBLE",
+                              quotation_permitted = cur?.QuotingPermitted ?? false,
+                              source_completeness = cur is null ? null : CompletenessDto(cur, s, ctx) });
         });
 
         // ---------------- Administration (Admin role checked server-side on every call)
@@ -378,7 +386,7 @@ public static partial class Api
         s.ActivationExcluded is not null && id is { Length: > 0 }
         && s.BoundaryExcluded(ctx, id, s.Generation.Documents.TryGetValue(id, out var d) ? d.CopySha : id);
 
-    static object SearchDto(SearchResult r, SearchService.ResultPage rp, string sort, AppServices s, double ms)
+    static object SearchDto(SearchResult r, SearchService.ResultPage rp, string sort, AppServices s, double ms, HttpContext? ctx = null)
     {
         var ix = s.Search.Index;
         var docs = new Dictionary<string, object>();
@@ -398,7 +406,7 @@ public static partial class Api
         {
             var p = ix.Passages[h.PassageIndex];
             var d = ix.Docs[ix.DocOf(h.PassageIndex)];
-            if (!docs.ContainsKey(d.DocId)) docs[d.DocId] = DocSummary(d, s);
+            if (!docs.ContainsKey(d.DocId)) docs[d.DocId] = DocSummary(d, s, ctx);
             var sn = Snippets.Build(p.Text, terms, r.HighlightPhrases);
             d.Pages.TryGetValue(p.Page, out var pg);
             passages.Add(new
@@ -406,6 +414,9 @@ public static partial class Api
                 doc_id = d.DocId, passage_id = p.PassageId, page = p.Page, paragraph_label = p.ParagraphLabel, tier = h.Tier,
                 snippet = sn.Text, highlights = sn.Highlights, truncated_start = sn.TruncatedStart, truncated_end = sn.TruncatedEnd,
                 reasons = h.Reasons, ocr = pg?.Method == "ocr", low_confidence = pg?.LowConfidence ?? false,
+                // V3A-03: the snippet of a copy incomplete at source is discovery only and is never offered as a quotation
+                quotable = d.QuotingPermitted, discovery_only = d.SourceIncomplete,
+                source_notice = d.SourceIncomplete ? SourceCompleteness.Notice : null,
                 link = $"/d/{Uri.EscapeDataString(d.DocId)}?p={p.Page}&a={p.PassageId}&copy={d.CopySha[..12]}",
             });
         }
@@ -429,14 +440,17 @@ public static partial class Api
         };
     }
 
-    static object DocSummary(DocumentRecord d, AppServices s) => new
+    static object DocSummary(DocumentRecord d, AppServices s, HttpContext? ctx = null) => new
     {
         doc_id = d.DocId, title = d.Title, type = d.DocType, court = d.Judicial?.Court, bench = d.Judicial?.Bench, issuer = d.IssuingAuthority,
         issue_date = d.IssueDate, number = d.Number, case_numbers = d.Judicial?.CaseNumbers, neutral_citation = d.Judicial?.NeutralCitation,
         corpus_status = d.CorpusStatus, copy_sha256 = d.CopySha, retrieved_at = d.Provenance["retrieved_at"]?.GetValue<string>(),
         source_url = d.Provenance["source_url"]?.GetValue<string>(), language = d.Language, text_method = d.TextMethod,
-        candidate_outcomes = d.Candidates.Count(c => c.Type == "outcome"), release_id = s.Generation.Release.ReleaseId,
-        text_reliability = d.TextAssessment?.Reliability,
+        candidate_outcomes = d.WholeWorkInferencePermitted ? d.Candidates.Count(c => c.Type == "outcome") : 0,
+        candidate_outcomes_withheld = d.WholeWorkInferencePermitted ? 0 : d.Candidates.Count(c => c.Type == "outcome"),
+        release_id = s.Generation.Release.ReleaseId,
+        text_reliability = d.TextAssessment?.Reliability, quoting_permitted = d.QuotingPermitted,
+        source_completeness = CompletenessDto(d, s, ctx),
     };
 
     [GeneratedRegex(@"^JUD:JG-([0-9a-f]{12})")] private static partial Regex JudNode();
@@ -495,18 +509,27 @@ public static partial class Api
         evaluated = c.EvaluationRef is not null,
         extractor = new { name = c.Extractor["name"]?.GetValue<string>(), version = c.Extractor["version"]?.GetValue<string>(), commit = c.Extractor["artefact_commit"]?.GetValue<string>() },
         payload = UserPayload(c.Payload),
-        anchors = c.Anchors.Select(a => new { copy = a.CopySha, page = a.Page, page_only = a.PageOnly, passage_id = a.PassageId,
-                                             extractor_quote = a.Quote, quote_note = a.Quote is null ? null : "Text quoted by the extractor; open the original page to read the source." }),
+        // V3A-03: no extractor quotation is passed on from a source copy incomplete at source
+        anchors = c.Anchors.Select(a => SourceQuotable(c, s) || a.Quote is null
+            ? new { copy = a.CopySha, page = a.Page, page_only = a.PageOnly, passage_id = a.PassageId,
+                    extractor_quote = a.Quote, quote_note = a.Quote is null ? null : "Text quoted by the extractor; open the original page to read the source." }
+            : new { copy = a.CopySha, page = a.Page, page_only = a.PageOnly, passage_id = a.PassageId,
+                    extractor_quote = (string?)null, quote_note = (string?)SourceCompleteness.QuoteNotice }),
+        source_incomplete = !SourceQuotable(c, s),
         target_in_library = c.Type == "graph_edge" ? TargetLink(c, s) : null,
     };
 
     /// V3A-02: the served derivative as projected to clients. `quoting_permitted` is the single quotation gate
-    /// (DocumentRecord.QuotableText: producer permission AND a G06-bound or non-C16 derivative); `text_binding` says which.
+    /// (DocumentRecord.QuotingPermitted, alias QuotableText: producer permission AND not incomplete at source AND a
+    /// G06-bound or non-C16 derivative); `text_binding` says which binding; `quote_refusal` says why it is refused.
     internal static object DerivativeProjection(DocumentRecord d) =>
         new { id = d.DerivativeId, text_sha256 = d.DerivativeTextSha, pipeline = d.PipelineName, version = d.PipelineVersion,
-              quoting_permitted = d.QuotableText, text_binding = d.TextBinding };
+              quoting_permitted = d.QuotingPermitted, text_binding = d.TextBinding, quote_refusal = d.QuoteRefusal };
 
-    static object DocumentDto(DocumentRecord d, AppServices s, Principal p)
+    /// False when the candidate's source copy is incomplete at source (its extractor quotations are not passed on).
+    static bool SourceQuotable(Candidate c, AppServices s) => s.Generation.Documents.GetValueOrDefault(c.SourceDocId) is not { SourceIncomplete: true };
+
+    static object DocumentDto(DocumentRecord d, AppServices s, Principal p, HttpContext? ctx = null)
     {
         var rel = s.Generation.Release;
         var prov = d.Provenance;
@@ -526,7 +549,9 @@ public static partial class Api
             text_reliability = TextReliabilityDto(d),
             corpus_status = d.CorpusStatus, corpus_status_note = d.CorpusStatusNote, corpus_status_as_of = d.CorpusStatusAsOf,
             corpus_status_label = "Corpus status (display-only summary from the crawler metadata; not legal applicability)",
-            text_method = d.TextMethod, ocr_confidence = d.OcrConfidence, quoting_permitted = d.QuotableText, text_binding = d.TextBinding,
+            text_method = d.TextMethod, ocr_confidence = d.OcrConfidence, quoting_permitted = d.QuotingPermitted, text_binding = d.TextBinding,
+            // V3A-03: completeness projected with the quotation and inference decisions it drives
+            source_completeness = CompletenessDto(d, s, ctx),
             copy = new { sha256 = d.CopySha, bytes = d.CopyBytes, page_count = d.PageCount, completeness = d.Completeness,
                          rehashed_at_load = d.OriginalVerified, vault_key = $"vault/sha256/{d.CopySha[..2]}/{d.CopySha}" },
             judicial = d.Judicial is null ? null : new
@@ -554,7 +579,10 @@ public static partial class Api
                 access_marking = d.AccessMarking, publication_history = new[] { new { channel = "RELEASE_ACTIVATION", release_id = rel.ReleaseId, actor = p.IsAdmin ? "site import (B1 build)" : null } },
             },
             pages = d.Pages.Values.OrderBy(x => x.Page).Select(x => new { page = x.Page, method = x.Method, low_confidence = x.LowConfidence, chars = x.Length }),
-            outcomes = d.Candidates.Where(c => c.Type == "outcome").Select(c => CandidateDto(c, s)),
+            // V3A-03: a disposition is a whole-work inference; it is withheld for a copy incomplete at source
+            outcomes = d.WholeWorkInferencePermitted ? d.Candidates.Where(c => c.Type == "outcome").Select(c => CandidateDto(c, s)) : Enumerable.Empty<object>(),
+            outcomes_withheld = d.WholeWorkInferencePermitted ? 0 : d.Candidates.Count(c => c.Type == "outcome"),
+            outcomes_withheld_notice = d.WholeWorkInferencePermitted ? null : SourceCompleteness.OutcomesWithheld,
             edges_out = d.Candidates.Where(c => c.Type == "graph_edge").Take(400).Select(c => CandidateDto(c, s)),
             edges_out_total = d.Candidates.Count(c => c.Type == "graph_edge"),
             edges_in = incoming.Where(x => s.VisibleDocument(x.from.DocId) is not null).Take(200)
@@ -572,7 +600,7 @@ public static partial class Api
             }),
             citation = new
             {
-                legal = LegalCitation.Format(d, null, null),
+                legal = SourceCompleteness.Qualify(LegalCitation.Format(d, null, null), d),
                 internal_template = LegalCitation.InternalReference(d.DocId, d.CopySha, null, rel.ReleaseId),
                 release_id = rel.ReleaseId,
             },

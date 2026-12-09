@@ -637,7 +637,7 @@ public sealed class DiskTextStore : ITextStore, IDisposable
             if (d.DerivativeId is not null || d.Pages.Count > 0 || d.Passages.Count > 0) throw new InvalidOperationException("document text attached twice");
             var src = new DiskDocumentText(this, ld.Di, d.DocId, ld.TextSha, ld.Bytes, ld.Pages.Select(p => (p.page, p.start, p.len, p.chars)).ToList());
             d.DerivativeId = ld.DerivativeId; d.DerivativeTextSha = ld.TextSha; d.PipelineName = ld.PipelineName; d.PipelineVersion = ld.PipelineVersion;
-            d.QuotingPermitted = ld.Quoting;
+            d.DerivativeQuotingPermitted = ld.Quoting;
             foreach (var p in ld.Pages) d.Pages[p.page] = new PageText(p.page, src, p.chars, p.method, p.low, p.ocr);
             foreach (var p in ld.Passages) d.Passages.Add(new Passage(d.DocId, p.id, p.page, p.cs, p.ce, p.label, src));
             d.TextAssessment = ld.Assessment;
