@@ -1,0 +1,18 @@
+{
+ "counts": {
+  "changed_copies": 113,
+  "changed_copies_page_ocr_fenced": 113,
+  "changed_copies_v1_records_other": 0,
+  "changed_copies_v1_records_quoting_false": 113,
+  "effective.service_scope=NONE": 1314,
+  "effective.service_scope=SEARCHABLE": 1069,
+  "page_ocr_derivatives": 280,
+  "page_ocr_derivatives_fenced": 280,
+  "research_eligibility.state=NOT_ASSESSED": 1314,
+  "research_eligibility.state=SEARCH_ONLY": 1069
+ },
+ "issue_counts": {},
+ "issues": [],
+ "ok": true,
+ "record_kind": "v3_streamA_d3r2_fence_check"
+}

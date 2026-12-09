@@ -1,0 +1,5 @@
+# Git-held D-3 authorities: byte-exact on every checkout (their sha256 values are pinned in manifests and plans)
+HF_* -text
+D3_SUCCESSOR_* -text
+*.jsonl -text
+*.json -text

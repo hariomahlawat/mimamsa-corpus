@@ -1,0 +1,104 @@
+{
+ "record_kind": "v3_streamA_hf_upload_dry_run",
+ "batch_id": "d3_2026-12-08",
+ "dry_run": true,
+ "network_writes": "none; the owner performs the write after review",
+ "repo": "hariomahlawat/mimamsa-corpus",
+ "branch": "stream-a-mkr2",
+ "parent_revision": "78d211362c7b41e16929c8e9497c3d5a82b6eaf6",
+ "corpus_generation_id": "CG-20261208-streama-c14-ef6a2cc9",
+ "generation_dir": "legal_knowledge/producer_generations/CG-20261208-streama-c14-ef6a2cc9/",
+ "transport_dir": "legal_knowledge/producer_generations_transport/CG-20261208-streama-c14-ef6a2cc9/",
+ "generation_manifest_sha256": "d851930863f3f414e4948592972f4ee98a9cc86819e0af5ad530de90fab82953",
+ "parent_tree": {
+  "kind": "provided",
+  "paths": 50483,
+  "sha256": "d3cb278c4c84d39d70935dc244c4bf8d43b14c2e8d7502dd290c8c1dd833c8a3",
+  "precondition": "upload requires a plan whose parent tree is a live listing written by `hf_branch_write.py tree --batch d3_2026-12-08` (read-only)"
+ },
+ "logical": {
+  "manifest": "HF_UPLOAD_MANIFEST_d3_2026-12-08.tsv",
+  "manifest_sha256": "8c65a4943fd057c7a1f6e3bdcf029dee6dbf6e5ef934674270a2b5df65b63b0f",
+  "files": 14989,
+  "bytes": 56559973,
+  "by_area": {
+   "derivatives": {
+    "files": 2324,
+    "bytes": 16597619
+   },
+   "exchange": {
+    "files": 7,
+    "bytes": 23893457
+   },
+   "image_ocr": {
+    "files": 2237,
+    "bytes": 2659656
+   },
+   "page_ocr": {
+    "files": 279,
+    "bytes": 2259589
+   },
+   "producer_config": {
+    "files": 1,
+    "bytes": 3928
+   },
+   "receipts": {
+    "files": 10141,
+    "bytes": 11145724
+   }
+  }
+ },
+ "physical": {
+  "manifest": "HF_UPLOAD_PHYSICAL_d3_2026-12-08.tsv",
+  "manifest_sha256": "d9803624802d185700363f050f5b2b5f3b87ebe6e9dd6d3a31c504d50cd5f400",
+  "files": 4851,
+  "bytes": 66215688,
+  "by_area": {
+   "derivatives": {
+    "files": 2324,
+    "bytes": 16597619
+   },
+   "exchange": {
+    "files": 7,
+    "bytes": 23893457
+   },
+   "image_ocr": {
+    "files": 2237,
+    "bytes": 2659656
+   },
+   "page_ocr": {
+    "files": 279,
+    "bytes": 2259589
+   },
+   "producer_config": {
+    "files": 1,
+    "bytes": 3928
+   },
+   "transport": {
+    "files": 3,
+    "bytes": 20801439
+   }
+  }
+ },
+ "transport": {
+  "archive_path": "legal_knowledge/producer_generations_transport/CG-20261208-streama-c14-ef6a2cc9/registers_receipts.tar",
+  "archive_sha256": "ab6269ab748bd1ce6d423a3fef761ab0365425d3f2cc7b914e5300f476f2f4e8",
+  "archive_bytes": 18483200,
+  "receipt_count": 10141,
+  "receipt_list_path": "legal_knowledge/producer_generations_transport/CG-20261208-streama-c14-ef6a2cc9/HF_TRANSPORT_RECEIPTS.tsv",
+  "receipt_list_sha256": "71d3d8cfca02bc2c034226e33661f32c16833f869782b83153425c318ccc6459"
+ },
+ "commits_planned": {
+  "files_per_commit": 2500,
+  "commits": 2
+ },
+ "totals": {
+  "logical_files": 14989,
+  "logical_bytes": 56559973,
+  "physical_files": 4851,
+  "physical_bytes": 66215688,
+  "receipts_in_archive": 10141,
+  "archive_sha256": "ab6269ab748bd1ce6d423a3fef761ab0365425d3f2cc7b914e5300f476f2f4e8",
+  "commits": 2
+ }
+}

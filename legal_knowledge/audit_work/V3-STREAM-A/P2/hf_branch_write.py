@@ -89,6 +89,31 @@ BATCHES = {
                                            "RECOVERY/v3a_2026-12-08_copy_links.jsonl",
                                        "data/manifest_additions/v3a_2026-12-08_README.md":
                                            "RECOVERY/v3a_2026-12-08_README.md"}},
+    # D-3 successor generation (route B 1.2.0, G06 binds the served derivative): generation only, receipts via transport,
+    # parented on the verified WP-2 head. WITHDRAWN, never written: its admission revisions carry the label
+    # c16-admission 1.2, which owner decision Q2 (2026-12-09) replaced; kept for the record, `upload` refuses it.
+    "d3_2026-12-08": {"parent": "78d211362c7b41e16929c8e9497c3d5a82b6eaf6", "suffix": "_d3_2026-12-08",
+                      "create_branch": False, "update_from": [], "parent_batch": "wp2_2026-12-07",
+                      "generation_only": True, "receipts_via_transport": True, "dir": "D3",
+                      "report": "D3/D3_SUCCESSOR_REPORT.json", "sums": "D3/D3_SUCCESSOR_SHA256SUMS",
+                      "withdrawn": "superseded before any write by d3r2_2026-12-09 (owner decisions Q1-Q4, 2026-12-09)"},
+    # D-3 successor generation R2 (route B 1.2.1: producer rule set streama-route-b-admission 1.2, owner decisions Q1-Q4
+    # of 2026-12-09): generation only, receipts via transport, parented on the verified WP-2 head. PREPARED: the
+    # coordinator performs the write; git-held files live in D3/R2. Parent re-pinned 2026-12-09 from the WP-2 head
+    # 78d21136 to fc51640c, the verified copy-links commit on top of it (parent 78d21136, +2 paths, 0 removed;
+    # INTEGRATION_ITEMS_4_7_eb33cf5b.md), after `upload` refused on the moved head. Nothing had been written.
+    "d3r2_2026-12-09": {"parent": "fc51640c9abbd1b6adc44c43015f2030ffcf4b91", "suffix": "_d3r2_2026-12-09",
+                        "intervening_record": "D3/R2/INTERVENING_HF_WRITE_RECORD_copylinks_2026-12-08.json",
+                        "create_branch": False, "update_from": [], "parent_batch": "wp2_2026-12-07",
+                        "generation_only": True, "receipts_via_transport": True, "dir": "D3/R2",
+                        "report": "D3/R2/D3_SUCCESSOR_REPORT.json", "sums": "D3/R2/D3_SUCCESSOR_SHA256SUMS",
+                        "commit_description": (
+                            "D-3 successor producer generation (route B 1.2.1): G06 rule 2.0 binds the served derivative; "
+                            "113 admission revisions under the producer rule set streama-route-b-admission 1.2 (owner "
+                            "decisions D-3 2026-12-08 and Q1-Q4 2026-12-09). Predecessor 95dfc4c6 and original e4732b81 "
+                            "retained unchanged. Page OCR stays SEARCH_ONLY, quoting_permitted false, text_reliability "
+                            "not_assessed; technical review only, legal review later; publication is not legal "
+                            "validation.")},
 }
 PARENT = BATCH_ID = MANIFEST = PLAN = RECORD = UPDATES = PHYSICAL = None    # set by select_batch()
 AUDIT = HERE.parent                                                         # legal_knowledge/audit_work/V3-STREAM-A
@@ -109,10 +134,24 @@ def select_batch(batch_id: str) -> dict:
     UPDATES = d / f"HF_UPDATE_PATHS{s}.tsv"
     PHYSICAL = d / f"HF_UPLOAD_PHYSICAL{s}.tsv"
     for prev in cfg["update_from"] + ([cfg["parent_batch"]] if cfg.get("parent_batch") else []):
-        # a later batch sits on the previous batch's verified final revision
+        # a later batch sits on the previous batch's verified final revision, or on ONE intervening write whose own
+        # verified record (byte copy held in git) starts at that revision, added paths only, main unchanged
         pr = json.loads((batch_dir(prev) / f"HF_WRITE_RECORD{BATCHES[prev]['suffix']}.json").read_text(encoding="utf-8"))
-        if not (pr.get("verification") or {}).get("all_ok") or pr.get("final_revision") != PARENT:
+        if not (pr.get("verification") or {}).get("all_ok"):
+            raise SystemExit(f"batch {batch_id}: batch {prev} is not verified")
+        if pr.get("final_revision") == PARENT:
+            continue
+        iv = cfg.get("intervening_record")
+        if not iv:
             raise SystemExit(f"batch {batch_id}: parent is not the verified final revision of batch {prev}")
+        ir = json.loads((AUDIT / iv).read_text(encoding="utf-8"))
+        v = ir.get("verification") or {}
+        if not (ir.get("branch") == BRANCH and ir.get("parent_revision") == pr.get("final_revision")
+                and ir.get("final_revision") == PARENT and v.get("revision") == PARENT and v.get("all_ok") is True
+                and v.get("parent_paths_changed_or_missing") == 0 and v.get("metadata_records_replaced") == 0
+                and v.get("added_equals_manifest") is True and v.get("main_unchanged") is True):
+            raise SystemExit(f"batch {batch_id}: intervening record {iv} does not verify a paths-added-only write "
+                             f"from the final revision of batch {prev} to the parent")
     return cfg
 
 
@@ -462,7 +501,7 @@ def plan_generation(a) -> tuple[list[dict], dict, list[dict]]:
                "physical_bytes_excluding_transport": sum(e["bytes"] for e in entries) - receipts[1],
                "parent_tree": {"kind": a.parent_tree_kind, "paths": len(parent_tree), "sha256": sha(tree_bytes),
                                "precondition": "upload requires a plan whose parent tree is a live listing written by "
-                                               "`hf_branch_write.py tree --batch wp2_2026-12-07` (read-only)"},
+                                               f"`hf_branch_write.py tree --batch {BATCH_ID}` (read-only)"},
                "v1_records": None, "metadata_record_updates": 0, "unchanged_paths_not_resent": 0,
                "updates_sha256": sha(b""), "problems": problems}
     return entries, summary, []
@@ -607,6 +646,8 @@ def cmd_upload(a) -> int:
     entries = load_manifest()
     if sha(MANIFEST.read_bytes()) != plan_["manifest_sha256"]:
         raise SystemExit("manifest does not hash to the plan")
+    if BATCHES[BATCH_ID].get("withdrawn"):
+        raise SystemExit(f"batch {BATCH_ID} is withdrawn ({BATCHES[BATCH_ID]['withdrawn']}); refusing")
     sources = json.loads((Path(a.work) / "sources.json").read_text(encoding="utf-8"))
     transport = None
     if BATCHES[BATCH_ID].get("receipts_via_transport"):
@@ -682,11 +723,14 @@ def cmd_upload(a) -> int:
         elif transport is not None:
             msg = (f"V3 Stream A ({BATCH_ID}) part {n}: add {len(chunk)} new files (successor generation "
                    f"{plan_['corpus_generation_id']}; receipts in the transport archive)")
-            desc = ("Parent " + PARENT + " on branch stream-a-mkr2. New paths only; nothing replaced. WP-2 successor "
-                    "producer generation (F-1C: page-rederive derivatives at their own-sha path). Contract 2.1 unchanged; "
-                    "receipts travel as one deterministic archive (sha256 " + transport["archive_sha256"] + "). "
+            what = BATCHES[BATCH_ID].get("commit_description") or (
+                "WP-2 successor producer generation (F-1C: page-rederive derivatives at their own-sha path).")
+            desc = ("Parent " + PARENT + " on branch stream-a-mkr2. New paths only; nothing replaced. " + what + " "
+                    "Contract 2.1 unchanged; receipts travel as one deterministic archive (sha256 "
+                    + transport["archive_sha256"] + "). "
                     f"Logical manifest sha256 {plan_['manifest_sha256']} and physical list held in GitHub "
-                    "(legal_knowledge/audit_work/V3-STREAM-A/WP2/). T0_RESEARCH_ONLY; nothing released.")
+                    f"(legal_knowledge/audit_work/V3-STREAM-A/{BATCHES[BATCH_ID].get('dir') or 'P2'}/). "
+                    "T0_RESEARCH_ONLY; nothing released.")
         else:
             msg = (f"V3 Stream A ({BATCH_ID}) part {n}: add {len(chunk) - nu} new files, correct {nu} v1 metadata records "
                    f"(generation {plan_['corpus_generation_id']}, v1 records and manifest additions)")

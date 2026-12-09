@@ -210,3 +210,52 @@ def test_branch_upload_refuses_provided_parent_tree(batch, monkeypatch):
     monkeypatch.setattr(hbw, "ipv4_only", lambda: None)
     with pytest.raises(SystemExit, match="live"):
         hbw.cmd_upload(argparse.Namespace(work=a.work))
+
+
+# ------------------------------------------------------------------ D-3 R2 (owner decisions Q1-Q4, 2026-12-09)
+
+def test_d3r2_batch_is_generation_only_on_the_wp2_head_in_d3_r2():
+    cfg = hbw.BATCHES["d3r2_2026-12-09"]
+    assert cfg["generation_only"] and cfg["receipts_via_transport"] and not cfg["update_from"]
+    # parent re-pinned to the verified copy-links commit fc51640c, which sits on the WP-2 head 78d21136
+    assert cfg["parent"] == "fc51640c9abbd1b6adc44c43015f2030ffcf4b91" and cfg["parent_batch"] == BATCH
+    assert not cfg.get("create_branch") and not cfg.get("withdrawn")
+    assert hbw.batch_dir("d3r2_2026-12-09") == HERE.parent / "D3" / "R2"
+    assert "streama-route-b-admission 1.2" in cfg["commit_description"] and "not legal" in cfg["commit_description"]
+    ir = json.loads((HERE.parent / cfg["intervening_record"]).read_text(encoding="utf-8"))
+    assert ir["parent_revision"] == "78d211362c7b41e16929c8e9497c3d5a82b6eaf6" and ir["final_revision"] == cfg["parent"]
+    assert ir["verification"]["all_ok"] is True and ir["verification"]["parent_paths_changed_or_missing"] == 0
+    hbw.select_batch("d3r2_2026-12-09")       # WP-2 record ends at 78d21136 (verified); copy-links record bridges to fc51640c
+    assert hbw.PHYSICAL == HERE.parent / "D3" / "R2" / "HF_UPLOAD_PHYSICAL_d3r2_2026-12-09.tsv"
+
+
+def test_d3r2_refuses_an_intervening_record_that_is_not_paths_added_only(tmp_path, monkeypatch):
+    cfg = dict(hbw.BATCHES["d3r2_2026-12-09"])
+    good = json.loads((HERE.parent / cfg["intervening_record"]).read_text(encoding="utf-8"))
+    for mutate in (lambda r: r["verification"].__setitem__("all_ok", False),
+                   lambda r: r["verification"].__setitem__("parent_paths_changed_or_missing", 3),
+                   lambda r: r.__setitem__("parent_revision", "0" * 40),
+                   lambda r: r.__setitem__("final_revision", "1" * 40)):
+        bad = json.loads(json.dumps(good)); mutate(bad)
+        p = tmp_path / "iv.json"; p.write_text(json.dumps(bad), encoding="utf-8")
+        monkeypatch.setitem(hbw.BATCHES, "d3r2_2026-12-09", {**cfg, "intervening_record": str(p)})
+        with pytest.raises(SystemExit):
+            hbw.select_batch("d3r2_2026-12-09")
+
+
+def test_withdrawn_d3_batch_upload_is_refused(tmp_path, monkeypatch):
+    """The c16-admission-labelled 1.2.0 preparation (d3_2026-12-08) can never be written."""
+    assert hbw.BATCHES["d3_2026-12-08"].get("withdrawn")
+    hbw.select_batch("d3_2026-12-08")
+
+    def no_network():
+        raise AssertionError("network touched")
+    monkeypatch.setattr(hbw, "ipv4_only", no_network)
+    plan = tmp_path / "plan.json"
+    plan.write_text(json.dumps({"problems": [], "manifest_sha256": sha(b"")}), encoding="utf-8")
+    man = tmp_path / "man.tsv"
+    man.write_bytes(b"")
+    monkeypatch.setattr(hbw, "PLAN", plan)
+    monkeypatch.setattr(hbw, "MANIFEST", man)
+    with pytest.raises(SystemExit, match="withdrawn"):
+        hbw.cmd_upload(argparse.Namespace(work=str(tmp_path)))
