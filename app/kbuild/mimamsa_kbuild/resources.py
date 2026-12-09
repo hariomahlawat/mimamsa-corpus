@@ -239,6 +239,105 @@ def child_env(budget: Budget, workers: int) -> dict:
     return env
 
 
+def gc_heap_hard_limit(env: dict | None) -> int | None:
+    """The DOTNET_GCHeapHardLimit a child was actually started with (hex or decimal), or None."""
+    v = (env or {}).get("DOTNET_GCHeapHardLimit")
+    if not v:
+        return None
+    try:
+        return int(v, 16)   # the runtime reads the value as hexadecimal (child_env writes hex(), "0x..." is accepted)
+    except ValueError:
+        return None
+
+
+def _child_peak_committed(handle) -> int | None:
+    """PeakPagefileUsage (peak committed bytes) of a child process from its still-open handle (Windows; also after exit)."""
+    if not IS_WINDOWS or handle is None:
+        return None
+    import ctypes
+    from ctypes import wintypes
+
+    class PMC(ctypes.Structure):
+        _fields_ = [("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD)] + \
+                   [(n, ctypes.c_size_t) for n in ("PeakWorkingSetSize", "WorkingSetSize", "QuotaPeakPagedPoolUsage", "QuotaPagedPoolUsage",
+                                                  "QuotaPeakNonPagedPoolUsage", "QuotaNonPagedPoolUsage", "PagefileUsage", "PeakPagefileUsage")]
+    try:
+        psapi = ctypes.WinDLL("psapi", use_last_error=True)
+        psapi.GetProcessMemoryInfo.argtypes = [wintypes.HANDLE, ctypes.c_void_p, wintypes.DWORD]
+        pmc = PMC()
+        pmc.cb = ctypes.sizeof(PMC)
+        if psapi.GetProcessMemoryInfo(wintypes.HANDLE(int(handle)), ctypes.byref(pmc), pmc.cb):
+            return int(pmc.PeakPagefileUsage)
+    except (OSError, AttributeError, TypeError, ValueError):
+        pass
+    return None
+
+
+def run_child(cmd: list[str], *, env: dict | None, creationflags: int = 0, timeout: int | None = None):
+    """subprocess.run(capture_output=True, text=True) for a budgeted child, also returning the child's own peak committed
+    memory (Windows; None elsewhere), read from its process handle before the handle is closed (V3A-13)."""
+    import subprocess
+    with subprocess.Popen(cmd, env=env, creationflags=creationflags, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as p:
+        try:
+            out, err = p.communicate(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            p.kill()
+            out, err = p.communicate()
+            raise subprocess.TimeoutExpired(cmd, timeout, output=out, stderr=err)
+        peak = _child_peak_committed(getattr(p, "_handle", None))
+        return subprocess.CompletedProcess(cmd, p.returncode, out, err), peak
+
+
+# V3A-13: what identifies a child that stopped at a configured memory limit. The .NET runtime prints "Out of memory." for
+# an unhandled OutOfMemoryException (exit 0xE0434352) and fails to start with E_OUTOFMEMORY when the heap limit cannot be
+# reserved; Windows ends a process whose commit is refused by the job with STATUS_NO_MEMORY / STATUS_COMMITMENT_LIMIT.
+_OOM_MARKERS = ("out of memory", "outofmemoryexception", "0x8007000e", "insufficient memory", "gc heap initialization failed")
+_MEMORY_EXIT_CODES = {0xC0000017: "STATUS_NO_MEMORY", 0xC000012D: "STATUS_COMMITMENT_LIMIT", 0x8007000E: "E_OUTOFMEMORY"}
+JOB_PEAK_NEAR_LIMIT = 0.95
+
+
+def memory_limit_refusal(budget: Budget, stage: str, child: str, returncode: int, stderr: str | None, env: dict | None,
+                         child_peak_committed_bytes: int | None, job_peak_committed_bytes: int | None) -> BuildRefused | None:
+    """V3A-13: a failed budgeted child that stopped at a configured MEMORY limit is refused as BUILD_MEMORY_LIMIT naming the
+    limit (cap), the measured peaks, the stage and the evidence; any other failure returns None (the caller keeps its own
+    generic code). The limit named is the job-wide commit limit when the job's peak reached it (or the exit status is a
+    commit refusal), otherwise the .NET GC heap hard limit the child was started with (the only other memory cap applied).
+    Inferences are labelled as such; nothing is guessed when a value was not measured (null)."""
+    rc = returncode & 0xFFFFFFFF
+    text = (stderr or "").lower()
+    marker = next((m for m in _OOM_MARKERS if m in text), None)
+    status = _MEMORY_EXIT_CODES.get(rc)
+    job = budget.applied.get("job") if isinstance(budget.applied.get("job"), dict) else {}
+    job_limit = job.get("job_memory_limit_bytes") if job.get("assigned") else None
+    heap_limit = gc_heap_hard_limit(env)
+    near_job = bool(job_limit and job_peak_committed_bytes and job_peak_committed_bytes >= JOB_PEAK_NEAR_LIMIT * job_limit)
+    if not (marker or status or near_job):
+        return None
+    if near_job or status in ("STATUS_NO_MEMORY", "STATUS_COMMITMENT_LIMIT"):
+        limit, cap, basis = "job_memory_limit", job_limit, ("job peak committed reached the job-wide limit" if near_job
+                                                              else f"exit status {status} (commit refused)")
+    else:
+        limit, cap = "dotnet_gc_heap_hard_limit", heap_limit
+        basis = ("the child reported running out of memory while the job peak stayed below the job-wide limit" if job_limit
+                 else "the child reported running out of memory (no job-wide limit in force)")
+    mib = lambda b: "not measured" if b is None else f"{b / (1 << 20):.1f} MiB"   # noqa: E731
+    detail = {
+        "resource": "memory", "limit": limit, "stage": stage, "child": child,
+        "cap_bytes": cap,
+        "caps": {"dotnet_gc_heap_hard_limit_bytes": heap_limit, "job_memory_limit_bytes": job_limit,
+                 "budget_memory_bytes": budget.memory_bytes},
+        "measured": {"child_peak_committed_bytes": child_peak_committed_bytes, "job_peak_committed_bytes": job_peak_committed_bytes},
+        "evidence": {"exit_code": rc, "exit_code_hex": f"0x{rc:08X}", "exit_status": status, "stderr_marker": marker,
+                     "stderr_tail": (stderr or "")[-400:], "limit_basis": basis},
+    }
+    msg = (f"{child} stopped at the configured memory limit in {stage}: {limit} = {mib(cap)} "
+           f"(GC heap hard limit {mib(heap_limit)}, job limit {mib(job_limit) if job_limit else 'not in force'}, budget {mib(budget.memory_bytes)}); "
+           f"measured child peak committed {mib(child_peak_committed_bytes)}, job peak committed {mib(job_peak_committed_bytes)}; "
+           f"evidence: exit {detail['evidence']['exit_code_hex']}" + (f" ({status})" if status else "")
+           + (f", stderr '{marker}'" if marker else "") + f"; basis: {basis}")
+    return BuildRefused("BUILD_MEMORY_LIMIT", msg, stage, [detail])
+
+
 def child_creationflags(budget: Budget) -> int:
     if not IS_WINDOWS:
         return 0

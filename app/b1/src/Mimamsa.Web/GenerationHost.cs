@@ -190,7 +190,37 @@ public sealed class GenerationHost
             if (Interlocked.Exchange(ref s.ReleasedFlag, 1) == 1) continue;
             try { s.OnRelease?.Invoke(); } catch (Exception e) { Log?.Invoke("generation swap: release error " + e.GetType().Name); }
             Interlocked.Increment(ref _releases);
+            Track(s);
             Log?.Invoke($"generation swap: previous generation released (last lease gone; resident {_resident.Count + _loading.Count})");
         }
     }
+
+    // V3A-16 (lifecycle observation): weak references to the most recently released slots, their payload and their
+    // services, so a production process (the diagnostics endpoint) can show that a released generation was actually
+    // collected. Weak references root nothing; the list is bounded and only touched on release (rare) and on read.
+    const int TrackedLimit = 32;
+    readonly List<(WeakReference Slot, WeakReference? Payload, WeakReference? Services)> _released = new();
+
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    void Track(GenerationSlot s)
+    {
+        lock (_released)
+        {
+            if (_released.Count >= TrackedLimit) _released.RemoveAt(0);
+            _released.Add((new WeakReference(s), s.Payload is null ? null : new WeakReference(s.Payload), s.Services is null ? null : new WeakReference(s.Services)));
+        }
+    }
+
+    /// Released slots still tracked, and how many of them (or their payload / services) are still reachable. Meaningful
+    /// after a full blocking collection (the diagnostics endpoint's ?gc=1); content-free (counts only).
+    public ReleasedSlotStats ReleasedSlots()
+    {
+        lock (_released)
+            return new ReleasedSlotStats(_released.Count, _released.Count(r => r.Slot.IsAlive), _released.Count(r => r.Payload?.IsAlive == true),
+                                         _released.Count(r => r.Services?.IsAlive == true), Releases,
+                                         string.Concat(_released.Select(r => r.Slot.IsAlive ? '1' : '0')));
+    }
 }
+
+/// AliveMask: one character per tracked slot in release order (oldest first), '1' while that slot is still reachable.
+public sealed record ReleasedSlotStats(int Tracked, int SlotsAlive, int PayloadsAlive, int ServicesAlive, long ReleasesTotal, string AliveMask);

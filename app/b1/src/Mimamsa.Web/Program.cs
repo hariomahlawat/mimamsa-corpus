@@ -335,6 +335,7 @@ try
     var (ok, detail) = await graphDb.VerifyAsync(graph);
     if (ok) { app0.Graph = graph; app0.GraphDb = graphDb; }
     log.LogInformation("legal knowledge graph {State}: {Detail} ({Ms} ms)", ok ? (published ? "published" : "already published") : "FAILED VERIFICATION", detail, phase.ElapsedMilliseconds);
+    graph = null!;   // V3A-16: this local crosses awaits (a field of Main's state machine); app0 owns the start-up graph
 }
 catch (Exception ex) { log.LogWarning("legal knowledge graph not available: {Error}", ex.GetType().Name); }
 DeliveryTrace.Start(testMode ? conf["Mimamsa:Trace:Path"] : null);
@@ -382,6 +383,10 @@ if (conf.GetValue("Mimamsa:Diagnostics:Enabled", false))
             gc_committed_mb = Math.Round(gi.TotalCommittedBytes / 1048576.0, 1), gc_fragmented_mb = Math.Round(gi.FragmentedBytes / 1048576.0, 1),
             gc_server = System.Runtime.GCSettings.IsServerGC, gc_count_gen2 = GC.CollectionCount(2), cpu_s = Math.Round(p.TotalProcessorTime.TotalSeconds, 2),
             threads = p.Threads.Count, text_store = textStats(), search_hybrid = hybridStats(),
+            // V3A-16 lifecycle observation (counts only): native handles, and released generation slots still reachable
+            handles = p.HandleCount,
+            released_slots = host?.ReleasedSlots() is { } rs ? new { tracked = rs.Tracked, slots_alive = rs.SlotsAlive, payloads_alive = rs.PayloadsAlive,
+                                                                     services_alive = rs.ServicesAlive, releases_total = rs.ReleasesTotal, alive_mask = rs.AliveMask } : null,
         });
     });
 }
@@ -541,6 +546,7 @@ if (activationConf)
     if (initialServable)
         host.Install(new GenerationSlot { Id = generation.GenerationId, Models = host.ModelPart(initialModels), SemanticBound = semantic is not null,
                                           Services = app0, Boundary = initialBoundary, OnRelease = ReleaseOf(index, generation), Payload = generation });
+    initialBoundary = null!;   // V3A-16: the start-up slot owns it; no Main local may keep the start-up generation reachable
     host.AttachTo(participant);
     participant.LoadHead();
     var channel = new Mimamsa.Core.Activation.ControlChannelServer(new Mimamsa.Core.Activation.ControlChannelOptions
@@ -656,7 +662,13 @@ if (activationEnabled)
     generation = null!; index = null!; app0 = null!; search = null!; eligibility = null!; appBox = null!; semantic = null;
     provisionIndex = null; provisionSemantic = null;   // V3 integration: S1's start-up provision index holds the first index
 }
-app.Run();
+// V3A-16 (lifecycle testing): the top-level Main runs once, so its body stays unoptimised (tier-0) code, whose stack
+// temporaries and locals are reported live until the frame returns. With the blocking app.Run() that frame lived for the
+// whole process and kept the start-up generation's slot (and its AppServices, GenerationStore, boundary and text store
+// objects) reachable after it had been swapped out and released: observed in Debug AND Release (real web process, heap
+// dump: the released slot on the stack of Main's MoveNext). Awaiting RunAsync returns from that frame; what crosses the
+// await is only what the state machine hoists, and the start-up references among those are nulled above.
+await app.RunAsync();
 return 0;
 
 public partial class Program;

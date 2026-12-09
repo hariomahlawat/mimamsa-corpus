@@ -15,7 +15,6 @@ from __future__ import annotations
 
 import gc
 import json
-import subprocess
 from pathlib import Path
 
 from mimamsa_contract.bundle import parse_sums, strict_loads, validate_bundle
@@ -38,7 +37,7 @@ from .fixture_mirror import revision_root
 from .fsutil import copy_file, files_under, json_pretty, link_or_copy, rmtree, sha256_bytes, sha256_file, write_bytes
 from .release import (C16_DERIVATIVE_DIRS, SIG, SUMS, c16_derivative_needs, concat_digest, eligible_c16_keys, file_entries, hashset_digest, integrity_rows, legacy_issues, parse_jsonl,
                       rows_component_digest, source_accounting, sums_bytes, v1_jsonl, v1_servable_reason, write_release_tree)
-from .resources import child_creationflags, child_env, stage_workers
+from .resources import child_creationflags, child_env, memory_limit_refusal, memory_snapshot, run_child, stage_workers
 from . import verify   # C16 S3-B: central B04 checks (S9)
 
 KB = REPO / "app" / "kbuild"
@@ -834,9 +833,14 @@ def _run_accel(ctx: BuildContext, site: Path, tmp: Path, sid: str) -> dict:
     summary = tmp / "summary.json"
     cmd = ["dotnet", str(tool), "--site", str(site), "--text-dir", str(tmp / "text"), "--index-dir", str(tmp / "index"),
            "--graph-out", str(tmp / "graph"), "--build-time", ctx.spec["pinned_build_time"], "--out", str(summary)]
-    p = subprocess.run(cmd, env=child_env(ctx.budget, workers), creationflags=child_creationflags(ctx.budget),
-                       capture_output=True, text=True, timeout=3600)
+    env = child_env(ctx.budget, workers)
+    p, child_peak = run_child(cmd, env=env, creationflags=child_creationflags(ctx.budget), timeout=3600)
     if p.returncode != 0:
+        # V3A-13: a stop at a configured memory limit is refused with that limit, the measured peaks and the evidence
+        mem = memory_limit_refusal(ctx.budget, sid, "KBuildAccel", p.returncode, p.stderr, env, child_peak,
+                                   memory_snapshot().get("job_peak_committed_bytes"))
+        if mem is not None:
+            raise mem
         _refuse("BUILD_ACCEL_FAILED", f"KBuildAccel exited {p.returncode}: {(p.stderr or '')[-400:]}", sid)
     return json.loads(summary.read_text(encoding="utf-8"))
 

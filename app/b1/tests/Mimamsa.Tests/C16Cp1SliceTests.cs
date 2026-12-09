@@ -65,6 +65,8 @@ sealed class Cp1Web : IAsyncDisposable
     public readonly List<string> Log = new();
     Process? _p;
     public string Base { get; private set; } = "";
+    /// V3A-16 (additive): the service's process, for external handle and memory sampling and for crash journeys.
+    public Process? Process => _p;
 
     // C16 MKR-1 (additive): `healthTimeout` lets the full-corpus operations journey wait longer for /health; the default
     // (null) keeps the original 240 x 250 ms (60 s) wait for every existing caller.
