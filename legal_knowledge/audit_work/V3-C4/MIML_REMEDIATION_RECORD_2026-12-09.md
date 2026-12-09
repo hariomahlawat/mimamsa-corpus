@@ -84,3 +84,35 @@ No wording is recorded.
 - all other locators gain `para <n>`.
 
 The paragraph number is the nearest preceding numbered paragraph in the rendition: 80 of 82 found, the other 2 marked `n/a`. Each locator keeps its span sha256, so every replacement can be traced to its CSV row.
+
+## Addendum: builders guarded against reintroducing the wording
+
+`tools/legal_audit/miml_builder_guard.py` is now called at the start of each builder that writes a corrected file:
+
+| Area | Builder | Output |
+|---|---|---|
+| WS-C-MML | `build_mml1_para_index.py` | `mml1_para_index.csv` |
+| WS-C-MML | `build_crosswalk.py` | `mml_provision_crosswalk.csv` |
+| WS-C-MML | `build_crosswalk_v2_cycle3.py` | `mml_provision_crosswalk_v2_cycle3.csv` |
+| CALIBRATION-01 | `build_calibration_package.py` | `calibration_package.csv` |
+| C12 | `build_forms_registry.py` | `FORM_FIELDS.csv`, outputs folder |
+| C12 | `hf_verify_c12.py report` | `MARKING_HITS.csv` |
+| C13-A6 | `build_a6.py` | `FORM_FIELDS_C13_v2.csv` |
+
+How the guard behaves:
+- **Default: hard refusal.** Any run that would write exits with code 3 and writes nothing.
+- **`--check` runs still work.** They rebuild in memory and report drift by file name only. They now report drift on the corrected
+  files, which is expected.
+- **Override.** A write is possible only with `MIML_BUILDER_OVERRIDE_DECISION` set to an owner decision reference. Even then,
+  every declared output is scanned on exit with the private 12-word fingerprints. If the store is missing or any fingerprint is
+  found, the outputs are restored from HEAD and the run exits with code 3 (fail closed).
+
+No PILOT-01, `r187` dossier, `page_image_checks_wsc`, `mml_edition_status` or `procedural_contradictions_cycle3` builder writes those
+files; they are hand-authored or agent-authored.
+
+`tests/test_miml_builder_guard.py` uses a synthetic repository and invented text. It covers:
+- refusal;
+- `--check` pass-through;
+- fail-closed behaviour without a store;
+- restore when a fingerprint is found;
+- keeping clean output.

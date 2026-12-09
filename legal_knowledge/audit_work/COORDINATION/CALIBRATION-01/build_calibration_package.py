@@ -32,6 +32,11 @@ def rule_key(r):
 
 
 def main():
+    import sys as _gsys
+    from pathlib import Path as _GP
+    _gsys.path.insert(0, str(next(q for q in _GP(__file__).resolve().parents if (q / "tools/legal_audit/miml_builder_guard.py").exists()) / "tools/legal_audit"))
+    import miml_builder_guard  # C4 MIML remediation 2026-12-09: refuse writes that could reintroduce Manual wording
+    miml_builder_guard.guard(__file__, [_GP(__file__).resolve().parent / "calibration_package.csv", _GP(__file__).resolve().parent / "calibration_package_summary.json"])
     kb_bytes = KB.read_bytes()
     assert hashlib.sha256(kb_bytes).hexdigest() == KB_SHA, "frozen KB hash changed"
     kb = {json.loads(l)["id"]: json.loads(l) for l in kb_bytes.decode("utf-8").splitlines() if l.strip()}

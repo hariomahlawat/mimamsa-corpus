@@ -925,6 +925,11 @@ def main(argv=None):
     ap.add_argument("--c7", default=os.environ.get("FR_C7", DEFAULT_C7))
     ap.add_argument("--out", default=os.path.join(WS_ROOT, "outputs"))
     a = ap.parse_args(argv)
+    import sys as _gsys
+    from pathlib import Path as _GP
+    _gsys.path.insert(0, str(next(q for q in _GP(__file__).resolve().parents if (q / "tools/legal_audit/miml_builder_guard.py").exists()) / "tools/legal_audit"))
+    import miml_builder_guard  # C4 MIML remediation 2026-12-09: refuse writes that could reintroduce Manual wording
+    miml_builder_guard.guard(__file__, [_GP(a.out)], argv)
     res = build(a.scratch, a.c7)
     if res["errors"]:
         for e in res["errors"]:
