@@ -119,7 +119,7 @@ public static partial class Api
                 .Select(x => new { page = x.Page, method = x.Method, low_confidence = x.LowConfidence, ocr = x.Method == "ocr", text = x.Text,
                                    passages = d.Passages.Where(ps => ps.Page == x.Page).Select(ps => new { id = ps.PassageId, start = ps.CharStart, end = ps.CharEnd, para = ps.ParagraphLabel }) });
             return Json(new { doc_id = d.DocId, copy_sha256 = d.CopySha, page_count = d.PageCount, from = a, to = b,
-                              derivative = new { id = d.DerivativeId, text_sha256 = d.DerivativeTextSha, pipeline = d.PipelineName, version = d.PipelineVersion, quoting_permitted = d.QuotingPermitted },
+                              derivative = DerivativeProjection(d),
                               text_pages = d.Pages.Keys.Order().ToArray(), text_reliability = TextReliabilityDto(d), pages });
         });
 
@@ -500,6 +500,12 @@ public static partial class Api
         target_in_library = c.Type == "graph_edge" ? TargetLink(c, s) : null,
     };
 
+    /// V3A-02: the served derivative as projected to clients. `quoting_permitted` is the single quotation gate
+    /// (DocumentRecord.QuotableText: producer permission AND a G06-bound or non-C16 derivative); `text_binding` says which.
+    internal static object DerivativeProjection(DocumentRecord d) =>
+        new { id = d.DerivativeId, text_sha256 = d.DerivativeTextSha, pipeline = d.PipelineName, version = d.PipelineVersion,
+              quoting_permitted = d.QuotableText, text_binding = d.TextBinding };
+
     static object DocumentDto(DocumentRecord d, AppServices s, Principal p)
     {
         var rel = s.Generation.Release;
@@ -520,7 +526,7 @@ public static partial class Api
             text_reliability = TextReliabilityDto(d),
             corpus_status = d.CorpusStatus, corpus_status_note = d.CorpusStatusNote, corpus_status_as_of = d.CorpusStatusAsOf,
             corpus_status_label = "Corpus status (display-only summary from the crawler metadata; not legal applicability)",
-            text_method = d.TextMethod, ocr_confidence = d.OcrConfidence, quoting_permitted = d.QuotingPermitted,
+            text_method = d.TextMethod, ocr_confidence = d.OcrConfidence, quoting_permitted = d.QuotableText, text_binding = d.TextBinding,
             copy = new { sha256 = d.CopySha, bytes = d.CopyBytes, page_count = d.PageCount, completeness = d.Completeness,
                          rehashed_at_load = d.OriginalVerified, vault_key = $"vault/sha256/{d.CopySha[..2]}/{d.CopySha}" },
             judicial = d.Judicial is null ? null : new
