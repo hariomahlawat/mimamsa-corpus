@@ -1,0 +1,5 @@
+{
+ "format": "miml-index-pins-1",
+ "note": "V3A-05. Committed pins of the PRIVATE MIML index manifests (hashes and counts only; no wording, no key). Strict checks (miml_disclosure_check.py check, miml_leak_guard.py scan, miml_release_gate.py, kbuild S8) refuse any index whose manifest SHA-256 is not pinned here. No pin is recorded yet: the 2026-12-08 indexes are being rebuilt from the restricted-filtered public comparison set, so every strict check fails closed (MIML_PIN_MISSING) until an Admin attests the rebuilt artifacts (miml_index_pin.py attest --public-manifest, or a fresh build-index / build) and commits the printed pin entries under 'pins'.",
+ "pins": {}
+}

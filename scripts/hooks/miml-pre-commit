@@ -1,16 +1,15 @@
 #!/bin/sh
-# MIML disclosure pre-commit check (roadmap R3.5 Q18). NOT installed automatically: the hooks folder is shared by
-# every worktree of this repository. To enable on a machine that holds the private manual store:
+# MIML disclosure pre-commit check (roadmap R3.5 Q18; strict since V3A-05). NOT installed automatically: the hooks
+# folder is shared by every worktree of this repository. To enable on a machine that holds the private manual store:
 #   git config core.hooksPath scripts/hooks      (or copy this file to .git/hooks/pre-commit)
-#   set MIMAMSA_MIML_STORE to the store root (the index is built by miml_disclosure_check.py build-index)
-# Fails the commit when a staged text file holds a run of 40 or more words matching the manual after the wide
-# public comparison set is removed. Prints paths, run lengths and hashes only; never words.
-# MIML_ALLOW_REGIONS="APPENDIX_FORMS" ignores runs from the statutory forms region (owner policy choice; off by default).
-# Without a private index the check is skipped with a warning; set MIML_REQUIRE_INDEX=1 to fail closed instead.
+#   set MIMAMSA_MIML_STORE to the store root (index built and attested by miml_disclosure_check.py build-index,
+#   or attested by miml_index_pin.py attest; its manifest hash pinned in config/miml/index_pins.json)
+# Fails the commit when a staged text file, archive member or database text holds a run of 40 or more words
+# matching the manual after the public comparison set is removed. Prints paths, run lengths and hashes only.
+# Fails closed (exit 2) when the store, the index, its manifest or its pin is missing or does not verify, or the
+# index has zero manual coverage. There is no skip and no region exemption here (owner decision 2026-12-08).
+# The hook is a development convenience; the mandatory gate is the release path (kbuild S8 -> miml_release_gate.py).
 set -e
 PY=${PYTHON:-python}
-REQ=""
-[ "${MIML_REQUIRE_INDEX:-0}" = "1" ] && REQ="--require-index"
-for R in ${MIML_ALLOW_REGIONS:-}; do REQ="$REQ --allow-region $R"; done
-exec "$PY" -I "$(git rev-parse --show-toplevel)/tools/legal_audit/miml_disclosure_check.py" check --staged \
-     --repo "$(git rev-parse --show-toplevel)" $REQ
+TOP="$(git rev-parse --show-toplevel)"
+exec "$PY" -I "$TOP/tools/legal_audit/miml_disclosure_check.py" check --staged --repo "$TOP"
