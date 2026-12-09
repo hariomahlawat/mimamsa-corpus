@@ -73,6 +73,16 @@ Rule 2.0 decides which derivative is served. It does not assert that the OCR tex
 
 **Recommendation: A.** The successor fixes a binding defect. It does not widen what users may rely on.
 
+## Owner answers (2026-12-09)
+
+Q1 **A** (113 only) · Q2 **B** (`streama-route-b-admission` 1.2) · Q3 **B** (contract 2.2 proposal only; D-3
+publishes under 2.1) · Q4 **A** (technical review now, legal later; research branch with search-only / not-quotable /
+`not_assessed` fences).
+
+Consequence: the prepared generation (`ef6a2cc9`, labelled `c16-admission` 1.2) is superseded before publication by a
+regeneration under the producer-scoped label (`claude/v3-streamA-d3-successor-r2`). The HF write to `stream-a-mkr2`
+follows its checks and the V3A-15 envelope pre-condition if a transport archive is used.
+
 ## Requested answers
 
 Q1: A / B · Q2: A / B (and the exact id) · Q3: A / B / C · Q4: A / B.
