@@ -38,7 +38,7 @@ r3 discharges the conditions that an agent could fix (for example F-01, the ledg
 | B6 | Should Web/wwwroot changes invalidate corpus builds? Every existing S1 digest would change | Build-input inventory | Not changed |
 | B7 | Production-equivalent lifecycle testing to close V3A-16 (native growth of +0.21 MB per switch) | V3A-16 | Stays OPEN |
 | B8 | Confirm the integration's refusal code `TEXT_NOT_BOUND` and its wording. Quoting is refused if the source is incomplete, the derivative is unbound, or OCR forbids it, in that order | V3A-02 × V3A-03 | Applied on the replacement branch (the stricter gate wins); Codex keeps the disposition |
-| B9 | For information: a fail-open defect in the C4 MIML builder guard was fixed fail-closed. Before the fix, any error in its exit-time check left outputs unverified with exit 0 | C4 remediation | Fixed on the replacement branch with tests; you may wish to have C4 review it |
+| B9 | For information: a fail-open defect in the C4 MIML builder guard was fixed fail-closed. Before the fix, any error in its exit-time check left outputs unverified with exit 0 | C4 remediation | Fixed on the replacement branch with tests (`399de8b3`). **Decided 2026-12-10: owner accepted the fix as it is, without prior C4 review** |
 | B10 | V3A-05 `CommittedPin` test: it refuses the store folder's name inside the pin file, and the local store folder name `miml` also occurs in the format string, so it fails whenever the real store is configured | V3A-05 | Not changed (acceptance material); listed for Codex |
 
 ## C. Acquisition scope

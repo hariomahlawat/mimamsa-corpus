@@ -130,6 +130,7 @@ The producer does not start the independent run.
 | C6-01 r2/r3 (C4) | `e33b8530`, `8b706f5b` (r2 `baa6c29b`), `49309e7a` (hash basis), `475e9c77`, **`a52369fc` (r3)** | pushed. The r3 owner decisions are open (see `OWNER_DECISIONS_PENDING_2026-12-10.md` §A) |
 | V3A-11 pinned read: hash basis complete | `63095a1e` | pushed 2026-12-10 under the overnight instruction (screened). The read was integrity verification at `f8a46dfa`: 5,010 files, 669,921,304 bytes. Result: 8,476 binaries with exact bytes, 0 not verified |
 | **Replacement r1 (consolidated)** | `claude/v3-replacement-r1` `305d045b` (base `eb33cf5b`; 19 merges + 7 integration commits) | pushed 2026-12-10 as a development branch (screened; no merge to `main`). Record: `V3_REPLACEMENT_R1_RECORD.md` in that tree. Handoff: `CODEX_HANDOFF_REPLACEMENT_R1.md` |
+| MIML builder guard fail-closed fix (owner digest B9) | `399de8b3` on `claude/v3-replacement-r1` | **Accepted by the owner 2026-12-10** ("Accept the fix"), without prior C4 review. The fix stays in the replacement branch; C4 is told so that later C4 work builds on it, not on the fail-open version at `e935648f`. Codex keeps the disposition |
 
 The "pushed" entries are confirmed in the commit that adds this register.
 
