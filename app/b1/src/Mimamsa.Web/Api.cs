@@ -420,6 +420,7 @@ public static partial class Api
             provision_glossary = ProvisionView.Glossary(r),
             // V3 Q14: related provisions to check, from printed cross-references (null when off).
             related_provisions = ProvisionView.Related(r, ix),
+            provision_references = ProvisionView.References(r),
         };
     }
 

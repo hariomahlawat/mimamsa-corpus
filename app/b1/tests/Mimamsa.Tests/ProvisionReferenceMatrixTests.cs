@@ -1,0 +1,184 @@
+using System.Text.Json.Nodes;
+using Mimamsa.Core.Generation;
+using Mimamsa.Core.Legal;
+using Mimamsa.Core.Search;
+
+namespace Mimamsa.Tests;
+
+/// V3A reference resolution: the generated matrix (fixtures/provision_reference_matrix.json, made by
+/// make_provision_reference_matrix.py from fixtures/provision_inventory.json) run through the application's resolver
+/// over a catalog rebuilt from the inventory: the held statutes' real titles, numbers, dates and split provision
+/// numbers (no text). The same matrix runs over the real split with bench RetrievalEval --reference-matrix.
+public class ProvisionReferenceMatrixTests
+{
+    static string Fixture(string name) => Path.Combine(AppContext.BaseDirectory, "fixtures", name);
+
+    sealed record Held(List<DocumentRecord> Docs, ProvisionCatalog Catalog, LegalIdentifierResolver Resolver);
+
+    static readonly Lazy<Held> Inventory = new(() =>
+    {
+        var inv = JsonNode.Parse(File.ReadAllText(Fixture("provision_inventory.json")))!["documents"]!.AsArray();
+        var docs = new List<DocumentRecord>();
+        var units = new List<ProvisionUnit>();
+        var structure = new Dictionary<int, ProvisionStructure>();
+        foreach (var o in inv)
+        {
+            var d = new DocumentRecord
+            {
+                DocId = (string)o!["doc_id"]!, DocType = (string)o["doc_type"]!, Title = (string?)o["title"], Language = (string?)o["language"],
+                Number = (string?)o["number"], IssueDate = (string?)o["issue_date"], CopySha = new string('0', 64),
+                Provenance = new(), StatusAxes = new(), Restriction = new(), FieldOrigin = new(),
+            };
+            int di = docs.Count;
+            docs.Add(d);
+            if (o["structure"] is not JsonObject s) continue;
+            var kind = (string)o["kind"]!;
+            var omitted = ((string?)o["omitted_as_printed"] ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries).ToHashSet();
+            var nums = ((string?)o["numbers"] ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            foreach (var n in nums)
+                units.Add(new ProvisionUnit($"{d.DocId}#{kind}{n}", di, d.DocId, d.Title ?? d.DocId, kind, n, "", omitted.Contains(n), 1, 0, new[] { 0 }, false));
+            structure[di] = new ProvisionStructure(di, d.DocId, (string)s["state"]!, (int)s["units"]!,
+                new SegmentationDiagnostics((int)s["candidates"]!, (int?)s["first_number"], (int)s["accepted"]!, (int)s["skipped_for_gap"]!,
+                    (string?)s["last_number"], (string?)s["failure"]));
+        }
+        var resolver = new LegalIdentifierResolver(docs, docs.Select(x => Text.Tokenize(x.Title ?? "").Select(t => t.Term).ToHashSet()).ToList());
+        return new Held(docs, new ProvisionCatalog(units, structure), resolver);
+    });
+
+    static readonly Lazy<Dictionary<string, JsonObject>> Rows = new(() =>
+        JsonNode.Parse(File.ReadAllText(Fixture("provision_reference_matrix.json")))!["rows"]!.AsArray()
+            .Select(r => r!.AsObject()).ToDictionary(r => (string)r["id"]!));
+
+    public static IEnumerable<object[]> RowIds() => Rows.Value.Keys.Select(k => new object[] { k });
+
+    [Theory]
+    [MemberData(nameof(RowIds))]
+    public void MatrixRow(string id)
+    {
+        var row = Rows.Value[id];
+        var h = Inventory.Value;
+        var got = ProvisionReferences.Resolve((string)row["query"]!, h.Resolver, h.Catalog, _ => false);
+        var fails = MatrixCheck.Compare(row, got);
+        Assert.True(fails.Count == 0, $"{id} “{row["query"]}”: " + string.Join(" | ", fails));
+    }
+
+    [Fact] public void MatrixCoversEveryInstrumentTheDirectiveNamesThatIsHeld()
+    {
+        var instruments = Rows.Value.Values.Select(r => (string?)r["instrument"]).Where(x => x is not null).ToHashSet();
+        foreach (var d in new[] { "act-army-1950", "rules-army-rules-1954", "act-air-force-1950", "act-navy-1957", "act-armed-forces-tribunal-2007",
+                                  "act-bns-2023", "act-bnss-2023", "act-bsa-2023", "act-ipc-1860", "act-crpc-1973", "act-evidence-1872" })
+            Assert.Contains(d, instruments);
+        Assert.Contains(Rows.Value.Values, r => (string?)r["source"] == "codex-differential-2026-12-09");
+    }
+
+    [Fact] public void AHiddenInstrumentIsNeitherResolvedNorNamed()
+    {
+        var h = Inventory.Value;
+        var got = ProvisionReferences.Resolve("Army Rules 1954 rule 22", h.Resolver, h.Catalog, id => id == "rules-army-rules-1954");
+        var o = Assert.Single(got.References);
+        Assert.Equal(("unresolved", "instrument_not_held"), (o.State, o.Reason));
+        Assert.DoesNotContain(got.Hits, x => x.Unit.DocId == "rules-army-rules-1954");
+        var any = ProvisionReferences.Resolve("rule 22", h.Resolver, h.Catalog, id => id == "rules-army-rules-1954");
+        Assert.DoesNotContain(any.References.Single().Candidates, u => u.DocId == "rules-army-rules-1954");
+    }
+
+    [Fact] public void ResolvedAndCandidateHitsAreLabelledAndInstrumentWordsAreNotRankingWords()
+    {
+        var h = Inventory.Value;
+        var got = ProvisionReferences.Resolve("Army Rules 1954 rule 22", h.Resolver, h.Catalog, _ => false);
+        Assert.Equal("reference", Assert.Single(got.Hits).Tier);
+        Assert.Empty(got.TopicWords);                                    // "Army Rules 1954" named the instrument
+        var amb = ProvisionReferences.Resolve("rule 22", h.Resolver, h.Catalog, _ => false);
+        Assert.All(amb.Hits, x => Assert.Equal("reference_candidate", x.Tier));
+        var topic = ProvisionReferences.Resolve("punishment under section 69 of the Army Act", h.Resolver, h.Catalog, _ => false);
+        Assert.Equal(new[] { "punishment" }, topic.TopicWords);
+        var sub = ProvisionReferences.Resolve("proviso to sub-rule (2) of rule 22 of the Army Rules", h.Resolver, h.Catalog, _ => false);
+        Assert.Contains(sub.Hits.Single().Reasons, r => r.Contains("not split separately"));
+    }
+
+    [Fact] public void UnsplitAndIncompleteSplitsAreExplainedNotSilent()
+    {
+        var h = Inventory.Value;
+        var un = ProvisionReferences.Resolve("rule 3 of the Army and Air Force (Disposal of Private Property) Rules, 1953", h.Resolver, h.Catalog, _ => false).References.Single();
+        Assert.Contains("1 to 3", un.Message);
+        Assert.NotNull(un.Detail);
+        var inc = ProvisionReferences.Resolve("CrPC 482", h.Resolver, h.Catalog, _ => false).References.Single();
+        Assert.Contains("incomplete", inc.Message);
+        Assert.Contains("not evidence", inc.Message);
+    }
+
+    // S1 limitation (Codex): an excerpt that begins at section 17 is not split; the state says why.
+    [Fact] public void AnExcerptStartingAtSection17ReportsWhyItWasNotSplit()
+    {
+        var d = new DocumentRecord { DocId = "act-excerpt", DocType = "act", CopySha = new string('0', 64), Provenance = new(), StatusAxes = new(), Restriction = new(), FieldOrigin = new() };
+        var body = string.Concat(Enumerable.Range(17, 12).Select(n => $"{n}. Heading {n}.—Text of section {n} follows here.\n\n"));
+        d.Pages[1] = new PageText(1, body, "pdf_text", false, null);
+        var s = ProvisionSegmenter.Segment(d);
+        Assert.Empty(s.Provisions);
+        Assert.Equal("first_number_not_1_to_3", s.Diagnostics.Failure);
+        Assert.Equal(17, s.Diagnostics.FirstNumber);
+        Assert.Contains("excerpt", s.Diagnostics.Explain());
+    }
+
+    [Theory]
+    [InlineData("Army Rules 1954 rule 22", "22", "Rule")]
+    [InlineData("AA 69", "69", "Section")]
+    [InlineData("302 IPC", "302", "Section")]
+    [InlineData("AR 22", "22", "Rule")]
+    public void RecogniserReadsYearsAsTitlesAndAbbreviationsAsInstruments(string q, string n, string word)
+    {
+        var id = Assert.Single(Identifiers.Recognise(q));
+        Assert.Equal((n, word), (id.Base, id.ProvisionWord));
+    }
+
+    [Fact] public void RecogniserKeepsRangesSubsAndProvisos()
+    {
+        var r = Assert.Single(Identifiers.Recognise("ss. 75-76"));
+        Assert.Equal(("75", "76"), (r.Base, r.RangeEnd));
+        var p = Assert.Single(Identifiers.Recognise("first proviso to sub-rule (2) of rule 22"));
+        Assert.Equal(("22", "(2)", "first proviso"), (p.Base, p.Sub, p.Proviso));
+        Assert.Equal("(xviii)", Assert.Single(Identifiers.Recognise("section 3(xviii)")).Sub);
+        Assert.DoesNotContain(Identifiers.Recognise("ARMY ACT 1950 SECTION 69"), i => i.Kind == IdKind.NeutralCitation);
+    }
+}
+
+/// V3A: the search service and the API view carry the reference outcomes and, on every provision record, its source
+/// edition, recorded as-of status and amendment uncertainty (V3A-10). Synthetic SYN site (MIMAMSA_TEST_SITE).
+public class ProvisionReferenceServingTests
+{
+    static readonly Lazy<(SearchIndex ix, SearchService svc)> S = new(() =>
+    {
+        var ix = SearchIndex.Build(Syn.Gen);
+        return (ix, new SearchService(ix, _ => false) { Provisions = ProvisionIndex.Build(ix) });
+    });
+
+    [Theory]
+    [InlineData("section 1 of the Bracken Service Act")]
+    [InlineData("Bracken Service Act rule 1")]
+    [InlineData("section 999 of the Bracken Service Act")]
+    [InlineData("section 1 of the Unheld Example Act")]
+    public void EveryTypedReferenceHasAVisibleOutcome(string q)
+    {
+        var (ix, svc) = S.Value;
+        var r = svc.Search(q, new SearchFilters());
+        var refs = System.Text.Json.JsonSerializer.SerializeToNode(Mimamsa.Web.ProvisionView.References(r))!.AsArray();
+        var o = Assert.Single(refs)!;
+        var state = o["state"]!.GetValue<string>();
+        Assert.Contains(state, new[] { "resolved", "ambiguous", "unresolved" });
+        Assert.False(string.IsNullOrWhiteSpace(o["message"]!.GetValue<string>()));
+        if (state != "resolved") Assert.NotNull(o["reason"]);
+        var list = System.Text.Json.JsonSerializer.SerializeToNode(Mimamsa.Web.ProvisionView.List(r, ix))!.AsArray();
+        foreach (var p in list)
+        {
+            var qf = p!["qualification"]!;
+            Assert.Equal("AUTOMATED_SPLIT_NOT_VERIFIED", qf["record_kind"]!.GetValue<string>());
+            Assert.False(string.IsNullOrEmpty(qf["source_copy_sha256"]!.GetValue<string>()));
+            Assert.Contains("not been established", qf["applicability_note"]!.GetValue<string>());
+            Assert.NotNull(qf["amendment_note"]);
+            Assert.NotNull(p["role"]);
+        }
+        if (q.Contains("Unheld")) Assert.Equal("instrument_not_held", o["reason"]!.GetValue<string>());
+        if (q.Contains("rule 1")) Assert.NotEqual("resolved", state);   // an Act has sections, not rules
+        if (q.Contains("999")) Assert.Equal("unresolved", state);
+    }
+}

@@ -20,7 +20,12 @@ public enum ScopeKind { Any, Scoped, Ambiguous, NotHeld }
 
 /// Result of resolving the instrument words of a provision query ("Army Act", "IPC", "Rules").
 public sealed record InstrumentScope(ScopeKind Kind, IReadOnlyList<int> Docs, string Text, IReadOnlyList<AliasUse> Aliases,
-                                     IReadOnlyList<string> Terms);
+                                     IReadOnlyList<string> Terms)
+{
+    /// V3A reference resolution: when Kind is Ambiguous, the held (not hidden) instruments that could be meant, closest
+    /// first. Offered as candidates only; nothing is pinned from them.
+    public IReadOnlyList<int> CandidateDocs { get; init; } = Array.Empty<int>();
+}
 
 /// Judgments whose parties match the query words. TooMany: more than MaxCaseNamePins; nothing is pinned.
 public sealed record CaseNameMatch(IReadOnlyList<int> Docs, int Count, bool TooMany, IReadOnlyList<string> Terms);
@@ -151,19 +156,24 @@ public sealed partial class LegalIdentifierResolver
         if (specific.Count == 0)
         {
             var kinds = expanded.Where(GenericInstrumentWords.Contains).ToHashSet();
-            var all = Enumerable.Range(0, _docs.Count)
-                .Where(d => Statute(d) && kinds.All(k => _titleTerms[d].Contains(k) || _titleTerms[d].Contains(k + "s") || _titleTerms[d].Contains(k.TrimEnd('s'))))
+            var years = expanded.Where(IsYear).ToList();
+            var docsOfKind = Enumerable.Range(0, _docs.Count)
+                .Where(d => Statute(d) && kinds.All(k => _titleTerms[d].Contains(k) || _titleTerms[d].Contains(k + "s") || _titleTerms[d].Contains(k.TrimEnd('s')))
+                            && years.All(y => YearMatches(d, y)))
                 .OrderBy(d => _titleTerms[d].Count(t => !kinds.Contains(t) && !Text.Stopwords.Contains(t) && !t.All(char.IsDigit)))
-                .ThenBy(d => _docs[d].Title, StringComparer.OrdinalIgnoreCase)
-                .Select(d => _docs[d].Title).Distinct().ToList();
+                .ThenBy(d => _docs[d].Title, StringComparer.OrdinalIgnoreCase).ToList();
+            var all = docsOfKind.Select(d => _docs[d].Title).Distinct().ToList();
             var text = all.Count == 0 ? "no instrument of that kind is held"
                 : $"{all.Count} candidate instrument(s): " + string.Join("; ", all.Take(8)) + (all.Count > 8 ? $"; +{all.Count - 8} more" : "");
-            return new InstrumentScope(ScopeKind.Ambiguous, Array.Empty<int>(), text, aliases, expanded);
+            return new InstrumentScope(ScopeKind.Ambiguous, Array.Empty<int>(), text, aliases, expanded) { CandidateDocs = docsOfKind };
         }
         var cands = new List<(int d, int extra)>();
         for (int d = 0; d < _docs.Count; d++)
-            if (Statute(d) && expanded.All(w => _titleTerms[d].Contains(w)))
+            if (Statute(d) && expanded.All(w => _titleTerms[d].Contains(w) || (IsYear(w) && YearMatches(d, w))))
                 cands.Add((d, _titleTerms[d].Count(t => !expanded.Contains(t) && !Text.Stopwords.Contains(t) && !t.All(char.IsDigit))));
+        // V3A: a held title with many more distinctive words than were typed is a different instrument ("Air Force Rules"
+        // is not the "Army and Air Force (Disposal of Private Property) Rules"): at most max(2, typed distinctive words).
+        cands = cands.Where(c => c.extra <= Math.Max(2, specific.Count)).ToList();
         if (cands.Count == 0)
             return new InstrumentScope(ScopeKind.NotHeld, Array.Empty<int>(), string.Join(" ", rawWords), aliases, expanded);
         int best = cands.Min(c => c.extra);
@@ -171,7 +181,42 @@ public sealed partial class LegalIdentifierResolver
         var titles = top.Select(d => NormTitle(_docs[d].Title)).Distinct().ToList();
         if (titles.Count == 1)
             return new InstrumentScope(ScopeKind.Scoped, top, _docs[top.OrderBy(d => PrimaryRank(_docs[d])).First()].Title ?? string.Join(" ", rawWords), aliases, expanded);
-        return new InstrumentScope(ScopeKind.Ambiguous, Array.Empty<int>(), string.Join("; ", top.Select(d => _docs[d].Title).Distinct().Take(6)), aliases, expanded);
+        return new InstrumentScope(ScopeKind.Ambiguous, Array.Empty<int>(), string.Join("; ", top.Select(d => _docs[d].Title).Distinct().Take(6)), aliases, expanded)
+        { CandidateDocs = cands.OrderBy(c => c.extra).ThenBy(c => _docs[c.d].Title, StringComparer.OrdinalIgnoreCase).Select(c => c.d).ToList() };
+    }
+
+    static bool IsYear(string t) => t.Length == 4 && t.All(char.IsDigit) && int.Parse(t) is >= 1800 and <= 2099;
+
+    /// V3A: a year typed with an instrument name ("IPC 1860", "Army Act, 1950") matches a held instrument whose title
+    /// prints that year or, when the title prints none, whose recorded issue date or number ("45 of 1860") carries it.
+    /// A title that prints a different year never matches ("Tribunals Reforms Act 2021" is not the 2026 Act).
+    bool YearMatches(int d, string year)
+    {
+        if (_titleTerms[d].Contains(year)) return true;
+        if (_titleTerms[d].Any(IsYear)) return false;
+        var doc = _docs[d];
+        return doc.Year?.ToString() == year || (doc.Number is { } n && Regex.IsMatch(n, @"\b" + year + @"\b"));
+    }
+
+    /// V3A: the year an instrument carries (title year, else issue-date year, else number year); null when none.
+    public string? InstrumentYear(int d)
+    {
+        var t = _titleTerms[d].Where(IsYear).OrderBy(x => x, StringComparer.Ordinal).FirstOrDefault();
+        if (t is not null) return t;
+        if (_docs[d].Year is { } y) return y.ToString();
+        return _docs[d].Number is { } n && Regex.Match(n, @"\b(18|19|20)\d{2}\b") is { Success: true } m ? m.Value : null;
+    }
+
+    /// V3A: the documents this resolver reads (index order), for callers that must map an index to its document id.
+    public IReadOnlyList<DocumentRecord> Documents => _docs;
+
+    HashSet<string>? _titleVocabulary;
+    /// V3A: true when the term occurs in the title of a held Act, Rules or Regulations, is an alias, or is a number.
+    /// Used to tell the instrument words of a reference ("Army Rules 1954") from topic words ("punishment").
+    public bool IsTitleWord(string term)
+    {
+        _titleVocabulary ??= Enumerable.Range(0, _docs.Count).Where(d => _docs[d].IsStatute).SelectMany(d => _titleTerms[d]).ToHashSet(StringComparer.Ordinal);
+        return term.All(char.IsDigit) || Aliases.ContainsKey(term) || _titleVocabulary.Contains(term);
     }
 
     public static string NormTitle(string? t) =>

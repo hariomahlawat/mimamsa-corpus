@@ -12,6 +12,8 @@ using Mimamsa.Core.Generation;
 using Mimamsa.Core.Search;
 
 string? Arg(string n) { var i = Array.IndexOf(args, n); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }
+if (args.Contains("--provision-inventory")) { Environment.ExitCode = ReferenceMatrix.Inventory(args); return; }   // V3A, see ReferenceMatrix.cs
+if (args.Contains("--reference-matrix")) { Environment.ExitCode = ReferenceMatrix.Run(args); return; }
 if (args.Contains("--provision-experiment")) { Environment.ExitCode = ProvisionExperiment.Run(args); return; }   // V3 S7/Q14/H1/S6, see ProvisionExperiment.cs
 if (Arg("--segment-text") is { } segFile)
 {

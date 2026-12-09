@@ -72,16 +72,22 @@ public sealed partial class ProvisionIndex
     static IEnumerable<string> Terms(string s) =>
         Text.Tokenize(s).Select(t => t.Term).Where(t => !Text.Stopwords.Contains(t) && t.Length > 1).Select(Text.Stem);
 
+    /// V3A: provision records with the split state of every document the splitter ran on (reference resolution).
+    public ProvisionCatalog Catalog { get; private set; } = new(Array.Empty<ProvisionUnit>(), new Dictionary<int, ProvisionStructure>());
+
     public static ProvisionIndex Build(SearchIndex ix, bool includeNotes = false)
     {
         var pi = new ProvisionIndex { IncludeNotes = includeNotes };
         var raw = new List<(int Unit, string Body, bool Notes)>();
+        var structure = new Dictionary<int, ProvisionStructure>();
         for (int d = 0; d < ix.Docs.Count; d++)
         {
             var doc = ix.Docs[d];
             var kind = ProvisionSegmenter.KindOf(doc);
             if (kind is null || Legal.LegalIdentifierResolver.PrimaryRank(doc) != 0) continue;   // English, unsuffixed copy only
             var seg = ProvisionSegmenter.Segment(doc);
+            int before = pi._units.Count;
+            structure[d] = new ProvisionStructure(d, doc.DocId, "not_split", 0, seg.Diagnostics);
             if (seg.Provisions.Count == 0) continue;
             var passages = seg.Provisions.Select(_ => new List<int>()).ToArray();
             foreach (var p in ix.DocPassages[d])
@@ -110,7 +116,9 @@ public sealed partial class ProvisionIndex
                 raw.Add((u, body, false));
                 if (sp.NotesStart < sp.End) raw.Add((u, seg.NotesText(sp), true));
             }
+            if (pi._units.Count > before) structure[d] = structure[d] with { State = "split", Units = pi._units.Count - before };
         }
+        pi.Catalog = new ProvisionCatalog(pi._units, structure);
         pi._avg = pi._len.Count == 0 ? 1 : pi._len.Average();
         pi.LinkReferences(ix, raw);
         return pi;
@@ -119,39 +127,22 @@ public sealed partial class ProvisionIndex
     // ------------------------------------------------------------------ search
     /// Provision list for a plain query. `hidden` withdraws a document's units (serving fence).
     public List<ProvisionHit> Search(string raw, Legal.LegalIdentifierResolver resolver, Func<string, bool> hidden, int take = DefaultTake,
-                                     ProvisionQuery? options = null)
+                                     ProvisionQuery? options = null) => Lookup(raw, resolver, hidden, take, options).Hits;
+
+    /// Provision list plus the explicit outcome of every provision reference typed (V3A: resolved, ambiguous or
+    /// unresolved with a reason; see ProvisionReferences). The ranked tier reads only the topic words: instrument
+    /// words of a reference ("Army Rules 1954") never become ranking words, so an unresolved reference is reported,
+    /// not silently replaced by provisions that merely share those words.
+    public ProvisionLookup Lookup(string raw, Legal.LegalIdentifierResolver resolver, Func<string, bool> hidden, int take = DefaultTake,
+                                  ProvisionQuery? options = null)
     {
-        var hits = new List<ProvisionHit>();
-        var seen = new HashSet<int>();
-        var ids = Identifiers.Recognise(raw);
-        var outside = new System.Text.StringBuilder();
-        int last = 0;
-        foreach (var id in ids) { outside.Append(raw, last, id.Start - last).Append(' '); last = id.End; }
-        outside.Append(raw[last..]);
-        var rest = outside.ToString().Split(' ', StringSplitOptions.RemoveEmptyEntries).ToList();
-        var sections = ids.Where(i => i.Kind == IdKind.Section && i.Base is not null).ToList();
-        if (sections.Count > 0)
-        {
-            var scope = resolver.ResolveInstrument(rest);
-            var docs = scope.Kind == Legal.ScopeKind.NotHeld ? new HashSet<int>() : scope.Docs.ToHashSet();
-            foreach (var id in sections)
-            {
-                string? want = id.ProvisionWord switch { "Section" => "s", "Rule" => "r", "Regulation" => "reg", _ => null };
-                var match = _units.Select((u, i) => (u, i))
-                    .Where(x => x.u.Number.Equals(id.Base, StringComparison.OrdinalIgnoreCase) && docs.Contains(x.u.Doc)
-                                && (scope.Kind == Legal.ScopeKind.Scoped || want is null || x.u.Kind == want))
-                    .ToList();
-                foreach (var (u, i) in match)
-                    if (!hidden(u.DocId) && seen.Add(i))
-                        hits.Add(new ProvisionHit(u, "reference", 1e9, new[]
-                        {
-                            $"{id.ProvisionWord} {id.Base}{id.Sub} of {u.DocTitle}: provision record (split from the held text; heading as printed)",
-                        }.Concat(u.Omitted ? new[] { "The held text prints this provision as omitted" } : Array.Empty<string>()).ToList()));
-            }
-            if (scope.Kind == Legal.ScopeKind.Scoped) rest = new List<string>();
-        }
+        var refs = ProvisionReferences.Resolve(raw, resolver, Catalog, hidden);
+        var hits = refs.Hits;
+        var index = _units.Select((u, i) => (u.Id, i)).ToDictionary(x => x.Id, x => x.i, StringComparer.Ordinal);
+        var seen = hits.Select(h => index.GetValueOrDefault(h.Unit.Id, -1)).Where(i => i >= 0).ToHashSet();
+        var rest = refs.TopicWords.ToList();
         var own = rest.SelectMany(Terms).Distinct().ToList();
-        if (own.Count == 0) return hits;   // expansion only ever adds to words the user typed
+        if (own.Count == 0) return refs;   // expansion only ever adds to words the user typed
         var expansion = options?.Expansion ?? Array.Empty<string>();
         var added = expansion.SelectMany(Terms).Distinct().Where(t => !own.Contains(t)).ToList();
         var qt = own.Concat(added).ToList();
@@ -198,7 +189,7 @@ public sealed partial class ProvisionIndex
             if (_units[u].Omitted) why.Add("The held text prints this provision as omitted");
             hits.Add(new ProvisionHit(_units[u], "ranked", s, why));
         }
-        return hits;
+        return refs;
     }
 
     // ------------------------------------------------------------------ Q14: related provisions from printed references
