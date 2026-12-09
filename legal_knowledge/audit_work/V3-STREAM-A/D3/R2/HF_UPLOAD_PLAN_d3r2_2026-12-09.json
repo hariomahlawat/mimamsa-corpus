@@ -3,7 +3,7 @@
  "repo": "hariomahlawat/mimamsa-corpus",
  "repo_type": "dataset",
  "branch": "stream-a-mkr2",
- "parent_revision": "78d211362c7b41e16929c8e9497c3d5a82b6eaf6",
+ "parent_revision": "fc51640c9abbd1b6adc44c43015f2030ffcf4b91",
  "batch_id": "d3r2_2026-12-09",
  "dry_run": true,
  "corpus_generation_id": "CG-20261209-streama-c14-ae63b116",
@@ -44,9 +44,9 @@
  "physical_files_excluding_transport": 4848,
  "physical_bytes_excluding_transport": 45421606,
  "parent_tree": {
-  "kind": "provided",
-  "paths": 50483,
-  "sha256": "d3cb278c4c84d39d70935dc244c4bf8d43b14c2e8d7502dd290c8c1dd833c8a3",
+  "kind": "live",
+  "paths": 50485,
+  "sha256": "dea6bf7092471619e7bfa71fa8b2975d8562b4290a57d354b1a8bcf72137b34a",
   "precondition": "upload requires a plan whose parent tree is a live listing written by `hf_branch_write.py tree --batch d3r2_2026-12-09` (read-only)"
  },
  "v1_records": null,

@@ -11,9 +11,9 @@
  "transport_dir": "legal_knowledge/producer_generations_transport/CG-20261209-streama-c14-ae63b116/",
  "generation_manifest_sha256": "9fea65d72228baf17513c3edf5a345de16fdcd5ec4d9a6f8aea880a5931dc231",
  "parent_tree": {
-  "kind": "provided",
+  "kind": "live",
   "paths": 50483,
-  "sha256": "d3cb278c4c84d39d70935dc244c4bf8d43b14c2e8d7502dd290c8c1dd833c8a3",
+  "sha256": "b2dcad94dffb3362a3bc5dddf8244fe3dd54daf7397807bfeebacb109382050b",
   "precondition": "upload requires a plan whose parent tree is a live listing written by `hf_branch_write.py tree --batch d3r2_2026-12-09` (read-only)"
  },
  "logical": {

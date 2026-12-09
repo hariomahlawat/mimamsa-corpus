@@ -82,8 +82,11 @@ BATCHES = {
                       "withdrawn": "superseded before any write by d3r2_2026-12-09 (owner decisions Q1-Q4, 2026-12-09)"},
     # D-3 successor generation R2 (route B 1.2.1: producer rule set streama-route-b-admission 1.2, owner decisions Q1-Q4
     # of 2026-12-09): generation only, receipts via transport, parented on the verified WP-2 head. PREPARED: the
-    # coordinator performs the write; git-held files live in D3/R2.
-    "d3r2_2026-12-09": {"parent": "78d211362c7b41e16929c8e9497c3d5a82b6eaf6", "suffix": "_d3r2_2026-12-09",
+    # coordinator performs the write; git-held files live in D3/R2. Parent re-pinned 2026-12-09 from the WP-2 head
+    # 78d21136 to fc51640c, the verified copy-links commit on top of it (parent 78d21136, +2 paths, 0 removed;
+    # INTEGRATION_ITEMS_4_7_eb33cf5b.md), after `upload` refused on the moved head. Nothing had been written.
+    "d3r2_2026-12-09": {"parent": "fc51640c9abbd1b6adc44c43015f2030ffcf4b91", "suffix": "_d3r2_2026-12-09",
+                        "intervening_record": "D3/R2/INTERVENING_HF_WRITE_RECORD_copylinks_2026-12-08.json",
                         "create_branch": False, "update_from": [], "parent_batch": "wp2_2026-12-07",
                         "generation_only": True, "receipts_via_transport": True, "dir": "D3/R2",
                         "report": "D3/R2/D3_SUCCESSOR_REPORT.json", "sums": "D3/R2/D3_SUCCESSOR_SHA256SUMS",
@@ -114,10 +117,24 @@ def select_batch(batch_id: str) -> dict:
     UPDATES = d / f"HF_UPDATE_PATHS{s}.tsv"
     PHYSICAL = d / f"HF_UPLOAD_PHYSICAL{s}.tsv"
     for prev in cfg["update_from"] + ([cfg["parent_batch"]] if cfg.get("parent_batch") else []):
-        # a later batch sits on the previous batch's verified final revision
+        # a later batch sits on the previous batch's verified final revision, or on ONE intervening write whose own
+        # verified record (byte copy held in git) starts at that revision, added paths only, main unchanged
         pr = json.loads((batch_dir(prev) / f"HF_WRITE_RECORD{BATCHES[prev]['suffix']}.json").read_text(encoding="utf-8"))
-        if not (pr.get("verification") or {}).get("all_ok") or pr.get("final_revision") != PARENT:
+        if not (pr.get("verification") or {}).get("all_ok"):
+            raise SystemExit(f"batch {batch_id}: batch {prev} is not verified")
+        if pr.get("final_revision") == PARENT:
+            continue
+        iv = cfg.get("intervening_record")
+        if not iv:
             raise SystemExit(f"batch {batch_id}: parent is not the verified final revision of batch {prev}")
+        ir = json.loads((AUDIT / iv).read_text(encoding="utf-8"))
+        v = ir.get("verification") or {}
+        if not (ir.get("branch") == BRANCH and ir.get("parent_revision") == pr.get("final_revision")
+                and ir.get("final_revision") == PARENT and v.get("revision") == PARENT and v.get("all_ok") is True
+                and v.get("parent_paths_changed_or_missing") == 0 and v.get("metadata_records_replaced") == 0
+                and v.get("added_equals_manifest") is True and v.get("main_unchanged") is True):
+            raise SystemExit(f"batch {batch_id}: intervening record {iv} does not verify a paths-added-only write "
+                             f"from the final revision of batch {prev} to the parent")
     return cfg
 
 
