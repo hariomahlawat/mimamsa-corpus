@@ -46,14 +46,14 @@ public static partial class Api
                     // Codex review of PR #75: OCR text (QuotingPermitted=false) is never shown as a printed excerpt;
                     // V3A-03: nor is the text of a copy incomplete at source; V3A-02: nor an unbound derivative
                     excerpt = vd.QuotingPermitted ? r.Excerpt : null,
+                    // R2-B1: nor text whose permission signals conflict, nor a copy of completeness not established
                     excerpt_notice = vd.QuotingPermitted || r.Excerpt is null ? null
-                        : vd.QuoteRefusal == SourceCompleteness.RefusalIncomplete ? SourceCompleteness.QuoteNotice
-                        : vd.QuoteRefusal == SourceCompleteness.RefusalUnbound ? SourceCompleteness.UnboundQuoteNotice
-                        : "This text includes OCR: read the provision on the original page.",
-                    source_incomplete = vd.SourceIncomplete,
+                        : vd.QuoteRefusal == SourceCompleteness.RefusalOcr ? "This text includes OCR: read the provision on the original page."
+                        : SourceCompleteness.QuoteRefusalNotice(vd),
+                    source_incomplete = vd.SourceIncomplete, discovery_only = vd.DiscoveryOnly,
                     link = (string?)$"/s/{r.DocId}/{Uri.EscapeDataString(pr.Number)}" }
             : new { kind = pr.Kind, number = pr.Number, found = false, doc_id = (string?)null, copy = (string?)null, instrument = (string?)null, heading = (string?)null, page = (int?)null,
-                    passage_id = (string?)null, omitted_as_printed = false, excerpt = (string?)null, excerpt_notice = (string?)null, source_incomplete = false, link = (string?)null };
+                    passage_id = (string?)null, omitted_as_printed = false, excerpt = (string?)null, excerpt_notice = (string?)null, source_incomplete = false, discovery_only = false, link = (string?)null };
     }
 
     static object FormHits(string query, AppServices s)
@@ -69,7 +69,8 @@ public static partial class Api
             var snip = System.Text.RegularExpressions.Regex.Replace(p.Text, @"\s+", " ").Trim();
             hits.Add(new { doc_id = d.DocId, title = d.Title, page = p.Page, snippet = snip.Length > 240 ? snip[..240] + "…" : snip,
                            // V3A-03: a snippet of a copy incomplete at source is a discovery lead, labelled as such
-                           discovery_only = d.SourceIncomplete, source_notice = d.SourceIncomplete ? SourceCompleteness.Notice : null,
+                           // R2-B1 (B8): also when the copy's completeness is not established
+                           discovery_only = d.DiscoveryOnly, source_notice = SourceCompleteness.DiscoveryNotice(d),
                            link = $"/d/{d.DocId}?p={p.Page}&a={Uri.EscapeDataString(p.PassageId)}" });
             if (hits.Count == 5) break;
         }
@@ -103,7 +104,9 @@ public static partial class Api
         // V3A-03: completeness is decided for the current copy only; an earlier edition's copy is not known to be complete
         bool current = res.State == "CITED_COPY_ELIGIBLE" && d.CopySha.StartsWith(copy, StringComparison.Ordinal);
         b["citation"] = current ? QualifiedCitationFor(d, page, para) : CitationFor(d, page, para);
-        if (current && d.SourceIncomplete) { b["source_incomplete"] = true; b["completeness_notice"] = SourceCompleteness.Notice; }
+        if (current && d.SourceIncomplete) b["source_incomplete"] = true;
+        // R2-B1 (B8): a current copy of completeness not established is labelled discovery-only as well
+        if (current && d.DiscoveryOnly) { b["discovery_only"] = true; b["completeness_notice"] = SourceCompleteness.DiscoveryNotice(d); }
         b["permalink"] = $"/cite/{rel}/{doc}/{copy}/{page}" + (para is null ? "" : $"?para={Uri.EscapeDataString(para)}");
         b["internal_reference"] = $"[{doc} · copy {copy} · p.{page} · {rel}]";
         if (res.State == "CITED_COPY_ELIGIBLE_NOT_CURRENT") b["edition_note"] = "This copy is not the current edition in the library.";

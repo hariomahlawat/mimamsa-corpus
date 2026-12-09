@@ -31,11 +31,17 @@ public static partial class Api
         state = SourceCompleteness.State(d),
         completeness = d.Completeness ?? "NOT_CHECKED",
         source_integrity = SourceCompleteness.IntegrityValue(d.StatusAxes),
-        use = d.SourceIncomplete ? SourceCompleteness.DiscoveryOnly : "QUOTE_AND_CITE_SUBJECT_TO_OTHER_LABELS",
+        // R2-B1 (B8): discovery-only also when completeness is not established
+        use = d.DiscoveryOnly ? SourceCompleteness.DiscoveryOnly : "QUOTE_AND_CITE_SUBJECT_TO_OTHER_LABELS",
+        completeness_established = d.CompletenessEstablished,
+        identity_completeness = d.IdentityCompleteness,
         quotation_permitted = d.QuotingPermitted,
         quote_refusal = d.QuoteRefusal,
+        // R2-B1 (B1): the C16 identity's quotation permission (null: no identity governs the copy) and whether it conflicts
+        identity_quoting = d.IdentityQuoting,
+        quote_permission_conflict = d.QuotePermissionConflict,
         whole_work_inference_permitted = d.WholeWorkInferencePermitted,
-        notice = d.SourceIncomplete ? SourceCompleteness.Notice : null,
+        notice = SourceCompleteness.DiscoveryNotice(d),
         complete_copies = d.SourceIncomplete ? CompleteCopiesDto(d, s, ctx).ToList() : new List<object>(),
         label = CompletenessLabel,
     };

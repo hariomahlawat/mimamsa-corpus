@@ -147,7 +147,7 @@ public static partial class Api
             // V3A-03: the citation of a copy incomplete at source carries the qualifier in the copied text itself
             return Json(new { legal = QualifiedCitationFor(d, page, para), internal_reference = LegalCitation.InternalReference(d.DocId, d.CopySha, page, rel) + " " + permalink,
                               permalink, ocr_page = ocr, ocr_note = ocr ? "OCR text: for search only. Quote from the original page." : null,
-                              quotation_permitted = d.QuotingPermitted, completeness_note = d.SourceIncomplete ? SourceCompleteness.Notice : null,
+                              quotation_permitted = d.QuotingPermitted, completeness_note = SourceCompleteness.DiscoveryNotice(d),
                               source_completeness = CompletenessDto(d, s, ctx) });
         });
 
@@ -415,8 +415,9 @@ public static partial class Api
                 snippet = sn.Text, highlights = sn.Highlights, truncated_start = sn.TruncatedStart, truncated_end = sn.TruncatedEnd,
                 reasons = h.Reasons, ocr = pg?.Method == "ocr", low_confidence = pg?.LowConfidence ?? false,
                 // V3A-03: the snippet of a copy incomplete at source is discovery only and is never offered as a quotation
-                quotable = d.QuotingPermitted, discovery_only = d.SourceIncomplete,
-                source_notice = d.SourceIncomplete ? SourceCompleteness.Notice : null,
+                // R2-B1 (B8): also when the copy's completeness is not established
+                quotable = d.QuotingPermitted, discovery_only = d.DiscoveryOnly,
+                source_notice = SourceCompleteness.DiscoveryNotice(d),
                 link = $"/d/{Uri.EscapeDataString(d.DocId)}?p={p.Page}&a={p.PassageId}&copy={d.CopySha[..12]}",
             });
         }
@@ -514,8 +515,10 @@ public static partial class Api
             ? new { copy = a.CopySha, page = a.Page, page_only = a.PageOnly, passage_id = a.PassageId,
                     extractor_quote = a.Quote, quote_note = a.Quote is null ? null : "Text quoted by the extractor; open the original page to read the source." }
             : new { copy = a.CopySha, page = a.Page, page_only = a.PageOnly, passage_id = a.PassageId,
-                    extractor_quote = (string?)null, quote_note = (string?)SourceCompleteness.QuoteNotice }),
-        source_incomplete = !SourceQuotable(c, s),
+                    extractor_quote = (string?)null, quote_note = (string?)(SourceIncompleteOf(c, s) ? SourceCompleteness.QuoteNotice
+                                                                                        : SourceCompleteness.NotEstablishedQuoteNotice) }),
+        source_incomplete = SourceIncompleteOf(c, s),
+        source_discovery_only = !SourceQuotable(c, s),
         target_in_library = c.Type == "graph_edge" ? TargetLink(c, s) : null,
     };
 
@@ -524,10 +527,13 @@ public static partial class Api
     /// G06-bound or non-C16 derivative); `text_binding` says which binding; `quote_refusal` says why it is refused.
     internal static object DerivativeProjection(DocumentRecord d) =>
         new { id = d.DerivativeId, text_sha256 = d.DerivativeTextSha, pipeline = d.PipelineName, version = d.PipelineVersion,
-              quoting_permitted = d.QuotingPermitted, text_binding = d.TextBinding, quote_refusal = d.QuoteRefusal };
+              quoting_permitted = d.QuotingPermitted, text_binding = d.TextBinding, quote_refusal = d.QuoteRefusal,
+              identity_quoting = d.IdentityQuoting, quote_permission_conflict = d.QuotePermissionConflict };
 
-    /// False when the candidate's source copy is incomplete at source (its extractor quotations are not passed on).
-    static bool SourceQuotable(Candidate c, AppServices s) => s.Generation.Documents.GetValueOrDefault(c.SourceDocId) is not { SourceIncomplete: true };
+    /// False when the candidate's source copy is discovery-only (incomplete at source, or, R2-B1 B8, completeness not
+    /// established): its extractor quotations are not passed on.
+    static bool SourceQuotable(Candidate c, AppServices s) => s.Generation.Documents.GetValueOrDefault(c.SourceDocId) is not { DiscoveryOnly: true };
+    static bool SourceIncompleteOf(Candidate c, AppServices s) => s.Generation.Documents.GetValueOrDefault(c.SourceDocId) is { SourceIncomplete: true };
 
     static object DocumentDto(DocumentRecord d, AppServices s, Principal p, HttpContext? ctx = null)
     {
@@ -582,7 +588,7 @@ public static partial class Api
             // V3A-03: a disposition is a whole-work inference; it is withheld for a copy incomplete at source
             outcomes = d.WholeWorkInferencePermitted ? d.Candidates.Where(c => c.Type == "outcome").Select(c => CandidateDto(c, s)) : Enumerable.Empty<object>(),
             outcomes_withheld = d.WholeWorkInferencePermitted ? 0 : d.Candidates.Count(c => c.Type == "outcome"),
-            outcomes_withheld_notice = d.WholeWorkInferencePermitted ? null : SourceCompleteness.OutcomesWithheld,
+            outcomes_withheld_notice = SourceCompleteness.OutcomesWithheldNotice(d),
             edges_out = d.Candidates.Where(c => c.Type == "graph_edge").Take(400).Select(c => CandidateDto(c, s)),
             edges_out_total = d.Candidates.Count(c => c.Type == "graph_edge"),
             edges_in = incoming.Where(x => s.VisibleDocument(x.from.DocId) is not null).Take(200)

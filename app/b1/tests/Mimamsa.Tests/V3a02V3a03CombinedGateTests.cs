@@ -15,6 +15,10 @@ public class V3a02V3a03CombinedGateTests
         Restriction = new JsonObject(), FieldOrigin = new JsonObject(), Completeness = completeness,
         DerivativeId = derived ? "x@p/1" : null, DerivativeTextSha = derived ? new string('b', 64) : null,
         DerivativeQuotingPermitted = producerFlag, TextBinding = derived ? binding : null,
+        // R2-B1: a G06-bound copy is C16-governed; its identity signals must exist and permit (here they do, so the
+        // binding and completeness decisions below are what these cases exercise)
+        IdentityQuoting = derived && binding == "G06_BOUND" ? SourceCompleteness.IdentityPermitted : null,
+        IdentityCompleteness = derived && binding == "G06_BOUND" ? completeness : null,
     };
 
     static void AssertGate(DocumentRecord d, bool quotable, string? refusal)

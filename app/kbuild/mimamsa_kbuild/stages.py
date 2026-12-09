@@ -36,7 +36,7 @@ from .engine import BuildContext
 from .errors import BuildRefused
 from .fixture_mirror import revision_root
 from .fsutil import copy_file, files_under, json_pretty, link_or_copy, rmtree, sha256_bytes, sha256_file, write_bytes
-from .release import (C16_DERIVATIVE_DIRS, SIG, SUMS, c16_derivative_needs, concat_digest, effective_admissions, eligible_c16_keys, g06_binding, g06_bound_derivative, file_entries, hashset_digest, integrity_rows, legacy_issues, parse_jsonl,
+from .release import (C16_DERIVATIVE_DIRS, SIG, SUMS, c16_derivative_needs, concat_digest, effective_admissions, eligible_c16_keys, g06_binding, g06_bound_derivative, quote_permission_audit, file_entries, hashset_digest, integrity_rows, legacy_issues, parse_jsonl,
                       rows_component_digest, source_accounting, sums_bytes, v1_jsonl, v1_servable_reason, write_release_tree)
 from .resources import child_creationflags, child_env, memory_limit_refusal, memory_snapshot, run_child, stage_workers
 from . import verify   # C16 S3-B: central B04 checks (S9)
@@ -790,7 +790,10 @@ def s4_bundle(ctx: BuildContext, work: Path) -> None:
         "rule": "an eligible copy is served only if its served v1 derived text is exactly its effective G06 receipt's derivative_sha256",
         "bound": len(binding["bound"]), "unbound": len(binding["unbound"]),
         "unbound_copies": [{"doc_id": d, "sha256": s, "served_text_sha256": t, "g06_derivative_sha256": g}
-                           for d, s, t, g in binding["unbound"]]}))
+                           for d, s, t, g in binding["unbound"]],
+        # R2-B1 (owner decisions B1/B8): the application's quotation gate measured over the bound copies (audit only)
+        "quote_permission": quote_permission_audit(recs["derived_text"], pop.get("identities", []), pop.get("admissions", []),
+                                                   recs["documents"]) if inp.generation is not None else None}))
     for name, hashes in inp.v7_sets().items():   # 2.1 CS1-CS5: one file per declared V7_REFERENCE source
         c16[accounting.candidate_set_path(f"v7:{name}")] = accounting.candidate_set_bytes(hashes)
     write_release_tree(work / "tree", release_manifest_template=inp.template, spec=ctx.spec, defaults=inp.defaults, register=inp.register,
