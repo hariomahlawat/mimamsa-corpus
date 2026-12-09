@@ -1,4 +1,4 @@
-"""V3 Stream A D-3: producer-side checks of a D-3 successor generation (route B 1.2.0), beyond strict contract 2.1.
+"""V3 Stream A D-3: producer-side checks of a D-3 successor generation (route B 1.2.1), beyond strict contract 2.1.
 
 The unchanged strict validator (WP2/wp2_validate_generation.py) proves the generation is contract-valid and that every
 site-recomputable receipt verifies. These checks prove the D-3/D-4/D-5/R2 properties the owner decided, fail closed:
@@ -12,7 +12,8 @@ site-recomputable receipt verifies. These checks prove the D-3/D-4/D-5/R2 proper
   D3_NATIVE_BYTES_MISSING       a retained derivative's bytes are not in the generation
   D3_NATIVE_RECEIPT_MISSING     an eligible copy whose binding changed lacks the superseded rule 1.0 G06 receipt
   D3_SERVED_PROVENANCE_MISSING  the served derivative's processing step does not say it is served
-  D3_REVISION_RECORD_MISSING    a changed binding without an admission revision under rule set c16-admission 1.2
+  D3_REVISION_RECORD_MISSING    a changed binding without an admission revision under the producer rule set
+                                streama-route-b-admission 1.2 (owner decision Q2, 2026-12-09)
   D3_EXTRACTION_RUNTIME_MISSING GENERATION.json pinned_inputs.tools lacks the PyMuPDF and MuPDF entries
   D3_EXTRACTION_RUNTIME_UNPINNED  the recorded versions are not the pinned pair
   D3_G07_RUNTIME_UNRECORDED     IMAGE_ACCOUNTING receipts in a generation that does not record the extraction runtime
@@ -41,6 +42,7 @@ SERVED_TAG = "G06 rule 2.0: served derivative. "
 RETAINED_TAG = "G06 rule 2.0: retained, not served. "
 EXPECTED_RUNTIME = {"PyMuPDF": "1.26.6", "MuPDF": "1.26.11"}
 G06 = "G06_TEXT_DERIVATIVE_VERIFIED"
+RULE_SET_D3 = {"id": "streama-route-b-admission", "version": "1.2"}    # owner decision Q2 (2026-12-09)
 
 
 def sha(b: bytes) -> str:
@@ -187,7 +189,7 @@ def check(g: dict, *, bundle_served: dict | None = None, expected_runtime: dict 
         rule1 = next((d for d in ident["text_derivatives"] if d["pipeline_name"] == REDERIVE_PIPELINE), None)
         if rule1 is not None and rule1["derivative_text_sha256"] != rd:
             c["binding_changed"] += 1
-            if a["rule_set"] != {"id": "c16-admission", "version": "1.2"} or not any("G06 rule 2.0" in r for r in a["reasons"]):
+            if a["rule_set"] != RULE_SET_D3 or not any("G06 rule 2.0" in r for r in a["reasons"]):
                 bad("D3_REVISION_RECORD_MISSING", where, "")
             olds = [r for r in rec_by[(key[1], G06)] if r["derivative_sha256"] == rule1["derivative_text_sha256"]
                     and r["rule"]["version"] == "1.0"]

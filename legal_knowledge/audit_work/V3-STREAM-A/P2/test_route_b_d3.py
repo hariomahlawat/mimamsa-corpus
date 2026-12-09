@@ -1,4 +1,4 @@
-"""D-3 successor (route B 1.2.0) tests: G06 binds the served derivative, native provenance, extraction runtime in
+"""D-3 successor (route B 1.2.1) tests: G06 binds the served derivative, native provenance, extraction runtime in
 GENERATION.json, the D-4 predecessor pointer, and pinned inputs from git blobs (D-5). Negative and positive cases.
 
 Run: python -I -m pytest -q test_route_b_d3.py
@@ -10,6 +10,7 @@ import copy
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -31,7 +32,7 @@ def sha(b: bytes) -> str:
 
 COPY = "c" * 64
 DOC = "hc-ph-test-1"
-GEN = "CG-20261208-streama-c14-0000d3d3"
+GEN = "CG-20261209-streama-c14-0000d3d3"
 NATIVE = b"[[page 1]]\n\xc2\xa4\xc2\xa4 qzx \n[[page 2]]\nzzv qqk\n"
 OCR = b"[[page 1]]\nThe petitioner was a soldier\n[[page 2]]\nThe petition is dismissed\n"
 PRED = {"corpus_generation_id": "CG-20261207-streama-c14-95dfc4c6", "generation_manifest_sha256": "e" * 64,
@@ -146,8 +147,11 @@ def test_extraction_runtime_entries_match_runtime():
 def test_successor_id_differs_from_both_predecessors():
     p = json.dumps({"corpus_generation_id": PRED["corpus_generation_id"]}).encode()
     o = json.dumps({"corpus_generation_id": ORIG["corpus_generation_id"]}).encode()
-    gid = rb.successor_generation_id(b"x", p, "1.2.0", date=rb.D3_DATE, earlier=(o,))
-    assert gid.startswith("CG-20261208-streama-c14-") and gid not in (PRED["corpus_generation_id"], ORIG["corpus_generation_id"])
+    gid = rb.successor_generation_id(b"x", p, rb.D3_TOOL_VERSION, date=rb.D3_DATE, earlier=(o,))
+    assert gid.startswith("CG-20261209-streama-c14-") and gid not in (PRED["corpus_generation_id"], ORIG["corpus_generation_id"])
+    # the relabelled 1.2.1 generation never reuses the id the unpublished 1.2.0 preparation would get from the same inputs
+    assert rb.D3_TOOL_VERSION == "1.2.1"
+    assert gid != rb.successor_generation_id(b"x", p, "1.2.0", date="20261208", earlier=(o,))
     # 1.1.0 ids are unchanged by the new optional arguments
     assert rb.successor_generation_id(b"x", p, "1.1.0") == f"CG-20261207-streama-c14-{sha(b'x' + p + b'1.1.0')[:8]}"
 
@@ -206,6 +210,29 @@ def test_changed_binding_without_revision_record_is_caught():
     g = generation()
     g["admissions"][1]["rule_set"] = rb.RULE_SET_V11
     assert "D3_REVISION_RECORD_MISSING" in codes(g)
+
+
+def test_revision_under_the_contract_wide_label_is_refused():
+    """Owner decision Q2 (2026-12-09, option B): the revision must carry the producer-scoped rule set; the 1.2.0 label
+    c16-admission 1.2 is no longer accepted by the checks."""
+    g = generation()
+    g["admissions"][1]["rule_set"] = {"id": "c16-admission", "version": "1.2"}
+    assert "D3_REVISION_RECORD_MISSING" in codes(g)
+    g = generation()
+    g["admissions"][1]["rule_set"] = {"id": "streama-route-b-admission", "version": "1.1"}
+    assert "D3_REVISION_RECORD_MISSING" in codes(g)
+
+
+def test_producer_scoped_rule_set_is_used_everywhere():
+    """Q2: producer, checks and comparison use the same producer-scoped id; it is schema-valid and not a C16 name."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("d3cmp", HERE.parent / "D3" / "d3_compare_generations.py")
+    cmp = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cmp)
+    want = {"id": "streama-route-b-admission", "version": "1.2"}
+    assert rb.RULE_SET_V12 == dc.RULE_SET_D3 == cmp.RULE_SET_D3 == want
+    assert rb.RULE_SET_V11 == {"id": "c16-admission", "version": "1.1"}     # the predecessor's revisions, unchanged
+    assert re.fullmatch(r"^[a-z0-9][a-z0-9._-]{2,63}$", want["id"])         # CORPUS_ADMISSION_SCHEMA rule_set.id
 
 
 def test_g07_receipt_without_recorded_extraction_runtime_is_caught():

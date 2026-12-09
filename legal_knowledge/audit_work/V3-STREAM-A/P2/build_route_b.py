@@ -31,7 +31,8 @@ D-3 successor mode (owner decisions D-3, D-4, D-5 and R2 of 2026-12-08; tool ver
 --successor-of <95dfc4c6 GENERATION.json> --predecessor-hf-revision <rev> --original-generation <e4732b81
 GENERATION.json> --original-hf-revision <rev> --input-repo <REPO> --input-commit <sha>` builds a NEW generation from the
 same population and decisions, with:
-  (1) G06 rule 2.0 (gate definition in the admission revision record, rule set c16-admission 1.2): for every eligible
+  (1) G06 rule 2.0 (gate definition in the admission revision record, producer-scoped rule set
+      streama-route-b-admission 1.2, owner decision Q2 of 2026-12-09): for every eligible
       copy, G06 binds the derivative the document actually serves (G06_SELECTION_RULE). Where that differs from the
       derivative G06 rule 1.0 bound (the page-OCR derivative chosen because the native text layer is unreadable), the
       copy gets a new admission revision whose G06 receipt (revision 2, rule 2.0) supersedes the rule 1.0 receipt;
@@ -44,6 +45,10 @@ same population and decisions, with:
       producer_config/<sha256>.json, and both predecessors pinned in pinned_inputs.hf;
   (5) every repository input read from git blobs at --input-commit (`git show <commit>:<path>`), never the working
       tree; a working-tree file passed for a pinned input is refused unless its bytes equal the blob (D-5).
+Tool version 1.2.1 (owner decisions Q1-Q4 of 2026-12-09): identical to 1.2.0 except that the admission revision's rule
+set is the producer-scoped `streama-route-b-admission` 1.2 (Q2 option B) instead of `c16-admission` 1.2, the reason
+text names it, and the generation id date is 20261209. The version enters the generation id, so the relabelled
+generation never reuses the id of the unpublished 1.2.0 preparation (CG-20261208-streama-c14-ef6a2cc9).
 """
 from __future__ import annotations
 
@@ -84,14 +89,16 @@ AFT_BASIS = ("Owner brief (CLAUDE.md, Processing pipeline step 3): AFT judgments
              "copy acquired from the AFT Regional Bench Guwahati judgment listing (aftrbghy.nic.in/judgements.asp)")
 
 
-# ---- D-3 successor mode (tool 1.2.0)
-D3_TOOL_VERSION = "1.2.0"
-D3_DATE = "20261208"
+# ---- D-3 successor mode (tool 1.2.1; 1.2.0 was the unpublished c16-admission-labelled preparation)
+D3_TOOL_VERSION = "1.2.1"
+D3_DATE = "20261209"
 PYMUPDF_PIN = "1.26.6"                       # D-5: the version every Stream A producer run used; the site emulates it
 G06_RULE_V1 = ("streama-route-b-g06", "1.0")
 G06_RULE_V2 = ("streama-route-b-g06", "2.0")
 RULE_SET_V11 = {"id": "c16-admission", "version": "1.1"}
-RULE_SET_V12 = {"id": "c16-admission", "version": "1.2"}
+# owner decision Q2 (2026-12-09, option B): the D-3 admission revision is issued under a producer-scoped rule set, not
+# a contract-wide C16 name; the predecessor's revisions keep c16-admission 1.1 unchanged
+RULE_SET_V12 = {"id": "streama-route-b-admission", "version": "1.2"}
 G06_SELECTION_RULE = (
     "G06 rule 2.0 (owner decision D-3, 2026-12-08): G06 binds the text derivative the document actually serves. Served "
     "derivative: the page-OCR derivative (v3a-page-ocr/tesseract-eng-psm1-300dpi-1) where route B declares it because "
@@ -301,7 +308,7 @@ def main(argv=None) -> int:
     ap.add_argument("--check", action="store_true", help="rebuild in memory and compare with the staged output")
     ap.add_argument("--successor-of", help="predecessor GENERATION.json: build a successor generation (WP-2, tool 1.1.0)")
     ap.add_argument("--predecessor-hf-revision", help="HF revision at which the predecessor generation is preserved")
-    ap.add_argument("--d3-successor", action="store_true", help="D-3 successor mode (tool 1.2.0; see module docstring)")
+    ap.add_argument("--d3-successor", action="store_true", help="D-3 successor mode (tool 1.2.1; see module docstring)")
     ap.add_argument("--original-generation", help="D-3: GENERATION.json of the original generation (e4732b81)")
     ap.add_argument("--original-hf-revision", help="D-3: HF revision at which the original generation is preserved")
     ap.add_argument("--input-repo", help="D-3: git repository whose blobs at --input-commit are the pinned inputs")
@@ -850,8 +857,9 @@ def main(argv=None) -> int:
                                      "derivative_sha256": pocr_sha, "rule_id": G06_RULE_V2[0], "rule_version": G06_RULE_V2[1],
                                      "config_sha256": config_sha, "register_sha256": None, "outcome": "PASS",
                                      "receipt_sha256": rs}
-            why3 = ["D-3 admission revision (owner decision 2026-12-08): rule set c16-admission 1.2 changes the G06 gate "
-                    "definition to G06 rule 2.0, which binds the derivative the document actually serves",
+            why3 = ["D-3 admission revision (owner decision 2026-12-08): producer rule set streama-route-b-admission 1.2 "
+                    "(owner decision Q2, 2026-12-09) changes the G06 gate definition to G06 rule 2.0, which binds the "
+                    "derivative the document actually serves",
                     f"served derivative: page OCR {pocr_sha[:16]} (v3a-page-ocr/tesseract-eng-psm1-300dpi-1), {n} pages; "
                     f"the native text layer is unreadable (vocabulary overlap {ov:.2f} < {NATIVE_UNREADABLE_OVERLAP})",
                     f"native page-rederive derivative {dsha[:16]} retained with its processing history; G06 rule 1.0 "

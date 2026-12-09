@@ -5,7 +5,8 @@ Intended differences:
                EXTRACT_TEXT step names the new producer commit. Everything else equal.
   admissions   every predecessor admission has a counterpart (doc, copy, revision) equal except ids, generation,
                supersession id and receipt references; the successor adds exactly one revision per copy whose G06
-               binding changes (rule set c16-admission 1.2, G06 receipt naming the served derivative), and nothing else.
+               binding changes (producer rule set streama-route-b-admission 1.2, owner decision Q2 of 2026-12-09; G06
+               receipt naming the served derivative), and nothing else.
                The effective decision and eligibility of every copy are unchanged.
   receipts     matched by (copy, gate, revision): equal except generation, config, producer and, for G05 and G10, the
                identity-derived hashes; plus exactly one G06 revision-2 receipt (rule 2.0) per changed copy.
@@ -23,6 +24,7 @@ from pathlib import Path
 
 TAGS = ("G06 rule 2.0: served derivative. ", "G06 rule 2.0: retained, not served. ")
 ALLOWED_RECEIPT = {"config_sha256", "corpus_generation_id", "producer"}
+RULE_SET_D3 = {"id": "streama-route-b-admission", "version": "1.2"}    # owner decision Q2 (2026-12-09)
 IDENTITY_PAYLOAD = {"G05_IDENTITY_RECORD_VALID": {"identity_record_sha256"}, "G10_SCHEMA_VALID": {"copy_records_sha256"}}
 
 
@@ -96,7 +98,7 @@ def main(argv=None) -> int:
     for x in new_revs:
         k = (x["subject"]["doc_id"], x["subject"]["source_copy_sha256"])
         prev = pe.get(k)
-        ok = (prev is not None and x["revision"] == prev["revision"] + 1 and x["rule_set"] == {"id": "c16-admission", "version": "1.2"}
+        ok = (prev is not None and x["revision"] == prev["revision"] + 1 and x["rule_set"] == RULE_SET_D3
               and x["application_eligible"] and prev["application_eligible"] and x["decision"] == prev["decision"]
               and se[k] is x)
         if ok:
