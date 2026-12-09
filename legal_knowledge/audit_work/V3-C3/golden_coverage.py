@@ -50,9 +50,12 @@ def load_corpus(meta_dir: Path, outcome_path: Path):
     outcomes = {d["doc_id"]: d for d in json.loads(outcome_path.read_bytes())["documents"]}
     recs = []
     skipped = 0
+    digest = hashlib.sha256()  # V3A-09: pin the exact metadata records read (name and content), not only the outcome register
     for f in sorted(meta_dir.iterdir()):
+        raw = f.read_bytes()
+        digest.update(f.name.encode("utf-8") + b"/" + hashlib.sha256(raw).hexdigest().encode("ascii") + b"\n")
         try:
-            r = json.loads(f.read_bytes().decode("utf-8"))
+            r = json.loads(raw.decode("utf-8"))
         except Exception:
             skipped += 1
             continue
@@ -65,6 +68,7 @@ def load_corpus(meta_dir: Path, outcome_path: Path):
         r["_served"] = o["outcome"]
         recs.append(r)
     missing_meta = sorted(set(outcomes) - {r["doc_id"] for r in recs})
+    load_corpus.metadata_dir_digest = digest.hexdigest()
     return recs, outcomes, missing_meta
 
 
@@ -300,7 +304,9 @@ def run(register, citations_path, meta_dir, outcome_path, cand_args=None):
         "register": {"file": "GOLDEN_SOURCE_REGISTER.jsonl", "sha256": hashlib.sha256(register.read_bytes()).hexdigest(), "sources": len(reg), "protected": False},
         "corpus": {"release_id": "R16-real-full-f8a46dfa-20261205-d4b30c9c (MKR-1 outcome register)", "served_release_documents": len(outcomes),
                    "metadata_records_read": len(corp), "release_docs_without_metadata_record": missing_meta[:20],
-                   "outcome_register_sha256": hashlib.sha256(outcome_path.read_bytes()).hexdigest()},
+                   "outcome_register_sha256": hashlib.sha256(outcome_path.read_bytes()).hexdigest(),
+                   "metadata_dir_digest": getattr(load_corpus, "metadata_dir_digest", None),
+                   "metadata_dir_digest_basis": "sha256 over sorted lines '<file name>/<sha256 of the file bytes>' for every file in --meta-dir"},
         "by_status": dict(summ), "by_tier": {k: dict(v) for k, v in sorted(by_tier.items())},
         "by_kind": {k: dict(v) for k, v in sorted(by_kind.items())},
         "note": "MISSING is a gap, not 'no issue'. Counts over small sets are not accuracy rates. Section rows are instrument-level only.",
