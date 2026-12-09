@@ -1,9 +1,9 @@
 {
  "files_scanned": 4111,
- "files_with_runs": 148,
+ "files_with_runs": 152,
  "files_by_class": {
   "SENTENCE": 40,
-  "SHORT": 108
+  "SHORT": 112
  },
  "fail_at_words": 40,
  "failing": [],
@@ -30,7 +30,7 @@
   },
   "legal_knowledge/audit_work/C8-EVIDENCE": {
    "SENTENCE": 3,
-   "SHORT": 1
+   "SHORT": 5
   },
   "legal_knowledge/audit_work/PILOT-01": {
    "SENTENCE": 2,
@@ -149,11 +149,11 @@
    "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/forms_registry/tools/spec_forms.py",
    "class": "SENTENCE",
    "longest_run": 37,
-   "runs": 144,
-   "words_in_runs": 1893,
+   "runs": 146,
+   "words_in_runs": 1913,
    "file_words": 18022,
    "regions": {
-    "APPENDIX_FORMS": 485,
+    "APPENDIX_FORMS": 489,
     "BODY": 256
    },
    "run_hashes": [
@@ -267,15 +267,16 @@
    "path": "legal_knowledge/audit_work/WS-A-STATUTORY/identity_transcription_register.csv",
    "class": "SENTENCE",
    "longest_run": 36,
-   "runs": 5,
-   "words_in_runs": 80,
+   "runs": 6,
+   "words_in_runs": 89,
    "file_words": 11026,
    "regions": {
-    "BODY": 40
+    "BODY": 41
    },
    "run_hashes": [
     "a12f2fea1c7f",
     "31e880601c41",
+    "88630efb4c82",
     "0fb43be065bf",
     "a462cd954199",
     "0a7e995c6eac"
@@ -451,12 +452,12 @@
    "path": "legal_knowledge/audit_work/C13-A6-FORMS/outputs/R04_COMPARISON.csv",
    "class": "SENTENCE",
    "longest_run": 20,
-   "runs": 73,
-   "words_in_runs": 859,
+   "runs": 75,
+   "words_in_runs": 879,
    "file_words": 48986,
    "regions": {
     "BODY": 43,
-    "APPENDIX_FORMS": 232
+    "APPENDIX_FORMS": 236
    },
    "run_hashes": [
     "605fafd7b004",
@@ -526,11 +527,11 @@
    "path": "legal_knowledge/audit_work/C12-CONSOLIDATION/forms_registry/outputs/FORM_FIELDS.csv",
    "class": "SENTENCE",
    "longest_run": 20,
-   "runs": 43,
-   "words_in_runs": 505,
+   "runs": 45,
+   "words_in_runs": 525,
    "file_words": 58945,
    "regions": {
-    "APPENDIX_FORMS": 87,
+    "APPENDIX_FORMS": 91,
     "BODY": 74
    },
    "run_hashes": [
@@ -595,6 +596,48 @@
    "added_by_commit": "28de184c|2026-11-22|WS-C-MML: input manifest, MML edition status, WS-C page-image checks (incl. MML 2 p.227 r.193/r.194)"
   },
   {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/page_image_checks_c8.csv",
+   "class": "SENTENCE",
+   "longest_run": 18,
+   "runs": 7,
+   "words_in_runs": 74,
+   "file_words": 10352,
+   "regions": {
+    "BODY": 18
+   },
+   "run_hashes": [
+    "028b2ebc752d",
+    "dceef2c4a417",
+    "2aed41fbcdfa",
+    "88630efb4c82",
+    "88630efb4c82",
+    "88630efb4c82",
+    "88630efb4c82"
+   ],
+   "added_by_commit": "b78b11de|2026-11-23|C9-EVIDENCE-CLEAN: tree transfer of reviewed C8-EVIDENCE files onto integrated staging"
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/tools/readings_notes.txt",
+   "class": "SENTENCE",
+   "longest_run": 18,
+   "runs": 7,
+   "words_in_runs": 74,
+   "file_words": 5513,
+   "regions": {
+    "BODY": 18
+   },
+   "run_hashes": [
+    "028b2ebc752d",
+    "dceef2c4a417",
+    "2aed41fbcdfa",
+    "88630efb4c82",
+    "88630efb4c82",
+    "88630efb4c82",
+    "88630efb4c82"
+   ],
+   "added_by_commit": "b78b11de|2026-11-23|C9-EVIDENCE-CLEAN: tree transfer of reviewed C8-EVIDENCE files onto integrated staging"
+  },
+  {
    "path": "legal_knowledge/audit_work/WS-A-STATUTORY/identity_transcription_register_cycle3.csv",
    "class": "SENTENCE",
    "longest_run": 18,
@@ -628,40 +671,6 @@
     "2aed41fbcdfa"
    ],
    "added_by_commit": "e5c2aa50|2026-11-22|Next-stage proposal as of fd01b234 + b20843d6 (unchanged): ACQ-02, ARMY-RULES-CHAIN-01, SOURCE-CONFL"
-  },
-  {
-   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/page_image_checks_c8.csv",
-   "class": "SENTENCE",
-   "longest_run": 18,
-   "runs": 3,
-   "words_in_runs": 38,
-   "file_words": 10352,
-   "regions": {
-    "BODY": 14
-   },
-   "run_hashes": [
-    "028b2ebc752d",
-    "dceef2c4a417",
-    "2aed41fbcdfa"
-   ],
-   "added_by_commit": "b78b11de|2026-11-23|C9-EVIDENCE-CLEAN: tree transfer of reviewed C8-EVIDENCE files onto integrated staging"
-  },
-  {
-   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/tools/readings_notes.txt",
-   "class": "SENTENCE",
-   "longest_run": 18,
-   "runs": 3,
-   "words_in_runs": 38,
-   "file_words": 5513,
-   "regions": {
-    "BODY": 14
-   },
-   "run_hashes": [
-    "028b2ebc752d",
-    "dceef2c4a417",
-    "2aed41fbcdfa"
-   ],
-   "added_by_commit": "b78b11de|2026-11-23|C9-EVIDENCE-CLEAN: tree transfer of reviewed C8-EVIDENCE files onto integrated staging"
   },
   {
    "path": "legal_knowledge/audit_work/PILOT-01/findings/remediation-orchestrator.json",
@@ -1029,17 +1038,17 @@
    "class": "SHORT",
    "longest_run": 14,
    "runs": 7,
-   "words_in_runs": 71,
+   "words_in_runs": 73,
    "file_words": 7021,
    "regions": {
-    "BODY": 15
+    "BODY": 17
    },
    "run_hashes": [
     "4c5add39c40f",
     "19299f97762c",
+    "35539095d95d",
     "67a16789495d",
     "0821700960f2",
-    "1cb0df512713",
     "b642fa970810",
     "9b2ac974a2d2"
    ]
@@ -2336,6 +2345,62 @@
    },
    "run_hashes": [
     "1276afb77179"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/evidence/T1-07.md",
+   "class": "SHORT",
+   "longest_run": 9,
+   "runs": 1,
+   "words_in_runs": 9,
+   "file_words": 1071,
+   "regions": {
+    "BODY": 1
+   },
+   "run_hashes": [
+    "88630efb4c82"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/evidence/T1-12.md",
+   "class": "SHORT",
+   "longest_run": 9,
+   "runs": 1,
+   "words_in_runs": 9,
+   "file_words": 1201,
+   "regions": {
+    "BODY": 1
+   },
+   "run_hashes": [
+    "88630efb4c82"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/evidence/T1-17.md",
+   "class": "SHORT",
+   "longest_run": 9,
+   "runs": 1,
+   "words_in_runs": 9,
+   "file_words": 1995,
+   "regions": {
+    "BODY": 1
+   },
+   "run_hashes": [
+    "88630efb4c82"
+   ]
+  },
+  {
+   "path": "legal_knowledge/audit_work/C8-EVIDENCE/GAZETTE-T1/evidence/T1-20.md",
+   "class": "SHORT",
+   "longest_run": 9,
+   "runs": 1,
+   "words_in_runs": 9,
+   "file_words": 2279,
+   "regions": {
+    "BODY": 1
+   },
+   "run_hashes": [
+    "88630efb4c82"
    ]
   },
   {

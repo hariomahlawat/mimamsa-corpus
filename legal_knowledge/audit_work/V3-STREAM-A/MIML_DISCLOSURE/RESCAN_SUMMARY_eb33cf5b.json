@@ -2,8 +2,8 @@
  "files_scanned": 4237,
  "files_with_findings": 93,
  "findings": 941,
- "fingerprints": 256998,
- "fingerprints_file_sha256": "3c632c653e049f20921c10e204b3b155c56064d1edb351e7b06e246699a0e469",
+ "fingerprints": 257272,
+ "fingerprints_file_sha256": "6067b552a0b172ed9ceebff2a9f2024e5e64fea6146b4dfb1e62cb9f7da2be85",
  "n": 12,
  "per_file": {
   "legal_knowledge/audit_work/ACQ-02/page_image_checks_acq02.csv": 1,

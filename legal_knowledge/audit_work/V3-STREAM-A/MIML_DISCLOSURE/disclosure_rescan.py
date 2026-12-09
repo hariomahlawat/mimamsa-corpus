@@ -93,12 +93,44 @@ def prepare(a) -> int:
                      "provenance": json.dumps({"source_pdf_sha256": sha(b), "pages": len(pages), "pages_without_text_layer": empty,
                                                "text": "existing PDF text layer via PyMuPDF get_text (no new OCR)",
                                                **json.loads(prov)}, sort_keys=True)})
+    # Restricted material is NOT public wording (correction 2026-12-09): any held file matching the committed
+    # restricted-material register (by sha256, corpus path or doc_id) is excluded from the public set and is not named in
+    # the manifest; only a count is recorded. Public held files are copied to <out>/held_filtered/<dir>/ and the index
+    # builders must be pointed at those copies, never at the raw held folders.
+    reg = None
+    if a.held:
+        if not a.restricted_register:
+            raise SystemExit("--held needs --restricted-register (restricted material must be excluded from the public set)")
+        sys.path.insert(0, str(Path(a.restricted_register).resolve().parents[1] / "app" / "contract"))
+        from mimamsa_contract.restricted import register_from_bytes  # noqa: E402
+        reg = register_from_bytes(Path(a.restricted_register).read_bytes())
+    restricted_excluded = 0
     for i, h in enumerate(a.held):
-        for p in sorted(Path(h).rglob("*")):
+        hdir = Path(h)
+        for p in sorted(hdir.rglob("*")):
             if p.is_file():
                 b = p.read_bytes()
-                rows.append({"class": f"HELD_CORPUS_{Path(h).name.upper()}", "path": placeholder(p, roots), "sha256": sha(b), "bytes": len(b),
-                             "provenance": json.dumps({"hf_repo": "hariomahlawat/mimamsa-corpus", "hf_revision": a.held_revision}, sort_keys=True)})
+                rel = p.relative_to(hdir)
+                doc_id = rel.parts[0] if len(rel.parts) > 1 else p.stem
+                corpus_path = f"data/{hdir.name}/{rel.as_posix()}"
+                if (reg.match(sha256=sha(b)) or reg.match(doc_id=doc_id) or reg.match(path=corpus_path)
+                        or reg.match(doc_id=doc_id.split("#")[0])):
+                    restricted_excluded += 1
+                    continue
+                dst = out / "held_filtered" / hdir.name / rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_bytes(b)
+                rows.append({"class": f"HELD_CORPUS_{hdir.name.upper()}", "path": placeholder(dst, roots), "sha256": sha(b), "bytes": len(b),
+                             "provenance": json.dumps({"hf_repo": "hariomahlawat/mimamsa-corpus", "hf_revision": a.held_revision,
+                                                       "corpus_path": corpus_path}, sort_keys=True)})
+    if a.held:
+        excluded.append({"source": "held corpus", "reason": "restricted-material register match; excluded, not named",
+                         "count": restricted_excluded,
+                         "register_sha256": sha(Path(a.restricted_register).read_bytes())})
+    if reg is not None:
+        bad = [r["class"] for r in rows if reg.match(sha256=r["sha256"])]
+        if bad:
+            raise SystemExit(f"restricted material in the public set ({len(bad)} rows); refusing to write the manifest")
     Path(a.manifest).parent.mkdir(parents=True, exist_ok=True)
     with open(a.manifest, "w", encoding="utf-8", newline="\n") as f:
         w = csv.DictWriter(f, fieldnames=["class", "path", "sha256", "bytes", "provenance"], delimiter="\t", lineterminator="\n")
@@ -156,6 +188,7 @@ def main() -> int:
     p.add_argument("--held", action="append", default=[])
     p.add_argument("--held-pdf", action="append", default=[], help="PATH|CLASS|provenance JSON (repeatable)")
     p.add_argument("--held-revision", default="f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9")
+    p.add_argument("--restricted-register", help="<REPO>/config/restricted_material.json (required with --held)")
     s = sub.add_parser("scan")
     s.add_argument("--repo", required=True)
     s.add_argument("--repo-head", required=True)
