@@ -74,3 +74,33 @@ The same check with the committed inputs reproduces r3 exactly, which validates 
    - at minimum the two rows that matter to C4, `31fedb68` and `be7fefc9`.
 2. **Page-image identity checks** for the 8 IDENTITY_CHECK_PENDING rows, from held bytes only. This needs no download.
 3. **After an addendum exists:** an additive C4 r4 classification that adds the two Gazettes to the named verified sources. The numbers in §3 show the expected effect. Until then, the C4 exclusion of the 31 copies stands.
+
+## 5. Addendum (2026-12-09): identity page-image checks for the 8 pending copies
+
+The checks follow decision 2 above and used held bytes only, with no download. Page 1 of each copy was rendered with `pdftoppm` (100 dpi, grey), plus p.3 for the Hindi AFT text, and the image was read. The PNG sha256 values, the observed identifiers and the carrier observations are in `C5_IDENTITY_PAGE_CHECKS_2026-12-09.csv` (C5PIC-01 to 08).
+
+The revised proposal is `C5_PROVENANCE_RECOVERY_PROPOSAL_r2_2026-12-09.csv`. The r1 CSV is unchanged.
+
+| Copy | Read on the image | Result |
+|---|---|---|
+| `a5943b72` Act 37/1992 Gazette | Gazette of India Extraordinary Pt II s.1, No. 59, 7 Sept 1992; Act No. 37 of 1992 | identity confirmed; scanned Gazette page with an IndiaCode watermark |
+| `be619533` Tribunals Reforms Act 2026 Gazette | Gazette Extraordinary Pt II s.1, No. 31, 13 Aug 2026, CG-DL-E-13082026-275447; Act No. 17 of 2026 | identity confirmed; digitally issued e-Gazette page (not a scan) with an IndiaCode watermark |
+| `f1e69a74` Act 37/1992 text | Act No. 37 of 1992, [6th September, 1992]; printer line "1 Law-36" | identity confirmed; scan of the official printed Act, not a Gazette issue page |
+| `b1deca27` Act 19/1955 | Act No. 19 of 1955, [3rd May, 1955]; s.2 and the Schedule shown as repealed by Act 58 of 1960; commencement footnote | identity confirmed; **carrier reassessed**: an India Code updated text, not the Act as enacted. Moved from G3 to G4 (non-primary) |
+| `665863d1` AFT Act EN | Act No. 55 of 2007, [As on the 1st September, 2026] | confirmed; consolidated compilation |
+| `48f57c81` AFT Act HI | Act No. 55 of 2007 (Hindi), [25 December 2007]; no "As on" date on the pages checked | confirmed; India Code Hindi text, non-primary |
+| `572c7988` BNSS | Act No. 46 of 2023, [As on the 6th October, 2025] | confirmed; consolidated compilation |
+| `554b2b4a` BSA | Act No. 47 of 2023, [As on the 6th October, 2025] | confirmed; consolidated compilation |
+
+**r2 totals:** all 31 copies are now PROPOSE_PROVENANCE_DOCUMENTED.
+
+| Group | Copies | Proposed class |
+|---|---|---|
+| G1 | 21 | PRIMARY_GAZETTE_ARCHIVAL_FACSIMILE |
+| G2 | 2 | PRIMARY_GAZETTE_GOVERNMENT_HOSTED_SCAN |
+| G3 | 1 | not primary |
+| G4 | 7 | not primary |
+
+**New limitation for G2.** Both India Code Gazette copies carry an India Code watermark. They are India Code re-hosted renditions of the Gazette, not egazette.gov.in original bytes. The reviewer should decide whether that still meets the PRIMARY_GAZETTE_GOVERNMENT_HOSTED_SCAN basis used for `f11d443e`.
+
+**No change to §3.** None of these 8 copies clears any C4 run, so the C4 what-if numbers stand. Decisions 1 and 3 remain open.

@@ -10,6 +10,7 @@ It never reconstructs an acquisition history: with no source-specific record the
 Output has the CALIBRATION-02 source_authentication_register columns plus proposal columns. Nothing here is in effect.
 
 usage: python -I c5_provenance_proposal.py <repo root> <CAS dir (sha[:2]/sha)> <out.csv>
+r1 output (C5_PROVENANCE_RECOVERY_PROPOSAL_2026-12-09.csv) came from this tool at d8a50427; r2 (..._r2_...) adds the 2026-12-09 identity checks.
 """
 import csv, hashlib, json, re, sys
 from pathlib import Path
@@ -23,8 +24,11 @@ acq02 = rd("ACQ-02/supplement_inventory.csv")
 t1 = rd("AUTH-LEDGER/tranches/T1-GAZETTE/tranche1_source_register.csv")
 PICS = ["ACQ-02/page_image_checks_acq02.csv", "R23-VERIFY-01/registers/page_image_checks.csv",
         "ARMY-RULES-CHAIN-01/page_image_checks_chain.csv", "WS-A-STATUTORY/identity_transcription_register.csv",
-        "WS-A-STATUTORY/identity_transcription_register_cycle3.csv"]
+        "WS-A-STATUTORY/identity_transcription_register_cycle3.csv", "V3-C4/C5_IDENTITY_PAGE_CHECKS_2026-12-09.csv"]
 pics = [(p, r) for p in PICS for r in rd(p)]
+# 2026-12-09 identity checks of the 8 pending copies: a CARRIER_REASSESSED result moves the copy to the group read on the image
+regroup = {r["document_sha256"]: r["evidence_group_after_check"] for r in rd("V3-C4/C5_IDENTITY_PAGE_CHECKS_2026-12-09.csv")
+           if "CARRIER_REASSESSED" in r["identity_result"]}
 src = []
 for f in sorted(A.glob("*/sources/*.json")):
     try:
@@ -79,6 +83,8 @@ for c in copies:
         loc = sorted({o["locator"].split(" ")[0] for _, o in ret})[0]
     else:
         grp, carrier, cls, loc = "G0_UNCLASSIFIED", c["copy_carrier_provenance"], "", ""
+    if regroup.get(s) == "G4_INDIACODE_CONSOLIDATED_COMPILATION":
+        grp, carrier, cls = "G4_INDIACODE_CONSOLIDATED_COMPILATION", "GOVERNMENT_HOSTED_COPY (India Code updated text; repeal annotations read on the page image)", "OFFICIAL_CONSOLIDATED_COMPILATION_NOT_PRIMARY"
     has_ret = bool(ret) or any(r["archive_md5_ok"] == "True" and r["url"] for r in aq)
     if not has_ret or not sha_ok:
         status, state, cls = "NO_RECOVERABLE_PROVENANCE", "PROVENANCE_UNKNOWN", ""
@@ -99,8 +105,8 @@ for c in copies:
         ev.append("md5 equals archive.org metadata")
     ev.append(f"identity page-image checks: {len(pc)}" if pc else "no identity page-image check recorded")
     lim = {"G1_ARCHIVE_GAZETTE_FACSIMILE": "Facsimile carried by a third party; not an egazette.gov.in copy; same basis as the four archive.org rows already in CALIBRATION-02.",
-           "G2_INDIACODE_GAZETTE_SCAN": "Retrieval records are agent-reported (no held network log); Gazette identity not yet read on a page image.",
-           "G3_INDIACODE_ENACTMENT_TEXT": "India Code text file of the enactment, not a Gazette image; retrieval records agent-reported; identity not image-checked.",
+           "G2_INDIACODE_GAZETTE_SCAN": "Retrieval records are agent-reported (no held network log). The page carries an IndiaCode watermark: an India Code re-hosted rendition of the Gazette, not the egazette.gov.in original bytes.",
+           "G3_INDIACODE_ENACTMENT_TEXT": "Scan of the official printed Act (not a Gazette issue page) re-hosted by India Code with a watermark; retrieval records agent-reported.",
            "G4_INDIACODE_CONSOLIDATED_COMPILATION": "Consolidated compilation with editorial footnotes and NOTES; documenting provenance does not make it a primary instrument (C6-01 scope excludes compilations from primary status); NOTES rule N1 unaffected."}.get(grp, "")
     rows.append({"sha256": s, "document_identity": title, "issuer_or_authority": m.get("authority", ""), "held_paths": c["held_paths"],
                  "carrier": carrier, "official_locator_recorded": loc, "provenance_references": "; ".join(refs),
