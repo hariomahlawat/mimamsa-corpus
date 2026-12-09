@@ -177,7 +177,7 @@ scripts docs`) gives 40 passed in 166 s. No pre-existing failure.
   descriptive (CP-1 stack, receipts, route-B tool), not the build's working tree. For those records, that content
   can only be established from the commit the build was run at (`RUN_*.json`), not from the inventory.
 - The `corrected-r3` tree itself was not located on this machine (its `<BUILD>` root was not found under `E:\` or
-  `C:\Mimamsa-Scratch`), so the digest difference is stated from the format change. It was not recomputed against
+  `<SCRATCH>`), so the digest difference is stated from the format change. It was not recomputed against
   that tree. Codex or the coordinator can confirm this read-only by comparing that tree's `S1/INVENTORY.json`
   `code_inputs` with `build_inputs.code_inventory(<REPO>)`. The resume plan (`engine.plan`, as used by the CLI dry
   run) would be expected to list S1..S9. I have not run that against the tree.

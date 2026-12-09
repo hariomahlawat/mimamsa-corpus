@@ -46,7 +46,7 @@
 - No verified release is registered, and nothing commissions the export.
 - **.NET parity:** at this base `app/` has no port of the C2 research store or treatment feed. A static search of `.cs/.py/.ts/.js/.sql` under `app/` for `research_store|treatment_feed|treatment_kept_unverified|TreatmentExportGate|examiner_decision` finds nothing. `GraphBuilder.cs` treatment candidates are A5/C16, a different path. The guard test `NoApplicationPort` fails if such a port appears, so that it must carry the same gate. No .NET code was changed.
 
-## Tests (exact commands; Python `E:\Mimamsa-Data\venv\Scripts\python.exe`, jsonschema 4.26.0)
+## Tests (exact commands; Python `<DATA>\venv\Scripts\python.exe`, jsonschema 4.26.0)
 
 New files: `V3-C2/tests/test_treatment_export_gate.py` (25 tests) and `V3-C2/tests/test_manifest_schema.py` (10 tests). Both are registered in `tests/test_legal_audit_v3_c2.py`.
 

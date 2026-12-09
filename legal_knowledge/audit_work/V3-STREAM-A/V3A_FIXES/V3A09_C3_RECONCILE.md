@@ -91,7 +91,7 @@ Changed dispositions (OBTAINED → HELD_RECONCILIATION_DISAGREEMENT):
 
 ## Tests
 
-`E:/Mimamsa-Data/venv/Scripts/python.exe -I -m pytest -q -p no:cacheprovider tests/test_legal_audit_v3_c3_reconcile.py` gives **19 passed**.
+`<DATA>/venv/Scripts/python.exe -I -m pytest -q -p no:cacheprovider tests/test_legal_audit_v3_c3_reconcile.py` gives **19 passed**.
 
 - **Codex adverse case reproduced:** `test_codex_adverse_upstream_md5_mismatch_with_verified_identity_is_held`.
   - The setup is the producer's record shape: `server_md5_matches=false` with `VERIFIED_FROM_OWN_TEXT`, which the producer disposed OBTAINED. The row is now held with reason U1.
