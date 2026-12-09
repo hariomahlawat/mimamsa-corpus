@@ -125,6 +125,17 @@ share no work on these identifiers). A zero result remains bounded by these meth
   proof.** Rerun `p1_pinned_read.py --ledger` for those paths (network read of our private dataset at `f8a46dfa`,
   ~40 MB, minutes), then `p1_hash_basis.py --ledger <file>`; `--require-complete` should then pass. Needs coordinator
   approval (no network was used here).
+  **Done 2026-12-09 (coordinator).**
+  - Authority: the standing HF instruction, which covers integrity verification by re-download at a pinned revision.
+  - The read: `p1_pinned_read.py --ledger` read the whole wanted set, 5,010 files and 669,921,304 bytes, at `f8a46dfa`, into a fresh cache. It skipped 0 restricted files and needed 0 retries. All 5,010 files were verified. Every one of the 2,505 originals equals its content address, and 1,692 git-blob originals are byte-proven.
+  - The ledger is committed as `P1/P1_PINNED_READ_LEDGER_f8a46dfa.jsonl`. It holds HF paths, blob ids, sha256 and sizes only.
+  - Result: `p1_hash_basis.py --ledger P1/P1_PINNED_READ_LEDGER_f8a46dfa.jsonl --require-complete` (and `--check`) gives 8,476 binaries, all exact bytes:
+    - LFS 3,203;
+    - local producer 1,964;
+    - pinned-blob ledger 3,309;
+    - **not verified 0**.
+  - P1 tests: 24 OK.
+  - P1_HASH_BASIS outputs are regenerated. The runbook's `--check` command now also takes `--ledger P1/P1_PINNED_READ_LEDGER_f8a46dfa.jsonl`.
 - Local custody (1,964) relies on the producer digest; Codex's E02 rehashed them independently. `--local-root` rehashes
   in place (≈1.9 GB read) when the coordinator provides the collection root.
 - The work-identity benchmark measures recall against the variation classes Codex named; it cannot measure unknown
