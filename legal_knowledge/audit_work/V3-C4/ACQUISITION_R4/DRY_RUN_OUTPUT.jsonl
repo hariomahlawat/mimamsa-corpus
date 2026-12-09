@@ -1,0 +1,37 @@
+{"step": "P01", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/robots.txt"}
+{"step": "P02", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/core/items/059789cd-ce11-4078-bf8d-5c7a0b99d85a/bundles?embed=bitstreams&size=20", "target": "T01,T02,T03,T04,T06,T09,T11,T14,T15,T19,T21,T23,T26,T29", "purpose": "discovery"}
+{"step": "P03", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/discover/search/objects?query=dc.identifier.act_id:%22AC_CEN_28_38_00012_195046_1517807323368%22%20AND%20-dc.identifier.collection:SECTION&size=100", "target": "T01,T02,T03,T04,T06,T09,T10,T11,T14,T15,T19,T21,T23,T26,T29", "purpose": "discovery"}
+{"step": "P04", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/discover/search/objects?query=dc.title:%22Army%22%20AND%20dc.title:%22Amendment%22%20AND%20dc.title:%22Rules%22&size=50", "target": "T01..T29 (Army Rules amendment notifications)", "purpose": "discovery"}
+{"step": "P05", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/discover/search/objects?query=dc.title:%22Indian%20Tolls%22&size=20", "target": "T07", "purpose": "discovery"}
+{"step": "P06", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/discover/search/objects?query=dc.title:%22Indian%20Soldiers%22&size=20", "target": "T08,T12", "purpose": "discovery"}
+{"step": "P07", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/discover/search/objects?query=dc.title:%22Territorial%20Army%22&size=20", "target": "T16,T10", "purpose": "discovery"}
+{"step": "P08", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/discover/search/objects?query=dc.title:%22Rifles%20Act%22&size=20", "target": "T17", "purpose": "discovery"}
+{"step": "P09", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/discover/search/objects?query=dc.title:%22Disposal%20of%20Private%20Property%22&size=20", "target": "T05", "purpose": "discovery"}
+{"step": "P10", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/discover/search/objects?query=dc.title:%22Commanders-in-Chief%22&size=20", "target": "T24", "purpose": "discovery"}
+{"step": "P11", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/discover/search/objects?query=dc.title:%22Air%20Force%20and%20Army%20Laws%22&size=20", "target": "T24", "purpose": "discovery"}
+{"step": "P12", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/core/items/b62073e0-4d33-4348-8eda-d92af40af24b/bundles?embed=bitstreams&size=20", "target": "T25", "purpose": "discovery"}
+{"step": "P13", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/core/items/973d60aa-105c-4a2f-94f1-7640f0b5d6a7/bundles?embed=bitstreams&size=20", "target": "T28", "purpose": "discovery"}
+{"step": "P14", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/discover/search/objects?query=dc.identifier.act_id:%22AC_CEN_28_38_00012_195046_1517807323368%22%20AND%20dc.identifier.section_number:(3%20OR%20129)&size=10", "target": "T13,T24", "purpose": "discovery"}
+{"step": "P15", "status": "WOULD_FETCH", "url": "https://egazette.gov.in/robots.txt"}
+{"step": "Q01", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/core/items/7f6b1531-6410-4e01-b00a-6f5b55cfefaf/bundles?embed=bitstreams&size=20", "target": "T07", "purpose": "discovery"}
+{"step": "Q02", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/core/items/57918ee4-abb5-402a-b23f-639b79636634/bundles?embed=bitstreams&size=20", "target": "T08", "purpose": "discovery"}
+{"step": "Q03", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/core/items/8fc3d352-50b7-4a52-8228-056ec1fac6f4/bundles?embed=bitstreams&size=20", "target": "T12", "purpose": "discovery"}
+{"step": "Q04", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/core/items/068319fe-8930-4202-bcb8-42c646e7226f/bundles?embed=bitstreams&size=20", "target": "T16", "purpose": "discovery"}
+{"step": "Q05", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/core/items/8ff5e134-c5cf-49c2-9d83-e9d49a67a687/bundles?embed=bitstreams&size=20", "target": "T05", "purpose": "discovery"}
+{"step": "Q06", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/core/items/8209ef8e-3528-483e-b034-feafdef1a00e/bundles?embed=bitstreams&size=20", "target": "T24", "purpose": "discovery"}
+{"step": "Q07", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/core/items/eff2c36e-1e1a-4b16-8b58-043bcb86e596/bundles?embed=bitstreams&size=20", "target": "T24", "purpose": "discovery"}
+{"step": "Q08", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/core/items/83da9287-1a3e-40d6-8542-9e38de918290/bundles?embed=bitstreams&size=20", "target": "T24", "purpose": "discovery"}
+{"step": "Q09", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/discover/search/objects?query=dc.title:Rifles%20AND%201941&size=30", "target": "T17", "purpose": "discovery"}
+{"step": "Q10", "status": "WOULD_FETCH", "url": "https://egazette.gov.in/", "target": "T01,T02,T03,T06,T15,T09,T14,T19,T23,T29,T10,T11,T21,T26", "purpose": "discovery"}
+{"step": "D01", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content", "target": "T01,T02,T03,T04,T06,T09,T11,T14,T15,T19,T21,T23,T26,T29", "purpose": "document"}
+{"step": "D02", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/core/bitstreams/bdca137d-d65d-46a4-9d9b-213466a4fcca/content", "target": "T07", "purpose": "document"}
+{"step": "D03", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/core/bitstreams/2d92e871-12a3-4066-8bee-b99c55335b07/content", "target": "T07", "purpose": "document"}
+{"step": "D04", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/core/bitstreams/ec25d251-8d88-46dc-98ce-96b20ad2eb50/content", "target": "T08", "purpose": "document"}
+{"step": "D05", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/core/bitstreams/848ac6b9-2e7c-4f5c-af37-a0cd4ef3d204/content", "target": "T08", "purpose": "document"}
+{"step": "D06", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/core/bitstreams/69b84c11-66a7-4470-90ea-e2c6e50b9681/content", "target": "T16", "purpose": "document"}
+{"step": "D07", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/core/bitstreams/876c5ccd-bce9-4df4-bb0a-d23bc1a61ffc/content", "target": "T05", "purpose": "document"}
+{"step": "D08", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/core/bitstreams/79065401-2062-42d5-a475-cadde1e09955/content", "target": "T24", "purpose": "document"}
+{"step": "D09", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/core/bitstreams/d4cb2142-ec1d-46ca-88b1-6ae2b9c603d7/content", "target": "T24", "purpose": "document"}
+{"step": "D10", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/core/bitstreams/50f544c3-5182-40a6-b013-b3f01fa42180/content", "target": "T24", "purpose": "document"}
+{"step": "D11", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/core/bitstreams/4a3677bf-e488-4689-bf30-6ae29255a3ba/content", "target": "T25", "purpose": "document"}
+{"step": "D12", "status": "WOULD_FETCH", "url": "https://indiacode.gov.in/server/api/core/bitstreams/f40e830f-5fd8-4220-87f9-88a60b35d3de/content", "target": "T28", "purpose": "document"}
