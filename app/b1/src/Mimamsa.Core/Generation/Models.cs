@@ -104,7 +104,20 @@ public sealed class DocumentRecord
     public string? DerivativeTextSha { get; set; }
     public string? PipelineName { get; set; }
     public string? PipelineVersion { get; set; }
-    public bool QuotingPermitted { get; set; } = true;
+    /// Quoting permission recorded on the verified derivative (false for OCR text). Not the serving decision.
+    public bool DerivativeQuotingPermitted { get; set; } = true;
+    /// V3A-03: the copy is known to be incomplete or damaged at source (SourceCompleteness.IsIncomplete).
+    public bool SourceIncomplete => SourceCompleteness.IsIncomplete(Completeness, SourceCompleteness.IntegrityValue(StatusAxes));
+    /// The serving decision: text may be offered as a quotation only when the derivative permits it AND the copy is not
+    /// known to be incomplete at source. Every surface (snippet, detail, citation, export, graph, API) reads this.
+    public bool QuotingPermitted => DerivativeQuotingPermitted && !SourceIncomplete;
+    /// Whole-work inference (disposition, absence of a provision or record) may rest on this copy only when it is not
+    /// known to be incomplete. Discovery (search, navigation) is unaffected.
+    public bool WholeWorkInferencePermitted => !SourceIncomplete;
+    /// Why quotation is refused (SourceCompleteness.RefusalIncomplete or RefusalOcr), or null when it is permitted.
+    public string? QuoteRefusal => SourceIncomplete ? SourceCompleteness.RefusalIncomplete : !DerivativeQuotingPermitted ? SourceCompleteness.RefusalOcr : null;
+    /// Verified copy links from this incomplete copy to complete copies of the same work (never merged; never quotable here).
+    public List<CopyLink> CompleteCopies { get; } = new();
     public Dictionary<int, PageText> Pages { get; } = new();
     public List<Passage> Passages { get; } = new();
     public List<Candidate> Candidates { get; } = new();

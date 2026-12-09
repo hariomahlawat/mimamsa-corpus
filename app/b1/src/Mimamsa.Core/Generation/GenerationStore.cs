@@ -173,7 +173,7 @@ public sealed partial class GenerationStore
                 {
                     var doc = t.Doc;
                     doc.DerivativeId = t.DerivativeId; doc.DerivativeTextSha = t.TextSha; doc.PipelineName = t.PipelineName; doc.PipelineVersion = t.PipelineVersion;
-                    doc.QuotingPermitted = t.QuotingPermitted;
+                    doc.DerivativeQuotingPermitted = t.QuotingPermitted;
                     foreach (var (pg, _, _) in t.Pages) doc.Pages[pg.Page] = pg;
                     doc.Passages.AddRange(t.Passages);
                 }
@@ -233,6 +233,9 @@ public sealed partial class GenerationStore
             else if (rp.EndsWith("abbreviations_v1.0.jsonl", StringComparison.Ordinal))
                 foreach (var a in Jsonl(path))
                     abbrevs.Add(new Abbreviation(S(a["code"])!, L(a["preferred"]), S(a["origin"]) ?? "lexicon"));
+            else if (rp.EndsWith("copy_links.jsonl", StringComparison.Ordinal))
+                foreach (var cl in Jsonl(path))
+                    if (!AttachCopyLink(cl, docs)) Issue("COPY_LINK_REJECTED");
         }
         return new GenerationStore
         {
@@ -240,6 +243,45 @@ public sealed partial class GenerationStore
             ProvisionVersions = versions, Abbreviations = abbrevs, LoadIssues = issues,
             Quarantine = gen["quarantine"] as JsonArray ?? new JsonArray(), Text = textStore,
         };
+    }
+
+    /// V3A-03: attach one copy link (schema/copy_link.schema.json, a signed research file the importer copies verbatim)
+    /// to the incomplete copy it names. Accepted only when every check holds against THIS generation's verified records:
+    /// the link kind, relation and automated verification are the known ones; the named incomplete copy is loaded, has the
+    /// named sha256 and is itself incomplete at source; the link's byte-prefix and re-hash evidence is recorded true and
+    /// the complete copy's tail class COMPLETE_TAIL; and the target doc_id is loaded with the complete copy's sha256, is
+    /// not itself incomplete, and carries the identity basis (case number in its text, date in its metadata). The link
+    /// never changes either record; quotability is not transferred.
+    public static bool AttachCopyLink(JsonObject cl, IReadOnlyDictionary<string, DocumentRecord> docs)
+    {
+        try
+        {
+            if (S(cl["record_kind"]) != "copy_link" || S(cl["schema_version"]) != "1.0.0") return false;
+            if (S(cl["relation"]) != "COMPLETE_COPY_OF_SAME_WORK" || S(cl["verification"]) != "EXTRACTED_BYTE_AND_IDENTITY_CHECKED") return false;
+            var t = cl["truncated_copy"] as JsonObject; var c = cl["complete_copy"] as JsonObject; var ev = cl["evidence"] as JsonObject;
+            if (t is null || c is null || ev is null) return false;
+            string? tId = S(t["doc_id"]), tSha = S(t["sha256"]), cSha = S(c["sha256"]);
+            if (tId is null || tSha is null || cSha is null || tSha == cSha || S(cl["link_id"]) != tSha + "->" + cSha) return false;
+            if (!docs.TryGetValue(tId, out var td) || td.CopySha != tSha || !td.SourceIncomplete) return false;
+            static bool True(JsonNode? n) => n is JsonValue v && v.TryGetValue<bool>(out var b) && b;
+            if (!True(ev["byte_prefix"]) || !True(ev["truncated_sha256_recomputed"]) || !True(ev["complete_sha256_recomputed"])) return false;
+            if (S(ev["complete_copy_f2"]?["class"]) != "COMPLETE_TAIL") return false;
+            var basis = (ev["identity_basis"] as JsonArray)?.OfType<JsonObject>()
+                .Where(x => S(x["case_number_source"]) == "text" && S(x["date_source"]) == "metadata" && S(x["doc_id"]) is not null)
+                .ToDictionary(x => S(x["doc_id"])!, x => x, StringComparer.Ordinal) ?? new();
+            bool any = false;
+            foreach (var target in L(c["doc_ids"]))
+            {
+                if (target == tId || !basis.ContainsKey(target) || !docs.TryGetValue(target, out var cd) || cd.CopySha != cSha || cd.SourceIncomplete) continue;
+                if (td.CompleteCopies.Any(x => x.TargetDocId == target)) continue;
+                var b = basis[target];
+                td.CompleteCopies.Add(new CopyLink(S(cl["link_id"])!, target, cSha, "COMPLETE_COPY_OF_SAME_WORK", "EXTRACTED_BYTE_AND_IDENTITY_CHECKED",
+                    $"The held incomplete copy's bytes are a strict prefix of this copy's bytes; case number {S(b["case_number"])} found in this copy's text and date {S(b["issue_date"])} in its metadata (automated checks, not legal review)."));
+                any = true;
+            }
+            return any;
+        }
+        catch (Exception e) when (e is InvalidOperationException or FormatException or ArgumentException) { return false; }
     }
 
     /// Importer page format with offsets: page number -> (start, length) of its body in `text` (UTF-16), same rule as

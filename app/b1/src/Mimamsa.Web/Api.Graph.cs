@@ -114,7 +114,10 @@ public static partial class Api
             if (s.Graph is null) return NotPublished();
             static DateOnly? D(string? v) => DateOnly.TryParse(v, out var d) ? d : null;
             var a = new EvidenceAssessor(s.Generation, s.Graph, id => s.VisibleDocument(id) is not null);
-            if (kind == "procedure") return task is null ? Json(new { error = "task is required" }, 400) : Json(AssessmentDto(a.Procedure(task), s));
+            // V3A-03: no finding about a whole work rests on a copy incomplete at source
+            bool Incomplete(string id) => s.Generation.Documents.GetValueOrDefault(id) is { SourceIncomplete: true };
+            Assessment Q(Assessment x, params string?[] subject) => EvidenceAssessor.QualifyIncompleteSources(x, Incomplete, subject);
+            if (kind == "procedure") return task is null ? Json(new { error = "task is required" }, 400) : Json(AssessmentDto(Q(a.Procedure(task)), s));
             if (doc is null || section is null) return Json(new { error = "doc and section are required" }, 400);
             var d = s.VisibleDocument(doc);
             var inst = d is null ? null : s.Generation.Relations.InstrumentOf(d.DocId);
@@ -122,9 +125,9 @@ public static partial class Api
             var code = GraphIds.InstrumentCode(inst.PrimaryDocId); var prefix = GraphIds.Prefix(s.Generation.Documents[inst.PrimaryDocId].DocType);
             return kind switch
             {
-                "temporal" => Json(AssessmentDto(a.Temporal(code, prefix, section, D(as_of)), s)),
-                "succession" => Json(AssessmentDto(a.Succession(code, prefix, section, D(conduct_date), D(proceeding_date)), s)),
-                "conflicts" => Json(AssessmentDto(a.Conflicts(code, prefix, section), s)),
+                "temporal" => Json(AssessmentDto(Q(a.Temporal(code, prefix, section, D(as_of)), d.DocId, inst.PrimaryDocId), s)),
+                "succession" => Json(AssessmentDto(Q(a.Succession(code, prefix, section, D(conduct_date), D(proceeding_date)), d.DocId, inst.PrimaryDocId), s)),
+                "conflicts" => Json(AssessmentDto(Q(a.Conflicts(code, prefix, section), d.DocId, inst.PrimaryDocId), s)),
                 _ => Json(new { error = "kind must be temporal, succession, procedure or conflicts" }, 400),
             };
         });

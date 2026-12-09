@@ -246,7 +246,9 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
     Drops (reported, never silently): restricted (by register, again), a printed access marking, non-PDF media, an
     unopenable PDF, a derivative not in [[page N]] format or with pages outside the physical pages. An opened PDF
     truncated at source (F-2, `pdf_completeness`) is converted with completeness and source_integrity
-    TRUNCATED_AT_SOURCE and listed in the report (`completeness_flagged`, reason PDF_TRUNCATED_AT_SOURCE). A copy whose
+    TRUNCATED_AT_SOURCE, its derivative quoting_permitted false (V3A-03), and listed in the report
+    (`completeness_flagged`, reason PDF_TRUNCATED_AT_SOURCE); one whose tail cannot be classified (UNDETERMINED,
+    V3A-07) is listed in `pdf_completeness_undetermined_not_flagged` and its record is not changed. A copy whose
     sha256 is a v7 candidate is emitted NOT servable (publication STAGED, SG-1: never relabelled as a servable v1
     record); its accounting then shows it quarantined, exactly as the site's I-5 check will."""
     bs = _build_sample()
@@ -255,7 +257,7 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
     rev = c["revision"]
     rows, raw_rows = canonical_rows(c, read)
     out: dict[str, bytes] = {}
-    docs, derived, sample, dropped, staged_v7, flagged, trailing = [], [], [], [], [], [], []
+    docs, derived, sample, dropped, staged_v7, flagged, trailing, undetermined = [], [], [], [], [], [], [], []
     derived_by_doc = {}
     for did in c["doc_ids"]:
         r = rows.get(did)
@@ -302,6 +304,9 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
         elif tail["class"] == pdf_completeness.TRAILING_DATA:   # reported only: the record is not changed
             trailing.append({"doc_id": did, "sha256": h, "bytes": tail["bytes"], "last_eof_offset": tail["last_eof_offset"],
                              "bytes_after_last_eof": tail["bytes_after_last_eof"]})
+        elif tail["class"] == pdf_completeness.UNDETERMINED:    # V3A-07: reported only; never treated as complete
+            undetermined.append({"doc_id": did, "sha256": h, "bytes": tail["bytes"], "follows": tail["follows"],
+                                 "last_eof_offset": tail["last_eof_offset"], "revision_ends": tail["revision_ends"]})
         if h in v7_shas and (did, h) not in eligible_c16:
             doc["status_axes"]["publication"] = {"value": "STAGED", "basis": "SG-1 (I-5): the copy is a Cycle 15 v7 candidate "
                                                  "original; it is not independently established and is never served on the v1 path"}
@@ -312,6 +317,9 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
         while len(json.dumps(d, sort_keys=True, ensure_ascii=False).encode()) > 950_000 and scale < 8:
             scale *= 2
             d = bs.derived_record(meta, h, text, pages_txt, phys, text_path, scale)
+        if tail["class"] == pdf_completeness.TRUNCATED:
+            # V3A-03: text of a copy truncated at source is never offered as a quotation (discovery only)
+            d["quoting_permitted"] = False
         docs.append(doc)
         derived.append(d)
         # already in the S1 cache: referenced by sha256 (not held in memory for the whole selection)
@@ -342,6 +350,7 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
            "completeness_flagged": sorted(flagged, key=lambda x: x["doc_id"]),
            "completeness_flagged_by_reason": dict(sorted(Counter(x["reason"] for x in flagged).items())),
            "pdf_trailing_data_not_flagged": sorted(trailing, key=lambda x: x["doc_id"]),
+           "pdf_completeness_undetermined_not_flagged": sorted(undetermined, key=lambda x: x["doc_id"]),
            "candidates": {"total": len(cands), "a2_outcomes": sum(x["candidate_type"] == "outcome" for x in cands),
                           "a5_graph_edges": sum(x["candidate_type"] == "graph_edge" for x in cands)},
            "research": {"a4_provision_versions": len(a4)},

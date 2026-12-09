@@ -70,12 +70,22 @@ def _pages(data: bytes):
 def test_complete_pdf_and_padding_are_not_flagged():
     base = _pdf()
     assert _pages(base) == 1
-    for data in (base, base + b"\r\n", base + b"\x00" * 4096, base + b" \n\t\x0c" * 600, _complete_update(base)):
+    for data in (base, base + b"\r\n", base + b"\x00" * 900, base + b" \n\t\x0c" * 200, base + b"% producer comment\n",
+                 _complete_update(base)):
         r = pc.classify(data)
         assert r["class"] == pc.COMPLETE_TAIL and r["follows"] is None, r
+        assert r["structure"]["final_xref"] == "VERIFIED" and r["structure"]["mupdf"]["result"] == "VERIFIED"
     assert pc.classify(_complete_update(base))["eof_markers"] == 2
-    # NUL padding pushes %%EOF out of the last 1,024 bytes: the window alone would call this truncated; the rule does not
-    assert pc.classify(base + b"\x00" * 4096)["eof_in_last_1024"] is False
+
+
+def test_padding_that_hides_startxref_from_readers_is_undetermined():
+    # V3A-07: padding that pushes startxref out of the 1,024-byte reader window makes MuPDF repair the file. That is not
+    # a verified tail, so the answer is UNDETERMINED (never COMPLETE_TAIL); it is not called truncated either.
+    base = _pdf()
+    for data in (base + b"\x00" * 4096, base + b" \n\t\x0c" * 600):
+        r = pc.classify(data)
+        assert r["class"] == pc.UNDETERMINED and r["follows"] == "MUPDF_REPAIRED_XREF", r
+        assert r["eof_in_last_1024"] is False
 
 
 def test_truncated_incremental_update_is_flagged_and_still_opens():
@@ -164,6 +174,7 @@ def test_fixture_originals_are_complete_and_nothing_is_flagged(converted):
     out, rep = converted["base"]
     assert rep["dropped"] == [] and rep["completeness_flagged"] == [] and rep["completeness_flagged_by_reason"] == {}
     assert rep["pdf_trailing_data_not_flagged"] == [] and rep["completeness_rule"] == pc.RULE
+    assert rep["pdf_completeness_undetermined_not_flagged"] == []
     assert {d["source_copy"]["completeness"] for d in _docs(out).values()} == {"NOT_CHECKED"}
 
 
@@ -222,3 +233,145 @@ def test_unopenable_pdf_is_still_dropped_not_flagged(mirror):
     assert _pages(cut) is None
     _, rep = _convert(_replace_original(files, old, cut), [r["doc_id"] for r in rows])
     assert rep["dropped"] == [{"doc_id": doc["doc_id"], "reason": "PDF_UNOPENABLE"}] and rep["completeness_flagged"] == []
+
+
+# ------------------------------------------------------------------------------------------------ V3A-07 (conservative rule)
+
+def _codex_valid() -> bytes:
+    """The independent assurance's synthetic valid PDF shape (one page drawing one Flate image twice; V3A-07)."""
+    import zlib
+    img = zlib.compress(b"\xff\x00\x00\x00\xff\x00\x00\x00\xff\xff\xff\xff")
+    stream = b"q 16 0 0 16 0 0 cm /Im0 Do Q q 8 0 0 8 24 0 cm /Im0 Do Q"
+    bodies = [b"<< /Type /Catalog /Pages 2 0 R >>", b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+              b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 40 40] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>",
+              b"<< /Type /XObject /Subtype /Image /Width 2 /Height 2 /BitsPerComponent 8 /ColorSpace /DeviceRGB /Filter /FlateDecode /Length "
+              + str(len(img)).encode() + b" >>\nstream\n" + img + b"\nendstream",
+              b"<< /Length " + str(len(stream)).encode() + b" >>\nstream\n" + stream + b"\nendstream"]
+    out, offsets = b"%PDF-1.4\n%\xb5\xb6\xb7\xb8\n", []
+    for i, body in enumerate(bodies, 1):
+        offsets.append(len(out))
+        out += f"{i} 0 obj\n".encode() + body + b"\nendobj\n"
+    x = len(out)
+    out += b"xref\n0 6\n0000000000 65535 f \n" + b"".join(f"{o:010d} 00000 n \n".encode() for o in offsets)
+    return out + b"trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + str(x).encode() + b"\n%%EOF\n"
+
+
+def test_codex_valid_pdf_is_complete_tail():
+    valid = _codex_valid()
+    assert _pages(valid) == 1
+    assert pc.classify(valid)["class"] == pc.COMPLETE_TAIL
+
+
+def test_codex_case_truncated_update_after_comment_is_truncated():
+    # was TRAILING_DATA: a comment before the cut update hid it from the tail rule
+    r = pc.classify(_codex_valid() + b"% first comment\n6 0 obj\n<< /Example")
+    assert r["class"] == pc.TRUNCATED and r["follows"] == "INDIRECT_OBJECT 6 0"
+
+
+def test_codex_case_eof_inside_unterminated_literal_is_not_complete():
+    # was COMPLETE_TAIL: the last %%EOF sits inside an unterminated string, not after startxref
+    data = _codex_valid() + b"6 0 obj\n(%%EOF"
+    r = pc.classify(data)
+    assert r["class"] != pc.COMPLETE_TAIL
+    assert r["class"] == pc.TRUNCATED and r["follows"] == "INDIRECT_OBJECT 6 0" and r["revision_ends"] == 1
+    assert r["last_eof_offset"] == len(data) - 5 and r["last_revision_end"] < r["last_eof_offset"]
+
+
+def test_codex_case_trailing_data_beginning_xref_is_undetermined():
+    # was TRUNCATED: `xref` followed by prose is not an xref section; the tail cannot be classified either way
+    r = pc.classify(_codex_valid() + b"xref optional sidecar metadata")
+    assert r["class"] == pc.UNDETERMINED and r["follows"] == "XREF_KEYWORD_NOT_PDF_SYNTAX"
+
+
+def test_codex_cases_all_still_open_in_pdfium():
+    # the three adverse files open in PDFium (Poppler in the assurance run): opening is not completeness evidence
+    v = _codex_valid()
+    for tail in (b"% first comment\n6 0 obj\n<< /Example", b"6 0 obj\n(%%EOF", b"xref optional sidecar metadata"):
+        assert _pages(v + tail) == 1
+
+
+def test_eof_markers_without_any_revision_end_are_undetermined():
+    base = _pdf()
+    no_startxref = base[:base.rfind(b"startxref")] + b"%%EOF\n"
+    r = pc.classify(no_startxref)
+    assert r["class"] == pc.UNDETERMINED and r["follows"] == "EOF_MARKER_WITHOUT_STARTXREF"
+
+
+def test_stray_eof_and_keyword_tails_are_not_complete():
+    base = _pdf()
+    assert pc.classify(base + b"%%EOF\n")["follows"] == "STRAY_EOF_MARKER"
+    assert pc.classify(base + b"trailer of the film")["class"] == pc.UNDETERMINED
+    assert pc.classify(base + b"startxref later")["class"] == pc.UNDETERMINED
+    assert pc.classify(base + b"startxref\n123\n")["class"] == pc.TRUNCATED
+
+
+def test_final_revision_that_does_not_verify_is_undetermined():
+    base = _pdf()
+    x = base.rfind(b"startxref")
+    off = int(base[x + 9:base.rfind(b"%%EOF")].strip())
+    # startxref names an offset that is not an xref section
+    bad_off = base[:x] + b"startxref\n%d\n%%%%EOF\n" % (off - 7)
+    r = pc.classify(bad_off)
+    assert r["class"] == pc.UNDETERMINED and r["follows"] == "STARTXREF_NOT_AT_XREF"
+    # an in-use xref entry that does not point to its object header
+    first = base.find(b"0000000000 65535 f \n") + 20
+    wrong = base[:first] + b"0000000001" + base[first + 10:]
+    r = pc.classify(wrong)
+    assert r["class"] == pc.UNDETERMINED and r["follows"] == "XREF_ENTRY_NOT_AT_OBJECT"
+    # trailer without /Root
+    assert pc.classify(base.replace(b"/Root 1 0 R", b"/Info 1 0 R"))["follows"] == "TRAILER_WITHOUT_ROOT"
+    # structure=False never yields COMPLETE_TAIL
+    assert pc.classify(base, structure=False)["class"] == pc.UNDETERMINED
+
+
+def _signed_complete(base: bytes, cover_delta: int = 0) -> bytes:
+    """`base` plus a complete incremental update holding a signature dictionary whose /ByteRange ends at the update's
+    %%EOF plus its EOL (shifted by cover_delta)."""
+    start = len(base)
+    upd = b"6 0 obj\n<</Type/Sig/Filter/Adobe.PPKLite/ByteRange[0 0000000010 0000000020 XXXXXXXXXX]/Contents<00>>>\nendobj\n"
+    x = start + len(upd)
+    prev = int(base[base.rfind(b"startxref") + 9:base.rfind(b"%%EOF")].strip())
+    out = base + upd + b"xref\n6 1\n%010d 00000 n \ntrailer\n<</Size 7/Root 1 0 R/Prev %d>>\nstartxref\n%d\n%%%%EOF\n" % (start, prev, x)
+    return out.replace(b"XXXXXXXXXX", b"%010d" % (len(out) - 20 + cover_delta))
+
+
+def test_signature_byterange_is_checked_against_revision_ends():
+    base = _pdf()
+    assert pc.classify(_signed_complete(base))["class"] == pc.COMPLETE_TAIL
+    r = pc.classify(_signed_complete(base, 500))
+    assert r["class"] == pc.TRUNCATED and r["follows"] == "SIGNATURE_BYTERANGE_BEYOND_FILE"
+    short = pc.classify(_signed_complete(base, -30))
+    assert short["class"] == pc.UNDETERMINED and short["follows"] == "SIGNATURE_BYTERANGE_NOT_AT_REVISION_END"
+    doc = {"source_copy": {}, "status_axes": {"source_integrity": {"value": "BYTE_VERIFIED", "recorded_at": None}}}
+    pc.mark_truncated(doc, r)
+    assert "ByteRange" in doc["status_axes"]["source_integrity"]["basis"]
+
+
+def test_mupdf_runtime_outside_the_accepted_pin_is_undetermined(monkeypatch):
+    monkeypatch.setattr(pc, "ACCEPTED_MUPDF", frozenset())
+    r = pc.classify(_pdf())
+    assert r["class"] == pc.UNDETERMINED and r["follows"] == "MUPDF_RUNTIME_NOT_ACCEPTED"
+
+
+def test_complete_tail_only_when_structure_verified_under_mutation():
+    # property over single-byte deletions and substitutions of a valid file: COMPLETE_TAIL only with verified structure
+    base = _codex_valid()
+    seen = set()
+    for i in range(0, len(base), max(1, len(base) // 60)):
+        for mutated in (base[:i] + base[i + 1:], base[:i] + b"#" + base[i + 1:]):
+            r = pc.classify(mutated)
+            seen.add(r["class"])
+            assert r["class"] in pc.CLASSES
+            if r["class"] == pc.COMPLETE_TAIL:
+                assert r["structure"]["final_xref"] == "VERIFIED" and r["structure"]["mupdf"]["result"] == "VERIFIED"
+    assert pc.UNDETERMINED in seen
+
+
+def test_truncated_derivative_is_not_quotable(converted):
+    # V3A-03 at build time: the derivative of a copy truncated at source carries quoting_permitted false
+    def der(out):
+        return {d["doc_id"]: d for d in (json.loads(x) for x in out["v1/data/derived_text.jsonl"].decode().splitlines() if x)}
+    mod, base = der(converted["mod"][0]), der(converted["base"][0])
+    did = converted["t"][0]
+    assert mod[did]["quoting_permitted"] is False and base[did]["quoting_permitted"] is True
+    assert all(mod[k]["quoting_permitted"] == base[k]["quoting_permitted"] for k in mod if k != did)

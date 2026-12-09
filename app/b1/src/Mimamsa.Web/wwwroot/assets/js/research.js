@@ -228,7 +228,8 @@ function renderResults() {
       h("a.rgroup-title", { href: shown[0].link, onclick: (e) => { e.preventDefault(); openFromHit(shown[0], false); } }, d.title || d.doc_id),
       h("div.rgroup-meta", h("span", typeLabel(d.type)), d.language === "hi" ? h("span", { lang: "en" }, "Hindi text") : null, h("span", d.court || d.issuer || "Issuer not recorded"), d.issue_date ? h("span", fmtDate(d.issue_date)) : null,
         d.neutral_citation ? h("span.mono", d.neutral_citation) : null, (d.case_numbers || []).slice(0, 2).map((c) => h("span.mono", c)), d.number && !d.neutral_citation ? h("span", d.number) : null,
-        d.candidate_outcomes ? h("span", candidateChip("Candidate outcomes are automated and not verified"), " outcomes") : null),
+        d.candidate_outcomes ? h("span", candidateChip("Candidate outcomes are automated and not verified"), " outcomes") : null,
+        incompleteSource(d) ? h("span.chip.chip-warning", { title: d.source_completeness.notice, "data-source-completeness": "INCOMPLETE_AT_SOURCE" }, "Incomplete at source: discovery only") : null),
       h("details.rgroup-prov", h("summary", { "aria-label": "Provenance" }, `${host(d.source_url)} · copy ${short(d.copy_sha256)} · ${statusLabel(d.corpus_status)}`),
         h("div", h("span", `Source ${host(d.source_url)}`), h("span.mono", `copy ${short(d.copy_sha256)}`),
           h("span", `retrieved ${fmtDate(d.retrieved_at) || "not recorded"}`), h("span", `corpus status: ${d.corpus_status} (display only)`))),
@@ -237,6 +238,7 @@ function renderResults() {
     for (const p of shown) {
       const i = idx++;
       const states = [];
+      if (p.discovery_only) states.push(chip("warning", "Discovery only", p.source_notice || "This copy is incomplete at source: do not quote it."));
       if (p.ocr) states.push(chip("warning", "OCR", "OCR text: for search only. Quote from the original page."));
       if (p.low_confidence) states.push(chip("warning", "Low OCR confidence"));
       const reason = p.tier === "identifier" ? chip("checked", "Identifier", p.reasons.join("; "))
@@ -244,7 +246,7 @@ function renderResults() {
         : p.tier === "document" ? chip("reason", "Document match", p.reasons.join("; "))
         : p.tier === "title" ? chip("reason", "Title match", p.reasons.join("; "))
         : p.tier === "mention" ? chip("reason", "Mention", p.reasons.join("; ")) : chip("reason", "Lexical", p.reasons.join("; "));
-      const row = h("div.hit", { role: "option", id: `hit-${i}`, "aria-selected": "false", "data-i": i, tabindex: "-1",
+      const row = h("div.hit", { role: "option", id: `hit-${i}`, "aria-selected": "false", "data-i": i, tabindex: "-1", "data-quotable": String(p.quotable !== false),
           onclick: () => { select(i); openFromHit(p, false); }, title: "Enter opens; O opens in a new tab; Space previews" },
         h("span.pg", p.page ? `p.${p.page}` : "", p.paragraph_label ? h("div", `¶${p.paragraph_label}`) : null),
         h("div", h("div.ex", p.truncated_start ? "… " : "", marked(p.snippet, p.highlights), p.truncated_end ? " …" : ""),
@@ -474,8 +476,16 @@ function docHeader(d, tab) {
   if (tab.notice) add(head, h("div.notice", { role: "status" }, h("span", tab.notice),
     tab.currentCopy ? h("button.btn.btn-small", { type: "button", onclick: () => openDocument({ docId: d.doc_id, page: 1, copy: null }, { newTab: true }) }, "Open current edition") : null));
   if (d.access_marking) add(head, h("div.notice", `Printed access marking: ${d.access_marking}`));
-  if (d.copy.completeness === "TRUNCATED_AT_SOURCE") add(head, h("div.notice", { role: "note" }, chip("warning", "Truncated at source"),
-    " This copy is incomplete as received from its source. Missing pages are not evidence that anything was decided or not decided; read a complete copy where one is held."));
+  if (incompleteSource(d)) {
+    const sc = d.source_completeness || {};
+    add(head, h("div.notice", { role: "note", "data-source-completeness": "INCOMPLETE_AT_SOURCE" }, chip("warning", "Incomplete at source: discovery only"),
+      " ", sc.notice || "This copy is incomplete as received from its source. Do not quote it or infer from it what the whole document decides.",
+      (sc.complete_copies || []).map((c) => h("div.copy-link", { "data-copy-link": c.link_id },
+        h("span", "A complete copy of the same work is held: "), h("strong", c.title || c.doc_id), " ", h("span.mono", `copy ${c.copy}`), " ",
+        h("button.btn.btn-small", { type: "button", title: c.label, onclick: () => openDocument({ docId: c.doc_id, page: 1, copy: null }, { newTab: true }) }, "Open complete copy"),
+        h("div.muted", c.label)))));
+  }
+  if (d.outcomes_withheld && !(tab.copy && tab.copy !== d.copy.sha256)) add(head, h("div.notice", { role: "note" }, chip("warning", "Outcomes withheld"), " ", d.outcomes_withheld_notice));
   if (d.outcomes?.length && !(tab.copy && tab.copy !== d.copy.sha256)) {
     const strip = h("div.proceedings", { "aria-label": "Proceedings and candidate outcomes" }, h("span.label.muted", "Candidate outcomes (A2 extractor V4):"));
     for (const o of d.outcomes.slice(0, 6)) {
@@ -489,6 +499,11 @@ function docHeader(d, tab) {
     add(head, strip);
   }
   return head;
+}
+
+/** V3A-03: the copy is incomplete at source (server projection; the raw completeness field is only a fallback). */
+function incompleteSource(d) {
+  return d?.source_completeness ? d.source_completeness.state === "INCOMPLETE_AT_SOURCE" : d?.copy?.completeness === "TRUNCATED_AT_SOURCE";
 }
 
 function candidatePopover(c) {
@@ -611,9 +626,17 @@ async function showText(tab, vw) {
   clear(vw);
   const box = h("article.textview", { "aria-label": "Extracted text with page markers" });
   add(vw, box);
+  // V3A-03: text selected from a copy incomplete at source leaves the page labelled as discovery text, not a quotation
+  if (incompleteSource(tab.doc)) box.addEventListener("copy", (e) => {
+    const sel = String(window.getSelection() || "");
+    if (!sel || !e.clipboardData) return;
+    e.preventDefault();
+    e.clipboardData.setData("text/plain", `${sel}\n[Copied from ${tab.doc.title || tab.docId}: held copy incomplete at source; discovery only, not a quotation]`);
+  });
   const from = Math.max(1, tab.page - 2), to = Math.min(tab.doc.copy.page_count, tab.page + 12);
   add(box, h("p.muted", { style: "font-family:var(--font-ui);font-size:13px" }, "Extracted text (automated, not verified). Page markers are physical pages of the original. ",
-    tab.doc.quoting_permitted ? "" : "This text includes OCR: for search only; quote from the original page."));
+    tab.doc.quoting_permitted ? "" : incompleteSource(tab.doc) ? "This copy is incomplete at source: its text is for discovery only and is not offered as a quotation."
+      : "This text includes OCR: for search only; quote from the original page."));
   const rel = tab.doc.text_reliability;
   if (rel?.label) add(box, h("div.notice.text-unreliable", { role: "note", "data-text-reliability": rel.state }, chip("warning", rel.label),
     ` ${rel.state === "unreliable" ? "The extracted text of this copy is not reliable and is not used for search. Read the original page." : "Some passages of the extracted text are not reliable. Read the original page."} `,
@@ -703,7 +726,7 @@ export async function copyCitation(internal) {
     const c = await api(`/api/documents/${encodeURIComponent(tab.docId)}/citation?page=${tab.page}${para ? `&para=${encodeURIComponent(para)}` : ""}`);
     const text = internal ? c.internal_reference : c.legal;
     const ok = await copyText(text);
-    toast(ok ? `${internal ? "Internal reference" : "Legal citation"} copied${c.ocr_note && !internal ? ". " + c.ocr_note : ""}` : "Copy was blocked by the browser");
+    toast(ok ? `${internal ? "Internal reference" : "Legal citation"} copied${c.completeness_note ? ". " + c.completeness_note : c.ocr_note && !internal ? ". " + c.ocr_note : ""}` : "Copy was blocked by the browser");
     window.__mimamsaLastCopy = text;
   } catch (e) { toast(e.message); }
 }
