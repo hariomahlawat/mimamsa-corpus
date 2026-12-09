@@ -9,9 +9,7 @@ copy of it.
 """
 from __future__ import annotations
 
-import importlib
 import json
-import pkgutil
 import shutil
 import subprocess
 import sys
@@ -326,25 +324,61 @@ def _included(inv: list[dict]) -> set[str]:
 
 def test_python_import_closure_of_the_build_is_covered():
     """Enumeration method (Python): import every mimamsa_kbuild / mimamsa_importer / mimamsa_contract module and the S2
-    conversion module; every repository file loaded (outside tests) must be an included input."""
-    import mimamsa_contract
-    import mimamsa_importer
-    import mimamsa_kbuild
-    for m in pkgutil.iter_modules(mimamsa_kbuild.__path__):
-        if m.name != "__main__":
-            importlib.import_module("mimamsa_kbuild." + m.name)
-    for pkg in (mimamsa_importer, mimamsa_contract):
-        for m in pkgutil.walk_packages(pkg.__path__, pkg.__name__ + "."):
-            importlib.import_module(m.name)
-    real_corpus._build_sample()
-    repo = REPO.resolve()
-    loaded = set()
-    for mod in list(sys.modules.values()):
-        f = getattr(mod, "__file__", None)
-        if f and Path(f).resolve().is_relative_to(repo) and "tests" not in Path(f).resolve().relative_to(repo).parts:
-            loaded.add(Path(f).resolve().relative_to(repo).as_posix())
+    conversion module; every repository file loaded (outside tests) must be an included input.
+
+    Run in a fresh interpreter (replacement r1): in the shared pytest process, test modules collected earlier
+    (test_s4_delta, test_s4_integration_media) import restore drivers from app/b1/build at module level, which put
+    files that no build stage loads into sys.modules and made the result depend on which tests were collected."""
+    script = (
+        "import importlib, json, pkgutil, sys\n"
+        "from pathlib import Path\n"
+        f"sys.path.insert(0, {str(REPO / 'app' / 'kbuild')!r})\n"
+        "import mimamsa_kbuild, mimamsa_importer, mimamsa_contract\n"
+        "for m in pkgutil.iter_modules(mimamsa_kbuild.__path__):\n"
+        "    if m.name != '__main__':\n"
+        "        importlib.import_module('mimamsa_kbuild.' + m.name)\n"
+        "for pkg in (mimamsa_importer, mimamsa_contract):\n"
+        "    for m in pkgutil.walk_packages(pkg.__path__, pkg.__name__ + '.'):\n"
+        "        importlib.import_module(m.name)\n"
+        "from mimamsa_kbuild import real_corpus\n"
+        "real_corpus._build_sample()\n"
+        f"repo = Path({str(REPO.resolve())!r})\n"
+        "loaded = set()\n"
+        "for mod in list(sys.modules.values()):\n"
+        "    f = getattr(mod, '__file__', None)\n"
+        "    if f and Path(f).resolve().is_relative_to(repo) and 'tests' not in Path(f).resolve().relative_to(repo).parts:\n"
+        "        loaded.add(Path(f).resolve().relative_to(repo).as_posix())\n"
+        "print(json.dumps(sorted(loaded)))\n")
+    out = subprocess.run([sys.executable, "-I", "-B", "-c", script], capture_output=True, text=True, timeout=600)
+    assert out.returncode == 0, out.stderr[-2000:]
+    loaded = set(json.loads(out.stdout.strip().splitlines()[-1]))
     assert "app/b1/build/build_sample.py" in loaded and "scripts/restricted_material.py" in loaded
     assert loaded - _included(build_inputs.code_inventory(REPO)) == set()
+
+
+def test_deferred_release_gate_imports_are_covered():
+    """The V3A-05 gate is imported inside the S8 stage function (stages.py adds tools/legal_audit to sys.path and
+    imports miml_release_gate), so the module-level closure above cannot see it. Every module the gate imports, and the
+    committed pin it reads, must be an included input."""
+    import ast
+    inc = _included(build_inputs.code_inventory(REPO))
+    src = (REPO / "app/kbuild/mimamsa_kbuild/stages.py").read_text(encoding="utf-8")
+    assert '"legal_audit"' in src and "import miml_release_gate" in src
+    tools = REPO / "tools" / "legal_audit"
+    todo, seen = ["miml_release_gate"], set()
+    while todo:
+        name = todo.pop()
+        if name in seen or not (tools / f"{name}.py").is_file():
+            continue
+        seen.add(name)
+        for node in ast.walk(ast.parse((tools / f"{name}.py").read_text(encoding="utf-8"))):
+            if isinstance(node, ast.Import):
+                todo += [a.name.split(".")[0] for a in node.names]
+            elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
+                todo.append(node.module.split(".")[0])
+    assert {"miml_release_gate", "miml_disclosure_check", "miml_index_pin"} <= seen
+    assert {f"tools/legal_audit/{n}.py" for n in seen} - inc == set()
+    assert "config/miml/index_pins.json" in inc
 
 
 @pytest.mark.skipif(shutil.which("dotnet") is None, reason=".NET SDK not available")
