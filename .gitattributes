@@ -9,3 +9,7 @@ app/kbuild/specs/*.sample.json -text
 # V3-C1 rule records: the committed manifest pins each file's SHA-256, so bytes must not change with the platform.
 legal_knowledge/audit_work/V3-C1/records/** -text
 legal_knowledge/audit_work/V3-C1/RULE_RECORDS_MANIFEST.csv -text
+
+# V3A-09 C3 frozen snapshot and regenerated dispositions: pinned by SHA-256, so bytes must not change with the platform.
+legal_knowledge/audit_work/V3-C3/RECONCILE/*.json -text
+legal_knowledge/audit_work/V3-C3/RECONCILE/*.sha256 -text
