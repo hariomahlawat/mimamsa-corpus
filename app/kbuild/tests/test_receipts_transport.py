@@ -236,6 +236,181 @@ def test_plan_pins_are_checked_against_the_spec():
     assert rt.transport_issues([dict(good, archive_sha256="A" * 64)], spec)
 
 
+# ------------------------------------------------------------------------------------------------ V3A-15 envelope
+
+def _gnu(recs) -> bytes:
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w", format=tarfile.GNU_FORMAT) as tf:
+        for n in sorted(recs):
+            ti = tarfile.TarInfo(n)
+            ti.size, ti.mode, ti.uid, ti.gid, ti.uname, ti.gname, ti.mtime = len(recs[n]), 0o644, 0, 0, "", "", 0
+            tf.addfile(ti, io.BytesIO(recs[n]))
+    return buf.getvalue()
+
+
+def _member_end(tar: bytes) -> int:
+    """Byte offset just after the last member's padded data (where the end-of-archive blocks start)."""
+    off = 0
+    while tar[off:off + 512] != bytes(512):
+        size = int(tar[off + 124:off + 136].rstrip(b"\0 ") or b"0", 8)
+        off += 512 + -(-size // 512) * 512
+    return off
+
+
+def _rechecksum(hdr: bytearray) -> bytes:
+    hdr[148:156] = b" " * 8
+    hdr[148:156] = b"%06o\0 " % sum(hdr)
+    return bytes(hdr)
+
+
+def _patch_header(tar: bytes, edit) -> bytes:
+    hdr = bytearray(tar[:512])
+    edit(hdr)
+    return _rechecksum(hdr) + tar[512:]
+
+
+def codex_adverse_cases(recs) -> dict[str, bytes]:
+    """Codex V3A-15: a correctly named, correctly hashed member and its expected list, with (a) the end-of-archive
+    records truncated, (b) non-archive bytes appended after the terminator, (c) the ordinary header re-encoded in GNU
+    format. Each is readable by tarfile and yields exactly the right receipts, so with a matching pin the base
+    reader accepted all three."""
+    full = archive(recs)
+    end = _member_end(full)
+    return {"truncated_eoa": full[:end], "truncated_eoa_one_block": full[:end + 512],
+            "trailing_bytes": full + b"NOT-AN-ARCHIVE" + bytes(512 - 14), "gnu_header": _gnu(recs)}
+
+
+ENVELOPE_EXPECT = {"truncated_eoa": "TAR_ENVELOPE_END_OF_ARCHIVE", "truncated_eoa_one_block": "TAR_ENVELOPE_END_OF_ARCHIVE",
+                   "trailing_bytes": "TAR_ENVELOPE_TRAILING_BYTES", "gnu_header": "TAR_ENVELOPE_MAGIC"}
+
+
+def test_codex_adverse_cases_refuse_with_a_matching_pin(tmp_path):
+    recs = receipts(1)
+    expected = rt.parse_receipt_list(receipt_list(recs), BASE)
+    for k, tar in codex_adverse_cases(recs).items():
+        # the members alone are right: the lenient tarfile reader yields exactly the listed receipt
+        with tarfile.open(fileobj=io.BytesIO(tar), mode="r:") as tf:
+            assert {ti.name: tf.extractfile(ti).read() for ti in tf} == recs, k
+        with pytest.raises(BuildRefused) as e:
+            rt.read_archive(tar, expected, sha(tar))                       # matching pin
+        assert e.value.code == rt.CODE and e.value.details[0]["reason"] == ENVELOPE_EXPECT[k], k
+        files, pin = _base_files(recs, tar=tar)                            # and through S1
+        assert _refused(tmp_path / k, files, pin).details[0]["reason"] == ENVELOPE_EXPECT[k]
+
+
+def test_envelope_reason_codes():
+    recs = receipts(3)
+    good = archive(recs)
+    first_end = 512 + -(-len(recs[sorted(recs)[0]]) // 512) * 512
+    n0 = len(recs[sorted(recs)[0]])
+
+    def link(t, name="registers/receipts/" + "a" * 64 + ".json"):
+        ti = tarfile.TarInfo(name)
+        ti.type, ti.linkname = t, "x"
+        return archive(recs, extra=[(ti, None)])
+
+    def bad_padding():
+        b = bytearray(good)
+        b[512 + n0] = 0x41                                                 # a byte in the first member's padding
+        return bytes(b)
+    cases = {
+        "TAR_ENVELOPE_SIZE": good + b"x",
+        "TAR_ENVELOPE_TRUNCATED": good[:first_end - 512],
+        "TAR_ENVELOPE_MAGIC": _patch_header(good, lambda h: h.__setitem__(slice(263, 265), b"01")),
+        "TAR_ENVELOPE_CHECKSUM": good[:148] + b"0000000\0" + good[156:],
+        "TAR_ENVELOPE_EXTENSION": _patch_header(good, lambda h: h.__setitem__(156, ord("x"))),
+        "TAR_ENVELOPE_LINK_OR_DEVICE": link(tarfile.LNKTYPE),
+        "TAR_ENVELOPE_NON_REGULAR": link(tarfile.DIRTYPE),
+        "TAR_ENVELOPE_UNSAFE_PATH": _patch_header(good, lambda h: h.__setitem__(slice(0, 4), b"/reg")),
+        "TAR_ENVELOPE_DUPLICATE": archive(recs, order=sorted(recs) + [sorted(recs)[0]]),
+        "TAR_ENVELOPE_HEADER_FIELD": _patch_header(good, lambda h: h.__setitem__(slice(157, 158), b"y")),
+        "TAR_ENVELOPE_PADDING": bad_padding(),
+        "TAR_ENVELOPE_TRAILING_BYTES": good + bytes(10240),
+        "TAR_ENVELOPE_RECORD_PADDING": good[:_member_end(good) + 1024],
+        "TAR_ENVELOPE_NOT_CANONICAL": archive(recs, meta={"mtime": 1}),
+        "TAR_ENVELOPE_EMPTY": bytes(10240),
+        "TAR_ENVELOPE_END_OF_ARCHIVE": good[:_member_end(good)],
+    }
+    for k in (tarfile.SYMTYPE, tarfile.CHRTYPE, tarfile.BLKTYPE, tarfile.FIFOTYPE):
+        assert rt.tar_envelope_reason(link(k))[0] == "TAR_ENVELOPE_LINK_OR_DEVICE"
+    unsafe = tarfile.TarInfo("../registers/receipts/" + "b" * 64 + ".json")
+    unsafe.size = 1
+    assert rt.tar_envelope_reason(archive(recs, extra=[(unsafe, b"x")]))[0] == "TAR_ENVELOPE_UNSAFE_PATH"
+    assert set(cases) == set(rt.ENVELOPE_REASONS)                         # every reason code is exercised
+    for want, tar in cases.items():
+        assert rt.tar_envelope_reason(tar)[0] == want, want
+        with pytest.raises(BuildRefused) as e:
+            rt.check_envelope(tar)
+        assert e.value.code == rt.CODE and e.value.details[0]["reason"] == want
+
+
+def test_canonical_archive_passes_and_equals_the_producer_build():
+    recs = receipts(25)
+    tar = archive(recs)
+    reason, _d, members = rt.tar_envelope_reason(tar)
+    assert reason is None and dict(members) == recs
+    assert rt.canonical_archive(sorted(recs.items())) == tar
+    spec = importlib.util.spec_from_file_location("hf_receipts_transport_audit", AUDIT / "hf_receipts_transport.py")
+    audit = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(audit)
+    assert audit.build_archive(recs) == tar                               # the producer builds the canonical bytes
+    # one member whose data is an exact multiple of 512 (no padding) and one larger than a record
+    big = {f"registers/receipts/{sha(b)}.json": b for b in (b"a" * 512, b"b" * 30000)}
+    assert rt.tar_envelope_reason(archive(big))[0] is None
+    # the producer's reader refuses the Codex cases too
+    for k, bad in codex_adverse_cases(receipts(1)).items():
+        with pytest.raises(audit.TransportError, match=ENVELOPE_EXPECT[k]):
+            audit.read_archive(bad, {n: sha(b) for n, b in receipts(1).items()}, sha(bad))
+
+
+def test_admit_archive_new_pin(tmp_path):
+    recs = receipts(4)
+    tar, lst = archive(recs), receipt_list(recs)
+    man = {"record_kind": "v3_streamA_hf_receipts_transport", "contract_unchanged": True, "corpus_generation_id": GID,
+           "generation_dir": BASE, "archive_sha256": sha(tar), "archive_bytes": len(tar), "receipt_count": len(recs),
+           "receipt_list_sha256": sha(lst)}
+    assert rt.admit_archive(tar, man, lst)["admitted"] is True
+    for k, bad in codex_adverse_cases(recs).items():
+        with pytest.raises(BuildRefused) as e:
+            rt.admit_archive(bad, dict(man, archive_sha256=sha(bad), archive_bytes=len(bad)), lst)
+        assert e.value.details[0]["reason"] == ENVELOPE_EXPECT[k]
+    with pytest.raises(BuildRefused):
+        rt.admit_archive(tar, dict(man, archive_bytes=len(tar) + 512), lst)
+    with pytest.raises(BuildRefused):
+        rt.admit_archive(tar, dict(man, receipt_count=5), lst)
+    # CLI: exit 0 on the canonical archive, 2 on a refused one
+    mp, lp, ap = tmp_path / "m.json", tmp_path / "l.tsv", tmp_path / "a.tar"
+    mp.write_text(json.dumps(man), encoding="utf-8")
+    lp.write_bytes(lst)
+    ap.write_bytes(tar)
+    assert rt.main(["admit", "--manifest", str(mp), "--receipt-list", str(lp), "--archive", str(ap)]) == 0
+    ap.write_bytes(tar + bytes(10240))
+    mp.write_text(json.dumps(dict(man, archive_sha256=sha(tar + bytes(10240)), archive_bytes=len(tar) + 10240)), encoding="utf-8")
+    assert rt.main(["admit", "--manifest", str(mp), "--receipt-list", str(lp), "--archive", str(ap)]) == 2
+
+
+# Existing pinned archives (read-only, optional local copies; never re-pinned or altered). Each entry: the git-held
+# transport manifest and receipt list, and an env var naming a local copy of the archive bytes (v3a falls back to the
+# same default as the differential test below).
+PINNED = {
+    "v3a_2026-12-07": ("P2/HF_TRANSPORT_v3a_2026-12-07.json", "P2/HF_TRANSPORT_RECEIPTS_v3a_2026-12-07.tsv", "MIMAMSA_RECEIPTS_TAR"),
+    "wp2_2026-12-07": ("WP2/HF_TRANSPORT_wp2_2026-12-07.json", "WP2/HF_TRANSPORT_RECEIPTS_wp2_2026-12-07.tsv", "MIMAMSA_RECEIPTS_TAR_WP2"),
+}
+
+
+@pytest.mark.parametrize("batch", sorted(PINNED))
+def test_existing_pinned_archives_pass_admission(batch):
+    m, l, env = PINNED[batch]
+    tar = Path(os.environ[env]) if os.environ.get(env) else (REAL_TAR if batch.startswith("v3a") else None)
+    if tar is None or not tar.is_file():
+        pytest.skip(f"{batch} archive not present locally")
+    root = REPO / "legal_knowledge/audit_work/V3-STREAM-A"
+    man = json.loads((root / m).read_text(encoding="utf-8"))
+    lst = (root / l).read_bytes().replace(b"\r\n", b"\n")
+    out = rt.admit_archive(tar.read_bytes(), man, lst)
+    assert out["admitted"] and out["receipts"] == man["receipt_count"]
+
+
 # ------------------------------------------------------------------------------------------------ manifest additions
 
 def test_manifest_additions_merge_strictly():

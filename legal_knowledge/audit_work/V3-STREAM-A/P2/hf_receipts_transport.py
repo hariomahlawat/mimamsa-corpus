@@ -42,6 +42,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import hf_branch_write as hbw  # noqa: E402
 
+_KBUILD = HERE.parents[3] / "app" / "kbuild"
+if str(_KBUILD) not in sys.path:
+    sys.path.insert(0, str(_KBUILD))
+from mimamsa_kbuild.receipts_transport import tar_envelope_reason  # noqa: E402  (V3A-15 envelope verifier)
+
 RECEIPT_NAME = re.compile(r"registers/receipts/([0-9a-f]{64})\.json")
 TRANSPORT_ROOT = "legal_knowledge/producer_generations_transport/"
 FORMAT = ("POSIX ustar, uncompressed; one regular-file member per receipt sorted by name; member name = canonical "
@@ -119,6 +124,11 @@ def read_archive(archive: bytes, expected: dict[str, str], archive_sha256: str |
     missing = sorted(set(expected) - set(out))
     if missing:
         raise TransportError(f"{len(missing)} receipts missing from the archive (first: {missing[0]})")
+    # V3A-15: the member checks above cannot see the envelope (tarfile accepts a missing terminator, trailing bytes,
+    # GNU headers); the canonical ustar verifier shared with kbuild runs last, so the member-level reasons stay specific
+    reason, detail, _members = tar_envelope_reason(archive)
+    if reason is not None:
+        raise TransportError(f"{reason}: {detail}")
     return out
 
 
