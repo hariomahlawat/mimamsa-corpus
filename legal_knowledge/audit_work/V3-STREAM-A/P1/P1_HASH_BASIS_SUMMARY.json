@@ -1,0 +1,65 @@
+{
+ "binaries": 8476,
+ "by_basis": {
+  "EXACT_LFS_SHA256_AT_PIN": 3203,
+  "LOCAL_PRODUCER_EXACT_BYTES": 1964,
+  "PIN_BLOB_LEDGER_VERIFIED": 2402,
+  "UNVERIFIED_PATH_CLAIM": 907
+ },
+ "by_basis_and_outcome": {
+  "EXACT_LFS_SHA256_AT_PIN | HELD_ACCESS_MARKING_REVIEW": 3,
+  "EXACT_LFS_SHA256_AT_PIN | HELD_PENDING_HOLD_REASON_REVIEW": 1,
+  "EXACT_LFS_SHA256_AT_PIN | MKR1_EXCLUDED_SOURCE_DEFECT": 7,
+  "EXACT_LFS_SHA256_AT_PIN | MKR1_SERVED": 2378,
+  "EXACT_LFS_SHA256_AT_PIN | MKR1_SERVED_NO_LEXICAL_PASSAGES": 5,
+  "EXACT_LFS_SHA256_AT_PIN | MKR2_ADMISSION_CANDIDATE": 790,
+  "EXACT_LFS_SHA256_AT_PIN | PENDING_IDENTITY_RELEVANCE_RENDITION_LINK": 12,
+  "EXACT_LFS_SHA256_AT_PIN | RELEVANCE_REVIEW_REQUIRED": 7,
+  "LOCAL_PRODUCER_EXACT_BYTES | LOCAL_HELD": 143,
+  "LOCAL_PRODUCER_EXACT_BYTES | LOCAL_IDENTITY_UNRESOLVED": 698,
+  "LOCAL_PRODUCER_EXACT_BYTES | LOCAL_NEW_DOCUMENT": 932,
+  "LOCAL_PRODUCER_EXACT_BYTES | LOCAL_NON_RELEVANT": 159,
+  "LOCAL_PRODUCER_EXACT_BYTES | LOCAL_RELEVANCE_UNRESOLVED": 32,
+  "PIN_BLOB_LEDGER_VERIFIED | MKR1_EXCLUDED_SOURCE_DEFECT": 5,
+  "PIN_BLOB_LEDGER_VERIFIED | MKR1_SERVED": 1612,
+  "PIN_BLOB_LEDGER_VERIFIED | MKR2_ADMISSION_CANDIDATE": 785,
+  "UNVERIFIED_PATH_CLAIM | MKR2_ADMISSION_CANDIDATE": 902,
+  "UNVERIFIED_PATH_CLAIM | PENDING_IDENTITY_RELEVANCE_RENDITION_LINK": 5
+ },
+ "canonical_tree_revision": "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9",
+ "inputs": {
+  "binary_register_sha256": "998ca687966423b9b73820081b27b83fec83193f54309e5a60b2e3d99e056987",
+  "ledgers_sha256": [
+   "2e612fc7a345090d486a4b2221bbfe21fb53598039c196c9b14b8ad73b036d64",
+   "cbfb3f5d0a101ce70970f925ddba1f3ac068585177991dae0cce3b4c32437f5a"
+  ],
+  "local_inventory_checked": true,
+  "local_rehash": false,
+  "observation_register_sha256": "7c0140d8902eef11c023be7c14263639b9068ba3aaa3c9f0c22e3a2ac2b47955"
+ },
+ "not_decided_here": "admission, legal identity, work identity; the P1 registers are unchanged by this tool",
+ "not_verified": 907,
+ "observations_checked": 8477,
+ "omitted_by_source_path_constraint": {
+  "byte_verified_legacy_originals_not_in_p1_by_area": {
+   "data/raw/hc": 12,
+   "data/raw/indiacode": 21
+  },
+  "lfs_objects_outside_pinned_namespaces_not_in_p1_by_area": {
+   "legal_knowledge/judgment_originals": 5,
+   "legal_knowledge/judgment_sources": 1,
+   "legal_knowledge/manual_sources": 8,
+   "reports/relevance.csv": 1
+  },
+  "note": "Recorded for scope disposition; no admission, relevance or identity decision is made here."
+ },
+ "outputs": {
+  "P1_HASH_BASIS.jsonl": {
+   "bytes": 2093496,
+   "rows": 8476,
+   "sha256": "f5c341fb167301a3c9e5960fa252cc6d40c87d3717d92230ea7bc201c4e81ffa"
+  }
+ },
+ "schema": "mimamsa.v3.streamA.p1-hash-basis/1",
+ "verified_exact_bytes": 7569
+}

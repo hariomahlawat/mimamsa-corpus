@@ -13,3 +13,23 @@ legal_knowledge/audit_work/V3-C1/RULE_RECORDS_MANIFEST.csv -text
 # V3A-09 C3 frozen snapshot and regenerated dispositions: pinned by SHA-256, so bytes must not change with the platform.
 legal_knowledge/audit_work/V3-C3/RECONCILE/*.json -text
 legal_knowledge/audit_work/V3-C3/RECONCILE/*.sha256 -text
+
+# V3A-11 (H-G1 inventory): every hash-pinned register class holds its committed LF bytes on every checkout, because the
+# P1 builder, independent reruns and route B generations hash these exact bytes (a core.autocrlf=true checkout made all
+# four P1 --check comparisons fail). Covers the P1 outputs and P1 repo-held inputs, the route B producer input registers
+# (the same paths as the D-5 rule of 43b6c75a, which is not in this branch's base), the legacy path ledger, and the
+# committed nomenclature and work-identity aggregates. Checked by P1/test_p1_inventory.py (LineEndingPins).
+legal_knowledge/audit_work/V3-STREAM-A/P1/*.jsonl -text
+legal_knowledge/audit_work/V3-STREAM-A/P1/*.json -text
+legal_knowledge/audit_work/V3-STREAM-A/SA_F1_DRAFT_DISPOSITIONS.json -text
+app/b1/evidence/c16_mkr1/OUTCOME_REGISTER.json -text
+legal_knowledge/audit_work/C13-A7-ACQUISITION/acquisition/ACQUISITION_MANIFEST_C13.csv -text
+legal_knowledge/audit_work/V3-STREAM-A/P2/RELEVANCE_DECISIONS.jsonl -text
+legal_knowledge/audit_work/V3-STREAM-A/P2/DECORATIVE_IMAGES.json -text
+legal_knowledge/audit_work/V3-STREAM-A/P2/IMAGE_OCR_REGISTER.jsonl -text
+legal_knowledge/audit_work/V3-STREAM-A/P2/IMAGE_OCR_SUMMARY.json -text
+legal_knowledge/audit_work/V3-STREAM-A/P2/PAGE_OCR_REGISTER.jsonl -text
+legal_knowledge/audit_work/V3-STREAM-A/P2/PAGE_OCR_SUMMARY.json -text
+legal_knowledge/audit_work/V3-STREAM-A/P2/LEGACY_PATH_RECONCILIATION.jsonl -text
+legal_knowledge/audit_work/V3-STREAM-A/P2/LEGACY_PATH_RECONCILIATION.json -text
+legal_knowledge/audit_work/V3-STREAM-A/P2/nomenclature/*.json -text

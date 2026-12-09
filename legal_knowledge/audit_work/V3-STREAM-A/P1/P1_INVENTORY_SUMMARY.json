@@ -40,14 +40,14 @@
  },
  "inputs": {
   "access_screening_r2_sha256": "cea5f92264ec93f4f5dbcebe80c6730369dadcea4de9edb80b93103c6c7c4d43",
-  "c13_acquisition_manifest_sha256": "0d296b1c0a6c61fd8a15af2b54b31ec5af1033e231ea10127bf7350c1f4afdea",
+  "c13_acquisition_manifest_sha256": "5614422df54b35a58e60c0566fce44e8ec5dca9927692fca1fe4363defd044f6",
   "canonical_tree_cache_sha256": "c79ee8dbe4d9746874c666e91794dffd4b6f513c45f3e5a465d8cd25158ff6fa",
   "canonical_tree_revision": "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9",
   "handover_manifest_sha256": "a9567b957e0508b738d749eb1f7a7f9d97cd7acd27e34aa1520a595899fcd36f",
   "legal_identity_assessment_28nov_sha256": "24b86b2deb38ca4067fa2a337dc7d9a1008a5ff05e8b0bc1757201a30cbcc1a0",
   "local_inventory_27nov_sha256": "2e291670dbf16f1d1fa34cd65900276cd230d39e0d1515cc2e9efe21bba43415",
-  "mkr1_outcome_register_sha256": "d7696dfb04851570667b54f41be57d9aada34308f429a4d7dd9130605b12036e",
-  "sa_f1_draft_sha256": "ed55a6fa5dbcd41c23cbf9d8583d9d77b89ab9842c95c7053ea8c28e977bce6b"
+  "mkr1_outcome_register_sha256": "22e507763709e1d049115f2042f1e45df8df431c1297af0ec0cb90b934b4d786",
+  "sa_f1_draft_sha256": "f4b8923c6671f9614d6081898f90e6ef307d11f2c94f77ddcb59a87e1e23caeb"
  },
  "local_sa_f2": {
   "criterion_failures": {},
