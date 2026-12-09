@@ -43,8 +43,8 @@ public static partial class Api
             ? new { kind = pr.Kind, number = pr.Number, found = true, doc_id = (string?)r!.DocId, copy = (string?)vd.CopySha[..12], instrument = (string?)r.Instrument, heading = r.Heading, page = r.Page,
                     passage_id = r.PassageId, omitted_as_printed = r.Omitted,
                     // Codex review of PR #75: OCR text (QuotingPermitted=false) is never shown as a printed excerpt
-                    excerpt = vd.QuotingPermitted ? r.Excerpt : null,
-                    excerpt_notice = vd.QuotingPermitted || r.Excerpt is null ? null : "This text includes OCR: read the provision on the original page.",
+                    excerpt = vd.QuotableText ? r.Excerpt : null,
+                    excerpt_notice = vd.QuotableText || r.Excerpt is null ? null : "This text includes OCR: read the provision on the original page.",
                     link = (string?)$"/s/{r.DocId}/{Uri.EscapeDataString(pr.Number)}" }
             : new { kind = pr.Kind, number = pr.Number, found = false, doc_id = (string?)null, copy = (string?)null, instrument = (string?)null, heading = (string?)null, page = (int?)null,
                     passage_id = (string?)null, omitted_as_printed = false, excerpt = (string?)null, excerpt_notice = (string?)null, link = (string?)null };
@@ -102,7 +102,7 @@ public static partial class Api
             var passage = res.State == "CITED_COPY_ELIGIBLE" ? d.Passages.FirstOrDefault(x => x.PassageId == pid && x.Page == page) : null;
             if (passage is null) { b["quote_available"] = false; b["quote_notice"] = "The quoted passage is not available for this copy."; }
             // C15 security review M1: OCR text (QuotingPermitted=false) is for search only and is never exported as a quotation.
-            else if (!d.QuotingPermitted) { b["quote_available"] = false; b["quote_notice"] = "This text includes OCR: quote from the original page."; }
+            else if (!d.QuotableText) { b["quote_available"] = false; b["quote_notice"] = "This text includes OCR: quote from the original page."; }
             else { b["quote_available"] = true; b["quote"] = passage.Text.Length > 1500 ? passage.Text[..1500] + "…" : passage.Text; }
         }
         return b;

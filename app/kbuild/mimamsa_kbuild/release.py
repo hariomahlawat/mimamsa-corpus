@@ -74,6 +74,39 @@ def c16_derivative_needs(identities: list[dict], admissions: list[dict]) -> set[
     return out
 
 
+G06_GATE = "G06_TEXT_DERIVATIVE_VERIFIED"
+G06_UNBOUND_REASON = "SERVED_TEXT_NOT_G06_BOUND"
+
+
+def g06_bound_derivative(admission: dict) -> str | None:
+    """sha256 of the derivative the admission's G06 receipt verified (None when G06 names none)."""
+    g6 = next((g for g in admission.get("gates") or [] if g.get("gate_id") == G06_GATE), None)
+    d = ((g6 or {}).get("receipt") or {}).get("derivative_sha256")
+    return d if isinstance(d, str) else None
+
+
+def g06_binding(derived_text: list[dict], admissions: list[dict]) -> dict:
+    """V3A-02 (build side of D-3 IR-1): for every copy with an ELIGIBLE effective admission, the text the release
+    actually serves for it (the v1 derived_text records of that (doc_id, sha256)) must be exactly the derivative its
+    G06 receipt verified. Returns {"bound": [...], "unbound": [...]} of [doc_id, sha256, served text sha256s, G06
+    derivative]; a copy that serves no text has nothing to bind and is in neither list. The build declares the
+    unbound copies quarantined (the site importer quarantines them, C16_SERVED_TEXT_NOT_G06_BOUND) and S5 re-checks
+    the reference site's served texts against the same rule."""
+    elig = {(a["subject"]["doc_id"], a["subject"]["source_copy_sha256"]): a for a in effective_admissions(admissions)
+            if a.get("application_eligible") is True}
+    served: dict[tuple, set] = {}
+    for t in derived_text:
+        key = (t.get("doc_id"), t.get("source_copy_sha256"))
+        if key in elig:
+            served.setdefault(key, set()).add(t.get("text_sha256"))
+    out = {"bound": [], "unbound": []}
+    for key in sorted(served):
+        der = g06_bound_derivative(elig[key])
+        row = [key[0], key[1], sorted(served[key]), der]
+        out["bound" if der is not None and served[key] == {der} else "unbound"].append(row)
+    return out
+
+
 def legacy_issues(v1_docs: list[dict], identities: list[dict], admissions: list[dict], hf_pins: set[tuple[str, str]],
                   v7_shas: set[str] | None = None) -> list[dict]:
     """SG-1: a copy is served on the v1 path only if independently established. Any C16 identity or admission for the
@@ -126,7 +159,8 @@ def _row(src: str, path: str, provenance: dict) -> dict:
 
 
 def source_accounting(*, release_id: str, v1_docs: list[dict], generations: list[dict], shipped_original_shas: set[str],
-                      v1_not_established: dict[str, str] | None = None, v7_sets: dict[str, list[str]] | None = None) -> dict:
+                      v1_not_established: dict[str, str] | None = None, v7_sets: dict[str, list[str]] | None = None,
+                      g06_unbound: set[tuple[str, str]] | None = None) -> dict:
     """The ONE per-source admission accounting register (contract 2.1, PR #82 clarification 1;
     SOURCE_ADMISSION_ACCOUNTING_SCHEMA.json, scope DECLARED_BY_BUILD), written to registers/source_accounting.json.
 
@@ -137,7 +171,9 @@ def source_accounting(*, release_id: str, v1_docs: list[dict], generations: list
     and its original ships. v1 documents with a C16 identity for the same (doc_id, sha256) are counted on the C16 path
     only; the others on their v1 source, eligible and served unless the build's SG-1 check or v1 servability says
     otherwise (`v1_not_established`: doc_id -> reason). `v7_sets` (name -> candidate hashes, from the pinned revision's
-    v7/candidate_sets/) become V7_REFERENCE sources. Local Admin uploads never appear in a declared register (R7)."""
+    v7/candidate_sets/) become V7_REFERENCE sources. Local Admin uploads never appear in a declared register (R7).
+    `g06_unbound` (V3A-02): (doc_id, sha256) of eligible copies whose served text is not the G06-verified derivative
+    (`g06_binding`); declared quarantined, reason SERVED_TEXT_NOT_G06_BOUND, exactly as the site importer narrows."""
     from mimamsa_contract.c16 import accounting
     rows: dict[str, dict] = {}
     c16_keys = set()
@@ -170,6 +206,9 @@ def source_accounting(*, release_id: str, v1_docs: list[dict], generations: list
             elif a["admission_id"] in g.get("receipts_unresolved", ()):
                 r["quarantined"] += 1
                 r["not_served_reasons"]["RECEIPTS_UNRESOLVED"] += 1
+            elif key in (g06_unbound or ()):
+                r["quarantined"] += 1
+                r["not_served_reasons"][G06_UNBOUND_REASON] += 1
             else:
                 r["eligible"] += 1
                 if key not in v1_keys:

@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import gc
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -35,7 +36,7 @@ from .engine import BuildContext
 from .errors import BuildRefused
 from .fixture_mirror import revision_root
 from .fsutil import copy_file, files_under, json_pretty, link_or_copy, rmtree, sha256_bytes, sha256_file, write_bytes
-from .release import (C16_DERIVATIVE_DIRS, SIG, SUMS, c16_derivative_needs, concat_digest, eligible_c16_keys, file_entries, hashset_digest, integrity_rows, legacy_issues, parse_jsonl,
+from .release import (C16_DERIVATIVE_DIRS, SIG, SUMS, c16_derivative_needs, concat_digest, effective_admissions, eligible_c16_keys, g06_binding, g06_bound_derivative, file_entries, hashset_digest, integrity_rows, legacy_issues, parse_jsonl,
                       rows_component_digest, source_accounting, sums_bytes, v1_jsonl, v1_servable_reason, write_release_tree)
 from .resources import child_creationflags, child_env, stage_workers
 from . import verify   # C16 S3-B: central B04 checks (S9)
@@ -756,12 +757,16 @@ def s3_text(ctx: BuildContext, work: Path) -> None:
 
 # ===================================================================================== S4 bundle
 
-def _accounting(ctx: BuildContext, inp: "Inputs", docs: list[dict], pop: dict, shipped: set[str], unresolved: set[str], sid: str) -> bytes:
-    """registers/source_accounting.json bytes (accounting.register_bytes); refuses if it does not reconcile (R1-R7)."""
+def _accounting(ctx: BuildContext, inp: "Inputs", docs: list[dict], pop: dict, shipped: set[str], unresolved: set[str], sid: str,
+                derived_text: list[dict] | None = None) -> bytes:
+    """registers/source_accounting.json bytes (accounting.register_bytes); refuses if it does not reconcile (R1-R7).
+    V3A-02: an eligible copy whose served v1 text is not its G06-verified derivative (`g06_binding` over
+    `derived_text`) is declared quarantined, SERVED_TEXT_NOT_G06_BOUND."""
     g = inp.generation
+    unbound = {(r[0], r[1]) for r in g06_binding(derived_text or [], pop.get("admissions", []))["unbound"]} if g is not None else set()
     try:
         reg = source_accounting(
-            release_id=ctx.spec["release"]["release_id"], v1_docs=docs, shipped_original_shas=shipped,
+            release_id=ctx.spec["release"]["release_id"], v1_docs=docs, shipped_original_shas=shipped, g06_unbound=unbound,
             generations=[{**{k: g[k] for k in ("corpus_generation_id", "generation_manifest_sha256", "hf_repo", "hf_revision")},
                           "identities": pop.get("identities", []), "admissions": pop.get("admissions", []), "receipts_unresolved": unresolved}]
             if g is not None else [],
@@ -791,7 +796,15 @@ def s4_bundle(ctx: BuildContext, work: Path) -> None:
     src = f"hf:{inp.v1_source['hf_repo']}@{inp.v1_source['hf_revision']}"
     c16["registers/integrity.jsonl"] = integrity_rows(recs["documents"], originals, src)
     unresolved = set(ctx.stage_json("S2", "VALIDATION.json")["receipts"]["unresolved_admissions"])
-    c16[ACCOUNTING_FILE] = _accounting(ctx, inp, recs["documents"], pop, set(originals), unresolved, "S4")
+    c16[ACCOUNTING_FILE] = _accounting(ctx, inp, recs["documents"], pop, set(originals), unresolved, "S4", recs["derived_text"])
+    # V3A-02: which derivative each eligible copy serves, against the derivative its G06 receipt verified (audit record,
+    # not shipped); unbound copies are declared quarantined above and S5 re-checks the reference site
+    binding = g06_binding(recs["derived_text"], pop.get("admissions", [])) if inp.generation is not None else {"bound": [], "unbound": []}
+    write_bytes(work / "G06_BINDING.json", json_pretty({
+        "rule": "an eligible copy is served only if its served v1 derived text is exactly its effective G06 receipt's derivative_sha256",
+        "bound": len(binding["bound"]), "unbound": len(binding["unbound"]),
+        "unbound_copies": [{"doc_id": d, "sha256": s, "served_text_sha256": t, "g06_derivative_sha256": g}
+                           for d, s, t, g in binding["unbound"]]}))
     for name, hashes in inp.v7_sets().items():   # 2.1 CS1-CS5: one file per declared V7_REFERENCE source
         c16[accounting.candidate_set_path(f"v7:{name}")] = accounting.candidate_set_bytes(hashes)
     write_release_tree(work / "tree", release_manifest_template=inp.template, spec=ctx.spec, defaults=inp.defaults, register=inp.register,
@@ -812,6 +825,48 @@ def _sign_copy(tree: Path, dst: Path, key_path) -> bytes:
     return pub
 
 
+def site_g06_binding(gdir: Path) -> dict:
+    """V3A-02, S5: the reference site's ACTUAL selection, read back from the materialised generation (not from the
+    importer's report): for every served C16 copy, each servable derived text the generation serves for it must hash
+    to the derivative the copy's effective G06 receipt verified, as named in the materialised, digest-checked
+    corpus-v2/admissions.jsonl. Returns {"checked": n, "issues": [...]}; any issue refuses S5."""
+    gen = json.loads((gdir / "generation.json").read_text(encoding="utf-8"))
+    c16 = gen.get("c16")
+    if not c16:
+        return {"checked": 0, "issues": []}
+    issues: list[dict] = []
+    served = {(d, s) for d, s in c16.get("served_copies", [])}
+    files = c16.get("files") or {}
+    adm_files = sorted(r for r in files if re.fullmatch(r"corpus-v2/admissions(\.[0-9]{4})?\.jsonl", r))
+    adms: list[dict] = []
+    for rel in adm_files:
+        f = gdir / rel
+        if not f.is_file() or sha256_file(f) != files[rel]:
+            adm_files = []
+            break
+        adms += parse_jsonl(f.read_bytes())
+    if served and not adm_files:
+        return {"checked": 0, "issues": [{"code": "BUILD_G06_BINDING", "doc_id": None,
+                                          "reason": "materialised admissions absent or not the generation's digest"}]}
+    eff = {(a["subject"]["doc_id"], a["subject"]["source_copy_sha256"]): a for a in effective_admissions(adms)}
+    ok_der = set(gen["servable"].get("derived_text", [])) | set((gen.get("locally_excluded") or {}).get("derived_text", []))
+    checked = 0
+    for t in parse_jsonl((gdir / "records" / "derived_text.jsonl").read_bytes()) if (gdir / "records" / "derived_text.jsonl").is_file() else []:
+        did = f"{t['doc_id']}@{t['pipeline']['name']}/{t['pipeline']['version']}"
+        key = (t["doc_id"], t["source_copy_sha256"])
+        if did not in ok_der or key not in served:
+            continue
+        checked += 1
+        a = eff.get(key)
+        der = g06_bound_derivative(a) if a else None
+        f = gdir / "derived" / f"{t['text_sha256']}.txt"
+        actual = sha256_file(f) if f.is_file() else None
+        if der is None or t["text_sha256"] != der or actual != der:
+            issues.append({"code": "BUILD_G06_BINDING", "doc_id": t["doc_id"],
+                           "reason": "a served C16 copy's selected derived text is not its G06-verified derivative"})
+    return {"checked": checked, "issues": issues}
+
+
 def s5_ref_import(ctx: BuildContext, work: Path) -> None:
     from mimamsa_importer import configure_site, import_release
     inp = Inputs(ctx)
@@ -828,13 +883,22 @@ def s5_ref_import(ctx: BuildContext, work: Path) -> None:
     if not res.activated:
         _refuse("BUILD_REF_IMPORT_REFUSED", "the reference site refused the bundle: " + "; ".join(res.refused_reasons), "S5")
     c16 = res.c16 or {}
+    binding = site_g06_binding(site / "generations" / res.release_id)
+    if binding["issues"]:
+        _refuse("BUILD_G06_BINDING", "the reference site serves a C16 copy text that its G06 receipt did not verify", "S5", binding["issues"])
+    # the copies S4 declared unbound must be the ones the site quarantined for it (never served)
+    s4_unbound = {(u["doc_id"], u["sha256"]) for u in ctx.stage_json("S4", "G06_BINDING.json")["unbound_copies"]} \
+        if (ctx.stage_dir("S4") / "G06_BINDING.json").is_file() else set()
+    if s4_unbound & {(c["doc_id"], c["sha256"]) for c in c16.get("copies", []) if c["served"]}:
+        _refuse("BUILD_G06_BINDING", "the reference site serves a copy S4 found not G06-bound", "S5")
     write_bytes(work / "REF_IMPORT.json", json_pretty({
         "importer": "app/importer (v1 path plus the B01 C16 stage, development mode, dev key)", "activated": True,
         "release_id": res.release_id, "verified": {k: len(v) for k, v in sorted(res.verified.items())}, "unresolved": len(res.unresolved),
         "unresolved_kinds": sorted({u["kind"] for u in res.unresolved}),
         "c16_import": {"active": c16.get("active"), "contract": c16.get("contract"), "codes": c16.get("codes"),
                        "served_copies": sorted(c["doc_id"] for c in c16.get("copies", []) if c["served"]),
-                       "accounting_digests": c16.get("accounting_digests")}}))
+                       "accounting_digests": c16.get("accounting_digests")},
+        "g06_binding": {"served_c16_texts_checked": binding["checked"], "unbound_served": 0, "s4_declared_unbound_not_served": len(s4_unbound)}}))
 
 
 # ===================================================================================== S6 accelerate
@@ -1248,7 +1312,8 @@ def _verify_full(ctx: BuildContext, inp: "Inputs", bundle: Path, trust, sid: str
     rdir = bundle / "registers" / "receipts"
     rr = receipt_resolution(pop, json.loads(ex["GENERATION.json"]), {p.name: p.read_bytes() for p in rdir.iterdir()} if rdir.is_dir() else {},
                             inp.register) if ex else {"unresolved_admissions": {}}
-    acct = _accounting(ctx, inp, docs, pop, shipped, set(rr["unresolved_admissions"]), "S9")
+    acct = _accounting(ctx, inp, docs, pop, shipped, set(rr["unresolved_admissions"]), "S9",
+                       parse_jsonl((bundle / "data" / "derived_text.jsonl").read_bytes()) if (bundle / "data" / "derived_text.jsonl").is_file() else [])
     if acct != (bundle / ACCOUNTING_FILE).read_bytes():
         _refuse("BUILD_ACCOUNTING", "source accounting recomputed from the bundle differs from the shipped register", "S9")
     checks["source_accounting_recomputed"] = "equal (contract 2.1 register, accounting_issues clean)"

@@ -18,7 +18,7 @@ public static partial class Api
     {
         id = v.Edge.Id, type = v.Edge.Type, from = NodeDto(v.FromNode), to = NodeDto(v.ToNode), origin = v.Edge.Origin,
         source = v.Edge.SourceDocId is { } sd ? new { doc_id = sd, page = v.Edge.Page } : null,
-        quote = v.Edge.SourceDocId is { } q && s.VisibleDocument(q)?.QuotingPermitted == true ? v.Edge.Quote : null,
+        quote = v.Edge.SourceDocId is { } q && s.VisibleDocument(q)?.QuotableText == true ? v.Edge.Quote : null,
         temporal = new { from = v.Edge.TemporalFrom, from_status = v.Edge.TemporalFromStatus, to = v.Edge.TemporalTo, to_status = v.Edge.TemporalToStatus },
         verification = v.Edge.Verification, review_state = v.Edge.ReviewState, uncertainty = v.Edge.Uncertainty, has_legal_effect = v.Edge.HasLegalEffect,
         label = v.Edge.Verification == Verification.Candidate ? "Candidate (automated, not verified)" : v.Edge.Verification == Verification.CuratedNavigation ? "Navigation aid (not a legal requirement)" : "Structure read from the held text",
@@ -32,7 +32,7 @@ public static partial class Api
             code = f.Code, statement = f.Statement, state = f.State.ToString(), basis = f.Basis,
             evidence = f.Evidence.Select(e => new { doc_id = e.DocId, page = e.Page,
                 // C15 security review M2: the same quoting gate as EdgeDto
-                quote = e.DocId is { } qd && s.VisibleDocument(qd)?.QuotingPermitted == true ? e.Quote : null, edge_id = e.EdgeId, verification = e.Verification, origin = e.Origin }),
+                quote = e.DocId is { } qd && s.VisibleDocument(qd)?.QuotableText == true ? e.Quote : null, edge_id = e.EdgeId, verification = e.Verification, origin = e.Origin }),
         }),
         missing_facts = a.MissingFacts, blockers = a.Blockers, notice = a.Notice, auth_ledger_version = a.AuthLedgerVersion,
     };

@@ -607,13 +607,19 @@ function viewerState(tab, s, info) {
   }
 }
 
+// V3A-02: derived text is offered as a quotation only when the server marks it quotable AND bound: the G06-verified
+// derivative of a C16 copy, or a v1 copy outside C16 governance. Anything else (no binding stated) is reading/search only.
+function quotableText(doc) {
+  return doc?.quoting_permitted === true && (doc.text_binding === "G06_BOUND" || doc.text_binding === "NOT_C16_GOVERNED");
+}
+
 async function showText(tab, vw) {
   clear(vw);
   const box = h("article.textview", { "aria-label": "Extracted text with page markers" });
   add(vw, box);
   const from = Math.max(1, tab.page - 2), to = Math.min(tab.doc.copy.page_count, tab.page + 12);
   add(box, h("p.muted", { style: "font-family:var(--font-ui);font-size:13px" }, "Extracted text (automated, not verified). Page markers are physical pages of the original. ",
-    tab.doc.quoting_permitted ? "" : "This text includes OCR: for search only; quote from the original page."));
+    quotableText(tab.doc) ? "" : "This text includes OCR: for search only; quote from the original page."));
   const rel = tab.doc.text_reliability;
   if (rel?.label) add(box, h("div.notice.text-unreliable", { role: "note", "data-text-reliability": rel.state }, chip("warning", rel.label),
     ` ${rel.state === "unreliable" ? "The extracted text of this copy is not reliable and is not used for search. Read the original page." : "Some passages of the extracted text are not reliable. Read the original page."} `,
@@ -686,7 +692,7 @@ function addCurrentToStudio() {
   if (!tab?.doc) return;
   const hit = (tab.hits || [])[tab.hitIndex];
   const para = hit && hit.page === tab.page ? hit.paragraph_label : null;
-  openAddToStudio({ doc_id: tab.docId, copy: (tab.copy || tab.doc.copy?.sha256 || "").slice(0, 12), page: tab.page, passage_id: tab.copy || !tab.doc.quoting_permitted ? null : tab.passage, para,   // OCR text is never offered as a quotation
+  openAddToStudio({ doc_id: tab.docId, copy: (tab.copy || tab.doc.copy?.sha256 || "").slice(0, 12), page: tab.page, passage_id: tab.copy || !quotableText(tab.doc) ? null : tab.passage, para,   // OCR text is never offered as a quotation
     label: `${tab.doc.title || tab.docId}, p.${tab.page}` });
 }
 
@@ -740,7 +746,8 @@ function renderCtx() {
     add(body, h("div.sect", { style: "margin-top:16px" }, h("h3", "Checked by this installation"),
       h("dl.kv", h("dt", "Importer"), h("dd", "Copy SHA-256, size, content type and page count verified from the bundled bytes before activation"),
         h("dt", "At service start"), h("dd", d.copy.rehashed_at_load ? "Original re-hashed from the vault: matches" : "Original did not re-hash: not served"),
-        h("dt", "Derived text"), h("dd", "Page and passage hashes verified; text is automated (not checked against the page image)"))));
+        h("dt", "Derived text"), h("dd", "Page and passage hashes verified; text is automated (not checked against the page image)",
+          d.text_binding === "G06_BOUND" ? ". It is the derivative this copy's admission receipt verified." : "")))));
   } else if (R.ctxTab === "provenance") {
     const p = d.provenance;
     // C14 S3: grouped, plain-language provenance (same facts as B1, read top-down: where from, this copy, this library)

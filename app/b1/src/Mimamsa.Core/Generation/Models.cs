@@ -105,6 +105,13 @@ public sealed class DocumentRecord
     public string? PipelineName { get; set; }
     public string? PipelineVersion { get; set; }
     public bool QuotingPermitted { get; set; } = true;
+    /// V3A-02: how the served derivative is bound. G06_BOUND: a served C16 copy whose derivative is exactly the one its
+    /// effective G06 receipt verified; NOT_C16_GOVERNED: a v1 copy without C16 governance; null: no derivative loaded;
+    /// UNBOUND: never served (GenerationStore removes the document).
+    public string? TextBinding { get; set; }
+    /// The only quotation gate for derived text: the producer's quoting permission AND a bound derivative. A document
+    /// without derived text keeps the producer flag (nothing of its text is offered).
+    public bool QuotableText => QuotingPermitted && (DerivativeTextSha is null || TextBinding is "G06_BOUND" or "NOT_C16_GOVERNED");
     public Dictionary<int, PageText> Pages { get; } = new();
     public List<Passage> Passages { get; } = new();
     public List<Candidate> Candidates { get; } = new();

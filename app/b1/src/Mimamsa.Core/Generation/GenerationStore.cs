@@ -58,6 +58,7 @@ public sealed partial class GenerationStore
     public Statutes.StatuteRelations Relations => LazyInitializer.EnsureInitialized(ref _relations, () => Statutes.StatuteRelations.Build(this));
 
     [GeneratedRegex(@"^\[\[page (\d+)\]\]\n", RegexOptions.Multiline)] private static partial Regex Marker();
+    [GeneratedRegex(@"^corpus-v2/admissions(\.[0-9]{4})?\.jsonl$")] private static partial Regex AdmissionsFile();
 
     static string Sha(byte[] b) => Convert.ToHexString(SHA256.HashData(b)).ToLowerInvariant();
     static string Sha(string s) => Sha(Encoding.UTF8.GetBytes(s));
@@ -124,6 +125,27 @@ public sealed partial class GenerationStore
         var itemDoc = gen["item_document"]!.AsObject();
         var evidence = gen["candidate_evidence"]?.AsObject() ?? new JsonObject();
 
+        // V3A-02: a served C16 copy serves only the derivative its effective G06 receipt verified. The binding is
+        // recomputed here from the materialised, digest-checked corpus-v2/admissions.jsonl (not taken from the importer's
+        // report). A copy whose selected derived text is any other bytes is not loaded at all (document, text, passages,
+        // candidates, held copy), exactly as the importer quarantines it (C16_SERVED_TEXT_NOT_G06_BOUND); the filtered
+        // derivative set also feeds the disk text store's source digest, so no earlier store can be adopted for it.
+        var c16Served = C16ServedCopies(gen);
+        var g06 = c16Served is null ? null : G06Bindings(gdir, gen, c16Served, Issue);
+        var unboundDocs = new HashSet<string>(StringComparer.Ordinal);
+        if (c16Served is not null)
+        {
+            foreach (var t in Jsonl(Path.Combine(gdir, "records", "derived_text.jsonl")))
+            {
+                var tdoc = S(t["doc_id"]); var tcopy = S(t["source_copy_sha256"]);
+                var did = $"{tdoc}@{S(t["pipeline"]?["name"])}/{S(t["pipeline"]?["version"])}";
+                if (tdoc is null || tcopy is null || !okDer.Contains(did) || !c16Served.Contains(tdoc + "|" + tcopy)) continue;
+                if (g06!.TryGetValue(tdoc + "|" + tcopy, out var bound) && bound is not null && bound == S(t["text_sha256"])) continue;
+                okDer.Remove(did);
+                unboundDocs.Add(tdoc);
+            }
+        }
+
         var rel = JsonNode.Parse(File.ReadAllText(Path.Combine(gdir, "release", "RELEASE.json")))!.AsObject();
         var release = new ReleaseInfo(S(rel["release_id"]) ?? gid, rel["release_sequence"]?.GetValue<long>() ?? 0, S(rel["created_at"]) ?? "",
             S(rel["pinned"]?["hf_repo"]), S(rel["pinned"]?["hf_revision"]), S(rel["pinned"]?["tools_commit"]),
@@ -135,6 +157,7 @@ public sealed partial class GenerationStore
         foreach (var d in Jsonl(Path.Combine(gdir, "records", "documents.jsonl")))
         {
             var id = S(d["doc_id"])!;
+            if (unboundDocs.Contains(id)) { Issue("C16_SERVED_TEXT_NOT_G06_BOUND"); continue; }
             if (!okDocs.Contains(id)) { Issue("DOCUMENT_NOT_SERVABLE"); continue; }
             var sc = d["source_copy"]!.AsObject();
             var sha = S(sc["sha256"])!;
@@ -195,6 +218,17 @@ public sealed partial class GenerationStore
                 throw new ArgumentException("text store must be 'memory' or 'disk'");
         }
 
+        // V3A-02: every loaded document's text binding; an unbound derivative (unreachable after the filter above, kept
+        // as a second line for any store path) removes the document.
+        foreach (var doc in docs.Values.ToList())
+        {
+            var key = doc.DocId + "|" + doc.CopySha;
+            doc.TextBinding = doc.DerivativeTextSha is null ? null
+                : c16Served is null || !c16Served.Contains(key) ? "NOT_C16_GOVERNED"
+                : g06!.TryGetValue(key, out var b) && b is not null && b == doc.DerivativeTextSha ? "G06_BOUND" : "UNBOUND";
+            if (doc.TextBinding == "UNBOUND") { docs.Remove(doc.DocId); unboundDocs.Add(doc.DocId); Issue("C16_SERVED_TEXT_NOT_G06_BOUND"); }
+        }
+
         foreach (var doc in docs.Values) if (doc.TextAssessment is null) TextQuality.Apply(doc);
 
         foreach (var c in Jsonl(Path.Combine(gdir, "records", "candidates.jsonl")))
@@ -220,7 +254,7 @@ public sealed partial class GenerationStore
                 c["payload"]!.DeepClone().AsObject(), c["extractor"]!.DeepClone().AsObject(), anchors));
         }
 
-        var held = LoadHeldCopies(siteRoot, gen, vault);
+        var held = LoadHeldCopies(siteRoot, gen, vault, unboundDocs);
         var bySha = docs.Values.GroupBy(d => d.CopySha).ToDictionary(g => g.Key, g => g.OrderBy(d => d.DocId, StringComparer.Ordinal).First());
         var versions = new List<ProvisionVersion>();
         var abbrevs = new List<Abbreviation>();
@@ -240,6 +274,50 @@ public sealed partial class GenerationStore
             ProvisionVersions = versions, Abbreviations = abbrevs, LoadIssues = issues,
             Quarantine = gen["quarantine"] as JsonArray ?? new JsonArray(), Text = textStore,
         };
+    }
+
+    /// V3A-02: "doc_id|sha256" of every copy the generation's C16 section serves; null when the generation is not C16-governed.
+    static HashSet<string>? C16ServedCopies(JsonObject gen)
+    {
+        if (gen["c16"] is not JsonObject c16) return null;
+        var s = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var k in c16["served_copies"] as JsonArray ?? new JsonArray())
+            if (k is JsonArray pair && pair.Count == 2) s.Add(S(pair[0]) + "|" + S(pair[1]));
+        return s;
+    }
+
+    /// V3A-02: "doc_id|sha256" -> the derivative_sha256 named by the effective admission's G06 receipt (null: none named),
+    /// for the served C16 copies, read from the materialised corpus-v2/admissions.jsonl after re-hashing it against the
+    /// generation's c16.files digest. Absent, altered or unreadable: no binding at all (every served C16 copy that serves
+    /// text then fails closed), counted C16_ADMISSIONS_UNVERIFIED.
+    static Dictionary<string, string?> G06Bindings(string gdir, JsonObject gen, HashSet<string> served, Action<string> issue)
+    {
+        var map = new Dictionary<string, string?>(StringComparer.Ordinal);
+        var files = gen["c16"]?["files"] as JsonObject ?? new JsonObject();
+        // contract FILE_NAME: admissions.jsonl or numbered shards admissions.NNNN.jsonl; every one must re-hash
+        var rels = files.Select(kv => kv.Key).Where(k => AdmissionsFile().IsMatch(k)).OrderBy(k => k, StringComparer.Ordinal).ToList();
+        var adms = new List<JsonObject>();
+        foreach (var rel in rels)
+        {
+            var path = Path.Combine(gdir, rel.Replace('/', Path.DirectorySeparatorChar));
+            if (!File.Exists(path) || Sha(File.ReadAllBytes(path)) != S(files[rel])) { rels.Clear(); break; }
+            try { adms.AddRange(Jsonl(path)); }
+            catch (Exception e) when (e is JsonException or InvalidOperationException) { rels.Clear(); break; }
+        }
+        if (rels.Count == 0) { if (served.Count > 0) issue("C16_ADMISSIONS_UNVERIFIED"); return map; }
+        var superseded = adms.Select(a => S(a["supersedes_admission_id"])).Where(x => x is not null).ToHashSet(StringComparer.Ordinal);
+        foreach (var a in adms)
+        {
+            if (superseded.Contains(S(a["admission_id"]) ?? "")) continue;
+            var key = S(a["subject"]?["doc_id"]) + "|" + S(a["subject"]?["source_copy_sha256"]);
+            if (!served.Contains(key)) continue;
+            string? der = null;
+            foreach (var g in a["gates"] as JsonArray ?? new JsonArray())
+                if (S(g?["gate_id"]) == "G06_TEXT_DERIVATIVE_VERIFIED") der = ServingState.CanonicalSha(S(g?["receipt"]?["derivative_sha256"]));
+            if (map.ContainsKey(key)) { map[key] = null; continue; }   // two effective admissions for one copy: no binding
+            map[key] = der;
+        }
+        return map;
     }
 
     /// Importer page format with offsets: page number -> (start, length) of its body in `text` (UTF-16), same rule as
@@ -348,7 +426,7 @@ public sealed partial class GenerationStore
 
     /// Copies held by activated generations (release_sequence at or below the ACTIVE one), as importer.held_copies(),
     /// keyed by (sha, doc_id), with the publication value each copy had in the generation that held it.
-    static Dictionary<string, HeldCopy> LoadHeldCopies(string siteRoot, JsonObject active, Vault vault)
+    static Dictionary<string, HeldCopy> LoadHeldCopies(string siteRoot, JsonObject active, Vault vault, IReadOnlySet<string>? deniedDocs = null)
     {
         var held = new Dictionary<string, HeldCopy>();
         long activeSeq = active["release_sequence"]?.GetValue<long>() ?? 0;
@@ -378,7 +456,7 @@ public sealed partial class GenerationStore
             {
                 var docId = S(v![0])!; var sha = S(v[1])!;
                 var key = sha + "|" + docId;
-                if (held.ContainsKey(key) || denied.Contains(key)) continue;
+                if (held.ContainsKey(key) || denied.Contains(key) || (deniedDocs?.Contains(docId) ?? false)) continue;
                 int pc = g["page_counts"]?[sha]?.GetValue<int>() ?? 0;
                 long len = File.Exists(vault.PathFor(sha)) ? new FileInfo(vault.PathFor(sha)).Length : 0;
                 held[key] = new HeldCopy(sha, docId, pc, S(g["release_id"]) ?? id, id, len, published.Contains(key));
