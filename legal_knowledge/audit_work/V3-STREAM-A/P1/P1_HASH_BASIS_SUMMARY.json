@@ -3,8 +3,7 @@
  "by_basis": {
   "EXACT_LFS_SHA256_AT_PIN": 3203,
   "LOCAL_PRODUCER_EXACT_BYTES": 1964,
-  "PIN_BLOB_LEDGER_VERIFIED": 2402,
-  "UNVERIFIED_PATH_CLAIM": 907
+  "PIN_BLOB_LEDGER_VERIFIED": 3309
  },
  "by_basis_and_outcome": {
   "EXACT_LFS_SHA256_AT_PIN | HELD_ACCESS_MARKING_REVIEW": 3,
@@ -22,15 +21,15 @@
   "LOCAL_PRODUCER_EXACT_BYTES | LOCAL_RELEVANCE_UNRESOLVED": 32,
   "PIN_BLOB_LEDGER_VERIFIED | MKR1_EXCLUDED_SOURCE_DEFECT": 5,
   "PIN_BLOB_LEDGER_VERIFIED | MKR1_SERVED": 1612,
-  "PIN_BLOB_LEDGER_VERIFIED | MKR2_ADMISSION_CANDIDATE": 785,
-  "UNVERIFIED_PATH_CLAIM | MKR2_ADMISSION_CANDIDATE": 902,
-  "UNVERIFIED_PATH_CLAIM | PENDING_IDENTITY_RELEVANCE_RENDITION_LINK": 5
+  "PIN_BLOB_LEDGER_VERIFIED | MKR2_ADMISSION_CANDIDATE": 1687,
+  "PIN_BLOB_LEDGER_VERIFIED | PENDING_IDENTITY_RELEVANCE_RENDITION_LINK": 5
  },
  "canonical_tree_revision": "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9",
  "inputs": {
   "binary_register_sha256": "998ca687966423b9b73820081b27b83fec83193f54309e5a60b2e3d99e056987",
   "ledgers_sha256": [
    "2e612fc7a345090d486a4b2221bbfe21fb53598039c196c9b14b8ad73b036d64",
+   "955c78b8938b6505b1aa76cd0eefa8dc6ccb1adf37355b9a5c5ae8323b8dfef3",
    "cbfb3f5d0a101ce70970f925ddba1f3ac068585177991dae0cce3b4c32437f5a"
   ],
   "local_inventory_checked": true,
@@ -38,7 +37,7 @@
   "observation_register_sha256": "7c0140d8902eef11c023be7c14263639b9068ba3aaa3c9f0c22e3a2ac2b47955"
  },
  "not_decided_here": "admission, legal identity, work identity; the P1 registers are unchanged by this tool",
- "not_verified": 907,
+ "not_verified": 0,
  "observations_checked": 8477,
  "omitted_by_source_path_constraint": {
   "byte_verified_legacy_originals_not_in_p1_by_area": {
@@ -55,11 +54,11 @@
  },
  "outputs": {
   "P1_HASH_BASIS.jsonl": {
-   "bytes": 2093496,
+   "bytes": 2095310,
    "rows": 8476,
-   "sha256": "f5c341fb167301a3c9e5960fa252cc6d40c87d3717d92230ea7bc201c4e81ffa"
+   "sha256": "b97e8d1841898613d01679073da6de02893df333fdf5f364aa5c3e9a45d27286"
   }
  },
  "schema": "mimamsa.v3.streamA.p1-hash-basis/1",
- "verified_exact_bytes": 7569
+ "verified_exact_bytes": 8476
 }
