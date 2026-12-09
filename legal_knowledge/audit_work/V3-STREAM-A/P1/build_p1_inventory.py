@@ -16,7 +16,21 @@ inventory id only):
 Admission is NOT decided here: MKR-2 candidates go to P2 (H-G2). Nothing is fetched, moved or reprocessed.
 
     python -I build_p1_inventory.py --paths <paths.json outside the repo> --repo <repo root> --out <P1 folder> [--check]
+        [--check-git <rev>]
 --check rebuilds in memory and fails if any committed output differs (reproducibility, governance rule 4).
+--check-git <rev> compares the rebuilt bytes with the git blobs at <rev> (pinned retrieval, independent of the
+checkout's line-ending conversion).
+
+V3A-11 hardening (fail closed, reasons recorded; the four outputs are byte-identical to the pre-hardening build):
+  * every keyed input (handover, generation-v5 inventories, r2 register, SA-F1, C13, MKR-1 outcome register) refuses
+    duplicate keys, and the handover refuses the same bytes under two identities or one identity on two byte sets;
+  * repo-held inputs and committed outputs are read as exact bytes: a CRLF copy of an LF-pinned file is refused
+    (REFUSED_CRLF_CHECKOUT) instead of being hashed as a different input;
+  * the pinned-tree index is role-aware: a 64-hex segment in a text or sidecar path is a reference to the original,
+    never a hash claim for that path; a path with two digests, an LFS oid that contradicts the original path's digest,
+    or two original paths disagreeing on size is refused. Sizes come from original paths only;
+  * duplicate observations (same digest, source and locator) are refused.
+The exact-bytes hash basis of every inventoried binary is established separately by p1_hash_basis.py.
 """
 from __future__ import annotations
 
@@ -24,9 +38,11 @@ import argparse
 import collections
 import csv
 import hashlib
+import io
 import json
 import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -40,6 +56,14 @@ REVIEWER = "claude-stream-a-engineering-review"   # recorded engineering review;
 C5_MKR2_PREFIXES = ("C5-SRC-P0-ARMY-RULES-1954", "C5-SRC-P0-AR-AMD-", "C5-SRC-P0-AA-AMD-")
 
 
+class Refused(Exception):
+    """An input or output the inventory must not silently accept. `code` is stable; `detail` carries no local path."""
+
+    def __init__(self, code: str, **detail):
+        self.code, self.detail = code, detail
+        super().__init__(f"{code}: {json.dumps(detail, sort_keys=True, default=str)}")
+
+
 def sha_file(p: Path) -> str:
     h = hashlib.sha256()
     with open(p, "rb") as f:
@@ -48,14 +72,32 @@ def sha_file(p: Path) -> str:
     return h.hexdigest()
 
 
-def jl(p: Path, key: str) -> dict:
+def read_pinned(p: Path, label: str) -> bytes:
+    """Exact bytes of a repo-held, LF-pinned input. A CRLF copy is a checkout transformation, not the pinned input."""
+    b = p.read_bytes()
+    if b"\r\n" in b:
+        raise Refused("REFUSED_CRLF_CHECKOUT", input=label,
+                      note="the committed blob is LF; re-checkout with the .gitattributes -text rule or use --check-git")
+    return b
+
+
+def unique_by(rows, key, label: str) -> dict:
     out = {}
+    for i, r in enumerate(rows):
+        k = key(r)
+        if k in out:
+            raise Refused("REFUSED_DUPLICATE_KEY", input=label, key=k, row=i)
+        out[k] = r
+    return out
+
+
+def jl(p: Path, key: str) -> dict:
+    rows = []
     with open(p, encoding="utf-8") as f:
         for line in f:
             if line.strip():
-                r = json.loads(line)
-                out[r[key]] = r
-    return out
+                rows.append(json.loads(line))
+    return unique_by(rows, lambda r: r[key], p.name)
 
 
 def dumps(r) -> str:
@@ -129,25 +171,77 @@ def local_reconciliation(gen: Path) -> tuple[list[dict], dict]:
             "reconciled_disposition": final,
             "custody": "LOCAL_OFFLINE_ONLY", "target_release": "MKR-4+ (local tranche; item authorisation and custody route)",
         })
+    unique_by([r for r in rows if r["inventory_id"] is not None], lambda r: r["inventory_id"], "local inventory_id")
     return rows, pins
 
 
 # ------------------------------------------------------------------------------------------- definitive inventory
 
+PIN_NAMESPACES = ("legal_knowledge/preservation/", "data/raw/")
+
+
+def path_role(p: str) -> str:
+    """original | text | sidecar. Only an original path's 64-hex segment can name that path's own bytes."""
+    name = p.rsplit("/", 1)[-1]
+    if name.endswith(".meta.json"):
+        return "sidecar"
+    if name == "text.txt":
+        return "text"
+    return "original"
+
+
 def tree_index(tree: dict) -> tuple[dict, dict]:
-    """sha256 -> [paths] (LFS digest or a 64-hex path segment), sha256 -> size."""
-    paths, size = collections.defaultdict(list), {}
-    for p, e in tree.items():
+    """sha256 -> [paths] (LFS digest, or a 64-hex segment in a pinned namespace), sha256 -> size of the ORIGINAL.
+
+    Path segments are references, not hashes: a text/sidecar path lists under its original's digest as a locator but
+    never supplies a size. Contradictions are refused, not resolved by iteration order."""
+    paths, size, size_from = collections.defaultdict(list), {}, {}
+    for p, e in sorted(tree.items()):
         shas = set()
-        if e.get("lfs_sha256"):
-            shas.add(e["lfs_sha256"])
-        if p.startswith("legal_knowledge/preservation/") or p.startswith("data/raw/"):
-            shas.update(HEX64.findall(p))
+        lfs = e.get("lfs_sha256")
+        if lfs:
+            shas.add(lfs)
+        segs = set(HEX64.findall(p)) if p.startswith(PIN_NAMESPACES) else set()
+        if len(segs) > 1:
+            raise Refused("REFUSED_AMBIGUOUS_PATH_PIN", path=p, digests=sorted(segs))
+        role = path_role(p) if segs else "original"
+        if segs and role == "original" and lfs and lfs not in segs:
+            raise Refused("REFUSED_PATH_DIGEST_CONTRADICTS_LFS", path=p)
+        shas |= segs
         for s in shas:
             paths[s].append(p)
-            if e.get("lfs_sha256") == s or s not in size:
-                size[s] = e.get("size")
+            own_bytes = (lfs == s) or (role == "original" and s in segs)
+            if not own_bytes:
+                continue
+            if s in size and size[s] != e.get("size"):
+                raise Refused("REFUSED_ORIGINAL_SIZE_DISAGREES", sha256=s, paths=sorted([size_from[s], p]))
+            size[s], size_from[s] = e.get("size"), p
     return paths, size
+
+
+REPO_INPUTS = {
+    "sa_f1": "legal_knowledge/audit_work/V3-STREAM-A/SA_F1_DRAFT_DISPOSITIONS.json",
+    "mkr1_outcome": "app/b1/evidence/c16_mkr1/OUTCOME_REGISTER.json",
+    "c13": "legal_knowledge/audit_work/C13-A7-ACQUISITION/acquisition/ACQUISITION_MANIFEST_C13.csv",
+}
+
+
+def check_handover(records: list) -> None:
+    """One handover record per byte set and one byte set per document identity; anything else is refused."""
+    by_sha = {}
+    for i, r in enumerate(records):
+        s = r["original_sha256"]
+        if not isinstance(s, str) or not re.fullmatch(r"[0-9a-f]{64}", s):
+            raise Refused("REFUSED_NOT_A_SHA256", input="handover", row=i)
+        if s in by_sha:
+            raise Refused("REFUSED_SAME_BYTES_TWO_IDENTITIES", input="handover", sha256=s, rows=[by_sha[s], i])
+        by_sha[s] = i
+    owner = {}
+    for i, r in enumerate(records):
+        for d in r.get("document_ids") or []:
+            if d in owner and owner[d] != i:
+                raise Refused("REFUSED_IDENTITY_ON_TWO_BYTE_SETS", input="handover", doc_id=d, rows=[owner[d], i])
+            owner[d] = i
 
 
 def build(paths_cfg: dict, repo: Path) -> dict:
@@ -155,17 +249,17 @@ def build(paths_cfg: dict, repo: Path) -> dict:
     tree = json.loads(Path(paths_cfg["TREE"]).read_text(encoding="utf-8"))
     tpaths, tsize = tree_index(tree)
     hv = json.loads(handover.read_text(encoding="utf-8"))
-    f1 = json.loads((repo / "legal_knowledge/audit_work/V3-STREAM-A/SA_F1_DRAFT_DISPOSITIONS.json").read_text(encoding="utf-8"))
-    outcome = json.loads((repo / "app/b1/evidence/c16_mkr1/OUTCOME_REGISTER.json").read_text(encoding="utf-8"))
-    c13 = list(csv.DictReader(open(repo / "legal_knowledge/audit_work/C13-A7-ACQUISITION/acquisition/ACQUISITION_MANIFEST_C13.csv",
-                                   encoding="utf-8")))
-    c13_by_sha = {r["sha256"]: r for r in c13 if r["status"] == "DOWNLOADED"}
+    f1 = json.loads(read_pinned(repo / REPO_INPUTS["sa_f1"], "SA_F1_DRAFT_DISPOSITIONS.json").decode("utf-8"))
+    outcome = json.loads(read_pinned(repo / REPO_INPUTS["mkr1_outcome"], "OUTCOME_REGISTER.json").decode("utf-8"))
+    c13 = list(csv.DictReader(io.StringIO(read_pinned(repo / REPO_INPUTS["c13"], "ACQUISITION_MANIFEST_C13.csv").decode("utf-8"))))
+    c13_by_sha = unique_by([r for r in c13 if r["status"] == "DOWNLOADED"], lambda r: r["sha256"], "C13 DOWNLOADED sha256")
     local_rows, local_pins = local_reconciliation(Path(paths_cfg["GEN_V5"]))
-    local_by_sha = {r["sha256"]: r for r in local_rows}
+    local_by_sha = unique_by(local_rows, lambda r: r["sha256"], "local reconciliation sha256")
+    check_handover(hv["document_records"])
+    unique_by(f1["rows"], lambda r: r["sha256"], "SA-F1 sha256 (same bytes under two source identities)")
 
-    mkr1_doc = {}
-    for d in outcome.get("documents", outcome.get("records", [])):
-        mkr1_doc[d["doc_id"]] = d.get("outcome")
+    mkr1_doc = {d["doc_id"]: d.get("outcome") for d in unique_by(
+        outcome.get("documents", outcome.get("records", [])), lambda d: d["doc_id"], "MKR-1 outcome doc_id").values()}
 
     binaries: dict[str, dict] = {}
     observations: list[dict] = []
@@ -281,6 +375,7 @@ def build(paths_cfg: dict, repo: Path) -> dict:
     obs_count = collections.Counter(o["sha256"] for o in observations)
     for r in brows:
         r["observations"] = obs_count[r["sha256"]]
+    unique_by(observations, lambda o: (o["sha256"], o["observation_source"], dumps(o["locator"])), "observations")
     observations.sort(key=lambda o: (o["sha256"], o["observation_source"], dumps(o["locator"])))
 
     # cross-tabs (H-G1: balanced)
@@ -339,18 +434,54 @@ def render(out: dict) -> dict[str, bytes]:
     return files
 
 
+def compare(files: dict[str, bytes], committed: dict[str, bytes | None]) -> dict[str, str]:
+    """Exact-byte comparison with a reason per output: OK, MISSING, CRLF_CHECKOUT (equal after CRLF->LF only; the
+    checkout transformed a pinned LF file) or DIFFERS."""
+    res = {}
+    for n, b in files.items():
+        c = committed.get(n)
+        if c is None:
+            res[n] = "MISSING"
+        elif c == b:
+            res[n] = "OK"
+        elif c.replace(b"\r\n", b"\n") == b:
+            res[n] = "CRLF_CHECKOUT"
+        else:
+            res[n] = "DIFFERS"
+    return res
+
+
+def git_blobs(repo: Path, rev: str, rel: str, names) -> dict[str, bytes | None]:
+    out = {}
+    for n in names:
+        r = subprocess.run(["git", "-C", str(repo), "show", f"{rev}:{rel}/{n}"], capture_output=True)
+        out[n] = r.stdout if r.returncode == 0 else None
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--paths", required=True)
     ap.add_argument("--repo", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--check-git", metavar="REV", help="compare with the committed git blobs at REV")
     a = ap.parse_args()
-    files = render(build(json.loads(Path(a.paths).read_text(encoding="utf-8")), Path(a.repo)))
+    try:
+        files = render(build(json.loads(Path(a.paths).read_text(encoding="utf-8")), Path(a.repo)))
+    except Refused as e:
+        print("REFUSED", e)
+        return 2
     out = Path(a.out)
-    if a.check:
-        bad = [n for n, b in files.items() if not (out / n).is_file() or (out / n).read_bytes() != b]
-        print("CHECK", "FAIL " + ",".join(bad) if bad else "OK")
+    if a.check or a.check_git:
+        if a.check_git:
+            rel = out.resolve().relative_to(Path(a.repo).resolve()).as_posix()
+            committed = git_blobs(Path(a.repo), a.check_git, rel, files)
+        else:
+            committed = {n: (out / n).read_bytes() if (out / n).is_file() else None for n in files}
+        res = compare(files, committed)
+        bad = {n: r for n, r in res.items() if r != "OK"}
+        print("CHECK", ("FAIL " + ",".join(f"{n}={r}" for n, r in bad.items())) if bad else "OK")
         return 1 if bad else 0
     out.mkdir(parents=True, exist_ok=True)
     for n, b in files.items():

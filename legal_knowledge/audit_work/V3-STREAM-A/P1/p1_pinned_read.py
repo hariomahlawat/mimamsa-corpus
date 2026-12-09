@@ -10,6 +10,9 @@ Inputs: the P1 BINARY_REGISTER (which binaries) and the pinned tree cache (which
 a new cache (--cache, on the C: scratch allocation) and a sanitised summary (no local paths) to --out.
 
     python -I p1_pinned_read.py --repo <repo root> --tree <pinned tree json> --cache <new cache dir> --out <summary.json>
+        [--ledger <per-path ledger jsonl>]
+--ledger (V3A-11) also writes one row per verified original (path, pinned blob id, sha256 of the bytes, size): the
+per-path byte proof that p1_hash_basis.py accepts. The aggregate summary alone is not a per-binary hash basis.
 """
 from __future__ import annotations
 
@@ -35,6 +38,7 @@ def main() -> int:
     ap.add_argument("--cache", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--ledger")
     a = ap.parse_args()
     repo = Path(a.repo)
     sys.path.insert(0, str(repo / "app/kbuild"))
@@ -97,7 +101,14 @@ def main() -> int:
                       "texts_verified": sum(1 for p in got if role[p] == "text"),
                       "sidecars_verified": sum(1 for p in got if role[p] == "sidecar")},
            "verification": "each file: size + pinned tree object id (git blob sha1 or LFS sha256); originals also sha256 == content address"}
-    Path(a.out).write_text(json.dumps(out, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    Path(a.out).write_text(json.dumps(out, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    if a.ledger:
+        rows = [{"path": p, "blob_id": tree[p].get("blob_id"), "sha256": got[p]["sha256"], "bytes": tree[p]["size"],
+                 "byte_source": "PINNED_DOWNLOAD", "revision": REVISION,
+                 "verdict": "BYTE_VERIFIED" if got[p]["sha256"] == expected[p] else "MISMATCH"}
+                for p in sorted(got) if role[p] == "original"]
+        Path(a.ledger).write_bytes("".join(json.dumps(r, sort_keys=True, separators=(",", ":")) + "\n"
+                                           for r in rows).encode("utf-8"))
     print(json.dumps(out["result"], indent=1))
     return 0
 

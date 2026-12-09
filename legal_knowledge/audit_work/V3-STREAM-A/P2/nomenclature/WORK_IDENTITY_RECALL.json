@@ -1,0 +1,177 @@
+{
+ "binary_register_sha256": "998ca687966423b9b73820081b27b83fec83193f54309e5a60b2e3d99e056987",
+ "canonical_tree_revision": "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9",
+ "fields_left_out_for_provenance": {
+  "field_left_out:petitioner:None": 368,
+  "field_left_out:respondent:None": 368
+ },
+ "finding": "V3A-11",
+ "local_detail_rows": 31019,
+ "local_detail_sha256": "60d4759dd2e80fb042398a1ed539de80664e431c9bc706027fed6b0f7aa01134",
+ "matchers": {
+  "new": "work_identity.py",
+  "old": "validate_against_generation.py case_keys/tokens/first_party (pinned, unchanged)"
+ },
+ "metadata_twin_keys": 0,
+ "population": {
+  "meta_verified_against_pin": 4344,
+  "not_in_p1_inventory": 30,
+  "not_judgment_or_order": 67,
+  "population": 4247
+ },
+ "real_runs": {
+  "local_own_text_identifiers": {
+   "items_with_own_text_case_number_or_date": 952,
+   "local_items": 1965,
+   "new": {
+    "NO_LINK": 952
+   },
+   "old_items_with_a_case_number_candidate": 0,
+   "reading": "own-text identifiers only (no names, no file names); candidates are review leads"
+  },
+  "records_against_each_other": {
+   "new": {
+    "DATE_CONFLICT_REFUSED | CASE_NUMBER": 6,
+    "LINK | PARTIES_DATE": 2,
+    "NO_LINK": 4239
+   },
+   "old_records_with_another_candidate": 160,
+   "reading": "A LINK or refusal here is a lead that two records may hold the same work (multiple copies); it is not an identity decision.",
+   "records": 4247
+  }
+ },
+ "record_kind": "v3_streamA_work_identity_recall",
+ "status": "Engineering measurement. Links are review candidates; no legal or work identity is decided.",
+ "variant_benchmark": {
+  "CONTROL_AS_RECORDED": {
+   "new_links": 3877,
+   "new_no_link": 368,
+   "new_precision": 1.0,
+   "new_recall": 0.9129,
+   "new_refusals_where_record_has_metadata_twin": 0,
+   "new_refused": {
+    "AMBIGUOUS_REFUSED": 2
+   },
+   "new_wrong_links": 0,
+   "not_applicable": 0,
+   "old_candidate_precision": 0.8087,
+   "old_recall": 0.9108,
+   "old_single_correct_candidate": 3748,
+   "queries": 4247
+  },
+  "DATE_FORM_LONG": {
+   "new_links": 3814,
+   "new_no_link": 0,
+   "new_precision": 1.0,
+   "new_recall": 1.0,
+   "new_refusals_where_record_has_metadata_twin": 0,
+   "new_refused": {},
+   "new_wrong_links": 0,
+   "not_applicable": 433,
+   "old_candidate_precision": 0.9984,
+   "old_recall": 1.0,
+   "old_single_correct_candidate": 3808,
+   "queries": 3814
+  },
+  "DEVANAGARI_DIGITS": {
+   "new_links": 3814,
+   "new_no_link": 0,
+   "new_precision": 1.0,
+   "new_recall": 1.0,
+   "new_refusals_where_record_has_metadata_twin": 0,
+   "new_refused": {},
+   "new_wrong_links": 0,
+   "not_applicable": 433,
+   "old_candidate_precision": null,
+   "old_recall": 0.0,
+   "old_single_correct_candidate": 0,
+   "queries": 3814
+  },
+  "NEGATIVE_CASE_NUMBER_SHIFTED_SAME_DATE_PARTIES": {
+   "new_DATE_CONFLICT_REFUSED": 75,
+   "new_LINK": 116,
+   "new_NO_LINK": 3623,
+   "new_link_to_other_record_printing_that_number_and_date": 116,
+   "not_applicable": 433,
+   "old_any_candidate": 2427,
+   "old_candidate_is_origin_FALSE": 2338,
+   "queries": 3814
+  },
+  "NUMBER_FORM_NO_OF_LEADING_ZEROS": {
+   "new_links": 3814,
+   "new_no_link": 0,
+   "new_precision": 1.0,
+   "new_recall": 1.0,
+   "new_refusals_where_record_has_metadata_twin": 0,
+   "new_refused": {},
+   "new_wrong_links": 0,
+   "not_applicable": 433,
+   "old_candidate_precision": 0.72,
+   "old_recall": 0.613,
+   "old_single_correct_candidate": 2224,
+   "queries": 3814
+  },
+  "PARTIES_DATE_ACCENTS_CASE": {
+   "new_links": 3811,
+   "new_no_link": 11,
+   "new_precision": 1.0,
+   "new_recall": 0.9827,
+   "new_refusals_where_record_has_metadata_twin": 0,
+   "new_refused": {
+    "AMBIGUOUS_REFUSED": 56
+   },
+   "new_wrong_links": 0,
+   "not_applicable": 369,
+   "old_candidate_precision": 0.7246,
+   "old_recall": 0.6168,
+   "old_single_correct_candidate": 2278,
+   "queries": 3878
+  },
+  "PARTIES_DATE_AS_RECORDED": {
+   "new_links": 3811,
+   "new_no_link": 11,
+   "new_precision": 1.0,
+   "new_recall": 0.9827,
+   "new_refusals_where_record_has_metadata_twin": 0,
+   "new_refused": {
+    "AMBIGUOUS_REFUSED": 56
+   },
+   "new_wrong_links": 0,
+   "not_applicable": 369,
+   "old_candidate_precision": 0.7246,
+   "old_recall": 0.6168,
+   "old_single_correct_candidate": 2278,
+   "queries": 3878
+  },
+  "PARTIES_DATE_ORDER_SWAPPED": {
+   "new_links": 3811,
+   "new_no_link": 11,
+   "new_precision": 1.0,
+   "new_recall": 0.9827,
+   "new_refusals_where_record_has_metadata_twin": 0,
+   "new_refused": {
+    "AMBIGUOUS_REFUSED": 56
+   },
+   "new_wrong_links": 0,
+   "not_applicable": 369,
+   "old_candidate_precision": 0.04,
+   "old_recall": 0.0003,
+   "old_single_correct_candidate": 1,
+   "queries": 3878
+  },
+  "TYPE_SPELLED_OUT": {
+   "new_links": 3696,
+   "new_no_link": 0,
+   "new_precision": 1.0,
+   "new_recall": 1.0,
+   "new_refusals_where_record_has_metadata_twin": 0,
+   "new_refused": {},
+   "new_wrong_links": 0,
+   "not_applicable": 551,
+   "old_candidate_precision": 0.7148,
+   "old_recall": 0.6104,
+   "old_single_correct_candidate": 2146,
+   "queries": 3696
+  }
+ }
+}
