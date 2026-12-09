@@ -5,8 +5,8 @@
 ## The question
 - MML 2 p.225 (WS-C, WSC-PIC-14) prints r.187(1) as "[Chapters II and III]¹ of these rules, [except rule 13]²".
 - Both footnotes are numbered 1:
-  - "Inserted by SRO 1, dated 22nd Dec, 1961";
-  - "Substituted by SRO 1, dated 12th March, 1964".
+  - "[MML locator MML 2.pdf (orig sha256 db211918) p.225 region NOTES_COMMENTARY - wording withheld C4 2026-12-09 span-sha256 da78409851b4], [cont.], [cont.]";
+  - "[cont.], [cont.], [cont.]".
 - Did any instrument amend r.187(1) in 1964?
 
 ## Evidence (all page images rendered by WS-A unless stated)
