@@ -159,6 +159,23 @@ The 67 failures and 8 errors present on base are unchanged. This branch does not
 - the 9 published copy links under V3A-07: 9/9 pass;
 - `node --check research.js`: passes.
 
+## 5a. Pre-push screen
+
+- **Private patterns** over `git diff eb33cf5b..HEAD` (e-mail addresses, private store and scratch paths, user
+  profile, drive paths):
+  - three producer records named a local drive path; they now use `<SCRATCH>` and `<DATA>` (`da3c2c22`);
+  - the remaining hits are the HF dataset id and the test address `t@example.invalid`.
+- **MIML disclosure check** (`miml_disclosure_check.py check`), run on the 319 files added or modified since
+  `eb33cf5b`: failing 0 (SENTENCE 7, SHORT 15 below threshold).
+- **12-word fingerprint scan** (`miml_leak_guard.py scan`) of the whole tree, compared with the same scan on base
+  `eb33cf5b`, both with the base scanner:
+  - The strict V3A-05 scanner refuses (`MIML_MANIFEST_MISSING`) until the indexes are attested; that is owner item B3.
+  - Pairs of path and fingerprint fall from 194 to 175.
+  - 7 pairs are new. All 7 are in files listed in `MIML_DISCLOSURE/C4_REFERRAL_REGISTER_eb33cf5b.csv`, and all 7 are
+    also present on C4's pushed remediation tip `e935648f`. They are C4's open residue in files it has partly
+    corrected to locators, not something this integration introduced.
+  - These are audit-work files, not part of a release tree. They remain C4's to finish.
+
 ## 6. Not run, and why
 
 - `tests/test_aft.py`, `test_crawler_foundation.py`, `test_indiacode.py`, `test_opendata.py` and `test_pipeline.py`:
