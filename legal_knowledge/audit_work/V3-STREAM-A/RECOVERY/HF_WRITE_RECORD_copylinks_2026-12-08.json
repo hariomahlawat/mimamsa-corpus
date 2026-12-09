@@ -1,0 +1,50 @@
+{
+ "record_kind": "v3_streamA_hf_write_record",
+ "repo": "hariomahlawat/mimamsa-corpus",
+ "repo_type": "dataset",
+ "branch": "stream-a-mkr2",
+ "batch_id": "copylinks_2026-12-08",
+ "parent_revision": "78d211362c7b41e16929c8e9497c3d5a82b6eaf6",
+ "manifest_sha256": "9fb38341b9f0058b85213109be2ae31d27d0bfa698983085ec2a1b58a3288d61",
+ "updates_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "commits": [
+  {
+   "part": 1,
+   "commit": "fc51640c9abbd1b6adc44c43015f2030ffcf4b91",
+   "parent": "78d211362c7b41e16929c8e9497c3d5a82b6eaf6",
+   "files": 2,
+   "bytes": 133168,
+   "paths_first_last": [
+    "data/manifest_additions/v3a_2026-12-08_README.md",
+    "data/manifest_additions/v3a_2026-12-08_copy_links.jsonl"
+   ],
+   "at": "2026-12-08T03:35:41+00:00"
+  }
+ ],
+ "final_revision": "fc51640c9abbd1b6adc44c43015f2030ffcf4b91",
+ "network": "process-scoped IPv4 resolution; xet transfer disabled in this process",
+ "verification": {
+  "at": "2026-12-08T03:37:08+00:00",
+  "revision": "fc51640c9abbd1b6adc44c43015f2030ffcf4b91",
+  "method": "fresh-directory download of every manifest path at the pinned revision, sha256 and size compared with the manifest held in git; full tree listing compared with the parent",
+  "files": 2,
+  "bytes": 133168,
+  "mismatched_or_failed": 0,
+  "first_failures": [],
+  "parent_paths": 50483,
+  "parent_paths_changed_or_missing": 0,
+  "first_changed": [],
+  "paths_added": 2,
+  "added_equals_manifest": true,
+  "metadata_records_replaced": 0,
+  "replaced_equals_update_list": true,
+  "parent_tree_source": "live listing at the parent revision",
+  "cached_parent_tree_paths": 50483,
+  "cached_parent_tree_disagrees_with_live": 0,
+  "attributes_file_change": null,
+  "main_revision": "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9",
+  "all_ok": true,
+  "main_unchanged": true
+ },
+ "main_unchanged_after_upload": true
+}

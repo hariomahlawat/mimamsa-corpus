@@ -14,6 +14,7 @@ SCHEMAS = {
     "section": "section.schema.json",
     "relation": "relation.schema.json",
     "correspondence": "correspondence.schema.json",
+    "copy_link": "copy_link.schema.json",
 }
 
 
