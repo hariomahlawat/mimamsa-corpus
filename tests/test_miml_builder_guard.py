@@ -28,7 +28,10 @@ class GuardTest(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         self.repo = self.tmp / "repo"
         (self.repo / "tools" / "legal_audit").mkdir(parents=True)
-        for m in ("miml_builder_guard.py", "miml_leak_guard.py", "miml_store.py"):
+        # Every miml_* module (replacement r1): since V3A-05, miml_leak_guard imports miml_index_pin. With only three
+        # modules copied, the guard's exit-time check raised ImportError, which Python ignores in an atexit callback,
+        # so the builder exited 0 with its output in place; the clean-output test passed only because of that.
+        for m in sorted(p.name for p in TOOLS.glob("miml_*.py")):
             shutil.copy(TOOLS / m, self.repo / "tools" / "legal_audit" / m)
         (self.repo / "build.py").write_text(BUILDER, encoding="utf-8")
         (self.repo / "out.csv").write_text("locator only\n", encoding="utf-8")
@@ -78,6 +81,26 @@ class GuardTest(unittest.TestCase):
         self.assertEqual(r.returncode, 3)
         self.assertEqual(self.out(), "locator only\n")
         self.assertNotIn("zorbel", r.stderr + r.stdout)
+
+    def test_override_check_error_fails_closed(self):
+        """Any error inside the exit-time check (here a dependency missing from the tools folder) must restore the
+        outputs and exit 3, never leave unverified output with exit 0."""
+        store = self._store()
+        (self.repo / "tools" / "legal_audit" / "miml_index_pin.py").unlink()
+        r = self.run_builder(SYNTH, env={"MIML_BUILDER_OVERRIDE_DECISION": "TEST-DECISION", "MIMAMSA_MIML_STORE": str(store)})
+        self.assertEqual(r.returncode, 3, r.stderr)
+        self.assertEqual(self.out(), "locator only\n")
+        self.assertIn("fail closed", r.stderr)
+        self.assertNotIn("zorbel", r.stderr + r.stdout)
+
+    def test_override_bad_key_fails_closed(self):
+        store = self._store()
+        d = json.loads((store / "fingerprints.json").read_text(encoding="utf-8"))
+        d["key_hex"] = "00"
+        (store / "fingerprints.json").write_text(json.dumps(d), encoding="utf-8")
+        r = self.run_builder("clean locator row\n", env={"MIML_BUILDER_OVERRIDE_DECISION": "TEST-DECISION", "MIMAMSA_MIML_STORE": str(store)})
+        self.assertEqual(r.returncode, 3, r.stderr)
+        self.assertEqual(self.out(), "locator only\n")
 
     def test_override_clean_output_kept(self):
         store = self._store()

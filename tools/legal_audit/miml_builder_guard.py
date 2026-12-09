@@ -56,6 +56,21 @@ def _restore(root: Path, paths: list[Path]) -> None:
 
 
 def _post_check(builder: str, root: Path, paths: list[Path]) -> None:
+    """atexit hook. Python ignores an exception raised in an atexit callback and keeps the exit status (usually 0), so
+    any error in the check (a missing module, an unverified index or key, an unreadable store) would leave unverified
+    outputs in place. Every error therefore restores the outputs and exits EXIT_REFUSED (replacement r1: fail closed)."""
+    try:
+        _post_check_inner(builder, root, paths)
+    except BaseException as exc:  # noqa: BLE001  fail closed on anything, including SystemExit from a helper
+        print(f"miml_builder_guard: {builder}: output verification failed ({type(exc).__name__}: {exc}); "
+              f"outputs restored (fail closed)", file=sys.stderr)
+        try:
+            _restore(root, paths)
+        finally:
+            os._exit(EXIT_REFUSED)
+
+
+def _post_check_inner(builder: str, root: Path, paths: list[Path]) -> None:
     store = os.environ.get("MIMAMSA_MIML_STORE")
     fp = Path(store) / "fingerprints.json" if store else None
     if not fp or not fp.is_file():
