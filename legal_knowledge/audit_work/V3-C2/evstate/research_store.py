@@ -11,6 +11,16 @@ Q13  Candidate manifests (schema 2.1) load into `candidate`, keyed by (candidate
 Q15  Proposition-level treatment edges with type, evidence line, examiner decision and needs_legal_review. Withdrawn
      edges are stored for audit and never shown. OVERRULES and DISAPPROVES edges are never shown: they need legal
      approval, and `legal_approval_id` is constrained to NULL, so that gate is closed in the database itself.
+     V3A-04: the treatment export is HELD FROM COMMISSIONING. `treatment_feed()` without an export gate raises
+     TreatmentExportHeld. With a gate, an edge is exported only if every binding holds: a verified release (pinned by
+     manifest hash), the immutable source bytes (SHA-256 recomputed), the exact quote verbatim at the bound line and
+     character offsets of those bytes, the source and target proposition identities, the loaded family bytes, and the
+     final examiner decision SUPPORTED with its examination record hash. Anything unresolved, missing or adverse is held
+     with named reasons (`treatment_export_assessment`). Exported items carry the examiner's explanation and every linked
+     edge (held, withdrawn or exported), so qualifications and contrary evidence are never dropped; an edge whose
+     propositions carry a pending OVERRULES/DISAPPROVES is held. No label calls an unverified edge examined support.
+V3A-08: a manifest must also pass strict Draft 2020-12 validation against the corrected schema
+     (`evstate/manifest_schema.py`) and the runtime modality rules from `modality_rules.json`, or nothing is written.
 Q16  A work list of queued candidates and flagged edges showing both AI views where they disagree. A decision can be
      recorded only through a Legal Reviewer designation. None is appointed: the designation register is empty, the
      record path raises, and a trigger refuses any row in `review_decision`.
@@ -24,9 +34,11 @@ import hashlib
 import json
 import sqlite3
 from datetime import datetime, timezone
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable, Iterable
+from typing import Callable, Iterable, Mapping
 
+from . import manifest_schema
 from .ports.check_manifests import check_manifest, load_schema
 
 STORE_SCHEMA_VERSION = "research_store.v1"
@@ -41,6 +53,14 @@ GATED_TREATMENT_TYPES = ("OVERRULES", "DISAPPROVES")  # never displayed without 
 EXAMINER_DECISIONS = ("SUPPORTED", "HOLDING_LABEL_DOUBTFUL", "WRONG_TYPE", "NOT_SUPPORTED", "PASSAGE_NOT_COURTS_OWN",
                       "DIFFERENT_STATUTE_OR_FORCE", "NOT_EXAMINED")
 LEGAL_REVIEWER_DESIGNATIONS: tuple[str, ...] = ()  # none appointed; there is no API to add one
+# V3A-04 treatment export gate. The export is held from commissioning: there is no default gate, no verified release is
+# registered anywhere in this package, and exported items always say they are not commissioned.
+TREATMENT_EXPORT_COMMISSIONED = False
+EXPORTABLE_DECISIONS = ("SUPPORTED",)  # the only final examiner decision that can support an export
+ADVERSE_DECISIONS = tuple(d for d in EXAMINER_DECISIONS if d not in EXPORTABLE_DECISIONS)
+MIN_QUOTE_CHARS = 25
+BINDING_FIELDS = ("release_id", "family_sha256", "source_doc_id", "source_sha256", "line", "char_start", "char_end", "quote_sha256",
+                  "from_pid", "from_doc_id", "to_pid", "to_doc_id", "examiner_decision", "examiner_record_sha256")
 FORBIDDEN_STORE_PATH_PARTS = ("AUTH-LEDGER", "curated_originals", "Mimamsa-Data", "app")
 
 
@@ -54,6 +74,40 @@ class LegalGateClosed(PermissionError):
 
 class LegalReviewerNotAppointed(LegalGateClosed):
     pass
+
+
+class TreatmentExportHeld(PermissionError):
+    """The treatment export is held from commissioning; it needs an explicit export gate with verified bindings."""
+
+
+def _canon_sha(obj) -> str:
+    return hashlib.sha256(json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+@dataclass(frozen=True)
+class VerifiedRelease:
+    """A release manifest: the immutable source bytes (by SHA-256) each document id names in that release."""
+    release_id: str
+    documents: Mapping[str, str]
+
+    def manifest_sha256(self) -> str:
+        return _canon_sha({"release_id": self.release_id, "documents": dict(self.documents)})
+
+
+@dataclass(frozen=True)
+class TreatmentExportGate:
+    """Everything an export must be bound to. A release counts as verified only if its manifest hash is pinned in
+    `verified_release_sha256`; source bytes come from `read_source(release_id, doc_id)` and are re-hashed here.
+    No gate exists by default and this package registers no verified release."""
+    releases: Mapping[str, VerifiedRelease]
+    verified_release_sha256: frozenset
+    read_source: Callable[[str, str], "bytes | None"]
+    bindings: Mapping[str, Mapping] = field(default_factory=dict)
+
+
+def examiner_record_sha256(record_json: str) -> str:
+    """Hash of the stored examination record of an edge (the final examiner decision it carries)."""
+    return _canon_sha(json.loads(record_json).get("ai_examination"))
 
 
 _q = lambda xs: ",".join(f"'{x}'" for x in xs)  # noqa: E731  (constants only, never user input)
@@ -99,9 +153,10 @@ CREATE TABLE treatment_edge (
   legal_approval_id TEXT CHECK (legal_approval_id IS NULL),
   record_json TEXT NOT NULL,
   CHECK (status = 'WITHDRAWN_AFTER_EXAMINATION' OR (doc_id IS NOT NULL AND line IS NOT NULL AND quote IS NOT NULL)));
-CREATE VIEW treatment_feed AS
-  SELECT edge_id, family, type, from_pid, to_pid, to_case, doc_id, line, quote, examiner_decision, needs_legal_review
-  FROM treatment_edge WHERE status = 'KEPT' AND type NOT IN ({_q(GATED_TREATMENT_TYPES)}) AND legal_approval_id IS NULL;
+CREATE VIEW treatment_kept_unverified AS
+  SELECT edge_id, family, type, type_as_extracted, from_pid, to_pid, to_case, doc_id, line, quote, examiner_decision,
+         examiner_explanation, needs_legal_review, record_json
+  FROM treatment_edge WHERE status = 'KEPT' AND legal_approval_id IS NULL;
 CREATE TABLE review_decision (
   decision_id INTEGER PRIMARY KEY, item_id TEXT NOT NULL, designation_id TEXT NOT NULL, decision TEXT NOT NULL, recorded_at TEXT NOT NULL);
 CREATE TRIGGER review_decision_closed BEFORE INSERT ON review_decision
@@ -124,9 +179,16 @@ def candidate_label(state: str) -> str:
     return f"Research candidate, not legally validated ({state.replace('_', ' ').lower()})"
 
 
-def treatment_label(t: str, needs_review: bool) -> str:
-    return (f"Research reading: {t.replace('_', ' ').lower()} (AI-examined{', flagged for legal review' if needs_review else ''}; "
-            "not legally validated)")
+def treatment_label(t: str, decision: str, needs_review: bool, verified_release: str | None = None) -> str:
+    """Only an edge whose quote was verified against released source bytes AND whose final examiner decision is SUPPORTED
+    is described as supported; every other edge states its actual decision and that its quote is not verified."""
+    t = "negative treatment pending legal approval" if t in GATED_TREATMENT_TYPES else t.replace("_", " ").lower()
+    flag = "; flagged for legal review" if needs_review else ""
+    if verified_release and decision in EXPORTABLE_DECISIONS:
+        return (f"Research reading: {t} (AI examiner decision: supported; quote verified verbatim against source bytes in release "
+                f"{verified_release}{flag}; not commissioned; not legally validated)")
+    d = "not examined" if decision == "NOT_EXAMINED" else f"AI examiner decision: {decision.replace('_', ' ').lower()}"
+    return f"Research reading under review: {t} ({d}; quote not verified against released source bytes{flag}; not legally validated)"
 
 
 class ResearchStore:
@@ -154,6 +216,14 @@ class ResearchStore:
         viol = check_manifest(D, load_schema())
         if viol:
             raise StoreRefused(f"manifest fails the acceptance check ({len(viol)} violations), first: {viol[:3]}")
+        try:  # V3A-08: strict Draft 2020-12 schema and runtime modality rules; an unavailable validator refuses
+            strict = manifest_schema.strict_violations(D)
+        except manifest_schema.StrictSchemaUnavailable as e:
+            raise StoreRefused(f"strict manifest validation unavailable: {e}") from None
+        modal = manifest_schema.runtime_modality_violations(D)
+        if strict or modal:
+            raise StoreRefused(f"manifest fails strict schema or modality rules ({len(strict)} schema, {len(modal)} modality), "
+                               f"first: {(strict + modal)[:3]}")
         stage, rev, sha = D["stage"], int(D["revision"]), _sha(raw)
         prior = self.db.execute("SELECT manifest_sha256 FROM manifest_load WHERE stage = ? AND revision = ?", (stage, rev)).fetchone()
         if prior:
@@ -234,18 +304,139 @@ class ResearchStore:
             self.db.executemany("INSERT INTO treatment_edge VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", edges)
         return {"family": fam, "propositions": len(props), "edges": len(edges), "already_loaded": False}
 
-    def treatment_feed(self) -> list[dict]:
-        """Kept edges only, never OVERRULES or DISAPPROVES (legal approval gate closed), each labelled as a research reading."""
-        cur = self.db.execute("SELECT * FROM treatment_feed ORDER BY family, edge_id")
-        cols = [d[0] for d in cur.description]
+    def treatment_feed(self, gate: TreatmentExportGate | None = None) -> list[dict]:
+        """Held from commissioning: raises without an export gate. With one, returns only edges whose every binding holds
+        (see `treatment_export_assessment`), never OVERRULES or DISAPPROVES, each with its qualifications."""
+        if gate is None:
+            raise TreatmentExportHeld("the treatment export is held from commissioning; no verified release, source bytes, "
+                                      "quote, identity and final-decision bindings were supplied")
         out = []
-        for row in cur:
-            d = dict(zip(cols, row))
-            if d["type"] in GATED_TREATMENT_TYPES:
-                raise AssertionError(f"gated edge {d['edge_id']} reached the feed")
-            d["label"] = treatment_label(d["type"], bool(d["needs_legal_review"]))
-            out.append(d)
+        for a in self.treatment_export_assessment(gate):
+            if not a["exportable"]:
+                continue
+            if a["type"] in GATED_TREATMENT_TYPES or a["examiner_decision"] not in EXPORTABLE_DECISIONS or a["reasons"] \
+                    or not a["binding"]:
+                raise AssertionError(f"export invariant broken for {a['edge_id']}")
+            item = {k: a[k] for k in ("edge_id", "family", "type", "from_pid", "to_pid", "doc_id", "line", "quote", "examiner_decision",
+                                      "examiner_explanation", "needs_legal_review", "binding", "qualifications", "label")}
+            item.update(commissioned=TREATMENT_EXPORT_COMMISSIONED, legal_validation="NONE")
+            out.append(item)
         return out
+
+    def treatment_export_assessment(self, gate: TreatmentExportGate | None = None) -> list[dict]:
+        """Every kept edge with `exportable` and the named reasons it is held. For audit; not an output. Fails closed:
+        an edge is exportable only when its reason list is empty."""
+        props = {r[0]: {"family": r[1], "doc_id": r[2]} for r in self.db.execute("SELECT pid, family, doc_id FROM proposition")}
+        fam_sha = dict(self.db.execute("SELECT family, family_sha256 FROM family_load").fetchall())
+        cur = self.db.execute("SELECT * FROM treatment_kept_unverified ORDER BY family, edge_id")
+        cols = [d[0] for d in cur.description]
+        kept = [dict(zip(cols, r)) for r in cur]
+        acur = self.db.execute("SELECT edge_id, status, type, from_pid, to_pid, examiner_decision FROM treatment_edge ORDER BY edge_id")
+        acols = [d[0] for d in acur.description]
+        every = [dict(zip(acols, r)) for r in acur]
+        rows = []
+        for e in kept:
+            reasons, bound = self._edge_reasons(e, props, fam_sha, gate)
+            rows.append({**{k: e[k] for k in ("edge_id", "family", "type", "type_as_extracted", "from_pid", "to_pid", "to_case", "doc_id",
+                                             "line", "quote", "examiner_decision", "examiner_explanation", "needs_legal_review")},
+                         "reasons": reasons, "binding": bound})
+        # Linked edges: every other edge sharing a proposition. A pending OVERRULES/DISAPPROVES on a linked proposition holds
+        # the edge; every linked edge is attached as a qualification, with its status, so contrary evidence is never dropped.
+        for r in rows:
+            linked = {p for p in (r["from_pid"], r["to_pid"]) if p}
+            r["_linked"] = [o for o in every if o["edge_id"] != r["edge_id"] and ({o["from_pid"], o["to_pid"]} & linked)]
+            for o in r["_linked"]:
+                if o["status"] == "KEPT" and o["type"] in GATED_TREATMENT_TYPES:
+                    r["reasons"].append(f"NEGATIVE_TREATMENT_PENDING_ON_LINKED_PROPOSITION:{o['edge_id']}")
+        held = {r["edge_id"]: r["reasons"] for r in rows if r["reasons"]}
+        for r in rows:
+            quals = []
+            for o in r.pop("_linked"):
+                gated = o["type"] in GATED_TREATMENT_TYPES
+                status = "WITHDRAWN_AFTER_EXAMINATION" if o["status"] != "KEPT" else ("HELD" if o["edge_id"] in held else "EXPORTED")
+                quals.append({"edge_id": o["edge_id"], "status": status,
+                              "relation": "NEGATIVE_TREATMENT_PENDING_LEGAL_APPROVAL" if gated else o["type"],
+                              "examiner_decision": o["examiner_decision"], "held_reasons": list(held.get(o["edge_id"], []))})
+            r["qualifications"] = quals
+            r["exportable"] = not r["reasons"]
+            if not r["exportable"]:
+                r["binding"] = None
+            r["label"] = treatment_label(r["type"], r["examiner_decision"], bool(r["needs_legal_review"]),
+                                         r["binding"]["release_id"] if r["exportable"] else None)
+        return rows
+
+    @staticmethod
+    def _edge_reasons(e: dict, props: dict, fam_sha: dict, gate: TreatmentExportGate | None) -> tuple[list[str], dict | None]:
+        """Named reasons an edge cannot be exported; empty only if every binding holds."""
+        R: list[str] = []
+        dec = e["examiner_decision"]
+        if e["type"] in GATED_TREATMENT_TYPES:
+            R.append("NEGATIVE_TREATMENT_NEEDS_LEGAL_APPROVAL")
+        if dec not in EXPORTABLE_DECISIONS:
+            R.append(f"EXAMINER_DECISION_{dec}")
+        if e["needs_legal_review"]:
+            R.append("FLAGGED_FOR_LEGAL_REVIEW")
+        if e["type_as_extracted"] and e["type_as_extracted"] != e["type"]:
+            R.append("RETYPED_BY_EXAMINER_PENDING_REVIEW")
+        src = props.get(e["from_pid"]) if e["from_pid"] else None
+        if src is None:
+            R.append("SOURCE_PROPOSITION_UNRESOLVED")
+        elif src["doc_id"] != e["doc_id"] or src["family"] != e["family"]:
+            R.append("SOURCE_PROPOSITION_IDENTITY_MISMATCH")
+        tgt = props.get(e["to_pid"]) if e["to_pid"] else None
+        if tgt is None:
+            R.append("TARGET_UNRESOLVED")
+        q = e["quote"] or ""
+        if len(q.strip()) < MIN_QUOTE_CHARS:
+            R.append("QUOTE_TOO_SHORT")
+        if gate is None:
+            R.append("NO_EXPORT_GATE_HELD_FROM_COMMISSIONING")
+            return R, None
+        b = gate.bindings.get(e["edge_id"])
+        if not isinstance(b, Mapping):
+            R.append("NO_BINDING")
+            return R, None
+        missing = [f for f in BINDING_FIELDS if b.get(f) is None]
+        if missing:
+            R.append("BINDING_INCOMPLETE:" + ",".join(missing))
+            return R, None
+        expect = {"family_sha256": fam_sha.get(e["family"]), "source_doc_id": e["doc_id"], "line": e["line"],
+                  "quote_sha256": hashlib.sha256(q.encode("utf-8")).hexdigest(), "from_pid": e["from_pid"],
+                  "from_doc_id": src["doc_id"] if src else None, "to_pid": e["to_pid"], "to_doc_id": tgt["doc_id"] if tgt else None,
+                  "examiner_decision": dec, "examiner_record_sha256": examiner_record_sha256(e["record_json"])}
+        for k, v in expect.items():
+            if v is None or b[k] != v or type(b[k]) is not type(v):
+                R.append(f"BINDING_MISMATCH:{k}")
+        rel = gate.releases.get(b["release_id"])
+        if rel is None or rel.release_id != b["release_id"] or rel.manifest_sha256() not in gate.verified_release_sha256:
+            R.append("RELEASE_NOT_VERIFIED")
+            return R, None
+        if rel.documents.get(e["doc_id"]) != b["source_sha256"]:
+            R.append("SOURCE_NOT_IN_RELEASE_AS_BOUND")
+            return R, None
+        raw = gate.read_source(b["release_id"], e["doc_id"])
+        if raw is None:
+            R.append("SOURCE_BYTES_UNAVAILABLE")
+            return R, None
+        if hashlib.sha256(raw).hexdigest() != b["source_sha256"]:
+            R.append("SOURCE_BYTES_HASH_MISMATCH")
+            return R, None
+        try:
+            text = raw.decode("utf-8")
+        except UnicodeDecodeError:
+            R.append("SOURCE_NOT_UTF8")
+            return R, None
+        lines = text.split("\n")
+        ln, cs, ce = b["line"], b["char_start"], b["char_end"]
+        if not all(isinstance(x, int) and not isinstance(x, bool) for x in (ln, cs, ce)) or not (1 <= ln <= len(lines)):
+            R.append("LOCATOR_OUT_OF_RANGE")
+            return R, None
+        L = lines[ln - 1][:-1] if lines[ln - 1].endswith("\r") else lines[ln - 1]
+        if not (0 <= cs < ce <= len(L)):
+            R.append("LOCATOR_OUT_OF_RANGE")
+        elif L[cs:ce] != q:
+            R.append("QUOTE_NOT_VERBATIM_AT_LOCATOR")
+        return R, {**{k: b[k] for k in BINDING_FIELDS}, "release_manifest_sha256": rel.manifest_sha256()}
 
     def treatment_audit(self) -> list[dict]:
         """All edges including withdrawn ones, for audit. Not an output."""
@@ -286,7 +477,7 @@ class ResearchStore:
             reasons = [r for r, on in (("FLAGGED_BY_EXAMINER", nlr), ("RETYPED_BY_EXAMINER", ext and ext != typ),
                                        ("NEGATIVE_TREATMENT_NEEDS_LEGAL_APPROVAL", typ in GATED_TREATMENT_TYPES)) if on]
             items.append({"item_id": f"edge:{eid}", "subject": "treatment_edge", "id": eid, "family": fam, "reason": ";".join(reasons),
-                          "views_disagree": views, "label": treatment_label(typ, True)})
+                          "examiner_decision": dec, "views_disagree": views, "label": treatment_label(typ, dec, True)})
         return items
 
     def record_decision(self, item_id: str, decision: str, designation_id: str | None = None) -> None:

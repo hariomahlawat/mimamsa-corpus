@@ -150,16 +150,19 @@ class Q15TreatmentTable(unittest.TestCase):
     def test_withdrawn_kept_for_audit_never_shown(self):
         withdrawn = {a["edge_id"] for a in self.s.treatment_audit() if a["status"] != "KEPT"}
         self.assertEqual(len(withdrawn), 18)
-        self.assertFalse(withdrawn & {f["edge_id"] for f in self.s.treatment_feed()})
+        self.assertFalse(withdrawn & {a["edge_id"] for a in self.s.treatment_export_assessment()})
+        with self.assertRaises(rs.TreatmentExportHeld):  # V3A-04: held from commissioning
+            self.s.treatment_feed()
 
     def test_overruled_or_disapproved_never_shown_and_gate_closed(self):
         gated = {a["edge_id"] for a in self.s.treatment_audit() if a["status"] == "KEPT" and a["type"] in rs.GATED_TREATMENT_TYPES}
         self.assertTrue(gated)
-        feed = self.s.treatment_feed()
-        self.assertFalse(gated & {f["edge_id"] for f in feed})
-        for f in feed:
-            self.assertNotRegex(f["label"].lower(), r"overrul|disapprov")
-            self.assertIn("not legally validated", f["label"])
+        for a in self.s.treatment_export_assessment():
+            self.assertFalse(a["exportable"])
+            if a["edge_id"] in gated:
+                self.assertIn("NEGATIVE_TREATMENT_NEEDS_LEGAL_APPROVAL", a["reasons"])
+            self.assertNotRegex(a["label"].lower(), r"overrul|disapprov")
+            self.assertIn("not legally validated", a["label"])
         for e in gated:
             self.assertIsNone(self.s.legal_approval_for(e))
         with self.assertRaises(sqlite3.DatabaseError):

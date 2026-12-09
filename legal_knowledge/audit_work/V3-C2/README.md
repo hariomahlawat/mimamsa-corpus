@@ -74,6 +74,7 @@ Modality discipline (K3, enforced at admission): MUST / MUST_NOT only on `STATUT
 ## Addendum (7 December 2026): research store, ports, research-edition draft
 
 - `evstate/research_store.py`: the Q13 candidate store, Q15 judicial treatment table and Q16 review queue. Only the research-edition feed reads from it. The legal gate and the decision path are closed.
+- V3A-04 (9 December 2026): the treatment export is held from commissioning and fails closed (`treatment_feed` raises without a `TreatmentExportGate`; `treatment_export_assessment` names every hold reason). V3A-08: `evstate/manifest_schema.py` generates the strictly valid `schema/knowledge_candidate_manifest.v2_1.c2.schema.json`; manifests must pass it and the runtime modality rules. See `../V3-STREAM-A/V3A_FIXES/C2_TREATMENT_EXPORT.md`.
 - `evstate/ports/`: ports of the Fable research tools at commit 9eb55bd5, parity-tested against the originals (`tests/test_ports_parity.py`, `tests/test_verifier_port.py`).
 - `RESEARCH_EDITION_ACCEPTANCE.md`: draft criteria for a research edition. It does not replace the formal legal-authority gates.
 - `REVIEW.md`: brief for independent review, covering scope, test results, risks and dependencies.

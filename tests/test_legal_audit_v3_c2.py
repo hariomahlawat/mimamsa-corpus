@@ -13,7 +13,7 @@ if str(PKG) not in sys.path:
     sys.path.insert(0, str(PKG))
 
 for _name in ("test_evidence_state", "test_quote_verifier", "test_candidates", "test_ports_parity", "test_verifier_port",
-              "test_research_store"):
+              "test_research_store", "test_treatment_export_gate", "test_manifest_schema"):
     _spec = importlib.util.spec_from_file_location(f"v3c2_{_name}", PKG / "tests" / f"{_name}.py")
     _mod = importlib.util.module_from_spec(_spec)
     _spec.loader.exec_module(_mod)
