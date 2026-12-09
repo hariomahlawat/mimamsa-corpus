@@ -30,6 +30,11 @@ def expand(lst):
 
 
 def main():
+    import sys as _gsys
+    from pathlib import Path as _GP
+    _gsys.path.insert(0, str(next(q for q in _GP(__file__).resolve().parents if (q / "tools/legal_audit/miml_builder_guard.py").exists()) / "tools/legal_audit"))
+    import miml_builder_guard  # C4 MIML remediation 2026-12-09: refuse writes that could reintroduce Manual wording
+    miml_builder_guard.guard(__file__, [_GP(__file__).resolve().parent.parent / "mml1_para_index.csv", *([_GP(sys.argv[2]).resolve()] if len(sys.argv) > 2 else [])])
     rows, chap, title, sub = [], "", "", ""
     lines = []
     for l in (SP / "repro1/MML 1.lines.txt").read_text(encoding="utf-8").splitlines():

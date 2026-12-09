@@ -66,6 +66,11 @@ def chain():
 
 
 def main():
+    import sys as _gsys
+    from pathlib import Path as _GP
+    _gsys.path.insert(0, str(next(q for q in _GP(__file__).resolve().parents if (q / "tools/legal_audit/miml_builder_guard.py").exists()) / "tools/legal_audit"))
+    import miml_builder_guard  # C4 MIML remediation 2026-12-09: refuse writes that could reintroduce Manual wording
+    miml_builder_guard.guard(__file__, [_GP(__file__).resolve().parent.parent / "mml_provision_crosswalk.csv"])
     recs = [json.loads(l) for l in KB.read_text(encoding="utf-8").splitlines() if l.strip()]
     ids = {r["id"] for r in recs}
     cites = defaultdict(set)

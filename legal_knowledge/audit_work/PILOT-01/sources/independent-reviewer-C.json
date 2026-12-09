@@ -77,7 +77,7 @@
     "title": "Manual of Military Law (MML 2.pdf) - Army Act s.121 and notes; s.127",
     "issuer": "Unknown publisher (user-supplied MML copy)",
     "locator": "legal_knowledge/manual_sources/originals/MML 2.pdf",
-    "pinpoint": "PDF p.89 note 6 'The section prohibits a second trial by court-martial or a criminal court or being dealt with again under AA.ss. 80, 83, 84 and 85.' (render sha256 c732e4d01ac5291b53e2e46e662885e4262ac3d9cccd4e2829ffd8170b54d795); PDF p.88 prints s.121 text matching India Code (render sha256 989b3144c40b975d2a60a3aa1f2851c26ddb4290f902dc34dacc7d246ca01509); PDF p.92 s.127 '[Omitted]' fn 'Omitted by Act No. 37 of 1992' (text layer only); PDF p.12 s.21 note (a) still says Art 20(2) 'abrogated by AA. s. 127' (text layer only).",
+    "pinpoint": "PDF p.89 note [MML locator MML 2.pdf (orig sha256 db211918) p.89 para 6 region NOTES_COMMENTARY - wording withheld C4 2026-12-09 span-sha256 cd317c146c81] '[cont.], [cont.], [cont.].' (render sha256 c732e4d01ac5291b53e2e46e662885e4262ac3d9cccd4e2829ffd8170b54d795); PDF p.88 prints s.121 text matching India Code (render sha256 989b3144c40b975d2a60a3aa1f2851c26ddb4290f902dc34dacc7d246ca01509); PDF p.92 s.127 '[Omitted]' fn 'Omitted by Act No. 37 of 1992' (text layer only); PDF p.12 s.21 note (a) still says Art 20(2) 'abrogated by AA. s. 127' (text layer only).",
     "retrieved_on": "2026-11-22",
     "version_or_decision_date": "Edition undated (post-1992 text)",
     "effective_date": null,

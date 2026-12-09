@@ -10,6 +10,11 @@ import csv, json, sys
 from pathlib import Path
 
 W = Path(__file__).resolve().parent.parent
+import sys as _gsys
+from pathlib import Path as _GP
+_gsys.path.insert(0, str(next(q for q in _GP(__file__).resolve().parents if (q / "tools/legal_audit/miml_builder_guard.py").exists()) / "tools/legal_audit"))
+import miml_builder_guard  # C4 MIML remediation 2026-12-09: refuse writes that could reintroduce Manual wording
+miml_builder_guard.guard(__file__, [W / "mml_provision_crosswalk_v2_cycle3.csv"])
 REN = {o["xw_id"]: o for o in json.load(open(sys.argv[1])) if "render_sha" in o}
 COR = json.load(open(sys.argv[2]))
 lv = {r["provision"]: r for r in csv.DictReader(open(W / "crosswalk_locator_verification.csv", encoding="utf-8"))}

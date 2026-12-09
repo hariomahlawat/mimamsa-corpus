@@ -793,6 +793,12 @@ def main():
     r = sp.add_parser("report"); r.add_argument("--check", action="store_true")
     sp.add_parser("retrieve")
     a = ap.parse_args()
+    import sys as _gsys
+    from pathlib import Path as _GP
+    _gsys.path.insert(0, str(next(q for q in _GP(__file__).resolve().parents if (q / "tools/legal_audit/miml_builder_guard.py").exists()) / "tools/legal_audit"))
+    import miml_builder_guard  # C4 MIML remediation 2026-12-09: refuse writes that could reintroduce Manual wording
+    if a.mode == "report":
+        miml_builder_guard.guard(__file__, [_GP(OUT)])
     {"capture": capture, "report": report, "retrieve": retrieve}[a.mode](a)
 
 
