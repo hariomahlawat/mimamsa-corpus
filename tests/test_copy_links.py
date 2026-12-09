@@ -37,10 +37,39 @@ def _rule():
 
 
 CLASSIFY = _rule()
-# A first revision ending in %%EOF, then an incremental update ending in its own %%EOF.
-COMPLETE = (b"%PDF-1.4\n1 0 obj\n<< /Type /Catalog >>\nendobj\ntrailer\n<< /Root 1 0 R >>\n%%EOF\n"
-            b"2 0 obj\n<< /Sig 1 >>\nendobj\nxref\n0 1\ntrailer\n<< /Root 1 0 R >>\nstartxref\n0\n%%EOF\n")
-TRUNC = COMPLETE[:COMPLETE.index(b"%%EOF\n") + 6 + 10]        # cut inside the appended update
+# Fixtures satisfy the conservative V3A-07 F-2 classifier (replacement r1 integration): a revision end is
+# `startxref <n> %%EOF`, and COMPLETE_TAIL needs a verified final xref/trailer and a MuPDF page/content load.
+# COMPLETE = a valid one-page PDF plus a complete incremental update; TRUNC = cut 10 bytes into that update.
+
+
+def _base_pdf() -> bytes:
+    content = b"BT /F1 12 Tf 72 720 Td (copy-link synthetic page) Tj ET"
+    objs = [b"<</Type/Catalog/Pages 2 0 R>>", b"<</Type/Pages/Kids[3 0 R]/Count 1>>",
+            b"<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Resources<</Font<</F1 5 0 R>>>>/Contents 4 0 R>>",
+            b"<</Length %d>>stream\n" % len(content) + content + b"\nendstream",
+            b"<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>"]
+    out, offs = bytearray(b"%PDF-1.7\n%\xe2\xe3\xcf\xd3\n"), []
+    for i, o in enumerate(objs, 1):
+        offs.append(len(out))
+        out += b"%d 0 obj\n" % i + o + b"\nendobj\n"
+    x = len(out)
+    out += b"xref\n0 %d\n0000000000 65535 f \n" % (len(objs) + 1) + b"".join(b"%010d 00000 n \n" % o for o in offs)
+    out += b"trailer\n<</Size %d/Root 1 0 R>>\nstartxref\n%d\n%%%%EOF\n" % (len(objs) + 1, x)
+    return bytes(out)
+
+
+def _with_update(base: bytes, obj: bytes) -> bytes:
+    start = len(base)
+    upd = b"6 0 obj\n" + obj + b"\nendobj\n"
+    x = start + len(upd)
+    prev = int(base[base.rfind(b"startxref") + 9:base.rfind(b"%%EOF")].strip())
+    return base + upd + b"xref\n6 1\n%010d 00000 n \ntrailer\n<</Size 7/Root 1 0 R/Prev %d>>\nstartxref\n%d\n%%%%EOF\n" % (
+        start, prev, x)
+
+
+BASE = _base_pdf()
+COMPLETE = _with_update(BASE, b"<</Type/Annot/Subtype/Text/Rect[0 0 10 10]>>")
+TRUNC = COMPLETE[:len(BASE) + 10]                            # cut inside the appended update
 H = lambda b: hashlib.sha256(b).hexdigest()                  # noqa: E731
 PAGES = lambda b: 1                                          # noqa: E731  stands in for PDFium
 
@@ -90,8 +119,13 @@ def test_unopenable_complete_copy_fails():
 
 
 def test_byterange_disagreement_fails():
-    c = COMPLETE[:-6] + b"/ByteRange [0 10 20 5]\n%%EOF\n"
-    t = c[:c.index(b"%%EOF\n") + 16]
+    # A signed update whose /ByteRange ends at the revision end without its EOL: F-2 accepts it (COMPLETE_TAIL), but
+    # the declared size (c + d) is one byte short of the complete copy, which the link check refuses.
+    upd = b"<</Type/Sig/Filter/Adobe.PPKLite/ByteRange[0 0000000010 0000000020 XXXXXXXXXX]/Contents<00>>>"
+    c = _with_update(BASE, upd)
+    c = c.replace(b"XXXXXXXXXX", b"%010d" % (len(c) - 20 - 1))
+    assert CLASSIFY(c)["class"] == "COMPLETE_TAIL"
+    t = c[:len(BASE) + 10]
     with pytest.raises(bcl.LinkError, match="ByteRange"):
         verify(t=t, c=c)
 
