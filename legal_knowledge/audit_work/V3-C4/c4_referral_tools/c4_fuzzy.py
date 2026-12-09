@@ -44,6 +44,19 @@ for root, _, fns in os.walk(PUB / "held_filtered"):
                 pass
 for p in (PUB / "acquired_bodies").glob("*.txt"):
     docs["acquired_judgment/" + p.name] = WORD.findall(p.read_text(encoding="utf-8", errors="replace").lower())
+if os.environ.get("C4_DOC_LIST"):
+    _dl = json.load(open(os.environ["C4_DOC_LIST"], encoding="utf-8"))
+    docs = {}
+    for _lab, _p in _dl.items():
+        _p = Path(_p)
+        if _p.is_dir():
+            _t = " ".join(f"{(j := json.loads(x.read_text(encoding='utf-8'))).get('heading') or ''} {j.get('text') or ''}" for x in sorted(_p.glob("*.json")))
+        else:
+            _t = _p.read_text(encoding="utf-8", errors="replace")
+            if os.environ.get("C4_STRIP_NOTES"):
+                _t = strip_notes(_t)[0]
+        docs[_lab] = WORD.findall(_t.lower())
+    print(json.dumps({"doc_list": len(docs)}), flush=True)
 idx = collections.defaultdict(list)
 for d, t in docs.items():
     for i in range(len(t) - 3):
