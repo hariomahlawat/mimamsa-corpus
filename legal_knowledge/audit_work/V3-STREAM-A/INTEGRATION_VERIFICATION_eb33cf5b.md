@@ -94,6 +94,12 @@ owner or C4 reviewer:**
 2. then decide whether the fingerprint test becomes a gate.
 `fingerprints.json` stays in the private store for that review.
 
+**Correction (2026-12-08, later):** "the strict C4 disclosure check … 0 failing at both tips" above was the result
+over each merge's **changed files**. Over the whole revision, C4's index gives 8 failing PASSAGE files: pre-V3 forms
+registers. After the comparison set was completed (the 1954 Gazette facsimile with its appendix forms, and others),
+the rebuilt index gives 0. The 12-word residue (941 matches, 93 files) is referred to the C4 reviewer; see
+`MIML_DISCLOSURE/REFERRAL_C4_2026-12-08.md`.
+
 ## Remaining integration items
 
 Items 4–7 of the directive:
