@@ -82,6 +82,7 @@ def honest_binding(s: rs.ResearchStore, edge_id: str, **over) -> dict:
          "char_start": max(start, 0), "char_end": (start if start >= 0 else 0) + len(e["quote"]),
          "quote_sha256": sha(e["quote"].encode("utf-8")), "from_pid": e["from_pid"],
          "from_doc_id": props.get(e["from_pid"], "syn-a"), "to_pid": e["to_pid"], "to_doc_id": props.get(e["to_pid"], "syn-b"),
+         "to_doc_sha256": sha({"syn-a": SRC_A, "syn-b": SRC_B}[props.get(e["to_pid"], "syn-b")]),
          "examiner_decision": e["examiner_decision"], "examiner_record_sha256": rs.examiner_record_sha256(e["record_json"])}
     b.update(over)
     return b
@@ -247,6 +248,55 @@ class BindingNegatives(unittest.TestCase):
                 g = gate({"F99-T01": honest_binding(s, "F99-T01", char_start=0, char_end=len(q))})
                 self.assertEqual(s.treatment_feed(g), [])
                 self.assertIn("QUOTE_NOT_VERBATIM_AT_LOCATOR", assess(s, g)["F99-T01"]["reasons"])
+
+
+class TargetProvenance(unittest.TestCase):
+    """Codex differential control on 15e0dc42: supported FOLLOWS, source fully bound, target document absent from the
+    pinned release manifest. Must be held; there is no external-target exception."""
+
+    def setUp(self):
+        self.s = store(family([edge()]))
+        self.b = honest_binding(self.s, "F99-T01")
+
+    def held(self, g, reason):
+        self.assertEqual(self.s.treatment_feed(g), [])
+        a = assess(self.s, g)["F99-T01"]
+        self.assertFalse(a["exportable"])
+        self.assertIn(reason, a["reasons"])
+        self.assertIsNone(a["binding"])
+        self.assertNotIn("quote verified", a["label"])
+
+    def test_codex_control_target_absent_from_release_is_held(self):
+        rel = release({"syn-a": sha(SRC_A)})  # source fully bound; target doc syn-b not named
+        self.held(gate({"F99-T01": self.b}, rel=rel), "TARGET_NOT_IN_RELEASE")
+
+    def test_target_absent_even_when_bytes_are_readable(self):
+        rel = release({"syn-a": sha(SRC_A)})
+        self.held(gate({"F99-T01": self.b}, rel=rel, src={"syn-a": SRC_A, "syn-b": SRC_B}), "TARGET_NOT_IN_RELEASE")
+
+    def test_target_named_with_other_bytes(self):
+        rel = release({"syn-a": sha(SRC_A), "syn-b": "e" * 64})
+        self.held(gate({"F99-T01": self.b}, rel=rel), "TARGET_NOT_IN_RELEASE_AS_BOUND")
+
+    def test_target_bytes_unavailable_or_altered(self):
+        self.held(gate({"F99-T01": self.b}, src={"syn-a": SRC_A}), "TARGET_BYTES_UNAVAILABLE")
+        self.held(gate({"F99-T01": self.b}, src={"syn-a": SRC_A, "syn-b": SRC_B + b"x"}), "TARGET_BYTES_HASH_MISMATCH")
+
+    def test_binding_claims_other_target_hash(self):
+        self.held(gate({"F99-T01": {**self.b, "to_doc_sha256": "0" * 64}}), "TARGET_NOT_IN_RELEASE_AS_BOUND")
+
+    def test_target_in_the_same_release_exports(self):
+        feed = self.s.treatment_feed(gate({"F99-T01": self.b}))
+        self.assertEqual([f["edge_id"] for f in feed], ["F99-T01"])
+        self.assertEqual(feed[0]["binding"]["to_doc_sha256"], sha(SRC_B))
+
+    def test_target_in_another_verified_release_does_not_count(self):
+        other = rs.VerifiedRelease("syn-release-2", {"syn-b": sha(SRC_B)})
+        rel = release({"syn-a": sha(SRC_A)})
+        g = rs.TreatmentExportGate(releases={REL: rel, other.release_id: other},
+                                   verified_release_sha256=frozenset([rel.manifest_sha256(), other.manifest_sha256()]),
+                                   read_source=lambda r, d: {"syn-a": SRC_A, "syn-b": SRC_B}.get(d), bindings={"F99-T01": self.b})
+        self.held(g, "TARGET_NOT_IN_RELEASE")
 
 
 class UnresolvedAndQualified(unittest.TestCase):

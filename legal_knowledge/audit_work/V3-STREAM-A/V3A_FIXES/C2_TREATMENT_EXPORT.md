@@ -5,7 +5,7 @@
 - **Findings addressed:** V3A-04 (C2 treatment export), V3A-08 (C2 JSON Schema `modality_basis.enum`).
 - **Branch:** `claude/v3a-04-c2-export-gate` (local only; not pushed).
 - **Base:** `eb33cf5b` (`claude/v3-integration`).
-- **Commits:** `15e0dc42` (code, tests, C2 docs); the commit that adds this report follows it.
+- **Commits:** `15e0dc42` (code, tests, C2 docs); `f24ffaf5` (this report); a third additive commit (target provenance, after Codex's differential on `15e0dc42`) follows. See the addendum at the end.
 
 ## What changed
 
@@ -16,6 +16,7 @@
   - **Verified release:** `VerifiedRelease(release_id, documents{doc_id: sha256})`. Its canonical manifest SHA-256 must be pinned in `gate.verified_release_sha256`, and the release must name the bound doc with the bound source SHA-256.
   - **Source bytes:** read through `gate.read_source(release_id, doc_id)` and re-hashed (`SOURCE_BYTES_UNAVAILABLE`, `SOURCE_BYTES_HASH_MISMATCH`, `SOURCE_NOT_UTF8`).
   - **Exact quote:** the stored edge quote must equal `line[char_start:char_end]` of the decoded bytes at the bound line. Matching is verbatim: no whitespace or case folding. A CR before LF is the only character removed. The quote SHA-256 must match, and the quote must be at least 25 characters long.
+  - **Target provenance (added after Codex's differential):** the target proposition's document must be named, by the bound `to_doc_sha256`, in the **same** pinned verified release, and its bytes re-hashed exactly like the source side (`TARGET_NOT_IN_RELEASE`, `TARGET_NOT_IN_RELEASE_AS_BOUND`, `TARGET_BYTES_UNAVAILABLE`, `TARGET_BYTES_HASH_MISMATCH`). There is no external-target exception; a target in a different verified release does not count.
   - **Identities:** `from_pid` must resolve to a stored proposition in the same family and on the same document as the edge. `to_pid` must resolve to a stored proposition, so `to_case`-only targets are `TARGET_UNRESOLVED`. The binding's `from_pid`, `from_doc_id`, `to_pid`, `to_doc_id`, `source_doc_id`, `line` and `family_sha256` (the bytes of the loaded family file) must all match.
   - **Final examiner decision:** the decision must be `SUPPORTED`, and `examiner_record_sha256` must equal the hash of the stored `ai_examination` record.
 - **Fail-closed reasons:** these hold an edge even when every binding is present.
@@ -55,7 +56,7 @@ New files: `V3-C2/tests/test_treatment_export_gate.py` (25 tests) and `V3-C2/tes
 - SUPPORTED with an unresolved source id; SUPPORTED with an invented quote.
 - Binding failures:
   - no binding;
-  - each of the 14 binding fields missing;
+  - each of the 15 binding fields missing;
   - release not pinned, wrongly pinned or unknown;
   - release naming other bytes;
   - source bytes absent or altered;
@@ -86,9 +87,9 @@ New files: `V3-C2/tests/test_treatment_export_gate.py` (25 tests) and `V3-C2/tes
 
 | Command | Base `eb33cf5b` | After `15e0dc42` |
 | --- | --- | --- |
-| `python -m pytest -q --tb=no -p no:cacheprovider tests/test_legal_audit_v3_c2.py tests/test_schemas.py` (repo root) | 116 passed, 30 skipped, 1 failed | 148 passed, 30 skipped, 1 failed (271 subtests passed) |
-| `python -m unittest discover -s tests -t .` (in `V3-C2/`) | 125 run, OK, 30 skipped | 160 run, OK, 30 skipped |
-| `python -m unittest tests.test_treatment_export_gate tests.test_manifest_schema` (in `V3-C2/`) | n/a | 35 run, OK |
+| `python -m pytest -q --tb=no -p no:cacheprovider tests/test_legal_audit_v3_c2.py tests/test_schemas.py` (repo root) | 116 passed, 30 skipped, 1 failed | 148 passed, 30 skipped, 1 failed (271 subtests) at `15e0dc42`; **155 passed, 30 skipped, 1 failed (272 subtests)** with target provenance |
+| `python -m unittest discover -s tests -t .` (in `V3-C2/`) | 125 run, OK, 30 skipped | 160 at `15e0dc42`; **167 run, OK, 30 skipped** with target provenance |
+| `python -m unittest tests.test_treatment_export_gate tests.test_manifest_schema` (in `V3-C2/`) | n/a | 35 at `15e0dc42`; **42 run, OK** with target provenance |
 
 - **The one failure is pre-existing:** `tests/test_schemas.py::test_format_checks_are_active` fails identically on the base. It is a venv format-extras matter, and it was not "fixed" by weakening anything.
 - **The 30 skips are pre-existing:** they need `MIMAMSA_HELD_CORPUS` and the private units, which are not set here.
@@ -127,3 +128,13 @@ The examiner decisions are unchanged: 50 SUPPORTED, 2 WRONG_TYPE and 2 HOLDING_L
 - **Two schemas coexist:** the port parity path still reads the vendored (invalid) fixture, and the strict path reads the corrected copy. `build_schema` refuses to regenerate if the fixture enum stops being the dict copy of `modality_rules.json` bases.
 - **No .NET port exists.** If one is added for display or export, it must implement the same bindings and reasons. The guard test fails until it is reviewed.
 - **Heavy verification remaining:** an end-to-end rerun by Codex with the held corpus and private units (the 30 skipped tests). This is about 5 minutes and is read-only.
+
+## Addendum (9 December 2026): target provenance, after Codex's differential on `15e0dc42`
+
+Codex reported that a supported synthetic FOLLOWS edge, with its source fully bound but its **target document absent from the pinned release manifest**, still exported at `15e0dc42`. V3A-04 stays open; this addendum is the additive correction (no history rewrite).
+
+- **Change (`research_store.py`):** new required binding field `to_doc_sha256`. After the release is verified, the target proposition's document must appear in the same release's manifest with exactly that SHA-256, and `read_source(release_id, target_doc)` bytes must re-hash to it. Hold reasons: `TARGET_NOT_IN_RELEASE`, `TARGET_NOT_IN_RELEASE_AS_BOUND`, `TARGET_BYTES_UNAVAILABLE`, `TARGET_BYTES_HASH_MISMATCH`. No external-target exception was added (see `C2_EXTERNAL_TARGET_POLICY_PROPOSAL.md`, a proposal only, not implemented).
+- **Tests (`TargetProvenance`, 7 new):** Codex's control (supported FOLLOWS, source fully bound, target doc absent from manifest, held with `TARGET_NOT_IN_RELEASE`); the same with target bytes readable anyway; target named with other bytes; target bytes absent or altered; binding claiming another target hash; target present only in a *different* verified release (held); positive with the target in the same release (exports, binding carries `to_doc_sha256`). The incomplete-binding test now covers all 15 fields.
+- **Counts:** see the results table (V3-C2 discover 167 OK, 30 skipped; repo-level 155 passed, 30 skipped, 1 pre-existing failure; base 116/30/1).
+- **49 pinned edges, recomputed:** still **0 of 49 export**, same breakdown (24 / 14 / 6 / 1 / 2 / 2), because without a gate the target check is not reached. The effect is on what a future release must contain: each of the 24 structurally clean edges has a target on a different judgment from its source, so exporting all 24 needs 32 distinct documents in the one verified release (20 source documents, 15 target documents, overlapping), every one bound and re-hashed.
+- **Residual:** the target check binds the target *document* bytes, not the target proposition's quote at its line; verifying target proposition quotes verbatim is a further step if Codex or the owner want it.

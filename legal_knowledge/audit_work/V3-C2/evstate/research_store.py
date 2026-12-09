@@ -14,7 +14,8 @@ Q15  Proposition-level treatment edges with type, evidence line, examiner decisi
      V3A-04: the treatment export is HELD FROM COMMISSIONING. `treatment_feed()` without an export gate raises
      TreatmentExportHeld. With a gate, an edge is exported only if every binding holds: a verified release (pinned by
      manifest hash), the immutable source bytes (SHA-256 recomputed), the exact quote verbatim at the bound line and
-     character offsets of those bytes, the source and target proposition identities, the loaded family bytes, and the
+     character offsets of those bytes, the source and target proposition identities, the target document named by SHA-256 in
+     the same verified release with its bytes re-hashed (no external-target exception), the loaded family bytes, and the
      final examiner decision SUPPORTED with its examination record hash. Anything unresolved, missing or adverse is held
      with named reasons (`treatment_export_assessment`). Exported items carry the examiner's explanation and every linked
      edge (held, withdrawn or exported), so qualifications and contrary evidence are never dropped; an edge whose
@@ -60,7 +61,7 @@ EXPORTABLE_DECISIONS = ("SUPPORTED",)  # the only final examiner decision that c
 ADVERSE_DECISIONS = tuple(d for d in EXAMINER_DECISIONS if d not in EXPORTABLE_DECISIONS)
 MIN_QUOTE_CHARS = 25
 BINDING_FIELDS = ("release_id", "family_sha256", "source_doc_id", "source_sha256", "line", "char_start", "char_end", "quote_sha256",
-                  "from_pid", "from_doc_id", "to_pid", "to_doc_id", "examiner_decision", "examiner_record_sha256")
+                  "from_pid", "from_doc_id", "to_pid", "to_doc_id", "to_doc_sha256", "examiner_decision", "examiner_record_sha256")
 FORBIDDEN_STORE_PATH_PARTS = ("AUTH-LEDGER", "curated_originals", "Mimamsa-Data", "app")
 
 
@@ -411,6 +412,19 @@ class ResearchStore:
         if rel is None or rel.release_id != b["release_id"] or rel.manifest_sha256() not in gate.verified_release_sha256:
             R.append("RELEASE_NOT_VERIFIED")
             return R, None
+        # Target provenance (Codex differential on 15e0dc42): the target proposition's document must be named, by the bound
+        # SHA-256, in the SAME pinned release, and its bytes re-hashed exactly like the source side. No external-target exception.
+        if tgt is not None:
+            if tgt["doc_id"] not in rel.documents:
+                R.append("TARGET_NOT_IN_RELEASE")
+            elif rel.documents[tgt["doc_id"]] != b["to_doc_sha256"]:
+                R.append("TARGET_NOT_IN_RELEASE_AS_BOUND")
+            else:
+                traw = gate.read_source(b["release_id"], tgt["doc_id"])
+                if traw is None:
+                    R.append("TARGET_BYTES_UNAVAILABLE")
+                elif hashlib.sha256(traw).hexdigest() != b["to_doc_sha256"]:
+                    R.append("TARGET_BYTES_HASH_MISMATCH")
         if rel.documents.get(e["doc_id"]) != b["source_sha256"]:
             R.append("SOURCE_NOT_IN_RELEASE_AS_BOUND")
             return R, None
