@@ -22,9 +22,19 @@ those image bytes independently, from the original PDF bytes only:
     around the copied image stream; the PNG written as MuPDF writes it.
 Every image class not listed above (CMYK, Lab, Cal*, Separation, DeviceN, JPX, LZW, RunLength, 16-bit, image masks,
 colour-key masks, an SMask with /Matte, unknown filters) is UNSUPPORTED, and so is any image the producer itself
-could not decode (it hashed empty bytes for those). `image_hashes` then returns None: the site supplies no fact and
-the receipt fails closed (C16_RECEIPT_UNVERIFIABLE). The result is only ever compared with what the producer
-asserted; it never passes anything by itself.
+could not decode (it hashed empty bytes for those). The mask and class rules are checked for every listed image
+before any bytes are taken, JPEG included (`check_class`; V3A-14).
+
+What G07 protects (V3A-01, V3A-06): the receipt (contract 2.1) binds RESOURCE MEMBERSHIP - the producer's list above,
+with each entry's bytes. Membership alone omits inline images and paints outside the page's resources, and it counts
+a repeated draw once. So the site also takes an independent RENDER CENSUS of the content streams (page, nested forms,
+annotation appearances, tiling patterns, Type 3 glyphs, soft-mask groups; inline BI/ID/EI images; draw order and
+transforms) and accepts the membership claim only when every rendered image is a listed resource of its page. An
+inline image, an image painted only on another surface, an unreadable surface and every unsupported class are reason
+codes (`REASON_CODES`, one per class): `analyse` reports them, `image_hashes` then returns None, the site supplies no
+fact and the receipt fails closed (C16_RECEIPT_UNVERIFIABLE). The census does not depend on the producer's list, so an
+empty declared list is verified from the bytes too (the importer's `image_issues`). The result is only ever compared
+with what the producer asserted; it never passes anything by itself.
 """
 from __future__ import annotations
 
@@ -83,7 +93,12 @@ class PdfError(ValueError):
 
 
 class Unsupported(PdfError):
-    """An image class the site does not reproduce: no fact (fail closed)."""
+    """An image class the site does not reproduce: no fact (fail closed). `code` is the class's reason code
+    (REASON_CODES), reported as `C16_IMAGE_CLASS_<code>` by the importer."""
+
+    def __init__(self, msg: str = "", code: str = "UNSUPPORTED_CLASS"):
+        super().__init__(msg)
+        self.code = code
 
 
 # ----------------------------------------------------------------------------------------------- objects
@@ -326,7 +341,7 @@ def _predict(data: bytes, parms) -> bytes:
     row = (colors * bpc * cols + 7) // 8
     if pred == 2:
         if bpc != 8:
-            raise Unsupported("TIFF predictor with bpc other than 8")
+            raise Unsupported("TIFF predictor with bpc other than 8", "PREDICTOR_UNSUPPORTED")
         out = bytearray(data[:len(data) - len(data) % row])
         for r in range(0, len(out), row):
             for i in range(r + colors, r + row):
@@ -394,7 +409,7 @@ IMAGE_FILTERS = {"DCTDecode", "JPXDecode", "CCITTFaxDecode", "JBIG2Decode"}
 
 def _filters(d: PdfDict, doc: "PdfDoc") -> tuple[list[str], list]:
     if "F" in d and "Filter" not in d:
-        raise Unsupported("external stream file or abbreviated filter key")
+        raise Unsupported("external stream file or abbreviated filter key", "EXTERNAL_STREAM")
     f = doc.resolve(d.get("Filter"))
     p = doc.resolve(d.get("DecodeParms", d.get("DP")))
     fl = [] if f is None else [f] if isinstance(f, Name) else f
@@ -420,7 +435,7 @@ def _apply(name: str, data: bytes, parms) -> bytes:
         return _ahx(data)
     if name == "ASCII85Decode":
         return _a85(data)
-    raise Unsupported(f"filter {name}")
+    raise Unsupported(f"filter {name}", "FILTER_UNSUPPORTED")
 
 
 # ----------------------------------------------------------------------------------------------- document
@@ -727,7 +742,7 @@ def page_image_refs(doc: PdfDoc, page: PdfDict) -> list:
 def _cs_info(doc: PdfDoc, cs, depth: int = 0) -> tuple:
     """(kind, n, extra): kind gray | rgb | indexed | unsupported."""
     if depth > 4:
-        raise Unsupported("colour space nesting")
+        raise Unsupported("colour space nesting", "COLORSPACE_UNSUPPORTED")
     cs = doc.resolve(cs)
     if cs in ("DeviceGray", "G"):
         return ("gray", 1, None)
@@ -742,11 +757,11 @@ def _cs_info(doc: PdfDoc, cs, depth: int = 0) -> tuple:
                 return ("gray", 1, None)
             if n == 3:
                 return ("rgb", 3, None)
-            raise Unsupported("ICC colour space with N other than 1 or 3")
+            raise Unsupported("ICC colour space with N other than 1 or 3", "COLORSPACE_UNSUPPORTED")
         if head in ("Indexed", "I") and len(cs) == 4:
             base = _cs_info(doc, cs[1], depth + 1)
             if base[0] not in ("gray", "rgb"):
-                raise Unsupported("Indexed over an unsupported base")
+                raise Unsupported("Indexed over an unsupported base", "COLORSPACE_UNSUPPORTED")
             hival = doc.resolve(cs[2])
             lut = doc.resolve(cs[3])
             if isinstance(lut, Stream):
@@ -754,7 +769,7 @@ def _cs_info(doc: PdfDoc, cs, depth: int = 0) -> tuple:
             if not (isinstance(hival, int) and 0 <= hival <= 255 and isinstance(lut, bytes)):
                 raise PdfError("bad Indexed colour space")
             return ("indexed", 1, (base, hival, lut))
-    raise Unsupported("colour space")
+    raise Unsupported("colour space", "COLORSPACE_UNSUPPORTED")
 
 
 def _jpeg_components(data: bytes) -> int | None:
@@ -775,7 +790,7 @@ def _jpeg_components(data: bytes) -> int | None:
 
 def _png(w: int, h: int, ct: int, pixels: bytes, ch: int) -> bytes:
     if not zlib_runtime_verified():
-        raise Unsupported("zlib runtime not verified for PNG re-encoding (R1)")
+        raise Unsupported("zlib runtime not verified for PNG re-encoding (R1)", "ZLIB_RUNTIME_UNVERIFIED")
 
     def chunk(t: bytes, body: bytes) -> bytes:
         return struct.pack(">I", len(body)) + t + body + struct.pack(">I", zlib.crc32(t + body) & 0xFFFFFFFF)
@@ -798,7 +813,7 @@ def _unpack(data: bytes, w: int, h: int, n: int, bpc: int, scale: bool) -> bytes
             return data[:row * h]
         return b"".join(data[y * row:y * row + w * n] for y in range(h))
     if bpc not in (1, 2, 4):
-        raise Unsupported(f"bits per component {bpc}")
+        raise Unsupported(f"bits per component {bpc}", "BPC_UNSUPPORTED")
     maxv = (1 << bpc) - 1
     table = [(v * 255 // maxv) if scale else v for v in range(maxv + 1)]
     per = 8 // bpc
@@ -828,11 +843,11 @@ def _decode_array(px: bytes, decode, n: int, bpc: int, indexed: bool) -> bytes:
     if indexed:
         if decode == [0, maxv]:
             return px
-        raise Unsupported("non-default Decode on an Indexed image")
+        raise Unsupported("non-default Decode on an Indexed image", "DECODE_UNSUPPORTED")
     if all(decode[2 * i] == 0 and decode[2 * i + 1] == 1 for i in range(n)):
         return px
     if not all(decode[2 * i] == 1 and decode[2 * i + 1] == 0 for i in range(n)):
-        raise Unsupported("Decode other than the default or [1 0]")
+        raise Unsupported("Decode other than the default or [1 0]", "DECODE_UNSUPPORTED")
     table = bytes(255 + _mul255(v, -255) for v in range(256))
     return px.translate(table)
 
@@ -851,7 +866,7 @@ def _pdfium_gray(doc: PdfDoc, s: Stream) -> bytes:
             r = doc.resolve(o)
             if isinstance(r, Stream):
                 if len(extra) > 16:
-                    raise Unsupported("too many referenced streams")
+                    raise Unsupported("too many referenced streams", "CCITT_JBIG2_UNSUPPORTED")
                 num = 6 + len(extra)
                 extra.append(b"")
                 body = (b"<<" + b"".join(ser(Name(k)) + b" " + ser(v, depth + 1) for k, v in r.dict.items()
@@ -876,7 +891,7 @@ def _pdfium_gray(doc: PdfDoc, s: Stream) -> bytes:
         if isinstance(o, dict):
             return b"<<" + b"".join(ser(Name(k)) + b" " + ser(v, depth + 1) for k, v in o.items()) + b">>"
         if isinstance(o, Stream):
-            raise Unsupported("direct stream")
+            raise Unsupported("direct stream", "CCITT_JBIG2_UNSUPPORTED")
         raise PdfError("unknown object")
 
     keep = {k: v for k, v in s.dict.items() if k not in ("Length", "SMask", "Mask", "Name", "Metadata", "OC", "Alternates")}
@@ -904,7 +919,7 @@ def _pdfium_gray(doc: PdfDoc, s: Stream) -> bytes:
             bm = objs_[0].get_bitmap(render=False)
             try:
                 if bm.format != R.FPDFBitmap_Gray or bm.width != w or bm.height != h:
-                    raise Unsupported("PDFium did not decode to 8-bit gray of the image's size")
+                    raise Unsupported("PDFium did not decode to 8-bit gray of the image's size", "DECODER_FAILED")
                 buf = bytes(bm.buffer)
                 if len(buf) < bm.stride * h:
                     raise PdfError("short PDFium bitmap")
@@ -918,21 +933,92 @@ def _pdfium_gray(doc: PdfDoc, s: Stream) -> bytes:
         pdf.close()
 
 
+SITE_FILTERS = ("FlateDecode", "ASCIIHexDecode", "ASCII85Decode")
+
+
+def check_class(doc: PdfDoc, s) -> None:
+    """The class and mask rules of one image XObject, from its dictionary only (no pixel decoding): raises Unsupported
+    with the class's reason code, or PdfError. Run for every listed image BEFORE any bytes are taken, so that the DCT
+    (JPEG) return in `_image_bytes` can never skip a mask (V3A-14).
+
+    G07 binding (contract 2.1, documented in V3A_FIXES/WP1_IMAGE_OCCURRENCE.md): the hash binds the base image's own
+    samples - the compressed JPEG stream, or MuPDF's PNG of the decoded colour samples. A soft mask without /Matte is a
+    separate resource that neither the producer nor the site hashes, so it is NOT bound by the receipt; it is reported
+    (`smask` on the occurrence) and its class is accepted, exactly as before, for JPEG and non-JPEG alike. Every mask
+    whose effect the hash cannot represent is unsupported for every filter: a stencil image mask, a /Mask colour-key
+    array or stencil stream, an SMask carrying /Matte (MuPDF un-blends the colours), an SMask that is not an image."""
+    if not isinstance(s, Stream) or doc.resolve(s.dict.get("Subtype")) != "Image":
+        raise PdfError("image entry is not an image stream")
+    d = s.dict
+    if doc.resolve(d.get("ImageMask", d.get("IM"))) is True:
+        raise Unsupported("stencil image mask", "IMAGE_MASK_STENCIL")
+    if "Mask" in d:
+        m = doc.resolve(d["Mask"])
+        if isinstance(m, list):
+            raise Unsupported("colour-key /Mask", "MASK_COLOR_KEY")
+        raise Unsupported("stencil /Mask", "MASK_STENCIL")
+    if "SMask" in d and doc.resolve(d["SMask"]) is not None:
+        sm = doc.resolve(d["SMask"])
+        if not isinstance(sm, Stream) or doc.resolve(sm.dict.get("Subtype")) not in ("Image", None):
+            raise Unsupported("an SMask that is not an image", "SMASK_INVALID")
+        if "Matte" in sm.dict:
+            raise Unsupported("SMask with /Matte (MuPDF un-blends the colours)", "SMASK_MATTE")
+    if "SMaskInData" in d and doc.resolve(d["SMaskInData"]) not in (0, None):
+        raise Unsupported("SMaskInData", "FILTER_UNSUPPORTED")
+    names, _parms = _filters(d, doc)
+    last = names[-1] if names else None
+    for n_ in names[:-1]:
+        if n_ in IMAGE_FILTERS:
+            raise Unsupported("image filter before the last filter", "FILTER_ORDER")
+        if n_ not in SITE_FILTERS:
+            raise Unsupported(f"filter {n_}", "FILTER_UNSUPPORTED")
+    csobj = d.get("ColorSpace", d.get("CS"))
+    if last == "DCTDecode":
+        if csobj is not None:
+            if _is_cmyk(doc, csobj):
+                raise Unsupported("CMYK JPEG (MuPDF re-encodes it)", "JPEG_CMYK")
+            _cs_info(doc, csobj)
+        return
+    if last is not None and last not in SITE_FILTERS + ("CCITTFaxDecode", "JBIG2Decode"):
+        raise Unsupported(f"filter {last}", "FILTER_UNSUPPORTED")
+    kind, n, _extra = _cs_info(doc, csobj)
+    bpc = doc.resolve(d.get("BitsPerComponent", d.get("BPC")))
+    if last in ("CCITTFaxDecode", "JBIG2Decode"):
+        if kind != "gray" or bpc not in (1, None) or d.get("Decode", d.get("D")) is not None or names[:-1]:
+            raise Unsupported("CCITT/JBIG2 image other than plain 1-bit gray", "CCITT_JBIG2_UNSUPPORTED")
+        return
+    if not isinstance(bpc, int):
+        raise PdfError("bad BitsPerComponent")
+    if bpc not in (1, 2, 4, 8):
+        raise Unsupported(f"bits per component {bpc}", "BPC_UNSUPPORTED")
+    dec = doc.resolve(d.get("Decode", d.get("D")))
+    if dec is not None:
+        if not (isinstance(dec, list) and len(dec) == 2 * n and all(isinstance(v, (int, float)) for v in dec)):
+            raise PdfError("bad /Decode")
+        maxv = (1 << bpc) - 1
+        ok = (dec == [0, maxv]) if kind == "indexed" else (
+            all(dec[2 * i] == 0 and dec[2 * i + 1] == 1 for i in range(n))
+            or all(dec[2 * i] == 1 and dec[2 * i + 1] == 0 for i in range(n)))
+        if not ok:
+            raise Unsupported("Decode other than the default or [1 0]", "DECODE_UNSUPPORTED")
+
+
 def _image_bytes(doc: PdfDoc, num: int) -> bytes:
     """The bytes the producer hashed for image object `num` (see the module docstring), or Unsupported/PdfError."""
     s = doc.get(num)
     if not isinstance(s, Stream) or s.dict.get("Subtype") != "Image":
         raise PdfError("image entry is not an image stream")
+    check_class(doc, s)            # V3A-14: every class and mask rule first, before the JPEG return below
     d = s.dict
     names, parms = _filters(d, doc)
     last = names[-1] if names else None
     data = s.raw
     for n_, p_ in zip(names[:-1], parms[:-1]):
         if n_ in IMAGE_FILTERS:
-            raise Unsupported("image filter before the last filter")
+            raise Unsupported("image filter before the last filter", "FILTER_ORDER")
         data = _apply(n_, data, p_)
     if d.get("ImageMask") is True or d.get("IM") is True:
-        raise Unsupported("image mask")
+        raise Unsupported("image mask", "IMAGE_MASK_STENCIL")
     w, h = doc.resolve(d.get("Width", d.get("W"))), doc.resolve(d.get("Height", d.get("H")))
     if not (isinstance(w, int) and isinstance(h, int) and 0 < w and 0 < h and w * h <= MAX_PIXELS):
         raise PdfError("bad image size")
@@ -943,20 +1029,20 @@ def _image_bytes(doc: PdfDoc, num: int) -> bytes:
         else:
             n = _jpeg_components(data)
         if n == 4:
-            raise Unsupported("CMYK JPEG (MuPDF re-encodes it)")
+            raise Unsupported("CMYK JPEG (MuPDF re-encodes it)", "JPEG_CMYK")
         if n is None:
-            raise Unsupported("JPEG without a readable component count")
+            raise Unsupported("JPEG without a readable component count", "JPEG_COMPONENTS_UNKNOWN")
         return data
     if last in ("JPXDecode",) or (last and last not in ("FlateDecode", "ASCIIHexDecode", "ASCII85Decode",
                                                         "CCITTFaxDecode", "JBIG2Decode")):
-        raise Unsupported(f"filter {last}")
+        raise Unsupported(f"filter {last}", "FILTER_UNSUPPORTED")
     if "Mask" in d:
-        raise Unsupported("colour-key or stencil Mask")
+        raise Unsupported("colour-key or stencil Mask", "MASK_COLOR_KEY" if isinstance(doc.resolve(d["Mask"]), list) else "MASK_STENCIL")
     kind, n, extra = _cs_info(doc, csobj)
     bpc = doc.resolve(d.get("BitsPerComponent", d.get("BPC")))
     if last in ("CCITTFaxDecode", "JBIG2Decode"):
         if kind != "gray" or bpc not in (1, None) or d.get("Decode", d.get("D")) is not None or names[:-1]:
-            raise Unsupported("CCITT/JBIG2 image other than plain 1-bit gray")
+            raise Unsupported("CCITT/JBIG2 image other than plain 1-bit gray", "CCITT_JBIG2_UNSUPPORTED")
         px = _pdfium_gray(doc, s)
     else:
         if not isinstance(bpc, int):
@@ -981,7 +1067,7 @@ def _image_bytes(doc: PdfDoc, num: int) -> bytes:
         # case it un-blends the colours and adds alpha: that case is not reproduced
         smd = doc.dict_of(sm)
         if smd is None or "Matte" in smd:
-            raise Unsupported("SMask with Matte, or an SMask that is not an image")
+            raise Unsupported("SMask with Matte, or an SMask that is not an image", "SMASK_MATTE")
     return _png(w, h, 2 if n == 3 else 0, px, n)
 
 
@@ -995,26 +1081,390 @@ def _is_cmyk(doc: PdfDoc, cs) -> bool:
     return False
 
 
-# ----------------------------------------------------------------------------------------------- entry point
+# ----------------------------------------------------------------------------------------------- render census (V3A-01/06)
+#
+# The membership walk above reproduces the producer's list (resource membership, MuPDF semantics). It is blind to
+# what a renderer actually paints: inline images (BI ... ID ... EI), repeated draws of one XObject, images painted by
+# annotation appearances, tiling patterns, Type 3 glyphs and soft-mask groups. The census below reads the content
+# streams themselves, independently of both the producer's list and the membership walk, and records every image
+# paint in drawing order with its transform. `analyse` then requires that every painted image is a listed resource
+# of its page; anything else is a reason code, and the site gives no fact (fail closed).
 
-def image_hashes(original: bytes) -> list[str] | None:
-    """sha256 of every embedded-image occurrence, in the producer's enumeration order (occurrence k is
-    IMG:<copy sha256>:k); None when the PDF or any listed image cannot be reproduced exactly (fail closed)."""
+CENSUS_SURFACES = ("PAGE", "FORM", "ANNOTATION", "PATTERN", "TYPE3_GLYPH", "SOFTMASK_GROUP")
+UNLISTED_REASON = {"PAGE": "IMAGE_DRAW_UNLISTED", "FORM": "IMAGE_DRAW_UNLISTED", "ANNOTATION": "IMAGE_ON_ANNOTATION",
+                   "PATTERN": "IMAGE_IN_PATTERN", "TYPE3_GLYPH": "IMAGE_IN_TYPE3_GLYPH",
+                   "SOFTMASK_GROUP": "IMAGE_IN_SOFTMASK_GROUP"}
+MAX_CENSUS_OPS = 20_000_000          # operators interpreted per document (forms are re-interpreted per draw)
+MAX_CENSUS_OCCURRENCES = 1_000_000
+
+# Every reason code `analyse` can report (the importer reports each as C16_IMAGE_CLASS_<code>).
+REASON_CODES = frozenset({
+    # document and census level
+    "PDF_UNREADABLE", "CONTENT_UNREADABLE", "FORM_RECURSION", "CENSUS_LIMIT", "INTERNAL_PARSE_FAILURE",
+    "INLINE_IMAGE", "DIRECT_IMAGE", *UNLISTED_REASON.values(),
+    # image class level
+    "IMAGE_MASK_STENCIL", "MASK_COLOR_KEY", "MASK_STENCIL", "SMASK_MATTE", "SMASK_INVALID", "JPEG_CMYK",
+    "JPEG_COMPONENTS_UNKNOWN", "FILTER_UNSUPPORTED", "FILTER_ORDER", "EXTERNAL_STREAM", "COLORSPACE_UNSUPPORTED",
+    "BPC_UNSUPPORTED", "DECODE_UNSUPPORTED", "PREDICTOR_UNSUPPORTED", "CCITT_JBIG2_UNSUPPORTED", "DECODER_FAILED",
+    "ZLIB_RUNTIME_UNVERIFIED", "IMAGE_DATA_INVALID", "UNSUPPORTED_CLASS"})
+
+_WS_RE = rb"[\x00\t\n\x0c\r ]"
+_EI = re.compile(_WS_RE + rb"EI(?=" + _WS_RE + rb"|$|[/\[<(])")
+_INLINE_KEYS = {"BPC": "BitsPerComponent", "CS": "ColorSpace", "D": "Decode", "DP": "DecodeParms", "F": "Filter",
+                "H": "Height", "IM": "ImageMask", "I": "Interpolate", "W": "Width", "L": "Length"}
+_INLINE_CS_N = {"G": 1, "DeviceGray": 1, "RGB": 3, "DeviceRGB": 3, "CMYK": 4, "DeviceCMYK": 4, "I": 1, "Indexed": 1}
+
+
+def _mul(m, n):
+    """m x n for PDF matrices [a b c d e f]."""
+    a, b, c, d, e, f = m
+    A, B, C, D, E, F = n
+    return [a * A + b * C, a * B + b * D, c * A + d * C, c * B + d * D, e * A + f * C + E, e * B + f * D + F]
+
+
+def _matrix(o) -> list | None:
+    return [float(x) for x in o] if isinstance(o, list) and len(o) == 6 and all(
+        isinstance(x, (int, float)) and not isinstance(x, bool) for x in o) else None
+
+
+class _Census:
+    def __init__(self, doc: PdfDoc):
+        self.doc = doc
+        self.occ: list[dict] = []
+        self.reasons: set[str] = set()
+        self.n_ops = 0
+        self.missing_xobjects = 0
+        self._content_cache: dict = {}
+        self._aux_done: set = set()
+
+    # --- content bytes
+    def stream_bytes(self, o) -> bytes:
+        """A content stream, or an array of them joined as one stream (graphics state carries across the parts)."""
+        o = self.doc.resolve(o)
+        if isinstance(o, Stream):
+            if o.num in self._content_cache:
+                return self._content_cache[o.num]
+            try:
+                data = self.doc._decode_all(o)
+            except Unsupported as exc:
+                raise PdfError(f"content stream: {exc}") from exc
+            if len(self._content_cache) < 256:
+                self._content_cache[o.num] = data
+            return data
+        if isinstance(o, list):
+            return b"\n".join(self.stream_bytes(x) for x in o if self.doc.resolve(x) is not None)
+        if o is None:
+            return b""
+        raise PdfError("content is not a stream")
+
+    # --- the content tokenizer: (operator, operands); BI yields the inline dictionary
+    def ops(self, data: bytes):
+        lx = Lexer(data, 0)
+        n = len(data)
+        operands: list = []
+        while True:
+            lx.skip_ws()
+            if lx.pos >= n:
+                return
+            c = data[lx.pos]
+            if c in b"/<([":
+                operands.append(lx.obj())
+                continue
+            if c in b")>]{}":
+                lx.pos += 1                  # a stray delimiter: renderers skip it
+                continue
+            tok = lx.regular()
+            if not tok:
+                lx.pos += 1
+                continue
+            if _NUM.fullmatch(tok):
+                operands.append(float(tok) if b"." in tok else int(tok))
+                continue
+            if tok in (b"true", b"false", b"null"):
+                operands.append({b"true": True, b"false": False, b"null": None}[tok])
+                continue
+            self.n_ops += 1
+            if self.n_ops > MAX_CENSUS_OPS:
+                raise _CensusLimit()
+            if tok == b"BI":
+                yield b"BI", [self._inline(lx)]
+            else:
+                yield tok, operands
+            operands = []
+
+    def _inline(self, lx: Lexer) -> dict:
+        data, d = lx.buf, {}
+        while True:
+            lx.skip_ws()
+            if data.startswith(b"ID", lx.pos) and (lx.pos + 2 >= len(data) or data[lx.pos + 2] in WS):
+                lx.pos += 3                  # "ID" and the single white-space byte that ends it
+                break
+            k = lx.obj()
+            if not isinstance(k, Name):
+                raise PdfError("inline image key is not a name")
+            d[_INLINE_KEYS.get(k, str(k))] = lx.obj()
+        start = lx.pos
+        need = None
+        if d.get("Filter") is None:          # unfiltered: the sample count fixes the length (as renderers do)
+            w, h = d.get("Width"), d.get("Height")
+            if d.get("ImageMask") is True:
+                ncomp, bpc = 1, 1
+            else:
+                ncomp, bpc = _INLINE_CS_N.get(d.get("ColorSpace") if isinstance(d.get("ColorSpace"), str) else None), d.get("BitsPerComponent")
+                if isinstance(d.get("ColorSpace"), list) and d["ColorSpace"] and d["ColorSpace"][0] in ("I", "Indexed"):
+                    ncomp = 1
+            if all(isinstance(x, int) and x > 0 for x in (w, h, ncomp, bpc)):
+                need = (w * ncomp * bpc + 7) // 8 * h
+        m = _EI.search(data, max(start, start + (need or 0) - 1))
+        if not m:
+            raise PdfError("inline image without EI")
+        lx.pos = m.end()
+        f = d.get("Filter")
+        return {"filter": [str(x) for x in f] if isinstance(f, list) else (str(f) if f is not None else None),
+                "width": d.get("Width"), "height": d.get("Height"), "image_mask": d.get("ImageMask") is True}
+
+    # --- interpretation
+    def run(self, data: bytes, resources, ctm: list, page: int, surface: str, stack: tuple) -> None:
+        doc = self.doc
+        if b"Do" not in data and b"BI" not in data:
+            self.aux(resources, page, stack)
+            return
+        rd = doc.dict_of(resources)
+        xobjs = doc.dict_of(rd.get("XObject")) if rd is not None else None
+        gstack: list[list] = []
+        cur = list(ctm)
+        for op, args in self.ops(data):
+            if op == b"q":
+                gstack.append(cur)
+                if len(gstack) > 4096:
+                    raise PdfError("graphics state stack too deep")
+            elif op == b"Q":
+                if gstack:
+                    cur = gstack.pop()
+            elif op == b"cm":
+                m = _matrix(args[-6:]) if len(args) >= 6 else None
+                if m is not None:
+                    cur = _mul(m, cur)
+            elif op == b"BI":
+                self.add({"page": page, "surface": surface, "kind": "INLINE", "num": None, "ctm": cur, **args[0]})
+            elif op == b"Do":
+                if not args or not isinstance(args[-1], Name):
+                    continue
+                v = xobjs.get(args[-1]) if xobjs is not None else None
+                xo = doc.resolve(v)
+                if not isinstance(xo, Stream):
+                    self.missing_xobjects += 1
+                    continue
+                st = doc.resolve(xo.dict.get("Subtype"))
+                if st == "Image":
+                    sm = doc.resolve(xo.dict.get("SMask"))
+                    mk = doc.resolve(xo.dict.get("Mask"))
+                    self.add({"page": page, "surface": surface, "kind": "XOBJECT",
+                              "num": v.num if isinstance(v, Ref) else None, "ctm": cur,
+                              "image_mask": doc.resolve(xo.dict.get("ImageMask")) is True,
+                              "smask": isinstance(sm, Stream),
+                              "mask": "COLOR_KEY" if isinstance(mk, list) else "STENCIL" if isinstance(mk, Stream) else None})
+                elif st == "Form":
+                    self.form(xo, v, resources, cur, page, "FORM" if surface == "PAGE" else surface, stack)
+        self.aux(resources, page, stack)
+
+    def form(self, xo: Stream, ref, parent_res, ctm, page, surface, stack) -> None:
+        key = ref.num if isinstance(ref, Ref) else id(xo)
+        if key in stack or len(stack) > MAX_FORM_DEPTH:
+            self.reasons.add("FORM_RECURSION")
+            return
+        m = _matrix(self.doc.resolve(xo.dict.get("Matrix"))) or [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+        res = xo.dict.get("Resources")
+        self.run(self.stream_bytes(xo), res if res is not None else parent_res, _mul(m, ctm), page, surface,
+                 stack + (key,))
+
+    def aux(self, resources, page: int, stack: tuple) -> None:
+        """Surfaces reachable from a resource dictionary that the content may paint without a Do in this stream:
+        tiling patterns, Type 3 glyph procedures and soft-mask groups. Conservative: every one defined is read once per
+        page, whether or not the content selects it."""
+        doc = self.doc
+        rd = doc.dict_of(resources)
+        if rd is None:
+            return
+        for cat, surface in (("Pattern", "PATTERN"), ("Font", "TYPE3_GLYPH"), ("ExtGState", "SOFTMASK_GROUP")):
+            group = doc.dict_of(rd.get(cat))
+            for _k, v in list(group.items()) if group is not None else []:
+                key = (page, v.num) if isinstance(v, Ref) else (page, id(doc.resolve(v)))
+                if key in self._aux_done:
+                    continue
+                self._aux_done.add(key)
+                o = doc.resolve(v)
+                if cat == "Pattern" and isinstance(o, Stream) and doc.resolve(o.dict.get("PatternType")) == 1:
+                    self.form(o, v, resources, [1.0, 0.0, 0.0, 1.0, 0.0, 0.0], page, surface, stack)
+                elif cat == "Font":
+                    fd = doc.dict_of(o)
+                    if fd is None or doc.resolve(fd.get("Subtype")) != "Type3":
+                        continue
+                    procs = doc.dict_of(fd.get("CharProcs"))
+                    fres = fd.get("Resources")
+                    for _g, pv in list(procs.items()) if procs is not None else []:
+                        ps = doc.resolve(pv)
+                        if isinstance(ps, Stream):
+                            self.run(self.stream_bytes(ps), fres if fres is not None else resources,
+                                     [1.0, 0.0, 0.0, 1.0, 0.0, 0.0], page, surface, stack + ((pv.num if isinstance(pv, Ref) else id(ps)),))
+                elif cat == "ExtGState":
+                    gd = doc.dict_of(o)
+                    smd = doc.dict_of(gd.get("SMask")) if gd is not None else None
+                    g = doc.resolve(smd.get("G")) if smd is not None else None
+                    if isinstance(g, Stream):
+                        self.form(g, smd.get("G"), resources, [1.0, 0.0, 0.0, 1.0, 0.0, 0.0], page, surface, stack)
+
+    def annotations(self, page_dict: PdfDict, page: int) -> None:
+        doc = self.doc
+        annots = doc.resolve(page_dict.get("Annots"))
+        for a in annots if isinstance(annots, list) else []:
+            ad = doc.dict_of(a)
+            ap = doc.dict_of(ad.get("AP")) if ad is not None else None
+            if ap is None:
+                continue
+            n = ap.get("N")
+            no = doc.resolve(n)
+            streams = [(n, no)] if isinstance(no, Stream) else [
+                (v, doc.resolve(v)) for v in (no.values() if isinstance(no, PdfDict) else [])]
+            for ref, s in streams:
+                if isinstance(s, Stream):
+                    self.form(s, ref, None, [1.0, 0.0, 0.0, 1.0, 0.0, 0.0], page, "ANNOTATION", ())
+
+    def add(self, o: dict) -> None:
+        if len(self.occ) >= MAX_CENSUS_OCCURRENCES:
+            raise _CensusLimit()
+        o["ctm"] = [round(x, 4) for x in o["ctm"]]
+        o["order"] = len(self.occ) + 1
+        self.occ.append(o)
+
+
+class _CensusLimit(Exception):
+    pass
+
+
+# ----------------------------------------------------------------------------------------------- entry points
+
+def analyse(original: bytes, *, hashes: bool = True) -> dict:
+    """The site's whole image account of one PDF, from its bytes only (never from the producer's list).
+
+      membership   the producer-semantics sequence (image object numbers, page by page; MuPDF's walk);
+      census       every image paint, in drawing order: page (1-based), surface, kind (XOBJECT or INLINE), object
+                   number, transform, mask information; `order` is 1-based over the document;
+      reasons      sorted reason codes (REASON_CODES); non-empty means the site gives no fact;
+      hashes       sha256 of each membership entry's bytes (as the producer hashes them) when `hashes` and no reason,
+                   else None.
+
+    The rule (V3A-01, V3A-06): G07 under contract 2.1 binds RESOURCE MEMBERSHIP (the producer's list, one entry per
+    listed resource per page, with its bytes); the site accepts that binding only when every RENDERED occurrence is
+    explained by it - each painted image is a listed resource of the same page (a repeated draw is then the same
+    bytes, already accounted; the census records it). An inline image, an image painted only by an annotation,
+    pattern, Type 3 glyph or soft-mask group, an unreadable surface, and every unsupported class are reasons."""
+    out = {"membership": [], "census": [], "reasons": [], "hashes": None, "pages": 0, "missing_xobjects": 0}
+    reasons: set[str] = set()
     try:
-        return _image_hashes(original)
-    except (PdfError, KeyError, IndexError, TypeError, ValueError, OverflowError, MemoryError, RecursionError):
-        return None
+        doc = PdfDoc(original)
+        pages = doc.pages()
+    except (PdfError, KeyError, IndexError, TypeError, ValueError, OverflowError, RecursionError, AttributeError):
+        out["reasons"] = ["PDF_UNREADABLE"]
+        return out
+    except MemoryError:
+        out["reasons"] = ["CENSUS_LIMIT"]
+        return out
+    out["pages"] = len(pages)
+    census = _Census(doc)
+    classes: dict[int, str | None] = {}
+    membership: list[int] = []
+    for p, page in enumerate(pages, 1):
+        try:
+            refs = page_image_refs(doc, page)
+        except (PdfError, KeyError, IndexError, TypeError, ValueError, OverflowError, RecursionError, AttributeError):
+            reasons.add("PDF_UNREADABLE")
+            refs = []
+        listed = set()
+        for v in refs:
+            if not isinstance(v, Ref) or v.num <= 0:
+                reasons.add("DIRECT_IMAGE")          # the producer hashed nothing for a direct image dictionary
+                continue
+            membership.append(v.num)
+            listed.add(v.num)
+            if v.num not in classes:
+                try:
+                    check_class(doc, doc.get(v.num))
+                    classes[v.num] = None
+                except Unsupported as exc:
+                    classes[v.num] = exc.code
+                except (PdfError, KeyError, IndexError, TypeError, ValueError, OverflowError, RecursionError, AttributeError):
+                    classes[v.num] = "IMAGE_DATA_INVALID"
+            if classes[v.num]:
+                reasons.add(classes[v.num])
+        first = len(census.occ)
+        try:
+            res = doc.inheritable(page, "Resources")
+            census.run(census.stream_bytes(page.get("Contents")), res, [1.0, 0.0, 0.0, 1.0, 0.0, 0.0], p, "PAGE", ())
+            census.annotations(page, p)
+        except _CensusLimit:
+            reasons.add("CENSUS_LIMIT")
+            break
+        except MemoryError:
+            reasons.add("CENSUS_LIMIT")
+            break
+        except (PdfError, KeyError, IndexError, TypeError, ValueError, OverflowError, RecursionError, AttributeError):
+            reasons.add("CONTENT_UNREADABLE")
+        for o in census.occ[first:]:
+            if o["kind"] == "INLINE":
+                reasons.add("INLINE_IMAGE")
+            elif o["num"] not in listed:
+                reasons.add(UNLISTED_REASON[o["surface"]])
+    reasons |= census.reasons
+    out.update(membership=membership, census=census.occ, missing_xobjects=census.missing_xobjects)
+    if hashes and not reasons:
+        memo: dict[int, str] = {}
+        try:
+            for num in membership:
+                if num not in memo:
+                    memo[num] = hashlib.sha256(_image_bytes(doc, num)).hexdigest()
+            out["hashes"] = [memo[n] for n in membership]
+        except Unsupported as exc:
+            reasons.add(exc.code)
+        except MemoryError:
+            reasons.add("CENSUS_LIMIT")
+        except (PdfError, KeyError, IndexError, TypeError, ValueError, OverflowError, RecursionError, AttributeError):
+            reasons.add("IMAGE_DATA_INVALID")
+    out["reasons"] = sorted(reasons)
+    if reasons:
+        out["hashes"] = None
+    return out
+
+
+def census_summary(a: dict) -> dict:
+    """Counts only (no positions beyond page numbers): for reports and the corpus audit."""
+    occ = a["census"]
+    by = {}
+    for o in occ:
+        k = f'{o["surface"]}:{o["kind"]}'
+        by[k] = by.get(k, 0) + 1
+    xo = [o["num"] for o in occ if o["kind"] == "XOBJECT"]
+    return {"pages": a["pages"], "membership": len(a["membership"]), "distinct_listed": len(set(a["membership"])),
+            "rendered": len(occ), "rendered_xobject": len(xo), "rendered_inline": sum(o["kind"] == "INLINE" for o in occ),
+            "repeated_draws": len(xo) - len(set((o["page"], o["num"]) for o in occ if o["kind"] == "XOBJECT")),
+            "masked_draws": sum(bool(o.get("smask") or o.get("mask") or o.get("image_mask")) for o in occ),
+            "by_surface": dict(sorted(by.items())), "missing_xobjects": a["missing_xobjects"], "reasons": a["reasons"]}
 
 
 def _image_hashes(original: bytes) -> list[str]:
-    doc = PdfDoc(original)
-    out: list[str] = []
-    memo: dict[int, str] = {}
-    for page in doc.pages():
-        for v in page_image_refs(doc, page):
-            if not isinstance(v, Ref) or v.num <= 0:
-                raise Unsupported("direct image dictionary (the producer hashed nothing for it)")
-            if v.num not in memo:
-                memo[v.num] = hashlib.sha256(_image_bytes(doc, v.num)).hexdigest()
-            out.append(memo[v.num])
-    return out
+    """Raising form kept for the WP-1 audit tools (`wp1_verify_bundle.py`): the hashes, or Unsupported carrying the
+    first reason code (all of them in the message)."""
+    a = analyse(original)
+    if a["reasons"]:
+        raise Unsupported(", ".join(a["reasons"]), a["reasons"][0])
+    return a["hashes"]
+
+
+def image_hashes(original: bytes) -> list[str] | None:
+    """sha256 of every embedded-image entry, in the producer's enumeration order (occurrence k is
+    IMG:<copy sha256>:k); None when the PDF, any listed image or any rendered image cannot be accounted for exactly
+    (fail closed; `analyse` gives the reasons)."""
+    try:
+        return analyse(original)["hashes"]
+    except Exception:  # noqa: BLE001 - never raise into the importer; no fact is the fail-closed answer
+        return None
