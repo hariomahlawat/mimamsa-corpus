@@ -89,6 +89,24 @@ GROUPS = [
           kind="file"),
     Group("code:restricted_material_tool", "scripts/restricted_material.py",
           "imported by build_sample (S2 canonical conversion)", kind="file"),
+    # V3A-05 release-path gate (stages.py imports miml_release_gate from tools/legal_audit, which imports the other
+    # miml_* modules). Added at integration (replacement r1): the inventory branch predates the gate. The whole miml_*
+    # family is included (fail closed: a change to any of them invalidates the build); the remaining files are
+    # stand-alone audit tools that no build stage and no miml_* module imports.
+    Group("code:miml_release_gate", "tools/legal_audit",
+          "V3A-05 strict MIML disclosure gate run on the release tree before signing (miml_release_gate and the "
+          "miml_* modules it imports; miml_builder_guard is included as part of the same family)",
+          exclude=(("check_csv.py", "stand-alone audit tool; not imported by a build stage or a miml_* module"),
+                   ("check_provenance.py", "stand-alone audit tool; not imported by a build stage or a miml_* module"),
+                   ("mml_extract.py", "stand-alone audit tool; not imported by a build stage or a miml_* module"),
+                   ("validate.py", "stand-alone audit tool; not imported by a build stage or a miml_* module"),
+                   ("provenance_baseline.json", "input of check_provenance.py only"),
+                   ("tests/", "unit tests"), ("README.md", "documentation")),
+          required=("miml_release_gate.py", "miml_disclosure_check.py", "miml_index_pin.py", "miml_leak_guard.py",
+                    "miml_store.py", "miml_surfaces.py")),
+    Group("config:miml_index_pins", "config/miml/index_pins.json",
+          "V3A-05 committed index pin read by miml_release_gate (a changed pin changes what the gate accepts)",
+          kind="file"),
     Group("model:b1_hybrid", "app/b1/hybrid",
           "pinned retrieval model manifests (MODEL_MANIFEST.json, manifests/) and the tokenizer/vector reference tools",
           exclude=(("*.md", "documentation"),),
