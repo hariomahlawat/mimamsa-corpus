@@ -27,6 +27,29 @@ def load_spec() -> dict:
     return json.loads(SPEC.read_text(encoding="utf-8"))
 
 
+@pytest.fixture(scope="session", autouse=True)
+def miml_synthetic_store(tmp_path_factory):
+    """V3A-05: S8 refuses to sign without a pin-verified MIML index. Every build test runs against a SYNTHETIC
+    private store (invented manual words, outside every Git tree) and its own pin, never the real store."""
+    import os
+    repo_tests = KBUILD.parents[1] / "tests"
+    if str(repo_tests) not in sys.path:
+        sys.path.insert(0, str(repo_tests))
+    import miml_synthetic as M
+    base = tmp_path_factory.mktemp("miml")
+    syn = M.make_store(base, M.uniq_words(41, 240, prefix=M.CANARY_PREFIX))
+    keys = ("MIMAMSA_MIML_STORE", "MIMAMSA_MIML_PIN")
+    before = {k: os.environ.get(k) for k in keys}
+    os.environ["MIMAMSA_MIML_STORE"], os.environ["MIMAMSA_MIML_PIN"] = str(syn["root"]), str(syn["pin"])
+    syn["words"] = M.uniq_words(41, 240, prefix=M.CANARY_PREFIX)
+    yield syn
+    for k, v in before.items():
+        if v is None:
+            os.environ.pop(k, None)
+        else:
+            os.environ[k] = v
+
+
 @pytest.fixture(scope="session")
 def accel_tool(tmp_path_factory):
     import os

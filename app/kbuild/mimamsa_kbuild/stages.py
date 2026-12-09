@@ -1118,12 +1118,41 @@ def _assemble_full(ctx: BuildContext, inp: "Inputs", rel: Path) -> None:
 
 # ===================================================================================== S8 sign (development only)
 
+MIML_GATE_REPORT = "MIML_DISCLOSURE_GATE.json"
+
+
+def miml_disclosure_gate(spec: dict, tree: Path, sid: str = "S8") -> dict:
+    """V3A-05: the strict MIML manual-disclosure gate over the exact tree about to be signed. Both private detectors
+    (9-word index at 40 words; 12-word residue, any match) must be pin-verified with non-zero coverage; a missing
+    store, index, manifest or pin REFUSES the build (fail closed). The private store comes from MIMAMSA_MIML_STORE;
+    the pin is the committed config/miml/index_pins.json. A MIMAMSA_MIML_PIN override is accepted only for a
+    DEVELOPMENT-signed build and is recorded in the report."""
+    import os
+    import sys
+    tools = str(REPO / "tools" / "legal_audit")
+    if tools not in sys.path:
+        sys.path.insert(0, tools)
+    import miml_release_gate as gate
+    if os.environ.get(gate.P.PIN_ENV) and spec["release"]["signing_mode"] != "DEVELOPMENT":
+        _refuse("BUILD_MIML_PIN_OVERRIDE", f"{gate.P.PIN_ENV} is not accepted for a non-development release", sid)
+    try:
+        return gate.run_gate(tree)
+    except gate.GateRefused as exc:
+        rep = exc.report
+        details = [{"code": exc.code, "message": exc.message}]
+        details += [{"code": f["check"], "message": f"{f['path']}:{f['line']} {f['detail']}"} for f in rep.get("findings", [])[:20]]
+        details += [{"code": "MIML_INDEX", "message": json.dumps({k: rep.get(k) for k in ("disclosure_index", "fingerprints")}, sort_keys=True)}]
+        _refuse("BUILD_" + exc.code, "the release tree fails the MIML disclosure gate: " + exc.message, sid, details)
+
+
 def s8_sign(ctx: BuildContext, work: Path) -> None:
     inp = Inputs(ctx)
     sk, pub = load_dev_key(ctx.dev_key_path)
     if pub != inp.dev_pub():
         _refuse("BUILD_DEV_KEY_CHANGED", "development key differs from the S1 inventory", "S8")
     rel = ctx.stage_dir("S7") / "release"
+    # V3A-05: nothing is signed (published) unless the strict MIML disclosure gate passes on this exact tree.
+    write_bytes(work / MIML_GATE_REPORT, json_pretty(miml_disclosure_gate(ctx.spec, rel, "S8")))
     bundle = work / "bundle"
     for p in files_under(rel):
         link_or_copy(p, bundle / p.relative_to(rel))
