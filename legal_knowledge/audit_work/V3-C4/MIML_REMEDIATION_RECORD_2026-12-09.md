@@ -64,3 +64,23 @@ Result files are in the scratch folder: findings sha256 `5f4fbc6aaf7e…`, stric
 3. **Tests.** The forms-registry and C13 A6 tests that compare outputs byte for byte, or pin input hashes, fail the same way (7
    failures) at the untouched base `eb33cf5b` in this environment. This change does not alter that result. Once those tests run
    where their inputs exist, the pinned hashes of the corrected files will need an additive update.
+
+## Addendum (owner decision 1, 2026-12-09): per-run replacement record and locator precision
+
+Owner: "Continue C4's additive correction of the 14 confirmed Manual-derived files. Preserve locators, source identities and historical provenance."
+
+**`MIML_REMEDIATION_REPLACEMENTS_2026-12-09.csv`** has one row per replaced run: 82 rows, 14 files, 1,176 words. Each row gives:
+- the file, and the line before correction;
+- the run's word count and the reason code (`R2_MANUAL_COMMENTARY_NO_VERIFIED_PUBLIC_SOURCE`);
+- the Manual rendition and its full original sha256;
+- the page (or `n/a` for the unpaginated .doc renditions) and the candidate paragraph number;
+- the region, the edition status (UNVERIFIED) and the replaced span's sha256 prefix;
+- the commit that first added the file (historical provenance) and the commit that replaced the run.
+
+No wording is recorded.
+
+**Locator precision.** In `f848806c` the locators for runs in the `.doc` renditions (`MML 1.doc`: 70 runs; `MML vol 2(AR).doc-1.doc`: 3) read `p.1`. Those renditions have no pagination. This additive commit changes them:
+- `.doc` runs now read `unpaginated para <n>`;
+- all other locators gain `para <n>`.
+
+The paragraph number is the nearest preceding numbered paragraph in the rendition: 80 of 82 found, the other 2 marked `n/a`. Each locator keeps its span sha256, so every replacement can be traced to its CSV row.

@@ -209,7 +209,7 @@ FAMILIES += [
       field_scope="DESCRIPTION_BLANKS",
       fields=[("The accused, Number", "blank"), ("Rank", "blank"), ("Name", "blank"), ("Unit", "blank"), ("is charged with", "fixed_text"),
               ("an officer holding a permanent (or short service or temporary", "alternative_description"),
-              ("[MML locator MML vol 2(AR).doc-1.doc (orig sha256 8bb17d82) p.1 region NOTES_COMMENTARY - wording withheld C4 2026-12-09 span-sha256 982e858cd677]", "alternative_description")],
+              ("[MML locator MML vol 2(AR).doc-1.doc (orig sha256 8bb17d82) unpaginated para 8 region NOTES_COMMENTARY - wording withheld C4 2026-12-09 span-sha256 982e858cd677]", "alternative_description")],
       occurrences=[O("MML2", "PRIMARY", pages=(233, 233), anchor="COMMENCEMENT OF CHARGE-SHEET"),
                    O("MML-AR-DOC1", anchor="FORMS OF CHARGES", from_line=DOC_APP),
                    O("MML-AR-DOC", anchor="FORMS OF CHARGES", from_line=DOC0_APP)]),
