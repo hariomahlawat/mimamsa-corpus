@@ -26,6 +26,7 @@ from mimamsa_contract.restricted import register_from_bytes
 from mimamsa_contract.trust import parse_trust_list
 
 from . import REPO, VERSION
+from . import build_inputs
 from . import delta as deltamod
 from . import generations as genmod
 from . import page_format
@@ -54,16 +55,12 @@ LOCAL_INPUTS = [   # committed inputs (git) the stages read; their content is pa
       for k in ("GRAPH", "KNOWLEDGE_ROWS", "LEXICAL_INDEX", "TEXT_STORE", "VECTOR_PACK")],
 ]
 PAGE_CONFIG = ("page_rederive_config", "app/kbuild/config/page_rederive.json")   # S3 pinned re-derivation config
-CODE_INPUTS = [   # code the stages execute: aggregate digests (LF-normalised), so a code change re-runs from S1
-    ("code:mimamsa_kbuild", "app/kbuild/mimamsa_kbuild", "*.py"),
-    ("code:kbuild_accel", "app/kbuild/accel", "*.cs*"),
-    ("code:mimamsa_contract", "app/contract/mimamsa_contract", "*.py"),
-    ("code:contract_schemas", "app/contract/schemas", "*.json"),
-    ("code:mimamsa_importer", "app/importer/mimamsa_importer", "*.py"),
-    ("code:b1_core", "app/b1/src/Mimamsa.Core", "*.cs"),
-    ("code:kbuild_verify", "app/kbuild/verify", "*.cs*"),        # S3-B: S9 runs KBuildVerify (central B04 checks)
-    ("code:b1_hybrid", "app/b1/src/Mimamsa.Hybrid", "*.cs"),     # S3-B: KBuildVerify links Mimamsa.Hybrid
-]
+# Code and data the stages execute or read, and the retrieval code/data the release is built for: hashed into the S1
+# inventory by the generic rule in build_inputs (every file under the declared roots minus reviewed exclusions), so a
+# change to any of them re-runs from S1. V3A BUILD_INPUT_INVENTORY replaced the hand list of *.cs / *.py patterns,
+# which missed the embedded search glossary, csproj files, kbuild schemas and the S2 conversion code.
+CODE_INPUT_GROUPS = build_inputs.GROUPS
+INPUT_REPO = REPO   # the repository the inventory hashes (tests point it at a mutated temporary copy)
 ACCOUNTING_FILE = accounting.FILE    # registers/source_accounting.json (contract 2.1, DECLARED_BY_BUILD)
 CANDIDATE_SET_DIR = accounting.CANDIDATE_SET_PREFIX.rstrip("/")   # registers/candidate_sets (ADMISSION_REGISTER)
 V7_PREFIX = "v7/candidate_sets/"     # v7 candidate sets in the pinned revision (input); shipped under accounting.CANDIDATE_SET_PREFIX
@@ -72,16 +69,6 @@ DEFERRED_RECEIPT_CODES = {"C16_RECEIPT_UNVERIFIABLE", "C16_RECEIPT_SITE_MISMATCH
 
 def _refuse(code, msg, stage, details=None):
     raise BuildRefused(code, msg, stage, details)
-
-
-def _code_digest(rel_dir: str, pattern: str) -> dict:
-    base = REPO / rel_dir
-    parts = []
-    for p in sorted(base.rglob(pattern), key=lambda x: x.relative_to(base).as_posix()):
-        if not p.is_file() or any(s in ("bin", "obj", "__pycache__") for s in p.relative_to(base).parts):
-            continue
-        parts.append(f"{p.relative_to(base).as_posix()} {sha256_bytes(p.read_bytes().replace(b'\r\n', b'\n'))}")
-    return {"files": len(parts), "sha256": sha256_bytes("\n".join(parts).encode("utf-8"))}
 
 
 # ===================================================================================== S0 spec
@@ -308,7 +295,7 @@ def collect_inventory(ctx: BuildContext, *, dry_run: bool = False, offline: bool
     page_pin = real_corpus.plan_pin(spec, page_format.TOOL)
     wanted = list(LOCAL_INPUTS) + ([PAGE_CONFIG] if page_pin else []) + (real_corpus.CONVERSION_LOCAL_INPUTS if plan else [])
     for name, rel in wanted:
-        p = REPO / rel
+        p = INPUT_REPO / rel
         if not p.is_file():
             _refuse("BUILD_INPUT_MISSING", f"committed input {rel} missing", "S1")
         sha = sha256_file(p)
@@ -319,14 +306,14 @@ def collect_inventory(ctx: BuildContext, *, dry_run: bool = False, offline: bool
         _refuse("BUILD_REGISTER_PIN", "restricted-material register does not hash to the spec pin", "S1")
     if page_pin and next(x for x in local if x["name"] == PAGE_CONFIG[0])["sha256"] != page_pin:
         _refuse("BUILD_PIN_MISMATCH", "page re-derivation config does not hash to the spec pin (tool mimamsa_kbuild.page_rederive)", "S1")
-    code = [{"name": n, "path": d, **_code_digest(d, pat)} for n, d, pat in CODE_INPUTS]
+    code = build_inputs.code_inventory(INPUT_REPO)
     if dry_run and (ctx.dev_key_path is None or not Path(ctx.dev_key_path).is_file()):
         dev = None   # a dry run never creates a key
     else:
         _sk, pub = load_dev_key(ctx.dev_key_path)
         dev = {"key_id": dev_key_id(pub), "public_key_hex": pub.hex(), "holder": "DEVELOPMENT"}
     inv = {"record_kind": "kbuild_fetch_inventory", "mode": "OFFLINE_MIRROR", "network_used": False, "hf": hf_out,
-           "producer_generations": gens, "local_inputs": local, "code_inputs": code,
+           "producer_generations": gens, "local_inputs": local, "code_input_rule": build_inputs.rule_record(), "code_inputs": code,
            "git": spec["inputs"]["git"], "dev_signing": dev}
     if plan is not None:
         inv.update(mode="HF_PINNED", network_used=True, layout=layout,
