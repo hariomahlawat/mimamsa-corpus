@@ -1,5 +1,29 @@
 # Progress
 
+## 2026-12-09: V3 integration items 4–7, MIML disclosure re-examination, D-3 IR, copy links
+
+- **D-3 importer (`dfe9fae8`).**
+  - IR-1: a served text that is not the effective G06 derivative is quarantined (`C16_SERVED_TEXT_NOT_G06_BOUND`).
+  - IR-2: the image-OCR derivative check is limited to eligible copies.
+- **MIML disclosure (`18792753`).**
+  - Comparison set: 7,347 inputs, each with provenance and hash. Indexes rebuilt; C4's original strict index is
+    preserved.
+  - Strict gate over the whole revision: 8 failing before, 0 after.
+  - 12-word residue (941 matches, 93 files) referred to the C4 reviewer (`MIML_DISCLOSURE/REFERRAL_C4_2026-12-08.md`).
+    Not classified, nothing changed.
+- **Integration items 4–7** (`legal_knowledge/audit_work/V3-STREAM-A/INTEGRATION_ITEMS_4_7_eb33cf5b.md`):
+  - S5–S9 at eb33cf5b: bundle and served results identical to corrected-r3.
+  - Research installation: 32 of 32 probes. Gap found: the query "Army Rules 1954 rule 22" misses r22.
+  - Safeguards: pass. Activation-on journeys were not run.
+  - Item 7 scaffolding `ceaf56f6`: OFF by default, tests pass.
+  - The swap-rollback finding stays OPEN.
+- **Copy links:** 9 links. HF `fc51640c` on `stream-a-mkr2`, re-verified.
+- **Next:**
+  - owner approval of pushes (`dfe9fae8`, `18792753`, this commit, and the copy-links, item-7 and D-3 branches);
+  - owner answers to D-3 Q1–Q4;
+  - C4 reviewer classification;
+  - the S1 glossary-digest gap.
+
 ## 2026-12-08: Stream A, corrected MKR-2 build (WP-1 + WP-2 successor + F-2)
 
 - **Inputs.** `app/kbuild/specs/mkr2c-78d21136.{spec,fetch}.json`, plan `a291a55b…`. Producer generations: the predecessor `e4732b81` at `2a9eeef4`, then the successor `95dfc4c6` at HF `78d21136`.

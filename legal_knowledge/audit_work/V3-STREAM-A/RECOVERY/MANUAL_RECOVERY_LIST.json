@@ -1,0 +1,852 @@
+{
+ "corpus_rows": 25,
+ "distinct_judgments": 22,
+ "items": [
+  {
+   "build_state": [
+    "PDF_TRUNCATED_AT_SOURCE"
+   ],
+   "case_numbers": [
+    "W.P.(C)/2318/2025"
+   ],
+   "cnrs": [
+    "DLHC011080072024"
+   ],
+   "corpus_doc_ids": [
+    "hc-delhi-2025-w-p-c-2318-2025-dlhc011080072024-1-2025-07-17"
+   ],
+   "corpus_rows": 1,
+   "decision_date": "2025-07-17",
+   "expected_complete_bytes": 1614550,
+   "item": 1,
+   "judges": [
+    "HON'BLE MR. JUSTICE C.HARI SHANKAR",
+    "HON'BLE MR. JUSTICE AJAY DIGPAUL"
+   ],
+   "metadata_hint_armed_forces": true,
+   "official_lookup": {
+    "case_numbers": [
+     "W.P.(C)/2318/2025"
+    ],
+    "cnr": "DLHC011080072024",
+    "court": "High Court of Delhi",
+    "decision_date": "2025-07-17"
+   },
+   "title": "W.P.(C)/2318/2025 of UNION OF INDIA AND ORS. & ORS. Vs EX SUB RAJENDER SINGH",
+   "truncated_bytes": [
+    524288
+   ],
+   "truncated_sha256": [
+    "b4320988beebe7ea24795b73a073f57730517f258abe45d4bc2a17b092ec9f90"
+   ]
+  },
+  {
+   "build_state": [
+    "PDF_TRUNCATED_AT_SOURCE"
+   ],
+   "case_numbers": [
+    "W.P.(C)/10779/2025"
+   ],
+   "cnrs": [
+    "DLHC010490312025"
+   ],
+   "corpus_doc_ids": [
+    "hc-delhi-2025-w-p-c-10779-2025-dlhc010490312025-1-2025-07-25"
+   ],
+   "corpus_rows": 1,
+   "decision_date": "2025-07-25",
+   "expected_complete_bytes": 1367722,
+   "item": 2,
+   "judges": [
+    "HON'BLE MR. JUSTICE C.HARI SHANKAR",
+    "HON'BLE MR. JUSTICE OM PRAKASH SHUKLA"
+   ],
+   "metadata_hint_armed_forces": true,
+   "official_lookup": {
+    "case_numbers": [
+     "W.P.(C)/10779/2025"
+    ],
+    "cnr": "DLHC010490312025",
+    "court": "High Court of Delhi",
+    "decision_date": "2025-07-25"
+   },
+   "title": "W.P.(C)/10779/2025 of UNION OF INDIA & ORS. Vs EX CPL DILIP KUMAR ROY",
+   "truncated_bytes": [
+    257704
+   ],
+   "truncated_sha256": [
+    "31e7ddead4a8cc84e734a6797909bd3d05b0a243fa27aa0fa078cbf2ba7af2f0"
+   ]
+  },
+  {
+   "build_state": [
+    "PDF_TRUNCATED_AT_SOURCE"
+   ],
+   "case_numbers": [
+    "W.P.(C)/11223/2025"
+   ],
+   "cnrs": [
+    "DLHC010513192025"
+   ],
+   "corpus_doc_ids": [
+    "hc-delhi-2025-w-p-c-11223-2025-dlhc010513192025-1-2025-07-31"
+   ],
+   "corpus_rows": 1,
+   "decision_date": "2025-07-31",
+   "expected_complete_bytes": 1491245,
+   "item": 3,
+   "judges": [
+    "HON'BLE MR. JUSTICE C.HARI SHANKAR",
+    "HON'BLE MR. JUSTICE OM PRAKASH SHUKLA"
+   ],
+   "metadata_hint_armed_forces": true,
+   "official_lookup": {
+    "case_numbers": [
+     "W.P.(C)/11223/2025"
+    ],
+    "cnr": "DLHC010513192025",
+    "court": "High Court of Delhi",
+    "decision_date": "2025-07-31"
+   },
+   "title": "W.P.(C)/11223/2025 of MAJOR NUPUR SHEKHWAT SERVICE NO SS 47131W DISCHARGED Vs UNION OF INDIA & ORS.",
+   "truncated_bytes": [
+    999304
+   ],
+   "truncated_sha256": [
+    "610c2bfd2e711c9e4c7024f82c2f787c10c724ebbdedd41c3fa47c13e5d266f0"
+   ]
+  },
+  {
+   "build_state": [
+    "PDF_TRUNCATED_AT_SOURCE"
+   ],
+   "case_numbers": [
+    "W.P.(C)/11227/2025"
+   ],
+   "cnrs": [
+    "DLHC010513232025"
+   ],
+   "corpus_doc_ids": [
+    "hc-delhi-2025-w-p-c-11227-2025-dlhc010513232025-1-2025-07-31"
+   ],
+   "corpus_rows": 1,
+   "decision_date": "2025-07-31",
+   "expected_complete_bytes": 1622493,
+   "item": 4,
+   "judges": [
+    "HON'BLE MR. JUSTICE C.HARI SHANKAR",
+    "HON'BLE MR. JUSTICE OM PRAKASH SHUKLA"
+   ],
+   "metadata_hint_armed_forces": true,
+   "official_lookup": {
+    "case_numbers": [
+     "W.P.(C)/11227/2025"
+    ],
+    "cnr": "DLHC010513232025",
+    "court": "High Court of Delhi",
+    "decision_date": "2025-07-31"
+   },
+   "title": "W.P.(C)/11227/2025 of UNION OF INDIA  ORS & ORS. Vs EX SEP KARTAR SINGH  NO 10495550W",
+   "truncated_bytes": [
+    540608
+   ],
+   "truncated_sha256": [
+    "33811c34df7484ea4cae74bd2895e405ed8ee082f23c1284f7c2bac1768e4286"
+   ]
+  },
+  {
+   "build_state": [
+    "PDF_TRUNCATED_AT_SOURCE"
+   ],
+   "case_numbers": [
+    "W.P.(C)/11300/2025"
+   ],
+   "cnrs": [
+    "DLHC010513972025"
+   ],
+   "corpus_doc_ids": [
+    "hc-delhi-2025-w-p-c-11300-2025-dlhc010513972025-1-2025-07-31"
+   ],
+   "corpus_rows": 1,
+   "decision_date": "2025-07-31",
+   "expected_complete_bytes": 1622746,
+   "item": 5,
+   "judges": [
+    "HON'BLE MR. JUSTICE C.HARI SHANKAR",
+    "HON'BLE MR. JUSTICE OM PRAKASH SHUKLA"
+   ],
+   "metadata_hint_armed_forces": true,
+   "official_lookup": {
+    "case_numbers": [
+     "W.P.(C)/11300/2025"
+    ],
+    "cnr": "DLHC010513972025",
+    "court": "High Court of Delhi",
+    "decision_date": "2025-07-31"
+   },
+   "title": "W.P.(C)/11300/2025 of UNION OF INDIA AND ORS Vs EX PO EL P RAJ KUMAR SAH",
+   "truncated_bytes": [
+    1245032
+   ],
+   "truncated_sha256": [
+    "7fbf3e5736d1445b89a800126c6d0cc6fc1e7849d0dc270f1b3f1d24db5f89b0"
+   ]
+  },
+  {
+   "build_state": [
+    "PDF_TRUNCATED_AT_SOURCE"
+   ],
+   "case_numbers": [
+    "W.P.(C)/11442/2025"
+   ],
+   "cnrs": [
+    "DLHC010522202025"
+   ],
+   "corpus_doc_ids": [
+    "hc-delhi-2025-w-p-c-11442-2025-dlhc010522202025-1-2025-08-01"
+   ],
+   "corpus_rows": 1,
+   "decision_date": "2025-08-01",
+   "expected_complete_bytes": 1535623,
+   "item": 6,
+   "judges": [
+    "HON'BLE MR. JUSTICE C.HARI SHANKAR",
+    "HON'BLE MR. JUSTICE OM PRAKASH SHUKLA"
+   ],
+   "metadata_hint_armed_forces": true,
+   "official_lookup": {
+    "case_numbers": [
+     "W.P.(C)/11442/2025"
+    ],
+    "cnr": "DLHC010522202025",
+    "court": "High Court of Delhi",
+    "decision_date": "2025-08-01"
+   },
+   "title": "W.P.(C)/11442/2025 of UNION OF INDIA  & ORS. Vs COL MUKESH KUMAR KHATTAR (RETD)",
+   "truncated_bytes": [
+    241666
+   ],
+   "truncated_sha256": [
+    "1ec6da41fcaabe7c5393fd26dfd937f0b7851c1453af02c4c94601fe48b25c85"
+   ]
+  },
+  {
+   "build_state": [
+    "PDF_UNOPENABLE"
+   ],
+   "case_numbers": [
+    "W.P.(C)/3447/2025"
+   ],
+   "cnrs": [
+    "DLHC010142802025"
+   ],
+   "corpus_doc_ids": [
+    "hc-delhi-2025-w-p-c-3447-2025-dlhc010142802025-1-2025-08-07"
+   ],
+   "corpus_rows": 1,
+   "decision_date": "2025-08-07",
+   "expected_complete_bytes": null,
+   "item": 7,
+   "judges": [
+    "HON'BLE MR. JUSTICE C.HARI SHANKAR",
+    "HON'BLE MR. JUSTICE OM PRAKASH SHUKLA"
+   ],
+   "metadata_hint_armed_forces": true,
+   "official_lookup": {
+    "case_numbers": [
+     "W.P.(C)/3447/2025"
+    ],
+    "cnr": "DLHC010142802025",
+    "court": "High Court of Delhi",
+    "decision_date": "2025-08-07"
+   },
+   "title": "W.P.(C)/3447/2025 of UNION OF INDIA & ORS. Vs WG CDR KAMESHWAR PRASAD MISHRA RETD",
+   "truncated_bytes": [
+    188400
+   ],
+   "truncated_sha256": [
+    "30cf7d583e0151f35e3e05a5c25dad6df9388ac60b206e203de419e294a25574"
+   ]
+  },
+  {
+   "build_state": [
+    "PDF_TRUNCATED_AT_SOURCE"
+   ],
+   "case_numbers": [
+    "W.P.(C)/3525/2025"
+   ],
+   "cnrs": [
+    "DLHC010148212025"
+   ],
+   "corpus_doc_ids": [
+    "hc-delhi-2025-w-p-c-3525-2025-dlhc010148212025-1-2025-08-07"
+   ],
+   "corpus_rows": 1,
+   "decision_date": "2025-08-07",
+   "expected_complete_bytes": 1632046,
+   "item": 8,
+   "judges": [
+    "HON'BLE MR. JUSTICE C.HARI SHANKAR",
+    "HON'BLE MR. JUSTICE OM PRAKASH SHUKLA"
+   ],
+   "metadata_hint_armed_forces": true,
+   "official_lookup": {
+    "case_numbers": [
+     "W.P.(C)/3525/2025"
+    ],
+    "cnr": "DLHC010148212025",
+    "court": "High Court of Delhi",
+    "decision_date": "2025-08-07"
+   },
+   "title": "W.P.(C)/3525/2025 of UNION OF INDIA AND ORS  Vs MWO (HFL) MANOJ KUMAR  SINGH (RETD) (691690-B)",
+   "truncated_bytes": [
+    466944
+   ],
+   "truncated_sha256": [
+    "c038752cf4daddeb5dd4cab31b860720c8130ebccb9f85421b748e2fee54c8de"
+   ]
+  },
+  {
+   "build_state": [
+    "PDF_TRUNCATED_AT_SOURCE"
+   ],
+   "case_numbers": [
+    "W.P.(C)/7153/2025"
+   ],
+   "cnrs": [
+    "DLHC010329542025"
+   ],
+   "corpus_doc_ids": [
+    "hc-delhi-2025-w-p-c-7153-2025-dlhc010329542025-1-2025-08-28"
+   ],
+   "corpus_rows": 1,
+   "decision_date": "2025-08-28",
+   "expected_complete_bytes": 1474649,
+   "item": 9,
+   "judges": [
+    "HON'BLE MR. JUSTICE C.HARI SHANKAR",
+    "HON'BLE MR. JUSTICE OM PRAKASH SHUKLA"
+   ],
+   "metadata_hint_armed_forces": true,
+   "official_lookup": {
+    "case_numbers": [
+     "W.P.(C)/7153/2025"
+    ],
+    "cnr": "DLHC010329542025",
+    "court": "High Court of Delhi",
+    "decision_date": "2025-08-28"
+   },
+   "title": "W.P.(C)/7153/2025 of MR05741F MAJ GEN DEVENDRA ARORA RETD REPRESENTED THROUGH HIS WIFE MRS GEETANJALI ARORA Vs UNION OF INDIA  & ORS.",
+   "truncated_bytes": [
+    217088
+   ],
+   "truncated_sha256": [
+    "b602cdf555e04f1cc39709c798a1837c4b3d6b83e624bc72ce0adc52650a6bac"
+   ]
+  },
+  {
+   "build_state": [
+    "PDF_TRUNCATED_AT_SOURCE"
+   ],
+   "case_numbers": [
+    "W.P.(C)/13403/2025"
+   ],
+   "cnrs": [
+    "DLHC010633642025"
+   ],
+   "corpus_doc_ids": [
+    "hc-delhi-2025-w-p-c-13403-2025-dlhc010633642025-1-2025-09-01"
+   ],
+   "corpus_rows": 1,
+   "decision_date": "2025-09-01",
+   "expected_complete_bytes": 1372932,
+   "item": 10,
+   "judges": [
+    "HON'BLE MR. JUSTICE C.HARI SHANKAR",
+    "HON'BLE MR. JUSTICE OM PRAKASH SHUKLA"
+   ],
+   "metadata_hint_armed_forces": true,
+   "official_lookup": {
+    "case_numbers": [
+     "W.P.(C)/13403/2025"
+    ],
+    "cnr": "DLHC010633642025",
+    "court": "High Court of Delhi",
+    "decision_date": "2025-09-01"
+   },
+   "title": "W.P.(C)/13403/2025 of UNION OF INDIA, & ORS. Vs  LT. COL DEVENDRA SINGH (RETD.)",
+   "truncated_bytes": [
+    788410
+   ],
+   "truncated_sha256": [
+    "b0e55ad712c2d100736ec8ba160afb57ec43545bec8c3225846219d1223ae47e"
+   ]
+  },
+  {
+   "build_state": [
+    "PDF_TRUNCATED_AT_SOURCE"
+   ],
+   "case_numbers": [
+    "W.P.(C)/13409/2025"
+   ],
+   "cnrs": [
+    "DLHC010634592025"
+   ],
+   "corpus_doc_ids": [
+    "hc-delhi-2025-w-p-c-13409-2025-dlhc010634592025-1-2025-09-01"
+   ],
+   "corpus_rows": 1,
+   "decision_date": "2025-09-01",
+   "expected_complete_bytes": 1618564,
+   "item": 11,
+   "judges": [
+    "HON'BLE MR. JUSTICE C.HARI SHANKAR",
+    "HON'BLE MR. JUSTICE OM PRAKASH SHUKLA"
+   ],
+   "metadata_hint_armed_forces": true,
+   "official_lookup": {
+    "case_numbers": [
+     "W.P.(C)/13409/2025"
+    ],
+    "cnr": "DLHC010634592025",
+    "court": "High Court of Delhi",
+    "decision_date": "2025-09-01"
+   },
+   "title": "W.P.(C)/13409/2025 of UNION OF INDIA AND ORS Vs CAPT TS ASHISH CHOPRA RETD",
+   "truncated_bytes": [
+    1135506
+   ],
+   "truncated_sha256": [
+    "fdd7c7ab9012438a72ee658f7b4ad91a89a87456b350f1fa115ddd217eebbb0e"
+   ]
+  },
+  {
+   "build_state": [
+    "PDF_UNOPENABLE"
+   ],
+   "case_numbers": [
+    "W.P.(C)/13219/2025"
+   ],
+   "cnrs": [
+    "DLHC010623652025"
+   ],
+   "corpus_doc_ids": [
+    "hc-delhi-2025-w-p-c-13219-2025-dlhc010623652025-1-2025-09-16"
+   ],
+   "corpus_rows": 1,
+   "decision_date": "2025-09-16",
+   "expected_complete_bytes": null,
+   "item": 12,
+   "judges": [
+    "HON'BLE MR. JUSTICE C.HARI SHANKAR",
+    "HON'BLE MR. JUSTICE OM PRAKASH SHUKLA"
+   ],
+   "metadata_hint_armed_forces": true,
+   "official_lookup": {
+    "case_numbers": [
+     "W.P.(C)/13219/2025"
+    ],
+    "cnr": "DLHC010623652025",
+    "court": "High Court of Delhi",
+    "decision_date": "2025-09-16"
+   },
+   "title": "W.P.(C)/13219/2025 of UNION OF INDIA & ORS. Vs EX HAV BIRENDRA KUMAR SINGH",
+   "truncated_bytes": [
+    114680
+   ],
+   "truncated_sha256": [
+    "e04a2422b7927c2d39b0ccea511a6afebd9c8a36593d7c12fc91c19c29fdf201"
+   ]
+  },
+  {
+   "build_state": [
+    "PDF_UNOPENABLE"
+   ],
+   "case_numbers": [
+    "W.P.(C)/14312/2025"
+   ],
+   "cnrs": [
+    "DLHC010688322025"
+   ],
+   "corpus_doc_ids": [
+    "hc-delhi-2025-w-p-c-14312-2025-dlhc010688322025-1-2025-09-16"
+   ],
+   "corpus_rows": 1,
+   "decision_date": "2025-09-16",
+   "expected_complete_bytes": null,
+   "item": 13,
+   "judges": [
+    "HON'BLE MR. JUSTICE C.HARI SHANKAR",
+    "HON'BLE MR. JUSTICE OM PRAKASH SHUKLA"
+   ],
+   "metadata_hint_armed_forces": true,
+   "official_lookup": {
+    "case_numbers": [
+     "W.P.(C)/14312/2025"
+    ],
+    "cnr": "DLHC010688322025",
+    "court": "High Court of Delhi",
+    "decision_date": "2025-09-16"
+   },
+   "title": "W.P.(C)/14312/2025 of UNION OF INDIA & ORS. Vs WG CDR RAJ RANJAN PATNAIK (RETD)(DECEASED) THROUGH LR SMT. CHAMPA THAKUR",
+   "truncated_bytes": [
+    57344
+   ],
+   "truncated_sha256": [
+    "fb634cc630f8c4e473c9723af855a3d783a3739ec79b37bd6fd9b052cc95ba2b"
+   ]
+  },
+  {
+   "build_state": [
+    "PDF_TRUNCATED_AT_SOURCE"
+   ],
+   "case_numbers": [
+    "W.P.(C)/14906/2025"
+   ],
+   "cnrs": [
+    "DLHC010732812025"
+   ],
+   "corpus_doc_ids": [
+    "hc-delhi-2025-w-p-c-14906-2025-dlhc010732812025-1-2025-09-25"
+   ],
+   "corpus_rows": 1,
+   "decision_date": "2025-09-25",
+   "expected_complete_bytes": 1377128,
+   "item": 14,
+   "judges": [
+    "HON'BLE MR. JUSTICE C.HARI SHANKAR",
+    "HON'BLE MR. JUSTICE OM PRAKASH SHUKLA"
+   ],
+   "metadata_hint_armed_forces": true,
+   "official_lookup": {
+    "case_numbers": [
+     "W.P.(C)/14906/2025"
+    ],
+    "cnr": "DLHC010732812025",
+    "court": "High Court of Delhi",
+    "decision_date": "2025-09-25"
+   },
+   "title": "W.P.(C)/14906/2025 of UNION OF INDIA AND ORS  Vs EX HAV PADAM SINGH RAJPUT",
+   "truncated_bytes": [
+    196584
+   ],
+   "truncated_sha256": [
+    "b76d5486dbea9b3f562ca3ba71a90536016f1d49f6469ecce2ed3d19bbaf432e"
+   ]
+  },
+  {
+   "build_state": [
+    "PDF_UNOPENABLE"
+   ],
+   "case_numbers": [
+    "O.M.P. (COMM)/151/2024"
+   ],
+   "cnrs": [
+    "DLHC010180002024"
+   ],
+   "corpus_doc_ids": [
+    "hc-delhi-2025-o-m-p-comm-151-2024-dlhc010180002024-1-2025-07-31"
+   ],
+   "corpus_rows": 1,
+   "decision_date": "2025-07-31",
+   "expected_complete_bytes": null,
+   "item": 15,
+   "judges": [
+    "HON'BLE MR. JUSTICE JASMEET SINGH"
+   ],
+   "metadata_hint_armed_forces": false,
+   "official_lookup": {
+    "case_numbers": [
+     "O.M.P. (COMM)/151/2024"
+    ],
+    "cnr": "DLHC010180002024",
+    "court": "High Court of Delhi",
+    "decision_date": "2025-07-31"
+   },
+   "title": "O.M.P. (COMM)/151/2024 of DAULAT RAM BRAKE MFG CO Vs UNION OF INDIA (THROUGH MINISTRY OF RAILWAYS) FOR NORTHERN RAILWAYS (NR) & ORS.",
+   "truncated_bytes": [
+    262144
+   ],
+   "truncated_sha256": [
+    "268ee3d706eadcd48f7db0029c28259c248a6114325ab8533156b06f8bdd92a0"
+   ]
+  },
+  {
+   "build_state": [
+    "PDF_UNOPENABLE"
+   ],
+   "case_numbers": [
+    "W.P.(C)/792/2025",
+    "W.P.(C)/800/2025"
+   ],
+   "cnrs": [
+    "DLHC010019982025",
+    "DLHC010020062025"
+   ],
+   "corpus_doc_ids": [
+    "hc-delhi-2025-w-p-c-800-2025-dlhc010020062025-1-2025-08-01",
+    "hc-delhi-2025-w-p-c-792-2025-dlhc010019982025-1-2025-08-01"
+   ],
+   "corpus_rows": 2,
+   "decision_date": "2025-08-01",
+   "expected_complete_bytes": null,
+   "item": 16,
+   "judges": [],
+   "metadata_hint_armed_forces": false,
+   "official_lookup": {
+    "case_numbers": [
+     "W.P.(C)/800/2025"
+    ],
+    "cnr": "DLHC010020062025",
+    "court": "High Court of Delhi",
+    "decision_date": "2025-08-01"
+   },
+   "title": "W.P.(C)/800/2025 of CISS SERVICES LTD Vs UNION OF INDIA  & ORS.",
+   "truncated_bytes": [
+    35866,
+    32768
+   ],
+   "truncated_sha256": [
+    "f841d3fb6761bd279293822254d0c66000262379a1c9f381a2a507e554b7321c",
+    "ed1344e0d571e662cf43379a3ef3297832c388fbfe685360c7b9993ef59d368c"
+   ]
+  },
+  {
+   "build_state": [
+    "PDF_TRUNCATED_AT_SOURCE",
+    "PDF_UNOPENABLE"
+   ],
+   "case_numbers": [
+    "W.P.(C)/3631/2022",
+    "W.P.(C)/4596/2022"
+   ],
+   "cnrs": [
+    "DLHC010089442022",
+    "DLHC010111202022"
+   ],
+   "corpus_doc_ids": [
+    "hc-delhi-2025-w-p-c-4596-2022-dlhc010111202022-1-2025-08-27",
+    "hc-delhi-2025-w-p-c-3631-2022-dlhc010089442022-1-2025-08-27"
+   ],
+   "corpus_rows": 2,
+   "decision_date": "2025-08-27",
+   "expected_complete_bytes": 1669025,
+   "item": 17,
+   "judges": [
+    "HON'BLE MR. JUSTICE C.HARI SHANKAR",
+    "HON'BLE MR. JUSTICE OM PRAKASH SHUKLA"
+   ],
+   "metadata_hint_armed_forces": false,
+   "official_lookup": {
+    "case_numbers": [
+     "W.P.(C)/4596/2022"
+    ],
+    "cnr": "DLHC010111202022",
+    "court": "High Court of Delhi",
+    "decision_date": "2025-08-27"
+   },
+   "title": "W.P.(C)/4596/2022 of NIDHI PARIHAR Vs  UNION OF INDIA  & ORS.",
+   "truncated_bytes": [
+    745384,
+    217088
+   ],
+   "truncated_sha256": [
+    "9809fac1c6611f508e9ea6218e547671b780068fba627ecf0d5460aa1584b2c7",
+    "d992ac2bb73a90d1e2cc1c11a60e53faae290301ad851d94708b79fe43842826"
+   ]
+  },
+  {
+   "build_state": [
+    "PDF_UNOPENABLE"
+   ],
+   "case_numbers": [
+    "W.P.(C)/274/2023"
+   ],
+   "cnrs": [
+    "DLHC010004012023"
+   ],
+   "corpus_doc_ids": [
+    "hc-delhi-2025-w-p-c-274-2023-dlhc010004012023-1-2025-09-08"
+   ],
+   "corpus_rows": 1,
+   "decision_date": "2025-09-08",
+   "expected_complete_bytes": null,
+   "item": 18,
+   "judges": [
+    "HON'BLE MR. JUSTICE VIKAS MAHAJAN"
+   ],
+   "metadata_hint_armed_forces": false,
+   "official_lookup": {
+    "case_numbers": [
+     "W.P.(C)/274/2023"
+    ],
+    "cnr": "DLHC010004012023",
+    "court": "High Court of Delhi",
+    "decision_date": "2025-09-08"
+   },
+   "title": "W.P.(C)/274/2023 of AVANTHA HOLDINGS LIMITED & ANR. Vs UNION OF INDIA & ORS.",
+   "truncated_bytes": [
+    32768
+   ],
+   "truncated_sha256": [
+    "b1aa2d028bf8282d81fd8262c0b73e6a356f12932f36970641016be42ebf4c6e"
+   ]
+  },
+  {
+   "build_state": [
+    "PDF_UNOPENABLE"
+   ],
+   "case_numbers": [
+    "ARB.P./1129/2025"
+   ],
+   "cnrs": [
+    "DLHC010522572025"
+   ],
+   "corpus_doc_ids": [
+    "hc-delhi-2025-arb-p-1129-2025-dlhc010522572025-1-2025-09-19"
+   ],
+   "corpus_rows": 1,
+   "decision_date": "2025-09-19",
+   "expected_complete_bytes": null,
+   "item": 19,
+   "judges": [
+    "HON'BLE MR. JUSTICE PURUSHAINDRA KUMAR KAURAV"
+   ],
+   "metadata_hint_armed_forces": false,
+   "official_lookup": {
+    "case_numbers": [
+     "ARB.P./1129/2025"
+    ],
+    "cnr": "DLHC010522572025",
+    "court": "High Court of Delhi",
+    "decision_date": "2025-09-19"
+   },
+   "title": "ARB.P./1129/2025 of INDO AUTO TECH LTD Vs GOVT OF INDIA INTEGRATED HQ  OF MOD ARMY",
+   "truncated_bytes": [
+    40960
+   ],
+   "truncated_sha256": [
+    "2137dd14d58a2c7269e2a36e6d0f00683150e2441d8903c833ca27d7c2cfc9ab"
+   ]
+  },
+  {
+   "build_state": [
+    "PDF_TRUNCATED_AT_SOURCE"
+   ],
+   "case_numbers": [
+    "W.P.(C)/13815/2025"
+   ],
+   "cnrs": [
+    "DLHC010663582025"
+   ],
+   "corpus_doc_ids": [
+    "hc-delhi-2025-w-p-c-13815-2025-dlhc010663582025-1-2025-09-24"
+   ],
+   "corpus_rows": 1,
+   "decision_date": "2025-09-24",
+   "expected_complete_bytes": 1346828,
+   "item": 20,
+   "judges": [
+    "HON'BLE MR. JUSTICE C.HARI SHANKAR",
+    "HON'BLE MR. JUSTICE OM PRAKASH SHUKLA"
+   ],
+   "metadata_hint_armed_forces": false,
+   "official_lookup": {
+    "case_numbers": [
+     "W.P.(C)/13815/2025"
+    ],
+    "cnr": "DLHC010663582025",
+    "court": "High Court of Delhi",
+    "decision_date": "2025-09-24"
+   },
+   "title": "W.P.(C)/13815/2025 of JASHVIR SINGH Vs UNION OF INDIA & ORS.",
+   "truncated_bytes": [
+    53274
+   ],
+   "truncated_sha256": [
+    "b2698d44f4d8a3a5527de282d8f3547aa295a09e8639f95e81e967d14697c178"
+   ]
+  },
+  {
+   "build_state": [
+    "PDF_UNOPENABLE"
+   ],
+   "case_numbers": [
+    "LA.APP./18/2016",
+    "LA.APP./316/2010"
+   ],
+   "cnrs": [
+    "DLHC010097512016",
+    "DLHC010467072010"
+   ],
+   "corpus_doc_ids": [
+    "hc-delhi-2025-la-app-18-2016-dlhc010097512016-1-2025-09-26",
+    "hc-delhi-2025-la-app-316-2010-dlhc010467072010-1-2025-09-26"
+   ],
+   "corpus_rows": 2,
+   "decision_date": "2025-09-26",
+   "expected_complete_bytes": null,
+   "item": 21,
+   "judges": [
+    "HON'BLE MS. JUSTICE TARA VITASTA GANJU"
+   ],
+   "metadata_hint_armed_forces": false,
+   "official_lookup": {
+    "case_numbers": [
+     "LA.APP./18/2016"
+    ],
+    "cnr": "DLHC010097512016",
+    "court": "High Court of Delhi",
+    "decision_date": "2025-09-26"
+   },
+   "title": "LA.APP./18/2016 of MAHIPAL (DECEASED) THR LRS Vs UNION OF INDIA & ANR",
+   "truncated_bytes": [
+    270304,
+    237544
+   ],
+   "truncated_sha256": [
+    "928d53398c7716f84ff7c1ee867f469152bcdf79847511bab62a5e6e8f9f6698",
+    "38bd54ea27ee36969e80a3ca0661a68cbeb1e7fdec46eb6cdef31e27519cb74e"
+   ]
+  },
+  {
+   "build_state": [
+    "PDF_UNOPENABLE"
+   ],
+   "case_numbers": [
+    "W.P.(C)/9615/2026"
+   ],
+   "cnrs": [
+    "DLHC010306612026"
+   ],
+   "corpus_doc_ids": [
+    "hc-delhi-2026-w-p-c-9615-2026-dlhc010306612026-1-2026-08-25"
+   ],
+   "corpus_rows": 1,
+   "decision_date": "2026-08-25",
+   "expected_complete_bytes": null,
+   "item": 22,
+   "judges": [
+    "HON'BLE MR. JUSTICE NITIN WASUDEO SAMBRE",
+    "HON'BLE MR. JUSTICE AMIT SHARMA"
+   ],
+   "metadata_hint_armed_forces": false,
+   "official_lookup": {
+    "case_numbers": [
+     "W.P.(C)/9615/2026"
+    ],
+    "cnr": "DLHC010306612026",
+    "court": "High Court of Delhi",
+    "decision_date": "2026-08-25"
+   },
+   "title": "W.P.(C)/9615/2026 of TARUN KUMAR TRIPATHI Vs UNION OF INDIA  AND ORS",
+   "truncated_bytes": [
+    941968
+   ],
+   "truncated_sha256": [
+    "8189c602ff49bd414c6b33b983fb98070bedc41f9a85338218652ae64db28154"
+   ]
+  }
+ ],
+ "record_kind": "v3_streamA_manual_recovery_list"
+}

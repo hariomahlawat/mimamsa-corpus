@@ -318,8 +318,11 @@ def _container_images(ident: dict, original: bytes) -> dict[str, bytes]:
     return safe_archive.read_members(original, parts)
 
 
-def byte_issues(ident: dict, original: bytes | None, derivatives: dict[str, bytes]) -> list[str]:
-    """Item-level byte checks the importer can do itself (I4). Empty list = nothing contradicted by the bytes."""
+def byte_issues(ident: dict, original: bytes | None, derivatives: dict[str, bytes], *, eligible: bool = True) -> list[str]:
+    """Item-level byte checks the importer can do itself (I4). Empty list = nothing contradicted by the bytes.
+    IR-2 (D-3 follow-up, 2026-12-08): a build ships derivative texts only for copies with an eligible admission, so the
+    image-OCR derivative presence check applies only when `eligible`; an ineligible copy is never served either way,
+    and an eligible copy with a missing derivative is still refused."""
     codes: list[str] = []
     sc = ident["source_copy"]
     imgs = ident["embedded_images"] if isinstance(ident["embedded_images"], list) else None
@@ -343,7 +346,7 @@ def byte_issues(ident: dict, original: bytes | None, derivatives: dict[str, byte
                             break
             except safe_archive.UnsafeArchive:
                 codes.append("C16_UNSAFE_CONTAINER")
-    for i in imgs or []:
+    for i in (imgs or []) if eligible else []:
         if i["ocr_state"] == "DONE" and i.get("ocr_derivative_sha256") not in derivatives:
             codes.append("C16_IMAGE_OCR_DERIVATIVE_MISSING")
             break
@@ -388,9 +391,11 @@ def _pdf_occurrences(ident: dict, original: bytes, derivatives) -> list[dict] | 
 
 def site_facts(ident: dict, *, original: bytes | None, derivative: bytes | None, derivatives: dict[str, bytes], register,
                exclusion_register, ledger: int, anchors: list[dict], relationships: list[dict], admissions: list[dict],
-               exchange_issue_count: int) -> dict:
+               exchange_issue_count: int, image_runtime: str = "UNRECORDED") -> dict:
     """The site's own recomputation for one copy, keyed (sha256, receipt_kind) as `receipts.resolve_receipts` takes it.
-    Nothing is recomputed without the copy's own bytes (fail closed: the receipt is then UNVERIFIABLE)."""
+    Nothing is recomputed without the copy's own bytes (fail closed: the receipt is then UNVERIFIABLE).
+    `image_runtime` is `pdf_images.extraction_runtime_state` of the generation (R2): UNVERIFIED gives no PDF image
+    fact, so a PDF's IMAGE_ACCOUNTING receipt is UNVERIFIABLE; an empty inventory and DOCX are unaffected."""
     if original is None:
         return {}
     sha, doc = ident["source_copy"]["sha256"], ident["doc_id"]
@@ -419,7 +424,7 @@ def site_facts(ident: dict, *, original: bytes | None, derivative: bytes | None,
         except safe_archive.UnsafeArchive:
             occ = None
     elif isinstance(imgs, list) and _detect(original) == "PDF":
-        occ = _pdf_occurrences(ident, original, derivatives)
+        occ = None if image_runtime == "UNVERIFIED" else _pdf_occurrences(ident, original, derivatives)
     facts = receipts.recompute_site_facts(
         original=original, derivative=derivative, register_matches=matches,
         identity_issues=len(record_issues(ident, auth_ledger_version=ledger, register=register)),
@@ -491,6 +496,17 @@ def _c16_not_served_reason(c: dict) -> str:
 
 # ----------------------------------------------------------------------------------------------- the stage
 
+def _served_text_unbound(adm: dict, served: set | None) -> bool:
+    """IR-1 (owner decision D-3 B, 2026-12-08): G06 must bind the derivative actually served. True when the v1 layer
+    serves a text for this copy whose sha256 is not the effective G06 receipt's derivative_sha256 (or G06 names none).
+    A copy that serves no text has nothing to bind."""
+    if not served:
+        return False
+    g6 = next((g for g in adm.get("gates") or [] if g.get("gate_id") == "G06_TEXT_DERIVATIVE_VERIFIED"), None)
+    der = ((g6 or {}).get("receipt") or {}).get("derivative_sha256")
+    return der is None or set(served) != {der}
+
+
 def _effective(admissions: list[dict]) -> dict[tuple, dict]:
     superseded = {a.get("supersedes_admission_id") for a in admissions}
     return {(a["subject"]["doc_id"], a["subject"]["source_copy_sha256"]): a for a in admissions if a["admission_id"] not in superseded}
@@ -546,7 +562,7 @@ def _restricted(exclusions, register, doc_id, sha) -> bool:
 
 def run(*, bundle: Path, manifest: dict, sums: dict[str, str], site: Path, docs: list[dict], verified_docs: dict[str, dict],
         originals: dict[str, bytes], copy_pages: dict[str, int], register, exclusions=None, site_facts_override=None,
-        signed=None) -> C16Result:
+        signed=None, served_texts: dict | None = None) -> C16Result:
     """The C16 stage. `site_facts_override` replaces the importer's own recomputation and exists ONLY for the
     contract fixtures, which carry no original bytes; the import path never passes it.
 
@@ -699,7 +715,10 @@ def run(*, bundle: Path, manifest: dict, sums: dict[str, str], site: Path, docs:
         return None
 
     by_key = {(d["doc_id"], d["source_copy"]["sha256"]): d for d in idents}
-    byte_codes = {key: byte_issues(d, original_of(key[1]), texts) for key, d in by_key.items()}
+    def _eligible(key):
+        a = eff.get(key)
+        return bool(a and a["application_eligible"])
+    byte_codes = {key: byte_issues(d, original_of(key[1]), texts, eligible=_eligible(key)) for key, d in by_key.items()}
     verified_copies = set(copy_pages) | {k[1] for k, codes in byte_codes.items() if not codes and original_of(k[1]) is not None}
     for key, d in by_key.items():
         pm = d["representation"].get("page_mapping")
@@ -723,7 +742,8 @@ def run(*, bundle: Path, manifest: dict, sums: dict[str, str], site: Path, docs:
                                     derivatives=texts, register=register,
                                     exclusion_register=exclusions.register if exclusions is not None else None, ledger=ledger,
                                     anchors=mine_a, relationships=mine_r, admissions=mine_m,
-                                    exchange_issue_count=0))  # strict re-validation above found none (else refused)
+                                    exchange_issue_count=0,  # strict re-validation above found none (else refused)
+                                    image_runtime=pdf_images.extraction_runtime_state(gen_manifest)))
     site_register = getattr(register, "config_sha256", None)
     manifest_register = (gen_manifest or {}).get("pinned_inputs", {}).get("restricted_register_sha256")
     r_issues, verification = receipts.resolve_receipts(
@@ -766,6 +786,9 @@ def run(*, bundle: Path, manifest: dict, sums: dict[str, str], site: Path, docs:
             codes += item_issues.get(a["admission_id"], [])
             gates = verification.get(a["admission_id"], {})
             outcome = "QUARANTINED" if codes else "ELIGIBLE"
+            if outcome == "ELIGIBLE" and served_texts is not None and _served_text_unbound(a, served_texts.get(key)):
+                codes.append("C16_SERVED_TEXT_NOT_G06_BOUND")
+                outcome = "QUARANTINED"
         has_v1 = key in v1_by_key
         excluded = _restricted_exclusion(exclusions, *key)          # restricted: still an import-time refusal
         if _locally_withdrawn(exclusions, *key):                      # withdrawal/tombstone: marked, enforced at serving
