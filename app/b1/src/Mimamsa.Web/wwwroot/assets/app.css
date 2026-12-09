@@ -480,3 +480,8 @@ dialog .actions { display: flex; justify-content: flex-end; gap: var(--space-4);
 .prov-item { margin: 2px 0; }
 .prov-item .why { font-size: 0.85em; }
 .prov-related h3 { font-size: 1em; margin: var(--space-3) 0 2px; }
+/* V3 item 7: research layer page (research leads, held feed, manual locators only) */
+.research-layer { padding: var(--space-6); overflow: auto; flex: 1; min-height: 0; }
+.research-layer section { margin-top: var(--space-5); }
+.research-layer h3 { display: flex; gap: var(--space-3); align-items: center; }
+.rl-quals { margin: 0; padding-left: var(--space-4); }

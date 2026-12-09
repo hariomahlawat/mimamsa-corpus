@@ -69,6 +69,13 @@ public static class ActivationRouteInventory
         ["GET /api/studio/notes"] = RouteClass.BoundaryPrivate,
         ["POST /api/studio/notes"] = RouteClass.BoundaryPrivate,
         ["POST /api/studio/notes/{id}/delete"] = RouteClass.BoundaryPrivate,
+        // V3 item 7 research layer (mapped only when Mimamsa:Research:Surface:Enabled=true): evidence states name served
+        // documents and copies, so they are behind the boundary; the held treatment feed and the MIML locators carry no
+        // corpus document content (a fixed held notice; rendition ids and hashes of the private manual store)
+        ["GET /api/research/status"] = RouteClass.Boundary,
+        ["GET /api/research/evidence/{docId}"] = RouteClass.Boundary,
+        ["GET /api/research/treatments"] = RouteClass.ContentFree,
+        ["GET /api/research/miml/locators"] = RouteClass.ContentFree,
         // no document-derived content
         ["GET /health"] = RouteClass.ContentFree,
         ["POST /api/login"] = RouteClass.ContentFree,
