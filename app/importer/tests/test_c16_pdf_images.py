@@ -9,7 +9,7 @@ bytes these builders produce, and are pinned here. The importer's code never see
 Covered: JPEG (name and one-element array filter), Flate RGB with every PNG predictor row type, Flate gray with the
 TIFF predictor, 1-bit gray with Decode [1 0], Indexed over RGB and over gray, CCITT G4 (BlackIs1 false and true, via
 PDFium), an SMask without Matte (not applied), a repeated XObject on several pages and twice through a form, an
-unused image in the resources, an inline image (not listed), inherited resources, classic and stream cross-reference
+unused image in the resources, inherited resources, classic and stream cross-reference
 sections with an object stream, MuPDF's dictionary ordering above 100 keys; then the fail-closed cases (Matte,
 truncation, broken startxref, wrong stream length, encryption, not a PDF) and the receipt resolution through
 c16.site_facts and receipts.resolve_receipts (verified; tampered, dropped, reordered, extra or absent images;
@@ -117,9 +117,11 @@ def image_objects() -> dict[int, bytes]:
     }
 
 
-def mixed_objects() -> dict[int, bytes]:
+def mixed_objects(inline: bool = False) -> dict[int, bytes]:
+    """Three pages; `inline` adds an inline image to page 1 (not in the producer's list, so since V3A-01/06 the site
+    gives no fact for it: MIXED_INLINE)."""
     o = image_objects()
-    inline = b"q 2 0 0 2 0 0 cm BI /W 2 /H 1 /CS /G /BPC 8 ID \x10\x20 EI Q\n"
+    inline = b"q 2 0 0 2 0 0 cm BI /W 2 /H 1 /CS /G /BPC 8 ID \x10\x20 EI Q\n" if inline else b""
     o.update({
         1: b"<</Type/Catalog/Pages 2 0 R>>",
         2: b"<</Type/Pages/Kids[3 0 R 4 0 R 5 0 R]/Count 3/Resources<</XObject<</Ix 11 0 R>>>>>>",
@@ -194,6 +196,7 @@ def matte_pdf() -> bytes:
 
 MIXED = build_pdf(mixed_objects())
 MIXED_OBJSTM = build_pdf_objstm(mixed_objects())
+MIXED_INLINE = build_pdf(mixed_objects(inline=True))
 
 # The oracle (see the module docstring): the producer-method hash of each image object, and the producer's
 # enumeration order (image object numbers) for each test PDF.
@@ -219,8 +222,8 @@ def oracle(order):
 # ------------------------------------------------------------------------------------------------- enumeration and bytes
 
 def test_mixed_pdf_matches_the_producer_oracle():
-    """Page order; images before form contents; an unused image listed; the inline image not listed; a repeated
-    XObject listed per page and twice through a form; inherited resources on page 3; all image classes above."""
+    """Page order; images before form contents; an unused image listed; a repeated XObject listed per page and twice
+    through a form; inherited resources on page 3; all image classes above."""
     assert pdf_images.image_hashes(MIXED) == oracle(ORDER_MIXED)
 
 
@@ -265,6 +268,7 @@ def _encrypted() -> bytes:
 
 FAIL_CLOSED = {
     "SMask with Matte (MuPDF un-blends; not reproduced)": matte_pdf(),
+    "an inline image (rendered, not in the producer's list; V3A-01/06)": MIXED_INLINE,
     "truncated to half": MIXED[: len(MIXED) // 2],
     "truncated before startxref": MIXED[: MIXED.rindex(b"startxref")],
     "startxref offset off by one": _startxref_off_by_one(),
@@ -489,3 +493,300 @@ def test_unverified_zlib_fails_closed(monkeypatch):
     g07, verified, facts = _resolve(ident, MIXED, text)
     assert (cc.h(MIXED), "IMAGE_ACCOUNTING") not in facts
     assert g07 == ["C16_RECEIPT_UNVERIFIABLE"] and verified is None
+
+
+# ----------------------------------------------------------------------------------------------- V3A-01 / 06 / 14
+#
+# Membership (the producer's list) against the render census (what a renderer paints). The expected membership orders
+# (MEMBERSHIP_ORACLE) and rendered-image counts (POPPLER_RENDERED) below are INDEPENDENT ORACLES computed once over
+# these exact bytes, outside the importer: PyMuPDF 1.26.6 / MuPDF 1.26.11 `page.get_images(full=True)` for membership
+# and Poppler `pdfimages -list` (rows of type image or stencil) for rendered occurrences. Evidence:
+# legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/WP1_IMAGE_OCCURRENCE.md.
+
+GRAY2 = zlib.compress(b"\x10\x80\xc0\xff")
+IM_GRAY = stream(b"<</Type/XObject/Subtype/Image/Width 2/Height 2/ColorSpace/DeviceGray/BitsPerComponent 8/Filter/FlateDecode>>", GRAY2)
+IDENT = b"q 10 0 0 10 0 0 cm "
+
+
+def _pdf(page: bytes, content: bytes | None, extra: dict[int, bytes]) -> bytes:
+    """One page (object 3) with page dictionary entries `page`, content `content` (object 4), and objects `extra`."""
+    o = {1: b"<</Type/Catalog/Pages 2 0 R>>", 2: b"<</Type/Pages/Kids[3 0 R]/Count 1>>",
+         3: b"<</Type/Page/Parent 2 0 R/MediaBox[0 0 100 100]" + page + (b"/Contents 4 0 R" if content is not None else b"") + b">>"}
+    if content is not None:
+        o[4] = stream(b"<<>>", content)
+    o.update(extra)
+    return build_pdf(o)
+
+
+def _jpeg_variant(sm: bytes = b"", mask: bytes = b"", extra: dict | None = None, cs: bytes = b"/DeviceRGB") -> bytes:
+    """Codex's jpeg_mask case (V3A-14): one DCT image, optionally with an /SMask or /Mask entry."""
+    ex = {10: stream(b"<</Type/XObject/Subtype/Image/Width 8/Height 8/ColorSpace" + cs + b"/BitsPerComponent 8" + sm + mask
+                     + b"/Filter/DCTDecode>>", JPEG)}
+    ex.update(extra or {})
+    return _pdf(b"/Resources<</XObject<</Im0 10 0 R>>>>", IDENT + b"/Im0 Do Q", ex)
+
+
+SMASK_PLAIN = stream(b"<</Type/XObject/Subtype/Image/Width 8/Height 8/ColorSpace/DeviceGray/BitsPerComponent 8/Filter/FlateDecode>>",
+                     zlib.compress(bytes(range(0, 256, 4))))
+SMASK_MATTE = SMASK_PLAIN.replace(b"/Filter/FlateDecode", b"/Matte[0 0 0]/Filter/FlateDecode")
+STENCIL = stream(b"<</Type/XObject/Subtype/Image/Width 8/Height 8/ImageMask true/Filter/FlateDecode>>", zlib.compress(bytes(8)))
+FORM = b"<</Type/XObject/Subtype/Form/BBox[0 0 10 10]"
+
+OCC = {
+    # V3A-01 / 06: Codex's `synthetic` PDF - one XObject drawn twice on one page
+    "drawn twice": _pdf(b"/Resources<</XObject<</Im0 10 0 R>>>>",
+                        b"q 16 0 0 16 0 0 cm /Im0 Do Q q 8 0 0 8 24 0 cm /Im0 Do Q", {10: IM_GRAY}),
+    "drawn once": _pdf(b"/Resources<</XObject<</Im0 10 0 R>>>>", IDENT + b"/Im0 Do Q", {10: IM_GRAY}),
+    # nested forms: page -> Fm1 -> Fm2 -> image 11; Fm3 has no /Resources and paints the page's image 10
+    "nested forms": _pdf(b"/Resources<</XObject<</Im0 10 0 R/Fm1 20 0 R/Fm3 22 0 R>>>>", IDENT + b"/Fm1 Do /Fm3 Do /Fm1 Do Q",
+                         {10: IM_GRAY, 11: image_objects()[11],
+                          20: stream(FORM + b"/Resources<</XObject<</Fm2 21 0 R>>>>/Matrix[2 0 0 2 1 1]>>", b"/Fm2 Do"),
+                          21: stream(FORM + b"/Resources<</XObject<</In 11 0 R>>>>>>", b"q 0.5 0 0 0.5 0 0 cm /In Do Q"),
+                          22: stream(FORM + b">>", b"/Im0 Do")}),
+    "listed, never drawn": _pdf(b"/Resources<</XObject<</Im0 10 0 R>>>>", b"0 0 m 10 10 l S", {10: IM_GRAY}),
+    "inline gray": _pdf(b"", b"q 2 0 0 2 0 0 cm BI /W 2 /H 1 /CS /G /BPC 8 ID \x10\x20 EI Q", {}),
+    "inline CCITT": _pdf(b"", b"q 32 0 0 8 0 0 cm BI /W 32 /H 8 /BPC 1 /CS /G /F /CCF /DP <</K -1/Columns 32/Rows 8>> ID "
+                         + G4 + b"\nEI Q", {}),
+    "inline beside a listed image": _pdf(b"/Resources<</XObject<</Im0 10 0 R>>>>",
+                                         IDENT + b"/Im0 Do Q BI /W 2 /H 1 /CS /G /BPC 8 ID \x10\x20 EI", {10: IM_GRAY}),
+    "image on an annotation appearance": _pdf(
+        b"/Annots[<</Type/Annot/Subtype/Stamp/Rect[0 0 50 50]/AP<</N 20 0 R>>>>]", b"",
+        {10: IM_GRAY, 20: stream(FORM + b"/Resources<</XObject<</Im0 10 0 R>>>>>>", IDENT + b"/Im0 Do Q")}),
+    "image in a tiling pattern": _pdf(
+        b"/Resources<</Pattern<</P1 20 0 R>>>>", b"/Pattern cs /P1 scn 0 0 100 100 re f",
+        {10: IM_GRAY, 20: stream(b"<</PatternType 1/PaintType 1/TilingType 1/BBox[0 0 10 10]/XStep 10/YStep 10"
+                                 b"/Resources<</XObject<</Im0 10 0 R>>>>>>", IDENT + b"/Im0 Do Q")}),
+    "image in a Type 3 glyph": _pdf(
+        b"/Resources<</Font<</T3 20 0 R>>>>", b"BT /T3 12 Tf 10 10 Td (a) Tj ET",
+        {10: IM_GRAY, 20: b"<</Type/Font/Subtype/Type3/FontBBox[0 0 10 10]/FontMatrix[0.1 0 0 0.1 0 0]/CharProcs<</a 21 0 R>>"
+                          b"/Encoding<</Type/Encoding/Differences[97/a]>>/FirstChar 97/LastChar 97/Widths[10]"
+                          b"/Resources<</XObject<</Im0 10 0 R>>>>>>",
+         21: stream(b"<<>>", b"10 0 0 0 10 10 d1 q 10 0 0 10 0 0 cm /Im0 Do Q")}),
+    "image in a soft-mask group": _pdf(
+        b"/Resources<</ExtGState<</G1<</Type/ExtGState/SMask<</Type/Mask/S/Luminosity/G 20 0 R>>>>>>>>",
+        b"/G1 gs 0 0 100 100 re f",
+        {10: IM_GRAY, 20: stream(FORM + b"/Group<</S/Transparency/CS/DeviceGray>>/Resources<</XObject<</Im0 10 0 R>>>>>>",
+                                 IDENT + b"/Im0 Do Q")}),
+    "unreadable content (LZW content stream)": _pdf(b"/Resources<</XObject<</Im0 10 0 R>>>>", None,
+                                                     {10: IM_GRAY, 3: b"<</Type/Page/Parent 2 0 R/MediaBox[0 0 100 100]"
+                                                      b"/Resources<</XObject<</Im0 10 0 R>>>>/Contents 4 0 R>>",
+                                                      4: stream(b"<</Filter/LZWDecode>>", b"\x80\x0b\x60\x50\x22\x0c\x0c\x85\x01")}),
+    "form that draws itself": _pdf(b"/Resources<</XObject<</Fm1 20 0 R>>>>", b"/Fm1 Do",
+                                   {20: stream(FORM + b"/Resources<</XObject<</Fm1 20 0 R>>>>>>", b"/Fm1 Do")}),
+    # V3A-14: mask and class support before the JPEG return
+    "JPEG": _jpeg_variant(),
+    "JPEG + SMask without Matte": _jpeg_variant(sm=b"/SMask 11 0 R", extra={11: SMASK_PLAIN}),
+    "JPEG + SMask with Matte": _jpeg_variant(sm=b"/SMask 11 0 R", extra={11: SMASK_MATTE}),
+    "JPEG + colour-key Mask": _jpeg_variant(mask=b"/Mask[0 255 0 255 0 255]"),
+    "JPEG + stencil Mask": _jpeg_variant(mask=b"/Mask 11 0 R", extra={11: STENCIL}),
+    "Flate + colour-key Mask": _pdf(b"/Resources<</XObject<</Im0 10 0 R>>>>", IDENT + b"/Im0 Do Q",
+                                    {10: IM_GRAY.replace(b"/Filter", b"/Mask[0 16]/Filter")}),
+    "stencil image mask": _pdf(b"/Resources<</XObject<</Im0 10 0 R>>>>", IDENT + b"0 g /Im0 Do Q", {10: STENCIL}),
+    "JPX image": _pdf(b"/Resources<</XObject<</Im0 10 0 R>>>>", IDENT + b"/Im0 Do Q",
+                      {10: stream(b"<</Type/XObject/Subtype/Image/Width 8/Height 8/ColorSpace/DeviceRGB/BitsPerComponent 8"
+                                  b"/Filter/JPXDecode>>", b"\x00\x00\x00\x0cjP  \r\n\x87\n")}),
+    "LZW image": _pdf(b"/Resources<</XObject<</Im0 10 0 R>>>>", IDENT + b"/Im0 Do Q",
+                      {10: stream(b"<</Type/XObject/Subtype/Image/Width 2/Height 2/ColorSpace/DeviceGray/BitsPerComponent 8"
+                                  b"/Filter/LZWDecode>>", b"\x80\x0b\x60\x50\x22\x0c\x0c\x85\x01")}),
+    "CMYK JPEG": _jpeg_variant(cs=b"/DeviceCMYK"),
+    "Lab image": _pdf(b"/Resources<</XObject<</Im0 10 0 R>>>>", IDENT + b"/Im0 Do Q",
+                      {10: IM_GRAY.replace(b"/DeviceGray", b"[/Lab<</WhitePoint[0.95 1 1.09]>>]")}),
+}
+
+# reason codes per case (empty: the site gives a fact)
+REASONS = {
+    "drawn twice": [], "drawn once": [], "nested forms": [], "listed, never drawn": [],
+    "inline gray": ["INLINE_IMAGE"], "inline CCITT": ["INLINE_IMAGE"], "inline beside a listed image": ["INLINE_IMAGE"],
+    "image on an annotation appearance": ["IMAGE_ON_ANNOTATION"], "image in a tiling pattern": ["IMAGE_IN_PATTERN"],
+    "image in a Type 3 glyph": ["IMAGE_IN_TYPE3_GLYPH"], "image in a soft-mask group": ["IMAGE_IN_SOFTMASK_GROUP"],
+    "unreadable content (LZW content stream)": ["CONTENT_UNREADABLE"], "form that draws itself": ["FORM_RECURSION"],
+    "JPEG": [], "JPEG + SMask without Matte": [], "JPEG + SMask with Matte": ["SMASK_MATTE"],
+    "JPEG + colour-key Mask": ["MASK_COLOR_KEY"], "JPEG + stencil Mask": ["MASK_STENCIL"],
+    "Flate + colour-key Mask": ["MASK_COLOR_KEY"], "stencil image mask": ["IMAGE_MASK_STENCIL"],
+    "JPX image": ["FILTER_UNSUPPORTED"], "LZW image": ["FILTER_UNSUPPORTED"], "CMYK JPEG": ["JPEG_CMYK"],
+    "Lab image": ["COLORSPACE_UNSUPPORTED"],
+}
+# (rendered XObject draws, rendered inline images) from the site's census
+CENSUS = {
+    "drawn twice": (2, 0), "drawn once": (1, 0), "nested forms": (3, 0), "listed, never drawn": (0, 0),
+    "inline gray": (0, 1), "inline CCITT": (0, 1), "inline beside a listed image": (1, 1),
+    "image on an annotation appearance": (1, 0), "image in a tiling pattern": (1, 0), "image in a Type 3 glyph": (1, 0),
+    "image in a soft-mask group": (1, 0), "form that draws itself": (0, 0),
+}
+# the producer's membership (image object numbers in order) - PyMuPDF oracle
+MEMBERSHIP_ORACLE = {
+    'CMYK JPEG': [10],
+    'Flate + colour-key Mask': [10],
+    'JPEG': [10],
+    'JPEG + SMask with Matte': [10],
+    'JPEG + SMask without Matte': [10],
+    'JPEG + colour-key Mask': [10],
+    'JPEG + stencil Mask': [10],
+    'JPX image': [10],
+    'LZW image': [10],
+    'Lab image': [10],
+    'drawn once': [10],
+    'drawn twice': [10],
+    'form that draws itself': [],
+    'image in a Type 3 glyph': [],
+    'image in a soft-mask group': [],
+    'image in a tiling pattern': [],
+    'image on an annotation appearance': [],
+    'inline CCITT': [],
+    'inline beside a listed image': [10],
+    'inline gray': [],
+    'listed, never drawn': [10],
+    'nested forms': [10, 11],
+    'stencil image mask': [10],
+    'unreadable content (LZW content stream)': [10],
+}
+# Poppler `pdfimages -list` rendered rows (image + stencil), for the cases where Poppler lists anything
+POPPLER_RENDERED = {
+    'drawn twice': 2,
+    'drawn once': 1,
+    'nested forms': 3,
+    'listed, never drawn': 0,
+    'inline gray': 1,
+    'inline CCITT': 1,
+    'inline beside a listed image': 2,
+    'image on an annotation appearance': 1,
+    'image in a soft-mask group': 1,
+}
+# Poppler lists nothing for the tiling-pattern and Type 3 cases, which the census counts (it reads every pattern and
+# glyph a page's resources define, used or not: conservative, so the disagreement can only refuse, never admit).
+# the producer's hashes (PyMuPDF extract_image) for the cases where the site gives a fact
+PRODUCER_HASHES = {
+    'drawn twice': ['6337092b0957f5de186f0dcf25eebfe22cfbc9795f5258482a52d820f2d05c47'],
+    'drawn once': ['6337092b0957f5de186f0dcf25eebfe22cfbc9795f5258482a52d820f2d05c47'],
+    'nested forms': ['6337092b0957f5de186f0dcf25eebfe22cfbc9795f5258482a52d820f2d05c47', '83e5200127de799a97d8129d738a895170a1cff5d73210d8947b291c5713d015'],
+    'listed, never drawn': ['6337092b0957f5de186f0dcf25eebfe22cfbc9795f5258482a52d820f2d05c47'],
+    'JPEG': ['3d82396f5f7d1bb59f479711629416cde68f2fe9779218e11147bb6673d3659e'],
+    'JPEG + SMask without Matte': ['3d82396f5f7d1bb59f479711629416cde68f2fe9779218e11147bb6673d3659e'],
+}
+
+
+@pytest.mark.parametrize("name", sorted(OCC))
+def test_reason_codes_per_class(name):
+    a = pdf_images.analyse(OCC[name])
+    assert a["reasons"] == REASONS[name], (name, a["reasons"])
+    assert set(a["reasons"]) <= pdf_images.REASON_CODES
+    assert (a["hashes"] is None) == bool(REASONS[name])
+    assert pdf_images.image_hashes(OCC[name]) == a["hashes"]
+    if name in PRODUCER_HASHES:
+        assert a["hashes"] == PRODUCER_HASHES[name], name
+
+
+@pytest.mark.parametrize("name", sorted(MEMBERSHIP_ORACLE))
+def test_membership_follows_the_producer_oracle(name):
+    """The site's membership walk equals the producer's list for every fixture (independent PyMuPDF oracle)."""
+    assert pdf_images.analyse(OCC[name], hashes=False)["membership"] == MEMBERSHIP_ORACLE[name]
+
+
+@pytest.mark.parametrize("name", sorted(CENSUS))
+def test_render_census_counts(name):
+    a = pdf_images.analyse(OCC[name], hashes=False)
+    got = (sum(o["kind"] == "XOBJECT" for o in a["census"]), sum(o["kind"] == "INLINE" for o in a["census"]))
+    assert got == CENSUS[name], name
+    if name in POPPLER_RENDERED:          # page-content paints agree with Poppler's count where Poppler lists them
+        assert sum(got) == POPPLER_RENDERED[name], name
+
+
+def test_repeated_draw_is_one_resource_and_two_occurrences_in_order():
+    """Codex's synthetic: the producer lists one resource; the census records both paints, in order, with their
+    transforms; the fact is the single listed resource (G07 binds membership; the repeat is the same bytes)."""
+    a = pdf_images.analyse(OCC["drawn twice"])
+    assert a["membership"] == [10] and len(a["hashes"]) == 1
+    assert [(o["order"], o["page"], o["surface"], o["num"], o["ctm"]) for o in a["census"]] == [
+        (1, 1, "PAGE", 10, [16.0, 0.0, 0.0, 16.0, 0.0, 0.0]), (2, 1, "PAGE", 10, [8.0, 0.0, 0.0, 8.0, 24.0, 0.0])]
+    s = pdf_images.census_summary(a)
+    assert (s["membership"], s["rendered"], s["repeated_draws"]) == (1, 2, 1)
+    assert a["hashes"] == pdf_images.analyse(OCC["drawn once"])["hashes"]
+
+
+def test_nested_form_transforms_compose():
+    a = pdf_images.analyse(OCC["nested forms"], hashes=False)
+    assert [(o["surface"], o["num"], o["ctm"]) for o in a["census"]] == [
+        ("FORM", 11, [10.0, 0.0, 0.0, 10.0, 10.0, 10.0]), ("FORM", 10, [10.0, 0.0, 0.0, 10.0, 0.0, 0.0]),
+        ("FORM", 11, [10.0, 0.0, 0.0, 10.0, 10.0, 10.0])]
+
+
+def test_jpeg_masks_are_checked_before_the_jpeg_return():
+    """V3A-14: plain JPEG and JPEG + SMask without /Matte give the raw JPEG hash (documented binding: the soft mask is
+    a separate, unbound resource, recorded on the occurrence); /Matte, colour-key and stencil masks give no fact."""
+    plain = pdf_images.analyse(OCC["JPEG"])
+    soft = pdf_images.analyse(OCC["JPEG + SMask without Matte"])
+    assert plain["hashes"] == soft["hashes"] == [H[10]]
+    assert [o["smask"] for o in soft["census"]] == [True] and [o["smask"] for o in plain["census"]] == [False]
+    for name in ("JPEG + SMask with Matte", "JPEG + colour-key Mask", "JPEG + stencil Mask"):
+        assert pdf_images.image_hashes(OCC[name]) is None, name
+
+
+def test_every_reason_is_a_declared_code():
+    for data in list(OCC.values()) + list(FAIL_CLOSED.values()):
+        assert set(pdf_images.analyse(data)["reasons"]) <= pdf_images.REASON_CODES
+
+
+@pytest.mark.parametrize("name", sorted(FAIL_CLOSED))
+def test_fail_closed_cases_carry_a_reason(name):
+    a = pdf_images.analyse(FAIL_CLOSED[name])
+    assert a["hashes"] is None and a["reasons"], name
+
+
+# ------------------------------------------------------------------------------------------- empty declared lists (V3A-01)
+
+def _empty_claim(data: bytes):
+    ident, _text = _claim(data, [])
+    return ident
+
+
+EMPTY_LIST_CASES = {
+    "no images at all": (cc.pdf(1, "wp1-empty-ok"), []),
+    "one image drawn twice": (OCC["drawn twice"], ["C16_IMAGE_EMPTY_LIST_CONTRADICTED"]),
+    "an image listed but never drawn": (OCC["listed, never drawn"], ["C16_IMAGE_EMPTY_LIST_CONTRADICTED"]),
+    "only an inline image": (OCC["inline CCITT"], ["C16_IMAGE_CLASS_INLINE_IMAGE", "C16_IMAGE_EMPTY_LIST_CONTRADICTED"]),
+    "only an annotation image": (OCC["image on an annotation appearance"],
+                                 ["C16_IMAGE_CLASS_IMAGE_ON_ANNOTATION", "C16_IMAGE_EMPTY_LIST_CONTRADICTED"]),
+    "an image in a nested form": (OCC["nested forms"], ["C16_IMAGE_EMPTY_LIST_CONTRADICTED"]),
+    "a masked JPEG": (OCC["JPEG + SMask with Matte"], ["C16_IMAGE_CLASS_SMASK_MATTE", "C16_IMAGE_EMPTY_LIST_CONTRADICTED"]),
+    "an unreadable PDF": (MIXED[: len(MIXED) // 2], ["C16_IMAGE_CLASS_PDF_UNREADABLE", "C16_IMAGE_EMPTY_LIST_UNVERIFIED"]),
+    "unreadable content, no listed image": (_pdf(b"", None, {3: b"<</Type/Page/Parent 2 0 R/MediaBox[0 0 100 100]/Contents 4 0 R>>",
+                                                            4: stream(b"<</Filter/LZWDecode>>", b"\x80\x0b\x60\x50\x22\x0c\x0c\x85\x01")}),
+                                            ["C16_IMAGE_CLASS_CONTENT_UNREADABLE", "C16_IMAGE_EMPTY_LIST_UNVERIFIED"]),
+}
+
+
+@pytest.mark.parametrize("name", sorted(EMPTY_LIST_CASES))
+def test_empty_declared_list_is_verified_from_the_bytes(name):
+    data, want = EMPTY_LIST_CASES[name]
+    assert c16.image_issues(_empty_claim(data), data) == want, name
+
+
+def test_non_empty_list_reports_class_reasons_too():
+    ident, _ = _claim(MIXED_INLINE, oracle(ORDER_MIXED))
+    assert c16.image_issues(ident, MIXED_INLINE) == ["C16_IMAGE_CLASS_INLINE_IMAGE"]
+    ident, _ = _claim(MIXED, oracle(ORDER_MIXED))
+    assert c16.image_issues(ident, MIXED) == []
+
+
+def test_empty_list_fact_comes_from_the_bytes():
+    """site_facts no longer turns an empty declared PDF list into an empty fact: the fact is the PDF's own list."""
+    for data, want in ((cc.pdf(1, "wp1-empty-fact"), 0), (OCC["drawn twice"], 1)):
+        ident = _empty_claim(data)
+        facts = c16.site_facts(ident, original=data, derivative=None, derivatives={}, register=cc.REGISTER,
+                               exclusion_register=None, ledger=0, anchors=[], relationships=[], admissions=[],
+                               exchange_issue_count=0)
+        assert len(facts[(cc.h(data), "IMAGE_ACCOUNTING")]["occurrences"]) == want
+    ident = _empty_claim(OCC["inline gray"])
+    facts = c16.site_facts(ident, original=OCC["inline gray"], derivative=None, derivatives={}, register=cc.REGISTER,
+                           exclusion_register=None, ledger=0, anchors=[], relationships=[], admissions=[], exchange_issue_count=0,
+                           image_runtime="UNVERIFIED")
+    assert (cc.h(OCC["inline gray"]), "IMAGE_ACCOUNTING") not in facts
+
+
+def test_declared_list_matching_membership_but_with_an_inline_image_is_unverifiable():
+    """The producer's list is right by its own semantics, but the page also paints an inline image it never
+    accounted for: no fact, fail closed (C16_RECEIPT_UNVERIFIABLE)."""
+    ident, text = _claim(MIXED_INLINE, oracle(ORDER_MIXED))
+    g07, state, facts = _resolve(ident, MIXED_INLINE, text)
+    assert (cc.h(MIXED_INLINE), "IMAGE_ACCOUNTING") not in facts
+    assert g07 == ["C16_RECEIPT_UNVERIFIABLE"] and state is None

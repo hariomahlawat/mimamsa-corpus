@@ -12,6 +12,7 @@ import copy
 import hashlib
 import json
 import sys
+import zlib
 from pathlib import Path
 
 import pytest
@@ -242,6 +243,41 @@ def test_e2e_only_admitted_or_established_copies_are_served(hn, tmp_path):
     assert {(e["doc_id"], e["site_outcome"]) for e in idx} == {(cc.DOC_A, "ELIGIBLE"), (cc.DOC_B, "HELD"), (DOC_E, "ELIGIBLE")}
     # held copies (citations) never include an unserved copy
     assert set(held_copies(site)) == {cc.h(CP.a), cc.h(CP.c)}
+
+
+def _two_pages_one_image(label: bytes) -> bytes:
+    """Two pages; page 1 paints one 2x2 gray image XObject twice (Codex's V3A-01 shape), page 2 is blank."""
+    img = zlib.compress(b"\x10\x80\xc0\xff")
+    content = b"q 16 0 0 16 0 0 cm /Im0 Do Q q 8 0 0 8 24 0 cm /Im0 Do Q"
+    objs = [b"<< /Type /Catalog /Pages 2 0 R >>", b"<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>",
+            b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Resources << /XObject << /Im0 5 0 R >> >> /Contents 6 0 R >>",
+            b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] >>",
+            b"<< /Type /XObject /Subtype /Image /Width 2 /Height 2 /ColorSpace /DeviceGray /BitsPerComponent 8 /Filter /FlateDecode"
+            b" /Length %d >>\nstream\n" % len(img) + img + b"\nendstream",
+            b"<< /Length %d >>\nstream\n" % len(content) + content + b"\nendstream"]
+    out = b"%PDF-1.4\n%" + label + b"\n"
+    offs = []
+    for n, o in enumerate(objs, 1):
+        offs.append(len(out))
+        out += b"%d 0 obj\n" % n + o + b"\nendobj\n"
+    x = len(out)
+    out += b"xref\n0 %d\n0000000000 65535 f \n" % (len(objs) + 1) + b"".join(b"%010d 00000 n \n" % o for o in offs)
+    return out + b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % (len(objs) + 1, x)
+
+
+def test_e2e_empty_image_list_contradicted_by_the_pdf_is_not_served(hn, tmp_path):
+    """V3A-01: copy A declares no images (G07 NOT_APPLICABLE, so no receipt is checked), but its PDF paints one. The
+    site's own image account refuses it; nothing else about the copy changes, and the control stays served."""
+    site = tmp_path / "control"
+    assert hn.run(hn.bundle(), site).activated
+    assert sv(site, "documents", cc.DOC_A)
+    hn.cp.a = _two_pages_one_image(b"b01-eligible-with-image")
+    r = hn.run(hn.bundle(), tmp_path / "site")
+    assert r.activated, r.refused_reasons
+    a = next(c for c in r.c16["copies"] if c["doc_id"] == cc.DOC_A)
+    assert a["outcome"] == "QUARANTINED" and not a["served"]
+    assert "C16_IMAGE_EMPTY_LIST_CONTRADICTED" in a["codes"]
+    assert not sv(tmp_path / "site", "documents", cc.DOC_A)
 
 
 def test_pure_v1_import_is_unchanged(hn, tmp_path):

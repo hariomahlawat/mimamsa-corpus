@@ -365,6 +365,29 @@ def byte_issues(ident: dict, original: bytes | None, derivatives: dict[str, byte
     return sorted(set(codes))
 
 
+def image_issues(ident: dict, original: bytes | None) -> list[str]:
+    """V3A-01/06/14: the site's own image account of a PDF copy, from its bytes, whatever the producer declared.
+      C16_IMAGE_EMPTY_LIST_CONTRADICTED  the identity declares no images, but the PDF lists or paints at least one
+                                         (resource membership, or a rendered XObject or inline image on any surface);
+      C16_IMAGE_EMPTY_LIST_UNVERIFIED    the identity declares no images and the site cannot complete the account;
+      C16_IMAGE_CLASS_<reason>           one per reason class `pdf_images.analyse` reports (REASON_CODES), for an
+                                         empty or a non-empty declared list.
+    An empty declared list is a claim like any other: G07 is NOT_APPLICABLE for it, so no receipt is ever checked,
+    and before this check the empty list was trusted as given. Not for DOCX or other formats (unchanged); no image
+    bytes are hashed here (`site_facts` does that for the G07 receipt), so the extraction runtime does not matter."""
+    imgs = ident.get("embedded_images")
+    if original is None or not isinstance(imgs, list) or _detect(original) != "PDF":
+        return []
+    a = pdf_images.analyse(original, hashes=False)
+    codes = {f"C16_IMAGE_CLASS_{r}" for r in a["reasons"]}
+    if imgs == []:
+        if a["membership"] or a["census"]:
+            codes.add("C16_IMAGE_EMPTY_LIST_CONTRADICTED")
+        elif a["reasons"]:
+            codes.add("C16_IMAGE_EMPTY_LIST_UNVERIFIED")
+    return sorted(codes)
+
+
 def _pdf_occurrences(ident: dict, original: bytes, derivatives) -> list[dict] | None:
     """IMAGE_ACCOUNTING occurrences of a PDF, recomputed from its bytes (WP-1, `pdf_images`): the sequence and each
     image's hash come from the PDF alone (occurrence k is IMG:<sha256 of these bytes>:k), never from the identity.
@@ -408,9 +431,10 @@ def site_facts(ident: dict, *, original: bytes | None, derivative: bytes | None,
         matches += sum(1 for rec in [ident, *anchors, *relationships, *admissions] if reg.deep_match(rec))
     occ = None
     imgs = ident["embedded_images"]
-    if imgs == []:
+    fmt = _detect(original) if isinstance(imgs, list) else None
+    if imgs == [] and fmt != "PDF":
         occ = []
-    elif isinstance(imgs, list) and _detect(original) == "DOCX":
+    elif isinstance(imgs, list) and fmt == "DOCX":
         try:
             members = _container_images(ident, original)
             occ = []
@@ -423,8 +447,10 @@ def site_facts(ident: dict, *, original: bytes | None, derivative: bytes | None,
                             "ocr_derivative_sha256": (od if od in derivatives else None) if i["ocr_state"] == "DONE" else od})
         except safe_archive.UnsafeArchive:
             occ = None
-    elif isinstance(imgs, list) and _detect(original) == "PDF":
-        occ = None if image_runtime == "UNVERIFIED" else _pdf_occurrences(ident, original, derivatives)
+    elif isinstance(imgs, list) and fmt == "PDF":
+        # V3A-01: a PDF's fact always comes from its bytes, an empty declared list included (an empty account needs no
+        # image bytes, so the extraction runtime does not limit it; a non-empty one does, R2)
+        occ = None if image_runtime == "UNVERIFIED" and imgs else _pdf_occurrences(ident, original, derivatives)
     facts = receipts.recompute_site_facts(
         original=original, derivative=derivative, register_matches=matches,
         identity_issues=len(record_issues(ident, auth_ledger_version=ledger, register=register)),
@@ -724,6 +750,10 @@ def run(*, bundle: Path, manifest: dict, sums: dict[str, str], site: Path, docs:
         pm = d["representation"].get("page_mapping")
         if pm and pm.get("original_sha256") and pm["original_sha256"] not in verified_copies:
             byte_codes[key] = sorted(set(byte_codes[key]) | {"C16_PAGE_MAPPING_UNVERIFIED"})
+    # V3A-01/06/14: the site's own image account of every eligible PDF copy (empty declared lists included). Kept apart
+    # from byte_codes: an image-account refusal keeps the copy out of service but says nothing against its bytes, so it
+    # must not unverify page mappings or anchors that rest on those bytes.
+    image_codes = {key: image_issues(d, original_of(key[1])) for key, d in by_key.items() if _eligible(key)}
 
     facts = {}
     if site_facts_override is not None:
@@ -784,6 +814,7 @@ def run(*, bundle: Path, manifest: dict, sums: dict[str, str], site: Path, docs:
         gates = {}
         if outcome == "ELIGIBLE_CLAIMED":
             codes += item_issues.get(a["admission_id"], [])
+            codes += image_codes.get(key, [])
             gates = verification.get(a["admission_id"], {})
             outcome = "QUARANTINED" if codes else "ELIGIBLE"
             if outcome == "ELIGIBLE" and served_texts is not None and _served_text_unbound(a, served_texts.get(key)):
