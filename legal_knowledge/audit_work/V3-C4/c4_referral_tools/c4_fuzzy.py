@@ -6,6 +6,8 @@ from pathlib import Path
 REPO_TOOLS, CHECKOUT, PUB, OUT = map(Path, sys.argv[1:5])
 sys.path.insert(0, str(REPO_TOOLS))
 import miml_store as S
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from c4_notes_lib import strip_notes
 store = S.PrivateTextStore(os.environ["MIMAMSA_MIML_STORE"])
 fp = json.loads((store.root / "fingerprints.json").read_text(encoding="utf-8"))
 KEY, N, FPS = bytes.fromhex(fp["key_hex"]), int(fp["n"]), set(fp["fingerprints"])
@@ -28,7 +30,12 @@ for root, _, fns in os.walk(PUB / "held_filtered"):
     for fn in fns:
         p = Path(root) / fn
         if fn.endswith(".txt") and (STAT.match(fn) or re.match(r"(sc|hc|aft)-", fn)):
-            docs["text/" + fn] = WORD.findall(p.read_text(encoding="utf-8", errors="replace").lower())
+            _t = p.read_text(encoding="utf-8", errors="replace")
+            if os.environ.get("C4_STRIP_NOTES") and STAT.match(fn):
+                _t, _n = strip_notes(_t)
+                if _n:
+                    print(json.dumps({"notes_stripped_from": fn, "lines": _n}), flush=True)
+            docs["text/" + fn] = WORD.findall(_t.lower())
         elif fn.endswith(".json"):
             try:
                 j = json.loads(p.read_text(encoding="utf-8"))
@@ -79,7 +86,7 @@ for path, rs in byfile.items():
             if rr > best[0]:
                 best = (round(rr, 3), d)
         r["fuzzy_token_coverage"], r["fuzzy_best_doc"] = best
-json.dump(R, open(OUT / "runs2.json", "w", encoding="utf-8"), indent=1)
+json.dump(R, open(OUT / os.environ.get("C4_OUT_NAME", "runs2.json"), "w", encoding="utf-8"), indent=1)
 b = lambda x: ">=0.9" if x >= 0.9 else "0.8-0.9" if x >= 0.8 else "0.6-0.8" if x >= 0.6 else "<0.6"
 for k in sorted({r["manual_kind"] for r in R}):
     rs = [r for r in R if r["manual_kind"] == k]
