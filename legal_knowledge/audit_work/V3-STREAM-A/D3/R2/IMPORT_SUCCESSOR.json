@@ -1,0 +1,46 @@
+{
+ "base_tree": "S4/tree of the corrected MKR-2 build (copied; the build is not modified)",
+ "derivatives_missing_in_tree": 0,
+ "derivatives_needed_for_eligible": 2808,
+ "eligible": 1069,
+ "import": {
+  "activated": true,
+  "c16_codes": {
+   "C16_RECEIPT_UNVERIFIABLE": 1,
+   "C16_SUBJECT_NOT_SERVABLE": 1315
+  },
+  "c16_contract": "mimamsa-corpus-contract/2.1",
+  "c16_generation": "CG-20261209-streama-c14-ae63b116",
+  "copies": 2383,
+  "eligible_copies_reported": 1069,
+  "eligible_not_served_codes": {
+   "C16_RECEIPT_UNVERIFIABLE,C16_SUBJECT_NOT_SERVABLE": 1
+  },
+  "eligible_served": 1068,
+  "image_ocr_derivative_missing": 0,
+  "refused_reasons": [],
+  "release_id": "R16-mkr2c-78d21136-20261208-a291a55b",
+  "served_text_not_g06_bound": 0,
+  "verified": {
+   "candidates": 40349,
+   "derived_text": 5458,
+   "documents": 5458
+  }
+ },
+ "importer_commit": "dfe9fae83b5cc269a9770b4f70f4f60311c853f1",
+ "ir1_independent": {
+  "eligible": 1069,
+  "not_equal": 0,
+  "not_equal_copies": [],
+  "served_text_equals_g06_derivative": 1069
+ },
+ "label": "successor",
+ "record_kind": "v3_streamA_d3r2_disposable_import",
+ "seconds": 703.6,
+ "substitution": {
+  "added_files": 10148,
+  "generation": "CG-20261209-streama-c14-ae63b116",
+  "generation_manifest_sha256": "9fea65d72228baf17513c3edf5a345de16fdcd5ec4d9a6f8aea880a5931dc231",
+  "replaced_files": 10035
+ }
+}

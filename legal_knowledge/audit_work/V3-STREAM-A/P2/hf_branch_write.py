@@ -73,11 +73,27 @@ BATCHES = {
                        "generation_only": True, "receipts_via_transport": True, "dir": "WP2",
                        "report": "WP2/SUCCESSOR_REPORT.json", "sums": "WP2/SUCCESSOR_SHA256SUMS"},
     # D-3 successor generation (route B 1.2.0, G06 binds the served derivative): generation only, receipts via transport,
-    # parented on the verified WP-2 head. PREPARED: dry-run plan only until the owner's review; no write has been made.
+    # parented on the verified WP-2 head. WITHDRAWN, never written: its admission revisions carry the label
+    # c16-admission 1.2, which owner decision Q2 (2026-12-09) replaced; kept for the record, `upload` refuses it.
     "d3_2026-12-08": {"parent": "78d211362c7b41e16929c8e9497c3d5a82b6eaf6", "suffix": "_d3_2026-12-08",
                       "create_branch": False, "update_from": [], "parent_batch": "wp2_2026-12-07",
                       "generation_only": True, "receipts_via_transport": True, "dir": "D3",
-                      "report": "D3/D3_SUCCESSOR_REPORT.json", "sums": "D3/D3_SUCCESSOR_SHA256SUMS"},
+                      "report": "D3/D3_SUCCESSOR_REPORT.json", "sums": "D3/D3_SUCCESSOR_SHA256SUMS",
+                      "withdrawn": "superseded before any write by d3r2_2026-12-09 (owner decisions Q1-Q4, 2026-12-09)"},
+    # D-3 successor generation R2 (route B 1.2.1: producer rule set streama-route-b-admission 1.2, owner decisions Q1-Q4
+    # of 2026-12-09): generation only, receipts via transport, parented on the verified WP-2 head. PREPARED: the
+    # coordinator performs the write; git-held files live in D3/R2.
+    "d3r2_2026-12-09": {"parent": "78d211362c7b41e16929c8e9497c3d5a82b6eaf6", "suffix": "_d3r2_2026-12-09",
+                        "create_branch": False, "update_from": [], "parent_batch": "wp2_2026-12-07",
+                        "generation_only": True, "receipts_via_transport": True, "dir": "D3/R2",
+                        "report": "D3/R2/D3_SUCCESSOR_REPORT.json", "sums": "D3/R2/D3_SUCCESSOR_SHA256SUMS",
+                        "commit_description": (
+                            "D-3 successor producer generation (route B 1.2.1): G06 rule 2.0 binds the served derivative; "
+                            "113 admission revisions under the producer rule set streama-route-b-admission 1.2 (owner "
+                            "decisions D-3 2026-12-08 and Q1-Q4 2026-12-09). Predecessor 95dfc4c6 and original e4732b81 "
+                            "retained unchanged. Page OCR stays SEARCH_ONLY, quoting_permitted false, text_reliability "
+                            "not_assessed; technical review only, legal review later; publication is not legal "
+                            "validation.")},
 }
 PARENT = BATCH_ID = MANIFEST = PLAN = RECORD = UPDATES = PHYSICAL = None    # set by select_batch()
 AUDIT = HERE.parent                                                         # legal_knowledge/audit_work/V3-STREAM-A
@@ -531,6 +547,8 @@ def cmd_upload(a) -> int:
     entries = load_manifest()
     if sha(MANIFEST.read_bytes()) != plan_["manifest_sha256"]:
         raise SystemExit("manifest does not hash to the plan")
+    if BATCHES[BATCH_ID].get("withdrawn"):
+        raise SystemExit(f"batch {BATCH_ID} is withdrawn ({BATCHES[BATCH_ID]['withdrawn']}); refusing")
     sources = json.loads((Path(a.work) / "sources.json").read_text(encoding="utf-8"))
     transport = None
     if BATCHES[BATCH_ID].get("receipts_via_transport"):
@@ -596,11 +614,14 @@ def cmd_upload(a) -> int:
         if transport is not None:
             msg = (f"V3 Stream A ({BATCH_ID}) part {n}: add {len(chunk)} new files (successor generation "
                    f"{plan_['corpus_generation_id']}; receipts in the transport archive)")
-            desc = ("Parent " + PARENT + " on branch stream-a-mkr2. New paths only; nothing replaced. WP-2 successor "
-                    "producer generation (F-1C: page-rederive derivatives at their own-sha path). Contract 2.1 unchanged; "
-                    "receipts travel as one deterministic archive (sha256 " + transport["archive_sha256"] + "). "
+            what = BATCHES[BATCH_ID].get("commit_description") or (
+                "WP-2 successor producer generation (F-1C: page-rederive derivatives at their own-sha path).")
+            desc = ("Parent " + PARENT + " on branch stream-a-mkr2. New paths only; nothing replaced. " + what + " "
+                    "Contract 2.1 unchanged; receipts travel as one deterministic archive (sha256 "
+                    + transport["archive_sha256"] + "). "
                     f"Logical manifest sha256 {plan_['manifest_sha256']} and physical list held in GitHub "
-                    "(legal_knowledge/audit_work/V3-STREAM-A/WP2/). T0_RESEARCH_ONLY; nothing released.")
+                    f"(legal_knowledge/audit_work/V3-STREAM-A/{BATCHES[BATCH_ID].get('dir') or 'P2'}/). "
+                    "T0_RESEARCH_ONLY; nothing released.")
         else:
             msg = (f"V3 Stream A ({BATCH_ID}) part {n}: add {len(chunk) - nu} new files, correct {nu} v1 metadata records "
                    f"(generation {plan_['corpus_generation_id']}, v1 records and manifest additions)")

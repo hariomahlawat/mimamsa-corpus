@@ -210,3 +210,34 @@ def test_branch_upload_refuses_provided_parent_tree(batch, monkeypatch):
     monkeypatch.setattr(hbw, "ipv4_only", lambda: None)
     with pytest.raises(SystemExit, match="live"):
         hbw.cmd_upload(argparse.Namespace(work=a.work))
+
+
+# ------------------------------------------------------------------ D-3 R2 (owner decisions Q1-Q4, 2026-12-09)
+
+def test_d3r2_batch_is_generation_only_on_the_wp2_head_in_d3_r2():
+    cfg = hbw.BATCHES["d3r2_2026-12-09"]
+    assert cfg["generation_only"] and cfg["receipts_via_transport"] and not cfg["update_from"]
+    assert cfg["parent"] == "78d211362c7b41e16929c8e9497c3d5a82b6eaf6" and cfg["parent_batch"] == BATCH
+    assert not cfg.get("create_branch") and not cfg.get("withdrawn")
+    assert hbw.batch_dir("d3r2_2026-12-09") == HERE.parent / "D3" / "R2"
+    assert "streama-route-b-admission 1.2" in cfg["commit_description"] and "not legal" in cfg["commit_description"]
+    hbw.select_batch("d3r2_2026-12-09")       # the WP-2 write record ends at 78d21136 and is verified
+    assert hbw.PHYSICAL == HERE.parent / "D3" / "R2" / "HF_UPLOAD_PHYSICAL_d3r2_2026-12-09.tsv"
+
+
+def test_withdrawn_d3_batch_upload_is_refused(tmp_path, monkeypatch):
+    """The c16-admission-labelled 1.2.0 preparation (d3_2026-12-08) can never be written."""
+    assert hbw.BATCHES["d3_2026-12-08"].get("withdrawn")
+    hbw.select_batch("d3_2026-12-08")
+
+    def no_network():
+        raise AssertionError("network touched")
+    monkeypatch.setattr(hbw, "ipv4_only", no_network)
+    plan = tmp_path / "plan.json"
+    plan.write_text(json.dumps({"problems": [], "manifest_sha256": sha(b"")}), encoding="utf-8")
+    man = tmp_path / "man.tsv"
+    man.write_bytes(b"")
+    monkeypatch.setattr(hbw, "PLAN", plan)
+    monkeypatch.setattr(hbw, "MANIFEST", man)
+    with pytest.raises(SystemExit, match="withdrawn"):
+        hbw.cmd_upload(argparse.Namespace(work=str(tmp_path)))

@@ -414,3 +414,147 @@ Parent tree. This dry run used a **provided** listing of `78d21136`, sha256 `d3c
 | `../P2/d3_successor_checks.py`, `../P2/test_route_b_d3.py`, `../P2/requirements-producer.txt` | checks, tests, PyMuPDF pin |
 | `../P2/hf_branch_write.py` | batch `d3_2026-12-08` |
 | `/.gitattributes` | `-text` for the pinned registers (commit `43b6c75a`) |
+
+## 13. Owner decisions 2026-12-09 (Q1-Q4) and the regenerated successor (R2)
+
+*Additive section. Sections 1-12 describe the 2026-12-08 preparation `CG-20261208-streama-c14-ef6a2cc9`, which was
+never written to HF and is now **withdrawn** (batch `d3_2026-12-08` refuses `upload`). Its files in this folder are
+kept unchanged as the record. The regenerated generation and all its evidence are in `D3/R2/`.*
+
+### 13.1 Decisions applied
+
+| Q | Answer | Applied as |
+|---|---|---|
+| Q1 | A: revision receipts for the 113 page-OCR copies only | unchanged: 113 rule-2.0 revisions, 956 keep their rule-1.0 receipts; IR-1 checks byte equality for every served copy |
+| Q2 | B: producer-scoped rule-set id | `streama-route-b-admission` **1.2** replaces `c16-admission` 1.2 in the producer (`P2/build_route_b.py`, route B **1.2.1**, commit **`b0d624a7`**), the checks (`P2/d3_successor_checks.py`), the comparison (`D3/d3_compare_generations.py`), the producer configuration (`g06_rule.admission_rule_set`) and the revision reason text. The predecessor's revisions keep `c16-admission` 1.1 |
+| Q3 | B: contract 2.2 proposal only | `D3/CONTRACT_2_2_PROPOSAL.md`. No contract code, schema or fixture changed; D-3 publishes under 2.1 |
+| Q4 | A: technical review now, legal review later | fences confirmed by `D3/R2/d3r2_fence_check.py` (13.4); publication target is the research branch `stream-a-mkr2` only. Admin publication is not legal validation |
+
+### 13.2 Regenerated generation
+
+| Item | Value |
+|---|---|
+| Generation | **`CG-20261209-streama-c14-ae63b116`** (new id: tool version 1.2.1 and date 20261209 enter the id) |
+| GENERATION.json sha256 | **`9fea65d72228baf17513c3edf5a345de16fdcd5ec4d9a6f8aea880a5931dc231`** |
+| Producer configuration | `producer_config/dc4592149e8baa0fdf37eec5c6cae59b1944e1af4ea4614928a7febb35de013e.json` |
+| Predecessor / original | `95dfc4c6` at HF `78d21136` / `e4732b81` at HF `2a9eeef4`, both unchanged |
+| Population and decisions | 2,383 identities, 3,748 admissions, 10,141 receipts; 1,069 eligible; identical to `ef6a2cc9` except the label |
+| Admissions under the new label | 113 (rule set `streama-route-b-admission` 1.2); 3,635 keep `c16-admission` 1.1 |
+| File list and digests (git-held) | `D3/R2/D3_SUCCESSOR_SHA256SUMS` (14,989 files, LF, sha256 `7847cb5e…`); `D3/R2/HF_UPLOAD_MANIFEST_d3r2_2026-12-09.tsv` (sha256 `f4971a85…`) |
+| Reproduction | build 2 from an empty directory: `D3_SUCCESSOR_REPORT.json`, `D3_SUCCESSOR_REGISTER.jsonl` and the stage `SHA256SUMS` byte-identical; `sha256sum -c` passes for all 14,989 files in both builds |
+| 1.1.0 regression | route B at `b0d624a7` in 1.1.0 mode reproduces `95dfc4c6` byte for byte (`check: OK`, 0 differences) |
+
+### 13.3 Checks re-run on the regenerated generation
+
+| Check | Result | File (`D3/R2/`) |
+|---|---|---|
+| Strict contract validation (unchanged validator) | `strict_valid: true`; 0 issues; 6,821 SITE_VERIFIED, 3,207 ASSERTED_BOUND; S1 needs 2,808, finds 2,808; the 113: G06 SITE_VERIFIED | `VALIDATION_D3_SUCCESSOR.json` |
+| Schemas | 0 errors (1 + 2,383 + 3,748 + 10,141 records) | `SCHEMA_CHECK.json` |
+| `d3_successor_checks --bundle` | ok: 1,069 eligible, 1,069 G06 bind the served text, 1,069 agree with the corrected build's bundle, **113** binding changes, 280 retained derivatives, 407 G07 receipts with the runtime recorded | `D3_CHECKS.json` |
+| Compare with `95dfc4c6` | `only_intended_differences: true`: 3,635 admissions equal except ids, **113** new rule-2.0 revisions and 0 others; 0 decisions changed; 10,028 receipts equal except the allowed fields plus **113** new G06 receipts; derivatives, image-OCR and page-OCR texts identical | `COMPARISON_PREDECESSOR_SUCCESSOR.json` |
+| Q4 fences | ok (13.4) | `FENCE_CHECK.json` |
+| Disposable-site import, importer `dfe9fae8` (IR-1/IR-2) | see 13.5 | `IMPORT_SUCCESSOR.json`, `IMPORT_CONTROL.json` |
+| Tests | `P2/test_route_b_d3.py`, `P2/test_hf_wp2_batch.py`, `P2/test_hf_receipts_transport.py`, `P2/test_cover_metadata.py`, `WP2/test_wp2.py`: **92 passed** with `D3_STAGE` set (4 new tests) | |
+
+### 13.4 Q4 fences present in the generation
+
+- All 280 page-OCR derivatives (the 113 served ones included): `quoting_permitted: false`, `text_reliability: not_assessed`.
+- No derivative anywhere declares quoting or a reliability other than `not_assessed`.
+- Research eligibility: 1,069 eligible copies `SEARCH_ONLY`, 1,314 others `NOT_ASSESSED`; `quoting_permitted` and
+  `graph_evidence_permitted` false on every identity.
+- Service scope: every eligible effective admission `SEARCHABLE` (search only), every other `NONE`.
+- The v1 derived-text records the release serves for the 113: `quoting_permitted: false` (113 of 113).
+- No legal-approval or authority field introduced.
+These are fences, not assertions about OCR accuracy. Rule 2.0 decides which derivative is served; it does not say the
+text is correct.
+
+### 13.5 Disposable-site import (IR-1 byte equality)
+
+Tool: `D3/R2/d3r2_disposable_import.py`. It copies the corrected build's unsigned S4 tree (the tree its own S5
+reference import signs) to scratch, substitutes only the C16 layer (the 7 exchange files and the receipts; the C16
+accounting row's source id and generation pin, with an all-zero `hf_revision` sentinel because no HF revision exists
+yet), development-signs it with the build's key as S5 does, and imports it into a fresh site with the importer, contract
+and kbuild code from `git archive dfe9fae8`. The build tree itself is not modified. It also checks IR-1 independently:
+for every eligible effective admission, the set of v1 derived-text sha256 values the bundle serves for that copy must
+equal {effective G06 `derivative_sha256`}.
+
+| | Control: corrected build as is (`95dfc4c6`) | **Successor `ae63b116`** |
+|---|---|---|
+| Import | activated | **activated**, C16 contract 2.1, generation `CG-20261209-streama-c14-ae63b116` |
+| Independent IR-1 (eligible copies, served bytes = G06 bytes) | 956 of 1,069; 113 differ (the WP-2 inventory) | **1,069 of 1,069**; 0 differ |
+| Importer `C16_SERVED_TEXT_NOT_G06_BOUND` | 113 | **0** |
+| Eligible copies served | 955 | **1,068** |
+| Eligible copy not served | 113 IR-1 + 1 `C16_RECEIPT_UNVERIFIABLE` | 1 `C16_RECEIPT_UNVERIFIABLE` (the `/Matte` copy, quarantined as before) |
+| `C16_IMAGE_OCR_DERIVATIVE_MISSING` (IR-2) | 0 | 0 |
+| `C16_SUBJECT_NOT_SERVABLE` (all copies) | 1,428 | 1,315 |
+| v1 documents verified | 5,345 | 5,458 |
+| Derivatives needed for eligible copies / missing in tree | 2,808 / 0 | 2,808 / 0 |
+
+The first successor attempt was refused (`C16_SOURCE_ACCOUNTING`) because the tool set the accounting `hf_revision` to
+null, which the accounting schema rejects; the sentinel fixes the disposable copy only. The site serves exactly the
+G06-bound bytes for every eligible copy of the successor, as D-3 requires.
+
+### 13.6 HF write: transport archive and V3A-15
+
+**The planned write uses a tar transport archive.** Batch `d3r2_2026-12-09` is `receipts_via_transport: true`. None of
+the 10,141 receipts is uploaded as a loose file. The physical upload (`HF_UPLOAD_PHYSICAL_d3r2_2026-12-09.tsv`, 4,851
+files, 66,223,049 bytes, 2 commits) is the 4,848 non-receipt generation files plus, under
+`legal_knowledge/producer_generations_transport/CG-20261209-streama-c14-ae63b116/`:
+- `registers_receipts.tar`: POSIX ustar, uncompressed, 18,483,200 bytes, sha256
+  **`114b4b08828687398a3bfeeeb86d1fb30c2bfec7ef565e2445b05f96bd0c9a48`**, 10,141 members;
+- `HF_TRANSPORT_RECEIPTS.tsv` (sha256 `01d9c394…`) and `HF_TRANSPORT.json` (sha256 `89e72843…`).
+
+So finding V3A-15 applies: a later MKR-2 build must admit this new archive pin. The V3A-15 fix (`2e681358`, branch
+`claude/v3a-15-tar-envelope`) was run read-only on this archive:
+
+```
+cd <V3A-15 checkout>/app/kbuild
+python -m mimamsa_kbuild.receipts_transport admit --manifest <REPO>/legal_knowledge/audit_work/V3-STREAM-A/D3/R2/HF_TRANSPORT_d3r2_2026-12-09.json --receipt-list <REPO>/legal_knowledge/audit_work/V3-STREAM-A/D3/R2/HF_TRANSPORT_RECEIPTS_d3r2_2026-12-09.tsv --archive <SCRATCH>/hfplan/transport/registers_receipts.tar
+```
+
+Result: **exit 0**, `admitted: true`, `envelope: CANONICAL_USTAR`, 10,141 receipts, archive sha256 `114b4b08…`.
+
+### 13.7 Proposed HF write (performed by the coordinator; nothing was written here)
+
+Target: dataset branch **`stream-a-mkr2`** only, parent `78d21136` (the verified WP-2 head), never `main`. Every path is
+new (the plan checks absence against the parent tree); nothing is replaced or deleted; `upload` refuses if `main` has
+moved or the branch head is not the recorded one, and records `main` unchanged afterwards. Run from `<REPO>` (with the
+branch pushed so that `b0d624a7` is reachable), `<PY>` = the project venv Python, `<STAGE>` = the regenerated stage:
+
+```
+<PY> -I legal_knowledge/audit_work/V3-STREAM-A/P2/hf_branch_write.py tree --batch d3r2_2026-12-09 --out <WORK>/parent_tree_live.json
+<PY> -I legal_knowledge/audit_work/V3-STREAM-A/P2/hf_branch_write.py plan --batch d3r2_2026-12-09 --repo . --stage-b <STAGE> --parent-tree <WORK>/parent_tree_live.json --parent-tree-kind live --work <WORK>
+<PY> -I legal_knowledge/audit_work/V3-STREAM-A/P2/hf_receipts_transport.py build --batch d3r2_2026-12-09 --stage <STAGE> --work <WORK>
+git diff --stat -- legal_knowledge/audit_work/V3-STREAM-A/D3/R2/HF_UPLOAD_MANIFEST_d3r2_2026-12-09.tsv legal_knowledge/audit_work/V3-STREAM-A/D3/R2/HF_UPLOAD_PHYSICAL_d3r2_2026-12-09.tsv legal_knowledge/audit_work/V3-STREAM-A/D3/R2/HF_TRANSPORT_d3r2_2026-12-09.json legal_knowledge/audit_work/V3-STREAM-A/D3/R2/HF_TRANSPORT_RECEIPTS_d3r2_2026-12-09.tsv
+cd <V3A-15 checkout>/app/kbuild && <PY> -m mimamsa_kbuild.receipts_transport admit --manifest <REPO>/legal_knowledge/audit_work/V3-STREAM-A/D3/R2/HF_TRANSPORT_d3r2_2026-12-09.json --receipt-list <REPO>/legal_knowledge/audit_work/V3-STREAM-A/D3/R2/HF_TRANSPORT_RECEIPTS_d3r2_2026-12-09.tsv --archive <WORK>/transport/registers_receipts.tar
+<PY> -I legal_knowledge/audit_work/V3-STREAM-A/P2/hf_branch_write.py upload --batch d3r2_2026-12-09 --work <WORK>
+```
+
+Pre-upload gates: the live `plan` must report no problems and the `git diff` must be empty (logical manifest still
+`f4971a85…`, physical list `90aa9ed8…`, archive `114b4b08…`; only the plan's `parent_tree` block changes); `admit`
+must exit 0.
+
+**Re-check of the re-downloaded copy after upload** (at the pinned final revision recorded in
+`D3/R2/HF_WRITE_RECORD_d3r2_2026-12-09.json`; fresh empty directories):
+
+```
+<PY> -I legal_knowledge/audit_work/V3-STREAM-A/P2/hf_receipts_transport.py verify --batch d3r2_2026-12-09 --work <WORK> --download-root <FRESH>/dl --recon <FRESH>/recon --threads 2
+cd <V3A-15 checkout>/app/kbuild && <PY> -m mimamsa_kbuild.receipts_transport admit --manifest <REPO>/legal_knowledge/audit_work/V3-STREAM-A/D3/R2/HF_TRANSPORT_d3r2_2026-12-09.json --receipt-list <REPO>/legal_knowledge/audit_work/V3-STREAM-A/D3/R2/HF_TRANSPORT_RECEIPTS_d3r2_2026-12-09.tsv --archive <FRESH>/dl/legal_knowledge/producer_generations_transport/CG-20261209-streama-c14-ae63b116/registers_receipts.tar
+cd <FRESH>/recon && sha256sum -c <REPO>/legal_knowledge/audit_work/V3-STREAM-A/D3/R2/D3_SUCCESSOR_SHA256SUMS --quiet
+<PY> -I legal_knowledge/audit_work/V3-STREAM-A/P2/d3_successor_checks.py --repo <export of b0d624a7> --stage <FRESH>/recon --bundle <BUILD>/S8/bundle --out <WORK>/D3_CHECKS_recon.json
+<PY> -I legal_knowledge/audit_work/V3-STREAM-A/WP2/wp2_validate_generation.py --repo <export of b0d624a7> --stage <FRESH>/recon --cas <C14 CAS> --decorative-images <export P2>/DECORATIVE_IMAGES.json --image-ocr <CRLF rendering of P2/IMAGE_OCR_REGISTER.jsonl> --image-ocr-summary <export P2>/IMAGE_OCR_SUMMARY.json --population legal_knowledge/audit_work/V3-STREAM-A/WP2/WP2_INVENTORY.jsonl --ledger 0 --out <WORK>/VALIDATION_recon.json
+<PY> -I legal_knowledge/audit_work/V3-STREAM-A/D3/R2/d3r2_fence_check.py --stage <FRESH>/recon --out <WORK>/FENCE_recon.json
+```
+
+`verify` re-downloads every physical file at the final revision and compares sha256 and size with the git-held
+physical list, checks that every parent path is still present with the same blob id, materialises the receipts from
+the downloaded archive and verifies all 14,989 logical files against the git-held manifest. Required: `all_ok`,
+`admit` exit 0, `sha256sum -c` clean, `D3_CHECKS` ok with 113 binding changes, `strict_valid: true`, fences ok. Then
+commit `HF_WRITE_RECORD_d3r2_2026-12-09.json` with the HF commit id and fill `<R_D3>` in the section 9 spec changes
+(with this generation's id and GENERATION.json sha256 instead of `ef6a2cc9`/`d8519308…`).
+
+### 13.8 Not changed
+
+Contract 2.1 code, schemas, fixtures; the importer; `app/`; the predecessor and original generations and their pins;
+the build trees (read only; the disposable import worked on a scratch copy of the S4 tree); acceptance oracles; legal
+status of anything. Nothing under `V3-INDEPENDENT-ASSURANCE/` was touched. No HF write, no push.

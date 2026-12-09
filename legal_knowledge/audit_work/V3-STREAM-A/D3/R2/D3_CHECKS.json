@@ -1,0 +1,16 @@
+{
+ "bundle_cross_check": true,
+ "corpus_generation_id": "CG-20261209-streama-c14-ae63b116",
+ "counts": {
+  "binding_changed": 113,
+  "bundle_compared": 1069,
+  "eligible": 1069,
+  "g06_binds_served": 1069,
+  "g07_receipts": 407,
+  "retained_derivatives": 280
+ },
+ "issue_counts": {},
+ "issues": [],
+ "ok": true,
+ "record_kind": "v3_streamA_d3_successor_checks"
+}

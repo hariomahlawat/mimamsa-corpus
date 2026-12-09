@@ -1,0 +1,24 @@
+{
+ "counts": {
+  "admission_equal_except_ids_generation_receipt_refs": 3635,
+  "admission_predecessor_without_counterpart": 0,
+  "derivatives_equal": 1,
+  "effective_decision_or_eligibility_changed": 0,
+  "identities_predecessor": 2383,
+  "identities_successor": 2383,
+  "identity_equal_except_intended": 2383,
+  "image_ocr_equal": 1,
+  "new_revision_g06_rule2": 113,
+  "page_ocr_equal": 1,
+  "producer_config_files": 1,
+  "receipt_equal_except_generation_config_producer_identity_hashes": 10028,
+  "receipt_new_g06_rule2": 113,
+  "receipt_predecessor_without_counterpart": 0,
+  "receipts_predecessor": 10028,
+  "receipts_successor": 10141
+ },
+ "only_intended_differences": true,
+ "predecessor": "CG-20261207-streama-c14-95dfc4c6",
+ "record_kind": "v3_streamA_d3_generation_comparison",
+ "successor": "CG-20261209-streama-c14-ae63b116"
+}
