@@ -19,7 +19,8 @@ public sealed record SearchResult(string State, string Mode, IReadOnlyList<Chip>
                                   string? Error, int? ErrorPosition, IReadOnlyList<string> HighlightTerms,
                                   IReadOnlyList<IReadOnlyList<string>> HighlightPhrases, IReadOnlyList<string> Notes,
                                   string? Service = null, IReadOnlyList<ProvisionHit>? Provisions = null,
-                                  GlossaryUse? ProvisionGlossary = null, IReadOnlyList<RelatedProvision>? RelatedProvisions = null);
+                                  GlossaryUse? ProvisionGlossary = null, IReadOnlyList<RelatedProvision>? RelatedProvisions = null,
+                                  IReadOnlyList<ProvisionReferenceOutcome>? ProvisionReferences = null);
 
 public sealed class SearchService
 {
@@ -252,17 +253,19 @@ public sealed class SearchService
         var state = filtered.Count > 0 ? "results" : "empty";
         // All filtered hits are returned in relevance order; the HTTP layer pages them by document (C14 F10).
         IReadOnlyList<ProvisionHit>? provisions = null;
+        IReadOnlyList<ProvisionReferenceOutcome>? provisionRefs = null;
         GlossaryUse? gloss = null;
         IReadOnlyList<RelatedProvision>? related = null;
         if (Provisions is not null && q.Plain && !q.Exact && !plainAfterConfirmation)
         {
             gloss = Glossary?.Match(q.Raw);
-            provisions = Provisions.Search(q.Raw, _ix.Resolver, _docHidden, ProvisionIndex.DefaultTake,
+            var lookup = Provisions.Lookup(q.Raw, _ix.Resolver, _docHidden, ProvisionIndex.DefaultTake,
                 new ProvisionQuery(gloss is { Matches.Count: > 0 } ? gloss.Terms : null, ProvisionSemantic));
-            if (RelatedProvisions) related = Provisions.Related(provisions, _docHidden);
+            provisions = lookup.Hits; provisionRefs = lookup.References;
+            if (RelatedProvisions) related = Provisions.Related(lookup.Hits, _docHidden);
         }
         return new SearchResult(state, mode, ctx.Chips, filtered, filtered.Count, docs, facets, null, null,
-            ctx.Highlight.ToList(), ctx.Phrases, notes, service, provisions, gloss, related);
+            ctx.Highlight.ToList(), ctx.Phrases, notes, service, provisions, gloss, related, provisionRefs);
     }
 
     // ------------------------------------------------------------------ V3 S2: citation count for case-name order

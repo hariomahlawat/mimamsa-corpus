@@ -20,7 +20,43 @@ public static class ProvisionView
     {
         id = h.Unit.Id, doc_id = h.Unit.DocId, title = h.Unit.DocTitle, kind = h.Unit.Kind, number = h.Unit.Number, label = Label(h.Unit),
         heading = h.Unit.Heading, omitted_as_printed = h.Unit.Omitted, page = h.Unit.StartPage, tier = h.Tier, reasons = h.Reasons,
-        state = UnitState, link = Link(h.Unit, ix), open_page = ix.Passages[h.Unit.FirstPassage].Page, passage_id = ix.Passages[h.Unit.FirstPassage].PassageId,
+        role = h.Tier switch { "reference" => "resolved_reference", "reference_candidate" => "ambiguous_candidate_not_pinned", _ => "ranked_lead" },
+        state = UnitState, qualification = Qualification(h.Unit, ix), link = Link(h.Unit, ix),
+        open_page = ix.Passages[h.Unit.FirstPassage].Page, passage_id = ix.Passages[h.Unit.FirstPassage].PassageId,
+    }).ToList();
+
+    public const string ApplicabilityNote =
+        "Text as printed in this held copy. Whether it applied, or applies, on any particular date has not been established.";
+    public const string AmendmentNote =
+        "The record is split automatically from one held compilation. Amendments made after that compilation, and amendment notes not split out with the text, may not be reflected; check the amendment history before relying on it.";
+
+    /// V3A-10: source edition, recorded as-of status and amendment uncertainty carried with every provision record. The
+    /// recorded corpus status is shown as recorded (with its date); it is not a statement of current law.
+    public static object Qualification(ProvisionUnit u, SearchIndex ix)
+    {
+        var d = ix.Docs[u.Doc];
+        string? Axis(string k) => d.StatusAxes[k]?["value"]?.GetValue<string>();
+        return new
+        {
+            source_doc_id = d.DocId, source_title = d.Title, source_copy_sha256 = d.CopySha, instrument_number = d.Number,
+            issue_date = d.IssueDate, effective_date = d.EffectiveDate,
+            recorded_status = d.CorpusStatus, recorded_status_note = d.CorpusStatusNote, recorded_status_as_of = d.CorpusStatusAsOf,
+            copy_completeness = d.Completeness, text_method = d.TextMethod,
+            legal_applicability = Axis("legal_applicability") ?? "NOT_ESTABLISHED", evidence_fidelity = Axis("evidence_fidelity") ?? "NOT_RECORDED",
+            record_kind = "AUTOMATED_SPLIT_NOT_VERIFIED", applicability_note = ApplicabilityNote, amendment_note = AmendmentNote,
+        };
+    }
+
+    /// V3A: the explicit outcome of every provision reference in the query (resolved / ambiguous / unresolved with a
+    /// reason). Null when the provision list is off; an empty list when the query typed no reference.
+    public static object? References(SearchResult r) => r.ProvisionReferences?.Select(o => new
+    {
+        typed = o.Typed, provision_word = o.Word, number = o.Number, range = o.Range, sub = o.Sub, proviso = o.Proviso, implied_by = o.ImpliedBy,
+        instrument_words = o.InstrumentWords, instrument_state = o.InstrumentState, instrument_title = o.InstrumentTitle,
+        aliases = o.Aliases.Select(a => new { alias = a.Alias, held_title = a.HeldTitle }).ToList(),
+        state = o.State, reason = o.Reason, message = o.Message, detail = o.Detail, read_with = o.Connector,
+        sub_resolved = o.Sub is null && o.Proviso is null ? (bool?)null : false,
+        units = o.Units.Select(u => u.Id).ToList(), candidates = o.Candidates.Select(u => u.Id).ToList(),
     }).ToList();
 
     public static object? Glossary(SearchResult r) => r.ProvisionGlossary is not { } g ? null : new
@@ -43,7 +79,8 @@ public static class ProvisionView
         id = x.Unit.Id, doc_id = x.Unit.DocId, title = x.Unit.DocTitle, kind = x.Unit.Kind, number = x.Unit.Number, label = Label(x.Unit),
         heading = x.Unit.Heading, omitted_as_printed = x.Unit.Omitted, relation = x.Relation,
         relation_text = $"{RelationLabels[x.Relation]} {Label(x.Via)} of {x.Via.DocTitle} (printed: “{x.Printed}”)",
-        via_id = x.Via.Id, printed = x.Printed, state = RelatedState, link = Link(x.Unit, ix),
+        via_id = x.Via.Id, printed = x.Printed, state = RelatedState, role = "related_lead_not_a_requirement",
+        qualification = Qualification(x.Unit, ix), link = Link(x.Unit, ix),
         open_page = ix.Passages[x.Unit.FirstPassage].Page, passage_id = ix.Passages[x.Unit.FirstPassage].PassageId,
     }).ToList();
 }

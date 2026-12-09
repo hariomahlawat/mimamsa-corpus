@@ -137,7 +137,8 @@ public class V3SearchTests
         Assert.Null(Mimamsa.Web.ProvisionView.List(r, null!));
         Assert.Null(Mimamsa.Web.ProvisionView.Glossary(r));
         Assert.Null(Mimamsa.Web.ProvisionView.Related(r, null!));
-        var g = LegalGlossary.LoadBuiltIn().Match("locked up in the quarter guard");
+        Assert.Null(Mimamsa.Web.ProvisionView.References(r));
+        var g =LegalGlossary.LoadBuiltIn().Match("locked up in the quarter guard");
         var view = System.Text.Json.JsonSerializer.SerializeToNode(Mimamsa.Web.ProvisionView.Glossary(r with { ProvisionGlossary = g }))!;
         Assert.Equal("1", view["version"]!.GetValue<string>());
         Assert.Contains("not legally reviewed", view["state"]!.GetValue<string>());

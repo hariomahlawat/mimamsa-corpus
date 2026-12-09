@@ -24,8 +24,27 @@ namespace Mimamsa.Core.Search;
 
 public sealed record ProvisionSpan(string Number, string Heading, bool Omitted, int Start, int End, int NotesStart, int StartPage);
 
+/// V3A: what the splitter saw, so that a document it could not split (or split only in part) is reported, never
+/// silently treated as having no such provision. Candidates: numbered headings after the style filter. FirstNumber:
+/// the first of them. SkippedForGap: headings dropped because the number jumped by more than MaxJump. Failure: null
+/// when at least one provision was accepted, else "no_numbered_headings" or "first_number_not_1_to_3".
+public sealed record SegmentationDiagnostics(int Candidates, int? FirstNumber, int Accepted, int SkippedForGap, string? LastNumber, string? Failure)
+{
+    /// Plain-language statement of the failure or of the incompleteness (null when neither applies).
+    public string? Explain() => Failure switch
+    {
+        "no_numbered_headings" => "the automatic splitter found no numbered provision headings in this text",
+        "first_number_not_1_to_3" => $"the first numbered heading found is {FirstNumber}; the automatic splitter accepts a text only when its first provision is numbered 1 to 3 (an excerpt or an interrupted compilation is not split)",
+        "no_provision_accepted" => "the automatic splitter found numbered headings but could not accept them as a provision sequence",
+        _ => SkippedForGap > 0 ? $"{SkippedForGap} numbered heading(s) were not split because the numbering jumped by more than {ProvisionSegmenter.MaxJump}; the split may be incomplete"
+            : Candidates >= 2 * Accepted + 5 ? $"only {Accepted} of {Candidates} numbered headings were accepted as provisions; the split may be incomplete" : null,
+    };
+}
+
 public sealed record SegmentedDocument(string Text, IReadOnlyList<int> PageOffsets, IReadOnlyList<int> PageNumbers, IReadOnlyList<ProvisionSpan> Provisions)
 {
+    public SegmentationDiagnostics Diagnostics { get; init; } = new(0, null, 0, 0, null, null);
+
     /// Global character offset of a page-relative offset.
     public int Global(int page, int charOffset)
     {
@@ -126,7 +145,7 @@ public static partial class ProvisionSegmenter
         var notesLines = NotesLine().Matches(text).Select(m => m.Index).ToList();
         var accepted = new List<Cand>();
         int curNum = 0; string curSfx = ""; bool any = false;
-        int noteCounter = 0, notesIdx = 0, lastAcceptedPos = -1;
+        int noteCounter = 0, notesIdx = 0, lastAcceptedPos = -1, skippedForGap = 0;
         bool inNotes = false;
         foreach (var c in cands)
         {
@@ -137,6 +156,7 @@ public static partial class ProvisionSegmenter
             }
             if (inNotes && c.Num == noteCounter + 1 && c.Sfx.Length == 0 && c.To is null) { noteCounter++; continue; }
             bool greater = !any ? c.Num <= 3 : c.Num > curNum || (c.Num == curNum && string.CompareOrdinal(c.Sfx, curSfx) > 0);
+            if (greater && any && c.Num > curNum + MaxJump) skippedForGap++;
             if (!greater || (any && c.Num > curNum + MaxJump)) continue;
             if (c.NoDot && (c.Num != curNum + 1 || c.Sfx.Length > 0 || c.To is not null)) continue;   // "84" alone on its line: next number only
             accepted.Add(c);
@@ -168,6 +188,12 @@ public static partial class ProvisionSegmenter
                 for (int n = c.Num; n <= to; n++) spans.Add(new ProvisionSpan(n.ToString(), heading, omitted, c.Pos, end, notes, page));
             else spans.Add(new ProvisionSpan(c.Num + c.Sfx, heading, omitted, c.Pos, end, notes, page));
         }
-        return new SegmentedDocument(text, offsets, numbers, spans);
+        string? failure = spans.Count > 0 ? null : cands.Count == 0 ? "no_numbered_headings"
+            : cands.All(c => c.Num > 3) ? "first_number_not_1_to_3" : "no_provision_accepted";
+        return new SegmentedDocument(text, offsets, numbers, spans)
+        {
+            Diagnostics = new SegmentationDiagnostics(cands.Count, cands.Count > 0 ? cands[0].Num : null, accepted.Count, skippedForGap,
+                spans.Count > 0 ? spans[^1].Number : null, failure),
+        };
     }
 }

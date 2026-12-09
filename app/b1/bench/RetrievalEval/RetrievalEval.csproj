@@ -15,4 +15,8 @@
     <!-- V3 H1 experiment only (provision embedding order; model-dir option); never loaded without that option -->
     <ProjectReference Include="..\..\src\Mimamsa.Hybrid\Mimamsa.Hybrid.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- V3A reference resolution: the matrix row comparison shared with the xUnit theory -->
+    <Compile Include="..\..\tests\Mimamsa.Tests\ProvisionMatrixCheck.cs" Link="ProvisionMatrixCheck.cs" />
+  </ItemGroup>
 </Project>
