@@ -27,7 +27,7 @@ from .devkeys import dev_key_id, load_dev_key
 from .errors import BuildRefused
 from .fsutil import copy_file, files_under, json_pretty, rmtree, sha256_bytes, sha256_file, write_bytes
 from .release import SIG, SUMS, sums_bytes
-from .resources import child_creationflags, child_env, stage_workers
+from .resources import child_creationflags, child_env, memory_limit_refusal, memory_snapshot, run_child, stage_workers
 
 _BELOW_NORMAL = 0x4000
 
@@ -84,11 +84,16 @@ def central_b04(ctx, site: Path, bundle: Path, sid: str) -> dict:
     rmtree(text_dir)
     env, flags = b04_child(ctx, sid)
     try:
-        p = _run(tool, ["verify-accel", "--site", str(site), "--bundle", str(bundle), "--out", str(out),
-                        "--text-store", "disk", "--text-dir", str(text_dir)], env=env, creationflags=flags)
+        p, child_peak = run_child(["dotnet", str(tool), "verify-accel", "--site", str(site), "--bundle", str(bundle), "--out", str(out),
+                                   "--text-store", "disk", "--text-dir", str(text_dir)], env=env, creationflags=flags, timeout=7200)
     finally:
         rmtree(text_dir)
     if p.returncode not in (0, 2) or not out.is_file():
+        # V3A-13: a stop at a configured memory limit is refused with that limit, the measured peaks and the evidence
+        mem = memory_limit_refusal(ctx.budget, sid, "KBuildVerify verify-accel", p.returncode, p.stderr, env, child_peak,
+                                   memory_snapshot().get("job_peak_committed_bytes"))
+        if mem is not None:
+            raise mem
         raise BuildRefused("BUILD_TOOL_FAILED", f"KBuildVerify verify-accel exited {p.returncode}: {(p.stderr or '')[-400:]}", sid)
     ev = json.loads(out.read_text(encoding="utf-8"))
     out.unlink()

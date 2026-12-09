@@ -73,6 +73,8 @@ public class C16S3dSwapTests
     // until the method returns, which would keep a released generation reachable from the test itself).
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     static WeakReference WeakCurrent(GenerationHost h) => new(Gen(h.Current!));
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    static string CurrentId(GenerationHost h) => h.Current!.Id;
     sealed class Request { public ReaderPin? Pin; public GenerationSlot? Slot; }
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     static Request PinAndLease(Rig rig) { var p = rig.Participant.Pin(); return new Request { Pin = p, Slot = rig.Host.Acquire(p.Knowledge) }; }
@@ -180,7 +182,10 @@ public class C16S3dSwapTests
     {
         using var rig = new Rig("s3d-rollback");
         rig.Engine.Transition("KNOWLEDGE", G2);
-        Assert.Equal(G2, rig.Host.Current!.Id);
+        // V3A-16: read through a NoInlining helper. In unoptimised (Debug, tier-0) code the inline `rig.Host.Current!.Id`
+        // left the G2 slot in an unnamed stack temporary of THIS frame, reported live until the method returns, so the
+        // weak-reference assertion below measured the test frame, not the product (heap dump: the only holder).
+        Assert.Equal(G2, CurrentId(rig.Host));
         var g2 = WeakCurrent(rig.Host);
         rig.Engine.Transition("KNOWLEDGE", G1, "ROLLBACK");
         Assert.Equal(G1, rig.Host.Current!.Id);
