@@ -8,6 +8,9 @@ on:
       - "tools/legal_audit/**"
       - "legal_knowledge/audit_work/**"
       - "tests/test_legal_audit_*.py"
+      - "tests/test_miml_*.py"
+      - "schema/miml/**"
+      - "app/b1/tests/Mimamsa.Tests/fixtures/v3_research/**"
       - ".github/workflows/legal-audit-kit-ci.yml"
       - "scripts/hf_protect.py"
       - "scripts/push_hf.py"
@@ -50,6 +53,17 @@ jobs:
         run: python -I -B legal_knowledge/audit_work/C9-LEGAL-EVIDENCE/TXN-DEMO/tools/synthetic_transaction_demo.py --check
       - name: Test fail-closed review checks
         run: python -m unittest discover -s tests -p "test_legal_audit_*.py" -v
+      # V3 integration item 7, design open item O6: the MIML suites (private store, leak guard, disclosure check and the
+      # app/Python access-matrix parity) run here. CI has no private store and must never be given one: the variable is
+      # unset explicitly, so the store-dependent fingerprint test skips cleanly and everything else runs on synthetic data.
+      - name: MIML private-store, leak-guard, disclosure-check and app access-parity tests (no private store)
+        run: |
+          unset MIMAMSA_MIML_STORE
+          python -m unittest discover -s tests -p "test_miml_*.py" -v
+      - name: MIML structural leak guard over every tracked file (no private store needed)
+        run: |
+          unset MIMAMSA_MIML_STORE
+          python tools/legal_audit/miml_leak_guard.py scan --repo . --structural-only
       - name: Validate PILOT-01 audit batch (strict, frozen manifest, reviewer identities)
         run: python tools/legal_audit/validate.py --batch legal_knowledge/audit_work/PILOT-01 --manifest legal_knowledge/audit_work/PILOT-01/pilot-manifest.json --strict
       - name: Validate R23-VERIFY-01 batch (strict)

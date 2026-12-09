@@ -232,20 +232,6 @@ public class V3MimlLocatorTests
     }
 }
 
-public class V3ResearchNotWiredTests
-{
-    /// Scaffolding only: nothing in the web host references the research/MIML namespace, so default serving is
-    /// unchanged. Wiring it in is a separate, reviewed step (design §9) and must update this test deliberately.
-    [Fact] public void WebHostDoesNotReferenceTheResearchNamespace()
-    {
-        var web = Repo.P("app", "b1", "src", "Mimamsa.Web");
-        foreach (var f in Directory.EnumerateFiles(web, "*.cs", SearchOption.AllDirectories)
-                     .Where(f => !f.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar) && !f.Contains(Path.DirectorySeparatorChar + "bin" + Path.DirectorySeparatorChar)))
-        {
-            var s = File.ReadAllText(f);
-            Assert.DoesNotContain("Mimamsa.Core.Research", s);
-            Assert.DoesNotContain("MimlLocator", s);
-            Assert.DoesNotContain("ResearchEvidence", s);
-        }
-    }
-}
+// The scaffolding's "not wired" test (WebHostDoesNotReferenceTheResearchNamespace) was replaced, as design §9 step 4
+// requires, by the wiring tests in V3ResearchAppIntegrationTests.cs: V3ResearchSurfaceTests (static shape of the wiring,
+// no manual text path), V3ResearchLayerOffHttpTests (switch OFF: no route, no capability) and V3ResearchLayerOnHttpTests.

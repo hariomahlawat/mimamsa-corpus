@@ -59,8 +59,14 @@ public class C16Cp1BoundaryTests
         Assert.DoesNotContain(RouteClass.Refused, ActivationRouteInventory.Routes.Values);
         Assert.Equal(RouteClass.Refused, ActivationRouteInventory.Classify(null));
         // 44 mapped routes and the SPA fallback; CP-1 refused 29 of them (its report said 45 routes, Studio 13 and 30 refused;
-        // the inventory itself has 44 mapped routes, 12 of them Studio)
-        Assert.Equal(45, ActivationRouteInventory.Routes.Count);
+        // the inventory itself has 44 mapped routes, 12 of them Studio). V3 item 7 adds the 4 research-layer routes (mapped
+        // only when its switch is ON): evidence states behind the boundary, the held feed and MIML locators content-free.
+        Assert.Equal(49, ActivationRouteInventory.Routes.Count);
+        Assert.Equal(RouteClass.Boundary, ActivationRouteInventory.Routes["GET /api/research/status"]);
+        Assert.Equal(RouteClass.Boundary, ActivationRouteInventory.Routes["GET /api/research/evidence/{docId}"]);
+        Assert.Equal(RouteClass.ContentFree, ActivationRouteInventory.Routes["GET /api/research/treatments"]);
+        Assert.Equal(RouteClass.ContentFree, ActivationRouteInventory.Routes["GET /api/research/miml/locators"]);
+        Assert.Equal(4, ActivationRouteInventory.Routes.Keys.Count(k => k.Contains(" /api/research/", StringComparison.Ordinal)));
         Assert.Equal(RouteClass.ProtectiveAction, ActivationRouteInventory.Routes["POST /api/admin/withdraw"]);
     }
 

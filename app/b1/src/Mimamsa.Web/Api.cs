@@ -28,12 +28,14 @@ public static partial class Api
 
     static async Task<Principal?> User(HttpContext ctx, AppServices s) => await s.AuthenticateAsync(ctx);
 
-    public static void Map(WebApplication app)
+    /// `research`: the V3 research surface, null unless Mimamsa:Research:Surface:Enabled is "true" (then its routes are mapped).
+    public static void Map(WebApplication app, ResearchSurface? research = null)
     {
         app.MapGet("/health", () => Results.Text("ok"));
         MapGraph(app);      // C15 WP3/WP4: /api/graph/*, /api/reasoning/* (Api.Graph.cs)
         MapWorkspace(app);  // C15 WP5/WP6: /api/commander/*, /api/studio/* (Api.Workspace.cs)
         MapStatutes(app);   // C14 S3: /api/statutes, /api/documents/{id}/relations, /api/library (Api.Statutes.cs)
+        if (research is not null) MapResearch(app, research);   // V3 item 7: /api/research/* (Api.Research.cs); OFF by default
 
         app.MapPost("/api/login", async (HttpContext ctx, AppServices s) =>
         {
@@ -363,7 +365,10 @@ public static partial class Api
         {
             new { code = "NOT_PRODUCTION", text = "Not a production installation. The library release is signed with a development key." },
         },
-        capabilities = new { semantic_search = s.Search.ActiveSemantic is not null, generative_ai = false, legal_reasoning = false, notes = false },
+        // V3 item 7: the research-layer capability is present only when the switch is ON (OFF: the session is unchanged)
+        capabilities = s.Research is null
+            ? new { semantic_search = s.Search.ActiveSemantic is not null, generative_ai = false, legal_reasoning = false, notes = false }
+            : (object)new { semantic_search = s.Search.ActiveSemantic is not null, generative_ai = false, legal_reasoning = false, notes = false, research_layer = true },
         gate = GateText,
     };
 

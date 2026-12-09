@@ -91,6 +91,20 @@ RestrictedRegister register;
 if (testMode && conf.GetValue("Mimamsa:Test:AllowNoRegister", false)) register = RestrictedRegister.Empty;
 else register = RestrictedRegister.LoadRequired(conf["Mimamsa:RestrictedRegister"], generation.Release.RegisterSha256);
 var eligibility = new Eligibility(generation, state, register, vault);
+// V3 integration item 7 (OFF unless Mimamsa:Research:Surface:Enabled=true): the research layer (C2 evidence states bound
+// to served copies, the HELD C2 treatment feed, MIML locators only). Loaded once here, before any database work; any
+// refusal stops start-up (fail closed, no partial overlay) with a code-only message. The private MIML store location,
+// if configured, is only checked to lie outside every served or written folder; it is never opened or logged.
+ResearchSurface? research;
+try
+{
+    research = ResearchSurface.FromConfiguration(k => conf[k], new[]
+    {
+        builder.Environment.WebRootPath, builder.Environment.ContentRootPath, AppContext.BaseDirectory, site, textOptions.Dir,
+        conf["Mimamsa:Search:IndexDir"], conf["Mimamsa:Hybrid:CacheDir"], conf["Mimamsa:Trace:Path"] is { Length: > 0 } tp ? Path.GetDirectoryName(Path.GetFullPath(tp)) : null,
+    });
+}
+catch (ResearchSurfaceRefused e) { Console.Error.WriteLine(e.Message); return 4; }
 var phase = System.Diagnostics.Stopwatch.StartNew();
 // C15 WP1 (ADR-0007): Mimamsa:Search:Engine = memory (B1 in-process index) | disk (persistent SQLite index under
 // Mimamsa:Search:IndexDir, default <site>/search-index: built, verified and published atomically on first start of a
@@ -243,6 +257,7 @@ var app0 = new AppServices
     Generation = generation, Search = search, State = state, Policy = policy, Identity = identity, Ledger = ledger, Vault = vault,
     Eligible = eligibility, TestMode = testMode, SecureCookies = conf.GetValue("Mimamsa:SecureCookies", false),
     Studio = new Mimamsa.Core.Studio.StudioStore(dataSource), Commander = new Mimamsa.Core.Commander.TocCommanderSource(generation),
+    Research = research,
 };
 appBox.Value = app0;
 var active = new ActiveStreams();
@@ -349,6 +364,9 @@ else if (await identity.UserCountAsync() == 0)
     log.LogWarning("no accounts exist; create one with: Mimamsa.Web --add-user <name> Admin (password on stdin)");
 log.LogInformation("generation {Gen} loaded: {Docs} documents, {Passages} passages indexed, load issues {Issues}",
     generation.GenerationId, generation.Documents.Count, index.N, generation.LoadIssues.Count == 0 ? "none" : string.Join(",", generation.LoadIssues.Select(kv => kv.Key + "=" + kv.Value)));
+if (research is not null)
+    log.LogWarning("V3 research layer ON (research leads, not legal authority): evidence states {Evidence}, treatment feed {Treatments}, MIML locators {Miml}, MIML text path not enabled",
+        research.Evidence is null ? "off" : "loaded", ResearchSurface.TreatmentFeedState, research.Locators is null ? "off" : "loaded");
 log.LogInformation("text store: {Kind}{Path}", generation.Text.Kind, generation.Text.StorePath is { } tpath ? " at " + tpath : "");
 log.LogInformation("start-up phases: generation load and re-hash {LoadMs} ms, index build {IndexMs} ms, hybrid {HybridMs} ms, process {ProcMs} ms",
     generationLoadMs, indexBuildMs, hybridMs, (long)(DateTime.Now - System.Diagnostics.Process.GetCurrentProcess().StartTime).TotalMilliseconds);
@@ -504,6 +522,7 @@ if (activationConf)
             {
                 Generation = g, Search = ss, State = state, Policy = policy, Identity = identity, Ledger = ledger, Vault = vault,
                 Eligible = elig, TestMode = testMode, SecureCookies = secureCookies, Studio = studio, Commander = new Mimamsa.Core.Commander.TocCommanderSource(g),
+                Research = research,   // V3 item 7: process-wide, immutable; eligibility is this generation's
             };
             policy.SyncCopiesAsync(g.Documents.Values.Select(d => (d.DocId, d.CopySha, d.CopyBytes))
                 .Concat(g.HeldCopies.Values.Where(h => !g.Documents.ContainsKey(h.DocId) || g.Documents[h.DocId].CopySha != h.Sha).Select(h => (h.DocId, h.Sha, h.Bytes))))
@@ -633,7 +652,7 @@ var types = new Microsoft.AspNetCore.StaticFiles.FileExtensionContentTypeProvide
 types.Mappings[".mjs"] = "text/javascript"; types.Mappings[".bcmap"] = "application/octet-stream";
 types.Mappings[".pfb"] = "application/octet-stream"; types.Mappings[".icc"] = "application/vnd.iccprofile"; types.Mappings[".wasm"] = "application/wasm";
 app.UseStaticFiles(new StaticFileOptions { ServeUnknownFileTypes = false, ContentTypeProvider = types });
-Api.Map(app);
+Api.Map(app, research);
 ProtectedDelivery.Map(app);
 app.MapFallback(async ctx =>
 {

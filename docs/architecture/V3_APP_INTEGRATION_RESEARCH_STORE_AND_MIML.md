@@ -4,7 +4,8 @@
 - **Date:** 2026-12-08.
 - **Owner directive:** integration item 7 of 2026-12-08, "Research knowledge store and MIML application integration".
 - **Builds on:** `legal_knowledge/audit_work/V3-C2/` (evidence states, candidates, quote verifier, research store, ports); `tools/legal_audit/miml_store.py`, `miml_leak_guard.py`, `miml_disclosure_check.py`, `schema/miml/`, `legal_knowledge/audit_work/V3-C4/`; `ADR-PROPOSED-MIML-PRIVATE-TEXT-STORE.md`; ADR-0002, ADR-0006, ADR-0008; `LEGAL_KNOWLEDGE_ARCHITECTURE.md` §10 and §11; `CONTINUOUS_DOCUMENT_INGESTION.md` §1; `EVIDENCE_STANDARD.md`; `SOURCE_AUTHORITY_POLICY.md`.
-- **Scaffolding in this change (all OFF, none referenced by `Mimamsa.Web`):**
+- **Update 2026-12-09 (item 7 application integration, branch `claude/v3-item7-app-integration`):** wired into the web application behind one master switch that defaults OFF (§10). Still **not approved, not a production activation**; no installed site was changed. Record: `legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/ITEM7_APP_INTEGRATION.md`.
+- **Scaffolding in the first change (all OFF; at that commit none was referenced by `Mimamsa.Web`):**
   - `app/b1/src/Mimamsa.Core/Research/ResearchEvidenceStates.cs`
   - `app/b1/src/Mimamsa.Core/Research/MimlLocators.cs`
   - `app/b1/tests/Mimamsa.Tests/V3ResearchIntegrationTests.cs`
@@ -135,11 +136,12 @@ research_binding.v1
 | Gate | Where | Status |
 | --- | --- | --- |
 | C2 suite `tests/test_legal_audit_v3_c2.py` | legal-audit kit CI (`test_legal_audit_*.py` pattern) | existing |
-| MIML suites `tests/test_miml_*.py` (store, leak guard, disclosure check, app access parity) | should run in legal-audit kit CI; today the pattern `test_legal_audit_*.py` does not collect them (O6) | proposed |
-| Leak guard `miml_leak_guard.py scan --structural-only` on every tracked file | CI (no private store needed) | proposed |
+| MIML suites `tests/test_miml_*.py` (store, leak guard, disclosure check, app access parity) | legal-audit kit CI, own step, `MIMAMSA_MIML_STORE` unset (store-dependent test skips) | added 2026-12-09 (O6) |
+| Leak guard `miml_leak_guard.py scan --structural-only` on every tracked file | legal-audit kit CI (no private store needed) | added 2026-12-09 (O6) |
 | Strict disclosure check `miml_disclosure_check.py check --staged --require-index` | pre-commit on the build machine (private index); CI cannot run it without the index | existing tool; hook not installed |
 | C# scaffold tests `V3ResearchIntegrationTests.cs` | app CI (Release) | added here |
-| "Not wired" test (no `Mimamsa.Web` reference to the research namespace) | app CI | added here; to be replaced by surface tests when wiring is approved |
+| "Not wired" test (no `Mimamsa.Web` reference to the research namespace) | app CI | replaced 2026-12-09 by the wiring tests (§10) |
+| Research layer over HTTP, OFF and ON (`V3ResearchAppIntegrationTests.cs`) and Playwright journeys (`research.layer.spec.cjs`, `research.off.journeys.spec.cjs`) | app CI (Release; the ON journeys use a second disposable database) | added 2026-12-09 |
 
 ## 7. Test plan
 
@@ -190,7 +192,7 @@ research_binding.v1
 | O3 | Export format for the research-edition candidate and treatment feeds (`research_feed.v1`), and whether the research edition (`RESEARCH_EDITION_ACCEPTANCE.md`, a draft) is the gate for showing candidates at all | Owner |
 | O4 | Whether research overlays may appear in User-facing search before D2, D3 and D8 of the acceptance draft are met on real held text (they are unmet today) | Owner |
 | O5 | MIML access, redistribution and restricted-register decisions (directive §12, items 1 to 3); until made, `LOCATOR_ONLY` and no app text path | Owner |
-| O6 | Add `tests/test_miml_*.py` and the structural leak guard to legal-audit CI; treat a skipped C2 parity test as failure where commit 9eb55bd5 is fetched | Owner / Codex |
+| O6 | Add `tests/test_miml_*.py` and the structural leak guard to legal-audit CI; treat a skipped C2 parity test as failure where commit 9eb55bd5 is fetched | Owner / Codex. First half implemented 2026-12-09 (CI steps, no private store); the C2 parity-skip rule is not changed here. Closure is the owner's and Codex's. |
 | O7 | Legal Reviewer designation (Document Studio 3.3): blocking for any legal-review value; until then nothing can be `ESTABLISHED` | Owner / legal |
 | O8 | Whether unit locators may carry the ADR's permitted headings of 60 characters or fewer; this design excludes them | Owner / legal |
 | O9 | Independent review of this scaffolding before any wiring | Codex |
@@ -202,3 +204,24 @@ research_binding.v1
 2. `Program.cs` reads the options; when ON, loads at startup and fails startup on any refusal (fail closed, no partial overlay).
 3. `AppServices` exposes the immutable set; surfaces call `Lookup(docId, provision, d => VisibleDocument(d)?.CopySha)`.
 4. Replace `WebHostDoesNotReferenceTheResearchNamespace` with the §7.2 and §7.3 tests in the same change.
+
+## 10. Application integration (2026-12-09; OFF by default)
+
+**Switch.** `Mimamsa:Research:Surface:Enabled` (only the literal `true` turns it on). OFF: nothing is read, no `/api/research/*` route is mapped (the `/api` fallback answers 404 to everyone, including anonymous callers), the session's `capabilities` object is unchanged and the UI shows no link or page. ON: the component switches of §2.2 and §3.1 choose what is loaded; any refusal stops start-up with exit code 4 and a code-only message (no path, no value).
+
+**Routes (GET only; both roles alike; anonymous 401; nothing mutates).**
+
+| Route | Returns | Activation class |
+| --- | --- | --- |
+| `/api/research/status` | notice and authority marker, AUTH-LEDGER version, evidence-state file pin and the visible instruments with their binding, the treatment feed state, MIML locator count and `text_path: NOT_ENABLED` | Boundary |
+| `/api/research/evidence/{docId}[?provision=]` | per provision: binding, `mapped_state` (`CANDIDATE` / `INSUFFICIENT_INFORMATION`), `legally_validated: false`, and the C2 state with its qualifiers only when bound to the served copy; generic 404 for a document that is not visible | Boundary |
+| `/api/research/treatments` | `{state: HELD, reason: C2_TREATMENT_EXPORT_HELD_V3A_04_OPEN, notice}`; no item field exists | ContentFree |
+| `/api/research/miml/locators` | allowlisted locator fields per rendition (WITHDRAWN renditions omitted) and the app's serving decision for the caller's role (`MimlTextGate.ServingDecision`, DISPLAY): `text_available` is always false | ContentFree |
+
+**Treatment feed.** Held while Codex V3A-04 is open. No configuration opens it; a reviewed code change is required.
+
+**Private MIML store.** Optional `Mimamsa:Miml:PrivateStorePath`: must be absolute, outside (and not containing) the web root, the content root, the app base directory, the site, the text-store, index, hybrid-cache and trace folders, and outside any Git working tree. It is checked and never opened, logged or returned.
+
+**UI.** `/research-layer` (link "Research layer" only when the session carries `research_layer`): research states with qualifier text, held feed notice, manual locator table with "Not available" for text.
+
+**Not done here (deliberately).** No overlay in search results or provision views (O4 open); no binding producer (O2); no research-feed export (O3); no rendition-to-document mapping, so MIML eligibility is only the record's own WITHDRAWN mode; no text path (O5); no activation-mode HTTP run of the research routes (classified in the route inventory, unit-tested only).

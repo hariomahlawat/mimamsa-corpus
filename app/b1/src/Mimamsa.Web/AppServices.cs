@@ -29,6 +29,9 @@ public sealed class AppServices
     public Mimamsa.Core.Studio.StudioStore Studio { get; init; } = null!;
     /// C15 WP5: the only way the Commander workspace reads the corpus (switchable to the C15 graph API at integration).
     public Mimamsa.Core.Commander.ICommanderSource Commander { get; init; } = null!;
+    /// V3 integration item 7: the research surface (C2 evidence states, held treatment feed, MIML locators). Null unless
+    /// Mimamsa:Research:Surface:Enabled is "true"; process-wide and immutable (shared by every generation's services).
+    public ResearchSurface? Research { get; init; }
 
     /// C16 B06 response boundary (CP-1): set ONLY when Mimamsa:Activation:Enabled is on. True when the CURRENT signed
     /// exclusion state (re-read per call, never the state at pin time) excludes the copy, or cannot be read (fail

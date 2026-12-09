@@ -229,7 +229,7 @@ jobs:
         run: python app/b1/web/gen_tokens.py --check
       - name: Create disposable databases
         run: |
-          for db in mimamsa_b1_e2e_syn mimamsa_b1_oracle; do psql -h 127.0.0.1 -U mimamsa -d mimamsa_b1_test -c "CREATE DATABASE $db"; done
+          for db in mimamsa_b1_e2e_syn mimamsa_b1_e2e_research mimamsa_b1_oracle; do psql -h 127.0.0.1 -U mimamsa -d mimamsa_b1_test -c "CREATE DATABASE $db"; done
       - name: Build the synthetic SYN site (two releases, imported by app/importer)
         run: python -I app/b1/build/build_fixture_site.py --out "$RUNNER_TEMP/syn"
       - name: Vendor PDF.js 6.5.438 from the lockfile (offline asset at run time)
@@ -254,6 +254,8 @@ jobs:
         env:
           B1_SYN_SITE: ${{ runner.temp }}/syn/site
           B1_SYN_DB: Host=127.0.0.1;Port=5432;Username=mimamsa;Password=mimamsa;Database=mimamsa_b1_e2e_syn;Maximum Pool Size=40
+          # V3 item 7: a second SYN service with the research layer ON (synthetic inputs; research.layer.spec.cjs)
+          B1_RESEARCH_DB: Host=127.0.0.1;Port=5432;Username=mimamsa;Password=mimamsa;Database=mimamsa_b1_e2e_research;Maximum Pool Size=40
         run: |
           mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm install --no-save --silent playwright@1.63.0
           npx playwright install --with-deps chromium
