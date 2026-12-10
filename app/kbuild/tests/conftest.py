@@ -50,6 +50,29 @@ def miml_synthetic_store(tmp_path_factory):
             os.environ[k] = v
 
 
+@pytest.fixture(scope="session", autouse=True)
+def miml_reconcile_stub(miml_synthetic_store):
+    """R2 gate integration: S0 binds the eligibility basis and S2 refuses unless the public comparison inventory is
+    reconciled to the corpus revision. Until C4's tool and module (tools/legal_audit/miml_public_reconcile.py,
+    miml_public_eligibility.py) land, build tests reach TEST STUBS through the DEVELOPMENT-only overrides (inherited
+    by CLI child processes); with no fixture the stub reports an empty, reconciled inventory against the synthetic
+    store's authenticated pins."""
+    import os
+    keys = ("MIMAMSA_MIML_RECONCILE_TOOL", "MIMAMSA_MIML_ELIGIBILITY_MODULE", "MIMAMSA_TEST_RECONCILE_FIXTURE",
+            "MIMAMSA_TEST_ELIGIBILITY_BASIS")
+    before = {k: os.environ.get(k) for k in keys}
+    os.environ["MIMAMSA_MIML_RECONCILE_TOOL"] = str(KBUILD / "tests" / "miml_reconcile_stub.py")
+    os.environ["MIMAMSA_MIML_ELIGIBILITY_MODULE"] = str(KBUILD / "tests" / "miml_eligibility_stub.py")
+    os.environ.pop("MIMAMSA_TEST_RECONCILE_FIXTURE", None)
+    os.environ.pop("MIMAMSA_TEST_ELIGIBILITY_BASIS", None)
+    yield os.environ["MIMAMSA_MIML_RECONCILE_TOOL"]
+    for k, v in before.items():
+        if v is None:
+            os.environ.pop(k, None)
+        else:
+            os.environ[k] = v
+
+
 @pytest.fixture(scope="session")
 def accel_tool(tmp_path_factory):
     import os
