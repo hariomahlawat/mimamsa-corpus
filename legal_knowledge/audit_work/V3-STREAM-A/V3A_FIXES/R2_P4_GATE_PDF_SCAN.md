@@ -160,7 +160,15 @@ PDF's text at a time), inside the 4 GiB job. Not run on the real tree (coordinat
   `test_app_release.py`, `test_f2_truncation.py` 176 passed.
 - CLI run as `python -I` with spawned workers: verified (exit 1 on a planted synthetic PDF).
 
-## 7. Left open
+## 7. Disclosure check on commit `e47cd637`
+
+Configured private store, tools only (the store was never opened directly):
+- `miml_disclosure_check.py check --rev e47cd637 --require-index`: PASS, exit 0; committed pin, index verified;
+  4,503 text units; 0 failing; diagnostic only (159 files with short or sentence-length runs; none at 40 words).
+- `miml_release_gate.py` (this branch, committed pin) over the 5 changed files: PASS, exit 0, 0 findings
+  (12-word residue and 9-word index).
+
+## 8. Left open
 
 - PDFs stored as SQLite BLOB values are not extracted (`miml_surfaces` reads TEXT values only; outside P4's file
   scope). The mkr2c tree's PDFs are files.
