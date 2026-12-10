@@ -473,7 +473,7 @@ class Builder:
                     ts = "OMITTED_NO_TEXT"
                 seq = len(versions) + 1
                 versions.append(dict(common, version_id=f"AR1954/{label}/v{seq:02d}", version_seq=seq, version_kind=k,
-                                     change_summary=change_summary_ar(e, ir, pdfp, prp, bool(pes)),
+                                     change_summary=change_summary_ar(e, ir, pdfp, prp, bool(pes) and method == "IMAGE_CHECKED"),
                                      created_by={"instrument_id": e["iid"], "instrument": ir.get("instrument", e["iid"]) + (f" ({ir.get('short_title_as_printed')})" if ir.get("short_title_as_printed") else ""),
                                                  "instrument_date": (ir.get("instrument_date") or None), "publication_date": e["pub"], "item_no": e["item"] or None,
                                                  "register_refs": e["refs"]},
@@ -970,19 +970,20 @@ class Builder:
         ])
 
 
-def change_summary_ar(e, ir, pdfp, prp, from_page_evidence):
+def change_summary_ar(e, ir, pdfp, prp, page_image_checked):
     """P3 (2026-12-10, owner decision "Re-acquire and fix"): never reproduce substituted or inserted rule wording taken from
-    the register's text_after_or_summary column; point to the amending instrument and its page instead. Summaries from the
-    chronology and instrument registers are descriptions, kept as before."""
+    the register's text_after_or_summary column; point to the amending instrument instead, and to its page only where the
+    page evidence row for that instrument is image-checked (owner condition 2026-12-10: verified locators only). Summaries
+    from the chronology and instrument registers are descriptions, kept as before."""
     head = f"{e['provision_text']}: {e['change_type']}"
     if not e["summary"] or e["summary"] == e["change_type"]:
         return head
     if e.get("summary_src") != "pcl_text_after":
         return head + f" - {e['summary'][:300]}"
-    if from_page_evidence:
-        loc = ", ".join(x for x in (f"PDF p.{pdfp}" if pdfp else "", f"printed p.{prp}" if prp else "") if x)
-    else:  # one number taken from the register's page anchor, which does not say whether it is a PDF or printed page
-        loc = f"p.{prp} per the register page anchor" if prp else ""
+    if page_image_checked:
+        loc = ", ".join(x for x in (f"PDF p.{pdfp}" if pdfp else "", f"printed p.{prp}" if prp else "") if x) + ", image-checked"
+    else:  # a register page anchor or a text-layer-only page row is not a verified locator
+        loc = "page not image-verified; see text_evidence"
     return head + f" - wording as printed in {ir.get('instrument', e['iid'])}" + (f" ({loc})" if loc else "") + "; not reproduced here"
 
 
