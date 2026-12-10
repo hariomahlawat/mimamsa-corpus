@@ -1,5 +1,24 @@
 {
  "format": "miml-index-pins-1",
- "note": "V3A-05. Committed pins of the PRIVATE MIML index manifests (hashes and counts only; no wording, no key). Strict checks (miml_disclosure_check.py check, miml_leak_guard.py scan, miml_release_gate.py, kbuild S8) refuse any index whose manifest SHA-256 is not pinned here. No pin is recorded yet: the 2026-12-08 indexes are being rebuilt from the restricted-filtered public comparison set, so every strict check fails closed (MIML_PIN_MISSING) until an Admin attests the rebuilt artifacts (miml_index_pin.py attest --public-manifest, or a fresh build-index / build) and commits the printed pin entries under 'pins'.",
- "pins": {}
+ "note": "V3A-05. Committed pins of the PRIVATE MIML index manifests (hashes and counts only; no wording, no key). Strict checks (miml_disclosure_check.py check, miml_leak_guard.py scan, miml_release_gate.py, kbuild S8) refuse any index whose manifest SHA-256 is not pinned here. R2-B3/C3 (owner decisions 2026-12-10): both indexes rebuilt by the repository tools with BUILT_BY_TOOL manifests over V3A_FIXES/R2_B3_C3/PUBLIC_COMPARISON_SET_R2B3_2026-12-10.tsv (the restricted-filtered 2026-12-09 set plus the provenance-verified D02, D04 and D06, editorial notes excluded); the 2026-12-09 indexes are preserved in the store under versioned names. Record: legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_B3_C3_MIML_INDEX.md.",
+ "pins": {
+  "disclosure_index": {
+   "manifest_sha256": "aed37d25b4fc04f58244b3f9ae881d8e3b4e0c17a23e955588318c3660a71a52",
+   "artifact_sha256": "1515ab031f17760728bded86f46f5959415133ca417c87224d9724f74fee7b58",
+   "key_commitment": "eee6c222219dbdd1f7647f8ef1175afd18192cdf79cec38a8065bd78451222db",
+   "source_inventory_sha256": "6a4a754753ebe5adb676d3eaa7dcb07c8b4b443dfe54bd4560227dd21661f651",
+   "coverage_entries": 222670,
+   "coverage_renditions": 8,
+   "attestation": "BUILT_BY_TOOL"
+  },
+  "fingerprints": {
+   "manifest_sha256": "940eb092293a9f115ae994198b402951e8e09bdafd6c38baeb26f989cc7cc8be",
+   "artifact_sha256": "dc88373d9f157be5f751bfcf990a6b39ba1911f67ccc01444092c6f42e2cd0b5",
+   "key_commitment": "50d9eeeaa3b7c415e1923e8d80973e6c16109c505e47b85665c848a6f483b6ad",
+   "source_inventory_sha256": "6a4a754753ebe5adb676d3eaa7dcb07c8b4b443dfe54bd4560227dd21661f651",
+   "coverage_entries": 247717,
+   "coverage_renditions": 8,
+   "attestation": "BUILT_BY_TOOL"
+  }
+ }
 }
