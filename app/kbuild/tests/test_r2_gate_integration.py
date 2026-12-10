@@ -508,3 +508,17 @@ def test_g5_test_seam_is_in_process_only_and_development_only(monkeypatch):
     with pytest.raises(BuildRefused) as e:
         miml.reconcile_tool(spec)
     assert e.value.code == "BUILD_MIML_RECONCILE_OVERRIDE"
+
+
+@pytest.mark.parametrize("override", [
+    {"counts": None, "decided_without_text": {"x": ["not-listed-anywhere"]}},
+    {"counts": None, "decided_without_text": {"x": []}},
+])
+def test_decided_without_text_must_be_listed_in_a_non_eligible_bucket(tmp_path, mirror, dev_key, monkeypatch, override):
+    """C4's decided_without_text (G4 reads) is informational only when its lists match its count and every id is also
+    ineligible, unresolved or restricted: it can never stand in for an eligible document."""
+    counts = {"missing": 0, "stale": 0, "obsolete": {"withdrawn": 0, "now_ineligible": 0, "superseded_version": 0},
+              "restricted_in_inventory": 0, "unresolved": {}, "ineligible": {}, "decided_without_text": 1}
+    _fixture(tmp_path, monkeypatch, {"override": dict(override, counts=counts)})
+    exc = _refusal(tmp_path, mirror, dev_key)
+    assert any(d.get("code") == "RECONCILE_COUNTS_INVALID" for d in exc.details)

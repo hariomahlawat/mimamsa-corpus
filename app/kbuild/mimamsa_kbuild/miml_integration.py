@@ -57,7 +57,10 @@ FAILING = ("missing", "stale", "obsolete", "restricted_in_inventory", "unresolve
 # reviewed informational counts (C4: allowed): totals, correctly excluded restricted documents, ineligible-by-rule
 # admissions and out-of-scope inventory rows. ANY other non-zero count fails a PASS (fail closed).
 INFORMATIONAL = ("corpus_texts", "eligible", "inventory_rows", "inventory_corpus_text_docs", "not_in_scope",
-                 "restricted", "ineligible")
+                 "restricted", "ineligible", "decided_without_text")
+# C4 G4 (6da80fa6): documents decided ineligible / unresolved / restricted without reading their text. Informational
+# only if every one of them is also listed in one of these buckets (checked below), so it can never hide an eligible doc.
+DECIDED_WITHOUT_TEXT = "decided_without_text"
 RECONCILE_RECORD = "MIML_RECONCILE.json"           # S2 output: the consumer's accepted-PASS record
 ELIGIBILITY_REL = "tools/legal_audit/miml_public_eligibility.py"   # C4's shared module: load_basis(repo)
 ELIGIBILITY_ENV = "MIMAMSA_MIML_ELIGIBILITY_MODULE"  # DEVELOPMENT-only override (tests' stub)
@@ -387,6 +390,15 @@ def reconcile_issues(rep: dict, exit_code: int, binding: dict) -> list[dict]:
         want = counts[k] if isinstance(counts[k], dict) else {"": counts[k]}
         if ids is None or set(ids) != set(want) or any(len(ids[r]) != want[r] for r in want):
             out.append({"code": "RECONCILE_COUNTS_INVALID", "message": f"the {k} doc-id lists do not match counts.{k}"})
+    if DECIDED_WITHOUT_TEXT in counts and _total(counts[DECIDED_WITHOUT_TEXT]) is not None:
+        dwt = _id_lists(rep, DECIDED_WITHOUT_TEXT)
+        listed = {str(x) for k in ("ineligible", "unresolved", "restricted") for ids in (_id_lists(rep, k) or {}).values()
+                  for x in ids}
+        if dwt is None or sum(len(v) for v in dwt.values()) != _total(counts[DECIDED_WITHOUT_TEXT]):
+            out.append({"code": "RECONCILE_COUNTS_INVALID", "message": "the decided_without_text lists do not match its count"})
+        elif any(str(x) not in listed for v in dwt.values() for x in v):
+            out.append({"code": "RECONCILE_COUNTS_INVALID",
+                        "message": "a document decided without its text is not listed as ineligible, unresolved or restricted"})
     if result == "PASS":
         # fail closed: every failing bucket must be empty, and so must any count this consumer does not know
         bad = sorted(k for k, v in counts.items() if k not in INFORMATIONAL and _total(v) not in (0, None))
