@@ -10,20 +10,31 @@ its private manifest and the committed pin (``miml_index_pin.verify``):
   gate is not a substitute for the 12-word residue);
 * the structural and manual file-hash checks of the leak guard.
 
-Archive members and SQLite text values are scanned (``miml_surfaces``); other binary units are counted under
-``unscanned`` by extension. No allow-region, no diagnostic mode: the gate is PASS or it raises.
+Archive members and SQLite text values are scanned (``miml_surfaces``). R2-P4 (owner decision 2026-12-10): every PDF
+(tree file, archive member, or file embedded in / attached to a PDF) has its text layer, annotation and form text,
+metadata and embedded files extracted with the accepted MuPDF runtime (``ACCEPTED_MUPDF``) in worker processes with a
+per-file wall-clock and memory limit, and scanned with exactly the same checks and thresholds as text units (unit ids
+``<path>#p<N>``, ``<path>#p<N>!annot``, ``<path>#meta``, ``<path>!embedded[<i>]``). A PDF that cannot be extracted
+(unopenable, password-encrypted, repaired, page error, timeout, memory limit, other runtime) is a recorded failure
+that makes the gate UNVERIFIED; there is no exemption list. Pages without a text layer are counted, not OCRed. Other
+binary units are counted under ``unscanned`` (and ``binary_types``) by extension. No allow-region, no diagnostic
+mode: the gate is PASS or it raises. Spec: legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_P4_GATE_PDF_SCAN.md.
 
     python -I miml_release_gate.py --tree DIR [--root STORE] [--pin FILE] [--out REPORT.json]
+                                   [--pdf-workers N] [--pdf-timeout S] [--pdf-worker-mem-mib M]
 
-Exit 0 PASS, 1 FAIL (findings), 2 UNVERIFIED (store, index, manifest, pin or coverage missing or wrong).
-The report holds paths, counts, run lengths and hashes only; never words.
+Exit 0 PASS, 1 FAIL (findings; takes precedence), 2 UNVERIFIED (store, index, manifest, pin or coverage missing or
+wrong; or any PDF extraction failure). The report holds paths, unit ids, counts, run lengths and hashes only; never words.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
+import time
+import unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -33,7 +44,9 @@ import miml_leak_guard as G  # noqa: E402
 import miml_store  # noqa: E402
 import miml_surfaces  # noqa: E402
 
-GATE_VERSION = "miml-release-gate-1"
+GATE_VERSION = "miml-release-gate-2"   # R2-P4: PDF text layers scanned
+
+
 
 
 class GateRefused(Exception):
@@ -42,11 +55,557 @@ class GateRefused(Exception):
         self.code, self.message, self.report = code, message, report
 
 
-def run_gate(tree: Path, *, store_root=None, pin=None, fail_at: int = D.FAIL_AT, restricted_register=None) -> dict:
+# ===================================================================== R2-P4: PDF text layers
+# MuPDF runtime accepted for extraction: the producer-side pin (app/kbuild/mimamsa_kbuild/pdf_completeness.py
+# ACCEPTED_MUPDF; a test asserts the two are equal). Another runtime: every PDF is a RUNTIME_NOT_ACCEPTED failure.
+ACCEPTED_MUPDF = frozenset({("1.26.6", "1.26.11")})
+PDF_WORKERS, PDF_TIMEOUT_S, PDF_WORKER_MEM_MIB = 2, 300.0, 1024
+JOB_MEM_MIB, PARENT_RESERVE_MIB, MAX_PDF_WORKERS = 4096, 1024, 16
+MAX_PDF_NESTING = 3                 # PDF inside PDF inside PDF ...: deeper is NESTING_TOO_DEEP
+PDF_HEADER_WINDOW = 1024            # readers accept %PDF- anywhere in the first 1,024 bytes
+LENIENT_NOT_OPENABLE = ("OPEN_FAILED", "NO_PAGES", "REPAIRED_XREF")
+_POLL_S = 0.2
+
+
+def pdf_kind(name: str, data: bytes) -> str | None:
+    """'pdf', 'lenient' (non-binary text with a later %PDF- header; its bytes are scanned as text anyway) or None."""
+    if name.split("!")[-1].lower().endswith(".pdf") or data[:PDF_HEADER_WINDOW].lstrip(b" \t\r\n\x0c").startswith(b"%PDF-"):
+        return "pdf"
+    if b"%PDF-" in data[:PDF_HEADER_WINDOW]:
+        return "pdf" if miml_surfaces.is_binary(data) else "lenient"
+    return None
+
+
+def _fitz():
+    try:
+        import pymupdf as fitz  # producer-side tool; the importer never uses PyMuPDF (AGPL)
+    except ImportError:
+        try:
+            import fitz  # type: ignore
+        except ImportError:
+            return None
+    return fitz
+
+
+def mupdf_runtime() -> tuple[list | None, str | None]:
+    """([VersionBind, VersionFitz], None) for the accepted runtime, else (runtime or None, failure code)."""
+    fitz = _fitz()
+    if fitz is None:
+        return None, "MUPDF_NOT_AVAILABLE"
+    rt = (getattr(fitz, "VersionBind", None), getattr(fitz, "VersionFitz", None))
+    return list(rt), (None if rt in ACCEPTED_MUPDF else "RUNTIME_NOT_ACCEPTED")
+
+
+class _PdfFail(Exception):
+    def __init__(self, code: str):
+        super().__init__(code)
+        self.code = code
+
+
+def _clean(t: str) -> str:
+    return unicodedata.normalize("NFKC", t).replace("\x00", " ")
+
+
+def extract_pdf(data: bytes, max_embedded: int = miml_surfaces.MAX_MEMBER_BYTES) -> dict:
+    """Text of one PDF (runs in a worker process). Segments are (unit suffix, stream, text); embedded files are
+    (unit suffix, bytes). Raises _PdfFail with a reason code; never returns partial text silently."""
+    fitz = _fitz()
+    if fitz is None:
+        raise _PdfFail("MUPDF_NOT_AVAILABLE")
+    if (getattr(fitz, "VersionBind", None), getattr(fitz, "VersionFitz", None)) not in ACCEPTED_MUPDF:
+        raise _PdfFail("RUNTIME_NOT_ACCEPTED")
+    try:
+        fitz.TOOLS.mupdf_display_errors(False)
+        fitz.TOOLS.mupdf_display_warnings(False)
+    except Exception:  # noqa: BLE001 - display switches are cosmetic
+        pass
+    try:
+        doc = fitz.open(stream=data, filetype="pdf")
+    except Exception:  # noqa: BLE001
+        raise _PdfFail("OPEN_FAILED") from None
+    try:
+        if doc.needs_pass:
+            raise _PdfFail("ENCRYPTED_NEEDS_PASSWORD")
+        if doc.is_repaired:
+            raise _PdfFail("REPAIRED_XREF")
+        if doc.page_count < 1:
+            raise _PdfFail("NO_PAGES")
+        out = {"pages": doc.page_count, "segments": [], "embedded": [], "no_text_pages": 0, "no_text_pages_with_images": 0,
+               "encrypted_open_without_password": bool((doc.metadata or {}).get("encryption"))}
+        # MediaBox clipping OFF and an infinite clip: get_text otherwise drops text placed outside the page (a
+        # PyMuPDF default); ligatures are expanded (no TEXT_PRESERVE_LIGATURES)
+        flags, everywhere = fitz.TEXT_PRESERVE_WHITESPACE, fitz.INFINITE_RECT()
+        for i in range(doc.page_count):
+            n = i + 1
+            try:
+                page = doc.load_page(i)
+                for x in page.get_contents():
+                    if doc.xref_stream(x) is None:
+                        raise _PdfFail("PAGE_CONTENT_UNREADABLE")
+                text = _clean(page.get_text("text", flags=flags, clip=everywhere))
+                images = bool(page.get_images())
+            except _PdfFail:
+                raise
+            except Exception:  # noqa: BLE001
+                raise _PdfFail("PAGE_LOAD_ERROR") from None
+            if text.strip():
+                out["segments"].append((f"#p{n}", "text", text))
+            else:
+                out["no_text_pages"] += 1
+                out["no_text_pages_with_images"] += images
+            parts: list[str] = []
+            try:
+                for j, a in enumerate(page.annots() or ()):
+                    info = a.info or {}
+                    parts += [info.get(k) or "" for k in ("title", "subject", "content")]
+                    if a.type[0] == fitz.PDF_ANNOT_FILE_ATTACHMENT:
+                        fi = a.file_info or {}
+                        if max(fi.get("size") or 0, fi.get("length") or 0) > max_embedded:
+                            raise _PdfFail("EMBEDDED_TOO_LARGE")
+                        parts.append(fi.get("description") or "")
+                        out["embedded"].append((f"#p{n}!attachment[{j}]", a.get_file()))
+                for w in page.widgets() or ():
+                    parts += [str(w.field_value or ""), w.field_label or "", " ".join(str(c) for c in (w.choice_values or []))]
+            except _PdfFail:
+                raise
+            except Exception:  # noqa: BLE001
+                raise _PdfFail("ANNOTATION_EXTRACT_ERROR") from None
+            at = _clean("\n".join(x for x in parts if x))
+            if at.strip():
+                out["segments"].append((f"#p{n}!annot", "annot", at))
+        meta: list[str] = []
+        try:
+            meta += [str(v) for k, v in sorted((doc.metadata or {}).items()) if v and k not in ("format", "encryption")]
+            meta.append(doc.get_xml_metadata() or "")
+            meta += [str(t[1]) for t in doc.get_toc(simple=True)]
+            for k in range(doc.embfile_count()):
+                info = doc.embfile_info(k)
+                if max(info.get("size") or 0, info.get("length") or 0) > max_embedded:
+                    raise _PdfFail("EMBEDDED_TOO_LARGE")
+                meta.append(info.get("description") or "")
+                out["embedded"].append((f"!embedded[{k}]", doc.embfile_get(k)))
+        except _PdfFail:
+            raise
+        except Exception:  # noqa: BLE001
+            raise _PdfFail("EMBEDDED_EXTRACT_ERROR") from None
+        mt = _clean("\n".join(x for x in meta if x))
+        if mt.strip():
+            out["segments"].append(("#meta", "meta", mt))
+        if doc.is_repaired:                                   # repair can be triggered lazily by a page load
+            raise _PdfFail("REPAIRED_XREF")
+        return out
+    finally:
+        doc.close()
+
+
+def _peak_rss() -> int | None:
+    try:
+        import psutil
+        mi = psutil.Process().memory_info()
+        return int(getattr(mi, "peak_wset", 0) or mi.rss)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _pdf_worker(conn) -> None:
+    """Worker process loop: (job id, path or None, bytes or None) -> (job id, result or {"failure": code})."""
+    while True:
+        try:
+            msg = conn.recv()
+        except (EOFError, OSError):
+            return
+        if msg is None:
+            return
+        jid, path, data = msg
+        sha = None
+        try:
+            if data is None:
+                data = Path(path).read_bytes()
+            sha = hashlib.sha256(data).hexdigest()
+            res = extract_pdf(data)
+        except _PdfFail as exc:
+            res = {"failure": exc.code}
+        except MemoryError:
+            res = {"failure": "MEMORY_LIMIT"}
+        except OSError:
+            res = {"failure": "UNREADABLE"}
+        except Exception:  # noqa: BLE001
+            res = {"failure": "EXTRACT_ERROR"}
+        res["sha256"], res["peak_rss"] = sha, _peak_rss()
+        data = None
+        conn.send((jid, res))
+
+
+class _PdfPool:
+    """Spawned worker processes; one job per worker at a time, each with a wall-clock limit and a sampled RSS limit.
+    A worker over a limit is killed and replaced; its job becomes a failure (TIMEOUT / MEMORY_LIMIT / WORKER_CRASHED)."""
+
+    def __init__(self, workers: int, timeout_s: float, mem_mib: int, on_done):
+        import collections
+        import multiprocessing
+        import psutil  # pinned in requirements.txt; its absence is RESOURCE_GUARD_UNAVAILABLE (caller)
+        self.psutil, self.ctx = psutil, multiprocessing.get_context("spawn")
+        self.slots: list[dict | None] = [None] * workers
+        self.pending = collections.deque()
+        self.timeout_s, self.limit, self.on_done = timeout_s, mem_mib * 1024 * 1024, on_done
+        self.stats = {"jobs": 0, "max_job_s": 0.0, "sum_job_s": 0.0, "peak_worker_rss_bytes": 0, "workers_started": 0}
+        self._next = 0
+
+    def _spawn(self) -> dict:
+        a, b = self.ctx.Pipe(duplex=True)
+        proc = self.ctx.Process(target=_pdf_worker, args=(b,), daemon=True)
+        proc.start()
+        b.close()
+        self.stats["workers_started"] += 1
+        return {"proc": proc, "conn": a, "ps": self.psutil.Process(proc.pid), "job": None, "t0": 0.0}
+
+    def add(self, job: dict) -> None:
+        self.pending.append(job)
+
+    def submit(self, job: dict) -> None:
+        self.add(job)
+        while len(self.pending) > 2 * len(self.slots):
+            self.pump()
+
+    def _kill(self, i: int) -> None:
+        s = self.slots[i]
+        self.slots[i] = None
+        try:
+            s["proc"].kill()
+            s["proc"].join(10)
+        finally:
+            s["conn"].close()
+
+    def _finish(self, s: dict, res: dict) -> None:
+        job, dt = s["job"], time.monotonic() - s["t0"]
+        s["job"] = None
+        self.stats["jobs"] += 1
+        self.stats["max_job_s"] = max(self.stats["max_job_s"], dt)
+        self.stats["sum_job_s"] += dt
+        if res.get("peak_rss"):
+            self.stats["peak_worker_rss_bytes"] = max(self.stats["peak_worker_rss_bytes"], res["peak_rss"])
+        self.on_done(job, res)
+
+    def _dispatch(self) -> None:
+        for i in range(len(self.slots)):
+            if not self.pending:
+                return
+            s = self.slots[i]
+            if s is not None and s["job"] is not None:
+                continue
+            if s is None or not s["proc"].is_alive():
+                if s is not None:
+                    self._kill(i)
+                s = self.slots[i] = self._spawn()
+            job = self.pending.popleft()
+            self._next += 1
+            s["job"], s["t0"] = job, time.monotonic()
+            try:
+                s["conn"].send((self._next, job["path"], job["data"]))
+            except (OSError, ValueError):
+                self._kill(i)
+                self._finish(s, {"failure": "WORKER_CRASHED"})
+
+    def busy(self) -> bool:
+        return bool(self.pending) or any(s is not None and s["job"] is not None for s in self.slots)
+
+    def pump(self) -> None:
+        from multiprocessing.connection import wait
+        self._dispatch()
+        busy = [i for i, s in enumerate(self.slots) if s is not None and s["job"] is not None]
+        if not busy:
+            return
+        ready = wait([self.slots[i]["conn"] for i in busy], timeout=_POLL_S)
+        for i in busy:
+            s = self.slots[i]
+            if s["conn"] in ready:
+                try:
+                    _, res = s["conn"].recv()
+                except (EOFError, OSError):
+                    self._kill(i)
+                    res = {"failure": "WORKER_CRASHED"}
+                self._finish(s, res)
+        now = time.monotonic()
+        for i in busy:
+            s = self.slots[i]
+            if s is None or s["job"] is None:
+                continue
+            if now - s["t0"] > self.timeout_s:
+                self._kill(i)
+                self._finish(s, {"failure": "TIMEOUT"})
+                continue
+            try:
+                rss = s["ps"].memory_info().rss
+            except self.psutil.Error:
+                continue                                   # exited: the pipe reports it on the next pump
+            self.stats["peak_worker_rss_bytes"] = max(self.stats["peak_worker_rss_bytes"], rss)
+            if rss > self.limit:
+                self._kill(i)
+                self._finish(s, {"failure": "MEMORY_LIMIT"})
+
+    def drain(self) -> None:
+        while self.busy():
+            self.pump()
+
+    def close(self) -> None:
+        for i, s in enumerate(self.slots):
+            if s is None:
+                continue
+            try:
+                s["conn"].send(None)
+                s["proc"].join(10)
+            except (OSError, ValueError):
+                pass
+            if s["proc"].is_alive():
+                self._kill(i)
+            else:
+                s["conn"].close()
+            self.slots[i] = None
+
+
+class _Scanner:
+    """Walks the release tree; text units as before, PDF units through the worker pool (R2-P4)."""
+
+    def __init__(self, *, grams, key9, fps, key12, n12, manual_hashes, workers, timeout_s, mem_mib):
+        self.grams, self.key9, self.fps, self.key12, self.n12 = grams, key9, fps, key12, n12
+        self.manual_hashes = manual_hashes
+        self.workers, self.timeout_s, self.mem_mib = workers, timeout_s, mem_mib
+        self.findings: list[dict] = []
+        self.runs: list[dict] = []
+        self.units = 0
+        self.unscanned: dict = {}
+        self.pool: _PdfPool | None = None
+        self.runtime, self.runtime_error, self.runtime_checked = None, None, False
+        self.in_callback = False
+        self.pdf_sha: dict[str, str] = {}
+        self.pdf_fp: dict[str, set] = {}
+        self.failures: list[dict] = []
+        self.c = dict.fromkeys(("units", "lenient_candidates", "lenient_not_openable", "extracted", "pages",
+                                "page_units_with_text", "no_text_layer_pages", "no_text_layer_pages_with_images",
+                                "no_text_layer_files", "annotation_units", "meta_units", "embedded_files",
+                                "encrypted_open_without_password"), 0)
+
+    # ------------------------------------------------------------- text units (unchanged checks)
+    def raw(self, name: str, data: bytes, count_binary: bool = True) -> None:
+        self.units += 1
+        self.findings += [f.__dict__ for f in G.scan_unit(name, data, fps=self.fps, key=self.key12, n=self.n12,
+                                                          manual_hashes=self.manual_hashes,
+                                                          unscanned=self.unscanned if count_binary else None)]
+        if not miml_surfaces.is_binary(data):
+            r = D.scan_text(name, data.decode("utf-8", errors="replace"), self.grams, self.key9)
+            if r:
+                self.runs.append(r)
+
+    def unit(self, name: str, data: bytes, depth: int) -> None:
+        k = pdf_kind(name, data[:8192])
+        self.raw(name, data, count_binary=k is None)
+        if k:
+            self.pdf(name, None, data, k, depth, hash_checked=True)
+
+    def file(self, p: Path, rel: str) -> None:
+        with p.open("rb") as fh:
+            top = pdf_kind(rel, fh.read(8192))
+        yielded = False
+        for name, data in miml_surfaces.expand_path(p, rel, self.unscanned):
+            if name == rel and top:
+                yielded = True
+                self.raw(name, data, count_binary=False)
+                self.pdf(rel, p, None, top, 0, hash_checked=True)
+            else:
+                self.unit(name, data, 0)
+        if top and not yielded:      # too large for the in-memory expanders: the worker reads it and its hash is checked
+            self.pdf(rel, p, None, top, 0, hash_checked=False)
+
+    # ------------------------------------------------------------- PDF units
+    def fail(self, unit: str, code: str, kind: str) -> None:
+        if kind == "lenient" and code in LENIENT_NOT_OPENABLE:
+            self.c["lenient_not_openable"] += 1
+        else:
+            self.failures.append({"unit": unit, "reason": code})
+
+    def pdf(self, unit: str, path: Path | None, data: bytes | None, kind: str, depth: int, *, hash_checked: bool) -> None:
+        self.c["units"] += 1
+        self.c["lenient_candidates"] += kind == "lenient"
+        if depth > MAX_PDF_NESTING:
+            return self.fail(unit, "NESTING_TOO_DEEP", kind)
+        if not self.runtime_checked:
+            self.runtime_checked = True
+            self.runtime, self.runtime_error = mupdf_runtime()
+            if self.runtime_error is None:
+                try:
+                    self.pool = _PdfPool(self.workers, self.timeout_s, self.mem_mib, self.done)
+                except ImportError:
+                    self.runtime_error = "RESOURCE_GUARD_UNAVAILABLE"
+        if self.runtime_error:
+            return self.fail(unit, self.runtime_error, kind)
+        job = {"unit": unit, "path": str(path) if path is not None else None, "data": data, "kind": kind,
+               "depth": depth, "hash_checked": hash_checked}
+        (self.pool.add if self.in_callback else self.pool.submit)(job)
+
+    def done(self, job: dict, res: dict) -> None:
+        self.in_callback = True
+        try:
+            self._done(job, res)
+        finally:
+            self.in_callback = False
+
+    def _done(self, job: dict, res: dict) -> None:
+        unit = job["unit"]
+        if "failure" in res:
+            return self.fail(unit, res["failure"], job["kind"])
+        self.c["extracted"] += 1
+        self.pdf_sha[unit] = res["sha256"]
+        if not job["hash_checked"] and res["sha256"] in self.manual_hashes:
+            self.findings.append({"path": unit, "line": 1, "check": "MANUAL_FILE_COPY",
+                                  "detail": "bytes match a manual original or derived rendition"})
+        self.c["pages"] += res["pages"]
+        self.c["no_text_layer_pages"] += res["no_text_pages"]
+        self.c["no_text_layer_pages_with_images"] += res["no_text_pages_with_images"]
+        self.c["no_text_layer_files"] += res["no_text_pages"] == res["pages"]
+        self.c["encrypted_open_without_password"] += res["encrypted_open_without_password"]
+        streams: dict[str, list] = {"text": [], "annot": [], "meta": []}
+        for suffix, stream, text in res["segments"]:
+            streams[stream].append((unit + suffix, text))
+        self.c["page_units_with_text"] += len(streams["text"])
+        self.c["annotation_units"] += len(streams["annot"])
+        self.c["meta_units"] += len(streams["meta"])
+        shingle = False
+        for stream, segs in streams.items():
+            shingle |= self.stream(unit, stream, segs)
+        if shingle:
+            self.pdf_fp[unit] = set().union(*(self.matched(t) for segs in streams.values() for _, t in segs))
+        for suffix, edata in res["embedded"]:
+            self.c["embedded_files"] += 1
+            for n2, d2 in miml_surfaces.expand(unit + suffix, edata, 0, self.unscanned):
+                self.unit(n2, d2, job["depth"] + 1)
+
+    def stream(self, unit: str, stream: str, segs: list) -> bool:
+        """One PDF stream (page text, annotation/form text or metadata) scanned as ONE text, so nothing is lost at a
+        page break; findings are mapped back to the unit (page) and line they start in."""
+        lines, owners = [], []
+        for uid, text in segs:
+            for i, ln in enumerate(text.splitlines(), 1):
+                lines.append(ln)
+                owners.append((uid, i))
+        if not lines:
+            return False
+        text, sname = "\n".join(lines), f"{unit}#{stream}"
+
+        def where(line: int) -> tuple[str, int]:
+            return owners[line - 1] if 1 <= line <= len(owners) else (sname, line)
+
+        found = False
+        for f in G.scan_unit(sname, text.encode("utf-8"), fps=self.fps, key=self.key12, n=self.n12,
+                             manual_hashes=self.manual_hashes, unscanned=None):
+            uid, ln = where(f.line)
+            self.findings.append({"path": uid, "line": ln, "check": f.check, "detail": f.detail})
+            found |= f.check == "MANUAL_SHINGLE"
+        r = D.scan_text(sname, text, self.grams, self.key9)
+        if r:
+            toks, tl = G._tokens_with_lines(text)
+            pos = [i for i in range(len(toks) - D.N + 1) if D.gram_key(self.key9, toks, i) in self.grams]
+            s, e = max(D.runs(pos), key=lambda x: x[1] - x[0])
+            a, b = where(tl[s])[0], where(tl[e - 1])[0]
+            r["path"] = a if a == b else f"{a}..{b[len(unit):]}"
+            self.runs.append(r)
+        return found
+
+    def matched(self, text: str) -> set:
+        toks, _ = G._tokens_with_lines(text)
+        n = self.n12
+        return {f for f in (G._fp(self.key12, toks[i:i + n]) for i in range(len(toks) - n + 1)) if f in self.fps}
+
+    def finish(self) -> None:
+        if self.pool is not None:
+            try:
+                self.pool.drain()
+            finally:
+                self.pool.close()
+
+    # ------------------------------------------------------------- original vs derived (spec S7)
+    def discrepancy(self, root: Path, files: list[Path]) -> dict:
+        from collections import defaultdict
+        rroot = root.resolve()
+        der_by_sha, der_by_doc, alt = defaultdict(set), defaultdict(set), defaultdict(set)
+        unparsed = 0
+        for p in files:
+            if p.name not in ("derived_text.jsonl", "documents.jsonl"):
+                continue
+            base = p.parent.parent if p.parent.name == "data" else p.parent
+            try:
+                lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
+            except OSError:
+                continue
+            for line in lines:
+                if not line.strip():
+                    continue
+                try:
+                    r = json.loads(line)
+                except ValueError:
+                    unparsed += 1
+                    continue
+                if not isinstance(r, dict):
+                    continue
+                if p.name == "derived_text.jsonl" and isinstance(r.get("text_path"), str):
+                    tp = (base / r["text_path"]).resolve()
+                    if isinstance(r.get("source_copy_sha256"), str):
+                        der_by_sha[r["source_copy_sha256"]].add(tp)
+                    if isinstance(r.get("doc_id"), str):
+                        der_by_doc[r["doc_id"]].add(tp)
+                elif p.name == "documents.jsonl" and isinstance(r.get("doc_id"), str):
+                    for s in r.get("alternate_copy_sha256") or []:
+                        if isinstance(s, str):
+                            alt[s].add(r["doc_id"])
+        shingle_paths = {f["path"] for f in self.findings if f["check"] == "MANUAL_SHINGLE"}
+        out = {"bundle_records_unparsed": unparsed, "pdfs_with_derived_text": 0, "derived_text_missing": [],
+               "derived_text_outside_tree": 0,
+               "only_in_pdf_layer": {"pdfs": 0, "fingerprints": 0, "units": []},
+               "only_in_derived_text": {"pdfs": 0, "fingerprints": 0, "units": []}}
+        for unit, sha in sorted(self.pdf_sha.items()):
+            texts = set(der_by_sha.get(sha, ()))
+            for d in alt.get(sha, ()):
+                texts |= der_by_doc.get(d, set())
+            if not texts:
+                continue
+            out["pdfs_with_derived_text"] += 1
+            pset, dset, drefs = self.pdf_fp.get(unit, set()), set(), []
+            for tp in sorted(texts):
+                try:
+                    rel = tp.relative_to(rroot).as_posix()
+                except ValueError:
+                    out["derived_text_outside_tree"] += 1
+                    continue
+                drefs.append(rel)
+                if not tp.is_file():
+                    out["derived_text_missing"].append(f"{unit} -> {rel}")
+                elif rel in shingle_paths:
+                    dset |= self.matched(tp.read_bytes().decode("utf-8", errors="replace"))
+            if pset - dset:
+                o = out["only_in_pdf_layer"]
+                o["pdfs"] += 1
+                o["fingerprints"] += len(pset - dset)
+                o["units"].append(f"{unit} (derived: {', '.join(drefs)})")
+            if dset - pset:
+                o = out["only_in_derived_text"]
+                o["pdfs"] += 1
+                o["fingerprints"] += len(dset - pset)
+                o["units"].append(f"{', '.join(drefs)} (pdf: {unit})")
+        return out
+
+
+def run_gate(tree: Path, *, store_root=None, pin=None, fail_at: int = D.FAIL_AT, restricted_register=None,
+             pdf_workers: int = PDF_WORKERS, pdf_timeout_s: float = PDF_TIMEOUT_S,
+             pdf_worker_mem_mib: int = PDF_WORKER_MEM_MIB, measure: bool = False) -> dict:
     """Return the PASS report, or raise GateRefused (code MIML_GATE_UNVERIFIED / MIML_GATE_FAILED)."""
     store_root = store_root or os.environ.get(miml_store.STORE_ENV)
     if fail_at > D.FAIL_AT:
         raise ValueError(f"the release gate threshold cannot exceed {D.FAIL_AT} words")
+    if not (1 <= pdf_workers <= MAX_PDF_WORKERS) or pdf_timeout_s <= 0 or pdf_worker_mem_mib < 1:
+        raise ValueError("PDF workers must be 1..16, the per-file timeout and the memory limit positive")
+    if pdf_workers * pdf_worker_mem_mib > JOB_MEM_MIB - PARENT_RESERVE_MIB:
+        raise ValueError(f"PDF workers x memory limit must stay within {JOB_MEM_MIB - PARENT_RESERVE_MIB} MiB "
+                         f"(a {JOB_MEM_MIB} MiB job less {PARENT_RESERVE_MIB} MiB for the gate process)")
+    t0 = time.monotonic()
     report = {"gate_version": GATE_VERSION, "tree": Path(tree).name, "fail_at_words": fail_at}
     verified = {}
     for art in ("disclosure_index", "fingerprints"):
@@ -60,38 +619,51 @@ def run_gate(tree: Path, *, store_root=None, pin=None, fail_at: int = D.FAIL_AT,
         report["gate"] = "UNVERIFIED"
         first = report[sorted(bad)[0]]
         raise GateRefused("MIML_GATE_UNVERIFIED", f"{sorted(bad)[0]}: {first['code']}: {first['message']}", report)
-    grams, key9 = D.grams_of(verified["disclosure_index"]["parsed"]), verified["disclosure_index"]["key"]
-    fps, key12 = set(verified["fingerprints"]["parsed"]["fingerprints"]), verified["fingerprints"]["key"]
-    n12 = int(verified["fingerprints"]["parsed"]["n"])
-    manual_hashes = G.known_manual_hashes()
-    unscanned: dict = {}
-    findings, runs, units = [], [], 0
+    sc = _Scanner(grams=D.grams_of(verified["disclosure_index"]["parsed"]), key9=verified["disclosure_index"]["key"],
+                  fps=set(verified["fingerprints"]["parsed"]["fingerprints"]), key12=verified["fingerprints"]["key"],
+                  n12=int(verified["fingerprints"]["parsed"]["n"]), manual_hashes=G.known_manual_hashes(),
+                  workers=pdf_workers, timeout_s=pdf_timeout_s, mem_mib=pdf_worker_mem_mib)
     root = Path(tree)
     files = sorted(p for p in root.rglob("*") if p.is_file())
-    for p in files:
-        rel = p.relative_to(root).as_posix()
-        try:
-            for name, data in miml_surfaces.expand_path(p, rel, unscanned):
-                units += 1
-                findings += [f.__dict__ for f in G.scan_unit(name, data, fps=fps, key=key12, n=n12,
-                                                             manual_hashes=manual_hashes, unscanned=unscanned)]
-                if not miml_surfaces.is_binary(data):
-                    r = D.scan_text(name, data.decode("utf-8", errors="replace"), grams, key9)
-                    if r:
-                        runs.append(r)
-        except OSError:
-            findings.append({"path": rel, "line": 1, "check": "NOT_SCANNED_UNREADABLE", "detail": "file could not be read"})
+    try:
+        for p in files:
+            rel = p.relative_to(root).as_posix()
+            try:
+                sc.file(p, rel)
+            except OSError:
+                sc.findings.append({"path": rel, "line": 1, "check": "NOT_SCANNED_UNREADABLE", "detail": "file could not be read"})
+    finally:
+        sc.finish()
+    findings, runs, unscanned = sc.findings, sc.runs, sc.unscanned
     failing9 = [r for r in runs if r["longest_run"] >= fail_at]
     for r in failing9:
         findings.append({"path": r["path"], "line": 0, "check": "MANUAL_PASSAGE_9GRAM",
                          "detail": f"run of {r['longest_run']} words (hashes {','.join(r['run_hashes'][:3])})"})
-    report.update({"files": len(files), "units_scanned": units, "unscanned": unscanned,
+    failures = sorted(sc.failures, key=lambda f: (f["unit"], f["reason"]))
+    pdf = {"runtime": sc.runtime, "accepted_runtimes": sorted(list(r) for r in ACCEPTED_MUPDF), **sc.c,
+           "failures": failures,
+           "failures_by_reason": {k: sum(1 for f in failures if f["reason"] == k) for k in sorted({f["reason"] for f in failures})},
+           "discrepancy": sc.discrepancy(root, files),
+           "limits": {"workers": pdf_workers, "per_file_timeout_s": pdf_timeout_s, "worker_memory_mib": pdf_worker_mem_mib,
+                      "job_memory_mib": JOB_MEM_MIB, "max_nesting": MAX_PDF_NESTING}}
+    if measure:   # timings are not part of the deterministic report unless asked for
+        st = dict(sc.pool.stats) if sc.pool is not None else {}
+        st["wall_s"] = round(time.monotonic() - t0, 3)
+        st["gate_process_peak_rss_bytes"] = _peak_rss()
+        pdf["measured"] = st
+    report.update({"files": len(files), "units_scanned": sc.units, "unscanned": unscanned,
+                   "binary_types": {k[len("binary"):]: v for k, v in sorted(unscanned.items()) if k.startswith("binary")},
+                   "pdf": pdf,
                    "findings": sorted(findings, key=lambda f: (f["path"], f["line"], f["check"])),
                    "diagnostic": {"units_with_9gram_runs": len(runs),
                                   "by_class": {c: sum(1 for r in runs if r["class"] == c) for c in ("SHORT", "SENTENCE", "PASSAGE")}}})
     if findings:
         report["gate"] = "FAIL"
         raise GateRefused("MIML_GATE_FAILED", f"{len(findings)} manual-disclosure finding(s) in the release tree", report)
+    if failures:
+        report["gate"] = "UNVERIFIED"
+        raise GateRefused("MIML_GATE_UNVERIFIED", f"{len(failures)} PDF unit(s) could not be extracted and scanned "
+                          f"({', '.join(f'{k} {v}' for k, v in pdf['failures_by_reason'].items())})", report)
     report["gate"] = "PASS"
     return report
 
@@ -102,15 +674,22 @@ def main(argv=None) -> int:
     ap.add_argument("--root", help=f"private store root (or env {miml_store.STORE_ENV})")
     ap.add_argument("--pin", type=Path)
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--pdf-workers", type=int, default=PDF_WORKERS)
+    ap.add_argument("--pdf-timeout", type=float, default=PDF_TIMEOUT_S, help="wall-clock seconds per PDF")
+    ap.add_argument("--pdf-worker-mem-mib", type=int, default=PDF_WORKER_MEM_MIB)
+    ap.add_argument("--measure", action="store_true", help="add timings and peak memory to the report")
     a = ap.parse_args(argv)
     try:
-        rep, rc = run_gate(a.tree, store_root=a.root, pin=a.pin), 0
+        rep, rc = run_gate(a.tree, store_root=a.root, pin=a.pin, pdf_workers=a.pdf_workers, pdf_timeout_s=a.pdf_timeout,
+                           pdf_worker_mem_mib=a.pdf_worker_mem_mib, measure=a.measure), 0
     except GateRefused as exc:
         rep, rc = exc.report, (2 if exc.code == "MIML_GATE_UNVERIFIED" else 1)
     if a.out:
         a.out.write_text(json.dumps(rep, indent=1) + "\n", encoding="utf-8")
+    pdf = rep.get("pdf") or {}
     print(json.dumps({k: rep.get(k) for k in ("gate", "files", "units_scanned", "unscanned")} |
-                     {"findings": len(rep.get("findings", []))}))
+                     {"findings": len(rep.get("findings", [])), "pdf_units": pdf.get("units"),
+                      "pdf_failures": len(pdf.get("failures", []))}))
     return rc
 
 
