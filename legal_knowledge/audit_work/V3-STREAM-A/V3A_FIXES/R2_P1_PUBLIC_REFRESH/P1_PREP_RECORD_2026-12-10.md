@@ -172,3 +172,39 @@ The 7 ACQ4 texts are byte-identical to the corpus-text rows the B3 set held. Aga
 Counts: `P1_DRYRUN_COUNTS_r2_ACQ4_2026-12-10.json`.
 
 The rebuild has **not** been run. It waits for the aftrbghy decision and for free RAM of at least 6 GiB.
+
+## Addendum r3 (same day): `aftrbghy.nic.in` allow-listed
+
+The owner confirmed in this session's chat on 2026-12-10 that the official AFT Principal Bench site links `aftrbghy.nic.in` as the Regional Bench Guwahati. The owner saw this in a browser; there is no machine-retrieved copy.
+
+Commit `ddbcc74c` adds only that host to the `aft` source's `allowed_hosts`. The `aft` source itself stays disabled.
+
+| Check | Result |
+| --- | --- |
+| `check_config` | no errors |
+| `tests/test_crawler_security.py` | 11 passed |
+| `tests/test_crawler_foundation.py` | cannot import `bs4` in the venv used here. This is an existing environment gap; no package was installed. |
+
+**Candidate r3**
+
+| Measure | Value |
+| --- | --- |
+| Rows | 8,488 |
+| Corpus-text rows added | 1,132, of which 682 are from `aftrbghy.nic.in` |
+| Documented-copy rows | 17 |
+| Rows dropped | 10 |
+| TSV sha256 | `c90a18fe…` |
+| Reconcile on the candidate | **PASS**: eligible 5,445; missing, stale, obsolete and unresolved 0 |
+| Ineligible | C5 undocumented 31, access marking 3, host 1 (`www.cdaguwahati.gov.in`) |
+
+**Additive mkr2c prediction**
+
+| Measure | Value |
+| --- | --- |
+| Residue fingerprints subtracted | 1,162 |
+| 9-grams subtracted | 1,140 |
+| Still failing (upper bound) | **none: A1 0, A2 0** |
+
+The rebuild has **not** been run. Free RAM measured at 5.39 GiB, below the 6 GiB start floor.
+
+Counts: `P1_DRYRUN_COUNTS_r3_AFTGUW_2026-12-10.json`.

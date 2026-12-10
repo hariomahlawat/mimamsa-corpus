@@ -1,0 +1,88 @@
+{
+ "addendum": "r3: aftrbghy.nic.in allow-listed (commit ddbcc74c, owner confirmation in session 2026-12-10)",
+ "date": "2026-12-10",
+ "free_ram_gib_at_check": 5.39,
+ "mkr2c_units_still_failing": [],
+ "prediction_mkr2c_additive_only": {
+  "index_9grams_subtracted": 1140,
+  "mkr2c_findings_before_by_subclass": {
+   "A1_OFFICIAL_SOURCE_AFTER_INVENTORY": 78,
+   "A2_UNDOCUMENTED_C5_OFFICIAL_COPY": 33,
+   "A3_VERIFIED_QUOTATION_WORDING_VARIANT": 3,
+   "UNDETERMINED_PARTIAL_ALIGNMENT": 1
+  },
+  "mkr2c_findings_still_failing_by_subclass_upper_bound": {},
+  "new_texts": 1149,
+  "public_inputs": 0,
+  "residue_12gram_fps_subtracted": 1162
+ },
+ "reconcile_candidate": {
+  "corpus_tree_sha256": "6c50fe77b9257060372bca6c9d14c68d197aac2443f5c3afd44ed3397da3dbeb",
+  "counts": {
+   "corpus_texts": 5481,
+   "eligible": 5445,
+   "ineligible": {
+    "access_marking": 3,
+    "c5_provenance_undocumented": 31,
+    "host_not_allow_listed": 1
+   },
+   "inventory_corpus_text_docs": 5445,
+   "inventory_rows": 8488,
+   "missing": 0,
+   "not_in_scope": 3043,
+   "obsolete": {
+    "now_ineligible": 0,
+    "superseded_version": 0,
+    "withdrawn": 0
+   },
+   "restricted": 1,
+   "restricted_in_inventory": 0,
+   "stale": 0,
+   "unresolved": {}
+  },
+  "inventory_source": "CANDIDATE_TSV",
+  "missing": [],
+  "obsolete": {
+   "now_ineligible": [],
+   "superseded_version": [],
+   "withdrawn": []
+  },
+  "provenance_register_revisions": {
+   "c5_source_copy_register": "415c85f4a2434dfbdd9e0ea0c35a3c0abbb9d64b9481c8b043c8256d145ff73b",
+   "restricted_register": "fc7ea07e62e7e41f348639973f19187540593e7b3237933758f64e865b95b2b6",
+   "sources_yaml": "71aa0cfc8b11fcedd47ea2b044bb420642610437bfb072cabf9f5b62d8be5765"
+  },
+  "restricted_in_inventory": [],
+  "result": "PASS",
+  "stale": [],
+  "unresolved": {}
+ },
+ "refresh_candidate": {
+  "base_corpus_text_rows": 4323,
+  "base_corpus_text_rows_dropped": 10,
+  "base_corpus_text_rows_kept": 4313,
+  "base_rows": 7349,
+  "base_tsv_sha256": "cdabad60439f8499cd668d9f8ac3c61224d3ae9b0578181691e2bd63afa4d261",
+  "documented_copies_commit": "29148aa3",
+  "documented_copies_sha256": {
+   "R2_ACQ3/RESULTS_ACQ3.csv": "498785249e04b85fc74aa3f9d04e7bb864ec5f6e20691bdfe6af6c11e70c9327",
+   "R2_ACQ4/RESULTS_ACQ4.csv": "0dea56a168ab73db9cae8889baa81d79779db03af2c10890839220c75e781362"
+  },
+  "documented_copy_rows": 17,
+  "dry_run": false,
+  "kept_not_in_scope_rows": 3026,
+  "new_bytes": 9890519,
+  "new_corpus_text_rows": 1132,
+  "new_rows_by_host": {
+   "aftrbghy.nic.in": 682,
+   "archive.org": 3,
+   "egazette.gov.in": 17,
+   "indiacode.gov.in": 1,
+   "indian-high-court-judgments.s3.ap-south-1.amazonaws.com": 417,
+   "indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com": 12
+  },
+  "revision": "2a9eeef413b85f845af8b34748a2db59d4754906",
+  "total_rows": 8488,
+  "tsv_sha256": "c90a18fe28704234995d5fd1d8b15290071f013205478f6cfe65d3e93438b310"
+ }
+}
