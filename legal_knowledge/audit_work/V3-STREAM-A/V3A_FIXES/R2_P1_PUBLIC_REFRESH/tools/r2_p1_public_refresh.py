@@ -9,6 +9,14 @@ byte-identical values, same order), then one corpus-text row per eligible text a
     gets class HELD_CORPUS_TEXT_REFRESHED with provenance {hf_repo, hf_revision, corpus_path, raw_sha256, source_host}.
 Base corpus-text rows for documents that are withdrawn, now ineligible or superseded are dropped (counted).
 
+``--documented-copies RESULTS.csv --documented-copies-commit <sha>`` (owner decision 2026-12-10, R2-ACQ3: internal
+subtraction only, not a reuse determination) adds one row per documented official copy that is byte-identical to the
+corpus raw file: official_sha256 == release_sha256 == the revision's metadata sha256, byte_identical_to_release True,
+https official_url on an allowed host. The row's text is the corpus text derived from those same bytes, written to
+<PUBLIC_REFRESH>/documented_copy_text/<doc_id>.txt (outside the corpus-text scope of the reconcile, which still reports
+the corpus record itself as c5_provenance_undocumented), class R2_ACQ3_DOCUMENTED_OFFICIAL_COPY_TEXT. Any row failing a
+check stops the run.
+
     python -I r2_p1_public_refresh.py --repo <REPO> --cache <CACHE> [--extra-blobs DIR] --base-tsv <TSV>
         --out <PUBLIC_REFRESH_DIR> --tsv-out <TSV_OUT> --report <JSON> [--dry-run]
 """
@@ -30,6 +38,45 @@ ROOT = "PUBLIC_REFRESH"
 FIELDS = ["class", "path", "sha256", "bytes", "provenance"]
 
 
+DOC_CLASS = "R2_ACQ3_DOCUMENTED_OFFICIAL_COPY_TEXT"
+
+
+def documented_copy_rows(a, R, out: Path) -> list[dict]:
+    E = R.E
+    if not a.documented_copies_commit:
+        raise SystemExit("--documented-copies needs --documented-copies-commit")
+    basis = E.load_basis(Path(a.repo))
+    rev = R.Revision(Path(a.cache), REV, R.DEFAULT_REPO_ID, [Path(x) for x in a.extra_blobs])
+    rows = []
+    for r in csv.DictReader(io.StringIO(Path(a.documented_copies).read_bytes().decode("utf-8"))):
+        doc, sha = r["doc_id"], r["official_sha256"].lower()
+        meta = json.loads(rev.read(f"data/meta/{doc}.json").decode("utf-8"))
+        u = urlparse(r["official_url"])
+        checks = {"byte_identical": r["byte_identical_to_release"] == "True", "sha_equal": sha == r["release_sha256"].lower()
+                  == (meta.get("sha256") or "").lower(), "https_allowed_host": u.scheme == "https" and u.hostname in basis["hosts"],
+                  "not_restricted": not E.is_restricted(doc, None, meta, basis), "retrieved_at": bool(r["official_retrieved_at"])}
+        if not all(checks.values()):
+            raise SystemExit(f"documented copy row fails {sorted(k for k, v in checks.items() if not v)}: {doc}")
+        tp = f"data/text/{doc}.txt"
+        tb = rev.read(tp)
+        ts = hashlib.sha256(tb).hexdigest()
+        if E.is_restricted(doc, ts, meta, basis):
+            raise SystemExit(f"documented copy text is restricted: {doc}")
+        dst = out / "documented_copy_text" / f"{doc}.txt"
+        if not a.dry_run:
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            if dst.exists() and hashlib.sha256(dst.read_bytes()).hexdigest() != ts:
+                raise SystemExit(f"refusing to overwrite a different file: <{ROOT}>/documented_copy_text/{doc}.txt")
+            if not dst.exists():
+                dst.write_bytes(tb)
+        rows.append({"class": DOC_CLASS, "path": f"<{ROOT}>/documented_copy_text/{doc}.txt", "sha256": ts, "bytes": str(len(tb)),
+                     "provenance": json.dumps({"acquisition_record": "R2_ACQ3/RESULTS_ACQ3.csv", "acquisition_commit": a.documented_copies_commit,
+                                               "official_host": u.hostname, "official_retrieved_at": r["official_retrieved_at"],
+                                               "official_sha256": sha, "text_from": {"hf_revision": REV, "corpus_path": tp},
+                                               "use": "INTERNAL_SUBTRACTION_ONLY_NOT_A_REUSE_DETERMINATION"}, sort_keys=True)})
+    return rows
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     for x in ("--repo", "--cache", "--base-tsv", "--out", "--report"):
@@ -37,6 +84,8 @@ def main(argv=None) -> int:
     ap.add_argument("--extra-blobs", action="append", default=[])
     ap.add_argument("--tsv-out")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--documented-copies")
+    ap.add_argument("--documented-copies-commit")
     a = ap.parse_args(argv)
     sys.path.insert(0, str(Path(a.repo).resolve() / "tools" / "legal_audit"))
     import miml_public_reconcile as R  # noqa: E402
@@ -71,6 +120,8 @@ def main(argv=None) -> int:
                      "provenance": json.dumps({"hf_repo": "hariomahlawat/mimamsa-corpus", "hf_revision": REV, "corpus_path": tp,
                                                "raw_sha256": meta.get("sha256"), "source_host": host}, sort_keys=True)})
     dropped = len(corpus_rows) - len(used)
+    doc_rows = documented_copy_rows(a, R, out) if a.documented_copies else []
+    rows += doc_rows
     s = io.StringIO()
     w = csv.DictWriter(s, fieldnames=FIELDS, delimiter="\t", lineterminator="\n", extrasaction="ignore")
     w.writeheader()
@@ -82,7 +133,9 @@ def main(argv=None) -> int:
            "kept_not_in_scope_rows": len(keep), "base_corpus_text_rows": len(corpus_rows),
            "base_corpus_text_rows_kept": len(used), "base_corpus_text_rows_dropped": dropped,
            "new_corpus_text_rows": sum(by_host.values()), "new_rows_by_host": dict(sorted(by_host.items())),
-           "new_bytes": new_bytes, "total_rows": len(keep) + len(rows),
+           "new_bytes": new_bytes, "total_rows": len(keep) + len(rows), "documented_copy_rows": len(doc_rows),
+           "documented_copies_sha256": hashlib.sha256(Path(a.documented_copies).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+           if a.documented_copies else None, "documented_copies_commit": a.documented_copies_commit,
            "tsv_sha256": hashlib.sha256(data).hexdigest(), "dry_run": a.dry_run}
     Path(a.report).write_text(json.dumps(rep, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(rep, indent=1, sort_keys=True))

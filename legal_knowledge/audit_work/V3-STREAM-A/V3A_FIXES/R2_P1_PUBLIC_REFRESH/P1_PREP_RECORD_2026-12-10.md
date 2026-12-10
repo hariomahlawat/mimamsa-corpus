@@ -107,3 +107,35 @@ Measured with the builders' own shingle and 9-gram code over 8,481 inputs (176.8
 | Disk, E: | Nothing written | ≥ 10 GiB (18 GiB free) |
 
 Counts: `P1_DRYRUN_COUNTS_2026-12-10.json`.
+
+## Addendum r1 (same day): owner decisions, "Approve all three"
+
+1. **R2-ACQ3 documented copies are added.** The ten official copies are recorded in `R2_ACQ3/RESULTS_ACQ3.csv` at commit `90498239`. Each record gives the official URL, the retrieval time and the sha256, and each copy is byte-identical to the release copy. They are used for internal subtraction only; this is not a reuse determination.
+   - `tools/r2_p1_public_refresh.py --documented-copies` adds them as class `R2_ACQ3_DOCUMENTED_OFFICIAL_COPY_TEXT` under `<PUBLIC_REFRESH>/documented_copy_text/`.
+   - A row is added only if all of these hold: official sha = release sha = the revision's metadata sha; byte-identical; https on an allowed host; not restricted; a retrieval time is recorded. Any failure stops the run. All 10 rows pass.
+   - The text used is the corpus text derived from those same bytes.
+   - The corpus records stay `c5_provenance_undocumented` under the unchanged rule. The documented copy is a separate input with its own provenance, outside the reconcile's corpus-text scope (not_in_scope 3,026 → 3,036).
+2. **`aftrbghy.nic.in`** will be allow-listed once an official AFT page confirms it. That confirmation has not been obtained yet, so the candidate stays strict.
+3. **The 7 core statutes** stay out under the register as it stands, until the documented India Code copies from R2-ACQ4 land.
+
+**Candidate r1**
+
+| Measure | Value |
+| --- | --- |
+| Rows | 7,799 |
+| TSV sha256 | `db5c43eb…` |
+| Reconcile on the candidate | **PASS**: missing, stale and obsolete 0 |
+
+**Additive prediction on mkr2c**
+
+| Measure | Value |
+| --- | --- |
+| Residue fingerprints subtracted | 678 |
+| 9-grams subtracted | 640 |
+| Still failing (upper bound) | **A1 40, A2 0** |
+
+The A1 40 are the 9 AFT Guwahati texts and the text-store chunk that holds them. They clear with the aftrbghy variant. The effect of dropping the 10 now-ineligible rows will be known only after the rebuild.
+
+Counts: `P1_DRYRUN_COUNTS_r1_ACQ3_2026-12-10.json`.
+
+The rebuild has **not** been run. It waits for three things: the aftrbghy confirmation, the R2-ACQ4 copies, and free RAM of at least 6 GiB.
