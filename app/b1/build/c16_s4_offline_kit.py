@@ -16,6 +16,8 @@ run on an isolated offline Windows host without the repository, the build tools 
   wheels/                            OPTIONAL: Python wheels for app/importer/requirements.txt (only if --wheelhouse given;
                                      this builder never downloads anything)
   Invoke-MimamsaOfflineKit.ps1       the host-side runner (verify, python env, journey, install, preflight, uninstall)
+  APPLICATION_RELEASE.json           application-release fingerprint of the sources the application was published
+                                     from (app/b1/build/app_release.py; owner decision B6); summary in KIT_MANIFEST.json
   KIT_MANIFEST.json                  what the kit is, from which commit, what it does NOT contain, prerequisites
   SHA256SUMS                         sha256 of every other file ("<sha>  <relative path>", sorted, '/' separators)
 
@@ -38,6 +40,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import app_release  # noqa: E402  (owner decision B6: application-release fingerprint)
+
+APP_RELEASE_FILE = "APPLICATION_RELEASE.json"
 FORMAT = "mimamsa-offline-test-kit/1"
 SOURCE_PATHS = ["app", "config/restricted_material.json", "docs/ops/c16"]
 SOURCE_EXCLUDE = ["app/b1/evidence", "app/poc", "app/design"]
@@ -102,6 +108,17 @@ def verify(kit: Path) -> dict:
             "hash_mismatch": bad[:20], "sha256sums_sha256": sha256(sums)}
 
 
+def application_release(kit: Path, repo: Path = REPO) -> dict:
+    """Write the full application-release fingerprint into the kit and return the summary for KIT_MANIFEST.json.
+    Taken from the working tree the application is published from (fails closed: APP_INPUT_* refuses the kit)."""
+    try:
+        rec = app_release.fingerprint(repo)
+    except app_release.AppReleaseRefused as exc:
+        raise SystemExit(f"application-release fingerprint refused: {exc.code}: {exc.message}")
+    (kit / APP_RELEASE_FILE).write_text(json.dumps(rec, indent=1, sort_keys=True), encoding="utf-8")
+    return app_release.summary(rec)
+
+
 def build(a) -> int:
     kit = outside_repo(Path(a.out), "--out")
     work = outside_repo(Path(a.work), "--work")
@@ -114,6 +131,7 @@ def build(a) -> int:
     if dirty and not a.allow_dirty:
         raise SystemExit("the working tree has uncommitted changes: commit first (the kit records one commit)")
     cfg = a.configuration
+    app_summary = application_release(kit)   # before publishing: the sources dotnet publish reads
     log = lambda m: print(f"[{datetime.now():%H:%M:%S}] {m}", file=sys.stderr, flush=True)
 
     if not a.no_build:
@@ -161,7 +179,8 @@ def build(a) -> int:
         "purpose": "S4-05 isolated offline Windows host rehearsal: S3-C restore journey + C16 S3 integrated acceptance (J1), "
                    "development installer under virtual service accounts, ACL/DB probe matrices, filled-volume preflight",
         "level": "FIXTURE (development keys, test data); a run on the OG-1 target host is labelled as such by the operator",
-        "commit": commit, "configuration": cfg, "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "commit": commit, "configuration": cfg,
+        "application_release": app_summary, "created_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "built_on": {"os": platform.platform(), "python": platform.python_version()},
         "keys": "development seed only (public test value used by the test suites); no production key",
         "contents": {
@@ -173,6 +192,7 @@ def build(a) -> int:
             "media/syn": "SYN fixture site (site/, fixture_map.json)",
             "wheels": f"{wheels} wheel(s)" if wheels else "not included",
             "Invoke-MimamsaOfflineKit.ps1": "host-side runner",
+            APP_RELEASE_FILE: "application-release fingerprint (separate from corpus-build fingerprints; owner decision B6)",
         },
         "prerequisites_not_included": NOT_INCLUDED,
         "never_on_the_development_host": ["power-loss drill", "destructive drills", "installer phases (services, virtual accounts, firewall)",

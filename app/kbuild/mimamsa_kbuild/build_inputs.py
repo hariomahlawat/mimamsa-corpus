@@ -8,7 +8,10 @@ Rule (generic, so that a new file under an input root is an input without anyone
 * An input group is a ROOT directory (or a single file). Every file under a root is an input, read from the working
   tree (what `dotnet build` and the Python interpreter actually consume, tracked or not), except
   - generated build artefacts (directories in ARTEFACT_DIRS, files with ARTEFACT_SUFFIXES), and
-  - the group's explicit, reviewed EXCLUSIONS (each with its reason below).
+  - the group's explicit, reviewed EXCLUSIONS (each with its reason below), and
+  - DETACHED subtrees bound to another fingerprint (owner decision B6, 2026-12-10: the static UI under
+    Mimamsa.Web/wwwroot belongs to the application-release fingerprint, app/b1/build/app_release.py); these are not
+    walked or counted, so no change there touches this inventory.
 * Text content (no NUL byte) is hashed LF-normalised (CRLF -> LF), so the digest does not depend on the checkout
   platform; binary content is hashed as is.
 * MSBuild/NuGet/SDK files that MSBuild picks up implicitly (Directory.Build.props etc.) are discovered by walking up
@@ -53,6 +56,10 @@ class Group:
     exclude: tuple = ()            # reviewed exclusions: (pattern, reason); "dir/" = subtree, else fnmatch on the rel path
     required: tuple = ()           # files that must exist (fail closed)
     kind: str = field(default="dir")
+    # subtrees bound to ANOTHER fingerprint (owner decision B6: the application-release fingerprint): (subdir/, reason).
+    # Not walked and not counted, so adding, removing or changing a file there leaves this inventory byte-identical;
+    # a project item resolving into one is refused like an exclusion.
+    detached: tuple = ()
 
 
 GROUPS = [
@@ -81,8 +88,14 @@ GROUPS = [
           required=("mimamsa_importer/__init__.py",)),
     Group("code:b1_src", "app/b1/src",
           "Mimamsa.Core (linked by KBuildAccel S6 and KBuildVerify S6/S9; search, glossary, segmenter, ranking), "
-          "Mimamsa.Hybrid (KBuildVerify; embedding/rerank retrieval), Mimamsa.Web and Mimamsa.Activation (site "
+          "Mimamsa.Hybrid (KBuildVerify; embedding/rerank retrieval), Mimamsa.Web C# and Mimamsa.Activation (site "
           "retrieval runtime: not executed by kbuild, fingerprinted per owner directive)",
+          # Owner decision B6 (2026-12-10): application assets are bound to the separate application-release
+          # fingerprint (app/b1/build/app_release.py) and stay in this inventory only where they influence corpus
+          # construction or derived outputs. The static UI influences neither (boundary test in
+          # tests/test_app_release.py), so it leaves the corpus digest.
+          detached=(("Mimamsa.Web/wwwroot/", "static UI assets served by the web host only; no build stage reads "
+                                             "them; bound to the application-release fingerprint (owner decision B6)"),),
           required=("Mimamsa.Core/Mimamsa.Core.csproj", "Mimamsa.Core/Search/Data/military_glossary.v1.json",
                     "Mimamsa.Hybrid/Mimamsa.Hybrid.csproj")),
     Group("code:b1_build_sample", "app/b1/build/build_sample.py", "S2 canonical conversion (real corpus) record logic",
@@ -137,9 +150,10 @@ def _digest(data: bytes) -> str:
     return sha256_bytes(data if b"\0" in data else data.replace(b"\r\n", b"\n"))
 
 
-def _walk(base: Path):
+def _walk(base: Path, detached: tuple = ()):
+    skip = {base / d.rstrip("/") for d, _why in detached}
     for dirpath, dirnames, filenames in os.walk(base):
-        dirnames[:] = sorted(d for d in dirnames if d not in ARTEFACT_DIRS)
+        dirnames[:] = sorted(d for d in dirnames if d not in ARTEFACT_DIRS and Path(dirpath) / d not in skip)
         for f in filenames:
             yield Path(dirpath) / f
 
@@ -154,7 +168,7 @@ def group_files(repo: Path, g: Group) -> tuple[list[tuple[str, Path]], int]:
     if not base.is_dir():
         _refuse("BUILD_INPUT_MISSING", f"declared build-input root {g.path} missing")
     out, excluded = [], 0
-    for p in _walk(base):
+    for p in _walk(base, g.detached):
         rel = p.relative_to(base).as_posix()
         if _artefact(tuple(rel.split("/"))):
             continue
@@ -219,7 +233,7 @@ def _check_project_paths(repo: Path, proj: Path, roots: list[tuple[Path, Group]]
                     _refuse("BUILD_INPUT_UNDECLARED", f"{where}: resolves outside every declared build-input root")
                 r, g = inside[0]
                 rel = target.relative_to(r).as_posix() if target != r else ""
-                if rel and _excluded(rel, g.exclude):
+                if rel and _excluded(rel, g.exclude + g.detached):
                     _refuse("BUILD_INPUT_UNDECLARED", f"{where}: resolves into an excluded path of {g.name}")
 
 
@@ -233,10 +247,13 @@ def code_inventory(repo: Path) -> list[dict]:
         files, excluded = group_files(repo, g)
         entries = [[rel, _digest(p.read_bytes())] for rel, p in files]
         projects += [p for _rel, p in files if p.name.endswith(PROJECT_SUFFIXES)]
-        out.append({"name": g.name, "path": g.path, "kind": g.kind, "consumers": g.consumers,
-                    "excluded": [pat for pat, _ in g.exclude], "excluded_files": excluded, "files": len(entries),
-                    "sha256": sha256_bytes("\n".join(f"{rel} {sha}" for rel, sha in entries).encode("utf-8")),
-                    "entries": entries})
+        rec = {"name": g.name, "path": g.path, "kind": g.kind, "consumers": g.consumers,
+               "excluded": [pat for pat, _ in g.exclude], "excluded_files": excluded, "files": len(entries),
+               "sha256": sha256_bytes("\n".join(f"{rel} {sha}" for rel, sha in entries).encode("utf-8")),
+               "entries": entries}
+        if g.detached:   # recorded only where used, so the records of the other groups keep their shape
+            rec["detached"] = [pat for pat, _ in g.detached]
+        out.append(rec)
     for p in projects:
         _check_project_paths(repo, p, roots)
     for p in _implicit_files(repo, {p.parent for p in projects if p.suffix.endswith("proj")}):
