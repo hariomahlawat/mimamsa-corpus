@@ -314,7 +314,8 @@ class Builder:
                   "summary": "" if bl else r["text_after_or_summary"], "page_anchor": "" if bl else r["page_anchor"],
                   "pics": r["image_check_ids"], "pub": iso(f["publication_date"]), "comm": f["commencement_as_printed"], "eff": iso(f["effective_date"]),
                   "eff_status": f["effective_date_status"], "retro": iso(f["retrospective_deemed_effect_from"]),
-                  "level": r["evidence_level"], "sha": sha, "refs": refs, "bl": bl}
+                  "level": r["evidence_level"], "sha": sha, "refs": refs, "bl": bl,
+                  "summary_src": "" if bl else "pcl_text_after"}  # P3 (2026-12-10): text_after_or_summary may quote substituted rule text
             for rr in E.parse_rules(r["provision"]):
                 cur = events[rr].get(iid)
                 if cur is None:
@@ -331,6 +332,8 @@ class Builder:
                 if other["item"] and other["item"] != keep["item"]:
                     keep["item"] = ";".join(x for x in [keep["item"], other["item"]] if x)
                 keep["pics"] = ";".join(x for x in [keep["pics"], other["pics"]] if x)
+                if not keep["summary"] and other["summary"]:
+                    keep["summary_src"] = other["summary_src"]
                 for k in ("pub", "eff", "retro", "comm", "eff_status", "page_anchor", "summary"):
                     keep[k] = keep[k] or other[k]
                 events[rr][iid] = keep
@@ -470,7 +473,7 @@ class Builder:
                     ts = "OMITTED_NO_TEXT"
                 seq = len(versions) + 1
                 versions.append(dict(common, version_id=f"AR1954/{label}/v{seq:02d}", version_seq=seq, version_kind=k,
-                                     change_summary=f"{e['provision_text']}: {e['change_type']}" + (f" - {e['summary'][:300]}" if e["summary"] and e["summary"] != e["change_type"] else ""),
+                                     change_summary=change_summary_ar(e, ir, pdfp, prp, bool(pes) and method == "IMAGE_CHECKED"),
                                      created_by={"instrument_id": e["iid"], "instrument": ir.get("instrument", e["iid"]) + (f" ({ir.get('short_title_as_printed')})" if ir.get("short_title_as_printed") else ""),
                                                  "instrument_date": (ir.get("instrument_date") or None), "publication_date": e["pub"], "item_no": e["item"] or None,
                                                  "register_refs": e["refs"]},
@@ -965,6 +968,23 @@ class Builder:
                 "The restricted RM-001 item (config/restricted_material.json on claude/c13-gov) is excluded entirely",
                 "Air Force Act 1950 and Navy Act 1957: outside the A4 priority list; compilations held but not modelled in C13"]),
         ])
+
+
+def change_summary_ar(e, ir, pdfp, prp, page_image_checked):
+    """P3 (2026-12-10, owner decision "Re-acquire and fix"): never reproduce substituted or inserted rule wording taken from
+    the register's text_after_or_summary column; point to the amending instrument instead, and to its page only where the
+    page evidence row for that instrument is image-checked (owner condition 2026-12-10: verified locators only). Summaries
+    from the chronology and instrument registers are descriptions, kept as before."""
+    head = f"{e['provision_text']}: {e['change_type']}"
+    if not e["summary"] or e["summary"] == e["change_type"]:
+        return head
+    if e.get("summary_src") != "pcl_text_after":
+        return head + f" - {e['summary'][:300]}"
+    if page_image_checked:
+        loc = ", ".join(x for x in (f"PDF p.{pdfp}" if pdfp else "", f"printed p.{prp}" if prp else "") if x) + ", image-checked"
+    else:  # a register page anchor or a text-layer-only page row is not a verified locator
+        loc = "page not image-verified; see text_evidence"
+    return head + f" - wording as printed in {ir.get('instrument', e['iid'])}" + (f" ({loc})" if loc else "") + "; not reproduced here"
 
 
 def main(argv=None):

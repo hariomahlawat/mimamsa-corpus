@@ -1,0 +1,109 @@
+# R2 P1 preparation: public comparison set refresh to corpus revision 2a9eeef4 (dry run, no rebuild)
+
+Date: 2026-12-10. Branch `claude/v3-r2-b3-miml-index`. Owner decisions of 2026-12-10: P1 approved, and the "integration deficiency" fix. Index side, items 1, 2 and 5.
+
+**Status: prepared and dry-run only.** No index was rebuilt, no pin was changed and the private store was not written. The rebuild waits for two things:
+- the A2 documented copies from `claude/v3-r2-acq3-a2-documented`;
+- the start floors. Free RAM was 4.1 GiB at measurement, below the 6 GiB floor.
+
+## 1. Reusable mechanism (items 1, 2 and 5)
+
+**`tools/legal_audit/miml_public_eligibility.py`** holds one deterministic rule, for corpus admission and for public-comparison eligibility alike. It reads only existing registers and returns their LF sha256 as `provenance_register_revisions`.
+
+| Check | Register read | Result if it fails |
+| --- | --- | --- |
+| Admission | crawler manifest record (`data/manifest.csv`, `data/manifest_additions/*_manifest.csv`) with the same raw sha256 and `source_url` as the metadata | unresolved |
+| Official host | https host in `config/sources.yaml` `allowed_hosts` | ineligible |
+| Access marking | none on the record | ineligible |
+| Restricted material | not on `config/restricted_material.json` by doc_id, corpus path, text sha256 or raw sha256 | restricted |
+| C5 provenance | raw sha256 not a C5 copy whose class is `PROVENANCE_UNDOCUMENTED*` | ineligible |
+
+**`tools/legal_audit/miml_public_reconcile.py`** implements the interface the coordinator asked for:
+- Arguments: `--corpus-revision <40hex> --repo . --cache <kbuild cache> [--extra-blobs DIR] --out <json>`. The store comes from `MIMAMSA_MIML_STORE`.
+- The inventory compared is the one recorded in both pinned manifests, read through `miml_index_pin.verify`. The two manifests must agree.
+- Every corpus blob read is checked against the revision's tree (git blob id or LFS sha256).
+- Output lists: missing, stale, obsolete (withdrawn, now_ineligible, superseded_version), restricted, restricted_in_inventory, ineligible and unresolved. They hold doc_ids, counts and hashes only.
+- Results: PASS (0), FAIL (1) or UNVERIFIED (2).
+- `--candidate-tsv` reconciles a proposed set before any rebuild. Only a pinned PASS clears.
+- `eligible_texts()` gives the rows a rebuild must hold.
+
+**Change triggers**, tested in `tests/test_miml_public_reconcile.py` (13 tests on a synthetic store, corpus and registers):
+
+| Change | Reconcile result until the indexes are rebuilt and re-pinned |
+| --- | --- |
+| Corpus addition at a newer revision (today's case) | missing, FAIL |
+| Source correction (new text sha) | stale and superseded_version, FAIL |
+| Withdrawal | obsolete withdrawn, FAIL |
+| C5 class becomes undocumented | obsolete now_ineligible, FAIL |
+| Restricted entry naming only the raw file | restricted_in_inventory, FAIL |
+| Restricted text | `MIML_RESTRICTED_IN_PUBLIC_SET`, FAIL |
+| No metadata or no admission record | unresolved, FAIL |
+| Blob not held or tampered, no store, pin mismatch | UNVERIFIED |
+
+A rebuild from `eligible_texts` PASSes in each case.
+
+Existing tests still pass: leak guard 18 (1 skipped), disclosure check 28, release gate 5.
+
+## 2. What the reconcile finds on the current B3 pins
+
+The current pins are `aed37d25…` and `940eb092…`, with inventory `e2307873…`. Against corpus revision 2a9eeef4 the result is **FAIL**:
+- **450 missing.** These are eligible texts admitted after the f8a46dfa inventory: the A1 mechanism.
+- **10 now ineligible but still in the inventory:**
+  - 7 corpus texts whose raw file is byte-identical to a C5 copy registered `PROVENANCE_UNDOCUMENTED_COPY`: the Army Act 1950, Army Rules 1954, AFT Act 2007 (English and Hindi), BNSS, BSA and the Tribunals Reforms Act 2026;
+  - 3 HC judgments that carry an access marking.
+  - The B3 filter applied the C5 class rule only to rows labelled with a C5 class, so these texts entered through `held_filtered/text`.
+- 0 stale, 0 withdrawn, 0 restricted in the inventory, 0 unresolved.
+
+The C5 rows concerned describe reviewer-downloaded copies, `acquisition_provenance NOT_DOCUMENTED`. The same bytes carry India Code crawler records. The C5 recovery r2 proposes PROVENANCE_DOCUMENTED, but that is not effective. Under the owner's limit (no AUTH-LEDGER acceleration), the rule applies the register **as it now stands**, so these 7 statutes leave the public set. A rebuild may then add findings wherever the Manual reproduces those statutes. This is an owner/Codex point, raised in the reply, and the rule has not been changed to avoid it.
+
+## 3. Candidate set (strict rule, committed allow-list)
+
+`tools/r2_p1_public_refresh.py` keeps the base rows outside scope, keeps base corpus-text rows that are still exact, adds the new eligible texts, and drops the obsolete rows.
+
+| Measure | Value |
+| --- | --- |
+| Rows | 7,349 → 7,789 |
+| Out-of-scope rows kept | 3,026 |
+| Corpus-text rows kept | 4,313 |
+| Corpus-text rows dropped | 10 |
+| Corpus-text rows added | 450: HC 417, egazette 17, SC 12, archive.org 3, indiacode 1 (5.8 MB) |
+| Candidate TSV sha256 | `93cc443d…` |
+| Reconcile on the candidate | **PASS**: eligible 4,763, missing/stale/obsolete 0, restricted 1 (excluded) |
+| Ineligible | host 683 (682 `aftrbghy.nic.in`, 1 `www.cdaguwahati.gov.in`), C5 undocumented 31, access marking 3 |
+
+The candidate set is in scratch only, and its files are not committed.
+
+**AFT Guwahati.** `aftrbghy.nic.in` is not in `config/sources.yaml`. Allow-listing it is a config decision, not mine, and it would add 682 texts.
+
+**Additive prediction** on mkr2c, made before dropping the 10 rows. The 9 A1 AFT documents need aftrbghy.
+
+| Variant | Texts added | Still failing (upper bound) |
+| --- | --- | --- |
+| Strict | 450 | A1 40, A2 32 |
+| With aftrbghy | 1,132 | A2 32 |
+
+The A2 findings wait for the documented copies. The effect of dropping the 10 rows can only be measured by the rebuild itself.
+
+## 4. Planned rebuild (not run)
+
+Order: the A2 documented copies land; the P3 records are in the release tree; the candidate is re-run with those copies; the candidate reconcile PASSes; then:
+
+1. Preserve the current artefacts with the B3 preserve step: a byte copy that refuses existing targets and is sha-verified, named `*.2026-12-10-r2b3.json`. That covers the index, the fingerprints and both manifests.
+2. Run `miml_leak_guard.py build` and `miml_disclosure_check.py build-index` with `--public-manifest <candidate TSV> --public-root PUBLIC_SET=… --public-root PUBLIC_ACQ=… --public-root PUBLIC_REFRESH=…`. Both are BUILT_BY_TOOL.
+3. Update the pins in `config/miml/index_pins.json`.
+4. Run `miml_index_pin` strict verify, then `miml_public_reconcile` on the pinned set, which must PASS. Then run the release gate on the release tree, with no threshold change.
+
+## 5. Resource estimate
+
+Measured with the builders' own shingle and 9-gram code over 8,481 inputs (176.8 MB), with stand-in sets of 500k entries for the Manual windows:
+- 154 s for both windows;
+- peak working set 217 MiB.
+
+| Resource | Estimate | Floor |
+| --- | --- | --- |
+| RAM | ≤ 0.5 GiB peak per build. The builds run one after the other. | 4 GiB job cap; ≥ 6 GiB free at start, which is **not met now** (4.1 GiB free) |
+| Time | About 3 min per index, 6–8 min for both. Verify, reconcile and the release gate add about 10 min. | — |
+| Disk, C: | Under 0.1 GiB: preserved copies plus new artefacts at the current store size, and 6–10 MB of refreshed texts | ≥ 5 GiB (119 GiB free) |
+| Disk, E: | Nothing written | ≥ 10 GiB (18 GiB free) |
+
+Counts: `P1_DRYRUN_COUNTS_2026-12-10.json`.
