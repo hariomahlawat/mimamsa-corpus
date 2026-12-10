@@ -53,11 +53,12 @@ def miml_synthetic_store(tmp_path_factory):
 @pytest.fixture(scope="session", autouse=True)
 def miml_reconcile_stub(miml_synthetic_store):
     """R2 gate integration: S0 binds the eligibility basis and S2 refuses unless the public comparison inventory is
-    reconciled to the corpus revision. Until C4's tool and module (tools/legal_audit/miml_public_reconcile.py,
-    miml_public_eligibility.py) land, build tests reach TEST STUBS through the DEVELOPMENT-only overrides (inherited
-    by CLI child processes); with no fixture the stub reports an empty, reconciled inventory against the synthetic
-    store's authenticated pins."""
+    reconciled to the corpus revision. Build tests over synthetic data reach TEST STUBS instead of C4's tool and
+    module: in process through miml_integration.TEST_SEAM (also for the synthetic real-layout builds), and in CLI
+    child processes through the environment overrides, which kbuild accepts only for CP-1 fixture-mirror builds.
+    With no fixture the stub reports an empty, reconciled inventory against the synthetic store's authenticated pins."""
     import os
+    from mimamsa_kbuild import miml_integration as miml
     keys = ("MIMAMSA_MIML_RECONCILE_TOOL", "MIMAMSA_MIML_ELIGIBILITY_MODULE", "MIMAMSA_TEST_RECONCILE_FIXTURE",
             "MIMAMSA_TEST_ELIGIBILITY_BASIS")
     before = {k: os.environ.get(k) for k in keys}
@@ -65,7 +66,11 @@ def miml_reconcile_stub(miml_synthetic_store):
     os.environ["MIMAMSA_MIML_ELIGIBILITY_MODULE"] = str(KBUILD / "tests" / "miml_eligibility_stub.py")
     os.environ.pop("MIMAMSA_TEST_RECONCILE_FIXTURE", None)
     os.environ.pop("MIMAMSA_TEST_ELIGIBILITY_BASIS", None)
+    seam_before = miml.TEST_SEAM
+    miml.TEST_SEAM = {miml.RECONCILE_TOOL_ENV: os.environ["MIMAMSA_MIML_RECONCILE_TOOL"],
+                      miml.ELIGIBILITY_ENV: os.environ["MIMAMSA_MIML_ELIGIBILITY_MODULE"]}
     yield os.environ["MIMAMSA_MIML_RECONCILE_TOOL"]
+    miml.TEST_SEAM = seam_before
     for k, v in before.items():
         if v is None:
             os.environ.pop(k, None)

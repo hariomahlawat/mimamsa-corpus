@@ -30,6 +30,13 @@ REAL_TOOL = miml.REPO / miml.RECONCILE_TOOL_REL
 REAL_ELIGIBILITY = miml.REPO / miml.ELIGIBILITY_REL
 
 
+@pytest.fixture(autouse=True)
+def _env_overrides_only(monkeypatch):
+    """These tests exercise the environment-override rules (G5): the in-process TEST_SEAM is off here. Session builds
+    made elsewhere (the shared `built` build) used the seam."""
+    monkeypatch.setattr(miml, "TEST_SEAM", None)
+
+
 def _fixture(tmp_path: Path, monkeypatch, fx: dict) -> None:
     p = tmp_path / "reconcile_fixture.json"
     p.write_text(json.dumps(fx), encoding="utf-8")
@@ -80,8 +87,8 @@ def _pinned_spec(sha: str) -> dict:
 @pytest.fixture
 def real(tmp_path, monkeypatch):
     """C4's synthetic corpus (two eligible acts at REV1), cache, registers and store, indexes built and pinned at REV1;
-    kbuild pointed at the REAL tool and module (DEVELOPMENT overrides naming the committed files) and at the
-    fixture's register tree."""
+    kbuild uses C4's COMMITTED tool and module (the test overrides are unset: a build with a pinned real revision
+    refuses them) and the fixture's register tree."""
     assert REAL_TOOL.is_file() and REAL_ELIGIBILITY.is_file()
     f = C4T.Fixture(tmp_path / "c4")
     f.add("act-a", 1)
@@ -90,8 +97,8 @@ def real(tmp_path, monkeypatch):
     f.build_index(C4T.REV1)
     monkeypatch.setenv("MIMAMSA_MIML_STORE", str(f.st["root"]))
     monkeypatch.setenv("MIMAMSA_MIML_PIN", str(f.st["pin"]))
-    monkeypatch.setenv(miml.RECONCILE_TOOL_ENV, str(REAL_TOOL))
-    monkeypatch.setenv(miml.ELIGIBILITY_ENV, str(REAL_ELIGIBILITY))
+    monkeypatch.delenv(miml.RECONCILE_TOOL_ENV)
+    monkeypatch.delenv(miml.ELIGIBILITY_ENV)
     monkeypatch.setattr(miml, "REGISTER_REPO", f.repo)
     return f
 
@@ -118,7 +125,7 @@ def _ids(exc: BuildRefused, code: str) -> list:
 def test_real_clean_pass_is_recorded(tmp_path, real):
     rec = _real_s2(tmp_path, real, C4T.REV1)
     assert rec["result"] == "PASS" and rec["inventory_source"] == "PINNED_INDEX_MANIFESTS"
-    assert rec["counts"]["eligible"] == 2 and rec["tool"]["source"] == "ENV_" + miml.RECONCILE_TOOL_ENV
+    assert rec["counts"]["eligible"] == 2 and rec["tool"]["source"] == "COMMITTED"
     assert rec["report_sha256"] == hashlib.sha256((tmp_path / "S2.work" / miml.RECONCILE_FILE).read_bytes()).hexdigest()
 
 
@@ -258,6 +265,7 @@ def test_s0_refuses_without_an_authenticated_index_or_basis(tmp_path, mirror, de
     exc = _s0_refusal(tmp_path / "1", mirror, dev_key)
     assert exc.code == "BUILD_MIML_BINDING_UNVERIFIED" and exc.stage == "S0"
     monkeypatch.undo()
+    monkeypatch.setattr(miml, "TEST_SEAM", None)   # undo() also restored the session seam
     monkeypatch.setenv(miml.ELIGIBILITY_ENV, str(tmp_path / "absent.py"))
     exc = _s0_refusal(tmp_path / "2", mirror, dev_key)
     assert exc.code == "BUILD_MIML_BINDING_UNVERIFIED" and exc.stage == "S0"
@@ -384,7 +392,7 @@ def test_g_clean_build_binds_prechecks_and_proves_coverage(built):
     root = built["root"]
     b = json.loads((root / "S0" / miml.BINDING_FILE).read_text(encoding="utf-8"))
     assert b["corpus_revision"] == REV and b["corpus_revision_source"] == "SPEC_SINGLE_HF_INPUT"
-    assert b["provenance_register_revisions"] and b["eligibility_module"]["source"] == "ENV_" + miml.ELIGIBILITY_ENV
+    assert b["provenance_register_revisions"] and b["eligibility_module"]["source"] == miml.TEST_OVERRIDE   # the shared build
     s0 = engine.read_manifest(root / "S0" / engine.STAGE_FILE)              # the binding is a chained S0 output
     assert any(o["path"].endswith("/S0/" + miml.BINDING_FILE) for o in s0["outputs"])
     s1 = engine.read_manifest(root / "S1" / engine.STAGE_FILE)
@@ -415,3 +423,88 @@ def test_g_clean_build_binds_prechecks_and_proves_coverage(built):
 def test_stub_is_not_the_committed_tool():
     assert (KBUILD / "tests" / "miml_reconcile_stub.py").is_file()
     assert "tests" not in Path(miml.RECONCILE_TOOL_REL).parts
+
+
+# ------------------------------------------------------------------ G5: test overrides only on a CP-1 fixture-mirror build
+
+def test_g5_fixture_source_classification(tmp_path):
+    spec = load_spec()
+    assert miml.fixture_source(spec, None, None)
+    assert not miml.fixture_source(spec, {"canonical": {}}, None)            # a loaded fetch plan
+    assert not miml.fixture_source(spec, None, tmp_path)                     # a content-addressed HF cache
+    pinned = load_spec()
+    pinned["inputs"]["tools"].append({"name": "mimamsa_kbuild.fetch_plan", "version": "1", "commit": None, "config_sha256": "0" * 64})
+    assert not miml.fixture_source(pinned, None, None)                       # the spec pins a fetch plan
+    other = load_spec()
+    other["inputs"]["hf"][0]["repo"] = "hariomahlawat/mimamsa-corpus"
+    assert not miml.fixture_source(other, None, None)                        # a non-fixture repository
+
+
+@pytest.mark.parametrize("env", [miml.ELIGIBILITY_ENV, miml.RECONCILE_TOOL_ENV])
+def test_g5_real_revision_with_an_override_refuses_even_when_development(tmp_path, real, monkeypatch, env):
+    """A spec with a pinned real revision (fetch plan canonical repo@revision), DEVELOPMENT-signed like Stage 1, refuses
+    either override with BUILD_MIML_OVERRIDE_REAL_SOURCE: at S0 (eligibility module) or S2 (reconcile tool)."""
+    assert load_spec()["release"]["signing_mode"] == "DEVELOPMENT"
+    monkeypatch.setenv(env, str(REAL_TOOL if env == miml.RECONCILE_TOOL_ENV else REAL_ELIGIBILITY))
+    with pytest.raises(BuildRefused) as e:
+        _real_s2(tmp_path, real, C4T.REV1)
+    assert e.value.code == miml.OVERRIDE_REAL_SOURCE and e.value.stage == ("S0" if env == miml.ELIGIBILITY_ENV else "S2")
+
+
+def test_g5_reconcile_override_refused_when_s2_sees_an_hf_cache(tmp_path, mirror, dev_key):
+    """Even with a FIXTURE_MIRROR binding, an S2 that runs with an HF cache refuses the reconcile override."""
+    b = _s0(tmp_path, mirror, dev_key)
+    assert b["corpus_source"] == "FIXTURE_MIRROR"
+    work = tmp_path / "S2.work"
+    work.mkdir()
+    with pytest.raises(BuildRefused) as e:
+        miml.s2_reconcile(load_spec(), b, mirror, work, "S2", hf_cache=tmp_path)
+    assert e.value.code == miml.OVERRIDE_REAL_SOURCE
+
+
+def test_g5_whole_build_with_an_hf_cache_refuses_overrides_at_s0(tmp_path, mirror, dev_key):
+    out = tmp_path / "build"
+    with pytest.raises(BuildRefused) as e:
+        run_build(load_spec(), out, mirror=mirror, dev_key=dev_key, hf_cache=tmp_path / "hf-cache", apply_budget=False)
+    assert e.value.code == miml.OVERRIDE_REAL_SOURCE and e.value.stage == "S0"
+
+
+def test_g5_fixture_build_allows_overrides_and_records_them(tmp_path, mirror, dev_key):
+    b = _s0(tmp_path, mirror, dev_key)
+    assert b["corpus_source"] == "FIXTURE_MIRROR" and b["eligibility_module"]["source"] == miml.TEST_OVERRIDE
+    rec = _s2(tmp_path, b, mirror)
+    assert rec["result"] == "PASS" and rec["tool"]["source"] == miml.TEST_OVERRIDE
+
+
+def test_g5_real_revision_without_overrides_records_committed(tmp_path, real):
+    b = _real_bind(C4T.REV1)
+    assert b["corpus_source"] == "REAL_PINNED" and b["eligibility_module"]["source"] == "COMMITTED"
+    assert _s2(tmp_path, b, real.cache)["tool"]["source"] == "COMMITTED"
+
+
+def test_g4_cache_coverage_counts(real):
+    """Read-only G4 check on C4's synthetic cache: complete at a published revision; a removed cas blob is counted."""
+    cov = miml.cache_coverage(real.cache, C4T.REPO_ID, C4T.REV1)
+    assert cov["complete"] and cov["text"] == {"listed": 2, "held": 2, "not_held": 0}
+    assert miml.cache_coverage(real.cache, C4T.REPO_ID, C4T.REV2) == {"tree_listing": False}
+    idx = json.loads((real.cache / "index" / C4T.REPO_ID.replace("/", "--") / f"{C4T.REV1}.json").read_text(encoding="utf-8"))
+    sha = idx["data/text/act-a.txt"]["sha256"]
+    (real.cache / "cas" / sha[:2] / sha).unlink()
+    cov = miml.cache_coverage(real.cache, C4T.REPO_ID, C4T.REV1)
+    assert not cov["complete"] and cov["text"]["not_held"] == 1
+
+
+def test_g5_test_seam_is_in_process_only_and_development_only(monkeypatch):
+    """The seam is a module attribute (None by default, no CLI/env/spec path sets it), and refuses a non-DEVELOPMENT
+    release like the environment overrides."""
+    pkg = Path(miml.__file__).parent
+    assert "\nTEST_SEAM: dict | None = None\n" in (pkg / "miml_integration.py").read_text(encoding="utf-8")
+    for f in pkg.glob("*.py"):   # nothing in the package (CLI, engine, stages) ever sets it
+        assert "TEST_SEAM =" not in f.read_text(encoding="utf-8").replace("TEST_SEAM: dict | None = None", "")
+    monkeypatch.setattr(miml, "TEST_SEAM", {miml.RECONCILE_TOOL_ENV: str(REAL_TOOL)})
+    spec = load_spec()
+    assert miml.reconcile_tool(spec) == (REAL_TOOL, miml.TEST_OVERRIDE)
+    spec["release"]["signing_mode"] = "PRODUCTION"
+    with pytest.raises(BuildRefused) as e:
+        miml.reconcile_tool(spec)
+    assert e.value.code == "BUILD_MIML_RECONCILE_OVERRIDE"

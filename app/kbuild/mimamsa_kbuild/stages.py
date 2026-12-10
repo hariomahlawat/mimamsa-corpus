@@ -110,7 +110,7 @@ def s0_spec(ctx: BuildContext, work: Path) -> None:
     # R2 gate integration: bind the canonical corpus revision, the eligibility register revisions and the authenticated
     # comparison index before anything is fetched (spec pin checked here); the reconcile runs at the start of S2
     plan, _ = real_corpus.load_plan(ctx.fetch_plan, ctx.spec)
-    binding = miml.s0_bind(ctx.spec, plan)
+    binding = miml.s0_bind(ctx.spec, plan, ctx.hf_cache)
     write_bytes(work / miml.BINDING_FILE, json_pretty(binding))
     write_bytes(work / "spec.json", canonical.canonical_bytes(ctx.spec))
     write_bytes(work / "SPEC_REPORT.json", json_pretty({
@@ -571,7 +571,8 @@ def convert_real(ctx: BuildContext, inp: "Inputs", work: Path) -> dict:
 def s2_validate(ctx: BuildContext, work: Path) -> None:
     # R2 gate integration: first step of the first offline stage, once S1 has filled the corpus cache: the public
     # comparison inventory must reconcile to the bound corpus revision (refuses BUILD_PUBLIC_INVENTORY_NOT_RECONCILED)
-    rec = miml.s2_reconcile(ctx.spec, ctx.stage_json("S0", miml.BINDING_FILE), ctx.hf_cache or ctx.mirror, work, "S2")
+    rec = miml.s2_reconcile(ctx.spec, ctx.stage_json("S0", miml.BINDING_FILE), ctx.hf_cache or ctx.mirror, work, "S2",
+                            hf_cache=ctx.hf_cache)
     write_bytes(work / miml.RECONCILE_RECORD, json_pretty(dict(rec, cache="HF_CACHE" if ctx.hf_cache else "FIXTURE_MIRROR")))
     inp0 = Inputs(ctx, s2_dir=work, with_s3=False)
     conversion = convert_real(ctx, inp0, work) if inp0.real else None

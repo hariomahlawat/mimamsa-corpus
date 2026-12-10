@@ -38,13 +38,15 @@ from mimamsa_contract.c16 import canonical
 
 from . import REPO
 from .errors import BuildRefused
+from .fixture_mirror import CP1_REPO
 from .fsutil import sha256_bytes, sha256_file
+from .real_corpus import plan_pin
 
 BINDING_FILE = "MIML_BINDING.json"                 # S0 output
 RECONCILE_FILE = "MIML_PUBLIC_RECONCILE.json"      # S2 output: the reconcile tool's report, as written
 PRECHECK_FILE = "MIML_PRECHECK.json"               # S4 output (beside tree/, never shipped)
 COVERAGE_FILE = "MIML_PRECHECK_COVERAGE.json"      # S7 output (beside release/, never shipped)
-BINDING_FORMAT = "mimamsa-kbuild-miml-binding/2"
+BINDING_FORMAT = "mimamsa-kbuild-miml-binding/3"
 BINDING_TOOL = "mimamsa_kbuild.miml_binding"       # spec pin: inputs.tools[].config_sha256 = binding_sha256
 
 RECONCILE_TOOL_REL = "tools/legal_audit/miml_public_reconcile.py"   # C4's tool (claude/v3-r2-b3-miml-index)
@@ -142,17 +144,61 @@ def authenticated_index(spec: dict, sid: str = "S0") -> dict:
             "pin_file_sha256": a["pin_file_sha256"], "pin_source": a["pin_source"]}
 
 
+# ===================================================================================== corpus source and test overrides
+
+OVERRIDE_REAL_SOURCE = "BUILD_MIML_OVERRIDE_REAL_SOURCE"
+
+
+def fixture_source(spec: dict, plan: dict | None, hf_cache) -> bool:
+    """True only for a CP-1 fixture-mirror build: the spec pins no fetch plan, no plan was loaded, no content-addressed
+    HF cache is in use, and every pinned HF input is the CP-1 fixture repository. The same split S1 uses (a pinned
+    fetch plan -> real pinned HF fetch into --hf-cache; otherwise the offline fixture mirror). Anything else is a real
+    source (fail closed)."""
+    hf = spec["inputs"]["hf"]
+    return (plan is None and plan_pin(spec) is None and hf_cache is None and bool(hf)
+            and all(h.get("repo") == CP1_REPO for h in hf))
+
+
+# In-process test seam: {ELIGIBILITY_ENV or RECONCILE_TOOL_ENV: path}. Only Python code that imports this module (the
+# kbuild test suite's conftest) can set it; no CLI flag, environment variable or spec reaches it, so an operator-run
+# build cannot use it. It lets in-process tests drive synthetic real-layout builds (fake HF transport) on the stubs.
+TEST_SEAM: dict | None = None
+# both test paths record one source label (in-process and CLI child fixture builds stay byte-identical); the
+# recorded path and sha256 identify the stub file
+TEST_OVERRIDE = "TEST_OVERRIDE"
+
+
+def _override(spec: dict, env_name: str, dev_code: str, fixture: bool, sid: str) -> tuple[str, str] | None:
+    """(path, source) of a test override, or None. The in-process TEST_SEAM (DEVELOPMENT only) wins; otherwise the
+    environment override, refused for a non-DEVELOPMENT release (dev_code) and, whatever the signing mode, for any
+    build whose corpus source is not the CP-1 fixture mirror (OVERRIDE_REAL_SOURCE): a real Stage 1 build is itself
+    DEVELOPMENT-signed, so the signing mode alone cannot keep it on C4's committed tool and module."""
+    seam = (TEST_SEAM or {}).get(env_name)
+    if seam:
+        if spec["release"]["signing_mode"] != "DEVELOPMENT":
+            _refuse(dev_code, "the in-process test seam is not accepted for a non-development release", sid)
+        return seam, TEST_OVERRIDE
+    env = os.environ.get(env_name)
+    if not env:
+        return None
+    if spec["release"]["signing_mode"] != "DEVELOPMENT":
+        _refuse(dev_code, f"{env_name} is not accepted for a non-development release", sid)
+    if not fixture:
+        _refuse(OVERRIDE_REAL_SOURCE, f"{env_name} is accepted only for a CP-1 fixture-mirror build; this build has a "
+                                      f"real pinned corpus source (unset it to use the committed file)", sid,
+                [{"code": OVERRIDE_REAL_SOURCE, "override": env_name}])
+    return env, TEST_OVERRIDE
+
+
 # ===================================================================================== eligibility basis (C4's module)
 
-def eligibility_module(spec: dict, sid: str):
-    """C4's shared eligibility module (tools/legal_audit/miml_public_eligibility.py), loaded from its file. A
-    DEVELOPMENT-only override (tests' stub) is recorded like the pin override."""
+def eligibility_module(spec: dict, sid: str, fixture: bool = False):
+    """C4's shared eligibility module (tools/legal_audit/miml_public_eligibility.py), loaded from its file. The test
+    override (tests' stub) is accepted only for a DEVELOPMENT fixture-mirror build, and recorded."""
     import importlib.util
-    env = os.environ.get(ELIGIBILITY_ENV)
-    if env:
-        if spec["release"]["signing_mode"] != "DEVELOPMENT":
-            _refuse("BUILD_MIML_ELIGIBILITY_OVERRIDE", f"{ELIGIBILITY_ENV} is not accepted for a non-development release", sid)
-        path, source = Path(env), "ENV_" + ELIGIBILITY_ENV
+    ov = _override(spec, ELIGIBILITY_ENV, "BUILD_MIML_ELIGIBILITY_OVERRIDE", fixture, sid)
+    if ov:
+        path, source = Path(ov[0]), ov[1]
     else:
         path, source = REPO / ELIGIBILITY_REL, "COMMITTED"
     if not path.is_file():
@@ -164,10 +210,10 @@ def eligibility_module(spec: dict, sid: str):
     return mod, {"path": ELIGIBILITY_REL if source == "COMMITTED" else path.name, "source": source, "sha256": sha256_file(path)}
 
 
-def eligibility_basis(spec: dict, sid: str = "S0") -> tuple[dict, dict]:
+def eligibility_basis(spec: dict, sid: str = "S0", fixture: bool = False) -> tuple[dict, dict]:
     """({register name: sha256}, module record): load_basis(<register repo>)["revisions"]. Missing, failing, empty or
     malformed refuses."""
-    mod, rec = eligibility_module(spec, sid)
+    mod, rec = eligibility_module(spec, sid, fixture)
     try:
         basis = mod.load_basis(register_repo())
         revs = basis["revisions"]
@@ -209,14 +255,16 @@ def spec_binding_pin(spec: dict) -> str | None:
     return None
 
 
-def s0_bind(spec: dict, plan: dict | None) -> dict:
+def s0_bind(spec: dict, plan: dict | None, hf_cache=None) -> dict:
     """S0 (before S1): canonical corpus repo@revision, eligibility basis revisions and the authenticated comparison
     index, bound and checked against the spec pin. The reconcile itself needs the S1 cache and runs at the start of S2."""
     repo_id, revision, rev_source = canonical_corpus(spec, plan)
     index = authenticated_index(spec, "S0")
-    basis, module = eligibility_basis(spec, "S0")
+    fixture = fixture_source(spec, plan, hf_cache)
+    basis, module = eligibility_basis(spec, "S0", fixture)
     b = {"record_kind": "kbuild_miml_binding", "format": BINDING_FORMAT,
          "corpus_repo": repo_id, "corpus_revision": revision, "corpus_revision_source": rev_source,
+         "corpus_source": "FIXTURE_MIRROR" if fixture else "REAL_PINNED",
          "provenance_register_revisions": basis, "eligibility_module": module, "comparison_index": index,
          "reconcile": {"stage": "S2", "file": f"S2/{RECONCILE_RECORD}"}}
     b["binding_sha256"] = hashlib.sha256(canonical.canonical_bytes(binding_core(b))).hexdigest()
@@ -235,25 +283,25 @@ def binding_fresh(s0_dir: Path) -> bool:
     except (OSError, ValueError):
         return False
     return isinstance(b, dict) and b.get("format") == BINDING_FORMAT and isinstance(b.get("corpus_repo"), str) \
+        and b.get("corpus_source") in ("FIXTURE_MIRROR", "REAL_PINNED") \
         and isinstance(b.get("binding_sha256"), str) and HEX64.fullmatch(b["binding_sha256"]) is not None
 
 
 # ===================================================================================== S2 reconciliation (consumer)
 
-def reconcile_tool(spec: dict, sid: str = "S2") -> tuple[Path, str]:
-    env = os.environ.get(RECONCILE_TOOL_ENV)
-    if env:
-        if spec["release"]["signing_mode"] != "DEVELOPMENT":
-            _refuse("BUILD_MIML_RECONCILE_OVERRIDE", f"{RECONCILE_TOOL_ENV} is not accepted for a non-development release", sid)
-        return Path(env), "ENV_" + RECONCILE_TOOL_ENV
+def reconcile_tool(spec: dict, sid: str = "S2", fixture: bool = False) -> tuple[Path, str]:
+    ov = _override(spec, RECONCILE_TOOL_ENV, "BUILD_MIML_RECONCILE_OVERRIDE", fixture, sid)
+    if ov:
+        return Path(ov[0]), ov[1]
     return REPO / RECONCILE_TOOL_REL, "COMMITTED"
 
 
-def run_reconcile(spec: dict, binding: dict, cache: Path | None, out: Path, sid: str = "S2") -> tuple[dict, bytes, dict]:
+def run_reconcile(spec: dict, binding: dict, cache: Path | None, out: Path, sid: str = "S2",
+                  fixture: bool = False) -> tuple[dict, bytes, dict]:
     """Run C4's tool through its CLI in the PINNED mode (no --candidate-tsv, no --extra-blobs, no --pin: the pin
     resolves exactly as the gate's), offline over the S1-populated content-addressed cache. Returns (report, raw bytes,
     tool record). Refuses when the tool or cache is missing, or the tool crashes, times out or writes no report."""
-    tool, source = reconcile_tool(spec, sid)
+    tool, source = reconcile_tool(spec, sid, fixture)
     if not tool.is_file():
         _refuse(NOT_RECONCILED, f"UNVERIFIED: the public-inventory reconcile tool is not available ({source}: "
                                 f"{RECONCILE_TOOL_REL if source == 'COMMITTED' else 'override path'} missing)", sid,
@@ -377,12 +425,14 @@ def _refusal_details(rep: dict, limit: int = 10) -> list[dict]:
     return out
 
 
-def s2_reconcile(spec: dict, binding: dict, cache: Path | None, work: Path, sid: str = "S2") -> dict:
+def s2_reconcile(spec: dict, binding: dict, cache: Path | None, work: Path, sid: str = "S2", hf_cache=None) -> dict:
     """Start of S2 (the first offline stage, after S1 has filled the cache): reconcile the PINNED public comparison
     inventory to the bound corpus repo@revision. FAIL / UNVERIFIED / unprovable PASS refuse NOT_RECONCILED with the
     counts and doc ids."""
     revision = binding["corpus_revision"]
-    rep, raw, tool = run_reconcile(spec, binding, cache, work / RECONCILE_FILE, sid)
+    # fixture only if S0 classified it so AND S2 still sees no HF cache and no plan pin (fail closed)
+    fixture = binding.get("corpus_source") == "FIXTURE_MIRROR" and fixture_source(spec, None, hf_cache)
+    rep, raw, tool = run_reconcile(spec, binding, cache, work / RECONCILE_FILE, sid, fixture)
     issues = reconcile_issues(rep, tool["exit_code"], binding)
     if rep.get("result") != "PASS" or issues:
         what = rep.get("result") if rep.get("result") in RECONCILE_EXIT else "UNVERIFIED"
@@ -397,6 +447,42 @@ def s2_reconcile(spec: dict, binding: dict, cache: Path | None, work: Path, sid:
             "corpus_repo": binding["corpus_repo"], "tool": tool, "tool_sha256": rep.get("tool_sha256"),
             "corpus_tree_sha256": rep.get("corpus_tree_sha256"), "inventory_source": rep["inventory_source"],
             "report_file": RECONCILE_FILE, "report_sha256": sha256_bytes(raw), "result": "PASS", "counts": rep["counts"]}
+
+
+# ===================================================================================== cache coverage (G4, read-only)
+
+MANIFEST_PATH_RE = re.compile(r"^data/(manifest\.csv|manifest_additions/[^/]+_manifest\.csv)$")   # = C4's MANIFEST_RE
+
+
+def cache_coverage(cache: Path, repo_id: str, revision: str) -> dict:
+    """Counts only, read-only, no network: whether the content-addressed cache holds every blob C4's reconcile reads
+    at <revision> (data/text/<doc>.txt, data/meta/<doc>.json, the data/ admission manifests). A blob counts as held
+    when its index entry points at a cas file of the listed size; hashes are not re-computed here (the reconcile
+    verifies every read)."""
+    key = repo_id.replace("/", "--")
+    tp, ip = Path(cache) / "trees" / key / f"{revision}.json", Path(cache) / "index" / key / f"{revision}.json"
+    if not tp.is_file():
+        return {"tree_listing": False}
+    tree = json.loads(tp.read_text(encoding="utf-8"))
+    index = json.loads(ip.read_text(encoding="utf-8")) if ip.is_file() else {}
+    texts = sorted(x for x in tree if x.startswith("data/text/") and x.endswith(".txt") and "/" not in x[len("data/text/"):])
+    metas = [f"data/meta/{x[len('data/text/'):-4]}.json" for x in texts]
+    groups = {"text": texts, "meta_listed": [m for m in metas if m in tree],
+              "admission_manifests": sorted(x for x in tree if MANIFEST_PATH_RE.match(x))}
+
+    def held(path: str) -> bool:
+        v, ent = index.get(path), tree.get(path) or {}
+        if not v or not HEX64.fullmatch(str(v.get("sha256", ""))):
+            return False
+        f = Path(cache) / "cas" / v["sha256"][:2] / v["sha256"]
+        return f.is_file() and (ent.get("size") is None or f.stat().st_size == ent["size"])
+
+    out = {"tree_listing": True, "index_listing": ip.is_file(), "meta_not_listed_for_text": len(metas) - len(groups["meta_listed"])}
+    for name, paths in groups.items():
+        n = sum(1 for x in paths if held(x))
+        out[name] = {"listed": len(paths), "held": n, "not_held": len(paths) - n}
+    out["complete"] = all(out[g]["not_held"] == 0 for g in groups)
+    return out
 
 
 # ===================================================================================== drift (S4, S9)

@@ -197,7 +197,7 @@ All test runs use `<DATA>/venv/Scripts/python.exe -B -m pytest -p no:cacheprovid
 
 | Suite | Base `cec3d57c` | This branch |
 | --- | --- | --- |
-| `app/kbuild/tests` (full) | 395 passed, 1 skipped | **435 passed, 1 skipped**. That is the 395 base tests unchanged, all passing, plus 40 new tests in `test_r2_gate_integration.py` |
+| `app/kbuild/tests` (full) | 395 passed, 1 skipped | **444 passed, 1 skipped**. That is the 395 base tests unchanged, all passing, plus 49 new tests in `test_r2_gate_integration.py` (40 at `c059ed5b`, plus 9 for G4 and G5) |
 | `tests/test_miml_release_gate.py`, `test_miml_disclosure_check.py`, `test_miml_leak_guard.py` | 50 passed, 1 skipped | Same gate code; included in the next row |
 | The three gate modules above plus C4's `tests/test_miml_public_reconcile.py` | n/a | **63 passed, 1 skipped**: 50 gate tests plus C4's 13 |
 
@@ -247,6 +247,16 @@ synthetic corpus revision, cache, registers and store, with indexes built and pi
 - `test_overrides_refused_for_non_development_release`.
 - `test_s0_refuses_without_an_authenticated_index_or_basis`.
 - `test_s0_without_a_binding_is_not_fresh`.
+- G5:
+  - `test_g5_fixture_source_classification`;
+  - `test_g5_real_revision_with_an_override_refuses_even_when_development` (2 cases: the eligibility override refuses
+    at S0, the reconcile override at S2);
+  - `test_g5_reconcile_override_refused_when_s2_sees_an_hf_cache`;
+  - `test_g5_whole_build_with_an_hf_cache_refuses_overrides_at_s0`;
+  - `test_g5_fixture_build_allows_overrides_and_records_them`;
+  - `test_g5_real_revision_without_overrides_records_committed`.
+- G4: `test_g4_cache_coverage_counts`.
+- The "real" (a)-(d) tests now run C4's tool and module with source `COMMITTED`: the overrides are unset there.
 
 **Coverage negatives.** `test_coverage_refuses_a_unit_the_precheck_did_not_scan`, 3 cases:
 - a unit added after S4;
@@ -258,10 +268,32 @@ inventories. No Manual text. The tests never open the private store.
 
 ## 4. Assumptions (conservative, reversible)
 
-1. **Stubs in CP-1 fixture builds only.** The fixture builds (the session `built` build, CLI determinism, delta and
-   site tests) use stubs through `MIMAMSA_MIML_RECONCILE_TOOL` and `MIMAMSA_MIML_ELIGIBILITY_MODULE`. Those overrides
-   are DEVELOPMENT-only, refused otherwise (`BUILD_MIML_RECONCILE_OVERRIDE`, `BUILD_MIML_ELIGIBILITY_OVERRIDE`), and
-   recorded (source and sha256) in the binding and the reconcile record. This follows the `MIMAMSA_MIML_PIN` precedent.
+1. **Stubs in CP-1 fixture builds only (G5 closed in code).** The fixture builds (the session `built` build, CLI
+   determinism, delta and site tests) use stubs through `MIMAMSA_MIML_RECONCILE_TOOL` and
+   `MIMAMSA_MIML_ELIGIBILITY_MODULE`. These overrides are accepted only when **both** of the following hold:
+   - the release is DEVELOPMENT-signed (otherwise `BUILD_MIML_RECONCILE_OVERRIDE` or `BUILD_MIML_ELIGIBILITY_OVERRIDE`);
+   - the corpus source is the CP-1 fixture mirror (otherwise **`BUILD_MIML_OVERRIDE_REAL_SOURCE`**, whatever the
+     signing mode, because the real Stage 1 release is itself DEVELOPMENT-signed).
+
+   `miml_integration.fixture_source` makes the same split S1 does. A build counts as a fixture build only if:
+   - the spec pins no fetch plan (`mimamsa_kbuild.fetch_plan`);
+   - no plan was loaded;
+   - no `--hf-cache` is in use;
+   - every pinned HF input is the CP-1 fixture repository (`owner/fixture-corpus`).
+
+   Anything else is a real source. S0 records the result as `corpus_source` (`FIXTURE_MIRROR` or `REAL_PINNED`). S2
+   re-checks independently: the reconcile override is accepted only if the binding says `FIXTURE_MIRROR` **and** S2
+   itself sees no HF cache and no plan pin. The override's source and sha256 are recorded, and C4's committed files
+   record as `COMMITTED`.
+
+   **In-process test seam.** `miml_integration.TEST_SEAM` defaults to `None`, and nothing in the package sets it; a
+   test asserts this. No CLI flag, environment variable or spec reaches it, so only Python code that imports the module
+   can set it. `conftest.py` sets it to the stubs for the in-process test builds. This covers the existing synthetic
+   real-layout builds in `test_s3a.py`: they pin the real repository name, but with fake revisions over a fake HF
+   transport, so they correctly count as real sources for the environment rule. The seam is DEVELOPMENT-only, and the
+   build records it as source `TEST_OVERRIDE`. CLI child-process fixture builds use the environment overrides, which
+   also record `TEST_OVERRIDE`; one label keeps in-process and CLI fixture builds byte-identical, and the recorded path
+   and sha256 identify the stub file.
 2. **Inventory hash per artefact in the stub only.** The conftest synthetic store records different inventory hashes in
    its two artefacts, so the stub reports `public_inventory_sha256` per artefact. The consumer accepts either form only
    if it equals the authenticated value(s). The real tool reports one string, and FAILs when the two differ.
@@ -291,13 +323,30 @@ inventories. No Manual text. The tests never open the private store.
   is offline by design (C4).
 - **G3. Corpus-scale cost is unmeasured.** No corpus-scale runs were allowed. The pre-check scans S8's scope minus the
   accelerators, so expect roughly the S8 gate's time again.
-- **G4. Cache coverage is not checked here.** The real reconcile is UNVERIFIED unless the hf-cache holds *every*
-  `data/text/` and `data/meta/` file at the revision. If the fetch plan does not fetch them all, the build refuses at S2.
-  That is fail-closed. kbuild passes no `--extra-blobs`. Whether the mkr2d S1 fetch covers the full prefixes is not
-  checked here.
-- **G5. The overrides remain usable on a DEVELOPMENT-signed real build.** They are visible in
-  `BUILD_RECORD.miml.binding.eligibility_module.source` and `BUILD_RECORD.miml.reconcile.tool.source`. Codex should
-  require `COMMITTED` for Stage 1 evidence.
+- **G4. The current shared cache is incomplete, so the build would stop at S2 as UNVERIFIED.** The real reconcile is
+  UNVERIFIED unless the hf-cache holds *every* blob it reads at the revision: `data/text/<doc>.txt`,
+  `data/meta/<doc>.json` and the `data/` admission manifests. kbuild passes no `--extra-blobs`.
+
+  `miml_integration.cache_coverage(cache, repo_id, revision)` is a new read-only check: no network, counts only, and
+  hashes are not recomputed. It was run on 2026-12-10 against the existing mkr2 shared cache (`<BUILD>/v3mkr2/cache`)
+  at `2a9eeef4`:
+
+  | Blob group | Listed | Held | Not held |
+  | --- | --- | --- | --- |
+  | `data/text` | 5,481 | 5,471 | **10** |
+  | `data/meta` | 5,481 | 5,480 | **1** |
+  | Admission manifests | 7 | 7 | 0 |
+
+  - None of the 11 blobs that are not held has an index entry; the fetch plan never fetched them.
+  - 1 text and its meta belong to one document that is in the restricted-material register, so it is excluded by
+    design.
+  - The other 9 texts are judgments not in the plan.
+
+  As things stand, a real build would refuse at S2 with UNVERIFIED (`CORPUS_BLOB_NOT_CACHED`). That is fail-closed.
+  The remedy is a decision for C4 and the coordinator. Either the S1 fetch plan widens to the full `data/text/` and
+  `data/meta/` prefixes, or C4's tool treats restricted, unfetched texts explicitly. This branch does not change either.
+- **G5 (closed in code).** See assumption 1. A real pinned-revision build refuses either override at S0 or S2 with
+  `BUILD_MIML_OVERRIDE_REAL_SOURCE`. `BUILD_RECORD.miml` records `source: COMMITTED` for C4's files.
 - **G6. A resumed build does not re-run S0** when only the store or pins change. S2 then refuses a report that disagrees
   with the binding, S4 and S9 refuse drift, and S8 re-verifies.
 - **G7. The real store must record one inventory in both artefacts.** Otherwise C4's tool FAILs
