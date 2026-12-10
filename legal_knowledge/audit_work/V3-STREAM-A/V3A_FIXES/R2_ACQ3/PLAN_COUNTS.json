@@ -1,0 +1,11 @@
+{
+ "indiacode.gov.in": 11,
+ "archive.org": 11,
+ "storage nodes (named live by the metadata API)": 18,
+ "egazette.gov.in": 100,
+ "egazette.gov.in Act 37/1992 fallback (only if India Code NOT_OBTAINED)": 7,
+ "total_max": 147,
+ "expected_bytes_documents": 11525914,
+ "store_cap_bytes": 1073741824,
+ "request_cap_per_store (acquire_r2.MAX_REQUESTS)": 150
+}

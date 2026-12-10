@@ -32,9 +32,12 @@ def _run(tmp_path):
     return mod.Run(tmp_path, CONFIG)
 
 
+R2_ACQ3_ITEMS = {"85365", "83274", "79361", "68677", "46533", "41015", "30211", "30228", "25809"}   # R2-ACQ3 (P2), pinned there
+
+
 def test_scope_set_is_exactly_r2_acq_plus_r2_acq2():
     got = {s["identifier"].rsplit(".", 1)[1] for s in _scopes()}
-    assert got == R2_ACQ_ITEMS | R2_ACQ2_ITEMS
+    assert got == R2_ACQ_ITEMS | R2_ACQ2_ITEMS | R2_ACQ3_ITEMS
     assert len(_scopes()) == len(got)                      # no duplicate entries
 
 
@@ -84,4 +87,5 @@ def test_items_outside_the_years_still_refused(tmp_path):
     with pytest.raises(SystemExit):
         r.register_archive_metadata("in.gazette.central.w.1978-02-25.48290", b"{}")
     with pytest.raises(SystemExit):
-        r.register_archive_metadata("in.gazette.central.w.1964-03-28.83274", b"{}")   # held research copy, not a target
+        r.register_archive_metadata("in.gazette.central.w.1963-01-19.84713", b"{}")   # held research copy, not a target
+    # (was 83274; R2-ACQ3 scoped 83274 under the owner's P2 decision; 84713 is another held, unscoped copy)

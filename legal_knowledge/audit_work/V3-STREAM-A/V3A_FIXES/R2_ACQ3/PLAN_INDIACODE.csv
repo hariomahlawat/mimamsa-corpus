@@ -1,0 +1,7 @@
+step,target,purpose,host,url,max_requests
+I-00,robots,robots,indiacode.gov.in,https://indiacode.gov.in/robots.txt (500 seen in R4; config exception robots_5xx=allow; retries count),5
+I-01,act-the-army-amendment-act-1992-no-37-of-1992-act-37-of-1992-f1e69a74,discovery,indiacode.gov.in,https://indiacode.gov.in/server/api/core/items/ad6815b1-2854-4318-9972-26b3c6266d6f,1
+I-02,act-the-army-amendment-act-1992-no-37-of-1992-act-37-of-1992-f1e69a74,discovery,indiacode.gov.in,https://indiacode.gov.in/server/api/core/items/ad6815b1-2854-4318-9972-26b3c6266d6f/bundles?embed=bitstreams&size=20,1
+I-03,act-the-army-amendment-act-1992-no-37-of-1992-act-37-of-1992-f1e69a74,document,indiacode.gov.in,https://indiacode.gov.in/server/api/core/bitstreams/8ce21d84-e1bb-4450-87e1-8f99a81f34a1/content (only if I-02 lists this bitstream in the item),1
+I-T1,terms,discovery,indiacode.gov.in,https://indiacode.gov.in/ (home page; find terms/copyright/policy links),1
+I-T2,terms,discovery,indiacode.gov.in,<up to 2 terms/policy pages linked from I-T1 on indiacode.gov.in; else /info/end-user-agreement>,2

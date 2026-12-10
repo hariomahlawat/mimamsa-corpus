@@ -28,11 +28,11 @@ def test_config_scopes_are_items_not_hosts():
     arch = cfg["sources"]["archive"]
     assert arch["allowed_hosts"] == ["archive.org"]          # no storage node, no wildcard
     scopes = arch["item_scopes"]
-    assert len(scopes) == 22                                 # 9 (R2-ACQ) + 13 (R2-ACQ2); exact set: test_legal_audit_v3_r2_acq2_scope.py
+    assert len(scopes) == 31                                 # 9 (R2-ACQ) + 13 (R2-ACQ2) + 9 (R2-ACQ3); exact set: test_legal_audit_v3_r2_acq3_scope.py
     for s in scopes:
         assert set(s) == {"identifier", "file", "md5", "size"}
         assert s["identifier"].startswith("in.gazette.central.w.19")
-        assert 1956 <= int(s["identifier"].split(".")[4][:4]) <= 1974
+        assert 1956 <= int(s["identifier"].split(".")[4][:4]) <= 1989   # 1974 -> 1989 for R2-ACQ3 (each year pinned per item there)
         assert len(s["md5"]) == 32 and s["size"] > 0
     for h in cfg["sources"].values():
         assert not any("*" in x for x in h.get("allowed_hosts", []))

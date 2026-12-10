@@ -1,0 +1,5 @@
+step,target,purpose,host,url,max_requests
+EA-01,act-the-army-amendment-act-1992-no-37-of-1992-act-37-of-1992-f1e69a74,discovery,egazette.gov.in,https://egazette.gov.in/SearchCategory.aspx (POST category Extra Ordinary),1
+EA-02,act-the-army-amendment-act-1992-no-37-of-1992-act-37-of-1992-f1e69a74,discovery,egazette.gov.in,"https://egazette.gov.in/SearchCategory.aspx (POST Extra Ordinary, Part II-Section 1, 07-Sep-1992)",1
+EA-03,act-the-army-amendment-act-1992-no-37-of-1992-act-37-of-1992-f1e69a74,discovery,egazette.gov.in,row download button + ViewPDF.aspx; at most 2 Part II-Section 1 rows,4
+EA-04,act-the-army-amendment-act-1992-no-37-of-1992-act-37-of-1992-f1e69a74,document,egazette.gov.in,https://egazette.gov.in/WriteReadData/1992/<name>.pdf (identity then read from page images),1

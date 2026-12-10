@@ -316,6 +316,19 @@ sources:
       - { identifier: in.gazette.central.w.1967-12-16.75707, file: 75707.pdf, md5: fa551a7f1e5fb34697954af3b046172c, size: 217120 }   # Army Rules amendment, 1967
       - { identifier: in.gazette.central.w.1970-01-17.63332, file: 63332.pdf, md5: 65222929bec3231ad4e4dda0c9965b40, size: 199340 }   # Army Rules amendment, 1970
       - { identifier: in.gazette.central.w.1972-02-19.59085, file: 59085.pdf, md5: 02d1de61bf35abe65426114ecf55824b, size: 1278060 }  # Army (First Amendment) Rules 1972
+      # R2-ACQ3 (owner decision 2026-12-10, "Re-acquire and fix", proposal P2): documented re-acquisition of the 9
+      # Army Rules amendment Gazettes whose release copies are C5 PROVENANCE_UNDOCUMENTED_COPY archive.org facsimiles.
+      # Same item-scope rule. Pins: ACQ-02/archive_org_metadata_snapshot_acq02.json (7) and
+      # ACQ-01/archive_org_metadata_snapshot.json (79361, 46533); each equals the release copy's md5 and size.
+      - { identifier: in.gazette.central.w.1962-01-06.85365, file: 85365.pdf, md5: 08c8456059cbfb87e6a041ee3adc0d4c, size: 81214 }    # S.R.O. 1/1961
+      - { identifier: in.gazette.central.w.1964-03-28.83274, file: 83274.pdf, md5: 7eb76c6be331f7e23e68b11e5b21f007, size: 563644 }   # S.R.O. 126/1964
+      - { identifier: in.gazette.central.w.1965-07-03.79361, file: 79361.pdf, md5: e06b4fb6725886f21cc7c52028efaa04, size: 114952 }   # S.R.O. 215/1965
+      - { identifier: in.gazette.central.w.1969-01-11.68677, file: 68677.pdf, md5: 6bcc2f8268cbce8fde3743be69a56765, size: 275520 }   # S.R.O. 5/1968
+      - { identifier: in.gazette.central.w.1979-07-28.46533, file: 46533.pdf, md5: 27b0a853be54c01d0151788667867cd9, size: 866906 }   # S.R.O. 188/1979
+      - { identifier: in.gazette.central.w.1982-11-13.41015, file: 41015.pdf, md5: e0b516a05c17fcd3a73495608fb93153, size: 862174 }   # S.R.O. 246/1982
+      - { identifier: in.gazette.central.w.1987-05-30.30211, file: 30211.pdf, md5: bb3a292bd22a34bd7c4c8c9c263fb147, size: 457546 }   # S.R.O. 169/1987
+      - { identifier: in.gazette.central.w.1987-10-10.30228, file: 30228.pdf, md5: e30a504f5b503f1731e701bc2337d9eb, size: 1827754 }  # S.R.O. 302/1987
+      - { identifier: in.gazette.central.w.1989-12-02.25809, file: 25809.pdf, md5: 8a29e71cd63bee5461b55fb1597ea904, size: 645527 }   # S.R.O. 332/1989
     targets:
       - { doc_id: act-indian-army-1911, title: "Indian Army Act, 1911", status_hint: superseded }
       - { doc_id: book-manual-military-law, title: "Manual of Military Law (editions)", status_hint: superseded }

@@ -1,0 +1,30 @@
+step,target,purpose,host,url,max_requests
+A-00,robots,robots,archive.org,https://archive.org/robots.txt,1
+A-T1,terms,discovery,archive.org,https://archive.org/about/terms.php (redirect within archive.org followed),1
+A-02a,in.gazette.central.w.1962-01-06.85365,discovery,archive.org,https://archive.org/metadata/in.gazette.central.w.1962-01-06.85365,1
+A-02r,in.gazette.central.w.1962-01-06.85365,robots,<node named by A-02a>,https://<node>/robots.txt (once per node),1
+A-02b,in.gazette.central.w.1962-01-06.85365,document,<node named by A-02a>,https://<node>/<n>/items/in.gazette.central.w.1962-01-06.85365/85365.pdf,1
+A-03a,in.gazette.central.w.1964-03-28.83274,discovery,archive.org,https://archive.org/metadata/in.gazette.central.w.1964-03-28.83274,1
+A-03r,in.gazette.central.w.1964-03-28.83274,robots,<node named by A-03a>,https://<node>/robots.txt (once per node),1
+A-03b,in.gazette.central.w.1964-03-28.83274,document,<node named by A-03a>,https://<node>/<n>/items/in.gazette.central.w.1964-03-28.83274/83274.pdf,1
+A-04a,in.gazette.central.w.1965-07-03.79361,discovery,archive.org,https://archive.org/metadata/in.gazette.central.w.1965-07-03.79361,1
+A-04r,in.gazette.central.w.1965-07-03.79361,robots,<node named by A-04a>,https://<node>/robots.txt (once per node),1
+A-04b,in.gazette.central.w.1965-07-03.79361,document,<node named by A-04a>,https://<node>/<n>/items/in.gazette.central.w.1965-07-03.79361/79361.pdf,1
+A-05a,in.gazette.central.w.1969-01-11.68677,discovery,archive.org,https://archive.org/metadata/in.gazette.central.w.1969-01-11.68677,1
+A-05r,in.gazette.central.w.1969-01-11.68677,robots,<node named by A-05a>,https://<node>/robots.txt (once per node),1
+A-05b,in.gazette.central.w.1969-01-11.68677,document,<node named by A-05a>,https://<node>/<n>/items/in.gazette.central.w.1969-01-11.68677/68677.pdf,1
+A-06a,in.gazette.central.w.1979-07-28.46533,discovery,archive.org,https://archive.org/metadata/in.gazette.central.w.1979-07-28.46533,1
+A-06r,in.gazette.central.w.1979-07-28.46533,robots,<node named by A-06a>,https://<node>/robots.txt (once per node),1
+A-06b,in.gazette.central.w.1979-07-28.46533,document,<node named by A-06a>,https://<node>/<n>/items/in.gazette.central.w.1979-07-28.46533/46533.pdf,1
+A-07a,in.gazette.central.w.1982-11-13.41015,discovery,archive.org,https://archive.org/metadata/in.gazette.central.w.1982-11-13.41015,1
+A-07r,in.gazette.central.w.1982-11-13.41015,robots,<node named by A-07a>,https://<node>/robots.txt (once per node),1
+A-07b,in.gazette.central.w.1982-11-13.41015,document,<node named by A-07a>,https://<node>/<n>/items/in.gazette.central.w.1982-11-13.41015/41015.pdf,1
+A-08a,in.gazette.central.w.1987-05-30.30211,discovery,archive.org,https://archive.org/metadata/in.gazette.central.w.1987-05-30.30211,1
+A-08r,in.gazette.central.w.1987-05-30.30211,robots,<node named by A-08a>,https://<node>/robots.txt (once per node),1
+A-08b,in.gazette.central.w.1987-05-30.30211,document,<node named by A-08a>,https://<node>/<n>/items/in.gazette.central.w.1987-05-30.30211/30211.pdf,1
+A-09a,in.gazette.central.w.1987-10-10.30228,discovery,archive.org,https://archive.org/metadata/in.gazette.central.w.1987-10-10.30228,1
+A-09r,in.gazette.central.w.1987-10-10.30228,robots,<node named by A-09a>,https://<node>/robots.txt (once per node),1
+A-09b,in.gazette.central.w.1987-10-10.30228,document,<node named by A-09a>,https://<node>/<n>/items/in.gazette.central.w.1987-10-10.30228/30228.pdf,1
+A-10a,in.gazette.central.w.1989-12-02.25809,discovery,archive.org,https://archive.org/metadata/in.gazette.central.w.1989-12-02.25809,1
+A-10r,in.gazette.central.w.1989-12-02.25809,robots,<node named by A-10a>,https://<node>/robots.txt (once per node),1
+A-10b,in.gazette.central.w.1989-12-02.25809,document,<node named by A-10a>,https://<node>/<n>/items/in.gazette.central.w.1989-12-02.25809/25809.pdf,1
