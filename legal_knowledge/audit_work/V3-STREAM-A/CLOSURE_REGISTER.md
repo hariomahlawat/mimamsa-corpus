@@ -236,9 +236,11 @@ blanket exemptions, and no AUTH-LEDGER acceleration to clear the build.
 | Item | Action | Status |
 |---|---|---|
 | P1: refresh the public comparison inventory to the release revision, keeping restricted and provenance exclusions; rebuild and authenticate the indexes after the corrections | C4, prepared and dry-run; the rebuild waits for P2 and P3 | IN PROGRESS |
-| P2: re-acquire the 10 A2 instruments from documented official sources; establish identity, fidelity, provenance and permitted reuse; unresolved copies held | Agent, `claude/v3-r2-acq3-a2-documented` | IN PROGRESS |
-| P3: correct C13-A4 `change_summary` at source using verified locators and independently supported wording | C4 | IN PROGRESS |
+| P2: re-acquire the 10 A2 instruments from documented official sources; establish identity, fidelity, provenance and permitted reuse; unresolved copies held | `claude/v3-r2-acq3-a2-documented` `90498239` (pushed; screened; 10/10 re-hash). All 10 from egazette.gov.in (9 S.R.O.s) and indiacode.gov.in (Act 37/1992), **byte-identical to the release copies**; identity from page images (agent). 85 requests, 12.8 MB, no CAPTCHA/login. **All 10 ON_HOLD: permitted reuse unresolved.** e-Gazette states the Gazette is free to access and in the public domain, and also that the Controller of Publications holds copyright; it publishes no reuse licence. India Code's terms page served no readable statement | ON_HOLD (owner reuse decision) |
+| P3: correct C13-A4 `change_summary` at source using verified locators and independently supported wording | C4 `4f4e41f2` (r2 merged at `c3b53fc5`): 66 of 488 records; wording replaced by instrument and locator; page only where image-checked (27); gate findings on the records 5 → 0; other outputs unchanged | DONE (push after screen) |
+| P5 result | C4 `8fd5eb9d`: S.R.O. 332/1989 p.12 (printed p.736) r.2 prints the wording; the (c) finding becomes (a)/A2 | DONE (push after screen) |
+| AFT Guwahati host | 682 AFT texts from `aftrbghy.nic.in`, which is not in `allowed_hosts`; under the strict eligibility rule 9 A1 findings remain after P1 | OWNER DECISION |
 | P4: direct PDF text-layer scanning in the gate (extraction failures, embedded content, original-versus-derived discrepancies); Codex reviews the coverage semantics | Agent, `claude/v3-r2-p4-gate-pdf-scan` | IN PROGRESS |
-| P5: page-image check of S.R.O. 332/1989 now | C4, first task | IN PROGRESS |
+| P5: page-image check of S.R.O. 332/1989 now | C4, first task | DONE (result below) |
 | Record the 22 B2 refusals separately, with evidence and recovery path | `B2_REFUSALS/B2_SMASK_REFUSALS_2026-12-10.md` and `.jsonl` (`459e3b16…`) | DONE |
 | Complete gate pre-check repeated before any full build; then windows coordinated with Codex and Fable | After P1–P5 | PENDING |
