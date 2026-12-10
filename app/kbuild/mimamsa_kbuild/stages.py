@@ -1289,17 +1289,16 @@ def miml_disclosure_gate(spec: dict, tree: Path, sid: str = "S8", evidence_dir: 
     the pin is the committed config/miml/index_pins.json. A MIMAMSA_MIML_PIN override is accepted only for a
     DEVELOPMENT-signed build and is recorded in the report."""
     import os
-    import sys
-    tools = str(REPO / "tools" / "legal_audit")
-    if tools not in sys.path:
-        sys.path.insert(0, tools)
-    import miml_release_gate as gate
+    gate = _import_gate()
     if os.environ.get(gate.P.PIN_ENV) and spec["release"]["signing_mode"] != "DEVELOPMENT":
         _refuse("BUILD_MIML_PIN_OVERRIDE", f"{gate.P.PIN_ENV} is not accepted for a non-development release", sid)
+    # R2 gate-5 (C4): the identity of the gate code actually imported (module files + GATE_VERSION), computed by the build
+    # side before and after the run and added to the report the build writes (S4 MIML_PRECHECK.json, S8 gate report)
+    impl = miml.gate_implementation(gate, sid)
     try:
-        return gate.run_gate(tree)
+        rep = dict(gate.run_gate(tree))
     except gate.GateRefused as exc:
-        rep = exc.report
+        rep = dict(exc.report, gate_implementation=impl)
         details = [{"code": exc.code, "message": exc.message}]
         if evidence_dir is not None:
             try:
@@ -1317,6 +1316,26 @@ def miml_disclosure_gate(spec: dict, tree: Path, sid: str = "S8", evidence_dir: 
         details += [{"code": "PDF_" + f["reason"], "message": f["unit"]} for f in (rep.get("pdf") or {}).get("failures", [])[:20]]
         details += [{"code": "MIML_INDEX", "message": json.dumps({k: rep.get(k) for k in ("disclosure_index", "fingerprints")}, sort_keys=True)}]
         _refuse("BUILD_" + exc.code, "the release tree fails the MIML disclosure gate: " + exc.message, sid, details)
+    after = miml.gate_implementation(gate, sid)   # refuses if the imported files changed on disk during the run
+    if miml.gate_impl_issues(impl, after):
+        _refuse(miml.GATE_IMPL_MISMATCH, "the gate implementation changed while the gate ran", sid, miml.gate_impl_issues(impl, after))
+    rep["gate_implementation"] = impl
+    return rep
+
+
+def _import_gate():
+    """The release gate module (tools/legal_audit/miml_release_gate.py), imported once per process."""
+    import sys
+    tools = str(REPO / "tools" / "legal_audit")
+    if tools not in sys.path:
+        sys.path.insert(0, tools)
+    import miml_release_gate as gate
+    return gate
+
+
+def _s4_gate_implementation(ctx: BuildContext, sid: str) -> dict:
+    """R2 gate-5 (C4): the gate implementation the S4 pre-check recorded; S8 must run exactly the same one."""
+    return ctx.stage_json("S4", miml.PRECHECK_FILE).get("gate_implementation")
 
 
 def s8_sign(ctx: BuildContext, work: Path) -> None:
@@ -1325,9 +1344,27 @@ def s8_sign(ctx: BuildContext, work: Path) -> None:
     if pub != inp.dev_pub():
         _refuse("BUILD_DEV_KEY_CHANGED", "development key differs from the S1 inventory", "S8")
     rel = ctx.stage_dir("S7") / "release"
+    # R2 gate-5 (C4): the S8 gate must be the implementation the S4 pre-check ran (checked before the gate runs, cheap,
+    # and again on the report after it)
+    s4_impl = _s4_gate_implementation(ctx, "S8")
+    issues = miml.gate_impl_issues(s4_impl, miml.gate_implementation(_import_gate(), "S8"))
+    if issues:
+        _refuse(miml.GATE_IMPL_MISMATCH, "the S8 gate implementation is not the one the S4 pre-check ran", "S8", issues)
     # V3A-05: nothing is signed (published) unless the strict MIML disclosure gate passes on this exact tree.
-    write_bytes(work / MIML_GATE_REPORT, json_pretty(miml_disclosure_gate(ctx.spec, rel, "S8",
-                                                                          evidence_dir=ctx.build_root / REFUSALS_DIR)))
+    gate_rep = miml_disclosure_gate(ctx.spec, rel, "S8", evidence_dir=ctx.build_root / REFUSALS_DIR)
+    issues = miml.gate_impl_issues(s4_impl, gate_rep.get("gate_implementation"))
+    if issues:
+        _refuse(miml.GATE_IMPL_MISMATCH, "the S8 gate implementation is not the one the S4 pre-check ran", "S8", issues)
+    gate_bytes = json_pretty(gate_rep)
+    write_bytes(work / MIML_GATE_REPORT, gate_bytes)
+    # R2 gate-5 (C4): a fresh pinned reconciliation in this signing run, against the S0 binding, before signing
+    binding = ctx.stage_json("S0", miml.BINDING_FILE)
+    s2_report = ctx.stage_dir("S2") / miml.RECONCILE_FILE
+    s2_sha = sha256_file(s2_report) if s2_report.is_file() else None
+    recon = miml.signing_reconcile(ctx.spec, binding, ctx.stage_json("S2", miml.RECONCILE_RECORD), s2_sha,
+                                   ctx.hf_cache or ctx.mirror, work, "S8", hf_cache=ctx.hf_cache)
+    write_bytes(work / miml.SIGNING_RECONCILE_RECORD, json_pretty(recon))
+    precheck = ctx.stage_json("S4", miml.PRECHECK_FILE)
     bundle = work / "bundle"
     for p in files_under(rel):
         link_or_copy(p, bundle / p.relative_to(rel))
@@ -1337,6 +1374,16 @@ def s8_sign(ctx: BuildContext, work: Path) -> None:
     write_bytes(work / "SIGNING.json", json_pretty({
         "signing_mode": "DEVELOPMENT", "purpose": "release", "key_id": dev_key_id(pub), "holder": "DEVELOPMENT",
         "signed_file": SUMS, "signed_file_sha256": sha256_bytes(sums),
+        # R2 gate-5 (C4): the release binding of this signature: the S0 MIML binding, the gate implementation both the S4
+        # pre-check and the S8 gate ran, the pre-checked tree, the S8 gate report and the fresh signing-run reconcile
+        "miml_release_binding": {
+            "binding_sha256": binding["binding_sha256"], "corpus_revision": binding["corpus_revision"],
+            "gate_version": gate_rep.get("gate_version"),
+            "gate_implementation_sha256": gate_rep["gate_implementation"]["implementation_sha256"],
+            "s4_precheck_gate_implementation_sha256": s4_impl["implementation_sha256"],
+            "precheck_tree_digest": precheck.get("tree_digest"), "s8_gate_report_sha256": sha256_bytes(gate_bytes),
+            "s2_reconcile_report_sha256": recon["s2_report_sha256"],
+            "signing_reconcile_report_sha256": recon["report_sha256"]},
         "note": "development key (WD-11): production sites refuse it (SIGNATURE_DEV_KEY_IN_PRODUCTION); no trust-list change"}))
 
 
@@ -1347,6 +1394,9 @@ def s9_verify(ctx: BuildContext, work: Path) -> None:
     drift = miml.drift_issues(ctx.stage_json("S0", miml.BINDING_FILE), ctx.stage_json("S8", MIML_GATE_REPORT))
     if drift:
         _refuse("BUILD_MIML_BINDING_DRIFT", "the S8 gate ran on index pins other than the S0 binding", "S9", drift)
+    issues = miml.gate_impl_issues(_s4_gate_implementation(ctx, "S9"), ctx.stage_json("S8", MIML_GATE_REPORT).get("gate_implementation"))
+    if issues:   # R2 gate-5 (C4): the signed release's S4 and S8 gate runs are one implementation
+        _refuse(miml.GATE_IMPL_MISMATCH, "the S8 gate implementation is not the one the S4 pre-check ran", "S9", issues)
     inp = Inputs(ctx)
     bundle = ctx.stage_dir("S8") / "bundle"
     trust = parse_trust_list(json.loads((ctx.stage_dir("S8") / "dev-trust" / "trust_list.json").read_text(encoding="utf-8")))

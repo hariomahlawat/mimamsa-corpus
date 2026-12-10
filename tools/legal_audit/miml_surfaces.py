@@ -13,6 +13,12 @@ Logical paths use ``!`` between a container and its member (``bundle.zip!data/x.
 Anything else that is binary (PDF, images, model weights) is reported as ``unscanned`` by extension: it is NOT
 treated as clean text. A manual original or derived file copied byte-for-byte is still caught by the leak guard's
 file-hash check, which runs on every unit, binary or not.
+
+Coverage accounting (release gate 5, Codex C2): every expander also accepts an optional ``coverage`` list. When it is
+given, every surface that could not be fully expanded is appended to it as ``{"unit", "reason"}`` (reason codes in
+``REQUIRED_GAPS``; ``INFORMATIONAL_GAPS`` are recorded but never refuse on their own), so the release gate refuses
+instead of passing over it. Without ``coverage`` the behaviour for the other callers (disclosure check, leak guard) is
+as before, except that a container at ``MAX_DEPTH`` is now also counted in ``unscanned`` (``container_nesting_limit``).
 """
 from __future__ import annotations
 
@@ -23,6 +29,7 @@ import lzma
 import sqlite3
 import tarfile
 import zipfile
+import zlib
 from pathlib import Path
 from typing import Iterator
 
@@ -30,6 +37,21 @@ MAX_DEPTH = 3
 MAX_MEMBER_BYTES = 256 * 1024 * 1024
 SQLITE_CHUNK = 4 * 1024 * 1024
 SQLITE_MAGIC = b"SQLite format 3\x00"
+
+# Coverage gap reasons (gate 5). REQUIRED: a text-bearing container, database or file that was not fully read; the
+# release gate refuses (UNVERIFIED). INFORMATIONAL: recorded in the report, never a refusal on its own.
+REQUIRED_GAPS = frozenset({
+    "container_nesting_limit",      # a container at MAX_DEPTH: its members were never expanded
+    "unreadable_zip", "unreadable_tar", "unreadable_gzip", "unreadable_bz2", "unreadable_xz",
+    "unreadable_sqlite",            # damaged / truncated / unsupported container or database (members may be missing)
+    "encrypted_member",             # a password-protected archive member (opaque)
+    "too_large_member",             # an archive member over MAX_MEMBER_BYTES (declared or actual): never read
+    "sqlite_table_unreadable",      # an ordinary table that could not be read in full
+    # a virtual table whose module is not available (opaque): its content may live outside any shadow table, so it
+    # is required (the stricter choice; the looser one, informational only, is recorded for Codex in the gate 5 record)
+    "sqlite_virtual_table_unreadable",
+})
+INFORMATIONAL_GAPS: frozenset = frozenset()
 
 
 def is_binary(data: bytes) -> bool:
@@ -53,19 +75,32 @@ def _kind(name: str, head: bytes) -> str | None:
     return None
 
 
+def container_kind(name: str, head: bytes) -> str | None:
+    """Public alias of the container classifier (zip, tar, gzip, bz2, xz, sqlite or None)."""
+    return _kind(name, head)
+
+
 def _bounded(fh, limit: int = MAX_MEMBER_BYTES) -> bytes | None:
     data = fh.read(limit + 1)
     return None if len(data) > limit else data
 
 
-def _sqlite_units(con: sqlite3.Connection, name: str) -> Iterator[tuple[str, bytes]]:
-    tables = [r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")]
+def _gap(coverage: list | None, unit: str, reason: str) -> None:
+    if coverage is not None:
+        coverage.append({"unit": unit, "reason": reason})
+
+
+def _sqlite_units(con: sqlite3.Connection, name: str, coverage: list | None = None) -> Iterator[tuple[str, bytes]]:
+    tables = {r[0]: (r[1] or "") for r in con.execute("SELECT name, sql FROM sqlite_master WHERE type='table'")}
     for t in sorted(tables):
         q = '"' + t.replace('"', '""') + '"'
+        gap = ("sqlite_virtual_table_unreadable" if tables[t].lstrip().upper().startswith("CREATE VIRTUAL")
+               else "sqlite_table_unreadable")
         try:
             cols = [r[1] for r in con.execute(f"PRAGMA table_info({q})")]
             cur = con.execute(f"SELECT * FROM {q}") if cols else iter(())
         except sqlite3.DatabaseError:
+            _gap(coverage, f"{name}!{t}", gap)
             yield f"{name}!{t}", b"\x00unreadable"
             continue
         buf, size, part = [], 0, 0
@@ -82,71 +117,97 @@ def _sqlite_units(con: sqlite3.Connection, name: str) -> Iterator[tuple[str, byt
                     yield f"{name}!{t}#{part}", "\n".join(buf).encode("utf-8")
                     buf, size, part = [], 0, part + 1
         except sqlite3.DatabaseError:
-            pass   # virtual tables whose module is not loaded (e.g. FTS shadow access) are read through their shadow tables
+            # a table that stops mid-read (ordinary or virtual) is a gap (gate 5); the other callers carry on as before
+            _gap(coverage, f"{name}!{t}", gap)
         if buf:
             yield f"{name}!{t}#{part}", "\n".join(buf).encode("utf-8")
 
 
-def _sqlite_path(path: Path, name: str) -> Iterator[tuple[str, bytes]]:
+def _sqlite_path(path: Path, name: str, coverage: list | None = None) -> Iterator[tuple[str, bytes]]:
     con = sqlite3.connect(f"file:{path.resolve().as_posix()}?mode=ro&immutable=1", uri=True)
     try:
-        yield from _sqlite_units(con, name)
+        yield from _sqlite_units(con, name, coverage)
     finally:
         con.close()
 
 
-def _sqlite_bytes(data: bytes, name: str) -> Iterator[tuple[str, bytes]]:
+def _sqlite_bytes(data: bytes, name: str, coverage: list | None = None) -> Iterator[tuple[str, bytes]]:
     con = sqlite3.connect(":memory:")
     try:
         con.deserialize(data)
-        yield from _sqlite_units(con, name)
+        yield from _sqlite_units(con, name, coverage)
     finally:
         con.close()
 
 
-def expand(name: str, data: bytes, depth: int = 0, unscanned: dict | None = None) -> Iterator[tuple[str, bytes]]:
-    """Yield (logical path, bytes) for ``data`` and, if it is a container, for every member."""
+def expand(name: str, data: bytes, depth: int = 0, unscanned: dict | None = None,
+           coverage: list | None = None) -> Iterator[tuple[str, bytes]]:
+    """Yield (logical path, bytes) for ``data`` and, if it is a container, for every member. With ``coverage``, every
+    container not fully expanded (traversal limit, damaged or truncated, encrypted or over-size member) is recorded."""
     yield name, data
-    if depth >= MAX_DEPTH:
-        return
     k = _kind(name, data[:512])
+    if depth >= MAX_DEPTH:
+        if k is not None:     # gate 5: a container at the traversal limit is never passed over silently
+            _note(unscanned, "container_nesting_limit")
+            _gap(coverage, name, "container_nesting_limit")
+        return
     try:
         if k == "zip":
             with zipfile.ZipFile(io.BytesIO(data)) as z:
                 for info in z.infolist():
                     if info.is_dir():
                         continue
+                    member = f"{name}!{info.filename}"
                     if info.file_size > MAX_MEMBER_BYTES:
                         _note(unscanned, "too_large_member")
+                        _gap(coverage, member, "too_large_member")
+                        continue
+                    if coverage is not None and info.flag_bits & 0x1:
+                        _note(unscanned, "encrypted_member")
+                        _gap(coverage, member, "encrypted_member")
                         continue
                     with z.open(info) as fh:
                         m = _bounded(fh)
-                    if m is not None:
-                        yield from expand(f"{name}!{info.filename}", m, depth + 1, unscanned)
+                    if m is None:              # the declared size understated the member
+                        _note(unscanned, "too_large_member")
+                        _gap(coverage, member, "too_large_member")
+                    else:
+                        yield from expand(member, m, depth + 1, unscanned, coverage)
         elif k == "tar":
             with tarfile.open(fileobj=io.BytesIO(data), mode="r:*") as tf:
                 for ti in tf:
                     if not ti.isfile():
                         continue
+                    member = f"{name}!{ti.name}"
                     if ti.size > MAX_MEMBER_BYTES:
                         _note(unscanned, "too_large_member")
+                        _gap(coverage, member, "too_large_member")
                         continue
                     fh = tf.extractfile(ti)
                     if fh is not None:
-                        yield from expand(f"{name}!{ti.name}", fh.read(), depth + 1, unscanned)
+                        yield from expand(member, fh.read(), depth + 1, unscanned, coverage)
         elif k in ("gzip", "bz2", "xz"):
             opener = {"gzip": gzip.GzipFile, "bz2": bz2.BZ2File, "xz": lzma.LZMAFile}[k]
             with opener(fileobj=io.BytesIO(data)) as fh:
                 m = _bounded(fh)
             if m is None:
                 _note(unscanned, "too_large_member")
+                _gap(coverage, name, "too_large_member")
             else:
                 inner = name[: name.rfind(".")] if "." in name else name + ".inner"
-                yield from expand(f"{name}!{Path(inner).name}", m, depth + 1, unscanned)
+                yield from expand(f"{name}!{Path(inner).name}", m, depth + 1, unscanned, coverage)
         elif k == "sqlite":
-            yield from _sqlite_bytes(data, name)
+            yield from _sqlite_bytes(data, name, coverage)
     except (zipfile.BadZipFile, tarfile.TarError, OSError, EOFError, lzma.LZMAError, sqlite3.DatabaseError):
         _note(unscanned, f"unreadable_{k}")
+        _gap(coverage, name, f"unreadable_{k}")
+    except (RuntimeError, NotImplementedError, zlib.error):
+        # encrypted, unsupported-compression or corrupt-deflate members: the release gate (coverage given) refuses on
+        # the recorded gap; the other callers keep their previous behaviour (the exception propagates)
+        if coverage is None:
+            raise
+        _note(unscanned, f"unreadable_{k}")
+        _gap(coverage, name, f"unreadable_{k}")
 
 
 def _note(unscanned: dict | None, what: str) -> None:
@@ -154,20 +215,23 @@ def _note(unscanned: dict | None, what: str) -> None:
         unscanned[what] = unscanned.get(what, 0) + 1
 
 
-def expand_path(path: Path, name: str, unscanned: dict | None = None) -> Iterator[tuple[str, bytes]]:
-    """Like ``expand`` for a file on disk; SQLite files are read in place (read-only, immutable)."""
+def expand_path(path: Path, name: str, unscanned: dict | None = None,
+                coverage: list | None = None) -> Iterator[tuple[str, bytes]]:
+    """Like ``expand`` for a file on disk; SQLite files are read in place (read-only, immutable). A non-container
+    file over ``MAX_MEMBER_BYTES`` yields nothing (``too_large_file``); the release gate accounts for it itself."""
     with path.open("rb") as fh:
         head = fh.read(512)
     if head.startswith(SQLITE_MAGIC):
         try:
-            yield from _sqlite_path(path, name)
+            yield from _sqlite_path(path, name, coverage)
         except sqlite3.DatabaseError:
             _note(unscanned, "unreadable_sqlite")
+            _gap(coverage, name, "unreadable_sqlite")
         return
     if path.stat().st_size > MAX_MEMBER_BYTES and _kind(name, head) is None:
         _note(unscanned, "too_large_file")
         return
-    yield from expand(name, path.read_bytes(), 0, unscanned)
+    yield from expand(name, path.read_bytes(), 0, unscanned, coverage)
 
 
 def note_unscanned_binary(unscanned: dict, name: str, data: bytes) -> None:

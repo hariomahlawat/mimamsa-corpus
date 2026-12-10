@@ -537,13 +537,161 @@ def precheck(spec: dict, binding: dict, tree: Path, gate_fn, sid: str = "S4") ->
     drift = drift_issues(binding, rep)
     if drift:
         _refuse("BUILD_MIML_BINDING_DRIFT", "the pre-check gate ran on index pins other than the S0 binding", sid, drift)
+    impl = rep.get("gate_implementation")
+    if gate_impl_issues(impl, impl):   # R2 gate-5 (C4): the build side records which gate code ran (fail closed)
+        _refuse(GATE_IMPL_MISMATCH, "the pre-check gate report carries no valid gate implementation identity", sid,
+                gate_impl_issues(impl, impl))
     scanned = tree_entries(tree)   # S4 writes nothing after this; S7 compares it with the published S4 outputs
     return {"record_kind": "kbuild_miml_precheck", "stage": sid, "scanned": "S4/tree (every release unit produced by S4)",
             "gate": rep["gate"], "gate_version": rep.get("gate_version"), "fail_at_words": rep.get("fail_at_words"),
             "files": rep.get("files"), "units_scanned": rep.get("units_scanned"), "unscanned": rep.get("unscanned"),
             "findings": len(rep.get("findings", [])),
             "disclosure_index": rep.get("disclosure_index"), "fingerprints": rep.get("fingerprints"),
-            "binding_sha256": binding["binding_sha256"], "tree_files": len(scanned), "tree_digest": tree_digest(scanned)}
+            "binding_sha256": binding["binding_sha256"], "tree_files": len(scanned), "tree_digest": tree_digest(scanned),
+            "gate_implementation": impl}
+
+
+# ===================================================================================== gate implementation identity (C4)
+
+GATE_IMPL_FORMAT = "mimamsa-kbuild-gate-implementation/1"
+GATE_IMPL_MISMATCH = "BUILD_GATE_IMPL_MISMATCH"
+_GATE_IMPL_FIRST: dict[str, dict] = {}   # per process: the identity first computed for each gate module file
+
+
+def _imported_names(source: bytes) -> list[str]:
+    import ast
+    out = []
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Import):
+            out += [a.name.split(".")[0] for a in node.names]
+        elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
+            out.append(node.module.split(".")[0])
+    return out
+
+
+def _module_file(mod) -> Path | None:
+    f = getattr(mod, "__file__", None)
+    return Path(f).resolve() if f else None
+
+
+def gate_implementation(gate, sid: str = "S8") -> dict:
+    """R2 gate-5 (C4): identity of the gate implementation ACTUALLY IMPORTED in this process. The closure starts at the
+    imported gate module and follows every import statement (module level and inside functions) to modules that live
+    in the gate's own directory (tools/legal_audit); each module's sha256 is computed from the __file__ of the module
+    object in sys.modules, i.e. the file that was imported, never from a path chosen independently. A module of that
+    directory not yet imported (a lazy import) is imported here, so the recorded path is again the imported one.
+    The identity is sha256 over the canonical [GATE_VERSION, [(module, repo-relative path, sha256), ...]].
+
+    The first identity computed in a process is remembered per gate file; if the files change afterwards (the code in
+    memory would no longer be the code on disk) this refuses BUILD_GATE_IMPL_MISMATCH."""
+    import importlib
+    gate_file = _module_file(gate)
+    if gate_file is None:
+        _refuse(GATE_IMPL_MISMATCH, "the imported gate module has no file", sid)
+    tools_dir = gate_file.parent
+    repo = Path(REPO).resolve()
+    mods: dict[str, dict] = {}
+    todo = [gate.__name__]
+    while todo:
+        name = todo.pop()
+        if name in mods:
+            continue
+        mod = sys.modules.get(name)
+        if mod is None:
+            if not (tools_dir / f"{name}.py").is_file():
+                continue
+            mod = importlib.import_module(name)
+        f = _module_file(mod)
+        if f is None or (f.parent != tools_dir and not (tools_dir / f"{name}.py").is_file()):
+            continue   # stdlib / third-party: not part of the reviewed gate implementation
+        if f.parent != tools_dir:   # a gate-directory module name resolved to another file: shadowed, fail closed
+            _refuse(GATE_IMPL_MISMATCH, f"gate module {name} was imported from outside the gate directory", sid,
+                    [{"code": "GATE_MODULE_SHADOWED", "module": name}])
+        data = f.read_bytes()
+        try:
+            rel = f.relative_to(repo).as_posix()
+        except ValueError:
+            _refuse(GATE_IMPL_MISMATCH, f"gate module {name} is not inside the repository", sid)
+        mods[name] = {"module": name, "path": rel, "sha256": hashlib.sha256(data).hexdigest()}
+        todo += _imported_names(data)
+    version = getattr(gate, "GATE_VERSION", None)
+    modules = [mods[k] for k in sorted(mods)]
+    ident = {"format": GATE_IMPL_FORMAT, "gate_version": version, "modules": modules,
+             "implementation_sha256": hashlib.sha256(canonical.canonical_bytes(
+                 [version, [[m["module"], m["path"], m["sha256"]] for m in modules]])).hexdigest()}
+    first = _GATE_IMPL_FIRST.setdefault(str(gate_file), ident)
+    if first["implementation_sha256"] != ident["implementation_sha256"]:
+        _refuse(GATE_IMPL_MISMATCH, "the gate implementation files changed after they were imported in this process", sid,
+                gate_impl_issues(first, ident))
+    return ident
+
+
+def gate_impl_issues(expected, got) -> list[dict]:
+    """Empty when both identities are well formed and name the same implementation (same digest, version, modules)."""
+    out = []
+    for label, v in (("expected", expected), ("actual", got)):
+        if not isinstance(v, dict) or v.get("format") != GATE_IMPL_FORMAT \
+                or not HEX64.fullmatch(str(v.get("implementation_sha256", ""))) or not v.get("modules"):
+            out.append({"code": "GATE_IMPL_MISSING", "message": f"the {label} gate implementation identity is missing or malformed"})
+    if out:
+        return out
+    if expected["implementation_sha256"] != got["implementation_sha256"]:
+        out.append({"code": "GATE_IMPL_DIGEST", "expected": expected["implementation_sha256"], "actual": got["implementation_sha256"]})
+        if expected.get("gate_version") != got.get("gate_version"):
+            out.append({"code": "GATE_IMPL_VERSION", "expected": expected.get("gate_version"), "actual": got.get("gate_version")})
+        a = {m["path"]: m["sha256"] for m in expected["modules"]}
+        b = {m["path"]: m["sha256"] for m in got["modules"]}
+        out += [{"code": "GATE_IMPL_MODULE", "path": p} for p in sorted(set(a) | set(b)) if a.get(p) != b.get(p)]
+    return out
+
+
+# ===================================================================================== fresh reconcile at signing (C4)
+
+RECONCILE_NOT_FRESH = "BUILD_RECONCILE_NOT_FRESH"
+SIGNING_RECONCILE_FILE = "MIML_SIGNING_PUBLIC_RECONCILE.json"   # S8 output: the reconcile tool's report, as written
+SIGNING_RECONCILE_RECORD = "MIML_SIGNING_RECONCILE.json"       # S8 output: the consumer's accepted-PASS record
+_RECONCILE_SAME = ("record_kind", "binding_sha256", "corpus_repo", "corpus_revision", "tool", "tool_sha256",
+                   "corpus_tree_sha256", "inventory_source", "report_sha256", "result", "counts")
+
+
+def s2_record_issues(binding: dict, s2_record: dict, s2_report_sha256: str | None) -> list[dict]:
+    """The S2 accepted-PASS record must be for exactly the S0 binding, and its raw report must still hash as recorded."""
+    out = []
+    if not isinstance(s2_record, dict) or s2_record.get("record_kind") != "kbuild_miml_reconcile" or s2_record.get("result") != "PASS":
+        return [{"code": "RECONCILE_S2_RECORD", "message": "S2 holds no accepted reconcile PASS"}]
+    for k in ("binding_sha256", "corpus_revision", "corpus_repo"):
+        if s2_record.get(k) != binding.get(k):
+            out.append({"code": "RECONCILE_S2_BINDING", "message": f"S2 reconcile {k} differs from the S0 binding"})
+    if s2_report_sha256 is None or s2_record.get("report_sha256") != s2_report_sha256:
+        out.append({"code": "RECONCILE_S2_REPORT", "message": "the S2 reconcile report no longer hashes to its record"})
+    return out
+
+
+def signing_reconcile(spec: dict, binding: dict, s2_record: dict, s2_report_sha256: str | None, cache, work: Path,
+                      sid: str = "S8", hf_cache=None) -> dict:
+    """R2 gate-5 (C4): a FRESH pinned reconciliation in the signing run itself. The same consumer as S2
+    (s2_reconcile: C4's tool in pinned mode, the S0 binding, the same cache), run inside S8 before anything is signed,
+    whatever stages this invocation reused. A FAIL / UNVERIFIED refuses BUILD_PUBLIC_INVENTORY_NOT_RECONCILED (stage
+    S8); a PASS that is not the PASS S2 accepted for the same binding (or an S2 record not bound to S0) refuses
+    BUILD_RECONCILE_NOT_FRESH. Writes S8/MIML_SIGNING_PUBLIC_RECONCILE.json and returns the record."""
+    issues = s2_record_issues(binding, s2_record, s2_report_sha256)
+    if issues:
+        _refuse(RECONCILE_NOT_FRESH, "the S2 reconciliation is not bound to the pinned S0 inputs", sid, issues)
+    tmp = Path(work) / ".signing-reconcile"
+    tmp.mkdir(parents=True, exist_ok=True)
+    rec = s2_reconcile(spec, binding, cache, tmp, sid, hf_cache=hf_cache)
+    raw = (tmp / RECONCILE_FILE).read_bytes()
+    (tmp / RECONCILE_FILE).unlink()
+    tmp.rmdir()
+    (Path(work) / SIGNING_RECONCILE_FILE).write_bytes(raw)
+    rec = dict(rec, report_file=SIGNING_RECONCILE_FILE)
+    diff = [k for k in _RECONCILE_SAME if rec.get(k) != s2_record.get(k)]
+    if diff:
+        _refuse(RECONCILE_NOT_FRESH, "the fresh reconciliation at signing differs from the one S2 accepted "
+                                     f"({', '.join(diff)}): the S2 result is stale", sid,
+                [{"code": "RECONCILE_STALE", "field": k} for k in diff])
+    return dict(rec, record_kind="kbuild_miml_signing_reconcile", stage=sid, s2_report_sha256=s2_record.get("report_sha256"),
+                rule="re-run at signing against the S0 binding; must equal the S2 accepted PASS")
 
 
 def s8_only_reason(rel: str) -> str | None:

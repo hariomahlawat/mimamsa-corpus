@@ -49,7 +49,11 @@ class BuildContext:
     record: dict = field(default_factory=dict)
     _cache: dict = field(default_factory=dict)
     stage_in_progress: str | None = None   # the stage engine.run is executing (None between stages)
-
+    # R2 gate-5 (C1): the build-root lock held by cli.run_build for the WHOLE transaction (cleanup, stages, refusal
+    # evidence, final evidence reads and the atomic BUILD_RECORD.json replacement). engine.run uses it when held and
+    # only takes (and releases) its own lock when called without one.
+    build_lock: object | None = None
+    stages_ran: list = field(default_factory=list)   # stages published in THIS invocation, in order
     @property
     def build_root(self) -> Path:
         return self.out_root / self.spec["output_dir"]
@@ -156,10 +160,14 @@ def _publish_stage(ctx: BuildContext, sid: str, work: Path, previous: dict | Non
 
 def run(ctx: BuildContext, stages: dict, fresh_checks: dict, *, from_stage: str | None = None) -> dict:
     """Run the build to completion. Returns {"ran": [...], "reused": [...], "manifests": {...}}."""
-    ctx.build_root.mkdir(parents=True, exist_ok=True)
     # R2 pre-check diagnosis: hold the build-root lock BEFORE the cleanup below, so a concurrent or nested build on
     # this build root refuses (BUILD_ROOT_LOCKED) instead of deleting the live build's *.partial directories.
+    # R2 gate-5 (C1): cli.run_build takes the lock itself, before this cleanup, and holds it until BUILD_RECORD.json has
+    # been replaced; it hands it over in ctx.build_lock. Only a direct caller without a held lock gets one here.
     from .buildlock import BuildRootLock
+    held = ctx.build_lock
+    if held is not None and getattr(held, "held", False) and held.path.parent.resolve() == ctx.build_root.resolve():
+        return _run_locked(ctx, stages, fresh_checks, from_stage)
     lock = BuildRootLock(ctx.build_root, ctx.spec.get("build_id")).acquire()
     try:
         ctx.record["build_lock"] = lock.record()
@@ -192,6 +200,7 @@ def _run_locked(ctx: BuildContext, stages: dict, fresh_checks: dict, from_stage:
         manifests[sid] = _publish_stage(ctx, sid, work, previous)
         ctx.stage_in_progress = None
         ran.append(sid)
+        ctx.stages_ran.append(sid)
         timings[sid] = {"seconds": round(time.perf_counter() - t0, 3), **check_disk(ctx.budget, ctx.build_root, sid),
                         "memory": memory_snapshot()}   # V3 Stream A: committed memory (BUILD_RECORD only)
     reused = [s for s in STAGE_IDS if s not in ran]

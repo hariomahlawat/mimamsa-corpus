@@ -17,6 +17,7 @@ import datetime
 import json
 import os
 import socket
+import uuid
 from pathlib import Path
 
 from .errors import BuildRefused
@@ -32,6 +33,7 @@ class BuildRootLock:
         self.fh = None
         self.previous: dict | None = None
         self.stale_recovered = False
+        self.holder: dict | None = None   # this run's holder record (pid, host, build_id, run_id, acquired_at)
 
     def _try_lock(self, fh) -> bool:
         try:
@@ -67,7 +69,9 @@ class BuildRootLock:
                                "nothing was deleted", stage, [{"code": "LOCK_HOLDER", "message": json.dumps(holder, sort_keys=True)}])
         self.previous = self._read_holder(fh)
         self.stale_recovered = self.previous is not None
-        rec = {"pid": os.getpid(), "host": socket.gethostname(), "build_id": self.build_id,
+        # run_id (R2 gate-5, C1): a fresh random id per acquisition, so a BUILD_RECORD.json (build_lock.holder) and a
+        # killed attempt's leftover holder record (previous_holder) are each attributable to one exact run
+        rec = {"pid": os.getpid(), "host": socket.gethostname(), "build_id": self.build_id, "run_id": uuid.uuid4().hex,
                "acquired_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}
         data = json.dumps(rec, sort_keys=True).encode("utf-8")
         fh.seek(0)
@@ -75,7 +79,12 @@ class BuildRootLock:
         fh.write(data)
         fh.flush()
         self.fh = fh
+        self.holder = rec
         return self
+
+    @property
+    def held(self) -> bool:
+        return self.fh is not None
 
     def record(self) -> dict:
         out = {"file": LOCK_NAME, "stale_lock_recovered": self.stale_recovered}

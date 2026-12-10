@@ -38,14 +38,14 @@ class LoneSurrogates(unittest.TestCase):
         self.assertTrue(meta and SURR.search(meta[0]), "fixture must yield lone surrogates (the gate 2 crash input)")
         return data
 
-    def test_version_is_gate_4(self):   # gate 4 (owner approval 2026-12-10) supersedes gate 3
-        self.assertEqual(R.GATE_VERSION, "miml-release-gate-4")
+    def test_version_is_gate_5(self):   # gate 4 (owner approval 2026-12-10) superseded gate 3; gate 5 (Codex C2, C3)
+        self.assertEqual(R.GATE_VERSION, "miml-release-gate-5")
 
     def test_metadata_with_lone_surrogates_scans_and_is_counted(self):
         self.put("originals/a.pdf", self.pdf(self.clean(0, 3) + "\x00" + self.clean(3, 6)))
         code, rep = self.gate()
         self.assertEqual(code, "PASS")
-        self.assertEqual(rep["gate_version"], "miml-release-gate-4")
+        self.assertEqual(rep["gate_version"], "miml-release-gate-5")
         self.assertEqual(rep["pdf"]["lone_surrogates_replaced"], 2)
         self.assertEqual(rep["pdf"]["lone_surrogate_units"], [{"unit": "originals/a.pdf#meta", "replaced": 2}])
         self.assertNotIn("internal_error", rep)
@@ -72,7 +72,8 @@ class LoneSurrogates(unittest.TestCase):
         code_nul, rep_nul = self.gate()
         self.assertEqual(code_nul, "MIML_GATE_FAILED")
         hit = [f for f in rep_nul["findings"] if (f["path"], f["check"]) == ("originals/a.pdf#meta", "MANUAL_SHINGLE")]
-        self.assertTrue(hit and all(f["representations"] == ["deleted"] for f in hit))
+        self.assertGreater(len(hit), 0)
+        self.assertTrue(all(f["representations"] == ["deleted"] for f in hit))
         self.assertEqual(rep_nul["pdf"]["lone_surrogates_replaced"], 2)
         self.put("originals/a.pdf", with_utf16_title(T.make_pdf([self.clean()]), " ".join(w[:7] + [" ".join(mid)] + w[8:])))
         code_space, rep_space = self.gate()

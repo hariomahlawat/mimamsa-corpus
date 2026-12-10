@@ -66,35 +66,56 @@ def make_context(spec: dict, out_root: Path, mirror, dev_key, accel, *, apply: b
 
 
 def run_build(spec: dict, out_root: Path, *, mirror=None, dev_key=None, accel=None, from_stage=None, apply_budget: bool = True,
-              fetch_plan=None, hf_cache=None, base_bundle=None, hf_transport=None) -> dict:
-    """Run (or resume) a build. Raises BuildRefused. Returns the engine result plus the build record path."""
+              fetch_plan=None, hf_cache=None, base_bundle=None, hf_transport=None, lock=None) -> dict:
+    """Run (or resume) a build. Raises BuildRefused. Returns the engine result plus the build record path.
+
+    R2 gate-5 (C1, whole-transaction lock): ONE build-root lock is held from before the start-of-run cleanup until
+    after the atomic BUILD_RECORD.json replacement, on every outcome (BUILT, REFUSED, CRASHED): the stage cleanup, the
+    stages, any refusal evidence (refusals/), the final evidence reads (_miml_record, _observed) and the record write
+    all happen under it. A contender refused BUILD_ROOT_LOCKED raises before anything is written: no BUILD_RECORD, no
+    refusals/ file, no stage or partial directory. `lock`: an already-held BuildRootLock for this build root (main()
+    takes it before writing the dev key or the accelerator tool); the caller then releases it."""
     from mimamsa_contract.c16 import build_spec as bs
 
     from . import engine, stages
+    from .buildlock import BuildRootLock
     ctx = make_context(spec, out_root, mirror, dev_key, accel, apply=apply_budget, fetch_plan=fetch_plan, hf_cache=hf_cache,
                        base_bundle=base_bundle, hf_transport=hf_transport)
     issues = bs.spec_issues(spec)   # fail before anything is written (S0 re-checks and records)
     if issues:
         raise BuildRefused(issues[0].code, issues[0].message, "S0", [{"code": i.code, "message": i.message} for i in issues])
-    t0 = time.perf_counter()
-    ctx.record.update(record_kind="kbuild_build_record", tool={"name": "mimamsa_kbuild", "version": VERSION},
-                      spec_sha256=bs.spec_sha256(spec), build_id=spec["build_id"], release_id=spec["release"]["release_id"],
-                      inputs=spec["inputs"], budget=ctx.budget.as_dict(), from_stage=from_stage)
+    own = lock is None
+    if own:
+        lock = BuildRootLock(ctx.build_root, spec.get("build_id")).acquire()   # BUILD_ROOT_LOCKED: raises, writes nothing
+    elif not lock.held or lock.path.parent.resolve() != ctx.build_root.resolve():
+        raise BuildRefused("BUILD_ROOT_LOCK_INVALID", "the lock handed to run_build is not a held lock on this build root")
     try:
-        res = engine.run(ctx, stages.STAGES, stages.FRESH, from_stage=from_stage)
-        ctx.record.update(outcome="BUILT", seconds=round(time.perf_counter() - t0, 3))
-        return {**res, "record": str(ctx.build_root / "BUILD_RECORD.json"), "context": ctx}
-    except BuildRefused as exc:
-        ctx.record.update(outcome="REFUSED", refusal=exc.as_dict(), seconds=round(time.perf_counter() - t0, 3))
-        raise
-    except Exception as exc:   # R2 pre-check diagnosis: an unexpected error is recorded (type and stage only; no message)
-        ctx.record.update(outcome="CRASHED", crash={"type": type(exc).__name__, "stage": ctx.stage_in_progress},
-                          seconds=round(time.perf_counter() - t0, 3))
-        raise
-    finally:
-        # BUILD_ROOT_LOCKED: the build root belongs to the live lock holder; its BUILD_RECORD is not overwritten
-        if (ctx.record.get("refusal") or {}).get("code") != "BUILD_ROOT_LOCKED":
+        ctx.build_lock = lock
+        t0 = time.perf_counter()
+        ctx.record.update(record_kind="kbuild_build_record", tool={"name": "mimamsa_kbuild", "version": VERSION},
+                          spec_sha256=bs.spec_sha256(spec), build_id=spec["build_id"], release_id=spec["release"]["release_id"],
+                          inputs=spec["inputs"], budget=ctx.budget.as_dict(), from_stage=from_stage,
+                          # attribution: this run's holder record (run_id) and, after a killed attempt, its predecessor
+                          build_lock={**lock.record(), "holder": lock.holder, "scope": "whole_transaction"})
+        try:
+            res = engine.run(ctx, stages.STAGES, stages.FRESH, from_stage=from_stage)
+            ctx.record.update(outcome="BUILT", seconds=round(time.perf_counter() - t0, 3))
+            return {**res, "record": str(ctx.build_root / "BUILD_RECORD.json"), "context": ctx}
+        except BuildRefused as exc:
+            ctx.record.update(outcome="REFUSED", refusal=exc.as_dict(), seconds=round(time.perf_counter() - t0, 3))
+            raise
+        except Exception as exc:   # R2 pre-check diagnosis: an unexpected error is recorded (type and stage only; no message)
+            ctx.record.update(outcome="CRASHED", crash={"type": type(exc).__name__, "stage": ctx.stage_in_progress},
+                              seconds=round(time.perf_counter() - t0, 3))
+            raise
+        finally:
+            # still under the lock (C1): the final evidence reads and the atomic BUILD_RECORD.json replacement
+            ctx.record["stages_ran_this_run"] = list(ctx.stages_ran)
             _write_record(ctx)
+    finally:
+        ctx.build_lock = None
+        if own:
+            lock.release()   # only after BUILD_RECORD.json has been replaced
 
 
 def _write_record(ctx) -> None:
@@ -116,8 +137,12 @@ def _miml_record(ctx) -> dict:
     out = {}
     refused_at = ((ctx.record.get("refusal") or ctx.record.get("crash") or {}).get("stage")
                   if ctx.record.get("outcome") != "BUILT" else None)
+    from .stages import MIML_GATE_REPORT
     for key, sid, name in (("binding", "S0", miml.BINDING_FILE), ("reconcile", "S2", miml.RECONCILE_RECORD),
-                           ("precheck", "S4", miml.PRECHECK_FILE), ("precheck_coverage", "S7", miml.COVERAGE_FILE)):
+                           ("precheck", "S4", miml.PRECHECK_FILE), ("precheck_coverage", "S7", miml.COVERAGE_FILE),
+                           # R2 gate-5 (C4): the S8 gate implementation and the fresh signing-run reconcile
+                           ("s8_gate_implementation", "S8", MIML_GATE_REPORT),
+                           ("signing_reconcile", "S8", miml.SIGNING_RECONCILE_RECORD)):
         # on a refusal, a stage at or after the refusing one may hold an older build's output: not recorded
         if ctx.record.get("outcome") != "BUILT" and (refused_at not in STAGE_IDS or STAGE_IDS.index(sid) >= STAGE_IDS.index(refused_at)):
             out[key] = None
@@ -129,6 +154,8 @@ def _miml_record(ctx) -> dict:
             continue
         if key == "precheck_coverage":
             d = {k: v for k, v in d.items() if k != "s8_only"} | {"s8_only": {p: v["files"] for p, v in d.get("s8_only", {}).items()}}
+        if key == "s8_gate_implementation":
+            d = d.get("gate_implementation")
         out[key] = d
     return out
 
@@ -369,14 +396,24 @@ def main(argv=None) -> int:
             print(json.dumps(dry_run(spec, out_root, mirror=a.source_mirror, dev_key=dev_key, accel=accel, fetch_plan=a.fetch_plan,
                                     hf_cache=a.hf_cache, base_bundle=a.base_bundle), indent=1, sort_keys=True))
             return 0
+        from mimamsa_contract.c16 import build_spec as bs
+
+        from .buildlock import BuildRootLock
         from .devkeys import ensure_dev_key
-        ensure_dev_key(dev_key)
-        if accel is None:
-            accel = default_accel_dll(out_root / "tools" / "dotnet")
-            if not accel.is_file():
-                build_accel(out_root / "tools" / "dotnet")
-        res = run_build(spec, out_root, mirror=a.source_mirror, dev_key=dev_key, accel=accel, from_stage=a.from_stage,
-                        fetch_plan=a.fetch_plan, hf_cache=a.hf_cache, base_bundle=a.base_bundle)
+        # R2 gate-5 (C1): a valid spec takes the build-root lock BEFORE the dev key or the accelerator tool is written,
+        # so a contender refused BUILD_ROOT_LOCKED writes nothing; run_build holds it through BUILD_RECORD.json
+        lock = BuildRootLock(out_root / spec["output_dir"], spec.get("build_id")).acquire() if not bs.spec_issues(spec) else None
+        try:
+            ensure_dev_key(dev_key)
+            if accel is None:
+                accel = default_accel_dll(out_root / "tools" / "dotnet")
+                if not accel.is_file():
+                    build_accel(out_root / "tools" / "dotnet")
+            res = run_build(spec, out_root, mirror=a.source_mirror, dev_key=dev_key, accel=accel, from_stage=a.from_stage,
+                            fetch_plan=a.fetch_plan, hf_cache=a.hf_cache, base_bundle=a.base_bundle, lock=lock)
+        finally:
+            if lock is not None:
+                lock.release()
         print(json.dumps({"outcome": "BUILT", "ran": res["ran"], "reused": res["reused"], "record": res["record"],
                           "bundle": str(res["context"].stage_dir("S8") / "bundle")}, indent=1))
         return 0

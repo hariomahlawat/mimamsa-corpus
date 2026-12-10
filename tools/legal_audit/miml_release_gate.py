@@ -37,11 +37,24 @@ private artifacts per token window, so a window is a finding in either form only
 in no public text. Units without malformed characters are scanned once, exactly as gate 3. Counters: ``malformed_text``.
 Spec: legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_PRECHECK_DIAGNOSIS.md.
 
+Gate 5 (Codex review C2, C3; 2026-12-10). C2, required coverage: the report carries a ``coverage`` block (files
+discovered, units scanned, PDF units classified and extracted, required surfaces not scanned with a reason each,
+non-text binaries accounted by type, informational gaps). REQUIRED surfaces are the scan root itself, every file,
+every container (ZIP, TAR, gzip, bzip2, xz) and SQLite database with all its members/tables, every PDF, and every
+text unit. A missing, non-directory or empty scan root, an unreadable file, a container or database that is damaged,
+truncated, encrypted, over-size or beyond the traversal limit, a non-container text file over the size limit, or a PDF
+extraction failure is a required gap and makes the gate UNVERIFIED (FAIL still takes precedence); it is never only
+counted under ``unscanned``. Binary non-container, non-PDF units (images, fonts, weights) are not text surfaces: they
+are hash-checked and accounted by type as before. C3, finding-level union: the 9-word result of each representation
+of a twice-scanned unit is kept as its own finding; identical results (same path, run length and run hashes) are
+merged with both representations, distinct ones stay separate, each tagged with the form that produced it.
+Spec: legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_GATE5_COVERAGE_AND_UNION.md.
+
     python -I miml_release_gate.py --tree DIR [--root STORE] [--pin FILE] [--out REPORT.json]
                                    [--pdf-workers N] [--pdf-timeout S] [--pdf-worker-mem-mib M]
 
 Exit 0 PASS, 1 FAIL (findings; takes precedence), 2 UNVERIFIED (store, index, manifest, pin or coverage missing or
-wrong; or any PDF extraction failure). The report holds paths, unit ids, counts, run lengths and hashes only; never words.
+wrong; any PDF extraction failure; or any other required surface not fully scanned). The report holds paths, unit ids, counts, run lengths and hashes only; never words.
 """
 from __future__ import annotations
 
@@ -62,7 +75,17 @@ import miml_leak_guard as G  # noqa: E402
 import miml_store  # noqa: E402
 import miml_surfaces  # noqa: E402
 
-GATE_VERSION = "miml-release-gate-4"   # R2-P4: PDF text layers; 3: lone surrogates, internal errors refuse; 4: two forms
+# R2-P4: PDF text layers; 3: lone surrogates, internal errors refuse; 4: two forms; 5 (Codex C2, C3): required-surface
+# coverage refuses (missing root, damaged/truncated/encrypted/too-deep containers), finding-level 9-gram union
+GATE_VERSION = "miml-release-gate-5"
+# Gate-level required-gap reasons (in addition to miml_surfaces.REQUIRED_GAPS); every one refuses (UNVERIFIED).
+GATE_REQUIRED_GAPS = frozenset({
+    "missing_root", "root_not_a_directory", "empty_root",   # the scan root itself
+    "unreadable_file",                                       # a file that could not be read (also NOT_SCANNED_UNREADABLE)
+    "too_large_text_file",                                   # non-container, non-PDF text over MAX_MEMBER_BYTES
+    "pdf_extraction_failed",                                 # every pdf.failures entry, mirrored with its reason code
+})
+REQUIRED_GAPS = miml_surfaces.REQUIRED_GAPS | GATE_REQUIRED_GAPS
 _LONE_SURROGATE = re.compile("[\ud800-\udfff]")
 _MALFORMED = re.compile("[\ud800-\udfff\ufffd]")   # gate 4: lone surrogates and U+FFFD
 
@@ -405,6 +428,7 @@ class _Scanner:
         self.runs: list[dict] = []
         self.units = 0
         self.unscanned: dict = {}
+        self.coverage: list[dict] = []        # gate 5: {"unit", "reason"} for every surface not fully scanned
         self.pool: _PdfPool | None = None
         self.runtime, self.runtime_error, self.runtime_checked = None, None, False
         self.in_callback = False
@@ -442,14 +466,17 @@ class _Scanner:
 
     @staticmethod
     def _best_run(rs: dict) -> dict | None:
-        """The 9-gram result of a twice-scanned unit: the representation with the longer longest run (replaced on a
-        tie), with both lengths kept so the caller can record which representations reach the threshold."""
+        """The 9-gram result of a twice-scanned unit. For the diagnostic class counts the unit counts once, with the
+        representation that has the longer longest run (replaced on a tie). Gate 5 (Codex C3): the result of EACH
+        representation is kept in ``by_representation`` and run_gate turns every qualifying one into its own finding
+        (identical results merged), so a distinct shorter qualifying run is never discarded."""
         got = {k: v for k, v in rs.items() if v}
         if not got:
             return None
         rep = max(got, key=lambda k: (got[k]["longest_run"], k == "replaced"))
         r = dict(got[rep])
         r["longest_by_representation"] = {k: (v["longest_run"] if v else 0) for k, v in sorted(rs.items())}
+        r["by_representation"] = {k: v for k, v in sorted(got.items())}
         return r
 
     # ------------------------------------------------------------- text units (unchanged checks)
@@ -493,9 +520,11 @@ class _Scanner:
 
     def file(self, p: Path, rel: str) -> None:
         with p.open("rb") as fh:
-            top = pdf_kind(rel, fh.read(8192))
-        yielded = False
-        for name, data in miml_surfaces.expand_path(p, rel, self.unscanned):
+            head = fh.read(8192)
+        top = pdf_kind(rel, head)
+        yielded = any_unit = False
+        for name, data in miml_surfaces.expand_path(p, rel, self.unscanned, self.coverage):
+            any_unit = True
             if name == rel and top:
                 yielded = True
                 self.raw(name, data, count_binary=False)
@@ -504,6 +533,24 @@ class _Scanner:
                 self.unit(name, data, 0)
         if top and not yielded:      # too large for the in-memory expanders: the worker reads it and its hash is checked
             self.pdf(rel, p, None, top, 0, hash_checked=False)
+        elif not top and not any_unit and miml_surfaces.container_kind(rel, head[:512]) is None \
+                and p.stat().st_size > miml_surfaces.MAX_MEMBER_BYTES:
+            self.large(p, rel, head)
+
+    def large(self, p: Path, rel: str, head: bytes) -> None:
+        """Gate 5: a non-container, non-PDF file over the in-memory limit. Its hash is still checked (streamed); a
+        binary one is accounted by type (not a text surface); a text one is a required gap (never silently skipped)."""
+        h = hashlib.sha256()
+        with p.open("rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b""):
+                h.update(chunk)
+        if h.hexdigest() in self.manual_hashes:
+            self.findings.append({"path": rel, "line": 1, "check": "MANUAL_FILE_COPY",
+                                  "detail": "bytes match a manual original or derived rendition"})
+        if miml_surfaces.is_binary(head):
+            miml_surfaces.note_unscanned_binary(self.unscanned, rel, head)
+        else:
+            self.coverage.append({"unit": rel, "reason": "too_large_text_file"})
 
     # ------------------------------------------------------------- PDF units
     def fail(self, unit: str, code: str, kind: str) -> None:
@@ -570,7 +617,7 @@ class _Scanner:
                                               for segs in streams.values() for _, t in segs))
         for suffix, edata in res["embedded"]:
             self.c["embedded_files"] += 1
-            for n2, d2 in miml_surfaces.expand(unit + suffix, edata, 0, self.unscanned):
+            for n2, d2 in miml_surfaces.expand(unit + suffix, edata, 0, self.unscanned, self.coverage):
                 self.unit(n2, d2, job["depth"] + 1)
 
     def stream(self, unit: str, stream: str, segs: list) -> bool:
@@ -728,7 +775,14 @@ def run_gate(tree: Path, *, store_root=None, pin=None, fail_at: int = D.FAIL_AT,
                   n12=int(verified["fingerprints"]["parsed"]["n"]), manual_hashes=G.known_manual_hashes(),
                   workers=pdf_workers, timeout_s=pdf_timeout_s, mem_mib=pdf_worker_mem_mib)
     root = Path(tree)
-    files = sorted(p for p in root.rglob("*") if p.is_file())
+    # gate 5 (Codex C2): the scan root is a required surface; a missing, non-directory or empty root refuses
+    root_state = "missing" if not root.exists() else ("not_a_directory" if not root.is_dir() else "present")
+    files = sorted(p for p in root.rglob("*") if p.is_file()) if root_state == "present" else []
+    if root_state == "present" and not files:
+        root_state = "empty"
+    if root_state != "present":
+        sc.coverage.append({"unit": ".", "reason": {"missing": "missing_root", "not_a_directory": "root_not_a_directory",
+                                                    "empty": "empty_root"}[root_state]})
     internal: dict | None = None     # gate 3: an exception inside the scan refuses (fail closed); type only, no message
     rel = None
     try:
@@ -738,6 +792,7 @@ def run_gate(tree: Path, *, store_root=None, pin=None, fail_at: int = D.FAIL_AT,
                 sc.file(p, rel)
             except OSError:
                 sc.findings.append({"path": rel, "line": 1, "check": "NOT_SCANNED_UNREADABLE", "detail": "file could not be read"})
+                sc.coverage.append({"unit": rel, "reason": "unreadable_file"})
     except Exception as exc:  # noqa: BLE001
         internal = {"type": type(exc).__name__, "phase": "scan", "file": rel}
     finally:
@@ -753,16 +808,9 @@ def run_gate(tree: Path, *, store_root=None, pin=None, fail_at: int = D.FAIL_AT,
         if internal is None:
             internal = {"type": type(exc).__name__, "phase": "discrepancy", "file": None}
     findings, runs, unscanned = sc.findings, sc.runs, sc.unscanned
-    failing9 = [r for r in runs if r["longest_run"] >= fail_at]
-    for r in failing9:
-        f9 = {"path": r["path"], "line": 0, "check": "MANUAL_PASSAGE_9GRAM",
-              "detail": f"run of {r['longest_run']} words (hashes {','.join(r['run_hashes'][:3])})"}
-        if "longest_by_representation" in r:    # gate 4: a twice-scanned unit; which forms reach the threshold
-            reps = sorted(k for k, v in r["longest_by_representation"].items() if v >= fail_at)
-            f9["representations"] = reps
-            sc.malformed["findings_in_both" if len(reps) == 2 else "findings_only_in_" + reps[0]] += 1
-        findings.append(f9)
+    findings += nine_gram_findings(runs, fail_at, sc.malformed)
     failures = sorted(sc.failures, key=lambda f: (f["unit"], f["reason"]))
+    coverage = coverage_block(sc, files, failures, root_state)
     pdf = {"runtime": sc.runtime, "accepted_runtimes": sorted(list(r) for r in ACCEPTED_MUPDF), **sc.c,
            "failures": failures,
            "failures_by_reason": {k: sum(1 for f in failures if f["reason"] == k) for k in sorted({f["reason"] for f in failures})},
@@ -779,6 +827,7 @@ def run_gate(tree: Path, *, store_root=None, pin=None, fail_at: int = D.FAIL_AT,
                    "malformed_text": dict(sc.malformed),
                    "binary_types": {k[len("binary"):]: v for k, v in sorted(unscanned.items()) if k.startswith("binary")},
                    "pdf": pdf,
+                   "coverage": coverage,
                    "findings": sorted(findings, key=lambda f: (f["path"], f["line"], f["check"])),
                    "diagnostic": {"units_with_9gram_runs": len(runs),
                                   "by_class": {c: sum(1 for r in runs if r["class"] == c) for c in ("SHORT", "SENTENCE", "PASSAGE")}}})
@@ -798,8 +847,70 @@ def run_gate(tree: Path, *, store_root=None, pin=None, fail_at: int = D.FAIL_AT,
         report["gate"] = "UNVERIFIED"
         raise GateRefused("MIML_GATE_UNVERIFIED", f"{len(failures)} PDF unit(s) could not be extracted and scanned "
                           f"({', '.join(f'{k} {v}' for k, v in pdf['failures_by_reason'].items())})", report)
+    if not coverage["complete"]:
+        report["gate"] = "UNVERIFIED"
+        raise GateRefused("MIML_GATE_UNVERIFIED", f"coverage incomplete: {len(coverage['not_scanned'])} required "
+                          f"surface(s) not fully scanned ({', '.join(f'{k} {v}' for k, v in coverage['not_scanned_by_reason'].items())})",
+                          report)
     report["gate"] = "PASS"
     return report
+
+
+def nine_gram_findings(runs: list[dict], fail_at: int, malformed: dict) -> list[dict]:
+    """MANUAL_PASSAGE_9GRAM findings. A unit scanned once gives at most one (its longest run, as before). Gate 5
+    (Codex C3): a twice-scanned unit gives one finding per DISTINCT qualifying representation result; two results are
+    the same only when path, run length and run hashes are all equal, and are then reported once with both
+    representations. Thresholds are unchanged: a result qualifies when its longest run is >= fail_at."""
+    out: list[dict] = []
+    for r in runs:
+        if "by_representation" not in r:
+            if r["longest_run"] >= fail_at:
+                out.append({"path": r["path"], "line": 0, "check": "MANUAL_PASSAGE_9GRAM",
+                            "detail": f"run of {r['longest_run']} words (hashes {','.join(r['run_hashes'][:3])})"})
+            continue
+        merged: dict[tuple, dict] = {}
+        for rep, rr in sorted(r["by_representation"].items()):
+            if not rr or rr["longest_run"] < fail_at:
+                continue
+            k = (rr["path"], rr["longest_run"], tuple(rr["run_hashes"]))
+            if k in merged:
+                merged[k]["representations"].append(rep)
+                continue
+            merged[k] = {"path": rr["path"], "line": 0, "check": "MANUAL_PASSAGE_9GRAM",
+                         "detail": f"run of {rr['longest_run']} words (hashes {','.join(rr['run_hashes'][:3])})",
+                         "representations": [rep]}
+        for f in merged.values():
+            f["representations"].sort()
+            reps = f["representations"]
+            malformed["findings_in_both" if len(reps) == 2 else "findings_only_in_" + reps[0]] += 1
+            out.append(f)
+    return out
+
+
+def coverage_block(sc: "_Scanner", files: list[Path], failures: list[dict], root_state: str) -> dict:
+    """Gate 5 (Codex C2): explicit coverage accounting. ``not_scanned`` lists every required surface that was not fully
+    scanned (unit id and reason code only, never text); any entry makes the gate UNVERIFIED."""
+    gaps = [g for g in sc.coverage if g["reason"] in REQUIRED_GAPS]
+    gaps += [{"unit": f["unit"], "reason": "pdf_extraction_failed", "pdf_reason": f["reason"]} for f in failures]
+    unknown = [g for g in sc.coverage if g["reason"] not in REQUIRED_GAPS | miml_surfaces.INFORMATIONAL_GAPS]
+    gaps += unknown                                             # an unclassified gap is treated as required
+    info = [g for g in sc.coverage if g["reason"] in miml_surfaces.INFORMATIONAL_GAPS]
+    gaps = sorted(gaps, key=lambda g: (g["unit"], g["reason"]))
+    by_reason: dict[str, int] = {}
+    for g in gaps:
+        by_reason[g["reason"]] = by_reason.get(g["reason"], 0) + 1
+    return {"root": root_state,
+            "required_surfaces": ["scan root (present, a directory, not empty)", "every file",
+                                  "every container (zip, tar, gzip, bzip2, xz) and SQLite database, all members/tables, "
+                                  f"within {miml_surfaces.MAX_DEPTH} container levels",
+                                  f"every PDF (text layer, annotations, metadata, embedded files; {MAX_PDF_NESTING} PDF levels)",
+                                  "every text unit (each malformed one in both representations)"],
+            "not_required": "binary non-container, non-PDF units: hash-checked and counted by type (binary_types)",
+            "files_discovered": len(files), "units_scanned": sc.units,
+            "pdf_units_classified": sc.c["units"], "pdf_units_extracted": sc.c["extracted"],
+            "not_scanned": gaps, "not_scanned_by_reason": dict(sorted(by_reason.items())),
+            "informational": sorted(info, key=lambda g: (g["unit"], g["reason"])),
+            "complete": not gaps}
 
 
 def main(argv=None) -> int:
@@ -823,7 +934,8 @@ def main(argv=None) -> int:
     pdf = rep.get("pdf") or {}
     print(json.dumps({k: rep.get(k) for k in ("gate", "files", "units_scanned", "unscanned")} |
                      {"findings": len(rep.get("findings", [])), "pdf_units": pdf.get("units"),
-                      "pdf_failures": len(pdf.get("failures", []))}))
+                      "pdf_failures": len(pdf.get("failures", [])),
+                      "coverage_gaps": len((rep.get("coverage") or {}).get("not_scanned", []))}))
     return rc
 
 

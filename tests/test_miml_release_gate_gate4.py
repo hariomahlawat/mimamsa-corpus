@@ -40,8 +40,8 @@ class _Base(unittest.TestCase):
 
 @unittest.skipUnless(T.RUNTIME_OK, "the accepted MuPDF runtime is not installed")
 class TwoRepresentations(_Base):
-    def test_version(self):
-        self.assertEqual(R.GATE_VERSION, "miml-release-gate-4")
+    def test_version(self):     # gate 5 (Codex C2, C3) keeps every gate 4 behaviour tested here
+        self.assertEqual(R.GATE_VERSION, "miml-release-gate-5")
 
     # ---------------------------------------------------------------- PDF (lone surrogates)
     def test_in_word_surrogate_splitting_a_shingle_is_now_caught(self):
@@ -50,7 +50,7 @@ class TwoRepresentations(_Base):
         code, rep = self.gate()
         self.assertEqual(code, "MIML_GATE_FAILED")
         hit = self.hits(rep, "originals/a.pdf#meta")
-        self.assertTrue(hit)
+        self.assertGreater(len(hit), 0)
         self.assertTrue(all(f["representations"] == ["deleted"] for f in hit))
         mt = rep["malformed_text"]
         self.assertEqual((mt["units_scanned_twice"], mt["pdf_streams_malformed"]), (1, 1))
@@ -76,7 +76,8 @@ class TwoRepresentations(_Base):
         code, rep = self.gate()
         self.assertEqual(code, "MIML_GATE_FAILED")
         hit = self.hits(rep, "originals/a.pdf#meta")
-        self.assertTrue(hit and all("replaced" in f["representations"] for f in hit))
+        self.assertGreater(len(hit), 0)
+        self.assertTrue(all("replaced" in f["representations"] for f in hit))
 
     # ---------------------------------------------------------------- text units (invalid UTF-8 / U+FFFD)
     def text_case(self, data: bytes):
@@ -89,14 +90,17 @@ class TwoRepresentations(_Base):
         code, rep = self.text_case(" ".join(w[:7]).encode() + b" " + mid + b" " + " ".join(w[8:]).encode() + b"\n")
         self.assertEqual(code, "MIML_GATE_FAILED")
         hit = self.hits(rep, "data/t.txt")
-        self.assertTrue(hit and all(f["representations"] == ["deleted"] for f in hit))
+        self.assertGreater(len(hit), 0)
+        self.assertTrue(all(f["representations"] == ["deleted"] for f in hit))
         self.assertEqual(rep["malformed_text"]["text_units_malformed"], 1)
 
     def test_text_unit_with_a_genuine_fffd_inside_a_word_is_caught(self):
         w = self.w()
         code, rep = self.text_case(" ".join(w[:7] + [self.split(w[7], FFFD)] + w[8:]).encode("utf-8") + b"\n")
         self.assertEqual(code, "MIML_GATE_FAILED")
-        self.assertTrue(all(f["representations"] == ["deleted"] for f in self.hits(rep, "data/t.txt")))
+        hit = self.hits(rep, "data/t.txt")
+        self.assertGreater(len(hit), 0)                      # gate 5: never vacuous
+        self.assertTrue(all(f["representations"] == ["deleted"] for f in hit))
 
     def test_text_unit_between_word_invalid_byte_after_space_once_in_both(self):
         w = self.w()
@@ -184,7 +188,9 @@ class PublicSubtraction(_Base):
         self.put("originals/a.pdf", self.title_pdf(" ".join(w[:7] + [self.split(w[7], "\x00")] + w[8:])))
         code, rep = self.gate()
         self.assertEqual(code, "MIML_GATE_FAILED")
-        self.assertTrue(all(f["representations"] == ["deleted"] for f in self.hits(rep, "originals/a.pdf#meta")))
+        hit = self.hits(rep, "originals/a.pdf#meta")
+        self.assertGreater(len(hit), 0)                      # gate 5: never vacuous
+        self.assertTrue(all(f["representations"] == ["deleted"] for f in hit))
 
 
 if __name__ == "__main__":
