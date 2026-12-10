@@ -30,10 +30,11 @@ from . import build_inputs
 from . import delta as deltamod
 from . import generations as genmod
 from . import held_copies
+from . import miml_integration as miml
 from . import page_format
 from . import real_corpus
 from .devkeys import dev_key_id, dev_trust_list, load_dev_key
-from .engine import BuildContext
+from .engine import STAGE_FILE, BuildContext, read_manifest
 from .errors import BuildRefused
 from .fixture_mirror import revision_root
 from .fsutil import copy_file, files_under, json_pretty, link_or_copy, rmtree, sha256_bytes, sha256_file, write_bytes
@@ -111,6 +112,11 @@ def s0_spec(ctx: BuildContext, work: Path) -> None:
     issues += spec_support_issues(ctx.spec) + context_issues(ctx)
     if issues:
         _refuse(issues[0]["code"], issues[0]["message"], "S0", issues)
+    # R2 gate integration: bind the canonical corpus revision, the eligibility register revisions and the authenticated
+    # comparison index before anything is fetched (spec pin checked here); the reconcile runs at the start of S2
+    plan, _ = real_corpus.load_plan(ctx.fetch_plan, ctx.spec)
+    binding = miml.s0_bind(ctx.spec, plan, ctx.hf_cache)
+    write_bytes(work / miml.BINDING_FILE, json_pretty(binding))
     write_bytes(work / "spec.json", canonical.canonical_bytes(ctx.spec))
     write_bytes(work / "SPEC_REPORT.json", json_pretty({
         "spec_sha256": bs.spec_sha256(ctx.spec), "build_id": ctx.spec["build_id"], "release_id": ctx.spec["release"]["release_id"],
@@ -118,7 +124,13 @@ def s0_spec(ctx: BuildContext, work: Path) -> None:
         "network_stage": bs.NETWORK_STAGE, "pinned_build_time": ctx.spec["pinned_build_time"],
         "fetch_plan_sha256": real_corpus.plan_pin(ctx.spec), "page_rederive_config_sha256": real_corpus.plan_pin(ctx.spec, page_format.TOOL),
         "producer_generations": len(ctx.spec["inputs"]["producer_generations"]), "base_mode": ctx.spec["release"]["base_mode"],
+        "miml_binding": {"file": miml.BINDING_FILE, "binding_sha256": binding["binding_sha256"],
+                         "corpus_revision": binding["corpus_revision"], "spec_pin": binding["spec_pin"]["status"]},
         **({"held_copies_sha256": held_copies.pin(ctx.spec)} if held_copies.pin(ctx.spec) else {})}))
+
+
+def s0_fresh(ctx: BuildContext) -> bool:
+    return miml.binding_fresh(ctx.stage_dir("S0"))
 
 
 # ===================================================================================== S1 fetch
@@ -576,6 +588,11 @@ def convert_real(ctx: BuildContext, inp: "Inputs", work: Path) -> dict:
 
 
 def s2_validate(ctx: BuildContext, work: Path) -> None:
+    # R2 gate integration: first step of the first offline stage, once S1 has filled the corpus cache: the public
+    # comparison inventory must reconcile to the bound corpus revision (refuses BUILD_PUBLIC_INVENTORY_NOT_RECONCILED)
+    rec = miml.s2_reconcile(ctx.spec, ctx.stage_json("S0", miml.BINDING_FILE), ctx.hf_cache or ctx.mirror, work, "S2",
+                            hf_cache=ctx.hf_cache)
+    write_bytes(work / miml.RECONCILE_RECORD, json_pretty(dict(rec, cache="HF_CACHE" if ctx.hf_cache else "FIXTURE_MIRROR")))
     inp0 = Inputs(ctx, s2_dir=work, with_s3=False)
     conversion = convert_real(ctx, inp0, work) if inp0.real else None
     # every producer generation validates strictly on its own (a partial exchange is refused here)
@@ -818,6 +835,10 @@ def s4_bundle(ctx: BuildContext, work: Path) -> None:
     write_release_tree(work / "tree", release_manifest_template=inp.template, spec=ctx.spec, defaults=inp.defaults, register=inp.register,
                        key_id=inp.inv["dev_signing"]["key_id"], v1_source=inp.v1_source, records=recs, originals=originals,
                        texts=texts, research=inp.v1_group("research/"), c16_files=c16)
+    # R2 gate integration: the early MIML pre-check. S4/tree holds every release unit except the S6 accelerators and the
+    # S7 manifests, so the same gate runs here, before S5/S6 and the signing path; nothing is written to the tree after it.
+    write_bytes(work / miml.PRECHECK_FILE, json_pretty(
+        miml.precheck(ctx.spec, ctx.stage_json("S0", miml.BINDING_FILE), work / "tree", miml_disclosure_gate, "S4")))
 
 
 # ===================================================================================== S5 reference import
@@ -1142,6 +1163,16 @@ def s7_assemble(ctx: BuildContext, work: Path) -> None:
         _assemble_delta(ctx, inp, work / "full", work / "release")
     else:
         _assemble_full(ctx, inp, work / "release")
+    write_bytes(work / miml.COVERAGE_FILE, json_pretty(precheck_coverage(ctx, work / "release")))
+
+
+def precheck_coverage(ctx: BuildContext, release: Path) -> dict:
+    """R2 gate integration: prove that every unit the S8 gate will scan was pre-checked at S4 byte for byte, or is a
+    declared S8-only unit (refuses BUILD_MIML_PRECHECK_COVERAGE otherwise)."""
+    prefix = ctx.rel("S4", "tree/")
+    s4 = read_manifest(ctx.stage_dir("S4") / STAGE_FILE) or {}
+    outs = {o["path"][len(prefix):]: o["sha256"] for o in s4.get("outputs", []) if o["path"].startswith(prefix)}
+    return miml.coverage(release, outs, ctx.stage_json("S4", miml.PRECHECK_FILE), "S7")
 
 
 def _assemble_delta(ctx: BuildContext, inp: "Inputs", full_dir: Path, rel: Path) -> None:
@@ -1245,6 +1276,10 @@ def s8_sign(ctx: BuildContext, work: Path) -> None:
 # ===================================================================================== S9 verify
 
 def s9_verify(ctx: BuildContext, work: Path) -> None:
+    # R2 gate integration: the S8 gate must have run on the index pins S0 bound (the S8 call site is unchanged)
+    drift = miml.drift_issues(ctx.stage_json("S0", miml.BINDING_FILE), ctx.stage_json("S8", MIML_GATE_REPORT))
+    if drift:
+        _refuse("BUILD_MIML_BINDING_DRIFT", "the S8 gate ran on index pins other than the S0 binding", "S9", drift)
     inp = Inputs(ctx)
     bundle = ctx.stage_dir("S8") / "bundle"
     trust = parse_trust_list(json.loads((ctx.stage_dir("S8") / "dev-trust" / "trust_list.json").read_text(encoding="utf-8")))
@@ -1443,4 +1478,4 @@ def _verify_full(ctx: BuildContext, inp: "Inputs", bundle: Path, trust, sid: str
 
 STAGES = {"S0": s0_spec, "S1": s1_fetch, "S2": s2_validate, "S3": s3_text, "S4": s4_bundle, "S5": s5_ref_import,
           "S6": s6_accelerate, "S7": s7_assemble, "S8": s8_sign, "S9": s9_verify}
-FRESH = {"S1": s1_fresh}
+FRESH = {"S0": s0_fresh, "S1": s1_fresh}

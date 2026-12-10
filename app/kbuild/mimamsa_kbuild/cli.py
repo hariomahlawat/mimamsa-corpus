@@ -92,8 +92,34 @@ def run_build(spec: dict, out_root: Path, *, mirror=None, dev_key=None, accel=No
         if stats is not None:
             ctx.record["fetch"] = stats.as_dict()
         ctx.record["resources_observed"] = _observed(ctx)
+        ctx.record["miml"] = _miml_record(ctx)
         ctx.build_root.mkdir(parents=True, exist_ok=True)
         write_atomic(ctx.build_root / "BUILD_RECORD.json", json_pretty(ctx.record))
+
+
+def _miml_record(ctx) -> dict:
+    """R2 gate integration: the S0 MIML binding (corpus revision, eligibility register revisions, authenticated index
+    digests), the S2 reconcile record (report hash, counts) and the S4 pre-check / S7 coverage summaries, as published
+    by those stages (BUILD_RECORD)."""
+    from . import miml_integration as miml
+    from .engine import STAGE_IDS
+    out = {}
+    refused_at = (ctx.record.get("refusal") or {}).get("stage") if ctx.record.get("outcome") != "BUILT" else None
+    for key, sid, name in (("binding", "S0", miml.BINDING_FILE), ("reconcile", "S2", miml.RECONCILE_RECORD),
+                           ("precheck", "S4", miml.PRECHECK_FILE), ("precheck_coverage", "S7", miml.COVERAGE_FILE)):
+        # on a refusal, a stage at or after the refusing one may hold an older build's output: not recorded
+        if ctx.record.get("outcome") != "BUILT" and (refused_at not in STAGE_IDS or STAGE_IDS.index(sid) >= STAGE_IDS.index(refused_at)):
+            out[key] = None
+            continue
+        try:
+            d = json.loads((ctx.stage_dir(sid) / name).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            out[key] = None
+            continue
+        if key == "precheck_coverage":
+            d = {k: v for k, v in d.items() if k != "s8_only"} | {"s8_only": {p: v["files"] for p, v in d.get("s8_only", {}).items()}}
+        out[key] = d
+    return out
 
 
 def _observed(ctx) -> dict:

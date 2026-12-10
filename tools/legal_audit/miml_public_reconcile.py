@@ -1,0 +1,253 @@
+"""Reconcile the pinned MIML public comparison inventory with a corpus revision (owner instruction 2026-12-10, R2
+gate-integration items 2 and 5). Hashes, counts and doc_ids only: no document or Manual text is ever printed.
+
+    python -I tools/legal_audit/miml_public_reconcile.py --corpus-revision <40hex> --repo . --cache <DIR> \
+        [--extra-blobs DIR ...] [--pin FILE] --out <json>          (store: MIMAMSA_MIML_STORE)
+    ... --candidate-tsv <PUBLIC_COMPARISON_SET.tsv> --public-root NAME=DIR ...   (dry run before a rebuild)
+
+``--candidate-tsv`` reconciles a proposed public comparison set instead of the pinned one (read with the builders' own
+``miml_index_pin.public_inputs``, so the same rows are kept and the same files re-hashed); the record says
+``inventory_source: CANDIDATE_TSV`` and carries no index pins. Only a pinned-inventory PASS clears the release.
+
+Inputs, all read-only and offline:
+  * the corpus revision from a content-addressed build cache (``<cache>/trees/<repo>/<rev>.json`` lists every file
+    with its git blob id or LFS sha256; ``<cache>/index/<repo>/<rev>.json`` maps paths to ``<cache>/cas`` blobs).
+    Every blob read is checked against the tree entry. ``--extra-blobs DIR`` supplies ``DIR/<corpus path>`` files the
+    cache lacks, checked the same way;
+  * the pinned index manifests, through ``miml_index_pin.verify`` (both artefacts must verify and record the same
+    public inventory);
+  * the eligibility rule and registers of ``miml_public_eligibility`` (one rule for corpus admission and for the
+    public comparison set).
+
+Scope: corpus document texts ``data/text/<doc_id>.txt``. An inventory row is a corpus-text row when its recorded
+path ends ``/text/<doc_id>.txt``; other rows (sections, OCR overlays, acquired non-corpus bodies) are counted under
+``not_in_scope``.
+
+Outcome lists (doc_ids):
+  missing     eligible at the revision, no inventory row                      (corpus addition)
+  stale       eligible, has rows, none with the revision's text sha256        (source correction)
+  obsolete    inventory rows that must go: withdrawn (doc absent at the revision), now_ineligible (provenance class,
+              host, marking changed), superseded_version (an older text sha256 of a document)
+  restricted  restricted documents at the revision (correctly excluded); restricted_in_inventory if any has a row
+  ineligible  {reason: doc_ids} admitted documents that are not public-eligible by rule (allowed)
+  unresolved  {reason: doc_ids} eligibility undetermined by the registers
+
+PASS (exit 0) only when missing, stale, obsolete, restricted_in_inventory and unresolved are all empty.
+FAIL (exit 1) otherwise, or when the two indexes record different inventories or verification finds a restricted
+item or excluded class in the inventory. UNVERIFIED (exit 2) when the store, pins, manifests or the revision's
+files cannot be verified.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import miml_index_pin as P  # noqa: E402
+import miml_public_eligibility as E  # noqa: E402
+import miml_store  # noqa: E402
+
+RECORD_KIND = "miml_public_reconcile"
+DEFAULT_REPO_ID = "hariomahlawat/mimamsa-corpus"
+ROW_DOC_RE = re.compile(r"(?:^|/)text/([^/]+)\.txt$")
+FAIL_CODES = {"MIML_RESTRICTED_IN_PUBLIC_SET", "MIML_EXCLUDED_CLASS_IN_PUBLIC_SET"}
+
+
+class Unverified(Exception):
+    def __init__(self, code: str, message: str):
+        super().__init__(f"{code}: {message}")
+        self.code, self.message = code, message
+
+
+def git_blob_id(data: bytes) -> str:
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
+class Revision:
+    """Files of one corpus revision, every read checked against the revision's tree listing."""
+
+    def __init__(self, cache: Path, revision: str, repo_id: str, extra: list[Path]):
+        key = repo_id.replace("/", "--")
+        tp, ip = cache / "trees" / key / f"{revision}.json", cache / "index" / key / f"{revision}.json"
+        if not tp.is_file():
+            raise Unverified("CORPUS_TREE_MISSING", "no cached tree listing for the corpus revision")
+        self.tree_bytes = tp.read_bytes()
+        self.tree = json.loads(self.tree_bytes.decode("utf-8"))
+        self.index = json.loads(ip.read_text(encoding="utf-8")) if ip.is_file() else {}
+        self.cas, self.extra = cache / "cas", extra
+
+    def paths(self, prefix: str) -> list[str]:
+        return sorted(p for p in self.tree if p.startswith(prefix))
+
+    def read(self, path: str) -> bytes | None:
+        ent = self.tree.get(path)
+        if not isinstance(ent, dict):
+            return None
+        cands = []
+        v = self.index.get(path)
+        if v and re.fullmatch(r"[0-9a-f]{64}", v.get("sha256", "")):
+            cands.append(self.cas / v["sha256"][:2] / v["sha256"])
+        cands += [d / path for d in self.extra]
+        for c in cands:
+            if c.is_file():
+                b = c.read_bytes()
+                ok = (hashlib.sha256(b).hexdigest() == ent["lfs_sha256"]) if ent.get("lfs_sha256") else (git_blob_id(b) == ent.get("blob_id"))
+                if not ok or (ent.get("size") is not None and len(b) != ent["size"]):
+                    raise Unverified("CORPUS_BLOB_MISMATCH", f"a cached copy of {path} does not match the revision's tree")
+                return b
+        raise Unverified("CORPUS_BLOB_NOT_CACHED", f"{path} is listed at the revision but not held locally")
+
+
+def pinned_inventory(store_root, pin, register_path) -> tuple[list, dict, list[str]]:
+    """The public inventory recorded in both pinned manifests (must agree). Returns (inventory, pins, fail codes)."""
+    if not store_root:
+        raise Unverified("MIML_NO_STORE", f"no private store: set {miml_store.STORE_ENV}")
+    pins, invs, fails = {}, {}, []
+    for art in ("disclosure_index", "fingerprints"):
+        try:
+            rec = P.verify(store_root, art, pin=pin, restricted_register=register_path)["record"]
+        except P.IndexUnverified as exc:
+            if exc.code in FAIL_CODES:
+                fails.append(exc.code)
+                continue
+            raise Unverified(exc.code, exc.message) from None
+        mdata = (Path(store_root) / P.manifest_name(art)).read_bytes()
+        if hashlib.sha256(mdata).hexdigest() != rec["manifest_sha256"]:
+            raise Unverified("MIML_PIN_MISMATCH", f"{art} manifest changed during reconciliation")
+        m = json.loads(mdata.decode("utf-8"))
+        if not isinstance(m.get("public_inventory"), list):
+            raise Unverified("MIML_PUBLIC_INVENTORY_UNRECORDED", f"{art} does not record its public inventory")
+        pins[art] = rec["manifest_sha256"]
+        pins["pin_file_sha256"] = rec["pin_file_sha256"]
+        invs[art] = (m["public_inventory"], m.get("public_inventory_sha256"))
+    if fails:
+        return [], pins, fails
+    if invs["disclosure_index"][1] != invs["fingerprints"][1]:
+        return [], pins, ["INDEX_PUBLIC_INVENTORIES_DIFFER"]
+    return invs["disclosure_index"][0], pins, []
+
+
+def reconcile(*, revision: str, repo: Path, cache: Path, extra: list[Path], store_root, pin=None,
+              repo_id: str = DEFAULT_REPO_ID, candidate_tsv: Path | None = None, roots: dict | None = None) -> dict:
+    out = {"record_kind": RECORD_KIND, "corpus_revision": revision, "repo_id": repo_id,
+           "tool_sha256": {f: E.lf_sha256((Path(__file__).resolve().parent / f).read_bytes())
+                           for f in ("miml_public_reconcile.py", "miml_public_eligibility.py")}}
+    try:
+        if not re.fullmatch(r"[0-9a-f]{40}", revision):
+            raise Unverified("BAD_REVISION", "corpus revision must be 40 lowercase hex")
+        basis = E.load_basis(repo)
+        out["provenance_register_revisions"] = basis["revisions"]
+        rev = Revision(cache, revision, repo_id, extra)
+        out["corpus_tree_sha256"] = hashlib.sha256(rev.tree_bytes).hexdigest()
+        if candidate_tsv:
+            try:
+                inputs, _ = P.public_inputs((), Path(candidate_tsv), roots or {}, basis["restricted"])
+            except P.IndexUnverified as exc:
+                raise Unverified(exc.code, exc.message) from None
+            inv, pins, fails = P.public_inventory_of(inputs), None, []
+            out["inventory_source"] = "CANDIDATE_TSV"
+        else:
+            inv, pins, fails = pinned_inventory(store_root, pin, repo / E.BASIS_FILES["restricted_register"])
+            out["inventory_source"] = "PINNED_INDEX_MANIFESTS"
+        out["index_pins"] = pins
+        out["public_inventory_sha256"] = P.inventory_sha256(inv) if not fails else None
+        admission = E.admission_records({p: rev.read(p) for p in rev.paths("data/") if E.MANIFEST_RE.match(p)})
+        docs: dict[str, tuple] = {}
+        for tp in rev.paths("data/text/"):
+            if not tp.endswith(".txt") or "/" in tp[len("data/text/"):]:
+                continue
+            doc = tp[len("data/text/"):-4]
+            tb = rev.read(tp)
+            mb = rev.read(f"data/meta/{doc}.json")
+            meta = json.loads(mb.decode("utf-8")) if mb is not None else None
+            ts = hashlib.sha256(tb).hexdigest()
+            docs[doc] = (ts, E.eligibility(meta, ts, basis, admission.get(doc), doc_id=doc))
+    except Unverified as exc:
+        out.update(result="UNVERIFIED", code=exc.code, message=exc.message)
+        return out
+
+    rows: dict[str, set[str]] = {}
+    not_in_scope = 0
+    for cls, rec, sha in inv:
+        m = ROW_DOC_RE.search(rec)
+        if m:
+            rows.setdefault(m.group(1), set()).add(sha.lower())
+        else:
+            not_in_scope += 1
+    eligible = {d for d, (_, (ok, _r)) in docs.items() if ok}
+    missing = sorted(d for d in eligible if d not in rows)
+    stale = sorted(d for d in eligible if d in rows and docs[d][0] not in rows[d])
+    obsolete = {"withdrawn": sorted(d for d in rows if d not in docs),
+                "now_ineligible": sorted(d for d in rows if d in docs and docs[d][1][0] is not True),
+                "superseded_version": sorted(d for d in rows if d in eligible and rows[d] - {docs[d][0]})}
+    restricted = sorted(d for d, (_, (_ok, r)) in docs.items() if r == "restricted_register")
+    restricted_in_inv = sorted(d for d in restricted if d in rows)
+    ineligible, unresolved = {}, {}
+    for d, (_, (ok, r)) in sorted(docs.items()):
+        if ok is False and r != "restricted_register":
+            ineligible.setdefault(r, []).append(d)
+        elif ok is None:
+            unresolved.setdefault(r, []).append(d)
+    n_obs = sum(len(v) for v in obsolete.values())
+    if fails:
+        result = "FAIL"
+    else:
+        result = "PASS" if not (missing or stale or n_obs or restricted_in_inv or unresolved) else "FAIL"
+    out.update({
+        "result": result, "fail_codes": fails,
+        "counts": {"corpus_texts": len(docs), "eligible": len(eligible), "inventory_rows": len(inv),
+                   "inventory_corpus_text_docs": len(rows), "not_in_scope": not_in_scope, "missing": len(missing),
+                   "stale": len(stale), "obsolete": {k: len(v) for k, v in obsolete.items()}, "restricted": len(restricted),
+                   "restricted_in_inventory": len(restricted_in_inv),
+                   "ineligible": {k: len(v) for k, v in ineligible.items()},
+                   "unresolved": {k: len(v) for k, v in unresolved.items()}},
+        "missing": missing, "stale": stale, "obsolete": obsolete, "restricted": restricted,
+        "restricted_in_inventory": restricted_in_inv, "ineligible": ineligible, "unresolved": unresolved})
+    return out
+
+
+def eligible_texts(*, revision: str, repo: Path, cache: Path, extra: list[Path], repo_id: str = DEFAULT_REPO_ID):
+    """Yield (doc_id, corpus path, text sha256, text bytes, meta) for every public-eligible text at the revision: the
+    rows a rebuild must hold. Shares the rule and the checked reads with ``reconcile``."""
+    basis = E.load_basis(repo)
+    rev = Revision(cache, revision, repo_id, extra)
+    admission = E.admission_records({p: rev.read(p) for p in rev.paths("data/") if E.MANIFEST_RE.match(p)})
+    for tp in rev.paths("data/text/"):
+        if not tp.endswith(".txt") or "/" in tp[len("data/text/"):]:
+            continue
+        doc = tp[len("data/text/"):-4]
+        tb, mb = rev.read(tp), rev.read(f"data/meta/{doc}.json")
+        meta = json.loads(mb.decode("utf-8")) if mb is not None else None
+        ts = hashlib.sha256(tb).hexdigest()
+        if E.eligibility(meta, ts, basis, admission.get(doc), doc_id=doc)[0] is True:
+            yield doc, tp, ts, tb, meta
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--corpus-revision", required=True)
+    ap.add_argument("--repo", default=".")
+    ap.add_argument("--cache", required=True)
+    ap.add_argument("--extra-blobs", action="append", default=[])
+    ap.add_argument("--pin")
+    ap.add_argument("--repo-id", default=DEFAULT_REPO_ID)
+    ap.add_argument("--candidate-tsv")
+    ap.add_argument("--public-root", action="append", default=[], help="NAME=DIR for <NAME>/ in --candidate-tsv")
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args(argv)
+    rep = reconcile(revision=a.corpus_revision, repo=Path(a.repo), cache=Path(a.cache), extra=[Path(x) for x in a.extra_blobs],
+                    store_root=os.environ.get(miml_store.STORE_ENV), pin=a.pin, repo_id=a.repo_id,
+                    candidate_tsv=a.candidate_tsv, roots={k: Path(v) for k, v in (r.split("=", 1) for r in a.public_root)})
+    Path(a.out).write_text(json.dumps(rep, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    summary = {k: rep.get(k) for k in ("result", "code", "fail_codes", "counts", "public_inventory_sha256")}
+    print(json.dumps(summary, indent=1, sort_keys=True))
+    return {"PASS": 0, "FAIL": 1}.get(rep["result"], 2)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
