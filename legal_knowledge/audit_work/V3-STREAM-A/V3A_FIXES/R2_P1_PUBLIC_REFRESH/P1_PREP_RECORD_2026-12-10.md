@@ -208,3 +208,82 @@ Commit `ddbcc74c` adds only that host to the `aft` source's `allowed_hosts`. The
 The rebuild has **not** been run. Free RAM measured at 5.39 GiB, below the 6 GiB start floor.
 
 Counts: `P1_DRYRUN_COUNTS_r3_AFTGUW_2026-12-10.json`.
+
+## Rebuild (same day): step 3 run
+
+**Start conditions.** Free RAM was 6.28 GiB at start, against the 6 GiB floor. The coordinator relayed the go-ahead after the owner freed memory.
+
+**1. Preservation.** `tools/r2_p1_preserve_r2b3.py` made byte copies in the store, refusing any existing target and verifying each sha256. The preserved hashes equal the previous pins.
+
+| File | Preserved as | sha256 |
+| --- | --- | --- |
+| `disclosure_index.json` | `disclosure_index.2026-12-10-r2b3.json` | `1515ab03…` |
+| `fingerprints.json` | `fingerprints.2026-12-10-r2b3.json` | `dc88373d…` |
+| `disclosure_index.manifest.json` | `disclosure_index.manifest.2026-12-10-r2b3.json` | `aed37d25…` |
+| `fingerprints.manifest.json` | `fingerprints.manifest.2026-12-10-r2b3.json` | `940eb092…` |
+
+**2. Builds.** `miml_leak_guard.py build` and `miml_disclosure_check.py build-index` ran over candidate r3 (TSV `c90a18fe…`), with public roots PUBLIC_SET, PUBLIC_ACQ and PUBLIC_REFRESH. Both are BUILT_BY_TOOL.
+
+| Index | Time | Entries | Manifest sha256 | Artifact sha256 |
+| --- | --- | --- | --- | --- |
+| 12-word residue fingerprints | 67 s | 246,555 (was 247,717) | `25bfa9c5…` | `aca231d8…` |
+| 9-gram disclosure index | 60 s | 221,530 (was 222,670) | `f1042dae…` | `40603073…` |
+
+The source inventory is unchanged at `6a4a7547…`, covering 8 renditions.
+
+**3. Pins.** `config/miml/index_pins.json` now holds the two new pin entries. Its committed-file sha256 as verified is `0cfed4c7…`.
+
+**4. Strict verification.** `miml_index_pin.py verify` gives exit 0: both artefacts verified, BUILT_BY_TOOL, per-rendition coverage. The public inventory has 8,488 items (`8b5702ac…`) and nothing was excluded.
+
+**5. Pinned reconcile at 2a9eeef4.** **PASS** (exit 0), inventory source PINNED_INDEX_MANIFESTS.
+
+| Measure | Count |
+| --- | --- |
+| Eligible | 5,445 |
+| Missing, stale, obsolete | 0 |
+| Restricted | 1, excluded |
+| Ineligible | 35 |
+| Unresolved | 0 |
+
+**6. Release gate on the mkr2c tree with the new pins.** This is a check, not a release decision. The gate, its thresholds and the tree are all unchanged.
+
+| Measure | Before (R2-B3 pins) | Now |
+| --- | --- | --- |
+| Findings | 115 | **5** |
+| 9-gram runs | — | 6 units (SHORT 5, SENTENCE 1, PASSAGE 0), all under 40 words |
+
+All 5 remaining findings are `MANUAL_SHINGLE` in `research/a4_provision_versions.jsonl`. That is the pre-P3 a4 output still in that tree; P3's regenerated records scan at 0. The gate result is FAIL until a build carries P3.
+
+Full figures: `P1_REBUILD_2026-12-10.json`.
+
+## G4 (same day): blob reads on the build cache
+
+On the Stage 1 cache alone, 11 blobs at 2a9eeef4 are not held:
+
+| Blobs not held | Documents |
+| --- | --- |
+| Text and metadata | 1 restricted document |
+| Text only | 3 HC judgments with an access marking |
+| Text only | 6 eligible SC judgments that have inventory rows |
+
+**Fix.** `decide()` in `miml_public_reconcile.py` now reads only the blobs a decision needs. The same function is used by `eligible_texts`.
+
+| Document | What is read |
+| --- | --- |
+| doc_id or corpus path on the restricted register | nothing |
+| ineligible or unresolved by metadata, and no inventory row | metadata only; listed under `decided_without_text` |
+| eligible by metadata, or with an inventory row | metadata and text; the text sha256 is needed for missing/stale and is re-checked against the register |
+
+Any needed blob that is not held is still UNVERIFIED. No document is skipped.
+
+Six planted-negative tests were added, giving 19 in total:
+- a restricted document is decided by doc_id with no blobs held;
+- a marked judgment is decided from its metadata;
+- an eligible document with a row whose text is not held is UNVERIFIED;
+- a document with a row that is now ineligible and whose text is not held is UNVERIFIED;
+- uncached metadata is UNVERIFIED;
+- a document restricted only by raw sha still needs its metadata.
+
+On the real cache this decides 36 documents without their text. The 6 SC texts still make the build cache alone UNVERIFIED, which is correct: those documents have inventory rows, and their currency cannot be checked without the text.
+
+**Proposal.** The build should fetch those 6 text blobs (or the full `data/text/` and `data/meta/` prefixes). A doc-id scope list should not be added: it would leave rows in the pinned inventory unverifiable. With the blobs held, the result is PASS.
