@@ -226,3 +226,19 @@ Advancing Stage 1 to today daytime needs Codex's and Fable's confirmation (relay
   - Proposals P1–P5 await owner and Codex decision; nothing applied.
   - **Consequence:** the S8 gate would refuse signing a new build on the same texts. P1 alone leaves 37 findings.
   - **Stage 1 cannot produce a signed release until A2, A3 and (c) are resolved.**
+
+### Owner decisions, 2026-12-10 (gate correction route)
+
+"Proceed with the re-acquisition and correction route"; no exclusion of valuable statutory sources to accelerate the build.
+Release integrity takes precedence over the scheduled completion date. No relaxation of disclosure thresholds, no
+blanket exemptions, and no AUTH-LEDGER acceleration to clear the build.
+
+| Item | Action | Status |
+|---|---|---|
+| P1: refresh the public comparison inventory to the release revision, keeping restricted and provenance exclusions; rebuild and authenticate the indexes after the corrections | C4, prepared and dry-run; the rebuild waits for P2 and P3 | IN PROGRESS |
+| P2: re-acquire the 10 A2 instruments from documented official sources; establish identity, fidelity, provenance and permitted reuse; unresolved copies held | Agent, `claude/v3-r2-acq3-a2-documented` | IN PROGRESS |
+| P3: correct C13-A4 `change_summary` at source using verified locators and independently supported wording | C4 | IN PROGRESS |
+| P4: direct PDF text-layer scanning in the gate (extraction failures, embedded content, original-versus-derived discrepancies); Codex reviews the coverage semantics | Agent, `claude/v3-r2-p4-gate-pdf-scan` | IN PROGRESS |
+| P5: page-image check of S.R.O. 332/1989 now | C4, first task | IN PROGRESS |
+| Record the 22 B2 refusals separately, with evidence and recovery path | `B2_REFUSALS/B2_SMASK_REFUSALS_2026-12-10.md` and `.jsonl` (`459e3b16…`) | DONE |
+| Complete gate pre-check repeated before any full build; then windows coordinated with Codex and Fable | After P1–P5 | PENDING |
