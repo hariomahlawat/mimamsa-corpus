@@ -27,7 +27,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from . import REPO, pdf_completeness
+from . import REPO, held_copies, pdf_completeness
 from .errors import BuildRefused
 from .fsutil import sha256_bytes
 
@@ -237,7 +237,7 @@ def _build_sample():
 
 
 def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[str],
-                      eligible_c16: frozenset | set = frozenset()) -> tuple[dict[str, bytes | str], dict]:
+                      eligible_c16: frozenset | set = frozenset(), held=None) -> tuple[dict[str, bytes | str], dict]:
     # eligible_c16: (doc_id, sha256) with an eligible effective admission in a pinned producer generation. Only those
     # v7-candidate copies keep their v1 publication (B01 §5.3, mimamsa_contract.c16.legacy); every other stays STAGED.
     """Canonical HF layout -> v1 layout files {v1 path: bytes, or the sha256 of bytes already in the S1 cache}, plus a report. `read(path)` returns the cached bytes
@@ -250,7 +250,11 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
     (`completeness_flagged`, reason PDF_TRUNCATED_AT_SOURCE); one whose tail cannot be classified (UNDETERMINED,
     V3A-07) is listed in `pdf_completeness_undetermined_not_flagged` and its record is not changed. A copy whose
     sha256 is a v7 candidate is emitted NOT servable (publication STAGED, SG-1: never relabelled as a servable v1
-    record); its accounting then shows it quarantined, exactly as the site's I-5 check will."""
+    record); its accounting then shows it quarantined, exactly as the site's I-5 check will.
+
+    `held` (a `held_copies.HeldRegister`, pinned by the spec; None when the spec pins none): a copy whose verified
+    bytes hash to a listed (doc_id, sha256) is not converted or bundled and is listed under `held` with its reason
+    (owner decision 2026-12-10). Only that exact pair is held: another sha256 of the doc_id converts normally."""
     bs = _build_sample()
     from mimamsa_importer.importer import _split_pages
     c = plan["canonical"]
@@ -258,6 +262,7 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
     rows, raw_rows = canonical_rows(c, read)
     out: dict[str, bytes] = {}
     docs, derived, sample, dropped, staged_v7, flagged, trailing, undetermined = [], [], [], [], [], [], [], []
+    held_out, held_keys = [], set()
     derived_by_doc = {}
     for did in c["doc_ids"]:
         r = rows.get(did)
@@ -279,6 +284,13 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
         data = read(raw) if not why else None
         if not why and (data is None or sha256_bytes(data) != r["sha256"]):
             why = "ORIGINAL_NOT_FETCHED_OR_HASH"
+        if not why and held is not None:
+            e = held.match(did, r["sha256"])   # exact (doc_id, sha256) of the verified bytes; nothing else is held
+            if e is not None:
+                held_out.append(held_copies.record(e))
+                held_keys.add((did, r["sha256"]))
+                data = None
+                continue
         text = None
         if not why:
             tpath = meta.get("text_path") or f"data/text/{did}.txt"
@@ -351,6 +363,9 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
            "completeness_flagged_by_reason": dict(sorted(Counter(x["reason"] for x in flagged).items())),
            "pdf_trailing_data_not_flagged": sorted(trailing, key=lambda x: x["doc_id"]),
            "pdf_completeness_undetermined_not_flagged": sorted(undetermined, key=lambda x: x["doc_id"]),
+           **({"held": sorted(held_out, key=lambda x: x["doc_id"]),
+               "held_by_reason": dict(sorted(Counter(x["reason"] for x in held_out).items())),
+               "held_register": held.summary(held_keys)} if held is not None else {}),
            "candidates": {"total": len(cands), "a2_outcomes": sum(x["candidate_type"] == "outcome" for x in cands),
                           "a5_graph_edges": sum(x["candidate_type"] == "graph_edge" for x in cands)},
            "research": {"a4_provision_versions": len(a4)},

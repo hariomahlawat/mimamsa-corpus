@@ -3,7 +3,8 @@
     python -I reconcile_population.py <BUILD_DIR> <DOC_IDS_FILE> <OUT_JSON>
 
 <BUILD_DIR> is the build's B-... directory. Every number is derived from the build's own records:
-- S2/CONVERTED.json for dropped and completeness-flagged documents;
+- S2/CONVERTED.json for dropped, held (held-copies register, owner decision 2026-12-10) and completeness-flagged
+  documents;
 - S8/bundle/data/documents.jsonl for the bundled documents;
 - S5/REF_IMPORT.json and the S5 site's c16/verdicts.json for served C16 copies and verdicts;
 - S9/VERIFY.json for the site importer's served-document count.
@@ -33,6 +34,7 @@ def main() -> int:
     conv = json.loads((b / "S2/CONVERTED.json").read_text(encoding="utf-8"))["report"]["canonical"]
     dropped = {d["doc_id"]: d for d in conv.get("dropped", [])}
     flagged = {d["doc_id"] for d in conv.get("completeness_flagged", [])}
+    held = {d["doc_id"]: d for d in conv.get("held", [])}   # absent in builds without a pinned held-copies register
     bundled = {}
     with open(b / "S8/bundle/data/documents.jsonl", encoding="utf-8") as fh:
         for line in fh:
@@ -50,6 +52,9 @@ def main() -> int:
     for doc in selected:
         if doc in dropped:
             state = "DROPPED_AT_S2:" + str(dropped[doc].get("reason"))
+        elif doc in held:   # a held document, or its held bytes (by any path), must not be bundled: a failing state
+            shipped = (b / "S8/bundle/originals" / f"{held[doc].get('sha256')}.pdf").exists()
+            state = "HELD_BUT_BUNDLED" if doc in bundled or shipped else "HELD_AT_S2:" + str(held[doc].get("reason"))
         elif doc not in bundled:
             state = "NOT_BUNDLED_UNEXPLAINED"
         elif doc in c16_docs and not any(r.get("served") for r in c16_docs[doc]) and \
@@ -60,7 +65,8 @@ def main() -> int:
         per_doc[doc] = state
         if state != "SERVED":
             r = next((x for x in c16_docs.get(doc, []) if not x.get("served")), {})
-            not_served.append({"doc_id": doc, "state": state, "sha256": dropped.get(doc, {}).get("sha256") or r.get("sha256"),
+            not_served.append({"doc_id": doc, "state": state,
+                               "sha256": dropped.get(doc, {}).get("sha256") or held.get(doc, {}).get("sha256") or r.get("sha256"),
                                "codes": r.get("codes"), "truncated_at_source": doc in flagged})
     counts = {}
     for s in per_doc.values():
@@ -81,13 +87,15 @@ def main() -> int:
         "served_c16_documents": len(c16_served_docs),
         "served_v1_only_documents": served - len(c16_served_docs),
         "truncated_at_source_flagged": len(flagged),
+        **({"held_at_s2": len([d for d in held if per_doc.get(d, "").startswith("HELD_AT_S2:")]),
+            "held_register": conv.get("held_register")} if "held_register" in conv else {}),
         "truncated_at_source_served": len([d for d in flagged if per_doc.get(d) == "SERVED"]),
         "not_served": not_served,
         "balance": f"{len(selected)} selected = {served} served + {len(not_served)} not served",
     }
     out.write_text(json.dumps(rec, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(rec["balance"], "| states", rec["states"], "| site importer", rec["served_by_site_importer"], "| equal", rec["served_equal"])
-    return 0 if rec["served_equal"] and "NOT_BUNDLED_UNEXPLAINED" not in counts else 1
+    return 0 if rec["served_equal"] and "NOT_BUNDLED_UNEXPLAINED" not in counts and "HELD_BUT_BUNDLED" not in counts else 1
 
 
 if __name__ == "__main__":

@@ -29,6 +29,7 @@ from . import REPO, VERSION
 from . import build_inputs
 from . import delta as deltamod
 from . import generations as genmod
+from . import held_copies
 from . import page_format
 from . import real_corpus
 from .devkeys import dev_key_id, dev_trust_list, load_dev_key
@@ -98,6 +99,10 @@ def context_issues(ctx: BuildContext) -> list[dict]:
         out.append({"code": exc.code, "message": exc.message})
     if ctx.spec["release"]["base_mode"] == "DELTA":
         out += deltamod.base_issues(ctx.base_bundle, ctx.spec)
+    try:
+        held_copies.load_pinned(ctx.spec, INPUT_REPO)
+    except BuildRefused as exc:
+        out.append({"code": exc.code, "message": exc.message})
     return out
 
 
@@ -112,7 +117,8 @@ def s0_spec(ctx: BuildContext, work: Path) -> None:
         "spec_issues": [], "stages": [s["stage_id"] + ":" + s["name"] for s in ctx.spec["stages"]],
         "network_stage": bs.NETWORK_STAGE, "pinned_build_time": ctx.spec["pinned_build_time"],
         "fetch_plan_sha256": real_corpus.plan_pin(ctx.spec), "page_rederive_config_sha256": real_corpus.plan_pin(ctx.spec, page_format.TOOL),
-        "producer_generations": len(ctx.spec["inputs"]["producer_generations"]), "base_mode": ctx.spec["release"]["base_mode"]}))
+        "producer_generations": len(ctx.spec["inputs"]["producer_generations"]), "base_mode": ctx.spec["release"]["base_mode"],
+        **({"held_copies_sha256": held_copies.pin(ctx.spec)} if held_copies.pin(ctx.spec) else {})}))
 
 
 # ===================================================================================== S1 fetch
@@ -293,7 +299,9 @@ def collect_inventory(ctx: BuildContext, *, dry_run: bool = False, offline: bool
                      **({"derivatives": der} if der else {})})
     local = []
     page_pin = real_corpus.plan_pin(spec, page_format.TOOL)
-    wanted = list(LOCAL_INPUTS) + ([PAGE_CONFIG] if page_pin else []) + (real_corpus.CONVERSION_LOCAL_INPUTS if plan else [])
+    held_pin = held_copies.pin(spec)
+    wanted = list(LOCAL_INPUTS) + ([PAGE_CONFIG] if page_pin else []) + ([held_copies.CONFIG] if held_pin else []) \
+        + (real_corpus.CONVERSION_LOCAL_INPUTS if plan else [])
     for name, rel in wanted:
         p = INPUT_REPO / rel
         if not p.is_file():
@@ -306,6 +314,8 @@ def collect_inventory(ctx: BuildContext, *, dry_run: bool = False, offline: bool
         _refuse("BUILD_REGISTER_PIN", "restricted-material register does not hash to the spec pin", "S1")
     if page_pin and next(x for x in local if x["name"] == PAGE_CONFIG[0])["sha256"] != page_pin:
         _refuse("BUILD_PIN_MISMATCH", "page re-derivation config does not hash to the spec pin (tool mimamsa_kbuild.page_rederive)", "S1")
+    if held_pin and next(x for x in local if x["name"] == held_copies.CONFIG[0])["sha256"] != held_pin:
+        _refuse("BUILD_PIN_MISMATCH", f"held-copies register does not hash to the spec pin (tool {held_copies.TOOL})", "S1")
     code = build_inputs.code_inventory(INPUT_REPO)
     if dry_run and (ctx.dev_key_path is None or not Path(ctx.dev_key_path).is_file()):
         dev = None   # a dry run never creates a key
@@ -544,9 +554,18 @@ def convert_real(ctx: BuildContext, inp: "Inputs", work: Path) -> dict:
         v7_reports.append(rep)
     c = plan["canonical"]
     _, g_adms = genmod.governance(inp.members)   # every pinned generation, exactly as the SG-1 check in S2 sees them
+    held = None
+    held_pin = held_copies.pin(ctx.spec)
+    if held_pin:
+        if held_copies.CONFIG[0] not in inp._loc or inp._loc[held_copies.CONFIG[0]]["sha256"] != held_pin:
+            _refuse("BUILD_PIN_MISMATCH", f"held-copies register in the S1 inventory is not the spec pin (tool {held_copies.TOOL})", "S2")
+        data = inp.local(held_copies.CONFIG[0])
+        if sha256_bytes(data) != held_pin:
+            _refuse("BUILD_INPUT_HASH", "cached held-copies register does not hash to its pin", "S2")
+        held = held_copies.parse(data, "S2")
     files, rep = real_corpus.convert_canonical(plan, reader(c["repo"], c["revision"]), lambda n: str(inp.local_path(n)),
                                                register=inp.register, v7_shas=v7_shas,
-                                               eligible_c16=eligible_c16_keys(g_adms))
+                                               eligible_c16=eligible_c16_keys(g_adms), held=held)
     v1_files = {p[3:]: (data if isinstance(data, str) else _put_blob(work, inp, data)) for p, data in sorted(files.items())}
     report = {"canonical": rep, "v7": v7_reports,
               "restricted_skipped_before_download": inp.inv["layout"]["restricted_skipped_before_download"],
