@@ -1,0 +1,290 @@
+"""miml_public_reconcile / miml_public_eligibility (R2 gate integration, owner instruction 2026-12-10).
+SYNTHETIC store, corpus revisions and registers only, in temporary folders outside every Git tree.
+
+Change triggers: a corpus addition (today's case: a document admitted at a newer corpus revision than the pinned
+inventory), a source correction, a withdrawal, a provenance-class change, an access marking and a restricted-register
+entry each make the reconcile FAIL until the indexes are rebuilt and re-pinned; a rebuild from ``eligible_texts`` PASSes.
+"""
+import csv
+import hashlib
+import io
+import json
+import shutil
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools" / "legal_audit"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import miml_disclosure_check as D  # noqa: E402
+import miml_leak_guard as G  # noqa: E402
+import miml_index_pin as P  # noqa: E402
+import miml_public_eligibility as E  # noqa: E402
+import miml_public_reconcile as R  # noqa: E402
+import miml_synthetic as M  # noqa: E402
+from test_miml_store import outside_git_tempdir  # noqa: E402
+
+REPO_ID = "synthetic/corpus"
+REV1, REV2 = "1" * 40, "2" * 40
+HOST = "official.example.gov.in"
+
+
+def words(seed, n=60):
+    return " ".join(M.uniq_words(seed, n, prefix="pub"))
+
+
+class Fixture:
+    def __init__(self, base: Path):
+        self.base = base
+        self.repo = base / "repo"
+        (self.repo / "config").mkdir(parents=True)
+        (self.repo / E.BASIS_FILES["c5_source_copy_register"]).parent.mkdir(parents=True)
+        (self.repo / "config/sources.yaml").write_text(f"sources:\n  s:\n    allowed_hosts: [{HOST}]\n", encoding="utf-8")
+        self.set_register([])
+        self.set_c5([])
+        self.cache = base / "cache"
+        self.pubroot = base / "pub"
+        self.docs = {}       # doc_id -> {"text": str, "raw": bytes, "host": str, "marking": str|None}
+        manual = M.uniq_words(7, 120, prefix="man")
+        self.st = M.make_store(base / "s", manual)
+
+    def set_register(self, items):
+        (self.repo / "config/restricted_material.json").write_text(
+            json.dumps({"schema_version": 1, "purpose": "synthetic", "items": items}), encoding="utf-8")
+
+    def set_c5(self, undocumented_shas):
+        s = io.StringIO()
+        w = csv.writer(s, lineterminator="\n")
+        w.writerow(["copy_id", "sha256", "copy_evidence_class"])
+        w.writerow(["C5-DOC~C1", "0" * 64, "PROVENANCE_DOCUMENTED_PRIMARY"])
+        for i, sha in enumerate(undocumented_shas):
+            w.writerow([f"C5-UND~C{i}", sha, "PROVENANCE_UNDOCUMENTED_COPY"])
+        (self.repo / E.BASIS_FILES["c5_source_copy_register"]).write_text(s.getvalue(), encoding="utf-8")
+
+    def add(self, doc, seed, host=HOST, marking=None):
+        self.docs[doc] = {"text": words(seed), "raw": f"RAW {doc} {seed}".encode(), "host": host, "marking": marking}
+
+    def raw_sha(self, doc):
+        return hashlib.sha256(self.docs[doc]["raw"]).hexdigest()
+
+    def publish(self, rev, *, skip_meta=(), skip_manifest=()):
+        """Write a corpus revision (tree, index, cas) holding the current documents."""
+        files = {}
+        man = io.StringIO()
+        w = csv.writer(man, lineterminator="\n")
+        w.writerow(["doc_id", "type", "status", "source_url", "sha256", "retrieved_at"])
+        for doc, d in sorted(self.docs.items()):
+            url = f"https://{d['host']}/{doc}.pdf"
+            files[f"data/text/{doc}.txt"] = d["text"].encode()
+            if doc not in skip_meta:
+                files[f"data/meta/{doc}.json"] = json.dumps({"doc_id": doc, "source_url": url, "sha256": self.raw_sha(doc),
+                                                             "access_marking": d["marking"]}).encode()
+            if doc not in skip_manifest:
+                w.writerow([doc, "act", "in_force", url, self.raw_sha(doc), "2026-12-01T00:00:00Z"])
+        files["data/manifest.csv"] = man.getvalue().encode()
+        key = REPO_ID.replace("/", "--")
+        tree, index = {}, {}
+        for p, b in files.items():
+            sha = hashlib.sha256(b).hexdigest()
+            tree[p] = {"blob_id": R.git_blob_id(b), "lfs_sha256": None, "size": len(b)}
+            index[p] = {"bytes": len(b), "sha256": sha}
+            c = self.cache / "cas" / sha[:2] / sha
+            c.parent.mkdir(parents=True, exist_ok=True)
+            c.write_bytes(b)
+        for sub, obj in (("trees", tree), ("index", index)):
+            (self.cache / sub / key).mkdir(parents=True, exist_ok=True)
+            (self.cache / sub / key / f"{rev}.json").write_text(json.dumps(obj), encoding="utf-8")
+
+    def build_index(self, rev):
+        """Rebuild both indexes from the public set the reconcile rule selects at ``rev``, and re-pin."""
+        if self.pubroot.exists():
+            shutil.rmtree(self.pubroot)
+        (self.pubroot / "text").mkdir(parents=True)
+        tsv = self.base / "public.tsv"
+        with tsv.open("w", encoding="utf-8", newline="") as fh:
+            w = csv.writer(fh, delimiter="\t", lineterminator="\n")
+            w.writerow(["class", "path", "sha256", "bytes", "provenance"])
+            for doc, tp, ts, tb, _meta in R.eligible_texts(revision=rev, repo=self.repo, cache=self.cache, extra=[],
+                                                           repo_id=REPO_ID):
+                (self.pubroot / "text" / f"{doc}.txt").write_bytes(tb)
+                w.writerow(["HELD_CORPUS_TEXT", f"<PUB>/text/{doc}.txt", ts, len(tb), "{}"])
+            w.writerow(["OTHER_PUBLIC_BODY", "<PUB>/other.txt", self._other(), 1, "{}"])
+        reg = P.load_restricted(self.repo / "config/restricted_material.json")
+        roots = {"PUB": self.pubroot}
+        _, _, pin9 = D.build_and_attest(self.st["store"], [], manifest_tsv=tsv, roots=roots, register=reg)
+        _, _, pin12 = G.build_and_attest(self.st["store"], [], manifest_tsv=tsv, roots=roots, register=reg)
+        M.write_pin(self.st["pin"], {"disclosure_index": pin9, "fingerprints": pin12})
+
+    def _other(self):
+        b = words(999).encode()
+        (self.pubroot / "other.txt").write_bytes(b)
+        return hashlib.sha256(b).hexdigest()
+
+    def reconcile(self, rev, **kw):
+        return R.reconcile(revision=rev, repo=self.repo, cache=self.cache, extra=kw.get("extra", []),
+                           store_root=kw.get("store", self.st["root"]), pin=self.st["pin"], repo_id=REPO_ID)
+
+
+class Reconcile(unittest.TestCase):
+    def setUp(self):
+        self.td = outside_git_tempdir()
+        self.f = Fixture(Path(self.td.name))
+        self.f.add("act-a", 1)
+        self.f.add("act-b", 2)
+        self.f.publish(REV1)
+        self.f.build_index(REV1)
+
+    def tearDown(self):
+        self.td.cleanup()
+
+    def test_baseline_pass(self):
+        r = self.f.reconcile(REV1)
+        self.assertEqual(r["result"], "PASS", r)
+        self.assertEqual(r["counts"]["eligible"], 2)
+        self.assertEqual(r["counts"]["not_in_scope"], 1)
+        self.assertEqual(set(r["provenance_register_revisions"]), set(E.BASIS_FILES))
+        self.assertEqual(set(r["index_pins"]), {"disclosure_index", "fingerprints", "pin_file_sha256"})
+        self.assertTrue(r["public_inventory_sha256"])
+
+    def test_addition_at_newer_revision_is_missing_until_rebuilt(self):
+        """Today's case: admitted at a newer corpus revision than the pinned inventory -> missing -> FAIL."""
+        self.f.add("aft-new-1", 3)
+        self.f.publish(REV2)
+        r = self.f.reconcile(REV2)
+        self.assertEqual((r["result"], r["missing"]), ("FAIL", ["aft-new-1"]))
+        self.f.build_index(REV2)
+        self.assertEqual(self.f.reconcile(REV2)["result"], "PASS")
+
+    def test_source_correction_is_stale_and_superseded(self):
+        self.f.docs["act-a"]["text"] = words(41)
+        self.f.publish(REV2)
+        r = self.f.reconcile(REV2)
+        self.assertEqual(r["result"], "FAIL")
+        self.assertEqual(r["stale"], ["act-a"])
+        self.assertEqual(r["obsolete"]["superseded_version"], ["act-a"])
+        self.f.build_index(REV2)
+        self.assertEqual(self.f.reconcile(REV2)["result"], "PASS")
+
+    def test_withdrawal_is_obsolete(self):
+        del self.f.docs["act-b"]
+        self.f.publish(REV2)
+        r = self.f.reconcile(REV2)
+        self.assertEqual((r["result"], r["obsolete"]["withdrawn"]), ("FAIL", ["act-b"]))
+        self.f.build_index(REV2)
+        self.assertEqual(self.f.reconcile(REV2)["result"], "PASS")
+
+    def test_provenance_class_change_is_obsolete(self):
+        self.f.set_c5([self.f.raw_sha("act-a")])
+        r = self.f.reconcile(REV1)
+        self.assertEqual(r["result"], "FAIL")
+        self.assertEqual(r["obsolete"]["now_ineligible"], ["act-a"])
+        self.assertEqual(r["ineligible"], {"c5_provenance_undocumented": ["act-a"]})
+        self.f.build_index(REV1)
+        r = self.f.reconcile(REV1)
+        self.assertEqual(r["result"], "PASS")
+        self.assertEqual(r["ineligible"], {"c5_provenance_undocumented": ["act-a"]})
+
+    def test_access_marking_and_host_are_ineligible(self):
+        self.f.add("hc-marked", 5, marking="For Official Use Only")
+        self.f.add("aft-offlist", 6, host="unlisted.example.nic.in")
+        self.f.publish(REV2)
+        self.f.build_index(REV2)
+        r = self.f.reconcile(REV2)
+        self.assertEqual(r["result"], "PASS")
+        self.assertEqual(r["ineligible"], {"access_marking": ["hc-marked"], "host_not_allow_listed": ["aft-offlist"]})
+        self.f.docs["hc-marked"]["marking"] = None   # a marking withdrawn in a later revision -> missing
+        self.f.publish(REV1)
+        self.assertEqual(self.f.reconcile(REV1)["missing"], ["hc-marked"])
+
+    def test_restricted_by_raw_sha_in_inventory_fails(self):
+        """A restricted entry naming only the raw file (not the text the inventory records) is still caught."""
+        self.f.set_register([{"source_sha256": self.f.raw_sha("act-b")}])
+        r = self.f.reconcile(REV1)
+        self.assertEqual(r["result"], "FAIL")
+        self.assertEqual(r["restricted_in_inventory"], ["act-b"])
+        self.f.build_index(REV1)
+        r = self.f.reconcile(REV1)
+        self.assertEqual((r["result"], r["restricted"], r["restricted_in_inventory"]), ("PASS", ["act-b"], []))
+
+    def test_restricted_text_in_inventory_fails_via_verify(self):
+        text_sha = hashlib.sha256(self.f.docs["act-a"]["text"].encode()).hexdigest()
+        self.f.set_register([{"derived_sha256": [text_sha]}])
+        r = self.f.reconcile(REV1)
+        self.assertEqual((r["result"], r["fail_codes"]), ("FAIL", ["MIML_RESTRICTED_IN_PUBLIC_SET"] * 2))
+
+    def test_unresolved_fails(self):
+        self.f.add("act-nometa", 8)
+        self.f.add("act-noadmission", 9)
+        self.f.publish(REV2, skip_meta={"act-nometa"}, skip_manifest={"act-noadmission"})
+        r = self.f.reconcile(REV2)
+        self.assertEqual(r["result"], "FAIL")
+        self.assertEqual(r["unresolved"], {"no_metadata_record": ["act-nometa"],
+                                           "no_matching_admission_record": ["act-noadmission"]})
+
+    def test_uncached_or_tampered_revision_is_unverified(self):
+        self.f.add("act-c", 10)
+        self.f.publish(REV2)
+        key = REPO_ID.replace("/", "--")
+        sha = json.loads((self.f.cache / "index" / key / f"{REV2}.json").read_text())["data/text/act-c.txt"]["sha256"]
+        blob = self.f.cache / "cas" / sha[:2] / sha
+        good = blob.read_bytes()
+        blob.unlink()
+        r = self.f.reconcile(REV2)
+        self.assertEqual((r["result"], r["code"]), ("UNVERIFIED", "CORPUS_BLOB_NOT_CACHED"))
+        extra = self.f.base / "extra"
+        (extra / "data/text").mkdir(parents=True)
+        (extra / "data/text/act-c.txt").write_bytes(good)
+        self.assertEqual(self.f.reconcile(REV2, extra=[extra])["missing"], ["act-c"])
+        (extra / "data/text/act-c.txt").write_bytes(good + b" tampered")
+        self.assertEqual(self.f.reconcile(REV2, extra=[extra])["code"], "CORPUS_BLOB_MISMATCH")
+        self.assertEqual(self.f.reconcile("3" * 40)["code"], "CORPUS_TREE_MISSING")
+
+    def test_no_store_or_bad_pin_is_unverified(self):
+        self.assertEqual(self.f.reconcile(REV1, store=None)["code"], "MIML_NO_STORE")
+        pins = json.loads(self.f.st["pin"].read_text())
+        pins["pins"]["fingerprints"]["manifest_sha256"] = "0" * 64
+        self.f.st["pin"].write_text(json.dumps(pins), encoding="utf-8")
+        r = self.f.reconcile(REV1)
+        self.assertEqual((r["result"], r["code"]), ("UNVERIFIED", "MIML_PIN_MISMATCH"))
+
+    def test_candidate_tsv_dry_run(self):
+        """A proposed set is reconciled before any rebuild; the pinned set still decides the release."""
+        self.f.add("aft-new-2", 12)
+        self.f.publish(REV2)
+        tsv = self.f.base / "public.tsv"
+        r = R.reconcile(revision=REV2, repo=self.f.repo, cache=self.f.cache, extra=[], store_root=None, repo_id=REPO_ID,
+                        candidate_tsv=tsv, roots={"PUB": self.f.pubroot})
+        self.assertEqual((r["inventory_source"], r["index_pins"], r["missing"]), ("CANDIDATE_TSV", None, ["aft-new-2"]))
+        with tsv.open("a", encoding="utf-8", newline="") as fh:
+            b = self.f.docs["aft-new-2"]["text"].encode()
+            (self.f.pubroot / "text" / "aft-new-2.txt").write_bytes(b)
+            fh.write(f"HELD_CORPUS_TEXT\t<PUB>/text/aft-new-2.txt\t{hashlib.sha256(b).hexdigest()}\t{len(b)}\t{{}}\n")
+        r = R.reconcile(revision=REV2, repo=self.f.repo, cache=self.f.cache, extra=[], store_root=None, repo_id=REPO_ID,
+                        candidate_tsv=tsv, roots={"PUB": self.f.pubroot})
+        self.assertEqual(r["result"], "PASS")
+        self.assertEqual(self.f.reconcile(REV2)["result"], "FAIL")   # pinned indexes not yet rebuilt
+
+    def test_cli_exit_codes_and_no_text(self):
+        out = self.f.base / "r.json"
+        argv = ["--corpus-revision", REV1, "--repo", str(self.f.repo), "--cache", str(self.f.cache), "--pin",
+                str(self.f.st["pin"]), "--repo-id", REPO_ID, "--out", str(out)]
+        import os
+        os.environ[R.miml_store.STORE_ENV] = str(self.f.st["root"])
+        try:
+            self.assertEqual(R.main(argv), 0)
+            body = out.read_text(encoding="utf-8")
+            for d in self.f.docs.values():
+                self.assertNotIn(d["text"].split()[0], body)
+            self.f.add("act-z", 11)
+            self.f.publish(REV2)
+            argv[1] = REV2
+            self.assertEqual(R.main(argv), 1)
+            del os.environ[R.miml_store.STORE_ENV]
+            self.assertEqual(R.main(argv), 2)
+        finally:
+            os.environ.pop(R.miml_store.STORE_ENV, None)
+
+
+if __name__ == "__main__":
+    unittest.main()
