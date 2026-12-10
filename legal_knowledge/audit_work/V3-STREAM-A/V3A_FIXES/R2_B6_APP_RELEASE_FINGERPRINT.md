@@ -150,14 +150,52 @@ from this change):
 - **From now on**, a wwwroot, UI-tooling, design-source, installer or solution change leaves the corpus inventory
   byte-identical, and the resume plan reuses every stage. `test_excluded_file_mutation_reuses_every_stage` covers
   `research.js` on the CP-1 fixture build.
-- **Continuity check.** At the base commit the application fingerprint group `app:b1_src` has digest
-  `2ae0f0b2…`, equal to the base corpus `code:b1_src` digest (the same 128 files). The application fingerprint of
+- **Continuity check.** On this branch `app/b1/src` is unchanged from the base. Its application-fingerprint group
+  `app:b1_src` digest is `2ae0f0b2…`, which equals the base corpus `code:b1_src` digest: the same 128 files under the
+  same rule. The application fingerprint of
   this branch's tree is `152dbf47448a5b4a0240a905a1365f386002c3c66d4e69c71cb9b2eb1c2a58a1` (144 files: 114 `both`,
   30 `app_only`). This is the worktree without a vendored PDF.js.
 
 ## 6. Tests
 
-RESULTS_PLACEHOLDER
+Commands, run from `app/kbuild` with `<venv>\python.exe -B -m pytest -p no:cacheprovider ... -q --basetemp <SCRATCH>/...`.
+.NET SDK present. The worktree was clean (no `bin`/`obj`) before and after, so the MSBuild coverage tests ran in a
+clean state.
+
+| Run | Tree | Result |
+| --- | --- | --- |
+| `tests/test_build_inputs.py tests/test_kbuild.py` | base `305d045b` (same worktree, detached) | **143 passed** (103 + 40), 205 s |
+| `tests/test_build_inputs.py tests/test_app_release.py` | branch | **153 passed** (103 + 50), 294 s |
+| `tests/test_kbuild.py` | branch | **40 passed**, 136 s |
+
+- `test_build_inputs.py` has 103 tests on both base and branch. The `research.js` case moved from the `MUTATIONS`
+  pair of tests (inventory group changes; plan re-runs S1..S9) to the `NOT_INPUTS` pair (inventory unchanged; plan
+  reuses every stage on the CP-1 fixture build).
+- `test_app_release.py` (new, 50 tests):
+  - Determinism and copy faithfulness.
+  - Coverage of the application assets, with test-only files and docs excluded.
+  - The corpus inventory without wwwroot, with every other `code:b1_src` file kept.
+  - Mutation tests:
+    - 14 application-only mutations, each changing the application fingerprint and leaving the corpus inventory
+      byte-identical: wwwroot JS, HTML, CSS and tokens; slnx; gen_tokens, package-lock and vendor.mjs; design tokens,
+      keymap and citation policy; installer scripts.
+    - 7 influencing or `both` mutations, each changing both fingerprints with exactly `code:b1_src` changed in the
+      corpus inventory: glossary, Core csproj, Query.cs, E5Embedder.cs, Web Program.cs, Web csproj, Activation csproj.
+    - 3 corpus-only mutations, each leaving the application fingerprint unchanged: stages.py, KBuildVerify
+      Program.cs, build_sample.py.
+    - A new vendored PDF.js file: application fingerprint changes and the vendor flag flips; corpus unchanged.
+  - Artefacts (`node_modules`, `obj`, `bin`) and CRLF-only changes do not change the application fingerprint.
+  - Fail closed:
+    - 6 missing-input cases give `APP_INPUT_MISSING`;
+    - an out-of-root project item gives `APP_INPUT_UNDECLARED`;
+    - an unclassified file gives `APP_INPUT_UNCLASSIFIED`.
+  - Boundary tests (section 4), including 6 negative stage-read cases and the ProjectReference case.
+  - MSBuild evaluation of every application project (.NET).
+  - Offline-kit exposure: `APPLICATION_RELEASE.json` is written, its summary equals the fingerprint, and the kit
+    SHA256SUMS verify still passes.
+- No .NET source was changed, so no .NET test project was run. The offline kit itself was not built: that needs
+  `dotnet publish` and release media (not light).
+
 
 ## 7. Assumptions
 
