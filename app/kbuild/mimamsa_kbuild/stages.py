@@ -844,7 +844,9 @@ def s4_bundle(ctx: BuildContext, work: Path) -> None:
     # R2 gate integration: the early MIML pre-check. S4/tree holds every release unit except the S6 accelerators and the
     # S7 manifests, so the same gate runs here, before S5/S6 and the signing path; nothing is written to the tree after it.
     write_bytes(work / miml.PRECHECK_FILE, json_pretty(
-        miml.precheck(ctx.spec, ctx.stage_json("S0", miml.BINDING_FILE), work / "tree", miml_disclosure_gate, "S4")))
+        miml.precheck(ctx.spec, ctx.stage_json("S0", miml.BINDING_FILE), work / "tree",
+                      lambda spec, tree, sid: miml_disclosure_gate(spec, tree, sid, evidence_dir=ctx.build_root / REFUSALS_DIR),
+                      "S4")))
 
 
 # ===================================================================================== S5 reference import
@@ -1235,7 +1237,52 @@ def _assemble_full(ctx: BuildContext, inp: "Inputs", rel: Path) -> None:
 MIML_GATE_REPORT = "MIML_DISCLOSURE_GATE.json"
 
 
-def miml_disclosure_gate(spec: dict, tree: Path, sid: str = "S8") -> dict:
+REFUSALS_DIR = "refusals"   # R2 pre-check diagnosis: gate evidence kept on refusal (never a *.partial; never cleared)
+
+
+def _path_class(path: str) -> str:
+    """Top-level class of a gate finding / PDF unit path: 'originals/', 'text/', ... or a root file name."""
+    head = path.split("#", 1)[0].split("!", 1)[0]
+    return head.split("/", 1)[0] + "/" if "/" in head else head
+
+
+def gate_refusal_counts(rep: dict) -> dict:
+    """Counts only (no detail, no hashes): findings by check, by path class x check; PDF failures by class x reason."""
+    import collections
+    by_check, by_class = collections.Counter(), collections.defaultdict(collections.Counter)
+    for f in rep.get("findings", []):
+        by_check[f["check"]] += 1
+        by_class[_path_class(f["path"])][f["check"]] += 1
+    fails = (rep.get("pdf") or {}).get("failures", [])
+    fail_class = collections.defaultdict(collections.Counter)
+    for f in fails:
+        fail_class[_path_class(f["unit"])][f["reason"]] += 1
+    return {"findings": sum(by_check.values()), "findings_by_check": dict(sorted(by_check.items())),
+            "findings_by_class": {k: dict(sorted(v.items())) for k, v in sorted(by_class.items())},
+            "pdf_failures": len(fails),
+            "pdf_failures_by_class": {k: dict(sorted(v.items())) for k, v in sorted(fail_class.items())},
+            "internal_error": rep.get("internal_error")}
+
+
+def write_gate_refusal_evidence(evidence_dir: Path, spec: dict, sid: str, code: str, message: str, rep: dict) -> Path:
+    """The full gate report, written atomically BEFORE the refusal is raised, outside any stage .partial directory (the
+    start-of-run cleanup never touches it). Finding `detail` (hash prefixes / fingerprint ids, which carry the 9-gram
+    run hashes) is withheld; paths, lines, checks, unit ids, reasons and counts are kept."""
+    import datetime
+    from .fsutil import write_atomic
+    report = dict(rep)
+    report["findings"] = [{k: v for k, v in f.items() if k != "detail"} for f in rep.get("findings", [])]
+    rec = {"record_kind": "kbuild_miml_gate_refusal", "stage": sid, "code": code, "message": message,
+           "build_id": spec.get("build_id"), "release_id": (spec.get("release") or {}).get("release_id"),
+           "written_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+           "detail_withheld": "finding detail (hash prefixes, fingerprint ids) is not written here",
+           "counts": gate_refusal_counts(rep), "report": report}
+    path = Path(evidence_dir) / f"{sid}-MIML_GATE_REPORT.json"
+    write_atomic(path, json_pretty(rec))
+    return path
+
+
+def miml_disclosure_gate(spec: dict, tree: Path, sid: str = "S8", evidence_dir: Path | None = None) -> dict:
     """V3A-05: the strict MIML manual-disclosure gate over the exact tree about to be signed. Both private detectors
     (9-word index at 40 words; 12-word residue, any match) must be pin-verified with non-zero coverage; a missing
     store, index, manifest or pin REFUSES the build (fail closed). The private store comes from MIMAMSA_MIML_STORE;
@@ -1254,6 +1301,17 @@ def miml_disclosure_gate(spec: dict, tree: Path, sid: str = "S8") -> dict:
     except gate.GateRefused as exc:
         rep = exc.report
         details = [{"code": exc.code, "message": exc.message}]
+        if evidence_dir is not None:
+            try:
+                p = write_gate_refusal_evidence(evidence_dir, spec, sid, exc.code, exc.message, rep)
+                details.append({"code": "MIML_GATE_REPORT", "message": f"{REFUSALS_DIR}/{p.name}"})
+            except OSError as werr:   # the refusal stands either way; the missing evidence is recorded
+                details.append({"code": "MIML_GATE_REPORT_NOT_WRITTEN", "message": type(werr).__name__})
+        counts = gate_refusal_counts(rep)
+        details.append({"code": "MIML_COUNTS_BY_CHECK", "message": json.dumps(counts["findings_by_check"], sort_keys=True)})
+        details.append({"code": "MIML_COUNTS_BY_CLASS", "message": json.dumps(
+            {"findings": counts["findings_by_class"], "pdf_failures": counts["pdf_failures_by_class"],
+             "internal_error": counts["internal_error"]}, sort_keys=True)})
         details += [{"code": f["check"], "message": f"{f['path']}:{f['line']} {f['detail']}"} for f in rep.get("findings", [])[:20]]
         # R2-P4: PDF units the gate could not extract and scan (unit ids and reason codes only)
         details += [{"code": "PDF_" + f["reason"], "message": f["unit"]} for f in (rep.get("pdf") or {}).get("failures", [])[:20]]
@@ -1268,7 +1326,8 @@ def s8_sign(ctx: BuildContext, work: Path) -> None:
         _refuse("BUILD_DEV_KEY_CHANGED", "development key differs from the S1 inventory", "S8")
     rel = ctx.stage_dir("S7") / "release"
     # V3A-05: nothing is signed (published) unless the strict MIML disclosure gate passes on this exact tree.
-    write_bytes(work / MIML_GATE_REPORT, json_pretty(miml_disclosure_gate(ctx.spec, rel, "S8")))
+    write_bytes(work / MIML_GATE_REPORT, json_pretty(miml_disclosure_gate(ctx.spec, rel, "S8",
+                                                                          evidence_dir=ctx.build_root / REFUSALS_DIR)))
     bundle = work / "bundle"
     for p in files_under(rel):
         link_or_copy(p, bundle / p.relative_to(rel))

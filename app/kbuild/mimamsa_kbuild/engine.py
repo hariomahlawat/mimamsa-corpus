@@ -48,6 +48,7 @@ class BuildContext:
     hf_transport: tuple | None = None  # tests only: (lister, opener) standing in for the HF API (no network)
     record: dict = field(default_factory=dict)
     _cache: dict = field(default_factory=dict)
+    stage_in_progress: str | None = None   # the stage engine.run is executing (None between stages)
 
     @property
     def build_root(self) -> Path:
@@ -156,6 +157,18 @@ def _publish_stage(ctx: BuildContext, sid: str, work: Path, previous: dict | Non
 def run(ctx: BuildContext, stages: dict, fresh_checks: dict, *, from_stage: str | None = None) -> dict:
     """Run the build to completion. Returns {"ran": [...], "reused": [...], "manifests": {...}}."""
     ctx.build_root.mkdir(parents=True, exist_ok=True)
+    # R2 pre-check diagnosis: hold the build-root lock BEFORE the cleanup below, so a concurrent or nested build on
+    # this build root refuses (BUILD_ROOT_LOCKED) instead of deleting the live build's *.partial directories.
+    from .buildlock import BuildRootLock
+    lock = BuildRootLock(ctx.build_root, ctx.spec.get("build_id")).acquire()
+    try:
+        ctx.record["build_lock"] = lock.record()
+        return _run_locked(ctx, stages, fresh_checks, from_stage)
+    finally:
+        lock.release()
+
+
+def _run_locked(ctx: BuildContext, stages: dict, fresh_checks: dict, from_stage: str | None) -> dict:
     for p in ctx.build_root.iterdir():          # killed stages leave only .partial content: discard it
         if p.name.endswith(".partial") or p.name.startswith(".tmp-") or (p.name.startswith(".") and p.name.endswith(".old")):
             rmtree(p)
@@ -170,12 +183,14 @@ def run(ctx: BuildContext, stages: dict, fresh_checks: dict, *, from_stage: str 
         rmtree(work)
         work.mkdir(parents=True)
         t0 = time.perf_counter()
+        ctx.stage_in_progress = sid    # read by cli.run_build to record a crash (outcome CRASHED) with its stage
         if sid == bs.NETWORK_STAGE:
             stages[sid](ctx, work)
         else:
             with no_network():
                 stages[sid](ctx, work)
         manifests[sid] = _publish_stage(ctx, sid, work, previous)
+        ctx.stage_in_progress = None
         ran.append(sid)
         timings[sid] = {"seconds": round(time.perf_counter() - t0, 3), **check_disk(ctx.budget, ctx.build_root, sid),
                         "memory": memory_snapshot()}   # V3 Stream A: committed memory (BUILD_RECORD only)

@@ -20,6 +20,14 @@ that makes the gate UNVERIFIED; there is no exemption list. Pages without a text
 binary units are counted under ``unscanned`` (and ``binary_types``) by extension. No allow-region, no diagnostic
 mode: the gate is PASS or it raises. Spec: legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_P4_GATE_PDF_SCAN.md.
 
+Gate 3 (R2 pre-check diagnosis, 2026-12-10): lone UTF-16 surrogates in extracted PDF text (PyMuPDF surrogate-escapes
+bytes MuPDF emits that are not valid UTF-8, e.g. ``C0 80`` for a NUL inside a UTF-16 metadata string) are replaced by
+U+FFFD before scanning (the ``errors="replace"`` convention of text units); the tokenisers treat both as word
+separators, so findings equal those of the raw text. Counted in ``pdf.lone_surrogates_replaced`` with the affected
+units in ``pdf.lone_surrogate_units``. Any other exception inside the scan is a fail-closed refusal (UNVERIFIED, or
+FAIL when findings exist) with ``internal_error`` {type, phase, file} recorded, never an uncaught crash.
+Spec: legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_PRECHECK_DIAGNOSIS.md.
+
     python -I miml_release_gate.py --tree DIR [--root STORE] [--pin FILE] [--out REPORT.json]
                                    [--pdf-workers N] [--pdf-timeout S] [--pdf-worker-mem-mib M]
 
@@ -32,6 +40,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 import unicodedata
@@ -44,7 +53,8 @@ import miml_leak_guard as G  # noqa: E402
 import miml_store  # noqa: E402
 import miml_surfaces  # noqa: E402
 
-GATE_VERSION = "miml-release-gate-2"   # R2-P4: PDF text layers scanned
+GATE_VERSION = "miml-release-gate-3"   # R2-P4: PDF text layers scanned; 3: lone surrogates, internal errors refuse
+_LONE_SURROGATE = re.compile("[\ud800-\udfff]")
 
 
 
@@ -383,7 +393,8 @@ class _Scanner:
         self.c = dict.fromkeys(("units", "lenient_candidates", "lenient_not_openable", "extracted", "pages",
                                 "page_units_with_text", "no_text_layer_pages", "no_text_layer_pages_with_images",
                                 "no_text_layer_files", "annotation_units", "meta_units", "embedded_files",
-                                "encrypted_open_without_password"), 0)
+                                "encrypted_open_without_password", "lone_surrogates_replaced"), 0)
+        self.surrogate_units: dict[str, int] = {}
 
     # ------------------------------------------------------------- text units (unchanged checks)
     def raw(self, name: str, data: bytes, count_binary: bool = True) -> None:
@@ -465,6 +476,10 @@ class _Scanner:
         self.c["encrypted_open_without_password"] += res["encrypted_open_without_password"]
         streams: dict[str, list] = {"text": [], "annot": [], "meta": []}
         for suffix, stream, text in res["segments"]:
+            text, k = _LONE_SURROGATE.subn("�", text)   # gate 3: never an encode crash; still separators
+            if k:
+                self.c["lone_surrogates_replaced"] += k
+                self.surrogate_units[unit + suffix] = self.surrogate_units.get(unit + suffix, 0) + k
             streams[stream].append((unit + suffix, text))
         self.c["page_units_with_text"] += len(streams["text"])
         self.c["annotation_units"] += len(streams["annot"])
@@ -625,6 +640,8 @@ def run_gate(tree: Path, *, store_root=None, pin=None, fail_at: int = D.FAIL_AT,
                   workers=pdf_workers, timeout_s=pdf_timeout_s, mem_mib=pdf_worker_mem_mib)
     root = Path(tree)
     files = sorted(p for p in root.rglob("*") if p.is_file())
+    internal: dict | None = None     # gate 3: an exception inside the scan refuses (fail closed); type only, no message
+    rel = None
     try:
         for p in files:
             rel = p.relative_to(root).as_posix()
@@ -632,8 +649,20 @@ def run_gate(tree: Path, *, store_root=None, pin=None, fail_at: int = D.FAIL_AT,
                 sc.file(p, rel)
             except OSError:
                 sc.findings.append({"path": rel, "line": 1, "check": "NOT_SCANNED_UNREADABLE", "detail": "file could not be read"})
+    except Exception as exc:  # noqa: BLE001
+        internal = {"type": type(exc).__name__, "phase": "scan", "file": rel}
     finally:
-        sc.finish()
+        try:
+            sc.finish()
+        except Exception as exc:  # noqa: BLE001
+            if internal is None:
+                internal = {"type": type(exc).__name__, "phase": "finish", "file": rel}
+    try:
+        discrepancy = sc.discrepancy(root, files)
+    except Exception as exc:  # noqa: BLE001
+        discrepancy = None
+        if internal is None:
+            internal = {"type": type(exc).__name__, "phase": "discrepancy", "file": None}
     findings, runs, unscanned = sc.findings, sc.runs, sc.unscanned
     failing9 = [r for r in runs if r["longest_run"] >= fail_at]
     for r in failing9:
@@ -643,7 +672,8 @@ def run_gate(tree: Path, *, store_root=None, pin=None, fail_at: int = D.FAIL_AT,
     pdf = {"runtime": sc.runtime, "accepted_runtimes": sorted(list(r) for r in ACCEPTED_MUPDF), **sc.c,
            "failures": failures,
            "failures_by_reason": {k: sum(1 for f in failures if f["reason"] == k) for k in sorted({f["reason"] for f in failures})},
-           "discrepancy": sc.discrepancy(root, files),
+           "lone_surrogate_units": [{"unit": u, "replaced": k} for u, k in sorted(sc.surrogate_units.items())],
+           "discrepancy": discrepancy,
            "limits": {"workers": pdf_workers, "per_file_timeout_s": pdf_timeout_s, "worker_memory_mib": pdf_worker_mem_mib,
                       "job_memory_mib": JOB_MEM_MIB, "max_nesting": MAX_PDF_NESTING}}
     if measure:   # timings are not part of the deterministic report unless asked for
@@ -657,9 +687,18 @@ def run_gate(tree: Path, *, store_root=None, pin=None, fail_at: int = D.FAIL_AT,
                    "findings": sorted(findings, key=lambda f: (f["path"], f["line"], f["check"])),
                    "diagnostic": {"units_with_9gram_runs": len(runs),
                                   "by_class": {c: sum(1 for r in runs if r["class"] == c) for c in ("SHORT", "SENTENCE", "PASSAGE")}}})
+    incomplete = ""
+    if internal is not None:
+        report["internal_error"] = internal
+        incomplete = (f"; the scan did not complete (internal error {internal['type']} in {internal['phase']}"
+                      f"{', at ' + internal['file'] if internal['file'] else ''})")
     if findings:
         report["gate"] = "FAIL"
-        raise GateRefused("MIML_GATE_FAILED", f"{len(findings)} manual-disclosure finding(s) in the release tree", report)
+        raise GateRefused("MIML_GATE_FAILED", f"{len(findings)} manual-disclosure finding(s) in the release tree" + incomplete,
+                          report)
+    if internal is not None:
+        report["gate"] = "UNVERIFIED"
+        raise GateRefused("MIML_GATE_UNVERIFIED", incomplete[2:], report)
     if failures:
         report["gate"] = "UNVERIFIED"
         raise GateRefused("MIML_GATE_UNVERIFIED", f"{len(failures)} PDF unit(s) could not be extracted and scanned "

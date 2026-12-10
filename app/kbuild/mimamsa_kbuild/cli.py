@@ -87,14 +87,24 @@ def run_build(spec: dict, out_root: Path, *, mirror=None, dev_key=None, accel=No
     except BuildRefused as exc:
         ctx.record.update(outcome="REFUSED", refusal=exc.as_dict(), seconds=round(time.perf_counter() - t0, 3))
         raise
+    except Exception as exc:   # R2 pre-check diagnosis: an unexpected error is recorded (type and stage only; no message)
+        ctx.record.update(outcome="CRASHED", crash={"type": type(exc).__name__, "stage": ctx.stage_in_progress},
+                          seconds=round(time.perf_counter() - t0, 3))
+        raise
     finally:
-        stats = ctx.record.pop("_fetch_stats", None)
-        if stats is not None:
-            ctx.record["fetch"] = stats.as_dict()
-        ctx.record["resources_observed"] = _observed(ctx)
-        ctx.record["miml"] = _miml_record(ctx)
-        ctx.build_root.mkdir(parents=True, exist_ok=True)
-        write_atomic(ctx.build_root / "BUILD_RECORD.json", json_pretty(ctx.record))
+        # BUILD_ROOT_LOCKED: the build root belongs to the live lock holder; its BUILD_RECORD is not overwritten
+        if (ctx.record.get("refusal") or {}).get("code") != "BUILD_ROOT_LOCKED":
+            _write_record(ctx)
+
+
+def _write_record(ctx) -> None:
+    stats = ctx.record.pop("_fetch_stats", None)
+    if stats is not None:
+        ctx.record["fetch"] = stats.as_dict()
+    ctx.record["resources_observed"] = _observed(ctx)
+    ctx.record["miml"] = _miml_record(ctx)
+    ctx.build_root.mkdir(parents=True, exist_ok=True)
+    write_atomic(ctx.build_root / "BUILD_RECORD.json", json_pretty(ctx.record))
 
 
 def _miml_record(ctx) -> dict:
@@ -104,7 +114,8 @@ def _miml_record(ctx) -> dict:
     from . import miml_integration as miml
     from .engine import STAGE_IDS
     out = {}
-    refused_at = (ctx.record.get("refusal") or {}).get("stage") if ctx.record.get("outcome") != "BUILT" else None
+    refused_at = ((ctx.record.get("refusal") or ctx.record.get("crash") or {}).get("stage")
+                  if ctx.record.get("outcome") != "BUILT" else None)
     for key, sid, name in (("binding", "S0", miml.BINDING_FILE), ("reconcile", "S2", miml.RECONCILE_RECORD),
                            ("precheck", "S4", miml.PRECHECK_FILE), ("precheck_coverage", "S7", miml.COVERAGE_FILE)):
         # on a refusal, a stage at or after the refusing one may hold an older build's output: not recorded
