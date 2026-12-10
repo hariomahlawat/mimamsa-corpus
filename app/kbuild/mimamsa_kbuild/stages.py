@@ -1249,6 +1249,8 @@ def miml_disclosure_gate(spec: dict, tree: Path, sid: str = "S8") -> dict:
         rep = exc.report
         details = [{"code": exc.code, "message": exc.message}]
         details += [{"code": f["check"], "message": f"{f['path']}:{f['line']} {f['detail']}"} for f in rep.get("findings", [])[:20]]
+        # R2-P4: PDF units the gate could not extract and scan (unit ids and reason codes only)
+        details += [{"code": "PDF_" + f["reason"], "message": f["unit"]} for f in (rep.get("pdf") or {}).get("failures", [])[:20]]
         details += [{"code": "MIML_INDEX", "message": json.dumps({k: rep.get(k) for k in ("disclosure_index", "fingerprints")}, sort_keys=True)}]
         _refuse("BUILD_" + exc.code, "the release tree fails the MIML disclosure gate: " + exc.message, sid, details)
 
