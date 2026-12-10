@@ -181,3 +181,23 @@ Decided by the owner in chat on 2026-12-10. Producer work goes to development br
 | Systematic plan to establish source completeness; conservative restrictions stay; restore quotation through verified evidence | `SOURCE_COMPLETENESS_PLAN_2026-12-10.md` (`3f7739b7`): 0 of 5,458 served copies established today; evidence matrix per family; phases 0–6; 10 owner questions | SUBMITTED |
 | A1–A7 decided separately; AUTH-LEDGER stays v0 | — | unchanged |
 | No further engineering scope before the replacement build | Observed | — |
+
+## Stage 1 early preflight, 2026-12-10 11:17 IST (owner request; build not started)
+
+Stage 1 inputs `claude/v3-stage1-mkr2d` `cec3d57c` (base r2 `32703e75`), release id `R16-mkr2d-0be2b74d-20261210-e4f768c7`.
+
+| Prerequisite | Result | Measured |
+|---|---|---|
+| Free RAM ≥ 6 GiB | **FAIL** | 5.62–5.7 GiB free of 15.77 |
+| Disk after planned peak | PASS | C: 125.4 GiB free vs 19 GiB peak (floor 5); E: 17.6 GiB (floor 10; nothing written to E:) |
+| Resource caps | PASS (configured) | 4 GiB job object, 2 workers, below-normal CPU and low I/O; RAM watch stops the tree below 2 GiB |
+| Git pins | PASS | worktree clean; HEAD and remote `cec3d57c`; r2 remote `32703e75` |
+| HF pins | PASS | `stream-a-mkr2` `0be2b74d`; `main` `f8a46dfa` unchanged; generation pin 200 |
+| MIML index pins | PASS | `miml_index_pin verify` exit 0: `aed37d25…`, `940eb092…` verified, COMMITTED pin `a1a4a3fb…`; no override variable |
+| Runtime dependencies | PASS | build `--dry-run` exit 0 (S0–S9, 5,471 docs, nothing written); MuPDF runtime 1.26.6/1.26.11 is the accepted one; dotnet 10.0.402. Note: `pip check` flags `pymupdf4llm` 2.2 wanting pymupdf 2.2 (not used by the build), and root `requirements.txt` pins pymupdf 2.1 while the venv has 1.26.6 (pre-existing, not changed) |
+| Disposable database and site | PASS | Stage 1 uses no database; its S5/S9 sites are new folders under the absent build root `<BUILD>/v3r2_stage1`. PostgreSQL running (for Stage 2) |
+| Development signing key | PASS | key id `dev-7e6941db…` equals the DEVELOPMENT trust-list entry; S9 checks that production refuses it |
+| Disclosure gate readiness | PASS (tool); UNTESTED at corpus scale | 33 gate and disclosure tests pass; the gate has not yet run on a full release tree (pre-check step 2b) |
+| Competing processes | PASS | no heavy process; Codex app closed (sandbox service only, 23 MB); CPU 13% |
+
+Advancing Stage 1 to today daytime needs Codex's and Fable's confirmation (relayed by the owner) and free RAM ≥ 6 GiB.
