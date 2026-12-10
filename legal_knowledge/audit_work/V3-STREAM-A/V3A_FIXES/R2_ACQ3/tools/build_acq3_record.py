@@ -17,6 +17,10 @@ Writes, next to this tools/ folder:
 Outcome rule (owner conditions of 2026-12-10): OBTAINED only if identity, fidelity, provenance AND permitted reuse are
 all established; a copy with any of the four unresolved is ON_HOLD (reason given); NOT_OBTAINED if no documented
 official copy was obtained; IDENTITY_UNVERIFIED if the bytes were obtained but the instrument was not read.
+Owner decision of 2026-12-10 ("Approve all three", item (a)): a copy whose identity, fidelity and provenance are
+established, and whose only open point is permitted reuse, is OBTAINED_FOR_COMPARISON_USE: it may be used in the MIML
+public comparison set (internal subtraction only). That is not a reuse or republication determination; the reuse
+finding stays as observed (permitted_reuse_state).
 """
 import argparse, csv, difflib, hashlib, json, pathlib, re, shutil, sys
 
@@ -24,6 +28,7 @@ import fitz
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent
+OWNER_DECISION_A = "2026-12-10 'Approve all three' (a)"
 MARK = re.compile(r"\b(restricted|for official use only|confidential|secret|not for publication)\b", re.I)
 
 # Identity read by the producer (an agent, not a human reviewer) from page images rendered at 100 dpi from the stored
@@ -167,6 +172,11 @@ def main():
             outcome, reason = "NOT_OBTAINED", "no documented official copy obtained"
         elif not idv:
             outcome, reason = "IDENTITY_UNVERIFIED", "bytes obtained; instrument not read from page images"
+        elif unresolved == ["permitted_reuse"]:
+            outcome = "OBTAINED_FOR_COMPARISON_USE"
+            reason = (f"owner decision {OWNER_DECISION_A}: identity, fidelity and provenance established; use for the MIML "
+                      "public comparison set only (internal subtraction); not a reuse/republication determination; "
+                      "permitted reuse remains unresolved as observed")
         elif unresolved:
             outcome, reason = "ON_HOLD", "unresolved: " + ", ".join(unresolved)
         else:

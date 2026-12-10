@@ -127,19 +127,20 @@ stored official bytes; identity only, not authenticity, commencement or currency
 
 | # | Instrument read from the page image | Official copy | Byte-identical to release | Outcome |
 |---|---|---|---|---|
-| 1 | Army (Amendment) Act 1992, No. 37 of 1992 [6th September 1992], p.1 (typeset Act text, not a Gazette image) | India Code | yes | ON_HOLD (reuse) |
-| 2 | Gazette No.1, 06-01-1962, Pt II s.4, p.1: S.R.O. 1 of 22-12-1961, Army (Second Amendment) Rules 1961 | e-Gazette | yes | ON_HOLD (reuse) |
-| 3 | Gazette 28-03-1964, Pt II, p.282: S.R.O. 126 of 12-03-1964, Army (Amendment) Rules 1964 | e-Gazette | yes | ON_HOLD (reuse) |
-| 4 | Gazette 03-07-1965, Pt II, p.172: S.R.O. 215 of 17-06-1965, Army (2nd Amendment) Rules 1965 | e-Gazette | yes | ON_HOLD (reuse) |
-| 5 | Gazette No.2, 11-01-1969, Pt II s.4, p.9: S.R.O. 5 of 23-12-1968, "Army (------ Amendment) Rules 1968" (blank as printed) | e-Gazette | yes | ON_HOLD (reuse) |
-| 6 | Gazette 28-07-1979, Pt II s.4, p.258: S.R.O. 188 of 04-06-1979, Army (Amendment) Rules 1979 | e-Gazette | yes | ON_HOLD (reuse) |
-| 7 | Gazette 13-11-1982, Pt II s.4, p.413: S.R.O. 246 of 12-10-1982, Army (Amendment) Rules 1982 | e-Gazette | yes | ON_HOLD (reuse) |
-| 8 | Gazette 30-05-1987, Pt II s.4, p.197: S.R.O. 169 of 15-05-1987, Army (Amendment) Rules 1987 | e-Gazette | yes | ON_HOLD (reuse) |
-| 9 | Gazette 10-10-1987, Pt II s.4, p.367: S.R.O. 302 of 18-09-1987, Army (Amendment) Rules 1987 | e-Gazette | yes | ON_HOLD (reuse) |
-| 10 | Gazette 02-12-1989, Pt II s.4, p.736: S.R.O. 332 of 26-09-1989, Army (Amendment) Rules 1989 | e-Gazette | yes | ON_HOLD (reuse) |
+| 1 | Army (Amendment) Act 1992, No. 37 of 1992 [6th September 1992], p.1 (typeset Act text, not a Gazette image) | India Code | yes | OBTAINED_FOR_COMPARISON_USE (was ON_HOLD, reuse; see section 10) |
+| 2 | Gazette No.1, 06-01-1962, Pt II s.4, p.1: S.R.O. 1 of 22-12-1961, Army (Second Amendment) Rules 1961 | e-Gazette | yes | OBTAINED_FOR_COMPARISON_USE (was ON_HOLD, reuse; see section 10) |
+| 3 | Gazette 28-03-1964, Pt II, p.282: S.R.O. 126 of 12-03-1964, Army (Amendment) Rules 1964 | e-Gazette | yes | OBTAINED_FOR_COMPARISON_USE (was ON_HOLD, reuse; see section 10) |
+| 4 | Gazette 03-07-1965, Pt II, p.172: S.R.O. 215 of 17-06-1965, Army (2nd Amendment) Rules 1965 | e-Gazette | yes | OBTAINED_FOR_COMPARISON_USE (was ON_HOLD, reuse; see section 10) |
+| 5 | Gazette No.2, 11-01-1969, Pt II s.4, p.9: S.R.O. 5 of 23-12-1968, "Army (------ Amendment) Rules 1968" (blank as printed) | e-Gazette | yes | OBTAINED_FOR_COMPARISON_USE (was ON_HOLD, reuse; see section 10) |
+| 6 | Gazette 28-07-1979, Pt II s.4, p.258: S.R.O. 188 of 04-06-1979, Army (Amendment) Rules 1979 | e-Gazette | yes | OBTAINED_FOR_COMPARISON_USE (was ON_HOLD, reuse; see section 10) |
+| 7 | Gazette 13-11-1982, Pt II s.4, p.413: S.R.O. 246 of 12-10-1982, Army (Amendment) Rules 1982 | e-Gazette | yes | OBTAINED_FOR_COMPARISON_USE (was ON_HOLD, reuse; see section 10) |
+| 8 | Gazette 30-05-1987, Pt II s.4, p.197: S.R.O. 169 of 15-05-1987, Army (Amendment) Rules 1987 | e-Gazette | yes | OBTAINED_FOR_COMPARISON_USE (was ON_HOLD, reuse; see section 10) |
+| 9 | Gazette 10-10-1987, Pt II s.4, p.367: S.R.O. 302 of 18-09-1987, Army (Amendment) Rules 1987 | e-Gazette | yes | OBTAINED_FOR_COMPARISON_USE (was ON_HOLD, reuse; see section 10) |
+| 10 | Gazette 02-12-1989, Pt II s.4, p.736: S.R.O. 332 of 26-09-1989, Army (Amendment) Rules 1989 | e-Gazette | yes | OBTAINED_FOR_COMPARISON_USE (was ON_HOLD, reuse; see section 10) |
 
-Each instrument read agrees with the C6-01 addendum description. Totals: OBTAINED 0, **ON_HOLD 10**,
-IDENTITY_UNVERIFIED 0, NOT_OBTAINED 0.
+Each instrument read agrees with the C6-01 addendum description. Totals as first recorded (`90498239`): OBTAINED 0,
+ON_HOLD 10, IDENTITY_UNVERIFIED 0, NOT_OBTAINED 0. After the owner decision in section 10:
+**OBTAINED_FOR_COMPARISON_USE 10**; the reuse finding below is unchanged.
 
 **Why ON_HOLD (owner conditions).** Identity, fidelity and provenance are established for all 10. Permitted reuse is
 not, on what the sites themselves state (`REUSE_ACQ3.csv`: URLs, retrieval times, hashes):
@@ -215,3 +216,17 @@ stored copies: each Gazette from egazette.gov.in and from its storage node, the 
 - India Code stamps files on download (served MD5 differs from the listed bitstream MD5): a note for any future India
   Code fidelity check.
 - Coordinator: screen the store and upload under ADR-0004. Neither the HF upload nor the push was done here.
+
+## 10. Owner decision (2026-12-10, "Approve all three", item (a))
+
+Relayed by the coordinator: the 10 ACQ3 copies may be used for the MIML public comparison set, for internal
+subtraction only. This is **not** a reuse or republication determination.
+
+- `RESULTS_ACQ3.csv` now gives `outcome = OBTAINED_FOR_COMPARISON_USE` for all 10, with the decision date in
+  `outcome_reason`. Rule in `tools/build_acq3_record.py` (`OWNER_DECISION_A`): identity, fidelity and provenance
+  established, and permitted reuse the only open point.
+- `permitted_reuse_state` and `permitted_reuse_observed` are unchanged (e-Gazette: mixed statement; India Code: no
+  statement observed). The "Owner: permitted reuse" item in section 9 stays open for any use beyond the comparison set.
+- No new request was made for this change. The store and `STORE_SHA256SUMS` are unchanged.
+- C4 may now add the 10 official copies (byte-identical to the release copies) to the public comparison set as
+  documented-retrieval rows.
