@@ -190,7 +190,10 @@ sources:
     priority: 1
     heavy: true
     verify: true
-    allowed_hosts: [www.aftdelhi.nic.in, aftdelhi.nic.in, aftlko.up.nic.in, aftkolkata.nic.in]
+    # aftrbghy.nic.in (AFT Regional Bench Guwahati) added 2026-12-10 on owner confirmation: the owner saw the official
+    # AFT Principal Bench site www.aftdelhi.nic.in link aftrbghy.nic.in as the Guwahati bench, in a browser on
+    # 2026-12-10, and confirmed it in this session's chat. No machine-retrieved copy (aftdelhi.nic.in was unreachable).
+    allowed_hosts: [www.aftdelhi.nic.in, aftdelhi.nic.in, aftlko.up.nic.in, aftkolkata.nic.in, aftrbghy.nic.in]
     base_url: https://www.aftdelhi.nic.in
     discovery: "Per bench: read its judgment listing page(s) and queue every PDF link with what the row says about it."
     benches:
