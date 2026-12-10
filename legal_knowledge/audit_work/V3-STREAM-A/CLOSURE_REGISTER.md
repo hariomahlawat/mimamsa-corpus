@@ -201,3 +201,17 @@ Stage 1 inputs `claude/v3-stage1-mkr2d` `cec3d57c` (base r2 `32703e75`), release
 | Competing processes | PASS | no heavy process; Codex app closed (sandbox service only, 23 MB); CPU 13% |
 
 Advancing Stage 1 to today daytime needs Codex's and Fable's confirmation (relayed by the owner) and free RAM ≥ 6 GiB.
+
+### Stage 1 advanced run, 2026-12-10 (owner: "do it now")
+
+- **11:19 attempt 1:** preflight FAIL (free RAM 5.9 GiB); stopped before any work.
+- **11:20 attempt 2:** preflight PASS (6.32 GiB after the owner closed applications; Fable idle with no process; Codex app closed; 21:27 wake-up cancelled).
+- **Step 2, WP-1 audit with B2 (80 s):**
+  - All 406 served declared-image copies and the 1 `/Matte` copy were measured. The 518 worker errors are all non-served copies whose originals are not in the bundle (FileNotFoundError), checked by population.
+  - **B2 population: 22 served copies are newly refused (SMASK_NOT_BOUND), each with only B2 reasons; 0 graphics-state soft masks; EMPTY population unaffected.**
+- **Step 2b, MIML gate pre-check on the mkr2c release tree (12.8 min): FAIL.**
+  - 115 findings: 110 MANUAL_SHINGLE and 5 MANUAL_PASSAGE_9GRAM.
+  - Files: 22,418 scanned; 5,060 binary PDFs unscanned.
+  - Findings are in AFT Guwahati texts, the C13 Army Act 1950 enacted text, a C13 Gazette text, the research provision-version file and text-store rows.
+- **Step 4 (build) NOT started**, as the plan requires. Everything is kept.
+- **Classification of the findings** (public overlap, genuine residue or undetermined) referred to C4, read-only. No threshold, pin or public-set change without owner and Codex decision.
