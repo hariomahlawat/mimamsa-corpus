@@ -9,13 +9,15 @@ byte-identical values, same order), then one corpus-text row per eligible text a
     gets class HELD_CORPUS_TEXT_REFRESHED with provenance {hf_repo, hf_revision, corpus_path, raw_sha256, source_host}.
 Base corpus-text rows for documents that are withdrawn, now ineligible or superseded are dropped (counted).
 
-``--documented-copies RESULTS.csv --documented-copies-commit <sha>`` (owner decision 2026-12-10, R2-ACQ3: internal
-subtraction only, not a reuse determination) adds one row per documented official copy that is byte-identical to the
-corpus raw file: official_sha256 == release_sha256 == the revision's metadata sha256, byte_identical_to_release True,
-https official_url on an allowed host. The row's text is the corpus text derived from those same bytes, written to
-<PUBLIC_REFRESH>/documented_copy_text/<doc_id>.txt (outside the corpus-text scope of the reconcile, which still reports
-the corpus record itself as c5_provenance_undocumented), class R2_ACQ3_DOCUMENTED_OFFICIAL_COPY_TEXT. Any row failing a
-check stops the run.
+``--documented-copies <dir>/R2_ACQn/RESULTS_ACQn.csv`` (repeatable) with ``--documented-copies-commit <sha>`` (owner
+decisions 2026-12-10: R2-ACQ3 and R2-ACQ4 copies OBTAINED_FOR_COMPARISON_USE; internal subtraction only, not a reuse
+determination) adds one row per documented official copy that is byte-identical to the corpus raw file. Every row must
+show outcome OBTAINED_FOR_COMPARISON_USE, official sha == the recorded release/corpus raw sha == the revision's metadata
+sha256, byte identity (ACQ3 byte_identical_to_release True; ACQ4 fidelity BYTE_IDENTICAL and fidelity_established True),
+https URL on an allowed host, a retrieval time, and no restricted-register match. The row's text is the corpus text
+derived from those same bytes, written to <PUBLIC_REFRESH>/documented_copy_text/<doc_id>.txt (outside the corpus-text
+scope of the reconcile, which still reports the corpus record itself as c5_provenance_undocumented), class
+<R2_ACQn>_DOCUMENTED_OFFICIAL_COPY_TEXT (the record's folder name). Any row failing a check stops the run.
 
     python -I r2_p1_public_refresh.py --repo <REPO> --cache <CACHE> [--extra-blobs DIR] --base-tsv <TSV>
         --out <PUBLIC_REFRESH_DIR> --tsv-out <TSV_OUT> --report <JSON> [--dry-run]
@@ -38,7 +40,16 @@ ROOT = "PUBLIC_REFRESH"
 FIELDS = ["class", "path", "sha256", "bytes", "provenance"]
 
 
-DOC_CLASS = "R2_ACQ3_DOCUMENTED_OFFICIAL_COPY_TEXT"
+COLS = {  # record format -> (url, official sha, recorded corpus/release sha, retrieved_at)
+    "ACQ3": ("official_url", "official_sha256", "release_sha256", "official_retrieved_at"),
+    "ACQ4": ("url", "refetch_sha256", "corpus_raw_sha256", "refetch_retrieved_at"),
+}
+
+
+def byte_identical(r: dict) -> bool:
+    if "byte_identical_to_release" in r:
+        return r["byte_identical_to_release"] == "True"
+    return r.get("fidelity") == "BYTE_IDENTICAL" and r.get("fidelity_established") == "True"
 
 
 def documented_copy_rows(a, R, out: Path) -> list[dict]:
@@ -47,14 +58,22 @@ def documented_copy_rows(a, R, out: Path) -> list[dict]:
         raise SystemExit("--documented-copies needs --documented-copies-commit")
     basis = E.load_basis(Path(a.repo))
     rev = R.Revision(Path(a.cache), REV, R.DEFAULT_REPO_ID, [Path(x) for x in a.extra_blobs])
-    rows = []
-    for r in csv.DictReader(io.StringIO(Path(a.documented_copies).read_bytes().decode("utf-8"))):
-        doc, sha = r["doc_id"], r["official_sha256"].lower()
+    records = []
+    for rec in a.documented_copies:
+        label = Path(rec).parent.name
+        for r in csv.DictReader(io.StringIO(Path(rec).read_bytes().decode("utf-8"))):
+            records.append((rec, label, COLS["ACQ4" if label.endswith("ACQ4") else "ACQ3"], r))
+    rows, seen = [], set()
+    for rec, label, (cu, cs, cr, ct), r in records:
+        doc, sha = r["doc_id"], r[cs].lower()
         meta = json.loads(rev.read(f"data/meta/{doc}.json").decode("utf-8"))
-        u = urlparse(r["official_url"])
-        checks = {"byte_identical": r["byte_identical_to_release"] == "True", "sha_equal": sha == r["release_sha256"].lower()
-                  == (meta.get("sha256") or "").lower(), "https_allowed_host": u.scheme == "https" and u.hostname in basis["hosts"],
-                  "not_restricted": not E.is_restricted(doc, None, meta, basis), "retrieved_at": bool(r["official_retrieved_at"])}
+        u = urlparse(r[cu])
+        checks = {"obtained_for_comparison_use": r.get("outcome") == "OBTAINED_FOR_COMPARISON_USE",
+                  "byte_identical": byte_identical(r), "sha_equal": sha == r[cr].lower() == (meta.get("sha256") or "").lower(),
+                  "https_allowed_host": u.scheme == "https" and u.hostname in basis["hosts"],
+                  "not_restricted": not E.is_restricted(doc, None, meta, basis), "retrieved_at": bool(r[ct]),
+                  "single_row_per_doc": doc not in seen}
+        seen.add(doc)
         if not all(checks.values()):
             raise SystemExit(f"documented copy row fails {sorted(k for k, v in checks.items() if not v)}: {doc}")
         tp = f"data/text/{doc}.txt"
@@ -69,10 +88,12 @@ def documented_copy_rows(a, R, out: Path) -> list[dict]:
                 raise SystemExit(f"refusing to overwrite a different file: <{ROOT}>/documented_copy_text/{doc}.txt")
             if not dst.exists():
                 dst.write_bytes(tb)
-        rows.append({"class": DOC_CLASS, "path": f"<{ROOT}>/documented_copy_text/{doc}.txt", "sha256": ts, "bytes": str(len(tb)),
-                     "provenance": json.dumps({"acquisition_record": "R2_ACQ3/RESULTS_ACQ3.csv", "acquisition_commit": a.documented_copies_commit,
-                                               "official_host": u.hostname, "official_retrieved_at": r["official_retrieved_at"],
-                                               "official_sha256": sha, "text_from": {"hf_revision": REV, "corpus_path": tp},
+        rows.append({"class": f"{label}_DOCUMENTED_OFFICIAL_COPY_TEXT", "path": f"<{ROOT}>/documented_copy_text/{doc}.txt",
+                     "sha256": ts, "bytes": str(len(tb)),
+                     "provenance": json.dumps({"acquisition_record": f"{label}/{Path(rec).name}",
+                                               "acquisition_commit": a.documented_copies_commit, "official_host": u.hostname,
+                                               "official_retrieved_at": r[ct], "official_sha256": sha,
+                                               "text_from": {"hf_revision": REV, "corpus_path": tp},
                                                "use": "INTERNAL_SUBTRACTION_ONLY_NOT_A_REUSE_DETERMINATION"}, sort_keys=True)})
     return rows
 
@@ -84,7 +105,7 @@ def main(argv=None) -> int:
     ap.add_argument("--extra-blobs", action="append", default=[])
     ap.add_argument("--tsv-out")
     ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--documented-copies")
+    ap.add_argument("--documented-copies", action="append", default=[])
     ap.add_argument("--documented-copies-commit")
     a = ap.parse_args(argv)
     sys.path.insert(0, str(Path(a.repo).resolve() / "tools" / "legal_audit"))
@@ -134,8 +155,8 @@ def main(argv=None) -> int:
            "base_corpus_text_rows_kept": len(used), "base_corpus_text_rows_dropped": dropped,
            "new_corpus_text_rows": sum(by_host.values()), "new_rows_by_host": dict(sorted(by_host.items())),
            "new_bytes": new_bytes, "total_rows": len(keep) + len(rows), "documented_copy_rows": len(doc_rows),
-           "documented_copies_sha256": hashlib.sha256(Path(a.documented_copies).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
-           if a.documented_copies else None, "documented_copies_commit": a.documented_copies_commit,
+           "documented_copies_sha256": {f"{Path(x).parent.name}/{Path(x).name}": hashlib.sha256(Path(x).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+                                        for x in a.documented_copies}, "documented_copies_commit": a.documented_copies_commit,
            "tsv_sha256": hashlib.sha256(data).hexdigest(), "dry_run": a.dry_run}
     Path(a.report).write_text(json.dumps(rep, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps(rep, indent=1, sort_keys=True))

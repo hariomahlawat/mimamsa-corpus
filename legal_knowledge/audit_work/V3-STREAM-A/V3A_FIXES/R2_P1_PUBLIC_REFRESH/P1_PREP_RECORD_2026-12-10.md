@@ -139,3 +139,36 @@ The A1 40 are the 9 AFT Guwahati texts and the text-store chunk that holds them.
 Counts: `P1_DRYRUN_COUNTS_r1_ACQ3_2026-12-10.json`.
 
 The rebuild has **not** been run. It waits for three things: the aftrbghy confirmation, the R2-ACQ4 copies, and free RAM of at least 6 GiB.
+
+## Addendum r2 (same day): R2-ACQ4 documented copies of the 7 core statutes
+
+R2-ACQ4 landed at `29148aa3`. Under the owner's decision, all 7 copies are byte-identical India Code re-fetches with status `OBTAINED_FOR_COMPARISON_USE`. That status means comparison use only; it is not a reuse determination.
+
+`--documented-copies` is now repeatable and reads both record formats:
+
+| Field | ACQ3 column | ACQ4 column |
+| --- | --- | --- |
+| URL | `official_url` | `url` |
+| Official sha256 | `official_sha256` | `refetch_sha256` |
+| Recorded corpus raw sha256 | `release_sha256` | `corpus_raw_sha256` |
+| Byte identity | `byte_identical_to_release` | `fidelity` BYTE_IDENTICAL and `fidelity_established` True |
+
+Every row must also show outcome `OBTAINED_FOR_COMPARISON_USE`, and each document may appear only once. The class is `<R2_ACQn>_DOCUMENTED_OFFICIAL_COPY_TEXT`. All 17 rows pass, from ACQ3 (10) and ACQ4 (7), both read at `29148aa3`.
+
+`refetch_md5_equals_listed` is False for all 7 ACQ4 rows. That compares the fetched file with India Code's own listing, not with the corpus. Byte identity with the corpus raw file is established by sha256, so it is not a check here.
+
+| Measure | Candidate r2 |
+| --- | --- |
+| Rows | 7,806 |
+| TSV sha256 | `763fc7d2…` |
+| Reconcile on the candidate | **PASS**: missing, stale and obsolete 0; unresolved 0 |
+| Documented-copy rows | 17 (not_in_scope 3,043) |
+| Additive mkr2c prediction, still failing (upper bound) | **A1 40, A2 0** |
+
+The A1 40 are the 9 AFT Guwahati texts and the text-store chunk that holds them. The allow-list stays strict until `aftrbghy.nic.in` is confirmed.
+
+The 7 ACQ4 texts are byte-identical to the corpus-text rows the B3 set held. Against the B3 set, the only rows that now leave are the 3 HC judgments with an access marking.
+
+Counts: `P1_DRYRUN_COUNTS_r2_ACQ4_2026-12-10.json`.
+
+The rebuild has **not** been run. It waits for the aftrbghy decision and for free RAM of at least 6 GiB.
