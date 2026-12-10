@@ -8,9 +8,10 @@ bytes these builders produce, and are pinned here. The importer's code never see
 
 Covered: JPEG (name and one-element array filter), Flate RGB with every PNG predictor row type, Flate gray with the
 TIFF predictor, 1-bit gray with Decode [1 0], Indexed over RGB and over gray, CCITT G4 (BlackIs1 false and true, via
-PDFium), an SMask without Matte (not applied), a repeated XObject on several pages and twice through a form, an
+PDFium), a repeated XObject on several pages and twice through a form, an
 unused image in the resources, inherited resources, classic and stream cross-reference
-sections with an object stream, MuPDF's dictionary ordering above 100 keys; then the fail-closed cases (Matte,
+sections with an object stream, MuPDF's dictionary ordering above 100 keys; then the fail-closed cases (Matte, an
+SMask without Matte (owner decision B2, 2026-12-10: the mask's samples are not bound),
 truncation, broken startxref, wrong stream length, encryption, not a PDF) and the receipt resolution through
 c16.site_facts and receipts.resolve_receipts (verified; tampered, dropped, reordered, extra or absent images;
 OCR derivative not bundled; unreadable PDF).
@@ -90,7 +91,9 @@ def stream(d: bytes, data: bytes) -> bytes:
     return d[:-2] + b"/Length %d>>stream\n" % len(data) + data + b"\nendstream"
 
 
-def image_objects() -> dict[int, bytes]:
+def image_objects(smask: bool = False) -> dict[int, bytes]:
+    """`smask`: object 16 carries /SMask 17 0 R (the WP-1 fixture as first pinned). Since owner decision B2
+    (2026-12-10) such an image gives no fact (SMASK_NOT_BOUND), so the positive fixture omits it; object 17 stays."""
     z = zlib.compress
     return {
         10: stream(b"<</Type/XObject/Subtype/Image/Width 8/Height 8/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode>>", JPEG),
@@ -104,8 +107,8 @@ def image_objects() -> dict[int, bytes]:
                    b"/DecodeParms<</K -1/Columns 32/Rows 8>>>>", G4),
         15: stream(b"<</Type/XObject/Subtype/Image/Width 32/Height 8/ColorSpace/DeviceGray/BitsPerComponent 1/Filter/CCITTFaxDecode"
                    b"/DecodeParms<</K -1/Columns 32/Rows 8/BlackIs1 true>>>>", G4),
-        16: stream(b"<</Type/XObject/Subtype/Image/Width 6/Height 5/ColorSpace/DeviceRGB/BitsPerComponent 8/SMask 17 0 R"
-                   b"/Filter/FlateDecode>>", z(b"".join(RGB_ROWS))),
+        16: stream(b"<</Type/XObject/Subtype/Image/Width 6/Height 5/ColorSpace/DeviceRGB/BitsPerComponent 8"
+                   + (b"/SMask 17 0 R" if smask else b"") + b"/Filter/FlateDecode>>", z(b"".join(RGB_ROWS))),
         17: stream(b"<</Type/XObject/Subtype/Image/Width 6/Height 5/ColorSpace/DeviceGray/BitsPerComponent 8/Filter/FlateDecode>>",
                    z(bytes(range(0, 240, 8)))),
         18: stream(b"<</Type/XObject/Subtype/Image/Width 5/Height 3/ColorSpace/DeviceGray/BitsPerComponent 8/Filter[/FlateDecode]"
@@ -117,10 +120,10 @@ def image_objects() -> dict[int, bytes]:
     }
 
 
-def mixed_objects(inline: bool = False) -> dict[int, bytes]:
+def mixed_objects(inline: bool = False, smask: bool = False) -> dict[int, bytes]:
     """Three pages; `inline` adds an inline image to page 1 (not in the producer's list, so since V3A-01/06 the site
-    gives no fact for it: MIXED_INLINE)."""
-    o = image_objects()
+    gives no fact for it: MIXED_INLINE); `smask` gives object 16 its SMask (since B2 no fact: MIXED_SMASK)."""
+    o = image_objects(smask)
     inline = b"q 2 0 0 2 0 0 cm BI /W 2 /H 1 /CS /G /BPC 8 ID \x10\x20 EI Q\n" if inline else b""
     o.update({
         1: b"<</Type/Catalog/Pages 2 0 R>>",
@@ -189,7 +192,7 @@ def many_names_pdf(count: int) -> bytes:
 
 
 def matte_pdf() -> bytes:
-    o = mixed_objects()
+    o = mixed_objects(smask=True)
     o[17] = o[17].replace(b"/Filter/FlateDecode", b"/Matte[0 0 0]/Filter/FlateDecode")
     return build_pdf(o)
 
@@ -197,6 +200,7 @@ def matte_pdf() -> bytes:
 MIXED = build_pdf(mixed_objects())
 MIXED_OBJSTM = build_pdf_objstm(mixed_objects())
 MIXED_INLINE = build_pdf(mixed_objects(inline=True))
+MIXED_SMASK = build_pdf(mixed_objects(smask=True))      # byte for byte the MIXED pinned before B2 (2026-12-10)
 
 # The oracle (see the module docstring): the producer-method hash of each image object, and the producer's
 # enumeration order (image object numbers) for each test PDF.
@@ -206,7 +210,7 @@ H = {10: "3d82396f5f7d1bb59f479711629416cde68f2fe9779218e11147bb6673d3659e",   #
      13: "a735f9a51575a3767de2d7dedb16dbff69d454d1e162ef8dfc49ac9b5dc58674",   # Indexed over RGB (unused on the page)
      14: "7ea5505c09466c9c83e86d3c317b624f09f09338a55bee26e99824ff3cdb3df2",   # CCITT G4
      15: "728f38706df9701d1721e595ccdc2c3493e399900da2b376890ab218d5d731ab",   # CCITT G4, BlackIs1 true
-     16: "83e5200127de799a97d8129d738a895170a1cff5d73210d8947b291c5713d015",   # RGB with an SMask (not applied) = 11
+     16: "83e5200127de799a97d8129d738a895170a1cff5d73210d8947b291c5713d015",   # RGB = 11 (with or without its SMask)
      18: "3fc6cf6cfe499da26290f7f468ada95b459964370cd4131e9bee2baa5d65e12f",   # Flate gray, TIFF predictor
      19: "3d82396f5f7d1bb59f479711629416cde68f2fe9779218e11147bb6673d3659e",   # JPEG, [/DCTDecode] = 10
      20: "2aefdb2491383a47ad83fe1f8487da605eed1418efc74c226ac57becc1d73eab"}   # 2-bit Indexed over gray
@@ -268,6 +272,7 @@ def _encrypted() -> bytes:
 
 FAIL_CLOSED = {
     "SMask with Matte (MuPDF un-blends; not reproduced)": matte_pdf(),
+    "SMask without Matte (B2: the mask is not bound)": MIXED_SMASK,
     "an inline image (rendered, not in the producer's list; V3A-01/06)": MIXED_INLINE,
     "truncated to half": MIXED[: len(MIXED) // 2],
     "truncated before startxref": MIXED[: MIXED.rindex(b"startxref")],
@@ -429,7 +434,8 @@ def test_ocr_derivative_not_bundled_mismatches():
     assert g07 == ["C16_RECEIPT_SITE_MISMATCH"] and state is None
 
 
-@pytest.mark.parametrize("name", ["truncated to half", "SMask with Matte (MuPDF un-blends; not reproduced)"])
+@pytest.mark.parametrize("name", ["truncated to half", "SMask with Matte (MuPDF un-blends; not reproduced)",
+                                  "SMask without Matte (B2: the mask is not bound)"])
 def test_unreadable_pdf_is_unverifiable(name):
     """The claim is what the producer would assert, but the site cannot reproduce it: no fact, fail closed."""
     data = FAIL_CLOSED[name]
@@ -532,6 +538,16 @@ SMASK_MATTE = SMASK_PLAIN.replace(b"/Filter/FlateDecode", b"/Matte[0 0 0]/Filter
 STENCIL = stream(b"<</Type/XObject/Subtype/Image/Width 8/Height 8/ImageMask true/Filter/FlateDecode>>", zlib.compress(bytes(8)))
 FORM = b"<</Type/XObject/Subtype/Form/BBox[0 0 10 10]"
 
+
+def _gs_pdf(content: bytes, extra: dict | None = None, xo: bytes = b"") -> bytes:
+    """B2: image 10 on a page whose ExtGState G1 sets a luminosity soft mask (group 30, which paints no image), G0 sets
+    /SMask /None and G2 only a constant alpha."""
+    ex = {10: IM_GRAY, 30: stream(FORM + b"/Group<</S/Transparency/CS/DeviceGray>>>>", b"0.5 g 0 0 10 10 re f")}
+    ex.update(extra or {})
+    return _pdf(b"/Resources<</XObject<</Im0 10 0 R" + xo + b">>/ExtGState<</G1<</Type/ExtGState/SMask<</Type/Mask"
+                b"/S/Luminosity/G 30 0 R>>>>/G0<</Type/ExtGState/SMask/None>>/G2<</Type/ExtGState/ca 0.5>>>>>>",
+                content, ex)
+
 OCC = {
     # V3A-01 / 06: Codex's `synthetic` PDF - one XObject drawn twice on one page
     "drawn twice": _pdf(b"/Resources<</XObject<</Im0 10 0 R>>>>",
@@ -577,6 +593,18 @@ OCC = {
     "JPEG": _jpeg_variant(),
     "JPEG + SMask without Matte": _jpeg_variant(sm=b"/SMask 11 0 R", extra={11: SMASK_PLAIN}),
     "JPEG + SMask with Matte": _jpeg_variant(sm=b"/SMask 11 0 R", extra={11: SMASK_MATTE}),
+    # owner decision B2 (2026-12-10): a soft mask whose samples are not bound gives no fact
+    "Flate + SMask without Matte": _pdf(b"/Resources<</XObject<</Im0 10 0 R>>>>", IDENT + b"/Im0 Do Q",
+                                        {10: IM_GRAY.replace(b"/Filter", b"/SMask 11 0 R/Filter"), 11: SMASK_PLAIN}),
+    "SMask reference to a missing object": _pdf(b"/Resources<</XObject<</Im0 10 0 R>>>>", IDENT + b"/Im0 Do Q",
+                                                {10: IM_GRAY.replace(b"/Filter", b"/SMask 99 0 R/Filter")}),
+    "image under a graphics-state soft mask": _gs_pdf(IDENT + b"/G1 gs /Im0 Do Q"),
+    "graphics-state soft mask in force on a form's image": _gs_pdf(
+        b"/G1 gs /Fm1 Do", {20: stream(FORM + b"/Resources<</XObject<</Im0 10 0 R>>>>>>", IDENT + b"/Im0 Do Q")},
+        xo=b"/Fm1 20 0 R"),
+    "graphics-state soft mask ended by Q": _gs_pdf(b"q /G1 gs Q " + IDENT + b"/Im0 Do Q"),
+    "graphics-state soft mask reset by /SMask /None": _gs_pdf(b"/G1 gs /G0 gs " + IDENT + b"/Im0 Do Q"),
+    "ExtGState without a soft mask": _gs_pdf(b"/G2 gs " + IDENT + b"/Im0 Do Q"),
     "JPEG + colour-key Mask": _jpeg_variant(mask=b"/Mask[0 255 0 255 0 255]"),
     "JPEG + stencil Mask": _jpeg_variant(mask=b"/Mask 11 0 R", extra={11: STENCIL}),
     "Flate + colour-key Mask": _pdf(b"/Resources<</XObject<</Im0 10 0 R>>>>", IDENT + b"/Im0 Do Q",
@@ -600,7 +628,12 @@ REASONS = {
     "image on an annotation appearance": ["IMAGE_ON_ANNOTATION"], "image in a tiling pattern": ["IMAGE_IN_PATTERN"],
     "image in a Type 3 glyph": ["IMAGE_IN_TYPE3_GLYPH"], "image in a soft-mask group": ["IMAGE_IN_SOFTMASK_GROUP"],
     "unreadable content (LZW content stream)": ["CONTENT_UNREADABLE"], "form that draws itself": ["FORM_RECURSION"],
-    "JPEG": [], "JPEG + SMask without Matte": [], "JPEG + SMask with Matte": ["SMASK_MATTE"],
+    "JPEG": [], "JPEG + SMask without Matte": ["SMASK_NOT_BOUND"], "JPEG + SMask with Matte": ["SMASK_MATTE"],
+    "Flate + SMask without Matte": ["SMASK_NOT_BOUND"], "SMask reference to a missing object": ["SMASK_INVALID"],
+    "image under a graphics-state soft mask": ["GSTATE_SMASK_NOT_BOUND"],
+    "graphics-state soft mask in force on a form's image": ["GSTATE_SMASK_NOT_BOUND"],
+    "graphics-state soft mask ended by Q": [], "graphics-state soft mask reset by /SMask /None": [],
+    "ExtGState without a soft mask": [],
     "JPEG + colour-key Mask": ["MASK_COLOR_KEY"], "JPEG + stencil Mask": ["MASK_STENCIL"],
     "Flate + colour-key Mask": ["MASK_COLOR_KEY"], "stencil image mask": ["IMAGE_MASK_STENCIL"],
     "JPX image": ["FILTER_UNSUPPORTED"], "LZW image": ["FILTER_UNSUPPORTED"], "CMYK JPEG": ["JPEG_CMYK"],
@@ -639,6 +672,14 @@ MEMBERSHIP_ORACLE = {
     'nested forms': [10, 11],
     'stencil image mask': [10],
     'unreadable content (LZW content stream)': [10],
+    # B2 fixtures (2026-12-10), same PyMuPDF oracle
+    'Flate + SMask without Matte': [10],
+    'SMask reference to a missing object': [10],
+    'image under a graphics-state soft mask': [10],
+    "graphics-state soft mask in force on a form's image": [10, 10],
+    'graphics-state soft mask ended by Q': [10],
+    'graphics-state soft mask reset by /SMask /None': [10],
+    'ExtGState without a soft mask': [10],
 }
 # Poppler `pdfimages -list` rendered rows (image + stencil), for the cases where Poppler lists anything
 POPPLER_RENDERED = {
@@ -661,7 +702,17 @@ PRODUCER_HASHES = {
     'nested forms': ['6337092b0957f5de186f0dcf25eebfe22cfbc9795f5258482a52d820f2d05c47', '83e5200127de799a97d8129d738a895170a1cff5d73210d8947b291c5713d015'],
     'listed, never drawn': ['6337092b0957f5de186f0dcf25eebfe22cfbc9795f5258482a52d820f2d05c47'],
     'JPEG': ['3d82396f5f7d1bb59f479711629416cde68f2fe9779218e11147bb6673d3659e'],
+    'graphics-state soft mask ended by Q': ['6337092b0957f5de186f0dcf25eebfe22cfbc9795f5258482a52d820f2d05c47'],
+    'graphics-state soft mask reset by /SMask /None': ['6337092b0957f5de186f0dcf25eebfe22cfbc9795f5258482a52d820f2d05c47'],
+    'ExtGState without a soft mask': ['6337092b0957f5de186f0dcf25eebfe22cfbc9795f5258482a52d820f2d05c47'],
+}
+# B2 (2026-12-10): the producer hashes these (its hash ignores the soft mask), the site refuses them: the receipt would
+# bind the colour samples only. Pinned to show the refusal is a binding decision, not a reproduction failure.
+PRODUCER_HASHES_REFUSED_B2 = {
     'JPEG + SMask without Matte': ['3d82396f5f7d1bb59f479711629416cde68f2fe9779218e11147bb6673d3659e'],
+    'Flate + SMask without Matte': ['6337092b0957f5de186f0dcf25eebfe22cfbc9795f5258482a52d820f2d05c47'],
+    'image under a graphics-state soft mask': ['6337092b0957f5de186f0dcf25eebfe22cfbc9795f5258482a52d820f2d05c47'],
+    "graphics-state soft mask in force on a form's image": ['6337092b0957f5de186f0dcf25eebfe22cfbc9795f5258482a52d820f2d05c47', '6337092b0957f5de186f0dcf25eebfe22cfbc9795f5258482a52d820f2d05c47'],
 }
 
 
@@ -711,14 +762,63 @@ def test_nested_form_transforms_compose():
 
 
 def test_jpeg_masks_are_checked_before_the_jpeg_return():
-    """V3A-14: plain JPEG and JPEG + SMask without /Matte give the raw JPEG hash (documented binding: the soft mask is
-    a separate, unbound resource, recorded on the occurrence); /Matte, colour-key and stencil masks give no fact."""
+    """V3A-14 and owner decision B2 (2026-12-10): a plain JPEG gives the raw JPEG hash; a JPEG with any mask - a soft
+    mask without /Matte included (its samples are not bound by the hash) - gives no fact."""
     plain = pdf_images.analyse(OCC["JPEG"])
     soft = pdf_images.analyse(OCC["JPEG + SMask without Matte"])
-    assert plain["hashes"] == soft["hashes"] == [H[10]]
+    assert plain["hashes"] == [H[10]] and soft["hashes"] is None and soft["reasons"] == ["SMASK_NOT_BOUND"]
     assert [o["smask"] for o in soft["census"]] == [True] and [o["smask"] for o in plain["census"]] == [False]
-    for name in ("JPEG + SMask with Matte", "JPEG + colour-key Mask", "JPEG + stencil Mask"):
+    for name in ("JPEG + SMask without Matte", "JPEG + SMask with Matte", "JPEG + colour-key Mask", "JPEG + stencil Mask"):
         assert pdf_images.image_hashes(OCC[name]) is None, name
+
+
+# ----------------------------------------------------------------------------------------------- B2: soft masks not bound
+
+@pytest.mark.parametrize("name", sorted(PRODUCER_HASHES_REFUSED_B2))
+def test_soft_mask_refusal_is_not_a_reproduction_failure(name):
+    """The producer hashes the colour samples only - the same bytes the site gives for the unmasked image - but the site
+    refuses to bind them, because the soft mask's contribution would be unbound (B2). No other reason is reported."""
+    unmasked = {'JPEG + SMask without Matte': "JPEG", 'Flate + SMask without Matte': "drawn once",
+                'image under a graphics-state soft mask': "drawn once",
+                "graphics-state soft mask in force on a form's image": "drawn once"}[name]
+    a = pdf_images.analyse(OCC[name])
+    assert a["hashes"] is None and len(a["reasons"]) == 1 and a["reasons"][0] in {"SMASK_NOT_BOUND", "GSTATE_SMASK_NOT_BOUND"}
+    assert a["membership"] == MEMBERSHIP_ORACLE[name]
+    assert set(PRODUCER_HASHES_REFUSED_B2[name]) == set(pdf_images.analyse(OCC[unmasked])["hashes"])
+
+
+def test_mixed_fixture_with_its_soft_mask_is_refused_and_without_it_verifies():
+    """The pinned WP-1 fixture with object 16's SMask (MIXED_SMASK) now gives no fact; the same PDF without the SMask
+    (MIXED) gives the unchanged oracle hashes (the producer's hash of object 16 is the same either way)."""
+    a = pdf_images.analyse(MIXED_SMASK)
+    assert a["hashes"] is None and a["reasons"] == ["SMASK_NOT_BOUND"]
+    assert a["membership"] == pdf_images.analyse(MIXED)["membership"] == ORDER_MIXED
+    assert pdf_images.image_hashes(MIXED) == oracle(ORDER_MIXED)
+    assert pdf_images.census_summary(a)["smask_draws"] == 1
+
+
+def test_graphics_state_soft_mask_is_tracked_through_q_and_forms():
+    on = pdf_images.analyse(OCC["image under a graphics-state soft mask"])
+    form = pdf_images.analyse(OCC["graphics-state soft mask in force on a form's image"])
+    assert [o["gs_smask"] for o in on["census"]] == [True] and [o["surface"] for o in form["census"]] == ["FORM"]
+    assert [o["gs_smask"] for o in form["census"]] == [True]
+    for name in ("graphics-state soft mask ended by Q", "graphics-state soft mask reset by /SMask /None",
+                 "ExtGState without a soft mask"):
+        a = pdf_images.analyse(OCC[name])
+        assert [o["gs_smask"] for o in a["census"]] == [False] and a["hashes"] == PRODUCER_HASHES[name], name
+    s = pdf_images.census_summary(on)
+    assert (s["gstate_smask_draws"], s["smask_draws"]) == (1, 0)
+
+
+def test_unresolvable_graphics_state_soft_mask_counts_as_in_force():
+    """Fail closed: an ExtGState /SMask that is neither /None nor a usable mask dictionary is treated as in force."""
+    data = _pdf(b"/Resources<</XObject<</Im0 10 0 R>>/ExtGState<</G9<</Type/ExtGState/SMask 99 0 R>>>>>>",
+                b"/G9 gs " + IDENT + b"/Im0 Do Q", {10: IM_GRAY})
+    assert pdf_images.analyse(data)["reasons"] == ["GSTATE_SMASK_NOT_BOUND"]
+
+
+def test_soft_mask_codes_are_declared():
+    assert {"SMASK_NOT_BOUND", "GSTATE_SMASK_NOT_BOUND"} <= pdf_images.REASON_CODES
 
 
 def test_every_reason_is_a_declared_code():
@@ -748,6 +848,8 @@ EMPTY_LIST_CASES = {
                                  ["C16_IMAGE_CLASS_IMAGE_ON_ANNOTATION", "C16_IMAGE_EMPTY_LIST_CONTRADICTED"]),
     "an image in a nested form": (OCC["nested forms"], ["C16_IMAGE_EMPTY_LIST_CONTRADICTED"]),
     "a masked JPEG": (OCC["JPEG + SMask with Matte"], ["C16_IMAGE_CLASS_SMASK_MATTE", "C16_IMAGE_EMPTY_LIST_CONTRADICTED"]),
+    "a soft-masked JPEG without Matte (B2)": (OCC["JPEG + SMask without Matte"],
+                                              ["C16_IMAGE_CLASS_SMASK_NOT_BOUND", "C16_IMAGE_EMPTY_LIST_CONTRADICTED"]),
     "an unreadable PDF": (MIXED[: len(MIXED) // 2], ["C16_IMAGE_CLASS_PDF_UNREADABLE", "C16_IMAGE_EMPTY_LIST_UNVERIFIED"]),
     "unreadable content, no listed image": (_pdf(b"", None, {3: b"<</Type/Page/Parent 2 0 R/MediaBox[0 0 100 100]/Contents 4 0 R>>",
                                                             4: stream(b"<</Filter/LZWDecode>>", b"\x80\x0b\x60\x50\x22\x0c\x0c\x85\x01")}),
