@@ -1,0 +1,15 @@
+{
+ "scoped item, node not yet named by metadata": "REFUSED_NODE_NOT_NAMED_BY_ITEM_METADATA",
+ "out-of-scope item on a node": "REFUSED_NODE_PATH_NOT_IN_ITEM_SCOPE",
+ "scoped item, other file": "REFUSED_NODE_PATH_NOT_IN_ITEM_SCOPE",
+ "node root": "REFUSED_NODE_PATH_NOT_IN_ITEM_SCOPE",
+ "plain http node": "REFUSED_NOT_HTTPS",
+ "blocked host": "REFUSED_BLOCKED_HOST",
+ "blocked subdomain": "REFUSED_HOST_NOT_ALLOW_LISTED",
+ "non-allow-listed": "REFUSED_HOST_NOT_ALLOW_LISTED",
+ "egazette.nic.in": "REFUSED_HOST_NOT_ALLOW_LISTED",
+ "egazette.gov.in": "ALLOWED",
+ "archive.org metadata": "ALLOWED",
+ "scoped item after metadata names node": "ALLOWED",
+ "scoped item, other node after metadata": "REFUSED_NODE_NOT_NAMED_BY_ITEM_METADATA"
+}
