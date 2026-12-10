@@ -522,3 +522,12 @@ def test_decided_without_text_must_be_listed_in_a_non_eligible_bucket(tmp_path, 
     _fixture(tmp_path, monkeypatch, {"override": dict(override, counts=counts)})
     exc = _refusal(tmp_path, mirror, dev_key)
     assert any(d.get("code") == "RECONCILE_COUNTS_INVALID" for d in exc.details)
+
+
+def test_g4_a_missing_reconcile_input_still_refuses_at_s2(tmp_path, real):
+    """A reconcile input that S1 did not deliver (its cas blob is absent) is UNVERIFIED -> refused at S2, never skipped."""
+    idx = json.loads((real.cache / "index" / C4T.REPO_ID.replace("/", "--") / f"{C4T.REV1}.json").read_text(encoding="utf-8"))
+    sha = idx["data/text/act-b.txt"]["sha256"]
+    (real.cache / "cas" / sha[:2] / sha).unlink()
+    exc = _real_refusal(tmp_path, real, C4T.REV1)
+    assert exc.message.startswith("UNVERIFIED") and "CORPUS_BLOB_NOT_CACHED" in exc.message

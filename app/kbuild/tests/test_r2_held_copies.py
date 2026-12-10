@@ -253,10 +253,22 @@ def test_committed_register_and_specs():
     assert hc.load_pinned(new, REPO).sha256 == hashlib.sha256(data).hexdigest()
     assert hc.load_pinned(old, REPO) is None
     # the only differences: ids and the new tool pin (same plan, selection, generations, register, resources)
+    # R2 G4 (2026-12-10, owner-approved): the fetch plan pin moved from mkr2d-0be2b74d.fetch.json to
+    # mkr2e-0be2b74d.fetch.json, which differs from it only by `name` and `canonical.reconcile_inputs` (asserted here)
     a, b = copy.deepcopy(new), copy.deepcopy(old)
-    for s in (a, b):
+    pins = {}
+    for s, tag in ((a, "new"), (b, "old")):
         for k in ("build_id", "output_dir"):
             s.pop(k)
         s["release"].pop("release_id")
+        pins[tag] = next(t["config_sha256"] for t in s["inputs"]["tools"] if t["name"] == real_corpus.PLAN_TOOL)
+        s["inputs"]["tools"] = [t for t in s["inputs"]["tools"] if t["name"] != real_corpus.PLAN_TOOL]
     a["inputs"]["tools"] = [t for t in a["inputs"]["tools"] if t["name"] != hc.TOOL]
     assert a == b
+    old_plan, new_plan = (SPECS / "mkr2d-0be2b74d.fetch.json").read_bytes(), (SPECS / "mkr2e-0be2b74d.fetch.json").read_bytes()
+    assert pins == {"old": hashlib.sha256(old_plan).hexdigest(), "new": hashlib.sha256(new_plan).hexdigest()}
+    op, np_ = json.loads(old_plan), json.loads(new_plan)
+    assert np_["canonical"].pop("reconcile_inputs")["prefixes"] == list(real_corpus.RECONCILE_PREFIXES)
+    op.pop("name"), np_.pop("name")
+    assert op == np_
+    assert new["release"]["release_id"].endswith("-" + pins["new"][:8])

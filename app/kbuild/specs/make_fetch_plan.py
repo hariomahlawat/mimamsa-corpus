@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
@@ -58,6 +59,9 @@ def main() -> int:
     ap.add_argument("--receipts-transport", action="append", default=[], metavar="FILE[@REVISION]",
                     help="a git-held HF_TRANSPORT_<batch>.json: the producer generation's receipts are read from its archive "
                          "at REVISION (a full 40-hex HF commit; default --revision) (receipts_transport; contract 2.1 unchanged)")
+    ap.add_argument("--reconcile-inputs", action="store_true",
+                    help="R2 G4: also fetch (never select or bundle) every input of the S2 public-inventory reconcile "
+                         "(canonical.reconcile_inputs: data/manifest_additions/, data/meta/, data/text/ at --revision)")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     if sum(map(bool, (a.sample, a.population, a.doc_ids))) != 1:
@@ -92,6 +96,10 @@ def main() -> int:
         "v7": [v7],
         "transfer": {"max_workers": 2, "max_bytes_per_second": 8388608, "min_free_disk_bytes": 10737418240, "retries": 4, "timeout_seconds": 120},
     }
+    if a.reconcile_inputs:
+        sys.path.insert(0, str(REPO / "app" / "kbuild"))
+        from mimamsa_kbuild.real_corpus import RECONCILE_PREFIXES, RECONCILE_PURPOSE
+        plan["canonical"]["reconcile_inputs"] = {"prefixes": list(RECONCILE_PREFIXES), "purpose": RECONCILE_PURPOSE}
     if a.pin_record:
         plan["canonical"]["pin_record"] = json.loads(a.pin_record.read_text(encoding="utf-8"))
     if a.manifest_addition:

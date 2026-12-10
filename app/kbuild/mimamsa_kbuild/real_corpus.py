@@ -36,6 +36,14 @@ PLAN_FORMAT = "mimamsa-kbuild-fetch-plan/1"
 V7_SET_PREFIX = "v7/candidate_sets/"
 ADDITION_PATH = re.compile(r"data/manifest_additions/[A-Za-z0-9._-]+_(?:raw_)?manifest\.csv")
 SHA_HEX = re.compile(r"[0-9a-f]{64}")
+# R2 G4: the inputs C4's public-inventory reconcile (S2) reads at the canonical revision, fetched read-only and verified
+# in S1 like every input, recorded in INVENTORY.json, and never part of the release selection or bundle. Whole prefixes,
+# so a newly admitted eligible document can never be missed. Restricted material is skipped before download as always.
+RECONCILE_PREFIXES = ("data/manifest_additions/", "data/meta/", "data/text/")
+RECONCILE_PATH = re.compile(r"data/(?:text/[^/]+\.txt|meta/[^/]+\.json|manifest\.csv|manifest_additions/[^/]+_manifest\.csv)")
+RECONCILE_PURPOSE = ("inputs of the S2 public-inventory reconcile (tools/legal_audit/miml_public_reconcile.py): every "
+                     "top-level data/text/<doc>.txt, data/meta/<doc>.json and admission manifest at the canonical revision; "
+                     "never part of the release selection or bundle")
 # committed inputs the canonical conversion reads (build_sample's candidate and research sources), hashed into S1
 CONVERSION_LOCAL_INPUTS = [
     ("a2_outcomes_v4", "legal_knowledge/audit_work/C13-A2-OUTCOME/outputs/OUTCOMES_V4.csv"),
@@ -108,6 +116,10 @@ def plan_issues(plan: dict, spec: dict) -> list[str]:
         if v.get("name") in names:
             out.append("v7 package names must be unique")
         names.add(v.get("name"))
+    ri = c.get("reconcile_inputs")
+    if ri is not None and (not isinstance(ri, dict) or tuple(ri.get("prefixes") or ()) != RECONCILE_PREFIXES
+                           or not isinstance(ri.get("purpose"), str) or set(ri) != {"prefixes", "purpose"}):
+        out.append(f"canonical.reconcile_inputs must name exactly the prefixes {list(RECONCILE_PREFIXES)} and a purpose")
     from .receipts_transport import transport_issues
     out += transport_issues(plan.get("producer_generation_transport"), spec)
     return out
@@ -159,6 +171,11 @@ def plan_counts(plan: dict) -> list[dict]:
     out = [{"repo": c["repo"], "revision": c["revision"], "layout": c["layout"], "documents": len(c["doc_ids"]),
             "files_max": 2 + 3 * len(c["doc_ids"]) + len(c.get("research", [])),
             "note": "per document: meta, raw original, [[page N]] text; restricted items are skipped before download"}]
+    if c.get("reconcile_inputs"):
+        out.append({"repo": c["repo"], "revision": c["revision"], "layout": "RECONCILE_INPUTS",
+                    "prefixes": list(c["reconcile_inputs"]["prefixes"]),
+                    "note": "S2 reconcile inputs (every data/text, data/meta and admission manifest at the revision, listed at "
+                            "fetch); verified like every input; never selected or bundled; restricted items skipped"})
     for v in plan.get("v7") or []:
         out.append({"repo": v["repo"], "revision": v["revision"], "layout": "V7_CANDIDATE_PACKAGE", "name": v["name"],
                     "files_max": len(v["files"]), "note": "reference only (V7_REFERENCE); never served"})
@@ -219,11 +236,29 @@ def fetch_sources(plan: dict, *, cache_root: Path, register, transfer, stats=Non
     files.update(cr.fetch(raw_paths, expected_sha256=expect, register=register, doc_ids=ids))
     files.update(cr.fetch(text_paths, register=register, doc_ids=ids))
     files.update(cr.fetch([x["path"] for x in c.get("research", [])], register=register))
+    recon, recon_restricted = fetch_reconcile_inputs(cr, c, register, stats)
     for v in plan.get("v7") or []:
         vr = repo(v["repo"], v["revision"])
         paths = {f"{v['namespace']}/{f}": v["expected_sha256"][f] for f in v["files"]}
         got.setdefault((v["repo"], v["revision"]), {}).update(vr.fetch(sorted(paths), expected_sha256=paths, register=register))
-    return {"hf": got, "repos": repos, "restricted_skipped": stats.restricted_skipped - restricted_at_start, "dropped": dropped, "stats": stats}
+    return {"hf": got, "repos": repos, "restricted_skipped": stats.restricted_skipped - restricted_at_start - recon_restricted,
+            "dropped": dropped, "stats": stats, "reconcile_inputs": recon, "reconcile_restricted_skipped": recon_restricted}
+
+
+def fetch_reconcile_inputs(cr, c: dict, register, stats) -> tuple[dict[str, dict], int]:
+    """R2 G4: every reconcile input at the canonical revision (RECONCILE_PREFIXES listed at the pinned revision, kept
+    to RECONCILE_PATH), fetched read-only and verified against the pinned tree like every S1 input; restricted items
+    skipped before download (by doc_id and path; counted separately). Returned apart from the selection's files, so they
+    never reach the conversion, the release selection or the bundle. Empty when the plan names none."""
+    ri = c.get("reconcile_inputs")
+    if not ri:
+        return {}, 0
+    paths = sorted({p for pre in ri["prefixes"] for p in cr.list_prefix(pre) if RECONCILE_PATH.fullmatch(p)}
+                   | {"data/manifest.csv"})   # the base admission manifest (also a pinned plan manifest)
+    ids = {p: p.rsplit("/", 1)[-1].rsplit(".", 1)[0] for p in paths if p.startswith(("data/text/", "data/meta/"))}
+    before = stats.restricted_skipped
+    got = cr.fetch(paths, register=register, doc_ids=ids)
+    return got, stats.restricted_skipped - before
 
 
 # ===================================================================================== S2 conversion

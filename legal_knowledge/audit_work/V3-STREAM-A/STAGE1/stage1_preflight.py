@@ -28,7 +28,7 @@ from pathlib import Path
 
 GiB = 1 << 30
 SPEC = "app/kbuild/specs/mkr2e-0be2b74d.spec.json"
-PLAN = "app/kbuild/specs/mkr2d-0be2b74d.fetch.json"
+PLAN = "app/kbuild/specs/mkr2e-0be2b74d.fetch.json"
 HF_REPO = "hariomahlawat/mimamsa-corpus"
 HF_MAIN = "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9"
 HF_MKR2 = "0be2b74d4dfaa6157e8109f9310854e63c035770"

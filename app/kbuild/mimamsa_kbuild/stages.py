@@ -260,6 +260,12 @@ def _real_sources(ctx: BuildContext, plan: dict, *, offline: bool) -> tuple[list
               "v7": [{"name": v["name"], "repo": v["repo"], "revision": v["revision"], "namespace": v["namespace"],
                       "receipt": v["receipt"]} for v in plan.get("v7") or []],
               "restricted_skipped_before_download": got["restricted_skipped"]}
+    if c.get("reconcile_inputs"):
+        # R2 G4: recorded here only (not in `hf` files, `listing` or `blobs`), so never selected, converted or bundled
+        layout["reconcile_inputs"] = {
+            "repo": c["repo"], "revision": c["revision"], "prefixes": list(c["reconcile_inputs"]["prefixes"]),
+            "purpose": c["reconcile_inputs"]["purpose"], "restricted_skipped_before_download": got["reconcile_restricted_skipped"],
+            "files": [{"path": p, "sha256": e["sha256"], "bytes": e["bytes"]} for p, e in sorted(got["reconcile_inputs"].items())]}
     return hf_out, listing, blobs, layout
 
 
