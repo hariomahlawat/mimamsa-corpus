@@ -169,3 +169,15 @@ Decided by the owner in chat on 2026-12-10. Producer work goes to development br
 | A8 | Personal owner action | — | owner only |
 
 **Replacement r2:** `claude/v3-replacement-r2` `32703e75bf0a7de171e6067b64a1f1f988dd4ee0` (base r1 `305d045b`; 6 merges plus a record). Pushed 2026-12-10 (screened; whole-revision strict gate PASS). Handoff: `CODEX_HANDOFF_REPLACEMENT_R2.md`.
+
+## Owner decisions, 2026-12-10 (second message)
+
+| Decision | Action | Status |
+|---|---|---|
+| Install official Microsoft UMDH and GFlags for the isolated lifecycle investigation; record versions and configuration; no system-wide instrumentation; no change to an active installation | Debugging Tools for Windows 10.0.26100.9457 from the Microsoft-signed SDK installer; nothing enabled (`B7_DIAGNOSTIC_TOOLS_RECORD_2026-12-10.md`, `a5ce8a58`) | DONE |
+| Keep PostgreSQL running while required for verification | Left running | DONE |
+| Targeted acquisition of the remaining 1958–1972 public Gazette instruments | `claude/v3-r2-acq2-gazettes` `05620f45` (base r2; pushed, screened; 13/13 re-hash). 13 C13-pinned items, each byte-identical from archive.org and egazette: OBTAINED 8, IDENTITY_UNVERIFIED 5 (the 1964 issues hold no Army Rules/Act instrument on the checked pages). 99 requests, 27 MB, no CAPTCHA/login. 83271 (1964 Navy Pension Regulations, off-target) prints "CONFIDENTIAL" on form specimens: held, not ingested. Not fetched (no pinned locator; owner candidates): C9-ACQ-134, -135, -137. Not on HF. C4 re-derivation of T02, T04, T05, T11, T15, T16, T26 is available but not started | DONE (acquisition) |
+| Coordinate with Codex to confirm Stage 1 | Requests on `claude/v3-streamA-exec` (`CODEX_COORDINATION_R2_2026-12-10.md`, `CODEX_HANDOFF_REPLACEMENT_R2.md`). No Codex commit since `97af4ec9`; Codex has no other channel to this session | WAITING (owner relay asked) |
+| Systematic plan to establish source completeness; conservative restrictions stay; restore quotation through verified evidence | `SOURCE_COMPLETENESS_PLAN_2026-12-10.md` (`3f7739b7`): 0 of 5,458 served copies established today; evidence matrix per family; phases 0–6; 10 owner questions | SUBMITTED |
+| A1–A7 decided separately; AUTH-LEDGER stays v0 | — | unchanged |
+| No further engineering scope before the replacement build | Observed | — |
