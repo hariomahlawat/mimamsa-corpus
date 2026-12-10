@@ -59,6 +59,7 @@ public sealed partial class GenerationStore
 
     [GeneratedRegex(@"^\[\[page (\d+)\]\]\n", RegexOptions.Multiline)] private static partial Regex Marker();
     [GeneratedRegex(@"^corpus-v2/admissions(\.[0-9]{4})?\.jsonl$")] private static partial Regex AdmissionsFile();
+    [GeneratedRegex(@"^corpus-v2/identities(\.[0-9]{4})?\.jsonl$")] private static partial Regex IdentitiesFile();
 
     static string Sha(byte[] b) => Convert.ToHexString(SHA256.HashData(b)).ToLowerInvariant();
     static string Sha(string s) => Sha(Encoding.UTF8.GetBytes(s));
@@ -132,6 +133,9 @@ public sealed partial class GenerationStore
         // derivative set also feeds the disk text store's source digest, so no earlier store can be adopted for it.
         var c16Served = C16ServedCopies(gen);
         var g06 = c16Served is null ? null : G06Bindings(gdir, gen, c16Served, Issue);
+        // R2-B1 (owner decisions B1/B8): the identity's quotation permission and completeness for every served C16 copy,
+        // from the materialised, digest-checked corpus-v2/identities.jsonl; unverified = UNKNOWN for every copy.
+        var identities = c16Served is null ? null : IdentityRecords(gdir, gen, c16Served, Issue);
         var unboundDocs = new HashSet<string>(StringComparer.Ordinal);
         if (c16Served is not null)
         {
@@ -226,7 +230,16 @@ public sealed partial class GenerationStore
             doc.TextBinding = doc.DerivativeTextSha is null ? null
                 : c16Served is null || !c16Served.Contains(key) ? "NOT_C16_GOVERNED"
                 : g06!.TryGetValue(key, out var b) && b is not null && b == doc.DerivativeTextSha ? "G06_BOUND" : "UNBOUND";
-            if (doc.TextBinding == "UNBOUND") { docs.Remove(doc.DocId); unboundDocs.Add(doc.DocId); Issue("C16_SERVED_TEXT_NOT_G06_BOUND"); }
+            if (doc.TextBinding == "UNBOUND") { docs.Remove(doc.DocId); unboundDocs.Add(doc.DocId); Issue("C16_SERVED_TEXT_NOT_G06_BOUND"); continue; }
+            // R2-B1: a served C16 copy always carries its identity signals (UNKNOWN when they cannot be read), so the
+            // quotation gate (DocumentRecord.QuotingPermitted) requires them to permit; a v1 copy has none.
+            if (c16Served is not null && c16Served.Contains(key))
+            {
+                var ident = identities!.TryGetValue(key, out var iv) ? iv : null;
+                doc.IdentityQuoting = IdentityQuoting(ident, doc.DerivativeTextSha);
+                doc.IdentityCompleteness = ident?["representation"]?["completeness"] is JsonValue cv && cv.TryGetValue<string>(out var cs) ? cs
+                    : SourceCompleteness.IdentityUnknown;
+            }
         }
 
         foreach (var doc in docs.Values) if (doc.TextAssessment is null) TextQuality.Apply(doc);
@@ -321,6 +334,53 @@ public sealed partial class GenerationStore
             map[key] = der;
         }
         return map;
+    }
+
+    /// R2-B1: "doc_id|sha256" -> the C16 document identity for the served C16 copies (null: two identities for one copy),
+    /// read from the materialised corpus-v2/identities.jsonl (or its shards) after re-hashing every file against the
+    /// generation's c16.files digest. Absent, altered or unreadable: an empty map (every served copy's identity signals
+    /// are then UNKNOWN, so none of its text is quotable), counted C16_IDENTITIES_UNVERIFIED.
+    static Dictionary<string, JsonObject?> IdentityRecords(string gdir, JsonObject gen, HashSet<string> served, Action<string> issue)
+    {
+        var map = new Dictionary<string, JsonObject?>(StringComparer.Ordinal);
+        var files = gen["c16"]?["files"] as JsonObject ?? new JsonObject();
+        var rels = files.Select(kv => kv.Key).Where(k => IdentitiesFile().IsMatch(k)).OrderBy(k => k, StringComparer.Ordinal).ToList();
+        var recs = new List<JsonObject>();
+        foreach (var rel in rels)
+        {
+            var path = Path.Combine(gdir, rel.Replace('/', Path.DirectorySeparatorChar));
+            if (!File.Exists(path) || Sha(File.ReadAllBytes(path)) != S(files[rel])) { rels.Clear(); break; }
+            try { recs.AddRange(Jsonl(path)); }
+            catch (Exception e) when (e is JsonException or InvalidOperationException) { rels.Clear(); break; }
+        }
+        if (rels.Count == 0) { if (served.Count > 0) issue("C16_IDENTITIES_UNVERIFIED"); return map; }
+        foreach (var r in recs)
+        {
+            var key = S(r["doc_id"]) + "|" + S(r["source_copy"]?["sha256"]);
+            if (!served.Contains(key)) continue;
+            map[key] = map.ContainsKey(key) ? null : r;   // two identities for one copy: no signal (UNKNOWN)
+        }
+        return map;
+    }
+
+    /// R2-B1 (owner decision B1): the identity's quotation permission for the served text. PERMITTED only when
+    /// research_eligibility.quoting_permitted is true AND every declared derivative whose derivative_text_sha256 is the
+    /// served text (at least one) has quoting_permitted true; NOT_PERMITTED when either says false; otherwise UNKNOWN
+    /// (no identity, a non-boolean flag, or no declared derivative for the served text). Uncertainty never permits.
+    internal static string IdentityQuoting(JsonObject? ident, string? servedTextSha)
+    {
+        if (ident is null) return SourceCompleteness.IdentityUnknown;
+        static bool? Flag(JsonNode? n) => n is JsonValue v && v.TryGetValue<bool>(out var b) ? b : null;
+        var re = Flag(ident["research_eligibility"]?["quoting_permitted"]);
+        if (re is null) return SourceCompleteness.IdentityUnknown;
+        if (re == false) return SourceCompleteness.IdentityNotPermitted;
+        if (servedTextSha is null) return SourceCompleteness.IdentityPermitted;   // no text: nothing of it is offered
+        var ders = (ident["text_derivatives"] as JsonArray ?? new JsonArray())
+            .Where(d => ServingState.CanonicalSha(S(d?["derivative_text_sha256"])) is { } h && h == servedTextSha).ToList();
+        if (ders.Count == 0) return SourceCompleteness.IdentityUnknown;
+        var flags = ders.Select(d => Flag(d?["quoting_permitted"])).ToList();
+        return flags.Any(f => f is null) ? SourceCompleteness.IdentityUnknown
+            : flags.All(f => f == true) ? SourceCompleteness.IdentityPermitted : SourceCompleteness.IdentityNotPermitted;
     }
 
     /// V3A-03: attach one copy link (schema/copy_link.schema.json, a signed research file the importer copies verbatim)

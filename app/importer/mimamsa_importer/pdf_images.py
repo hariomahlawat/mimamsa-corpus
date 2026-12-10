@@ -25,6 +25,13 @@ colour-key masks, an SMask with /Matte, unknown filters) is UNSUPPORTED, and so 
 could not decode (it hashed empty bytes for those). The mask and class rules are checked for every listed image
 before any bytes are taken, JPEG included (`check_class`; V3A-14).
 
+Soft masks (owner decision B2, 2026-12-10: "Fail closed where the soft-mask contribution is not independently
+bound"): the hash binds the base image's own samples only; neither the producer nor the receipt (contract 2.1) binds
+a soft mask's samples. So an image carrying an /SMask gives no fact - without /Matte `SMASK_NOT_BOUND`, with /Matte
+`SMASK_MATTE` (kept) - and so does an image painted while a graphics-state soft mask (`gs` with an ExtGState /SMask
+other than /None) is in force (`GSTATE_SMASK_NOT_BOUND`). Binding the mask separately would need a contract rule
+(2.2); until then the site refuses.
+
 What G07 protects (V3A-01, V3A-06): the receipt (contract 2.1) binds RESOURCE MEMBERSHIP - the producer's list above,
 with each entry's bytes. Membership alone omits inline images and paints outside the page's resources, and it counts
 a repeated draw once. So the site also takes an independent RENDER CENSUS of the content streams (page, nested forms,
@@ -941,12 +948,11 @@ def check_class(doc: PdfDoc, s) -> None:
     with the class's reason code, or PdfError. Run for every listed image BEFORE any bytes are taken, so that the DCT
     (JPEG) return in `_image_bytes` can never skip a mask (V3A-14).
 
-    G07 binding (contract 2.1, documented in V3A_FIXES/WP1_IMAGE_OCCURRENCE.md): the hash binds the base image's own
-    samples - the compressed JPEG stream, or MuPDF's PNG of the decoded colour samples. A soft mask without /Matte is a
-    separate resource that neither the producer nor the site hashes, so it is NOT bound by the receipt; it is reported
-    (`smask` on the occurrence) and its class is accepted, exactly as before, for JPEG and non-JPEG alike. Every mask
-    whose effect the hash cannot represent is unsupported for every filter: a stencil image mask, a /Mask colour-key
-    array or stencil stream, an SMask carrying /Matte (MuPDF un-blends the colours), an SMask that is not an image."""
+    G07 binding (contract 2.1, documented in V3A_FIXES/WP1_IMAGE_OCCURRENCE.md and R2_B2_SOFTMASK.md): the hash binds
+    the base image's own samples - the compressed JPEG stream, or MuPDF's PNG of the decoded colour samples - and no
+    mask's samples. So every mask is unsupported for every filter: a stencil image mask, a /Mask colour-key array or
+    stencil stream, an SMask that is not an image, an SMask carrying /Matte (MuPDF un-blends the colours), and - owner
+    decision B2 (2026-12-10) - an SMask without /Matte (`SMASK_NOT_BOUND`; accepted with colour-only binding before)."""
     if not isinstance(s, Stream) or doc.resolve(s.dict.get("Subtype")) != "Image":
         raise PdfError("image entry is not an image stream")
     d = s.dict
@@ -957,12 +963,17 @@ def check_class(doc: PdfDoc, s) -> None:
         if isinstance(m, list):
             raise Unsupported("colour-key /Mask", "MASK_COLOR_KEY")
         raise Unsupported("stencil /Mask", "MASK_STENCIL")
+    if isinstance(d.get("SMask"), Ref) and doc.resolve(d["SMask"]) is None:
+        # a reference to a missing object (was refused later, mislabelled SMASK_MATTE, by `_image_bytes`)
+        raise Unsupported("an SMask reference that does not resolve", "SMASK_INVALID")
     if "SMask" in d and doc.resolve(d["SMask"]) is not None:
         sm = doc.resolve(d["SMask"])
         if not isinstance(sm, Stream) or doc.resolve(sm.dict.get("Subtype")) not in ("Image", None):
             raise Unsupported("an SMask that is not an image", "SMASK_INVALID")
         if "Matte" in sm.dict:
             raise Unsupported("SMask with /Matte (MuPDF un-blends the colours)", "SMASK_MATTE")
+        raise Unsupported("SMask without /Matte: the mask's samples are not bound by the image hash (B2)",
+                          "SMASK_NOT_BOUND")
     if "SMaskInData" in d and doc.resolve(d["SMaskInData"]) not in (0, None):
         raise Unsupported("SMaskInData", "FILTER_UNSUPPORTED")
     names, _parms = _filters(d, doc)
@@ -1063,8 +1074,8 @@ def _image_bytes(doc: PdfDoc, num: int) -> bytes:
             kind, n = "rgb", 3
     sm = d.get("SMask")
     if sm is not None:
-        # MuPDF keeps an SMask apart from the colour pixels (no alpha in the PNG) unless the mask has a Matte, in which
-        # case it un-blends the colours and adds alpha: that case is not reproduced
+        # Unreachable since B2 (check_class refuses every SMask); kept as a second guard. MuPDF keeps an SMask apart from
+        # the colour pixels (no alpha in the PNG) unless the mask has a Matte, in which case it un-blends the colours.
         smd = doc.dict_of(sm)
         if smd is None or "Matte" in smd:
             raise Unsupported("SMask with Matte, or an SMask that is not an image", "SMASK_MATTE")
@@ -1104,6 +1115,7 @@ REASON_CODES = frozenset({
     "INLINE_IMAGE", "DIRECT_IMAGE", *UNLISTED_REASON.values(),
     # image class level
     "IMAGE_MASK_STENCIL", "MASK_COLOR_KEY", "MASK_STENCIL", "SMASK_MATTE", "SMASK_INVALID", "JPEG_CMYK",
+    "SMASK_NOT_BOUND", "GSTATE_SMASK_NOT_BOUND",                   # owner decision B2 (2026-12-10)
     "JPEG_COMPONENTS_UNKNOWN", "FILTER_UNSUPPORTED", "FILTER_ORDER", "EXTERNAL_STREAM", "COLORSPACE_UNSUPPORTED",
     "BPC_UNSUPPORTED", "DECODE_UNSUPPORTED", "PREDICTOR_UNSUPPORTED", "CCITT_JBIG2_UNSUPPORTED", "DECODER_FAILED",
     "ZLIB_RUNTIME_UNVERIFIED", "IMAGE_DATA_INVALID", "UNSUPPORTED_CLASS"})
@@ -1224,29 +1236,39 @@ class _Census:
                 "width": d.get("Width"), "height": d.get("Height"), "image_mask": d.get("ImageMask") is True}
 
     # --- interpretation
-    def run(self, data: bytes, resources, ctm: list, page: int, surface: str, stack: tuple) -> None:
+    def run(self, data: bytes, resources, ctm: list, page: int, surface: str, stack: tuple, gsm: bool = False) -> None:
+        """`gsm`: a graphics-state soft mask is in force on entry (a form inherits the state it is drawn in)."""
         doc = self.doc
         if b"Do" not in data and b"BI" not in data:
             self.aux(resources, page, stack)
             return
         rd = doc.dict_of(resources)
         xobjs = doc.dict_of(rd.get("XObject")) if rd is not None else None
-        gstack: list[list] = []
+        egs = doc.dict_of(rd.get("ExtGState")) if rd is not None else None
+        gstack: list[tuple] = []
         cur = list(ctm)
         for op, args in self.ops(data):
             if op == b"q":
-                gstack.append(cur)
+                gstack.append((cur, gsm))
                 if len(gstack) > 4096:
                     raise PdfError("graphics state stack too deep")
             elif op == b"Q":
                 if gstack:
-                    cur = gstack.pop()
+                    cur, gsm = gstack.pop()
+            elif op == b"gs":
+                # B2: an ExtGState /SMask other than /None puts a soft mask in force until Q or another gs with /SMask
+                # replaces it. A malformed or unresolvable /SMask value counts as in force (fail closed); an unknown
+                # ExtGState name or one without /SMask leaves the state unchanged, as renderers do.
+                g = doc.dict_of(egs.get(args[-1])) if egs is not None and args and isinstance(args[-1], Name) else None
+                if g is not None and "SMask" in g:
+                    gsm = doc.resolve(g["SMask"]) != "None"
             elif op == b"cm":
                 m = _matrix(args[-6:]) if len(args) >= 6 else None
                 if m is not None:
                     cur = _mul(m, cur)
             elif op == b"BI":
-                self.add({"page": page, "surface": surface, "kind": "INLINE", "num": None, "ctm": cur, **args[0]})
+                self.add({"page": page, "surface": surface, "kind": "INLINE", "num": None, "ctm": cur, "gs_smask": gsm,
+                          **args[0]})
             elif op == b"Do":
                 if not args or not isinstance(args[-1], Name):
                     continue
@@ -1262,13 +1284,13 @@ class _Census:
                     self.add({"page": page, "surface": surface, "kind": "XOBJECT",
                               "num": v.num if isinstance(v, Ref) else None, "ctm": cur,
                               "image_mask": doc.resolve(xo.dict.get("ImageMask")) is True,
-                              "smask": isinstance(sm, Stream),
+                              "smask": isinstance(sm, Stream), "gs_smask": gsm,
                               "mask": "COLOR_KEY" if isinstance(mk, list) else "STENCIL" if isinstance(mk, Stream) else None})
                 elif st == "Form":
-                    self.form(xo, v, resources, cur, page, "FORM" if surface == "PAGE" else surface, stack)
+                    self.form(xo, v, resources, cur, page, "FORM" if surface == "PAGE" else surface, stack, gsm)
         self.aux(resources, page, stack)
 
-    def form(self, xo: Stream, ref, parent_res, ctm, page, surface, stack) -> None:
+    def form(self, xo: Stream, ref, parent_res, ctm, page, surface, stack, gsm: bool = False) -> None:
         key = ref.num if isinstance(ref, Ref) else id(xo)
         if key in stack or len(stack) > MAX_FORM_DEPTH:
             self.reasons.add("FORM_RECURSION")
@@ -1276,7 +1298,7 @@ class _Census:
         m = _matrix(self.doc.resolve(xo.dict.get("Matrix"))) or [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
         res = xo.dict.get("Resources")
         self.run(self.stream_bytes(xo), res if res is not None else parent_res, _mul(m, ctm), page, surface,
-                 stack + (key,))
+                 stack + (key,), gsm)
 
     def aux(self, resources, page: int, stack: tuple) -> None:
         """Surfaces reachable from a resource dictionary that the content may paint without a Do in this stream:
@@ -1415,6 +1437,8 @@ def analyse(original: bytes, *, hashes: bool = True) -> dict:
                 reasons.add("INLINE_IMAGE")
             elif o["num"] not in listed:
                 reasons.add(UNLISTED_REASON[o["surface"]])
+            if o.get("gs_smask"):
+                reasons.add("GSTATE_SMASK_NOT_BOUND")      # B2: the graphics-state soft mask is not bound
     reasons |= census.reasons
     out.update(membership=membership, census=census.occ, missing_xobjects=census.missing_xobjects)
     if hashes and not reasons:
@@ -1448,6 +1472,8 @@ def census_summary(a: dict) -> dict:
             "rendered": len(occ), "rendered_xobject": len(xo), "rendered_inline": sum(o["kind"] == "INLINE" for o in occ),
             "repeated_draws": len(xo) - len(set((o["page"], o["num"]) for o in occ if o["kind"] == "XOBJECT")),
             "masked_draws": sum(bool(o.get("smask") or o.get("mask") or o.get("image_mask")) for o in occ),
+            "smask_draws": sum(bool(o.get("smask")) for o in occ),
+            "gstate_smask_draws": sum(bool(o.get("gs_smask")) for o in occ),
             "by_surface": dict(sorted(by.items())), "missing_xobjects": a["missing_xobjects"], "reasons": a["reasons"]}
 
 

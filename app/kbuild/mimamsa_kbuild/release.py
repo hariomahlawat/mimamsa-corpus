@@ -107,6 +107,70 @@ def g06_binding(derived_text: list[dict], admissions: list[dict]) -> dict:
     return out
 
 
+def _identity_quoting(ident: dict | None, served: str) -> str:
+    """R2-B1: the identity's quotation permission for the served text, the same rule as the application
+    (GenerationStore.IdentityQuoting): PERMITTED only when research_eligibility.quoting_permitted is true and every
+    declared derivative whose derivative_text_sha256 is the served text (at least one) permits quoting; NOT_PERMITTED
+    when either says false; UNKNOWN otherwise (no identity, non-boolean flag, no such derivative)."""
+    if ident is None:
+        return "UNKNOWN"
+    re_ = (ident.get("research_eligibility") or {}).get("quoting_permitted")
+    if not isinstance(re_, bool):
+        return "UNKNOWN"
+    if re_ is False:
+        return "NOT_PERMITTED"
+    flags = [d.get("quoting_permitted") for d in ident.get("text_derivatives") or []
+             if isinstance(d, dict) and str(d.get("derivative_text_sha256") or "").strip().lower() == served]
+    if not flags or any(not isinstance(f, bool) for f in flags):
+        return "UNKNOWN"
+    return "PERMITTED" if all(flags) else "NOT_PERMITTED"
+
+
+def quote_permission_audit(derived_text: list[dict], identities: list[dict], admissions: list[dict],
+                           documents: list[dict] | None = None) -> dict:
+    """R2-B1 (owner decisions B1 and B8, 2026-12-10), build-side audit of the application's quotation gate (audit
+    record only; the application decides at load, DocumentRecord.QuotingPermitted). For every G06-bound eligible copy:
+    the v1 derived_text quoting flag against the identity's permission (`_identity_quoting`). A conflict is a v1 flag
+    that permits while the identity does not affirmatively permit (denies, missing or unknown): the application refuses
+    it with QUOTE_PERMISSION_CONFLICT. Also counts the completeness classes (v1 source_copy.completeness and identity
+    representation.completeness): anything but COMPLETE on both is discovery-only (SOURCE_COMPLETENESS_NOT_ESTABLISHED
+    or, for a known-incomplete copy, SOURCE_INCOMPLETE)."""
+    bound = {(d, s): served[0] for d, s, served, _ in g06_binding(derived_text, admissions)["bound"]}
+    by_key: dict[tuple, list] = {}
+    for i in identities:
+        by_key.setdefault((i.get("doc_id"), (i.get("source_copy") or {}).get("sha256")), []).append(i)
+    v1_flags: dict[tuple, list] = {}
+    for t in derived_text:
+        v1_flags.setdefault((t.get("doc_id"), t.get("source_copy_sha256")), []).append(t.get("quoting_permitted"))
+    v1_comp = {(d.get("doc_id"), (d.get("source_copy") or {}).get("sha256")): (d.get("source_copy") or {}).get("completeness")
+               for d in documents or []}
+    ident_q, v1_q, comp_v1, comp_id = Counter(), Counter(), Counter(), Counter()
+    conflicts, quotable = [], 0
+    for key in sorted(bound):
+        idents = by_key.get(key) or []
+        ident = idents[0] if len(idents) == 1 else None
+        iq = _identity_quoting(ident, bound[key])
+        v1 = any(f is True for f in v1_flags.get(key, []))
+        ident_q[iq] += 1
+        v1_q["PERMITTED" if v1 else "NOT_PERMITTED"] += 1
+        ic = ((ident or {}).get("representation") or {}).get("completeness") if ident else None
+        vc = v1_comp.get(key) if documents is not None else None
+        comp_id[ic if isinstance(ic, str) else "UNKNOWN"] += 1
+        if documents is not None:
+            comp_v1[vc if isinstance(vc, str) else "MISSING"] += 1
+        if v1 and iq != "PERMITTED":
+            conflicts.append({"doc_id": key[0], "sha256": key[1], "identity_quoting": iq})
+        if v1 and iq == "PERMITTED" and ic == "COMPLETE" and (documents is None or vc == "COMPLETE"):
+            quotable += 1
+    return {"rule": "quotation only when every permission signal permits (v1 derived_text AND identity research_eligibility AND the "
+                    "identity derivative of the bound text) and completeness is established (COMPLETE on every completeness signal)",
+            "bound_copies": len(bound), "v1_quoting": dict(sorted(v1_q.items())), "identity_quoting": dict(sorted(ident_q.items())),
+            "quote_permission_conflict": len(conflicts), "conflict_copies": conflicts,
+            "identity_completeness": dict(sorted(comp_id.items())),
+            "v1_completeness": dict(sorted(comp_v1.items())) if documents is not None else None,
+            "quotable_after_gate": quotable if documents is not None else None}
+
+
 def legacy_issues(v1_docs: list[dict], identities: list[dict], admissions: list[dict], hf_pins: set[tuple[str, str]],
                   v7_shas: set[str] | None = None) -> list[dict]:
     """SG-1: a copy is served on the v1 path only if independently established. Any C16 identity or admission for the

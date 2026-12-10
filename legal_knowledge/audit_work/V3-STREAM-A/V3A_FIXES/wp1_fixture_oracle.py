@@ -9,6 +9,8 @@ out = {"pymupdf": fitz.VersionBind, "mupdf": fitz.VersionFitz}
 cases = dict(t.OCC)
 cases["MIXED"] = t.MIXED
 cases["MIXED_INLINE"] = t.MIXED_INLINE
+cases["MIXED_SMASK"] = t.MIXED_SMASK          # B2 (2026-12-10): the pre-B2 MIXED, object 16 with its SMask
+cases["MIXED_OBJSTM"] = t.MIXED_OBJSTM
 with tempfile.TemporaryDirectory() as tmp:
     for name, data in sorted(cases.items()):
         doc = fitz.open(stream=data, filetype="pdf")

@@ -173,27 +173,45 @@ public sealed class EvidenceAssessor(GenerationStore g, LegalGraph graph, Func<s
     public const string IncompleteSubjectBlocker = "The held copy of this instrument is incomplete at source: a provision, version record, omission mark " +
         "or conflict that is absent from it is not evidence of absence, and nothing about the whole instrument is inferred from it.";
 
+    /// R2-B1 (owner decision B8): the subject copy's completeness has not been established.
+    public const string NotEstablishedSubjectBlocker = "The completeness of the held copy of this instrument has not been established: a provision, " +
+        "version record, omission mark or conflict that is absent from it is not evidence of absence, and nothing about the whole instrument is inferred from it.";
+
     /// Fail closed on whole-work inference from copies incomplete at source: a finding resting on such a copy, or (when a
     /// subject copy is incomplete) a finding that rests on absence, becomes INSUFFICIENT_INFORMATION with the reason in
     /// its basis; quotations from such copies are removed. Findings on complete copies are unchanged.
-    public static Assessment QualifyIncompleteSources(Assessment a, Func<string, bool> incomplete, IEnumerable<string?> subjectDocIds)
+    public static Assessment QualifyIncompleteSources(Assessment a, Func<string, bool> incomplete, IEnumerable<string?> subjectDocIds) =>
+        QualifyIncompleteSources(a, incomplete, subjectDocIds, null);
+
+    /// R2-B1 (B8): the same rule for every discovery-only copy: incomplete at source (`incomplete`) or of completeness not
+    /// established (`notEstablished`); each keeps its own basis and blocker wording.
+    public static Assessment QualifyIncompleteSources(Assessment a, Func<string, bool> incomplete, IEnumerable<string?> subjectDocIds,
+                                                      Func<string, bool>? notEstablished)
     {
-        bool subjectIncomplete = subjectDocIds.Any(id => id is not null && incomplete(id));
+        bool NotEst(string id) => notEstablished is not null && notEstablished(id);
+        bool Discovery(string id) => incomplete(id) || NotEst(id);
+        var subjects = subjectDocIds.Where(id => id is not null).Select(id => id!).ToList();
+        bool subjectIncomplete = subjects.Any(incomplete);
+        bool subjectNotEstablished = !subjectIncomplete && subjects.Any(NotEst);
+        bool subjectDiscovery = subjectIncomplete || subjectNotEstablished;
         bool changed = false;
         var findings = a.Findings.Select(f =>
         {
-            bool onIncomplete = f.Evidence.Any(e => e.DocId.Length > 0 && incomplete(e.DocId));
-            bool restsOnAbsence = subjectIncomplete && f.Evidence.Count == 0 && f.State != EvidenceState.INSUFFICIENT_INFORMATION;
-            if (!onIncomplete && !restsOnAbsence) return f;
+            bool onDiscovery = f.Evidence.Any(e => e.DocId.Length > 0 && Discovery(e.DocId));
+            bool restsOnAbsence = subjectDiscovery && f.Evidence.Count == 0 && f.State != EvidenceState.INSUFFICIENT_INFORMATION;
+            if (!onDiscovery && !restsOnAbsence) return f;
             changed = true;
-            var ev = f.Evidence.Select(e => e.DocId.Length > 0 && incomplete(e.DocId) && e.Quote is not null ? e with { Quote = null } : e).ToList();
+            var ev = f.Evidence.Select(e => e.DocId.Length > 0 && Discovery(e.DocId) && e.Quote is not null ? e with { Quote = null } : e).ToList();
+            bool onIncomplete = f.Evidence.Any(e => e.DocId.Length > 0 && incomplete(e.DocId)) || (!onDiscovery && subjectIncomplete);
             return f with { State = EvidenceState.INSUFFICIENT_INFORMATION, Evidence = ev,
-                            Basis = (f.Basis.Length > 0 ? f.Basis + " " : "") + Generation.SourceCompleteness.InferenceBasis };
+                            Basis = (f.Basis.Length > 0 ? f.Basis + " " : "") + (onIncomplete ? Generation.SourceCompleteness.InferenceBasis
+                                                                                              : Generation.SourceCompleteness.NotEstablishedInferenceBasis) };
         }).ToList();
-        if (!changed && !subjectIncomplete) return a;
+        if (!changed && !subjectDiscovery) return a;
         var blockers = a.Blockers.ToList();
         if (subjectIncomplete && !blockers.Contains(IncompleteSubjectBlocker)) blockers.Add(IncompleteSubjectBlocker);
-        var overall = changed || subjectIncomplete ? EvidenceState.INSUFFICIENT_INFORMATION : a.Overall;
+        if (subjectNotEstablished && !blockers.Contains(NotEstablishedSubjectBlocker)) blockers.Add(NotEstablishedSubjectBlocker);
+        var overall = changed || subjectDiscovery ? EvidenceState.INSUFFICIENT_INFORMATION : a.Overall;
         return a with { Findings = findings, Blockers = blockers, Overall = overall };
     }
 

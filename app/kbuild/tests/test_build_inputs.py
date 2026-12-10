@@ -37,7 +37,6 @@ MUTATIONS = [
     ("csharp:core_glossary_loader", "app/b1/src/Mimamsa.Core/Search/LegalGlossary.cs", "code:b1_src"),
     ("csharp:hybrid_tokenizer", "app/b1/src/Mimamsa.Hybrid/E5Embedder.cs", "code:b1_src"),
     ("csharp:web_retrieval_runtime", "app/b1/src/Mimamsa.Web/Program.cs", "code:b1_src"),
-    ("web_asset:retrieval_ui", "app/b1/src/Mimamsa.Web/wwwroot/assets/js/research.js", "code:b1_src"),
     ("csproj:activation", "app/b1/src/Mimamsa.Activation/Mimamsa.Activation.csproj", "code:b1_src"),
     ("python:kbuild_stages", "app/kbuild/mimamsa_kbuild/stages.py", "code:kbuild"),
     ("python:kbuild_input_rule", "app/kbuild/mimamsa_kbuild/build_inputs.py", "code:kbuild"),
@@ -70,6 +69,9 @@ NOT_INPUTS = [
     "app/contract/README.md",
     "app/importer/README.md",
     "app/b1/hybrid/HOLDOUT_PROCEDURE.md",
+    # owner decision B6 (2026-12-10): the static UI is bound to the application-release fingerprint, not the corpus
+    # digest (its mutation changes the application fingerprint: tests/test_app_release.py)
+    "app/b1/src/Mimamsa.Web/wwwroot/assets/js/research.js",
 ]
 
 
@@ -386,6 +388,8 @@ def test_msbuild_evaluated_items_of_every_project_are_covered():
     """Enumeration method (.NET): MSBuild's own evaluation of every project under the roots (Compile, EmbeddedResource,
     Content, None items and every imported project file inside the repository) must be included inputs."""
     included = _included(build_inputs.code_inventory(REPO))
+    from test_app_release import app_files
+    app_only = {r for r, cls in app_files(REPO).items() if cls == "app_only"}
     projects = sorted(f for f in included if f.endswith(".csproj"))
     assert {"app/kbuild/accel/KBuildAccel.csproj", "app/kbuild/verify/KBuildVerify.csproj",
             "app/b1/src/Mimamsa.Core/Mimamsa.Core.csproj", "app/b1/src/Mimamsa.Hybrid/Mimamsa.Hybrid.csproj"} <= set(projects)
@@ -402,6 +406,10 @@ def test_msbuild_evaluated_items_of_every_project_are_covered():
         for f in files:
             if f.is_relative_to(repo):
                 r = f.relative_to(repo).as_posix()
+                # owner decision B6: an application-only asset (static UI Content items of Mimamsa.Web) is covered by
+                # the application-release fingerprint instead; the boundary tests prove no build stage reads it
+                if r in app_only:
+                    continue
                 assert r in included, f"{rel}: MSBuild consumes {r}, which is not a build input"
                 seen_glossary |= r == GLOSSARY
     assert seen_glossary

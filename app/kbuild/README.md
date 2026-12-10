@@ -59,7 +59,7 @@ python -m mimamsa_kbuild build --spec <delta spec> ... --base-bundle <FULL base 
 | Stage | Does (Stage 2) |
 | --- | --- |
 | S0 spec | `spec_issues` plus what the skeleton refuses (DELTA, PRODUCTION signing, more than one producer generation) |
-| S1 fetch | offline mirror of the pinned HF revision (no network in Stage 2); every file re-hashed; GENERATION.json against its pin; register against its pin; committed inputs and code digests (`build_inputs.py`: every file under the declared input roots, including embedded resources such as the search glossary, csproj files, schemas, configs and model manifests, minus a reviewed exclusion list; fail closed on a missing input or an undeclared .NET path); content-addressed cache |
+| S1 fetch | offline mirror of the pinned HF revision (no network in Stage 2); every file re-hashed; GENERATION.json against its pin; register against its pin; committed inputs and code digests (`build_inputs.py`: every file under the declared input roots, including embedded resources such as the search glossary, csproj files, schemas, configs and model manifests, minus a reviewed exclusion list and the static UI `Mimamsa.Web/wwwroot`, which owner decision B6 binds to the separate application-release fingerprint `app/b1/build/app_release.py`; fail closed on a missing input or an undeclared .NET path); content-addressed cache |
 | S2 validate | strict C16 exchange; 2.1 receipts (item-level); v1 validator on a scratch tree; SG-1 legacy check |
 | S3 text | v1 `[[page N]]` derivatives verified; re-derivation refused (Stage 3); held C16 items never promoted |
 | S4 bundle | unsigned tree: v1 records, originals, text, research, `corpus-v2/`, receipts, integrity register, admission accounting |

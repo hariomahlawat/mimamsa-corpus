@@ -115,8 +115,10 @@ public static partial class Api
             static DateOnly? D(string? v) => DateOnly.TryParse(v, out var d) ? d : null;
             var a = new EvidenceAssessor(s.Generation, s.Graph, id => s.VisibleDocument(id) is not null);
             // V3A-03: no finding about a whole work rests on a copy incomplete at source
+            // R2-B1 (B8): nor on a copy whose completeness is not established (a missing document is not a held copy here)
             bool Incomplete(string id) => s.Generation.Documents.GetValueOrDefault(id) is { SourceIncomplete: true };
-            Assessment Q(Assessment x, params string?[] subject) => EvidenceAssessor.QualifyIncompleteSources(x, Incomplete, subject);
+            bool NotEstablished(string id) => s.Generation.Documents.GetValueOrDefault(id) is { SourceIncomplete: false, DiscoveryOnly: true };
+            Assessment Q(Assessment x, params string?[] subject) => EvidenceAssessor.QualifyIncompleteSources(x, Incomplete, subject, NotEstablished);
             if (kind == "procedure") return task is null ? Json(new { error = "task is required" }, 400) : Json(AssessmentDto(Q(a.Procedure(task)), s));
             if (doc is null || section is null) return Json(new { error = "doc and section are required" }, 400);
             var d = s.VisibleDocument(doc);
