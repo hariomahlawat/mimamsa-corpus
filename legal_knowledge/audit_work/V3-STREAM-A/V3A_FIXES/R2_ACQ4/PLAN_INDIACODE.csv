@@ -1,0 +1,30 @@
+step,target,purpose,host,url,max_requests
+I-00,robots,robots,indiacode.gov.in,https://indiacode.gov.in/robots.txt (500 seen; config exception; retries count),5
+I-01a,act-army-1950,discovery,indiacode.gov.in,"https://indiacode.gov.in/server/api/core/bitstreams/71a1fbdd-0468-45c4-bcd4-04eb8dafa50f  [bitstream record (name, sizeBytes, checkSum)]",1
+I-01b,act-army-1950,discovery,indiacode.gov.in,https://indiacode.gov.in/server/api/core/bitstreams/71a1fbdd-0468-45c4-bcd4-04eb8dafa50f/bundle?embed=item  [bundle of the bitstream with its item embedded],1
+I-01c,act-army-1950,document,indiacode.gov.in,https://indiacode.gov.in/server/api/core/bitstreams/71a1fbdd-0468-45c4-bcd4-04eb8dafa50f/content  [bitstream content (only if the bundle is ORIGINAL)],1
+I-01d,act-army-1950,discovery,indiacode.gov.in,https://indiacode.gov.in/server/api/core/bundles/<uuid>/item (only if the item was not embedded in I-01b),1
+I-02a,rules-army-rules-1954,discovery,indiacode.gov.in,"https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e  [bitstream record (name, sizeBytes, checkSum)]",1
+I-02b,rules-army-rules-1954,discovery,indiacode.gov.in,https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/bundle?embed=item  [bundle of the bitstream with its item embedded],1
+I-02c,rules-army-rules-1954,document,indiacode.gov.in,https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content  [bitstream content (only if the bundle is ORIGINAL)],1
+I-02d,rules-army-rules-1954,discovery,indiacode.gov.in,https://indiacode.gov.in/server/api/core/bundles/<uuid>/item (only if the item was not embedded in I-02b),1
+I-03a,act-armed-forces-tribunal-2007,discovery,indiacode.gov.in,"https://indiacode.gov.in/server/api/core/bitstreams/ffb6dad9-da17-4cb8-9a1a-cbf6de29f157  [bitstream record (name, sizeBytes, checkSum)]",1
+I-03b,act-armed-forces-tribunal-2007,discovery,indiacode.gov.in,https://indiacode.gov.in/server/api/core/bitstreams/ffb6dad9-da17-4cb8-9a1a-cbf6de29f157/bundle?embed=item  [bundle of the bitstream with its item embedded],1
+I-03c,act-armed-forces-tribunal-2007,document,indiacode.gov.in,https://indiacode.gov.in/server/api/core/bitstreams/ffb6dad9-da17-4cb8-9a1a-cbf6de29f157/content  [bitstream content (only if the bundle is ORIGINAL)],1
+I-03d,act-armed-forces-tribunal-2007,discovery,indiacode.gov.in,https://indiacode.gov.in/server/api/core/bundles/<uuid>/item (only if the item was not embedded in I-03b),1
+I-04a,act-armed-forces-tribunal-2007-hi,discovery,indiacode.gov.in,"https://indiacode.gov.in/server/api/core/bitstreams/6a9895ac-8e5f-46d3-ab0f-73babdffb9b9  [bitstream record (name, sizeBytes, checkSum)]",1
+I-04b,act-armed-forces-tribunal-2007-hi,discovery,indiacode.gov.in,https://indiacode.gov.in/server/api/core/bitstreams/6a9895ac-8e5f-46d3-ab0f-73babdffb9b9/bundle?embed=item  [bundle of the bitstream with its item embedded],1
+I-04c,act-armed-forces-tribunal-2007-hi,document,indiacode.gov.in,https://indiacode.gov.in/server/api/core/bitstreams/6a9895ac-8e5f-46d3-ab0f-73babdffb9b9/content  [bitstream content (only if the bundle is ORIGINAL)],1
+I-04d,act-armed-forces-tribunal-2007-hi,discovery,indiacode.gov.in,https://indiacode.gov.in/server/api/core/bundles/<uuid>/item (only if the item was not embedded in I-04b),1
+I-05a,act-bnss-2023,discovery,indiacode.gov.in,"https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554  [bitstream record (name, sizeBytes, checkSum)]",1
+I-05b,act-bnss-2023,discovery,indiacode.gov.in,https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/bundle?embed=item  [bundle of the bitstream with its item embedded],1
+I-05c,act-bnss-2023,document,indiacode.gov.in,https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content  [bitstream content (only if the bundle is ORIGINAL)],1
+I-05d,act-bnss-2023,discovery,indiacode.gov.in,https://indiacode.gov.in/server/api/core/bundles/<uuid>/item (only if the item was not embedded in I-05b),1
+I-06a,act-bsa-2023,discovery,indiacode.gov.in,"https://indiacode.gov.in/server/api/core/bitstreams/fa0f7526-d871-41f2-a644-2a42952211f5  [bitstream record (name, sizeBytes, checkSum)]",1
+I-06b,act-bsa-2023,discovery,indiacode.gov.in,https://indiacode.gov.in/server/api/core/bitstreams/fa0f7526-d871-41f2-a644-2a42952211f5/bundle?embed=item  [bundle of the bitstream with its item embedded],1
+I-06c,act-bsa-2023,document,indiacode.gov.in,https://indiacode.gov.in/server/api/core/bitstreams/fa0f7526-d871-41f2-a644-2a42952211f5/content  [bitstream content (only if the bundle is ORIGINAL)],1
+I-06d,act-bsa-2023,discovery,indiacode.gov.in,https://indiacode.gov.in/server/api/core/bundles/<uuid>/item (only if the item was not embedded in I-06b),1
+I-07a,act-the-tribunals-reforms-act-2026,discovery,indiacode.gov.in,"https://indiacode.gov.in/server/api/core/bitstreams/6a3e7da4-d157-4ec6-a65a-ad6700d202df  [bitstream record (name, sizeBytes, checkSum)]",1
+I-07b,act-the-tribunals-reforms-act-2026,discovery,indiacode.gov.in,https://indiacode.gov.in/server/api/core/bitstreams/6a3e7da4-d157-4ec6-a65a-ad6700d202df/bundle?embed=item  [bundle of the bitstream with its item embedded],1
+I-07c,act-the-tribunals-reforms-act-2026,document,indiacode.gov.in,https://indiacode.gov.in/server/api/core/bitstreams/6a3e7da4-d157-4ec6-a65a-ad6700d202df/content  [bitstream content (only if the bundle is ORIGINAL)],1
+I-07d,act-the-tribunals-reforms-act-2026,discovery,indiacode.gov.in,https://indiacode.gov.in/server/api/core/bundles/<uuid>/item (only if the item was not embedded in I-07b),1

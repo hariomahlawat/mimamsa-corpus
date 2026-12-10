@@ -1,0 +1,9 @@
+{
+ "indiacode.gov.in": 33,
+ "other hosts": 0,
+ "total_max": 33,
+ "expected_bytes_documents_approx": 7345788,
+ "store_cap_bytes": 1073741824,
+ "request_cap_per_store (acquire_r2.MAX_REQUESTS)": 150,
+ "reuse_statement": "no new request: India Code statement as observed by R2-ACQ3 on the same day (REUSE_ACQ3.csv)"
+}
