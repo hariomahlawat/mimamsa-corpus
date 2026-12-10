@@ -299,6 +299,23 @@ sources:
       - { identifier: in.gazette.central.w.1969-03-01.68684, file: 68684.pdf, md5: 55514cdfc31328a5a096d6d73a4d906e, size: 119819 }    # S.R.O. 66/1969
       - { identifier: in.gazette.central.w.1974-08-17.55730, file: 55730.pdf, md5: c2685d66ecf87a6d4e4b6b5e73bfbb21, size: 881772 }    # Army (Amendment) Rules 1974
       - { identifier: in.gazette.central.w.1974-11-16.55738, file: 55738.pdf, md5: fcd50df7fd3a6bb11c2b8af7cbb2f8cc, size: 963606 }    # Army (Second Amendment) Rules 1974
+      # R2-ACQ2 (owner decision 2026-12-10: "Approve targeted acquisition of the remaining 1958-1972 public
+      # Gazette instruments under existing acquisition and provenance controls"). The 13 remaining 1958-1972
+      # Army Rules Gazettes of C13 TARGETS_C13.csv (C13-G2-acq03-*), NOT_HELD in C9 acquisition_reconciliation.csv.
+      # Same pin source and the same item-scope rule as above. Descriptions are the C13 (OCR) ones, unverified.
+      - { identifier: in.gazette.central.w.1958-12-13.95784, file: 95784.pdf, md5: e7bc7dffabd2462806c58548ee8c68bb, size: 34281 }    # r.187(1) item (r), 28-11-1958
+      - { identifier: in.gazette.central.w.1958-12-27.95984, file: 95984.pdf, md5: 149cc60e8fd1ef4a99a8f5b6d9b48bc1, size: 273444 }   # r.95, 12-12-1958
+      - { identifier: in.gazette.central.w.1959-12-12.90633, file: 90633.pdf, md5: 46a839209f80079fadcf27bfa742e596, size: 469276 }   # Army Rules amendments 1959
+      - { identifier: in.gazette.central.w.1960-10-22.88377, file: 88377.pdf, md5: 83928ad246754eaa82ef38e2dfb01c47, size: 491131 }   # S.R.O. 351/1960
+      - { identifier: in.gazette.central.w.1964-03-07.83271, file: 83271.pdf, md5: 95a16c6934b66e2cfa0ab54daa9655e7, size: 8718476 }  # 1964 issue (any r.187 amendment)
+      - { identifier: in.gazette.central.w.1964-03-14.83272, file: 83272.pdf, md5: 1c4593472dd7bd2f862f2864ad222b45, size: 105994 }   # 1964 issue (any r.187 amendment)
+      - { identifier: in.gazette.central.w.1964-03-21.83273, file: 83273.pdf, md5: ab3e28d6ef54202463ae02082c59b083, size: 439029 }   # 1964 issue (any r.187 amendment)
+      - { identifier: in.gazette.central.w.1964-03-30.83284, file: 83284.pdf, md5: da88aeb1d88a544faa49ae47adae36fa, size: 47852 }    # 1964 issue (any r.187 amendment)
+      - { identifier: in.gazette.central.w.1964-04-04.83285, file: 83285.pdf, md5: c461bcb5629e0750444bc74c0859a633, size: 236186 }   # 1964 issue (any r.187 amendment)
+      - { identifier: in.gazette.central.w.1967-01-07.73211, file: 73211.pdf, md5: b563f24104b7db4f7460a28d8eac78df, size: 270581 }   # Army Rules amendment, 1967
+      - { identifier: in.gazette.central.w.1967-12-16.75707, file: 75707.pdf, md5: fa551a7f1e5fb34697954af3b046172c, size: 217120 }   # Army Rules amendment, 1967
+      - { identifier: in.gazette.central.w.1970-01-17.63332, file: 63332.pdf, md5: 65222929bec3231ad4e4dda0c9965b40, size: 199340 }   # Army Rules amendment, 1970
+      - { identifier: in.gazette.central.w.1972-02-19.59085, file: 59085.pdf, md5: 02d1de61bf35abe65426114ecf55824b, size: 1278060 }  # Army (First Amendment) Rules 1972
     targets:
       - { doc_id: act-indian-army-1911, title: "Indian Army Act, 1911", status_hint: superseded }
       - { doc_id: book-manual-military-law, title: "Manual of Military Law (editions)", status_hint: superseded }

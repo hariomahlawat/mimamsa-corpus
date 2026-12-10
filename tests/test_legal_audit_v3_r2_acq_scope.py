@@ -28,7 +28,7 @@ def test_config_scopes_are_items_not_hosts():
     arch = cfg["sources"]["archive"]
     assert arch["allowed_hosts"] == ["archive.org"]          # no storage node, no wildcard
     scopes = arch["item_scopes"]
-    assert len(scopes) == 9
+    assert len(scopes) == 22                                 # 9 (R2-ACQ) + 13 (R2-ACQ2); exact set: test_legal_audit_v3_r2_acq2_scope.py
     for s in scopes:
         assert set(s) == {"identifier", "file", "md5", "size"}
         assert s["identifier"].startswith("in.gazette.central.w.19")

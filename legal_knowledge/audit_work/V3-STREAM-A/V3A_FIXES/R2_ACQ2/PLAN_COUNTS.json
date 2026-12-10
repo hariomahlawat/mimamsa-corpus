@@ -1,0 +1,9 @@
+{
+ "archive.org": 14,
+ "storage nodes (named live by the metadata API)": 26,
+ "egazette.gov.in": 98,
+ "total_max": 138,
+ "expected_bytes_documents": 25561540,
+ "store_cap_bytes": 1073741824,
+ "request_cap_per_store (acquire_r2.MAX_REQUESTS)": 150
+}
