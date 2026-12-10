@@ -38,14 +38,14 @@ class LoneSurrogates(unittest.TestCase):
         self.assertTrue(meta and SURR.search(meta[0]), "fixture must yield lone surrogates (the gate 2 crash input)")
         return data
 
-    def test_version_is_gate_3(self):
-        self.assertEqual(R.GATE_VERSION, "miml-release-gate-3")
+    def test_version_is_gate_4(self):   # gate 4 (owner approval 2026-12-10) supersedes gate 3
+        self.assertEqual(R.GATE_VERSION, "miml-release-gate-4")
 
     def test_metadata_with_lone_surrogates_scans_and_is_counted(self):
         self.put("originals/a.pdf", self.pdf(self.clean(0, 3) + "\x00" + self.clean(3, 6)))
         code, rep = self.gate()
         self.assertEqual(code, "PASS")
-        self.assertEqual(rep["gate_version"], "miml-release-gate-3")
+        self.assertEqual(rep["gate_version"], "miml-release-gate-4")
         self.assertEqual(rep["pdf"]["lone_surrogates_replaced"], 2)
         self.assertEqual(rep["pdf"]["lone_surrogate_units"], [{"unit": "originals/a.pdf#meta", "replaced": 2}])
         self.assertNotIn("internal_error", rep)
@@ -63,20 +63,21 @@ class LoneSurrogates(unittest.TestCase):
         self.assertIn(("originals/a.pdf#meta", "MANUAL_SHINGLE"), self.checks(rep))
         self.assertEqual(rep["pdf"]["lone_surrogates_replaced"], 2)
 
-    def test_surrogate_inside_a_word_splits_it_like_any_separator(self):
-        """Stated plainly: the tokenisers ([a-z0-9]+) treat U+FFFD, the raw lone surrogate and a space alike, so a
-        surrogate INSIDE a canary word splits that word and the 14-word canary has no clean 12-word window. Not caught,
-        exactly as the same split by a space (or by a NUL in a page text layer, which _clean makes a space)."""
+    def test_surrogate_inside_a_word_is_caught_by_the_deleted_form_unlike_a_space(self):
+        """Gate 3 did not catch this (the replaced form splits the word). Gate 4's deleted representation rejoins it.
+        The same split made by a genuine space is still not a manual window (a space is real text, never deleted)."""
         w = self.canary().split(" ")
         mid = w[7][: len(w[7]) // 2], w[7][len(w[7]) // 2:]
         self.put("originals/a.pdf", self.pdf(" ".join(w[:7] + [mid[0] + "\x00" + mid[1]] + w[8:])))
         code_nul, rep_nul = self.gate()
+        self.assertEqual(code_nul, "MIML_GATE_FAILED")
+        hit = [f for f in rep_nul["findings"] if (f["path"], f["check"]) == ("originals/a.pdf#meta", "MANUAL_SHINGLE")]
+        self.assertTrue(hit and all(f["representations"] == ["deleted"] for f in hit))
+        self.assertEqual(rep_nul["pdf"]["lone_surrogates_replaced"], 2)
         self.put("originals/a.pdf", with_utf16_title(T.make_pdf([self.clean()]), " ".join(w[:7] + [" ".join(mid)] + w[8:])))
         code_space, rep_space = self.gate()
-        self.assertEqual(code_nul, code_space)
-        self.assertEqual(self.checks(rep_nul), self.checks(rep_space))
-        self.assertNotIn(("originals/a.pdf#meta", "MANUAL_SHINGLE"), self.checks(rep_nul))
-        self.assertEqual(rep_nul["pdf"]["lone_surrogates_replaced"], 2)
+        self.assertEqual(code_space, "PASS")
+        self.assertEqual(rep_space["malformed_text"]["units_scanned_twice"], 0)
 
 
 @unittest.skipUnless(T.RUNTIME_OK, "the accepted MuPDF runtime is not installed")

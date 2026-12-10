@@ -97,7 +97,7 @@ The 22,450 break down as:
 - Metadata with lone surrogates passes, with counter 2 and the unit listed.
 - A clean PDF reports 0.
 - A 12-word shingle split by the NUL *between* words is still caught as `MANUAL_SHINGLE`.
-- A NUL *inside* a word behaves exactly like a space there; see section 3.
+- A NUL *inside* a word: not caught by gate 3; under gate 4 it is caught by the deleted form (test updated; see section 3a).
 - An internal exception gives UNVERIFIED with `internal_error`; with findings present it still gives FAIL; the CLI exit code is 2.
 
 **`app/kbuild/tests/test_r2_precheck_diagnosis.py`.**
@@ -118,14 +118,64 @@ The 22,450 break down as:
    - A lone surrogate, U+FFFD and any other non-ASCII-alphanumeric character are all word separators.
    - So replacing them changes no token and no line, and the findings equal what a tokeniser would give on the raw string if it could encode it.
    - Please check this claim.
-3. **Stated plainly: what is not caught.** A surrogate (here, a NUL) *inside* a word splits that word in two. A shingle that is only intact if the word is rejoined is **not** caught. `test_surrogate_inside_a_word_splits_it_like_any_separator` asserts this.
-   - This is the gate's existing behaviour for any separator inside a word: a space, any non-ASCII character, or a NUL in a page text layer (`_clean` turns `\x00` into a space).
-   - An optional strengthening, not implemented, is to also scan a variant with surrogates *deleted* and take the union of findings. That would only add findings. It would apply to the PDF path only, unless it were also extended to text units. Decide whether you want it.
+3. **What gate 3 did not catch (now closed by gate 4, section 3a).** A surrogate (here, a NUL) *inside* a word splits that word in two, so under gate 3 a shingle that is only intact if the word is rejoined is not caught. The owner approved the union scan on 2026-12-10, and gate 4 catches this case.
 4. **Internal errors.** `except Exception` around the scan loop, around `finish()` and around `discrepancy()` turns an error into a refusal; `KeyboardInterrupt` and `SystemExit` still propagate.
    - Findings already collected are reported. FAIL takes precedence over UNVERIFIED.
    - `internal_error` records only the exception type, the phase and the file being walked. The message could contain extracted text, so it is never recorded.
    - Before this change, the same exceptions crashed the build. Both outcomes fail closed. Nothing that previously refused now passes.
-5. **Version.** `GATE_VERSION` is now `miml-release-gate-3`. No spec, plan, index pin or committed expectation pins the gate version: it is recorded in the gate report and in `MIML_PRECHECK.json`, and the S4 and S8 records must match each other. No spec pin changed.
+5. **Version.** `GATE_VERSION` was `miml-release-gate-3` on `2127a5c5` and is `miml-release-gate-4` from branch `claude/v3-r2-gate4` onwards. No spec, plan, index pin or committed expectation pins the gate version: it is recorded in the gate report and in `MIML_PRECHECK.json`, and the S4 and S8 records must match each other. No spec pin changed.
+
+## 3a. For Codex: gate 4, the two-representation union rule (owner approval 2026-12-10)
+
+1. **Which units are scanned twice.** Every other unit is scanned once, exactly as in gate 3.
+   - A PDF stream (page text, annotation/form text or metadata, assembled as one text per stream) that contains a lone surrogate or U+FFFD.
+   - A text unit that is not binary and either is not valid UTF-8 or contains U+FFFD.
+     - Text units can carry the same malformation: invalid bytes, including an encoded lone surrogate (`ED A0 80`), decode to U+FFFD under `errors="replace"`.
+     - A top-level PDF's raw bytes, when the binary heuristic does not classify them as binary, also qualify. That costs an extra scan and changes no finding.
+2. **The two representations.**
+   - *Replaced*: the gate 3 text. For PDFs, lone surrogates become U+FFFD. For text units, the `errors="replace"` decode.
+   - *Deleted*: lone surrogates, invalid UTF-8 bytes and U+FFFD are all removed, and nothing else changes.
+     - Whitespace and real separators stay. So `word<space><malformed>word` becomes `word word`, still two words.
+     - Malformed characters are never line breaks, so line numbers are the same in both forms.
+3. **The checks run on both:** the 12-word residue (`MANUAL_SHINGLE`), the structural checks, the manual file-hash check on the representation's bytes, and the 9-word index.
+4. **The union.**
+   - Findings are de-duplicated on `(path, line, check, detail)`. A finding found in both forms is reported once, with `representations: ["deleted", "replaced"]`. Otherwise the list names the one form that found it.
+   - For the 9-gram check, the unit's run is the longer of the two forms (replaced wins a tie). A `MANUAL_PASSAGE_9GRAM` finding lists every form whose longest run reaches the threshold.
+   - Nothing found in the replaced form is ever dropped, so gate 4 can only add findings to gate 3.
+5. **Public-source subtraction.**
+   - Subtraction is not a scan-time step. It is built into both private artifacts at index build, per token window: the 12-word residue holds manual windows that occur in no public text, and the 9-word index holds manual grams minus public grams.
+   - **The rule implemented:** a window found in either representation is a finding if and only if that window is in the subtracted artifact.
+   - A public passage therefore stays subtracted in each form where its tokens equal the public text's tokens. In the deleted form a split public word is rejoined, so it matches the public text exactly and stays subtracted. In the replaced form the split pieces are not manual words at all.
+   - The rule can add a finding only for a window that the manual contains and no public text contains. That is a true manual-only window, so it cannot relax anything.
+   - **The stricter choice, flagged.** A looser alternative would be "a passage public in either form is exempt in both". That would need a scan-time public inventory, which the gate deliberately does not hold, and it could hide a manual-only window. It was not implemented.
+6. **Counters** in the new `malformed_text` report block:
+   - `units_scanned_twice`;
+   - `text_units_malformed`;
+   - `pdf_streams_malformed`;
+   - `findings_in_both`;
+   - `findings_only_in_replaced`;
+   - `findings_only_in_deleted`.
+
+   `pdf.lone_surrogates_replaced` and `pdf.lone_surrogate_units` are kept from gate 3.
+7. **Synthetic adverse tests** (`tests/test_miml_release_gate_gate4.py`). Each case below is now caught, or behaves as stated:
+
+   | Case | Result |
+   | --- | --- |
+   | Surrogate inside a word, splitting a 12-word shingle | caught, deleted form only |
+   | `word<space><surrogate>word` | caught once, in both forms; the words are not joined |
+   | Surrogate as the only separator | caught by the replaced form; the union never relaxes |
+   | Invalid UTF-8, or a genuine U+FFFD, inside a word in a text unit | caught, deleted form only |
+   | Invalid byte after a space | caught once, in both forms |
+   | A 50-word 9-gram passage split inside a word | fails by the deleted form only |
+   | Genuine separators (tab, NBSP, hyphen, em dash, double space) | caught exactly as before, scanned once |
+   | A word split by a real space | not rejoined, so it passes |
+   | Clean input | no `representations` field, all counters 0 |
+   | 9-gram SHORT/SENTENCE/PASSAGE classes on clean input | unchanged |
+   | A public passage split inside a word (PDF and text) or between words | still subtracted, so it passes |
+   | A manual-only passage in the same store (control) | still fails |
+
+8. **Scratch comparison** with the gate 3 code (`2127a5c5`) on synthetic trees without malformed characters (a clean tree, and a tree with 12-gram, 9-gram and separator findings): the reports are byte-identical apart from `gate_version` and the new `malformed_text` block.
+   - In the findings tree, a top-level test PDF's raw bytes were invalid UTF-8 and were scanned twice, with no change to any finding.
 
 ## 4. Results on this commit
 

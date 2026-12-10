@@ -26,6 +26,15 @@ U+FFFD before scanning (the ``errors="replace"`` convention of text units); the 
 separators, so findings equal those of the raw text. Counted in ``pdf.lone_surrogates_replaced`` with the affected
 units in ``pdf.lone_surrogate_units``. Any other exception inside the scan is a fail-closed refusal (UNVERIFIED, or
 FAIL when findings exist) with ``internal_error`` {type, phase, file} recorded, never an uncaught crash.
+
+Gate 4 (owner approval 2026-12-10): a unit with malformed characters -- a PDF stream containing lone surrogates or
+U+FFFD, or a text unit that is not valid UTF-8 or contains U+FFFD -- is scanned in TWO representations, malformed
+characters replaced by U+FFFD (exactly gate 3) and malformed characters (lone surrogates, invalid UTF-8 bytes, U+FFFD)
+deleted (a word split by one is rejoined); every check (12-word residue, 9-word
+index, structural, manual file hash) runs on both and the findings are the union, de-duplicated on (path, line,
+check, detail), each recording ``representations``. Public-source subtraction is unchanged: it is built into both
+private artifacts per token window, so a window is a finding in either form only if it is a manual window that is
+in no public text. Units without malformed characters are scanned once, exactly as gate 3. Counters: ``malformed_text``.
 Spec: legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_PRECHECK_DIAGNOSIS.md.
 
     python -I miml_release_gate.py --tree DIR [--root STORE] [--pin FILE] [--out REPORT.json]
@@ -53,8 +62,20 @@ import miml_leak_guard as G  # noqa: E402
 import miml_store  # noqa: E402
 import miml_surfaces  # noqa: E402
 
-GATE_VERSION = "miml-release-gate-3"   # R2-P4: PDF text layers scanned; 3: lone surrogates, internal errors refuse
+GATE_VERSION = "miml-release-gate-4"   # R2-P4: PDF text layers; 3: lone surrogates, internal errors refuse; 4: two forms
 _LONE_SURROGATE = re.compile("[\ud800-\udfff]")
+_MALFORMED = re.compile("[\ud800-\udfff\ufffd]")   # gate 4: lone surrogates and U+FFFD
+
+
+def _replaced(text: str) -> str:
+    """Gate 3 representation: each lone surrogate becomes U+FFFD (a word separator, like errors="replace")."""
+    return _LONE_SURROGATE.sub("\ufffd", text)
+
+
+def _deleted(text: str) -> str:
+    """Gate 4 second representation: lone surrogates and U+FFFD removed, so a word split by one is rejoined. Only the
+    malformed character is removed; adjacent genuine whitespace stays, so two separate words never join."""
+    return _MALFORMED.sub("", text)
 
 
 
@@ -395,17 +416,74 @@ class _Scanner:
                                 "no_text_layer_files", "annotation_units", "meta_units", "embedded_files",
                                 "encrypted_open_without_password", "lone_surrogates_replaced"), 0)
         self.surrogate_units: dict[str, int] = {}
+        # gate 4: units with malformed characters are scanned in two representations (owner approval 2026-12-10)
+        self.malformed = dict.fromkeys(("units_scanned_twice", "text_units_malformed", "pdf_streams_malformed",
+                                        "findings_in_both", "findings_only_in_replaced", "findings_only_in_deleted"), 0)
+
+    # ------------------------------------------------------------- gate 4: two representations, union of findings
+    def _union(self, replaced: list[dict], deleted: list[dict]) -> list[dict]:
+        """Findings of the U+FFFD-replaced and the malformed-deleted representation of ONE unit. A finding is the same
+        when (path, line, check, detail) are equal (same fingerprint id / same count); it is then reported once with
+        both representations. Nothing found in either representation is dropped."""
+        out: dict[tuple, dict] = {}
+        for rep, fs in (("replaced", replaced), ("deleted", deleted)):
+            for f in fs:
+                k = (f["path"], f["line"], f["check"], f["detail"])
+                if k in out:
+                    if rep not in out[k]["representations"]:
+                        out[k]["representations"].append(rep)
+                else:
+                    out[k] = {**f, "representations": [rep]}
+        for f in out.values():
+            reps = f["representations"]
+            reps.sort()
+            self.malformed["findings_in_both" if len(reps) == 2 else "findings_only_in_" + reps[0]] += 1
+        return list(out.values())
+
+    @staticmethod
+    def _best_run(rs: dict) -> dict | None:
+        """The 9-gram result of a twice-scanned unit: the representation with the longer longest run (replaced on a
+        tie), with both lengths kept so the caller can record which representations reach the threshold."""
+        got = {k: v for k, v in rs.items() if v}
+        if not got:
+            return None
+        rep = max(got, key=lambda k: (got[k]["longest_run"], k == "replaced"))
+        r = dict(got[rep])
+        r["longest_by_representation"] = {k: (v["longest_run"] if v else 0) for k, v in sorted(rs.items())}
+        return r
 
     # ------------------------------------------------------------- text units (unchanged checks)
     def raw(self, name: str, data: bytes, count_binary: bool = True) -> None:
         self.units += 1
-        self.findings += [f.__dict__ for f in G.scan_unit(name, data, fps=self.fps, key=self.key12, n=self.n12,
-                                                          manual_hashes=self.manual_hashes,
-                                                          unscanned=self.unscanned if count_binary else None)]
-        if not miml_surfaces.is_binary(data):
+        found = [f.__dict__ for f in G.scan_unit(name, data, fps=self.fps, key=self.key12, n=self.n12,
+                                                 manual_hashes=self.manual_hashes,
+                                                 unscanned=self.unscanned if count_binary else None)]
+        if miml_surfaces.is_binary(data):
+            self.findings += found
+            return
+        deleted = None
+        try:          # valid UTF-8 without U+FFFD (no lone surrogate possible): scanned once, exactly as gate 3
+            malformed = "\ufffd" in data.decode("utf-8")
+        except UnicodeDecodeError:
+            malformed = True
+        if malformed:
+            deleted = data.decode("utf-8", errors="ignore").replace("\ufffd", "").encode("utf-8")
+        if deleted is None:
+            self.findings += found
             r = D.scan_text(name, data.decode("utf-8", errors="replace"), self.grams, self.key9)
             if r:
                 self.runs.append(r)
+            return
+        # gate 4: malformed UTF-8 (incl. encoded lone surrogates) or U+FFFD: also scan with them deleted
+        self.malformed["text_units_malformed"] += 1
+        self.malformed["units_scanned_twice"] += 1
+        found_d = [f.__dict__ for f in G.scan_unit(name, deleted, fps=self.fps, key=self.key12, n=self.n12,
+                                                   manual_hashes=self.manual_hashes, unscanned=None)]
+        self.findings += self._union(found, found_d)
+        r = self._best_run({"replaced": D.scan_text(name, data.decode("utf-8", errors="replace"), self.grams, self.key9),
+                            "deleted": D.scan_text(name, deleted.decode("utf-8"), self.grams, self.key9)})
+        if r:
+            self.runs.append(r)
 
     def unit(self, name: str, data: bytes, depth: int) -> None:
         k = pdf_kind(name, data[:8192])
@@ -476,7 +554,7 @@ class _Scanner:
         self.c["encrypted_open_without_password"] += res["encrypted_open_without_password"]
         streams: dict[str, list] = {"text": [], "annot": [], "meta": []}
         for suffix, stream, text in res["segments"]:
-            text, k = _LONE_SURROGATE.subn("�", text)   # gate 3: never an encode crash; still separators
+            k = len(_LONE_SURROGATE.findall(text))   # gate 3: counted; stream() scans the replaced (and gate 4: deleted) form
             if k:
                 self.c["lone_surrogates_replaced"] += k
                 self.surrogate_units[unit + suffix] = self.surrogate_units.get(unit + suffix, 0) + k
@@ -488,7 +566,8 @@ class _Scanner:
         for stream, segs in streams.items():
             shingle |= self.stream(unit, stream, segs)
         if shingle:
-            self.pdf_fp[unit] = set().union(*(self.matched(t) for segs in streams.values() for _, t in segs))
+            self.pdf_fp[unit] = set().union(*(self.matched(_replaced(t)) | self.matched(_deleted(t))
+                                              for segs in streams.values() for _, t in segs))
         for suffix, edata in res["embedded"]:
             self.c["embedded_files"] += 1
             for n2, d2 in miml_surfaces.expand(unit + suffix, edata, 0, self.unscanned):
@@ -499,31 +578,41 @@ class _Scanner:
         page break; findings are mapped back to the unit (page) and line they start in."""
         lines, owners = [], []
         for uid, text in segs:
-            for i, ln in enumerate(text.splitlines(), 1):
+            for i, ln in enumerate(text.splitlines(), 1):   # lone surrogates are never line breaks: same lines in both forms
                 lines.append(ln)
                 owners.append((uid, i))
         if not lines:
             return False
-        text, sname = "\n".join(lines), f"{unit}#{stream}"
+        raw, sname = "\n".join(lines), f"{unit}#{stream}"
 
         def where(line: int) -> tuple[str, int]:
             return owners[line - 1] if 1 <= line <= len(owners) else (sname, line)
 
-        found = False
-        for f in G.scan_unit(sname, text.encode("utf-8"), fps=self.fps, key=self.key12, n=self.n12,
-                             manual_hashes=self.manual_hashes, unscanned=None):
-            uid, ln = where(f.line)
-            self.findings.append({"path": uid, "line": ln, "check": f.check, "detail": f.detail})
-            found |= f.check == "MANUAL_SHINGLE"
-        r = D.scan_text(sname, text, self.grams, self.key9)
+        def scan(text: str) -> tuple[list[dict], dict | None]:
+            fs = [{"path": uid, "line": ln, "check": f.check, "detail": f.detail}
+                  for f in G.scan_unit(sname, text.encode("utf-8"), fps=self.fps, key=self.key12, n=self.n12,
+                                       manual_hashes=self.manual_hashes, unscanned=None)
+                  for uid, ln in (where(f.line),)]
+            r = D.scan_text(sname, text, self.grams, self.key9)
+            if r:
+                toks, tl = G._tokens_with_lines(text)
+                pos = [i for i in range(len(toks) - D.N + 1) if D.gram_key(self.key9, toks, i) in self.grams]
+                s, e = max(D.runs(pos), key=lambda x: x[1] - x[0])
+                a, b = where(tl[s])[0], where(tl[e - 1])[0]
+                r["path"] = a if a == b else f"{a}..{b[len(unit):]}"
+            return fs, r
+
+        fs, r = scan(_replaced(raw))
+        if _MALFORMED.search(raw):               # gate 4: also the deleted representation; union of findings
+            self.malformed["pdf_streams_malformed"] += 1
+            self.malformed["units_scanned_twice"] += 1
+            fs_d, r_d = scan(_deleted(raw))
+            fs = self._union(fs, fs_d)
+            r = self._best_run({"replaced": r, "deleted": r_d})
+        self.findings += fs
         if r:
-            toks, tl = G._tokens_with_lines(text)
-            pos = [i for i in range(len(toks) - D.N + 1) if D.gram_key(self.key9, toks, i) in self.grams]
-            s, e = max(D.runs(pos), key=lambda x: x[1] - x[0])
-            a, b = where(tl[s])[0], where(tl[e - 1])[0]
-            r["path"] = a if a == b else f"{a}..{b[len(unit):]}"
             self.runs.append(r)
-        return found
+        return any(f["check"] == "MANUAL_SHINGLE" for f in fs)
 
     def matched(self, text: str) -> set:
         toks, _ = G._tokens_with_lines(text)
@@ -666,8 +755,13 @@ def run_gate(tree: Path, *, store_root=None, pin=None, fail_at: int = D.FAIL_AT,
     findings, runs, unscanned = sc.findings, sc.runs, sc.unscanned
     failing9 = [r for r in runs if r["longest_run"] >= fail_at]
     for r in failing9:
-        findings.append({"path": r["path"], "line": 0, "check": "MANUAL_PASSAGE_9GRAM",
-                         "detail": f"run of {r['longest_run']} words (hashes {','.join(r['run_hashes'][:3])})"})
+        f9 = {"path": r["path"], "line": 0, "check": "MANUAL_PASSAGE_9GRAM",
+              "detail": f"run of {r['longest_run']} words (hashes {','.join(r['run_hashes'][:3])})"}
+        if "longest_by_representation" in r:    # gate 4: a twice-scanned unit; which forms reach the threshold
+            reps = sorted(k for k, v in r["longest_by_representation"].items() if v >= fail_at)
+            f9["representations"] = reps
+            sc.malformed["findings_in_both" if len(reps) == 2 else "findings_only_in_" + reps[0]] += 1
+        findings.append(f9)
     failures = sorted(sc.failures, key=lambda f: (f["unit"], f["reason"]))
     pdf = {"runtime": sc.runtime, "accepted_runtimes": sorted(list(r) for r in ACCEPTED_MUPDF), **sc.c,
            "failures": failures,
@@ -682,6 +776,7 @@ def run_gate(tree: Path, *, store_root=None, pin=None, fail_at: int = D.FAIL_AT,
         st["gate_process_peak_rss_bytes"] = _peak_rss()
         pdf["measured"] = st
     report.update({"files": len(files), "units_scanned": sc.units, "unscanned": unscanned,
+                   "malformed_text": dict(sc.malformed),
                    "binary_types": {k[len("binary"):]: v for k, v in sorted(unscanned.items()) if k.startswith("binary")},
                    "pdf": pdf,
                    "findings": sorted(findings, key=lambda f: (f["path"], f["line"], f["check"])),
