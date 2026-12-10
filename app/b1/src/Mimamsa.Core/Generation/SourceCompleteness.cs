@@ -5,8 +5,13 @@
 //   - nothing about the whole work is inferred from it (candidate outcomes are withheld; research assessments that rest
 //     on it are INSUFFICIENT_INFORMATION; absence of a record in it is never evidence);
 //   - search snippets, citations and exports carry the incompleteness label.
-// NOT_CHECKED and COMPLETE are not proof of completeness (COMPLETE is byte completeness against a carrier, never legal
-// completeness); they keep the existing behaviour. A complete copy of the same work is never merged into an incomplete
+// NOT_CHECKED and COMPLETE are not proof of legal completeness (COMPLETE is byte completeness against a carrier).
+// R2-B1 (owner decision B8, 2026-12-10): "Sources of undetermined or unchecked completeness shall remain discovery-only
+// unless their completeness is established." Completeness is established only when every completeness signal recorded
+// for the copy says COMPLETE (v1 source_copy.completeness and, for a C16-governed copy, its identity's
+// representation.completeness) and the source_integrity axis is not damaged. NOT_CHECKED, a missing value and the
+// classifier's UNDETERMINED (which never reaches a record: such copies keep NOT_CHECKED) are therefore discovery-only
+// as well, with their own refusal and notices (DocumentRecord.DiscoveryOnly). A complete copy of the same work is never merged into an incomplete
 // one: it can only be named through a separately identified copy link (CopyLink below) and does not lend the incomplete
 // copy any quotability.
 using System.Text.Json.Nodes;
@@ -23,6 +28,17 @@ public static class SourceCompleteness
     public const string RefusalOcr = "OCR_TEXT";
     /// V3A-02: the derived text is not bound to the derivative its effective G06 receipt verified (DocumentRecord.DerivativeBound).
     public const string RefusalUnbound = "TEXT_NOT_BOUND";
+    /// R2-B1 (owner decision B1): the permission signals recorded for the copy disagree, or one that must exist is missing
+    /// or unknown (v1 derived_text quoting_permitted vs the C16 identity's research_eligibility and bound derivative).
+    public const string RefusalConflict = "QUOTE_PERMISSION_CONFLICT";
+    /// R2-B1 (owner decision B8): completeness is not established (NOT_CHECKED, missing, undetermined or unknown).
+    public const string RefusalNotEstablished = "SOURCE_COMPLETENESS_NOT_ESTABLISHED";
+    /// The fixed precedence of DocumentRecord.QuoteRefusal (first applicable reason wins).
+    public static readonly IReadOnlyList<string> RefusalOrder = [RefusalIncomplete, RefusalUnbound, RefusalOcr, RefusalConflict, RefusalNotEstablished];
+    /// DocumentRecord.IdentityQuoting values for a C16-governed copy (null: no identity signal exists for the copy).
+    public const string IdentityPermitted = "PERMITTED";
+    public const string IdentityNotPermitted = "NOT_PERMITTED";
+    public const string IdentityUnknown = "UNKNOWN";
 
     public const string Notice = "This copy is incomplete as received from its source (for example truncated). It is shown for discovery only: " +
         "do not quote it, and do not infer from it what the whole document says or decides. Missing pages are not evidence that anything was or was not decided.";
@@ -31,6 +47,14 @@ public static class SourceCompleteness
     public const string OutcomesWithheld = "Candidate outcomes are withheld: the held copy is incomplete at source, so its disposition cannot be inferred from it.";
     public const string InferenceBasis = "Evidence from a copy incomplete at source: discovery only, not a basis for any finding about the whole work.";
     public const string OcrQuoteNotice = "This text includes OCR: quote from the original page.";
+    public const string ConflictQuoteNotice = "The quotation permissions recorded for this text disagree or are incomplete: it is not offered as a quotation " +
+        "until they are reconciled; quote from the original page.";
+    public const string NotEstablishedNotice = "The completeness of this copy has not been established (it was not checked or could not be determined). " +
+        "It is shown for discovery only: do not quote it, and do not infer from it what the whole document says or decides.";
+    public const string NotEstablishedQuoteNotice = "The completeness of this copy has not been established: its text is for discovery only and is not offered as a quotation.";
+    public const string NotEstablishedCitationQualifier = " [completeness of held copy not established: discovery only]";
+    public const string NotEstablishedOutcomesWithheld = "Candidate outcomes are withheld: the completeness of the held copy has not been established, so its disposition cannot be inferred from it.";
+    public const string NotEstablishedInferenceBasis = "Evidence from a copy whose completeness has not been established: discovery only, not a basis for any finding about the whole work.";
     public const string UnboundQuoteNotice = "This text is not bound to the derivative its admission receipt verified: it is not offered as a quotation; quote from the original page.";
 
     static readonly HashSet<string> KnownNotIncomplete = new(StringComparer.Ordinal) { "COMPLETE", "NOT_CHECKED" };
@@ -41,6 +65,13 @@ public static class SourceCompleteness
         (completeness is not null && !KnownNotIncomplete.Contains(completeness))
         || (sourceIntegrity is not null && DamagedIntegrity.Contains(sourceIntegrity));
 
+    /// R2-B1 (B8): completeness is established only when every completeness signal that exists says COMPLETE and none
+    /// says the copy is damaged. `identityCompleteness` is null when no C16 identity signal was attached; it is then
+    /// required (and its absence fails closed) whenever `identityRequired`.
+    public static bool IsEstablished(string? completeness, string? sourceIntegrity, string? identityCompleteness, bool identityRequired) =>
+        !IsIncomplete(completeness, sourceIntegrity) && completeness == "COMPLETE"
+        && (identityCompleteness is null ? !identityRequired : identityCompleteness == "COMPLETE");
+
     public static string? IntegrityValue(JsonObject statusAxes) =>
         statusAxes["source_integrity"]?["value"] is JsonValue v && v.TryGetValue<string>(out var s) ? s : null;
 
@@ -48,10 +79,20 @@ public static class SourceCompleteness
         d.SourceIncomplete ? IncompleteState : d.Completeness == "COMPLETE" ? CompleteCarrierState : NotCheckedState;
 
     /// Citation text for a page of `d`, qualified when the held copy is incomplete (the same text in API, Studio and export).
-    public static string Qualify(string citation, DocumentRecord d) => d.SourceIncomplete ? citation + CitationQualifier : citation;
+    /// R2-B1: a copy whose completeness is not established carries its own qualifier.
+    public static string Qualify(string citation, DocumentRecord d) =>
+        d.SourceIncomplete ? citation + CitationQualifier : d.DiscoveryOnly ? citation + NotEstablishedCitationQualifier : citation;
+
+    /// The discovery-only notice for `d` (incomplete at source, or completeness not established), or null.
+    public static string? DiscoveryNotice(DocumentRecord d) => d.SourceIncomplete ? Notice : d.DiscoveryOnly ? NotEstablishedNotice : null;
+
+    /// The outcomes-withheld notice for `d`, or null when whole-work inference is permitted.
+    public static string? OutcomesWithheldNotice(DocumentRecord d) =>
+        d.SourceIncomplete ? OutcomesWithheld : d.DiscoveryOnly ? NotEstablishedOutcomesWithheld : null;
 
     public static string? QuoteRefusalNotice(DocumentRecord d) =>
-        d.QuoteRefusal switch { RefusalIncomplete => QuoteNotice, RefusalUnbound => UnboundQuoteNotice, RefusalOcr => OcrQuoteNotice, _ => null };
+        d.QuoteRefusal switch { RefusalIncomplete => QuoteNotice, RefusalUnbound => UnboundQuoteNotice, RefusalOcr => OcrQuoteNotice,
+                                RefusalConflict => ConflictQuoteNotice, RefusalNotEstablished => NotEstablishedQuoteNotice, _ => null };
 }
 
 /// A separately identified link from a copy incomplete at source to a complete copy of the same work (copy_link.schema.json,

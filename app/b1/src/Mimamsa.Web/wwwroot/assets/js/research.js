@@ -230,7 +230,8 @@ function renderResults() {
       h("div.rgroup-meta", h("span", typeLabel(d.type)), d.language === "hi" ? h("span", { lang: "en" }, "Hindi text") : null, h("span", d.court || d.issuer || "Issuer not recorded"), d.issue_date ? h("span", fmtDate(d.issue_date)) : null,
         d.neutral_citation ? h("span.mono", d.neutral_citation) : null, (d.case_numbers || []).slice(0, 2).map((c) => h("span.mono", c)), d.number && !d.neutral_citation ? h("span", d.number) : null,
         d.candidate_outcomes ? h("span", candidateChip("Candidate outcomes are automated and not verified"), " outcomes") : null,
-        incompleteSource(d) ? h("span.chip.chip-warning", { title: d.source_completeness.notice, "data-source-completeness": "INCOMPLETE_AT_SOURCE" }, "Incomplete at source: discovery only") : null),
+        incompleteSource(d) ? h("span.chip.chip-warning", { title: d.source_completeness.notice, "data-source-completeness": "INCOMPLETE_AT_SOURCE" }, "Incomplete at source: discovery only")
+          : notEstablishedSource(d) ? h("span.chip.chip-warning", { title: d.source_completeness.notice, "data-source-completeness": "NOT_ESTABLISHED" }, "Completeness not established: discovery only") : null),
       h("details.rgroup-prov", h("summary", { "aria-label": "Provenance" }, `${host(d.source_url)} · copy ${short(d.copy_sha256)} · ${statusLabel(d.corpus_status)}`),
         h("div", h("span", `Source ${host(d.source_url)}`), h("span.mono", `copy ${short(d.copy_sha256)}`),
           h("span", `retrieved ${fmtDate(d.retrieved_at) || "not recorded"}`), h("span", `corpus status: ${d.corpus_status} (display only)`))),
@@ -513,6 +514,10 @@ function docHeader(d, tab) {
         h("span", "A complete copy of the same work is held: "), h("strong", c.title || c.doc_id), " ", h("span.mono", `copy ${c.copy}`), " ",
         h("button.btn.btn-small", { type: "button", title: c.label, onclick: () => openDocument({ docId: c.doc_id, page: 1, copy: null }, { newTab: true }) }, "Open complete copy"),
         h("div.muted", c.label)))));
+  } else if (notEstablishedSource(d)) {
+    // R2-B1 (B8): completeness not established: discovery only, with the server's notice
+    add(head, h("div.notice", { role: "note", "data-source-completeness": "NOT_ESTABLISHED" }, chip("warning", "Completeness not established: discovery only"),
+      " ", d.source_completeness.notice || "The completeness of this copy has not been established. Do not quote it or infer from it what the whole document decides."));
   }
   if (d.outcomes_withheld && !(tab.copy && tab.copy !== d.copy.sha256)) add(head, h("div.notice", { role: "note" }, chip("warning", "Outcomes withheld"), " ", d.outcomes_withheld_notice));
   if (d.outcomes?.length && !(tab.copy && tab.copy !== d.copy.sha256)) {
@@ -528,6 +533,11 @@ function docHeader(d, tab) {
     add(head, strip);
   }
   return head;
+}
+
+/** R2-B1 (B8): discovery-only because completeness is not established (server projection only; absent = not this case). */
+function notEstablishedSource(d) {
+  return !incompleteSource(d) && d?.source_completeness?.use === "DISCOVERY_ONLY";
 }
 
 /** V3A-03: the copy is incomplete at source (server projection; the raw completeness field is only a fallback). */
@@ -662,15 +672,19 @@ async function showText(tab, vw) {
   const box = h("article.textview", { "aria-label": "Extracted text with page markers" });
   add(vw, box);
   // V3A-03: text selected from a copy incomplete at source leaves the page labelled as discovery text, not a quotation
-  if (incompleteSource(tab.doc)) box.addEventListener("copy", (e) => {
+  // R2-B1 (B8): the same for a copy whose completeness is not established
+  if (incompleteSource(tab.doc) || notEstablishedSource(tab.doc)) box.addEventListener("copy", (e) => {
     const sel = String(window.getSelection() || "");
     if (!sel || !e.clipboardData) return;
     e.preventDefault();
-    e.clipboardData.setData("text/plain", `${sel}\n[Copied from ${tab.doc.title || tab.docId}: held copy incomplete at source; discovery only, not a quotation]`);
+    const why = incompleteSource(tab.doc) ? "held copy incomplete at source" : "completeness of held copy not established";
+    e.clipboardData.setData("text/plain", `${sel}\n[Copied from ${tab.doc.title || tab.docId}: ${why}; discovery only, not a quotation]`);
   });
   const from = Math.max(1, tab.page - 2), to = Math.min(tab.doc.copy.page_count, tab.page + 12);
   add(box, h("p.muted", { style: "font-family:var(--font-ui);font-size:13px" }, "Extracted text (automated, not verified). Page markers are physical pages of the original. ",
     quotableText(tab.doc) ? "" : incompleteSource(tab.doc) ? "This copy is incomplete at source: its text is for discovery only and is not offered as a quotation."
+      : tab.doc.source_completeness?.quote_refusal === "QUOTE_PERMISSION_CONFLICT" ? "The quotation permissions recorded for this text disagree or are incomplete: it is not offered as a quotation; quote from the original page."
+      : tab.doc.source_completeness?.quote_refusal === "SOURCE_COMPLETENESS_NOT_ESTABLISHED" ? "The completeness of this copy has not been established: its text is for discovery only and is not offered as a quotation."
       : tab.doc.source_completeness?.quote_refusal === "TEXT_NOT_BOUND" || (tab.doc.quoting_permitted === true && !quotableText(tab.doc)) ? "This text is not bound to the derivative its admission receipt verified: for search only; quote from the original page."
       : "This text includes OCR: for search only; quote from the original page."));
   const rel = tab.doc.text_reliability;

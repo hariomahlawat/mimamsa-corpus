@@ -159,6 +159,11 @@ public class C16V3a02G06BindingTests
             DocId = "x", DocType = "judgment", CopySha = new string('a', 64), Provenance = new JsonObject(), StatusAxes = new JsonObject(),
             Restriction = new JsonObject(), FieldOrigin = new JsonObject(),
             DerivativeId = "x@p/1", DerivativeTextSha = new string('b', 64), DerivativeQuotingPermitted = producerFlag, TextBinding = binding,
+            // R2-B1: completeness established and, for a G06-bound copy, identity signals that permit, so only the binding
+            // and the producer flag decide here (R2B1QuotationGateTests covers the new signals)
+            Completeness = "COMPLETE",
+            IdentityQuoting = binding == "G06_BOUND" ? SourceCompleteness.IdentityPermitted : null,
+            IdentityCompleteness = binding == "G06_BOUND" ? "COMPLETE" : null,
         };
         Assert.Equal(quotable, d.QuotableText);
         var proj = JsonSerializer.SerializeToNode(Api.DerivativeProjection(d))!;

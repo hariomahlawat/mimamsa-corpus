@@ -54,7 +54,7 @@ public static partial class Api
                 .OrderBy(d => d.DocType).ThenBy(d => d.Title, StringComparer.OrdinalIgnoreCase)
                 .Select(d => new { doc_id = d.DocId, title = d.Title, type = d.DocType, number = d.Number, issue_date = d.IssueDate, corpus_status = d.CorpusStatus,
                                    language = d.Language, page_count = d.PageCount, text_reliability = d.TextAssessment?.Reliability,
-                                   source_incomplete = d.SourceIncomplete });
+                                   source_incomplete = d.SourceIncomplete, discovery_only = d.DiscoveryOnly });
             var rel = s.Generation.Relations;
             return Json(new
             {

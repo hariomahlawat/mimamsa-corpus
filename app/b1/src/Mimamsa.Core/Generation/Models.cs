@@ -114,20 +114,43 @@ public sealed class DocumentRecord
     public bool DerivativeBound => DerivativeTextSha is null || TextBinding is "G06_BOUND" or "NOT_C16_GOVERNED";
     /// V3A-03: the copy is known to be incomplete or damaged at source (SourceCompleteness.IsIncomplete).
     public bool SourceIncomplete => SourceCompleteness.IsIncomplete(Completeness, SourceCompleteness.IntegrityValue(StatusAxes));
-    /// The serving decision (V3A-02 + V3A-03, fail closed): text may be offered as a quotation only when the derivative
-    /// permits it AND the copy is not known to be incomplete at source AND the derivative is bound. Every surface
-    /// (snippet, detail, citation, export, graph, API) reads this.
-    public bool QuotingPermitted => DerivativeQuotingPermitted && !SourceIncomplete && DerivativeBound;
+    /// R2-B1 (B1): the C16 identity's quotation permission for this copy (GenerationStore.IdentitySignals): PERMITTED only
+    /// when its research_eligibility AND its declared derivative equal to the bound text both permit quoting;
+    /// NOT_PERMITTED; UNKNOWN (identity missing, duplicated, unverified, or naming no such derivative). Null: no C16
+    /// identity governs the copy.
+    public string? IdentityQuoting { get; set; }
+    /// R2-B1 (B8): the C16 identity's representation.completeness (UNKNOWN when it cannot be read); null: no identity.
+    public string? IdentityCompleteness { get; set; }
+    /// A G06-bound copy is C16-governed, so its identity signals must exist (fail closed when they were not attached).
+    bool IdentityRequired => TextBinding == "G06_BOUND" || IdentityQuoting is not null || IdentityCompleteness is not null;
+    /// R2-B1 (B1): the identity signal, where one must exist, affirmatively permits quotation.
+    bool IdentityPermitsQuoting => !IdentityRequired || IdentityQuoting == SourceCompleteness.IdentityPermitted;
+    /// R2-B1 (B1): the v1 derivative flag permits quotation but the identity signal does not (it denies, is missing or is
+    /// unknown). Uncertainty never confers permission. (When the v1 flag already refuses, the reason stays OCR_TEXT.)
+    public bool QuotePermissionConflict => DerivativeQuotingPermitted && !IdentityPermitsQuoting;
+    /// R2-B1 (B8): completeness is established (SourceCompleteness.IsEstablished over every completeness signal).
+    public bool CompletenessEstablished => SourceCompleteness.IsEstablished(Completeness, SourceCompleteness.IntegrityValue(StatusAxes),
+        IdentityCompleteness, IdentityRequired);
+    /// V3A-03 + R2-B1 (B8): the copy is served for discovery only: incomplete at source, or completeness not established.
+    public bool DiscoveryOnly => SourceIncomplete || !CompletenessEstablished;
+    /// The serving decision (V3A-02 + V3A-03 + R2-B1, fail closed): text may be offered as a quotation only when every
+    /// permission signal that exists permits it (the derivative flag AND, for a C16 copy, the identity) AND the copy is
+    /// not discovery-only (incomplete at source, or completeness not established) AND the derivative is bound. Every
+    /// surface (snippet, detail, citation, export, graph, API) reads this.
+    public bool QuotingPermitted => DerivativeQuotingPermitted && IdentityPermitsQuoting && !DiscoveryOnly && DerivativeBound;
     /// V3A-02 name for the same single quotation gate.
     public bool QuotableText => QuotingPermitted;
     /// Whole-work inference (disposition, absence of a provision or record) may rest on this copy only when it is not
-    /// known to be incomplete. Discovery (search, navigation) is unaffected.
-    public bool WholeWorkInferencePermitted => !SourceIncomplete;
-    /// Why quotation is refused (SourceCompleteness.RefusalIncomplete, RefusalUnbound or RefusalOcr), or null when it is
-    /// permitted. Non-null exactly when QuotingPermitted is false.
+    /// discovery-only. Discovery (search, navigation) is unaffected.
+    public bool WholeWorkInferencePermitted => !DiscoveryOnly;
+    /// Why quotation is refused, or null when it is permitted. Non-null exactly when QuotingPermitted is false. Fixed
+    /// precedence (SourceCompleteness.RefusalOrder): SOURCE_INCOMPLETE, TEXT_NOT_BOUND, OCR_TEXT,
+    /// QUOTE_PERMISSION_CONFLICT, SOURCE_COMPLETENESS_NOT_ESTABLISHED.
     public string? QuoteRefusal => SourceIncomplete ? SourceCompleteness.RefusalIncomplete
         : !DerivativeBound ? SourceCompleteness.RefusalUnbound
-        : !DerivativeQuotingPermitted ? SourceCompleteness.RefusalOcr : null;
+        : !DerivativeQuotingPermitted ? SourceCompleteness.RefusalOcr
+        : QuotePermissionConflict ? SourceCompleteness.RefusalConflict
+        : !CompletenessEstablished ? SourceCompleteness.RefusalNotEstablished : null;
     /// Verified copy links from this incomplete copy to complete copies of the same work (never merged; never quotable here).
     public List<CopyLink> CompleteCopies { get; } = new();
     public Dictionary<int, PageText> Pages { get; } = new();
