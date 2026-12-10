@@ -19,6 +19,11 @@ Inputs, all read-only and offline:
   * the eligibility rule and registers of ``miml_public_eligibility`` (one rule for corpus admission and for the
     public comparison set).
 
+Reads (G4): a document whose doc_id or corpus path is on the restricted register is decided without reading any blob;
+an ineligible or unresolved document without an inventory row is decided from its metadata record without reading its
+text (listed under ``decided_without_text``). Every other needed blob must be held locally and match the tree, or the
+result is UNVERIFIED. No document is skipped.
+
 Scope: corpus document texts ``data/text/<doc_id>.txt``. An inventory row is a corpus-text row when its recorded
 path ends ``/text/<doc_id>.txt``; other rows (sections, OCR overlays, acquired non-corpus bodies) are counted under
 ``not_in_scope``.
@@ -156,29 +161,25 @@ def reconcile(*, revision: str, repo: Path, cache: Path, extra: list[Path], stor
             out["inventory_source"] = "PINNED_INDEX_MANIFESTS"
         out["index_pins"] = pins
         out["public_inventory_sha256"] = P.inventory_sha256(inv) if not fails else None
+        rows: dict[str, set[str]] = {}
+        not_in_scope = 0
+        for cls, rec, sha in inv:
+            m = ROW_DOC_RE.search(rec)
+            if m:
+                rows.setdefault(m.group(1), set()).add(sha.lower())
+            else:
+                not_in_scope += 1
         admission = E.admission_records({p: rev.read(p) for p in rev.paths("data/") if E.MANIFEST_RE.match(p)})
         docs: dict[str, tuple] = {}
-        for tp in rev.paths("data/text/"):
-            if not tp.endswith(".txt") or "/" in tp[len("data/text/"):]:
-                continue
-            doc = tp[len("data/text/"):-4]
-            tb = rev.read(tp)
-            mb = rev.read(f"data/meta/{doc}.json")
-            meta = json.loads(mb.decode("utf-8")) if mb is not None else None
-            ts = hashlib.sha256(tb).hexdigest()
-            docs[doc] = (ts, E.eligibility(meta, ts, basis, admission.get(doc), doc_id=doc))
+        text_not_read: dict[str, list[str]] = {}
+        for doc, tp in corpus_texts(rev):
+            ts, verdict, _tb, _meta = decide(rev, doc, tp, basis, admission, need_text=doc in rows)
+            docs[doc] = (ts, verdict)
+            if ts is None:
+                text_not_read.setdefault(verdict[1], []).append(doc)
     except Unverified as exc:
         out.update(result="UNVERIFIED", code=exc.code, message=exc.message)
         return out
-
-    rows: dict[str, set[str]] = {}
-    not_in_scope = 0
-    for cls, rec, sha in inv:
-        m = ROW_DOC_RE.search(rec)
-        if m:
-            rows.setdefault(m.group(1), set()).add(sha.lower())
-        else:
-            not_in_scope += 1
     eligible = {d for d, (_, (ok, _r)) in docs.items() if ok}
     missing = sorted(d for d in eligible if d not in rows)
     stale = sorted(d for d in eligible if d in rows and docs[d][0] not in rows[d])
@@ -207,8 +208,34 @@ def reconcile(*, revision: str, repo: Path, cache: Path, extra: list[Path], stor
                    "ineligible": {k: len(v) for k, v in ineligible.items()},
                    "unresolved": {k: len(v) for k, v in unresolved.items()}},
         "missing": missing, "stale": stale, "obsolete": obsolete, "restricted": restricted,
-        "restricted_in_inventory": restricted_in_inv, "ineligible": ineligible, "unresolved": unresolved})
+        "restricted_in_inventory": restricted_in_inv, "ineligible": ineligible, "unresolved": unresolved,
+        "decided_without_text": {k: sorted(v) for k, v in sorted(text_not_read.items())}})
+    out["counts"]["decided_without_text"] = sum(len(v) for v in text_not_read.values())
     return out
+
+
+def corpus_texts(rev: "Revision"):
+    for tp in rev.paths("data/text/"):
+        if tp.endswith(".txt") and "/" not in tp[len("data/text/"):]:
+            yield tp[len("data/text/"):-4], tp
+
+
+def decide(rev: "Revision", doc: str, tp: str, basis: dict, admission: dict, *, need_text: bool):
+    """Eligibility of one corpus text, reading no more blobs than the decision needs (G4, 2026-12-10):
+    a doc_id or corpus path on the restricted register is decided with no read; otherwise the metadata record is read,
+    and the text is read only when the document is eligible by its metadata (its text sha256 must be known for
+    missing/stale and is re-checked against the register) or when the inventory holds a row for it. A blob that is
+    needed but not held locally is UNVERIFIED (never skipped). Returns (text sha256 or None, verdict, text, meta)."""
+    if E.is_restricted(doc, None, None, basis):
+        return None, (False, "restricted_register"), None, None
+    mb = rev.read(f"data/meta/{doc}.json")
+    meta = json.loads(mb.decode("utf-8")) if mb is not None else None
+    verdict = E.eligibility(meta, None, basis, admission.get(doc), doc_id=doc)
+    if verdict[0] is not True and not need_text:
+        return None, verdict, None, meta
+    tb = rev.read(tp)
+    ts = hashlib.sha256(tb).hexdigest()
+    return ts, E.eligibility(meta, ts, basis, admission.get(doc), doc_id=doc), tb, meta
 
 
 def eligible_texts(*, revision: str, repo: Path, cache: Path, extra: list[Path], repo_id: str = DEFAULT_REPO_ID):
@@ -217,14 +244,9 @@ def eligible_texts(*, revision: str, repo: Path, cache: Path, extra: list[Path],
     basis = E.load_basis(repo)
     rev = Revision(cache, revision, repo_id, extra)
     admission = E.admission_records({p: rev.read(p) for p in rev.paths("data/") if E.MANIFEST_RE.match(p)})
-    for tp in rev.paths("data/text/"):
-        if not tp.endswith(".txt") or "/" in tp[len("data/text/"):]:
-            continue
-        doc = tp[len("data/text/"):-4]
-        tb, mb = rev.read(tp), rev.read(f"data/meta/{doc}.json")
-        meta = json.loads(mb.decode("utf-8")) if mb is not None else None
-        ts = hashlib.sha256(tb).hexdigest()
-        if E.eligibility(meta, ts, basis, admission.get(doc), doc_id=doc)[0] is True:
+    for doc, tp in corpus_texts(rev):
+        ts, verdict, tb, meta = decide(rev, doc, tp, basis, admission, need_text=False)
+        if verdict[0] is True:
             yield doc, tp, ts, tb, meta
 
 

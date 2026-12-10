@@ -121,6 +121,12 @@ class Fixture:
         (self.pubroot / "other.txt").write_bytes(b)
         return hashlib.sha256(b).hexdigest()
 
+    def drop_blob(self, rev, path):
+        """Remove one cached blob of a revision (as if the build never fetched it)."""
+        key = REPO_ID.replace("/", "--")
+        sha = json.loads((self.cache / "index" / key / f"{rev}.json").read_text())[path]["sha256"]
+        (self.cache / "cas" / sha[:2] / sha).unlink()
+
     def reconcile(self, rev, **kw):
         return R.reconcile(revision=rev, repo=self.repo, cache=self.cache, extra=kw.get("extra", []),
                            store_root=kw.get("store", self.st["root"]), pin=self.st["pin"], repo_id=REPO_ID)
@@ -239,6 +245,53 @@ class Reconcile(unittest.TestCase):
         (extra / "data/text/act-c.txt").write_bytes(good + b" tampered")
         self.assertEqual(self.f.reconcile(REV2, extra=[extra])["code"], "CORPUS_BLOB_MISMATCH")
         self.assertEqual(self.f.reconcile("3" * 40)["code"], "CORPUS_TREE_MISSING")
+
+    # ---- G4 (2026-12-10): read only the blobs a decision needs; anything else needed and not held is UNVERIFIED
+    def test_g4_restricted_by_doc_id_needs_no_blob(self):
+        self.f.add("regs-restricted", 20)
+        self.f.set_register([{"doc_id": "regs-restricted"}])
+        self.f.publish(REV2)
+        self.f.drop_blob(REV2, "data/text/regs-restricted.txt")
+        self.f.drop_blob(REV2, "data/meta/regs-restricted.json")
+        self.f.build_index(REV2)
+        r = self.f.reconcile(REV2)
+        self.assertEqual((r["result"], r["restricted"]), ("PASS", ["regs-restricted"]))
+        self.assertEqual(r["decided_without_text"], {"restricted_register": ["regs-restricted"]})
+
+    def test_g4_marked_doc_decided_from_metadata(self):
+        self.f.add("hc-marked", 21, marking="For Official Use Only")
+        self.f.publish(REV2)
+        self.f.drop_blob(REV2, "data/text/hc-marked.txt")
+        self.f.build_index(REV2)
+        r = self.f.reconcile(REV2)
+        self.assertEqual((r["result"], r["ineligible"]), ("PASS", {"access_marking": ["hc-marked"]}))
+        self.assertEqual(r["decided_without_text"], {"access_marking": ["hc-marked"]})
+
+    def test_g4_eligible_doc_with_row_text_uncached_is_unverified(self):
+        """An eligible document's currency cannot be checked without its text: never skipped."""
+        self.f.drop_blob(REV1, "data/text/act-a.txt")
+        r = self.f.reconcile(REV1)
+        self.assertEqual((r["result"], r["code"]), ("UNVERIFIED", "CORPUS_BLOB_NOT_CACHED"))
+
+    def test_g4_row_for_ineligible_doc_text_uncached_is_unverified(self):
+        self.f.set_c5([self.f.raw_sha("act-a")])
+        self.f.drop_blob(REV1, "data/text/act-a.txt")
+        r = self.f.reconcile(REV1)
+        self.assertEqual((r["result"], r["code"]), ("UNVERIFIED", "CORPUS_BLOB_NOT_CACHED"))
+
+    def test_g4_metadata_uncached_is_unverified_unless_restricted_by_id(self):
+        self.f.add("act-meta-gone", 22)
+        self.f.publish(REV2)
+        self.f.drop_blob(REV2, "data/meta/act-meta-gone.json")
+        r = self.f.reconcile(REV2)
+        self.assertEqual((r["result"], r["code"]), ("UNVERIFIED", "CORPUS_BLOB_NOT_CACHED"))
+
+    def test_g4_restricted_only_by_raw_sha_still_needs_metadata(self):
+        self.f.add("act-rawsha", 23)
+        self.f.set_register([{"source_sha256": self.f.raw_sha("act-rawsha")}])
+        self.f.publish(REV2)
+        self.f.drop_blob(REV2, "data/meta/act-rawsha.json")
+        self.assertEqual(self.f.reconcile(REV2)["code"], "CORPUS_BLOB_NOT_CACHED")
 
     def test_no_store_or_bad_pin_is_unverified(self):
         self.assertEqual(self.f.reconcile(REV1, store=None)["code"], "MIML_NO_STORE")
