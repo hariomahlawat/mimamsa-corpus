@@ -215,3 +215,14 @@ Advancing Stage 1 to today daytime needs Codex's and Fable's confirmation (relay
   - Findings are in AFT Guwahati texts, the C13 Army Act 1950 enacted text, a C13 Gazette text, the research provision-version file and text-store rows.
 - **Step 4 (build) NOT started**, as the plan requires. Everything is kept.
 - **Classification of the findings** (public overlap, genuine residue or undetermined) referred to C4, read-only. No threshold, pin or public-set change without owner and Codex decision.
+- **C4 classification** (`claude/v3-r2-b3-miml-index` `d1444ac9`, pushed; whole-revision disclosure check 0 failing): `R2_GATE_PRECHECK_MKR2C/GATE_PRECHECK_FINDINGS_CLASSIFICATION_2026-12-10.md`.
+  - **(b) Manual-derived residue: 0.**
+  - **(a) public overlap: 114.**
+    - A1, 78: official documents at release revision `2a9eeef4` with no public-inventory row, because the inventory is pinned to `f8a46dfa`.
+    - A2, 33: byte copies of C5 PROVENANCE_UNDOCUMENTED_COPY facsimiles (1961–1989 Army Rules amendments; the 1992 Amendment Act scan), excluded by the pin rule.
+    - A3, 3: C13-A4 research `change_summary` wording.
+  - **(c) undetermined: 1**, needing a page-image check.
+  - The 5,060 unscanned PDFs do not make the gate UNVERIFIED.
+  - Proposals P1–P5 await owner and Codex decision; nothing applied.
+  - **Consequence:** the S8 gate would refuse signing a new build on the same texts. P1 alone leaves 37 findings.
+  - **Stage 1 cannot produce a signed release until A2, A3 and (c) are resolved.**
