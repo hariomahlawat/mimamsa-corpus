@@ -1,0 +1,626 @@
+{
+ "record_kind": "kbuild_held_copies_register",
+ "format": "mimamsa-kbuild-held-copies/1",
+ "owner_decision": "2026-12-10 'Recover, hold the rest': the release originals MuPDF must repair are replaced where a verified complete copy of the same judgment already exists in the corpus, and otherwise held out of this release until recovered. No blanket exemption, no gate change, nothing deleted.",
+ "matching": "exact (doc_id, sha256) of the fetched, hash-verified source bytes; a different sha256 of the same doc_id is not held",
+ "scope": "the 23 REPAIRED_XREF originals of the mkr2c release census (22 F-2 TRUNCATED_AT_SOURCE + 1 NOT_CHECKED)",
+ "entries": [
+  {
+   "doc_id": "hc-delhi-2010-w-p-c-274-2009-dlhc010077842009-1-2010-09-13",
+   "sha256": "584dac5bd4f153d24a1a766db19b740962bd63d524aba2b07b764317780f440d",
+   "bytes": 222609,
+   "page_count_claimed": 33,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2010/court=7_26/bench=dhcdb/DLHC010077842009_1_2010-09-13.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_SOURCE_DAMAGED_REPAIRED_XREF",
+   "disposition": "HELD_PENDING_RECOVERY",
+   "evidence": [
+    "MuPDF 1.26.11 read-only census of the mkr2c release originals (B-20261208-mkr2c-78d21136 S8/bundle/originals): REPAIRED_XREF, so the corrected MIML release gate (P4, claude/v3-r2-p4-gate-pdf-scan 422c2feb) would be UNVERIFIED (V3-STREAM-A/CLOSURE_REGISTER.md P4 row on claude/v3-streamA-exec 73ad5f9a)",
+    "pdf_completeness.classify (V3A-07 rule): UNDETERMINED, STARTXREF_BEYOND_REVISION: the final startxref names offset 230418 in a 222,609-byte file; the incremental update's own xref section is at offset 222224 and its entries point at their objects. Not flagged by F-2 in mkr2c (tail-only rule: the tail is empty); completeness NOT_CHECKED",
+    "no other copy of W.P.(C)/274/2009 (2010-09-13) in the mkr2c bundle; C11 JUDGMENT_IDENTITY_REGISTER.csv records SOLE_COPY_OF_JUDGMENT",
+    "legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md"
+   ],
+   "complete_copy": null,
+   "recovery": "Owner manual download of the signed order of W.P.(C)/274/2009 (CNR DLHC010077842009, order 2010-09-13) from the Delhi High Court's own judgment search (delhihighcourt.nic.in, or the eCourts services by CNR; CAPTCHA-gated, never automated). This doc_id is re-admitted only through a different sha256: a new copy that passes F-2 (pdf_completeness.classify COMPLETE_TAIL) and opens in MuPDF without repair, preserved as a new original through the governed HF route with documented provenance (official URL, retrieval date; this sha256 kept as an alias, never overwritten)."
+  },
+  {
+   "doc_id": "hc-delhi-2025-w-p-c-1019-2025-dlhc010029062025-1-2025-08-05",
+   "sha256": "ef700c5dc063a979376585c49565a1d756d1910366f95b5b9ffef27ba2f10ecc",
+   "bytes": 860056,
+   "page_count_claimed": 17,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2025/court=7_26/bench=dhcdb/DLHC010029062025_1_2025-08-05.pdf",
+   "completeness_recorded": "TRUNCATED_AT_SOURCE",
+   "reason": "HELD_SOURCE_DAMAGED_REPAIRED_XREF",
+   "disposition": "COMPLETE_COPY_SERVED_UNDER_OTHER_DOC_IDS",
+   "evidence": [
+    "MuPDF 1.26.11 read-only census of the mkr2c release originals (B-20261208-mkr2c-78d21136 S8/bundle/originals): REPAIRED_XREF, so the corrected MIML release gate (P4, claude/v3-r2-p4-gate-pdf-scan 422c2feb) would be UNVERIFIED (V3-STREAM-A/CLOSURE_REGISTER.md P4 row on claude/v3-streamA-exec 73ad5f9a)",
+    "F-2 TRUNCATED_AT_SOURCE (INDIRECT_OBJECT 1171 0 after the last revision end): legal_knowledge/audit_work/V3-STREAM-A/F2/F2_REPORT.md section 3 row 1",
+    "recovery register: legal_knowledge/audit_work/V3-STREAM-A/RECOVERY/TRUNCATED_RECOVERY_REGISTER.jsonl (disposition RECOVERED_IN_CORPUS; HEAD 2026-12-07: the mirror object is unchanged, S3 ETag = MD5 of these bytes)",
+    "legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md"
+   ],
+   "complete_copy": {
+    "sha256": "ce55eaab30f497c4d5e55f8af4d6f074ddca2789971d438a2467c772ae541e06",
+    "bytes": 1687604,
+    "pages": 17,
+    "served_under_doc_ids": [
+     "hc-delhi-2025-w-p-c-13731-2024-dlhc010661482024-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-2524-2025-dlhc010102532025-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-2732-2025-dlhc010110482025-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-804-2025-dlhc011020862024-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-821-2025-dlhc011020912024-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-824-2025-dlhc010020222025-1-2025-08-05"
+    ],
+    "evidence": [
+     "this copy is a strict byte prefix of the complete copy; the /ByteRange total equals the complete size; the case number is on the common judgment's cover text with the same order date; all pages' PDFium text equal (RECOVERY/TRUNCATED_RECOVERY_REGISTER.md section 5)",
+     "copy link COMPLETE_COPY_OF_SAME_WORK, EXTRACTED_BYTE_AND_IDENTITY_CHECKED (RECOVERY/v3a_2026-12-08_copy_links.jsonl, HF stream-a-mkr2 fc51640c; automated, not a human or legal review)",
+     "complete copy: pdf_completeness.classify COMPLETE_TAIL, MuPDF opens without repair (legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md)"
+    ]
+   },
+   "recovery": "The judgment stays available: the verified complete copy is served under the listed doc_ids (identities not merged). This doc_id's own copy is re-admitted only through a different sha256: a new copy that passes F-2 (pdf_completeness.classify COMPLETE_TAIL) and opens in MuPDF without repair, preserved as a new original through the governed HF route with documented provenance (official URL, retrieval date; this sha256 kept as an alias, never overwritten). Optional: owner manual download of W.P.(C)/1019/2025 (CNR DLHC010029062025, order 2025-08-05) from the Delhi High Court's own site (CAPTCHA-gated; never automated)."
+  },
+  {
+   "doc_id": "hc-delhi-2025-w-p-c-10779-2025-dlhc010490312025-1-2025-07-25",
+   "sha256": "31e7ddead4a8cc84e734a6797909bd3d05b0a243fa27aa0fa078cbf2ba7af2f0",
+   "bytes": 257704,
+   "page_count_claimed": 8,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2025/court=7_26/bench=dhcdb/DLHC010490312025_1_2025-07-25.pdf",
+   "completeness_recorded": "TRUNCATED_AT_SOURCE",
+   "reason": "HELD_SOURCE_DAMAGED_REPAIRED_XREF",
+   "disposition": "HELD_PENDING_RECOVERY",
+   "evidence": [
+    "MuPDF 1.26.11 read-only census of the mkr2c release originals (B-20261208-mkr2c-78d21136 S8/bundle/originals): REPAIRED_XREF, so the corrected MIML release gate (P4, claude/v3-r2-p4-gate-pdf-scan 422c2feb) would be UNVERIFIED (V3-STREAM-A/CLOSURE_REGISTER.md P4 row on claude/v3-streamA-exec 73ad5f9a)",
+    "F-2 TRUNCATED_AT_SOURCE (INDIRECT_OBJECT 38 0 after the last revision end): legal_knowledge/audit_work/V3-STREAM-A/F2/F2_REPORT.md section 3 row 2",
+    "recovery register: legal_knowledge/audit_work/V3-STREAM-A/RECOVERY/TRUNCATED_RECOVERY_REGISTER.jsonl (disposition OFFICIAL_SOURCE_MANUAL; HEAD 2026-12-07: the mirror object is unchanged, S3 ETag = MD5 of these bytes)",
+    "legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md"
+   ],
+   "complete_copy": null,
+   "recovery": "Owner manual download of the signed order of W.P.(C)/10779/2025 (CNR DLHC010490312025, order 2025-07-25) from the Delhi High Court's own judgment search (delhihighcourt.nic.in, or the eCourts services by CNR; CAPTCHA-gated, never automated). This doc_id is re-admitted only through a different sha256: a new copy that passes F-2 (pdf_completeness.classify COMPLETE_TAIL) and opens in MuPDF without repair, preserved as a new original through the governed HF route with documented provenance (official URL, retrieval date; this sha256 kept as an alias, never overwritten). Expected size from the signature /ByteRange: 1367722 bytes; this copy must be a byte prefix of it."
+  },
+  {
+   "doc_id": "hc-delhi-2025-w-p-c-11223-2025-dlhc010513192025-1-2025-07-31",
+   "sha256": "610c2bfd2e711c9e4c7024f82c2f787c10c724ebbdedd41c3fa47c13e5d266f0",
+   "bytes": 999304,
+   "page_count_claimed": 3,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2025/court=7_26/bench=dhcdb/DLHC010513192025_1_2025-07-31.pdf",
+   "completeness_recorded": "TRUNCATED_AT_SOURCE",
+   "reason": "HELD_SOURCE_DAMAGED_REPAIRED_XREF",
+   "disposition": "HELD_PENDING_RECOVERY",
+   "evidence": [
+    "MuPDF 1.26.11 read-only census of the mkr2c release originals (B-20261208-mkr2c-78d21136 S8/bundle/originals): REPAIRED_XREF, so the corrected MIML release gate (P4, claude/v3-r2-p4-gate-pdf-scan 422c2feb) would be UNVERIFIED (V3-STREAM-A/CLOSURE_REGISTER.md P4 row on claude/v3-streamA-exec 73ad5f9a)",
+    "F-2 TRUNCATED_AT_SOURCE (INDIRECT_OBJECT 139 0 after the last revision end): legal_knowledge/audit_work/V3-STREAM-A/F2/F2_REPORT.md section 3 row 3",
+    "recovery register: legal_knowledge/audit_work/V3-STREAM-A/RECOVERY/TRUNCATED_RECOVERY_REGISTER.jsonl (disposition OFFICIAL_SOURCE_MANUAL; HEAD 2026-12-07: the mirror object is unchanged, S3 ETag = MD5 of these bytes)",
+    "legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md"
+   ],
+   "complete_copy": null,
+   "recovery": "Owner manual download of the signed order of W.P.(C)/11223/2025 (CNR DLHC010513192025, order 2025-07-31) from the Delhi High Court's own judgment search (delhihighcourt.nic.in, or the eCourts services by CNR; CAPTCHA-gated, never automated). This doc_id is re-admitted only through a different sha256: a new copy that passes F-2 (pdf_completeness.classify COMPLETE_TAIL) and opens in MuPDF without repair, preserved as a new original through the governed HF route with documented provenance (official URL, retrieval date; this sha256 kept as an alias, never overwritten). Expected size from the signature /ByteRange: 1491245 bytes; this copy must be a byte prefix of it."
+  },
+  {
+   "doc_id": "hc-delhi-2025-w-p-c-11227-2025-dlhc010513232025-1-2025-07-31",
+   "sha256": "33811c34df7484ea4cae74bd2895e405ed8ee082f23c1284f7c2bac1768e4286",
+   "bytes": 540608,
+   "page_count_claimed": 8,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2025/court=7_26/bench=dhcdb/DLHC010513232025_1_2025-07-31.pdf",
+   "completeness_recorded": "TRUNCATED_AT_SOURCE",
+   "reason": "HELD_SOURCE_DAMAGED_REPAIRED_XREF",
+   "disposition": "HELD_PENDING_RECOVERY",
+   "evidence": [
+    "MuPDF 1.26.11 read-only census of the mkr2c release originals (B-20261208-mkr2c-78d21136 S8/bundle/originals): REPAIRED_XREF, so the corrected MIML release gate (P4, claude/v3-r2-p4-gate-pdf-scan 422c2feb) would be UNVERIFIED (V3-STREAM-A/CLOSURE_REGISTER.md P4 row on claude/v3-streamA-exec 73ad5f9a)",
+    "F-2 TRUNCATED_AT_SOURCE (INDIRECT_OBJECT 321 0 after the last revision end): legal_knowledge/audit_work/V3-STREAM-A/F2/F2_REPORT.md section 3 row 4",
+    "recovery register: legal_knowledge/audit_work/V3-STREAM-A/RECOVERY/TRUNCATED_RECOVERY_REGISTER.jsonl (disposition OFFICIAL_SOURCE_MANUAL; HEAD 2026-12-07: the mirror object is unchanged, S3 ETag = MD5 of these bytes)",
+    "legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md"
+   ],
+   "complete_copy": null,
+   "recovery": "Owner manual download of the signed order of W.P.(C)/11227/2025 (CNR DLHC010513232025, order 2025-07-31) from the Delhi High Court's own judgment search (delhihighcourt.nic.in, or the eCourts services by CNR; CAPTCHA-gated, never automated). This doc_id is re-admitted only through a different sha256: a new copy that passes F-2 (pdf_completeness.classify COMPLETE_TAIL) and opens in MuPDF without repair, preserved as a new original through the governed HF route with documented provenance (official URL, retrieval date; this sha256 kept as an alias, never overwritten). Expected size from the signature /ByteRange: 1622493 bytes; this copy must be a byte prefix of it."
+  },
+  {
+   "doc_id": "hc-delhi-2025-w-p-c-11300-2025-dlhc010513972025-1-2025-07-31",
+   "sha256": "7fbf3e5736d1445b89a800126c6d0cc6fc1e7849d0dc270f1b3f1d24db5f89b0",
+   "bytes": 1245032,
+   "page_count_claimed": 8,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2025/court=7_26/bench=dhcdb/DLHC010513972025_1_2025-07-31.pdf",
+   "completeness_recorded": "TRUNCATED_AT_SOURCE",
+   "reason": "HELD_SOURCE_DAMAGED_REPAIRED_XREF",
+   "disposition": "HELD_PENDING_RECOVERY",
+   "evidence": [
+    "MuPDF 1.26.11 read-only census of the mkr2c release originals (B-20261208-mkr2c-78d21136 S8/bundle/originals): REPAIRED_XREF, so the corrected MIML release gate (P4, claude/v3-r2-p4-gate-pdf-scan 422c2feb) would be UNVERIFIED (V3-STREAM-A/CLOSURE_REGISTER.md P4 row on claude/v3-streamA-exec 73ad5f9a)",
+    "F-2 TRUNCATED_AT_SOURCE (INDIRECT_OBJECT 323 0 after the last revision end): legal_knowledge/audit_work/V3-STREAM-A/F2/F2_REPORT.md section 3 row 5",
+    "recovery register: legal_knowledge/audit_work/V3-STREAM-A/RECOVERY/TRUNCATED_RECOVERY_REGISTER.jsonl (disposition OFFICIAL_SOURCE_MANUAL; HEAD 2026-12-07: the mirror object is unchanged, S3 ETag = MD5 of these bytes)",
+    "legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md"
+   ],
+   "complete_copy": null,
+   "recovery": "Owner manual download of the signed order of W.P.(C)/11300/2025 (CNR DLHC010513972025, order 2025-07-31) from the Delhi High Court's own judgment search (delhihighcourt.nic.in, or the eCourts services by CNR; CAPTCHA-gated, never automated). This doc_id is re-admitted only through a different sha256: a new copy that passes F-2 (pdf_completeness.classify COMPLETE_TAIL) and opens in MuPDF without repair, preserved as a new original through the governed HF route with documented provenance (official URL, retrieval date; this sha256 kept as an alias, never overwritten). Expected size from the signature /ByteRange: 1622746 bytes; this copy must be a byte prefix of it."
+  },
+  {
+   "doc_id": "hc-delhi-2025-w-p-c-11442-2025-dlhc010522202025-1-2025-08-01",
+   "sha256": "1ec6da41fcaabe7c5393fd26dfd937f0b7851c1453af02c4c94601fe48b25c85",
+   "bytes": 241666,
+   "page_count_claimed": 4,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2025/court=7_26/bench=dhcdb/DLHC010522202025_1_2025-08-01.pdf",
+   "completeness_recorded": "TRUNCATED_AT_SOURCE",
+   "reason": "HELD_SOURCE_DAMAGED_REPAIRED_XREF",
+   "disposition": "HELD_PENDING_RECOVERY",
+   "evidence": [
+    "MuPDF 1.26.11 read-only census of the mkr2c release originals (B-20261208-mkr2c-78d21136 S8/bundle/originals): REPAIRED_XREF, so the corrected MIML release gate (P4, claude/v3-r2-p4-gate-pdf-scan 422c2feb) would be UNVERIFIED (V3-STREAM-A/CLOSURE_REGISTER.md P4 row on claude/v3-streamA-exec 73ad5f9a)",
+    "F-2 TRUNCATED_AT_SOURCE (INDIRECT_OBJECT 188 0 after the last revision end): legal_knowledge/audit_work/V3-STREAM-A/F2/F2_REPORT.md section 3 row 6",
+    "recovery register: legal_knowledge/audit_work/V3-STREAM-A/RECOVERY/TRUNCATED_RECOVERY_REGISTER.jsonl (disposition OFFICIAL_SOURCE_MANUAL; HEAD 2026-12-07: the mirror object is unchanged, S3 ETag = MD5 of these bytes)",
+    "legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md"
+   ],
+   "complete_copy": null,
+   "recovery": "Owner manual download of the signed order of W.P.(C)/11442/2025 (CNR DLHC010522202025, order 2025-08-01) from the Delhi High Court's own judgment search (delhihighcourt.nic.in, or the eCourts services by CNR; CAPTCHA-gated, never automated). This doc_id is re-admitted only through a different sha256: a new copy that passes F-2 (pdf_completeness.classify COMPLETE_TAIL) and opens in MuPDF without repair, preserved as a new original through the governed HF route with documented provenance (official URL, retrieval date; this sha256 kept as an alias, never overwritten). Expected size from the signature /ByteRange: 1535623 bytes; this copy must be a byte prefix of it."
+  },
+  {
+   "doc_id": "hc-delhi-2025-w-p-c-1279-2025-dlhc011044222024-1-2025-08-05",
+   "sha256": "03439ba04b14b9f079f8da49bb6cfe17a9e9af2ae4decf44109096563efffc6d",
+   "bytes": 671690,
+   "page_count_claimed": 17,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2025/court=7_26/bench=dhcdb/DLHC011044222024_1_2025-08-05.pdf",
+   "completeness_recorded": "TRUNCATED_AT_SOURCE",
+   "reason": "HELD_SOURCE_DAMAGED_REPAIRED_XREF",
+   "disposition": "COMPLETE_COPY_SERVED_UNDER_OTHER_DOC_IDS",
+   "evidence": [
+    "MuPDF 1.26.11 read-only census of the mkr2c release originals (B-20261208-mkr2c-78d21136 S8/bundle/originals): REPAIRED_XREF, so the corrected MIML release gate (P4, claude/v3-r2-p4-gate-pdf-scan 422c2feb) would be UNVERIFIED (V3-STREAM-A/CLOSURE_REGISTER.md P4 row on claude/v3-streamA-exec 73ad5f9a)",
+    "F-2 TRUNCATED_AT_SOURCE (INDIRECT_OBJECT 1171 0 after the last revision end): legal_knowledge/audit_work/V3-STREAM-A/F2/F2_REPORT.md section 3 row 7",
+    "recovery register: legal_knowledge/audit_work/V3-STREAM-A/RECOVERY/TRUNCATED_RECOVERY_REGISTER.jsonl (disposition RECOVERED_IN_CORPUS; HEAD 2026-12-07: the mirror object is unchanged, S3 ETag = MD5 of these bytes)",
+    "legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md"
+   ],
+   "complete_copy": {
+    "sha256": "ce55eaab30f497c4d5e55f8af4d6f074ddca2789971d438a2467c772ae541e06",
+    "bytes": 1687604,
+    "pages": 17,
+    "served_under_doc_ids": [
+     "hc-delhi-2025-w-p-c-13731-2024-dlhc010661482024-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-2524-2025-dlhc010102532025-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-2732-2025-dlhc010110482025-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-804-2025-dlhc011020862024-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-821-2025-dlhc011020912024-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-824-2025-dlhc010020222025-1-2025-08-05"
+    ],
+    "evidence": [
+     "this copy is a strict byte prefix of the complete copy; the /ByteRange total equals the complete size; the case number is on the common judgment's cover text with the same order date; all pages' PDFium text equal (RECOVERY/TRUNCATED_RECOVERY_REGISTER.md section 5)",
+     "copy link COMPLETE_COPY_OF_SAME_WORK, EXTRACTED_BYTE_AND_IDENTITY_CHECKED (RECOVERY/v3a_2026-12-08_copy_links.jsonl, HF stream-a-mkr2 fc51640c; automated, not a human or legal review)",
+     "complete copy: pdf_completeness.classify COMPLETE_TAIL, MuPDF opens without repair (legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md)"
+    ]
+   },
+   "recovery": "The judgment stays available: the verified complete copy is served under the listed doc_ids (identities not merged). This doc_id's own copy is re-admitted only through a different sha256: a new copy that passes F-2 (pdf_completeness.classify COMPLETE_TAIL) and opens in MuPDF without repair, preserved as a new original through the governed HF route with documented provenance (official URL, retrieval date; this sha256 kept as an alias, never overwritten). Optional: owner manual download of W.P.(C)/1279/2025 (CNR DLHC011044222024, order 2025-08-05) from the Delhi High Court's own site (CAPTCHA-gated; never automated)."
+  },
+  {
+   "doc_id": "hc-delhi-2025-w-p-c-13403-2025-dlhc010633642025-1-2025-09-01",
+   "sha256": "b0e55ad712c2d100736ec8ba160afb57ec43545bec8c3225846219d1223ae47e",
+   "bytes": 788410,
+   "page_count_claimed": 8,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2025/court=7_26/bench=dhcdb/DLHC010633642025_1_2025-09-01.pdf",
+   "completeness_recorded": "TRUNCATED_AT_SOURCE",
+   "reason": "HELD_SOURCE_DAMAGED_REPAIRED_XREF",
+   "disposition": "HELD_PENDING_RECOVERY",
+   "evidence": [
+    "MuPDF 1.26.11 read-only census of the mkr2c release originals (B-20261208-mkr2c-78d21136 S8/bundle/originals): REPAIRED_XREF, so the corrected MIML release gate (P4, claude/v3-r2-p4-gate-pdf-scan 422c2feb) would be UNVERIFIED (V3-STREAM-A/CLOSURE_REGISTER.md P4 row on claude/v3-streamA-exec 73ad5f9a)",
+    "F-2 TRUNCATED_AT_SOURCE (INDIRECT_OBJECT 38 0 after the last revision end): legal_knowledge/audit_work/V3-STREAM-A/F2/F2_REPORT.md section 3 row 8",
+    "recovery register: legal_knowledge/audit_work/V3-STREAM-A/RECOVERY/TRUNCATED_RECOVERY_REGISTER.jsonl (disposition OFFICIAL_SOURCE_MANUAL; HEAD 2026-12-07: the mirror object is unchanged, S3 ETag = MD5 of these bytes)",
+    "legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md"
+   ],
+   "complete_copy": null,
+   "recovery": "Owner manual download of the signed order of W.P.(C)/13403/2025 (CNR DLHC010633642025, order 2025-09-01) from the Delhi High Court's own judgment search (delhihighcourt.nic.in, or the eCourts services by CNR; CAPTCHA-gated, never automated). This doc_id is re-admitted only through a different sha256: a new copy that passes F-2 (pdf_completeness.classify COMPLETE_TAIL) and opens in MuPDF without repair, preserved as a new original through the governed HF route with documented provenance (official URL, retrieval date; this sha256 kept as an alias, never overwritten). Expected size from the signature /ByteRange: 1372932 bytes; this copy must be a byte prefix of it."
+  },
+  {
+   "doc_id": "hc-delhi-2025-w-p-c-13409-2025-dlhc010634592025-1-2025-09-01",
+   "sha256": "fdd7c7ab9012438a72ee658f7b4ad91a89a87456b350f1fa115ddd217eebbb0e",
+   "bytes": 1135506,
+   "page_count_claimed": 8,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2025/court=7_26/bench=dhcdb/DLHC010634592025_1_2025-09-01.pdf",
+   "completeness_recorded": "TRUNCATED_AT_SOURCE",
+   "reason": "HELD_SOURCE_DAMAGED_REPAIRED_XREF",
+   "disposition": "HELD_PENDING_RECOVERY",
+   "evidence": [
+    "MuPDF 1.26.11 read-only census of the mkr2c release originals (B-20261208-mkr2c-78d21136 S8/bundle/originals): REPAIRED_XREF, so the corrected MIML release gate (P4, claude/v3-r2-p4-gate-pdf-scan 422c2feb) would be UNVERIFIED (V3-STREAM-A/CLOSURE_REGISTER.md P4 row on claude/v3-streamA-exec 73ad5f9a)",
+    "F-2 TRUNCATED_AT_SOURCE (INDIRECT_OBJECT 313 0 after the last revision end): legal_knowledge/audit_work/V3-STREAM-A/F2/F2_REPORT.md section 3 row 9",
+    "recovery register: legal_knowledge/audit_work/V3-STREAM-A/RECOVERY/TRUNCATED_RECOVERY_REGISTER.jsonl (disposition OFFICIAL_SOURCE_MANUAL; HEAD 2026-12-07: the mirror object is unchanged, S3 ETag = MD5 of these bytes)",
+    "legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md"
+   ],
+   "complete_copy": null,
+   "recovery": "Owner manual download of the signed order of W.P.(C)/13409/2025 (CNR DLHC010634592025, order 2025-09-01) from the Delhi High Court's own judgment search (delhihighcourt.nic.in, or the eCourts services by CNR; CAPTCHA-gated, never automated). This doc_id is re-admitted only through a different sha256: a new copy that passes F-2 (pdf_completeness.classify COMPLETE_TAIL) and opens in MuPDF without repair, preserved as a new original through the governed HF route with documented provenance (official URL, retrieval date; this sha256 kept as an alias, never overwritten). Expected size from the signature /ByteRange: 1618564 bytes; this copy must be a byte prefix of it."
+  },
+  {
+   "doc_id": "hc-delhi-2025-w-p-c-13815-2025-dlhc010663582025-1-2025-09-24",
+   "sha256": "b2698d44f4d8a3a5527de282d8f3547aa295a09e8639f95e81e967d14697c178",
+   "bytes": 53274,
+   "page_count_claimed": 1,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2025/court=7_26/bench=dhcdb/DLHC010663582025_1_2025-09-24.pdf",
+   "completeness_recorded": "TRUNCATED_AT_SOURCE",
+   "reason": "HELD_SOURCE_DAMAGED_REPAIRED_XREF",
+   "disposition": "HELD_PENDING_RECOVERY",
+   "evidence": [
+    "MuPDF 1.26.11 read-only census of the mkr2c release originals (B-20261208-mkr2c-78d21136 S8/bundle/originals): REPAIRED_XREF, so the corrected MIML release gate (P4, claude/v3-r2-p4-gate-pdf-scan 422c2feb) would be UNVERIFIED (V3-STREAM-A/CLOSURE_REGISTER.md P4 row on claude/v3-streamA-exec 73ad5f9a)",
+    "F-2 TRUNCATED_AT_SOURCE (INDIRECT_OBJECT 21 0 after the last revision end): legal_knowledge/audit_work/V3-STREAM-A/F2/F2_REPORT.md section 3 row 10",
+    "recovery register: legal_knowledge/audit_work/V3-STREAM-A/RECOVERY/TRUNCATED_RECOVERY_REGISTER.jsonl (disposition OFFICIAL_SOURCE_MANUAL; HEAD 2026-12-07: the mirror object is unchanged, S3 ETag = MD5 of these bytes)",
+    "legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md"
+   ],
+   "complete_copy": null,
+   "recovery": "Owner manual download of the signed order of W.P.(C)/13815/2025 (CNR DLHC010663582025, order 2025-09-24) from the Delhi High Court's own judgment search (delhihighcourt.nic.in, or the eCourts services by CNR; CAPTCHA-gated, never automated). This doc_id is re-admitted only through a different sha256: a new copy that passes F-2 (pdf_completeness.classify COMPLETE_TAIL) and opens in MuPDF without repair, preserved as a new original through the governed HF route with documented provenance (official URL, retrieval date; this sha256 kept as an alias, never overwritten). Expected size from the signature /ByteRange: 1346828 bytes; this copy must be a byte prefix of it."
+  },
+  {
+   "doc_id": "hc-delhi-2025-w-p-c-1472-2025-dlhc010050772025-1-2025-08-05",
+   "sha256": "50ed026f70e7be0aaf287cb6d4b42781b53c09de90348f1559ae456ab192851d",
+   "bytes": 393194,
+   "page_count_claimed": 17,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2025/court=7_26/bench=dhcdb/DLHC010050772025_1_2025-08-05.pdf",
+   "completeness_recorded": "TRUNCATED_AT_SOURCE",
+   "reason": "HELD_SOURCE_DAMAGED_REPAIRED_XREF",
+   "disposition": "COMPLETE_COPY_SERVED_UNDER_OTHER_DOC_IDS",
+   "evidence": [
+    "MuPDF 1.26.11 read-only census of the mkr2c release originals (B-20261208-mkr2c-78d21136 S8/bundle/originals): REPAIRED_XREF, so the corrected MIML release gate (P4, claude/v3-r2-p4-gate-pdf-scan 422c2feb) would be UNVERIFIED (V3-STREAM-A/CLOSURE_REGISTER.md P4 row on claude/v3-streamA-exec 73ad5f9a)",
+    "F-2 TRUNCATED_AT_SOURCE (INDIRECT_OBJECT 1171 0 after the last revision end): legal_knowledge/audit_work/V3-STREAM-A/F2/F2_REPORT.md section 3 row 11",
+    "recovery register: legal_knowledge/audit_work/V3-STREAM-A/RECOVERY/TRUNCATED_RECOVERY_REGISTER.jsonl (disposition RECOVERED_IN_CORPUS; HEAD 2026-12-07: the mirror object is unchanged, S3 ETag = MD5 of these bytes)",
+    "legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md"
+   ],
+   "complete_copy": {
+    "sha256": "ce55eaab30f497c4d5e55f8af4d6f074ddca2789971d438a2467c772ae541e06",
+    "bytes": 1687604,
+    "pages": 17,
+    "served_under_doc_ids": [
+     "hc-delhi-2025-w-p-c-13731-2024-dlhc010661482024-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-2524-2025-dlhc010102532025-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-2732-2025-dlhc010110482025-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-804-2025-dlhc011020862024-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-821-2025-dlhc011020912024-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-824-2025-dlhc010020222025-1-2025-08-05"
+    ],
+    "evidence": [
+     "this copy is a strict byte prefix of the complete copy; the /ByteRange total equals the complete size; the case number is on the common judgment's cover text with the same order date; all pages' PDFium text equal (RECOVERY/TRUNCATED_RECOVERY_REGISTER.md section 5)",
+     "copy link COMPLETE_COPY_OF_SAME_WORK, EXTRACTED_BYTE_AND_IDENTITY_CHECKED (RECOVERY/v3a_2026-12-08_copy_links.jsonl, HF stream-a-mkr2 fc51640c; automated, not a human or legal review)",
+     "complete copy: pdf_completeness.classify COMPLETE_TAIL, MuPDF opens without repair (legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md)"
+    ]
+   },
+   "recovery": "The judgment stays available: the verified complete copy is served under the listed doc_ids (identities not merged). This doc_id's own copy is re-admitted only through a different sha256: a new copy that passes F-2 (pdf_completeness.classify COMPLETE_TAIL) and opens in MuPDF without repair, preserved as a new original through the governed HF route with documented provenance (official URL, retrieval date; this sha256 kept as an alias, never overwritten). Optional: owner manual download of W.P.(C)/1472/2025 (CNR DLHC010050772025, order 2025-08-05) from the Delhi High Court's own site (CAPTCHA-gated; never automated)."
+  },
+  {
+   "doc_id": "hc-delhi-2025-w-p-c-14906-2025-dlhc010732812025-1-2025-09-25",
+   "sha256": "b76d5486dbea9b3f562ca3ba71a90536016f1d49f6469ecce2ed3d19bbaf432e",
+   "bytes": 196584,
+   "page_count_claimed": 9,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2025/court=7_26/bench=dhcdb/DLHC010732812025_1_2025-09-25.pdf",
+   "completeness_recorded": "TRUNCATED_AT_SOURCE",
+   "reason": "HELD_SOURCE_DAMAGED_REPAIRED_XREF",
+   "disposition": "HELD_PENDING_RECOVERY",
+   "evidence": [
+    "MuPDF 1.26.11 read-only census of the mkr2c release originals (B-20261208-mkr2c-78d21136 S8/bundle/originals): REPAIRED_XREF, so the corrected MIML release gate (P4, claude/v3-r2-p4-gate-pdf-scan 422c2feb) would be UNVERIFIED (V3-STREAM-A/CLOSURE_REGISTER.md P4 row on claude/v3-streamA-exec 73ad5f9a)",
+    "F-2 TRUNCATED_AT_SOURCE (INDIRECT_OBJECT 40 0 after the last revision end): legal_knowledge/audit_work/V3-STREAM-A/F2/F2_REPORT.md section 3 row 12",
+    "recovery register: legal_knowledge/audit_work/V3-STREAM-A/RECOVERY/TRUNCATED_RECOVERY_REGISTER.jsonl (disposition OFFICIAL_SOURCE_MANUAL; HEAD 2026-12-07: the mirror object is unchanged, S3 ETag = MD5 of these bytes)",
+    "legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md"
+   ],
+   "complete_copy": null,
+   "recovery": "Owner manual download of the signed order of W.P.(C)/14906/2025 (CNR DLHC010732812025, order 2025-09-25) from the Delhi High Court's own judgment search (delhihighcourt.nic.in, or the eCourts services by CNR; CAPTCHA-gated, never automated). This doc_id is re-admitted only through a different sha256: a new copy that passes F-2 (pdf_completeness.classify COMPLETE_TAIL) and opens in MuPDF without repair, preserved as a new original through the governed HF route with documented provenance (official URL, retrieval date; this sha256 kept as an alias, never overwritten). Expected size from the signature /ByteRange: 1377128 bytes; this copy must be a byte prefix of it."
+  },
+  {
+   "doc_id": "hc-delhi-2025-w-p-c-16646-2024-dlhc010881022024-1-2025-07-17",
+   "sha256": "b17da38647e077ffd20a00134695dbbc27d795259c4297736a0591fe82079f47",
+   "bytes": 1048576,
+   "page_count_claimed": 35,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2025/court=7_26/bench=dhcdb/DLHC010881022024_1_2025-07-17.pdf",
+   "completeness_recorded": "TRUNCATED_AT_SOURCE",
+   "reason": "HELD_SOURCE_DAMAGED_REPAIRED_XREF",
+   "disposition": "COMPLETE_COPY_SERVED_UNDER_OTHER_DOC_IDS",
+   "evidence": [
+    "MuPDF 1.26.11 read-only census of the mkr2c release originals (B-20261208-mkr2c-78d21136 S8/bundle/originals): REPAIRED_XREF, so the corrected MIML release gate (P4, claude/v3-r2-p4-gate-pdf-scan 422c2feb) would be UNVERIFIED (V3-STREAM-A/CLOSURE_REGISTER.md P4 row on claude/v3-streamA-exec 73ad5f9a)",
+    "F-2 TRUNCATED_AT_SOURCE (INDIRECT_OBJECT 2398 0 after the last revision end): legal_knowledge/audit_work/V3-STREAM-A/F2/F2_REPORT.md section 3 row 13",
+    "recovery register: legal_knowledge/audit_work/V3-STREAM-A/RECOVERY/TRUNCATED_RECOVERY_REGISTER.jsonl (disposition RECOVERED_IN_CORPUS; HEAD 2026-12-07: the mirror object is unchanged, S3 ETag = MD5 of these bytes)",
+    "legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md"
+   ],
+   "complete_copy": {
+    "sha256": "e1eafb46003e5324578fe7f60d20008d799b11852d7a60388ad5d2e29d8d8eba",
+    "bytes": 1806406,
+    "pages": 35,
+    "served_under_doc_ids": [
+     "hc-delhi-2025-w-p-c-11561-2024-dlhc010528542024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-116-2025-dlhc010000502025-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-13008-2024-dlhc010614572024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-13746-2024-dlhc010661632024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-13964-2024-dlhc010675642024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-14598-2024-dlhc010710122024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-15077-2024-dlhc010739432024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-15112-2024-dlhc010739782024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-15229-2024-dlhc010752192024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-15402-2024-dlhc010764702024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-15453-2024-dlhc010767422024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-15984-2024-dlhc010810112024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-15992-2024-dlhc010809052024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-16044-2024-dlhc010816522024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-16192-2024-dlhc010840832024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-16377-2024-dlhc010856792024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-16792-2024-dlhc010889722024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-16863-2024-dlhc010894822024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-17155-2024-dlhc010919222024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-17290-2024-dlhc010934782024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-17599-2024-dlhc010959592024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-17633-2024-dlhc010959932024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-17880-2024-dlhc010987072024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-2781-2025-dlhc010114212025-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-2830-2025-dlhc010117022025-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-2860-2025-dlhc010116242025-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-2942-2025-dlhc010121362025-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-2989-2025-dlhc010124332025-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-6508-2024-dlhc010262222024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-6840-2024-dlhc010281002024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-8332-2024-dlhc010343362024-1-2025-07-17"
+    ],
+    "evidence": [
+     "this copy is a strict byte prefix of the complete copy; the /ByteRange total equals the complete size; the case number is on the common judgment's cover text with the same order date; all pages' PDFium text equal (RECOVERY/TRUNCATED_RECOVERY_REGISTER.md section 5)",
+     "copy link COMPLETE_COPY_OF_SAME_WORK, EXTRACTED_BYTE_AND_IDENTITY_CHECKED (RECOVERY/v3a_2026-12-08_copy_links.jsonl, HF stream-a-mkr2 fc51640c; automated, not a human or legal review)",
+     "complete copy: pdf_completeness.classify COMPLETE_TAIL, MuPDF opens without repair (legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md)"
+    ]
+   },
+   "recovery": "The judgment stays available: the verified complete copy is served under the listed doc_ids (identities not merged). This doc_id's own copy is re-admitted only through a different sha256: a new copy that passes F-2 (pdf_completeness.classify COMPLETE_TAIL) and opens in MuPDF without repair, preserved as a new original through the governed HF route with documented provenance (official URL, retrieval date; this sha256 kept as an alias, never overwritten). Optional: owner manual download of W.P.(C)/16646/2024 (CNR DLHC010881022024, order 2025-07-17) from the Delhi High Court's own site (CAPTCHA-gated; never automated)."
+  },
+  {
+   "doc_id": "hc-delhi-2025-w-p-c-1885-2025-dlhc010071512025-1-2025-08-05",
+   "sha256": "fd7076a43faa7fba5d579c13c53901484a50d09787008673b73d70750f19b7b8",
+   "bytes": 802816,
+   "page_count_claimed": 17,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2025/court=7_26/bench=dhcdb/DLHC010071512025_1_2025-08-05.pdf",
+   "completeness_recorded": "TRUNCATED_AT_SOURCE",
+   "reason": "HELD_SOURCE_DAMAGED_REPAIRED_XREF",
+   "disposition": "COMPLETE_COPY_SERVED_UNDER_OTHER_DOC_IDS",
+   "evidence": [
+    "MuPDF 1.26.11 read-only census of the mkr2c release originals (B-20261208-mkr2c-78d21136 S8/bundle/originals): REPAIRED_XREF, so the corrected MIML release gate (P4, claude/v3-r2-p4-gate-pdf-scan 422c2feb) would be UNVERIFIED (V3-STREAM-A/CLOSURE_REGISTER.md P4 row on claude/v3-streamA-exec 73ad5f9a)",
+    "F-2 TRUNCATED_AT_SOURCE (INDIRECT_OBJECT 1171 0 after the last revision end): legal_knowledge/audit_work/V3-STREAM-A/F2/F2_REPORT.md section 3 row 14",
+    "recovery register: legal_knowledge/audit_work/V3-STREAM-A/RECOVERY/TRUNCATED_RECOVERY_REGISTER.jsonl (disposition RECOVERED_IN_CORPUS; HEAD 2026-12-07: the mirror object is unchanged, S3 ETag = MD5 of these bytes)",
+    "legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md"
+   ],
+   "complete_copy": {
+    "sha256": "ce55eaab30f497c4d5e55f8af4d6f074ddca2789971d438a2467c772ae541e06",
+    "bytes": 1687604,
+    "pages": 17,
+    "served_under_doc_ids": [
+     "hc-delhi-2025-w-p-c-13731-2024-dlhc010661482024-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-2524-2025-dlhc010102532025-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-2732-2025-dlhc010110482025-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-804-2025-dlhc011020862024-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-821-2025-dlhc011020912024-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-824-2025-dlhc010020222025-1-2025-08-05"
+    ],
+    "evidence": [
+     "this copy is a strict byte prefix of the complete copy; the /ByteRange total equals the complete size; the case number is on the common judgment's cover text with the same order date; all pages' PDFium text equal (RECOVERY/TRUNCATED_RECOVERY_REGISTER.md section 5)",
+     "copy link COMPLETE_COPY_OF_SAME_WORK, EXTRACTED_BYTE_AND_IDENTITY_CHECKED (RECOVERY/v3a_2026-12-08_copy_links.jsonl, HF stream-a-mkr2 fc51640c; automated, not a human or legal review)",
+     "complete copy: pdf_completeness.classify COMPLETE_TAIL, MuPDF opens without repair (legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md)"
+    ]
+   },
+   "recovery": "The judgment stays available: the verified complete copy is served under the listed doc_ids (identities not merged). This doc_id's own copy is re-admitted only through a different sha256: a new copy that passes F-2 (pdf_completeness.classify COMPLETE_TAIL) and opens in MuPDF without repair, preserved as a new original through the governed HF route with documented provenance (official URL, retrieval date; this sha256 kept as an alias, never overwritten). Optional: owner manual download of W.P.(C)/1885/2025 (CNR DLHC010071512025, order 2025-08-05) from the Delhi High Court's own site (CAPTCHA-gated; never automated)."
+  },
+  {
+   "doc_id": "hc-delhi-2025-w-p-c-1907-2025-dlhc011067402024-1-2025-08-05",
+   "sha256": "3416aeebaa66be5b6e2ffff63ec69c0ec893746c8fd672f8b13df720ddb5c16e",
+   "bytes": 1519616,
+   "page_count_claimed": 17,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2025/court=7_26/bench=dhcdb/DLHC011067402024_1_2025-08-05.pdf",
+   "completeness_recorded": "TRUNCATED_AT_SOURCE",
+   "reason": "HELD_SOURCE_DAMAGED_REPAIRED_XREF",
+   "disposition": "COMPLETE_COPY_SERVED_UNDER_OTHER_DOC_IDS",
+   "evidence": [
+    "MuPDF 1.26.11 read-only census of the mkr2c release originals (B-20261208-mkr2c-78d21136 S8/bundle/originals): REPAIRED_XREF, so the corrected MIML release gate (P4, claude/v3-r2-p4-gate-pdf-scan 422c2feb) would be UNVERIFIED (V3-STREAM-A/CLOSURE_REGISTER.md P4 row on claude/v3-streamA-exec 73ad5f9a)",
+    "F-2 TRUNCATED_AT_SOURCE (INDIRECT_OBJECT 1171 0 after the last revision end): legal_knowledge/audit_work/V3-STREAM-A/F2/F2_REPORT.md section 3 row 15",
+    "recovery register: legal_knowledge/audit_work/V3-STREAM-A/RECOVERY/TRUNCATED_RECOVERY_REGISTER.jsonl (disposition RECOVERED_IN_CORPUS; HEAD 2026-12-07: the mirror object is unchanged, S3 ETag = MD5 of these bytes)",
+    "legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md"
+   ],
+   "complete_copy": {
+    "sha256": "ce55eaab30f497c4d5e55f8af4d6f074ddca2789971d438a2467c772ae541e06",
+    "bytes": 1687604,
+    "pages": 17,
+    "served_under_doc_ids": [
+     "hc-delhi-2025-w-p-c-13731-2024-dlhc010661482024-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-2524-2025-dlhc010102532025-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-2732-2025-dlhc010110482025-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-804-2025-dlhc011020862024-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-821-2025-dlhc011020912024-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-824-2025-dlhc010020222025-1-2025-08-05"
+    ],
+    "evidence": [
+     "this copy is a strict byte prefix of the complete copy; the /ByteRange total equals the complete size; the case number is on the common judgment's cover text with the same order date; all pages' PDFium text equal (RECOVERY/TRUNCATED_RECOVERY_REGISTER.md section 5)",
+     "copy link COMPLETE_COPY_OF_SAME_WORK, EXTRACTED_BYTE_AND_IDENTITY_CHECKED (RECOVERY/v3a_2026-12-08_copy_links.jsonl, HF stream-a-mkr2 fc51640c; automated, not a human or legal review)",
+     "complete copy: pdf_completeness.classify COMPLETE_TAIL, MuPDF opens without repair (legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md)"
+    ]
+   },
+   "recovery": "The judgment stays available: the verified complete copy is served under the listed doc_ids (identities not merged). This doc_id's own copy is re-admitted only through a different sha256: a new copy that passes F-2 (pdf_completeness.classify COMPLETE_TAIL) and opens in MuPDF without repair, preserved as a new original through the governed HF route with documented provenance (official URL, retrieval date; this sha256 kept as an alias, never overwritten). Optional: owner manual download of W.P.(C)/1907/2025 (CNR DLHC011067402024, order 2025-08-05) from the Delhi High Court's own site (CAPTCHA-gated; never automated)."
+  },
+  {
+   "doc_id": "hc-delhi-2025-w-p-c-2011-2025-dlhc010076222025-1-2025-08-05",
+   "sha256": "2e14a2a0aafdd50ec685c5b860b70155466b63745b2baa6aa5610eb0008c2645",
+   "bytes": 1445888,
+   "page_count_claimed": 17,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2025/court=7_26/bench=dhcdb/DLHC010076222025_1_2025-08-05.pdf",
+   "completeness_recorded": "TRUNCATED_AT_SOURCE",
+   "reason": "HELD_SOURCE_DAMAGED_REPAIRED_XREF",
+   "disposition": "COMPLETE_COPY_SERVED_UNDER_OTHER_DOC_IDS",
+   "evidence": [
+    "MuPDF 1.26.11 read-only census of the mkr2c release originals (B-20261208-mkr2c-78d21136 S8/bundle/originals): REPAIRED_XREF, so the corrected MIML release gate (P4, claude/v3-r2-p4-gate-pdf-scan 422c2feb) would be UNVERIFIED (V3-STREAM-A/CLOSURE_REGISTER.md P4 row on claude/v3-streamA-exec 73ad5f9a)",
+    "F-2 TRUNCATED_AT_SOURCE (INDIRECT_OBJECT 1171 0 after the last revision end): legal_knowledge/audit_work/V3-STREAM-A/F2/F2_REPORT.md section 3 row 16",
+    "recovery register: legal_knowledge/audit_work/V3-STREAM-A/RECOVERY/TRUNCATED_RECOVERY_REGISTER.jsonl (disposition RECOVERED_IN_CORPUS; HEAD 2026-12-07: the mirror object is unchanged, S3 ETag = MD5 of these bytes)",
+    "legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md"
+   ],
+   "complete_copy": {
+    "sha256": "ce55eaab30f497c4d5e55f8af4d6f074ddca2789971d438a2467c772ae541e06",
+    "bytes": 1687604,
+    "pages": 17,
+    "served_under_doc_ids": [
+     "hc-delhi-2025-w-p-c-13731-2024-dlhc010661482024-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-2524-2025-dlhc010102532025-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-2732-2025-dlhc010110482025-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-804-2025-dlhc011020862024-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-821-2025-dlhc011020912024-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-824-2025-dlhc010020222025-1-2025-08-05"
+    ],
+    "evidence": [
+     "this copy is a strict byte prefix of the complete copy; the /ByteRange total equals the complete size; the case number is on the common judgment's cover text with the same order date; all pages' PDFium text equal (RECOVERY/TRUNCATED_RECOVERY_REGISTER.md section 5)",
+     "copy link COMPLETE_COPY_OF_SAME_WORK, EXTRACTED_BYTE_AND_IDENTITY_CHECKED (RECOVERY/v3a_2026-12-08_copy_links.jsonl, HF stream-a-mkr2 fc51640c; automated, not a human or legal review)",
+     "complete copy: pdf_completeness.classify COMPLETE_TAIL, MuPDF opens without repair (legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md)"
+    ]
+   },
+   "recovery": "The judgment stays available: the verified complete copy is served under the listed doc_ids (identities not merged). This doc_id's own copy is re-admitted only through a different sha256: a new copy that passes F-2 (pdf_completeness.classify COMPLETE_TAIL) and opens in MuPDF without repair, preserved as a new original through the governed HF route with documented provenance (official URL, retrieval date; this sha256 kept as an alias, never overwritten). Optional: owner manual download of W.P.(C)/2011/2025 (CNR DLHC010076222025, order 2025-08-05) from the Delhi High Court's own site (CAPTCHA-gated; never automated)."
+  },
+  {
+   "doc_id": "hc-delhi-2025-w-p-c-2318-2025-dlhc011080072024-1-2025-07-17",
+   "sha256": "b4320988beebe7ea24795b73a073f57730517f258abe45d4bc2a17b092ec9f90",
+   "bytes": 524288,
+   "page_count_claimed": 8,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2025/court=7_26/bench=dhcdb/DLHC011080072024_1_2025-07-17.pdf",
+   "completeness_recorded": "TRUNCATED_AT_SOURCE",
+   "reason": "HELD_SOURCE_DAMAGED_REPAIRED_XREF",
+   "disposition": "HELD_PENDING_RECOVERY",
+   "evidence": [
+    "MuPDF 1.26.11 read-only census of the mkr2c release originals (B-20261208-mkr2c-78d21136 S8/bundle/originals): REPAIRED_XREF, so the corrected MIML release gate (P4, claude/v3-r2-p4-gate-pdf-scan 422c2feb) would be UNVERIFIED (V3-STREAM-A/CLOSURE_REGISTER.md P4 row on claude/v3-streamA-exec 73ad5f9a)",
+    "F-2 TRUNCATED_AT_SOURCE (INDIRECT_OBJECT 312 0 after the last revision end): legal_knowledge/audit_work/V3-STREAM-A/F2/F2_REPORT.md section 3 row 17",
+    "recovery register: legal_knowledge/audit_work/V3-STREAM-A/RECOVERY/TRUNCATED_RECOVERY_REGISTER.jsonl (disposition OFFICIAL_SOURCE_MANUAL; HEAD 2026-12-07: the mirror object is unchanged, S3 ETag = MD5 of these bytes)",
+    "legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md"
+   ],
+   "complete_copy": null,
+   "recovery": "Owner manual download of the signed order of W.P.(C)/2318/2025 (CNR DLHC011080072024, order 2025-07-17) from the Delhi High Court's own judgment search (delhihighcourt.nic.in, or the eCourts services by CNR; CAPTCHA-gated, never automated). This doc_id is re-admitted only through a different sha256: a new copy that passes F-2 (pdf_completeness.classify COMPLETE_TAIL) and opens in MuPDF without repair, preserved as a new original through the governed HF route with documented provenance (official URL, retrieval date; this sha256 kept as an alias, never overwritten). Expected size from the signature /ByteRange: 1614550 bytes; this copy must be a byte prefix of it."
+  },
+  {
+   "doc_id": "hc-delhi-2025-w-p-c-3004-2025-dlhc011098562024-1-2025-07-17",
+   "sha256": "9f299cc2467f2a6ab49d508813fae3da2a79e0bfe39c457cfae27b00a75f55fd",
+   "bytes": 720896,
+   "page_count_claimed": 35,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2025/court=7_26/bench=dhcdb/DLHC011098562024_1_2025-07-17.pdf",
+   "completeness_recorded": "TRUNCATED_AT_SOURCE",
+   "reason": "HELD_SOURCE_DAMAGED_REPAIRED_XREF",
+   "disposition": "COMPLETE_COPY_SERVED_UNDER_OTHER_DOC_IDS",
+   "evidence": [
+    "MuPDF 1.26.11 read-only census of the mkr2c release originals (B-20261208-mkr2c-78d21136 S8/bundle/originals): REPAIRED_XREF, so the corrected MIML release gate (P4, claude/v3-r2-p4-gate-pdf-scan 422c2feb) would be UNVERIFIED (V3-STREAM-A/CLOSURE_REGISTER.md P4 row on claude/v3-streamA-exec 73ad5f9a)",
+    "F-2 TRUNCATED_AT_SOURCE (INDIRECT_OBJECT 2398 0 after the last revision end): legal_knowledge/audit_work/V3-STREAM-A/F2/F2_REPORT.md section 3 row 18",
+    "recovery register: legal_knowledge/audit_work/V3-STREAM-A/RECOVERY/TRUNCATED_RECOVERY_REGISTER.jsonl (disposition RECOVERED_IN_CORPUS; HEAD 2026-12-07: the mirror object is unchanged, S3 ETag = MD5 of these bytes)",
+    "legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md"
+   ],
+   "complete_copy": {
+    "sha256": "e1eafb46003e5324578fe7f60d20008d799b11852d7a60388ad5d2e29d8d8eba",
+    "bytes": 1806406,
+    "pages": 35,
+    "served_under_doc_ids": [
+     "hc-delhi-2025-w-p-c-11561-2024-dlhc010528542024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-116-2025-dlhc010000502025-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-13008-2024-dlhc010614572024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-13746-2024-dlhc010661632024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-13964-2024-dlhc010675642024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-14598-2024-dlhc010710122024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-15077-2024-dlhc010739432024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-15112-2024-dlhc010739782024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-15229-2024-dlhc010752192024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-15402-2024-dlhc010764702024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-15453-2024-dlhc010767422024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-15984-2024-dlhc010810112024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-15992-2024-dlhc010809052024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-16044-2024-dlhc010816522024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-16192-2024-dlhc010840832024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-16377-2024-dlhc010856792024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-16792-2024-dlhc010889722024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-16863-2024-dlhc010894822024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-17155-2024-dlhc010919222024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-17290-2024-dlhc010934782024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-17599-2024-dlhc010959592024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-17633-2024-dlhc010959932024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-17880-2024-dlhc010987072024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-2781-2025-dlhc010114212025-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-2830-2025-dlhc010117022025-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-2860-2025-dlhc010116242025-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-2942-2025-dlhc010121362025-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-2989-2025-dlhc010124332025-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-6508-2024-dlhc010262222024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-6840-2024-dlhc010281002024-1-2025-07-17",
+     "hc-delhi-2025-w-p-c-8332-2024-dlhc010343362024-1-2025-07-17"
+    ],
+    "evidence": [
+     "this copy is a strict byte prefix of the complete copy; the /ByteRange total equals the complete size; the case number is on the common judgment's cover text with the same order date; all pages' PDFium text equal (RECOVERY/TRUNCATED_RECOVERY_REGISTER.md section 5)",
+     "copy link COMPLETE_COPY_OF_SAME_WORK, EXTRACTED_BYTE_AND_IDENTITY_CHECKED (RECOVERY/v3a_2026-12-08_copy_links.jsonl, HF stream-a-mkr2 fc51640c; automated, not a human or legal review)",
+     "complete copy: pdf_completeness.classify COMPLETE_TAIL, MuPDF opens without repair (legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md)"
+    ]
+   },
+   "recovery": "The judgment stays available: the verified complete copy is served under the listed doc_ids (identities not merged). This doc_id's own copy is re-admitted only through a different sha256: a new copy that passes F-2 (pdf_completeness.classify COMPLETE_TAIL) and opens in MuPDF without repair, preserved as a new original through the governed HF route with documented provenance (official URL, retrieval date; this sha256 kept as an alias, never overwritten). Optional: owner manual download of W.P.(C)/3004/2025 (CNR DLHC011098562024, order 2025-07-17) from the Delhi High Court's own site (CAPTCHA-gated; never automated)."
+  },
+  {
+   "doc_id": "hc-delhi-2025-w-p-c-3525-2025-dlhc010148212025-1-2025-08-07",
+   "sha256": "c038752cf4daddeb5dd4cab31b860720c8130ebccb9f85421b748e2fee54c8de",
+   "bytes": 466944,
+   "page_count_claimed": 9,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2025/court=7_26/bench=dhcdb/DLHC010148212025_1_2025-08-07.pdf",
+   "completeness_recorded": "TRUNCATED_AT_SOURCE",
+   "reason": "HELD_SOURCE_DAMAGED_REPAIRED_XREF",
+   "disposition": "HELD_PENDING_RECOVERY",
+   "evidence": [
+    "MuPDF 1.26.11 read-only census of the mkr2c release originals (B-20261208-mkr2c-78d21136 S8/bundle/originals): REPAIRED_XREF, so the corrected MIML release gate (P4, claude/v3-r2-p4-gate-pdf-scan 422c2feb) would be UNVERIFIED (V3-STREAM-A/CLOSURE_REGISTER.md P4 row on claude/v3-streamA-exec 73ad5f9a)",
+    "F-2 TRUNCATED_AT_SOURCE (INDIRECT_OBJECT 332 0 after the last revision end): legal_knowledge/audit_work/V3-STREAM-A/F2/F2_REPORT.md section 3 row 19",
+    "recovery register: legal_knowledge/audit_work/V3-STREAM-A/RECOVERY/TRUNCATED_RECOVERY_REGISTER.jsonl (disposition OFFICIAL_SOURCE_MANUAL; HEAD 2026-12-07: the mirror object is unchanged, S3 ETag = MD5 of these bytes)",
+    "legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md"
+   ],
+   "complete_copy": null,
+   "recovery": "Owner manual download of the signed order of W.P.(C)/3525/2025 (CNR DLHC010148212025, order 2025-08-07) from the Delhi High Court's own judgment search (delhihighcourt.nic.in, or the eCourts services by CNR; CAPTCHA-gated, never automated). This doc_id is re-admitted only through a different sha256: a new copy that passes F-2 (pdf_completeness.classify COMPLETE_TAIL) and opens in MuPDF without repair, preserved as a new original through the governed HF route with documented provenance (official URL, retrieval date; this sha256 kept as an alias, never overwritten). Expected size from the signature /ByteRange: 1632046 bytes; this copy must be a byte prefix of it."
+  },
+  {
+   "doc_id": "hc-delhi-2025-w-p-c-4596-2022-dlhc010111202022-1-2025-08-27",
+   "sha256": "9809fac1c6611f508e9ea6218e547671b780068fba627ecf0d5460aa1584b2c7",
+   "bytes": 745384,
+   "page_count_claimed": 12,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2025/court=7_26/bench=dhcdb/DLHC010111202022_1_2025-08-27.pdf",
+   "completeness_recorded": "TRUNCATED_AT_SOURCE",
+   "reason": "HELD_SOURCE_DAMAGED_REPAIRED_XREF",
+   "disposition": "HELD_PENDING_RECOVERY",
+   "evidence": [
+    "MuPDF 1.26.11 read-only census of the mkr2c release originals (B-20261208-mkr2c-78d21136 S8/bundle/originals): REPAIRED_XREF, so the corrected MIML release gate (P4, claude/v3-r2-p4-gate-pdf-scan 422c2feb) would be UNVERIFIED (V3-STREAM-A/CLOSURE_REGISTER.md P4 row on claude/v3-streamA-exec 73ad5f9a)",
+    "F-2 TRUNCATED_AT_SOURCE (INDIRECT_OBJECT 545 0 after the last revision end): legal_knowledge/audit_work/V3-STREAM-A/F2/F2_REPORT.md section 3 row 20",
+    "recovery register: legal_knowledge/audit_work/V3-STREAM-A/RECOVERY/TRUNCATED_RECOVERY_REGISTER.jsonl (disposition OFFICIAL_SOURCE_MANUAL; HEAD 2026-12-07: the mirror object is unchanged, S3 ETag = MD5 of these bytes)",
+    "legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md"
+   ],
+   "complete_copy": null,
+   "recovery": "Owner manual download of the signed order of W.P.(C)/4596/2022 (CNR DLHC010111202022, order 2025-08-27) from the Delhi High Court's own judgment search (delhihighcourt.nic.in, or the eCourts services by CNR; CAPTCHA-gated, never automated). This doc_id is re-admitted only through a different sha256: a new copy that passes F-2 (pdf_completeness.classify COMPLETE_TAIL) and opens in MuPDF without repair, preserved as a new original through the governed HF route with documented provenance (official URL, retrieval date; this sha256 kept as an alias, never overwritten). Expected size from the signature /ByteRange: 1669025 bytes; this copy must be a byte prefix of it."
+  },
+  {
+   "doc_id": "hc-delhi-2025-w-p-c-7153-2025-dlhc010329542025-1-2025-08-28",
+   "sha256": "b602cdf555e04f1cc39709c798a1837c4b3d6b83e624bc72ce0adc52650a6bac",
+   "bytes": 217088,
+   "page_count_claimed": 1,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2025/court=7_26/bench=dhcdb/DLHC010329542025_1_2025-08-28.pdf",
+   "completeness_recorded": "TRUNCATED_AT_SOURCE",
+   "reason": "HELD_SOURCE_DAMAGED_REPAIRED_XREF",
+   "disposition": "HELD_PENDING_RECOVERY",
+   "evidence": [
+    "MuPDF 1.26.11 read-only census of the mkr2c release originals (B-20261208-mkr2c-78d21136 S8/bundle/originals): REPAIRED_XREF, so the corrected MIML release gate (P4, claude/v3-r2-p4-gate-pdf-scan 422c2feb) would be UNVERIFIED (V3-STREAM-A/CLOSURE_REGISTER.md P4 row on claude/v3-streamA-exec 73ad5f9a)",
+    "F-2 TRUNCATED_AT_SOURCE (INDIRECT_OBJECT 81 0 after the last revision end): legal_knowledge/audit_work/V3-STREAM-A/F2/F2_REPORT.md section 3 row 21",
+    "recovery register: legal_knowledge/audit_work/V3-STREAM-A/RECOVERY/TRUNCATED_RECOVERY_REGISTER.jsonl (disposition OFFICIAL_SOURCE_MANUAL; HEAD 2026-12-07: the mirror object is unchanged, S3 ETag = MD5 of these bytes)",
+    "legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md"
+   ],
+   "complete_copy": null,
+   "recovery": "Owner manual download of the signed order of W.P.(C)/7153/2025 (CNR DLHC010329542025, order 2025-08-28) from the Delhi High Court's own judgment search (delhihighcourt.nic.in, or the eCourts services by CNR; CAPTCHA-gated, never automated). This doc_id is re-admitted only through a different sha256: a new copy that passes F-2 (pdf_completeness.classify COMPLETE_TAIL) and opens in MuPDF without repair, preserved as a new original through the governed HF route with documented provenance (official URL, retrieval date; this sha256 kept as an alias, never overwritten). Expected size from the signature /ByteRange: 1474649 bytes; this copy must be a byte prefix of it."
+  },
+  {
+   "doc_id": "hc-delhi-2025-w-p-c-990-2025-dlhc011027202024-1-2025-08-05",
+   "sha256": "ce6748620beeadf66ae07c04d3275d536d5a38af8fe12cd956ffdde809fa08f6",
+   "bytes": 917504,
+   "page_count_claimed": 17,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2025/court=7_26/bench=dhcdb/DLHC011027202024_1_2025-08-05.pdf",
+   "completeness_recorded": "TRUNCATED_AT_SOURCE",
+   "reason": "HELD_SOURCE_DAMAGED_REPAIRED_XREF",
+   "disposition": "COMPLETE_COPY_SERVED_UNDER_OTHER_DOC_IDS",
+   "evidence": [
+    "MuPDF 1.26.11 read-only census of the mkr2c release originals (B-20261208-mkr2c-78d21136 S8/bundle/originals): REPAIRED_XREF, so the corrected MIML release gate (P4, claude/v3-r2-p4-gate-pdf-scan 422c2feb) would be UNVERIFIED (V3-STREAM-A/CLOSURE_REGISTER.md P4 row on claude/v3-streamA-exec 73ad5f9a)",
+    "F-2 TRUNCATED_AT_SOURCE (INDIRECT_OBJECT 1171 0 after the last revision end): legal_knowledge/audit_work/V3-STREAM-A/F2/F2_REPORT.md section 3 row 22",
+    "recovery register: legal_knowledge/audit_work/V3-STREAM-A/RECOVERY/TRUNCATED_RECOVERY_REGISTER.jsonl (disposition RECOVERED_IN_CORPUS; HEAD 2026-12-07: the mirror object is unchanged, S3 ETag = MD5 of these bytes)",
+    "legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md"
+   ],
+   "complete_copy": {
+    "sha256": "ce55eaab30f497c4d5e55f8af4d6f074ddca2789971d438a2467c772ae541e06",
+    "bytes": 1687604,
+    "pages": 17,
+    "served_under_doc_ids": [
+     "hc-delhi-2025-w-p-c-13731-2024-dlhc010661482024-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-2524-2025-dlhc010102532025-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-2732-2025-dlhc010110482025-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-804-2025-dlhc011020862024-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-821-2025-dlhc011020912024-1-2025-08-05",
+     "hc-delhi-2025-w-p-c-824-2025-dlhc010020222025-1-2025-08-05"
+    ],
+    "evidence": [
+     "this copy is a strict byte prefix of the complete copy; the /ByteRange total equals the complete size; the case number is on the common judgment's cover text with the same order date; all pages' PDFium text equal (RECOVERY/TRUNCATED_RECOVERY_REGISTER.md section 5)",
+     "copy link COMPLETE_COPY_OF_SAME_WORK, EXTRACTED_BYTE_AND_IDENTITY_CHECKED (RECOVERY/v3a_2026-12-08_copy_links.jsonl, HF stream-a-mkr2 fc51640c; automated, not a human or legal review)",
+     "complete copy: pdf_completeness.classify COMPLETE_TAIL, MuPDF opens without repair (legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/R2_HELD_DAMAGED_PDFS.md)"
+    ]
+   },
+   "recovery": "The judgment stays available: the verified complete copy is served under the listed doc_ids (identities not merged). This doc_id's own copy is re-admitted only through a different sha256: a new copy that passes F-2 (pdf_completeness.classify COMPLETE_TAIL) and opens in MuPDF without repair, preserved as a new original through the governed HF route with documented provenance (official URL, retrieval date; this sha256 kept as an alias, never overwritten). Optional: owner manual download of W.P.(C)/990/2025 (CNR DLHC011027202024, order 2025-08-05) from the Delhi High Court's own site (CAPTCHA-gated; never automated)."
+  }
+ ]
+}

@@ -14,8 +14,9 @@ command file beside the worktree.
 | Item | Value |
 |---|---|
 | Git base | replacement r2 `32703e75`; Stage 1 commit = the tip of `claude/v3-stage1-mkr2d` (this file's commit) |
-| Spec | `app/kbuild/specs/mkr2d-0be2b74d.spec.json`, spec sha256 (canonical) `a3de62c7d4148af062629e972aae9d54e58cd1af28bf990959782d82e24c3bc3` |
-| Build id / release id | `B-20261210-mkr2d-0be2b74d` / **`R16-mkr2d-0be2b74d-20261210-e4f768c7`**, release_sequence 4, FULL, DEVELOPMENT signing |
+| Spec | **`app/kbuild/specs/mkr2e-0be2b74d.spec.json`**, spec sha256 (canonical) `9bf171e3d3c6ad3af2d7f13b90cda38dd86fbef3ef3e2a577754568dee3b7120` (supersedes `mkr2d-0be2b74d.spec.json`, `a3de62c7…`, which was never built; section 1.3) |
+| Build id / release id | `B-20261210-mkr2e-0be2b74d` / **`R16-mkr2e-0be2b74d-20261210-e4f768c7`**, release_sequence 4, FULL, DEVELOPMENT signing |
+| Held copies | `app/kbuild/config/held_copies.json`, sha256 `fcf582af7ca52bccf49fe7001f6c4d45834843d6410a5bea2ba9441652b01573` (tool `mimamsa_kbuild.held_copies`; 23 entries; section 1.3) |
 | Fetch plan | `app/kbuild/specs/mkr2d-0be2b74d.fetch.json`, sha256 `e4f768c7a0b7bdf687c3cb3bf9be72235b5bbdcf1db4be14693e7be6e7ce5076` |
 | Selection | unchanged: `mkr2-2a9eeef4.doc-ids.txt`, 5,471 documents; canonical pin `2a9eeef4` (owner pin 1.1, unchanged) |
 | Producer generations (oldest first; the last ships) | `e4732b81` at `2a9eeef4`; `95dfc4c6` at `78d21136`; **`CG-20261209-streama-c14-ae63b116` at `0be2b74d4dfaa6157e8109f9310854e63c035770`, GENERATION.json `9fea65d72228baf17513c3edf5a345de16fdcd5ec4d9a6f8aea880a5931dc231`** |
@@ -44,8 +45,8 @@ new plan is the same command with a third `--receipts-transport` and the new nam
 Plan diff against mkr2c: the `name`, plus one `producer_generation_transport` entry (the r2 archive above, at
 `0be2b74d`). Spec diff against mkr2c (D-3 report section 9 applied for the r2 generation):
 
-- `build_id`, `output_dir`: `B-20261210-mkr2d-0be2b74d`; `pinned_build_time` `2026-12-10T00:00:00Z`;
-- `release.release_id` `R16-mkr2d-0be2b74d-20261210-e4f768c7`; `release_sequence` 3 → 4;
+- `build_id`, `output_dir`: `B-20261210-mkr2e-0be2b74d`; `pinned_build_time` `2026-12-10T00:00:00Z`;
+- `release.release_id` `R16-mkr2e-0be2b74d-20261210-e4f768c7`; `release_sequence` 3 → 4;
 - `inputs.git` + `b0d624a70390b39983ce190f0d2471bbcc4cb234` (route B 1.2.1, the producer commit of `ae63b116`; an
   ancestor of r2);
 - `inputs.hf` + `0be2b74d…` (stream-a-mkr2, batch `d3r2_2026-12-09`, parent `fc51640c`);
@@ -66,6 +67,21 @@ Nothing else changed (contracts, resources, stages, restricted register, page-re
 | The build's own S1 client (httpx2, IPv4 source) against HF, no shim | listing and a streamed download OK. (A plain hub call without IPv4 fails on this host; the build does not use one) |
 | WP-1 audit `--plan` on the corrected-r3 tree | EMPTY 662 copies (21.9 MB), DECLARED 925 copies (502.8 MB): as in R2_B2_SOFTMASK.md |
 | Preflight script (run in daytime) | works; FAILs as expected on free RAM (2.6 GiB), `MIMAMSA_MIML_STORE` unset in that shell, uncommitted files |
+
+### 1.3 Held copies (R2, owner decision 2026-12-10 "Recover, hold the rest")
+
+`mkr2e` is `mkr2d` plus one tool pin, `mimamsa_kbuild.held_copies` → `fcf582af…` (the committed register of the 23
+release originals MuPDF must repair: 9 whose judgment is served complete under other doc_ids, 14 held pending
+recovery). Build id, output dir and release id change from `mkr2d` to `mkr2e`; the fetch plan, selection (5,471),
+generations, restricted register, page-rederive pin, resources and release_sequence 4 are unchanged (`mkr2d` was never
+built, so its sequence is reused). S0 checks the register's pin and structure, S1 binds it into the inventory
+(`local_inputs` `held_copies`), S2 holds exactly the listed (doc_id, sha256) pairs and reports them in
+`S2/CONVERTED.json` (`report.canonical.held`, `held_register`). Record:
+`V3A_FIXES/R2_HELD_DAMAGED_PDFS.md`.
+
+Re-validated on the `mkr2e` spec (2026-12-10): `mimamsa_kbuild build --dry-run` exit 0, `spec_issues: []`, 5,471
+documents, 3 producer generations, `held_copies`: 23 entries, all in the selection (9 / 14 by disposition), nothing
+written.
 
 ## 2. Ordered commands for the window (22:00 to 03:30 IST)
 
@@ -138,8 +154,8 @@ after the build (mkr2c: 22 flagged; the stricter rule can only add UNDETERMINED 
 ### Step 4. MKR-2 FULL build (expected 95-120 min; job peak 2.6-2.9 GiB of the 4 GiB cap; build tree peak about 17 GB on C:)
 
 ```
-<PY> -I app/b1/build/c16_mkr1_run.py --name mkr2d-stage1 \
-     --spec app/kbuild/specs/mkr2d-0be2b74d.spec.json --fetch-plan app/kbuild/specs/mkr2d-0be2b74d.fetch.json \
+<PY> -I app/b1/build/c16_mkr1_run.py --name mkr2e-stage1 \
+     --spec app/kbuild/specs/mkr2e-0be2b74d.spec.json --fetch-plan app/kbuild/specs/mkr2d-0be2b74d.fetch.json \
      --out-root <BUILD>/v3r2_stage1 --hf-cache <BUILD>/v3mkr2/cache \
      --dev-key <BUILD>/v3mkr2/dev-keys/release-dev.key --evidence <SCRATCH>/evidence
 ```
@@ -160,12 +176,14 @@ Expected results (differences from mkr2c are the point of this build):
 - G06 is bound for the 113 F-1C copies through `ae63b116`: 0 `C16_SERVED_TEXT_NOT_G06_BOUND`;
 - served C16 copies = 1,068 minus step 2's `DECLARED:b2_copies_newly_refused` (B2); the `/Matte` copy stays refused;
 - `S4/G06_BINDING.json` → `quote_permission`: the B1/B8 counts (R2_B1 measured 763 conflicts on committed data);
-- `S2/CONVERTED.json`: F-2 counts (step 3); 12 `PDF_UNOPENABLE` drops as before;
+- `S2/CONVERTED.json`: F-2 counts (step 3); 12 `PDF_UNOPENABLE` drops as before; **23 held**
+  (`held_by_reason` `HELD_SOURCE_DAMAGED_REPAIRED_XREF`: 23, `held_register.matched` 23, `not_matched` []), so the 22
+  `completeness_flagged` of mkr2c and the NOT_CHECKED W.P.(C) 274/2009 copy are no longer converted or bundled;
 - S1 digest differs from mkr2c (B6 detached `wwwroot` from the corpus inventory): expected for a fresh build.
 
 Abort conditions: the wrapper exits 2 (a stage REFUSED: the refusal is in `BUILD_RECORD.json`), the RAM watcher fires,
 C: free < 5 GiB or E: free < 10 GiB, or a Codex/Fable heavy job starts. Kept on abort: the whole build tree (every
-complete stage with its manifest), `BUILD_RECORD.json`, the log, `RUN_mkr2d-stage1.json`, the cache. Nothing is
+complete stage with its manifest), `BUILD_RECORD.json`, the log, `RUN_mkr2e-stage1.json`, the cache. Nothing is
 deleted. A resume re-runs from the first stage without a valid manifest, and only after the cause is fixed and
 recorded. Never with a relaxed gate.
 
@@ -181,13 +199,13 @@ S0-S7 are kept, and the refusal details (paths, line numbers, check codes; no wo
 
 ```
 <PY> -I legal_knowledge/audit_work/V3-STREAM-A/P2/mkr2/corrected/reconcile_population.py \
-     <BUILD>/v3r2_stage1/build/B-20261210-mkr2d-0be2b74d app/kbuild/specs/mkr2-2a9eeef4.doc-ids.txt <SCRATCH>/POPULATION_RECONCILIATION_mkr2d.json
-Get-FileHash -Algorithm SHA256 <BUILD>/v3r2_stage1/build/B-20261210-mkr2d-0be2b74d/S8/bundle/SHA256SUMS   # bundle digest
+     <BUILD>/v3r2_stage1/build/B-20261210-mkr2e-0be2b74d app/kbuild/specs/mkr2-2a9eeef4.doc-ids.txt <SCRATCH>/POPULATION_RECONCILIATION_mkr2e.json
+Get-FileHash -Algorithm SHA256 <BUILD>/v3r2_stage1/build/B-20261210-mkr2e-0be2b74d/S8/bundle/SHA256SUMS   # bundle digest
 <PY> -I app/b1/build/app_release.py --repo <REPO> --out <SCRATCH>/APPLICATION_RELEASE.json                 # B6 fingerprint
-Get-FileHash -Algorithm SHA256 <BUILD>/v3r2_stage1/build/B-20261210-mkr2d-0be2b74d/S1/INVENTORY.json      # build-input digest
+Get-FileHash -Algorithm SHA256 <BUILD>/v3r2_stage1/build/B-20261210-mkr2e-0be2b74d/S1/INVENTORY.json      # build-input digest
 ```
 
-Record in the Stage 1 handoff: the Git SHA; the release id `R16-mkr2d-0be2b74d-20261210-e4f768c7`; the
+Record in the Stage 1 handoff: the Git SHA; the release id `R16-mkr2e-0be2b74d-20261210-e4f768c7`; the
 `S8/bundle/SHA256SUMS` sha256 and file count; the final stage manifest sha256 (`BUILD_RECORD.json`); the S1
 `STAGE.json` `output_digest` and the `INVENTORY.json` sha256 (build-input digest: code inventory, local inputs,
 pinned HF trees); the application-release fingerprint `sha256`. In the preparation tree this was
@@ -195,18 +213,21 @@ pinned HF trees); the application-release fingerprint `sha256`. In the preparati
 the build commit. Also record the S9 checks and served counts, the population reconciliation, the step 2 B2 counts,
 the step 3 F-2 counts and the B1 `quote_permission` counts.
 
+The reconciliation reports the held documents as `HELD_AT_S2:HELD_SOURCE_DAMAGED_REPAIRED_XREF` (expected 23, and
+`held_at_s2` 23); a held document that is bundled is `HELD_BUT_BUNDLED` and exits 1.
+
 Abort: S9 refusal or a population reconciliation exit 1. Then nothing is uploaded and everything is kept.
 
 ### Step 7. HF upload afterwards (listed only; not done tonight; a separate authorised write)
 
 To `hariomahlawat/mimamsa-corpus`, branch `stream-a-mkr2`, parent `0be2b74d`, new paths only, under for example
-`legal_knowledge/releases/R16-mkr2d-0be2b74d-20261210-e4f768c7/`. **The release record only, not the bundle**:
+`legal_knowledge/releases/R16-mkr2e-0be2b74d-20261210-e4f768c7/`. **The release record only, not the bundle**:
 
 - `STAGE1_RELEASE_RECORD.json`: Git SHA, spec and plan sha256, release id, bundle SHA256SUMS sha256 and file count,
   final stage manifest, build-input digest, application-release fingerprint, served counts, B1, B2 and F-2 counts;
 - `SHA256SUMS`, `KNOWLEDGE_RELEASE.json` and `RELEASE.json` of the bundle; `SHA256SUMS.sig`; `S8/SIGNING.json`;
   `S8/dev-trust/trust_list.json` (public key only); `S8/MIML_DISCLOSURE_GATE.json` (counts and hashes only; screen it first);
-- `S9/VERIFY.json`, `BUILD_RECORD.json`, `RUN_mkr2d-stage1.json` (local paths replaced), `POPULATION_RECONCILIATION_mkr2d.json`.
+- `S9/VERIFY.json`, `BUILD_RECORD.json`, `RUN_mkr2e-stage1.json` (local paths replaced), `POPULATION_RECONCILIATION_mkr2e.json`.
 
 Never: the dev private key, the bundle originals or texts, the B2 audit `copies.jsonl` (stays local), or any store
 material. Requirements: versioned and non-destructive; re-download at the new commit and SHA-256 compare against a

@@ -139,7 +139,7 @@ def dry_run(spec: dict, out_root: Path, *, mirror=None, dev_key=None, accel=None
     build, uses no network (counts come from the pinned plan)."""
     from mimamsa_contract.c16 import build_spec as bs
 
-    from . import engine, real_corpus, stages
+    from . import engine, held_copies, real_corpus, stages
     ctx = make_context(spec, out_root, mirror, dev_key, accel, apply=False, fetch_plan=fetch_plan, hf_cache=hf_cache, base_bundle=base_bundle)
     issues = [{"code": i.code, "message": i.message} for i in bs.spec_issues(spec)] + stages.spec_support_issues(spec)
     out = {"build_id": spec["build_id"], "spec_sha256": bs.spec_sha256(spec), "spec_issues": issues, "writes": "nothing (dry run)"}
@@ -151,6 +151,14 @@ def dry_run(spec: dict, out_root: Path, *, mirror=None, dev_key=None, accel=None
         out["producer_generations"] = [{"corpus_generation_id": g["corpus_generation_id"], "hf_revision": g["hf_revision"]}
                                        for g in spec["inputs"]["producer_generations"]]
         out["network"] = "none in a dry run; S1 fetches only the pinned revisions above"
+        held = held_copies.load_pinned(spec, stages.INPUT_REPO)   # refuses a pin mismatch or a malformed register
+        if held is not None:
+            ids = set(plan["canonical"]["doc_ids"])
+            count = lambda key: {v: sum(1 for e in held.entries if e[key] == v) for v in sorted({e[key] for e in held.entries})}  # noqa: E731
+            out["held_copies"] = {"tool": held_copies.TOOL, "sha256": held.sha256, "entries": len(held.entries),
+                                  "entries_in_selection": sum(1 for e in held.entries if e["doc_id"] in ids),
+                                  "by_reason": count("reason"), "by_disposition": count("disposition"),
+                                  "note": "held at S2 only when the fetched bytes hash to the listed sha256 (exact doc_id + sha256)"}
         manifests = engine.load_manifests(ctx) if ctx.build_root.exists() else {}
         out["stages_to_run"] = engine.plan(ctx, manifests, stages.FRESH, set())
         out["budget"] = ctx.budget.as_dict()
