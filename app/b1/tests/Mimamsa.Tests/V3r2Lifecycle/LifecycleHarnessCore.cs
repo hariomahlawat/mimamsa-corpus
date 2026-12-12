@@ -223,6 +223,8 @@ public sealed class SwitchSample
         "native_estimate_mb", "jit_methods", "assemblies",
         "releases_total", "slots_alive", "payloads_alive", "services_alive", "alive_mask",
         "released_gen_files", "released_gen_files_locked",
+        // V3A-16 GC-mode experiment (test-side recording only; values already in the diag response or measured here)
+        "gc_server", "gc_count_gen2", "cpu_s", "diag_calls", "reader_n", "reader_p50_ms", "reader_p95_ms", "reader_p99_ms",
     ];
     public readonly Dictionary<string, object?> V = new(StringComparer.Ordinal);
     public object? this[string k] { get => V.GetValueOrDefault(k); set => V[k] = value; }

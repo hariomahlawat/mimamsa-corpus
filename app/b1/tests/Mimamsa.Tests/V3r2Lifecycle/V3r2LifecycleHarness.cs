@@ -298,6 +298,8 @@ public class V3r2LifecycleHarness(ITestOutputHelper output)
         s["gc_heap_size_mb"] = Num(d["gc_heap_size_mb"]); s["gc_committed_mb"] = Num(d["gc_committed_mb"]);
         s["gc_fragmented_mb"] = Num(d["gc_fragmented_mb"]); s["managed_heap_mb"] = Num(d["managed_heap_mb"]);
         if (s.D("private_mb") is { } pm && s.D("gc_committed_mb") is { } gcm) s["native_estimate_mb"] = Math.Round(pm - gcm, 2);
+        s["gc_server"] = d["gc_server"] is JsonValue gs && gs.TryGetValue<bool>(out var gsv) ? gsv : null;
+        s["gc_count_gen2"] = Num(d["gc_count_gen2"]); s["cpu_s"] = Num(d["cpu_s"]);
         if (d["released_slots"] is JsonObject rel)
         {
             s["releases_total"] = Num(rel["releases_total"]); s["slots_alive"] = Num(rel["slots_alive"]);
@@ -388,6 +390,17 @@ public class V3r2LifecycleHarness(ITestOutputHelper output)
         var stop = new CancellationTokenSource();
         long ok = 0, notServing = 0, other = 0, mixed = 0;
         List<Task> readers = [];
+        // reader request latency (ms), drained into each switch's sample; all values kept for the run percentiles
+        var latInterval = new System.Collections.Concurrent.ConcurrentQueue<double>();
+        var latAll = new List<double>();
+        static double? Pct(List<double> v, double q) => v.Count == 0 ? null : Math.Round(v.OrderBy(x => x).ElementAt(Math.Min(v.Count - 1, (int)Math.Ceiling(q * v.Count) - 1)), 2);
+        void DrainLatency(SwitchSample s)
+        {
+            var v = new List<double>();
+            while (latInterval.TryDequeue(out var x)) v.Add(x);
+            latAll.AddRange(v);
+            s["reader_n"] = v.Count; s["reader_p50_ms"] = Pct(v, 0.50); s["reader_p95_ms"] = Pct(v, 0.95); s["reader_p99_ms"] = Pct(v, 0.99);
+        }
         Process? counters = null;
         string countersPath = Path.Combine(o.Out, $"counters_{tag}.csv");
         try
@@ -417,7 +430,9 @@ public class V3r2LifecycleHarness(ITestOutputHelper output)
                 {
                     try
                     {
+                        long q0 = Stopwatch.GetTimestamp();
                         using var r = await rc.GetAsync(urls[i++ % urls.Length]);
+                        latInterval.Enqueue(Stopwatch.GetElapsedTime(q0).TotalMilliseconds);
                         if (r.StatusCode == HttpStatusCode.OK) { Interlocked.Increment(ref ok); var g = Gen(r); if (g != o.GenA && g != o.GenB) Interlocked.Increment(ref mixed); }
                         else if (r.StatusCode == HttpStatusCode.ServiceUnavailable) Interlocked.Increment(ref notServing);
                         else Interlocked.Increment(ref other);
@@ -432,7 +447,9 @@ public class V3r2LifecycleHarness(ITestOutputHelper output)
             var sv0 = await ServesAsync(rc, o.GenA, o.ServeSeconds);
             if (!sv0.ok) throw new InvalidOperationException("web does not serve generation A at start: " + sv0.last);
             var sw = Stopwatch.StartNew();
-            Flush(Sample(0, "A", wall.ElapsedMilliseconds, 0, proc, Diag(), inst, null));
+            var s0 = Sample(0, "A", wall.ElapsedMilliseconds, 0, proc, Diag(), inst, null);
+            s0["diag_calls"] = 1; DrainLatency(s0);
+            Flush(s0);
             if (o.DumpAt.Contains(0)) dumps.Add(Dump(o, proc, 0));
             for (int i = 1; i <= o.Switches; i++)
             {
@@ -455,8 +472,10 @@ public class V3r2LifecycleHarness(ITestOutputHelper output)
                 long switchMs = sw.ElapsedMilliseconds - t0;
                 // the previous slot is released when its last request lease goes (readers are short)
                 var d = Diag();
-                for (int w = 0; w < 200 && (Num(d["released_slots"]?["releases_total"]) ?? 0) < i; w++) { await Task.Delay(50); d = Diag(); }
+                int diagCalls = 1;
+                for (int w = 0; w < 200 && (Num(d["released_slots"]?["releases_total"]) ?? 0) < i; w++) { await Task.Delay(50); d = Diag(); diagCalls++; }
                 var s = Sample(i, toB ? "B" : "A", wall.ElapsedMilliseconds, switchMs, proc, d, inst, from);
+                s["diag_calls"] = diagCalls; DrainLatency(s);
                 Flush(s);
                 if ((s.D("releases_total") ?? 0) < i) hard.Add($"switch {i}: only {s["releases_total"]} releases");
                 double alive = (s.D("slots_alive") ?? 0) + (s.D("payloads_alive") ?? 0) + (s.D("services_alive") ?? 0);
@@ -534,6 +553,26 @@ public class V3r2LifecycleHarness(ITestOutputHelper output)
             };
             summary["min_free_ram_seen_mib"] = samples.Min(s => s.D("free_ram_mib") ?? double.MaxValue);
         }
+        // V3A-16 GC-mode experiment: runtime environment (names and values of DOTNET_*/COMPlus_* only), effective GC mode
+        // as reported by the web process, and operational figures (switch latency, reader latency, CPU, gen2 count)
+        var envRec = new JsonObject();
+        foreach (System.Collections.DictionaryEntry e in Environment.GetEnvironmentVariables())
+            if (e.Key is string k && (k.StartsWith("DOTNET_", StringComparison.OrdinalIgnoreCase) || k.StartsWith("COMPlus_", StringComparison.OrdinalIgnoreCase))
+                && !k.Contains("HOST_PATH", StringComparison.OrdinalIgnoreCase))
+                envRec[k] = (string?)e.Value;
+        summary["runtime_environment"] = envRec;
+        summary["gc_server_values_seen"] = new JsonArray(samples.Select(s => s["gc_server"]?.ToString() ?? "null").Distinct().Select(x => (JsonNode?)x).ToArray());
+        var swMs = after.Select(s => s.D("switch_ms") ?? 0).ToList();
+        summary["switch_ms"] = new JsonObject { ["mean"] = swMs.Count > 0 ? Math.Round(swMs.Average(), 1) : null, ["p50"] = Pct(swMs, 0.50), ["p95"] = Pct(swMs, 0.95), ["max"] = swMs.Count > 0 ? swMs.Max() : null };
+        summary["reader_latency_ms"] = new JsonObject { ["n"] = latAll.Count, ["p50"] = Pct(latAll, 0.50), ["p95"] = Pct(latAll, 0.95), ["p99"] = Pct(latAll, 0.99), ["max"] = latAll.Count > 0 ? Math.Round(latAll.Max(), 2) : null };
+        if (samples.Count > 1)
+            summary["process_totals"] = new JsonObject
+            {
+                ["cpu_s_first"] = samples[0].D("cpu_s"), ["cpu_s_last"] = samples[^1].D("cpu_s"),
+                ["gc_count_gen2_first"] = samples[0].D("gc_count_gen2"), ["gc_count_gen2_last"] = samples[^1].D("gc_count_gen2"),
+                ["diag_calls_total"] = samples.Sum(s => s.D("diag_calls") ?? 0),
+            };
+        summary["gc_pause_time"] = "not measured (no ETW session; the product exposes no pause metric); switch and reader latency are the operational proxy";
         summary["readers_result"] = new JsonObject { ["ok"] = ok, ["not_serving_503"] = notServing, ["other"] = other, ["unknown_generation_header"] = mixed };
         summary["dumps"] = dumps;
         summary["hard_failures"] = new JsonArray(hard.Take(50).Select(x => (JsonNode?)x).ToArray());
