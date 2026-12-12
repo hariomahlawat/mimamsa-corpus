@@ -90,6 +90,14 @@ def _sha(p: Path) -> str:
 
 
 def build_releases(work: Path) -> dict:
+    # V3A-05 gate: CP-1 fixture-mirror releases are built under the FIXTURE-ONLY MIML arrangement (fixture_miml.py);
+    # kbuild refuses that arrangement for any real pinned corpus build
+    from fixture_miml import fixture_miml
+    with fixture_miml(work):
+        return _build_releases(work)
+
+
+def _build_releases(work: Path) -> dict:
     from mimamsa_kbuild.cli import build_accel, run_build
     from mimamsa_kbuild.fixture_mirror import prepare
     key = work / "keys" / "release-dev.key"

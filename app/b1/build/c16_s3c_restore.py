@@ -44,6 +44,14 @@ import c16_cp1_slice as cp1  # noqa: E402  (the CP-1 driver: development keys, e
 
 
 def build_releases(work: Path) -> dict:
+    # V3A-05 gate: these CP-1 fixture-mirror releases are built under the FIXTURE-ONLY MIML arrangement (fixture_miml.py);
+    # kbuild refuses that arrangement for any real pinned corpus build
+    from fixture_miml import fixture_miml
+    with fixture_miml(work):
+        return _build_releases(work)
+
+
+def _build_releases(work: Path) -> dict:
     from mimamsa_kbuild.cli import build_accel, run_build
     from mimamsa_kbuild.fixture_mirror import prepare
     key = work / "keys" / "release-dev.key"
@@ -236,6 +244,7 @@ def cmd_run(a) -> int:
     ev = {"integrated_acceptance": bool(a.acceptance), "acceptance_level": "FIXTURE (SG-5): S3-C real restore test on isolated development sites with development keys and "
                               "test data; not the owner's offline Windows host (FG-REAL-RESTORE-TEST stays open: OG-8)",
           "releases": {k: {x: v[x] for x in ("release_id", "release_sequence", "expected_activation")} for k, v in releases.items()},
+          "release_build_miml": None if a.media else __import__("fixture_miml").LABEL,
           "journey": res}
     text = json.dumps(ev, indent=1, sort_keys=True)
     (work / "restore-evidence.json").write_text(text, encoding="utf-8")

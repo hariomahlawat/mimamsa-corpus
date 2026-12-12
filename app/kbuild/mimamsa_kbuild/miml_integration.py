@@ -116,16 +116,24 @@ def canonical_corpus(spec: dict, plan: dict | None) -> tuple[str, str, str]:
 
 # ===================================================================================== authenticated comparison index
 
-def pin_override_refusal(spec: dict, sid: str) -> None:
+def pin_override_refusal(spec: dict, sid: str, fixture: bool | None = None) -> None:
+    """The pin override (synthetic stores) is refused for a non-development release and, whatever the signing mode,
+    for a build with a real pinned corpus source (`fixture` False) unless the in-process TEST_SEAM is active (only the
+    kbuild test suite can set it). A real Stage 1 build is DEVELOPMENT-signed, so the signing mode alone cannot keep it
+    on the committed pin. `fixture` None (callers that do not know the source) keeps the signing-mode rule only."""
     P, _ = _gate_modules()
     if os.environ.get(P.PIN_ENV) and spec["release"]["signing_mode"] != "DEVELOPMENT":
         _refuse("BUILD_MIML_PIN_OVERRIDE", f"{P.PIN_ENV} is not accepted for a non-development release", sid)
+    if os.environ.get(P.PIN_ENV) and fixture is False and not TEST_SEAM:
+        _refuse(OVERRIDE_REAL_SOURCE, f"{P.PIN_ENV} is accepted only for a CP-1 fixture-mirror build; this build has a real "
+                                      f"pinned corpus source (unset it to use the committed pin)", sid,
+                [{"code": OVERRIDE_REAL_SOURCE, "override": P.PIN_ENV}])
 
 
-def authenticated_index(spec: dict, sid: str = "S0") -> dict:
+def authenticated_index(spec: dict, sid: str = "S0", fixture: bool | None = None) -> dict:
     """Both private index manifests verified against the pin by miml_index_pin.verify (the gate's own verification).
     Returns hashes and counts only. Any failure refuses (BUILD_MIML_BINDING_UNVERIFIED)."""
-    pin_override_refusal(spec, sid)
+    pin_override_refusal(spec, sid, fixture)
     P, gate = _gate_modules()
     store = os.environ.get(gate.miml_store.STORE_ENV)
     out = {}
@@ -262,8 +270,8 @@ def s0_bind(spec: dict, plan: dict | None, hf_cache=None) -> dict:
     """S0 (before S1): canonical corpus repo@revision, eligibility basis revisions and the authenticated comparison
     index, bound and checked against the spec pin. The reconcile itself needs the S1 cache and runs at the start of S2."""
     repo_id, revision, rev_source = canonical_corpus(spec, plan)
-    index = authenticated_index(spec, "S0")
     fixture = fixture_source(spec, plan, hf_cache)
+    index = authenticated_index(spec, "S0", fixture)
     basis, module = eligibility_basis(spec, "S0", fixture)
     b = {"record_kind": "kbuild_miml_binding", "format": BINDING_FORMAT,
          "corpus_repo": repo_id, "corpus_revision": revision, "corpus_revision_source": rev_source,

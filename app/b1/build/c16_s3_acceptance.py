@@ -281,6 +281,11 @@ def cmd_real_sample(a) -> int:
     for k in ("MIMAMSA_TEST_DB", "MIMAMSA_PG_BIN"):
         if not os.environ.get(k):
             raise SystemExit(f"{k} is required")
+    from fixture_miml import FixtureMimlRefused, refuse_fixture_overrides
+    try:
+        refuse_fixture_overrides("real-sample")
+    except FixtureMimlRefused as exc:
+        raise SystemExit(str(exc))
     build = Path(a.build).resolve()
     bundle, trust = build / "S8" / "bundle", build / "S8" / "dev-trust" / "trust_list.json"
     t0 = time.perf_counter()
