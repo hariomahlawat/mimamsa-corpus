@@ -19,6 +19,20 @@ Cache layout (under --hf-cache, e.g. E:/Mimamsa-Data/c16s3a/cache):
     trees/<owner>--<name>/<revision>.json     path -> {size, blob_id, lfs_sha256} as listed at the pinned revision
     index/<owner>--<name>/<revision>.json     path -> {sha256, bytes} for every verified download
 A re-run with every requested path in the index and its CAS object present and re-hashing needs no network at all.
+
+Cache ownership and concurrency contract (V3 successor, CAS publication correction):
+- One WRITER process per cache at a time. The first write of a process (listing save, download or publication) takes an
+  operating-system lock on <cache>/.kbuild-cache.lock (buildlock mechanism: non-blocking, released by the OS when the
+  holder exits however it exits, previous holder recorded) and keeps it for the life of the process. Another process
+  that would write refuses BUILD_CACHE_LOCKED before downloading or writing anything. The lock file is never deleted.
+- Any number of READERS. A process whose requested paths are all indexed and whose objects re-hash takes no lock; every
+  read re-verifies size and SHA-256 (`cached`), so a reader never trusts an object it has not hashed. A reader holding
+  an index or tree file open can make a concurrent writer's atomic save fail with an OS error; the writer then stops
+  (crash or refusal) and never writes a partial file.
+- Within the writer, identical content fetched by several worker threads is published once (per-hash lock); an existing
+  object is accepted only at the exact size and SHA-256, otherwise BUILD_CACHE_CORRUPT (left as found, never repaired);
+  any filesystem error while publishing is BUILD_CACHE_PUBLISH_FAILED (never retried, never converted to success); the
+  published object is re-verified before its path is indexed, and the on-disk index only ever lists verified objects.
 """
 from __future__ import annotations
 
@@ -33,11 +47,38 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .buildlock import BuildRootLock
 from .errors import BuildRefused
 from .fsutil import write_atomic
 
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 CHUNK = 1 << 16
+CACHE_LOCK_NAME = ".kbuild-cache.lock"
+
+# Exclusive writer ownership of a fetch cache, per process: the per-hash publication locks below are threads-only, and
+# the cache's tree/index files are rewritten whole (fsutil.write_atomic, one fixed temporary name), so two processes
+# writing one cache are not coordinated by anything else. The first write in a process takes an operating-system lock
+# on <cache>/.kbuild-cache.lock (the build-root lock mechanism: non-blocking, released by the OS when the process
+# exits however it exits) and holds it for the life of the process; every PinnedRepo of that process on the same
+# cache shares it. A second process that would write refuses (BUILD_CACHE_LOCKED) before downloading or writing
+# anything. Read-only use (every requested path already cached) takes no lock.
+_CACHE_OWNERS: dict[str, BuildRootLock] = {}
+_CACHE_OWNERS_LOCK = threading.Lock()
+
+
+def claim_cache(cache_root: Path) -> None:
+    key = os.path.normcase(str(Path(cache_root).resolve()))
+    with _CACHE_OWNERS_LOCK:
+        if key in _CACHE_OWNERS:
+            return
+        lk = BuildRootLock(Path(cache_root))
+        lk.path = Path(cache_root) / CACHE_LOCK_NAME
+        try:
+            lk.acquire("S1")
+        except BuildRefused as exc:
+            raise BuildRefused("BUILD_CACHE_LOCKED", "another process is writing this fetch cache; nothing was "
+                               "downloaded or written", "S1", exc.details) from None
+        _CACHE_OWNERS[key] = lk
 
 
 def _refuse(code, msg, details=None):
@@ -151,6 +192,7 @@ class PinnedRepo:
         self._opener = opener            # tests inject a fake byte source: path -> iterator of bytes
         self._rate = RateLimiter(self.transfer.max_bytes_per_second)
         self._lock = threading.Lock()
+        self._publish_locks: dict[str, threading.Lock] = {}   # one per content hash: identical content publishes once
         self._local = threading.local()
         owner, name = repo.split("/", 1)
         self._key = f"{owner}--{name}"
@@ -168,6 +210,7 @@ class PinnedRepo:
             return {}
 
     def _save(self) -> None:
+        claim_cache(self.cache)
         with self._lock:
             write_atomic(self.tree_file, json.dumps(self._tree, sort_keys=True, indent=0).encode())
             write_atomic(self.index_file, json.dumps(self._index, sort_keys=True, indent=0).encode())
@@ -324,18 +367,64 @@ class PinnedRepo:
             self.stats.log.append({"path": path, "status": "HASH_MISMATCH", "bytes": n})
             _refuse("BUILD_INPUT_HASH", "downloaded bytes do not match the pinned tree object or the manifest sha256",
                     [{"path": path}])
-        dst = self.cas_path(got)
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        if dst.exists():
-            tmp.unlink(missing_ok=True)
-        else:
-            os.replace(tmp, dst)
-        with self._lock:
+        self._publish(tmp, got, n, path)
+        with self._lock:   # indexed only after the object is published and re-verified
             self._index[path] = {"sha256": got, "bytes": n}
             self.stats.downloaded_files += 1
             self.stats.downloaded_bytes += n
             self.stats.log.append({"path": path, "status": "OK", "bytes": n})
         return {"sha256": got, "bytes": n}
+
+    # ------------------------------------------------------------------ CAS publication
+    def _object_lock(self, sha: str) -> threading.Lock:
+        with self._lock:
+            return self._publish_locks.setdefault(sha, threading.Lock())
+
+    @staticmethod
+    def _object_state(p: Path, size: int, sha: str) -> str:
+        """ABSENT, VALID (exact size and SHA-256) or INVALID. An object that exists but cannot be read is a genuine
+        filesystem failure and propagates (the caller refuses)."""
+        try:
+            if p.stat().st_size != size:
+                return "INVALID"
+        except FileNotFoundError:
+            return "ABSENT"
+        h = hashlib.sha256()
+        with open(p, "rb") as fh:
+            for b in iter(lambda: fh.read(1 << 20), b""):
+                h.update(b)
+        return "VALID" if h.hexdigest() == sha else "INVALID"
+
+    def _publish(self, tmp: Path, sha: str, size: int, path: str) -> None:
+        """Publish verified bytes `tmp` as CAS object `sha`. Identical content fetched by several workers is published
+        once: publication is serialised per content hash, and a later publisher finds the object present and verifies
+        it instead of renaming. An existing object is accepted only at the exact size and SHA-256; one that differs is
+        left untouched as found and refuses (BUILD_CACHE_CORRUPT), never repaired. A rename or read failure refuses
+        (BUILD_CACHE_PUBLISH_FAILED) whatever the destination holds; no error is retried or treated as success. The
+        published object is re-verified before the caller indexes it. The temporary file is removed in every outcome."""
+        dst = self.cas_path(sha)
+        try:
+            with self._object_lock(sha):
+                try:
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    state = self._object_state(dst, size, sha)
+                    if state == "ABSENT":
+                        os.replace(tmp, dst)
+                        state = self._object_state(dst, size, sha)
+                except OSError as exc:
+                    with self._lock:
+                        self.stats.log.append({"path": path, "status": "PUBLISH_FAILED", "bytes": size})
+                    _refuse("BUILD_CACHE_PUBLISH_FAILED",
+                            f"a verified download could not be published into the cache: {type(exc).__name__}",
+                            [{"path": path}])
+                if state != "VALID":
+                    with self._lock:
+                        self.stats.log.append({"path": path, "status": "CACHE_CORRUPT", "bytes": size})
+                    _refuse("BUILD_CACHE_CORRUPT", "a content-addressed cache object does not match its size and sha256; "
+                            "it is left as found for inspection and the cache is not repaired automatically",
+                            [{"path": path}])
+        finally:
+            tmp.unlink(missing_ok=True)
 
     def fetch(self, paths: list[str], *, expected_sha256: dict[str, str] | None = None, register=None,
               doc_ids: dict[str, str] | None = None) -> dict[str, dict]:
@@ -359,6 +448,7 @@ class PinnedRepo:
                 continue
             todo.append(p)
         if todo:
+            claim_cache(self.cache)   # before any listing write, download or publication
             tree = self.tree(todo)
             absent = [p for p in todo if p not in tree]
             if absent:
