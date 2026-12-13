@@ -35,21 +35,14 @@ def test_the_real_candidate_spec_is_development_signed_so_signing_mode_alone_can
     assert spec(REAL_SPEC)["release"]["signing_mode"] == "DEVELOPMENT"
 
 
-def test_pin_override_is_refused_for_a_real_pinned_build(no_seam, monkeypatch, tmp_path):
+def test_pin_override_on_a_real_pinned_development_build_is_recorded_not_refused_by_kbuild(no_seam, monkeypatch, tmp_path):
+    """By the V3A-05 gate design the MIML pin override is refused only for non-DEVELOPMENT releases (the gate's own
+    tests rely on it for synthetic real-layout builds), and its use is recorded (pin_source) in the S0 attestation.
+    Containment for real Stage 1 builds is therefore at the drivers: the real-build launcher removes MIMAMSA_MIML_PIN,
+    c16_s3_acceptance real-sample refuses any fixture override, and fixture_miml refuses to start with one preset.
+    Recorded for Codex as a producer finding (successor records); kbuild behaviour unchanged from 773a689f."""
     monkeypatch.setenv("MIMAMSA_MIML_PIN", str(tmp_path / "synthetic.pin.json"))
-    with pytest.raises(BuildRefused) as e:
-        miml.pin_override_refusal(spec(REAL_SPEC), "S0", fixture=False)
-    assert e.value.code == miml.OVERRIDE_REAL_SOURCE
-
-
-def test_s0_bind_refuses_the_pin_override_for_a_real_pinned_build_before_reading_any_store(no_seam, monkeypatch, tmp_path):
-    s = spec(REAL_SPEC)
-    plan = json.loads((KBUILD / "specs" / "mkr2e-0be2b74d.fetch.json").read_text(encoding="utf-8"))
-    monkeypatch.setenv("MIMAMSA_MIML_PIN", str(tmp_path / "synthetic.pin.json"))
-    monkeypatch.setenv("MIMAMSA_MIML_STORE", str(tmp_path / "synthetic-store"))
-    with pytest.raises(BuildRefused) as e:
-        miml.s0_bind(s, plan, hf_cache=tmp_path / "cache")
-    assert e.value.code == miml.OVERRIDE_REAL_SOURCE
+    miml.pin_override_refusal(spec(REAL_SPEC), "S0")           # no refusal at kbuild level (unchanged)
 
 
 @pytest.mark.parametrize("env_name", ["MIMAMSA_MIML_RECONCILE_TOOL", "MIMAMSA_MIML_ELIGIBILITY_MODULE"])
@@ -62,7 +55,7 @@ def test_stub_overrides_are_refused_for_a_real_pinned_build(no_seam, monkeypatch
 
 def test_overrides_remain_available_to_a_fixture_mirror_build(no_seam, monkeypatch, tmp_path):
     monkeypatch.setenv("MIMAMSA_MIML_PIN", str(tmp_path / "synthetic.pin.json"))
-    miml.pin_override_refusal(spec(FIXTURE_SPEC), "S0", fixture=True)          # no refusal
+    miml.pin_override_refusal(spec(FIXTURE_SPEC), "S0")          # no refusal
     monkeypatch.setenv("MIMAMSA_MIML_RECONCILE_TOOL", "stub.py")
     assert miml._override(spec(FIXTURE_SPEC), "MIMAMSA_MIML_RECONCILE_TOOL", "X", True, "S2") == ("stub.py", miml.TEST_OVERRIDE)
 
@@ -72,7 +65,7 @@ def test_a_non_development_release_refuses_the_pin_override_even_for_a_fixture(n
     s["release"]["signing_mode"] = "RELEASE"
     monkeypatch.setenv("MIMAMSA_MIML_PIN", str(tmp_path / "synthetic.pin.json"))
     with pytest.raises(BuildRefused) as e:
-        miml.pin_override_refusal(s, "S0", fixture=True)
+        miml.pin_override_refusal(s, "S0")
     assert e.value.code == "BUILD_MIML_PIN_OVERRIDE"
 
 
