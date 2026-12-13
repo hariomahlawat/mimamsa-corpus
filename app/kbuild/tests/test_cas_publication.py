@@ -290,3 +290,44 @@ def test_a_killed_writer_releases_the_cache_and_is_recorded_as_the_previous_hold
     assert lk.stale_recovered and lk.previous["pid"] == dead_pid
     raw = (cache / hf_fetch.CACHE_LOCK_NAME).read_bytes().split(b"\0", 1)[0]
     assert json.loads(raw)["pid"] == os.getpid()
+
+
+@pytest.mark.parametrize("spelling", ["relative", "dotdot", "case", "junction"])
+def test_a_different_build_and_spelling_of_the_same_cache_cannot_bypass_ownership(tmp_path, monkeypatch, spelling):
+    """Ownership lives in the cache itself (<cache>/.kbuild-cache.lock), not in a build's output root or in the path
+    text: a second process reaching the same cache through another spelling (relative, '..', letter case on Windows,
+    a directory junction or symlink) is refused while the holder lives."""
+    import os
+    import subprocess
+    import sys
+    cache = tmp_path / "cache"
+    cache.mkdir()
+    if spelling == "relative":
+        monkeypatch.chdir(tmp_path)
+        alias = Path("cache")
+    elif spelling == "dotdot":
+        (tmp_path / "x").mkdir()
+        alias = tmp_path / "x" / ".." / "cache"
+    elif spelling == "case":
+        if os.name != "nt":
+            pytest.skip("case-insensitive paths are a Windows property")
+        alias = Path(str(cache).upper())
+    else:
+        alias = tmp_path / "cache-link"
+        if os.name == "nt":
+            r = subprocess.run(["cmd", "/c", "mklink", "/J", str(alias), str(cache)], capture_output=True)
+            if r.returncode != 0:
+                pytest.skip("could not create a directory junction here")
+        else:
+            os.symlink(cache, alias, target_is_directory=True)
+    proc = _hold_cache(cache)
+    try:
+        t = hf_fetch.Transfer(max_workers=2, max_bytes_per_second=0, min_free_disk_bytes=0, retries=0)
+        r = hf_fetch.PinnedRepo("o/r", "a" * 40, alias, lister=lister, opener=opener, transfer=t)
+        with pytest.raises(BuildRefused) as e:
+            r.fetch(sorted(FILES))
+        assert e.value.code == "BUILD_CACHE_LOCKED"
+        assert not (cache / "cas").exists() and not (cache / "index").exists()
+    finally:
+        proc.stdin.close()
+        proc.wait(timeout=30)
