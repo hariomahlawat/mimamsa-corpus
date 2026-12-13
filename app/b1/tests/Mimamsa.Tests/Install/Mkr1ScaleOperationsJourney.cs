@@ -356,6 +356,15 @@ public partial class S3cRestoreJourneyTests
             await S3Acc.SurfaceMatrix(w, "D-withdrawn", subj, Check, matrix);
             timings["surface_matrix_D_withdrawn"] = sw.ElapsedMilliseconds;
             await StopAll();
+            // V3 successor: the research routes under the ON contract (one web on the same site, started after the
+            // journey's web stopped), bound to D's served judgments
+            sw.Restart();
+            var researchCandidates = docsD.Where(d => (string?)d["doc_type"] == "judgment" && servD.Contains((string)d["doc_id"]!))
+                                          .Select(d => ((string)d["doc_id"]!, (string)d["source_copy"]!["sha256"]!)).Take(50).ToList();
+            await S3Acc.ResearchOnPhase(WebEnv(cfgA, dbA, pipeA), async e => { var wr = await Cp1Web.StartAsync(e, health); webs.Add(wr); return wr; },
+                                        "D-withdrawn-research-on", subj, researchCandidates, Check, matrix);
+            timings["research_on_D_withdrawn"] = sw.ElapsedMilliseconds;
+            await StopAll();
 
             // ================================================================ 6 BACKUP (encrypted) and verification
             (code, o) = Cli("db-probe", "--config", cfA, "--owner-env", ownerEnv, "--secrets", secretsA);   // grants on tables the web created

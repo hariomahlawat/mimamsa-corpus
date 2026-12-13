@@ -645,6 +645,16 @@ public partial class S3cRestoreJourneyTests
                     var w5 = await ExcludedStill("delta-g5");
                     await S3Acc.SurfaceMatrix(w5, "delta-G5-after-withdrawal-fresh-web", subj!, Check, surfaces);
                 }
+                // V3 successor: the research routes under the ON contract, on one extra web over the same restored site
+                // (its own text/index directories and pipe), after every exclusion and rollback above
+                await StopAll();
+                var swRes = Stopwatch.StartNew();
+                var researchCandidates = docs.Where(d => served.Contains((string)d["doc_id"]!) && (string?)d["doc_type"] != "act")
+                                             .Select(d => ((string)d["doc_id"]!, (string)d["source_copy"]!["sha256"]!)).ToList();
+                await S3Acc.ResearchOnPhase(WebEnv(cfgB, dbB, pipeB + "-research", "research-on"),
+                                            async e => { var wr = await Cp1Web.StartAsync(e); webs.Add(wr); return wr; },
+                                            "final-research-on", subj!, researchCandidates, Check, surfaces);
+                timings["acc_research_on_phase"] = ms(swRes);
             }
 
             results["journal_steps_b"] = new JsonArray(ActivationJournal.Read(siteB.JournalPath).Entries.Select(e => (JsonNode)e.Step).ToArray());

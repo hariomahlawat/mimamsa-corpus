@@ -43,6 +43,8 @@ public sealed class AccSubjects
     public string SearchQuery = S3Acc.Query;
     public List<string> Domains = [];
     public JsonObject Baseline = new();
+    /// V3 successor: set only while ResearchOnPhase sweeps a research-ON web (the synthetic inputs bound to these subjects).
+    public ResearchAcc? Research;
     // an excluded id or hash as a whole token (real corpora have ids that extend another, e.g. act-air-force-1950-hi)
     static int Find(string body, string tok)
     {
@@ -67,7 +69,7 @@ public sealed class AccSubjects
     }
 }
 
-internal static class S3Acc
+internal static partial class S3Acc
 {
     public const string Query = "court martial";
 
@@ -435,6 +437,8 @@ internal static class S3Acc
             var lo = await Post(lc, lcsrf, "/api/logout", new { });
             Rec("POST /api/logout", "content-free", lo.StatusCode, (int)lo.StatusCode < 400 && s.ContentFree(await lo.Content.ReadAsStringAsync()), "content-free");
         }
+        // ---- V3 item 7 research routes: the OFF contract on the journeys' webs, the ON contract under ResearchOnPhase
+        await ResearchRoutes(web, s, rc, rcsrf, ac, Rec);
         // ---- coverage proof: every route of the S3-D inventory was exercised in this sweep
         var missing = ActivationRouteInventory.Routes.Keys.Where(k => !swept.Contains(k) && !(row[k] is JsonObject)).Order(StringComparer.Ordinal).ToList();
         row["_coverage"] = new JsonObject { ["inventory_routes"] = ActivationRouteInventory.Routes.Count, ["exercised"] = swept.Count, ["missing"] = new JsonArray(missing.Select(m => (JsonNode)m).ToArray()) };
@@ -791,8 +795,13 @@ public partial class S3cRestoreJourneyTests
             sw.Restart();
             await S3Acc.SurfaceMatrix(web, "real", subj, Check, matrix);
             timings["surface_matrix"] = sw.ElapsedMilliseconds;
-            results["surface_matrix"] = matrix;
             await web.DisposeAsync(); web = null;
+            // V3 successor: the research routes under the ON contract, on one web over the same site
+            sw.Restart();
+            var researchCandidates = judgments.Select(d => ((string)d["doc_id"]!, (string)d["source_copy"]!["sha256"]!)).Take(50).ToList();
+            await S3Acc.ResearchOnPhase(new Dictionary<string, string>(env), e => Cp1Web.StartAsync(e), "real-research-on", subj, researchCandidates, Check, matrix);
+            timings["research_on_phase"] = sw.ElapsedMilliseconds;
+            results["surface_matrix"] = matrix;
             sw.Restart();
             results["vectors"] = S3Acc.VectorPhase(site.Root, id, "real", Check);
             timings["vector_phase"] = sw.ElapsedMilliseconds;
