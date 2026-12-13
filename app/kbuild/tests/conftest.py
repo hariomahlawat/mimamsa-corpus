@@ -68,7 +68,9 @@ def miml_reconcile_stub(miml_synthetic_store):
     os.environ.pop("MIMAMSA_TEST_ELIGIBILITY_BASIS", None)
     seam_before = miml.TEST_SEAM
     miml.TEST_SEAM = {miml.RECONCILE_TOOL_ENV: os.environ["MIMAMSA_MIML_RECONCILE_TOOL"],
-                      miml.ELIGIBILITY_ENV: os.environ["MIMAMSA_MIML_ELIGIBILITY_MODULE"]}
+                      miml.ELIGIBILITY_ENV: os.environ["MIMAMSA_MIML_ELIGIBILITY_MODULE"],
+                      # V3 successor: the synthetic store's pin, for in-process synthetic real-layout builds
+                      "MIMAMSA_MIML_PIN": os.environ["MIMAMSA_MIML_PIN"]}
     yield os.environ["MIMAMSA_MIML_RECONCILE_TOOL"]
     miml.TEST_SEAM = seam_before
     for k, v in before.items():

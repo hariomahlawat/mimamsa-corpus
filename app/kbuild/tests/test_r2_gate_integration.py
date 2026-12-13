@@ -97,6 +97,9 @@ def real(tmp_path, monkeypatch):
     f.build_index(C4T.REV1)
     monkeypatch.setenv("MIMAMSA_MIML_STORE", str(f.st["root"]))
     monkeypatch.setenv("MIMAMSA_MIML_PIN", str(f.st["pin"]))
+    # V3 successor: a real pinned revision refuses an environment pin override unless the in-process seam names the
+    # same pin (synthetic real-layout test); the seam carries ONLY the pin, so the tool/module overrides stay unset
+    monkeypatch.setattr(miml, "TEST_SEAM", {"MIMAMSA_MIML_PIN": str(f.st["pin"])})
     monkeypatch.delenv(miml.RECONCILE_TOOL_ENV)
     monkeypatch.delenv(miml.ELIGIBILITY_ENV)
     monkeypatch.setattr(miml, "REGISTER_REPO", f.repo)

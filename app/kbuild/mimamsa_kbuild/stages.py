@@ -845,7 +845,8 @@ def s4_bundle(ctx: BuildContext, work: Path) -> None:
     # S7 manifests, so the same gate runs here, before S5/S6 and the signing path; nothing is written to the tree after it.
     write_bytes(work / miml.PRECHECK_FILE, json_pretty(
         miml.precheck(ctx.spec, ctx.stage_json("S0", miml.BINDING_FILE), work / "tree",
-                      lambda spec, tree, sid: miml_disclosure_gate(spec, tree, sid, evidence_dir=ctx.build_root / REFUSALS_DIR),
+                      lambda spec, tree, sid: miml_disclosure_gate(spec, tree, sid, evidence_dir=ctx.build_root / REFUSALS_DIR,
+                                                                   fixture=_fixture_build(ctx)),
                       "S4")))
 
 
@@ -1282,16 +1283,15 @@ def write_gate_refusal_evidence(evidence_dir: Path, spec: dict, sid: str, code: 
     return path
 
 
-def miml_disclosure_gate(spec: dict, tree: Path, sid: str = "S8", evidence_dir: Path | None = None) -> dict:
+def miml_disclosure_gate(spec: dict, tree: Path, sid: str = "S8", evidence_dir: Path | None = None, fixture: bool | None = None) -> dict:
     """V3A-05: the strict MIML manual-disclosure gate over the exact tree about to be signed. Both private detectors
     (9-word index at 40 words; 12-word residue, any match) must be pin-verified with non-zero coverage; a missing
     store, index, manifest or pin REFUSES the build (fail closed). The private store comes from MIMAMSA_MIML_STORE;
     the pin is the committed config/miml/index_pins.json. A MIMAMSA_MIML_PIN override is accepted only for a
-    DEVELOPMENT-signed build and is recorded in the report."""
-    import os
+    DEVELOPMENT-signed CP-1 fixture-mirror build (or the in-process test seam) and is recorded in the report
+    (miml.pin_override_refusal; `fixture` is the stage's classification, None classifies from the spec)."""
     gate = _import_gate()
-    if os.environ.get(gate.P.PIN_ENV) and spec["release"]["signing_mode"] != "DEVELOPMENT":
-        _refuse("BUILD_MIML_PIN_OVERRIDE", f"{gate.P.PIN_ENV} is not accepted for a non-development release", sid)
+    miml.pin_override_refusal(spec, sid, fixture)
     # R2 gate-5 (C4): the identity of the gate code actually imported (module files + GATE_VERSION), computed by the build
     # side before and after the run and added to the report the build writes (S4 MIML_PRECHECK.json, S8 gate report)
     impl = miml.gate_implementation(gate, sid)
@@ -1323,6 +1323,12 @@ def miml_disclosure_gate(spec: dict, tree: Path, sid: str = "S8", evidence_dir: 
     return rep
 
 
+def _fixture_build(ctx: BuildContext) -> bool:
+    """A CP-1 fixture-mirror build only if S0 classified it so AND this stage still sees no HF cache and no plan pin
+    (the same fail-closed rule as S2's reconcile)."""
+    return ctx.stage_json("S0", miml.BINDING_FILE).get("corpus_source") == "FIXTURE_MIRROR" and miml.fixture_source(ctx.spec, None, ctx.hf_cache)
+
+
 def _import_gate():
     """The release gate module (tools/legal_audit/miml_release_gate.py), imported once per process."""
     import sys
@@ -1351,7 +1357,7 @@ def s8_sign(ctx: BuildContext, work: Path) -> None:
     if issues:
         _refuse(miml.GATE_IMPL_MISMATCH, "the S8 gate implementation is not the one the S4 pre-check ran", "S8", issues)
     # V3A-05: nothing is signed (published) unless the strict MIML disclosure gate passes on this exact tree.
-    gate_rep = miml_disclosure_gate(ctx.spec, rel, "S8", evidence_dir=ctx.build_root / REFUSALS_DIR)
+    gate_rep = miml_disclosure_gate(ctx.spec, rel, "S8", evidence_dir=ctx.build_root / REFUSALS_DIR, fixture=_fixture_build(ctx))
     issues = miml.gate_impl_issues(s4_impl, gate_rep.get("gate_implementation"))
     if issues:
         _refuse(miml.GATE_IMPL_MISMATCH, "the S8 gate implementation is not the one the S4 pre-check ran", "S8", issues)

@@ -116,16 +116,43 @@ def canonical_corpus(spec: dict, plan: dict | None) -> tuple[str, str, str]:
 
 # ===================================================================================== authenticated comparison index
 
-def pin_override_refusal(spec: dict, sid: str) -> None:
+PIN_OVERRIDE_REAL_SOURCE = "BUILD_MIML_PIN_OVERRIDE_REAL_SOURCE"
+
+
+def _same_path(a: str, b: str) -> bool:
+    return os.path.normcase(os.path.abspath(a)) == os.path.normcase(os.path.abspath(b))
+
+
+def pin_override_refusal(spec: dict, sid: str, fixture: bool | None = None) -> None:
+    """The MIMAMSA_MIML_PIN override (a synthetic pin for tests) is refused for a non-DEVELOPMENT release
+    (BUILD_MIML_PIN_OVERRIDE) and, whatever the signing mode, for any build whose corpus source is not the CP-1 fixture
+    mirror (BUILD_MIML_PIN_OVERRIDE_REAL_SOURCE): a real Stage 1 build is itself DEVELOPMENT-signed, so the signing
+    mode alone cannot keep it on the committed pin. The one exception is the in-process TEST_SEAM naming the same pin
+    file (synthetic real-layout tests; no CLI flag, environment variable or spec reaches it). `fixture` is the
+    caller's full classification (S0: fixture_source with the plan and HF cache; later stages: the S0 binding and the
+    HF cache); None classifies from the spec alone (a real spec pins a fetch plan and is never a fixture)."""
     P, _ = _gate_modules()
-    if os.environ.get(P.PIN_ENV) and spec["release"]["signing_mode"] != "DEVELOPMENT":
+    env = os.environ.get(P.PIN_ENV)
+    if not env:
+        return
+    if spec["release"]["signing_mode"] != "DEVELOPMENT":
         _refuse("BUILD_MIML_PIN_OVERRIDE", f"{P.PIN_ENV} is not accepted for a non-development release", sid)
+    if fixture is None:
+        fixture = fixture_source(spec, None, None)
+    if fixture:
+        return
+    seam = (TEST_SEAM or {}).get(P.PIN_ENV)
+    if seam and _same_path(seam, env):
+        return
+    _refuse(PIN_OVERRIDE_REAL_SOURCE, f"{P.PIN_ENV} is accepted only for a CP-1 fixture-mirror build; this build has a real "
+                                      f"pinned corpus source (unset it to use the committed pin)", sid,
+            [{"code": PIN_OVERRIDE_REAL_SOURCE, "override": P.PIN_ENV}])
 
 
-def authenticated_index(spec: dict, sid: str = "S0") -> dict:
+def authenticated_index(spec: dict, sid: str = "S0", fixture: bool | None = None) -> dict:
     """Both private index manifests verified against the pin by miml_index_pin.verify (the gate's own verification).
     Returns hashes and counts only. Any failure refuses (BUILD_MIML_BINDING_UNVERIFIED)."""
-    pin_override_refusal(spec, sid)
+    pin_override_refusal(spec, sid, fixture)
     P, gate = _gate_modules()
     store = os.environ.get(gate.miml_store.STORE_ENV)
     out = {}
@@ -262,9 +289,9 @@ def s0_bind(spec: dict, plan: dict | None, hf_cache=None) -> dict:
     """S0 (before S1): canonical corpus repo@revision, eligibility basis revisions and the authenticated comparison
     index, bound and checked against the spec pin. The reconcile itself needs the S1 cache and runs at the start of S2."""
     repo_id, revision, rev_source = canonical_corpus(spec, plan)
-    index = authenticated_index(spec, "S0")
     fixture = fixture_source(spec, plan, hf_cache)
-    basis, module = eligibility_basis(spec, "S0", fixture)
+    basis, module = eligibility_basis(spec, "S0", fixture)   # the module override refusal keeps its place (first)
+    index = authenticated_index(spec, "S0", fixture)         # then the pin override refusal, before the store is read
     b = {"record_kind": "kbuild_miml_binding", "format": BINDING_FORMAT,
          "corpus_repo": repo_id, "corpus_revision": revision, "corpus_revision_source": rev_source,
          "corpus_source": "FIXTURE_MIRROR" if fixture else "REAL_PINNED",
@@ -305,6 +332,7 @@ def run_reconcile(spec: dict, binding: dict, cache: Path | None, out: Path, sid:
     resolves exactly as the gate's), offline over the S1-populated content-addressed cache. Returns (report, raw bytes,
     tool record). Refuses when the tool or cache is missing, or the tool crashes, times out or writes no report."""
     tool, source = reconcile_tool(spec, sid, fixture)
+    pin_override_refusal(spec, sid, fixture)   # the tool child reads MIMAMSA_MIML_PIN from the environment
     if not tool.is_file():
         _refuse(NOT_RECONCILED, f"UNVERIFIED: the public-inventory reconcile tool is not available ({source}: "
                                 f"{RECONCILE_TOOL_REL if source == 'COMMITTED' else 'override path'} missing)", sid,
