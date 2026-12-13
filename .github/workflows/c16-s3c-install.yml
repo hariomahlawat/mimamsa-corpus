@@ -4,6 +4,12 @@ name: C16 S3-C offline installation, backup and restore (dev)
 # c16s3c_* databases and roles. System-level installation (services, virtual accounts, ACLs, firewall, a filled VHD)
 # runs ONLY here, on the hosted Windows runner (Administrator). No production activation, no operational migration,
 # no trust or AUTH-LEDGER change, no HF access.
+#
+# V3 successor: since the V3A-05 release gate, kbuild binds a pin-verified MIML index and reconciles each build. The
+# restore journey's own CP-1 fixture releases are built under the FIXTURE-ONLY arrangement in app/b1/build/fixture_miml.py
+# (synthetic store under the work folder, development-only reconcile/eligibility stubs); kbuild refuses that arrangement
+# for any real pinned corpus build, and the driver refuses to start if any MIML override is already set. Never set
+# MIMAMSA_MIML_* here. The journey evidence is labelled FIXTURE and is not evidence of the MIML gate on a real release.
 
 on:
   push:
@@ -79,6 +85,9 @@ jobs:
         run: |
           python -I app/b1/build/c16_s3c_restore.py run --work "$RUNNER_TEMP/s3c-restore" --configuration Release --acceptance \
             --evidence out/s3c/restore-evidence-linux.json
+      - name: FIXTURE provenance of the journey's release builds (never real-release MIML assurance)
+        run: |
+          python -I -c "import json,sys; e=json.load(open(sys.argv[1],encoding='utf-8')); m=e.get('release_build_miml') or ''; assert m.startswith('FIXTURE:'), repr(m); print(m)" out/s3c/restore-evidence-linux.json
       - name: Filled-volume preflight (tmpfs)
         run: bash app/installer/linux/test-filled-volume.sh app/b1/src/Mimamsa.Activation/bin/Release/net10.0/Mimamsa.Activation.dll "$RUNNER_TEMP/s3c-fill" out/s3c/filled-linux
       - name: No disposable objects left behind
@@ -149,6 +158,10 @@ jobs:
           python -I app/b1/build/c16_s3c_restore.py run --work "$env:RUNNER_TEMP\s3c-restore" --configuration Release --acceptance `
             --evidence out\s3c\restore-evidence-windows.json
           if ($LASTEXITCODE) { throw "S3-C restore journey failed on Windows" }
+      - name: FIXTURE provenance of the journey's release builds on Windows (never real-release MIML assurance)
+        run: |
+          python -I -c "import json,sys; e=json.load(open(sys.argv[1],encoding='utf-8')); m=e.get('release_build_miml') or ''; assert m.startswith('FIXTURE:'), repr(m); print(m)" out\s3c\restore-evidence-windows.json
+          if ($LASTEXITCODE) { throw "journey evidence is not labelled FIXTURE" }
       - name: Publish the application release (web + activation tool, win-x64)
         run: |
           dotnet publish app/b1/src/Mimamsa.Web/Mimamsa.Web.csproj -c Release -r win-x64 --self-contained false -o "$env:RUNNER_TEMP\pub\web"
