@@ -6,6 +6,11 @@
 // Reader rules: an unterminated or unparseable LAST line is a torn tail and is treated as absent (the next writer
 // truncates it during recovery); any other damage (unparseable or non-canonical line in the middle, a broken chain, an
 // epoch that goes down, an impossible step order) is corruption: JournalCorruptException, and the site fails closed.
+// V3 successor (switch-latency correction): the reader validates in ONE pass with an incremental per-transaction index
+// (JournalIndex) instead of rescanning every earlier record for each record (cubic in the journal length: ~3.5 s per
+// read at 1,000 transactions, several reads per switch). Every check, its order and its refusal message are unchanged;
+// the state queries answer from the same index. The full history is still read, parsed, canonical-checked and
+// hash-chained on every read; nothing is cached across reads, truncated or skipped.
 using System.Text;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
@@ -26,19 +31,104 @@ public sealed class JournalState
     public long MaxEpoch => Entries.Count == 0 ? 0 : Entries[^1].LockEpoch;
     public string? LastLineSha256 => Entries.Count == 0 ? null : Entries[^1].LineSha256;
 
-    public IEnumerable<string> Steps(string txn) => Entries.Where(e => e.TxnId == txn).Select(e => e.Step);
-    public bool Has(string txn, string step) => Entries.Any(e => e.TxnId == txn && e.Step == step);
-    public JournalEntry Begin(string txn) => Entries.First(e => e.TxnId == txn && e.Step == "BEGIN");
-    public IEnumerable<string> Transactions => Entries.Where(e => e.Step == "BEGIN").Select(e => e.TxnId);
+    JournalIndex? _index;
+    /// The per-transaction index over Entries (built by Read during validation; built once on demand otherwise).
+    internal JournalIndex Index
+    {
+        get => _index ?? Interlocked.CompareExchange(ref _index, JournalIndex.Of(Entries), null) ?? _index!;
+        init => _index = value;
+    }
+
+    public IEnumerable<string> Steps(string txn) => Index.Steps(txn);
+    public bool Has(string txn, string step) => Index.Has(txn, step);
+    public JournalEntry Begin(string txn) => Index.Begin(txn) ?? throw new InvalidOperationException("Sequence contains no matching element");
+    public IEnumerable<string> Transactions => Index.Transactions;
 
     /// The transaction with BEGIN but neither OPEN nor ABORTED, if any (at most one by construction).
-    public string? InFlight => Transactions.FirstOrDefault(t => !Has(t, "OPEN") && !Has(t, "ABORTED"));
+    public string? InFlight => Index.FirstInFlight;
 
     /// The last OPEN transaction per target (the journal head the pointers and views must follow).
-    public JournalEntry? HeadBegin(string target) =>
-        Transactions.Where(t => Has(t, "OPEN")).Select(Begin).LastOrDefault(b => b.Target == target);
+    public JournalEntry? HeadBegin(string target) => Index.HeadBegin(target);
 
-    public long LastOpenExclusionSeq => Entries.LastOrDefault(e => e.Step == "OPEN")?.ExclusionSeq ?? 0;
+    public long LastOpenExclusionSeq => Index.LastOpen?.ExclusionSeq ?? 0;
+}
+
+/// Incremental index over a journal prefix, in record order. Add() is O(1) amortised; every query is O(1) or O(steps of
+/// one transaction), except FirstInFlight, which is O(transactions in flight) — at most one in any journal that passed
+/// validation. Answers are exactly those of the former linear queries over the same entries.
+sealed class JournalIndex
+{
+    sealed class Txn
+    {
+        public required JournalEntry? BeginEntry;   // null only for a transaction whose first record is not BEGIN
+        public readonly List<string> Steps = [];
+        public readonly HashSet<string> StepSet = [];
+        public int BeginOrder = -1;                 // position among BEGIN records
+    }
+    readonly Dictionary<string, Txn> _txns = new(StringComparer.Ordinal);
+    readonly List<string> _beginOrder = [];
+    readonly SortedDictionary<int, string> _inFlight = [];          // BEGIN order -> txn, for BEGINs without OPEN/ABORTED
+    readonly Dictionary<string, JournalEntry> _head = new(StringComparer.Ordinal);   // target -> BEGIN of head OPEN txn
+    readonly Dictionary<string, int> _headOrder = new(StringComparer.Ordinal);
+    public int Count { get; private set; }
+    public JournalEntry? LastOpen { get; private set; }
+
+    public static JournalIndex Of(IReadOnlyList<JournalEntry> entries)
+    {
+        var ix = new JournalIndex();
+        foreach (var e in entries) ix.Add(e);
+        return ix;
+    }
+
+    /// The set of steps already recorded for a transaction (empty when it has none).
+    public IReadOnlySet<string> StepSet(string txn) => _txns.TryGetValue(txn, out var t) ? t.StepSet : EmptySet;
+    static readonly HashSet<string> EmptySet = [];
+
+    public void Add(JournalEntry e)
+    {
+        Count++;
+        if (!_txns.TryGetValue(e.TxnId, out var t)) _txns[e.TxnId] = t = new Txn { BeginEntry = null };
+        t.Steps.Add(e.Step);
+        t.StepSet.Add(e.Step);
+        switch (e.Step)
+        {
+            case "BEGIN":
+                if (t.BeginEntry is null) { t.BeginEntry = e; t.BeginOrder = _beginOrder.Count; }
+                _beginOrder.Add(e.TxnId);
+                if (!t.StepSet.Contains("OPEN") && !t.StepSet.Contains("ABORTED")) _inFlight[_beginOrder.Count - 1] = e.TxnId;
+                if (t.StepSet.Contains("OPEN")) Head(t, _beginOrder.Count - 1);
+                break;
+            case "OPEN":
+                LastOpen = e;
+                Settle(t);
+                if (t.BeginEntry is not null) Head(t, t.BeginOrder);
+                break;
+            case "ABORTED":
+                Settle(t);
+                break;
+        }
+    }
+
+    void Settle(Txn t)
+    {
+        // every BEGIN occurrence of this transaction stops being in flight
+        if (_inFlight.Count == 0) return;
+        foreach (var k in _inFlight.Where(kv => kv.Value == t.BeginEntry?.TxnId).Select(kv => kv.Key).ToList()) _inFlight.Remove(k);
+    }
+
+    void Head(Txn t, int order)
+    {
+        var b = t.BeginEntry!;
+        if (b.Target is null) return;
+        if (!_headOrder.TryGetValue(b.Target, out var cur) || order >= cur) { _headOrder[b.Target] = order; _head[b.Target] = b; }
+    }
+
+    public IEnumerable<string> Steps(string txn) => _txns.TryGetValue(txn, out var t) ? t.Steps : [];
+    public bool Has(string txn, string step) => _txns.TryGetValue(txn, out var t) && t.StepSet.Contains(step);
+    public JournalEntry? Begin(string txn) => _txns.TryGetValue(txn, out var t) ? t.BeginEntry : null;
+    public IEnumerable<string> Transactions => _beginOrder;
+    public string? FirstInFlight => _inFlight.Count == 0 ? null : _inFlight.First().Value;
+    public JournalEntry? HeadBegin(string target) => _head.GetValueOrDefault(target);
 }
 
 public static class ActivationJournal
@@ -51,6 +141,7 @@ public static class ActivationJournal
     {
         var bytes = DurableFile.ReadIfExists(path) ?? [];
         var entries = new List<JournalEntry>();
+        var index = new JournalIndex();
         long pos = 0, valid = 0;
         bool torn = false;
         string? prevSha = null;
@@ -66,13 +157,14 @@ public static class ActivationJournal
             catch (Exception) when (isLast) { torn = true; break; }     // unparseable LAST line: torn tail
             catch (Exception) { throw new JournalCorruptException($"journal line {entries.Count + 1} unparseable (not the last line)"); }
             if (!CanonicalJson.Bytes(o).AsSpan().SequenceEqual(line)) throw new JournalCorruptException($"journal line {entries.Count + 1} is not canonical");
-            var e = Validate(o, entries, prevSha, ref maxEpoch, CanonicalJson.Sha256Hex(line));
+            var e = Validate(o, index, prevSha, ref maxEpoch, CanonicalJson.Sha256Hex(line));
             entries.Add(e);
+            index.Add(e);
             prevSha = e.LineSha256;
             pos = nl + 1;
             valid = pos;
         }
-        return new JournalState { Entries = entries, ValidLength = valid, TornTail = torn || valid < bytes.Length };
+        return new JournalState { Entries = entries, Index = index, ValidLength = valid, TornTail = torn || valid < bytes.Length };
     }
 
     /// Best-effort step list for diagnostics and observation (never used for decisions).
@@ -89,7 +181,7 @@ public static class ActivationJournal
         return outl;
     }
 
-    static JournalEntry Validate(JsonObject o, List<JournalEntry> prior, string? prevSha, ref long maxEpoch, string lineSha)
+    static JournalEntry Validate(JsonObject o, JournalIndex prior, string? prevSha, ref long maxEpoch, string lineSha)
     {
         string Fail(string why) => throw new JournalCorruptException($"journal record {prior.Count + 1}: {why}");
         if ((string?)o["contract"] != Contract || (string?)o["record_kind"] != "activation_journal_record") Fail("contract or record kind");
@@ -111,15 +203,13 @@ public static class ActivationJournal
         var at = (string?)o["at"] ?? Fail("at");
         string? target = (string?)o["target"], from = (string?)o["from"], to = (string?)o["to"], action = (string?)o["action"];
         long? xs = (long?)o["exclusion_seq"];
-        var steps = prior.Where(e => e.TxnId == txn).Select(e => e.Step).ToHashSet();
+        var steps = prior.StepSet(txn);
         switch (step)
         {
             case "BEGIN":
                 if (steps.Count > 0) Fail("duplicate BEGIN");
                 if (target is not ("KNOWLEDGE" or "MODELS") || to is null || !o.ContainsKey("from") || action is not ("ACTIVATE" or "ROLLBACK" or "RESTORE")) Fail("BEGIN fields");
-                var open = prior.Where(e => e.Step == "BEGIN").Select(e => e.TxnId)
-                    .FirstOrDefault(t => !prior.Any(e => e.TxnId == t && (e.Step == "OPEN" || e.Step == "ABORTED")));
-                if (open is not null) Fail("BEGIN while another transaction is in flight");
+                if (prior.FirstInFlight is not null) Fail("BEGIN while another transaction is in flight");
                 break;
             case "DECIDED":
                 if (!steps.SetEquals(["BEGIN"])) Fail("DECIDED out of order");
@@ -154,7 +244,7 @@ public static class ActivationJournal
         if (step == "OPEN") o["exclusion_seq"] = exclusionSeq ?? 0;
         var line = CanonicalJson.Bytes(o);
         long maxEpoch = current.MaxEpoch;
-        var entry = Validate(CanonicalJson.ParseStrict(line).AsObject(), current.Entries.ToList(), current.LastLineSha256, ref maxEpoch, CanonicalJson.Sha256Hex(line));
+        var entry = Validate(CanonicalJson.ParseStrict(line).AsObject(), current.Index, current.LastLineSha256, ref maxEpoch, CanonicalJson.Sha256Hex(line));
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
         using (var f = new FileStream(path, FileMode.OpenOrCreate, FileAccess.Write, FileShare.Read, 4096, FileOptions.WriteThrough))
         {
