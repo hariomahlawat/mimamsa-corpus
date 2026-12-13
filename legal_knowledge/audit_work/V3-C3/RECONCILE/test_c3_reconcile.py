@@ -248,10 +248,123 @@ def test_coverage_tool_pins_metadata_records_read(tmp_path):
     assert len(d1) == 64 and G.load_corpus.metadata_dir_digest != d1
 
 
-def test_committed_inputs_match_snapshot_pins():
-    """The snapshot pins the committed C3 records it was frozen from (LF-normalised hashes)."""
+# ------------------------------------------------------------------ pin-aware split (Codex C3-PIN-AWARE-PROPOSAL, 61917672)
+# The former test_committed_inputs_match_snapshot_pins compared the snapshot's ten input hashes with the CHECKOUT. It
+# failed at the signing pin 773a689f only for config/sources.yaml, which later commits changed; that recorded failure
+# stays in the Stage 2 assurance record. The two questions are now verified separately (c3_pin_check.py).
+import c3_pin_check as P  # noqa: E402
+
+HIST_CONFIG_SHA = "3b5efaf1678a8c9b9f2a1fe9f80418538e5662d0261f5ee635cf38c4a4542bb0"   # frozen; never updated
+
+
+def test_historical_snapshot_and_all_ten_inputs_verify_at_the_originating_pin():
+    rep = P.historical()
+    assert rep["pin"].startswith(P.HISTORICAL_PIN) and rep["inputs_verified"] == 10
+    assert rep["inputs"]["config/sources.yaml"] == HIST_CONFIG_SHA
+
+
+def test_c3_record_inputs_are_unchanged_in_the_checkout():
+    """The nine C3 records (not the live config) are still byte-identical (LF) in the checkout."""
     snap = R.load_json(HERE / "C3_FROZEN_METADATA.json")
-    c3 = HERE.parent
     for label, v in snap["inputs"].items():
-        path = (c3.parents[2] / label) if label.startswith("config/") else (c3 / label)
-        assert R.lf_sha256(path) == v["sha256_lf"], label
+        if not label.startswith("config/"):
+            assert R.lf_sha256(HERE.parent / label) == v["sha256_lf"], label
+
+
+def test_historical_wrong_pin_is_refused():
+    with pytest.raises(P.C3PinError) as e:
+        P.historical(pin="0" * 40)
+    assert e.value.code == "HIST_PIN_MISSING"
+
+
+def test_historical_missing_path_is_refused():
+    with pytest.raises(P.C3PinError) as e:
+        P.historical(snapshot_rel="legal_knowledge/audit_work/V3-C3/RECONCILE/NO_SUCH_SNAPSHOT.json")
+    assert e.value.code == "HIST_PATH_MISSING"
+
+
+def test_historical_pin_that_predates_an_input_is_refused():
+    """A pin from before the C3 records existed: the snapshot itself is absent there."""
+    first = P._git(P.REPO, "rev-list", "--max-parents=0", "HEAD").decode().split()[0]
+    with pytest.raises(P.C3PinError) as e:
+        P.historical(pin=first)
+    assert e.value.code == "HIST_PATH_MISSING"
+
+
+def test_historical_altered_input_bytes_are_refused(monkeypatch):
+    real = P._git
+    def fake(repo, *args):
+        out = real(repo, *args)
+        if args[:1] == ("show",) and args[1].endswith(":config/sources.yaml"):
+            return out + b"# altered\n"
+        return out
+    monkeypatch.setattr(P, "_git", fake)
+    with pytest.raises(P.C3PinError) as e:
+        P.historical()
+    assert e.value.code == "HIST_INPUT_MISMATCH"
+
+
+def test_historical_snapshot_digest_mismatch_is_refused(monkeypatch):
+    real = P._git
+    def fake(repo, *args):
+        out = real(repo, *args)
+        if args[:1] == ("show",) and args[1].endswith("C3_FROZEN_METADATA.json"):
+            return out.replace(b"V3A-09", b"V3A-90", 1)
+        return out
+    monkeypatch.setattr(P, "_git", fake)
+    with pytest.raises(P.C3PinError) as e:
+        P.historical()
+    assert e.value.code == "HIST_SNAPSHOT_DIGEST_MISMATCH"
+
+
+def _release(tmp_path, s0, s2=None, s8=None):
+    for rel, v in zip(P.STAGE_RECORDS, (s0, s2 if s2 is not None else s0, s8 if s8 is not None else s0)):
+        f = tmp_path / rel
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps({"provenance_register_revisions": v}), encoding="utf-8")
+    return tmp_path
+
+
+def test_current_binding_accepts_a_later_config_while_the_historical_one_stays_frozen(tmp_path):
+    cfg = tmp_path / "sources.yaml"
+    cfg.write_bytes(b"allowed_hosts: [a, b]\n")
+    cur = hashlib.sha256(cfg.read_bytes()).hexdigest()
+    assert cur != HIST_CONFIG_SHA
+    rep = P.current_binding(_release(tmp_path / "b", {"sources_yaml": cur, "golden": "x"}), cfg)
+    assert rep["sources_yaml"] == cur
+    assert P.historical()["inputs"]["config/sources.yaml"] == HIST_CONFIG_SHA
+
+
+def test_current_binding_inconsistent_stage_records_are_refused(tmp_path):
+    cfg = tmp_path / "sources.yaml"
+    cfg.write_bytes(b"x\n")
+    cur = hashlib.sha256(b"x\n").hexdigest()
+    with pytest.raises(P.C3PinError) as e:
+        P.current_binding(_release(tmp_path / "b", {"sources_yaml": cur}, s8={"sources_yaml": "f" * 64}), cfg)
+    assert e.value.code == "CURRENT_BINDING_INCONSISTENT"
+
+
+def test_current_binding_checkout_config_differing_from_release_is_refused(tmp_path):
+    cfg = tmp_path / "sources.yaml"
+    cfg.write_bytes(b"x\n")
+    with pytest.raises(P.C3PinError) as e:
+        P.current_binding(_release(tmp_path / "b", {"sources_yaml": HIST_CONFIG_SHA}), cfg)
+    assert e.value.code == "CURRENT_BINDING_INCONSISTENT"
+
+
+def test_current_binding_missing_stage_record_is_refused(tmp_path):
+    b = _release(tmp_path / "b", {"sources_yaml": "a" * 64})
+    (b / P.STAGE_RECORDS[1]).unlink()
+    with pytest.raises(P.C3PinError) as e:
+        P.current_binding(b, tmp_path / "nope.yaml")
+    assert e.value.code == "CURRENT_RECORD_MISSING"
+
+
+def test_current_binding_of_a_real_release_build():
+    """Opt-in: MIMAMSA_C3_RELEASE_BUILD=<a kbuild build dir> checks that release against this checkout's sources.yaml."""
+    import os
+    b = os.environ.get("MIMAMSA_C3_RELEASE_BUILD")
+    if not b:
+        pytest.skip("MIMAMSA_C3_RELEASE_BUILD not set (release build records are local)")
+    rep = P.current_binding(Path(b), P.REPO / "config" / "sources.yaml")
+    assert len(rep["records"]) == 3
