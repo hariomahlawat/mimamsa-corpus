@@ -5,6 +5,12 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>Mimamsa.Web</AssemblyName>
+    <!-- V3A-16 (V3 successor): Workstation GC for the web host. Fixture lifecycle evidence: Server GC (with or without
+         DATAS) exceeded the unchanged N200 private-memory slope limit in every N200 run and plateaued only later;
+         Workstation GC stayed bounded at N200 and N1000 with a smaller committed heap, within the pre-stated cost bounds
+         (v3a16-investigation GC_EXT_RECORD_2026-12-13). Concurrent (background) GC stays at its default. Not proven
+         superior at corpus scale; N20 corpus-scale verification remains required. -->
+    <ServerGarbageCollection>false</ServerGarbageCollection>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.15" />
