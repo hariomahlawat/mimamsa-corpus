@@ -162,8 +162,8 @@ def _tree_problems(substituted, tb):
     return parity._g06_tree(ta, tb, q)
 
 
-def test_genuine_site_passes_rule_version_2(substituted):
-    assert parity.G06_RULE == "c16-g06-expected-difference/2"
+def test_genuine_site_passes_the_current_rule_version(substituted):
+    assert parity.G06_RULE == "c16-g06-expected-difference/3"   # version 3: per-document withdrawal, candidates
     a, b, ta, tb = substituted
     assert _tree_problems(substituted, dict(tb)) == [] and parity._g06_digest(b, tb) == []
 

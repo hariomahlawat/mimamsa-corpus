@@ -49,6 +49,15 @@ malformed (not an object, or without a well-formed size and blob id / LFS sha256
 result is UNVERIFIED (``CORPUS_TREE_MALFORMED``) and no inputs digest is produced, so a malformed identity and an absent
 one can never share a digest.
 
+Listing binding (integrity boundary closure 2, 2026-12-14): the dependency set is bound to authenticated listing
+evidence, not to whatever keys a local tree file holds. Under each reconcile prefix (``LISTED_PREFIXES``) for which the
+cached tree holds the build's prefix record (``prefix:<prefix>``, written by a live listing at the pinned revision),
+the paths the reconciliation may see are exactly the files that record names: a tree entry under the prefix that the
+record does not name is UNVERIFIED (``CORPUS_TREE_UNLISTED``), and a named file without a tree entry is UNVERIFIED
+(``CORPUS_TREE_INCOMPLETE``); legitimate absence is absence from the authenticated record. ``corpus_listing_sha256``
+hashes the canonical listing (``listing_sha256``); it is null when any prefix record is missing (an unbound listing),
+and the build's consumer accepts a PASS only when it equals the listing its own S1 authenticated live.
+
 PASS (exit 0) only when missing, stale, obsolete, restricted_in_inventory and unresolved are all empty.
 FAIL (exit 1) otherwise, or when the two indexes record different inventories or verification finds a restricted
 item or excluded class in the inventory. UNVERIFIED (exit 2) when the store, pins, manifests or the revision's
@@ -71,7 +80,8 @@ import miml_store  # noqa: E402
 
 RECORD_KIND = "miml_public_reconcile"
 DEFAULT_REPO_ID = "hariomahlawat/mimamsa-corpus"
-ROW_DOC_RE = re.compile(r"(?:^|/)text/([^/]+)\.txt$")
+ROW_DOC_RE = re.compile(r"(?:^|/)text/([^/]+)\.txt\Z")
+LISTED_PREFIXES = ("data/manifest_additions/", "data/meta/", "data/text/")   # = the build's RECONCILE_PREFIXES
 FAIL_CODES = {"MIML_RESTRICTED_IN_PUBLIC_SET", "MIML_EXCLUDED_CLASS_IN_PUBLIC_SET"}
 
 
@@ -97,6 +107,24 @@ class Revision:
         self.tree = json.loads(self.tree_bytes.decode("utf-8"))
         self.index = json.loads(ip.read_text(encoding="utf-8")) if ip.is_file() else {}
         self.cas, self.extra = cache / "cas", extra
+        if not isinstance(self.tree, dict):
+            raise Unverified("CORPUS_TREE_MALFORMED", "the revision's tree listing is not a JSON object")
+        self.listing = {}
+        for pfx in LISTED_PREFIXES:
+            rec = self.tree.get("prefix:" + pfx)
+            if rec is None:
+                continue
+            files = rec.get("files") if isinstance(rec, dict) else None
+            if not (isinstance(files, list) and all(isinstance(f, str) and f.startswith(pfx) for f in files)):
+                raise Unverified("CORPUS_TREE_MALFORMED", f"the prefix listing record for {pfx} is malformed")
+            under = {k for k in self.tree if not k.startswith("prefix:") and k.startswith(pfx)}
+            if under - set(files):
+                raise Unverified("CORPUS_TREE_UNLISTED", f"{len(under - set(files))} tree entr(y/ies) under {pfx} are "
+                                 "not named by the authenticated prefix listing")
+            if set(files) - under:
+                raise Unverified("CORPUS_TREE_INCOMPLETE", f"the prefix listing for {pfx} names files without a tree entry")
+            self.listing[pfx] = sorted(files)
+        self.listing_bound = len(self.listing) == len(LISTED_PREFIXES)
 
     def paths(self, prefix: str) -> list[str]:
         return sorted(p for p in self.tree if p.startswith(prefix))
@@ -133,7 +161,7 @@ class Revision:
 
 def corpus_inputs(rev: "Revision") -> list:
     """The tree entries the reconciliation depends on, canonical and sorted (see 'Identity of the revision')."""
-    paths = {p for p in rev.paths("data/") if E.MANIFEST_RE.match(p)}
+    paths = {p for p in rev.paths("data/") if E.MANIFEST_RE.fullmatch(p)}
     for doc, tp in corpus_texts(rev):
         paths.update((tp, f"data/meta/{doc}.json"))
     out = []
@@ -156,6 +184,14 @@ def well_formed_entry(ent) -> bool:
     if lfs is not None and not (isinstance(lfs, str) and re.fullmatch(r"[0-9a-f]{64}", lfs)):
         return False
     return blob is not None or lfs is not None
+
+
+def listing_sha256(listing: dict) -> str:
+    """Canonical digest of the reconcile prefix listings {prefix: [paths]} (the build computes the same value from its
+    live listing at S1: kbuild real_corpus.reconcile_listing_sha256)."""
+    data = json.dumps(sorted([pfx, sorted(files)] for pfx, files in listing.items()), ensure_ascii=True,
+                      separators=(",", ":")).encode("ascii")
+    return hashlib.sha256(data).hexdigest()
 
 
 def corpus_inputs_sha256(rev: "Revision") -> tuple[str, int]:
@@ -206,6 +242,7 @@ def reconcile(*, revision: str, repo: Path, cache: Path, extra: list[Path], stor
         rev = Revision(cache, revision, repo_id, extra)
         out["corpus_tree_sha256"] = hashlib.sha256(rev.tree_bytes).hexdigest()
         out["corpus_inputs_sha256"], out["corpus_inputs_count"] = corpus_inputs_sha256(rev)
+        out["corpus_listing_sha256"] = listing_sha256(rev.listing) if rev.listing_bound else None
         if candidate_tsv:
             try:
                 inputs, _ = P.public_inputs((), Path(candidate_tsv), roots or {}, basis["restricted"])
@@ -226,7 +263,7 @@ def reconcile(*, revision: str, repo: Path, cache: Path, extra: list[Path], stor
                 rows.setdefault(m.group(1), set()).add(sha.lower())
             else:
                 not_in_scope += 1
-        admission = E.admission_records({p: rev.read(p) for p in rev.paths("data/") if E.MANIFEST_RE.match(p)})
+        admission = E.admission_records({p: rev.read(p) for p in rev.paths("data/") if E.MANIFEST_RE.fullmatch(p)})
         docs: dict[str, tuple] = {}
         text_not_read: dict[str, list[str]] = {}
         for doc, tp in corpus_texts(rev):
@@ -300,7 +337,7 @@ def eligible_texts(*, revision: str, repo: Path, cache: Path, extra: list[Path],
     rows a rebuild must hold. Shares the rule and the checked reads with ``reconcile``."""
     basis = E.load_basis(repo)
     rev = Revision(cache, revision, repo_id, extra)
-    admission = E.admission_records({p: rev.read(p) for p in rev.paths("data/") if E.MANIFEST_RE.match(p)})
+    admission = E.admission_records({p: rev.read(p) for p in rev.paths("data/") if E.MANIFEST_RE.fullmatch(p)})
     for doc, tp in corpus_texts(rev):
         ts, verdict, tb, meta = decide(rev, doc, tp, basis, admission, need_text=False)
         if verdict[0] is True:

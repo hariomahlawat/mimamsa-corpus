@@ -247,6 +247,9 @@ def _fake_real(tmp_path, mirror):
     v7 = fake_hf.v7_package(overlap["source_copy"]["sha256"], overlap["doc_id"])
     fake = fake_hf.FakeHF({(fake_hf.REPO, fake_hf.CANON_REV): canon, (fake_hf.REPO, fake_hf.V7_REV): v7})
     plan = fake_hf.plan([r["doc_id"] for r in rows], canon, v7)
+    # a real-source build reconciles only over the listing S1 authenticated live (integrity boundary closure 2), so the
+    # plan names the reconcile inputs as the current real plan (mkr2e) does
+    plan["canonical"]["reconcile_inputs"] = {"prefixes": list(real_corpus.RECONCILE_PREFIXES), "purpose": real_corpus.RECONCILE_PURPOSE}
     plan_path = tmp_path / "syn.fetch.json"
     plan_path.write_bytes(json.dumps(plan, indent=1, sort_keys=True).encode())
     spec = _pin_page_config(load_spec())
@@ -342,7 +345,7 @@ def test_real_layout_refuses_tampered_bytes_and_skips_restricted(syn_real, tmp_p
 def test_real_layout_dry_run_uses_no_network_and_writes_nothing(syn_real, tmp_path):
     s = syn_real
     out = dry_run(s["spec"], tmp_path / "dry", fetch_plan=s["plan"], hf_cache=tmp_path / "nocache", dev_key=tmp_path / "absent.key")
-    assert out["sources"][0]["documents"] == len(s["rows"]) and out["sources"][1]["layout"] == "V7_CANDIDATE_PACKAGE"
+    assert out["sources"][0]["documents"] == len(s["rows"]) and "V7_CANDIDATE_PACKAGE" in [x.get("layout") for x in out["sources"]]
     assert out["stages_to_run"] == ALL and not (tmp_path / "dry").exists() and not (tmp_path / "nocache").exists()
 
 

@@ -47,6 +47,18 @@ def main() -> int:
     tree = tp.read_bytes() if tp.is_file() else b"fixture-mirror:" + a.corpus_revision.encode()
     rep.update(corpus_tree_sha256=hashlib.sha256(tree).hexdigest(),
                corpus_inputs_sha256=hashlib.sha256(b"inputs:" + tree).hexdigest(), corpus_inputs_count=0)
+    # the reconcile listing, computed exactly as the real tool does from the cached prefix records (None when any of
+    # the three is absent: an unbound listing, which the real-source consumer refuses)
+    listing = {}
+    if tp.is_file():
+        t = json.loads(tree)
+        for pfx in ("data/manifest_additions/", "data/meta/", "data/text/"):
+            r = t.get("prefix:" + pfx)
+            if isinstance(r, dict) and isinstance(r.get("files"), list):
+                listing[pfx] = sorted(r["files"])
+    rep["corpus_listing_sha256"] = (hashlib.sha256(json.dumps(sorted([k, v] for k, v in listing.items()), ensure_ascii=True,
+                                                              separators=(",", ":")).encode("ascii")).hexdigest()
+                                    if len(listing) == 3 else None)
     corpora = fx.get("corpus")
     if not Path(a.cache).is_dir() or (corpora is not None and a.corpus_revision not in corpora):
         rep.update(result="UNVERIFIED", code="CORPUS_TREE_MISSING", message="no cached tree listing for the corpus revision")

@@ -75,13 +75,13 @@ def resolve_head(repo: str = CANONICAL_REPO, branch: str = "main", refs=None) ->
         r = HfApi().list_repo_refs(repo, repo_type="dataset")
         refs = {b.name: b.target_commit for b in r.branches}
     sha = refs.get(branch)
-    if not isinstance(sha, str) or not HEX40.match(sha):
+    if not isinstance(sha, str) or not HEX40.fullmatch(sha):
         _refuse("DRY_RUN_HEAD", f"could not resolve {branch} to a commit id")
     return sha
 
 
 def fetch_metadata(repo: PinnedRepo, paths: list[str], register) -> dict[str, dict]:
-    bad = [p for p in paths if not METADATA_ONLY.match(p)]
+    bad = [p for p in paths if not METADATA_ONLY.fullmatch(p)]
     if bad:
         _refuse("DRY_RUN_NOT_METADATA", f"{len(bad)} requested path(s) are not metadata; a dry run downloads metadata only")
     out = {}
@@ -205,7 +205,7 @@ def v7_shas_at(cache_root: Path, plan_path: Path, *, register, transfer, lister=
 
 
 def fetch_metadata_with_pin(repo: PinnedRepo, path: str, sha: str, register) -> None:
-    if not METADATA_ONLY.match(path):
+    if not METADATA_ONLY.fullmatch(path):
         _refuse("DRY_RUN_NOT_METADATA", "a dry run downloads metadata only")
     repo.fetch([path], expected_sha256={path: sha}, register=register)
 

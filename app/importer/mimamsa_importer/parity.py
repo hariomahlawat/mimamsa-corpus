@@ -33,15 +33,31 @@ class ParityError(AssertionError):
 # index, materialised verdicts, resolved receipts, site accounting, records, derivative and receipt files, generation
 # file map and digests) and compared exactly; every derived change is mandatory, and a derivative or receipt file is
 # removable only when no surviving row still references it.
-G06_RULE = "c16-g06-expected-difference/2"
+# Version 3 (integrity boundary closure, 2026-12-14): the quarantine's consequences are derived per DOCUMENT, not per
+# copy: a document is WITHDRAWN only when the quarantine removes its last servable copy (a copy served elsewhere or an
+# established legacy record keeps it). A withdrawn document's candidates are withdrawn with it on every serving surface
+# (verified/servable candidates, item_document, candidate_evidence, records/candidates.jsonl, locally_excluded);
+# candidates of independently eligible documents and copies are preserved. The ImportResult accounting digests must
+# carry exactly the reference's keys. Malformed copy records are reported, never raised.
+G06_RULE = "c16-g06-expected-difference/3"
 G06_CODE = "C16_SERVED_TEXT_NOT_G06_BOUND"
 _NOT_SERVABLE = "C16_SUBJECT_NOT_SERVABLE"
 APPLIED: list[dict] = []
 
 
+def _copy_list(r: dict):
+    v = (r.get("c16") or {}).get("copies", [])
+    ok = isinstance(v, list) and all(isinstance(c, dict) and isinstance(c.get("doc_id"), str) and isinstance(c.get("sha256"), str)
+                                     and isinstance(c.get("codes"), list) for c in v)
+    return v if ok else None
+
+
 def _q_copies(a: dict, b: dict) -> tuple[set, list[str]]:
-    ca = {(c["doc_id"], c["sha256"]): c for c in (a.get("c16") or {}).get("copies", [])}
-    cb = {(c["doc_id"], c["sha256"]): c for c in (b.get("c16") or {}).get("copies", [])}
+    la, lb = _copy_list(a), _copy_list(b)
+    if la is None or lb is None:
+        return set(), ["a c16.copies value is malformed"]
+    ca = {(c["doc_id"], c["sha256"]): c for c in la}
+    cb = {(c["doc_id"], c["sha256"]): c for c in lb}
     problems = [] if set(ca) == set(cb) else ["the copy sets differ"]
     q = set()
     for k in sorted(set(ca) & set(cb)):
@@ -59,10 +75,46 @@ def _q_copies(a: dict, b: dict) -> tuple[set, list[str]]:
     return q, problems
 
 
-def _g06_result(a: dict, b: dict, q: set) -> list[str]:
+def withdrawn_documents(a: dict, q: set) -> set:
+    """Documents the quarantine of copies `q` removes from service: those with no other served copy and no established
+    legacy record in the REFERENCE outcome."""
+    c16 = a.get("c16") or {}
+    still = {c["doc_id"] for c in _copy_list(a) or [] if c.get("served") is True and (c["doc_id"], c["sha256"]) not in q}
+    legacy = {x.get("doc_id") for x in c16.get("legacy") or [] if isinstance(x, dict) and x.get("established") is True}
+    return {d for d, _ in q} - still - legacy
+
+
+def candidate_documents(ta: dict) -> tuple[dict, list[str]]:
+    """{candidate_id: source doc_id} from the reference generation's item_document (the importer's own binding)."""
+    import json
+    gens = [k for k in ta if k.startswith("generations/") and k.endswith("/generation.json") and k.count("/") == 2]
+    if len(gens) != 1:
+        return {}, ["the G06 rule applies to a site with exactly one generation"]
+    try:
+        cands = json.loads(ta[gens[0]])["item_document"]["candidates"]
+        return {k: v[0] for k, v in cands.items()}, []
+    except (KeyError, ValueError, TypeError, IndexError):
+        return {}, ["the reference generation.json has no readable item_document.candidates"]
+
+
+def g06_problems(a: dict, b: dict, ta: dict, tb: dict) -> tuple[set, list[str]]:
+    """The complete G06 rule, in order (what `checked` applies): copies, ImportResult, site tree, result digests."""
+    q, problems = _q_copies(a, b)
+    if problems:
+        return q, problems
+    cand_doc, problems = candidate_documents(ta)
+    if problems:
+        return q, problems
+    problems = _g06_result(a, b, q, cand_doc)
+    if problems:
+        return q, problems
+    return q, _g06_tree(ta, tb, q, withdrawn_documents(a, q)) + _g06_digest(b, tb)
+
+
+def _g06_result(a: dict, b: dict, q: set, cand_doc: dict | None = None) -> list[str]:
     from collections import Counter
     out = []
-    docs = {d for d, _ in q}
+    docs = withdrawn_documents(a, q)
     n = len(q)
     for k in sorted(set(a) | set(b)):
         if k in ("c16", "verified"):
@@ -77,6 +129,11 @@ def _g06_result(a: dict, b: dict, q: set) -> list[str]:
             want = [d for d in va[k] if d not in docs]
         elif k == "derived_text":
             want = [d for d in va[k] if d.split("@", 1)[0] not in docs]
+        elif k == "candidates":
+            if va[k] and cand_doc is None:
+                out.append("candidate ownership is unknown; the candidate withdrawal cannot be derived")
+                continue
+            want = [x for x in va[k] if (cand_doc or {}).get(x) not in docs]
         else:
             want = va[k]
         if vb.get(k) != want:
@@ -89,8 +146,13 @@ def _g06_result(a: dict, b: dict, q: set) -> list[str]:
             continue
         if k not in xa or k not in xb or xa[k] != xb[k]:
             out.append(f"c16.{k} differs")
-    if xa.get("accounting_digests", {}).get("declared_sha256") != xb.get("accounting_digests", {}).get("declared_sha256"):
-        out.append("the declared accounting digest differs")
+    da, db = xa.get("accounting_digests"), xb.get("accounting_digests")
+    if not (isinstance(da, dict) and isinstance(db, dict)) or set(da) != set(db):
+        out.append("c16.accounting_digests does not carry exactly the reference's keys")
+    else:
+        for k in sorted(da):
+            if k != "site_sha256" and da[k] != db[k]:      # site_sha256 is checked against the streaming file
+                out.append(f"c16.accounting_digests.{k} differs")
     out += _g06_accounting(xa.get("accounting") or [], xb.get("accounting") or [], n)
     return out
 
@@ -154,7 +216,7 @@ def _serializer(raw: bytes, kind: str):
     return None
 
 
-def _g06_expected(ta: dict, q: set) -> tuple[dict, dict, str, list[str]]:
+def _g06_expected(ta: dict, q: set, withdrawn: set | None = None) -> tuple[dict, dict, str, list[str]]:
     """The reference site with the G06 quarantine of copies `q` applied, derived file by file from the reference's
     own content (independently of the streaming output). Returns (expected tree, expected generation.json, generation
     prefix, problems). Expected values are bytes (compared exactly) or ("json"|"jsonl", parsed) (compared after
@@ -162,7 +224,7 @@ def _g06_expected(ta: dict, q: set) -> tuple[dict, dict, str, list[str]]:
     unchanged fails the comparison exactly like an unexpected change."""
     import json
     problems: list[str] = []
-    docs = {d for d, _ in q}
+    docs = {d for d, _ in q} if withdrawn is None else set(withdrawn)   # documents leaving service
     gens = {k.split("/")[1] for k in ta if k.startswith("generations/") and k.count("/") >= 2}
     if len(gens) != 1:
         return {}, {}, "", ["the G06 rule applies to a site with exactly one generation"]
@@ -239,6 +301,10 @@ def _g06_expected(ta: dict, q: set) -> tuple[dict, dict, str, list[str]]:
         live_text = {r.get("text_sha256") for r in dt_rows if r.get("doc_id") not in docs}
         removed |= {f"{g}derived/{r['text_sha256']}.txt" for r in dt_rows
                     if r.get("doc_id") in docs and r.get("text_sha256") and r["text_sha256"] not in live_text}
+    # 5b. candidates: a withdrawn document's candidates leave records/candidates.jsonl (their source_doc_id)
+    cand_rows = load(g + "records/candidates.jsonl", "jsonl") if g + "records/candidates.jsonl" in ta else None
+    if cand_rows is not None:
+        exp[g + "records/candidates.jsonl"] = ("jsonl", [r for r in cand_rows if r.get("source_doc_id") not in docs])
     for k in sorted(removed):
         if k not in exp:
             problems.append(f"{k} is named by a quarantined copy but absent from the reference")
@@ -263,6 +329,22 @@ def _g06_expected(ta: dict, q: set) -> tuple[dict, dict, str, list[str]]:
                 ga["servable"][sect] = [x for x in ga["servable"][sect] if x.split("@", 1)[0] not in docs]
                 ga["item_document"][sect] = {k: v for k, v in ga["item_document"][sect].items()
                                              if k.split("@", 1)[0] not in docs}
+            # candidates: withdrawn with their source document on every serving surface; others preserved
+            owner = {k: v[0] for k, v in ga["item_document"]["candidates"].items()}
+            gone = {k for k, d in owner.items() if d in docs}
+            ga["servable"]["candidates"] = [x for x in ga["servable"]["candidates"] if x not in gone]
+            ga["item_document"]["candidates"] = {k: v for k, v in ga["item_document"]["candidates"].items() if k not in gone}
+            ga["candidate_evidence"] = {k: v for k, v in ga["candidate_evidence"].items() if k not in gone}
+            rows = {r.get("candidate_id"): r.get("source_doc_id") for r in cand_rows or []}
+            if cand_rows is not None and rows != owner:
+                problems.append("records/candidates.jsonl and item_document disagree on the candidates or their documents")
+            lx = ga.get("locally_excluded")
+            if isinstance(lx, dict):
+                lx["documents"] = [d for d in lx.get("documents", []) if d not in docs]
+                lx["derived_text"] = [x for x in lx.get("derived_text", []) if x.split("@", 1)[0] not in docs]
+                lx["candidates"] = [x for x in lx.get("candidates", []) if x not in gone]
+                if not lx["documents"]:
+                    ga.pop("locally_excluded")
         except (KeyError, TypeError, AttributeError):
             problems.append("the reference generation.json lacks the C16, servable or item_document sections")
     return exp, ga or {}, g, problems
@@ -278,13 +360,13 @@ def _g06_digest(b: dict, tb: dict) -> list[str]:
     return []
 
 
-def _g06_tree(ta: dict, tb: dict, q: set) -> list[str]:
+def _g06_tree(ta: dict, tb: dict, q: set, withdrawn: set | None = None) -> list[str]:
     """The streaming site must equal the expected site (`_g06_expected`) exactly: the same file set, and every file
     equal byte for byte or, for the rewritten JSON files, as parsed values. generation.json is compared with its file
     map and accounting digest checked against the streaming site's actual bytes."""
     import hashlib
     import json
-    exp, ga, g, out = _g06_expected(ta, q)
+    exp, ga, g, out = _g06_expected(ta, q, withdrawn)
     if not g:
         return out
     if set(exp) != set(tb):
@@ -393,14 +475,10 @@ def checked(run_new, bundle, site, kw):
         ta, tb = _tree(ref_site), _tree(site)
         g06 = None
         if a != b and G06_CODE in ((b.get("c16") or {}).get("codes") or {}):
-            q, problems = _q_copies(a, b)
-            problems += _g06_result(a, b, q) if not problems else []
-            if not problems:
-                for t in (ta, tb):   # the empty site-operation lock file is excluded below, as for every import
-                    if t.get("SITE_OPERATION.lock") == b"":
-                        del t["SITE_OPERATION.lock"]
-                problems = _g06_tree(ta, tb, q)
-                problems += _g06_digest(b, tb)
+            for t in (ta, tb):   # the empty site-operation lock file is excluded below, as for every import
+                if t.get("SITE_OPERATION.lock") == b"":
+                    del t["SITE_OPERATION.lock"]
+            q, problems = g06_problems(a, b, ta, tb)
             if problems:
                 raise ParityError(f"{G06_RULE} does not explain the difference: {problems[:5]}")
             g06 = {"rule": G06_RULE, "copies": sorted(q)}

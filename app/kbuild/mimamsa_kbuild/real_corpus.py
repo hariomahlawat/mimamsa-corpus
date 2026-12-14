@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import csv
 import gzip
+import hashlib
 import io
 import json
 import re
@@ -238,29 +239,41 @@ def fetch_sources(plan: dict, *, cache_root: Path, register, transfer, stats=Non
     files.update(cr.fetch(raw_paths, expected_sha256=expect, register=register, doc_ids=ids))
     files.update(cr.fetch(text_paths, register=register, doc_ids=ids))
     files.update(cr.fetch([x["path"] for x in c.get("research", [])], register=register))
-    recon, recon_restricted = fetch_reconcile_inputs(cr, c, register, stats)
+    recon, recon_restricted, recon_listing = fetch_reconcile_inputs(cr, c, register, stats)
     for v in plan.get("v7") or []:
         vr = repo(v["repo"], v["revision"])
         paths = {f"{v['namespace']}/{f}": v["expected_sha256"][f] for f in v["files"]}
         got.setdefault((v["repo"], v["revision"]), {}).update(vr.fetch(sorted(paths), expected_sha256=paths, register=register))
     return {"hf": got, "repos": repos, "restricted_skipped": stats.restricted_skipped - restricted_at_start - recon_restricted,
-            "dropped": dropped, "stats": stats, "reconcile_inputs": recon, "reconcile_restricted_skipped": recon_restricted}
+            "dropped": dropped, "stats": stats, "reconcile_inputs": recon, "reconcile_restricted_skipped": recon_restricted,
+            "reconcile_listing_sha256": recon_listing}
 
 
-def fetch_reconcile_inputs(cr, c: dict, register, stats) -> tuple[dict[str, dict], int]:
+def reconcile_listing_sha256(listing: dict) -> str:
+    """Canonical digest of the reconcile prefix listings {prefix: [paths]} as listed LIVE at the pinned revision (the
+    reconcile tool computes the same value from the prefix records: miml_public_reconcile.listing_sha256). Binds the
+    reconciliation's dependency set, including legitimate absence, to S1's authenticated listing (integrity boundary
+    closure 2)."""
+    data = json.dumps(sorted([pfx, sorted(files)] for pfx, files in listing.items()), ensure_ascii=True,
+                      separators=(",", ":")).encode("ascii")
+    return hashlib.sha256(data).hexdigest()
+
+
+def fetch_reconcile_inputs(cr, c: dict, register, stats) -> tuple[dict[str, dict], int, str | None]:
     """R2 G4: every reconcile input at the canonical revision (RECONCILE_PREFIXES listed at the pinned revision, kept
     to RECONCILE_PATH), fetched read-only and verified against the pinned tree like every S1 input; restricted items
     skipped before download (by doc_id and path; counted separately). Returned apart from the selection's files, so they
     never reach the conversion, the release selection or the bundle. Empty when the plan names none."""
     ri = c.get("reconcile_inputs")
     if not ri:
-        return {}, 0
-    paths = sorted({p for pre in ri["prefixes"] for p in cr.list_prefix(pre) if RECONCILE_PATH.fullmatch(p)}
+        return {}, 0, None
+    listing = {pre: sorted(cr.list_prefix(pre)) for pre in ri["prefixes"]}
+    paths = sorted({p for pre in ri["prefixes"] for p in listing[pre] if RECONCILE_PATH.fullmatch(p)}
                    | {"data/manifest.csv"})   # the base admission manifest (also a pinned plan manifest)
     ids = {p: p.rsplit("/", 1)[-1].rsplit(".", 1)[0] for p in paths if p.startswith(("data/text/", "data/meta/"))}
     before = stats.restricted_skipped
     got = cr.fetch(paths, register=register, doc_ids=ids)
-    return got, stats.restricted_skipped - before
+    return got, stats.restricted_skipped - before, reconcile_listing_sha256(listing)
 
 
 # ===================================================================================== S2 conversion

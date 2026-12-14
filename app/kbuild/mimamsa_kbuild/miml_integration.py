@@ -67,8 +67,8 @@ ELIGIBILITY_ENV = "MIMAMSA_MIML_ELIGIBILITY_MODULE"  # DEVELOPMENT-only override
 RECONCILE_EXIT = {"PASS": 0, "FAIL": 1, "UNVERIFIED": 2}
 RECONCILE_TIMEOUT = 1800
 NOT_RECONCILED = "BUILD_PUBLIC_INVENTORY_NOT_RECONCILED"
-HEX40 = re.compile(r"[0-9a-f]{40}")
-HEX64 = re.compile(r"[0-9a-f]{64}")
+HEX40 = re.compile(r"\A[0-9a-f]{40}\Z")
+HEX64 = re.compile(r"\A[0-9a-f]{64}\Z")
 
 # Units the S8 gate scans that the S4 pre-check cannot see, because they are produced after S4. Each is still scanned
 # by the mandatory S8 gate; S7 refuses any other unit that is not byte-identical to a pre-checked one.
@@ -548,7 +548,26 @@ def _refusal_details(rep: dict, limit: int = 10) -> list[dict]:
     return out
 
 
-def s2_reconcile(spec: dict, binding: dict, cache: Path | None, work: Path, sid: str = "S2", hf_cache=None) -> dict:
+def listing_issues(rep: dict, binding: dict, s1_listing_sha256) -> list[dict]:
+    """Integrity boundary closure 2 (2026-12-14): a real-source PASS is accepted only when the reconciliation's
+    dependency listing is the one this build's S1 listed LIVE at the pinned revision (exact equality of the canonical
+    prefix-listing digest). A locally self-consistent tree file is never enough: an unbound listing (no S1 record, or a
+    report without one) refuses, and so does any difference."""
+    if binding.get("corpus_source") == "FIXTURE_MIRROR":
+        return []
+    got = rep.get("corpus_listing_sha256")
+    if not (isinstance(s1_listing_sha256, str) and HEX64.fullmatch(s1_listing_sha256)):
+        return [{"code": "RECONCILE_LISTING_UNBOUND", "message": "S1 recorded no authenticated reconcile listing"}]
+    if not (isinstance(got, str) and HEX64.fullmatch(got)):
+        return [{"code": "RECONCILE_LISTING_UNBOUND", "message": "the report carries no bound corpus listing"}]
+    if got != s1_listing_sha256:
+        return [{"code": "RECONCILE_LISTING_MISMATCH",
+                 "message": "the reconciliation's dependency listing is not the listing S1 authenticated live"}]
+    return []
+
+
+def s2_reconcile(spec: dict, binding: dict, cache: Path | None, work: Path, sid: str = "S2", hf_cache=None,
+                 s1_listing_sha256: str | None = None) -> dict:
     """Start of S2 (the first offline stage, after S1 has filled the cache): reconcile the PINNED public comparison
     inventory to the bound corpus repo@revision. FAIL / UNVERIFIED / unprovable PASS refuse NOT_RECONCILED with the
     counts and doc ids."""
@@ -557,6 +576,8 @@ def s2_reconcile(spec: dict, binding: dict, cache: Path | None, work: Path, sid:
     fixture = binding.get("corpus_source") == "FIXTURE_MIRROR" and fixture_source(spec, None, hf_cache)
     rep, raw, tool = run_reconcile(spec, binding, cache, work / RECONCILE_FILE, sid, fixture)
     issues = reconcile_issues(rep, tool["exit_code"], binding)
+    if rep.get("result") == "PASS":
+        issues += listing_issues(rep, binding, s1_listing_sha256)
     if rep.get("result") != "PASS" or issues:
         what = rep.get("result") if rep.get("result") in RECONCILE_EXIT else "UNVERIFIED"
         counts = rep.get("counts") if isinstance(rep.get("counts"), dict) else {}
@@ -569,7 +590,8 @@ def s2_reconcile(spec: dict, binding: dict, cache: Path | None, work: Path, sid:
     return {"record_kind": "kbuild_miml_reconcile", "binding_sha256": binding["binding_sha256"], "corpus_revision": revision,
             "corpus_repo": binding["corpus_repo"], "tool": tool, "tool_sha256": rep.get("tool_sha256"),
             "corpus_tree_sha256": rep.get("corpus_tree_sha256"), "corpus_inputs_sha256": rep.get("corpus_inputs_sha256"),
-            "corpus_inputs_count": rep.get("corpus_inputs_count"), "inventory_source": rep["inventory_source"],
+            "corpus_inputs_count": rep.get("corpus_inputs_count"), "corpus_listing_sha256": rep.get("corpus_listing_sha256"),
+            "inventory_source": rep["inventory_source"],
             # separate bindings: eligibility registers (S0 load_basis), public inventory (authenticated indexes), tool
             "provenance_register_revisions": rep.get("provenance_register_revisions"),
             "public_inventory_sha256": rep.get("public_inventory_sha256"),
@@ -595,7 +617,7 @@ def cache_coverage(cache: Path, repo_id: str, revision: str) -> dict:
     texts = sorted(x for x in tree if x.startswith("data/text/") and x.endswith(".txt") and "/" not in x[len("data/text/"):])
     metas = [f"data/meta/{x[len('data/text/'):-4]}.json" for x in texts]
     groups = {"text": texts, "meta_listed": [m for m in metas if m in tree],
-              "admission_manifests": sorted(x for x in tree if MANIFEST_PATH_RE.match(x))}
+              "admission_manifests": sorted(x for x in tree if MANIFEST_PATH_RE.fullmatch(x))}
 
     def held(path: str) -> bool:
         v, ent = index.get(path), tree.get(path) or {}
@@ -766,7 +788,8 @@ RECONCILE_NOT_FRESH = "BUILD_RECONCILE_NOT_FRESH"
 SIGNING_RECONCILE_FILE = "MIML_SIGNING_PUBLIC_RECONCILE.json"   # S8 output: the reconcile tool's report, as written
 SIGNING_RECONCILE_RECORD = "MIML_SIGNING_RECONCILE.json"       # S8 output: the consumer's accepted-PASS record
 _RECONCILE_SAME = ("record_kind", "binding_sha256", "corpus_repo", "corpus_revision", "tool", "tool_sha256",
-                   "corpus_tree_sha256", "corpus_inputs_sha256", "corpus_inputs_count", "inventory_source",
+                   "corpus_tree_sha256", "corpus_inputs_sha256", "corpus_inputs_count", "corpus_listing_sha256",
+                   "inventory_source",
                    "provenance_register_revisions", "public_inventory_sha256", "report_sha256", "result", "counts")
 
 
@@ -786,7 +809,7 @@ def s2_record_issues(binding: dict, s2_record: dict, s2_report_sha256: str | Non
 
 
 def signing_reconcile(spec: dict, binding: dict, s2_record: dict, s2_report_sha256: str | None, cache, work: Path,
-                      sid: str = "S8", hf_cache=None) -> dict:
+                      sid: str = "S8", hf_cache=None, s1_listing_sha256: str | None = None) -> dict:
     """R2 gate-5 (C4): a FRESH pinned reconciliation in the signing run itself. The same consumer as S2
     (s2_reconcile: C4's tool in pinned mode, the S0 binding, the same cache), run inside S8 before anything is signed,
     whatever stages this invocation reused. A FAIL / UNVERIFIED refuses BUILD_PUBLIC_INVENTORY_NOT_RECONCILED (stage
@@ -797,7 +820,7 @@ def signing_reconcile(spec: dict, binding: dict, s2_record: dict, s2_report_sha2
         _refuse(RECONCILE_NOT_FRESH, "the S2 reconciliation is not bound to the pinned S0 inputs", sid, issues)
     tmp = Path(work) / ".signing-reconcile"
     tmp.mkdir(parents=True, exist_ok=True)
-    rec = s2_reconcile(spec, binding, cache, tmp, sid, hf_cache=hf_cache)
+    rec = s2_reconcile(spec, binding, cache, tmp, sid, hf_cache=hf_cache, s1_listing_sha256=s1_listing_sha256)
     raw = (tmp / RECONCILE_FILE).read_bytes()
     (tmp / RECONCILE_FILE).unlink()
     tmp.rmdir()

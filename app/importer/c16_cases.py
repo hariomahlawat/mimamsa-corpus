@@ -295,6 +295,8 @@ def exchange(cp: Corpus, *, contract=C21, held=("B",), mutate=None, e_path=None,
             continue
         if key == "A":
             a = eligible_artefacts(ident, cp.a, cp.a_text, pop, magic="255044462d", fmt="PDF")
+        elif key == "B":   # only when a caller makes B eligible (held excludes it): a second served PDF copy
+            a = eligible_artefacts(ident, cp.b, cp.b_text, pop, magic="255044462d", fmt="PDF")
         else:
             occ = [{"image_sequence_id": i["image_sequence_id"], "image_sha256": i["image_sha256"], "ocr_state": i["ocr_state"],
                     "ocr_derivative_sha256": i.get("ocr_derivative_sha256")} for i in ident["embedded_images"]]
@@ -476,7 +478,7 @@ class C16Harness:
                 v1_doc(cp.d, DOC_D, mime="text/plain", hf=False), v1_doc(cp.f, DOC_F, mime="text/plain")]
 
     def bundle(self, *, exchange_files=None, artefacts=None, docs=None, extra=None, accounting_bytes=None, drop=(), release=None,
-               v7=True, c16=True, unlisted=None, kinds=None):
+               v7=True, c16=True, unlisted=None, kinds=None, extra_derived=(), candidates=()):
         cp = self.cp
         self.n += 1
         m = copy.deepcopy(self.manifest)
@@ -491,6 +493,7 @@ class C16Harness:
         if DOC_A in doc_ids:
             files["text/a.txt"] = (cp.a_text, "text")
             derived.append(v1_derived(DOC_A, h(cp.a), cp.a_text, "text/a.txt", cp.a_pages))
+        derived += list(extra_derived)   # optional v1 derived-text records (their text files come through `extra`)
         if DOC_C in doc_ids:
             ct = b"[[page 1]]\n" + cp.c + b"\n"
             files["text/c.txt"] = (ct, "text")
@@ -527,7 +530,8 @@ class C16Harness:
             for p, b in unlisted.items():
                 (path / p).parent.mkdir(parents=True, exist_ok=True)
                 (path / p).write_bytes(b)
-        write_bundle(path, m, documents=docs, derived=derived, extra_files=files, signing_key=self.key, public_key_raw=self.pub)
+        write_bundle(path, m, documents=docs, derived=derived, candidates=list(candidates), extra_files=files,
+                     signing_key=self.key, public_key_raw=self.pub)
         # devbundle orders SHA256SUMS by sorted Path objects, which compare case-insensitively on Windows and
         # case-sensitively elsewhere ('CHANGES.json' vs 'corpus-v2/...'). Re-list in code-point order of the POSIX
         # path and re-sign, so the bundle (and the generation's sums_sha256) is identical on every platform.

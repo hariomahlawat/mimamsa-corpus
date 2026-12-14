@@ -31,7 +31,8 @@ REPORT = {"record_kind": miml.RECONCILE_KIND, "result": "PASS", "corpus_revision
           "ineligible": {}, "restricted": [],
           "counts": {"missing": 0, "stale": 0, "obsolete": {"withdrawn": 0}, "restricted_in_inventory": 0,
                      "unresolved": {}, "ineligible": {}},
-          "corpus_tree_sha256": H("7"), "corpus_inputs_sha256": H("8"), "corpus_inputs_count": 3}
+          "corpus_tree_sha256": H("7"), "corpus_inputs_sha256": H("8"), "corpus_inputs_count": 3,
+          "corpus_listing_sha256": H("6")}
 
 
 def codes(rep, binding=BINDING):
@@ -85,8 +86,8 @@ def _boundary(monkeypatch, reports: list[dict]):
 def _s2_s8(tmp_path, monkeypatch, s2_rep, s8_rep):
     _boundary(monkeypatch, [s2_rep, s8_rep])
     spec = {"inputs": {"hf": []}}
-    s2 = miml.s2_reconcile(spec, BINDING, None, tmp_path)
-    return s2, miml.signing_reconcile(spec, BINDING, s2, s2["report_sha256"], None, tmp_path)
+    s2 = miml.s2_reconcile(spec, BINDING, None, tmp_path, s1_listing_sha256=H("6"))
+    return s2, miml.signing_reconcile(spec, BINDING, s2, s2["report_sha256"], None, tmp_path, s1_listing_sha256=H("6"))
 
 
 def test_fresh_s2_s8_equality_holds_for_identical_well_formed_identities(tmp_path, monkeypatch):

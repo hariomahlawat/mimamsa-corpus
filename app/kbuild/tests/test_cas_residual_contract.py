@@ -339,8 +339,7 @@ def test_invariant_every_staged_read_is_screened_against_the_active_register(tmp
     h = next(h for h in inp.inv["hf"] if f in h["files"])
     real = inp.register
     restricting = register(inp.blob(f["sha256"]))
-    monkeypatch.setattr(inp, "register", restricting)
-    # the screen closes over the register chosen at construction: rebuild with a restricting register in force
+    # rebuild with a restricting register in force (the binding parses the active register once it verifies)
     monkeypatch.setattr(stages, "register_from_bytes", lambda *_a, **_k: restricting)
     inp2 = stages.Inputs(c, with_s3=False)
     for read in (lambda: inp2.blob(f["sha256"]), lambda: inp2.blob_path(f["sha256"]),

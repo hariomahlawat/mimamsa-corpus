@@ -62,6 +62,19 @@ Cache integrity contract (V3 successor corrective package, 2026-12-14; supersede
   found, never repaired); a filesystem error is BUILD_CACHE_PUBLISH_FAILED (never retried, never success); the object is
   re-verified before its path is indexed. Receipt-archive members (publish_member) use the same path, the same
   register screen and the same ownership rule: a non-owner can neither create a missing object nor rewrite one.
+- Integrity boundary closure (independent review fee5c008, 2026-12-14). Governing invariants, each enforced where the
+  state transition happens rather than at one caller:
+  I1 under live authority no byte is downloaded or reused under an identity this process has not listed live,
+     however it arrived (loaded state, another instance, or the disk merge of the ownership claim: fetch re-lists the
+     still-wanted paths after claim_cache, and _download itself refuses an identity outside _rs.authenticated);
+  I2 under a recorded prefix listing, no tree entry the listing does not name is accepted (checked at load, at every
+     disk merge and at every list_prefix, live and retained); the S1 reconcile listing digest binds S2/S8;
+  I3 tombstone check, publication and index admission of one SHA-256 are one transaction under its object lock (the
+     lock quarantine() takes), and fetch never returns content tombstoned before it returns;
+  I4 quarantine state is consistent or refused: every quarantined object must be named by the ledger; a torn ledger
+     tail refuses BUILD_CACHE_QUARANTINE_TORN until recover_quarantine_ledger() preserves the ledger as found and
+     resolves it explicitly (a complete identifier in the fragment stays a tombstone; nothing is discarded silently);
+  I6 identifiers (blob ids, SHA-256, revisions) are validated on the full string.
 """
 from __future__ import annotations
 
@@ -81,7 +94,7 @@ from .buildlock import BuildRootLock
 from .errors import BuildRefused
 from .fsutil import write_atomic
 
-HEX40 = re.compile(r"^[0-9a-f]{40}$")
+HEX40 = re.compile(r"\A[0-9a-f]{40}\Z")   # \Z: a trailing newline never matches (match or fullmatch)
 CHUNK = 1 << 16
 CACHE_LOCK_NAME = ".kbuild-cache.lock"
 
@@ -92,7 +105,7 @@ _CACHES: dict[str, "_CacheState"] = {}
 _CACHES_LOCK = threading.Lock()
 _CACHE_OWNERS: dict[str, BuildRootLock] = {}     # kept for callers/tests that inspect ownership
 _TMP_SEQ = itertools.count()
-HEX64 = re.compile(r"^[0-9a-f]{64}$")
+HEX64 = re.compile(r"\A[0-9a-f]{64}\Z")
 AUTHORITIES = ("live", "retained")
 
 
@@ -125,7 +138,9 @@ class _CacheState:
         with self.lock:
             rs = self.revs.get((repo, revision))
             if rs is None:
-                rs = self.revs[(repo, revision)] = _RevState(tree_file, index_file)
+                rs = _RevState(tree_file, index_file)
+                _refuse_unlisted(rs.tree)
+                self.revs[(repo, revision)] = rs
             else:
                 _merge_disk(rs, _tombstones(self))
             _prune_tombstoned(rs.index, _tombstones(self))
@@ -160,42 +175,182 @@ def _load_json(p: Path) -> dict:
 
 
 QUARANTINE_LEDGER = "QUARANTINE.jsonl"
+QUARANTINE_OBJECT = re.compile(r"([0-9a-f]{64})(?:\.[0-9]+-[0-9]+)?")   # <sha256> or <sha256>.<pid>-<n> (a second copy)
+TORN_EVIDENCE = re.compile(r"QUARANTINE\.jsonl\.torn-[0-9a-f]{16}")
+TORN_SETTLE_SECONDS = 1.0     # a reader waits this long for a concurrent append to complete before refusing
 
 
-def _tombstones(cs: "_CacheState") -> frozenset:
-    """Every SHA-256 the cache's quarantine ledger names (append-only, durable across processes and writers). Re-read
-    whenever the ledger changes; an unreadable or malformed line refuses (a tombstone may never be silently lost)."""
-    led = Path(cs.root) / "quarantine" / QUARANTINE_LEDGER
+def _ledger_sha(rec) -> str | None:
+    sha = rec.get("sha256") if isinstance(rec, dict) else None
+    if sha is None and isinstance(rec, dict) and isinstance(rec.get("object"), str):
+        sha = rec["object"][:64]             # entries written before the sha256 field existed
+    return sha if isinstance(sha, str) and HEX64.fullmatch(sha) else None
+
+
+def _parse_ledger(raw: bytes) -> tuple[list[str], bytes]:
+    """(SHA-256 of every complete ledger line, the torn final fragment or b""). A complete line that is not a
+    well-formed tombstone refuses: a tombstone may never be silently lost."""
+    body, sep, tail = raw.rpartition(b"\n")
+    complete = (body + sep) if sep else b""
+    torn = tail
+    shas = []
     try:
-        st = led.stat()
-    except FileNotFoundError:
-        cs.tomb_cache = (None, frozenset())
-        return frozenset()
-    stamp = (st.st_mtime_ns, st.st_size)
-    cached_stamp, cached = cs.tomb_cache
-    if stamp == cached_stamp:
-        return cached
-    shas = set()
-    try:
-        lines = led.read_text(encoding="utf-8").splitlines()
-    except (OSError, UnicodeDecodeError):
-        _refuse("BUILD_CACHE_CORRUPT", "the quarantine ledger is unreadable; it is left as found")
+        lines = complete.decode("utf-8").splitlines()
+    except UnicodeDecodeError:
+        _refuse("BUILD_CACHE_CORRUPT", "the quarantine ledger is not UTF-8; it is left as found")
     for line in lines:
         if not line.strip():
             continue
         try:
-            rec = json.loads(line)
+            sha = _ledger_sha(json.loads(line))
         except ValueError:
-            rec = None
-        sha = rec.get("sha256") if isinstance(rec, dict) else None
-        if sha is None and isinstance(rec, dict) and isinstance(rec.get("object"), str):
-            sha = rec["object"][:64]             # entries written before the sha256 field existed
-        if not (isinstance(sha, str) and HEX64.match(sha)):
+            sha = None
+        if sha is None:
             _refuse("BUILD_CACHE_CORRUPT", "the quarantine ledger has a malformed entry; it is left as found")
-        shas.add(sha)
+        shas.append(sha)
+    return shas, torn
+
+
+def _quarantine_objects(qdir: Path) -> dict[str, str]:
+    """{file name: SHA-256} of every object file held in quarantine/."""
+    try:
+        names = [p.name for p in qdir.iterdir() if p.is_file()]
+    except FileNotFoundError:
+        return {}
+    return {n: m.group(1) for n in names if (m := QUARANTINE_OBJECT.fullmatch(n))}
+
+
+def _tombstones(cs: "_CacheState") -> frozenset:
+    """Every SHA-256 the cache's quarantine ledger names (append-only, durable across processes and writers).
+
+    Fail closed, never open (integrity boundary closure, 2026-12-14):
+    - a complete line that is not a well-formed tombstone refuses BUILD_CACHE_CORRUPT;
+    - a torn final line (no newline) is first given TORN_SETTLE_SECONDS to complete (a concurrent append in flight),
+      then refuses BUILD_CACHE_QUARANTINE_TORN until the explicit, evidence-preserving recover_quarantine_ledger() runs;
+    - an object held in quarantine/ whose SHA-256 the ledger does not name (a lost or truncated ledger) refuses
+      BUILD_CACHE_CORRUPT: quarantine state without ledger evidence is inconsistent and is never read as "no tombstones".
+    Re-read whenever the ledger or the quarantine directory changes."""
+    qdir = Path(cs.root) / "quarantine"
+    led = qdir / QUARANTINE_LEDGER
+    deadline = time.monotonic() + TORN_SETTLE_SECONDS
+    while True:
+        try:
+            st = led.stat()
+            lstamp = (st.st_mtime_ns, st.st_size)
+        except FileNotFoundError:
+            lstamp = None
+        try:
+            dstamp = qdir.stat().st_mtime_ns
+        except FileNotFoundError:
+            dstamp = None
+        stamp = (lstamp, dstamp)
+        cached_stamp, cached = cs.tomb_cache
+        if stamp == cached_stamp and cached_stamp is not None:
+            return cached
+        try:
+            raw = led.read_bytes() if lstamp is not None else b""
+        except FileNotFoundError:
+            raw = b""
+        except OSError:
+            _refuse("BUILD_CACHE_CORRUPT", "the quarantine ledger is unreadable; it is left as found")
+        shas, torn = _parse_ledger(raw)
+        if not torn:
+            break
+        if time.monotonic() >= deadline:
+            _refuse("BUILD_CACHE_QUARANTINE_TORN", "the quarantine ledger ends in an incomplete entry (an interrupted "
+                    "write); the cache is refused until recover_quarantine_ledger() preserves and resolves it")
+        time.sleep(0.05)
     tomb = frozenset(shas)
+    orphans = sorted({s for s in _quarantine_objects(qdir).values() if s not in tomb})
+    if orphans:
+        _refuse("BUILD_CACHE_CORRUPT", "quarantine/ holds an object the quarantine ledger does not name (ledger lost or "
+                "truncated); the cache is left as found", [{"quarantined_objects_without_ledger_entry": len(orphans)}])
     cs.tomb_cache = (stamp, tomb)
     return tomb
+
+
+def _append_ledger(qdir: Path, rec: dict) -> None:
+    """One tombstone line, appended with ONE write on an O_APPEND descriptor and fsynced (a reader sees either no
+    line or, briefly, a torn tail that _tombstones waits on), then the directory entry is made durable."""
+    data = (json.dumps(rec, sort_keys=True) + "\n").encode("utf-8")
+    fd = os.open(qdir / QUARANTINE_LEDGER, os.O_WRONLY | os.O_APPEND | os.O_CREAT | getattr(os, "O_BINARY", 0), 0o644)
+    try:
+        n = os.write(fd, data)
+        if n != len(data):
+            _refuse("BUILD_CACHE_PUBLISH_FAILED", "a quarantine tombstone could not be written in full; the ledger is "
+                    "left for recover_quarantine_ledger()")
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+
+def recover_quarantine_ledger(cache_root: Path) -> dict:
+    """Explicit operator recovery of an interrupted ledger write (never run automatically). Needs writer ownership.
+
+    - Only a torn FINAL fragment is recoverable; a malformed complete line still refuses (manual inspection).
+    - The ledger as found is preserved byte for byte as quarantine/QUARANTINE.jsonl.torn-<sha256[:16]> (never deleted).
+    - If the fragment names a complete SHA-256 ("sha256": "<64 hex>"), the tombstone is KEPT: a completed record marked
+      recovered_from_torn_entry replaces the fragment. Otherwise the fragment is dropped from the active ledger only
+      (its bytes stay in the evidence file): the tombstone write never completed, so its object was never moved (the
+      ledger is written before the move) and the register screen that caused it re-quarantines on the next run.
+    - The rewritten ledger must then be consistent with quarantine/ (every held object named) or recovery refuses.
+    Returns a summary (counts and the evidence file name; no content)."""
+    _acquire_owner(cache_root)      # the writer lock only: the ordinary claim would read (and refuse) the torn ledger
+    cs = _cache_state(cache_root)
+    qdir = Path(cache_root) / "quarantine"
+    led = qdir / QUARANTINE_LEDGER
+    with cs.lock:
+        try:
+            raw = led.read_bytes()
+        except FileNotFoundError:
+            raw = b""
+        shas, torn = _parse_ledger(raw)
+        if not torn:
+            cs.tomb_cache = (None, frozenset())
+            _tombstones(cs)          # still validates ledger/object consistency
+            return {"action": "NONE", "tombstones": len(shas)}
+        evidence = qdir / f"{QUARANTINE_LEDGER}.torn-{hashlib.sha256(raw).hexdigest()[:16]}"
+        if not evidence.exists():
+            write_atomic(evidence, raw)
+        m = re.search(rb'"sha256"\s*:\s*"([0-9a-f]{64})"', torn)
+        body = raw[:len(raw) - len(torn)]
+        kept = None
+        if m:
+            kept = m.group(1).decode("ascii")
+            body += (json.dumps({"sha256": kept, "object": None, "other_hard_links": None, "reason": "RESTRICTED_SHA256",
+                                 "action": "recovered_from_torn_entry", "torn_evidence": evidence.name},
+                                sort_keys=True) + "\n").encode("utf-8")
+        named = set(shas) | ({kept} if kept else set())
+        orphans = {s for s in _quarantine_objects(qdir).values() if s not in named}
+        if orphans:
+            _refuse("BUILD_CACHE_CORRUPT", "ledger recovery would leave a quarantined object without ledger evidence; "
+                    "nothing was rewritten (the evidence copy is kept)", [{"objects_without_entry": len(orphans)}])
+        write_atomic(led, body)
+        cs.tomb_cache = (None, frozenset())
+        _tombstones(cs)
+        return {"action": "RECOVERED", "tombstones": len(named), "torn_fragment_bytes": len(torn),
+                "tombstone_kept_from_fragment": kept is not None, "evidence_file": evidence.name}
+
+
+def _unlisted(tree: dict, prefix_key: str | None = None, files=None) -> list[str]:
+    """Tree entries under a recorded prefix listing that the listing does not name. A commit's tree is immutable, so
+    a retained entry under a listed prefix that the listing omits is not evidence of anything: it is inconsistent
+    retained state (integrity boundary closure 2). Checks one prefix (with `files`) or every prefix record."""
+    keys = [prefix_key] if prefix_key is not None else [k for k in tree if k.startswith("prefix:")]
+    out = []
+    for key in keys:
+        pfx = key[len("prefix:"):]
+        rec = tree.get(key) if files is None else {"files": files}
+        named = set(rec.get("files") or ()) if isinstance(rec, dict) else set()
+        out += [k for k in tree if not k.startswith("prefix:") and k.startswith(pfx) and k not in named]
+    return sorted(set(out))
+
+
+def _refuse_unlisted(tree: dict, prefix_key: str | None = None, files=None) -> None:
+    bad = _unlisted(tree, prefix_key, files)
+    if bad:
+        _refuse("BUILD_CACHE_CORRUPT", "a retained tree entry under a listed prefix names a path the pinned revision's "
+                "listing does not contain; the cache is left as found", [{"path": p} for p in bad[:20]])
 
 
 def _prune_tombstoned(idx: dict, tomb: frozenset) -> list[str]:
@@ -214,24 +369,15 @@ def _merge_disk(rs: "_RevState", tomb: frozenset = frozenset()) -> None:
                 _refuse("BUILD_CACHE_CORRUPT", "the cache records a different identity for a path this process already "
                         "holds; the cache is left as found", [{"file": f.name}])
             mem.setdefault(k, v)
+    _refuse_unlisted(rs.tree)   # merged entries must agree with every recorded prefix listing
 
 
 def claim_cache(cache_root: Path) -> None:
     """Writer ownership of `cache_root` for this process (idempotent). On first ownership: merge what other processes
     wrote into every tree/index this process has loaded (a contradiction refuses), then remove stale temporary files
     of lost writers (no other writer can exist while the OS lock is held)."""
-    key = _cache_key(cache_root)
+    _acquire_owner(cache_root)
     cs = _cache_state(cache_root)
-    with _CACHES_LOCK:
-        if key not in _CACHE_OWNERS:
-            lk = BuildRootLock(Path(cache_root))
-            lk.path = Path(cache_root) / CACHE_LOCK_NAME
-            try:
-                lk.acquire("S1")
-            except BuildRefused as exc:
-                raise BuildRefused("BUILD_CACHE_LOCKED", "another process is writing this fetch cache; nothing was "
-                                   "downloaded or written", "S1", exc.details) from None
-            _CACHE_OWNERS[key] = lk
     with cs.lock:
         if cs.owned:
             return
@@ -246,12 +392,27 @@ def claim_cache(cache_root: Path) -> None:
         cs.owned = True
 
 
+def _acquire_owner(cache_root: Path) -> None:
+    """The operating-system writer lock of `cache_root` for this process (idempotent), with no state merge."""
+    key = _cache_key(cache_root)
+    with _CACHES_LOCK:
+        if key not in _CACHE_OWNERS:
+            lk = BuildRootLock(Path(cache_root))
+            lk.path = Path(cache_root) / CACHE_LOCK_NAME
+            try:
+                lk.acquire("S1")
+            except BuildRefused as exc:
+                raise BuildRefused("BUILD_CACHE_LOCKED", "another process is writing this fetch cache; nothing was "
+                                   "downloaded or written", "S1", exc.details) from None
+            _CACHE_OWNERS[key] = lk
+
+
 def _refuse(code, msg, details=None):
     raise BuildRefused(code, msg, "S1", details)
 
 
 def require_pinned(revision: str) -> str:
-    if not isinstance(revision, str) or not HEX40.match(revision):
+    if not isinstance(revision, str) or not HEX40.fullmatch(revision):
         _refuse("BUILD_INPUT_UNPINNED", "HF revisions must be full 40-hex commit ids (a branch or tag name is not a pin)")
     return revision
 
@@ -349,15 +510,15 @@ def _well_formed_tree_entry(e) -> bool:
     if not (isinstance(e, dict) and isinstance(e.get("size"), int) and not isinstance(e.get("size"), bool) and e["size"] >= 0):
         return False
     blob, lfs = e.get("blob_id"), e.get("lfs_sha256")
-    if blob is not None and not (isinstance(blob, str) and HEX40.match(blob)):
+    if blob is not None and not (isinstance(blob, str) and HEX40.fullmatch(blob)):
         return False
-    if lfs is not None and not (isinstance(lfs, str) and HEX64.match(lfs)):
+    if lfs is not None and not (isinstance(lfs, str) and HEX64.fullmatch(lfs)):
         return False
     return lfs is not None or blob is not None
 
 
 def _well_formed_index_entry(e) -> bool:
-    return (isinstance(e, dict) and isinstance(e.get("sha256"), str) and bool(HEX64.match(e["sha256"]))
+    return (isinstance(e, dict) and isinstance(e.get("sha256"), str) and bool(HEX64.fullmatch(e["sha256"]))
             and isinstance(e.get("bytes"), int) and not isinstance(e.get("bytes"), bool) and e["bytes"] >= 0)
 
 
@@ -440,6 +601,9 @@ class PinnedRepo:
         and any authoritative explicit SHA-256. Anything missing, malformed or contradictory is not reusable."""
         with self._lock:
             e, t = self._index.get(path), self._tree.get(path)
+            unlisted = self.authority == "live" and path not in self._rs.authenticated
+        if unlisted:          # live authority: a retained identity is never reused before this process listed it
+            return None
         if not (_well_formed_index_entry(e) and _well_formed_tree_entry(t)):
             return None
         if e["sha256"] in _tombstones(self._cs):
@@ -493,6 +657,7 @@ class PinnedRepo:
                         self._tree[p] = got[p]
                         self._rs.authenticated.add(p)
             self._save()
+        self._authenticate(paths)   # live authority: retained (e.g. merged) entries are listed before they are returned
         with self._lock:
             return {p: self._tree[p] for p in paths if p in self._tree}
 
@@ -539,6 +704,7 @@ class PinnedRepo:
                 if have is not None and have != rec:
                     _refuse("BUILD_CACHE_CORRUPT", "a retained prefix listing contradicts the pinned revision's listing; "
                             "the cache is left as found", [{"prefix": key}])
+                _refuse_unlisted(self._tree, key, rec["files"])   # retained entries the live listing does not name
                 for p, v in found.items():
                     if p in self._tree and self._tree[p] != v:
                         _refuse("BUILD_CACHE_CORRUPT", "a retained tree entry contradicts the pinned revision's "
@@ -557,6 +723,7 @@ class PinnedRepo:
                                                       for p in files):
                 _refuse("BUILD_CACHE_CORRUPT", "a retained prefix listing is malformed or incomplete; it is left as "
                         "found", [{"prefix": key}])
+            _refuse_unlisted(self._tree, key, files)
             return list(files)
 
     def _list(self, paths: list[str]) -> dict[str, dict]:
@@ -611,7 +778,13 @@ class PinnedRepo:
 
     def _download(self, path: str, entry: dict, expected_sha256: str | None, register=None, doc_id: str | None = None) -> dict | None:
         """Download, verify against the pinned tree and any manifest SHA-256, screen the verified actual SHA-256
-        against the register, then publish and index. Returns None (nothing published or indexed) when denied."""
+        against the register, then publish and index. Returns None (nothing published or indexed) when denied.
+        The identity verified against must be the one this process listed live for `path` (integrity boundary
+        closure 1): anything else refuses BUILD_CACHE_CORRUPT before a byte is requested."""
+        with self._lock:
+            if path not in self._rs.authenticated or self._tree.get(path) != entry:
+                _refuse("BUILD_CACHE_CORRUPT", "a download would be verified against a tree identity this process has "
+                        "not listed live; nothing was downloaded", [{"path": path}])
         tmp = self._tmp_path()
         last = None
         try:
@@ -651,12 +824,11 @@ class PinnedRepo:
             if register is not None and register.is_restricted(sha256=got, doc_id=doc_id, path=path):
                 self._deny(got, register)   # screened before publication: never a shared object or index entry
                 return None
-            self._refuse_tombstoned(got, path)
-            self._publish(tmp, got, n, path)
+            # published, re-verified and indexed in one object-locked transaction (tombstone checked inside it)
+            self._publish(tmp, got, n, path, admit={"sha256": got, "bytes": n})
         finally:
             tmp.unlink(missing_ok=True)
-        with self._lock:   # indexed only after the object is published and re-verified
-            self._index[path] = {"sha256": got, "bytes": n}
+        with self._lock:
             self.stats.downloaded_files += 1
             self.stats.downloaded_bytes += n
             self.stats.log.append({"path": path, "status": "OK", "bytes": n})
@@ -700,10 +872,7 @@ class PinnedRepo:
             if src.exists() or sha not in _tombstones(self._cs):   # an existing tombstone is not repeated
                 rec = {"sha256": sha, "object": dst.name if src.exists() else None, "other_hard_links": links,
                        "reason": "RESTRICTED_SHA256", "action": "moved out of usable cache state; awaiting authorised cleanup"}
-                with open(qdir / QUARANTINE_LEDGER, "a", encoding="utf-8") as fh:
-                    fh.write(json.dumps(rec) + "\n")
-                    fh.flush()
-                    os.fsync(fh.fileno())
+                _append_ledger(qdir, rec)
             if src.exists():
                 os.replace(src, dst)
                 moved = True
@@ -745,17 +914,23 @@ class PinnedRepo:
                 h.update(b)
         return "VALID" if h.hexdigest() == sha else "INVALID"
 
-    def _publish(self, tmp: Path, sha: str, size: int, path: str) -> None:
+    def _publish(self, tmp: Path, sha: str, size: int, path: str, admit: dict | None = None) -> None:
         """Publish verified bytes `tmp` as CAS object `sha` (the only way an object enters the CAS). Serialised per
         content hash across every instance on the cache; a later publisher finds the object present and verifies it
         instead of renaming. An existing object is accepted only at the exact size and SHA-256; one that differs is left
         untouched and refuses (BUILD_CACHE_CORRUPT), never repaired. A rename or read failure refuses
         (BUILD_CACHE_PUBLISH_FAILED); no error is retried or treated as success. The object is re-verified before the
-        caller indexes it. The temporary file is removed in every outcome."""
+        caller indexes it. The temporary file is removed in every outcome.
+
+        Transaction boundary (integrity boundary closure, 2026-12-14): the tombstone check, the publication, the
+        re-verification and the index admission of `admit` for `path` all happen under the per-content-hash lock that
+        quarantine() also takes first. A quarantine therefore either precedes the publication (which then refuses
+        BUILD_CACHE_QUARANTINED) or follows the admission (and prunes it); it can never land between them."""
         claim_cache(self.cache)
         dst = self.cas_path(sha)
         try:
             with self._object_lock(sha):
+                self._refuse_tombstoned(sha, path)
                 try:
                     dst.parent.mkdir(parents=True, exist_ok=True)
                     state = self._object_state(dst, size, sha)
@@ -774,6 +949,9 @@ class PinnedRepo:
                     _refuse("BUILD_CACHE_CORRUPT", "a content-addressed cache object does not match its size and sha256; "
                             "it is left as found for inspection and the cache is not repaired automatically",
                             [{"path": path}])
+                if admit is not None:
+                    with self._lock:
+                        self._index[path] = admit
         finally:
             tmp.unlink(missing_ok=True)
 
@@ -790,9 +968,9 @@ class PinnedRepo:
         if register is not None and register.is_restricted(sha256=sha, path=path):
             self._deny(sha, register)
             return False
-        self._refuse_tombstoned(sha, path)
         dst = self.cas_path(sha)
-        with self._object_lock(sha):
+        with self._object_lock(sha):     # tombstone check under the lock quarantine() takes first
+            self._refuse_tombstoned(sha, path)
             state = self._object_state(dst, len(data), sha)
         if state == "VALID":
             return True
@@ -826,7 +1004,7 @@ class PinnedRepo:
         wanted = []
         for p in sorted(set(paths)):
             exp = expected_sha256.get(p)
-            if exp is not None and not (isinstance(exp, str) and HEX64.match(exp)):
+            if exp is not None and not (isinstance(exp, str) and HEX64.fullmatch(exp)):
                 _refuse("BUILD_INPUT_HASH", "an authoritative sha256 for a requested path is malformed", [{"path": p}])
             if register is not None and register.is_restricted(sha256=exp, doc_id=doc_ids.get(p), path=p):
                 with self._lock:
@@ -840,6 +1018,7 @@ class PinnedRepo:
             wanted.append(p)
         self._authenticate(wanted)   # every retained tree entry, indexed or not (residual corrective 1)
         for p in wanted:
+            self._authenticate([p])  # an entry merged from disk since (another instance's construction) is listed too
             c = self.cached(p, expected_sha256.get(p))
             if c is not None:
                 if register is not None and register.is_restricted(sha256=c["sha256"], doc_id=doc_ids.get(p), path=p):
@@ -856,6 +1035,10 @@ class PinnedRepo:
             # entry without an index entry is authenticated here too (never trusted because the index lacks it)
             self._authenticate(todo, force=True)
             claim_cache(self.cache)   # before any listing write, download or publication
+            # Taking ownership merges what other writers saved meanwhile. Every retained identity the download will be
+            # verified against is authenticated AFTER that merge (integrity boundary closure 1): a merged entry is
+            # never trusted because it arrived with the ownership claim.
+            self._authenticate(todo, force=True)
             tree = self.tree(todo)
             absent = [p for p in todo if p not in tree]
             if absent:
@@ -878,6 +1061,11 @@ class PinnedRepo:
             for p, r in results:
                 if r is not None:
                     out[p] = r
+        tomb = _tombstones(self._cs)
+        late = sorted(p for p, r in out.items() if r["sha256"] in tomb)
+        if late:   # quarantined while this fetch ran: never returned as usable content
+            _refuse("BUILD_CACHE_QUARANTINED", "content was quarantined while it was being fetched; it is not returned",
+                    [{"path": p} for p in late[:20]])
         self.stats.seconds += time.perf_counter() - t0
         return out
 
