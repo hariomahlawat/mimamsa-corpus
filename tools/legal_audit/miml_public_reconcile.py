@@ -44,6 +44,10 @@ hold different listing files (a cache that also fetched other prefixes lists mor
 depends on - each manifest matched by ``MANIFEST_RE``, each ``data/text/<doc_id>.txt`` and each
 ``data/meta/<doc_id>.json`` of those doc_ids (null when not listed) - as ``[path, blob_id, lfs_sha256, size]``.
 It is computed from the same tree listing before any blob is read, so it cannot pass where the tree check fails.
+Residual corrective (2026-12-14): a GENUINELY absent entry is ``[path, null]``; a listed entry whose identity is
+malformed (not an object, or without a well-formed size and blob id / LFS sha256) is never projected as absent: the
+result is UNVERIFIED (``CORPUS_TREE_MALFORMED``) and no inputs digest is produced, so a malformed identity and an absent
+one can never share a digest.
 
 PASS (exit 0) only when missing, stale, obsolete, restricted_in_inventory and unresolved are all empty.
 FAIL (exit 1) otherwise, or when the two indexes record different inventories or verification finds a restricted
@@ -97,9 +101,20 @@ class Revision:
     def paths(self, prefix: str) -> list[str]:
         return sorted(p for p in self.tree if p.startswith(prefix))
 
+    def entry(self, path: str):
+        """The tree identity of `path`: None when the revision genuinely does not list it; a well-formed entry
+        otherwise. A listed path whose identity is malformed (not an object, or an object without a well-formed
+        size and object id) is never treated as absent: it is UNVERIFIED (CORPUS_TREE_MALFORMED)."""
+        if path not in self.tree:
+            return None
+        ent = self.tree[path]
+        if not well_formed_entry(ent):
+            raise Unverified("CORPUS_TREE_MALFORMED", f"the revision's tree lists {path} with a malformed identity")
+        return ent
+
     def read(self, path: str) -> bytes | None:
-        ent = self.tree.get(path)
-        if not isinstance(ent, dict):
+        ent = self.entry(path)
+        if ent is None:
             return None
         cands = []
         v = self.index.get(path)
@@ -123,10 +138,24 @@ def corpus_inputs(rev: "Revision") -> list:
         paths.update((tp, f"data/meta/{doc}.json"))
     out = []
     for p in sorted(paths):
-        ent = rev.tree.get(p)
-        out.append([p, None] if not isinstance(ent, dict)
-                   else [p, ent.get("blob_id"), ent.get("lfs_sha256"), ent.get("size")])
+        ent = rev.entry(p)   # absent -> [p, null]; malformed -> UNVERIFIED before any digest exists
+        out.append([p, None] if ent is None else [p, ent.get("blob_id"), ent.get("lfs_sha256"), ent.get("size")])
     return out
+
+
+def well_formed_entry(ent) -> bool:
+    """A usable tree identity: an object with an integer size >= 0 and a git blob id (40 hex) and/or an LFS sha256
+    (64 hex), every id present well-formed (the same rule as the build's fetch cache, hf_fetch._well_formed_tree_entry)."""
+    if not isinstance(ent, dict):
+        return False
+    size, blob, lfs = ent.get("size"), ent.get("blob_id"), ent.get("lfs_sha256")
+    if not (isinstance(size, int) and not isinstance(size, bool) and size >= 0):
+        return False
+    if blob is not None and not (isinstance(blob, str) and re.fullmatch(r"[0-9a-f]{40}", blob)):
+        return False
+    if lfs is not None and not (isinstance(lfs, str) and re.fullmatch(r"[0-9a-f]{64}", lfs)):
+        return False
+    return blob is not None or lfs is not None
 
 
 def corpus_inputs_sha256(rev: "Revision") -> tuple[str, int]:

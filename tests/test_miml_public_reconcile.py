@@ -34,6 +34,8 @@ def words(seed, n=60):
     return " ".join(M.uniq_words(seed, n, prefix="pub"))
 
 
+_ABSENT = object()   # sentinel: remove a tree entry (a genuine absence)
+
 class Fixture:
     def __init__(self, base: Path):
         self.base = base
@@ -211,6 +213,67 @@ class Reconcile(unittest.TestCase):
         r = self.f.reconcile(REV1)
         self.assertEqual((r["result"], r["code"]), ("UNVERIFIED", "CORPUS_TREE_MISSING"))
         self.assertNotIn("corpus_inputs_sha256", r)
+
+    # ---- residual corrective (independent review 2026-12-14, b83b8973): malformed identities are not absences ----
+    def _restricted_doc_meta(self):
+        """Codex's replay: a restricted document (decided by doc_id, metadata never read) whose metadata entry is
+        absent in one listing and present but malformed in another."""
+        self.f.add("regs-restricted", 20)
+        self.f.set_register([{"doc_id": "regs-restricted"}])
+        self.f.publish(REV2)
+        self.f.build_index(REV2)
+        return "data/meta/regs-restricted.json"
+
+    def _with_entry(self, rev, path, value):
+        orig = self._tree(rev).read_text(encoding="utf-8")
+        t = json.loads(orig)
+        if value is _ABSENT:
+            t.pop(path, None)
+        else:
+            t[path] = value
+        self._tree(rev).write_text(json.dumps(t), encoding="utf-8")
+        try:
+            return self.f.reconcile(rev)
+        finally:
+            self._tree(rev).write_text(orig, encoding="utf-8")
+
+    def test_codex_adverse_absent_and_malformed_metadata_no_longer_share_an_inputs_digest(self):
+        meta = self._restricted_doc_meta()
+        absent = self._with_entry(REV2, meta, _ABSENT)
+        self.assertEqual(absent["result"], "PASS", absent)                 # positive control: genuine absence
+        self.assertIn("corpus_inputs_sha256", absent)
+        for bad in ("not-an-object", ["a" * 40], 7, None, {}, {"size": 3}, {"size": "3", "blob_id": "a" * 40},
+                    {"size": 3, "blob_id": "A" * 40}, {"size": -1, "blob_id": "a" * 40}, {"size": True, "blob_id": "a" * 40},
+                    {"size": 3, "blob_id": None, "lfs_sha256": "z" * 64}):
+            with self.subTest(bad=bad):
+                r = self._with_entry(REV2, meta, bad)
+                self.assertEqual((r["result"], r["code"]), ("UNVERIFIED", "CORPUS_TREE_MALFORMED"))
+                self.assertNotIn("corpus_inputs_sha256", r)              # no digest exists to collide with absence
+
+    def test_invariant_every_listed_input_must_be_well_formed(self):
+        """Independently of the case above: for EVERY entry the reconciliation depends on (manifests, texts, metas),
+        replacing its identity by a non-object refuses, and removing it never yields the original digest."""
+        base = self.f.reconcile(REV1)
+        t = json.loads(self._tree(REV1).read_text(encoding="utf-8"))
+        deps = [e[0] for e in R.corpus_inputs(R.Revision(self.f.cache, REV1, REPO_ID, []))]
+        self.assertGreaterEqual(len(deps), 5)
+        for p in deps:
+            with self.subTest(path=p):
+                r = self._with_entry(REV1, p, "x")
+                self.assertEqual(r.get("code"), "CORPUS_TREE_MALFORMED")
+                gone = self._with_entry(REV1, p, _ABSENT)
+                self.assertNotEqual(gone.get("corpus_inputs_sha256"), base["corpus_inputs_sha256"])
+        self.assertTrue(all(R.well_formed_entry(t[p]) for p in deps))     # the genuine listing is well-formed
+
+    def test_well_formed_rule_matches_the_build_cache_rule(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "app" / "kbuild"))
+        from mimamsa_kbuild.hf_fetch import _well_formed_tree_entry
+        cases = [{"size": 3, "blob_id": "a" * 40, "lfs_sha256": None}, {"size": 3, "blob_id": None, "lfs_sha256": "b" * 64},
+                 {"size": 0, "blob_id": "a" * 40}, "x", [], None, {}, {"size": 3}, {"size": -1, "blob_id": "a" * 40},
+                 {"size": 3.0, "blob_id": "a" * 40}, {"size": False, "blob_id": "a" * 40}, {"size": 3, "blob_id": "g" * 40},
+                 {"size": 3, "lfs_sha256": "b" * 63}]
+        for c in cases:
+            self.assertEqual(R.well_formed_entry(c), _well_formed_tree_entry(c), c)
 
     def test_addition_at_newer_revision_is_missing_until_rebuilt(self):
         """Today's case: admitted at a newer corpus revision than the pinned inventory -> missing -> FAIL."""

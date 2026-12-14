@@ -122,3 +122,47 @@ def test_a_retained_s2_record_without_identities_is_never_compared(tmp_path, mon
     assert e.value.code == miml.RECONCILE_NOT_FRESH
     assert {"RECONCILE_DIGEST_ABSENT"} <= {d["code"] for d in e.value.details}
     assert not (Path(tmp_path) / ".signing-reconcile").exists()
+
+
+# ---- residual corrective (independent review 2026-12-14, b83b8973): producer and consumer agree on malformed identities
+def _real_tool():
+    import importlib
+    import sys
+    tools = Path(__file__).resolve().parents[3] / "tools" / "legal_audit"
+    sys.path.insert(0, str(tools))
+    return importlib.import_module("miml_public_reconcile")
+
+
+def _cache_with(tmp_path, meta_entry):
+    rev = "3" * 40
+    tree = {"data/text/syn-doc.txt": {"size": 4, "blob_id": "a" * 40, "lfs_sha256": None}}
+    if meta_entry is not _ABSENT:
+        tree["data/meta/syn-doc.json"] = meta_entry
+    tp = tmp_path / "cache" / "trees" / "fixture--digest" / f"{rev}.json"
+    tp.parent.mkdir(parents=True)
+    tp.write_text(json.dumps(tree), encoding="utf-8")
+    return rev, tmp_path / "cache"
+
+
+_ABSENT = object()
+
+
+@pytest.mark.parametrize("bad", ["not-an-object", [], {"size": 4}, {"size": 4, "blob_id": "Z" * 40}])
+def test_producer_refuses_a_malformed_identity_and_the_consumer_refuses_its_report(tmp_path, bad):
+    R = _real_tool()
+    rev, cache = _cache_with(tmp_path, bad)
+    rep = R.reconcile(revision=rev, repo=Path(R.__file__).resolve().parents[2], cache=cache, extra=[], store_root=None,
+                      repo_id="fixture/digest")
+    assert (rep["result"], rep["code"]) == ("UNVERIFIED", "CORPUS_TREE_MALFORMED")
+    assert "corpus_inputs_sha256" not in rep
+    binding = dict(BINDING, corpus_revision=rev)
+    assert codes(rep, binding), "the consumer must refuse a producer report that carries no verified identity"
+
+
+def test_producer_projects_a_genuine_absence_and_continues(tmp_path):
+    R = _real_tool()
+    rev, cache = _cache_with(tmp_path, _ABSENT)
+    rep = R.reconcile(revision=rev, repo=Path(R.__file__).resolve().parents[2], cache=cache, extra=[], store_root=None,
+                      repo_id="fixture/digest")
+    assert rep.get("code") != "CORPUS_TREE_MALFORMED"
+    assert len(rep["corpus_inputs_sha256"]) == 64 and rep["corpus_inputs_count"] == 2   # text + absent meta
