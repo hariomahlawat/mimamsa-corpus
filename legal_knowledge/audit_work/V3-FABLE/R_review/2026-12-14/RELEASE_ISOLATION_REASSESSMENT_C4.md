@@ -5,6 +5,11 @@ Policy of 2026-12-14. It proposes classifications; it clears nothing. Signing re
 index, register or product file was changed. No private index was read and no scan was run. Final acceptance remains
 with Codex.
 
+**Correction (2026-12-14, later the same day).** This document says the release gate fails only at 40 words. That is
+wrong: the gate also fails on any 12-word residue fingerprint. The "blocker until rescanned or withheld" class given
+to the shipped provision-versions file is withdrawn. See `final/FINAL_PRELIMINARY_DISPOSITION_1e6b88dd.md`, section
+4.1. The original text below is left unchanged.
+
 ## 1. Conclusion
 
 - **The outstanding C4 occurrences can be isolated from a release.** They are findings in repository working files.
