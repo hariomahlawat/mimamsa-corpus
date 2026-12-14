@@ -1,79 +1,94 @@
-"""R1 Path B P1: single-generation soak decision rule (declared before execution).
-Usage: python -I p1_analyse.py <out.json> <samples_soak1.jsonl> <samples_soak2.jsonl> ...   (in soak order)
-Unit = the soak. Per soak: window from WARMUP_MIN to the end; 30-min batch means by time (batches wholly inside the
-window); soak slope = OLS of batch means on batch mid-time (MiB/h). Pooled over R valid soaks:
-b = mean, s = SD, SE = s/sqrt(R), df = R-1; U = b + t(.95,df)*SE; Lo = b - t(.975,df)*SE.
-Per decision metric: BOUNDED if U < L; GROWING if Lo > L (Bonferroni over the 2 metrics); else INCONCLUSIVE.
-P1: BOUNDED iff both metrics BOUNDED; GROWING if either GROWING; else INCONCLUSIVE.
-Validity is decided from run conditions only (never from memory values)."""
-import json, math, sys
+"""R1 Path B P1 decision rule, r2 (Fable review B1-B3, M2, M5), declared before execution.
+Usage: python -I p1_analyse.py <out.json> <soak_root> [<soak_root> ...]
+Pass EVERY attempt root (v3r2_p1_soak<k>_a<n>) that produced at least one sample, in launch order. Each root's
+out\\samples_*.jsonl and out\\summary_*.json are read. Unit = the soak. Validity is decided from run conditions only.
+Per soak and metric: window [60 min, end]; 30-min batch means by time (exactly 14 full batches required);
+soak slope = OLS of batch means on batch mid-time (per hour). Pooled over the first 4 valid soaks:
+U = mean + t(.95,3)*SE; Lo = mean - t(.975,3)*SE (Bonferroni across the decision metrics).
+Outcome per metric: BOUNDED if U < limit; GROWING if Lo > limit; else INCONCLUSIVE.
+P1: BOUNDED iff every decision metric BOUNDED; GROWING if any GROWING; INCONCLUSIVE otherwise; INCOMPLETE per rule."""
+import glob, json, math, os, sys
 
-L_LIMIT = 2.0                                   # MiB/h, owner decision 2026-12-15
-DECISION = ["private_mb", "vm_private_commit_outside_gc_mb"]
+LIMITS = {"private_mb": 2.0, "vm_private_commit_outside_gc_mb": 2.0,   # MiB/h, owner decision 2026-12-15
+          "handles": 5.0, "threads": 0.5}                               # per hour; P1 step-test limits (declared r2)
 DESCRIPTIVE = ["native_estimate_mb", "gc_heap_size_mb", "gc_committed_mb", "working_set_mb", "vm_private_commit_mb",
-               "gc_fragmented_mb", "jit_methods", "handles", "threads"]
-WARMUP_MIN, BATCH_MIN, MIN_SAMPLES_PER_BATCH = 60, 30, 25
-EXPECTED_S, GAP_S, MAX_GAPS, MIN_FRACTION = 60.5, 120.0, 3, 0.95
-T95 = {1: 6.314, 2: 2.920, 3: 2.353, 4: 2.132, 5: 2.015, 6: 1.943, 7: 1.895}
-T975 = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365}
+               "gc_fragmented_mb", "jit_methods"]
+WARMUP_MIN, BATCH_MIN, MIN_PER_BATCH, N_BATCHES = 60, 30, 25, 14
+MIN_SPAN_H, GAP_S, MAX_GAPS, MAX_C0_FRACTION, MIN_READER_N = 8.0, 120.0, 3, 0.05, 2300
+R_REQUIRED = 4
+T95_3, T975_3 = 2.353, 3.182
 
 def ols(x, y):
     n = len(x); mx, my = sum(x) / n, sum(y) / n
     sxx = sum((a - mx) ** 2 for a in x)
     b = sum((a - mx) * (c - my) for a, c in zip(x, y)) / sxx
     res = [c - my - b * (a - mx) for a, c in zip(x, y)]
-    return b, math.sqrt(sum(r * r for r in res) / (n - 2) / sxx) if n > 2 else None
+    return b, math.sqrt(sum(r * r for r in res) / (n - 2) / sxx)
 
-def soak(path):
-    rows = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
-    t = [r["elapsed_s"] for r in rows]
-    gaps = [b - a for a, b in zip(t, t[1:])]
+def soak(root):
+    sp = glob.glob(os.path.join(root, "out", "samples_*.jsonl")); sm = glob.glob(os.path.join(root, "out", "summary_*.json"))
+    name = os.path.basename(root.rstrip("\\/"))
+    if not sp: return {"root": name, "valid": False, "replaceable": True, "reasons": ["NO_SAMPLES"]}
+    rows = [json.loads(l) for l in open(sp[0], encoding="utf-8") if l.strip()]
+    summ = json.load(open(sm[0], encoding="utf-8")) if sm else None
+    t = [r["elapsed_s"] for r in rows]; gaps = [b - a for a, b in zip(t, t[1:])]
+    win = [r for r in rows if r["elapsed_s"] >= WARMUP_MIN * 60]
+    reasons = []
+    if not all(r.get("to") == "A" and not r.get("switch_ms") and r.get("releases_total", 0) == 0 and r.get("slots_alive", 0) == 0 for r in rows):
+        reasons.append("SWITCH_OR_RELEASE_OBSERVED")
+    if sum(1 for g in gaps if g > GAP_S) > MAX_GAPS: reasons.append("GAPS")
+    if (t[-1] / 3600 if t else 0) < MIN_SPAN_H: reasons.append("TRUNCATED")
+    c0 = sum(1 for r in win if r.get("c0_invalid"))
+    if win and c0 / len(win) > MAX_C0_FRACTION: reasons.append("C0_INVALID_OVER_5PCT")
+    if any((r.get("reader_n") or 0) < MIN_READER_N for r in rows[1:]): reasons.append("READER_LOAD_BELOW_FLOOR")
+    rr = (summ or {}).get("readers_result") or {}
+    if summ is None: reasons.append("NO_SUMMARY")
+    elif rr.get("other", 0) or rr.get("unknown_generation_header", 0): reasons.append("READER_UNEXPECTED_STATUS")
+    abort = (summ or {}).get("abort_reason")
+    if abort: reasons.append("ABORTED:" + str(abort)[:80])
+    # B2: a soak cut short by the harness free-RAM floor is not replaceable (the abort is outcome-dependent)
+    ram_abort = bool(abort) and ("RAM" in str(abort).upper())
+    out = {"root": name, "n_samples": len(rows), "span_h": t[-1] / 3600 if t else 0, "c0_invalid_in_window": c0,
+           "reader_n_min": min((r.get("reader_n") or 0) for r in rows[1:]) if len(rows) > 1 else None, "metrics": {}}
     end_h = t[-1] / 3600
-    expected = max(0.0, (t[-1] - WARMUP_MIN * 60)) / EXPECTED_S
-    in_window = sum(1 for v in t if v >= WARMUP_MIN * 60)
-    cond = {"all_to_A": all(r.get("to") == "A" for r in rows), "all_switch_ms_0": all(not r.get("switch_ms") for r in rows),
-            "releases_total_0": all(r.get("releases_total", 0) == 0 for r in rows), "slots_alive_0": all(r.get("slots_alive", 0) == 0 for r in rows),
-            "gaps_over_120s": sum(1 for g in gaps if g > GAP_S), "window_sample_fraction": in_window / expected if expected else 0.0,
-            "span_h": end_h}
-    cond["valid"] = (cond["all_to_A"] and cond["all_switch_ms_0"] and cond["releases_total_0"] and cond["slots_alive_0"]
-                     and cond["gaps_over_120s"] <= MAX_GAPS and cond["window_sample_fraction"] >= MIN_FRACTION)
-    out = {"file": path.replace("\\", "/").split("/")[-1], "conditions": cond, "metrics": {}}
-    for m in DECISION + DESCRIPTIVE:
-        pts = [(r["elapsed_s"] / 3600, r[m]) for r in rows if r.get(m) is not None and r["elapsed_s"] >= WARMUP_MIN * 60
-               and m not in (r.get("c0_invalid") or [])]
+    for m in list(LIMITS) + DESCRIPTIVE:
+        walk = m.startswith("vm_")
+        pts = [(r["elapsed_s"] / 3600, r[m]) for r in win if r.get(m) is not None and not (walk and r.get("c0_invalid"))]
         Lh = BATCH_MIN / 60; bk = {}
         for a, v in pts: bk.setdefault(int((a - WARMUP_MIN / 60) // Lh), []).append(v)
-        last_full = int((end_h - WARMUP_MIN / 60) // Lh)               # batches wholly inside the window
-        bm = [(WARMUP_MIN / 60 + (k + 0.5) * Lh, sum(v) / len(v)) for k, v in sorted(bk.items())
-              if k < last_full and len(v) >= MIN_SAMPLES_PER_BATCH]
-        mo = {"n_samples": len(pts), "n_batches": len(bm), "batch_means": [round(v, 3) for _, v in bm]}
-        if len(bm) >= 3:
-            b, se = ols([a for a, _ in bm], [v for _, v in bm]); mo["slope_per_h"] = b; mo["slope_se_within"] = se
-        if m in ("handles", "threads") and len(pts) > 120:          # step check (descriptive): last hour vs first window hour
-            first = sorted(v for a, v in pts if a < WARMUP_MIN / 60 + 1); last = sorted(v for a, v in pts if a > end_h - 1)
-            mo["median_first_window_hour"] = first[len(first) // 2]; mo["median_last_hour"] = last[len(last) // 2]
+        last_full = int((end_h - WARMUP_MIN / 60) // Lh)
+        bm = [(WARMUP_MIN / 60 + (k + 0.5) * Lh, sum(v) / len(v)) for k, v in sorted(bk.items()) if k < last_full and len(v) >= MIN_PER_BATCH][:N_BATCHES]
+        mo = {"n_points": len(pts), "n_batches": len(bm), "batch_means": [round(v, 4) for _, v in bm]}
+        if len(bm) >= 3: mo["slope_per_h"], mo["slope_se_within"] = ols([a for a, _ in bm], [v for _, v in bm])
+        if m in LIMITS and len(bm) != N_BATCHES and "INCOMPLETE_BATCHES" not in reasons: reasons.append("INCOMPLETE_BATCHES")
         out["metrics"][m] = mo
+    out.update(valid=not reasons, reasons=reasons, replaceable=not ram_abort)
     return out
 
-def main(dst, files):
-    soaks = [soak(f) for f in files]
-    valid = [s for s in soaks if s["conditions"]["valid"]]
-    res = {"limit_mib_per_h": L_LIMIT, "warmup_min": WARMUP_MIN, "batch_min": BATCH_MIN, "soaks": soaks,
-           "n_soaks": len(soaks), "n_valid": len(valid), "pooled": {}}
-    R = len(valid)
-    for m in DECISION + DESCRIPTIVE:
+def main(dst, roots):
+    soaks = [soak(r) for r in roots]
+    res = {"limits_per_h": LIMITS, "soaks": soaks, "pooled": {}}
+    invalid = [s for s in soaks if not s["valid"]]
+    valid = [s for s in soaks if s["valid"]][:R_REQUIRED]
+    if any(not s["replaceable"] for s in invalid): res["P1"] = "INCOMPLETE (a soak was ended by the free-RAM floor: not replaceable)"
+    elif len(invalid) > 1: res["P1"] = "INCOMPLETE (more than one invalid soak)"
+    elif len(valid) < R_REQUIRED: res["P1"] = f"INCOMPLETE ({len(valid)} of {R_REQUIRED} valid soaks)"
+    else: res["P1"] = None
+    for m in list(LIMITS) + DESCRIPTIVE:
         bs = [s["metrics"][m].get("slope_per_h") for s in valid]
-        if R < 2 or any(b is None for b in bs): res["pooled"][m] = {"R": R, "note": "insufficient"}; continue
-        mean = sum(bs) / R; sd = math.sqrt(sum((b - mean) ** 2 for b in bs) / (R - 1)); se = sd / math.sqrt(R); df = R - 1
-        p = {"R": R, "slopes": bs, "mean": mean, "sd": sd, "se": se, "df": df, "U95": mean + T95[df] * se, "Lo975": mean - T975[df] * se}
-        if m in DECISION:
-            p["outcome"] = "BOUNDED" if p["U95"] < L_LIMIT else "GROWING" if p["Lo975"] > L_LIMIT else "INCONCLUSIVE"
+        if len(valid) < 2 or any(b is None for b in bs): continue
+        R = len(bs); mean = sum(bs) / R; sd = math.sqrt(sum((b - mean) ** 2 for b in bs) / (R - 1)); se = sd / math.sqrt(R)
+        p = {"R": R, "slopes": bs, "mean": mean, "sd": sd, "se": se}
+        if R == R_REQUIRED:
+            p["U95"] = mean + T95_3 * se; p["Lo975"] = mean - T975_3 * se
+            if m in LIMITS and res["P1"] is None: p["outcome"] = "BOUNDED" if p["U95"] < LIMITS[m] else "GROWING" if p["Lo975"] > LIMITS[m] else "INCONCLUSIVE"
         res["pooled"][m] = p
-    oc = [res["pooled"][m].get("outcome") for m in DECISION]
-    if R < 4: res["P1"] = "INCOMPLETE (fewer than 4 valid soaks)"
-    else: res["P1"] = "GROWING" if "GROWING" in oc else "BOUNDED" if all(o == "BOUNDED" for o in oc) else "INCONCLUSIVE"
+    if res["P1"] is None:
+        oc = [res["pooled"][m]["outcome"] for m in LIMITS]
+        res["P1"] = "GROWING" if "GROWING" in oc else "BOUNDED" if all(o == "BOUNDED" for o in oc) else "INCONCLUSIVE"
     json.dump(res, open(dst, "w", encoding="utf-8"), indent=1)
-    print(json.dumps({"P1": res["P1"], "n_valid": R, **{m: res["pooled"][m].get("outcome") for m in DECISION}}))
+    print(json.dumps({"P1": res["P1"], "valid": len(valid), "invalid": len(invalid), **{m: res["pooled"].get(m, {}).get("outcome") for m in LIMITS}}))
 
 if __name__ == "__main__":
+    if len(sys.argv) < 3: sys.exit("usage: p1_analyse.py <out.json> <soak_root>...")
     main(sys.argv[1], sys.argv[2:])
