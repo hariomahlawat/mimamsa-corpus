@@ -1,0 +1,136 @@
+{
+ "adverse_codex": {
+  "private_mb": {
+   "slope": -0.119,
+   "se": 6.45,
+   "ci95": [
+    -13.955,
+    13.716
+   ],
+   "sd": 111.3,
+   "lag1_resid_autocorr": -0.57,
+   "slope_adjusting_for_target_generation": 1.251,
+   "generation_effect": 116.5,
+   "perm_p_slope_ge_observed": 0.504
+  },
+  "gc_committed_mb": {
+   "slope": -2.202,
+   "se": 6.808,
+   "ci95": [
+    -16.805,
+    12.401
+   ],
+   "sd": 117.9,
+   "lag1_resid_autocorr": -0.66,
+   "slope_adjusting_for_target_generation": -0.632,
+   "generation_effect": 133.5,
+   "perm_p_slope_ge_observed": 0.622
+  },
+  "native_estimate_mb": {
+   "slope": 2.083,
+   "se": 3.266,
+   "ci95": [
+    -4.924,
+    9.089
+   ],
+   "sd": 57.2,
+   "lag1_resid_autocorr": 0.04,
+   "slope_adjusting_for_target_generation": 1.883,
+   "generation_effect": -17.0,
+   "perm_p_slope_ge_observed": 0.266
+  },
+  "vm_private_commit_mb": {
+   "slope": 1.986,
+   "se": 6.496,
+   "ci95": [
+    -11.948,
+    15.92
+   ],
+   "sd": 112.4,
+   "lag1_resid_autocorr": -0.54,
+   "slope_adjusting_for_target_generation": 3.064,
+   "generation_effect": 91.7,
+   "perm_p_slope_ge_observed": 0.378
+  },
+  "gc_heap_size_mb": {
+   "slope": -1.363,
+   "se": 3.087,
+   "ci95": [
+    -7.983,
+    5.258
+   ],
+   "sd": 53.6,
+   "lag1_resid_autocorr": -0.94,
+   "slope_adjusting_for_target_generation": -0.103,
+   "generation_effect": 107.1,
+   "perm_p_slope_ge_observed": 0.671
+  }
+ },
+ "bounded_producer": {
+  "private_mb": {
+   "slope": -6.733,
+   "se": 8.315,
+   "ci95": [
+    -24.569,
+    11.102
+   ],
+   "sd": 146.7,
+   "lag1_resid_autocorr": -0.08,
+   "slope_adjusting_for_target_generation": -8.541,
+   "generation_effect": -153.7,
+   "perm_p_slope_ge_observed": 0.783
+  },
+  "gc_committed_mb": {
+   "slope": -4.855,
+   "se": 7.805,
+   "ci95": [
+    -21.598,
+    11.888
+   ],
+   "sd": 136.5,
+   "lag1_resid_autocorr": 0.07,
+   "slope_adjusting_for_target_generation": -5.724,
+   "generation_effect": -73.9,
+   "perm_p_slope_ge_observed": 0.724
+  },
+  "native_estimate_mb": {
+   "slope": -1.879,
+   "se": 3.378,
+   "ci95": [
+    -9.125,
+    5.368
+   ],
+   "sd": 58.9,
+   "lag1_resid_autocorr": -0.48,
+   "slope_adjusting_for_target_generation": -2.817,
+   "generation_effect": -79.8,
+   "perm_p_slope_ge_observed": 0.706
+  },
+  "vm_private_commit_mb": {
+   "slope": -5.952,
+   "se": 8.748,
+   "ci95": [
+    -24.717,
+    12.813
+   ],
+   "sd": 153.4,
+   "lag1_resid_autocorr": -0.08,
+   "slope_adjusting_for_target_generation": -7.828,
+   "generation_effect": -159.5,
+   "perm_p_slope_ge_observed": 0.745
+  },
+  "gc_heap_size_mb": {
+   "slope": -1.224,
+   "se": 3.011,
+   "ci95": [
+    -7.682,
+    5.235
+   ],
+   "sd": 52.2,
+   "lag1_resid_autocorr": -0.93,
+   "slope_adjusting_for_target_generation": 0.005,
+   "generation_effect": 104.4,
+   "perm_p_slope_ge_observed": 0.66
+  }
+ }
+}

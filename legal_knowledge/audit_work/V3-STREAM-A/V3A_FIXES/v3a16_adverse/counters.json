@@ -1,0 +1,42 @@
+{
+ "adverse_codex": {
+  "points": 476,
+  "s_per_switch": 31.8,
+  "ws_minus_gc_slope_mib_per_switch": 1.103,
+  "se_ar1_adjusted": 1.281,
+  "ci95": [
+   -1.408,
+   3.614
+  ],
+  "lag1": 0.54,
+  "n_eff": 141.1,
+  "mean_mib": 146.9,
+  "sd_mib": 65.8,
+  "jit_methods_after_switch5": 1347,
+  "gen2_gcs_after_switch5": 112,
+  "jit_first_half_vs_second_half": [
+   946,
+   401
+  ]
+ },
+ "bounded_producer": {
+  "points": 478,
+  "s_per_switch": 32.4,
+  "ws_minus_gc_slope_mib_per_switch": 0.732,
+  "se_ar1_adjusted": 1.466,
+  "ci95": [
+   -2.141,
+   3.604
+  ],
+  "lag1": 0.64,
+  "n_eff": 103.2,
+  "mean_mib": 230.6,
+  "sd_mib": 63.8,
+  "jit_methods_after_switch5": 1373,
+  "gen2_gcs_after_switch5": 117,
+  "jit_first_half_vs_second_half": [
+   951,
+   422
+  ]
+ }
+}
