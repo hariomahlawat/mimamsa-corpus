@@ -83,3 +83,52 @@
 - AR(1)-adjusted SE.
 - One-sided 95%; three outcomes.
 - N sized from a **corpus** null under the same settings. Fixture SD does not transfer.
+
+## Independent review by Fable (2026-12-14) and corrections
+
+Fable recomputed everything from all 22 per-run JSONL files with its own code, read-only. The text above is kept as
+written. **These corrections take precedence over it.**
+
+**Confirmed.**
+- The slab-cache noise reduction (about 96% of variance).
+- Every slope, SE_AR and bound, to within ±0.0003.
+- The N20 warm-up slopes.
+- 0 C0-invalid samples.
+- The fixture gap of 5.95–6.12 MiB, with within-run SD 0.06–0.16.
+- AR(1) adequacy for the two acceptance metrics with the slab cache off (Newey-West at most 1.15× SE_AR).
+- The plan commits precede their first runs: 19:17:00 before 19:17:43, and 19:35:36 before 19:35:42.
+
+**Corrections.** The producer verified items 2 and 7.
+1. **"The JIT plateaus at switch 18–26" is wrong.** That is only the first quiet patch.
+   - In every run, later switches add 50 or more methods.
+   - Bursts of 250–700 methods recur at about switches 30–33 and 59–61 (N100 increments after switch 19 include 286,
+     317, 254 and 476). The period is roughly 30 s of wall-clock time.
+   - The plateau start is data-dependent.
+2. **The sawtooth description is only partly supported.**
+   - The slab0 intervention supports the JIT host causally.
+   - The shape is a drain from the ramp's high to about 15 MiB by switch 38, with refills tied to the ~30 s bursts. All
+     six default N60 runs jump +7 then +4 MiB at switches 59–60. Without those two points the slopes are −0.20 to
+     −0.26.
+   - The bias is window-dependent and wall-clock-driven, so it will not transfer to corpus switch durations.
+   - JIT slabs come from the process heap (reviewer, from memory), so NT heap decommit is the mechanism, not a rival
+     cause.
+3. **The positive control at the limit is weaker than stated.**
+   - Control minus null recovers +0.047, −0.002 and +0.070.
+   - Run r2 is flat at 17.71 MiB across switches 43–58, because committed heap headroom absorbed the leak.
+   - Under the draft rule (L > limit, Holm) the outside-GC metric detects 1 of 3, not 2.
+   - r2, with a true slope of about 0.07, gave U = 0.053: nearly a false BOUNDED.
+   - Between-run slope SD in the leak arm (0.037 outside-GC, 0.069 private) is 2–4× the single-run SE_AR.
+   - Fable item 10 (heap busy bytes, leak sized above heap headroom) was **not implemented** in C2. That is a gap in C2
+     as run.
+4. **Null drift and power.** The slab0 null slopes (+0.016 to +0.047 on `private_mb`) make the three N60 nulls
+   INCONCLUSIVE, BOUNDED and INCONCLUSIVE under the draft rule. Only N100 passes.
+5. **Disclosure.** The replacement runs `r1fix` and `r1fix2` (19:31–19:34) were not in the declared plan, which said
+   "none is repeated". They were disclosed only afterwards, in the run table above. This is recorded as a deviation.
+   The failed runs themselves are kept.
+6. **"3.6 MiB of the gap is writable IMAGE"** is an assumption, not a demonstration.
+7. **The walk-bracket drift spans −3.71 to +3.77 MiB**, not "at most 2.5" (verified by the producer). The gap is still
+   steady at about 6 MiB, so the conclusion "not a timing artefact at fixture scale" stands.
+8. **Evidence.** The plateau-fit script was missing. It is added as `v3a16_calibration/calib_plateau_fit.py`, which
+   reproduces `calib_slab0_fits.json` exactly.
+
+C3 is revised in response (revision 2).

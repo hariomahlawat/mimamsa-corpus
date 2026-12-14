@@ -1,104 +1,182 @@
-# V3A-16 C3: pre-registered lifecycle acceptance protocol (DRAFT for Fable and Codex review, 2026-12-14)
+# V3A-16 C3: pre-registered lifecycle acceptance protocol (DRAFT revision 2, 2026-12-14)
 
-**Status.** A draft. It takes effect only after:
-- focused independent review by Fable and by Codex;
-- owner confirmation of the points marked **[OWNER]**.
+**Revision history.**
+- **r1** (`c6b7fb8c`) was reviewed by Fable. The review found three blocking and five material issues; they are
+  recorded in the C1/C2 results record.
+- **r2** (this text) addresses them. Each change cites its review item (F1–F9).
+- r2 is still a draft. It needs:
+  - a focused re-review by Fable;
+  - review by Codex;
+  - owner decisions on every **[OWNER]** item.
 
-Until then the existing predicate and the adverse GROWING result stand. Nothing here reclassifies that result.
-Signing stays on HOLD. No product modification. No corpus rebuild: C4 uses an existing prepared `v3r2_*` corpus site.
+**Status.**
+- Not in effect. The existing predicate and the adverse GROWING result stand, and nothing here reclassifies that
+  result.
+- Signing stays on HOLD.
+- No product modification, and no corpus rebuild: C3a and C4 use an existing prepared `v3r2_*` corpus site.
 
 **Basis.**
-- Owner decision, 2026-12-14: replacement predicate intended; one-sided 95%, power ≥ 0.8, autocorrelation adjustment,
-  limit 0.05 MiB/switch, `private_mb` retained; INCONCLUSIVE and INVALID fail-closed.
-- C1/C2 results (`0191fec0`).
-- The Fable reviews appended to the diagnosis, validation and calibration records.
+- Owner decision of 2026-12-14:
+  - the replacement predicate is intended;
+  - one-sided 95%, power ≥ 0.8, autocorrelation adjustment;
+  - limit 0.05 MiB/switch; `private_mb` retained;
+  - INCONCLUSIVE and INVALID are fail-closed;
+  - single declared run.
+- C1/C2 results (`0191fec0`, with the Fable corrections).
 
-## 1. Stages before the verdict run
+## 0. Freeze
 
-**C3a — corpus null characterisation. [OWNER: needs authorisation; it is a corpus-scale run]**
-- One N60 run on the existing prepared corpus site.
-- Settings identical to C4 (section 2).
-- Its purpose:
-  - the corpus residual SD and ρ of both metrics, to size C4's N;
-  - the corpus private-bytes gap with the walk-bracket fields, to characterise the 38–102 MiB gap the owner requires
-    explained before the metric is relied on;
-  - one default-runtime arm (N60) for the slab-cache bound (section 3).
-- No verdict is drawn from C3a.
+This protocol, once its [OWNER] items are settled and both reviews are recorded, is committed and its sha256 recorded
+**before C3a runs**.
+- C3a is a preview of C4 on the same site and settings, so its slopes and bounds are reported in full and cannot be
+  used to adjust the rule (F8).
+- Any change after the freeze needs a new pre-registration and owner approval.
 
-**C3b — sizing.** N_post = the post-plateau switch count, the smallest value with
-2.49 × SE_AR(N_post) ≤ 0.05 (t.95 + t.80 ≈ 1.66 + 0.85), using the C3a residual SD and the upper 80% bound of its ρ.
-- C4 N = C3a's JIT plateau + N_post, rounded up to a multiple of 10.
-- If that N exceeds **200** (the harness maximum per run is 2,000), C4 does not run. The outcome is INCONCLUSIVE by
-  design, reported to the owner. **[OWNER: maximum N]**
+## 1. C3a: corpus characterisation. [OWNER: authorisation needed; it is corpus scale]
 
-## 2. Verdict run C4: fixed settings
+Two arms on the existing prepared corpus site. Both use Release, Workstation GC, 2 readers and dotnet-counters, and
+both use N = **120**. **[OWNER: N]**
 
-| Item | Value |
-|---|---|
-| Site | the existing prepared corpus site (no rebuild), its generation pair, development trust, disposable `v3r2_*` databases |
-| Runtime | Release; Workstation GC; `DOTNET_JitHostMaxSlabCache=0` **[OWNER: verdict measured with the JIT slab cache disabled; section 3 bounds the cache separately]** |
-| Load | 2 readers; dotnet-counters attached (as in C1/C2); **no dumps and no native allocation tracing in the verdict run** |
-| N | from C3b, declared in writing before the run |
-| Warm-up | the fit starts at the JIT plateau: the first switch from which 3 consecutive switches each add < 50 JIT-compiled methods. If there is no plateau by N/2: INVALID |
-| Minimum post-plateau samples | max(N_post from C3b, 40) |
+| Arm | Runtime | Dumps |
+|---|---|---|
+| C3a-S | `DOTNET_JitHostMaxSlabCache=0` | at switches 30, 75, 120 |
+| C3a-D | default | none |
 
-## 3. Metrics and the slab-cache bound
+**Outputs (all reported; none is a verdict).**
+1. **Start switch for C4.** From C3a-S's JIT series: the last switch with a ≥ 200-method burst, plus 10, rounded up to
+   a multiple of 10. If there is a burst in the last quarter, the start is "none", and C4 does not run (F4).
+   - The C4 start switch is a fixed number declared before C4, not data-dependent in C4.
+   - **[OWNER: the 200-method and +10 constants]**
+2. **Noise.** For both acceptance metrics from that start: the residual SD, ρ̂, and ρ_U, the upper one-sided 80% bound
+   of ρ (by Fisher z). Also the null slope δ̂ and its upper bound δ_U.
+3. **The private-bytes gap (F8).**
+   - Walk-bracket fields for every sample.
+   - At the three dump points: private bytes versus the dump's MEM_PRIVATE commit, writable IMAGE and MAPPED commit,
+     and the remaining candidates.
+   - **Pass criterion:** at least 80% of the mean gap is attributed to named, non-growing components, and the
+     unattributed remainder has an AR-adjusted slope with U < 0.05.
+   - If not met, the gap is "not characterised", and C4 does not run until the owner decides. That follows the owner's
+     condition. **[OWNER: the 80% threshold]**
+4. **GC margin validation (owner condition).**
+   - At each dump, `eeheap` GC segments lie inside the identified reservation, and only the NonGC heap lies outside.
+   - Bookkeeping is identified uniquely by size.
+   - The second-largest private span is below 1/4 of the reservation.
+   - Any failure means the metric is not validated, and C4 does not run.
+5. **Slab-cache bound (F7).** See section 3.
 
-**Acceptance metrics (both must pass).**
-- `private_mb`: process private bytes; retained by the owner.
-- `vm_private_commit_outside_gc_mb`: MEM_PRIVATE commit outside the GC regions reservation and outside its size-identified
-  bookkeeping allocation.
+## 2. C4 sizing (F2)
 
-**Retained metrics.** `handles`, `threads` and `gc_heap_size_mb` keep their existing per-switch limits, and are moved to
-the same method (plateau start, A/B term, AR(1)-adjusted one-sided 95% bounds) **[OWNER: confirm these three move to
-the calibrated method too]**.
+Each acceptance metric needs power at least 0.9, which gives joint power ≥ 0.8 (0.9² ≈ 0.81) **[OWNER: joint power
+read this way]**. The required N_post is the smallest n with:
 
-**JIT slab cache bound.** This is a separate check, not a slope.
-- In C3a, the per-switch difference in `vm_private_commit_outside_gc_mb` between the default-runtime arm and the
-  slab-off arm must stay under **16 MiB** at every post-plateau switch.
-- The difference must have no AR-adjusted slope whose lower one-sided 95% bound exceeds 0.
-- If either condition fails, the outcome is INCONCLUSIVE (fail-closed). **[OWNER: cap value; 16 MiB is unverified as
-  the runtime default and is used only as a stated bound]**
+  (t.95,n−3 + t.90,n−3) × SE_AR(n) ≤ 0.05 − max(δ̂, 0)
 
-## 4. Model and decision rule
+where:
+- SE_AR uses C3a-S's residual SD and ρ_U;
+- δ̂ is C3a-S's null slope for that metric;
+- the larger N_post of the two metrics is taken.
 
-**Model, per metric.** OLS y = a + b·switch + c·[generation = A] over the post-plateau samples.
-- SE_AR = SE_OLS × √((1+ρ̂)/(1−ρ̂)), with ρ̂ the lag-1 autocorrelation of the residuals, floored at 0.
-- If ρ̂ > 0.8: INVALID, because the AR(1) model would be untrustworthy.
+C4 N = start switch + N_post, rounded up to a multiple of 10.
+- If δ_U ≥ 0.05, or N > **300**, C4 does not run and the outcome is INCONCLUSIVE by design.
+- **[OWNER: maximum N; "power" is defined as the probability of BOUNDED at the C3a null slope]**
 
-**Bounds.** U = b + t.95,df × SE_AR and L = b − t.95,df × SE_AR, with df = n − 3.
+## 3. JIT slab cache: verdict scope and bound (F7)
+
+The C4 verdict is measured with `DOTNET_JitHostMaxSlabCache=0`. **The result is stated as applying to that
+configuration only.**
+
+Excluding the cache is acceptable only if all three of these hold:
+1. **The cap is verified.** The default `JitHostMaxSlabCache` value is read from the .NET runtime source matching the
+   C4 runtime (10.0.16), and recorded with its source reference. If it cannot be verified, the bound fails.
+2. **Level.** In C3a-D minus C3a-S, the per-switch difference of `vm_private_commit_outside_gc_mb` after the start
+   switch is at most the verified cap plus 2 MiB at every sample.
+3. **No trend, shown as equivalence.**
+   - The difference series (paired by switch number across the two runs) has an AR-adjusted slope with **U < 0.05**.
+   - If the default arm's SE makes that unattainable at N = 120, the bound is not shown, and the outcome is
+     INCONCLUSIVE.
+
+**[OWNER: accepting a verdict scoped to the slab-off configuration plus this bound as the replacement for measuring
+the production configuration]**
+
+## 4. C4 verdict run
+
+**Settings.**
+- C3a-S's settings, at the C3b N and start switch, declared in writing (with the commit id) before the run.
+- **No dumps and no native allocation tracing.** They perturb the metric (Fable, earlier review item 12).
+  **[OWNER: dumps dropped from C4]**
+
+**Acceptance metrics.**
+- `private_mb`;
+- `vm_private_commit_outside_gc_mb`.
+
+**Model, per acceptance metric.**
+- OLS y = a + b·switch + c·[generation = A] over the switches from the start switch.
+- SE_AR = SE_OLS × √((1+ρ_U)/(1−ρ_U)), with ρ_U **fixed from C3a** (F1, F6).
+- If C4's own ρ̂ exceeds ρ_U, the outcome is INCONCLUSIVE: the noise model did not hold.
+- Bounds: U = b + t.95,df·SE_AR and L = b − t.95,df·SE_AR, with df = n − 3.
+
+**Retained metrics (F1).** `handles`, `threads` and `gc_heap_size_mb` are not fitted with the AR rule (ρ̂ 0.54–0.96 on
+the fixture). A step test applies instead:
+- the mean of the last quarter of the post-start samples, minus the mean of the first quarter, must be at most
+  limit × (switches between the quarter midpoints);
+- limits are 0.5, 0.05 and 0.02 per switch.
+- **[OWNER: the step test replaces the point-slope rule for these three]**
 
 **Outcome.**
 - **INVALID**, the run's only outcome, if any of these holds:
-  - any C0-invalid sample (walk incomplete; bookkeeping not uniquely identified; GC margin < 4×; base change);
-  - any hard failure;
+  - any C0-invalid sample;
+  - a hard failure;
   - an abort;
-  - no plateau;
-  - ρ̂ > 0.8.
-- **GROWING** if, for any metric, L > its limit, with Holm-adjusted α across the named metrics.
-- **BOUNDED** if, for every metric, U < its limit.
-- **INCONCLUSIVE** otherwise.
+  - fewer post-start samples than N_post.
+- **GROWING** if, for either acceptance metric, L > 0.05 with Holm-adjusted α across the two, or if any retained metric
+  fails its step test.
+- **BOUNDED** if, for both acceptance metrics, U < 0.05, and every retained metric passes.
+- **INCONCLUSIVE** otherwise, including when ρ̂ > ρ_U.
 
-INVALID and INCONCLUSIVE are fail-closed.
+**Single run (F3).**
+- C4 is declared once. An INVALID result consumes the run, **whatever the cause**.
+- Any further run, including after a tooling defect, needs owner authorisation and a new pre-registration.
+- The two C1/C2 replacement runs were calibration and are recorded as a disclosed deviation. They set no precedent
+  for C4.
 
-**Single run.**
-- C4 is declared once.
-- An INVALID run is reported, not retried, unless the cause is a demonstrated defect in **test-only** tooling. In that
-  case the defect, its fix and the replacement are recorded, as in C1/C2.
-- A follow-up after INCONCLUSIVE needs a new pre-registration.
+## 5. Meaning of the result
 
-## 5. What the result means
-
-- **BOUNDED** shows no native or private growth at or above 0.05 MiB/switch is detectable at the stated power, in the
-  slab-off configuration, at corpus scale, plus a bounded JIT slab cache.
-- It does **not** reclassify the earlier adverse GROWING result. That result stays on record as an outcome of the old,
+- **BOUNDED** shows that no growth at or above 0.05 MiB/switch is detectable at the stated power:
+  - at corpus scale;
+  - in the slab-off configuration;
+  - with the JIT slab cache shown bounded at its verified cap.
+- It does **not** reclassify the earlier adverse GROWING result. That stays on record as an outcome of the old,
   statistically unreliable predicate.
-- Release consequences, including signing, remain the owner's decision.
+- Release and signing consequences remain the owner's decision.
 
-## 6. Open points for reviewers
+## 6. Known limits
 
-1. Is a verdict measured with the slab cache disabled, plus a separate cache bound, acceptable to Codex as the
-   replacement?
-2. The fixture null drift (+0.017 MiB/switch) is below the limit but real. Should C3a investigate it at corpus scale?
-3. `private_mb` exceeded the injected rate in two of the 51 KiB runs. Is that a concern for the metric's validity?
-4. Are 50 methods per switch and 3 consecutive switches the right plateau definition?
+- **Positive control at the limit (F6).** At the fixture, detection at 0.05 was weak: control minus null recovered
+  +0.047, −0.002 and +0.070.
+  - Free heap headroom absorbs small leaks without new commit. A real leak behaves the same way, so this limits
+    detection rather than biasing it.
+  - Between-run slope SD was 2–4× SE_AR. Power claims are therefore model-based.
+  - C2b (section 7) measures detection at a longer N.
+- **Wall-clock dependence (F4/F5).** Fixture JIT and slab behaviour followed a ~30 s period, so corpus behaviour must
+  come from C3a, not the fixture.
+
+## 7. Strengthened positive control C2b (fixture, within the C2 authorisation; declared before execution)
+
+**Runs.** Slab cache off, N100:
+- 3 null runs;
+- 3 runs leaking 51 KiB/switch.
+
+The harness is unchanged (`c9f163a9`).
+
+**Analysis, fixed now.**
+- Fit from switch **40**, past the fixture bursts at ~30–33.
+- Model: OLS with the A/B term.
+- SE inflation with ρ_U: the upper one-sided 80% Fisher-z bound of the pooled lag-1 ρ of the three null arms, per
+  metric.
+- One-sided 95% bounds.
+
+**Reported.**
+- Per run: the outcome under section 4's acceptance-metric rule.
+- The detection rate (L > 0.05) for the leak arm.
+- The BOUNDED rate for the null arm.
+- Control minus null-mean slope.
