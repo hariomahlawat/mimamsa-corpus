@@ -297,8 +297,11 @@ public class V3r2LifecycleHarness(ITestOutputHelper output)
     static async Task<bool> LeakStepAsync(Install inst, int k)
     {
         string ctl = inst.LeakCtl, ack = ctl + ".ack", tmp = ctl + ".tmp";
-        File.WriteAllText(tmp, k.ToString(CultureInfo.InvariantCulture));
-        File.Move(tmp, ctl, overwrite: true);
+        for (int a = 0; ; a++)
+        {
+            try { File.WriteAllText(tmp, k.ToString(CultureInfo.InvariantCulture)); File.Move(tmp, ctl, overwrite: true); break; }
+            catch (Exception e) when (a < 200 && e is IOException or UnauthorizedAccessException) { await Task.Delay(10); }
+        }
         for (int w = 0; w < 600; w++)
         {
             try

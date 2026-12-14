@@ -31,7 +31,15 @@ internal static class StartupHook
         while (true)
         {
             int k = done;
-            try { if (File.Exists(ctl)) k = int.Parse(File.ReadAllText(ctl).Trim(), CultureInfo.InvariantCulture); }
+            try
+            {
+                if (File.Exists(ctl))
+                {
+                    // delete sharing, so the harness can replace the control file while it is being read
+                    using var f = new FileStream(ctl, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+                    k = int.Parse(new StreamReader(f).ReadToEnd().Trim(), CultureInfo.InvariantCulture);
+                }
+            }
             catch (IOException) { } catch (FormatException) { } catch (UnauthorizedAccessException) { }
             if (k > done)
             {
