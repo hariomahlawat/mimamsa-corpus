@@ -1,0 +1,17 @@
+# V3A-16 C1/C2 fixture calibration driver (declared plan). Sequential; each run in its own new v3r2_* root.
+$runs = @(
+  @{name='c2b_null_n100_r1';sw=100;slab0=1},@{name='c2b_null_n100_r2';sw=100;slab0=1},@{name='c2b_null_n100_r3';sw=100;slab0=1},
+  @{name='c2b_leak51_n100_r1';sw=100;slab0=1;leak=51},@{name='c2b_leak51_n100_r2';sw=100;slab0=1;leak=51},@{name='c2b_leak51_n100_r3';sw=100;slab0=1;leak=51}
+)
+$log = '<SCRATCH>\v3a16-win\calib_driver.log'
+foreach ($r in $runs) {
+  Remove-Item Env:DOTNET_gcServer, Env:DOTNET_GCDynamicAdaptationMode, Env:DOTNET_JitHostMaxSlabCache, Env:MIMAMSA_V3R2_LEAK_KIB, Env:MIMAMSA_V3R2_LEAK_HOOK -ErrorAction SilentlyContinue
+  if ($r.slab0) { $env:DOTNET_JitHostMaxSlabCache = '0' }
+  if ($r.leak) { $env:MIMAMSA_V3R2_LEAK_KIB = "$($r.leak)"; $env:MIMAMSA_V3R2_LEAK_HOOK = '<SCRATCH>\v3r2_leakhook_bin3\V3r2LeakHook.dll' }
+  $root = "<SCRATCH>\v3r2_cal_$($r.name)"
+  "$(Get-Date -Format s) START $($r.name)" | Add-Content $log
+  & '<SCRATCH>\succ-lifecycle\app\b1\bench\local\v3r2_lifecycle.ps1' -Root $root -Switches $r.sw -Configuration Release -NoBuild -UseLocalSecrets -Data '<DATA>' *> "$root.console.log"
+  "$(Get-Date -Format s) END $($r.name) exit $LASTEXITCODE" | Add-Content $log
+}
+Remove-Item Env:DOTNET_JitHostMaxSlabCache, Env:MIMAMSA_V3R2_LEAK_KIB, Env:MIMAMSA_V3R2_LEAK_HOOK -ErrorAction SilentlyContinue
+"$(Get-Date -Format s) ALL_DONE" | Add-Content $log

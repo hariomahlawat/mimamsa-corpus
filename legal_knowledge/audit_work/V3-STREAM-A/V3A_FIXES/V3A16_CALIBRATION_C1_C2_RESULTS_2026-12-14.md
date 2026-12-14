@@ -132,3 +132,44 @@ written. **These corrections take precedence over it.**
    reproduces `calib_slab0_fits.json` exactly.
 
 C3 is revised in response (revision 2).
+
+## C2b: strengthened positive control (declared in C3 r2 §7 at `541d85f6`, 19:50; run 19:50–19:59)
+
+**Runs.** 6 fixture runs, N100, slab cache off, harness `c9f163a9`. All completed: 0 hard failures, 0 C0-invalid.
+
+**Analysis.** Exactly as declared:
+- `v3a16_calibration/c2b_analyse.py`, output `c2b_results.json`;
+- fit from switch 40, OLS with the A/B term;
+- ρ_U from the pooled null residuals: 0.688 for `private_mb`, 0.577 for outside-GC;
+- one-sided 95%, Holm.
+
+| Run | Outcome | `private_mb` slope [L, U] | outside-GC slope [L, U] |
+|---|---|---|---|
+| null r1 | BOUNDED | +0.026 [+0.015, +0.038] | +0.019 [+0.009, +0.028] |
+| null r2 | INCONCLUSIVE | +0.052 [+0.035, +0.068] | +0.041 [+0.027, +0.055] |
+| null r3 | INCONCLUSIVE (run ρ̂ > ρ_U) | −0.001 [−0.021, +0.020] | −0.009 [−0.028, +0.009] |
+| leak51 r1 | INCONCLUSIVE | +0.045 [+0.027, +0.064] | +0.038 [+0.024, +0.052] |
+| leak51 r2 | INCONCLUSIVE | +0.041 [+0.016, +0.067] | +0.030 [+0.006, +0.054] |
+| leak51 r3 | INCONCLUSIVE | +0.056 [+0.017, +0.095] | +0.047 [+0.027, +0.068] |
+
+**Findings.**
+1. **No false BOUNDED.** No leak run was BOUNDED; the smallest U was 0.052. The rule's errors went to INCONCLUSIVE,
+   which is fail-closed.
+2. **No detection at the limit.** 0 of 3 leak runs were GROWING. Control minus null recovered only +0.013 to +0.031
+   of the 0.050 injected. Free heap headroom absorbs small leaks; this matches the C2 finding.
+3. **Between-run variation dominates.**
+   - The null slopes vary between runs with SD ≈ 0.026 (`private_mb`) and 0.025 (outside-GC), about 3–4× a single
+     run's SE_AR.
+   - A single run's interval is therefore too narrow, and the declared power is not achieved.
+   - The rule's ρ̂ > ρ_U check fired in 3 of 6 runs. ρ_U from an 80% bound is too tight for the run-to-run variation
+     in ρ.
+4. **What it would take.** Using between-run SD, with replicate runs and a mean null drift of +0.026 / +0.017
+   MiB/switch, BOUNDED at 80% power under the 0.05 limit needs:
+   - about **12** replicate N100 runs at fixture scale for `private_mb`;
+   - about **7** for outside-GC.
+   - Corpus switches are far slower than fixture ones, and corpus between-run variation is unknown.
+
+**Conclusion (calibration).**
+- The replacement method is safe: it gave no false BOUNDED in any leak run.
+- It is **not qualified** at the owner-fixed parameters with a single run. C3 r2 cannot be frozen as written.
+- The way forward is an owner decision among options set out in the C3 review request. Nothing has been changed.

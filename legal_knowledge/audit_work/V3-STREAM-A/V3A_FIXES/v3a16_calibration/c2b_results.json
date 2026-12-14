@@ -1,0 +1,146 @@
+{
+ "rho_U": {
+  "private_mb": 0.6884561505883862,
+  "private_mb_rho_hat": 0.6537136536683074,
+  "vm_private_commit_outside_gc_mb": 0.577342344954802,
+  "vm_private_commit_outside_gc_mb_rho_hat": 0.533631295329566
+ },
+ "runs": {
+  "c2b_leak51_n100_r1": {
+   "private_mb": {
+    "slope": 0.0453,
+    "se_ar": 0.0109,
+    "U": 0.0635,
+    "L": 0.0271,
+    "rho_run": 0.73,
+    "n": 61
+   },
+   "vm_private_commit_outside_gc_mb": {
+    "slope": 0.0382,
+    "se_ar": 0.0084,
+    "U": 0.0522,
+    "L": 0.0243,
+    "rho_run": 0.51,
+    "n": 61
+   },
+   "outcome": "INCONCLUSIVE",
+   "rho_run_exceeds_rho_U": true,
+   "control_minus_null": {
+    "private_mb": 0.0196,
+    "vm_private_commit_outside_gc_mb": 0.0215
+   }
+  },
+  "c2b_leak51_n100_r2": {
+   "private_mb": {
+    "slope": 0.0412,
+    "se_ar": 0.0151,
+    "U": 0.0665,
+    "L": 0.016,
+    "rho_run": 0.75,
+    "n": 61
+   },
+   "vm_private_commit_outside_gc_mb": {
+    "slope": 0.0301,
+    "se_ar": 0.0145,
+    "U": 0.0544,
+    "L": 0.0059,
+    "rho_run": 0.29,
+    "n": 61
+   },
+   "outcome": "INCONCLUSIVE",
+   "rho_run_exceeds_rho_U": true,
+   "control_minus_null": {
+    "private_mb": 0.0155,
+    "vm_private_commit_outside_gc_mb": 0.0134
+   }
+  },
+  "c2b_leak51_n100_r3": {
+   "private_mb": {
+    "slope": 0.0561,
+    "se_ar": 0.0234,
+    "U": 0.0952,
+    "L": 0.017,
+    "rho_run": 0.45,
+    "n": 61
+   },
+   "vm_private_commit_outside_gc_mb": {
+    "slope": 0.0473,
+    "se_ar": 0.0124,
+    "U": 0.0681,
+    "L": 0.0266,
+    "rho_run": 0.58,
+    "n": 61
+   },
+   "outcome": "INCONCLUSIVE",
+   "rho_run_exceeds_rho_U": true,
+   "control_minus_null": {
+    "private_mb": 0.0304,
+    "vm_private_commit_outside_gc_mb": 0.0306
+   }
+  },
+  "c2b_null_n100_r1": {
+   "private_mb": {
+    "slope": 0.0261,
+    "se_ar": 0.0069,
+    "U": 0.0376,
+    "L": 0.0146,
+    "rho_run": 0.49,
+    "n": 61
+   },
+   "vm_private_commit_outside_gc_mb": {
+    "slope": 0.0185,
+    "se_ar": 0.0054,
+    "U": 0.0276,
+    "L": 0.0094,
+    "rho_run": 0.42,
+    "n": 61
+   },
+   "outcome": "BOUNDED",
+   "rho_run_exceeds_rho_U": false
+  },
+  "c2b_null_n100_r2": {
+   "private_mb": {
+    "slope": 0.0516,
+    "se_ar": 0.0099,
+    "U": 0.068,
+    "L": 0.0351,
+    "rho_run": 0.74,
+    "n": 61
+   },
+   "vm_private_commit_outside_gc_mb": {
+    "slope": 0.0408,
+    "se_ar": 0.0084,
+    "U": 0.0548,
+    "L": 0.0267,
+    "rho_run": 0.35,
+    "n": 61
+   },
+   "outcome": "INCONCLUSIVE",
+   "rho_run_exceeds_rho_U": true
+  },
+  "c2b_null_n100_r3": {
+   "private_mb": {
+    "slope": -0.0007,
+    "se_ar": 0.0124,
+    "U": 0.02,
+    "L": -0.0213,
+    "rho_run": 0.65,
+    "n": 61
+   },
+   "vm_private_commit_outside_gc_mb": {
+    "slope": -0.0093,
+    "se_ar": 0.0112,
+    "U": 0.0094,
+    "L": -0.028,
+    "rho_run": 0.67,
+    "n": 61
+   },
+   "outcome": "INCONCLUSIVE",
+   "rho_run_exceeds_rho_U": true
+  }
+ },
+ "null_mean_slope": {
+  "private_mb": 0.025666666666666667,
+  "vm_private_commit_outside_gc_mb": 0.016666666666666666
+ }
+}
