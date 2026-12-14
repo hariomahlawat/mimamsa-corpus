@@ -182,7 +182,8 @@ def plan_counts(plan: dict) -> list[dict]:
     return out
 
 
-def fetch_sources(plan: dict, *, cache_root: Path, register, transfer, stats=None, lister=None, opener=None) -> dict:
+def fetch_sources(plan: dict, *, cache_root: Path, register, transfer, stats=None, lister=None, opener=None,
+                  authority: str = "live") -> dict:
     """Fetch everything the plan names. Returns {"hf": {(repo, rev): {path: {sha256, bytes}}}, "repos": {...},
     "restricted_skipped": n, "dropped": [...], "stats": FetchStats}."""
     from .hf_fetch import FetchStats, PinnedRepo
@@ -193,7 +194,8 @@ def fetch_sources(plan: dict, *, cache_root: Path, register, transfer, stats=Non
     def repo(r, rev):
         key = (r, rev)
         if key not in repos:
-            repos[key] = PinnedRepo(r, rev, cache_root, transfer=transfer, stats=stats, lister=lister, opener=opener)
+            repos[key] = PinnedRepo(r, rev, cache_root, transfer=transfer, stats=stats, lister=lister, opener=opener,
+                                    authority=authority)
         return repos[key]
 
     got: dict[tuple[str, str], dict[str, dict]] = {}

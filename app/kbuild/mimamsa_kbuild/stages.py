@@ -172,11 +172,17 @@ def _transported_receipts(repo, t: dict, base: str, register, stats) -> dict[str
         rt._refuse("a loose receipt listed at the pinned revision has no tree entry")
     rt.check_loose(tree, receipts, base)
     out = dict(got)
-    for name, data in receipts.items():
+    # preflight: the active register decides every member from its authenticated receipt-list identity (path and
+    # sha256) before any member is materialised; members then enter the CAS only through the ordinary publication
+    # contract (hf_fetch.PinnedRepo.publish_member: verify, screen, ownership, never rewrite a corrupt object)
+    denied = {name for name in receipts
+              if register is not None and register.is_restricted(sha256=expected[name][0], path=base + name)}
+    for name, data in sorted(receipts.items()):
         sha = expected[name][0]
-        dst = repo.cas_path(sha)
-        if not (dst.is_file() and sha256_file(dst) == sha):
-            write_bytes(dst, data)
+        if name in denied or not repo.publish_member(base + name, data, sha, register):
+            if name in denied:
+                repo._deny(sha, register)
+            continue
         out[base + name] = {"sha256": sha, "bytes": len(data)}
     stats.log.append({"path": t["archive_path"], "status": "RECEIPTS_TRANSPORT", "bytes": 0, "receipts": len(receipts),
                       "loose_copies_checked": len(loose_paths)})
@@ -221,7 +227,9 @@ def _real_sources(ctx: BuildContext, plan: dict, *, offline: bool) -> tuple[list
     def no_open(_path):
         refuse_network(None)
         yield b""
-    kw = {"lister": refuse_network, "opener": no_open} if offline else \
+    # tree authority for reuse (hf_fetch contract): "live" re-lists at the pinned revision; "retained" only for the
+    # offline re-check, whose inventory is accepted solely by comparison with the recorded, digest-chained S1 inventory
+    kw = {"lister": refuse_network, "opener": no_open, "authority": "retained"} if offline else \
         ({"lister": ctx.hf_transport[0], "opener": ctx.hf_transport[1]} if ctx.hf_transport else {})
     got = real_corpus.fetch_sources(plan, cache_root=ctx.hf_cache, register=register, transfer=transfer, stats=stats, **kw)
     # producer generations at pinned revisions: GENERATION.json, every declared file, and the receipt artefacts the
@@ -248,7 +256,7 @@ def _real_sources(ctx: BuildContext, plan: dict, *, offline: bool) -> tuple[list
     hf_out, listing = [], {}
     purposes = {(h["repo"], h["revision"]): h["purpose"] for h in ctx.spec["inputs"]["hf"]}
     for (r, rev), files in sorted(got["hf"].items()):
-        repo = got["repos"].get((r, rev)) or PinnedRepo(r, rev, ctx.hf_cache, transfer=transfer)
+        repo = got["repos"].get((r, rev)) or PinnedRepo(r, rev, ctx.hf_cache, transfer=transfer, **kw)
         lst = [{"path": p, "sha256": e["sha256"], "bytes": e["bytes"]} for p, e in sorted(files.items())]
         for e in lst:
             blobs.setdefault(e["sha256"], repo.cas_path(e["sha256"]))

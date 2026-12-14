@@ -257,8 +257,27 @@ sys.path.insert(0, sys.argv[1])
 from mimamsa_kbuild import hf_fetch
 def boom(*a, **k):
     raise AssertionError("network used")
-r = hf_fetch.PinnedRepo("o/r", "a" * 40, sys.argv[2], lister=boom, opener=boom)
+# corrective package 2026-12-14: an offline reader declares the retained tree authority (no network at all); a live
+# reader re-lists once per process (LIVE_READER below). Neither needs writer ownership.
+r = hf_fetch.PinnedRepo("o/r", "a" * 40, sys.argv[2], lister=boom, opener=boom, authority="retained")
 got = r.fetch(sys.argv[3:])
+print("READ", len(got), flush=True)
+"""
+
+LIVE_READER = r"""
+import json, sys
+sys.path.insert(0, sys.argv[1])
+from mimamsa_kbuild import hf_fetch
+tree = json.loads(open(sys.argv[3], encoding="utf-8").read())
+listed = []
+def lister(paths):
+    listed.extend(paths)
+    return {p: tree[p] for p in paths if p in tree}
+def opener(path):
+    raise AssertionError("download used")
+r = hf_fetch.PinnedRepo("o/r", "a" * 40, sys.argv[2], lister=lister, opener=opener)
+got = r.fetch(sys.argv[4:])
+assert sorted(listed) == sorted(sys.argv[4:]), listed      # every reused binding re-listed live, once
 print("READ", len(got), flush=True)
 """
 
@@ -271,6 +290,20 @@ def test_a_fully_cached_read_by_another_process_needs_no_ownership(tmp_path):
     kbuild = Path(hf_fetch.__file__).resolve().parents[1]
     out = subprocess.run([sys.executable, "-B", "-c", READER, str(kbuild), str(tmp_path / "cache"), *sorted(FILES)],
                          capture_output=True, text=True, timeout=60)
+    assert out.returncode == 0, out.stderr
+    assert out.stdout.strip() == f"READ {len(FILES)}"
+
+
+def test_a_live_reader_in_another_process_authenticates_every_reuse_without_ownership(tmp_path):
+    """Corrective package: live authority re-lists each reused path at the pinned revision (no download), and a
+    reader still needs no writer ownership while this process owns the cache."""
+    import subprocess
+    import sys
+    r = repo(tmp_path)
+    r.fetch(sorted(FILES))
+    kbuild = Path(hf_fetch.__file__).resolve().parents[1]
+    out = subprocess.run([sys.executable, "-B", "-c", LIVE_READER, str(kbuild), str(tmp_path / "cache"), str(r.tree_file),
+                          *sorted(FILES)], capture_output=True, text=True, timeout=60)
     assert out.returncode == 0, out.stderr
     assert out.stdout.strip() == f"READ {len(FILES)}"
 

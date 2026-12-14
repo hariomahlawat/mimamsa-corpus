@@ -20,23 +20,44 @@ Cache layout (under --hf-cache, e.g. E:/Mimamsa-Data/c16s3a/cache):
     index/<owner>--<name>/<revision>.json     path -> {sha256, bytes} for every verified download
 A re-run with every requested path in the index and its CAS object present and re-hashing needs no network at all.
 
-Cache ownership and concurrency contract (V3 successor, CAS publication correction):
-- One WRITER process per cache at a time. The first write of a process (listing save, download or publication) takes an
-  operating-system lock on <cache>/.kbuild-cache.lock (buildlock mechanism: non-blocking, released by the OS when the
-  holder exits however it exits, previous holder recorded) and keeps it for the life of the process. Another process
-  that would write refuses BUILD_CACHE_LOCKED before downloading or writing anything. The lock file is never deleted.
-- Any number of READERS. A process whose requested paths are all indexed and whose objects re-hash takes no lock; every
-  read re-verifies size and SHA-256 (`cached`), so a reader never trusts an object it has not hashed. A reader holding
-  an index or tree file open can make a concurrent writer's atomic save fail with an OS error; the writer then stops
-  (crash or refusal) and never writes a partial file.
-- Within the writer, identical content fetched by several worker threads is published once (per-hash lock); an existing
-  object is accepted only at the exact size and SHA-256, otherwise BUILD_CACHE_CORRUPT (left as found, never repaired);
-  any filesystem error while publishing is BUILD_CACHE_PUBLISH_FAILED (never retried, never converted to success); the
-  published object is re-verified before its path is indexed, and the on-disk index only ever lists verified objects.
+Cache integrity contract (V3 successor corrective package, 2026-12-14; supersedes the earlier publication note):
+- Ownership. One WRITER process per resolved cache at a time: the first write of a process (listing save, download,
+  publication, archive-member materialisation or quarantine) takes an operating-system lock on <cache>/.kbuild-cache.lock
+  (non-blocking, released by the OS however the holder exits, previous holder recorded) and keeps it for the life of the
+  process. Another process that would write refuses BUILD_CACHE_LOCKED before writing anything. Readers take no lock.
+- Shared writer state. Every PinnedRepo of a process on the same resolved cache (any spelling or alias of the root, any
+  repository or revision) shares ONE state object: one re-entrant lock for every tree/index mutation and save, one
+  per-content-hash publication lock table, and one tree/index dictionary per (repository, revision). Two instances
+  can therefore never overwrite each other's entries. On first ownership the process re-reads every tree and index of
+  the cache it has loaded and merges what other processes wrote meanwhile; a contradicting entry refuses
+  BUILD_CACHE_CORRUPT. Temporary files are unique per process and thread (<cache>/tmp/<pid>-<thread>-<n>.partial),
+  never read back, and stale ones from a lost process are removed when the next writer takes ownership.
+- Pinned input authentication. Reuse of a cached path requires a well-formed tree entry for exactly that repository and
+  revision, and the cached bytes must match it: exact size, SHA-256 equal to the index entry and, as applicable, the
+  pinned git blob id or LFS SHA-256, plus any authoritative explicit SHA-256 (a manifest pin). Index and CAS
+  self-consistency alone never authorises reuse. Tree evidence comes from one of two authorities, chosen by the
+  caller: "live" (default) re-lists every path and prefix at the pinned revision once per process before its retained
+  entry is trusted, and a retained entry that contradicts the live listing refuses BUILD_CACHE_CORRUPT; "retained" is
+  only for the offline re-check of a completed S1 (no network), whose result is accepted only by comparison with the
+  digest-chained S1 inventory recorded by the build. Missing or malformed identities are never reused: a live run
+  re-fetches, an offline run refuses. read() re-verifies bytes against the index at the byte-consumption boundary, and
+  S1 re-hashes every staged copy.
+- Restricted material. The active register is applied before any request (path, doc_id, known SHA-256), again to the
+  verified actual SHA-256 BEFORE an object is published or indexed (so a denied object never enters usable shared
+  state, even when a sibling transfer fails or the batch is cancelled), and again on every warm reuse. A SHA-256 match
+  quarantines the object: it is moved, not deleted, to <cache>/quarantine/<sha256> and every index alias of it is
+  dropped, so no alias of any revision can reuse it; quarantined objects await separately authorised cleanup. A path
+  or doc_id match only skips that path: an independently permitted alias of the same bytes stays usable.
+- Publication. Every object enters the CAS through one path (_publish): serialised per content hash across all
+  instances; an existing object is accepted only at the exact size and SHA-256, otherwise BUILD_CACHE_CORRUPT (left as
+  found, never repaired); a filesystem error is BUILD_CACHE_PUBLISH_FAILED (never retried, never success); the object is
+  re-verified before its path is indexed. Receipt-archive members (publish_member) use the same path, the same
+  register screen and the same ownership rule: a non-owner can neither create a missing object nor rewrite one.
 """
 from __future__ import annotations
 
 import hashlib
+import itertools
 import json
 import os
 import re
@@ -55,30 +76,111 @@ HEX40 = re.compile(r"^[0-9a-f]{40}$")
 CHUNK = 1 << 16
 CACHE_LOCK_NAME = ".kbuild-cache.lock"
 
-# Exclusive writer ownership of a fetch cache, per process: the per-hash publication locks below are threads-only, and
-# the cache's tree/index files are rewritten whole (fsutil.write_atomic, one fixed temporary name), so two processes
-# writing one cache are not coordinated by anything else. The first write in a process takes an operating-system lock
-# on <cache>/.kbuild-cache.lock (the build-root lock mechanism: non-blocking, released by the OS when the process
-# exits however it exits) and holds it for the life of the process; every PinnedRepo of that process on the same
-# cache shares it. A second process that would write refuses (BUILD_CACHE_LOCKED) before downloading or writing
-# anything. Read-only use (every requested path already cached) takes no lock.
-_CACHE_OWNERS: dict[str, BuildRootLock] = {}
-_CACHE_OWNERS_LOCK = threading.Lock()
+# Process-wide state per resolved cache (see "Cache integrity contract"): OS-level writer ownership, one re-entrant
+# lock, one per-hash publication lock table and one tree/index dictionary per (repository, revision), shared by every
+# PinnedRepo of this process on that cache whatever spelling of the root it was given.
+_CACHES: dict[str, "_CacheState"] = {}
+_CACHES_LOCK = threading.Lock()
+_CACHE_OWNERS: dict[str, BuildRootLock] = {}     # kept for callers/tests that inspect ownership
+_TMP_SEQ = itertools.count()
+HEX64 = re.compile(r"^[0-9a-f]{64}$")
+AUTHORITIES = ("live", "retained")
+
+
+def _cache_key(cache_root: Path) -> str:
+    return os.path.normcase(str(Path(cache_root).resolve()))
+
+
+class _RevState:
+    def __init__(self, tree_file: Path, index_file: Path):
+        self.tree_file, self.index_file = tree_file, index_file
+        self.tree = _load_json(tree_file)
+        self.index = _load_json(index_file)
+        self.authenticated: set[str] = set()     # paths / prefix keys re-listed live by this process
+
+
+class _CacheState:
+    def __init__(self, root: Path):
+        self.root = root
+        self.lock = threading.RLock()
+        self.publish_locks: dict[str, threading.Lock] = {}
+        self.revs: dict[tuple[str, str], _RevState] = {}
+        self.owned = False
+
+    def rev(self, repo: str, revision: str, tree_file: Path, index_file: Path) -> _RevState:
+        """The shared state of (repo, revision). A later instance re-reads the files and merges what another process
+        wrote; an entry that contradicts this process's record of the same path refuses BUILD_CACHE_CORRUPT."""
+        with self.lock:
+            rs = self.revs.get((repo, revision))
+            if rs is None:
+                rs = self.revs[(repo, revision)] = _RevState(tree_file, index_file)
+            else:
+                _merge_disk(rs)
+            return rs
+
+    def object_lock(self, sha: str) -> threading.Lock:
+        with self.lock:
+            return self.publish_locks.setdefault(sha, threading.Lock())
+
+
+def _cache_state(cache_root: Path) -> _CacheState:
+    key = _cache_key(cache_root)
+    with _CACHES_LOCK:
+        cs = _CACHES.get(key)
+        if cs is None:
+            cs = _CACHES[key] = _CacheState(Path(cache_root))
+        return cs
+
+
+def _load_json(p: Path) -> dict:
+    try:
+        v = json.loads(p.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+    except (OSError, ValueError):
+        _refuse("BUILD_CACHE_CORRUPT", "a fetch-cache tree or index file is unreadable or not JSON; it is left as found",
+                [{"file": p.name}])
+    if not isinstance(v, dict):
+        _refuse("BUILD_CACHE_CORRUPT", "a fetch-cache tree or index file is not a JSON object; it is left as found",
+                [{"file": p.name}])
+    return v
+
+
+def _merge_disk(rs: "_RevState") -> None:
+    for mem, f in ((rs.tree, rs.tree_file), (rs.index, rs.index_file)):
+        for k, v in _load_json(f).items():
+            if k in mem and mem[k] != v:
+                _refuse("BUILD_CACHE_CORRUPT", "the cache records a different identity for a path this process already "
+                        "holds; the cache is left as found", [{"file": f.name}])
+            mem.setdefault(k, v)
 
 
 def claim_cache(cache_root: Path) -> None:
-    key = os.path.normcase(str(Path(cache_root).resolve()))
-    with _CACHE_OWNERS_LOCK:
-        if key in _CACHE_OWNERS:
+    """Writer ownership of `cache_root` for this process (idempotent). On first ownership: merge what other processes
+    wrote into every tree/index this process has loaded (a contradiction refuses), then remove stale temporary files
+    of lost writers (no other writer can exist while the OS lock is held)."""
+    key = _cache_key(cache_root)
+    cs = _cache_state(cache_root)
+    with _CACHES_LOCK:
+        if key not in _CACHE_OWNERS:
+            lk = BuildRootLock(Path(cache_root))
+            lk.path = Path(cache_root) / CACHE_LOCK_NAME
+            try:
+                lk.acquire("S1")
+            except BuildRefused as exc:
+                raise BuildRefused("BUILD_CACHE_LOCKED", "another process is writing this fetch cache; nothing was "
+                                   "downloaded or written", "S1", exc.details) from None
+            _CACHE_OWNERS[key] = lk
+    with cs.lock:
+        if cs.owned:
             return
-        lk = BuildRootLock(Path(cache_root))
-        lk.path = Path(cache_root) / CACHE_LOCK_NAME
-        try:
-            lk.acquire("S1")
-        except BuildRefused as exc:
-            raise BuildRefused("BUILD_CACHE_LOCKED", "another process is writing this fetch cache; nothing was "
-                               "downloaded or written", "S1", exc.details) from None
-        _CACHE_OWNERS[key] = lk
+        for rs in cs.revs.values():
+            _merge_disk(rs)
+        tmpdir = Path(cache_root) / "tmp"
+        if tmpdir.is_dir():
+            for stale in tmpdir.glob("*.partial"):
+                stale.unlink(missing_ok=True)
+        cs.owned = True
 
 
 def _refuse(code, msg, details=None):
@@ -178,37 +280,63 @@ def _absent_entry(exc: Exception) -> bool:
     return getattr(r, "status_code", None) == 404 and headers.get("X-Error-Code") == "EntryNotFound"
 
 
+def _well_formed_tree_entry(e) -> bool:
+    """A usable pinned identity: an integer size and the object id that verification uses (the LFS SHA-256 for an LFS
+    file, else the git blob id); any id present must be well-formed."""
+    if not (isinstance(e, dict) and isinstance(e.get("size"), int) and not isinstance(e.get("size"), bool) and e["size"] >= 0):
+        return False
+    blob, lfs = e.get("blob_id"), e.get("lfs_sha256")
+    if blob is not None and not (isinstance(blob, str) and HEX40.match(blob)):
+        return False
+    if lfs is not None and not (isinstance(lfs, str) and HEX64.match(lfs)):
+        return False
+    return lfs is not None or blob is not None
+
+
+def _well_formed_index_entry(e) -> bool:
+    return (isinstance(e, dict) and isinstance(e.get("sha256"), str) and bool(HEX64.match(e["sha256"]))
+            and isinstance(e.get("bytes"), int) and not isinstance(e.get("bytes"), bool) and e["bytes"] >= 0)
+
+
 class PinnedRepo:
-    """One dataset repository at one pinned revision. Read-only."""
+    """One dataset repository at one pinned revision. Read-only towards the hub. `authority` names where reused tree
+    evidence comes from: "live" (re-listed once per process) or "retained" (offline S1 re-check only)."""
 
     def __init__(self, repo: str, revision: str, cache_root: Path, *, transfer: Transfer | None = None,
-                 lister=None, opener=None, stats: FetchStats | None = None):
+                 lister=None, opener=None, stats: FetchStats | None = None, authority: str = "live"):
+        if authority not in AUTHORITIES:
+            raise ValueError(f"authority must be one of {AUTHORITIES}")
         self.repo = repo
         self.revision = require_pinned(revision)
         self.cache = Path(cache_root)
+        self.authority = authority
         self.transfer = transfer or Transfer()
         self.stats = stats or FetchStats()
         self._lister = lister            # tests inject a fake tree lister: paths -> {path: {size, blob_id, lfs_sha256}}
         self._opener = opener            # tests inject a fake byte source: path -> iterator of bytes
         self._rate = RateLimiter(self.transfer.max_bytes_per_second)
-        self._lock = threading.Lock()
-        self._publish_locks: dict[str, threading.Lock] = {}   # one per content hash: identical content publishes once
         self._local = threading.local()
         owner, name = repo.split("/", 1)
         self._key = f"{owner}--{name}"
         self.tree_file = self.cache / "trees" / self._key / f"{revision}.json"
         self.index_file = self.cache / "index" / self._key / f"{revision}.json"
-        self._tree = self._load(self.tree_file)
-        self._index = self._load(self.index_file)
+        self._cs = _cache_state(self.cache)
+        self._rs = self._cs.rev(repo, self.revision, self.tree_file, self.index_file)
+        self._lock = self._cs.lock       # one re-entrant lock per resolved cache, shared by every instance
 
-    # ------------------------------------------------------------------ cache files
     @staticmethod
     def _load(p: Path) -> dict:
-        try:
-            return json.loads(p.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            return {}
+        return _load_json(p)
 
+    @property
+    def _tree(self) -> dict:
+        return self._rs.tree
+
+    @property
+    def _index(self) -> dict:
+        return self._rs.index
+
+    # ------------------------------------------------------------------ cache files
     def _save(self) -> None:
         claim_cache(self.cache)
         with self._lock:
@@ -218,67 +346,147 @@ class PinnedRepo:
     def cas_path(self, sha: str) -> Path:
         return self.cache / "cas" / sha[:2] / sha
 
-    def cached(self, path: str) -> dict | None:
-        """{sha256, bytes} when the path was verified earlier and its CAS object still re-hashes."""
-        e = self._index.get(path)
-        if not e:
-            return None
-        p = self.cas_path(e["sha256"])
+    def _tmp_path(self) -> Path:
+        tmpdir = self.cache / "tmp"
+        tmpdir.mkdir(parents=True, exist_ok=True)
+        return tmpdir / f"{os.getpid()}-{threading.get_ident()}-{next(_TMP_SEQ)}.partial"
+
+    @staticmethod
+    def _hash_file(p: Path, size: int) -> tuple[str, str] | None:
+        """(sha256, git blob sha1) of `p` if it holds exactly `size` bytes, else None. An unreadable existing object
+        propagates (a genuine filesystem failure)."""
         try:
-            if p.stat().st_size != e["bytes"]:
+            if p.stat().st_size != size:
                 return None
-        except OSError:
+        except FileNotFoundError:
             return None
-        h = hashlib.sha256()
+        h, g = hashlib.sha256(), git_blob_sha1_init(size)
         with open(p, "rb") as fh:
             for b in iter(lambda: fh.read(1 << 20), b""):
                 h.update(b)
-        return e if h.hexdigest() == e["sha256"] else None
+                g.update(b)
+        return h.hexdigest(), g.hexdigest()
+
+    def cached(self, path: str, expected_sha256: str | None = None) -> dict | None:
+        """{sha256, bytes} when `path` may be reused: its tree entry (from the configured authority) and index entry
+        are well-formed and agree, and the CAS object's bytes match both (size, SHA-256, git blob id or LFS SHA-256)
+        and any authoritative explicit SHA-256. Anything missing, malformed or contradictory is not reusable."""
+        with self._lock:
+            e, t = self._index.get(path), self._tree.get(path)
+        if not (_well_formed_index_entry(e) and _well_formed_tree_entry(t)):
+            return None
+        if e["bytes"] != t["size"] or (t.get("lfs_sha256") and e["sha256"] != t["lfs_sha256"]) \
+                or (expected_sha256 and e["sha256"] != expected_sha256):
+            return None
+        got = self._hash_file(self.cas_path(e["sha256"]), t["size"])
+        if got is None or got[0] != e["sha256"] or (not t.get("lfs_sha256") and got[1] != t["blob_id"]):
+            return None
+        return {"sha256": e["sha256"], "bytes": e["bytes"]}
 
     # ------------------------------------------------------------------ tree (pinned listing)
+    def _authenticate(self, paths: list[str]) -> None:
+        """Live authority: re-list (once per process) every path whose retained tree entry would be trusted for reuse.
+        A retained entry that contradicts the pinned listing, or names a path the revision does not list, refuses."""
+        if self.authority != "live":
+            return
+        with self._lock:
+            todo = sorted({p for p in paths if p in self._tree and p not in self._rs.authenticated})
+        if not todo:
+            return
+        got = self._list(todo)
+        with self._lock:
+            for p in todo:
+                live = got.get(p)
+                if live is None:   # a commit's tree is immutable: a retained entry for an absent path is not evidence
+                    _refuse("BUILD_CACHE_CORRUPT", "a retained tree entry names a path the pinned revision does not "
+                            "list; the cache is left as found", [{"path": p}])
+                if not _well_formed_tree_entry(live):
+                    _refuse("BUILD_INPUT_HASH", "the pinned listing returned a malformed identity", [{"path": p}])
+                if self._tree[p] != live:
+                    _refuse("BUILD_CACHE_CORRUPT", "a retained tree entry contradicts the pinned revision's listing; "
+                            "the cache is left as found", [{"path": p}])
+                self._rs.authenticated.add(p)
+
     def tree(self, paths: list[str]) -> dict[str, dict]:
-        """Size and object ids of `paths` at the pinned revision (cached; only missing entries are listed)."""
-        missing = sorted({p for p in paths if p not in self._tree})
+        """Size and object ids of `paths` at the pinned revision (only missing entries are listed). Entries listed now
+        are live-authenticated; retained ones are authenticated by `_authenticate` before any reuse."""
+        with self._lock:
+            missing = sorted({p for p in paths if p not in self._tree})
         if missing:
             got = self._list(missing)
-            for p in missing:
-                if p in got:
-                    self._tree[p] = got[p]
+            with self._lock:
+                for p in missing:
+                    if p in got:
+                        if not _well_formed_tree_entry(got[p]):
+                            _refuse("BUILD_INPUT_HASH", "the pinned listing returned a malformed identity", [{"path": p}])
+                        self._tree[p] = got[p]
+                        self._rs.authenticated.add(p)
             self._save()
-        return {p: self._tree[p] for p in paths if p in self._tree}
+        with self._lock:
+            return {p: self._tree[p] for p in paths if p in self._tree}
+
+    def _list_prefix_live(self, key: str, prefix: str) -> dict:
+        if self._lister is not None:
+            return self._lister([key])
+        _install_hub_client(self.transfer.timeout_seconds)
+        from huggingface_hub import HfApi
+        for attempt in range(self.transfer.retries + 1):   # same bounded retries with backoff as _list
+            found = {}
+            try:
+                for e in HfApi().list_repo_tree(self.repo, path_in_repo=prefix.rstrip("/"), recursive=True,
+                                                repo_type="dataset", revision=self.revision):
+                    if getattr(e, "blob_id", None) is not None and getattr(e, "size", None) is not None:
+                        lfs = getattr(e, "lfs", None)
+                        found[e.path] = {"size": int(e.size), "blob_id": e.blob_id, "lfs_sha256": lfs.sha256 if lfs else None}
+                self.stats.requests += 1
+                return found
+            except Exception as exc:
+                if _absent_entry(exc):
+                    self.stats.requests += 1
+                    return {}   # an absent folder is an empty listing, not a network failure
+                if attempt == self.transfer.retries:
+                    _refuse("BUILD_FETCH_FAILED", f"listing failed at the pinned revision: {type(exc).__name__}")
+                self.stats.retries += 1
+                time.sleep(min(30, 2 ** attempt))
+        return {}   # pragma: no cover
 
     def list_prefix(self, prefix: str) -> list[str]:
-        """Every file path under `prefix/` at the pinned revision (cached: the listing of a commit never changes)."""
+        """Every file path under `prefix/` at the pinned revision. A retained prefix record is re-listed (live
+        authority, once per process) and must agree entry by entry; under the retained authority it must be complete
+        (every listed file has a well-formed tree entry)."""
         key = f"prefix:{prefix.rstrip('/')}/"
-        if key not in self._tree:
-            if self._lister is not None:
-                found = self._lister([key])
-            else:
-                _install_hub_client(self.transfer.timeout_seconds)
-                from huggingface_hub import HfApi
-                for attempt in range(self.transfer.retries + 1):   # same bounded retries with backoff as _list
-                    found = {}
-                    try:
-                        for e in HfApi().list_repo_tree(self.repo, path_in_repo=prefix.rstrip("/"), recursive=True,
-                                                        repo_type="dataset", revision=self.revision):
-                            if getattr(e, "blob_id", None) is not None and getattr(e, "size", None) is not None:
-                                lfs = getattr(e, "lfs", None)
-                                found[e.path] = {"size": int(e.size), "blob_id": e.blob_id, "lfs_sha256": lfs.sha256 if lfs else None}
-                        self.stats.requests += 1
-                        break
-                    except Exception as exc:
-                        if _absent_entry(exc):
-                            found = {}   # an absent folder is an empty listing, not a network failure
-                            self.stats.requests += 1
-                            break
-                        if attempt == self.transfer.retries:
-                            _refuse("BUILD_FETCH_FAILED", f"listing failed at the pinned revision: {type(exc).__name__}")
-                        self.stats.retries += 1
-                        time.sleep(min(30, 2 ** attempt))
-            self._tree.update({p: v for p, v in found.items() if not p.startswith("prefix:")})
-            self._tree[key] = {"files": sorted(p for p in found if not p.startswith("prefix:"))}
-            self._save()
-        return list(self._tree[key]["files"])
+        with self._lock:
+            have = self._tree.get(key)
+            fresh = have is None or (self.authority == "live" and key not in self._rs.authenticated)
+        if fresh:
+            found = {p: v for p, v in self._list_prefix_live(key, prefix).items() if not p.startswith("prefix:")}
+            for p, v in found.items():
+                if not _well_formed_tree_entry(v):
+                    _refuse("BUILD_INPUT_HASH", "the pinned listing returned a malformed identity", [{"path": p}])
+            rec = {"files": sorted(found)}
+            with self._lock:
+                if have is not None and have != rec:
+                    _refuse("BUILD_CACHE_CORRUPT", "a retained prefix listing contradicts the pinned revision's listing; "
+                            "the cache is left as found", [{"prefix": key}])
+                for p, v in found.items():
+                    if p in self._tree and self._tree[p] != v:
+                        _refuse("BUILD_CACHE_CORRUPT", "a retained tree entry contradicts the pinned revision's "
+                                "listing; the cache is left as found", [{"path": p}])
+                    self._tree[p] = v
+                    self._rs.authenticated.add(p)
+                self._tree[key] = rec
+                self._rs.authenticated.add(key)
+                changed = have is None
+            if changed:
+                self._save()
+        with self._lock:
+            rec = self._tree[key]
+            files = rec.get("files") if isinstance(rec, dict) else None
+            if not isinstance(files, list) or not all(isinstance(p, str) and _well_formed_tree_entry(self._tree.get(p))
+                                                      for p in files):
+                _refuse("BUILD_CACHE_CORRUPT", "a retained prefix listing is malformed or incomplete; it is left as "
+                        "found", [{"prefix": key}])
+            return list(files)
 
     def _list(self, paths: list[str]) -> dict[str, dict]:
         if self._lister is not None:
@@ -330,44 +538,51 @@ class PinnedRepo:
         except OSError:
             return False
 
-    def _download(self, path: str, entry: dict, expected_sha256: str | None) -> dict:
-        tmpdir = self.cache / "tmp"
-        tmpdir.mkdir(parents=True, exist_ok=True)
-        tmp = tmpdir / (hashlib.sha256(f"{self.repo}@{self.revision}:{path}".encode()).hexdigest() + ".partial")
+    def _download(self, path: str, entry: dict, expected_sha256: str | None, register=None, doc_id: str | None = None) -> dict | None:
+        """Download, verify against the pinned tree and any manifest SHA-256, screen the verified actual SHA-256
+        against the register, then publish and index. Returns None (nothing published or indexed) when denied."""
+        tmp = self._tmp_path()
         last = None
-        for attempt in range(self.transfer.retries + 1):
-            if not self._free_disk_ok():
-                _refuse("BUILD_DISK_FLOOR", "free disk on the cache volume is below the configured floor; fetch paused")
-            sha, sha1, n = hashlib.sha256(), git_blob_sha1_init(entry["size"]), 0
-            try:
-                with open(tmp, "wb") as fh:
-                    for chunk in self._open(path):
-                        self._rate.take(len(chunk))
-                        fh.write(chunk)
-                        sha.update(chunk)
-                        sha1.update(chunk)
-                        n += len(chunk)
-                    fh.flush()
-                    os.fsync(fh.fileno())
-                break
-            except BuildRefused:
-                raise
-            except Exception as exc:   # timeouts, 5xx, resets: exponential backoff, give up after `retries`
-                last = exc
-                self.stats.retries += 1
-                tmp.unlink(missing_ok=True)
-                if attempt == self.transfer.retries:
-                    self.stats.log.append({"path": path, "status": "FAILED", "bytes": 0})
-                    _refuse("BUILD_FETCH_FAILED", f"download failed after {attempt + 1} attempts: {type(last).__name__}")
-                time.sleep(min(60, 2 ** attempt))
-        got = sha.hexdigest()
-        ok = n == entry["size"] and (got == entry["lfs_sha256"] if entry.get("lfs_sha256") else sha1.hexdigest() == entry["blob_id"])
-        if not ok or (expected_sha256 and got != expected_sha256):
+        try:
+            for attempt in range(self.transfer.retries + 1):
+                if not self._free_disk_ok():
+                    _refuse("BUILD_DISK_FLOOR", "free disk on the cache volume is below the configured floor; fetch paused")
+                sha, sha1, n = hashlib.sha256(), git_blob_sha1_init(entry["size"]), 0
+                try:
+                    with open(tmp, "wb") as fh:
+                        for chunk in self._open(path):
+                            self._rate.take(len(chunk))
+                            fh.write(chunk)
+                            sha.update(chunk)
+                            sha1.update(chunk)
+                            n += len(chunk)
+                        fh.flush()
+                        os.fsync(fh.fileno())
+                    break
+                except BuildRefused:
+                    raise
+                except Exception as exc:   # timeouts, 5xx, resets: exponential backoff, give up after `retries`
+                    last = exc
+                    self.stats.retries += 1
+                    tmp.unlink(missing_ok=True)
+                    if attempt == self.transfer.retries:
+                        with self._lock:
+                            self.stats.log.append({"path": path, "status": "FAILED", "bytes": 0})
+                        _refuse("BUILD_FETCH_FAILED", f"download failed after {attempt + 1} attempts: {type(last).__name__}")
+                    time.sleep(min(60, 2 ** attempt))
+            got = sha.hexdigest()
+            ok = n == entry["size"] and (got == entry["lfs_sha256"] if entry.get("lfs_sha256") else sha1.hexdigest() == entry["blob_id"])
+            if not ok or (expected_sha256 and got != expected_sha256):
+                with self._lock:
+                    self.stats.log.append({"path": path, "status": "HASH_MISMATCH", "bytes": n})
+                _refuse("BUILD_INPUT_HASH", "downloaded bytes do not match the pinned tree object or the manifest sha256",
+                        [{"path": path}])
+            if register is not None and register.is_restricted(sha256=got, doc_id=doc_id, path=path):
+                self._deny(got, register)   # screened before publication: never a shared object or index entry
+                return None
+            self._publish(tmp, got, n, path)
+        finally:
             tmp.unlink(missing_ok=True)
-            self.stats.log.append({"path": path, "status": "HASH_MISMATCH", "bytes": n})
-            _refuse("BUILD_INPUT_HASH", "downloaded bytes do not match the pinned tree object or the manifest sha256",
-                    [{"path": path}])
-        self._publish(tmp, got, n, path)
         with self._lock:   # indexed only after the object is published and re-verified
             self._index[path] = {"sha256": got, "bytes": n}
             self.stats.downloaded_files += 1
@@ -375,10 +590,55 @@ class PinnedRepo:
             self.stats.log.append({"path": path, "status": "OK", "bytes": n})
         return {"sha256": got, "bytes": n}
 
+    # ------------------------------------------------------------------ restricted content
+    def _deny(self, sha: str, register) -> None:
+        """Count a denial; when the register restricts the content itself (SHA-256), quarantine the object."""
+        with self._lock:
+            self.stats.restricted_skipped += 1
+        if register.is_restricted(sha256=sha):
+            try:
+                self.quarantine(sha)
+            except BuildRefused as exc:
+                if exc.code != "BUILD_CACHE_LOCKED":
+                    raise
+                with self._lock:   # delivery is denied regardless; the owning writer quarantines on its next screen
+                    self.stats.log.append({"path": None, "status": "QUARANTINE_PENDING", "bytes": 0})
+
+    def quarantine(self, sha: str) -> bool:
+        """Remove content `sha` from usable cache state without destroying it: the object (if present) is moved to
+        <cache>/quarantine/<sha> and every index alias of it, in every loaded (repository, revision) and every index
+        file of the cache, is dropped. Returns True when an object was moved. Needs writer ownership."""
+        claim_cache(self.cache)
+        moved = False
+        with self._cs.object_lock(sha), self._lock:   # lock order everywhere: object lock, then cache lock
+            src = self.cas_path(sha)
+            if src.exists():
+                qdir = self.cache / "quarantine"
+                qdir.mkdir(parents=True, exist_ok=True)
+                dst = qdir / sha
+                if dst.exists():
+                    dst = qdir / f"{sha}.{os.getpid()}-{next(_TMP_SEQ)}"
+                os.replace(src, dst)
+                moved = True
+                with open(qdir / "QUARANTINE.jsonl", "a", encoding="utf-8") as fh:
+                    fh.write(json.dumps({"object": dst.name, "reason": "RESTRICTED_SHA256",
+                                         "action": "moved out of usable cache state; awaiting authorised cleanup"}) + "\n")
+            index_dir = self.cache / "index"
+            files = {f for f in index_dir.rglob("*.json")} if index_dir.is_dir() else set()
+            loaded = {rs.index_file: rs for rs in self._cs.revs.values()}
+            for f in sorted(files | set(loaded)):
+                rs = loaded.get(f)
+                idx = rs.index if rs is not None else _load_json(f)
+                drop = [p for p, e in idx.items() if isinstance(e, dict) and e.get("sha256") == sha]
+                if drop:
+                    for p in drop:
+                        idx.pop(p, None)
+                    write_atomic(f, json.dumps(idx, sort_keys=True, indent=0).encode())
+        return moved
+
     # ------------------------------------------------------------------ CAS publication
     def _object_lock(self, sha: str) -> threading.Lock:
-        with self._lock:
-            return self._publish_locks.setdefault(sha, threading.Lock())
+        return self._cs.object_lock(sha)
 
     @staticmethod
     def _object_state(p: Path, size: int, sha: str) -> str:
@@ -396,12 +656,13 @@ class PinnedRepo:
         return "VALID" if h.hexdigest() == sha else "INVALID"
 
     def _publish(self, tmp: Path, sha: str, size: int, path: str) -> None:
-        """Publish verified bytes `tmp` as CAS object `sha`. Identical content fetched by several workers is published
-        once: publication is serialised per content hash, and a later publisher finds the object present and verifies
-        it instead of renaming. An existing object is accepted only at the exact size and SHA-256; one that differs is
-        left untouched as found and refuses (BUILD_CACHE_CORRUPT), never repaired. A rename or read failure refuses
-        (BUILD_CACHE_PUBLISH_FAILED) whatever the destination holds; no error is retried or treated as success. The
-        published object is re-verified before the caller indexes it. The temporary file is removed in every outcome."""
+        """Publish verified bytes `tmp` as CAS object `sha` (the only way an object enters the CAS). Serialised per
+        content hash across every instance on the cache; a later publisher finds the object present and verifies it
+        instead of renaming. An existing object is accepted only at the exact size and SHA-256; one that differs is left
+        untouched and refuses (BUILD_CACHE_CORRUPT), never repaired. A rename or read failure refuses
+        (BUILD_CACHE_PUBLISH_FAILED); no error is retried or treated as success. The object is re-verified before the
+        caller indexes it. The temporary file is removed in every outcome."""
+        claim_cache(self.cache)
         dst = self.cas_path(sha)
         try:
             with self._object_lock(sha):
@@ -426,6 +687,41 @@ class PinnedRepo:
         finally:
             tmp.unlink(missing_ok=True)
 
+    def publish_member(self, path: str, data: bytes, sha: str, register=None) -> bool:
+        """Place one authenticated archive member (receipt) in the CAS through the ordinary contract. The caller has
+        verified the canonical envelope and receipt list; this re-checks the member bytes against their listed SHA-256,
+        applies the register (path and actual SHA-256; a SHA match quarantines any existing object), accepts an existing
+        object only when it verifies (no write, no ownership needed), refuses a corrupt one (never rewritten) and
+        otherwise publishes under writer ownership (a non-owner refuses BUILD_CACHE_LOCKED before writing).
+        Returns False when the register denies the member."""
+        if hashlib.sha256(data).hexdigest() != sha:
+            _refuse("BUILD_INPUT_HASH", "an archive member does not hash to its authenticated receipt-list entry",
+                    [{"path": path}])
+        if register is not None and register.is_restricted(sha256=sha, path=path):
+            self._deny(sha, register)
+            return False
+        dst = self.cas_path(sha)
+        with self._object_lock(sha):
+            state = self._object_state(dst, len(data), sha)
+        if state == "VALID":
+            return True
+        if state == "INVALID":
+            _refuse("BUILD_CACHE_CORRUPT", "a content-addressed cache object does not match its size and sha256; it is "
+                    "left as found for inspection and the cache is not repaired automatically", [{"path": path}])
+        claim_cache(self.cache)
+        tmp = self._tmp_path()
+        try:
+            with open(tmp, "wb") as fh:
+                fh.write(data)
+                fh.flush()
+                os.fsync(fh.fileno())
+        except OSError as exc:
+            tmp.unlink(missing_ok=True)
+            _refuse("BUILD_CACHE_PUBLISH_FAILED", f"an archive member could not be staged: {type(exc).__name__}",
+                    [{"path": path}])
+        self._publish(tmp, sha, len(data), path)
+        return True
+
     def fetch(self, paths: list[str], *, expected_sha256: dict[str, str] | None = None, register=None,
               doc_ids: dict[str, str] | None = None) -> dict[str, dict]:
         """Fetch and verify `paths`. Returns {path: {sha256, bytes}} for every path fetched or reused; restricted paths
@@ -436,15 +732,34 @@ class PinnedRepo:
         t0 = time.perf_counter()
         out: dict[str, dict] = {}
         todo = []
+        wanted = []
         for p in sorted(set(paths)):
-            if register is not None and register.is_restricted(sha256=expected_sha256.get(p), doc_id=doc_ids.get(p), path=p):
-                self.stats.restricted_skipped += 1
+            exp = expected_sha256.get(p)
+            if exp is not None and not (isinstance(exp, str) and HEX64.match(exp)):
+                _refuse("BUILD_INPUT_HASH", "an authoritative sha256 for a requested path is malformed", [{"path": p}])
+            if register is not None and register.is_restricted(sha256=exp, doc_id=doc_ids.get(p), path=p):
+                with self._lock:
+                    self.stats.restricted_skipped += 1
+                if exp and register.is_restricted(sha256=exp):
+                    with self._lock:
+                        held = any(isinstance(e, dict) and e.get("sha256") == exp for e in self._index.values())
+                    if held or self.cas_path(exp).exists():
+                        self.quarantine(exp)
                 continue
-            c = self.cached(p)
-            if c is not None and (not expected_sha256.get(p) or c["sha256"] == expected_sha256[p]):
+            wanted.append(p)
+        with self._lock:
+            indexed = [p for p in wanted if p in self._index]
+        self._authenticate(indexed)
+        for p in wanted:
+            c = self.cached(p, expected_sha256.get(p))
+            if c is not None:
+                if register is not None and register.is_restricted(sha256=c["sha256"], doc_id=doc_ids.get(p), path=p):
+                    self._deny(c["sha256"], register)    # warm reuse is screened like a download
+                    continue
                 out[p] = c
-                self.stats.reused_files += 1
-                self.stats.reused_bytes += c["bytes"]
+                with self._lock:
+                    self.stats.reused_files += 1
+                    self.stats.reused_bytes += c["bytes"]
                 continue
             todo.append(p)
         if todo:
@@ -457,29 +772,29 @@ class PinnedRepo:
             for p in todo:
                 lfs = tree[p].get("lfs_sha256")
                 if register is not None and lfs and register.is_restricted(sha256=lfs, doc_id=doc_ids.get(p), path=p):
-                    self.stats.restricted_skipped += 1
+                    self._deny(lfs, register)   # counts; quarantines only on a SHA-256 restriction
                     continue
                 if lfs and expected_sha256.get(p) and lfs != expected_sha256[p]:
                     _refuse("BUILD_INPUT_HASH", "the pinned tree's LFS sha256 differs from the manifest sha256", [{"path": p}])
                 final.append(p)
             try:
                 with ThreadPoolExecutor(max_workers=max(1, self.transfer.max_workers)) as ex:
-                    results = list(ex.map(lambda p: (p, self._download(p, tree[p], expected_sha256.get(p))), final))
+                    results = list(ex.map(lambda p: (p, self._download(p, tree[p], expected_sha256.get(p), register,
+                                                                       doc_ids.get(p))), final))
             finally:
                 self._save()
             for p, r in results:
-                if register is not None and register.is_restricted(sha256=r["sha256"]):
-                    # defensive: a restricted hash that no listing or manifest revealed beforehand is purged at once
-                    self.cas_path(r["sha256"]).unlink(missing_ok=True)
-                    with self._lock:
-                        self._index.pop(p, None)
-                    self.stats.restricted_skipped += 1
-                    continue
-                out[p] = r
-            self._save()
+                if r is not None:
+                    out[p] = r
         self.stats.seconds += time.perf_counter() - t0
         return out
 
     def read(self, path: str) -> bytes:
-        e = self._index[path]
-        return self.cas_path(e["sha256"]).read_bytes()
+        """The verified bytes of an indexed path (re-verified here: the byte-consumption boundary)."""
+        with self._lock:
+            e = self._index[path]
+        data = self.cas_path(e["sha256"]).read_bytes()
+        if len(data) != e["bytes"] or hashlib.sha256(data).hexdigest() != e["sha256"]:
+            _refuse("BUILD_CACHE_CORRUPT", "a cached object no longer matches its index entry; it is left as found",
+                    [{"path": path}])
+        return data
