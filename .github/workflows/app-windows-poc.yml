@@ -399,7 +399,7 @@ jobs:
       - name: Importer dependencies, Release build, SYN site
         run: |
           python -m pip install --disable-pip-version-check -r app/importer/requirements.txt
-          python -m pip install --disable-pip-version-check "pymupdf==1.26.6"   # producer-side MIML gate PDF scan (R2-P4): the build venv's version
+          python -m pip install --disable-pip-version-check "pymupdf==1.26.6" "psutil==7.2.2"   # producer-side MIML gate PDF scan (R2-P4) and its resource guard: the build venv's versions
           dotnet build -c Release app/b1/Mimamsa.B1.slnx
           if ($LASTEXITCODE) { throw "build failed" }
           python -I app/b1/build/build_fixture_site.py --out "$env:RUNNER_TEMP\syn"
