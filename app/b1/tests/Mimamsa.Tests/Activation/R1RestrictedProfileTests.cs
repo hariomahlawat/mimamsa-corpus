@@ -230,6 +230,47 @@ public class R1RestrictedProfileTests
     }
 
     [Fact]
+    public void An_unservable_start_up_slot_does_not_use_up_the_one_change_at_the_host()
+    {
+        // Fable re-review N1: no slot installed at start-up; the participant's start-up load of the same key is exempt once
+        var loaded = new List<string>();
+        var host = new GenerationHost(id => { loaded.Add(id); if (id == "R1") throw new IOException("synthetic: model not servable"); return new GenerationSlot { Id = id }; })
+        { MaxLoadAttempts = 1, BudgetWait = TimeSpan.FromSeconds(1) };
+        host.ExemptStartupLoad("R1");
+        Assert.Throws<InvalidOperationException>(() => host.ExemptStartupLoad("R1"));   // once only
+        Assert.False(host.Prepare("R1"));             // start-up load fails again: exempt
+        Assert.Equal(0, host.LoadAttempts);
+        Assert.True(host.Prepare("R2"));              // the recovery activation remains possible
+        Assert.True(host.Switch("R2"));
+        Assert.Equal(1, host.LoadAttempts);
+        Assert.False(host.Prepare("R1"));             // the exemption is used: a further load is refused
+        Assert.False(host.Prepare("R3"));
+        Assert.Equal(["R1", "R2"], loaded);
+    }
+
+    [Fact]
+    public void A_roll_forward_open_without_prepare_is_the_one_change_and_then_further_heads_are_refused()
+    {
+        // Fable re-review N2: OPEN on a restricted participant with no OnPrepare (direct link) after another writer moved
+        // the head: the first change is allowed (reserved once, not twice); a later head is refused
+        using var site = FixtureSite.Simple("r1-open", "R1", "R2", "R3");
+        var p = Process(site, 1);
+        var other = Process(site, null);
+        using (var eng2 = Engine(site, other, "activator-2"))
+        {
+            eng2.Transition("KNOWLEDGE", "R2");
+            Assert.True(p.Open("TX-ROLL-1", "R2", site.Layout.ReadPointer("MODELS"), 0, eng2.Lease.Epoch));
+            Assert.Equal("R2", p.LoadedKnowledge);
+            Assert.Equal(1, p.LiveSwitches);
+            eng2.Transition("KNOWLEDGE", "R3");
+            Assert.False(p.Open("TX-ROLL-2", "R3", site.Layout.ReadPointer("MODELS"), 0, eng2.Lease.Epoch));
+            Assert.False(p.IsServing(out var why));
+            Assert.Equal("RESTART_REQUIRED", why);
+            Assert.Equal(1, p.LiveSwitches);
+        }
+    }
+
+    [Fact]
     public void The_unqualified_mode_keeps_the_existing_repeated_switching_behaviour()
     {
         using var site = FixtureSite.Simple("r1-unlimited", "R1", "R2", "R3");

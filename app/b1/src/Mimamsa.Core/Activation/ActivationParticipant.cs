@@ -181,12 +181,12 @@ public sealed class ActivationParticipant
     /// Pins currently held on one generation (the host releases a generation's services only at zero).
     public int PinsOf(string generation) { lock (_gate) return _pins.GetValueOrDefault(generation); }
 
-    bool LoadFromDisk()
+    bool LoadFromDisk(bool reserved = false)
     {
         var k = _site.Site.ReadPointer("KNOWLEDGE");
         var m = _site.Site.ReadPointer("MODELS");
         if (k is null) return false;   // MODELS may be null (2.1: no model installed)
-        if (!Reserve(k, m)) { LoadedKnowledge = null; LoadedModels = null; return false; }   // R1: fail closed
+        if (!reserved && !Reserve(k, m)) { LoadedKnowledge = null; LoadedModels = null; return false; }   // R1: fail closed
         if (OnSwap is not null && !OnSwap(k, m)) { LoadedKnowledge = null; LoadedModels = null; return false; }
         if (_attempt is { } at && at.K == k && at.M == m) _attemptLoaded = true;
         if (_lastLoaded is { } last && (last.K != k || last.M != m)) _liveSwitches++;
@@ -239,7 +239,8 @@ public sealed class ActivationParticipant
             if (_site.Site.ReadPointer("KNOWLEDGE") != knowledge || _site.Site.ReadPointer("MODELS") != models) return false;
             if (!Reserve(knowledge, models)) { LoadedKnowledge = null; LoadedModels = null; return false; }   // R1
             // Already prepared (the normal path, or no OnPrepare): switch now, atomically under the lock.
-            if (OnPrepare is null) return LoadFromDisk();
+            // (R1 re-review N2: the change was reserved just above for exactly this head; do not reserve it twice)
+            if (OnPrepare is null) return LoadFromDisk(reserved: true);
         }
         // Not necessarily resident (restart, recovery roll-forward, rollback to a released generation): load OUTSIDE
         // the lock. Meanwhile LoadedKnowledge differs from the head, so nothing is admitted (fail closed, 503).

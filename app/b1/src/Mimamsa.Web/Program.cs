@@ -579,7 +579,9 @@ if (activationConf)
     host.AttachTo(participant);
     // R1 (Fable review 2): the generation loaded above is this process's first generation even if LoadHead fails now
     // (models: the pair bound at start-up when semantic, else the MODELS pointer, which a lexical slot does not depend on)
-    participant.SeedStartupGeneration(generation.GenerationId, initialModels ?? actSite.ReadPointer("MODELS"));
+    var startupModels = initialModels ?? actSite.ReadPointer("MODELS");
+    participant.SeedStartupGeneration(generation.GenerationId, startupModels);
+    if (!initialServable) host.ExemptStartupLoad(host.KeyFor(generation.GenerationId, startupModels));   // R1 re-review N1
     participant.LoadHead();
     var channel = new Mimamsa.Core.Activation.ControlChannelServer(new Mimamsa.Core.Activation.ControlChannelOptions
     {
