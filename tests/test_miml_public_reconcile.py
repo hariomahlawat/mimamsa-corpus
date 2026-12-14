@@ -153,6 +153,65 @@ class Reconcile(unittest.TestCase):
         self.assertEqual(set(r["index_pins"]), {"disclosure_index", "fingerprints", "pin_file_sha256"})
         self.assertTrue(r["public_inventory_sha256"])
 
+    # ---- PROPOSAL (V3 successor 2026-12-14): corpus_inputs_sha256 beside the unchanged corpus_tree_sha256 ----
+    def _tree(self, rev):
+        return self.f.cache / "trees" / REPO_ID.replace("/", "--") / f"{rev}.json"
+
+    def _merge_listing(self, rev, extra: dict):
+        """What a build cache does when it lists another prefix of the same revision: the listing file grows."""
+        tp = self._tree(rev)
+        t = json.loads(tp.read_text(encoding="utf-8"))
+        t.update(extra)
+        tp.write_text(json.dumps(t), encoding="utf-8")
+
+    def test_inputs_digest_ignores_listing_entries_the_reconcile_does_not_depend_on(self):
+        r0 = self.f.reconcile(REV1)
+        self._merge_listing(REV1, {"legal_knowledge/preservation/x.bin": {"blob_id": "a" * 40, "lfs_sha256": None, "size": 1},
+                                   "data/raw/x/y.pdf": {"blob_id": None, "lfs_sha256": "b" * 64, "size": 9},
+                                   "data/meta_ocr/z.json": {"blob_id": "c" * 40, "lfs_sha256": None, "size": 3},
+                                   "data/text/sub/nested.txt": {"blob_id": "d" * 40, "lfs_sha256": None, "size": 4},
+                                   "prefix:legal_knowledge/": {"files": ["legal_knowledge/preservation/x.bin"]}})
+        r1 = self.f.reconcile(REV1)
+        self.assertEqual((r0["result"], r1["result"]), ("PASS", "PASS"))
+        self.assertNotEqual(r0["corpus_tree_sha256"], r1["corpus_tree_sha256"])   # the original digest is unchanged in kind
+        self.assertEqual(r0["corpus_inputs_sha256"], r1["corpus_inputs_sha256"])
+        self.assertEqual(r0["corpus_inputs_count"], 2 * 2 + 1)                    # 2 texts + 2 metas + 1 manifest
+
+    def test_inputs_digest_changes_with_every_entry_the_result_depends_on(self):
+        base = self.f.reconcile(REV1)["corpus_inputs_sha256"]
+        t = json.loads(self._tree(REV1).read_text(encoding="utf-8"))
+        text_p = next(p for p in t if p.startswith("data/text/"))
+        meta_p = next(p for p in t if p.startswith("data/meta/"))
+        for path, field, val in ((text_p, "blob_id", "e" * 40), (meta_p, "size", 1), ("data/manifest.csv", "lfs_sha256", "f" * 64)):
+            with self.subTest(path=path, field=field):
+                orig = json.loads(self._tree(REV1).read_text(encoding="utf-8"))
+                mod = json.loads(json.dumps(orig))
+                mod[path][field] = val
+                self._tree(REV1).write_text(json.dumps(mod), encoding="utf-8")
+                d, _n = R.corpus_inputs_sha256(R.Revision(self.f.cache, REV1, REPO_ID, []))
+                self._tree(REV1).write_text(json.dumps(orig), encoding="utf-8")
+                self.assertNotEqual(d, base)
+        # a metadata record dropped from the listing, an added corpus text and an added manifest each change it
+        for extra in ({"data/text/zz-new.txt": {"blob_id": "1" * 40, "lfs_sha256": None, "size": 2}},
+                      {"data/manifest_additions/x_manifest.csv": {"blob_id": "2" * 40, "lfs_sha256": None, "size": 2}}):
+            with self.subTest(extra=sorted(extra)):
+                orig = self._tree(REV1).read_text(encoding="utf-8")
+                self._merge_listing(REV1, extra)
+                d, _n = R.corpus_inputs_sha256(R.Revision(self.f.cache, REV1, REPO_ID, []))
+                self._tree(REV1).write_text(orig, encoding="utf-8")
+                self.assertNotEqual(d, base)
+        orig = json.loads(self._tree(REV1).read_text(encoding="utf-8"))
+        self._tree(REV1).write_text(json.dumps({k: v for k, v in orig.items() if k != meta_p}), encoding="utf-8")
+        d, _n = R.corpus_inputs_sha256(R.Revision(self.f.cache, REV1, REPO_ID, []))
+        self._tree(REV1).write_text(json.dumps(orig), encoding="utf-8")
+        self.assertNotEqual(d, base)
+
+    def test_inputs_digest_is_absent_when_the_tree_listing_is_missing(self):
+        self._tree(REV1).unlink()
+        r = self.f.reconcile(REV1)
+        self.assertEqual((r["result"], r["code"]), ("UNVERIFIED", "CORPUS_TREE_MISSING"))
+        self.assertNotIn("corpus_inputs_sha256", r)
+
     def test_addition_at_newer_revision_is_missing_until_rebuilt(self):
         """Today's case: admitted at a newer corpus revision than the pinned inventory -> missing -> FAIL."""
         self.f.add("aft-new-1", 3)

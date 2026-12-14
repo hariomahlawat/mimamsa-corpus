@@ -485,7 +485,8 @@ def s2_reconcile(spec: dict, binding: dict, cache: Path | None, work: Path, sid:
         _refuse(NOT_RECONCILED, msg, sid, issues + _refusal_details(rep))
     return {"record_kind": "kbuild_miml_reconcile", "binding_sha256": binding["binding_sha256"], "corpus_revision": revision,
             "corpus_repo": binding["corpus_repo"], "tool": tool, "tool_sha256": rep.get("tool_sha256"),
-            "corpus_tree_sha256": rep.get("corpus_tree_sha256"), "inventory_source": rep["inventory_source"],
+            "corpus_tree_sha256": rep.get("corpus_tree_sha256"),
+            "corpus_inputs_sha256": rep.get("corpus_inputs_sha256"), "inventory_source": rep["inventory_source"],
             "report_file": RECONCILE_FILE, "report_sha256": sha256_bytes(raw), "result": "PASS", "counts": rep["counts"]}
 
 
@@ -679,7 +680,7 @@ RECONCILE_NOT_FRESH = "BUILD_RECONCILE_NOT_FRESH"
 SIGNING_RECONCILE_FILE = "MIML_SIGNING_PUBLIC_RECONCILE.json"   # S8 output: the reconcile tool's report, as written
 SIGNING_RECONCILE_RECORD = "MIML_SIGNING_RECONCILE.json"       # S8 output: the consumer's accepted-PASS record
 _RECONCILE_SAME = ("record_kind", "binding_sha256", "corpus_repo", "corpus_revision", "tool", "tool_sha256",
-                   "corpus_tree_sha256", "inventory_source", "report_sha256", "result", "counts")
+                   "corpus_tree_sha256", "corpus_inputs_sha256", "inventory_source", "report_sha256", "result", "counts")
 
 
 def s2_record_issues(binding: dict, s2_record: dict, s2_report_sha256: str | None) -> list[dict]:
