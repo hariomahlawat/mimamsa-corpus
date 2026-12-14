@@ -29,7 +29,11 @@ class ParityError(AssertionError):
 # the G06 quarantine to the reference's own outcome (for the copies the streaming importer marked
 # C16_SERVED_TEXT_NOT_G06_BOUND) must give the streaming outcome exactly, in the ImportResult and in the site tree;
 # anything else still fails. Every application is recorded in APPLIED (tests assert it) with the copies it covered.
-G06_RULE = "c16-g06-expected-difference/1"
+# Version 2 (residual corrective, 2026-12-14): the expected site is DERIVED file by file from the reference (decision
+# index, materialised verdicts, resolved receipts, site accounting, records, derivative and receipt files, generation
+# file map and digests) and compared exactly; every derived change is mandatory, and a derivative or receipt file is
+# removable only when no surviving row still references it.
+G06_RULE = "c16-g06-expected-difference/2"
 G06_CODE = "C16_SERVED_TEXT_NOT_G06_BOUND"
 _NOT_SERVABLE = "C16_SUBJECT_NOT_SERVABLE"
 APPLIED: list[dict] = []
@@ -91,26 +95,34 @@ def _g06_result(a: dict, b: dict, q: set) -> list[str]:
     return out
 
 
+def _narrowed(x: dict, n: int):
+    """The C16 accounting source `x` after n of its served copies are quarantined (None if the counts are not integers):
+    n leave eligible and served and become quarantined, with n more SITE_QUARANTINED not-served reasons."""
+    if not all(isinstance(x.get(k), int) and not isinstance(x.get(k), bool) for k in ("eligible", "served", "quarantined")):
+        return None
+    reasons = dict(x.get("not_served_reasons") or {})
+    reasons["SITE_QUARANTINED"] = reasons.get("SITE_QUARANTINED", 0) + n
+    return dict(x, eligible=x["eligible"] - n, served=x["served"] - n, quarantined=x["quarantined"] + n,
+                not_served_reasons=reasons)
+
+
 def _g06_accounting(sa: list, sb: list, n: int) -> list[str]:
-    """Site accounting: only the C16 source narrows: n copies leave eligible and served and become quarantined
-    (not_served_reasons SITE_QUARANTINED); every other field and source is unchanged."""
+    """Site accounting: exactly one C16 source, which MUST be the reference narrowed by the n quarantined copies (an
+    unchanged C16 source is a failure, not a pass); every other source is unchanged."""
     if len(sa) != len(sb):
         return ["the accounting sources differ"]
+    if sum(1 for x in sa if isinstance(x, dict) and x.get("path") == "C16") != 1:
+        return ["the G06 rule needs exactly one C16 accounting source"]
     out = []
     for x, y in zip(sa, sb):
-        if x == y:
+        if not isinstance(x, dict) or x.get("path") != "C16":
+            if x != y:
+                out.append(f"accounting source {x.get('path') if isinstance(x, dict) else x!r} differs")
             continue
-        if x.get("path") != "C16":
-            out.append(f"accounting source {x.get('path')} differs")
-            continue
-        if not all(isinstance(x.get(k), int) for k in ("eligible", "served", "quarantined")):
+        want = _narrowed(x, n)
+        if want is None:
             out.append("the C16 accounting counts are not integers")
-            continue
-        want = dict(x, eligible=x["eligible"] - n, served=x["served"] - n, quarantined=x["quarantined"] + n)
-        reasons = dict(x.get("not_served_reasons") or {})
-        reasons["SITE_QUARANTINED"] = reasons.get("SITE_QUARANTINED", 0) + n
-        want["not_served_reasons"] = reasons
-        if y != want:
+        elif y != want:
             out.append("the C16 accounting is not the reference narrowed by the quarantined copies")
     return out
 
@@ -120,61 +132,218 @@ def _jsonl(b: bytes) -> list:
     return [json.loads(x) for x in b.splitlines() if x.strip()]
 
 
-def _g06_tree(ta: dict, tb: dict, q: set) -> list[str]:
+def _serializer(raw: bytes, kind: str):
+    """The serialisation that reproduces `raw` exactly from its parsed value (the importer's own style for that file),
+    or None. Used so that every rewritten file is compared BYTE FOR BYTE with its expected value."""
     import json
-    out = []
+    styles = ([lambda o: json.dumps(o, sort_keys=True, indent=1, ensure_ascii=False).encode("utf-8"),
+               lambda o: json.dumps(o, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8"),
+               lambda o: json.dumps(o, sort_keys=True, indent=2, ensure_ascii=False).encode("utf-8")]
+              if kind == "json" else
+              [lambda rows: b"".join(json.dumps(r, sort_keys=True, ensure_ascii=False).encode("utf-8") + b"\n" for r in rows),
+               lambda rows: b"".join(json.dumps(r, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+                                     + b"\n" for r in rows)])
+    try:
+        val = json.loads(raw) if kind == "json" else _jsonl(raw)
+    except ValueError:
+        return None
+    for f in styles:
+        for tail in (b"", b"\n"):
+            if f(val) + tail == raw:
+                return lambda o, f=f, tail=tail: f(o) + tail
+    return None
+
+
+def _g06_expected(ta: dict, q: set) -> tuple[dict, dict, str, list[str]]:
+    """The reference site with the G06 quarantine of copies `q` applied, derived file by file from the reference's
+    own content (independently of the streaming output). Returns (expected tree, expected generation.json, generation
+    prefix, problems). Expected values are bytes (compared exactly) or ("json"|"jsonl", parsed) (compared after
+    parsing). Every derived change is MANDATORY: a file the quarantine must change that the streaming site leaves
+    unchanged fails the comparison exactly like an unexpected change."""
+    import json
+    problems: list[str] = []
     docs = {d for d, _ in q}
-    if set(tb) - set(ta):
-        out.append(f"the streaming site has files the reference does not: {sorted(set(tb) - set(ta))[:5]}")
     gens = {k.split("/")[1] for k in ta if k.startswith("generations/") and k.count("/") >= 2}
     if len(gens) != 1:
-        return out + ["the G06 rule applies to a site with exactly one generation"]
+        return {}, {}, "", ["the G06 rule applies to a site with exactly one generation"]
     g = f"generations/{gens.pop()}/"
-    ref_res = json.loads(ta.get(g + "c16/resolved_receipts.json", b"[]"))
-    ref_res = ref_res.get("receipts", ref_res) if isinstance(ref_res, dict) else ref_res
-    q_receipts = {f"{g}registers/receipts/{r['receipt_sha256']}.json" for r in ref_res
-                  if isinstance(r, dict) and r.get("doc_id") in docs}
-    other_receipts = {f"{g}registers/receipts/{r['receipt_sha256']}.json" for r in ref_res
-                      if isinstance(r, dict) and r.get("doc_id") not in docs}
-    q_text = {f"{g}derived/{r['text_sha256']}.txt" for r in _jsonl(ta.get(g + "records/derived_text.jsonl", b""))
-              if r.get("doc_id") in docs and r.get("text_sha256")}
-    allowed = {"C16_DECISION_INDEX.json", g + "generation.json", g + "c16/resolved_receipts.json", g + "c16/verdicts.json",
-               g + "records/documents.jsonl", g + "records/derived_text.jsonl", g + "registers/source_accounting.site.json"}
-    removable = (q_receipts - other_receipts) | q_text
-    if removable and all(k in removable for k in ta if k.startswith(g + "registers/receipts/")):
-        removable.add(g + "registers/receipts")
-    for k in sorted(set(ta) | set(tb)):
-        if ta.get(k) == tb.get(k):
+
+    def load(k, kind="json"):
+        try:
+            return json.loads(ta[k]) if kind == "json" else _jsonl(ta[k])
+        except (KeyError, ValueError):
+            problems.append(f"{k} is missing or unreadable in the reference")
+            return None
+
+    def key(e):
+        return (e.get("doc_id"), e.get("sha256")) if isinstance(e, dict) else None
+
+    exp: dict = dict(ta)
+    # 1. decision index: each quarantined copy's site outcome goes ELIGIBLE -> QUARANTINED; nothing else changes
+    di = load("C16_DECISION_INDEX.json")
+    if di is not None:
+        hit = set()
+        for e in di.get("entries", []) if isinstance(di, dict) else []:
+            if key(e) in q:
+                hit.add(key(e))
+                if e.get("site_outcome") != "ELIGIBLE":
+                    problems.append(f"{e.get('doc_id')}: the reference decision is not ELIGIBLE")
+                e["site_outcome"] = "QUARANTINED"
+        if hit != q:
+            problems.append("the decision index does not name every quarantined copy")
+        exp["C16_DECISION_INDEX.json"] = ("json", di)
+    # 2. materialised verdicts: the same copy transition as the ImportResult; anchors and legacy unchanged
+    vd = load(g + "c16/verdicts.json")
+    if vd is not None:
+        hit = set()
+        for c in vd.get("copies", []) if isinstance(vd, dict) else []:
+            if key(c) in q:
+                hit.add(key(c))
+                if not (c.get("outcome") == "ELIGIBLE" and c.get("served") is True):
+                    problems.append(f"{c.get('doc_id')}: the reference verdict is not a served ELIGIBLE copy")
+                c.update(outcome="QUARANTINED", served=False, codes=sorted({*c.get("codes", []), G06_CODE, _NOT_SERVABLE}))
+        if hit != q:
+            problems.append("the materialised verdicts do not name every quarantined copy")
+        exp[g + "c16/verdicts.json"] = ("json", vd)
+    # 3. resolved receipts: the quarantined copies' receipts leave; a receipt file goes only when no surviving
+    #    resolved receipt still names it
+    rr = load(g + "c16/resolved_receipts.json")
+    removed: set[str] = set()
+    if rr is not None:
+        lst = rr.get("receipts", []) if isinstance(rr, dict) else rr
+        keep = [r for r in lst if key(r) not in q]
+        gone = [r for r in lst if key(r) in q]
+        live = {r.get("receipt_sha256") for r in keep if isinstance(r, dict)}
+        removed |= {f"{g}registers/receipts/{r.get('receipt_sha256')}.json" for r in gone
+                    if isinstance(r, dict) and r.get("receipt_sha256") not in live}
+        exp[g + "c16/resolved_receipts.json"] = ("json", dict(rr, receipts=keep) if isinstance(rr, dict) else keep)
+    # 4. site accounting: the single C16 source narrowed by n (mandatory); the declared accounting is unchanged
+    acc = load(g + "registers/source_accounting.site.json")
+    if acc is not None:
+        srcs = acc.get("sources") if isinstance(acc, dict) else None
+        c16 = [i for i, x in enumerate(srcs or []) if isinstance(x, dict) and x.get("path") == "C16"]
+        want = _narrowed(srcs[c16[0]], len(q)) if len(c16) == 1 else None
+        if want is None:
+            problems.append("the site accounting has no single C16 source with integer counts")
+        else:
+            srcs[c16[0]] = want
+        exp[g + "registers/source_accounting.site.json"] = ("json", acc)
+    # 5. records: the quarantined documents' rows leave; a derivative text file goes only when no surviving
+    #    derived-text row still references it (a shared derivative stays)
+    docs_rows = load(g + "records/documents.jsonl", "jsonl")
+    dt_rows = load(g + "records/derived_text.jsonl", "jsonl")
+    if docs_rows is not None:
+        exp[g + "records/documents.jsonl"] = ("jsonl", [r for r in docs_rows if r.get("doc_id") not in docs])
+    if dt_rows is not None:
+        exp[g + "records/derived_text.jsonl"] = ("jsonl", [r for r in dt_rows if r.get("doc_id") not in docs])
+        live_text = {r.get("text_sha256") for r in dt_rows if r.get("doc_id") not in docs}
+        removed |= {f"{g}derived/{r['text_sha256']}.txt" for r in dt_rows
+                    if r.get("doc_id") in docs and r.get("text_sha256") and r["text_sha256"] not in live_text}
+    for k in sorted(removed):
+        if k not in exp:
+            problems.append(f"{k} is named by a quarantined copy but absent from the reference")
+        exp.pop(k, None)
+    for d in (g + "registers/receipts", g + "derived"):   # a directory the removals empty goes too
+        if d in exp and not any(k.startswith(d + "/") for k in exp):
+            exp.pop(d)
+    # 6. generation.json: served copies minus q, denied plus q, codes plus n of each G06 code, file map without the
+    #    removed files (hashes checked against the streaming bytes), servable/item_document minus the documents
+    ga = load(g + "generation.json")
+    if ga is not None:
+        try:
+            c = ga["c16"]
+            c["served_copies"] = [t for t in c["served_copies"] if tuple(t) not in q]
+            c["denied"] = sorted([list(t) for t in {*map(tuple, c["denied"]), *q}])
+            codes = dict(c["codes"])
+            for code in (G06_CODE, _NOT_SERVABLE):
+                codes[code] = codes.get(code, 0) + len(q)
+            c["codes"] = codes
+            c["files"] = {k: v for k, v in c["files"].items() if g + k not in removed}
+            for sect in ("documents", "derived_text"):
+                ga["servable"][sect] = [x for x in ga["servable"][sect] if x.split("@", 1)[0] not in docs]
+                ga["item_document"][sect] = {k: v for k, v in ga["item_document"][sect].items()
+                                             if k.split("@", 1)[0] not in docs}
+        except (KeyError, TypeError, AttributeError):
+            problems.append("the reference generation.json lacks the C16, servable or item_document sections")
+    return exp, ga or {}, g, problems
+
+
+def _g06_digest(b: dict, tb: dict) -> list[str]:
+    """The ImportResult's site accounting digest must hash the streaming site's accounting file."""
+    import hashlib
+    got = ((b.get("c16") or {}).get("accounting_digests") or {}).get("site_sha256")
+    files = [v for k, v in tb.items() if k.endswith("/registers/source_accounting.site.json")]
+    if len(files) != 1 or got != hashlib.sha256(files[0]).hexdigest():
+        return ["ImportResult c16.accounting_digests.site_sha256 does not hash the streaming site accounting"]
+    return []
+
+
+def _g06_tree(ta: dict, tb: dict, q: set) -> list[str]:
+    """The streaming site must equal the expected site (`_g06_expected`) exactly: the same file set, and every file
+    equal byte for byte or, for the rewritten JSON files, as parsed values. generation.json is compared with its file
+    map and accounting digest checked against the streaming site's actual bytes."""
+    import hashlib
+    import json
+    exp, ga, g, out = _g06_expected(ta, q)
+    if not g:
+        return out
+    if set(exp) != set(tb):
+        out.append(f"the streaming site's file set is not the expected one: extra {sorted(set(tb) - set(exp))[:5]}, "
+                   f"missing {sorted(set(exp) - set(tb))[:5]}")
+    for k in sorted(set(exp) & set(tb)):
+        if k == g + "generation.json":
             continue
-        if k in tb and k not in allowed:
+        want = exp[k]
+        if isinstance(want, tuple):
+            ser = _serializer(ta[k], want[0])
+            if ser is None:
+                out.append(f"{k}: the reference serialisation is not recognised; no exact comparison is possible")
+            elif tb[k] != ser(want[1]):
+                out.append(f"{k} is not the reference with the G06 quarantine applied")
+        elif tb[k] != want:
             out.append(f"{k} differs")
-        elif k not in tb and k not in removable:
-            out.append(f"{k} is missing from the streaming site")
-    for name in ("documents", "derived_text"):
-        rel = g + f"records/{name}.jsonl"
-        if _jsonl(tb.get(rel, b"")) != [r for r in _jsonl(ta.get(rel, b"")) if r.get("doc_id") not in docs]:
-            out.append(f"{rel} is not the reference minus the quarantined copies")
     try:
-        ga, gb = json.loads(ta[g + "generation.json"]), json.loads(tb[g + "generation.json"])
-    except (KeyError, ValueError):
-        return out + ["generation.json is missing or unreadable"]
-    qs = [list(k) for k in sorted(q)]
-    if sorted(map(tuple, gb["c16"]["served_copies"])) != sorted(t for t in map(tuple, ga["c16"]["served_copies"]) if t not in q):
-        out.append("served_copies is not the reference minus the quarantined copies")
-    if sorted(map(tuple, gb["c16"]["denied"])) != sorted({*map(tuple, ga["c16"]["denied"]), *map(tuple, qs)}):
-        out.append("denied is not the reference plus the quarantined copies")
-    for sect in ("documents", "derived_text"):
-        if gb["servable"][sect] != [x for x in ga["servable"][sect] if x.split("@", 1)[0] not in docs]:
-            out.append(f"servable.{sect} is not the reference minus the quarantined copies")
-        if gb["item_document"][sect] != {k: v for k, v in ga["item_document"][sect].items() if k.split("@", 1)[0] not in docs}:
-            out.append(f"item_document.{sect} is not the reference minus the quarantined copies")
+        gb = json.loads(tb[g + "generation.json"])
+        files = gb["c16"]["files"]
+        site_acc = gb["c16"]["accounting"]["site_sha256"]
+    except (KeyError, ValueError, TypeError):
+        return out + ["the streaming generation.json is missing or unreadable"]
+    if set(files) != set(ga.get("c16", {}).get("files", {})):
+        out.append("generation.json c16.files does not name exactly the expected files")
+    for k, v in files.items():
+        if g + k not in tb or v != hashlib.sha256(tb[g + k]).hexdigest():
+            out.append(f"generation.json c16.files[{k}] does not hash the streaming file")
+    acc_file = tb.get(g + "registers/source_accounting.site.json")
+    if acc_file is None or site_acc != hashlib.sha256(acc_file).hexdigest():
+        out.append("generation.json c16.accounting.site_sha256 does not hash the streaming site accounting")
+    ga_cmp = json.loads(json.dumps(ga))
+    gb_cmp = json.loads(json.dumps(gb))
+    for x in (ga_cmp, gb_cmp):
+        x.get("c16", {}).pop("files", None)
+        x.get("c16", {}).get("accounting", {}).pop("site_sha256", None)
+        if isinstance(x.get("c16", {}).get("denied"), list):
+            x["c16"]["denied"] = sorted(map(list, x["c16"]["denied"]))
+    if ga_cmp != gb_cmp:
+        diff = sorted(k for k in set(ga_cmp) | set(gb_cmp) if ga_cmp.get(k) != gb_cmp.get(k))
+        sub = sorted(k for k in set(ga_cmp.get("c16", {})) | set(gb_cmp.get("c16", {}))
+                     if ga_cmp.get("c16", {}).get(k) != gb_cmp.get("c16", {}).get(k))
+        out.append(f"generation.json is not the reference with the G06 quarantine applied: {diff} c16 {sub}")
     held = json.dumps(gb.get("held_copies", gb.get("c16", {}).get("held", [])))
     if any(sha in held for _, sha in q):
         out.append("a quarantined copy appears on a held-copy surface")
-    rest_a = {k: v for k, v in ga.items() if k not in ("c16", "servable", "item_document")}
-    rest_b = {k: v for k, v in gb.items() if k not in ("c16", "servable", "item_document")}
-    if rest_a != rest_b:
-        out.append("generation.json differs outside the C16, servable and item_document sections")
+    # byte-exact: the expected generation.json, its file map and accounting digest filled from the streaming bytes
+    # (each of which is itself compared exactly above), serialised in the reference's own style
+    ser = _serializer(ta.get(g + "generation.json", b""), "json")
+    if ser is None:
+        out.append("generation.json: the reference serialisation is not recognised; no exact comparison is possible")
+    elif not out:
+        full = json.loads(json.dumps(ga))
+        full["c16"]["files"] = {k: hashlib.sha256(tb[g + k]).hexdigest() for k in full["c16"]["files"] if g + k in tb}
+        full["c16"]["accounting"]["site_sha256"] = hashlib.sha256(acc_file).hexdigest()
+        full["c16"]["denied"] = gb["c16"]["denied"] if sorted(map(list, gb["c16"]["denied"])) == full["c16"]["denied"] \
+            else full["c16"]["denied"]
+        if tb[g + "generation.json"] != ser(full):
+            out.append("generation.json is not byte-identical to the expected generation.json")
     return out
 
 
@@ -231,6 +400,7 @@ def checked(run_new, bundle, site, kw):
                     if t.get("SITE_OPERATION.lock") == b"":
                         del t["SITE_OPERATION.lock"]
                 problems = _g06_tree(ta, tb, q)
+                problems += _g06_digest(b, tb)
             if problems:
                 raise ParityError(f"{G06_RULE} does not explain the difference: {problems[:5]}")
             g06 = {"rule": G06_RULE, "copies": sorted(q)}
