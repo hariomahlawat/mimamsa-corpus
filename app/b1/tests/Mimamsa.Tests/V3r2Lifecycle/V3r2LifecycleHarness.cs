@@ -58,7 +58,8 @@ static class NativeVm
 
     const uint QueryInformation = 0x0400, MemCommit = 0x1000, MemReserve = 0x2000, MemPrivate = 0x20000, MemMapped = 0x40000, MemImage = 0x1000000;
 
-    public sealed record Breakdown(long PrivateCommit, long PrivateExec, long MappedCommit, long MappedExec, long ImageCommit, long Reserved, int PrivateRegions);
+    public sealed record Breakdown(long PrivateCommit, long PrivateExec, long MappedCommit, long MappedExec, long ImageCommit, long Reserved, int PrivateRegions,
+                                   long LargestPrivateSpan, long LargestPrivateCommit, long PrivateCommitOutsideLargest);
 
     public static Breakdown? Walk(int pid)
     {
@@ -70,9 +71,18 @@ static class NativeVm
             long priv = 0, exec = 0, mapped = 0, mappedExec = 0, image = 0, reserved = 0; int regions = 0;
             long addr = 0;
             var size = (UIntPtr)Marshal.SizeOf<Mbi>();
+            // V3A-16 diagnosis: committed and spanned bytes per private allocation (AllocationBase). The largest private
+            // reservation is the GC's region range (verified against eeheap on the corpus dumps), so commit inside it is
+            // GC-owned even where GCMemoryInfo.TotalCommittedBytes does not count it (bookkeeping, regions awaiting decommit)
+            var perAlloc = new Dictionary<long, (long Commit, long Span)>();
             while (VirtualQueryEx(h, (IntPtr)addr, out var m, size) != UIntPtr.Zero)
             {
                 long len = (long)m.RegionSize;
+                if (m.Type == MemPrivate && (m.State == MemCommit || m.State == MemReserve))
+                {
+                    perAlloc.TryGetValue((long)m.AllocationBase, out var pa);
+                    perAlloc[(long)m.AllocationBase] = (pa.Commit + (m.State == MemCommit ? len : 0), pa.Span + len);
+                }
                 if (m.State == MemCommit)
                 {
                     switch (m.Type)
@@ -94,7 +104,8 @@ static class NativeVm
                 if (len <= 0 || next <= addr) break;
                 addr = next;
             }
-            return new Breakdown(priv, exec, mapped, mappedExec, image, reserved, regions);
+            var largest = perAlloc.Count == 0 ? default : perAlloc.Values.MaxBy(v => v.Span);
+            return new Breakdown(priv, exec, mapped, mappedExec, image, reserved, regions, largest.Span, largest.Commit, priv - largest.Commit);
         }
         finally { CloseHandle(h); }
     }
@@ -294,6 +305,9 @@ public class V3r2LifecycleHarness(ITestOutputHelper output)
         {
             s["vm_private_commit_mb"] = Mb(vm.PrivateCommit); s["vm_private_exec_mb"] = Mb(vm.PrivateExec); s["vm_mapped_commit_mb"] = Mb(vm.MappedCommit); s["vm_mapped_exec_mb"] = Mb(vm.MappedExec);
             s["vm_image_commit_mb"] = Mb(vm.ImageCommit); s["vm_reserved_mb"] = Mb(vm.Reserved); s["vm_private_regions"] = vm.PrivateRegions;
+            // diagnosis only (no limit, no verdict input): GC-reservation commit and private commit outside it
+            s["vm_gc_reservation_span_mb"] = Mb(vm.LargestPrivateSpan); s["vm_gc_reservation_commit_mb"] = Mb(vm.LargestPrivateCommit);
+            s["vm_private_commit_outside_gc_mb"] = Mb(vm.PrivateCommitOutsideLargest);
         }
         s["gc_heap_size_mb"] = Num(d["gc_heap_size_mb"]); s["gc_committed_mb"] = Num(d["gc_committed_mb"]);
         s["gc_fragmented_mb"] = Num(d["gc_fragmented_mb"]); s["managed_heap_mb"] = Num(d["managed_heap_mb"]);
