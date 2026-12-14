@@ -239,14 +239,14 @@ def fetch_sources(plan: dict, *, cache_root: Path, register, transfer, stats=Non
     files.update(cr.fetch(raw_paths, expected_sha256=expect, register=register, doc_ids=ids))
     files.update(cr.fetch(text_paths, register=register, doc_ids=ids))
     files.update(cr.fetch([x["path"] for x in c.get("research", [])], register=register))
-    recon, recon_restricted, recon_listing = fetch_reconcile_inputs(cr, c, register, stats)
+    recon, recon_restricted, recon_listing, recon_deps = fetch_reconcile_inputs(cr, c, register, stats)
     for v in plan.get("v7") or []:
         vr = repo(v["repo"], v["revision"])
         paths = {f"{v['namespace']}/{f}": v["expected_sha256"][f] for f in v["files"]}
         got.setdefault((v["repo"], v["revision"]), {}).update(vr.fetch(sorted(paths), expected_sha256=paths, register=register))
     return {"hf": got, "repos": repos, "restricted_skipped": stats.restricted_skipped - restricted_at_start - recon_restricted,
             "dropped": dropped, "stats": stats, "reconcile_inputs": recon, "reconcile_restricted_skipped": recon_restricted,
-            "reconcile_listing_sha256": recon_listing}
+            "reconcile_listing_sha256": recon_listing, "reconcile_dependencies": recon_deps}
 
 
 def reconcile_listing_sha256(listing: dict) -> str:
@@ -259,21 +259,41 @@ def reconcile_listing_sha256(listing: dict) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def fetch_reconcile_inputs(cr, c: dict, register, stats) -> tuple[dict[str, dict], int, str | None]:
+def reconcile_dependency_paths(listing: dict) -> list[str]:
+    """The reconciliation's complete dependency set: every RECONCILE_PATH the reconcile prefixes list, plus the base
+    admission manifest (whose absence is itself a dependency). The reconcile tool derives the same set from the bound
+    prefix records (miml_public_reconcile.dependency_paths)."""
+    return sorted({p for files in listing.values() for p in files if RECONCILE_PATH.fullmatch(p)} | {"data/manifest.csv"})
+
+
+def reconcile_dependency_sha256(entries: dict, paths: list[str]) -> str:
+    """Canonical digest of the authenticated identities of the dependency set: [path, blob_id, lfs_sha256, size] per
+    listed path and [path, null] for a legitimately absent one (the tool's dependency_sha256 is the same function).
+    Binds what each dependency IS, not only which paths exist (review of 71f3480c: a consistent substitution of an
+    already-listed identity kept the listing digest)."""
+    rows = [[p, None] if p not in entries else
+            [p, entries[p].get("blob_id"), entries[p].get("lfs_sha256"), entries[p].get("size")] for p in sorted(paths)]
+    return hashlib.sha256(json.dumps(rows, ensure_ascii=True, separators=(",", ":")).encode("ascii")).hexdigest()
+
+
+def fetch_reconcile_inputs(cr, c: dict, register, stats) -> tuple[dict[str, dict], int, str | None, dict | None]:
     """R2 G4: every reconcile input at the canonical revision (RECONCILE_PREFIXES listed at the pinned revision, kept
     to RECONCILE_PATH), fetched read-only and verified against the pinned tree like every S1 input; restricted items
     skipped before download (by doc_id and path; counted separately). Returned apart from the selection's files, so they
     never reach the conversion, the release selection or the bundle. Empty when the plan names none."""
     ri = c.get("reconcile_inputs")
     if not ri:
-        return {}, 0, None
+        return {}, 0, None, None
     listing = {pre: sorted(cr.list_prefix(pre)) for pre in ri["prefixes"]}
-    paths = sorted({p for pre in ri["prefixes"] for p in listing[pre] if RECONCILE_PATH.fullmatch(p)}
-                   | {"data/manifest.csv"})   # the base admission manifest (also a pinned plan manifest)
+    paths = reconcile_dependency_paths(listing)   # incl. the base admission manifest (also a pinned plan manifest)
+    # the live-authenticated identities of every dependency, restricted ones included (identity metadata only; their
+    # bytes are never requested), recorded before any byte is fetched
+    entries = cr.tree(paths)
+    deps = {"sha256": reconcile_dependency_sha256(entries, paths), "count": len(paths)}
     ids = {p: p.rsplit("/", 1)[-1].rsplit(".", 1)[0] for p in paths if p.startswith(("data/text/", "data/meta/"))}
     before = stats.restricted_skipped
     got = cr.fetch(paths, register=register, doc_ids=ids)
-    return got, stats.restricted_skipped - before, reconcile_listing_sha256(listing)
+    return got, stats.restricted_skipped - before, reconcile_listing_sha256(listing), deps
 
 
 # ===================================================================================== S2 conversion

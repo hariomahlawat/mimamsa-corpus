@@ -57,6 +57,11 @@ record does not name is UNVERIFIED (``CORPUS_TREE_UNLISTED``), and a named file 
 (``CORPUS_TREE_INCOMPLETE``); legitimate absence is absence from the authenticated record. ``corpus_listing_sha256``
 hashes the canonical listing (``listing_sha256``); it is null when any prefix record is missing (an unbound listing),
 and the build's consumer accepts a PASS only when it equals the listing its own S1 authenticated live.
+The listing binds which paths exist, not what they are: ``corpus_dependency_sha256`` (``dependency_sha256``) hashes the
+identities ``[path, blob_id, lfs_sha256, size]`` (``[path, null]`` when legitimately absent) of the complete dependency
+set (``dependency_paths``: every reconcile path the bound records name plus ``data/manifest.csv``); the consumer requires
+equality with the identities S1 listed live, so a consistent local substitution of a listed identity refuses (review of
+71f3480c). Blob reads are still verified against those identities.
 
 PASS (exit 0) only when missing, stale, obsolete, restricted_in_inventory and unresolved are all empty.
 FAIL (exit 1) otherwise, or when the two indexes record different inventories or verification finds a restricted
@@ -186,6 +191,27 @@ def well_formed_entry(ent) -> bool:
     return blob is not None or lfs is not None
 
 
+RECONCILE_PATH_RE = re.compile(r"data/(?:text/[^/]+\.txt|meta/[^/]+\.json|manifest\.csv|manifest_additions/[^/]+_manifest\.csv)")
+
+
+def dependency_paths(rev: "Revision") -> list[str]:
+    """The reconciliation's complete dependency set under the bound listing: every reconcile path the prefix records
+    name, plus the base admission manifest (the build derives the same set: kbuild real_corpus.reconcile_dependency_paths)."""
+    return sorted({p for files in rev.listing.values() for p in files if RECONCILE_PATH_RE.fullmatch(p)} | {"data/manifest.csv"})
+
+
+def dependency_sha256(rev: "Revision") -> tuple[str, int]:
+    """Digest of the identities [path, blob_id, lfs_sha256, size] (or [path, null] when legitimately absent) of the
+    complete dependency set; equality with S1's live-authenticated value binds what each dependency is (the build:
+    real_corpus.reconcile_dependency_sha256). Malformed identities are UNVERIFIED before any digest (rev.entry)."""
+    paths = dependency_paths(rev)
+    rows = []
+    for p in paths:
+        ent = rev.entry(p)
+        rows.append([p, None] if ent is None else [p, ent.get("blob_id"), ent.get("lfs_sha256"), ent.get("size")])
+    return hashlib.sha256(json.dumps(rows, ensure_ascii=True, separators=(",", ":")).encode("ascii")).hexdigest(), len(paths)
+
+
 def listing_sha256(listing: dict) -> str:
     """Canonical digest of the reconcile prefix listings {prefix: [paths]} (the build computes the same value from its
     live listing at S1: kbuild real_corpus.reconcile_listing_sha256)."""
@@ -243,6 +269,7 @@ def reconcile(*, revision: str, repo: Path, cache: Path, extra: list[Path], stor
         out["corpus_tree_sha256"] = hashlib.sha256(rev.tree_bytes).hexdigest()
         out["corpus_inputs_sha256"], out["corpus_inputs_count"] = corpus_inputs_sha256(rev)
         out["corpus_listing_sha256"] = listing_sha256(rev.listing) if rev.listing_bound else None
+        out["corpus_dependency_sha256"], out["corpus_dependency_count"] = dependency_sha256(rev) if rev.listing_bound else (None, None)
         if candidate_tsv:
             try:
                 inputs, _ = P.public_inputs((), Path(candidate_tsv), roots or {}, basis["restricted"])

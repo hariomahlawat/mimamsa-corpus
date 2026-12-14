@@ -110,26 +110,31 @@ def _real_bind(rev: str, spec: dict | None = None) -> dict:
     return miml.s0_bind(spec or load_spec(), {"canonical": {"repo": C4T.REPO_ID, "revision": rev}})
 
 
-def _s1_listed(f, rev: str) -> str | None:
+def _s1_listed(f, rev: str, deps: bool = False):
     """Stand-in for S1 on C4's fixture cache: record the reconcile prefix listings of the revision as S1's live
     list_prefix does (prefix records naming exactly the tree's paths) and return the digest S1 records in INVENTORY
     (integrity boundary closure 2: S2 accepts a reconciliation only over S1's authenticated listing)."""
     from mimamsa_kbuild import real_corpus
     tf = f.cache / "trees" / C4T.REPO_ID.replace("/", "--") / f"{rev}.json"
     if not tf.is_file():   # nothing cached for the revision: S1 recorded no listing
-        return None
+        return (None, None) if deps else None
     tree = {k: v for k, v in json.loads(tf.read_text(encoding="utf-8")).items() if not k.startswith("prefix:")}
     listing = {pfx: sorted(p for p in tree if p.startswith(pfx)) for pfx in real_corpus.RECONCILE_PREFIXES}
     tree.update({f"prefix:{pfx}": {"files": files} for pfx, files in listing.items()})
     tf.write_text(json.dumps(tree), encoding="utf-8")
-    return real_corpus.reconcile_listing_sha256(listing)
+    lsha = real_corpus.reconcile_listing_sha256(listing)
+    if not deps:
+        return lsha
+    paths = real_corpus.reconcile_dependency_paths(listing)
+    return lsha, real_corpus.reconcile_dependency_sha256(tree, paths)
 
 
 def _real_s2(tmp_path, f, rev: str) -> dict:
     work = tmp_path / "S2.work"
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True)
-    return miml.s2_reconcile(load_spec(), _real_bind(rev), f.cache, work, "S2", s1_listing_sha256=_s1_listed(f, rev))
+    lsha, dsha = _s1_listed(f, rev, deps=True)
+    return miml.s2_reconcile(load_spec(), _real_bind(rev), f.cache, work, "S2", s1_listing_sha256=lsha, s1_dependency_sha256=dsha)
 
 
 def _real_refusal(tmp_path, f, rev: str) -> BuildRefused:
@@ -502,7 +507,8 @@ def test_g5_real_revision_without_overrides_records_committed(tmp_path, real):
     assert b["corpus_source"] == "REAL_PINNED" and b["eligibility_module"]["source"] == "COMMITTED"
     work = tmp_path / "S2.work"
     work.mkdir(parents=True)
-    rec = miml.s2_reconcile(load_spec(), b, real.cache, work, "S2", s1_listing_sha256=_s1_listed(real, C4T.REV1))
+    lsha, dsha = _s1_listed(real, C4T.REV1, deps=True)
+    rec = miml.s2_reconcile(load_spec(), b, real.cache, work, "S2", s1_listing_sha256=lsha, s1_dependency_sha256=dsha)
     assert rec["tool"]["source"] == "COMMITTED"
 
 
@@ -560,14 +566,93 @@ def test_g4_a_missing_reconcile_input_still_refuses_at_s2(tmp_path, real):
 def test_closure_real_s2_refuses_without_or_against_the_s1_listing(tmp_path, real):
     """Integrity boundary closure 2: the reconciliation's dependency set (including legitimate absence) is bound to
     the listing S1 authenticated live. No S1 listing, or a different one, refuses before the PASS is accepted."""
-    good = _s1_listed(real, C4T.REV1)
-    for s1, code in ((None, "RECONCILE_LISTING_UNBOUND"), ("0" * 64, "RECONCILE_LISTING_MISMATCH")):
+    good, deps = _s1_listed(real, C4T.REV1, deps=True)
+    for s1, d1, code in ((None, deps, "RECONCILE_LISTING_UNBOUND"), ("0" * 64, deps, "RECONCILE_LISTING_MISMATCH"),
+                         (good, None, "RECONCILE_DEPENDENCIES_UNBOUND"), (good, "0" * 64, "RECONCILE_DEPENDENCIES_MISMATCH")):
         work = tmp_path / f"S2-{code}"
         work.mkdir()
         with pytest.raises(BuildRefused) as e:
-            miml.s2_reconcile(load_spec(), _real_bind(C4T.REV1), real.cache, work, "S2", s1_listing_sha256=s1)
+            miml.s2_reconcile(load_spec(), _real_bind(C4T.REV1), real.cache, work, "S2", s1_listing_sha256=s1,
+                              s1_dependency_sha256=d1)
         assert e.value.code == miml.NOT_RECONCILED and any(d.get("code") == code for d in e.value.details), code
     work = tmp_path / "S2-ok"
     work.mkdir()
-    rec = miml.s2_reconcile(load_spec(), _real_bind(C4T.REV1), real.cache, work, "S2", s1_listing_sha256=good)
-    assert rec["result"] == "PASS" and rec["corpus_listing_sha256"] == good
+    rec = miml.s2_reconcile(load_spec(), _real_bind(C4T.REV1), real.cache, work, "S2", s1_listing_sha256=good,
+                            s1_dependency_sha256=deps)
+    assert rec["result"] == "PASS" and rec["corpus_listing_sha256"] == good and rec["corpus_dependency_sha256"] == deps
+
+
+
+def _substitute(f, rev: str, target: str, forged: bytes) -> None:
+    """Rewrite one listed dependency consistently (tree entry, index entry, CAS object): the tool's byte verification
+    passes and the prefix listing is unchanged."""
+    key = C4T.REPO_ID.replace("/", "--")
+    tf, xf = (f.cache / sub / key / f"{rev}.json" for sub in ("trees", "index"))
+    tree, idx = json.loads(tf.read_text(encoding="utf-8")), json.loads(xf.read_text(encoding="utf-8"))
+    h = hashlib.sha256(forged).hexdigest()
+    tree[target] = {"blob_id": C4T.R.git_blob_id(forged), "lfs_sha256": None, "size": len(forged)}
+    idx[target] = {"bytes": len(forged), "sha256": h}
+    (f.cache / "cas" / h[:2]).mkdir(parents=True, exist_ok=True)
+    (f.cache / "cas" / h[:2] / h).write_bytes(forged)
+    tf.write_text(json.dumps(tree), encoding="utf-8")
+    xf.write_text(json.dumps(idx), encoding="utf-8")
+
+
+def _cas(f, rev: str, path: str) -> bytes:
+    idx = json.loads((f.cache / "index" / C4T.REPO_ID.replace("/", "--") / f"{rev}.json").read_text(encoding="utf-8"))
+    return (f.cache / "cas" / idx[path]["sha256"][:2] / idx[path]["sha256"]).read_bytes()
+
+
+def test_closure_substituted_identity_that_turns_fail_into_pass_refuses(tmp_path, real):
+    """Review of 71f3480c, the decisive case. The inventory is pinned at REV1; REV2 admits a new eligible document, so
+    the AUTHENTIC REV2 reconciles FAIL (missing). After S1 authenticated REV2, the new document's metadata identity is
+    substituted consistently with a copy carrying an access marking: C4's committed tool verifies the substituted bytes,
+    finds the document ineligible and reconciles PASS with the unchanged listing digest. 71f3480c accepted that PASS;
+    now S2 refuses RECONCILE_DEPENDENCIES_MISMATCH."""
+    real.add("aft-new-1", 3)
+    real.publish(C4T.REV2)
+    good, deps = _s1_listed(real, C4T.REV2, deps=True)
+    work = tmp_path / "S2-authentic"
+    work.mkdir()
+    with pytest.raises(BuildRefused) as e:
+        miml.s2_reconcile(load_spec(), _real_bind(C4T.REV2), real.cache, work, "S2", s1_listing_sha256=good, s1_dependency_sha256=deps)
+    assert e.value.message.startswith("FAIL") and _ids(e.value, "RECONCILE_MISSING") == ["aft-new-1"]   # authentic: FAIL
+    meta = "data/meta/aft-new-1.json"
+    _substitute(real, C4T.REV2, meta, json.dumps(dict(json.loads(_cas(real, C4T.REV2, meta)), access_marking="For Official Use Only")).encode())
+    work = tmp_path / "S2-substituted"
+    work.mkdir()
+    with pytest.raises(BuildRefused) as e:
+        miml.s2_reconcile(load_spec(), _real_bind(C4T.REV2), real.cache, work, "S2", s1_listing_sha256=good, s1_dependency_sha256=deps)
+    rep = json.loads((work / miml.RECONCILE_FILE).read_text(encoding="utf-8"))
+    assert rep["result"] == "PASS" and rep["ineligible"] == {"access_marking": ["aft-new-1"]}   # the tool was influenced
+    assert rep["corpus_listing_sha256"] == good and rep["corpus_dependency_sha256"] != deps       # listing preserved
+    codes = [d.get("code") for d in e.value.details]
+    assert e.value.code == miml.NOT_RECONCILED and codes[0] == "RECONCILE_DEPENDENCIES_MISMATCH"
+    # the same report against the pre-closure consumer check alone (listing only) would have been accepted
+    assert miml.listing_issues(rep, {"corpus_source": "REAL_PINNED"}, good) == []
+
+
+@pytest.mark.parametrize("target", ["data/meta/act-a.json", "data/text/act-b.txt", "data/manifest.csv"])
+def test_closure_listed_identity_substituted_after_s1_never_passes(tmp_path, real, target):
+    """Every kind of listed dependency (metadata, text, admission manifest), substituted consistently after S1, is
+    refused, by the tool (changed eligibility or fingerprints) or by the identity binding, never accepted; the listing
+    digest is unchanged throughout. Positive control: the unsubstituted cache passes with the same S1 values."""
+    good, deps = _s1_listed(real, C4T.REV1, deps=True)
+    work = tmp_path / "S2-ok"
+    work.mkdir()
+    assert miml.s2_reconcile(load_spec(), _real_bind(C4T.REV1), real.cache, work, "S2", s1_listing_sha256=good,
+                             s1_dependency_sha256=deps)["result"] == "PASS"
+    old = _cas(real, C4T.REV1, target)
+    forged = json.dumps(dict(json.loads(old), access_marking="SYNTHETIC SUBSTITUTE")).encode() if target.endswith(".json") else old + b"\n"
+    _substitute(real, C4T.REV1, target, forged)
+    work = tmp_path / "S2-sub"
+    work.mkdir()
+    with pytest.raises(BuildRefused) as e:
+        miml.s2_reconcile(load_spec(), _real_bind(C4T.REV1), real.cache, work, "S2", s1_listing_sha256=good,
+                          s1_dependency_sha256=deps)
+    rep = json.loads((work / miml.RECONCILE_FILE).read_text(encoding="utf-8"))
+    codes = {d.get("code") for d in e.value.details}
+    assert e.value.code == miml.NOT_RECONCILED and rep.get("corpus_listing_sha256") in (good, None)
+    assert "RECONCILE_LISTING_MISMATCH" not in codes
+    if rep["result"] == "PASS":
+        assert "RECONCILE_DEPENDENCIES_MISMATCH" in codes

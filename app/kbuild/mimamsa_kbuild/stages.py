@@ -287,6 +287,8 @@ def _real_sources(ctx: BuildContext, plan: dict, *, offline: bool) -> tuple[list
             "repo": c["repo"], "revision": c["revision"], "prefixes": list(c["reconcile_inputs"]["prefixes"]),
             "purpose": c["reconcile_inputs"]["purpose"], "restricted_skipped_before_download": got["reconcile_restricted_skipped"],
             "listing_sha256": got["reconcile_listing_sha256"],
+            "dependency_sha256": got["reconcile_dependencies"]["sha256"],
+            "dependency_count": got["reconcile_dependencies"]["count"],
             "files": [{"path": p, "sha256": e["sha256"], "bytes": e["bytes"]} for p, e in sorted(got["reconcile_inputs"].items())]}
     return hf_out, listing, blobs, layout
 
@@ -412,13 +414,28 @@ REDERIVED = "data/derived_text.jsonl"  # S3: derived-text records after any [[pa
 REGISTER_RECHECK_SECONDS = 0.5   # the active register is re-hashed at least this often, and on any file change
 
 
+def active_register_path() -> Path:
+    """The active restricted-material register file (a seam for tests; never the staged copy)."""
+    return INPUT_REPO / LOCAL_INPUTS[0][1]
+
+
 class RegisterBinding:
     """The active restricted-material register, bound to the register S1 staged under (integrity boundary closure,
-    2026-12-14). check() is called at EVERY staged read, around every stage S2-S9 and immediately before every
-    signature: it re-reads and re-hashes the active register whenever its file identity (path, mtime, size, inode)
-    changes and at least every REGISTER_RECHECK_SECONDS, and refuses BUILD_REGISTER_STALE once the active register is
-    not the staged one. An instance constructed before a transition therefore refuses after it; it never keeps
-    serving under the register it loaded."""
+    2026-12-14). refuses BUILD_REGISTER_STALE once the active register is not the staged one; an instance constructed
+    before a transition therefore refuses after it and never keeps serving under the register it loaded.
+
+    Two strengths, stated exactly (this is freshness checking, not an atomic transaction):
+    - check(force=True) re-reads and re-hashes the register file every time. It is used at the BOUNDARIES: when every
+      stage S2-S9 starts and again when it ends (before the engine publishes its output), and immediately before every
+      signature (S5 copies, the S8 release signature, the S9 scratch signature). Each such check observes the staged
+      register at the instant it runs.
+    - check() at a staged read re-hashes whenever the file identity (path, mtime_ns, size, inode) changes and at least
+      every REGISTER_RECHECK_SECONDS; a change that preserves the identity can go unseen by READS for up to that
+      interval, never by a boundary check.
+    Not guaranteed: nothing holds the register file still between checks. A transition that is reverted between two
+    checks (A -> B -> A) is not observed; the residual window between the last boundary check and the signature call
+    is a few statements with no I/O on staged inputs. The register file is a committed repository input whose change is
+    an owner action; these checks detect such a change at every boundary, they do not lock it."""
 
     def __init__(self, staged_sha256: str, stage: str | None = None):
         self.staged, self.stage = staged_sha256, stage
@@ -426,8 +443,8 @@ class RegisterBinding:
         self._stamp, self._at, self._register = None, 0.0, None
         self.check()
 
-    def check(self):
-        p = INPUT_REPO / LOCAL_INPUTS[0][1]
+    def check(self, force: bool = False):
+        p = active_register_path()
         try:
             st = p.stat()
         except OSError:
@@ -436,7 +453,7 @@ class RegisterBinding:
         stamp = (str(p), st.st_mtime_ns, st.st_size, st.st_ino)
         now = time.monotonic()
         with self._lock:
-            if stamp == self._stamp and now - self._at < REGISTER_RECHECK_SECONDS:
+            if not force and stamp == self._stamp and now - self._at < REGISTER_RECHECK_SECONDS:
                 return self._register
             try:
                 active = p.read_bytes()
@@ -459,8 +476,9 @@ def staged_register_sha256(ctx: BuildContext) -> str:
 
 
 def require_staged_register(ctx: BuildContext, stage: str):
-    """The transaction check: the active register is still the one S1 staged under (refuses BUILD_REGISTER_STALE)."""
-    return RegisterBinding(staged_register_sha256(ctx), stage).check()
+    """The boundary check: the active register, re-read and re-hashed now, is still the one S1 staged under (refuses
+    BUILD_REGISTER_STALE)."""
+    return RegisterBinding(staged_register_sha256(ctx), stage).check(force=True)
 
 
 def _register_bound(sid: str, name: str):
@@ -716,11 +734,19 @@ def s1_reconcile_listing(ctx: BuildContext) -> str | None:
     return ((inv.get("layout") or {}).get("reconcile_inputs") or {}).get("listing_sha256")
 
 
+def s1_reconcile_dependencies(ctx: BuildContext) -> str | None:
+    """The digest of the live-authenticated identities of the reconcile dependency set S1 recorded (None when the
+    plan named no reconcile inputs)."""
+    inv = ctx.stage_json("S1", "INVENTORY.json")
+    return ((inv.get("layout") or {}).get("reconcile_inputs") or {}).get("dependency_sha256")
+
+
 def s2_validate(ctx: BuildContext, work: Path) -> None:
     # R2 gate integration: first step of the first offline stage, once S1 has filled the corpus cache: the public
     # comparison inventory must reconcile to the bound corpus revision (refuses BUILD_PUBLIC_INVENTORY_NOT_RECONCILED)
     rec = miml.s2_reconcile(ctx.spec, ctx.stage_json("S0", miml.BINDING_FILE), ctx.hf_cache or ctx.mirror, work, "S2",
-                            hf_cache=ctx.hf_cache, s1_listing_sha256=s1_reconcile_listing(ctx))
+                            hf_cache=ctx.hf_cache, s1_listing_sha256=s1_reconcile_listing(ctx),
+                            s1_dependency_sha256=s1_reconcile_dependencies(ctx))
     write_bytes(work / miml.RECONCILE_RECORD, json_pretty(dict(rec, cache="HF_CACHE" if ctx.hf_cache else "FIXTURE_MIRROR")))
     inp0 = Inputs(ctx, s2_dir=work, with_s3=False)
     conversion = convert_real(ctx, inp0, work) if inp0.real else None
@@ -1495,14 +1521,15 @@ def s8_sign(ctx: BuildContext, work: Path) -> None:
     s2_sha = sha256_file(s2_report) if s2_report.is_file() else None
     recon = miml.signing_reconcile(ctx.spec, binding, ctx.stage_json("S2", miml.RECONCILE_RECORD), s2_sha,
                                    ctx.hf_cache or ctx.mirror, work, "S8", hf_cache=ctx.hf_cache,
-                                   s1_listing_sha256=s1_reconcile_listing(ctx))
+                                   s1_listing_sha256=s1_reconcile_listing(ctx),
+                                   s1_dependency_sha256=s1_reconcile_dependencies(ctx))
     write_bytes(work / miml.SIGNING_RECONCILE_RECORD, json_pretty(recon))
     precheck = ctx.stage_json("S4", miml.PRECHECK_FILE)
     bundle = work / "bundle"
     for p in files_under(rel):
         link_or_copy(p, bundle / p.relative_to(rel))
     sums = (bundle / SUMS).read_bytes()
-    inp.register        # final signing boundary: the active register is still the staged one (else nothing is signed)
+    require_staged_register(ctx, "S8")   # final signing boundary: re-hashed now (not the read-time window)
     write_bytes(bundle / SIG, sk.sign(sums))
     write_bytes(work / "dev-trust" / "trust_list.json", json_pretty(dev_trust_list(pub)))
     write_bytes(work / "SIGNING.json", json_pretty({
@@ -1586,6 +1613,7 @@ def s9_verify(ctx: BuildContext, work: Path) -> None:
         for n in ("RELEASE.json", "CHANGES.json", "KNOWLEDGE_RELEASE.json", SUMS):
             copy_file(full_dir / n, tmp / "applied" / n)
         sk, pub = load_dev_key(ctx.dev_key_path)
+        require_staged_register(ctx, "S9")   # every signature, scratch verification copies included
         write_bytes(tmp / "applied" / SIG, sk.sign((tmp / "applied" / SUMS).read_bytes()))
         full = _verify_full(ctx, inp, tmp / "applied", trust, sid="S9")
     finally:

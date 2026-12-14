@@ -589,6 +589,38 @@ def test_s1_listing_equals_the_reconcile_tool_listing_on_the_same_cache(tmp_path
     rev = R.Revision(tmp_path / "cache", fake_hf.CANON_REV, fake_hf.REPO, [])
     assert rev.listing_bound and R.listing_sha256(rev.listing) == s1
     assert f"data/text/{RI.EXTRA_RESTRICTED}.txt" in rev.listing["data/text/"]      # restricted: listed, never fetched
+    # the dependency identities: the same set and the same digest on both sides (restricted entries included, as
+    # identity metadata only)
+    deps = got["reconcile_dependencies"]
+    assert R.dependency_paths(rev) == real_corpus.reconcile_dependency_paths(rev.listing)
+    assert R.dependency_sha256(rev) == (deps["sha256"], deps["count"])
+    assert f"data/meta/{RI.EXTRA_RESTRICTED}.json" in R.dependency_paths(rev)
+    assert not any(RI.EXTRA_RESTRICTED in p for p in fake.opened)
+    # a consistent substitution of an already-listed identity keeps the listing and changes the identities
+    meta = f"data/meta/{RI.EXTRA}.json"
+    forged = b'{"doc_id": "synthetic substitute"}'
+    tf0 = tmp_path / "cache" / "trees" / fake_hf.REPO.replace("/", "--") / f"{fake_hf.CANON_REV}.json"
+    xf0 = tmp_path / "cache" / "index" / fake_hf.REPO.replace("/", "--") / f"{fake_hf.CANON_REV}.json"
+    t0, x0 = disk(tf0), disk(xf0)
+    t0[meta] = fake._entry(meta, forged)
+    x0[meta] = {"sha256": sha(forged), "bytes": len(forged)}
+    obj = tmp_path / "cache" / "cas" / sha(forged)[:2] / sha(forged)
+    obj.parent.mkdir(parents=True, exist_ok=True)
+    obj.write_bytes(forged)
+    tf0.write_text(json.dumps(t0), encoding="utf-8")
+    xf0.write_text(json.dumps(x0), encoding="utf-8")
+    sub = R.Revision(tmp_path / "cache", fake_hf.CANON_REV, fake_hf.REPO, [])
+    assert sub.read(meta) == forged                                               # byte verification passes
+    assert R.listing_sha256(sub.listing) == s1
+    real = {"corpus_source": "REAL_PINNED"}
+    rep = {"corpus_listing_sha256": s1, "corpus_dependency_sha256": R.dependency_sha256(sub)[0]}
+    assert miml.listing_issues(rep, real, s1) == []                                # 71f3480c's check alone accepts
+    assert [i["code"] for i in miml.dependency_issues(rep, real, deps["sha256"])] == ["RECONCILE_DEPENDENCIES_MISMATCH"]
+    t0[meta] = fake._entry(meta, fake.trees[(fake_hf.REPO, fake_hf.CANON_REV)][meta])   # restored: identities equal again
+    x0.pop(meta)
+    tf0.write_text(json.dumps(t0), encoding="utf-8")
+    xf0.write_text(json.dumps(x0), encoding="utf-8")
+    assert R.dependency_sha256(R.Revision(tmp_path / "cache", fake_hf.CANON_REV, fake_hf.REPO, []))[0] == deps["sha256"]
     tf = tmp_path / "cache" / "trees" / fake_hf.REPO.replace("/", "--") / f"{fake_hf.CANON_REV}.json"
     t = disk(tf)
     t["data/meta/zz-forged.json"] = fake._entry("data/meta/zz-forged.json", b"{}")
@@ -596,3 +628,145 @@ def test_s1_listing_equals_the_reconcile_tool_listing_on_the_same_cache(tmp_path
     with pytest.raises(R.Unverified) as e:
         R.Revision(tmp_path / "cache", fake_hf.CANON_REV, fake_hf.REPO, [])
     assert e.value.code == "CORPUS_TREE_UNLISTED"
+
+
+
+def test_dependency_digest_is_the_same_function_and_binds_absence_and_every_identity_field():
+    h40, h64 = "a" * 40, "b" * 64
+    listing = {"data/text/": ["data/text/d.txt", "data/text/sub/x.txt"], "data/meta/": [], "data/manifest_additions/": []}
+    paths = real_corpus.reconcile_dependency_paths(listing)
+    assert paths == ["data/manifest.csv", "data/text/d.txt"]          # nested text is not a dependency; manifest always is
+    ent = {"data/text/d.txt": {"blob_id": h40, "lfs_sha256": None, "size": 3}}
+    base = real_corpus.reconcile_dependency_sha256(ent, paths)
+    seen = {base}
+    for change in ({"blob_id": "c" * 40}, {"lfs_sha256": h64}, {"size": 4}):
+        d = real_corpus.reconcile_dependency_sha256({"data/text/d.txt": dict(ent["data/text/d.txt"], **change)}, paths)
+        assert d not in seen
+        seen.add(d)
+    with_manifest = dict(ent, **{"data/manifest.csv": {"blob_id": h40, "lfs_sha256": None, "size": 1}})
+    assert real_corpus.reconcile_dependency_sha256(with_manifest, paths) not in seen   # absence is bound too
+    assert real_corpus.reconcile_dependency_sha256({}, paths) != base
+
+    class Rev:   # the tool's function over the same identities
+        def __init__(self, tree):
+            self.tree, self.listing = tree, listing
+
+        def entry(self, p):
+            return self.tree.get(p)
+    assert R.dependency_sha256(Rev(ent)) == (base, 2)
+    assert R.RECONCILE_PATH_RE.pattern == real_corpus.RECONCILE_PATH.pattern
+
+
+# ===================================================================================== I5 boundaries (review of 71f3480c)
+def _active_copy(tmp_path, monkeypatch) -> Path:
+    """The active register as a temporary copy of the committed bytes (the committed file is never touched)."""
+    dst = tmp_path / "active-register.json"
+    dst.write_bytes((stages.INPUT_REPO / stages.LOCAL_INPUTS[0][1]).read_bytes())
+    monkeypatch.setattr(stages, "active_register_path", lambda: dst)
+    return dst
+
+
+def _stealth_transition(p: Path) -> None:
+    """A register change that preserves the file identity the read-time window keys on: same size, same inode
+    (in-place rewrite), modification time restored."""
+    st = p.stat()
+    raw = p.read_bytes()
+    i = raw.index(b" ")
+    changed = raw[:i] + b"\t" + raw[i + 1:]           # still valid JSON, different bytes and SHA-256
+    with open(p, "r+b") as fh:
+        fh.write(changed)
+    os.utime(p, ns=(st.st_atime_ns, st.st_mtime_ns))
+    after = p.stat()
+    assert (after.st_size, after.st_mtime_ns, after.st_ino) == (st.st_size, st.st_mtime_ns, st.st_ino)
+
+
+def test_boundary_checks_rehash_while_reads_use_the_stated_window(tmp_path, monkeypatch):
+    """Stated exactly: within REGISTER_RECHECK_SECONDS, a READ may miss an identity-preserving change; every boundary
+    check (stage start/end, before a signature) re-hashes and refuses it; after the interval, reads refuse too."""
+    c, h, path, target = _staged(tmp_path)
+    act = _active_copy(tmp_path, monkeypatch)
+    monkeypatch.setattr(stages, "REGISTER_RECHECK_SECONDS", 3600.0)
+    inp = stages.Inputs(c, with_s3=False)
+    assert sha(inp.blob(target)) == target
+    _stealth_transition(act)
+    assert sha(inp.blob(target)) == target                        # the disclosed read-time window (not a boundary)
+    assert code(lambda: stages.require_staged_register(c, "S8")) == "BUILD_REGISTER_STALE"   # boundary: re-hashed
+    assert code(lambda: inp._binding.check(force=True)) == "BUILD_REGISTER_STALE"
+    monkeypatch.setattr(stages, "REGISTER_RECHECK_SECONDS", 0.0)
+    assert code(lambda: inp.blob(target)) == "BUILD_REGISTER_STALE"
+
+
+def test_identity_preserving_change_during_a_stage_publishes_nothing(tmp_path, monkeypatch):
+    c, h, path, target = _staged(tmp_path)
+    act = _active_copy(tmp_path, monkeypatch)
+    monkeypatch.setattr(stages, "REGISTER_RECHECK_SECONDS", 3600.0)
+
+    def fake_stage(ctx, work):
+        (work / "o.txt").write_text("x", encoding="utf-8")
+        _stealth_transition(act)
+    monkeypatch.setattr(stages, "s3_text", fake_stage)
+    work = tmp_path / "S3.partial"
+    work.mkdir()
+    assert code(lambda: stages.STAGES["S3"](c, work)) == "BUILD_REGISTER_STALE"
+
+
+def test_identity_preserving_change_before_an_s5_signature_signs_nothing(tmp_path, monkeypatch):
+    c, h, path, target = _staged(tmp_path)
+    act = _active_copy(tmp_path, monkeypatch)
+    monkeypatch.setattr(stages, "REGISTER_RECHECK_SECONDS", 3600.0)
+    tree = tmp_path / "tree"
+    (tree / "a").mkdir(parents=True)
+    (tree / "a" / "f.txt").write_text("synthetic", encoding="utf-8")
+    stages.require_staged_register(c, "S5")
+    _stealth_transition(act)
+    assert code(lambda: stages._sign_copy(tree, tmp_path / "signed", c.dev_key_path, c, "S5")) == "BUILD_REGISTER_STALE"
+    assert not (tmp_path / "signed" / stages.SIG).exists()
+
+
+
+def test_s8_refuses_a_register_change_between_its_last_read_and_the_signature(built, tmp_path, monkeypatch, mirror,
+                                                                             dev_key, accel_tool):
+    """End to end on copies of a complete build, re-running from S8: the register changes (identity preserved, read
+    window set to an hour) after the signing reconcile and every earlier S8 read, immediately before the release
+    signature. Nothing is signed and S8 is not published. Positive control: the same re-run without the change signs."""
+    from conftest import copy_build, load_spec
+    from mimamsa_kbuild.cli import run_build
+    import mimamsa_kbuild.miml_integration as mi
+    signed = []
+    real_load = stages.load_dev_key
+
+    def load(pathk):
+        sk, pub = real_load(pathk)
+
+        class Recorder:
+            def sign(self, data):
+                signed.append(len(data))
+                return sk.sign(data)
+        return Recorder(), pub
+    monkeypatch.setattr(stages, "load_dev_key", load)
+    monkeypatch.setattr(stages, "REGISTER_RECHECK_SECONDS", 3600.0)
+    spec = load_spec()
+    act = _active_copy(tmp_path, monkeypatch)
+
+    def build(out):
+        return run_build(spec, out, mirror=mirror, dev_key=dev_key, accel=accel_tool, apply_budget=False, from_stage="S8")
+    ok = copy_build(built["out"], tmp_path / "ok")
+    res = build(ok)
+    assert "S8" in res["ran"] and signed                               # positive control
+    signed.clear()
+    out = copy_build(built["out"], tmp_path / "out")
+    real_rec = mi.signing_reconcile
+
+    def rec_then_change(*a, **k):
+        r = real_rec(*a, **k)
+        _stealth_transition(act)
+        return r
+    monkeypatch.setattr(mi, "signing_reconcile", rec_then_change)
+    with pytest.raises(BuildRefused) as e:
+        build(out)
+    assert e.value.code == "BUILD_REGISTER_STALE" and e.value.stage == "S8"
+    assert signed == []                                                # the release signature was never computed
+    # nothing new published for S8: the copied build's previous S8 output is byte-identical to the original
+    def tree(r):
+        return {q.relative_to(r).as_posix(): sha(q.read_bytes()) for q in sorted(r.rglob("*")) if q.is_file()}
+    assert tree(out / spec["output_dir"] / "S8") == tree(built["out"] / spec["output_dir"] / "S8")

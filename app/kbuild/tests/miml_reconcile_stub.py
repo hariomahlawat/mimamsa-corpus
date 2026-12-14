@@ -59,6 +59,15 @@ def main() -> int:
     rep["corpus_listing_sha256"] = (hashlib.sha256(json.dumps(sorted([k, v] for k, v in listing.items()), ensure_ascii=True,
                                                               separators=(",", ":")).encode("ascii")).hexdigest()
                                     if len(listing) == 3 else None)
+    # the dependency identities, computed exactly as the real tool does (dependency_sha256)
+    rep["corpus_dependency_sha256"] = rep["corpus_dependency_count"] = None
+    if len(listing) == 3:
+        import re
+        rp = re.compile(r"data/(?:text/[^/]+\.txt|meta/[^/]+\.json|manifest\.csv|manifest_additions/[^/]+_manifest\.csv)")
+        deps = sorted({p for fs in listing.values() for p in fs if rp.fullmatch(p)} | {"data/manifest.csv"})
+        rows = [[p, None] if p not in t else [p, t[p].get("blob_id"), t[p].get("lfs_sha256"), t[p].get("size")] for p in deps]
+        rep["corpus_dependency_sha256"] = hashlib.sha256(json.dumps(rows, ensure_ascii=True, separators=(",", ":")).encode("ascii")).hexdigest()
+        rep["corpus_dependency_count"] = len(deps)
     corpora = fx.get("corpus")
     if not Path(a.cache).is_dir() or (corpora is not None and a.corpus_revision not in corpora):
         rep.update(result="UNVERIFIED", code="CORPUS_TREE_MISSING", message="no cached tree listing for the corpus revision")
