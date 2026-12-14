@@ -230,3 +230,24 @@ repeated or dropped.
 
 **Limitation.** Fixture SD is not corpus SD (Fable item 11). This calibration sizes the method; it does not size a
 corpus N.
+
+## Supplementary C1/C2 arms, declared before execution (2026-12-14, after the first 14 runs)
+
+**Why.** The first runs showed two things:
+- Under the default runtime, the JIT slab cache's fill-and-flush sawtooth biases the null slope negative and masks a
+  0.05 leak.
+- With `DOTNET_JitHostMaxSlabCache=0` the null is flat.
+
+The decisive missing arm is therefore detection at the limit with the slab cache off.
+
+**Harness.** `c9f163a9` (the test-only hook's control-file race fixed).
+
+| Arm | Runs |
+|---|---|
+| C1-slab0 null | 1 more N60 (making 3), plus 1 × N100 (does any drift settle?) |
+| C2-slab0, 51 KiB/switch | 3 × N60 |
+| C2-slab0, 512 KiB/switch | 1 × N60 |
+
+The analysis is as declared above. The fit additionally starts at the JIT plateau, defined as the first switch from
+which three consecutive switches each add fewer than 50 JIT-compiled methods. This is reported next to the harness's
+20% warm-up.
