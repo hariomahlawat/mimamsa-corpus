@@ -83,4 +83,24 @@ Head `8d22c218` (commits 65f0fa9b WIP, 62ff5b47 harness merge, 8d22c218 test fix
 
 ## 5. Independent review
 
-To be recorded: Fable review of the enforcement, dispositions and the differential re-review.
+**Fable review of 8d22c218** (2026-12-14): 1 BLOCKING, 4 MATERIAL, 6 MINOR. Verdict: "not ready to rely on as
+technical enforcement" — the profile bounded swaps, not loads. Fixed in **15c4cf9f**:
+
+| Item | Severity | Disposition |
+| --- | --- | --- |
+| E1 PREPARE loads uncounted: abandoned/failed PREPAREs allow unlimited in-process loads | BLOCKING | Fixed. Every load attempt of a non-current generation (PREPARE, OPEN roll-forward, reconnect) consumes the change, success or not; only the one loaded target is reusable. Independent `GenerationHost.MaxLoadAttempts` cap (counts failures) |
+| E2 baseline is the first participant load, not the start-up generation | MATERIAL | Fixed. `SeedStartupGeneration` called by Program before LoadHead (once only) |
+| E3 refusal code PARTICIPANT_NOT_PREPARED | MATERIAL | Fixed. Engine maps a budget refusal to `RESTART_REQUIRED`; tests assert `Code` |
+| E4 tests did not prove the claims | MATERIAL | Fixed. Abandoned PREPARE, failed load (no retry), start-up baseline, host cap, marker/pointer assertions; mislabelled test renamed. Mutation check: disabling the participant budget fails 3 tests, disabling the host cap fails 1 |
+| E5 restricted default untested at host level | MATERIAL | Fixed. Web-host test on defaults (one activation, rollback refused RESTART_REQUIRED with journal/marker/head unchanged and G2 still served, restart, rollback succeeds); start-up refusal tests (opt-in under production trust; unknown value) |
+| E6 dev-trust gate is a config boolean | MINOR | Open → [CODEX]: installer/release-profile check rejecting `DevelopmentTrust=true` |
+| E7 public setter | MINOR | Fixed (`init`) |
+| E8 503 flag narrow/non-atomic | MINOR | Accepted as is (benign; another cause correctly takes precedence) |
+| E9 reconnect path not used in production | MINOR | Accepted; record wording: LoadHead is start-up only, a refused head leaves the old slot resident until restart |
+| E10 model-only transition counts as a change | MINOR | Accepted as conservative; documented |
+| E11 _prepared cleared before limit check | MINOR | Harmless; unchanged |
+
+**Verification of 15c4cf9f:** R1 unit tests 17/17; full Release suite (`run_r1_suite.ps1`, clean worktree, disposable
+`v3r2_r1suite` databases created and dropped) **971/971 pass, 0 skipped**, including the three new web-host tests.
+
+Differential re-review of 15c4cf9f: to be recorded.
