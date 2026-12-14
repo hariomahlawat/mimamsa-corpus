@@ -195,3 +195,38 @@ corrections take precedence over it.**
 - The original adverse result is preserved and not reclassified.
 - Signing stays on HOLD.
 - No product modification and no unnecessary corpus rebuild.
+
+## C1/C2 run plan, declared before execution (2026-12-14)
+
+**Harness.** `681cb230` on `claude/v3-successor-lifecycle-diag`.
+
+**C0 changes made before calibration.**
+- JSONL now keeps every diagnostic field. Before this, only the fixed CSV columns were written, so the `vm_gc_*` fields
+  would have been lost. No earlier run used them.
+- Per-sample `c0_invalid`.
+- GC bookkeeping is identified by **size**: the unique private allocation at 0.85–0.95% of the range span.
+  - The adjacency rule failed at fixture scale, where the 292.98 MiB allocation preceded the range.
+  - On both corpus dumps the size rule selects the same allocation the adjacency rule did.
+
+**Test-only leak hook.**
+- `app/b1/tests/V3r2LeakHook`: not in the solution and not referenced by any project.
+- Loaded only into the web process, and only at fixture scale (the harness refuses it at corpus scale).
+
+**Runs.** All fixture scale (SYN site), Release, Workstation GC, 2 readers, warm-up 20%. Every run is kept; none is
+repeated or dropped.
+
+| Arm | Runs | Purpose |
+|---|---|---|
+| C1-null, default runtime | 3 × N20, 3 × N60 | residual SD, lag-1 ρ after the A/B term, A/B effect, JIT rate, private-bytes gap |
+| C1-slab0, `DOTNET_JitHostMaxSlabCache=0` | 2 × N60 | slab-cache share of the noise. That the setting took effect is not verifiable from outside the process and is reported as such |
+| C2-leak, 51 KiB/switch (≈0.05 MiB) | 3 × N60 | detection at the limit |
+| C2-leak, 512 KiB/switch (0.5 MiB) | 3 × N60 | detection at 10× the limit |
+
+**Analysis, fixed in advance.**
+- Metrics: OLS with the A/B term on `private_mb` and on `vm_private_commit_outside_gc_mb`, over the post-warm-up
+  switches.
+- AR(1)-adjusted SE, with ρ taken from the C1 N60 runs.
+- C2 recovered slope reported as the control minus the mean null slope.
+
+**Limitation.** Fixture SD is not corpus SD (Fable item 11). This calibration sizes the method; it does not size a
+corpus N.
