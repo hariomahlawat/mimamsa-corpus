@@ -59,7 +59,8 @@ static class NativeVm
     const uint QueryInformation = 0x0400, MemCommit = 0x1000, MemReserve = 0x2000, MemPrivate = 0x20000, MemMapped = 0x40000, MemImage = 0x1000000;
 
     public sealed record Breakdown(long PrivateCommit, long PrivateExec, long MappedCommit, long MappedExec, long ImageCommit, long Reserved, int PrivateRegions,
-                                   long LargestPrivateSpan, long LargestPrivateCommit, long PrivateCommitOutsideLargest);
+                                   long LargestPrivateSpan, long LargestPrivateCommit, long PrivateCommitOutsideLargest,
+                                   long LargestPrivateBase, long SecondPrivateSpan);
 
     public static Breakdown? Walk(int pid)
     {
@@ -104,8 +105,12 @@ static class NativeVm
                 if (len <= 0 || next <= addr) break;
                 addr = next;
             }
-            var largest = perAlloc.Count == 0 ? default : perAlloc.Values.MaxBy(v => v.Span);
-            return new Breakdown(priv, exec, mapped, mappedExec, image, reserved, regions, largest.Span, largest.Commit, priv - largest.Commit);
+            var ranked = perAlloc.OrderByDescending(kv => kv.Value.Span).Take(2).ToList();
+            var largest = ranked.Count > 0 ? ranked[0].Value : default;
+            // identification checks for review: the base must stay constant across a run, and the margin to the next
+            // private reservation shows how unambiguous the choice was
+            return new Breakdown(priv, exec, mapped, mappedExec, image, reserved, regions, largest.Span, largest.Commit, priv - largest.Commit,
+                                 ranked.Count > 0 ? ranked[0].Key : 0, ranked.Count > 1 ? ranked[1].Value.Span : 0);
         }
         finally { CloseHandle(h); }
     }
@@ -308,6 +313,7 @@ public class V3r2LifecycleHarness(ITestOutputHelper output)
             // diagnosis only (no limit, no verdict input): GC-reservation commit and private commit outside it
             s["vm_gc_reservation_span_mb"] = Mb(vm.LargestPrivateSpan); s["vm_gc_reservation_commit_mb"] = Mb(vm.LargestPrivateCommit);
             s["vm_private_commit_outside_gc_mb"] = Mb(vm.PrivateCommitOutsideLargest);
+            s["vm_gc_reservation_base"] = $"0x{vm.LargestPrivateBase:x}"; s["vm_second_private_span_mb"] = Mb(vm.SecondPrivateSpan);
         }
         s["gc_heap_size_mb"] = Num(d["gc_heap_size_mb"]); s["gc_committed_mb"] = Num(d["gc_committed_mb"]);
         s["gc_fragmented_mb"] = Num(d["gc_fragmented_mb"]); s["managed_heap_mb"] = Num(d["managed_heap_mb"]);
