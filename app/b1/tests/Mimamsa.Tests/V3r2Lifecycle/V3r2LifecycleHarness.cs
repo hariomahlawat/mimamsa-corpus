@@ -312,7 +312,13 @@ public class V3r2LifecycleHarness(ITestOutputHelper output)
         s["paged_pool_kb"] = Math.Round(proc.PagedSystemMemorySize64 / 1024.0, 1); s["nonpaged_pool_kb"] = Math.Round(proc.NonpagedSystemMemorySize64 / 1024.0, 1);
         s["handles"] = proc.HandleCount; s["threads"] = proc.Threads.Count;
         try { s["modules"] = proc.Modules.Count; } catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException) { s["modules"] = null; }
-        if (NativeVm.Walk(proc.Id) is { } vm)
+        // Fable review 2026-12-14: private_mb exceeds the walk's MEM_PRIVATE commit by 38-102 MiB. Bracket the walk with
+        // private-byte readings so timing (commit changing during/around the walk) can be told apart from definition
+        proc.Refresh(); long walkBefore = proc.PrivateMemorySize64;
+        var vmWalk = NativeVm.Walk(proc.Id);
+        proc.Refresh(); long walkAfter = proc.PrivateMemorySize64;
+        s["private_mb_walk_before"] = Mb(walkBefore); s["private_mb_walk_after"] = Mb(walkAfter);
+        if (vmWalk is { } vm)
         {
             s["vm_private_commit_mb"] = Mb(vm.PrivateCommit); s["vm_private_exec_mb"] = Mb(vm.PrivateExec); s["vm_mapped_commit_mb"] = Mb(vm.MappedCommit); s["vm_mapped_exec_mb"] = Mb(vm.MappedExec);
             s["vm_image_commit_mb"] = Mb(vm.ImageCommit); s["vm_reserved_mb"] = Mb(vm.Reserved); s["vm_private_regions"] = vm.PrivateRegions;
