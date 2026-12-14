@@ -228,6 +228,24 @@ public class V3aActivationLifecycleTests
         File.WriteAllText(Path.Combine(dir, name), o.ToJsonString(new System.Text.Json.JsonSerializerOptions { WriteIndented = true }) + "\n");
     }
 
+    // VmData/VmRSS/RssAnon/RssFile/RssShmem/Threads from /proc/<pid>/status (kB; Threads a count); null off Linux
+    static JsonNode? LinuxStatus(int pid)
+    {
+        if (!OperatingSystem.IsLinux()) return null;
+        try
+        {
+            var o = new JsonObject();
+            foreach (var line in File.ReadAllLines($"/proc/{pid}/status"))
+            {
+                var parts = line.Split(':', 2);
+                if (parts.Length == 2 && parts[0] is "VmData" or "VmRSS" or "RssAnon" or "RssFile" or "RssShmem" or "Threads"
+                    && long.TryParse(parts[1].Trim().Split(' ')[0], out var v)) o[parts[0]] = v;
+            }
+            return o;
+        }
+        catch (IOException) { return null; }
+    }
+
     static string Config => new DirectoryInfo(AppContext.BaseDirectory).Parent!.Name;   // bin/<Config>/net10.0
 
     // =================================================================================================== (b) journeys
@@ -534,6 +552,9 @@ public class V3aActivationLifecycleTests
                     ["working_set_mb"] = d["working_set_mb"]!.DeepClone(), ["gc_heap_size_mb"] = d["gc_heap_size_mb"]!.DeepClone(),
                     ["managed_heap_mb"] = d["managed_heap_mb"]!.DeepClone(), ["gc_committed_mb"] = d["gc_committed_mb"]!.DeepClone(),
                     ["threads"] = d["threads"]!.DeepClone(),
+                    // V3A-16 diagnosis only (no criterion): on Linux, Process.PrivateMemorySize64 is VmData (writable
+                    // virtual reservations, including per-thread malloc arenas and stacks), so record the resident split too
+                    ["linux_status_kb"] = LinuxStatus(proc.Id),
                 });
                 samples[^1]!["alive_mask"] = rel["alive_mask"]!.DeepClone();
                 if (slotsAlive + payloadsAlive + servicesAlive > 0) retained.Add($"switch {i}: slots {slotsAlive}, generations {payloadsAlive}, services {servicesAlive} (mask {rel["alive_mask"]})");
