@@ -103,4 +103,16 @@ technical enforcement" — the profile bounded swaps, not loads. Fixed in **15c4
 **Verification of 15c4cf9f:** R1 unit tests 17/17; full Release suite (`run_r1_suite.ps1`, clean worktree, disposable
 `v3r2_r1suite` databases created and dropped) **971/971 pass, 0 skipped**, including the three new web-host tests.
 
-Differential re-review of 15c4cf9f: to be recorded.
+**Fable differential re-review of 15c4cf9f** (2026-12-14): E1–E5 resolved — "the load bound is now enforced at two
+independent levels, and I found no remaining path to a second non-current generation load in restricted mode"; seed
+pair correct; no deadlock. New findings, fixed in **22475218**:
+
+| Item | Severity | Disposition |
+| --- | --- | --- |
+| N1 unservable start-up slot burns the host cap at start-up → recovery activation permanently refused (lockout) | MATERIAL | Fixed. `GenerationHost.ExemptStartupLoad` exempts the start-up key's load once when no start-up slot was installed; test |
+| N2 OPEN without PREPARE (OnPrepare null) reserved twice and refused the legitimate change | MINOR | Fixed. `LoadFromDisk(reserved: true)` from Open; test (mutation-checked) |
+| N3 retry of the same target after an aborted transaction reports PREPARE_FAILED, not RESTART_REQUIRED | MINOR | Accepted, documented: fail-closed, code misleading only; [CODEX] may prefer host-cap → RESTART_REQUIRED mapping |
+| N4 RestartRequired true after a successful uncommitted PREPARE | MINOR | Accepted, documented ("budget consumed") |
+| Test gaps: 503 `restart_required` body at the web host, MODELS-target change, concurrent same-pair PREPARE | — | Open; listed for the next pass |
+
+**Verification of 22475218:** R1 unit tests 19/19; full Release suite **973/973 pass, 0 skipped**.
