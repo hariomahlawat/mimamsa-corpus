@@ -1,9 +1,9 @@
-# Release 1 (Research Edition, Windows): runbook for updates, rollback, exclusions and recovery. DRAFT r2
+# Release 1 (Research Edition, Windows): runbook for updates, rollback, exclusions and recovery. DRAFT r3
 
 **Status.**
 - This is a draft on the development branch `claude/r1-restricted-profile`, written after the owner approved Path B
   on 2026-12-15.
-- Revision r2 corrects a Fable review against the code at 22475218 (see the end).
+- Revision r2 corrects a Fable review against the code at 22475218, and r3 corrects its differential re-review (see the end).
 - It approves nothing for production, closes no gate and does not lift the signing HOLD.
 - It applies only after Codex accepts an R1 candidate and its Path B evidence (P1–P6). Apart from the P1a pilot,
   none of P1–P6 has run.
@@ -21,8 +21,12 @@
 **Full activation-tool arguments** (written `<ARGS>` below):
 
 ```
---site <site> --pg-env <PGENV> --knowledge-rows --pipe <pipe> --key <site>\<channel key>
+--site <site> --pg-env <PGENV> --knowledge-rows --pipe <pipe> [--pg-schema <schema>] [--key <file>]
 ```
+
+- `--key` defaults to `<site>\control\channel.key`. Pass it only when `Mimamsa:Activation:KeyFile` points the web
+  service elsewhere: it must be the same file the web service uses.
+- `--pg-schema` defaults to `site_activation`. Pass it only if the installed site uses another schema.
 
 **Important.**
 - If `--pipe` is omitted, `activate` and `rollback` are refused with `PARTICIPANT_UNAVAILABLE`.
@@ -62,14 +66,17 @@ forward. A restart resolves it.
    A refusal stops the update.
 2. **Preflight:** `Mimamsa.Activation preflight <ARGS> --to <generation>`. It must print `PASS`. Record
    `measured_required_bytes` and `free_bytes`. On `FAIL`, run `prune <ARGS>` under the retention rules, or stop.
+   `prune` needs `--pipe` and the running web service to know what is pinned. If the service is unreachable or the
+   site is not OPEN, it removes nothing yet still prints `OK`, so check that the `removed` list is non-empty.
 3. **Activate:** `Mimamsa.Activation activate <ARGS> --to <generation>`. Record `txn_id`.
    - If it is refused with `RESTART_REQUIRED` or `PARTICIPANT_NOT_PREPARED`, restart `<WEB>` and repeat step 3 once.
-   - If it is refused again, stop and investigate. Never retry in a loop.
+   - If it is refused again, stop and investigate. Never retry in a loop. A repeated `PARTICIPANT_NOT_PREPARED` can
+     be a genuine failure to load the target, not a spent budget.
 4. **Restart:** `Restart-Service <WEB>`. While the service starts, clients get refused connections. Start-up took
    about 35–66 s on the development host; the target host is not measured.
 5. **Verify:**
    - `Mimamsa.Activation status --site <site>` reports `state` OPEN, the new `knowledge` and `models`, and
-     `in_flight` empty.
+     `in_flight` null.
    - An `/api` request returns the new generation in its `X-Mimamsa-Generation` header.
    - The site's serve-and-compare smoke questions answer as expected. Record the result.
    - `/health` is static and is **not** a check.
@@ -107,25 +114,31 @@ Release 1.
 
 ## 5. Crash, power loss and recovery
 
-**How recovery happens.** The activation tool recovers on each invocation that mutates the site, rolling unfinished
-transactions forward or back from the journal. The web service does not recover; it returns 503 while the site is
-not OPEN.
+**How recovery happens.**
+- The activation tool recovers on every command except `status`: it rolls unfinished transactions forward or back
+  from the journal.
+- Recovery does not need the web service. If the web service cannot be reached, the tool logs "participant not
+  reachable at OPEN" after the channel timeout (5 s by default) and still completes.
+- The web service never recovers itself. It returns 503 while the site is not OPEN.
 
 **After an unplanned stop:**
-1. Start `<WEB>`. Recovery needs the running web service as participant.
+1. Leave `<WEB>` stopped. If it is running, stop it.
 2. Run `Mimamsa.Activation recover <ARGS>`. It is idempotent.
-3. Restart `<WEB>`. A rolled-forward OPEN in the running process uses up its one change.
+3. Start `<WEB>`. It starts once, on the journal head, with a fresh budget.
 4. Verify as in §2 step 5.
 
-**Start-up slot.** If the start-up model generation cannot be served, its load does not use up the generation host's
-cap. That exemption covers only the host cap.
+**If `<WEB>` was running during `recover`,** restart it afterwards: a rolled-forward OPEN in the running process uses
+up its one change.
+
+**Start-up slot.** If the start-up model generation cannot be served, its load does not use up the generation
+host's cap. That exemption covers only the host cap.
 
 ## 6. Backup and restore
 
 Follow `OFFLINE_INSTALL_RESTORE_RUNBOOK.md`: encrypted backup, `verify-backup`, and restore following the journal
 head. **Restore needs the release media.**
 
-After a restore, do §5 steps 1–4 before users are admitted.
+After a restore, do §5 steps 1–4 (with `<WEB>` stopped: recover, then start) before users are admitted.
 
 ## 7. What operators must not do
 
@@ -160,3 +173,19 @@ After a restore, do §5 steps 1–4 before users are admitted.
 | M5 recovery wording and order | MATERIAL | Corrected: start, recover, restart; same after restore; media needed |
 | M6 release notes implied qualification | MATERIAL | Corrected |
 | Minor items: wording on load, the two levels, start-up slot, restart behaviour, service name, `--development` | MINOR | Applied |
+
+## Differential re-review (Fable, 2026-12-15) and corrections in r3
+
+B1, B2, M1–M4 and M6 resolved; no BLOCKING remains.
+
+| Item | Severity | Correction |
+|---|---|---|
+| N1 "recovery needs the running web service" is false | MATERIAL | §5 and §6 now run: stop the web service, recover, start, verify. The fallback restart is kept |
+| N2 `--key` placeholder | MINOR | Defaults stated |
+| N3 `in_flight` is null, not empty | MINOR | Corrected |
+| `prune` without the web service removes nothing but prints OK | MINOR | Operators must check `removed` |
+| N4 `--pg-schema` default | MINOR | Stated |
+| N5 recovery runs on every command except `status` | MINOR | Corrected |
+| N6 `PARTICIPANT_NOT_PREPARED` can be a genuine load failure | MINOR | Stated |
+
+Still required before use: the OG-1 rehearsal and the open items in §8.
