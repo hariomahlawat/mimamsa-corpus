@@ -129,7 +129,7 @@ public partial class S3cRestoreJourneyTests
         {
             ["Mimamsa__Site"] = cfg.Root("site"), ["Mimamsa__Db"] = new NpgsqlConnectionStringBuilder(S3cPg.OwnerDsn(db)) { MaxPoolSize = 8 }.ConnectionString,
             ["Mimamsa__Test__Enabled"] = "true", ["Mimamsa__Test__Users__0"] = "reader:User:reader-password-1", ["Mimamsa__RestrictedRegister"] = S("register"),
-            ["Mimamsa__Activation__Enabled"] = "true", ["Mimamsa__Activation__DevelopmentTrust"] = "true",
+            ["Mimamsa__Activation__Enabled"] = "true", ["Mimamsa__Activation__RepeatedLiveSwitching"] = "UNQUALIFIED_ENABLED", ["Mimamsa__Activation__DevelopmentTrust"] = "true",
             ["Mimamsa__Activation__Pipe"] = pipe, ["Mimamsa__Activation__KeyFile"] = cfg.Site.ChannelKeyPath,
             ["Mimamsa__Text__Store"] = "disk", ["Mimamsa__Text__Dir"] = Path.Combine(cfg.Root("text_store"), "web-" + tag),
             // C16 integration: S3-D's activation mode requires the disk text store AND the disk search engine

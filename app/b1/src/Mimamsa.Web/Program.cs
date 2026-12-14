@@ -468,7 +468,16 @@ if (activationConf)
     var actSite = new Mimamsa.Core.Activation.SiteLayout(site);
     var actInsp = new Mimamsa.Core.Activation.SiteInspector(actSite,
         Mimamsa.Core.Activation.ActivationCli.Reader(actSite, production: !conf.GetValue("Mimamsa:Activation:DevelopmentTrust", false)));
-    var participant = new Mimamsa.Core.Activation.ActivationParticipant(actInsp);
+    var participant = new Mimamsa.Core.Activation.ActivationParticipant(actInsp)
+    {
+        // R1 restricted profile: one in-process generation change per process lifetime unless explicitly opted in
+        // under development trust (V3A-16 open for repeated live switching).
+        MaxLiveSwitches = Mimamsa.Core.Activation.RepeatedLiveSwitchingPolicy.Resolve(
+            conf[Mimamsa.Core.Activation.RepeatedLiveSwitchingPolicy.Key], conf.GetValue("Mimamsa:Activation:DevelopmentTrust", false)),
+    };
+    if (participant.MaxLiveSwitches is null)
+        log.LogWarning("UNQUALIFIED CAPABILITY ENABLED: repeated live generation switching ({Key}={Value}); development trust only (V3A-16 open)",
+            Mimamsa.Core.Activation.RepeatedLiveSwitchingPolicy.Key, Mimamsa.Core.Activation.RepeatedLiveSwitchingPolicy.UnqualifiedEnabled);
     // 2.1 lexical-only releases: the semantic path (query embedding, dense candidates) runs only when this request's
     // pin allows it; otherwise search is lexical only.
     var semanticForRequest = new AsyncLocal<bool?>();
@@ -575,8 +584,8 @@ if (activationConf)
     }, participant) { Log = m => log.LogWarning("{Message}", m) };
     channel.Start();
     app.Lifetime.ApplicationStopping.Register(() => channel.DisposeAsync().AsTask().Wait(2000));
-    log.LogInformation("activation participant enabled (serving: {Serving}, semantic search: {Semantic}, in-process swap: on, resident limit {Limit})",
-        participant.IsServing(), participant.SemanticSearchAvailable(), host.MaxResident);
+    log.LogInformation("activation participant enabled (serving: {Serving}, semantic search: {Semantic}, in-process swap: on, resident limit {Limit}, live switches per process: {MaxSwitches})",
+        participant.IsServing(), participant.SemanticSearchAvailable(), host.MaxResident, participant.MaxLiveSwitches?.ToString() ?? "unlimited (unqualified)");
     var h = host;
     textStats = () => h.Current?.Services?.Generation.Text.Stats();
     hybridStats = () => HybridStats(h.Current?.Services?.Search.Hybrid);   // INT-2.7b: the serving generation's slot
@@ -592,7 +601,9 @@ if (activationConf)
         {
             ctx.Response.StatusCode = 503;
             ctx.Response.Headers.RetryAfter = "5";
-            await ctx.Response.WriteAsJsonAsync(new { state = "activation_not_serving" });
+            await ctx.Response.WriteAsJsonAsync(!participant.IsServing(out var why) && why == "RESTART_REQUIRED"
+                ? new { state = "activation_not_serving", restart_required = true }
+                : (object)new { state = "activation_not_serving" });
             return;
         }
         // the request is pinned to exactly the slot of its pin: no request mixes generations

@@ -42,6 +42,24 @@ public sealed class ActivationParticipant
     /// old generation keeps serving. Null (the default and the conformance harness) means nothing to load: true.
     public Func<string, string?, bool>? OnPrepare { get; set; }
 
+    /// R1 restricted lifecycle profile (V3A-16 is open for repeated live switching). The number of in-process generation
+    /// changes (activation, rollback, or a roll-forward picked up on reconnect) this process may make after its first
+    /// load. 1 = Release 1: one change, then the service must be restarted before the next; a further PREPARE is
+    /// refused before anything is journaled, and a head this process may not load is not served (fail closed, 503)
+    /// until restart. null = unlimited (the protocol mechanism's default, used by the conformance tests): the separately
+    /// qualified "repeated live switching" capability. The web host sets the policy (RepeatedLiveSwitchingPolicy): 1
+    /// unless explicitly opted in under development trust.
+    public int? MaxLiveSwitches { get; set; }
+    /// In-process generation changes made so far by this process (never reset; a restart starts a new process).
+    public int LiveSwitches { get { lock (_gate) return _liveSwitches; } }
+    int _liveSwitches;
+    (string K, string? M)? _lastLoaded;   // never cleared by a failed load: a failure cannot reset the count
+    /// True when this process may not change generation again without a restart.
+    public bool RestartRequired { get { lock (_gate) return LimitReached(); } }
+    bool LimitReached() => MaxLiveSwitches is int max && _liveSwitches >= max;
+    /// Loading (k, m) would be a further in-process generation change beyond the limit.
+    bool WouldExceed(string k, string? m) => _lastLoaded is { } last && (last.K != k || last.M != m) && LimitReached();
+
     public ActivationParticipant(SiteInspector site) { _site = site; }
     public SiteInspector Site => _site;
 
@@ -55,6 +73,7 @@ public sealed class ActivationParticipant
             if (_site.State() != SiteState.OPEN) { LoadedKnowledge = null; LoadedModels = null; return false; }
             k = _site.Site.ReadPointer("KNOWLEDGE"); m = _site.Site.ReadPointer("MODELS");
             if (k is null) return false;
+            if (WouldExceed(k, m)) { LoadedKnowledge = null; LoadedModels = null; return false; }   // R1: restart first
         }
         if (!EnsurePrepared(k, m)) { lock (_gate) { LoadedKnowledge = null; LoadedModels = null; } return false; }
         lock (_gate)
@@ -88,6 +107,7 @@ public sealed class ActivationParticipant
             CheckEpoch(epoch);
             _prepared = null;   // a new PREPARE supersedes any earlier one, whatever its outcome
             gen = ++_prepareGen;
+            if (LimitReached()) return new PrepareAck(txn, false, "RESTART_REQUIRED");   // R1: nothing journaled
             if (target is not ("KNOWLEDGE" or "MODELS")) return new PrepareAck(txn, false, "INVALID_TARGET");
             k = target == "KNOWLEDGE" ? to : (LoadedKnowledge ?? _site.Site.ReadPointer("KNOWLEDGE") ?? "");
             m = target == "MODELS" ? to : (LoadedKnowledge is not null ? LoadedModels : _site.Site.ReadPointer("MODELS"));
@@ -126,7 +146,10 @@ public sealed class ActivationParticipant
         var k = _site.Site.ReadPointer("KNOWLEDGE");
         var m = _site.Site.ReadPointer("MODELS");
         if (k is null) return false;   // MODELS may be null (2.1: no model installed)
+        if (WouldExceed(k, m)) { LoadedKnowledge = null; LoadedModels = null; return false; }   // R1: fail closed
         if (OnSwap is not null && !OnSwap(k, m)) { LoadedKnowledge = null; LoadedModels = null; return false; }
+        if (_lastLoaded is { } last && (last.K != k || last.M != m)) _liveSwitches++;
+        _lastLoaded = (k, m);
         var old = LoadedKnowledge;
         LoadedKnowledge = k; LoadedModels = m;
         if (old is not null && old != k && _pins.GetValueOrDefault(old) == 0) OnGenerationReleased?.Invoke(old);
@@ -155,6 +178,8 @@ public sealed class ActivationParticipant
             if (pr is null || pr.Txn != txn || pr.Epoch != epoch || pr.Session != session)   // another request does not consume it
                 throw new ActivationRefused("PARTICIPANT_NOT_PREPARED", "ENTER_SWITCHING for a transaction this participant has not prepared under this lock epoch (B06 protocol 2 requires PREPARE first)");
             _prepared = null;   // consumed: single use
+            if (LimitReached())
+                throw new ActivationRefused("RESTART_REQUIRED", "this process has made its permitted in-process generation change; restart the web service before the next activation or rollback (R1 profile)");
             if (LoadedKnowledge != pr.HeadKnowledge || LoadedModels != pr.HeadModels)
                 throw new ActivationRefused("PARTICIPANT_NOT_PREPARED", "the serving head changed after PREPARE; prepare again");
             _switching = true; _switchTxn = txn;
@@ -171,6 +196,7 @@ public sealed class ActivationParticipant
             _switching = false; _switchTxn = null; _prepared = null;
             if (_site.State() != SiteState.OPEN) return false;
             if (_site.Site.ReadPointer("KNOWLEDGE") != knowledge || _site.Site.ReadPointer("MODELS") != models) return false;
+            if (WouldExceed(knowledge, models)) { LoadedKnowledge = null; LoadedModels = null; return false; }   // R1
             // Already prepared (the normal path, or no OnPrepare): switch now, atomically under the lock.
             if (OnPrepare is null) return LoadFromDisk();
         }
@@ -222,7 +248,7 @@ public sealed class ActivationParticipant
             var ex = _site.ReadExclusions();
             if (!ex.Healthy) { reason = "EXCLUSIONS_" + ex.Health; return false; }
             if (LoadedKnowledge is null || LoadedKnowledge != _site.Site.ReadPointer("KNOWLEDGE") || LoadedModels != _site.Site.ReadPointer("MODELS"))
-            { reason = "NOT_ON_JOURNAL_HEAD"; return false; }
+            { reason = _lastLoaded is { } last && LimitReached() && (last.K != _site.Site.ReadPointer("KNOWLEDGE") || last.M != _site.Site.ReadPointer("MODELS")) ? "RESTART_REQUIRED" : "NOT_ON_JOURNAL_HEAD"; return false; }
             reason = "OK";
             return true;
         }
