@@ -163,3 +163,35 @@ corrections take precedence over it.**
     acceptance parameters. **None is adopted here.**
 
 **Status.** Proposal only. Points 5 and 15 are for the owner, and C3 cannot be finalised until they are decided.
+
+## Owner decision (2026-12-14, pasted in chat)
+
+**Replacement predicate.**
+- The new calibrated rule is approved as the **intended replacement acceptance predicate**, subject to successful
+  calibration and independent approval before the corpus run.
+- Once the replacement is qualified, the old point-slope predicate is **not** kept as an additional veto.
+- All old measurements and adverse results are kept for diagnostic and historical purposes.
+
+**Parameters approved.**
+- one-sided 95% confidence;
+- minimum 80% power;
+- autocorrelation adjustment;
+- the 0.05 MiB/switch growth limit is retained;
+- total process private memory is retained as an acceptance metric under the calibrated methodology.
+
+**GC reservation margin.**
+- Approved for calibration, subject to validation against independently attributed memory regions.
+- The unexplained accounting gap must be characterised before the replacement metric is relied on.
+
+**Outcomes and separation.**
+- INCONCLUSIVE and INVALID are fail-closed.
+- The injected-leak build is kept strictly separate from release candidates.
+
+**Authorised now.**
+- C0, C1 and C2, autonomously, under the existing resource safeguards.
+- C3 is to be prepared after calibration, with focused independent review by Fable and Codex before C4.
+
+**Unchanged.**
+- The original adverse result is preserved and not reclassified.
+- Signing stays on HOLD.
+- No product modification and no unnecessary corpus rebuild.
