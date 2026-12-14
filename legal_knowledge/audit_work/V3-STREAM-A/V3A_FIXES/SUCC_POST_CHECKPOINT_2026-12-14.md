@@ -68,7 +68,7 @@ No product behaviour was changed.
 | Journey | Pin | Result | Notes |
 |---|---|---|---|
 | J2 FIXTURE restore journey | 13028564 | **PASS, 1028/1028 checks, 0 failures** | Backup, restore (`restored_site_serves_identically`), rollback G3/G2, forward G4 and delta-after-withdrawal G5. 7 sweeps, all `acc_surface_inventory_fully_covered`. 257 research checks, including the final research-ON phase. DBs dropped; Stage 1 bundle re-verified 22,484/0/0 |
-| MKR1 operations journey | 60c6a76d | _see section 7_ | |
+| MKR1 operations journey | 60c6a76d | **PASS, 565/565 checks, journey exit 0** (32.9 min) | Install preflight, base B, delta import D, swap B→D, withdrawal sweep, **D-withdrawn research-ON phase**, **backup** (4,001 site + 12 append-only entries), **restore** (restored-D sweep), **preflight rollback to B** (PASS) and swap D→B, re-activation B→D. Four sweeps cover the full inventory. Labelled HISTORICAL COMPATIBILITY (MKR1-era builds on successor code), not current-candidate assurance. Its new DB was dropped; dirty_after 0 |
 
 Both journeys build releases under the FIXTURE-only MIML arrangement. **They are not evidence of the MIML gate on a
 real release** (directive: "Do not claim real-release assurance from this fixture result").
@@ -165,4 +165,14 @@ The CI fixes are verified only when CI runs on the pushed branch. Results go in 
 
 ## 7. Results appended after completion
 
-_(filled in below as runs complete)_
+- **MKR1 operations journey at 60c6a76d:** PASS, 565/565 (see §2). Evidence hashes are in
+  `<SCRATCH>/successor/mkr1ops/MKR1OPS_60c6a76d_SHA256SUMS.txt`.
+  - Swap transitions: B→D 65.7 s, D→B 58.3 s, B→D again 44.8 s.
+  - No mixed responses. Most responses during each transition were 503 not-serving (73,448 of 81,691 for B→D).
+  - Switch peak working set 2,378 MB.
+  - These are V3A-16 lifecycle observations. They are consistent with the BOUNDED status and are not a closure.
+- **Screen of the working tree at 3099f697 plus the handover:**
+  - Authenticated leak guard: FAIL, 199 findings in 87 files, the same pre-existing C4 set. **None is in the 17 files
+    changed since 67f0d147.**
+  - Diff screen: 0 hits.
+- **CI on the pushed head:** recorded in `SUCC_ASSURANCE_HANDOVER_2026-12-14.md` §F.
