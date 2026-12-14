@@ -32,7 +32,7 @@ internal static class StartupHook
         {
             int k = done;
             try { if (File.Exists(ctl)) k = int.Parse(File.ReadAllText(ctl).Trim(), CultureInfo.InvariantCulture); }
-            catch (IOException) { } catch (FormatException) { }
+            catch (IOException) { } catch (FormatException) { } catch (UnauthorizedAccessException) { }
             if (k > done)
             {
                 long target = k * bytesPerStep;
@@ -44,8 +44,19 @@ internal static class StartupHook
                     Held.Add((IntPtr)p); held += n;
                 }
                 done = k;
-                File.WriteAllText(ctl + ".ack.tmp", k.ToString(CultureInfo.InvariantCulture));
-                File.Move(ctl + ".ack.tmp", ctl + ".ack", overwrite: true);
+                // the harness may be reading the ack file at this moment (calibration run c2leak512_n60_r1 crashed here
+                // with UnauthorizedAccessException): retry, and never let an exception end the process
+                for (int a = 0; a < 200; a++)
+                {
+                    try
+                    {
+                        File.WriteAllText(ctl + ".ack.tmp", k.ToString(CultureInfo.InvariantCulture));
+                        File.Move(ctl + ".ack.tmp", ctl + ".ack", overwrite: true);
+                        break;
+                    }
+                    catch (IOException) { Thread.Sleep(10); }
+                    catch (UnauthorizedAccessException) { Thread.Sleep(10); }
+                }
             }
             Thread.Sleep(20);
         }

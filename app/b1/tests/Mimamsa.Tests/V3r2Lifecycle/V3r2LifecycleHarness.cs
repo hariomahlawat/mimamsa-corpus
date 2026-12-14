@@ -301,8 +301,17 @@ public class V3r2LifecycleHarness(ITestOutputHelper output)
         File.Move(tmp, ctl, overwrite: true);
         for (int w = 0; w < 600; w++)
         {
-            try { if (File.Exists(ack) && File.ReadAllText(ack).Trim() == k.ToString(CultureInfo.InvariantCulture)) return true; }
+            try
+            {
+                if (File.Exists(ack))
+                {
+                    // read with delete sharing so the hook can replace the file meanwhile
+                    using var f = new FileStream(ack, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+                    if (new StreamReader(f).ReadToEnd().Trim() == k.ToString(CultureInfo.InvariantCulture)) return true;
+                }
+            }
             catch (IOException) { }
+            catch (UnauthorizedAccessException) { }
             await Task.Delay(50);
         }
         return false;
