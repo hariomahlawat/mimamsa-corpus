@@ -155,8 +155,15 @@ test("UX-10 W-13 closed gate explains appointment and approvals and links back t
 test("UX-11 truncated copy carries an explicit warning", async ({ page }) => {
   await login(page);
   await page.goto("/d/syn-j-reject-short?p=1");
-  await expect(page.locator(".dochead")).toContainText("Truncated at source");
-  await expect(page.locator(".dochead")).toContainText("Missing pages are not evidence");
+  // V3 successor corrective 4.5: V3A-03 (0c634406) replaced the "Truncated at source" chip with the semantic
+  // incomplete-source marker and the server's notice. The warning must still state every condition.
+  const notice = page.locator('.dochead [data-source-completeness="INCOMPLETE_AT_SOURCE"]');
+  await expect(notice).toHaveCount(1);
+  await expect(notice).toContainText("Incomplete at source: discovery only");                       // discovery-only
+  await expect(notice).toContainText("do not quote it");                                            // quotation
+  await expect(notice).toContainText("do not infer from it what the whole document says or decides"); // inference
+  await expect(notice).toContainText("Missing pages are not evidence");                             // missing pages
+  await expect(page.locator('.dochead [data-source-completeness="NOT_ESTABLISHED"]')).toHaveCount(0);
 });
 
 test("UX-12 citation across releases opens the cited copy and page; current edition is a separate action", async ({ page, request }) => {
