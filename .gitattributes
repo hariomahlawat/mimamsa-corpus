@@ -42,3 +42,5 @@ legal_knowledge/audit_work/V3-STREAM-A/P2/IMAGE_OCR_REGISTER.jsonl -text
 legal_knowledge/audit_work/V3-STREAM-A/P2/IMAGE_OCR_SUMMARY.json -text
 legal_knowledge/audit_work/V3-STREAM-A/P2/PAGE_OCR_REGISTER.jsonl -text
 legal_knowledge/audit_work/V3-STREAM-A/P2/PAGE_OCR_SUMMARY.json -text
+# Hash-pinned evidence (closure/SHA256SUMS covers these bytes)
+legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/closure/** -text

@@ -1,0 +1,33 @@
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	﻿2026-12-14T09:15:48.4629341Z ##[group]Run dotnet test -c Release --no-build app/b1/Mimamsa.B1.slnx --logger "trx;LogFileName=b1-tests.trx" --results-directory out/b1
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:15:48.4630682Z ^[[36;1mdotnet test -c Release --no-build app/b1/Mimamsa.B1.slnx --logger "trx;LogFileName=b1-tests.trx" --results-directory out/b1^[[0m
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:15:48.4672396Z shell: /usr/bin/bash -e {0}
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:15:48.4672719Z env:
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:15:48.4672985Z   DOTNET_CLI_TELEMETRY_OPTOUT: 1
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:15:48.4673309Z   DOTNET_NOLOGO: 1
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:15:48.4673578Z   PGPASSWORD: mimamsa
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:15:48.4673871Z   DOTNET_ROOT: /usr/share/dotnet
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:15:48.4674272Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:15:48.4674822Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:15:48.4675368Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:15:48.4675869Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:15:48.4676356Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:15:48.4676887Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:15:48.4677364Z   MIMAMSA_TEST_SITE: /home/runner/work/_temp/syn/site
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:15:48.4677837Z   MIMAMSA_TEST_MAP: /home/runner/work/_temp/syn/fixture_map.json
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:15:48.4678921Z   MIMAMSA_TEST_DB: Host=127.0.0.1;Port=5432;Username=mimamsa;***;Database=mimamsa_b1_test;Maximum Pool Size=40
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:15:48.4679721Z ##[endgroup]
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:15:49.5227185Z Test run for /home/runner/work/mimamsa-corpus/mimamsa-corpus/app/b1/tests/Mimamsa.Tests/bin/Release/net10.0/Mimamsa.Tests.dll (.NETCoreApp,Version=v10.0)
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:15:50.0740991Z A total of 1 test files matched the specified pattern.
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:16:47.8551522Z [xUnit.net 00:00:57.46]     Mimamsa.Tests.V3aActivationLifecycleTests.RepeatedSwitchesInTheRealWebHostReleaseEverySlotAndPlateau [FAIL]
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:16:49.1960656Z   Failed Mimamsa.Tests.V3aActivationLifecycleTests.RepeatedSwitchesInTheRealWebHostReleaseEverySlotAndPlateau [16 s]
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:16:49.1961999Z   Error Message:
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:16:49.1963189Z    private_mb_external did not plateau: {"first_window_max":340,"last_window_max":364.8,"tolerance":24,"slope_per_switch":2.491,"pass":false}
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:16:49.1963942Z   Stack Trace:
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:16:49.1965290Z      at Mimamsa.Tests.V3aActivationLifecycleTests.RepeatedSwitchesInTheRealWebHostReleaseEverySlotAndPlateau() in /home/runner/work/mimamsa-corpus/mimamsa-corpus/app/b1/tests/Mimamsa.Tests/V3aActivationLifecycleTests.cs:line 585
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:16:49.1967747Z    at Mimamsa.Tests.V3aActivationLifecycleTests.RepeatedSwitchesInTheRealWebHostReleaseEverySlotAndPlateau() in /home/runner/work/mimamsa-corpus/mimamsa-corpus/app/b1/tests/Mimamsa.Tests/V3aActivationLifecycleTests.cs:line 591
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:16:49.1969612Z    at Mimamsa.Tests.V3aActivationLifecycleTests.RepeatedSwitchesInTheRealWebHostReleaseEverySlotAndPlateau() in /home/runner/work/mimamsa-corpus/mimamsa-corpus/app/b1/tests/Mimamsa.Tests/V3aActivationLifecycleTests.cs:line 591
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:16:49.1970543Z --- End of stack trace from previous location ---
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:16:51.0597332Z Results File: /home/runner/work/mimamsa-corpus/mimamsa-corpus/out/b1/b1-tests.trx
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:16:51.0601770Z 
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:16:51.0640863Z Failed!  - Failed:     1, Passed:   889, Skipped:     0, Total:   890, Duration: 1 m - Mimamsa.Tests.dll (net10.0)
+b1	Unit and integration tests (real Kestrel process, PostgreSQL)	2026-12-14T09:16:51.1176375Z ##[error]Process completed with exit code 1.
