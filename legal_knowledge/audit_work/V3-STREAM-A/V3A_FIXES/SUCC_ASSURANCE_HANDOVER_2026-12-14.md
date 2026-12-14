@@ -39,6 +39,8 @@ Producer: Claude, the local engineering agent. It is addressed to the independen
 - **C4 leak-guard findings:** 199 occurrences in 87 files. All pre-existing at 773a689f; the successor adds none.
   Dispositions stay open.
 - **V3A-16:** BOUNDED, not closed. The N20 run is under Workstation GC. Independent N200 controls are outstanding.
+  New adverse evidence: the in-repo plateau test failed once in Linux CI at 4aeb4532 (slope 3.412 MB per switch) on
+  application code identical to two passing runs. See `SUCC_POST_CHECKPOINT_2026-12-14.md` §7.
 - **Importer parity:** the frozen S3-A reference lacks the V3A-02 G06 check, which makes 2 parity diffs on every
   platform. An oracle decision is needed.
 - **b1 e2e UX-11:** the expectation drifted after V3A-03 changed the warning wording. An acceptance expectation
@@ -65,4 +67,19 @@ Producer: Claude, the local engineering agent. It is addressed to the independen
 
 ## F. Final state
 
-_(appended at the end of the checkpoint)_
+- `origin/claude/v3-successor` = **4aeb4532** plus this record commit (see the ledger for the final id).
+  - Since 67f0d147: 13028564 (research sweep), 60c6a76d (pin containment), 832a11b7, 6b0893b9 and 4aeb4532 (CI), plus
+    records.
+- `origin/claude/v3-successor-inputs-digest-proposal` = d45d804f. Review-only, based on 6b0893b9.
+- Journeys:
+  - J2 FIXTURE restore at 13028564: PASS 1028/1028.
+  - MKR1 operations at 60c6a76d: PASS 565/565, with backup, restore and rollback reached.
+- Tests:
+  - full local kbuild 533 passed, 1 skipped;
+  - pin differential: 5 adverse tests fail on old code, 13/13 pass on new;
+  - Windows contract diagnosis 20/20.
+- CI at 4aeb4532:
+  - s3c ×2, cp1 ×2, kbuild, contract ×3, design-tokens and windows-services pass;
+  - importer parity, b1-windows UX-11 and b1 (V3A-16 plateau, non-deterministic) fail.
+- Screen: leak guard 199/87, all pre-existing, none in changed files; diff screen 0 hits.
+- Nothing merged, no PR opened, no HF write, AUTH-LEDGER v0, no production activation.

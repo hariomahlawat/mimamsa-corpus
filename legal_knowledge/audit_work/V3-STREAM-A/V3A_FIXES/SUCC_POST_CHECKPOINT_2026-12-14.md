@@ -175,4 +175,20 @@ The CI fixes are verified only when CI runs on the pushed branch. Results go in 
   - Authenticated leak guard: FAIL, 199 findings in 87 files, the same pre-existing C4 set. **None is in the 17 files
     changed since 67f0d147.**
   - Diff screen: 0 hits.
-- **CI on the pushed head:** recorded in `SUCC_ASSURANCE_HANDOVER_2026-12-14.md` §F.
+- **Full local kbuild suite at 7678d989:** 533 passed, 1 skipped (it was 529/1 at 67f0d147).
+- **CI at 7678d989:**
+  - The cp1 import error and the HF import error are gone.
+  - Every release build then refused at S4 with RESOURCE_GUARD_UNAVAILABLE ×12: the R2-P4 PDF worker pool also needs
+    `psutil`.
+  - Fixed in **4aeb4532**, which installs `psutil==7.2.2` (the requirements.txt pin and the build venv version).
+- **CI at 4aeb4532** (runs 49187434315, 49187434292, 49187434321):
+
+| Workflow / job | Result | Note |
+|---|---|---|
+| c16-s3c-install s3c-linux, s3c-windows | **success** | Failed on every listed run since 2026-12-10. Now passes the full S3-C restore and acceptance journeys, FIXTURE-labelled, including the research sweep |
+| app-ci cp1-slice; app-windows-poc cp1-slice-windows | **success** | |
+| app-ci kbuild | **success** | |
+| contract 3.11/3.12/3.13, design-tokens, windows-services | success | |
+| app-ci importer | failure | Parity, 2 failed, 477 passed: the pre-existing oracle reference defect (§5) |
+| app-windows-poc b1-windows | failure | Playwright UX-11 only (1 failed, 32 passed): the pre-existing expectation drift (§5) |
+| app-ci b1 | failure | **Adverse V3A-16 evidence.** .NET 889/890: `V3aActivationLifecycleTests.RepeatedSwitchesInTheRealWebHostReleaseEverySlotAndPlateau` failed with "private_mb_external did not plateau" (first window max 318.2 MB, last window max 356.7 MB, tolerance 24, slope 3.412 MB per switch). The same test passed (890/890) at 67f0d147 (run 49137647474) and at 7678d989 (run 49186286017). `app/b1/src` is identical across all three. The plateau assertion is therefore **non-deterministic on hosted runners**: the same code both passes and fails it. Not re-run to obtain a pass, and not relaxed. V3A-16 stays open |
