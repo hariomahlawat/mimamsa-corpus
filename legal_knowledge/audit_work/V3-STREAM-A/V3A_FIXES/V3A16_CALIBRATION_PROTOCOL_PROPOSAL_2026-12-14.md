@@ -96,3 +96,70 @@ Until then the current predicate and its GROWING result stand.
   - Page-table and other commit charges are also candidates.
   - Nothing is concluded until the C1 bracket fields are read.
 - The JitHost slab-cache cap default is unread and must not be assumed.
+
+## Independent review by Fable (2026-12-14) and corrections
+
+Fable reviewed this proposal read-only and recomputed the power table. The text above is kept as written. **These
+corrections take precedence over it.**
+
+**Confirmed.**
+- All nine table rows.
+- The residual SD of about 60 MiB (60.2 adverse, 62.3 bounded).
+- `NativeMemory.Alloc` falls inside the candidate metric's scope.
+- The replace-or-supplement choice is left to the owner.
+
+**Corrections.** The producer verified items 2 and 4.
+1. **SD 0.4 at N = 20 does not meet the limit** (MDS 0.057). The MDS criterion needs an SD of at most 0.35 at n = 16,
+   1.22 at n = 36, 2.40 at n = 56 and 5.42 at n = 96.
+2. **The warm-up is 20% of switches, not 4** (`LifecycleHarnessCore.cs:29`, `WarmupFraction` 0.2). Under it:
+   - N = 60 gives n = 48 (MDS ≈ 0.053 at SD 2);
+   - N = 100 gives n = 80 (MDS ≈ 0.061 at SD 5).
+   - **Both §1 conclusions fail. N must be planned on the post-warm-up count.**
+3. **Autocorrelation cannot be ignored.** With naive OLS intervals, the one-sided 5% false-GROWING rate rises to
+   10–12% at ρ = 0.3, 15–18% at 0.5 and 23–25% at 0.7.
+   - The table is a lower bound on SE.
+   - C3 must pre-declare OLS with the A/B term plus AR(1) GLS, or an SE inflation of √((1+ρ)/(1−ρ)) using the upper
+     confidence bound of ρ from C1, with ρ estimated after removing the A/B term.
+   - Only the N60 arm can estimate ρ.
+4. **The private-bytes gap hypotheses are revised.**
+   - Shared-section commit is not charged to process PrivateUsage (reviewer, from memory), and the writable MAPPED
+     commit is constant (26–27 MiB), so it cannot explain a 38–102 MiB swing. The hypothesis is withdrawn.
+   - In the dumps the writable IMAGE commit (copy-on-write candidates) is only 1.9 MiB RW plus 1.7–1.8 MiB WRITECOPY.
+     That too is far below the gap.
+   - The remaining candidate is timing against GC commit swings. The bracket fields (`e08361dd`) test it.
+   - The gap stays **unidentified**.
+5. **Which predicate governs C4 must be decided before C3 (blocking for C3).** If the current point-slope limits still
+   apply alongside the new rule, C4 returns GROWING at least about half the time at null. This is an owner decision.
+6. **The interval level must be stated.** One-sided 95% is proposed (t.95, as used in the table).
+7. **What MDS ≤ limit buys.** It gives 80% BOUNDED only at a true slope of 0. A true 0.025 is mostly INCONCLUSIVE, and
+   GROWING needs about the limit plus the MDS.
+8. **Multiplicity.** BOUNDED requires every named metric to pass, which needs no correction. GROWING on any one metric
+   uses Holm. The metric set must be named in C3.
+9. **Gaming holes closed.**
+   - The model is fixed as OLS with the A/B term. The "within a generation" option is dropped.
+   - The JIT-rate warm-up has a fixed counter and threshold, a minimum post-warm-up n and a maximum N.
+   - Any invalid sample makes the run INVALID, and that **consumes** the single run.
+   - INCONCLUSIVE is fail-closed. Any follow-up needs new pre-registration.
+10. **Positive control.**
+    - Use stated block sizes (for example 64 KiB) that are touched after allocation.
+    - Report heap busy bytes.
+    - Size the leak above the observed about 10 MiB of free heap-segment headroom, so that new commit is forced.
+    - Report the recovered slope as control minus null, since the null may hold a real ~0.10 MiB/switch.
+    - Pre-declare the number of replicates.
+11. **Fixture-to-corpus transfer.** The C1 SD may understate the corpus SD. Fallback: if the C4 SE exceeds the C3
+    assumption, the result is INCONCLUSIVE, not re-run.
+12. **C4 instrumentation.** Native allocation tracing perturbs the metric. Keep traces out of the verdict run, and use
+    only pre-declared dump points.
+13. **The `DOTNET_JitHostMaxSlabCache=0` arm.** It isolates the slab cache only.
+    - The value is parsed as hex.
+    - Verify the setting took effect.
+    - Never size a default-configuration C4 from it.
+14. **C0 enforcement.**
+    - The harness records the assertions but does not enforce them.
+    - Assert the walk reached the top of user space.
+    - Mark a missing adjacent bookkeeping allocation as an invalid sample, not 0.
+15. **Parameters needing owner approval.** α and power, the interval level, the span margin, INCONCLUSIVE as a
+    signing-gating verdict, and keeping the test-only leak build separate from any signing candidate. These are new
+    acceptance parameters. **None is adopted here.**
+
+**Status.** Proposal only. Points 5 and 15 are for the owner, and C3 cannot be finalised until they are decided.
