@@ -103,3 +103,7 @@ free-RAM series and the c0-invalid count. Fits are made from 0, 30 and 60 minute
 - The counter-join cost and `-NoCounters` are noted for a longer P1.
 
 Scheduling: P1a starts only when no other heavy workload is running.
+
+**Launch attempt 1 (2026-12-14 22:59): REFUSED before sample 0, not a run.** The launcher omitted `-Data`; the runner
+refused at its first guard (no root created, nothing built or started). The launcher now passes `-Data` explicitly (re-hashed);
+no other change. Record: `r1_p1a/refused_1/launch.jsonl`.

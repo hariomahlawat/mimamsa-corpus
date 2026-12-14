@@ -31,7 +31,7 @@ Snap 'START'
 $p = $null
 try {
     $rargs = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $Runner, '-Root', $Root, '-Scale', 'corpus', '-SiteSource', $Site,
-              '-GenA', $GenA, '-GenB', $GenB, '-Switches', '180', '-Configuration', 'Release', '-UseLocalSecrets')
+              '-GenA', $GenA, '-GenB', $GenB, '-Data', 'E:\Mimamsa-Data', '-Switches', '180', '-Configuration', 'Release', '-UseLocalSecrets')
     $p = Start-Process pwsh -ArgumentList $rargs -PassThru -NoNewWindow -RedirectStandardOutput "$Rec\runner.out" -RedirectStandardError "$Rec\runner.err"
     Log @{ event = 'STARTED'; t = (Get-Date).ToString('s'); pid = $p.Id }
     # ---- first-sample kill check (within 45 min: build + site copy + start-up)
