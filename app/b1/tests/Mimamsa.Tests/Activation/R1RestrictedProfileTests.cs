@@ -2,6 +2,7 @@
 // web-process lifetime; the next activation or rollback is refused before anything is journaled until the service is
 // restarted; a head the process may not load is not served; the unqualified opt-in needs development trust.
 using Mimamsa.Core.Activation;
+using Mimamsa.Web;
 
 namespace Mimamsa.Tests.Activation;
 
@@ -63,16 +64,18 @@ public class R1RestrictedProfileTests
 
             var before = Journal(site);
             var ex = Assert.Throws<ActivationRefused>(() => eng.Transition("KNOWLEDGE", "R3"));
-            Assert.Contains("RESTART_REQUIRED", ex.Message);
+            Assert.Equal("RESTART_REQUIRED", ex.Code);
             Assert.Equal(before, Journal(site));                       // nothing journaled
             Assert.Equal("R2", site.Layout.ReadPointer("KNOWLEDGE"));   // head unchanged
+            Assert.Equal(SiteState.OPEN, p.Site.State());               // marker untouched: no recovery needed
             Assert.True(p.IsServing());                                // the activated generation keeps serving
             Assert.Equal("R2", p.LoadedKnowledge);
 
             // a rollback is a generation change too
             var ex2 = Assert.Throws<ActivationRefused>(() => eng.Transition("KNOWLEDGE", "R1", "ROLLBACK"));
-            Assert.Contains("RESTART_REQUIRED", ex2.Message);
+            Assert.Equal("RESTART_REQUIRED", ex2.Code);
             Assert.Equal(before, Journal(site));
+            Assert.Equal(SiteState.OPEN, p.Site.State());
         }
     }
 
@@ -93,7 +96,7 @@ public class R1RestrictedProfileTests
             eng.Transition("KNOWLEDGE", "R1", "ROLLBACK");
             Assert.Equal("R1", restarted.LoadedKnowledge);
             Assert.Equal(1, restarted.LiveSwitches);
-            Assert.Throws<ActivationRefused>(() => eng.Transition("KNOWLEDGE", "R3"));
+            Assert.Equal("RESTART_REQUIRED", Assert.Throws<ActivationRefused>(() => eng.Transition("KNOWLEDGE", "R3")).Code);
         }
     }
 
@@ -120,7 +123,7 @@ public class R1RestrictedProfileTests
     }
 
     [Fact]
-    public void A_failed_load_does_not_reset_the_count()
+    public void Reconnecting_on_the_generation_already_served_is_not_a_change()
     {
         using var site = FixtureSite.Simple("r1-fail", "R1", "R2", "R3");
         var p = Process(site, 1);
@@ -130,6 +133,100 @@ public class R1RestrictedProfileTests
         Assert.True(p.LoadHead());
         Assert.Equal(1, p.LiveSwitches);
         Assert.True(p.RestartRequired);
+    }
+
+    // ---- Fable review of the R1 enforcement (findings 1, 2, 4): the budget bounds LOADS, not only swaps.
+
+    [Fact]
+    public void An_abandoned_prepare_consumes_the_change_and_a_prepare_of_another_generation_is_refused_before_loading()
+    {
+        using var site = FixtureSite.Simple("r1-abandon", "R1", "R2", "R3");
+        var loads = new List<string>();
+        var p = Process(site, 1, (k, _) => { loads.Add(k); return true; });
+        loads.Clear();   // the start-up load is not a change
+        using var eng = Engine(site, p);
+        var epoch = eng.Lease.Epoch;
+        Assert.True(p.Prepare("TX-ABANDONED-1", "KNOWLEDGE", "R2", epoch).Prepared);   // the tool dies after PREPARE
+        Assert.Equal(["R2"], loads);
+        Assert.Equal(1, p.ChangeAttempts);
+        Assert.True(p.RestartRequired);
+        var ack = p.Prepare("TX-ABANDONED-2", "KNOWLEDGE", "R3", epoch);
+        Assert.False(ack.Prepared);
+        Assert.Equal("RESTART_REQUIRED", ack.Reason);
+        Assert.Equal(["R2"], loads);                                    // R3 was never loaded
+        var before = Journal(site);
+        Assert.Equal("RESTART_REQUIRED", Assert.Throws<ActivationRefused>(() => eng.Transition("KNOWLEDGE", "R3")).Code);
+        Assert.Equal(before, Journal(site));
+        Assert.Equal(["R2"], loads);
+        // the one target already loaded may still be activated (no further load), and that is the process's change
+        eng.Transition("KNOWLEDGE", "R2");
+        Assert.Equal("R2", p.LoadedKnowledge);
+        Assert.Equal(1, p.LiveSwitches);
+        Assert.True(p.IsServing());
+    }
+
+    [Fact]
+    public void A_failed_load_consumes_the_change_and_is_not_retried_in_process()
+    {
+        using var site = FixtureSite.Simple("r1-fail", "R1", "R2", "R3");
+        var loads = new List<string>();
+        var p = Process(site, 1, (k, _) => { loads.Add(k); return k != "R2"; });   // R2 fails to load or verify
+        loads.Clear();
+        using var eng = Engine(site, p);
+        var before = Journal(site);
+        Assert.Equal("PARTICIPANT_NOT_PREPARED", Assert.Throws<ActivationRefused>(() => eng.Transition("KNOWLEDGE", "R2")).Code);
+        Assert.Equal(["R2"], loads);
+        Assert.Equal(1, p.ChangeAttempts);
+        Assert.Equal(0, p.LiveSwitches);
+        Assert.True(p.IsServing());                                     // R1 keeps serving
+        Assert.Equal("R1", p.LoadedKnowledge);
+        // neither another generation nor a retry of the failed one is loaded in this process
+        Assert.Equal("RESTART_REQUIRED", Assert.Throws<ActivationRefused>(() => eng.Transition("KNOWLEDGE", "R3")).Code);
+        Assert.Equal("RESTART_REQUIRED", Assert.Throws<ActivationRefused>(() => eng.Transition("KNOWLEDGE", "R2")).Code);
+        Assert.Equal(["R2"], loads);
+        Assert.Equal(before, Journal(site));
+        Assert.Equal("R1", site.Layout.ReadPointer("KNOWLEDGE"));
+    }
+
+    [Fact]
+    public void The_start_up_generation_is_the_baseline_even_when_the_participant_start_up_load_failed()
+    {
+        using var site = FixtureSite.Simple("r1-seed", "R1", "R2", "R3");
+        // the host loaded R1 at start-up; the participant's own LoadHead did not succeed (e.g. the site was not OPEN)
+        var p = new ActivationParticipant(new SiteInspector(site.Layout, site.NewReader())) { MaxLiveSwitches = 1 };
+        p.SeedStartupGeneration("R1", site.Layout.ReadPointer("MODELS"));
+        Assert.Throws<InvalidOperationException>(() => p.SeedStartupGeneration("R1", null));   // once only
+        using var eng = Engine(site, p);
+        eng.Transition("KNOWLEDGE", "R2");                               // the one change (R1 -> R2)
+        Assert.Equal(1, p.LiveSwitches);
+        Assert.Equal("RESTART_REQUIRED", Assert.Throws<ActivationRefused>(() => eng.Transition("KNOWLEDGE", "R3")).Code);
+        Assert.Equal("R2", site.Layout.ReadPointer("KNOWLEDGE"));
+    }
+
+    [Fact]
+    public void The_host_caps_load_attempts_independently_of_the_participant()
+    {
+        var loaded = new List<string>();
+        var host = new GenerationHost(id => { loaded.Add(id); if (id == "R2") throw new IOException("synthetic load failure"); return new GenerationSlot { Id = id }; })
+        { MaxLoadAttempts = 1, BudgetWait = TimeSpan.FromSeconds(1) };
+        host.Install(new GenerationSlot { Id = "R1" });                 // start-up slot: not an attempt
+        Assert.True(host.Prepare("R1"));                                // resident: no load
+        Assert.False(host.Prepare("R2"));                               // the one attempt, failed
+        Assert.False(host.Prepare("R3"));                               // refused without loading
+        Assert.False(host.Prepare("R2"));                               // a retry is an attempt too
+        Assert.Equal(["R2"], loaded);
+        Assert.Equal(1, host.LoadAttempts);
+        Assert.Equal("R1", host.Current!.Id);
+
+        var ok = new GenerationHost(id => new GenerationSlot { Id = id }) { MaxLoadAttempts = 1 };
+        ok.Install(new GenerationSlot { Id = "R1" });
+        Assert.True(ok.Prepare("R2"));
+        Assert.True(ok.Prepare("R2"));                                  // the prepared target stays usable
+        Assert.True(ok.Switch("R2"));
+        Assert.False(ok.Prepare("R1"));                                 // rollback to a released slot needs a restart
+        var unlimited = new GenerationHost(id => new GenerationSlot { Id = id });
+        unlimited.Install(new GenerationSlot { Id = "R1" });
+        Assert.True(unlimited.Prepare("R2")); Assert.True(unlimited.Switch("R2")); Assert.True(unlimited.Prepare("R3"));
     }
 
     [Fact]

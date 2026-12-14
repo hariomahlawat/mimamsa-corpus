@@ -564,6 +564,7 @@ if (activationConf)
     host = new GenerationHost(LoadSlot)
     {
         MaxResident = 2,
+        MaxLoadAttempts = participant.MaxLiveSwitches,   // R1: residency-level cap, independent of the participant's count
         BudgetWait = TimeSpan.FromSeconds(Math.Max(0, conf.GetValue("Mimamsa:Activation:SwapBudgetWaitSec", 30))),
         Log = m => log.LogInformation("{Message}", m),
         ModelPart = m => embedder is null ? null : m,   // C16-IR97-01: slots are (knowledge, model release) when semantics are served
@@ -576,6 +577,9 @@ if (activationConf)
                                           Services = app0, Boundary = initialBoundary, OnRelease = ReleaseOf(index, generation), Payload = generation });
     initialBoundary = null!;   // V3A-16: the start-up slot owns it; no Main local may keep the start-up generation reachable
     host.AttachTo(participant);
+    // R1 (Fable review 2): the generation loaded above is this process's first generation even if LoadHead fails now
+    // (models: the pair bound at start-up when semantic, else the MODELS pointer, which a lexical slot does not depend on)
+    participant.SeedStartupGeneration(generation.GenerationId, initialModels ?? actSite.ReadPointer("MODELS"));
     participant.LoadHead();
     var channel = new Mimamsa.Core.Activation.ControlChannelServer(new Mimamsa.Core.Activation.ControlChannelOptions
     {

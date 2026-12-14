@@ -304,6 +304,8 @@ public sealed class ActivationEngine : IDisposable
         try { prep = _o.Participant.Prepare(txn, target, to, Lease.Epoch); }
         catch (ParticipantProtocolMismatchException e) { throw new ActivationRefused("PARTICIPANT_PROTOCOL_MISMATCH", e.Message); }
         catch (ParticipantUnavailableException e) { throw new ActivationRefused("PARTICIPANT_UNAVAILABLE", "no PREPARED: " + e.Message); }
+        if (!prep.Prepared && prep.TxnId == txn && prep.Reason == "RESTART_REQUIRED")   // R1 profile (Fable review 3)
+            throw new ActivationRefused("RESTART_REQUIRED", "the web process has used its in-process generation change; restart the web service before the next activation or rollback (R1 profile); nothing was journaled");
         if (!prep.Prepared || prep.TxnId != txn) throw new ActivationRefused("PARTICIPANT_NOT_PREPARED", "participant could not load the target: " + (prep.Reason ?? "unknown"));
 
         keep.ThrowIfFailed();
