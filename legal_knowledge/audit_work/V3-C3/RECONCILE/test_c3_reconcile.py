@@ -368,3 +368,83 @@ def test_current_binding_of_a_real_release_build():
         pytest.skip("MIMAMSA_C3_RELEASE_BUILD not set (release build records are local)")
     rep = P.current_binding(Path(b), P.REPO / "config" / "sources.yaml")
     assert len(rep["records"]) == 3
+
+
+# ------------------------------------------------------------------ corrective package 4.3 (V3 successor, 2026-12-14)
+# Reviewer probe (c3_history_probe): an absent checkout snapshot, and a checkout snapshot whose content changed while
+# its declared content_sha256 stayed, were both accepted. Now the checkout snapshot must exist and its canonical content
+# is recomputed against the immutable historical digest; the pin is the full commit id.
+import shutil  # noqa: E402
+
+
+def _checkout_copy(tmp_path):
+    """A checkout root holding only the frozen snapshot and its digest (git objects still come from the repository)."""
+    for rel in (P.SNAPSHOT_REL, P.SNAPSHOT_REL + ".sha256"):
+        dst = tmp_path / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(P.REPO / rel, dst)
+    return tmp_path
+
+
+@pytest.fixture
+def git_from_repo(monkeypatch):
+    real = P._git
+    monkeypatch.setattr(P, "_git", lambda _checkout, *args: real(P.REPO, *args))
+
+
+def test_the_immutable_identities_are_the_committed_ones():
+    assert P.HISTORICAL_PIN == "81837328aecc218be8f87b14af433c0972a9a088"
+    assert (HERE / "C3_FROZEN_METADATA.json.sha256").read_text(encoding="ascii").split()[0] == P.HISTORICAL_SNAPSHOT_SHA256
+    assert P.historical()["snapshot_sha256"] == P.HISTORICAL_SNAPSHOT_SHA256
+
+
+def test_a_missing_checkout_snapshot_is_refused(tmp_path, git_from_repo):
+    root = _checkout_copy(tmp_path)
+    (root / P.SNAPSHOT_REL).unlink()
+    with pytest.raises(P.C3PinError) as e:
+        P.historical(root)
+    assert e.value.code == "HIST_CHECKOUT_SNAPSHOT_MISSING"
+    root2 = _checkout_copy(tmp_path / "b")
+    (root2 / (P.SNAPSHOT_REL + ".sha256")).unlink()
+    with pytest.raises(P.C3PinError) as e:
+        P.historical(root2)
+    assert e.value.code == "HIST_CHECKOUT_SNAPSHOT_MISSING"
+
+
+def test_altered_checkout_content_with_its_declared_hash_unchanged_is_refused(tmp_path, git_from_repo):
+    root = _checkout_copy(tmp_path)
+    snap = json.loads((root / P.SNAPSHOT_REL).read_bytes())
+    snap["inputs"]["config/sources.yaml"]["sha256_lf"] = "0" * 64      # declared content_sha256 left as it was
+    (root / P.SNAPSHOT_REL).write_text(json.dumps(snap), encoding="utf-8")
+    with pytest.raises(P.C3PinError) as e:
+        P.historical(root)
+    assert e.value.code == "HIST_CHECKOUT_SNAPSHOT_MISMATCH"
+
+
+def test_a_forged_declared_hash_matching_altered_content_is_refused(tmp_path, git_from_repo):
+    root = _checkout_copy(tmp_path)
+    snap = json.loads((root / P.SNAPSHOT_REL).read_bytes())
+    snap["inputs"]["config/sources.yaml"]["sha256_lf"] = "0" * 64
+    body = {k: v for k, v in snap.items() if k != "content_sha256"}
+    snap["content_sha256"] = hashlib.sha256(R.canonical(body)).hexdigest()   # self-consistent forgery
+    (root / P.SNAPSHOT_REL).write_text(json.dumps(snap), encoding="utf-8")
+    (root / (P.SNAPSHOT_REL + ".sha256")).write_text(snap["content_sha256"] + "  C3_FROZEN_METADATA.json\n", encoding="ascii")
+    with pytest.raises(P.C3PinError) as e:
+        P.historical(root)
+    assert e.value.code == "HIST_CHECKOUT_SNAPSHOT_MISMATCH"
+
+
+def test_a_wrong_or_abbreviated_pin_is_refused():
+    with pytest.raises(P.C3PinError) as e:
+        P.historical(pin=P.HISTORICAL_PIN[:8])
+    assert e.value.code == "HIST_PIN_NOT_FULL"
+    head = P._git(P.REPO, "rev-parse", "HEAD").decode().strip()          # a later commit that also holds the snapshot
+    with pytest.raises(P.C3PinError) as e:
+        P.historical(pin=head)
+    assert e.value.code == "HIST_PIN_MISMATCH"
+
+
+def test_the_historical_digest_is_never_taken_from_the_files_under_test(git_from_repo, tmp_path):
+    with pytest.raises(P.C3PinError) as e:
+        P.historical(_checkout_copy(tmp_path), expected_sha256="1" * 64)
+    assert e.value.code == "HIST_SNAPSHOT_DIGEST_MISMATCH"
