@@ -61,7 +61,8 @@ static class NativeVm
     public sealed record Breakdown(long PrivateCommit, long PrivateExec, long MappedCommit, long MappedExec, long ImageCommit, long Reserved, int PrivateRegions,
                                    long LargestPrivateSpan, long LargestPrivateCommit, long PrivateCommitOutsideLargest,
                                    long LargestPrivateBase, long SecondPrivateSpan, long AdjacentBookkeepingCommit,
-                                   bool BookkeepingFound, long WalkEnd, long ImageWritableCommit, long MappedWriteCopyCommit);
+                                   bool BookkeepingFound, long WalkEnd, long ImageWritableCommit, long MappedWriteCopyCommit,
+                                   IReadOnlyList<(long Base, long End, long Span, long Commit)> TopPrivate, long BookkeepingBase);
 
     public static Breakdown? Walk(int pid)
     {
@@ -116,13 +117,23 @@ static class NativeVm
             var largest = ranked.Count > 0 ? ranked[0].Value : default;
             // Fable review 2026-12-14: the GC's bookkeeping (mark array, card and brick tables) is a separate private
             // allocation starting exactly at the end of the regions range (verified on the corpus dumps); it is GC-owned
-            long bookkeeping = 0; bool bookkeepingFound = false;
-            if (ranked.Count > 0 && allocEnd.TryGetValue(ranked[0].Key, out var gcEnd) && perAlloc.TryGetValue(gcEnd, out var bk)) { bookkeeping = bk.Commit; bookkeepingFound = true; }
+            // C1 finding (fixture, 2026-12-14): the bookkeeping allocation is not always adjacent (it preceded the range at
+            // fixture scale), so it is identified by size: its span is a fixed fraction of the range it describes (0.907%
+            // on both the corpus dumps and the fixture). Exactly one private allocation in [0.85%, 0.95%] of the range
+            // span must match; none or several makes the sample invalid (BookkeepingFound false) and counts nothing
+            long bookkeeping = 0, bookkeepingBase = 0; bool bookkeepingFound = false;
+            if (ranked.Count > 0)
+            {
+                long gcSpan = ranked[0].Value.Span, gcBase = ranked[0].Key;
+                var cands = perAlloc.Where(kv => kv.Key != gcBase && kv.Value.Span >= gcSpan * 0.0085 && kv.Value.Span <= gcSpan * 0.0095).ToList();
+                if (cands.Count == 1) { bookkeeping = cands[0].Value.Commit; bookkeepingBase = cands[0].Key; bookkeepingFound = true; }
+            }
             // identification checks for review: the base must stay constant across a run, and the margin to the next
             // private reservation shows how unambiguous the choice was
             return new Breakdown(priv, exec, mapped, mappedExec, image, reserved, regions, largest.Span, largest.Commit, priv - largest.Commit - bookkeeping,
                                  ranked.Count > 0 ? ranked[0].Key : 0, ranked.Count > 1 ? ranked[1].Value.Span : 0, bookkeeping,
-                                 bookkeepingFound, addr, imageWritable, mappedWriteCopy);
+                                 bookkeepingFound, addr, imageWritable, mappedWriteCopy,
+                                 perAlloc.OrderByDescending(kv => kv.Value.Span).Take(6).Select(kv => (kv.Key, allocEnd[kv.Key], kv.Value.Span, kv.Value.Commit)).ToList(), bookkeepingBase);
         }
         finally { CloseHandle(h); }
     }
@@ -360,12 +371,15 @@ public class V3r2LifecycleHarness(ITestOutputHelper output)
             s["vm_private_commit_outside_gc_mb"] = Mb(vm.PrivateCommitOutsideLargest);
             s["vm_gc_reservation_base"] = $"0x{vm.LargestPrivateBase:x}"; s["vm_second_private_span_mb"] = Mb(vm.SecondPrivateSpan);
             s["vm_gc_bookkeeping_commit_mb"] = Mb(vm.AdjacentBookkeepingCommit);   // excluded from outside_gc
+            // calibration diagnosis: the six largest private allocations (base, end, span, commit) to locate GC bookkeeping
+            s["vm_private_top"] = new JsonArray(vm.TopPrivate.Select(t => (JsonNode?)new JsonObject { ["base"] = $"0x{t.Base:x}", ["end"] = $"0x{t.End:x}", ["span_mb"] = Mb(t.Span), ["commit_mb"] = Mb(t.Commit) }).ToArray());
             s["vm_image_writable_mb"] = Mb(vm.ImageWritableCommit); s["vm_mapped_writecopy_mb"] = Mb(vm.MappedWriteCopyCommit);
             // C0 (owner-authorised calibration, 2026-12-14): per-sample validity of the candidate metric. Recorded, never
             // dropped; the run summary counts invalid samples (and checks the base is constant across the run)
             var invalid = new JsonArray();
             if (vm.WalkEnd < 0x7FFFFFFE0000L) invalid.Add("WALK_INCOMPLETE");
-            if (!vm.BookkeepingFound) invalid.Add("GC_BOOKKEEPING_NOT_ADJACENT");
+            if (!vm.BookkeepingFound) invalid.Add("GC_BOOKKEEPING_NOT_UNIQUELY_IDENTIFIED");
+            s["vm_gc_bookkeeping_base"] = $"0x{vm.BookkeepingBase:x}";
             if (vm.LargestPrivateSpan < 4 * vm.SecondPrivateSpan) invalid.Add("GC_RESERVATION_MARGIN_UNDER_4X");
             s["c0_invalid"] = invalid;
         }
@@ -658,6 +672,7 @@ public class V3r2LifecycleHarness(ITestOutputHelper output)
         summary["dumps"] = dumps;
         // C0 (calibration): candidate-metric sample validity. Diagnosis only until a pre-registered rule adopts it
         var bases = samples.Select(x => x["vm_gc_reservation_base"]?.ToString()).Distinct().ToList();
+        var bkBases = samples.Select(x => x["vm_gc_bookkeeping_base"]?.ToString()).Distinct().ToList();
         summary["c0"] = new JsonObject
         {
             ["invalid_samples"] = samples.Count(x => x["c0_invalid"] is JsonArray a && a.Count > 0),
@@ -665,6 +680,7 @@ public class V3r2LifecycleHarness(ITestOutputHelper output)
                 .GroupBy(r => r).OrderBy(g => g.Key, StringComparer.Ordinal).Select(g => KeyValuePair.Create(g.Key, (JsonNode?)JsonValue.Create(g.Count())))),
             ["gc_reservation_base_constant"] = bases.Count == 1 && bases[0] is not null,
             ["gc_reservation_bases_seen"] = bases.Count,
+            ["gc_bookkeeping_base_constant"] = bkBases.Count == 1 && bkBases[0] is not null && bkBases[0] != "0x0",
         };
         if (o.LeakKiBPerSwitch > 0)
             summary["positive_control"] = new JsonObject { ["kind"] = "TEST-ONLY injected native leak (startup hook, NativeMemory.Alloc, touched); not acceptance evidence",
