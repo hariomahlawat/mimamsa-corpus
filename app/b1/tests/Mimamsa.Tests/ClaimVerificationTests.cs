@@ -11,9 +11,9 @@ public class ClaimVerificationTests
     const string ShaA = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
     const string ShaB = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
     const string ShaC = "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc";
-    const string PageA1 = "Synthetic rule 7. A member of service X shall report within ten days, except when on leave.";
-    const string PageB1 = "Synthetic order 3. The date of commencement is the first day of month M.";
-    const string PageC1 = "Synthetic rule 9. A member shall not report an unlawful order to a junior. A member shall obey a lawful order of a superior.";
+    const string PageA1 = "Synthetic rule seven. A member of service X shall report within ten days, except when on leave.";
+    const string PageB1 = "Synthetic order. The date of commencement is the first day of the month.";
+    const string PageC1 = "Synthetic rule nine. A member shall not report an unlawful order to a junior. A member shall obey a lawful order of a superior.";
 
     sealed class Src : IClaimEvidenceSource
     {
@@ -62,7 +62,7 @@ public class ClaimVerificationTests
     {
         var (v, _, _) = New();
         var o = Verify(v,
-            Quote("q2", "syn-order-3", ShaB, PageB1, "The date of commencement is the first day of month M."),
+            Quote("q2", "syn-order-3", ShaB, PageB1, "The date of commencement is the first day of the month."),
             Quote("q1", "syn-rule-7", ShaA, PageA1, "A member of service X shall report within ten days, except when on leave."));
         Assert.All(o.Units, u => Assert.Equal(UnitVerdict.ACCEPTED, u.Verdict));
         var p = Pack(v, o);
@@ -81,8 +81,8 @@ public class ClaimVerificationTests
         var (v, _, _) = New();
         var o = Verify(v,
             Quote("q1", "syn-rule-7", ShaA, PageA1, "shall report within ten days"),
-            Quote("q2", "syn-order-3", ShaB, PageB1, "the first day of month M"),
-            new ProposedUnit("c1", UnitKind.RESEARCH_EXPLANATION, "All services must report by the first day of month M."));
+            Quote("q2", "syn-order-3", ShaB, PageB1, "the first day of the month"),
+            new ProposedUnit("c1", UnitKind.RESEARCH_EXPLANATION, "All services must report by the first day of the month."));
         Assert.Equal("NO_QUALIFIED_ENTAILMENT_VERIFIER_AT_V0", o.Units.Single(u => u.Id == "c1").Reason);
         var p = Pack(v, o);
         Assert.DoesNotContain(p.Blocks, b => b.Text.Contains("All services", StringComparison.Ordinal));
@@ -122,7 +122,7 @@ public class ClaimVerificationTests
     }
 
     [Fact]
-    public void Spliced_or_mid_word_spans_cannot_build_a_sentence_the_source_does_not_say()
+    public void Short_or_mid_word_spans_are_rejected_and_separate_excerpts_are_divided_by_an_omission_marker()
     {
         var (v, _, r) = New();
         // "shall" + "report" from "shall not report": each fragment is below the minimum and is rejected
@@ -176,12 +176,13 @@ public class ClaimVerificationTests
     }
 
     [Fact]
-    public void The_request_context_is_server_built_and_malformed_or_oversized_proposals_are_refused()
+    public void Empty_or_ill_formed_request_contexts_and_malformed_or_oversized_proposals_are_refused()
     {
         var (v, _, r) = New();
         var q = Quote("q1", "syn-rule-7", ShaA, PageA1, "shall report within ten days");
         Assert.Equal("INVALID_REQUEST_CONTEXT", v.Verify(Ctx with { Owner = "" }, [q]).RefusedReason);
         Assert.Equal("INVALID_REQUEST_CONTEXT", v.Verify(Ctx with { Session = null! }, [q]).RefusedReason);
+        Assert.Equal("INVALID_REQUEST_CONTEXT", v.Verify(Ctx with { Owner = "user\uD800" }, [q]).RefusedReason);   // lone surrogate
         Assert.Equal("MALFORMED_PROPOSAL", v.Verify(Ctx, null!).RefusedReason);
         Assert.Equal("MALFORMED_PROPOSAL", v.Verify(Ctx, [q, null!]).RefusedReason);
         var many = Enumerable.Range(0, ClaimVerifier.MaxUnits + 1).Select(i => q with { Id = "q" + i }).ToArray();
@@ -241,11 +242,11 @@ public class ClaimVerificationTests
     }
 
     [Fact]
-    public void A_pack_issued_under_another_policy_version_is_not_delivered()
+    public void A_pack_issued_under_another_policy_id_is_not_delivered()
     {
         var s = Sources(); var reg = new IssuedPackRegistry();
         var v1 = new ClaimVerifier(s, reg);
-        var v2 = new ClaimVerifier(s, reg, "claim-verifier/v0-source-only-3");
+        var v2 = new ClaimVerifier(s, reg, "claim-verifier/another-policy");
         Assert.Contains("+vocab-", v1.PolicyVersion);                         // the vocabulary wording is part of the version
         var o = v1.Verify(Ctx, [Quote("q1", "syn-rule-7", ShaA, PageA1, "shall report within ten days")]);
         Assert.Equal("POLICY_CHANGED", v2.Deliver(o.PackReference!, "user-1", "sess-1", o.IssuedSha256!).Reason);
@@ -320,13 +321,58 @@ public class ClaimVerificationTests
     }
 
     [Fact]
-    public void The_registry_is_bounded_and_references_are_unguessable()
+    public void The_registry_is_bounded_per_owner_and_in_total_entries_expire_and_references_are_random_128_bit()
     {
         var s = Sources(); var reg = new IssuedPackRegistry(maxEntries: 1); var v = new ClaimVerifier(s, reg);
         var q = Quote("q1", "syn-rule-7", ShaA, PageA1, "shall report within ten days");
         var a = v.Verify(Ctx, [q]);
         Assert.Matches("^pack-[0-9a-f]{32}$", a.PackReference!);
-        Assert.Equal("REGISTRY_FULL", v.Verify(Ctx, [q]).RefusedReason);
+        Assert.Equal("REGISTRY_FULL", v.Verify(Ctx with { Owner = "user-2" }, [q]).RefusedReason);
+    }
+
+    [Fact]
+    public void One_owner_cannot_fill_the_registry_and_expired_packs_are_neither_delivered_nor_counted()
+    {
+        var now = DateTimeOffset.Parse("2026-12-14T00:00:00Z");
+        var s = Sources(); var reg = new IssuedPackRegistry(maxEntries: 10, maxPerOwner: 2, ttl: TimeSpan.FromMinutes(5), clock: () => now);
+        var v = new ClaimVerifier(s, reg);
+        var q = Quote("q1", "syn-rule-7", ShaA, PageA1, "shall report within ten days");
+        var a = v.Verify(Ctx, [q]); v.Verify(Ctx, [q]);
+        Assert.Equal("OWNER_QUOTA_EXCEEDED", v.Verify(Ctx, [q]).RefusedReason);
+        Assert.NotNull(v.Verify(Ctx with { Owner = "user-2" }, [q]).PackReference);   // others are not denied
+        now = now.AddMinutes(6);
+        Assert.Equal("NOT_ISSUED", v.Deliver(a.PackReference!, "user-1", "sess-1", a.IssuedSha256!).Reason);
+        Assert.Equal(0, reg.Count);
+        Assert.NotNull(v.Verify(Ctx, [q]).PackReference);                            // quota freed by expiry
+    }
+
+    [Theory]
+    [InlineData("bailable offence is tried by court A.")]      // prefix of "non-bailable" dropped
+    [InlineData("-bailable offence is tried")]                 // starts on the joiner
+    [InlineData("000 rupees or 10.5 days.")]                   // part of "1,000"
+    [InlineData("1,000 rupees or 10")]                         // stops inside "10.5"
+    [InlineData("member's leave is not counted")]              // fine: a whole token (positive case below)
+    public void Spans_may_not_cut_inside_hyphenated_tokens_or_numbers(string quote)
+    {
+        var (v, s, _) = New();
+        const string page = "Synthetic list. A non-bailable offence is tried by court A. The fine is 1,000 rupees or 10.5 days. The member's leave is not counted.";
+        s.Put(new SourcePage("syn-list", ShaA, 1, page, true, true, "List"));
+        var reason = Verify(v, Quote("q1", "syn-list", ShaA, page, quote)).Units.Single().Reason;
+        Assert.Equal(quote.StartsWith("member", StringComparison.Ordinal) ? "VERBATIM_MATCH" : "QUOTE_NOT_ON_WORD_BOUNDARY", reason);
+    }
+
+    [Theory]
+    [InlineData("Synthetic rule eleven. A member shall report within ten days;\nProvided that the member is not on leave.", "A member shall report within ten days;")]
+    [InlineData("Synthetic rule twelve. A member shall report within ten days\nexcept when on leave.", "A member shall report within ten days")]
+    [InlineData("Synthetic rule thirteen. An offence under s. 69 is triable by court A.", "An offence under s.")]
+    [InlineData("Synthetic rule fourteen. The limit is 10. days of leave apply.", "The limit is 10.")]
+    public void Provisos_after_semicolons_hard_wrapped_continuations_and_abbreviations_are_flagged_mid_sentence(string page, string quote)
+    {
+        var (v, s, _) = New();
+        s.Put(new SourcePage("syn-wrap", ShaA, 1, page, true, true, "Wrap"));
+        var p = Pack(v, Verify(v, Quote("q1", "syn-wrap", ShaA, page, quote)));
+        Assert.True(Quotes(p).Single().EndsMidSentence);
+        Assert.True(Has(p, "STATUS_PARTIAL_SENTENCE"));
     }
 
     [Fact]
@@ -340,12 +386,14 @@ public class ClaimVerificationTests
         var variants = new List<EvidencePack>
         {
             p with { Session = "sess-2" }, p with { Owner = "user-2" }, p with { ResponseId = "resp-2" }, p with { PolicyVersion = "x" },
-            p with { Blocks = [.. p.Blocks.Reverse()] },
+            p with { Blocks = [.. p.Blocks.Reverse()] }, p with { Class = OutputClass.OPERATIVE_CHECK },
         };
         foreach (var f in new Func<PackBlock, PackBlock>[]
         {
             x => x with { TextQualityFlagged = !x.TextQualityFlagged }, x => x with { Title = "t" }, x => x with { Start = (x.Start ?? 0) + 1 },
             x => x with { Kind = x.Kind + "_" }, x => x with { PageTextSha256 = "0" }, x => x with { EndsMidSentence = !x.EndsMidSentence },
+            x => x with { StartsMidSentence = !x.StartsMidSentence }, x => x with { DocId = "d" }, x => x with { CopySha256 = "c" },
+            x => x with { Page = 2 }, x => x with { End = (x.End ?? 0) + 1 }, x => x with { Text = x.Text + " " },
         })
             variants.Add(p with { Blocks = p.Blocks.Select(x => x.Kind == "QUOTATION" ? f(x) : x).ToList() });
         Assert.All(variants, x => Assert.NotEqual(a.IssuedSha256, x.Sha256()));

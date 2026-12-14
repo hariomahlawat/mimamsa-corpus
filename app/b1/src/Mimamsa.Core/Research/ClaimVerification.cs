@@ -95,30 +95,44 @@ public sealed record EvidencePack(string ResponseId, string Owner, string Sessio
 public sealed record VerificationOutcome(IReadOnlyList<UnitResult> Units, string? PackReference, string? IssuedSha256, string? RefusedReason);
 
 /// Issuer-owned registry of issued packs (contract §7: issuer writes, gateway reads; callers never supply accepted
-/// records). v0: in-memory, bounded, unguessable references; no expiry, revocation or durability (see header).
-public sealed class IssuedPackRegistry(int maxEntries = 10_000)
+/// records). v0: in-memory, bounded in total and per owner, entries expire after `ttl`, unguessable references; no
+/// revocation or durability (see header).
+public sealed class IssuedPackRegistry(int maxEntries = 10_000, int maxPerOwner = 200, TimeSpan? ttl = null, Func<DateTimeOffset>? clock = null)
 {
-    readonly Dictionary<string, (EvidencePack Pack, string Sha)> _byRef = new(StringComparer.Ordinal);
+    readonly Dictionary<string, (EvidencePack Pack, string Sha, DateTimeOffset Expires)> _byRef = new(StringComparer.Ordinal);
     readonly object _gate = new();
-    internal string? Put(EvidencePack pack, string sha)
+    readonly TimeSpan _ttl = ttl ?? TimeSpan.FromHours(1);
+    readonly Func<DateTimeOffset> _now = clock ?? (() => DateTimeOffset.UtcNow);
+    void PruneLocked()
+    {
+        var now = _now();
+        foreach (var k in _byRef.Where(kv => kv.Value.Expires <= now).Select(kv => kv.Key).ToList()) _byRef.Remove(k);
+    }
+    /// Null reference with the refusal reason when the registry or the owner's quota is full.
+    internal (string? Reference, string? Refusal) Put(EvidencePack pack, string sha)
     {
         lock (_gate)
         {
-            if (_byRef.Count >= maxEntries) return null;
+            PruneLocked();
+            if (_byRef.Values.Count(v => v.Pack.Owner == pack.Owner) >= maxPerOwner) return (null, "OWNER_QUOTA_EXCEEDED");
+            if (_byRef.Count >= maxEntries) return (null, "REGISTRY_FULL");
             var r = "pack-" + Convert.ToHexString(RandomNumberGenerator.GetBytes(16)).ToLowerInvariant();
-            _byRef[r] = (pack, sha);
-            return r;
+            _byRef[r] = (pack, sha, _now() + _ttl);
+            return (r, null);
         }
     }
-    internal (EvidencePack Pack, string Sha)? Get(string reference) { lock (_gate) return _byRef.TryGetValue(reference, out var v) ? v : null; }
-    public int Count { get { lock (_gate) return _byRef.Count; } }
+    internal (EvidencePack Pack, string Sha)? Get(string reference)
+    {
+        lock (_gate) return _byRef.TryGetValue(reference, out var v) && v.Expires > _now() ? (v.Pack, v.Sha) : null;
+    }
+    public int Count { get { lock (_gate) { PruneLocked(); return _byRef.Count; } } }
 }
 
 public sealed record DeliveryDecision(bool Allowed, string Reason, EvidencePack? Pack);
 
 public sealed class ClaimVerifier
 {
-    public const string DefaultPolicyId = "claim-verifier/v0-source-only-2";
+    public const string DefaultPolicyId = "claim-verifier/v0-source-only-3";
     public const OutputClass PermittedAtV0 = OutputClass.ORIGINAL_SOURCE_RESEARCH;
     public const int MinQuoteWords = 3;
     public const int MaxUnits = 64;
@@ -130,8 +144,8 @@ public sealed class ClaimVerifier
     {
         ["HEADING_SOURCES"] = "Source passages (verbatim, research only)",
         ["STATUS_RESEARCH_ONLY"] = "These are quotations from held sources. They are not legal advice, are not checked for current legal effect, and do not establish that any rule applies to your situation.",
-        ["STATUS_EXCERPT_LIMITS"] = "Excerpts may omit exceptions, provisos, definitions, dates of effect and contrary authority. No qualifier, scope, date or contrary-authority check has been performed. Read each passage in its source.",
-        ["STATUS_PARTIAL_SENTENCE"] = "One or more excerpts begin or end in the middle of a sentence.",
+        ["STATUS_EXCERPT_LIMITS"] = "Excerpts may omit exceptions, provisos, definitions, dates of effect and contrary authority. No qualifier, scope, date or contrary-authority check has been performed. Mid-sentence marking is approximate: an unmarked excerpt may still be incomplete. Read each passage in its source.",
+        ["STATUS_PARTIAL_SENTENCE"] = "One or more excerpts may begin or end in the middle of a sentence.",
         ["OMISSION"] = "[… text omitted …]",
         ["STATUS_NO_VERIFIED_PASSAGES"] = "No proposed passage could be verified against the held sources.",
         ["STATUS_TEXT_QUALITY"] = "One or more quoted pages carry a text-quality flag (for example OCR); check the original page.",
@@ -142,6 +156,14 @@ public sealed class ClaimVerifier
         new JsonObject(Vocabulary.OrderBy(kv => kv.Key, StringComparer.Ordinal).Select(kv => KeyValuePair.Create(kv.Key, (JsonNode?)JsonValue.Create(kv.Value)))))[..16];
 
     readonly IClaimEvidenceSource _source;
+    [ThreadStatic] static Dictionary<(string, string, int), SourcePage?>? _pages;
+    SourcePage? FetchOnce(QuoteAnchor a)
+    {
+        var key = (a.DocId, a.CopySha256, a.Page);
+        if (_pages is null) return _source.Page(a.DocId, a.CopySha256, a.Page);
+        if (!_pages.TryGetValue(key, out var p)) _pages[key] = p = _source.Page(a.DocId, a.CopySha256, a.Page);
+        return p;
+    }
     readonly IssuedPackRegistry _registry;
     /// Policy id + vocabulary digest: a pack issued under another policy or wording is not delivered.
     public string PolicyVersion { get; }
@@ -155,7 +177,8 @@ public sealed class ClaimVerifier
     public VerificationOutcome Verify(RequestContext ctx, IReadOnlyList<ProposedUnit> units)
     {
         var results = new List<UnitResult>();
-        if (ctx is null || string.IsNullOrEmpty(ctx.ResponseId) || string.IsNullOrEmpty(ctx.Owner) || string.IsNullOrEmpty(ctx.Session))
+        if (ctx is null || string.IsNullOrEmpty(ctx.ResponseId) || string.IsNullOrEmpty(ctx.Owner) || string.IsNullOrEmpty(ctx.Session)
+            || !WellFormed(ctx.ResponseId) || !WellFormed(ctx.Owner) || !WellFormed(ctx.Session))
             return new(results, null, null, "INVALID_REQUEST_CONTEXT");
         if (units is null || units.Any(u => u is null)) return new(results, null, null, "MALFORMED_PROPOSAL");
         if (ctx.RequestedClass != PermittedAtV0)
@@ -169,6 +192,7 @@ public sealed class ClaimVerifier
             return new(results, null, null, "TOO_MANY_UNITS");
         }
         var ids = new HashSet<string>(StringComparer.Ordinal);
+        _pages = new Dictionary<(string, string, int), SourcePage?>();   // R4: one fetch per page per Verify
         var accepted = new List<(QuoteAnchor A, SourcePage Src)>();
         bool withheldProse = false;
         int quoted = 0;
@@ -198,13 +222,29 @@ public sealed class ClaimVerifier
             }
         }
         if (accepted.Count == 0) return new(results, null, null, "NO_VERIFIED_PASSAGES");   // nothing registered
-        var pack = Compose(ctx, accepted, withheldProse);
-        var sha = pack.Sha256();
-        var reference = _registry.Put(pack, sha);
-        return reference is null ? new(results, null, null, "REGISTRY_FULL") : new(results, reference, sha, null);
+        EvidencePack pack; string sha;
+        try { pack = Compose(ctx, accepted, withheldProse); sha = pack.Sha256(); }
+        catch (Exception) { return new(results, null, null, "SOURCE_ERROR"); }   // fail closed (R4/R6: e.g. ill-formed page text)
+        var (reference, refusal) = _registry.Put(pack, sha);
+        return reference is null ? new(results, null, null, refusal) : new(results, reference, sha, null);
     }
 
-    static bool WordChar(char c) => char.IsLetterOrDigit(c);
+    static bool WordChar(char c) => char.IsLetterOrDigit(c) || char.GetUnicodeCategory(c) is System.Globalization.UnicodeCategory.NonSpacingMark or System.Globalization.UnicodeCategory.SpacingCombiningMark;
+    /// Characters that join two word parts into one token ("non-bailable", "member's", "and/or").
+    static bool Joiner(char c) => c is '-' or '\u2010' or '\u2011' or '\'' or '\u2019' or '/';
+    /// True when position i (between text[i-1] and text[i]) lies INSIDE a token: letters/digits on both sides, a joiner
+    /// between word characters, or '.'/',' between digits ("1,000", "10.5").
+    static bool InsideToken(string t, int i)
+    {
+        if (i <= 0 || i >= t.Length) return false;
+        char l = t[i - 1], r = t[i];
+        if (WordChar(l) && WordChar(r)) return true;
+        if (Joiner(l) && WordChar(r) && i >= 2 && WordChar(t[i - 2])) return true;
+        if (Joiner(r) && WordChar(l) && i + 1 < t.Length && WordChar(t[i + 1])) return true;
+        if ((l is '.' or ',') && char.IsDigit(r) && i >= 2 && char.IsDigit(t[i - 2])) return true;
+        if ((r is '.' or ',') && char.IsDigit(l) && i + 1 < t.Length && char.IsDigit(t[i + 1])) return true;
+        return false;
+    }
     static bool WellFormed(string s)
     {
         for (int i = 0; i < s.Length; i++)
@@ -220,7 +260,7 @@ public sealed class ClaimVerifier
     {
         if (u.Anchor is not { } a) return (false, "NO_ANCHOR", null);
         if (string.IsNullOrEmpty(u.Text)) return (false, "EMPTY_QUOTE", null);
-        var src = _source.Page(a.DocId, a.CopySha256, a.Page);
+        var src = FetchOnce(a);
         if (src is null) return (false, "SOURCE_PAGE_NOT_FOUND", null);
         if (src.DocId != a.DocId || src.CopySha256 != a.CopySha256 || src.Page != a.Page) return (false, "SOURCE_IDENTITY_MISMATCH", null);
         if (!src.Servable) return (false, "SOURCE_NOT_SERVABLE", null);
@@ -229,30 +269,54 @@ public sealed class ClaimVerifier
         var span = src.Text[a.Start..a.End];
         if (!string.Equals(span, u.Text, StringComparison.Ordinal)) return (false, "QUOTE_TEXT_MISMATCH", null);
         if (!WellFormed(span) || !WellFormed(src.Title)) return (false, "QUOTE_INVALID_UTF16", null);   // digests must not collide
-        // word boundaries: no mid-word cut ("lawful" from "unlawful"), no leading/trailing whitespace
-        if (!WordChar(span[0]) && !char.IsPunctuation(span[0])) return (false, "QUOTE_NOT_ON_WORD_BOUNDARY", null);
-        if (char.IsWhiteSpace(span[^1])) return (false, "QUOTE_NOT_ON_WORD_BOUNDARY", null);
-        if (a.Start > 0 && WordChar(src.Text[a.Start - 1]) && WordChar(span[0])) return (false, "QUOTE_NOT_ON_WORD_BOUNDARY", null);
-        if (a.End < src.Text.Length && WordChar(src.Text[a.End]) && WordChar(span[^1])) return (false, "QUOTE_NOT_ON_WORD_BOUNDARY", null);
+        // token boundaries: no cut inside a word, a hyphenated or apostrophised token, or a number ("lawful" from
+        // "unlawful", "bailable" from "non-bailable", "000" from "1,000"); no leading/trailing whitespace or joiner
+        if (!WordChar(span[0]) && !char.IsPunctuation(span[0]) && !char.IsSymbol(span[0])) return (false, "QUOTE_NOT_ON_WORD_BOUNDARY", null);
+        if (Joiner(span[0]) || Joiner(span[^1]) || char.IsWhiteSpace(span[^1])) return (false, "QUOTE_NOT_ON_WORD_BOUNDARY", null);
+        if (InsideToken(src.Text, a.Start) || InsideToken(src.Text, a.End)) return (false, "QUOTE_NOT_ON_WORD_BOUNDARY", null);
         if (Words(span) < MinQuoteWords) return (false, "QUOTE_TOO_SHORT", null);
         return (true, "VERBATIM_MATCH", src);
     }
 
-    static readonly char[] SentenceEnd = ['.', '!', '?', ';', ':'];
+    // R2: CONSERVATIVE heuristics (a flag may be spurious; its absence is not an assurance of completeness, which the
+    // pack states). Only '.', '!', '?' end a sentence; ';' and ':' never do (provisos follow them); a single line break
+    // is a wrap, only a blank line is a boundary; a '.' after a number or a token of ≤ 3 letters ("s.", "No.", "Rs.",
+    // "v.", "10.") may be an abbreviation and does not count; a sentence may continue across a page edge.
+    static bool Terminal(string t, int dot)
+    {
+        if (t[dot] is '!' or '?') return true;
+        if (t[dot] != '.') return false;
+        int j = dot - 1, n = 0;
+        while (j >= 0 && char.IsLetterOrDigit(t[j])) { if (char.IsDigit(t[j])) return false; j--; n++; }
+        return n > 3;
+    }
+    static bool BlankLineBetween(string t, int from, int to)
+    {
+        int nl = 0;
+        for (int i = from; i < to; i++) if (t[i] == '\n') nl++;
+        return nl >= 2;
+    }
     static bool StartsMid(string text, int start)
     {
         int i = start - 1;
-        while (i >= 0 && char.IsWhiteSpace(text[i]) && text[i] != '\n') i--;
-        return i >= 0 && text[i] != '\n' && !SentenceEnd.Contains(text[i]);
+        while (i >= 0 && char.IsWhiteSpace(text[i])) i--;
+        if (i < 0) return true;                                                    // page edge: may continue a sentence
+        if (BlankLineBetween(text, i + 1, start)) return false;
+        return !(Terminal(text, i) && !char.IsLower(text[start]));
     }
     static bool EndsMid(string text, int end)
     {
-        if (SentenceEnd.Contains(text[end - 1])) return false;
+        int last = end - 1;
+        while (last > 0 && text[last] is '"' or '\u201D' or ')' or '\'' or '\u2019') last--;
+        if (!Terminal(text, last)) return true;
         int i = end;
-        while (i < text.Length && char.IsWhiteSpace(text[i]) && text[i] != '\n') i++;
-        return i < text.Length && text[i] != '\n';
+        while (i < text.Length && char.IsWhiteSpace(text[i])) i++;
+        if (i >= text.Length) return false;                                        // page edge after a terminator
+        if (BlankLineBetween(text, end, i)) return false;
+        return char.IsLower(text[i]) || char.IsDigit(text[i]);
     }
-    internal static string PageDigest(SourcePage p) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(p.Text))).ToLowerInvariant();
+    static readonly Encoding StrictUtf8 = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false, throwOnInvalidBytes: true);
+    internal static string PageDigest(SourcePage p) => Convert.ToHexString(SHA256.HashData(StrictUtf8.GetBytes(p.Text))).ToLowerInvariant();   // throws on lone surrogates
 
     EvidencePack Compose(RequestContext ctx, List<(QuoteAnchor A, SourcePage Src)> accepted, bool withheldProse)
     {
@@ -274,7 +338,7 @@ public sealed class ClaimVerifier
             var digest = PageDigest(src);
             for (int i = 0; i < merged.Count; i++)
             {
-                if (i > 0) blocks.Add(new("OMISSION", Vocabulary["OMISSION"]));
+                if (blocks.Any(b => b.Kind == "QUOTATION")) blocks.Add(new("OMISSION", Vocabulary["OMISSION"]));   // R3: between any two excerpts
                 var (s, e) = merged[i];
                 bool sm = StartsMid(src.Text, s), em = EndsMid(src.Text, e);
                 partial |= sm || em;
