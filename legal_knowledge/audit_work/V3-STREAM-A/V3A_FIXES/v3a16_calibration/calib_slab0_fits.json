@@ -1,0 +1,186 @@
+{
+ "c1slab0_n100_r1": {
+  "verdict_old_rule": "BOUNDED",
+  "c0_invalid": 0,
+  "jit_plateau": 19,
+  "vm_private_commit_outside_gc_mb": {
+   "slope": 0.0168,
+   "se_ar1": 0.004,
+   "sd": 0.608,
+   "rho": 0.32,
+   "n": 82,
+   "upper95": 0.0234,
+   "lower95": 0.0102
+  },
+  "private_mb": {
+   "slope": 0.0253,
+   "se_ar1": 0.0057,
+   "sd": 0.981,
+   "rho": 0.21,
+   "n": 82,
+   "upper95": 0.0348,
+   "lower95": 0.0158
+  }
+ },
+ "c1slab0_n60_r1": {
+  "verdict_old_rule": "GROWING",
+  "c0_invalid": 0,
+  "jit_plateau": 18,
+  "vm_private_commit_outside_gc_mb": {
+   "slope": 0.0323,
+   "se_ar1": 0.0141,
+   "sd": 0.686,
+   "rho": 0.47,
+   "n": 43,
+   "upper95": 0.0559,
+   "lower95": 0.0087
+  },
+  "private_mb": {
+   "slope": 0.0472,
+   "se_ar1": 0.0137,
+   "sd": 0.745,
+   "rho": 0.38,
+   "n": 43,
+   "upper95": 0.07,
+   "lower95": 0.0244
+  }
+ },
+ "c1slab0_n60_r2": {
+  "verdict_old_rule": "BOUNDED",
+  "c0_invalid": 0,
+  "jit_plateau": 18,
+  "vm_private_commit_outside_gc_mb": {
+   "slope": 0.0062,
+   "se_ar1": 0.01,
+   "sd": 0.534,
+   "rho": 0.4,
+   "n": 43,
+   "upper95": 0.023,
+   "lower95": -0.0105
+  },
+  "private_mb": {
+   "slope": 0.0156,
+   "se_ar1": 0.0117,
+   "sd": 0.854,
+   "rho": 0.11,
+   "n": 43,
+   "upper95": 0.0352,
+   "lower95": -0.0039
+  }
+ },
+ "c1slab0_n60_r3": {
+  "verdict_old_rule": "BOUNDED",
+  "c0_invalid": 0,
+  "jit_plateau": 19,
+  "vm_private_commit_outside_gc_mb": {
+   "slope": 0.0317,
+   "se_ar1": 0.0079,
+   "sd": 0.619,
+   "rho": -0.06,
+   "n": 42,
+   "upper95": 0.0449,
+   "lower95": 0.0186
+  },
+  "private_mb": {
+   "slope": 0.0393,
+   "se_ar1": 0.0077,
+   "sd": 0.418,
+   "rho": 0.35,
+   "n": 42,
+   "upper95": 0.0521,
+   "lower95": 0.0264
+  }
+ },
+ "c2slab0leak512_n60_r1": {
+  "verdict_old_rule": "GROWING",
+  "c0_invalid": 0,
+  "jit_plateau": 18,
+  "vm_private_commit_outside_gc_mb": {
+   "slope": 0.5159,
+   "se_ar1": 0.0104,
+   "sd": 0.534,
+   "rho": 0.43,
+   "n": 43,
+   "upper95": 0.5333,
+   "lower95": 0.4984
+  },
+  "private_mb": {
+   "slope": 0.5444,
+   "se_ar1": 0.0085,
+   "sd": 0.551,
+   "rho": 0.22,
+   "n": 43,
+   "upper95": 0.5585,
+   "lower95": 0.5302
+  }
+ },
+ "c2slab0leak51_n60_r1": {
+  "verdict_old_rule": "GROWING",
+  "c0_invalid": 0,
+  "jit_plateau": 19,
+  "vm_private_commit_outside_gc_mb": {
+   "slope": 0.0701,
+   "se_ar1": 0.0119,
+   "sd": 0.843,
+   "rho": 0.11,
+   "n": 42,
+   "upper95": 0.0901,
+   "lower95": 0.0502
+  },
+  "private_mb": {
+   "slope": 0.16,
+   "se_ar1": 0.021,
+   "sd": 1.198,
+   "rho": 0.31,
+   "n": 42,
+   "upper95": 0.1951,
+   "lower95": 0.1249
+  }
+ },
+ "c2slab0leak51_n60_r2": {
+  "verdict_old_rule": "GROWING",
+  "c0_invalid": 0,
+  "jit_plateau": 26,
+  "vm_private_commit_outside_gc_mb": {
+   "slope": 0.0214,
+   "se_ar1": 0.0188,
+   "sd": 0.647,
+   "rho": 0.5,
+   "n": 35,
+   "upper95": 0.0527,
+   "lower95": -0.01
+  },
+  "private_mb": {
+   "slope": 0.0278,
+   "se_ar1": 0.0205,
+   "sd": 0.553,
+   "rho": 0.66,
+   "n": 35,
+   "upper95": 0.062,
+   "lower95": -0.0064
+  }
+ },
+ "c2slab0leak51_n60_r3": {
+  "verdict_old_rule": "GROWING",
+  "c0_invalid": 0,
+  "jit_plateau": 21,
+  "vm_private_commit_outside_gc_mb": {
+   "slope": 0.0932,
+   "se_ar1": 0.0206,
+   "sd": 0.802,
+   "rho": 0.56,
+   "n": 40,
+   "upper95": 0.1276,
+   "lower95": 0.0588
+  },
+  "private_mb": {
+   "slope": 0.1287,
+   "se_ar1": 0.01,
+   "sd": 0.481,
+   "rho": 0.39,
+   "n": 40,
+   "upper95": 0.1453,
+   "lower95": 0.112
+  }
+ }
+}

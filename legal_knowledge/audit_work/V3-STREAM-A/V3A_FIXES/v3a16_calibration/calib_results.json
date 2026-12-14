@@ -1,0 +1,1190 @@
+{
+ "v3r2_cal_c1null_n20_r1": {
+  "c0": {
+   "gc_bookkeeping_base_constant": true,
+   "gc_reservation_base_constant": true,
+   "gc_reservation_bases_seen": 1,
+   "invalid_reasons": {},
+   "invalid_samples": 0
+  },
+  "fits": {
+   "native_estimate_mb": {
+    "ab_effect": 0.07913690476190324,
+    "n": 16,
+    "resid_sd": 0.7178138392894478,
+    "rho1": 0.1594715442882875,
+    "se": 0.03915995539798523,
+    "se_ar1": 0.04599345400955424,
+    "slope": 0.6021130952380954
+   },
+   "private_mb": {
+    "ab_effect": 0.06068452380952807,
+    "n": 16,
+    "resid_sd": 0.7062893316222252,
+    "rho1": 0.1627269816888665,
+    "se": 0.03853124196069778,
+    "se_ar1": 0.045406532185162274,
+    "slope": 0.6205654761904776
+   },
+   "private_mb_inprocess": {
+    "ab_effect": 0.0627976190476172,
+    "n": 16,
+    "resid_sd": 0.7013020987417854,
+    "rho1": 0.14562599788668734,
+    "se": 0.038259166101376495,
+    "se_ar1": 0.04430297777842353,
+    "slope": 0.6247023809523827
+   },
+   "vm_private_commit_outside_gc_mb": {
+    "ab_effect": 0.09175595238095098,
+    "n": 16,
+    "resid_sd": 0.7000742536493617,
+    "rho1": 0.14610683058525378,
+    "se": 0.03819218165997516,
+    "se_ar1": 0.044247144440131635,
+    "slope": 0.5819940476190473
+   }
+  },
+  "gap_private_minus_walk_mb": {
+   "max": 6.109999999999999,
+   "mean": 5.9523809523809526,
+   "min": 5.640000000000001,
+   "n": 21
+  },
+  "gap_walkbefore_minus_walk_mb": {
+   "max": 6.050000000000004,
+   "mean": 5.958095238095238,
+   "min": 5.850000000000001,
+   "n": 21
+  },
+  "hard_failures": 0,
+  "jit_methods_first_last": [
+   963,
+   13682
+  ],
+  "positive_control_kib": null,
+  "runtime_env": {},
+  "switches": 20,
+  "verdict": "GROWING",
+  "walk_bracket_drift_mb": {
+   "max": 0.0,
+   "mean": 0.0,
+   "min": 0.0,
+   "n": 21
+  }
+ },
+ "v3r2_cal_c1null_n20_r2": {
+  "c0": {
+   "gc_bookkeeping_base_constant": true,
+   "gc_reservation_base_constant": true,
+   "gc_reservation_bases_seen": 1,
+   "invalid_reasons": {},
+   "invalid_samples": 0
+  },
+  "fits": {
+   "native_estimate_mb": {
+    "ab_effect": -0.34476190476190116,
+    "n": 16,
+    "resid_sd": 0.9391385558618212,
+    "rho1": 0.12372598763294633,
+    "se": 0.05123420857486081,
+    "se_ar1": 0.05801900522403603,
+    "slope": 0.5922619047619034
+   },
+   "private_mb": {
+    "ab_effect": -0.3608333333333304,
+    "n": 16,
+    "resid_sd": 0.9528516579464427,
+    "rho1": 0.14488474898772424,
+    "se": 0.05198231962623503,
+    "se_ar1": 0.060148418706547815,
+    "slope": 0.6083333333333326
+   },
+   "private_mb_inprocess": {
+    "ab_effect": -0.3571428571428559,
+    "n": 16,
+    "resid_sd": 0.9635813463268219,
+    "rho1": 0.1452588247477592,
+    "se": 0.05256767211654902,
+    "se_ar1": 0.060848973463006564,
+    "slope": 0.6071428571428559
+   },
+   "vm_private_commit_outside_gc_mb": {
+    "ab_effect": -0.3111309523809526,
+    "n": 16,
+    "resid_sd": 0.8961915247781856,
+    "rho1": 0.1602442817107676,
+    "se": 0.04889125594611817,
+    "se_ar1": 0.057468442513897044,
+    "slope": 0.5761309523809532
+   }
+  },
+  "gap_private_minus_walk_mb": {
+   "max": 6.049999999999997,
+   "mean": 5.944285714285713,
+   "min": 5.659999999999997,
+   "n": 21
+  },
+  "gap_walkbefore_minus_walk_mb": {
+   "max": 6.049999999999997,
+   "mean": 5.950476190476189,
+   "min": 5.82,
+   "n": 21
+  },
+  "hard_failures": 0,
+  "jit_methods_first_last": [
+   696,
+   12728
+  ],
+  "positive_control_kib": null,
+  "runtime_env": {},
+  "switches": 20,
+  "verdict": "GROWING",
+  "walk_bracket_drift_mb": {
+   "max": 0.0,
+   "mean": -0.011904761904761904,
+   "min": -0.25,
+   "n": 21
+  }
+ },
+ "v3r2_cal_c1null_n20_r3": {
+  "c0": {
+   "gc_bookkeeping_base_constant": true,
+   "gc_reservation_base_constant": true,
+   "gc_reservation_bases_seen": 1,
+   "invalid_reasons": {},
+   "invalid_samples": 0
+  },
+  "fits": {
+   "native_estimate_mb": {
+    "ab_effect": -0.37452380952380854,
+    "n": 16,
+    "resid_sd": 0.9673267608574987,
+    "rho1": 0.23147767377687797,
+    "se": 0.05277200123078491,
+    "se_ar1": 0.0668018655316681,
+    "slope": 0.6070238095238101
+   },
+   "private_mb": {
+    "ab_effect": -0.3673809523809435,
+    "n": 16,
+    "resid_sd": 0.9763726132238026,
+    "rho1": 0.25718654833769855,
+    "se": 0.05326549293547519,
+    "se_ar1": 0.06929564369276468,
+    "slope": 0.6248809523809508
+   },
+   "private_mb_inprocess": {
+    "ab_effect": -0.3651785714285732,
+    "n": 16,
+    "resid_sd": 0.9622225588434588,
+    "rho1": 0.25308450228845497,
+    "se": 0.052493544182074386,
+    "se_ar1": 0.06799239509684117,
+    "slope": 0.6276785714285759
+   },
+   "vm_private_commit_outside_gc_mb": {
+    "ab_effect": -0.35002976190476787,
+    "n": 16,
+    "resid_sd": 0.9327930433497086,
+    "rho1": 0.2187752878860764,
+    "se": 0.05088803248664598,
+    "se_ar1": 0.06356082028855278,
+    "slope": 0.5912797619047615
+   }
+  },
+  "gap_private_minus_walk_mb": {
+   "max": 6.309999999999995,
+   "mean": 5.956666666666665,
+   "min": 5.830000000000002,
+   "n": 21
+  },
+  "gap_walkbefore_minus_walk_mb": {
+   "max": 6.109999999999999,
+   "mean": 5.966190476190475,
+   "min": 5.869999999999997,
+   "n": 21
+  },
+  "hard_failures": 0,
+  "jit_methods_first_last": [
+   842,
+   12581
+  ],
+  "positive_control_kib": null,
+  "runtime_env": {},
+  "switches": 20,
+  "verdict": "GROWING",
+  "walk_bracket_drift_mb": {
+   "max": 0.0,
+   "mean": -0.011904761904761904,
+   "min": -0.25,
+   "n": 21
+  }
+ },
+ "v3r2_cal_c1null_n60_r1": {
+  "c0": {
+   "gc_bookkeeping_base_constant": true,
+   "gc_reservation_base_constant": true,
+   "gc_reservation_bases_seen": 1,
+   "invalid_reasons": {},
+   "invalid_samples": 0
+  },
+  "fits": {
+   "native_estimate_mb": {
+    "ab_effect": 0.6056351449275378,
+    "n": 48,
+    "resid_sd": 2.814914668894281,
+    "rho1": 0.40713800990648114,
+    "se": 0.02934751414025779,
+    "se_ar1": 0.04521295205488642,
+    "slope": -0.17021847826086936
+   },
+   "private_mb": {
+    "ab_effect": 0.6108452898550695,
+    "n": 48,
+    "resid_sd": 2.821833700581221,
+    "rho1": 0.40529015882333996,
+    "se": 0.029419650032160016,
+    "se_ar1": 0.04522389270114095,
+    "slope": -0.15876195652173997
+   },
+   "private_mb_inprocess": {
+    "ab_effect": 0.5242101449275443,
+    "n": 48,
+    "resid_sd": 2.7939212425948714,
+    "rho1": 0.3904003130394336,
+    "se": 0.029128642541064197,
+    "se_ar1": 0.04399140237481015,
+    "slope": -0.15754347826086992
+   },
+   "vm_private_commit_outside_gc_mb": {
+    "ab_effect": 0.38709565217391223,
+    "n": 48,
+    "resid_sd": 2.994649163249358,
+    "rho1": 0.5283324727032982,
+    "se": 0.03122137577907246,
+    "se_ar1": 0.0562008608709956,
+    "slope": -0.15709565217391308
+   }
+  },
+  "gap_private_minus_walk_mb": {
+   "max": 6.329999999999998,
+   "mean": 5.930819672131147,
+   "min": 0.04000000000000625,
+   "n": 61
+  },
+  "gap_walkbefore_minus_walk_mb": {
+   "max": 6.32,
+   "mean": 6.028688524590164,
+   "min": 5.780000000000001,
+   "n": 61
+  },
+  "hard_failures": 0,
+  "jit_methods_first_last": [
+   580,
+   15111
+  ],
+  "positive_control_kib": null,
+  "runtime_env": {},
+  "switches": 60,
+  "verdict": "BOUNDED",
+  "walk_bracket_drift_mb": {
+   "max": 0.25,
+   "mean": 0.001311475409836154,
+   "min": -0.25,
+   "n": 61
+  }
+ },
+ "v3r2_cal_c1null_n60_r2": {
+  "c0": {
+   "gc_bookkeeping_base_constant": true,
+   "gc_reservation_base_constant": true,
+   "gc_reservation_bases_seen": 1,
+   "invalid_reasons": {},
+   "invalid_samples": 0
+  },
+  "fits": {
+   "native_estimate_mb": {
+    "ab_effect": 0.385839855072461,
+    "n": 48,
+    "resid_sd": 2.87397047437872,
+    "rho1": 0.4129999762028281,
+    "se": 0.02996321347412061,
+    "se_ar1": 0.04648795117262996,
+    "slope": -0.19500652173913058
+   },
+   "private_mb": {
+    "ab_effect": 0.3915318840579687,
+    "n": 48,
+    "resid_sd": 2.8713630762444464,
+    "rho1": 0.40504113434157146,
+    "se": 0.029936029469411526,
+    "se_ar1": 0.046003963152455786,
+    "slope": -0.17986521739130512
+   },
+   "private_mb_inprocess": {
+    "ab_effect": 0.2739746376811673,
+    "n": 48,
+    "resid_sd": 2.8366012512538905,
+    "rho1": 0.41978289230691657,
+    "se": 0.02957361239093851,
+    "se_ar1": 0.04626153947410136,
+    "slope": -0.1781413043478265
+   },
+   "vm_private_commit_outside_gc_mb": {
+    "ab_effect": 0.11691268115942305,
+    "n": 48,
+    "resid_sd": 3.112508912649159,
+    "rho1": 0.5426816363236021,
+    "se": 0.03245014860842312,
+    "se_ar1": 0.05959989910077987,
+    "slope": -0.18232934782608703
+   }
+  },
+  "gap_private_minus_walk_mb": {
+   "max": 6.359999999999999,
+   "mean": 5.941803278688526,
+   "min": 0.04000000000000625,
+   "n": 61
+  },
+  "gap_walkbefore_minus_walk_mb": {
+   "max": 6.1200000000000045,
+   "mean": 6.052622950819673,
+   "min": 5.759999999999998,
+   "n": 61
+  },
+  "hard_failures": 0,
+  "jit_methods_first_last": [
+   644,
+   14645
+  ],
+  "positive_control_kib": null,
+  "runtime_env": {},
+  "switches": 60,
+  "verdict": "BOUNDED",
+  "walk_bracket_drift_mb": {
+   "max": 0.3400000000000034,
+   "mean": 0.003770491803278754,
+   "min": -0.25,
+   "n": 61
+  }
+ },
+ "v3r2_cal_c1null_n60_r3": {
+  "c0": {
+   "gc_bookkeeping_base_constant": true,
+   "gc_reservation_base_constant": true,
+   "gc_reservation_bases_seen": 1,
+   "invalid_reasons": {},
+   "invalid_samples": 0
+  },
+  "fits": {
+   "native_estimate_mb": {
+    "ab_effect": 0.7623260869565222,
+    "n": 48,
+    "resid_sd": 2.5797081592295457,
+    "rho1": 0.4439858795110787,
+    "se": 0.026895316763000186,
+    "se_ar1": 0.043342626587780986,
+    "slope": -0.20982608695652238
+   },
+   "private_mb": {
+    "ab_effect": 0.7689275362318878,
+    "n": 48,
+    "resid_sd": 2.5812385366821142,
+    "rho1": 0.42724075636544945,
+    "se": 0.02691127205089061,
+    "se_ar1": 0.04248120161797627,
+    "slope": -0.1997608695652178
+   },
+   "private_mb_inprocess": {
+    "ab_effect": 0.7537862318840566,
+    "n": 48,
+    "resid_sd": 2.5798503479921897,
+    "rho1": 0.4309601365443298,
+    "se": 0.0268967991833266,
+    "se_ar1": 0.04265235570735102,
+    "slope": -0.19961956521739185
+   },
+   "vm_private_commit_outside_gc_mb": {
+    "ab_effect": 0.4691336956521757,
+    "n": 48,
+    "resid_sd": 2.8568995421261008,
+    "rho1": 0.5883187438116185,
+    "se": 0.029785236702317457,
+    "se_ar1": 0.058504509053502726,
+    "slope": -0.19538369565217378
+   }
+  },
+  "gap_private_minus_walk_mb": {
+   "max": 6.299999999999997,
+   "mean": 5.902295081967213,
+   "min": -0.6900000000000048,
+   "n": 61
+  },
+  "gap_walkbefore_minus_walk_mb": {
+   "max": 6.050000000000004,
+   "mean": 6.006557377049181,
+   "min": 5.780000000000001,
+   "n": 61
+  },
+  "hard_failures": 0,
+  "jit_methods_first_last": [
+   763,
+   15046
+  ],
+  "positive_control_kib": null,
+  "runtime_env": {},
+  "switches": 60,
+  "verdict": "BOUNDED",
+  "walk_bracket_drift_mb": {
+   "max": 0.0,
+   "mean": -0.004262295081967181,
+   "min": -0.25,
+   "n": 61
+  }
+ },
+ "v3r2_cal_c1slab0_n60_r1": {
+  "c0": {
+   "gc_bookkeeping_base_constant": true,
+   "gc_reservation_base_constant": true,
+   "gc_reservation_bases_seen": 1,
+   "invalid_reasons": {},
+   "invalid_samples": 0
+  },
+  "fits": {
+   "native_estimate_mb": {
+    "ab_effect": -0.06290760869565114,
+    "n": 48,
+    "resid_sd": 0.7428758029002036,
+    "rho1": 0.27465028591367274,
+    "se": 0.0077450156379457475,
+    "se_ar1": 0.01026701273572935,
+    "slope": 0.041657608695651514
+   },
+   "private_mb": {
+    "ab_effect": -0.07001268115942312,
+    "n": 48,
+    "resid_sd": 0.7514465049748844,
+    "rho1": 0.30225231584069673,
+    "se": 0.007834371384003738,
+    "se_ar1": 0.010702925995309285,
+    "slope": 0.05292934782608638
+   },
+   "private_mb_inprocess": {
+    "ab_effect": -0.2401014492753678,
+    "n": 48,
+    "resid_sd": 0.7880584797283886,
+    "rho1": 0.13121773212150595,
+    "se": 0.008216077607163705,
+    "se_ar1": 0.009375234962053055,
+    "slope": 0.048434782608695416
+   },
+   "vm_private_commit_outside_gc_mb": {
+    "ab_effect": -0.07551739130434681,
+    "n": 48,
+    "resid_sd": 0.6757815045323119,
+    "rho1": 0.4384113919110717,
+    "se": 0.007045509222408174,
+    "se_ar1": 0.011275733424579024,
+    "slope": 0.03801739130434776
+   }
+  },
+  "gap_private_minus_walk_mb": {
+   "max": 8.630000000000003,
+   "mean": 6.219016393442623,
+   "min": 5.199999999999999,
+   "n": 61
+  },
+  "gap_walkbefore_minus_walk_mb": {
+   "max": 6.190000000000005,
+   "mean": 6.121147540983606,
+   "min": 5.73,
+   "n": 61
+  },
+  "hard_failures": 0,
+  "jit_methods_first_last": [
+   869,
+   14722
+  ],
+  "positive_control_kib": null,
+  "runtime_env": {
+   "DOTNET_JitHostMaxSlabCache": "0"
+  },
+  "switches": 60,
+  "verdict": "GROWING",
+  "walk_bracket_drift_mb": {
+   "max": 2.5,
+   "mean": 0.10278688524590152,
+   "min": -0.25,
+   "n": 61
+  }
+ },
+ "v3r2_cal_c1slab0_n60_r2": {
+  "c0": {
+   "gc_bookkeeping_base_constant": true,
+   "gc_reservation_base_constant": true,
+   "gc_reservation_bases_seen": 1,
+   "invalid_reasons": {},
+   "invalid_samples": 0
+  },
+  "fits": {
+   "native_estimate_mb": {
+    "ab_effect": -0.10842681159419688,
+    "n": 48,
+    "resid_sd": 0.9146354619964094,
+    "rho1": 0.1270016260981915,
+    "se": 0.009535733871700161,
+    "se_ar1": 0.010834520009856151,
+    "slope": 0.01759347826087038
+   },
+   "private_mb": {
+    "ab_effect": -0.11309347826086945,
+    "n": 48,
+    "resid_sd": 0.9281038169343184,
+    "rho1": 0.15639720177939384,
+    "se": 0.009676151178609703,
+    "se_ar1": 0.011328884662322214,
+    "slope": 0.03059347826086869
+   },
+   "private_mb_inprocess": {
+    "ab_effect": -0.1427282608695669,
+    "n": 48,
+    "resid_sd": 0.8687978580754313,
+    "rho1": 0.1983709528698902,
+    "se": 0.00905784381553201,
+    "se_ar1": 0.011074745171523629,
+    "slope": 0.030228260869565
+   },
+   "vm_private_commit_outside_gc_mb": {
+    "ab_effect": 0.02434130434782579,
+    "n": 48,
+    "resid_sd": 0.6739804366489485,
+    "rho1": 0.2666524571096763,
+    "se": 0.0070267317916893465,
+    "se_ar1": 0.00923479355807842,
+    "slope": 0.018158695652173453
+   }
+  },
+  "gap_private_minus_walk_mb": {
+   "max": 10.280000000000001,
+   "mean": 6.151311475409837,
+   "min": 4.440000000000001,
+   "n": 61
+  },
+  "gap_walkbefore_minus_walk_mb": {
+   "max": 6.1200000000000045,
+   "mean": 6.062131147540984,
+   "min": 5.869999999999997,
+   "n": 61
+  },
+  "hard_failures": 0,
+  "jit_methods_first_last": [
+   974,
+   14876
+  ],
+  "positive_control_kib": null,
+  "runtime_env": {
+   "DOTNET_JitHostMaxSlabCache": "0"
+  },
+  "switches": 60,
+  "verdict": "BOUNDED",
+  "walk_bracket_drift_mb": {
+   "max": 1.8399999999999963,
+   "mean": 0.07163934426229515,
+   "min": -0.00999999999999801,
+   "n": 61
+  }
+ },
+ "v3r2_cal_c2leak512_n60_r1": {
+  "c0": {
+   "gc_bookkeeping_base_constant": true,
+   "gc_reservation_base_constant": true,
+   "gc_reservation_bases_seen": 1,
+   "invalid_reasons": {},
+   "invalid_samples": 0
+  },
+  "fits": {
+   "native_estimate_mb": {
+    "ab_effect": 0.29764069264070214,
+    "n": 43,
+    "resid_sd": 2.1737677567865856,
+    "rho1": 0.653756504797295,
+    "se": 0.026712747216536402,
+    "se_ar1": 0.058379924037644366,
+    "slope": 0.30104047115675103
+   },
+   "private_mb": {
+    "ab_effect": 0.30694805194806324,
+    "n": 43,
+    "resid_sd": 2.2120109415682467,
+    "rho1": 0.6596570046764622,
+    "se": 0.027182705667543137,
+    "se_ar1": 0.06002655866811481,
+    "slope": 0.31751585623678813
+   },
+   "private_mb_inprocess": {
+    "ab_effect": 0.3073593073593062,
+    "n": 43,
+    "resid_sd": 2.210299012704223,
+    "rho1": 0.6630008198302152,
+    "se": 0.027161668312998433,
+    "se_ar1": 0.060337630477807,
+    "slope": 0.3176683781334931
+   },
+   "vm_private_commit_outside_gc_mb": {
+    "ab_effect": 0.29296536796536304,
+    "n": 43,
+    "resid_sd": 2.1561393029785405,
+    "rho1": 0.6532724514977419,
+    "se": 0.02649611670073152,
+    "se_ar1": 0.05785758046622887,
+    "slope": 0.29865146481425525
+   }
+  },
+  "gap_private_minus_walk_mb": {
+   "max": 6.32,
+   "mean": 6.005925925925926,
+   "min": 5.690000000000001,
+   "n": 54
+  },
+  "gap_walkbefore_minus_walk_mb": {
+   "max": 6.080000000000005,
+   "mean": 6.016111111111111,
+   "min": 5.789999999999999,
+   "n": 54
+  },
+  "hard_failures": 2,
+  "jit_methods_first_last": [
+   725,
+   15015
+  ],
+  "positive_control_kib": 512,
+  "runtime_env": {},
+  "switches": 53,
+  "verdict": "FAILED",
+  "walk_bracket_drift_mb": {
+   "max": 0.25,
+   "mean": -0.004444444444444416,
+   "min": -0.25,
+   "n": 54
+  }
+ },
+ "v3r2_cal_c2leak512_n60_r1fix": {
+  "c0": {
+   "gc_bookkeeping_base_constant": true,
+   "gc_reservation_base_constant": true,
+   "gc_reservation_bases_seen": 1,
+   "invalid_reasons": {},
+   "invalid_samples": 0
+  },
+  "fits": {
+   "native_estimate_mb": {
+    "ab_effect": 0.22316176470588328,
+    "n": 33,
+    "resid_sd": 2.7601162076080956,
+    "rho1": 0.7130485240817173,
+    "se": 0.05045992175025386,
+    "se_ar1": 0.12328980730274382,
+    "slope": 0.3797259358288769
+   },
+   "private_mb": {
+    "ab_effect": 0.21029411764705938,
+    "n": 33,
+    "resid_sd": 2.774406480505891,
+    "rho1": 0.714606984125488,
+    "se": 0.05072117381283908,
+    "se_ar1": 0.12432255285387281,
+    "slope": 0.3993449197860939
+   },
+   "private_mb_inprocess": {
+    "ab_effect": 0.186397058823531,
+    "n": 33,
+    "resid_sd": 2.7741585899787604,
+    "rho1": 0.7132893835889103,
+    "se": 0.05071664192517176,
+    "se_ar1": 0.1239778112198033,
+    "slope": 0.39963235294117605
+   },
+   "vm_private_commit_outside_gc_mb": {
+    "ab_effect": 0.16459558823529616,
+    "n": 33,
+    "resid_sd": 2.7265167629496205,
+    "rho1": 0.7137398828113946,
+    "se": 0.04984566306663564,
+    "se_ar1": 0.12196055924034506,
+    "slope": 0.37575868983957245
+   }
+  },
+  "gap_private_minus_walk_mb": {
+   "max": 6.25,
+   "mean": 6.047857142857143,
+   "min": 5.629999999999999,
+   "n": 42
+  },
+  "gap_walkbefore_minus_walk_mb": {
+   "max": 6.170000000000002,
+   "mean": 6.074523809523809,
+   "min": 5.870000000000001,
+   "n": 42
+  },
+  "hard_failures": 0,
+  "jit_methods_first_last": [
+   604,
+   14655
+  ],
+  "positive_control_kib": 512,
+  "runtime_env": {},
+  "switches": 41,
+  "verdict": "ABORTED",
+  "walk_bracket_drift_mb": {
+   "max": 0.0,
+   "mean": 0.0,
+   "min": 0.0,
+   "n": 42
+  }
+ },
+ "v3r2_cal_c2leak512_n60_r1fix2": {
+  "c0": {
+   "gc_bookkeeping_base_constant": true,
+   "gc_reservation_base_constant": true,
+   "gc_reservation_bases_seen": 1,
+   "invalid_reasons": {},
+   "invalid_samples": 0
+  },
+  "fits": {
+   "native_estimate_mb": {
+    "ab_effect": 0.7493286231883987,
+    "n": 48,
+    "resid_sd": 2.9949800142217575,
+    "rho1": 0.4081285108848462,
+    "se": 0.031224825138904965,
+    "se_ar1": 0.04816232575763544,
+    "slope": 0.3310880434782613
+   },
+   "private_mb": {
+    "ab_effect": 0.7599155797101519,
+    "n": 48,
+    "resid_sd": 2.9718117774346346,
+    "rho1": 0.3991362830612336,
+    "se": 0.030983279572984843,
+    "se_ar1": 0.047279122272708855,
+    "slope": 0.3455010869565231
+   },
+   "private_mb_inprocess": {
+    "ab_effect": 0.7457971014492868,
+    "n": 48,
+    "resid_sd": 2.9682569151493143,
+    "rho1": 0.3985946676302311,
+    "se": 0.030946217571660984,
+    "se_ar1": 0.04719216171698025,
+    "slope": 0.3458695652173911
+   },
+   "vm_private_commit_outside_gc_mb": {
+    "ab_effect": 0.4886224637681161,
+    "n": 48,
+    "resid_sd": 3.172460042930968,
+    "rho1": 0.545286703920157,
+    "se": 0.03307518234856166,
+    "se_ar1": 0.06097305484606255,
+    "slope": 0.34471086956521696
+   }
+  },
+  "gap_private_minus_walk_mb": {
+   "max": 6.480000000000004,
+   "mean": 6.022295081967213,
+   "min": 0.0,
+   "n": 61
+  },
+  "gap_walkbefore_minus_walk_mb": {
+   "max": 6.409999999999997,
+   "mean": 6.114262295081968,
+   "min": 5.819999999999997,
+   "n": 61
+  },
+  "hard_failures": 0,
+  "jit_methods_first_last": [
+   670,
+   15127
+  ],
+  "positive_control_kib": 512,
+  "runtime_env": {},
+  "switches": 60,
+  "verdict": "GROWING",
+  "walk_bracket_drift_mb": {
+   "max": 0.0,
+   "mean": -0.00819672131147541,
+   "min": -0.25,
+   "n": 61
+  }
+ },
+ "v3r2_cal_c2leak512_n60_r2": {
+  "c0": {
+   "gc_bookkeeping_base_constant": true,
+   "gc_reservation_base_constant": true,
+   "gc_reservation_bases_seen": 1,
+   "invalid_reasons": {},
+   "invalid_samples": 0
+  },
+  "fits": {
+   "native_estimate_mb": {
+    "ab_effect": 0.8639489130434821,
+    "n": 48,
+    "resid_sd": 2.782024636399943,
+    "rho1": 0.4258878294225867,
+    "se": 0.029004611847564032,
+    "se_ar1": 0.04571001483255217,
+    "slope": 0.32980108695652144
+   },
+   "private_mb": {
+    "ab_effect": 0.8709887681159454,
+    "n": 48,
+    "resid_sd": 2.7553318959654054,
+    "rho1": 0.40777194804204325,
+    "se": 0.02872632079099978,
+    "se_ar1": 0.04428959124587311,
+    "slope": 0.34359456521739196
+   },
+   "private_mb_inprocess": {
+    "ab_effect": 0.8902246376811581,
+    "n": 48,
+    "resid_sd": 2.7671977721997014,
+    "rho1": 0.41662361306508444,
+    "se": 0.028850031102513177,
+    "se_ar1": 0.04495718404557635,
+    "slope": 0.34310869565217156
+   },
+   "vm_private_commit_outside_gc_mb": {
+    "ab_effect": 0.6559615942028967,
+    "n": 48,
+    "resid_sd": 3.066745525503618,
+    "rho1": 0.5717570361645905,
+    "se": 0.03197303231562715,
+    "se_ar1": 0.0612535713690848,
+    "slope": 0.34487173913043573
+   }
+  },
+  "gap_private_minus_walk_mb": {
+   "max": 8.630000000000003,
+   "mean": 6.050491803278688,
+   "min": -0.18999999999999773,
+   "n": 61
+  },
+  "gap_walkbefore_minus_walk_mb": {
+   "max": 6.219999999999999,
+   "mean": 6.117049180327869,
+   "min": 5.890000000000001,
+   "n": 61
+  },
+  "hard_failures": 0,
+  "jit_methods_first_last": [
+   721,
+   14747
+  ],
+  "positive_control_kib": 512,
+  "runtime_env": {},
+  "switches": 60,
+  "verdict": "GROWING",
+  "walk_bracket_drift_mb": {
+   "max": 0.25,
+   "mean": 0.006065573770491761,
+   "min": -0.010000000000005116,
+   "n": 61
+  }
+ },
+ "v3r2_cal_c2leak512_n60_r3": {
+  "c0": {
+   "gc_bookkeeping_base_constant": true,
+   "gc_reservation_base_constant": true,
+   "gc_reservation_bases_seen": 1,
+   "invalid_reasons": {},
+   "invalid_samples": 0
+  },
+  "fits": {
+   "native_estimate_mb": {
+    "ab_effect": 0.6359025362318914,
+    "n": 48,
+    "resid_sd": 2.986257501721201,
+    "rho1": 0.4348767840793086,
+    "se": 0.031133886659747017,
+    "se_ar1": 0.0496099820633569,
+    "slope": 0.32451413043478283
+   },
+   "private_mb": {
+    "ab_effect": 0.6360909420289775,
+    "n": 48,
+    "resid_sd": 2.987960354615979,
+    "rho1": 0.43194213473126175,
+    "se": 0.031151640128426014,
+    "se_ar1": 0.049459231340586766,
+    "slope": 0.34099239130434794
+   },
+   "private_mb_inprocess": {
+    "ab_effect": 0.8130036231883995,
+    "n": 48,
+    "resid_sd": 2.911552234988966,
+    "rho1": 0.4481151679558504,
+    "se": 0.03035503041376454,
+    "se_ar1": 0.04917088155086605,
+    "slope": 0.3411630434782595
+   },
+   "vm_private_commit_outside_gc_mb": {
+    "ab_effect": 0.30531195652173276,
+    "n": 48,
+    "resid_sd": 3.1798715342725172,
+    "rho1": 0.5583451088330273,
+    "se": 0.03315245248728027,
+    "se_ar1": 0.062273884980349144,
+    "slope": 0.3384380434782594
+   }
+  },
+  "gap_private_minus_walk_mb": {
+   "max": 6.349999999999994,
+   "mean": 5.943442622950819,
+   "min": -0.4399999999999977,
+   "n": 61
+  },
+  "gap_walkbefore_minus_walk_mb": {
+   "max": 6.349999999999994,
+   "mean": 6.078688524590163,
+   "min": 5.829999999999998,
+   "n": 61
+  },
+  "hard_failures": 0,
+  "jit_methods_first_last": [
+   785,
+   15060
+  ],
+  "positive_control_kib": 512,
+  "runtime_env": {},
+  "switches": 60,
+  "verdict": "GROWING",
+  "walk_bracket_drift_mb": {
+   "max": 0.12000000000000455,
+   "mean": -0.006229508196721237,
+   "min": -0.25,
+   "n": 61
+  }
+ },
+ "v3r2_cal_c2leak51_n60_r1": {
+  "c0": {
+   "gc_bookkeeping_base_constant": true,
+   "gc_reservation_base_constant": true,
+   "gc_reservation_bases_seen": 1,
+   "invalid_reasons": {},
+   "invalid_samples": 0
+  },
+  "fits": {
+   "native_estimate_mb": {
+    "ab_effect": 0.16627681159420254,
+    "n": 48,
+    "resid_sd": 2.9263528645056875,
+    "rho1": 0.3990313404714881,
+    "se": 0.030509337643332295,
+    "se_ar1": 0.046550096848540556,
+    "slope": -0.11294347826087031
+   },
+   "private_mb": {
+    "ab_effect": 0.15599782608695248,
+    "n": 48,
+    "resid_sd": 2.9176749937928634,
+    "rho1": 0.39440009829185024,
+    "se": 0.030418864586984912,
+    "se_ar1": 0.04615766213907613,
+    "slope": -0.09849782608695735
+   },
+   "private_mb_inprocess": {
+    "ab_effect": 0.1608804347826099,
+    "n": 48,
+    "resid_sd": 2.924103351564034,
+    "rho1": 0.39428245686947094,
+    "se": 0.03048588484968516,
+    "se_ar1": 0.046252915196109155,
+    "slope": -0.09838043478260991
+   },
+   "vm_private_commit_outside_gc_mb": {
+    "ab_effect": -0.15742427536231793,
+    "n": 48,
+    "resid_sd": 3.1122680141446617,
+    "rho1": 0.5262134808323038,
+    "se": 0.032447637067897495,
+    "se_ar1": 0.05823705013065091,
+    "slope": -0.09799239130434848
+   }
+  },
+  "gap_private_minus_walk_mb": {
+   "max": 6.339999999999996,
+   "mean": 5.946229508196721,
+   "min": -0.11999999999999744,
+   "n": 61
+  },
+  "gap_walkbefore_minus_walk_mb": {
+   "max": 6.09,
+   "mean": 6.047213114754098,
+   "min": 5.870000000000001,
+   "n": 61
+  },
+  "hard_failures": 0,
+  "jit_methods_first_last": [
+   780,
+   14864
+  ],
+  "positive_control_kib": 51,
+  "runtime_env": {},
+  "switches": 60,
+  "verdict": "BOUNDED",
+  "walk_bracket_drift_mb": {
+   "max": 0.25,
+   "mean": -0.001967213114754173,
+   "min": -0.25,
+   "n": 61
+  }
+ },
+ "v3r2_cal_c2leak51_n60_r2": {
+  "c0": {
+   "gc_bookkeeping_base_constant": true,
+   "gc_reservation_base_constant": true,
+   "gc_reservation_bases_seen": 1,
+   "invalid_reasons": {},
+   "invalid_samples": 0
+  },
+  "fits": {
+   "native_estimate_mb": {
+    "ab_effect": 0.49862427536231324,
+    "n": 48,
+    "resid_sd": 2.5841266422099105,
+    "rho1": 0.37927049224663856,
+    "se": 0.02694138263248378,
+    "se_ar1": 0.04015997252433807,
+    "slope": -0.15820760869565317
+   },
+   "private_mb": {
+    "ab_effect": 0.49916050724638245,
+    "n": 48,
+    "resid_sd": 2.5763719151803595,
+    "rho1": 0.3697634042888614,
+    "se": 0.026860534014346814,
+    "se_ar1": 0.03959912716119034,
+    "slope": -0.1420771739130423
+   },
+   "private_mb_inprocess": {
+    "ab_effect": 0.5045978260869588,
+    "n": 48,
+    "resid_sd": 2.5767914097583042,
+    "rho1": 0.3694866821158871,
+    "se": 0.02686490754765283,
+    "se_ar1": 0.03959288284061027,
+    "slope": -0.14209782608695695
+   },
+   "vm_private_commit_outside_gc_mb": {
+    "ab_effect": 0.2731090579710166,
+    "n": 48,
+    "resid_sd": 2.8060377573317967,
+    "rho1": 0.5302364430037864,
+    "se": 0.029254965939603392,
+    "se_ar1": 0.05280064234213132,
+    "slope": -0.1451923913043478
+   }
+  },
+  "gap_private_minus_walk_mb": {
+   "max": 6.390000000000001,
+   "mean": 6.008196721311475,
+   "min": 0.0800000000000054,
+   "n": 61
+  },
+  "gap_walkbefore_minus_walk_mb": {
+   "max": 6.150000000000006,
+   "mean": 6.104918032786886,
+   "min": 5.919999999999998,
+   "n": 61
+  },
+  "hard_failures": 0,
+  "jit_methods_first_last": [
+   687,
+   14684
+  ],
+  "positive_control_kib": 51,
+  "runtime_env": {},
+  "switches": 60,
+  "verdict": "GROWING",
+  "walk_bracket_drift_mb": {
+   "max": 0.010000000000001563,
+   "mean": -0.0037704918032786957,
+   "min": -0.25,
+   "n": 61
+  }
+ },
+ "v3r2_cal_c2leak51_n60_r3": {
+  "c0": {
+   "gc_bookkeeping_base_constant": true,
+   "gc_reservation_base_constant": true,
+   "gc_reservation_bases_seen": 1,
+   "invalid_reasons": {},
+   "invalid_samples": 0
+  },
+  "fits": {
+   "native_estimate_mb": {
+    "ab_effect": 0.8763811594202929,
+    "n": 48,
+    "resid_sd": 2.692607976953261,
+    "rho1": 0.46253207997477663,
+    "se": 0.028072378729990743,
+    "se_ar1": 0.046307959105309035,
+    "slope": -0.1505478260869565
+   },
+   "private_mb": {
+    "ab_effect": 0.8870985507246367,
+    "n": 48,
+    "resid_sd": 2.6888897524452635,
+    "rho1": 0.4552813698825324,
+    "se": 0.028033613559759852,
+    "se_ar1": 0.04582119937212732,
+    "slope": -0.13626521739130426
+   },
+   "private_mb_inprocess": {
+    "ab_effect": 0.9023188405797052,
+    "n": 48,
+    "resid_sd": 2.684903972170058,
+    "rho1": 0.45421653328630307,
+    "se": 0.027992058927827617,
+    "se_ar1": 0.04569189760952738,
+    "slope": -0.1356521739130443
+   },
+   "vm_private_commit_outside_gc_mb": {
+    "ab_effect": 0.5705760869565213,
+    "n": 48,
+    "resid_sd": 2.9374148248863587,
+    "rho1": 0.5789552187081457,
+    "se": 0.030624666552687207,
+    "se_ar1": 0.059305112054585156,
+    "slope": -0.13807608695652146
+   }
+  },
+  "gap_private_minus_walk_mb": {
+   "max": 6.310000000000002,
+   "mean": 5.8963934426229505,
+   "min": -0.01999999999999602,
+   "n": 61
+  },
+  "gap_walkbefore_minus_walk_mb": {
+   "max": 6.060000000000002,
+   "mean": 6.0159016393442615,
+   "min": 5.800000000000001,
+   "n": 61
+  },
+  "hard_failures": 0,
+  "jit_methods_first_last": [
+   621,
+   15079
+  ],
+  "positive_control_kib": 51,
+  "runtime_env": {},
+  "switches": 60,
+  "verdict": "GROWING",
+  "walk_bracket_drift_mb": {
+   "max": 0.13000000000000256,
+   "mean": 0.002295081967213124,
+   "min": 0.0,
+   "n": 61
+  }
+ }
+}
