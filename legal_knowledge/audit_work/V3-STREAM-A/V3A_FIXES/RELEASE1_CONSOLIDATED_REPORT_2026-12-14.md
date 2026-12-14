@@ -23,7 +23,7 @@ Requested by the owner's autonomous execution directive of 2026-12-14. The ledge
 | P1 V3A-16 | C3 revision 3, then r4 and r4.1 (replicate protocol and both acceptance paths) | Done. Fable review (3 BLOCKING) led to r4; the differential re-review found no BLOCKING and N1–N8 were corrected in r4.1 (dd2029d3). |
 | P1 V3A-16 | Operational relevance of 0.05 MiB/switch | Done, with a correction appended: the R1 profile allows one in-process change in total. |
 | P2 R1 | Restricted live-switch profile, technically enforced | Done on a dev branch. Two Fable reviews (BLOCKING fixed, then a lockout fixed). Full suite 973/973 at 22475218. |
-| P2 R1 | Path B evidence P1a (single-generation soak pilot, corpus scale) | Declared, reviewed (2 BLOCKING amended before execution) and run. Results in §2.4. |
+| P2 R1 | Path B evidence P1a (single-generation soak pilot, corpus scale) | Declared, reviewed (2 BLOCKING amended before execution) and run: valid, uninterrupted 3.03 h. Results in §2.4. |
 | P3 | Release-preparation inventory | Done (read-only). It feeds §5 and §7. |
 | P4 | Offline AI-assisted research, increment 1: deterministic claim/anchor verifier v0 | Done on a dev branch. Two Fable reviews (2 BLOCKING fixed, then 3 MATERIAL fixed). Full suite 927/927 at 8cbc4760. Not wired, no model. |
 
@@ -84,8 +84,25 @@ covers loads at:
 
 ### 2.4 P1a soak pilot
 
-RESULTS PENDING — to be filled from `r1_p1a` analysis. The pilot is descriptive only: it has no verdict, and the
-harness's own verdict fields are void.
+Record: `R1_P1A_SOAK_PILOT_RESULTS_2026-12-15.md` (55ed9455). Descriptive only: no verdict; the harness's own verdict
+fields are void.
+
+**Run.** Valid and uninterrupted: 3.03 h, 181 samples, generation A only, no switch, no release. Every sample met
+the soak conditions. All 899,732 reader requests succeeded. This is the second launch: the first was refused before
+sample 0 because the launcher omitted the data path, which is recorded and is not a run.
+
+**Private bytes.** A single 326 MiB decommit between the first two samples, then 926–979 MiB. No trend is
+established; 3 hours cannot exclude growth of a few MiB/h.
+
+**Adverse signal.** Memory committed outside the GC, and the native estimate, rise after warm-up (+0.36 and
++0.45 MiB/h from 30 min). Zero is excluded one-sided only; the slope from 90 min is about 0, and the shape is
+consistent with a recovery that levels off. This is to be followed up in P1, not dismissed.
+
+**JIT-compiled methods.** Mostly warm-up, then bursty growth; flattening is not established. P1 needs a real
+code-heap measure.
+
+**P1 soak length.** At least about 6 h for H = 1 MiB/h on private bytes, and at least 3.7 h for H = 2. These are
+lower bounds. P1 should also exclude at least the first 60 minutes.
 
 ### 2.5 Claim verifier v0 (8cbc4760)
 
@@ -115,6 +132,7 @@ the whole page re-checked. The registry is bounded, with expiry and a per-owner 
 | Claim verifier c44b76bd | 2 BLOCKING, 5 MATERIAL, 4 MINOR | Fixed in r2 (355780e6); registry durability disclosed |
 | Claim verifier r2 (differential) | R1, R2, R5 MATERIAL; R3, R4, R6 MINOR | Fixed in r3 (8cbc4760) |
 | P1a declaration | B1 fail-open soak mode, B2 per-switch verdict emitted; M1–M6 | All amended before execution (9c529d0a) |
+| P1a results | 0 BLOCKING; M1–M6 MATERIAL (prose readings overclaimed or misdescribed) | Corrected in the results record; ACCEPT WITH CORRECTIONS |
 
 ## 4. Repository pins
 
@@ -123,7 +141,7 @@ the whole page re-checked. The registry is bounded, with expiry and a per-owner 
 | Independently accepted candidate (untouched) | — | 1e6b88dd |
 | R1 restricted profile (dev) | `claude/r1-restricted-profile` | 22475218 |
 | Claim verifier v0 (dev) | `claude/ai-claim-verifier` | 8cbc4760 |
-| Records | `claude/v3-successor` | see `git log` (this record) |
+| Records | `claude/v3-successor` | 55ed9455 + this record |
 | Preserved, unchanged | — | 88dfcc5d, 46464edd, MKR-1, Stage 1 R16-mkr2e (pin 773a689f), 67f0d147 build |
 
 ## 5. Remaining release blockers

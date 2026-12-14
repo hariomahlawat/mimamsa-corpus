@@ -53,43 +53,77 @@ Result: `valid_soak: true`.
 | threads | 25 → 19 | −0.07 (0.06) | +0.07 (0.08) | −0.35 (0.19) | 0.27 |
 | jit_methods | 1514 → 8854 | +423 (12) | +352 (16) | +539 (74) | 0.09 |
 
-## Descriptive reading (no verdict)
+## Descriptive reading (no verdict), as corrected after the Fable review (see the last section)
 
-**1. Private bytes start high, then settle.**
-- The process starts high and drops by about 300 MiB within the first 15 minutes. The largest single step is
-  −326 MiB, in GC-committed memory. After that the level stays at about 930–970 MiB.
-- Slopes after warm-up are within about 1–1.2 SE of zero and change sign between the OLS and batch-means fits.
-- 3 h cannot exclude growth of a few MiB/h. A 30-minute warm-up is not sufficient to remove the early
-  decommit; the 60-minute fit is the cleaner one.
+**All declared quantities.** Every quantity declared for this pilot is in `r1_p1a/run/p1a_analysis.json`. That
+includes:
+- the slopes fitted over all samples, and the residual SD;
+- autocorrelation (ACF) of the residuals at lags 1–10, 15, 20, 25 and 30;
+- batch means over 5, 10, 15 and 30 minutes;
+- step counts;
+- reader p50, p95 and p99;
+- `gc_fragmented_mb`, `vm_private_commit_mb` and CPU.
 
-**2. Memory committed outside the GC (`vm_private_commit_outside_gc_mb`) shows a small positive trend.**
-- Measured: +0.15 to +0.36 MiB/h. The OLS fit from 30 min (SE 0.09) and the batch-means fit (SE 0.12, df 4) both
-  exclude zero; the 60-minute fit does not.
-- The series is autocorrelated (lag-1 0.51), so the unadjusted OLS SE overstates the precision.
-- Its level fluctuates between 19 and 22 MiB, ending below its start.
-- **This is recorded as an adverse signal to follow up in P1, not dismissed.** Extrapolated, it would be roughly
-  4–9 MiB/day, well within a restart-based update cadence. That extrapolation is unverified beyond 3 h.
+The table above is a subset. **Its lag-1 ACF column comes from the residuals over all samples.** After warm-up,
+lag-1 is higher for some metrics (native about 0.55; JIT about 0.93). Figures marked *(reviewer recomputation)* are
+supplementary. They are not part of the declared analysis.
 
-**3. Native estimate.** It shows a similar small positive OLS slope after warm-up (+0.35 to +0.45 MiB/h), but its
-batch-means slope (+0.12, SE 0.24) is not distinguishable from zero.
+**1. Private bytes**
+- The 326 MiB decommit is a **single step between sample 0 (120 s) and sample 1 (181 s)**. From sample 1 onward the
+  range is 926–979 MiB.
+- Slopes from 30 and 60 minutes are about 0.7–1.2 SE from zero.
+- The negative batch-means slope in the table is an artefact of sample 0 falling in batch 0. Batch means from
+  30 minutes give +0.38 (SE 1.79) *(reviewer recomputation)*.
+- No trend is established. Three hours cannot exclude growth of a few MiB/h.
 
-**4. JIT-compiled methods keep growing, though they are flattening.**
-- Most compilation is warm-up: 1,514 to 7,644 methods in the first 15 minutes.
-- After that the count rises in occasional steps and flattens: 8,030 at 1 h, 8,554 at 2 h, 8,854 at 3 h.
-- Assemblies (121) and modules (161) are constant, so this is not per-request code generation that loads new
-  assemblies. The linear slopes in the table overstate a decelerating process.
-- P1 should report JIT method count and code-heap size until they reach a plateau.
+**2. Memory committed outside the GC (`vm_private_commit_outside_gc_mb`): an adverse signal, followed up in P1**
+- The OLS slope from 30 minutes is +0.36 (unadjusted SE 0.09; about 0.15 with an AR(1) adjustment
+  *(reviewer recomputation)*). The fit from 60 minutes is +0.15 (SE 0.13). The fit from 90 minutes is +0.00
+  (SE 0.14) *(recomputed)*.
+- The 30-minute batch-means slope, +0.30 (SE 0.12, df 4, t = 2.44), excludes zero **one-sided only**. The two-sided
+  95% critical value at df 4 is 2.78.
+- The batch means are 19.74, 20.23, 20.43, 20.78 and 20.57. That shape is consistent with a recovery that levels off
+  as well as with a line.
+- The series dips to about 12 minutes and recovers until about 2.5 hours.
+- One sample spikes by 7.0 MiB, to 27.0 at 61.5 minutes. It is the first point of the from-60 fit and probably biases
+  that slope down.
+- The full range is 18.9–27.0 MiB.
+- No per-day extrapolation is offered. The late-window slope is about zero, while the upper confidence limits reach
+  about 14 MiB/day. Whether any rate is acceptable depends on the allowance the owner has not yet set.
 
-**5. Handles and threads.** Threads end lower than they start (25 → 19). Handles rise slightly after 30 minutes by
-OLS (+0.95/h), but their batch-means slope is negative; no trend is established.
+**3. Native estimate: the same signal as item 2, read with it**
+- From 30 minutes the OLS slope is +0.45 (SE 0.07), and batch means give +0.50 (SE 0.15) *(reviewer recomputation)*.
+- After warm-up, lag-1 ACF is about 0.55.
+- The table's batch-means slope (+0.12) is diluted by sample 0 (65.3).
 
-**6. Forced-GC floor.** All memory figures are measured after two forced compacting GCs (declaration M4). They
-measure the floor, not normal-use peaks.
+**4. JIT-compiled methods: growth is bursty after warm-up; flattening is not established**
+- About 7,600 methods are compiled in the first 15 minutes.
+- After that, the increments per 30 samples are 127, 259, 504, 20, 268 and 32. Single steps reach +358 and +224.
+- Any slowdown rests on one hourly comparison, and the last 20 samples add only 1 method.
+- Per-request compilation is excluded: about 1,200 methods were compiled against about 900,000 requests.
+- Assemblies (121) and modules (161) are constant at all 181 samples. That does **not** exclude episodic
+  dynamic-method compilation, which adds neither, and it does not distinguish that from tiered re-JIT.
+- `vm_private_exec_mb` stays at 0.01 throughout, so it does not capture the code heap. **P1 needs a real code-heap
+  measure.**
+
+**5. Handles and threads.** Threads fall from 25 to 19. Handles rise slightly by OLS from 30 minutes (+0.95/h), but
+their batch-means slope is negative. No trend is established.
+
+**6. Every memory figure is a floor.** Each sample follows two forced compacting GCs (declaration M4), so these
+figures measure the floor, not peaks in normal use.
 
 ## Implications for P1 (the owner sets G and H)
 
-**Required soak length (lower bounds only).** These use the 30-minute batch variance and need
-1.645·SE(T) ≤ H. Structure longer than about 30 minutes is invisible in 3 h, so they are lower bounds.
+**Required soak length (lower bounds only).** Here T is the soak duration after warm-up. These bounds use the
+30-minute batch variance and need 1.645·SE(T) ≤ H, where SE(T)² = 12·s_b²·L/T³.
+
+How to read them:
+- 1.645 is a one-sided normal z, not a t value, so the bounds are optimistic at low df.
+- The criterion is a precision target. It gives about 50% power when the true slope is zero; it is not a guarantee
+  of detection.
+- Structure longer than about 30 minutes is invisible in 3 h.
+- For private bytes, s_b² includes sample 0. Without it, the bound for H = 1 is about 5.1 h rather than 5.9 h
+  *(reviewer recomputation)*.
 
 | Metric | H = 1 MiB/h | H = 2 MiB/h | H = 5 MiB/h |
 |---|---|---|---|
@@ -97,8 +131,8 @@ measure the floor, not normal-use peaks.
 | vm_private_commit_outside_gc_mb | ≥ 1.0 h | ≥ 0.6 h | ≥ 0.3 h |
 
 **Other design points for P1:**
-- Exclude at least the first 60 minutes as warm-up.
-- Report JIT method count and code-heap size until they plateau.
+- Exclude at least the first 60 minutes as warm-up. The outside-GC and native series are still recovering, and JIT is still compiling.
+- Report JIT method count, plus a real code-heap measure, until they plateau.
 - Treat the outside-GC trend as the primary signal.
 - Include an unforced arm, or sparse forced samples (M4).
 - Use `-NoCounters`, or fix the counter-join cost, for runs longer than 3 h.
@@ -106,3 +140,19 @@ measure the floor, not normal-use peaks.
 
 **Not to be inferred from P1a:** that memory is stable or bounded in normal use, that the R1 profile is acceptable,
 or anything about V3A-16.
+
+## Independent review (Fable, 2026-12-15) and corrections
+
+Verdict: ACCEPT WITH CORRECTIONS. There were no BLOCKING findings. The table and the validity figures reproduce from
+the raw data. The descriptive reading above was rewritten. The original wording is in git at 55ed9455.
+
+| Item | Severity | Correction |
+|---|---|---|
+| M1 private-bytes warm-up mis-described | MATERIAL | Corrected: a single-step decommit between samples 0 and 1; "30 min insufficient" withdrawn; the batch sign is an artefact |
+| M2 outside-GC "both exclude zero" overclaimed; spike omitted; range misstated | MATERIAL | Corrected: one-sided only; AR SE, from-90 slope, spike, shape and range added; disposition kept as an adverse signal for P1 |
+| M3 "well within a restart cadence" was a soft verdict; the per-day range was misleading | MATERIAL | Deleted |
+| M4 native estimate underclaimed; ACF column unlabelled | MATERIAL | Corrected and labelled |
+| M5 JIT "flattening" weakly supported; dynamic methods not excluded; no code-heap metric | MATERIAL | Corrected; P1 requirement added |
+| M6 declared quantities missing from the record | MATERIAL | `p1a_analysis.json` cited as the complete declared output |
+| Formula labelling; sample-0 effect on s_b² | MINOR | Labelled |
+| Void verdict leakage | — | None found |
