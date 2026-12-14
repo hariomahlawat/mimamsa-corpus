@@ -582,7 +582,9 @@ public class V3aActivationLifecycleTests
             Assert.Equal(0, mixed);
             Assert.Equal(0, other);
             Assert.True(ok > 4 * n, $"readers served {ok}");
-            foreach (var (k, v) in plateau) Assert.True((bool)v!["pass"]!, $"{k} did not plateau: {v.ToJsonString()}");
+            // every measure is reported together (unchanged criteria), so one failure does not hide the others
+            var notPlateaued = plateau.Where(p => !(bool)p.Value!["pass"]!).Select(p => p.Key).ToList();
+            Assert.True(notPlateaued.Count == 0, $"{string.Join(", ", notPlateaued)} did not plateau: {plateau.ToJsonString()}");
         }
         finally
         {

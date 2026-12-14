@@ -248,6 +248,8 @@ jobs:
           MIMAMSA_TEST_SITE: ${{ runner.temp }}/syn/site
           MIMAMSA_TEST_MAP: ${{ runner.temp }}/syn/fixture_map.json
           MIMAMSA_TEST_DB: Host=127.0.0.1;Port=5432;Username=mimamsa;Password=mimamsa;Database=mimamsa_b1_test;Maximum Pool Size=40
+          # V3A-16: keep the per-switch lifecycle samples (pass or fail) so an adverse plateau result is diagnosable
+          MIMAMSA_V3A_EVIDENCE_DIR: ${{ github.workspace }}/out/b1/v3a
         run: dotnet test -c Release --no-build app/b1/Mimamsa.B1.slnx --logger "trx;LogFileName=b1-tests.trx" --results-directory out/b1
       - name: PR #54 retrieval oracle (unmodified) against the real search service
         run: |
@@ -273,6 +275,7 @@ jobs:
           MIMAMSA_TEST_MAP: ${{ runner.temp }}/syn/fixture_map.json
           MIMAMSA_TEST_DB: Host=127.0.0.1;Port=5432;Username=mimamsa;Password=mimamsa;Database=mimamsa_b1_test;Maximum Pool Size=40
           MIMAMSA_TEST_TEXT_STORE: disk
+          MIMAMSA_V3A_EVIDENCE_DIR: ${{ github.workspace }}/out/b1-disk/v3a
           Mimamsa__Text__Store: disk
           Mimamsa__Text__Dir: ${{ runner.temp }}/disk/text
           Mimamsa__Search__Engine: disk
