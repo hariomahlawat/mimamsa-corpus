@@ -74,7 +74,7 @@ on one cache.
 Full kbuild suite (new code, `<SCRATCH>/corrective/diff/new/kbuild_full.txt`): 571 passed, 1 skipped, 2 failed. The two failures
 (`test_msbuild_evaluated_items_*`) are environmental: untracked .NET restore output (`app/b1/src/*/obj/*.nuget.g.targets`) left in
 this worktree by earlier `dotnet` runs is consumed by MSBuild evaluation. The same two tests pass in a clean checkout (2 passed,
-succ-diag). They will be re-run on CI and in a clean tree before the candidate pin.
+succ-diag). CI at 88af9149: kbuild 584 passed, 6 skipped (platform/locality); see SUCC_CORRECTIVE_HANDOVER_2026-12-14.md.
 
 ## Evidence
 
