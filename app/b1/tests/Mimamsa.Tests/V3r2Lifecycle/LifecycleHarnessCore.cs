@@ -27,6 +27,11 @@ public sealed record HarnessOptions
     public string GenB { get; init; } = "";
     public string Scale { get; init; } = "fixture";
     public double WarmupFraction { get; init; } = 0.2;
+    /// C2 positive control (fixture only): test-only startup hook DLL, KiB retained per switch, block size, hook sha256
+    public string? LeakHook { get; init; }
+    public int LeakKiBPerSwitch { get; init; }
+    public int LeakBlockKiB { get; init; } = 64;
+    public string? LeakHookSha256 { get; init; }
     public int MinFreeRamMiB { get; init; } = 3072;
     public int Readers { get; init; } = 2;
     public IReadOnlyDictionary<string, double> SlopeLimits { get; init; } = LifecycleSummary.DefaultLimits;
@@ -197,6 +202,16 @@ public static class HarnessGuard
         var owner = Dsn("owner (MIMAMSA_TEST_DB)", env("MIMAMSA_TEST_DB"));
         var admin = Dsn("admin (MIMAMSA_TEST_PG_ADMIN)", env("MIMAMSA_TEST_PG_ADMIN") is { Length: > 0 } ad ? ad : owner);
         var outDir = env("MIMAMSA_V3R2_OUT") is { Length: > 0 } o ? Path.GetFullPath(o) : Path.Combine(root, "out");
+        // C2 positive control: a test-only native leak, refused at corpus scale so it can never touch a corpus or release run
+        int leakKiB = Int(env, "MIMAMSA_V3R2_LEAK_KIB", 0, 0, 65536), leakBlock = Int(env, "MIMAMSA_V3R2_LEAK_BLOCK_KIB", 64, 4, 256);
+        string? leakHook = env("MIMAMSA_V3R2_LEAK_HOOK") is { Length: > 0 } lh ? Path.GetFullPath(lh) : null, leakSha = null;
+        if (leakKiB > 0 || leakHook is not null)
+        {
+            if (scale != "fixture") throw new HarnessRefused("TARGET_NOT_DISPOSABLE", "the test-only leak injector runs at fixture scale only");
+            if (leakKiB == 0 || leakHook is null || !File.Exists(leakHook)) throw new HarnessRefused("BAD_ARGUMENT", "MIMAMSA_V3R2_LEAK_KIB (> 0) and an existing MIMAMSA_V3R2_LEAK_HOOK are both required");
+            if (!Path.GetFileName(leakHook).Equals("V3r2LeakHook.dll", StringComparison.OrdinalIgnoreCase)) throw new HarnessRefused("BAD_ARGUMENT", "MIMAMSA_V3R2_LEAK_HOOK must be the test-only V3r2LeakHook.dll");
+            leakSha = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(leakHook)));
+        }
         return new HarnessOptions
         {
             Switches = n, Root = root, Out = outDir, SiteSource = src, GenA = a, GenB = b, Scale = scale,
@@ -205,6 +220,7 @@ public static class HarnessGuard
             Readers = Int(env, "MIMAMSA_V3R2_READERS", 2, 0, 8),
             SlopeLimits = limits, DumpExe = dumpExe, DumpAt = dumpAt, KeepDumps = env("MIMAMSA_V3R2_KEEP_DUMPS") == "1", CountersExe = countersExe,
             OwnerDsn = owner, AdminDsn = admin,
+            LeakHook = leakHook, LeakKiBPerSwitch = leakKiB, LeakBlockKiB = leakBlock, LeakHookSha256 = leakSha,
         };
     }
 }
@@ -247,14 +263,16 @@ public sealed class SwitchSample
         _ => o.ToString() is { } s && s.IndexOfAny([',', '"', '\n', '\r']) >= 0 ? "\"" + s.Replace("\"", "\"\"") + "\"" : o.ToString() ?? "",
     };
 
+    /// The CSV keeps the fixed Columns; the JSON line carries the fixed columns first and then every other recorded
+    /// field (sorted), so diagnosis-only fields are not lost (V3A-16 calibration: previously only Columns were written).
     public JsonObject Json()
     {
         var o = new JsonObject();
-        foreach (var c in Columns)
+        foreach (var c in Columns.Concat(V.Keys.Except(Columns).Order(StringComparer.Ordinal)))
             o[c] = V.GetValueOrDefault(c) switch
             {
                 null => null, double d => double.IsFinite(d) ? JsonValue.Create(d) : null, int i => JsonValue.Create(i), long l => JsonValue.Create(l),
-                bool b => JsonValue.Create(b), var x => JsonValue.Create(x.ToString()),
+                bool b => JsonValue.Create(b), JsonNode n => n.DeepClone(), var x => JsonValue.Create(x.ToString()),
             };
         return o;
     }

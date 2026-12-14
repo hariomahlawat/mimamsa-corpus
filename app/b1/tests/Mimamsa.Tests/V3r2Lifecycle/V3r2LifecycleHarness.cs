@@ -60,7 +60,8 @@ static class NativeVm
 
     public sealed record Breakdown(long PrivateCommit, long PrivateExec, long MappedCommit, long MappedExec, long ImageCommit, long Reserved, int PrivateRegions,
                                    long LargestPrivateSpan, long LargestPrivateCommit, long PrivateCommitOutsideLargest,
-                                   long LargestPrivateBase, long SecondPrivateSpan, long AdjacentBookkeepingCommit);
+                                   long LargestPrivateBase, long SecondPrivateSpan, long AdjacentBookkeepingCommit,
+                                   bool BookkeepingFound, long WalkEnd, long ImageWritableCommit, long MappedWriteCopyCommit);
 
     public static Breakdown? Walk(int pid)
     {
@@ -69,7 +70,7 @@ static class NativeVm
         if (h == IntPtr.Zero) return null;
         try
         {
-            long priv = 0, exec = 0, mapped = 0, mappedExec = 0, image = 0, reserved = 0; int regions = 0;
+            long priv = 0, exec = 0, mapped = 0, mappedExec = 0, image = 0, reserved = 0, imageWritable = 0, mappedWriteCopy = 0; int regions = 0;
             long addr = 0;
             var size = (UIntPtr)Marshal.SizeOf<Mbi>();
             // V3A-16 diagnosis: committed and spanned bytes per private allocation (AllocationBase). The largest private
@@ -98,8 +99,12 @@ static class NativeVm
                             // .NET W^X double-maps JIT code and stubs: executable code is MEM_MAPPED, not MEM_PRIVATE
                             mapped += len;
                             if ((m.Protect & 0xF0) != 0) mappedExec += len;
+                            if ((m.Protect & 0x88) != 0) mappedWriteCopy += len;   // WRITECOPY, EXECUTE_WRITECOPY
                             break;
-                        case MemImage: image += len; break;
+                        case MemImage:
+                            image += len;
+                            if ((m.Protect & 0xCC) != 0) imageWritable += len;   // READWRITE, WRITECOPY, EXECUTE_READWRITE, EXECUTE_WRITECOPY
+                            break;
                     }
                 }
                 else if (m.State == MemReserve) reserved += len;
@@ -111,12 +116,13 @@ static class NativeVm
             var largest = ranked.Count > 0 ? ranked[0].Value : default;
             // Fable review 2026-12-14: the GC's bookkeeping (mark array, card and brick tables) is a separate private
             // allocation starting exactly at the end of the regions range (verified on the corpus dumps); it is GC-owned
-            long bookkeeping = 0;
-            if (ranked.Count > 0 && allocEnd.TryGetValue(ranked[0].Key, out var gcEnd) && perAlloc.TryGetValue(gcEnd, out var bk)) bookkeeping = bk.Commit;
+            long bookkeeping = 0; bool bookkeepingFound = false;
+            if (ranked.Count > 0 && allocEnd.TryGetValue(ranked[0].Key, out var gcEnd) && perAlloc.TryGetValue(gcEnd, out var bk)) { bookkeeping = bk.Commit; bookkeepingFound = true; }
             // identification checks for review: the base must stay constant across a run, and the margin to the next
             // private reservation shows how unambiguous the choice was
             return new Breakdown(priv, exec, mapped, mappedExec, image, reserved, regions, largest.Span, largest.Commit, priv - largest.Commit - bookkeeping,
-                                 ranked.Count > 0 ? ranked[0].Key : 0, ranked.Count > 1 ? ranked[1].Value.Span : 0, bookkeeping);
+                                 ranked.Count > 0 ? ranked[0].Key : 0, ranked.Count > 1 ? ranked[1].Value.Span : 0, bookkeeping,
+                                 bookkeepingFound, addr, imageWritable, mappedWriteCopy);
         }
         finally { CloseHandle(h); }
     }
@@ -173,6 +179,8 @@ public class V3r2LifecycleHarness(ITestOutputHelper output)
         public string Site => Path.Combine(_o.Root, HarnessGuard.Name("site directory", "v3r2_site_" + R));
         public string Work => Path.Combine(_o.Root, HarnessGuard.Name("work directory", "v3r2_work_" + R));
         public string TextDir => Path.Combine(Work, "text");
+        /// C2 positive control: the harness writes the switch number here; the test-only hook acknowledges in LeakCtl + ".ack"
+        public string LeakCtl => Path.Combine(Work, "leakctl");
         public string IndexDir => Path.Combine(Work, "index");
         public string Pipe => "mimamsa-v3r2-life-" + R;
         public Cp1Web? Web;
@@ -223,6 +231,15 @@ public class V3r2LifecycleHarness(ITestOutputHelper output)
                 ["Mimamsa__Search__Engine"] = "disk", ["Mimamsa__Search__IndexDir"] = i.IndexDir,
                 ["Mimamsa__Diagnostics__Enabled"] = "true",
             };
+            if (o.LeakKiBPerSwitch > 0)
+            {
+                // C2 positive control (owner-authorised, fixture only; refused at corpus scale by HarnessGuard): a test-only
+                // startup hook in the WEB process only, never in the product build or any release candidate
+                i._webEnv["DOTNET_STARTUP_HOOKS"] = o.LeakHook!;
+                i._webEnv["MIMAMSA_V3R2_LEAKCTL"] = i.LeakCtl;
+                i._webEnv["MIMAMSA_V3R2_LEAK_KIB"] = o.LeakKiBPerSwitch.ToString(CultureInfo.InvariantCulture);
+                i._webEnv["MIMAMSA_V3R2_LEAK_BLOCK_KIB"] = o.LeakBlockKiB.ToString(CultureInfo.InvariantCulture);
+            }
             return i;
         }
 
@@ -263,6 +280,22 @@ public class V3r2LifecycleHarness(ITestOutputHelper output)
     }
 
     static string Gen(HttpResponseMessage r) => r.Headers.TryGetValues("X-Mimamsa-Generation", out var v) ? v.Single() : "";
+
+    /// C2 positive control: ask the test-only hook to bring its retained total to k x KiB, then wait (at most 30 s) for
+    /// its acknowledgement, so the sample after switch k includes exactly k steps of injected native memory.
+    static async Task<bool> LeakStepAsync(Install inst, int k)
+    {
+        string ctl = inst.LeakCtl, ack = ctl + ".ack", tmp = ctl + ".tmp";
+        File.WriteAllText(tmp, k.ToString(CultureInfo.InvariantCulture));
+        File.Move(tmp, ctl, overwrite: true);
+        for (int w = 0; w < 600; w++)
+        {
+            try { if (File.Exists(ack) && File.ReadAllText(ack).Trim() == k.ToString(CultureInfo.InvariantCulture)) return true; }
+            catch (IOException) { }
+            await Task.Delay(50);
+        }
+        return false;
+    }
 
     static async Task<(bool ok, string last)> ServesAsync(HttpClient c, string gen, int seconds)
     {
@@ -327,6 +360,18 @@ public class V3r2LifecycleHarness(ITestOutputHelper output)
             s["vm_private_commit_outside_gc_mb"] = Mb(vm.PrivateCommitOutsideLargest);
             s["vm_gc_reservation_base"] = $"0x{vm.LargestPrivateBase:x}"; s["vm_second_private_span_mb"] = Mb(vm.SecondPrivateSpan);
             s["vm_gc_bookkeeping_commit_mb"] = Mb(vm.AdjacentBookkeepingCommit);   // excluded from outside_gc
+            s["vm_image_writable_mb"] = Mb(vm.ImageWritableCommit); s["vm_mapped_writecopy_mb"] = Mb(vm.MappedWriteCopyCommit);
+            // C0 (owner-authorised calibration, 2026-12-14): per-sample validity of the candidate metric. Recorded, never
+            // dropped; the run summary counts invalid samples (and checks the base is constant across the run)
+            var invalid = new JsonArray();
+            if (vm.WalkEnd < 0x7FFFFFFE0000L) invalid.Add("WALK_INCOMPLETE");
+            if (!vm.BookkeepingFound) invalid.Add("GC_BOOKKEEPING_NOT_ADJACENT");
+            if (vm.LargestPrivateSpan < 4 * vm.SecondPrivateSpan) invalid.Add("GC_RESERVATION_MARGIN_UNDER_4X");
+            s["c0_invalid"] = invalid;
+        }
+        else
+        {
+            s["c0_invalid"] = new JsonArray("WALK_UNAVAILABLE");
         }
         // in-process private bytes from the same diagnostic response as gc_committed_mb (no timing skew)
         s["private_mb_inprocess"] = Num(d["private_mb"]);
@@ -504,6 +549,7 @@ public class V3r2LifecycleHarness(ITestOutputHelper output)
                 }
                 var sv = await ServesAsync(rc, to, o.ServeSeconds);
                 if (!sv.ok) { hard.Add($"switch {i}: web does not serve the target ({sv.last})"); break; }
+                if (o.LeakKiBPerSwitch > 0 && !await LeakStepAsync(inst, i)) { hard.Add($"switch {i}: test-only leak injector did not acknowledge"); break; }
                 long switchMs = sw.ElapsedMilliseconds - t0;
                 // the previous slot is released when its last request lease goes (readers are short)
                 var d = Diag();
@@ -610,6 +656,19 @@ public class V3r2LifecycleHarness(ITestOutputHelper output)
         summary["gc_pause_time"] = "not measured (no ETW session; the product exposes no pause metric); switch and reader latency are the operational proxy";
         summary["readers_result"] = new JsonObject { ["ok"] = ok, ["not_serving_503"] = notServing, ["other"] = other, ["unknown_generation_header"] = mixed };
         summary["dumps"] = dumps;
+        // C0 (calibration): candidate-metric sample validity. Diagnosis only until a pre-registered rule adopts it
+        var bases = samples.Select(x => x["vm_gc_reservation_base"]?.ToString()).Distinct().ToList();
+        summary["c0"] = new JsonObject
+        {
+            ["invalid_samples"] = samples.Count(x => x["c0_invalid"] is JsonArray a && a.Count > 0),
+            ["invalid_reasons"] = new JsonObject(samples.SelectMany(x => x["c0_invalid"] is JsonArray a ? a.Select(r => r!.ToString()) : [])
+                .GroupBy(r => r).OrderBy(g => g.Key, StringComparer.Ordinal).Select(g => KeyValuePair.Create(g.Key, (JsonNode?)JsonValue.Create(g.Count())))),
+            ["gc_reservation_base_constant"] = bases.Count == 1 && bases[0] is not null,
+            ["gc_reservation_bases_seen"] = bases.Count,
+        };
+        if (o.LeakKiBPerSwitch > 0)
+            summary["positive_control"] = new JsonObject { ["kind"] = "TEST-ONLY injected native leak (startup hook, NativeMemory.Alloc, touched); not acceptance evidence",
+                ["kib_per_switch"] = o.LeakKiBPerSwitch, ["block_kib"] = o.LeakBlockKiB, ["hook_sha256"] = o.LeakHookSha256 };
         summary["hard_failures"] = new JsonArray(hard.Take(50).Select(x => (JsonNode?)x).ToArray());
         summary["abort_reason"] = abortReason;
         summary["verdict"] = verdict;

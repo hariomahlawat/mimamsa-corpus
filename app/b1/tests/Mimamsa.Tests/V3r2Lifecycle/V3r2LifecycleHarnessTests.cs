@@ -1,6 +1,7 @@
 // R2-B7-PREP: tests of the lifecycle harness itself (no web process, no database): argument guards, the refusal of any
 // target that is not a disposable v3r2_* name (never mimamsa_b1*, never an activation installation), and the summary
 // maths and verdict rule.
+using System.Text.Json.Nodes;
 using Mimamsa.Tests.Activation;
 
 namespace Mimamsa.Tests.V3r2Lifecycle;
@@ -56,6 +57,26 @@ public class V3r2LifecycleHarnessTests : IDisposable
         Assert.Equal(Path.Combine(_tmp, "v3r2_root", "out"), o.Out);
         Assert.Equal(0.05, o.SlopeLimits["private_mb"]);
         Assert.Empty(o.DumpAt);
+    }
+
+    // ------------------------------------------------------------------ C2 test-only leak injector guards
+    [Fact]
+    public void LeakInjectorIsFixtureOnlyAndNeedsTheNamedHook()
+    {
+        var hook = Path.Combine(_tmp, "V3r2LeakHook.dll"); File.WriteAllBytes(hook, [1, 2, 3]);
+        var env = Env(Site("v3r2_src", GA, GB));
+        env["MIMAMSA_V3R2_LEAK_KIB"] = "512"; env["MIMAMSA_V3R2_LEAK_HOOK"] = hook;
+        var o = Parse(env)!;
+        Assert.Equal(512, o.LeakKiBPerSwitch); Assert.Equal(64, o.LeakBlockKiB); Assert.Equal(64, o.LeakHookSha256!.Length);
+        env["MIMAMSA_V3R2_SCALE"] = "corpus";
+        Assert.Equal("TARGET_NOT_DISPOSABLE", Code(() => Parse(env)));
+        env["MIMAMSA_V3R2_SCALE"] = null; env["MIMAMSA_V3R2_LEAK_HOOK"] = null;
+        Assert.Equal("BAD_ARGUMENT", Code(() => Parse(env)));
+        var other = Path.Combine(_tmp, "Other.dll"); File.WriteAllBytes(other, [1]);
+        env["MIMAMSA_V3R2_LEAK_HOOK"] = other;
+        Assert.Equal("BAD_ARGUMENT", Code(() => Parse(env)));
+        env["MIMAMSA_V3R2_LEAK_KIB"] = null; env["MIMAMSA_V3R2_LEAK_HOOK"] = null;
+        Assert.Equal(0, Parse(env)!.LeakKiBPerSwitch);
     }
 
     // ------------------------------------------------------------------ argument guards
@@ -354,6 +375,13 @@ public class V3r2LifecycleHarnessTests : IDisposable
         Assert.Null(j["modules"]);
         Assert.Equal(SwitchSample.Columns.Length, j.Count);
         Assert.Equal(41.25, s.D("private_mb"));
+        // diagnosis-only fields outside Columns reach the JSON line (not the CSV), arrays included
+        s["zz_diag_mb"] = 1.5; s["c0_invalid"] = new JsonArray("WALK_INCOMPLETE");
+        var j2 = s.Json();
+        Assert.Equal(SwitchSample.Columns.Length + 2, j2.Count);
+        Assert.Equal(1.5, (double)j2["zz_diag_mb"]!);
+        Assert.Equal("WALK_INCOMPLETE", (string)j2["c0_invalid"]![0]!);
+        Assert.Equal(SwitchSample.Columns.Length + 1, s.CsvRow().Split(',').Length);
         Assert.Null(s.D("to"));
     }
 
