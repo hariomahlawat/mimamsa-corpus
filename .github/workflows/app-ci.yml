@@ -106,8 +106,8 @@ jobs:
           python-version: "3.12"
       - name: Install pinned importer dependencies
         run: python -m pip install --disable-pip-version-check -r app/importer/requirements.txt
-      - name: Install the pinned HF client (kbuild's real-corpus fetch path; tests fake its transport, nothing is fetched)
-        run: python -m pip install --disable-pip-version-check "huggingface_hub==2.4.0"   # the pin in requirements.txt
+      - name: Install the HF client and PyMuPDF at the producer build venv's versions (tests fake HF transport; nothing is fetched)
+        run: python -m pip install --disable-pip-version-check "huggingface_hub==1.33.0" "pymupdf==1.26.6"
       - name: Build pipeline tests (chaining, resume, determinism, refusals, degraded release)
         working-directory: app/kbuild
         run: python -m pytest -q -p no:cacheprovider tests --basetemp "$RUNNER_TEMP/kbuild"
@@ -145,6 +145,8 @@ jobs:
           python-version: "3.12"
       - name: Install pinned importer dependencies
         run: python -m pip install --disable-pip-version-check -r app/importer/requirements.txt
+      - name: Install PyMuPDF for the builds' MIML gate PDF scan (R2-P4; the producer build venv's version)
+        run: python -m pip install --disable-pip-version-check "pymupdf==1.26.6"
       - name: Build (Release)
         run: dotnet build -c Release app/b1/Mimamsa.B1.slnx
       - name: SYN site and oracle database (default-mode oracle check)
