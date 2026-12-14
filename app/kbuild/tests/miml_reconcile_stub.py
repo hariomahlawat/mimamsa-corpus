@@ -40,6 +40,13 @@ def main() -> int:
     rep = {"record_kind": "miml_public_reconcile", "corpus_revision": a.corpus_revision, "repo_id": a.repo_id,
            "tool_sha256": {"stub": "0" * 64}, "provenance_register_revisions": E.load_basis(Path(a.repo))["revisions"],
            "inventory_source": "PINNED_INDEX_MANIFESTS"}
+    # revision identities (shape of the real tool's corpus_tree_sha256 / corpus_inputs_sha256 / corpus_inputs_count):
+    # the cached listing's sha256 when one exists, else a deterministic synthetic value for the fixture mirror
+    import hashlib
+    tp = Path(a.cache) / "trees" / a.repo_id.replace("/", "--") / f"{a.corpus_revision}.json"
+    tree = tp.read_bytes() if tp.is_file() else b"fixture-mirror:" + a.corpus_revision.encode()
+    rep.update(corpus_tree_sha256=hashlib.sha256(tree).hexdigest(),
+               corpus_inputs_sha256=hashlib.sha256(b"inputs:" + tree).hexdigest(), corpus_inputs_count=0)
     corpora = fx.get("corpus")
     if not Path(a.cache).is_dir() or (corpora is not None and a.corpus_revision not in corpora):
         rep.update(result="UNVERIFIED", code="CORPUS_TREE_MISSING", message="no cached tree listing for the corpus revision")

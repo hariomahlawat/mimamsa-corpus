@@ -37,6 +37,14 @@ Outcome lists (doc_ids):
   ineligible  {reason: doc_ids} admitted documents that are not public-eligible by rule (allowed)
   unresolved  {reason: doc_ids} eligibility undetermined by the registers
 
+Identity of the revision (V3 successor corrective package 4.2, 2026-12-14; supersedes the rejected proposal d45d804f): ``corpus_tree_sha256`` hashes the cached
+tree-listing file as it stands, and a build cache merges listings lazily, so two caches of the same revision can
+hold different listing files (a cache that also fetched other prefixes lists more entries). It is kept unchanged.
+``corpus_inputs_sha256`` is added beside it: the sha256 of the canonical list of every tree entry this reconciliation
+depends on - each manifest matched by ``MANIFEST_RE``, each ``data/text/<doc_id>.txt`` and each
+``data/meta/<doc_id>.json`` of those doc_ids (null when not listed) - as ``[path, blob_id, lfs_sha256, size]``.
+It is computed from the same tree listing before any blob is read, so it cannot pass where the tree check fails.
+
 PASS (exit 0) only when missing, stale, obsolete, restricted_in_inventory and unresolved are all empty.
 FAIL (exit 1) otherwise, or when the two indexes record different inventories or verification finds a restricted
 item or excluded class in the inventory. UNVERIFIED (exit 2) when the store, pins, manifests or the revision's
@@ -108,6 +116,25 @@ class Revision:
         raise Unverified("CORPUS_BLOB_NOT_CACHED", f"{path} is listed at the revision but not held locally")
 
 
+def corpus_inputs(rev: "Revision") -> list:
+    """The tree entries the reconciliation depends on, canonical and sorted (see 'Identity of the revision')."""
+    paths = {p for p in rev.paths("data/") if E.MANIFEST_RE.match(p)}
+    for doc, tp in corpus_texts(rev):
+        paths.update((tp, f"data/meta/{doc}.json"))
+    out = []
+    for p in sorted(paths):
+        ent = rev.tree.get(p)
+        out.append([p, None] if not isinstance(ent, dict)
+                   else [p, ent.get("blob_id"), ent.get("lfs_sha256"), ent.get("size")])
+    return out
+
+
+def corpus_inputs_sha256(rev: "Revision") -> tuple[str, int]:
+    ents = corpus_inputs(rev)
+    data = json.dumps(ents, ensure_ascii=True, separators=(",", ":")).encode("ascii")
+    return hashlib.sha256(data).hexdigest(), len(ents)
+
+
 def pinned_inventory(store_root, pin, register_path) -> tuple[list, dict, list[str]]:
     """The public inventory recorded in both pinned manifests (must agree). Returns (inventory, pins, fail codes)."""
     if not store_root:
@@ -149,6 +176,7 @@ def reconcile(*, revision: str, repo: Path, cache: Path, extra: list[Path], stor
         out["provenance_register_revisions"] = basis["revisions"]
         rev = Revision(cache, revision, repo_id, extra)
         out["corpus_tree_sha256"] = hashlib.sha256(rev.tree_bytes).hexdigest()
+        out["corpus_inputs_sha256"], out["corpus_inputs_count"] = corpus_inputs_sha256(rev)
         if candidate_tsv:
             try:
                 inputs, _ = P.public_inputs((), Path(candidate_tsv), roots or {}, basis["restricted"])

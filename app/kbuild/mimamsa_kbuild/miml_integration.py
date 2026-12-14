@@ -442,6 +442,29 @@ def _id_lists(rep: dict, key: str) -> dict[str, list] | None:
     return None
 
 
+# Corrective P2 4.2 (replaces the rejected proposal d45d804f): the revision identities a real-source PASS must carry.
+# corpus_tree_sha256 hashes the cached listing file (it also records cache history); corpus_inputs_sha256 hashes exactly
+# the listing entries the reconciliation depends on (tool: corpus_inputs). Both are required, each must be 64-hex, an
+# absent value and a malformed value refuse with different codes, and two absent or identically malformed values can
+# never satisfy the S2/S8 equality because neither record can be accepted.
+REVISION_DIGESTS = ("corpus_tree_sha256", "corpus_inputs_sha256")
+
+
+def digest_issues(rec: dict, where: str) -> list[dict]:
+    out = []
+    for k in REVISION_DIGESTS:
+        if k not in rec or rec[k] is None:
+            out.append({"code": "RECONCILE_DIGEST_ABSENT", "message": f"{where}: {k} is absent"})
+        elif not (isinstance(rec[k], str) and HEX64.fullmatch(rec[k])):
+            out.append({"code": "RECONCILE_DIGEST_MALFORMED", "message": f"{where}: {k} is not a sha256"})
+    n = rec.get("corpus_inputs_count")
+    if n is None:
+        out.append({"code": "RECONCILE_DIGEST_ABSENT", "message": f"{where}: corpus_inputs_count is absent"})
+    elif not _is_count(n):
+        out.append({"code": "RECONCILE_DIGEST_MALFORMED", "message": f"{where}: corpus_inputs_count is not a count"})
+    return out
+
+
 def reconcile_issues(rep: dict, exit_code: int, binding: dict) -> list[dict]:
     """Everything the consumer checks before it accepts a PASS. Empty list = reconciled."""
     out = []
@@ -485,6 +508,8 @@ def reconcile_issues(rep: dict, exit_code: int, binding: dict) -> list[dict]:
         elif any(str(x) not in listed for v in dwt.values() for x in v):
             out.append({"code": "RECONCILE_COUNTS_INVALID",
                         "message": "a document decided without its text is not listed as ineligible, unresolved or restricted"})
+    if result == "PASS" and binding.get("corpus_source") != "FIXTURE_MIRROR":
+        out += digest_issues(rep, "report")   # every real-source PASS (fail closed: anything not a fixture is real)
     if result == "PASS":
         # fail closed: every failing bucket must be empty, and so must any count this consumer does not know
         bad = sorted(k for k, v in counts.items() if k not in INFORMATIONAL and _total(v) not in (0, None))
@@ -543,7 +568,11 @@ def s2_reconcile(spec: dict, binding: dict, cache: Path | None, work: Path, sid:
         _refuse(NOT_RECONCILED, msg, sid, issues + _refusal_details(rep))
     return {"record_kind": "kbuild_miml_reconcile", "binding_sha256": binding["binding_sha256"], "corpus_revision": revision,
             "corpus_repo": binding["corpus_repo"], "tool": tool, "tool_sha256": rep.get("tool_sha256"),
-            "corpus_tree_sha256": rep.get("corpus_tree_sha256"), "inventory_source": rep["inventory_source"],
+            "corpus_tree_sha256": rep.get("corpus_tree_sha256"), "corpus_inputs_sha256": rep.get("corpus_inputs_sha256"),
+            "corpus_inputs_count": rep.get("corpus_inputs_count"), "inventory_source": rep["inventory_source"],
+            # separate bindings: eligibility registers (S0 load_basis), public inventory (authenticated indexes), tool
+            "provenance_register_revisions": rep.get("provenance_register_revisions"),
+            "public_inventory_sha256": rep.get("public_inventory_sha256"),
             "report_file": RECONCILE_FILE, "report_sha256": sha256_bytes(raw), "result": "PASS", "counts": rep["counts"]}
 
 
@@ -737,7 +766,8 @@ RECONCILE_NOT_FRESH = "BUILD_RECONCILE_NOT_FRESH"
 SIGNING_RECONCILE_FILE = "MIML_SIGNING_PUBLIC_RECONCILE.json"   # S8 output: the reconcile tool's report, as written
 SIGNING_RECONCILE_RECORD = "MIML_SIGNING_RECONCILE.json"       # S8 output: the consumer's accepted-PASS record
 _RECONCILE_SAME = ("record_kind", "binding_sha256", "corpus_repo", "corpus_revision", "tool", "tool_sha256",
-                   "corpus_tree_sha256", "inventory_source", "report_sha256", "result", "counts")
+                   "corpus_tree_sha256", "corpus_inputs_sha256", "corpus_inputs_count", "inventory_source",
+                   "provenance_register_revisions", "public_inventory_sha256", "report_sha256", "result", "counts")
 
 
 def s2_record_issues(binding: dict, s2_record: dict, s2_report_sha256: str | None) -> list[dict]:
@@ -750,6 +780,8 @@ def s2_record_issues(binding: dict, s2_record: dict, s2_report_sha256: str | Non
             out.append({"code": "RECONCILE_S2_BINDING", "message": f"S2 reconcile {k} differs from the S0 binding"})
     if s2_report_sha256 is None or s2_record.get("report_sha256") != s2_report_sha256:
         out.append({"code": "RECONCILE_S2_REPORT", "message": "the S2 reconcile report no longer hashes to its record"})
+    if binding.get("corpus_source") != "FIXTURE_MIRROR":
+        out += digest_issues(s2_record, "S2 record")   # an S2 record without identities is never compared (4.2)
     return out
 
 
