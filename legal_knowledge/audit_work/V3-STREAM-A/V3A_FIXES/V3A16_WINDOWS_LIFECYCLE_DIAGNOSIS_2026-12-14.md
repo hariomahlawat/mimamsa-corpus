@@ -174,3 +174,81 @@ The new fields are therefore verified only against the two corpus dumps (section
 - The `JitHostMaxSlabCache` default and the slab-cache trajectory over a run (section 3.2).
 - Attribution of the remaining roughly 1.6 MiB of large blocks containing corpus text (section 3.2).
 - Independent review of the proposed disposition (section 5). V3A-16 stays OPEN; signing stays on HOLD.
+
+
+## Independent review by Fable (2026-12-14) and corrections
+
+Fable (an independent reviewer, read-only) recomputed the key figures with its own code: numpy statistics, its own
+minidump parser, and a raw memory scan that does not depend on the NT heap decoding. The original text above is kept
+as written. **These corrections take precedence over it.** The producer re-checked the items marked "verified".
+
+**Confirmed.**
+- The OLS figures, slopes, standard errors and confidence intervals for both runs.
+- The point-slope rule returning GROWING about 49% of the time at zero trend: 0.487 and 0.493 by permutation, 0.50 by
+  AR(1) simulation. Autocorrelation cannot change this, because the limit is about 0.015 SE from zero.
+- The dense-series slopes. Newey-West SEs of 0.62–1.10 MiB/switch show that the AR(1) SEs used here are conservative.
+- The minidump parsing (MEMORY_INFO 48-byte entries contiguous over the address space; the Memory64 list ends at the
+  file size).
+- The GC regions reservation: 142/143 and 119/120 segments inside, the outlier being the NonGC heap.
+- `native_estimate_mb` is not a native-allocation measure.
+- GROWING versus BOUNDED is not a real difference between the runs.
+
+**Corrections.**
+1. **The `private_mb` rule is equally unreliable.**
+   - With SE 6.5–8.3 MiB/switch, the same point-slope rule on `private_mb` fires about 49–50% of the time at zero
+     trend. With two limited metrics the verdict is worse than a coin flip.
+   - Diagnosis §5 item 2 ("keep `private_mb` unchanged") is therefore qualified. It stays a limited metric only because
+     the producer does not change criteria, and finding A3 applies to it equally.
+2. **The generation effect was omitted.**
+   - Bounded run: `native_estimate_mb` is about 80 ± 24 MiB higher when switching to A than to B (t ≈ 3.3); the slope
+     adjusted for this is −2.82 ± 2.58.
+   - Adverse run: the effect is 17 ± 31; the adjusted slope is +1.88 ± 3.37.
+   - Conclusions are unchanged. A future rule should fit within a generation or include the term.
+3. **"About 200 MiB GC-owned" was a subtraction that hid a third component.**
+   - The directly supported figures for GC-reservation commit that `TotalCommittedBytes` does not count are **124 MiB
+     at switch 5 and 214 MiB at switch 20** (dump versus sample), or 144 and 228 MiB using same-sample readings.
+   - Separately, `PrivateMemorySize64` exceeds the summed MEM_PRIVATE commit by **38–102 MiB in every sample of both
+     runs**. That gap is systematic and **unidentified**; it is not "sampling skew" as A2 suggested.
+4. **The constant 20 MiB allocation is GC bookkeeping, outside the regions reservation (verified by the producer).**
+   - It begins exactly at the GC range's end (`0x2edf4280000`). Its 293 MiB span matches the mark-array, card and brick
+     tables for a 31.5 GiB range.
+   - **True non-GC private commit is therefore 24.0 → 35.7 MiB, not 44.7 → 56.0.** The +11.3 MiB change is unaffected.
+   - Bookkeeping does not explain the 124–214 MiB uncounted commit inside the reservation. Its mechanism (decommit
+     queue, or a stale last-GC snapshot) is **unestablished**.
+   - The harness's outside-GC metric was corrected to exclude this allocation (`3dd6e697`, field
+     `vm_gc_bookkeeping_commit_mb`).
+5. **JIT slab chain structure: not reproduced exactly.**
+   - Fable's raw scan finds 24 → 179 slabs (178 × 64 KiB plus 1 × 128 KiB; +9.75 MiB) in **two** chains (55 and 124),
+     with heads referenced from adjacent `coreclr.dll` globals, consistent with JitHost's current and previous cached
+     lists. Affinity is mixed within a chain, and all three affinity values are `clrthreads` ThreadOBJ addresses.
+   - The producer's heap walk still finds 177 slabs in three chains (123, 39, 15). It misses the linking 128 KiB slab
+     that Fable's raw scan finds.
+   - **The JitHost identification stands on both analyses. The "three per-thread chains" description is withdrawn.**
+6. **Native retention is not excluded.**
+   - Excluding the slab cache leaves about 1.55 MiB over 15 switches, about 0.10 MiB/switch, which is twice the limit
+     and unattributed (the large blocks containing corpus text).
+   - The NT heap segments are at their high-water mark.
+   - "Not shown" must be read as "not shown and not excluded".
+7. **The bounded cache.** "Byte-capped by design, cap unread" stands. Fable's recollection of a 16 MiB default is
+   unverified and not relied on. The two dumps show a transient state, not a trajectory.
+8. **The timing skew is real and avoidable.**
+   - `/api/diag/memory` already returns in-process private bytes in the same response as `TotalCommittedBytes`. The
+     harness discarded them and read private bytes out of process afterwards.
+   - The harness now records them (`private_mb_inprocess`, `3dd6e697`).
+9. **The replacement metric probably cannot resolve 0.05 either.**
+   - The slab cache alone can swing by about 0–11 MiB with sampling phase.
+   - A residual SD of about 5 MiB gives a slope SE of about 0.27 at n = 16. An upper 95% bound below 0.05 needs a
+     residual SD of about 0.4 MiB or less.
+
+**Calibration required before any use of the metric or an uncertainty-aware rule.** Reviewer proposal, adopted here
+as the producer's recommendation; nothing is applied.
+- The corrected metric definition (bookkeeping excluded; base and span-margin asserted per sample).
+- The JIT slab cache removed (`DOTNET_JitHostMaxSlabCache=0` in a calibration arm) or reported separately.
+- A measured null: 3–5 no-change N20 runs, or one run of 60 or more switches, to obtain the metric's SD and generation
+  effect.
+- A positive control with injected native leaks of, for example, 0.05 and 0.5 MiB/switch, showing the detection rate.
+- A warm-up rule tied to the JIT compilation rate.
+- A pre-registered three-outcome rule (BOUNDED, GROWING, INCONCLUSIVE) with a stated minimum detectable slope. The limit
+  is set at or above it, or the run is lengthened (Sxx grows as N³). No re-running to pass.
+
+The GROWING result remains on record. V3A-16 stays OPEN, and signing stays on HOLD.
