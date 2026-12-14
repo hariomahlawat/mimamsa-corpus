@@ -80,6 +80,25 @@ public static class ActivationCli
             return 0;
         }
 
+        if (a.Command == "accept-exclusion")
+        {
+            // R1 runbook §4: accept one signed exclusion update (withdrawal/readmission) delivered on media. Under the
+            // journal guard (never concurrent with a transition); no generation change, no restart, no budget use.
+            var upd = File.ReadAllBytes(a.Req("update"));
+            var sig = File.ReadAllBytes(a.Req("signature"));
+            ExclusionAck? ack = null;
+            ActivationEngine.AcceptExclusion(site, insp, () => ack = ExclusionStoreWriter.Append(site, upd, sig, production,
+                DateOnly.FromDateTime(DateTime.UtcNow), a["operation-id"]));
+            var after = Reader(site, production).Read();                       // independent re-read: fail closed
+            if (!after.Healthy || after.Sequence != ack!.Sequence)
+                throw new ActivationRefused("EXCLUSION_NOT_EFFECTIVE", "store after acceptance: " + after.Health + " sequence " + after.Sequence + " (expected " + ack.Sequence + "); investigate before serving");
+            var st = Status(insp);
+            st["exclusion_sequence"] = ack.Sequence; st["exclusion_digest"] = ack.Digest; st["exclusion_epoch"] = ack.Epoch;
+            st["operation_id"] = ack.OperationId; st["retried"] = ack.Retried;
+            stdout.WriteLine(Result(true, "OK", ack.Retried ? "already accepted (idempotent retry)" : "accepted", st));
+            return 0;
+        }
+
         PgAdvisoryLock? pg = null;
         IActivationDatabase db;
         if (a["pg-env"] is { } envName)
