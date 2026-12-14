@@ -1,0 +1,86 @@
+# R1 restricted deployment profile: technical enforcement (development branch, 2026-12-14)
+
+**Status.**
+- Development branch `claude/r1-restricted-profile`, based on candidate `1e6b88dd`. The candidate, its authenticated
+  cache and the S0–S2 outputs are untouched.
+- Not merged and not signed. Signing stays on HOLD.
+- V3A-16 stays **open** for repeated live switching. This change restricts the capability; it does not correct
+  V3A-16.
+
+**Owner direction (2026-12-14).**
+- Develop a Windows-first R1 profile of single-generation operation, authenticated offline updates and a controlled
+  restart during scheduled updates.
+- The restriction must be enforced technically, not merely documented.
+- Restarts must not be used to conceal memory retention during normal operation.
+
+## 1. What is enforced
+
+| Rule | Mechanism |
+|---|---|
+| One in-process generation change (activation **or** rollback) per web-process lifetime | `ActivationParticipant.MaxLiveSwitches = 1`, set by the web host from `RepeatedLiveSwitchingPolicy`. The count is of changes after the first load. It is never reset, and a failed load cannot reset it. |
+| A further activation or rollback is refused **before anything is journaled** | PREPARE answers `RESTART_REQUIRED`; the tool then refuses the transition, and the journal bytes are unchanged. ENTER_SWITCHING also refuses (defence in depth). |
+| A head moved by another writer is not loaded into the restricted process | On reconnect, `LoadHead` and `Open` refuse **before** loading anything, so no second generation becomes resident. The process stops serving (503 `restart_required: true`) until restarted. This fails closed and never mixes generations. |
+| After a restart the service starts on the journal head | This is the existing B06 rule: it serves only when no transaction is in flight and the loaded generation equals the head. A restart is not counted as a change. |
+| The unrestricted mode is a separate, unqualified capability | `Mimamsa:Activation:RepeatedLiveSwitching=UNQUALIFIED_ENABLED` is accepted **only with `Mimamsa:Activation:DevelopmentTrust=true`**, and is logged as an `UNQUALIFIED CAPABILITY`. Under the production trust list, the host refuses to start with it. Any other value also stops the host. |
+| Visibility | The start-up log records the live-switch limit. The 503 body carries `restart_required: true` only when that is the reason. |
+
+**Not a periodic restart.**
+- The restart follows an Admin activation or rollback. No timer exists, and normal operation never restarts.
+- R1 evidence P3 records memory, handles, threads and released slots **before** each restart, so per-switch retention
+  stays visible.
+- Normal-use stability is qualified separately, by the no-switch soak (P1). That uses a new harness soak mode, with the
+  web host on the default **restricted** profile.
+
+## 2. Code (product diff against `1e6b88dd`: 3 files)
+
+- `app/b1/src/Mimamsa.Core/Activation/RepeatedLiveSwitchingPolicy.cs`: new.
+- `app/b1/src/Mimamsa.Core/Activation/ActivationParticipant.cs`: the limit, the count, and the refusal points.
+- `app/b1/src/Mimamsa.Web/Program.cs`: policy wiring, the warning log and the 503 body.
+
+**Unchanged, deliberately.**
+- The protocol object's own default is unlimited (`null`). The C16/B06 conformance tests that drive one participant
+  through many transitions therefore keep testing the mechanism.
+- The **policy** belongs to the only production construction, the web host. That host now defaults to 1.
+
+**Test-only changes.**
+- `R1RestrictedProfileTests` (new) covers:
+  - the policy table;
+  - a refused second activation and rollback, with the journal unchanged;
+  - a restart allowing one more change;
+  - a reconnect to a moved head, refused before loading;
+  - a failed load not resetting the count;
+  - the unqualified mode's existing behaviour.
+- Six existing web-host tests and journeys that switch repeatedly in one process now set `UNQUALIFIED_ENABLED`
+  explicitly. They test that capability. R1 journeys (P2, P4) must instead run restricted, with restarts.
+- The V3r2 lifecycle harness is merged in from `claude/v3-successor-lifecycle-diag` (`c9f163a9`; test-only), with:
+  - the switch mode opted in to `UNQUALIFIED_ENABLED`;
+  - a new **soak mode** (`MIMAMSA_V3R2_SOAK_INTERVAL_S`), with no switches and the web host on RESTRICTED, refused
+    together with the leak injector;
+  - a unit test of these guards.
+
+## 3. Verification
+
+Head `8d22c218` (commits 65f0fa9b WIP, 62ff5b47 harness merge, 8d22c218 test fix + soak mode).
+
+- **First targeted run (Debug):** 2 of the 7 R1 tests failed with `RECOVERY_REQUIRED`. Cause: the tests' second
+  activation writer acquired the lock and transitioned without recovering, which the engine refuses for any new
+  writer (the marker is set to RECOVERING on acquisition). The operational tool recovers first; the tests now do the
+  same. No product code changed. Recorded, not hidden: the first run is the adverse one.
+- **R1 tests after the fix:** 13/13 pass (theory cases included).
+- **Full Release suite** (`run_r1_suite.ps1`, clean worktree at 8d22c218, synthetic fixture site, disposable
+  databases `v3r2_r1suite` and `_xfer` on the private loopback cluster, created and dropped by the script):
+  **964/964 pass, 0 skipped**, 1.5 min test time. This includes the six web/journey tests that opt into
+  `UNQUALIFIED_ENABLED` and the V3r2 harness unit tests (soak-mode guards).
+- Not yet verified: behaviour at corpus scale (that is P2/P4 of the Path B evidence) and an independent review
+  (§5).
+
+## 4. Open questions for the owner and Codex
+
+- **[OWNER]** Confirm that an activation-triggered restart is acceptable for R1 on these terms, and the expected
+  release cadence.
+- **[CODEX]** Review that the refusal points cover every in-process generation change, and that the fail-closed
+  reconnect path is acceptable for availability.
+
+## 5. Independent review
+
+To be recorded: Fable review of the enforcement, dispositions and the differential re-review.
