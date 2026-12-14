@@ -4,7 +4,7 @@ Pass EVERY attempt root (v3r2_p1_soak<k>_a<n>) that produced at least one sample
 out\\samples_*.jsonl and out\\summary_*.json are read. Unit = the soak. Validity is decided from run conditions only.
 Per soak and metric: window [60 min, end]; 30-min batch means by time (exactly 14 full batches required);
 soak slope = OLS of batch means on batch mid-time (per hour). Pooled over the first 4 valid soaks:
-U = mean + t(.95,3)*SE; Lo = mean - t(.975,3)*SE (Bonferroni across the decision metrics).
+U = mean + t(.95,3)*SE; Lo = mean - t(.9875,3)*SE (one-sided Bonferroni over the 4 decision metrics: familywise false-GROWING <= 5%).
 Outcome per metric: BOUNDED if U < limit; GROWING if Lo > limit; else INCONCLUSIVE.
 P1: BOUNDED iff every decision metric BOUNDED; GROWING if any GROWING; INCONCLUSIVE otherwise; INCOMPLETE per rule."""
 import glob, json, math, os, sys
@@ -16,7 +16,7 @@ DESCRIPTIVE = ["native_estimate_mb", "gc_heap_size_mb", "gc_committed_mb", "work
 WARMUP_MIN, BATCH_MIN, MIN_PER_BATCH, N_BATCHES = 60, 30, 25, 14
 MIN_SPAN_H, GAP_S, MAX_GAPS, MAX_C0_FRACTION, MIN_READER_N = 8.0, 120.0, 3, 0.05, 2300
 R_REQUIRED = 4
-T95_3, T975_3 = 2.353, 3.182
+T95_3, T_BONF_3 = 2.353, 4.177          # t(.95,3); t(.9875,3): one-sided Bonferroni over 4 metrics
 
 def ols(x, y):
     n = len(x); mx, my = sum(x) / n, sum(y) / n
@@ -47,7 +47,7 @@ def soak(root):
     abort = (summ or {}).get("abort_reason")
     if abort: reasons.append("ABORTED:" + str(abort)[:80])
     # B2: a soak cut short by the harness free-RAM floor is not replaceable (the abort is outcome-dependent)
-    ram_abort = bool(abort) and ("RAM" in str(abort).upper())
+    harness_abort = bool(abort)                    # N3: any harness abort may be outcome-dependent -> not replaceable
     out = {"root": name, "n_samples": len(rows), "span_h": t[-1] / 3600 if t else 0, "c0_invalid_in_window": c0,
            "reader_n_min": min((r.get("reader_n") or 0) for r in rows[1:]) if len(rows) > 1 else None, "metrics": {}}
     end_h = t[-1] / 3600
@@ -62,15 +62,27 @@ def soak(root):
         if len(bm) >= 3: mo["slope_per_h"], mo["slope_se_within"] = ols([a for a, _ in bm], [v for _, v in bm])
         if m in LIMITS and len(bm) != N_BATCHES and "INCOMPLETE_BATCHES" not in reasons: reasons.append("INCOMPLETE_BATCHES")
         out["metrics"][m] = mo
-    out.update(valid=not reasons, reasons=reasons, replaceable=not ram_abort)
+    out.update(valid=not reasons, reasons=reasons, replaceable=not harness_abort)
     return out
 
+LAUNCH_DIR = r"C:\Mimamsa-Scratch\p1run"
+
+def confirmed(root):
+    """N2: an attempt is a soak only if its launch log records SOAK_CONFIRMED; NOT_A_RUN / refused attempts are not."""
+    name = os.path.basename(root.rstrip("\\/"))                    # v3r2_p1_soak<k>_a<n>
+    k = name.replace("v3r2_p1_", "launch_")
+    log = os.path.join(LAUNCH_DIR, k, "launch.jsonl")
+    if not os.path.exists(log): return False
+    ev = [json.loads(l).get("event") for l in open(log, encoding="utf-8-sig") if l.strip()]
+    return "SOAK_CONFIRMED" in ev and "NOT_A_RUN" not in ev
+
 def main(dst, roots):
-    soaks = [soak(r) for r in roots]
-    res = {"limits_per_h": LIMITS, "soaks": soaks, "pooled": {}}
+    skipped = [os.path.basename(r.rstrip("\\/")) for r in roots if not confirmed(r)]
+    soaks = [soak(r) for r in roots if confirmed(r)]
+    res = {"limits_per_h": LIMITS, "soaks": soaks, "not_a_soak": skipped, "pooled": {}}
     invalid = [s for s in soaks if not s["valid"]]
     valid = [s for s in soaks if s["valid"]][:R_REQUIRED]
-    if any(not s["replaceable"] for s in invalid): res["P1"] = "INCOMPLETE (a soak was ended by the free-RAM floor: not replaceable)"
+    if any(not s["replaceable"] for s in invalid): res["P1"] = "INCOMPLETE (a soak was ended by a harness abort: not replaceable)"
     elif len(invalid) > 1: res["P1"] = "INCOMPLETE (more than one invalid soak)"
     elif len(valid) < R_REQUIRED: res["P1"] = f"INCOMPLETE ({len(valid)} of {R_REQUIRED} valid soaks)"
     else: res["P1"] = None
@@ -79,9 +91,9 @@ def main(dst, roots):
         if len(valid) < 2 or any(b is None for b in bs): continue
         R = len(bs); mean = sum(bs) / R; sd = math.sqrt(sum((b - mean) ** 2 for b in bs) / (R - 1)); se = sd / math.sqrt(R)
         p = {"R": R, "slopes": bs, "mean": mean, "sd": sd, "se": se}
-        if R == R_REQUIRED:
-            p["U95"] = mean + T95_3 * se; p["Lo975"] = mean - T975_3 * se
-            if m in LIMITS and res["P1"] is None: p["outcome"] = "BOUNDED" if p["U95"] < LIMITS[m] else "GROWING" if p["Lo975"] > LIMITS[m] else "INCONCLUSIVE"
+        if R == R_REQUIRED and res["P1"] is None:        # N4: no bounds at all when P1 is INCOMPLETE
+            p["U95"] = mean + T95_3 * se; p["Lo_bonf"] = mean - T_BONF_3 * se
+            if m in LIMITS: p["outcome"] = "BOUNDED" if p["U95"] < LIMITS[m] else "GROWING" if p["Lo_bonf"] > LIMITS[m] else "INCONCLUSIVE"
         res["pooled"][m] = p
     if res["P1"] is None:
         oc = [res["pooled"][m]["outcome"] for m in LIMITS]

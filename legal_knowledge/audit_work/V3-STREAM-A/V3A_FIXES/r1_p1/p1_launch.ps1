@@ -58,6 +58,7 @@ try {
         Start-Sleep -Seconds 20
     }
     if (-not $checked -and -not $p.HasExited) { Log @{ event = 'NOT_A_RUN'; t = (Get-Date).ToString('s'); reason = 'no samples within 45 min'; note = 'not a soak' }; & taskkill /PID $p.Id /T /F | Out-Null; throw 'NOT_A_RUN' }
+    if (-not $checked) { Log @{ event = 'NOT_A_RUN'; t = (Get-Date).ToString('s'); reason = 'runner exited before two samples'; note = 'not a soak' } }
     $p.WaitForExit()
     Log @{ event = 'RUNNER_EXIT'; t = (Get-Date).ToString('s'); exit = $p.ExitCode; note = 'harness exit/verdict void; only p1_analyse.py decides, after all soaks' }
 } finally {

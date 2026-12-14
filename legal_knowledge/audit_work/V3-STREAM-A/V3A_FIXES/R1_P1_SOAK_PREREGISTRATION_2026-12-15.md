@@ -1,4 +1,4 @@
-# R1 Path B evidence P1: single-generation memory floor under sustained load, corpus scale. DECLARED BEFORE EXECUTION, r2 (2026-12-15)
+# R1 Path B evidence P1: single-generation memory floor under sustained load, corpus scale. DECLARED BEFORE EXECUTION, r3 (2026-12-15)
 
 **Authority:**
 - the owner's approval of Path B;
@@ -28,8 +28,8 @@ It does **not** establish, on its own:
 2. **No G or maximum uptime.** The owner set the rate L directly, with no G or maximum uptime H. So the record's
    mitigation, "a rate limit tied to the declared maximum uptime", is **not met** by P1. It stays open until a release
    cadence or maximum uptime is stated.
-3. **Handles and threads.** These are **decisional** in r2, as the record requires: §Decision rule gives their limits
-   and rule.
+3. **Handles and threads.** These are **decisional**, but they use a **pooled slope test**, not the step test the
+   record names. §Decision rule gives their limits and rule.
 
 ## Fixed now
 
@@ -75,14 +75,16 @@ It does **not** establish, on its own:
 **Replacement:**
 - At most **one** invalid soak may be replaced, by the next soak index.
 - An operator kill after sample 1 makes that soak invalid and uses up the replacement.
-- **A soak ended by the harness free-RAM floor is not replaceable** (review B2: the abort is outcome-dependent).
-  P1 then becomes **INCOMPLETE**, and the truncated data are reported.
+- **A soak ended by any harness abort is not replaceable**, whether the free-RAM floor, a web-process crash or any
+  other non-null `abort_reason` (reviews B2 and N3: aborts may be outcome-dependent). P1 then becomes
+  **INCOMPLETE**, and the truncated data are reported.
 - A second invalid soak also makes P1 INCOMPLETE.
 
 ## Decision rule (fixed in `r1_p1/p1_analyse.py` r2, hashed)
 
-**Inputs.** The analyser is given **every attempt root that produced at least one sample**, in launch order. It uses
-the first 4 valid soaks.
+**Inputs.** The analyser is given every attempt root, in launch order. It counts as a soak **only** an attempt whose
+launch log records `SOAK_CONFIRMED` and no `NOT_A_RUN`; the other attempts are listed as `not_a_soak` (review N2). It
+uses the first 4 valid soaks.
 
 **Per soak and metric:**
 - Window: from 60 minutes to the end.
@@ -92,7 +94,8 @@ the first 4 valid soaks.
 **Pooled over the 4 valid soaks:**
 - mean b̄, between-soak SD s, SE = s/2, df = 3;
 - U = b̄ + 2.353·SE;
-- Lo = b̄ − 3.182·SE.
+- Lo = b̄ − 4.177·SE, where 4.177 is t(.9875, 3): a one-sided Bonferroni over the 4 decision metrics, so the
+  familywise false-GROWING rate is at most 5%.
 
 **Decision metrics and limits:**
 
@@ -100,8 +103,8 @@ the first 4 valid soaks.
 |---|---|---|
 | `private_mb` | 2 MiB/h | owner limit |
 | `vm_private_commit_outside_gc_mb` | 2 MiB/h | owner limit |
-| `handles` | 5 /h | declared now: P1a post-60 SD about 3.2; 40 handles over 8 h is about 8% of the level |
-| `threads` | 0.5 /h | declared now: P1a post-60 SD about 0.5; 4 threads over 8 h |
+| `handles` | 5 /h | declared now: P1a post-60 SD about 3.2; 40 handles over 8 h is about 8% of the level; about 3,600 a month |
+| `threads` | 0.5 /h | declared now: P1a post-60 SD about 0.5; 4 threads over 8 h; about 360 a month |
 
 The handles and threads limits are routine statistical parameters set under the standing policy, before any P1 data
 exist.
@@ -121,7 +124,7 @@ exist.
 | **BOUNDED** | every decision metric is BOUNDED (an intersection-union test, each at 5%) |
 | **GROWING** | any metric is GROWING (Bonferroni) |
 | **INCONCLUSIVE** | otherwise |
-| **INCOMPLETE** | the replacement rule above applies; no per-metric outcome is then reported |
+| **INCOMPLETE** | the replacement rule above applies; no per-metric outcome and no bound is then reported |
 
 No extension, re-run or threshold change is made without a new declaration.
 
@@ -199,3 +202,25 @@ BOUNDED with a Bonferroni GROWING, the batching (exactly 14 batches), and the 4 
 | Minor: unpinned descriptive call between soaks; shared record folder; pin refusals not logged; branch and hash checks; counters | MINOR | Removed or fixed (`<SCRATCH>\p1run`); counters retained, with the reason stated |
 
 A differential re-review of r2 is recorded below before soak 1.
+
+## Differential re-review of r2 (Fable, 2026-12-15) and r3
+
+Verdict: soak 1 may start after N1 and N2 are fixed and re-hashed, and the full suite has finished. B1–B3 and M1–M5
+are resolved in code as declared, and the handles and threads limits are judged defensible.
+
+| Item | Severity | Disposition (r3) |
+|---|---|---|
+| N1 the Bonferroni constant was stale for 4 metrics | MATERIAL | Fixed: t(.9875, 3) = 4.177 (checked numerically) |
+| N2 a NOT_A_RUN root would be counted as an invalid soak | MATERIAL | Fixed: only `SOAK_CONFIRMED` attempts are soaks; the analyser reads the launch logs |
+| N3 other outcome-dependent aborts were replaceable | MINOR | Fixed: every harness abort is non-replaceable |
+| N4 step-test wording; bounds written when INCOMPLETE; runner exit before samples; operator reading the log mid-soak | MINOR | Fixed: wording; bounds suppressed; NOT_A_RUN logged. **The operator does not consult the harness log or samples mid-soak.** |
+
+Self-tests at r3 (synthetic):
+
+| Case | Outcome |
+|---|---|
+| no growth | BOUNDED |
+| +4 MiB/h | GROWING |
+| a NOT_A_RUN attempt | skipped |
+| a truncated soak | replaced |
+| a crash abort | INCOMPLETE, with no outcomes or bounds |
