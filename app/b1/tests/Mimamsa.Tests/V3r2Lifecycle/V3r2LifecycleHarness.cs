@@ -60,7 +60,7 @@ static class NativeVm
 
     public sealed record Breakdown(long PrivateCommit, long PrivateExec, long MappedCommit, long MappedExec, long ImageCommit, long Reserved, int PrivateRegions,
                                    long LargestPrivateSpan, long LargestPrivateCommit, long PrivateCommitOutsideLargest,
-                                   long LargestPrivateBase, long SecondPrivateSpan);
+                                   long LargestPrivateBase, long SecondPrivateSpan, long AdjacentBookkeepingCommit);
 
     public static Breakdown? Walk(int pid)
     {
@@ -76,6 +76,7 @@ static class NativeVm
             // reservation is the GC's region range (verified against eeheap on the corpus dumps), so commit inside it is
             // GC-owned even where GCMemoryInfo.TotalCommittedBytes does not count it (bookkeeping, regions awaiting decommit)
             var perAlloc = new Dictionary<long, (long Commit, long Span)>();
+            var allocEnd = new Dictionary<long, long>();   // highest end address seen per allocation
             while (VirtualQueryEx(h, (IntPtr)addr, out var m, size) != UIntPtr.Zero)
             {
                 long len = (long)m.RegionSize;
@@ -83,6 +84,7 @@ static class NativeVm
                 {
                     perAlloc.TryGetValue((long)m.AllocationBase, out var pa);
                     perAlloc[(long)m.AllocationBase] = (pa.Commit + (m.State == MemCommit ? len : 0), pa.Span + len);
+                    allocEnd[(long)m.AllocationBase] = Math.Max(allocEnd.GetValueOrDefault((long)m.AllocationBase), (long)m.BaseAddress + len);
                 }
                 if (m.State == MemCommit)
                 {
@@ -107,10 +109,14 @@ static class NativeVm
             }
             var ranked = perAlloc.OrderByDescending(kv => kv.Value.Span).Take(2).ToList();
             var largest = ranked.Count > 0 ? ranked[0].Value : default;
+            // Fable review 2026-12-14: the GC's bookkeeping (mark array, card and brick tables) is a separate private
+            // allocation starting exactly at the end of the regions range (verified on the corpus dumps); it is GC-owned
+            long bookkeeping = 0;
+            if (ranked.Count > 0 && allocEnd.TryGetValue(ranked[0].Key, out var gcEnd) && perAlloc.TryGetValue(gcEnd, out var bk)) bookkeeping = bk.Commit;
             // identification checks for review: the base must stay constant across a run, and the margin to the next
             // private reservation shows how unambiguous the choice was
-            return new Breakdown(priv, exec, mapped, mappedExec, image, reserved, regions, largest.Span, largest.Commit, priv - largest.Commit,
-                                 ranked.Count > 0 ? ranked[0].Key : 0, ranked.Count > 1 ? ranked[1].Value.Span : 0);
+            return new Breakdown(priv, exec, mapped, mappedExec, image, reserved, regions, largest.Span, largest.Commit, priv - largest.Commit - bookkeeping,
+                                 ranked.Count > 0 ? ranked[0].Key : 0, ranked.Count > 1 ? ranked[1].Value.Span : 0, bookkeeping);
         }
         finally { CloseHandle(h); }
     }
@@ -314,7 +320,10 @@ public class V3r2LifecycleHarness(ITestOutputHelper output)
             s["vm_gc_reservation_span_mb"] = Mb(vm.LargestPrivateSpan); s["vm_gc_reservation_commit_mb"] = Mb(vm.LargestPrivateCommit);
             s["vm_private_commit_outside_gc_mb"] = Mb(vm.PrivateCommitOutsideLargest);
             s["vm_gc_reservation_base"] = $"0x{vm.LargestPrivateBase:x}"; s["vm_second_private_span_mb"] = Mb(vm.SecondPrivateSpan);
+            s["vm_gc_bookkeeping_commit_mb"] = Mb(vm.AdjacentBookkeepingCommit);   // excluded from outside_gc
         }
+        // in-process private bytes from the same diagnostic response as gc_committed_mb (no timing skew)
+        s["private_mb_inprocess"] = Num(d["private_mb"]);
         s["gc_heap_size_mb"] = Num(d["gc_heap_size_mb"]); s["gc_committed_mb"] = Num(d["gc_committed_mb"]);
         s["gc_fragmented_mb"] = Num(d["gc_fragmented_mb"]); s["managed_heap_mb"] = Num(d["managed_heap_mb"]);
         if (s.D("private_mb") is { } pm && s.D("gc_committed_mb") is { } gcm) s["native_estimate_mb"] = Math.Round(pm - gcm, 2);
