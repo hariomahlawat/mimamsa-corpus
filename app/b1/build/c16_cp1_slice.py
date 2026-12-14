@@ -36,6 +36,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(Path(__file__).resolve().parent))   # fixture_miml.py beside this driver (python -I omits it)
 for p in (REPO / "app" / "contract", REPO / "app" / "importer", REPO / "app" / "kbuild"):
     sys.path.insert(0, str(p))
 
