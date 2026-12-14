@@ -101,16 +101,41 @@ block.
 
 ## 4. Exclude (withdraw) documents
 
-Exclusions (E1 by doc id, E2 by copy hash) are **not** generation changes:
+Exclusions (E1 by doc id, E2 by copy hash) and readmissions are **not** generation changes:
 - They are appended to the signed exclusion store.
 - They take effect immediately for every installed generation, at the response boundary.
 - They use no budget and need no restart.
 
-After an exclusion, verify that every surface leaves out the excluded copies.
+**How an exclusion is produced.** The register authority prepares the signed update off-host (`u.json` and `u.sig`,
+signed with a trust-list key that has purpose `register`). It is delivered on removable media, and its sha256 is
+checked against the media manifest.
 
-**Open item:** no operator command for accepting an exclusion exists in the shipped tools. It is exercised only by
-tests (`ActivationEngine.AcceptExclusion`). An operator command, its procedure and its evidence are required before
-Release 1.
+**Accept it:**
+
+```
+Mimamsa.Activation accept-exclusion --site <site> --update <media>\u.json --signature <media>\u.sig [--operation-id <id>]
+```
+
+**What the command does:**
+- It runs under the activation journal guard, so it can never race an activation or rollback.
+- It verifies the signature, the structure, that the sequence increases, and the register digest **before** writing
+  anything.
+- It appends the update in the exclusion-store format and re-reads the store independently.
+- It prints `OK` with `exclusion_sequence`.
+- Retrying the same update is idempotent and prints `retried: true`.
+
+**Refusal codes.** Every refusal leaves the store unchanged:
+- `EXCLUSION_NOT_SIGNED`, `EXCLUSION_SEQUENCE`, `EXCLUSION_INVALID`;
+- `EXCLUSION_STORE_LOCKED`: another writer holds the store, or a stale lock needs investigation;
+- `EXCLUSION_PAIR_CONFLICT`, `EXCLUSION_OPERATION_REUSED`;
+- `LOCK_CONTENDED`: a transition is in progress; retry after it completes;
+- `EXCLUSION_NOT_EFFECTIVE`: the store did not read back as expected. **Investigate before serving.**
+
+**Verify** that every surface leaves out the excluded copies: the search, reading and export responses for the
+affected doc ids or copy hashes.
+
+**Limit.** The command does not replicate the Python contract's full JSON-schema validation of `exclusion_update`.
+It replicates the structural checks that the reader and the response boundary depend on.
 
 ## 5. Crash, power loss and recovery
 
@@ -156,7 +181,7 @@ After a restore, do §5 steps 1–4 (with `<WEB>` stopped: recover, then start) 
   decision.
 - **Release cadence:** an owner decision.
 - **The release-profile check** [CODEX].
-- **The operator exclusion command** (§4).
+- **The operator exclusion command** (§4): implemented at c6180f0c; independent review and an isolated-target rehearsal are pending.
 - **Measured restart duration** on the target host.
 - **An isolated-target rehearsal** of §2–§6 on the OG-1 host.
 
