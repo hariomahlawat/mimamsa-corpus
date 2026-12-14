@@ -1,0 +1,428 @@
+{
+  "record_kind": "v3r2_lifecycle_switch_harness",
+  "acceptance_level": "FIXTURE (SG-5): copy of the SYN fixture site, development trust, disposable v3r2_* databases; no claim about corpus scale",
+  "config": "Release",
+  "scale": "fixture",
+  "switches_requested": 200,
+  "readers": 2,
+  "generation_a": "R13-syn-fixture-20261125-00000001",
+  "generation_b": "R13-syn-fixture-20261125-00000002",
+  "warmup_fraction": 0.2,
+  "min_free_ram_mib": 3072,
+  "host_logical_cpus": 12,
+  "os": "Microsoft Windows 10.0.26200",
+  "runtime": ".NET 10.0.16",
+  "startup_s": 2.4,
+  "counters": {
+    "enabled": true,
+    "rows": 5414,
+    "file": "counters_Release_fixture_N200.csv",
+    "samples_joined": 201
+  },
+  "switches_completed": 200,
+  "tail_points": 160,
+  "wall_s": 185.6,
+  "mean_switch_s": 0.8,
+  "limits_per_switch": {
+    "private_mb": 0.05,
+    "native_estimate_mb": 0.05,
+    "handles": 0.5,
+    "threads": 0.05,
+    "gc_heap_size_mb": 0.02
+  },
+  "slopes": {
+    "private_mb": {
+      "from_switch": 41,
+      "to_switch": 200,
+      "points": 160,
+      "slope_per_switch": 0.057433,
+      "intercept": 35.746417,
+      "slope_std_err": 0.001966,
+      "slope_ci95": [
+        0.053579,
+        0.061287
+      ],
+      "first_quarter_mean": 39.01025,
+      "last_quarter_mean": 45.8825,
+      "min": 35.86,
+      "max": 46.83,
+      "limit_per_switch": 0.05,
+      "within_limit": false
+    },
+    "native_estimate_mb": {
+      "from_switch": 41,
+      "to_switch": 200,
+      "points": 160,
+      "slope_per_switch": 0.046612,
+      "intercept": 22.384731,
+      "slope_std_err": 0.001315,
+      "slope_ci95": [
+        0.044034,
+        0.049189
+      ],
+      "first_quarter_mean": 25.30025,
+      "last_quarter_mean": 30.8225,
+      "min": 23.36,
+      "max": 33.13,
+      "limit_per_switch": 0.05,
+      "within_limit": true
+    },
+    "handles": {
+      "from_switch": 41,
+      "to_switch": 200,
+      "points": 160,
+      "slope_per_switch": -0.074965,
+      "intercept": 489.958264,
+      "slope_std_err": 0.007222,
+      "slope_ci95": [
+        -0.08912,
+        -0.060809
+      ],
+      "first_quarter_mean": 485.075,
+      "last_quarter_mean": 475.65,
+      "min": 471,
+      "max": 489,
+      "limit_per_switch": 0.5,
+      "within_limit": true
+    },
+    "threads": {
+      "from_switch": 41,
+      "to_switch": 200,
+      "points": 160,
+      "slope_per_switch": -0.039703,
+      "intercept": 27.215487,
+      "slope_std_err": 0.002141,
+      "slope_ci95": [
+        -0.0439,
+        -0.035507
+      ],
+      "first_quarter_mean": 25.025,
+      "last_quarter_mean": 20.05,
+      "min": 19,
+      "max": 26,
+      "limit_per_switch": 0.05,
+      "within_limit": true
+    },
+    "gc_heap_size_mb": {
+      "from_switch": 41,
+      "to_switch": 200,
+      "points": 160,
+      "slope_per_switch": 0.002303,
+      "intercept": 5.761832,
+      "slope_std_err": 0.000444,
+      "slope_ci95": [
+        0.001433,
+        0.003174
+      ],
+      "first_quarter_mean": 5.895,
+      "last_quarter_mean": 6.18,
+      "min": 5.5,
+      "max": 7.5,
+      "limit_per_switch": 0.02,
+      "within_limit": true
+    },
+    "working_set_mb": {
+      "from_switch": 41,
+      "to_switch": 200,
+      "points": 160,
+      "slope_per_switch": 0.06545,
+      "intercept": 112.204298,
+      "slope_std_err": 0.002016,
+      "slope_ci95": [
+        0.061498,
+        0.069403
+      ],
+      "first_quarter_mean": 115.89575,
+      "last_quarter_mean": 123.757,
+      "min": 112.41,
+      "max": 124.68
+    },
+    "vm_private_commit_mb": {
+      "from_switch": 41,
+      "to_switch": 200,
+      "points": 160,
+      "slope_per_switch": 0.057749,
+      "intercept": 29.596688,
+      "slope_std_err": 0.001809,
+      "slope_ci95": [
+        0.054203,
+        0.061295
+      ],
+      "first_quarter_mean": 32.84675,
+      "last_quarter_mean": 39.76725,
+      "min": 29.82,
+      "max": 40.68
+    },
+    "vm_private_exec_mb": {
+      "from_switch": 41,
+      "to_switch": 200,
+      "points": 160,
+      "slope_per_switch": 0,
+      "intercept": 0.01,
+      "slope_std_err": 0,
+      "slope_ci95": [
+        -0,
+        0
+      ],
+      "first_quarter_mean": 0.01,
+      "last_quarter_mean": 0.01,
+      "min": 0.01,
+      "max": 0.01
+    },
+    "vm_mapped_commit_mb": {
+      "from_switch": 41,
+      "to_switch": 200,
+      "points": 160,
+      "slope_per_switch": 0.004668,
+      "intercept": 140.445053,
+      "slope_std_err": 0.000458,
+      "slope_ci95": [
+        0.00377,
+        0.005566
+      ],
+      "first_quarter_mean": 140.587,
+      "last_quarter_mean": 141.15975,
+      "min": 140.05,
+      "max": 141.16
+    },
+    "vm_mapped_exec_mb": {
+      "from_switch": 41,
+      "to_switch": 200,
+      "points": 160,
+      "slope_per_switch": 0.002522,
+      "intercept": 10.452938,
+      "slope_std_err": 0.000259,
+      "slope_ci95": [
+        0.002016,
+        0.003029
+      ],
+      "first_quarter_mean": 10.53,
+      "last_quarter_mean": 10.83975,
+      "min": 10.23,
+      "max": 10.84
+    },
+    "vm_private_regions": {
+      "from_switch": 41,
+      "to_switch": 200,
+      "points": 160,
+      "slope_per_switch": -0.058053,
+      "intercept": 140.739084,
+      "slope_std_err": 0.005745,
+      "slope_ci95": [
+        -0.069314,
+        -0.046791
+      ],
+      "first_quarter_mean": 137,
+      "last_quarter_mean": 129.425,
+      "min": 126,
+      "max": 147
+    },
+    "gc_committed_mb": {
+      "from_switch": 41,
+      "to_switch": 200,
+      "points": 160,
+      "slope_per_switch": 0.010821,
+      "intercept": 13.361685,
+      "slope_std_err": 0.001176,
+      "slope_ci95": [
+        0.008516,
+        0.013127
+      ],
+      "first_quarter_mean": 13.71,
+      "last_quarter_mean": 15.06,
+      "min": 12.5,
+      "max": 15.3
+    },
+    "gc_gen2_mb": {
+      "from_switch": 41,
+      "to_switch": 200,
+      "points": 160,
+      "slope_per_switch": -0.000753,
+      "intercept": 3.894992,
+      "slope_std_err": 0.000188,
+      "slope_ci95": [
+        -0.001121,
+        -0.000384
+      ],
+      "first_quarter_mean": 3.94285,
+      "last_quarter_mean": 3.8312,
+      "min": 3.558,
+      "max": 4.009
+    },
+    "gc_loh_mb": {
+      "from_switch": 41,
+      "to_switch": 200,
+      "points": 160,
+      "slope_per_switch": 0.006532,
+      "intercept": 0.454308,
+      "slope_std_err": 0.001617,
+      "slope_ci95": [
+        0.003362,
+        0.009701
+      ],
+      "first_quarter_mean": 0.7857,
+      "last_quarter_mean": 1.6501,
+      "min": 0.094,
+      "max": 3.548
+    },
+    "modules": {
+      "from_switch": 41,
+      "to_switch": 200,
+      "points": 160,
+      "slope_per_switch": 0,
+      "intercept": 161,
+      "slope_std_err": 0,
+      "slope_ci95": [
+        0,
+        0
+      ],
+      "first_quarter_mean": 161,
+      "last_quarter_mean": 161,
+      "min": 161,
+      "max": 161
+    },
+    "jit_methods": {
+      "from_switch": 41,
+      "to_switch": 200,
+      "points": 160,
+      "slope_per_switch": 3.372143,
+      "intercept": 15151.819215,
+      "slope_std_err": 0.305781,
+      "slope_ci95": [
+        2.772813,
+        3.971473
+      ],
+      "first_quarter_mean": 15255.55,
+      "last_quarter_mean": 15671.4,
+      "min": 14893,
+      "max": 15676
+    },
+    "assemblies": {
+      "from_switch": 41,
+      "to_switch": 200,
+      "points": 160,
+      "slope_per_switch": 0,
+      "intercept": 122,
+      "slope_std_err": 0,
+      "slope_ci95": [
+        0,
+        0
+      ],
+      "first_quarter_mean": 122,
+      "last_quarter_mean": 122,
+      "min": 122,
+      "max": 122
+    },
+    "paged_pool_kb": {
+      "from_switch": 41,
+      "to_switch": 200,
+      "points": 160,
+      "slope_per_switch": 0.020725,
+      "intercept": 410.564515,
+      "slope_std_err": 0.00225,
+      "slope_ci95": [
+        0.016314,
+        0.025136
+      ],
+      "first_quarter_mean": 411.1725,
+      "last_quarter_mean": 413.7,
+      "min": 408.6,
+      "max": 413.7
+    },
+    "nonpaged_pool_kb": {
+      "from_switch": 41,
+      "to_switch": 200,
+      "points": 160,
+      "slope_per_switch": -4.5E-05,
+      "intercept": 99.954152,
+      "slope_std_err": 0.000472,
+      "slope_ci95": [
+        -0.000971,
+        0.000881
+      ],
+      "first_quarter_mean": 99.8275,
+      "last_quarter_mean": 99.8075,
+      "min": 99.4,
+      "max": 100.6
+    }
+  },
+  "baseline": {
+    "private_mb": 26.68,
+    "gc_heap_size_mb": 3.9,
+    "handles": 476,
+    "threads": 23
+  },
+  "last": {
+    "switch": 200,
+    "private_mb": 46.72,
+    "gc_heap_size_mb": 6.1,
+    "handles": 472,
+    "threads": 19
+  },
+  "max": {
+    "private_mb": 46.83,
+    "working_set_mb": 124.68,
+    "gc_heap_size_mb": 7.5,
+    "handles": 489,
+    "slots_alive": 0,
+    "released_gen_files_locked": 0
+  },
+  "min_free_ram_seen_mib": 6523,
+  "runtime_environment": {
+    "DOTNET_CLI_TELEMETRY_SESSIONID": "48e94c50-7995-4a76-9d12-e5fa734d69d6",
+    "DOTNET_ROOT_X64": "C:\\Program Files\\dotnet",
+    "DOTNET_JitHostMaxSlabCache": "0"
+  },
+  "gc_server_values_seen": [
+    "False"
+  ],
+  "switch_ms": {
+    "mean": 804.2,
+    "p50": 805,
+    "p95": 917,
+    "max": 1015
+  },
+  "reader_latency_ms": {
+    "n": 21543,
+    "p50": 5.56,
+    "p95": 8.81,
+    "p99": 15.36,
+    "max": 112.94
+  },
+  "process_totals": {
+    "cpu_s_first": 2.05,
+    "cpu_s_last": 102.97,
+    "gc_count_gen2_first": 3,
+    "gc_count_gen2_last": 404,
+    "diag_calls_total": 201
+  },
+  "gc_pause_time": "not measured (no ETW session; the product exposes no pause metric); switch and reader latency are the operational proxy",
+  "readers_result": {
+    "ok": 18243,
+    "not_serving_503": 3302,
+    "other": 0,
+    "unknown_generation_header": 0
+  },
+  "dumps": [],
+  "c0": {
+    "invalid_samples": 0,
+    "invalid_reasons": {},
+    "gc_reservation_base_constant": true,
+    "gc_reservation_bases_seen": 1,
+    "gc_bookkeeping_base_constant": true
+  },
+  "positive_control": {
+    "kind": "TEST-ONLY injected native leak (startup hook, NativeMemory.Alloc, touched); not acceptance evidence",
+    "kib_per_switch": 51,
+    "block_kib": 64,
+    "hook_sha256": "af50f5bf39889dfd69cfb220de203fad4bc4a80fd40e0d29b9167d4977d4ff66"
+  },
+  "hard_failures": [],
+  "abort_reason": null,
+  "verdict": "GROWING",
+  "verdict_reasons": [
+    "private_mb: slope 0.05743/switch \u003E= limit 0.05"
+  ],
+  "verdict_rule": "FAILED if any hard check failed (switch incomplete, released slot/generation/services reachable after full GC, released generation file open, reader unexpected status/unknown generation); ABORTED if stopped early; INSUFFICIENT if fewer than 16 switches after warm-up; GROWING if any limited metric\u0027s OLS slope over the post-warm-up switches \u003E= its limit; else BOUNDED",
+  "samples_csv": "samples_Release_fixture_N200.csv"
+}

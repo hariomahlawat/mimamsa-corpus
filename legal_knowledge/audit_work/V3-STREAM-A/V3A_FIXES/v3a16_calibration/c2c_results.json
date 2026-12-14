@@ -1,0 +1,405 @@
+{
+ "declared_in": "79910b89",
+ "invalid_runs": {},
+ "arm_invalid": {
+  "null": false,
+  "leak51": false
+ },
+ "R": {
+  "null": 12,
+  "leak51": 12
+ },
+ "per_run": {
+  "c2c_null_n200_r1": {
+   "W200_private_mb": 0.0184,
+   "W200_vm_private_commit_outside_gc_mb": 0.014,
+   "W100_private_mb": 0.0457,
+   "W100_vm_private_commit_outside_gc_mb": 0.0338
+  },
+  "c2c_null_n200_r10": {
+   "W200_private_mb": 0.0074,
+   "W200_vm_private_commit_outside_gc_mb": 0.005,
+   "W100_private_mb": 0.0489,
+   "W100_vm_private_commit_outside_gc_mb": 0.0327
+  },
+  "c2c_null_n200_r11": {
+   "W200_private_mb": 0.0087,
+   "W200_vm_private_commit_outside_gc_mb": 0.0002,
+   "W100_private_mb": 0.0569,
+   "W100_vm_private_commit_outside_gc_mb": 0.0072
+  },
+  "c2c_null_n200_r12": {
+   "W200_private_mb": 0.0068,
+   "W200_vm_private_commit_outside_gc_mb": 0.0039,
+   "W100_private_mb": 0.0327,
+   "W100_vm_private_commit_outside_gc_mb": 0.0129
+  },
+  "c2c_null_n200_r2": {
+   "W200_private_mb": 0.0071,
+   "W200_vm_private_commit_outside_gc_mb": 0.0043,
+   "W100_private_mb": 0.0004,
+   "W100_vm_private_commit_outside_gc_mb": -0.0125
+  },
+  "c2c_null_n200_r3": {
+   "W200_private_mb": 0.0125,
+   "W200_vm_private_commit_outside_gc_mb": 0.0007,
+   "W100_private_mb": 0.0599,
+   "W100_vm_private_commit_outside_gc_mb": 0.0044
+  },
+  "c2c_null_n200_r4": {
+   "W200_private_mb": 0.0166,
+   "W200_vm_private_commit_outside_gc_mb": 0.0085,
+   "W100_private_mb": 0.0933,
+   "W100_vm_private_commit_outside_gc_mb": 0.0494
+  },
+  "c2c_null_n200_r5": {
+   "W200_private_mb": 0.0141,
+   "W200_vm_private_commit_outside_gc_mb": 0.0049,
+   "W100_private_mb": 0.0657,
+   "W100_vm_private_commit_outside_gc_mb": 0.02
+  },
+  "c2c_null_n200_r6": {
+   "W200_private_mb": 0.0214,
+   "W200_vm_private_commit_outside_gc_mb": 0.0194,
+   "W100_private_mb": 0.0681,
+   "W100_vm_private_commit_outside_gc_mb": 0.0568
+  },
+  "c2c_null_n200_r7": {
+   "W200_private_mb": 0.0198,
+   "W200_vm_private_commit_outside_gc_mb": 0.0174,
+   "W100_private_mb": 0.0687,
+   "W100_vm_private_commit_outside_gc_mb": 0.04
+  },
+  "c2c_null_n200_r8": {
+   "W200_private_mb": 0.0237,
+   "W200_vm_private_commit_outside_gc_mb": 0.0058,
+   "W100_private_mb": 0.0406,
+   "W100_vm_private_commit_outside_gc_mb": 0.0255
+  },
+  "c2c_null_n200_r9": {
+   "W200_private_mb": -0.0076,
+   "W200_vm_private_commit_outside_gc_mb": -0.0142,
+   "W100_private_mb": -0.0294,
+   "W100_vm_private_commit_outside_gc_mb": -0.061
+  },
+  "c2c_leak51_n200_r1": {
+   "W200_private_mb": 0.0584,
+   "W200_vm_private_commit_outside_gc_mb": 0.0519,
+   "W100_private_mb": 0.0636,
+   "W100_vm_private_commit_outside_gc_mb": 0.0485
+  },
+  "c2c_leak51_n200_r10": {
+   "W200_private_mb": 0.0488,
+   "W200_vm_private_commit_outside_gc_mb": 0.0354,
+   "W100_private_mb": 0.0761,
+   "W100_vm_private_commit_outside_gc_mb": 0.0185
+  },
+  "c2c_leak51_n200_r11": {
+   "W200_private_mb": 0.0595,
+   "W200_vm_private_commit_outside_gc_mb": 0.0499,
+   "W100_private_mb": 0.1097,
+   "W100_vm_private_commit_outside_gc_mb": 0.051
+  },
+  "c2c_leak51_n200_r12": {
+   "W200_private_mb": 0.0579,
+   "W200_vm_private_commit_outside_gc_mb": 0.0469,
+   "W100_private_mb": 0.1184,
+   "W100_vm_private_commit_outside_gc_mb": 0.0628
+  },
+  "c2c_leak51_n200_r2": {
+   "W200_private_mb": 0.0486,
+   "W200_vm_private_commit_outside_gc_mb": 0.0454,
+   "W100_private_mb": 0.0693,
+   "W100_vm_private_commit_outside_gc_mb": 0.0514
+  },
+  "c2c_leak51_n200_r3": {
+   "W200_private_mb": 0.0545,
+   "W200_vm_private_commit_outside_gc_mb": 0.047,
+   "W100_private_mb": 0.0696,
+   "W100_vm_private_commit_outside_gc_mb": 0.0352
+  },
+  "c2c_leak51_n200_r4": {
+   "W200_private_mb": 0.0557,
+   "W200_vm_private_commit_outside_gc_mb": 0.0472,
+   "W100_private_mb": 0.1013,
+   "W100_vm_private_commit_outside_gc_mb": 0.0609
+  },
+  "c2c_leak51_n200_r5": {
+   "W200_private_mb": 0.0544,
+   "W200_vm_private_commit_outside_gc_mb": 0.0473,
+   "W100_private_mb": 0.0927,
+   "W100_vm_private_commit_outside_gc_mb": 0.0679
+  },
+  "c2c_leak51_n200_r6": {
+   "W200_private_mb": 0.0594,
+   "W200_vm_private_commit_outside_gc_mb": 0.0473,
+   "W100_private_mb": 0.1122,
+   "W100_vm_private_commit_outside_gc_mb": 0.0529
+  },
+  "c2c_leak51_n200_r7": {
+   "W200_private_mb": 0.0486,
+   "W200_vm_private_commit_outside_gc_mb": 0.0396,
+   "W100_private_mb": 0.0949,
+   "W100_vm_private_commit_outside_gc_mb": 0.0402
+  },
+  "c2c_leak51_n200_r8": {
+   "W200_private_mb": 0.0515,
+   "W200_vm_private_commit_outside_gc_mb": 0.0472,
+   "W100_private_mb": 0.0694,
+   "W100_vm_private_commit_outside_gc_mb": 0.0444
+  },
+  "c2c_leak51_n200_r9": {
+   "W200_private_mb": 0.0514,
+   "W200_vm_private_commit_outside_gc_mb": 0.0451,
+   "W100_private_mb": 0.0774,
+   "W100_vm_private_commit_outside_gc_mb": 0.0582
+  }
+ },
+ "pooled": {
+  "W200": {
+   "null": {
+    "outcome": "BOUNDED",
+    "private_mb": {
+     "b_bar": 0.0124,
+     "s": 0.0086,
+     "se": 0.0025,
+     "U": 0.0169,
+     "L": 0.0079,
+     "z": -15.1126
+    },
+    "vm_private_commit_outside_gc_mb": {
+     "b_bar": 0.0058,
+     "s": 0.0088,
+     "se": 0.0025,
+     "U": 0.0104,
+     "L": 0.0013,
+     "z": -17.3343
+    }
+   },
+   "leak51": {
+    "outcome": "GROWING",
+    "private_mb": {
+     "b_bar": 0.0541,
+     "s": 0.0042,
+     "se": 0.0012,
+     "U": 0.0562,
+     "L": 0.0519,
+     "z": 3.3214
+    },
+    "vm_private_commit_outside_gc_mb": {
+     "b_bar": 0.0459,
+     "s": 0.0044,
+     "se": 0.0013,
+     "U": 0.0481,
+     "L": 0.0436,
+     "z": -3.2747
+    }
+   }
+  },
+  "W100": {
+   "null": {
+    "outcome": "INCONCLUSIVE",
+    "private_mb": {
+     "b_bar": 0.046,
+     "s": 0.0329,
+     "se": 0.0095,
+     "U": 0.063,
+     "L": 0.0289,
+     "z": -0.4248
+    },
+    "vm_private_commit_outside_gc_mb": {
+     "b_bar": 0.0174,
+     "s": 0.0316,
+     "se": 0.0091,
+     "U": 0.0338,
+     "L": 0.0011,
+     "z": -3.5677
+    }
+   },
+   "leak51": {
+    "outcome": "GROWING",
+    "private_mb": {
+     "b_bar": 0.0879,
+     "s": 0.0193,
+     "se": 0.0056,
+     "U": 0.0979,
+     "L": 0.0779,
+     "z": 6.7877
+    },
+    "vm_private_commit_outside_gc_mb": {
+     "b_bar": 0.0493,
+     "s": 0.0135,
+     "se": 0.0039,
+     "U": 0.0563,
+     "L": 0.0423,
+     "z": -0.1723
+    }
+   }
+  }
+ },
+ "recovery": {
+  "W200": {
+   "private_mb": {
+    "diff": 0.0417,
+    "recovery": 0.836,
+    "ci90": [
+     0.739,
+     0.934
+    ],
+    "welch_df": 16.0
+   },
+   "vm_private_commit_outside_gc_mb": {
+    "diff": 0.04,
+    "recovery": 0.804,
+    "ci90": [
+     0.704,
+     0.903
+    ],
+    "welch_df": 16.1
+   }
+  },
+  "W100": {
+   "private_mb": {
+    "diff": 0.0419,
+    "recovery": 0.842,
+    "ci90": [
+     0.458,
+     1.226
+    ],
+    "welch_df": 17.8
+   },
+   "vm_private_commit_outside_gc_mb": {
+    "diff": 0.0319,
+    "recovery": 0.64,
+    "ci90": [
+     0.291,
+     0.99
+    ],
+    "welch_df": 14.9
+   }
+  }
+ },
+ "retained_step": {
+  "null": {
+   "handles": {
+    "mean_step": -5.1771,
+    "allowed": 60.5,
+    "passes": true
+   },
+   "threads": {
+    "mean_step": -5.1792,
+    "allowed": 6.05,
+    "passes": true
+   },
+   "gc_heap_size_mb": {
+    "mean_step": 0.3785,
+    "allowed": 2.42,
+    "passes": true
+   }
+  },
+  "leak51": {
+   "handles": {
+    "mean_step": -6.7146,
+    "allowed": 60.5,
+    "passes": true
+   },
+   "threads": {
+    "mean_step": -4.9396,
+    "allowed": 6.05,
+    "passes": true
+   },
+   "gc_heap_size_mb": {
+    "mean_step": 0.3531,
+    "allowed": 2.42,
+    "passes": true
+   }
+  }
+ },
+ "bootstrap": {
+  "null": {
+   "4": {
+    "BOUNDED": 1.0,
+    "GROWING": 0.0,
+    "INCONCLUSIVE": 0.0
+   },
+   "6": {
+    "BOUNDED": 1.0,
+    "GROWING": 0.0,
+    "INCONCLUSIVE": 0.0
+   },
+   "8": {
+    "BOUNDED": 1.0,
+    "GROWING": 0.0,
+    "INCONCLUSIVE": 0.0
+   },
+   "10": {
+    "BOUNDED": 1.0,
+    "GROWING": 0.0,
+    "INCONCLUSIVE": 0.0
+   },
+   "12": {
+    "BOUNDED": 1.0,
+    "GROWING": 0.0,
+    "INCONCLUSIVE": 0.0
+   }
+  },
+  "leak51": {
+   "4": {
+    "BOUNDED": 0.0036,
+    "GROWING": 0.2269,
+    "INCONCLUSIVE": 0.7695
+   },
+   "6": {
+    "BOUNDED": 0.0003,
+    "GROWING": 0.4207,
+    "INCONCLUSIVE": 0.579
+   },
+   "8": {
+    "BOUNDED": 0.0003,
+    "GROWING": 0.6426,
+    "INCONCLUSIVE": 0.3571
+   },
+   "10": {
+    "BOUNDED": 0.0,
+    "GROWING": 0.7941,
+    "INCONCLUSIVE": 0.2059
+   },
+   "12": {
+    "BOUNDED": 0.0,
+    "GROWING": 0.8923,
+    "INCONCLUSIVE": 0.1077
+   }
+  }
+ },
+ "qualification_W200": {
+  "Q1_leak_R12_not_BOUNDED": true,
+  "Q2_false_bounded_by_R": {
+   "4": 0.0036,
+   "6": 0.0003,
+   "8": 0.0003,
+   "10": 0.0,
+   "12": 0.0
+  },
+  "Q2_holds_at_R": [
+   4,
+   6,
+   8,
+   10,
+   12
+  ],
+  "Q3_null_bounded_by_R": {
+   "4": 1.0,
+   "6": 1.0,
+   "8": 1.0,
+   "10": 1.0,
+   "12": 1.0
+  },
+  "Q3_holds_at_R": [
+   4,
+   6,
+   8,
+   10,
+   12
+  ]
+ }
+}
