@@ -97,6 +97,8 @@ def run_build(spec: dict, out_root: Path, *, mirror=None, dev_key=None, accel=No
                           inputs=spec["inputs"], budget=ctx.budget.as_dict(), from_stage=from_stage,
                           # attribution: this run's holder record (run_id) and, after a killed attempt, its predecessor
                           build_lock={**lock.record(), "holder": lock.holder, "scope": "whole_transaction"})
+        from . import miml_integration
+        miml_integration.capture_environment()   # one environment snapshot for the whole invocation (P2 4.1)
         try:
             res = engine.run(ctx, stages.STAGES, stages.FRESH, from_stage=from_stage)
             ctx.record.update(outcome="BUILT", seconds=round(time.perf_counter() - t0, 3))
@@ -109,6 +111,7 @@ def run_build(spec: dict, out_root: Path, *, mirror=None, dev_key=None, accel=No
                               seconds=round(time.perf_counter() - t0, 3))
             raise
         finally:
+            miml_integration.release_environment()
             # still under the lock (C1): the final evidence reads and the atomic BUILD_RECORD.json replacement
             ctx.record["stages_ran_this_run"] = list(ctx.stages_ran)
             _write_record(ctx)

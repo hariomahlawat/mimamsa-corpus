@@ -170,3 +170,87 @@ def test_real_release_driver_guard_refuses_any_fixture_override(monkeypatch):
     monkeypatch.setenv("MIMAMSA_MIML_PIN", "synthetic.pin.json")
     with pytest.raises(fixture_miml.FixtureMimlRefused):
         fixture_miml.refuse_fixture_overrides("real-sample")
+
+
+# ------------------------------------------------------------------ corrective P2 4.1: one environment snapshot
+# Before (60c6a76d): the refusal read os.environ and the reconcile child was spawned with a second, later copy
+# (dict(os.environ)), so a value set between the two, or any override not checked at S2 (the eligibility module),
+# reached a real-source child. Now one snapshot decides and the real-source child gets it scrubbed.
+
+ENV_PROBE_TOOL = r'''
+import json, os, sys
+a = sys.argv
+out = a[a.index("--out") + 1]
+keys = ("MIMAMSA_MIML_PIN", "MIMAMSA_MIML_RECONCILE_TOOL", "MIMAMSA_MIML_ELIGIBILITY_MODULE")
+open(out, "w", encoding="utf-8").write(json.dumps({k: os.environ.get(k) for k in keys}))
+sys.exit(2)
+'''
+
+
+@pytest.fixture
+def probe_tool(tmp_path, monkeypatch):
+    t = tmp_path / "env_probe_tool.py"
+    t.write_text(ENV_PROBE_TOOL, encoding="utf-8")
+    monkeypatch.setattr(miml, "TEST_SEAM", {miml.RECONCILE_TOOL_ENV: str(t)})
+    monkeypatch.setattr(miml, "ENV_SNAPSHOT", None)
+    for k in ("MIMAMSA_MIML_PIN", "MIMAMSA_MIML_RECONCILE_TOOL", "MIMAMSA_MIML_ELIGIBILITY_MODULE"):
+        monkeypatch.delenv(k, raising=False)
+    (tmp_path / "cache").mkdir()
+    return t
+
+
+def _child_env(tmp_path, fixture=False):
+    binding = {"corpus_source": "REAL_PINNED", "corpus_revision": "0" * 40, "corpus_repo": "fixture/none"}
+    rep, _, tool = miml.run_reconcile(spec(REAL_SPEC), binding, tmp_path / "cache", tmp_path / "rep.json", "S2", fixture)
+    assert tool["exit_code"] == 2
+    return rep
+
+
+def test_a_real_source_reconcile_child_never_receives_an_unchecked_override(probe_tool, monkeypatch, tmp_path):
+    monkeypatch.setenv("MIMAMSA_MIML_ELIGIBILITY_MODULE", str(tmp_path / "synthetic_eligibility.py"))
+    assert _child_env(tmp_path) == {"MIMAMSA_MIML_PIN": None, "MIMAMSA_MIML_RECONCILE_TOOL": None,
+                                    "MIMAMSA_MIML_ELIGIBILITY_MODULE": None}
+
+
+def test_only_overrides_the_in_process_seam_names_reach_a_real_source_child(probe_tool, monkeypatch, tmp_path):
+    pin, elig = tmp_path / "synthetic.pin.json", tmp_path / "synthetic_eligibility.py"
+    monkeypatch.setenv("MIMAMSA_MIML_PIN", str(pin))
+    monkeypatch.setenv("MIMAMSA_MIML_ELIGIBILITY_MODULE", str(elig))
+    monkeypatch.setattr(miml, "TEST_SEAM", {**miml.TEST_SEAM, "MIMAMSA_MIML_PIN": str(pin),
+                                            miml.ELIGIBILITY_ENV: str(tmp_path / "another.py")})
+    got = _child_env(tmp_path)
+    assert got["MIMAMSA_MIML_PIN"] == str(pin) and got["MIMAMSA_MIML_ELIGIBILITY_MODULE"] is None
+
+
+def test_a_fixture_child_keeps_its_admitted_overrides(probe_tool, monkeypatch, tmp_path):
+    pin = tmp_path / "synthetic.pin.json"
+    monkeypatch.setenv("MIMAMSA_MIML_PIN", str(pin))
+    assert miml.child_environment({"MIMAMSA_MIML_PIN": str(pin), "X": "1"}, True) == {"MIMAMSA_MIML_PIN": str(pin), "X": "1"}
+    assert miml.child_environment({"MIMAMSA_MIML_PIN": str(pin), "X": "1"}, False) == {"X": "1"}
+
+
+def test_an_override_set_after_the_build_snapshot_refuses_every_consumer(no_seam, monkeypatch, tmp_path):
+    """S0/S2 (index, reconcile) and S4/S8 (gate) all refuse when the live environment no longer equals the snapshot:
+    the in-process gate resolves its pin from the live environment, so the snapshot alone would not bind it."""
+    from mimamsa_kbuild import stages
+    for k in ("MIMAMSA_MIML_PIN", "MIMAMSA_MIML_RECONCILE_TOOL", "MIMAMSA_MIML_ELIGIBILITY_MODULE"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setattr(miml, "ENV_SNAPSHOT", None)
+    miml.capture_environment()
+    try:
+        monkeypatch.setenv("MIMAMSA_MIML_PIN", str(tmp_path / "late.pin.json"))
+        real = spec(REAL_SPEC)
+        calls = [lambda: miml.authenticated_index(real, "S0"),
+                 lambda: miml.run_reconcile(real, {"corpus_revision": "0" * 40, "corpus_repo": "x/y"},
+                                            tmp_path / "absent-cache", tmp_path / "r.json", "S2"),
+                 lambda: stages.miml_disclosure_gate(real, tmp_path / "absent-tree", "S4"),
+                 lambda: stages.miml_disclosure_gate(real, tmp_path / "absent-tree", "S8")]
+        for call in calls:
+            with pytest.raises(BuildRefused) as e:
+                call()
+            assert e.value.code == miml.ENV_CHANGED
+            assert e.value.details == [{"code": miml.ENV_CHANGED, "variable": "MIMAMSA_MIML_PIN"}]
+            assert str(tmp_path) not in e.value.message
+    finally:
+        miml.release_environment()
+    assert not any((tmp_path / n).exists() for n in ("absent-cache", "absent-tree", "r.json"))

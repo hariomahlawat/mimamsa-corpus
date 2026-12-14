@@ -1299,6 +1299,7 @@ def miml_disclosure_gate(spec: dict, tree: Path, sid: str = "S8", evidence_dir: 
     DEVELOPMENT-signed CP-1 fixture-mirror build (or the in-process test seam) and is recorded in the report
     (miml.pin_override_refusal; `fixture` is the stage's classification, None classifies from the spec)."""
     gate = _import_gate()
+    miml.environment_unchanged(sid)   # the gate resolves its pin from the live environment
     miml.pin_override_refusal(spec, sid, fixture)
     # R2 gate-5 (C4): the identity of the gate code actually imported (module files + GATE_VERSION), computed by the build
     # side before and after the run and added to the report the build writes (S4 MIML_PRECHECK.json, S8 gate report)

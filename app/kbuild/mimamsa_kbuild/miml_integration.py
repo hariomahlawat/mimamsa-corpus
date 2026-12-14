@@ -117,13 +117,68 @@ def canonical_corpus(spec: dict, plan: dict | None) -> tuple[str, str, str]:
 # ===================================================================================== authenticated comparison index
 
 PIN_OVERRIDE_REAL_SOURCE = "BUILD_MIML_PIN_OVERRIDE_REAL_SOURCE"
+ENV_CHANGED = "BUILD_MIML_ENV_CHANGED"
+
+# ------------------------------------------------------------------ one environment snapshot (corrective P2 4.1)
+# A build invocation captures the process environment once (cli.build -> capture_environment). Every MIML override
+# decision (pin, reconcile tool, eligibility module, store) is taken from that snapshot, a real-source child gets the
+# snapshot with every synthetic MIML override scrubbed (child_environment), and an in-process consumer that reads the
+# live environment (the gate's own pin resolution) first proves the live values still equal the snapshot
+# (environment_unchanged). Without a snapshot (direct calls in tests) each consumer takes its own snapshot at entry.
+ENV_SNAPSHOT: dict | None = None
+
+
+def capture_environment() -> dict:
+    global ENV_SNAPSHOT
+    ENV_SNAPSHOT = dict(os.environ)
+    return ENV_SNAPSHOT
+
+
+def release_environment() -> None:
+    global ENV_SNAPSHOT
+    ENV_SNAPSHOT = None
+
+
+def _environ():
+    return ENV_SNAPSHOT if ENV_SNAPSHOT is not None else os.environ
+
+
+def override_envs() -> tuple[str, ...]:
+    P, _ = _gate_modules()
+    return (P.PIN_ENV, RECONCILE_TOOL_ENV, ELIGIBILITY_ENV)
+
+
+def environment_unchanged(sid: str) -> None:
+    """Refuse (ENV_CHANGED, names only) when a MIML override or the store variable differs from the build snapshot."""
+    if ENV_SNAPSHOT is None:
+        return
+    _, gate = _gate_modules()
+    changed = [k for k in (*override_envs(), gate.miml_store.STORE_ENV) if os.environ.get(k) != ENV_SNAPSHOT.get(k)]
+    if changed:
+        _refuse(ENV_CHANGED, "a MIML override or store variable changed after the build captured its environment", sid,
+                [{"code": ENV_CHANGED, "variable": k} for k in changed])
+
+
+def child_environment(env, fixture: bool) -> dict:
+    """The environment for a MIML tool child, from one snapshot. A CP-1 fixture-mirror build keeps it as is (its
+    overrides were admitted and are recorded); a real-source child never sees a synthetic override: every MIML override
+    is removed, except one the in-process TEST_SEAM names with the same path (synthetic real-layout tests only; no CLI
+    flag, environment variable or spec reaches the seam)."""
+    child = dict(env)
+    if fixture:
+        return child
+    for k in override_envs():
+        v, seam = child.pop(k, None), (TEST_SEAM or {}).get(k)
+        if v and seam and _same_path(seam, v):
+            child[k] = v
+    return child
 
 
 def _same_path(a: str, b: str) -> bool:
     return os.path.normcase(os.path.abspath(a)) == os.path.normcase(os.path.abspath(b))
 
 
-def pin_override_refusal(spec: dict, sid: str, fixture: bool | None = None) -> None:
+def pin_override_refusal(spec: dict, sid: str, fixture: bool | None = None, environ=None) -> None:
     """The MIMAMSA_MIML_PIN override (a synthetic pin for tests) is refused for a non-DEVELOPMENT release
     (BUILD_MIML_PIN_OVERRIDE) and, whatever the signing mode, for any build whose corpus source is not the CP-1 fixture
     mirror (BUILD_MIML_PIN_OVERRIDE_REAL_SOURCE): a real Stage 1 build is itself DEVELOPMENT-signed, so the signing
@@ -132,7 +187,7 @@ def pin_override_refusal(spec: dict, sid: str, fixture: bool | None = None) -> N
     caller's full classification (S0: fixture_source with the plan and HF cache; later stages: the S0 binding and the
     HF cache); None classifies from the spec alone (a real spec pins a fetch plan and is never a fixture)."""
     P, _ = _gate_modules()
-    env = os.environ.get(P.PIN_ENV)
+    env = (_environ() if environ is None else environ).get(P.PIN_ENV)
     if not env:
         return
     if spec["release"]["signing_mode"] != "DEVELOPMENT":
@@ -152,9 +207,10 @@ def pin_override_refusal(spec: dict, sid: str, fixture: bool | None = None) -> N
 def authenticated_index(spec: dict, sid: str = "S0", fixture: bool | None = None) -> dict:
     """Both private index manifests verified against the pin by miml_index_pin.verify (the gate's own verification).
     Returns hashes and counts only. Any failure refuses (BUILD_MIML_BINDING_UNVERIFIED)."""
+    environment_unchanged(sid)   # P.verify resolves the pin from the live environment
     pin_override_refusal(spec, sid, fixture)
     P, gate = _gate_modules()
-    store = os.environ.get(gate.miml_store.STORE_ENV)
+    store = _environ().get(gate.miml_store.STORE_ENV)
     out = {}
     for art in ("disclosure_index", "fingerprints"):
         try:
@@ -198,7 +254,7 @@ TEST_SEAM: dict | None = None
 TEST_OVERRIDE = "TEST_OVERRIDE"
 
 
-def _override(spec: dict, env_name: str, dev_code: str, fixture: bool, sid: str) -> tuple[str, str] | None:
+def _override(spec: dict, env_name: str, dev_code: str, fixture: bool, sid: str, environ=None) -> tuple[str, str] | None:
     """(path, source) of a test override, or None. The in-process TEST_SEAM (DEVELOPMENT only) wins; otherwise the
     environment override, refused for a non-DEVELOPMENT release (dev_code) and, whatever the signing mode, for any
     build whose corpus source is not the CP-1 fixture mirror (OVERRIDE_REAL_SOURCE): a real Stage 1 build is itself
@@ -208,7 +264,7 @@ def _override(spec: dict, env_name: str, dev_code: str, fixture: bool, sid: str)
         if spec["release"]["signing_mode"] != "DEVELOPMENT":
             _refuse(dev_code, "the in-process test seam is not accepted for a non-development release", sid)
         return seam, TEST_OVERRIDE
-    env = os.environ.get(env_name)
+    env = (_environ() if environ is None else environ).get(env_name)
     if not env:
         return None
     if spec["release"]["signing_mode"] != "DEVELOPMENT":
@@ -319,8 +375,8 @@ def binding_fresh(s0_dir: Path) -> bool:
 
 # ===================================================================================== S2 reconciliation (consumer)
 
-def reconcile_tool(spec: dict, sid: str = "S2", fixture: bool = False) -> tuple[Path, str]:
-    ov = _override(spec, RECONCILE_TOOL_ENV, "BUILD_MIML_RECONCILE_OVERRIDE", fixture, sid)
+def reconcile_tool(spec: dict, sid: str = "S2", fixture: bool = False, environ=None) -> tuple[Path, str]:
+    ov = _override(spec, RECONCILE_TOOL_ENV, "BUILD_MIML_RECONCILE_OVERRIDE", fixture, sid, environ)
     if ov:
         return Path(ov[0]), ov[1]
     return REPO / RECONCILE_TOOL_REL, "COMMITTED"
@@ -331,8 +387,10 @@ def run_reconcile(spec: dict, binding: dict, cache: Path | None, out: Path, sid:
     """Run C4's tool through its CLI in the PINNED mode (no --candidate-tsv, no --extra-blobs, no --pin: the pin
     resolves exactly as the gate's), offline over the S1-populated content-addressed cache. Returns (report, raw bytes,
     tool record). Refuses when the tool or cache is missing, or the tool crashes, times out or writes no report."""
-    tool, source = reconcile_tool(spec, sid, fixture)
-    pin_override_refusal(spec, sid, fixture)   # the tool child reads MIMAMSA_MIML_PIN from the environment
+    env = dict(_environ())   # one snapshot: every decision below and the child's environment come from it
+    environment_unchanged(sid)
+    tool, source = reconcile_tool(spec, sid, fixture, env)
+    pin_override_refusal(spec, sid, fixture, env)   # the tool child reads MIMAMSA_MIML_PIN from its environment
     if not tool.is_file():
         _refuse(NOT_RECONCILED, f"UNVERIFIED: the public-inventory reconcile tool is not available ({source}: "
                                 f"{RECONCILE_TOOL_REL if source == 'COMMITTED' else 'override path'} missing)", sid,
@@ -343,7 +401,7 @@ def run_reconcile(spec: dict, binding: dict, cache: Path | None, out: Path, sid:
     cmd = [sys.executable, "-I", str(tool), "--corpus-revision", binding["corpus_revision"], "--repo", str(register_repo()),
            "--repo-id", binding["corpus_repo"], "--cache", str(cache), "--out", str(out)]
     try:
-        p = subprocess.run(cmd, env=dict(os.environ), capture_output=True, text=True, timeout=RECONCILE_TIMEOUT, cwd=str(REPO))
+        p = subprocess.run(cmd, env=child_environment(env, fixture), capture_output=True, text=True, timeout=RECONCILE_TIMEOUT, cwd=str(REPO))
     except subprocess.TimeoutExpired:
         _refuse(NOT_RECONCILED, f"UNVERIFIED: the reconcile tool did not finish within {RECONCILE_TIMEOUT} s", sid)
     tool_rec = {"path": RECONCILE_TOOL_REL if source == "COMMITTED" else tool.name, "source": source,
