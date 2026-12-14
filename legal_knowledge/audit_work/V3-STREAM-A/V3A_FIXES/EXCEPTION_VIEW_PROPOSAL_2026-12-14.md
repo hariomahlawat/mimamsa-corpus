@@ -69,3 +69,35 @@ policy's "unverified" material to be isolated? Or are they acceptable as served 
 - It does not scan derived text, the search index or graph surfaces for content. That stays with the Gate 5
   disclosure scan.
 - The restricted-skipped counts at S1 have no identities in the build record.
+
+## Owner decision (2026-12-14)
+
+The question above, whether the 32 served public-comparison-ineligible documents stay served, was put to the owner.
+The answer, in chat: **"Keep, note the limit"**.
+
+**What the decision covers.**
+- **Kept served, with the limitation recorded on each row:**
+  - the 31 documents whose source copy is a C5 copy of undocumented provenance;
+  - the 1 document from a host not on the allow-list.
+- **The recorded limitation:** these documents cannot act as public comparison witnesses, and their source provenance or
+  host eligibility is unresolved.
+- **Not covered:** access-marked documents. The 3 in this build are not served.
+
+**What it does not change.**
+- the C6-01 provenance package;
+- the P2 reuse decision;
+- the Guwahati allow-listing;
+- any register, gate, build, release, or the signing HOLD.
+
+Resolving the provenance or allow-listing later would remove the limitation through the normal incremental route.
+
+**The tool now encodes the decision.**
+- **Served under a decided reason:** `SERVED_WITH_RECORDED_LIMITATION`, with the limitation text.
+- **Served under any other reason:** `SERVED_WITHOUT_DECISION`, which fails the result.
+- **Otherwise:** `NOT_SERVED`.
+
+**Re-run on the Stage 1 build:**
+- release exclusions: 24/24 reconciled;
+- public comparison: 32 `SERVED_WITH_RECORDED_LIMITATION` and 3 `NOT_SERVED`;
+- result: **PASS**;
+- private view sha256: `243305e7…`.

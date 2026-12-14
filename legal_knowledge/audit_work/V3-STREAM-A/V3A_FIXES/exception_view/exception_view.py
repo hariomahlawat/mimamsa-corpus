@@ -25,6 +25,13 @@ Prints the aggregate (counts, result, sha256 of the private view) to stdout.
 """
 import hashlib, json, os, sys, collections
 
+# Owner decision 2026-12-14 ("Keep, note the limit"): documents that are public-comparison ineligible for these
+# reasons stay served, with the limitation recorded on each row. Access-marked documents are not covered.
+SERVED_WITH_RECORDED_LIMITATION = {
+    "c5_provenance_undocumented": "source copy is a C5 copy of undocumented provenance; not usable as a public comparison witness",
+    "host_not_allow_listed": "source host is not on the allow-list; not usable as a public comparison witness",
+}
+
 def load(b, p):
     fp = os.path.join(b, p)
     return json.load(open(fp, encoding="utf-8")) if os.path.exists(fp) else None
@@ -87,9 +94,16 @@ def main(b, out_path):
         if any(x and x.startswith("ADMITTED") for x in decisions): issues.append("ADMITTED_DECISION_PRESENT")
         if surf.get("complete_copy_served") is False: issues.append("COMPLETE_COPY_NOT_SERVED")
         if r["level"] == "public_comparison":
-            # the rule decides public-witness eligibility; whether the document is also withheld from release is a
-            # policy question this tool does not decide, so serving it is reported, not failed
-            r["reconciliation"] = "INFORMATIONAL"; r["issues"] = issues
+            # public-witness eligibility only. Served documents under an owner-decided reason carry the limitation;
+            # any other served public-comparison-ineligible document has no decision and is reported as such
+            reason = r["reason"].split(":", 1)[1]
+            if surf["documents"] and reason in SERVED_WITH_RECORDED_LIMITATION:
+                r["reconciliation"] = "SERVED_WITH_RECORDED_LIMITATION"; r["limitation"] = SERVED_WITH_RECORDED_LIMITATION[reason]
+            elif surf["documents"]:
+                r["reconciliation"] = "SERVED_WITHOUT_DECISION"; problems.append(f"{r['reason']} {d}: SERVED_WITHOUT_DECISION")
+            else:
+                r["reconciliation"] = "NOT_SERVED"
+            r["issues"] = issues
         else:
             r["reconciliation"] = "PASS" if not issues else "FAIL"
             r["issues"] = issues
@@ -111,6 +125,7 @@ def main(b, out_path):
                "release_exclusion_rows_reconciled": sum(r["reconciliation"] == "PASS" for r in rows),
                "public_comparison_rows": sum(r["level"] == "public_comparison" for r in rows),
                "public_comparison_rows_served_in_documents": sum(r["level"] == "public_comparison" and r["surfaces"]["documents"] > 0 for r in rows),
+               "public_comparison_by_reconciliation": dict(collections.Counter(r["reconciliation"] for r in rows if r["level"] == "public_comparison")),
                "admission_decisions_of_excluded_identities": dict(collections.Counter(x for r in rows for x in r["surfaces"]["admission_decisions"])),
                "rows_with_identity_in_identities_jsonl": sum(bool(r["surfaces"]["identities"]) for r in rows),
                "aggregates": aggregates, "problems": len(problems), "result": view["result"],
