@@ -5,7 +5,8 @@
 - r3 (`V3A16_C3_R3_…`, e2b255c9): run-as-unit pooled rule from C2c; Paths A and B. Kept on record unchanged.
 - **Fable focused review of r3** (recorded in §10): 3 BLOCKING, 8 MATERIAL, 2 MINOR. r3 over-transferred C2c
   (leak-detection claim, window length, r2's single-run gates) and understated power loss, feasibility and Path B cost.
-- **r4** (this text) corrects every item; each change cites its review item (R3-1 … R3-13). r4 still needs Fable's
+- **r4.1** (this text, after Fable's differential re-review: no BLOCKING; N1–N8 corrected in place, see §10).
+- **r4** corrected every item; each change cites its review item (R3-1 … R3-13). r4 still needs Fable's
   differential re-review, Codex's review and the owner's decisions on every **[OWNER]** item. C4 additionally needs
   Codex's prior approval.
 
@@ -68,23 +69,32 @@ runs b̄, s, SE = s/√R, df = R − 1; U = b̄ + t.95,df·SE. Acceptance metric
 
 ### 3.2 Feasibility, before any corpus run (R3-6)
 
-Sizing (§3.4) implies the between-run SD s must satisfy, at δ_U = 0:
+Sizing (§3.4) implies ceilings on the between-run SD s. Because δ_U = δ̂ + t.90,2·s/√3 = δ̂ + 1.09·s, the
+"δ_U = 0" row is the **best case** (δ̂ ≤ −1.09·s); at δ̂ = 0 the ceiling is s ≤ 0.05/(k_R + 1.09), with
+k_R = t.95,R−1 + t.90,R−1 (N1):
 
 | R | 4 | 5 | 6 | 7 | 8 |
 | --- | --- | --- | --- | --- | --- |
-| s ≤ (MiB/switch) | 0.0118 | 0.0144 | 0.0166 | 0.0185 | 0.0202 |
+| s ≤, best case δ_U = 0 | 0.0118 | 0.0144 | 0.0166 | 0.0185 | 0.0202 |
+| s ≤, at δ̂ = 0 | 0.0094 | 0.0108 | 0.0120 | 0.0131 | 0.0140 |
 
 Over a 160-switch window, s = 0.02 is ≈ 3 MiB of run-to-run drift on a ~2 GiB process.
 
 **Projection from existing evidence** (no new run): the producer's corpus N20 run on this site
-(`v3r2_succ_b7_life`, switches 5–20, OLS with the A/B term) has residual SD 134.7 MiB (private) and 142.4 MiB
-(vm_private), lag-1 ≈ 0.25. Under white noise, a single run's slope SE over a 160-switch window would be ≈ **0.23**
-MiB/switch for both. Between-run s is normally at least the within-run SE, so s would be ≈ 11× the R = 8 ceiling, and
-R ≈ 1,000 runs would be needed. The projection is pessimistic if the N20 residuals are dominated by early transients
+(`v3r2_succ_b7_life`, switches 5–20, OLS with the A/B term) has residual SD 134.7 MiB for `private_mb`, lag-1 ≈ 0.25. (The 142.4 MiB figure in r4 was `vm_private_commit_mb`,
+which includes the GC heap; the N20 samples have no `vm_private_commit_outside_gc_mb`, so outside-GC noise at corpus
+scale is **unknown** and may be much smaller — N3.) Under white noise a single run's unadjusted OLS slope SE over a
+161-sample window would be ≈ **0.23** MiB/switch for `private_mb`; lag-1 +0.25 makes the true SE ≈ 1.3× larger
+(≈ 0.29). Between-run s is at least the within-run SE, so s would be ≈ 11× the most lenient ceiling and R ≈ 800 runs
+would be needed. **Caveats:** the N20 run used a different configuration (default slab cache), took dumps at
+switches 5 and 20, and covers switches 5–20, inside the start-up JIT transient. The projection is pessimistic if the N20 residuals are dominated by early transients
 that steady state does not have, which is the one thing C3a can show cheaply.
 
-Hence a **pre-registered futility stop**: C3a runs S1 first. If S1's within-run slope SE over its window, for either
-acceptance metric, exceeds **0.0202**, C3a stops after S1 and Path A is recorded as **infeasible at R ≤ 8** (not
+Hence a **pre-registered futility stop**: C3a runs S1 first. If S1's **unadjusted OLS** slope SE (A/B term) over S1's
+own window W₀(S1) … W₀(S1) + 160, for **either** acceptance metric, exceeds **0.0202** (the most lenient ceiling over
+all R ≤ 8 and δ̂, so a necessary condition), C3a stops after S1 (unadjusted SE is conservative for stopping: positive
+autocorrelation only raises the true SE). If S1's W₀ > 80, C3a also stops (no C4 window); both are reported as Path A
+infeasible and Path A is recorded as **infeasible at R ≤ 8** (not
 INCONCLUSIVE about the product). Cost of finding that out: one run, ≈ 2.7 h.
 
 ### 3.3 C3a: corpus characterisation (needs pre-registration of this section, Fable re-review; not a verdict)
@@ -99,9 +109,8 @@ INCONCLUSIVE about the product). Cost of finding that out: one run, ≈ 2.7 h.
 before each run the host must be quiescent (no other heavy workload, free RAM ≥ the established floor, recorded); runs
 are spread over at least two sessions (calendar days), or the verdict is scoped "within-session".
 
-**INVALID in C3a (R3-7).** An INVALID S run is replaced once (recorded); a second INVALID S run, or any replacement
-that leaves df < 2, ends C3a with Path A not characterised. σ_U uses the df actually obtained
-(df = 1: factor √(1/χ²₀.₂₀,₁) = 3.95).
+**INVALID in C3a (R3-7, N5).** An INVALID S or D run is replaced once (recorded); a second INVALID run of the same
+kind ends C3a with Path A not characterised. σ_U = s·√(df/χ²₀.₂₀,df) with df = n − 1 over the n valid S runs (n = 3).
 
 **Outputs (reported in full; they cannot change the rule).**
 1. **Window (R3-3).** W₀ per S run by r2 §1 item 1 (last ≥ 200-method JIT burst + 10, rounded up to 10); the C4 W₀ is
@@ -109,12 +118,19 @@ that leaves df < 2, ends C3a with Path A not characterised. σ_U uses the df act
    the qualification transfers by length only, because fixture switches take ~1 s and corpus switches ~39 s and r2 §6
    records wall-clock-periodic JIT/slab behaviour). C4 N = W₀ + 160.
 2. **σ_U** per metric = s·√(df/χ²₀.₂₀,df) (2.117 at df = 2).
-3. **δ̂ and δ_U** per metric: mean null slope of S1–S3 and its one-sided 90% upper bound δ̂ + t.90,df·s/√3.
+3. **δ̂ and δ_U** per metric: mean null slope of the n valid S runs and its one-sided 90% upper bound
+   δ̂ + t.90,n−1·s/√n.
    **If δ̂ ≥ 0.05 this is adverse evidence about the product** (the null runs *are* the product) and is reported as
    such, not as "INCONCLUSIVE by design" (R3-7).
-4. **Slab-cache bound (R3-2).** b_D for D1, D2 against S1–S3: the one-sided 95% upper bound of (b̄_D − b̄_S) using the
-   pooled SD with df = 3 must be < 0.05; level difference at every sample ≤ verified cap + 2 MiB (r2 §3 item 1–2).
-   Failure: the verdict cannot be scoped to slab-off, and Path A stops. **[OWNER: verdict scoped to slab-off + bound]**
+4. **Slab-cache bound (R3-2, N2).** Metric: `vm_private_commit_outside_gc_mb` (as r2). Run as unit, equal variance
+   assumed, pooled SD with df = 3 (2 D + 3 S − 2):
+   - **Level (carries the argument):** the one-sided 95% upper bound of (mean level of D over the window − mean level
+     of S over the window) must be ≤ the verified cap + 2 MiB (cap verified as r2 §3 item 1). Not per sample: two
+     independent runs differ per sample by ~±190 MiB of noise.
+   - **Slope:** the one-sided 95% upper bound of (b̄_D − b̄_S) must be < 0.05. This bounds the *difference*, not the
+     default-configuration slope.
+   Failure of either: the verdict cannot be scoped to slab-off, and Path A stops. **[OWNER: verdict scoped to
+   slab-off + bound]**
 5. **Gap attribution and GC margin (R3-2).** As r2 §1 items 3–4, but **descriptive**: one dump run cannot support a
    go/no-go on a slope. The owner decides on the attribution before C4 **[OWNER]**.
 
@@ -131,7 +147,10 @@ Per-metric power is set to **0.90** so that joint power is ≥ 0.8 for any corre
   R = smallest R ≥ 4 with (t.95,R−1 + t.90,R−1)·σ_U/√R ≤ 0.05 − max(δ_U, 0), for both metrics.
 
 **R ≤ 8 [OWNER: cap].** If none, or δ_U ≥ 0.05, C4 does not run (Path A infeasible / adverse, as §3.3). The power
-statement is **conditional** on δ = δ_U and σ ≤ σ_U. C4 is declared once (commit id, R, W₀, N) before its first run;
+statement is **conditional** on δ = δ_U and σ ≤ σ_U, and covers the two acceptance metrics only: the retained-metric
+gates are not in it, so the joint probability of BOUNDED may be below 0.8 (N8). A failed retained gate gives
+**INCONCLUSIVE** (r4 changed r3's GROWING deliberately: the retained gate is an upper bound on a step, which shows
+"not bounded", not "growing"); a GROWING verdict still comes only from the acceptance-metric Holm test. C4 is declared once (commit id, R, W₀, N) before its first run;
 all runs slab-off, no injected leak, no dumps; none replaced or repeated.
 
 Cost: R × 2.7 h = **11–22 h** for R = 4–8.
@@ -146,7 +165,7 @@ Cost: R × 2.7 h = **11–22 h** for R = 4–8.
 - **Residual risks:** (1) leak detection at 0.05 not established at corpus scale (§2); (2) σ from df = 2;
   (3) configuration scope slab-off + bound; (4) host scope (R3-8): runs are on the **development desktop**
   (Windows 11, .NET runtime 10.0.16); OG-1 is unmeasured, so the verdict is scoped to that host, OS and runtime;
-  (5) 200-switch extrapolation to many years of releases is model-based.
+  (5) 161-switch-window extrapolation to many years of releases is model-based.
 
 ## 4. Path B profile (R1)
 
@@ -161,7 +180,10 @@ needs a new candidate, the candidate gates re-run, and Codex review before it ca
 
 **Correction (R3-10).** `MaxLiveSwitches = 1` allows one change in total. The operational-relevance record's "one
 activation, or one activation plus one rollback, per process lifetime" is wrong for the built profile: an emergency
-rollback after an activation is **restart → rollback → restart**.
+rollback after an activation is **restart → rollback → restart**, and the bad head is served between the restarts.
+Whether an offline journal rollback with the web service stopped (one restart, no bad-head window) is supported by the
+production tool is **not yet verified** and is listed as a Path B residual risk until P4 shows it (N7). A correction
+is appended to the operational-relevance record.
 
 ### 4.2 Evidence for Path B (each item pre-registered before it runs)
 
@@ -169,9 +191,9 @@ rollback after an activation is **restart → rollback → restart**.
 | --- | --- | --- |
 | P1a | single-generation soak pilot at corpus scale (harness soak mode, RESTRICTED policy) | ~3 h |
 | P1 | 2 × 24 h soak, **decision rule to be pre-registered** (G/H MiB/h [OWNER]); df = 1 between soaks is weak, so P1's rule must be stated with that limitation or use more, shorter soaks | 48 h |
-| P1s | **post-switch soak (R3-10):** one activation, then ≥ 12 h serving without restart, same rule as P1 | 12 h |
+| P1s | **post-switch soak (R3-10, N6):** one activation, then ≥ 12 h serving without restart. One run: **within-run and descriptive** (df = 0 as a unit), reported against P1, unless replicated | 12 h |
 | P2 | 10 activate → controlled restart cycles; head and serving verified after each | ~2 h |
-| P3 | retained memory recorded before every P2 restart, with a gate: released slots = 0 and level within the P1 band | in P2 |
+| P3 | before every P2 restart, after a declared settle (full blocking GC + 60 s): released slots = 0, and level within a **per-generation fresh-start band** (that generation's level after a fresh start, plus a tolerance declared in P3's pre-registration) | in P2 |
 | P4 | rollback journey: activate, refused second change, restart, rollback, restart, verify | ~0.5 h |
 | P5 | refusal of tampered, unsigned, wrong-base bundles (fixtures N23–N28) | < 0.5 h |
 | P6 | two-generation peak memory on the development desktop during the one live switch (OG-1 unmeasured) | in P2 |
@@ -186,7 +208,9 @@ Total ≈ **3 days** of host time, mostly unattended; plus the new-candidate gat
 4. Enforcement refuses a second change but does not force the restart after the first; P1s qualifies that state.
 5. P1 tests no-switch stability over 48 h with a weak df; slower growth over months is not excluded (R3-9: P1 is
    **not** "stricter" than Path A; it tests a different property).
-6. The unqualified opt-in is blocked outside development trust, but development trust is a configuration boolean;
+6. Host scope: P6 and all soaks run on the development desktop; OG-1 is unmeasured (N7).
+7. Emergency rollback serves the bad head between two restarts unless an offline rollback is shown (§4.1).
+8. The unqualified opt-in is blocked outside development trust, but development trust is a configuration boolean;
    an installer/release-profile check rejecting `DevelopmentTrust=true` is proposed **[CODEX]**.
 
 ## 5. Comparison
@@ -243,4 +267,19 @@ No C3a or C4 run (C3a awaits pre-registration and re-review; C4 needs Codex). No
 | R3-12 cost omissions | MINOR | Accepted (§3.3 cost) |
 | R3-13 L unused | MINOR | Accepted (§3.1) |
 
-Differential re-review of r4: to be recorded.
+**Fable differential re-review of r4** (2026-12-14): R3-1, 3, 4, 5, 6, 8, 9, 11, 12, 13 resolved; R3-2, 7, 10
+resolved in substance with residual defects. No BLOCKING. "r4 relaxes nothing… the futility stop is logically sound
+and correctly directed." New findings, all corrected in place as r4.1:
+
+| Item | Severity | Disposition |
+| --- | --- | --- |
+| N1 ceiling table optimistic (δ_U = 0 needs δ̂ ≤ −1.09·s) | MATERIAL | Accepted; δ̂ = 0 row added, best case labelled (§3.2) |
+| N2 per-sample level gate fails by noise | MATERIAL | Accepted; run-mean level, run as unit, metric named, equal variance stated, D INVALID handling (§3.3) |
+| N3 142.4 MiB was vm_private_commit_mb; outside-GC noise unknown; N20 configuration differs | MATERIAL | Accepted; projection valid for private_mb only; caveats disclosed (§3.2) |
+| N4 futility wording (unadjusted SE, own window, W₀ > 80, AR ×1.3, R ≈ 800) | MINOR | Accepted (§3.2) |
+| N5 df contradiction; √3 → √n | MINOR | Accepted (§3.3) |
+| N6 P1s df = 0; P3 band and measurement point undefined | MATERIAL | Accepted (§4.2) |
+| N7 bad-head window in emergency rollback; operational record not corrected; P6 host scope | MINOR | Accepted (§4.1, §4.3; correction appended to the operational-relevance record) |
+| N8 retained gates outside the power statement; INCONCLUSIVE vs GROWING; "200-switch" | MINOR | Accepted; INCONCLUSIVE confirmed as intended (§3.4, §3.5) |
+
+Pre-registration of C3a-S1 with the futility stop needs only N3/N4 (done). It still needs owner authorisation.

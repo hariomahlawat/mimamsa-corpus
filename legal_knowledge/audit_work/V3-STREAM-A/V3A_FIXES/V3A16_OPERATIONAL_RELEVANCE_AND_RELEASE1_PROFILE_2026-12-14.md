@@ -129,3 +129,12 @@ is needed.
 
 C3 r3 (Path A) and its cost are in the C3 r3 record. The comparison of the two paths is in section 5 of that record
 once C2c is analysed.
+
+## Correction (appended 2026-12-14 after Fable's review of C3 r3; the text above is left as first committed)
+
+The proposed profile text "at most one activation, or one activation plus one rollback, per process lifetime" is
+**wrong for the built profile**. The R1 enforcement (`claude/r1-restricted-profile`) allows **one in-process
+generation change in total** (`MaxLiveSwitches = 1`; since 15c4cf9f it also bounds load attempts). An emergency
+rollback after an activation is restart → rollback → restart, with the bad head served between the restarts unless an
+offline rollback with the service stopped is shown to work (C3 r4 §4.1). The host for P6 is the development desktop;
+OG-1 is unmeasured.
