@@ -188,7 +188,7 @@ if authorised.
 
 ## 8. Decisions requiring the owner
 
-1. **Path B for R1.** Accept an activation-triggered controlled restart, the emergency sequence
+1. **Path B for R1. APPROVED by the owner, 2026-12-15** (`OWNER_DECISION_R1_PATH_B_2026-12-15.md`); the release cadence is still to be stated. Accept an activation-triggered controlled restart, the emergency sequence
    restart → rollback → restart, and the expected release cadence.
 2. **P1 decision rule.** Set the allowances G and H (MiB/h). P1a gives only a lower bound on the duration needed.
 3. **Reading of V3A-16.** Measured growth versus leak detection, and whether to add a corpus positive-control arm.
