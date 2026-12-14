@@ -35,3 +35,20 @@ page digest, omission marker) each fail at least one test. Full suite at c44b76b
 **Before any wiring (not done):** durable authorisation table with expiry/revocation; renderer neutralising
 bidi/zero-width characters; independent source-derived oracles for CLAIM-01/03 and INT-12; Fable differential
 re-review of r2; owner approval for any model.
+
+## Differential re-review of r2 (Fable) and r3
+
+r2 (355780e6): full suite 917/917. Re-review: no BLOCKING; original items closed. Findings fixed in **r3 (8cbc4760)**:
+- **R1** (MATERIAL) hyphen and number cuts. Spans may no longer cut inside a token: "bailable" taken from
+  "non-bailable", or "000" from "1,000". Tested.
+- **R2** (MATERIAL) mid-sentence flags. These are now conservative: `;` and `:` are not sentence ends, a single
+  line break counts as a wrap, abbreviations and page edges are flagged, and the pack discloses that an unflagged
+  excerpt may still be incomplete. Tested.
+- **R3** an omission marker now separates any two excerpts.
+- **R4** each page is fetched once per Verify, and Compose fails closed.
+- **R5** (MATERIAL before wiring) the registry has expiry and a per-owner quota. Tested.
+- **R6** strict UTF-8 digest; well-formed context; combining marks and symbol starts.
+- Test names narrowed; the binding test covers all fields.
+
+r3: 37 verifier tests; full suite **927/927**. Still open before wiring: durability/revocation, renderer
+neutralisation, independent oracles (CLAIM-01/03, INT-12), owner approval of any model.
