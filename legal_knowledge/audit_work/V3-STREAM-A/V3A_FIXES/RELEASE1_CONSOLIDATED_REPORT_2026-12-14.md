@@ -157,6 +157,12 @@ All of these are recorded in PROGRESSIVE_RELEASE_ASSESSMENT §1 and CLOSURE_REGI
 6. An R1 runbook and release notes. The runbook must require a restart after every activation or rollback, and the
    emergency sequence restart → rollback → restart.
 7. A release-profile check rejecting `DevelopmentTrust=true` (Codex).
+8. An operator command, procedure and evidence for accepting document exclusions (withdrawals). Today only tests
+   exercise `ActivationEngine.AcceptExclusion`. This was found by the Fable runbook review (2026-12-15).
+
+**R1 runbook and release notes:** draft r2 at `docs/ops/r1/` on `claude/r1-restricted-profile` (76dc7691), corrected
+after a Fable review. It has 2 BLOCKING findings: the offline rollback it described is impossible, and withdrawal is
+not a generation change.
 
 ## 6. Recommended release path
 
