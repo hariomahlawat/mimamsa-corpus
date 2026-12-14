@@ -79,6 +79,22 @@ public class V3r2LifecycleHarnessTests : IDisposable
         Assert.Equal(0, Parse(env)!.LeakKiBPerSwitch);
     }
 
+    // ------------------------------------------------------------------ R1 P1 soak mode
+    [Fact]
+    public void SoakModeIsOffByDefaultBoundedAndExclusiveWithTheLeakInjector()
+    {
+        var env = Env(Site("v3r2_src", GA, GB));
+        Assert.False(Parse(env)!.Soak);
+        env["MIMAMSA_V3R2_SOAK_INTERVAL_S"] = "60";
+        var o = Parse(env)!;
+        Assert.True(o.Soak); Assert.Equal(60, o.SoakIntervalSeconds);
+        env["MIMAMSA_V3R2_SOAK_INTERVAL_S"] = "3601";
+        Assert.Equal("BAD_ARGUMENT", Code(() => Parse(env)));
+        var hook = Path.Combine(_tmp, "V3r2LeakHook.dll"); File.WriteAllBytes(hook, [1, 2, 3]);
+        env["MIMAMSA_V3R2_SOAK_INTERVAL_S"] = "60"; env["MIMAMSA_V3R2_LEAK_KIB"] = "51"; env["MIMAMSA_V3R2_LEAK_HOOK"] = hook;
+        Assert.Equal("BAD_ARGUMENT", Code(() => Parse(env)));
+    }
+
     // ------------------------------------------------------------------ argument guards
     [Theory]
     [InlineData("MIMAMSA_V3R2_SWITCHES", "9")]

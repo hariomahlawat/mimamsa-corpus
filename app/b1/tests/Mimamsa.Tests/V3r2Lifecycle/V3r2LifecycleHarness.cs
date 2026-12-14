@@ -237,6 +237,9 @@ public class V3r2LifecycleHarness(ITestOutputHelper output)
                 ["Mimamsa__Test__Users__0"] = "reader:User:reader-password-1",
                 ["Mimamsa__RestrictedRegister"] = ServiceFixture.RegisterPath, ["Mimamsa__Login__ThrottlePerSource"] = "1000",
                 ["Mimamsa__Activation__Enabled"] = "true", ["Mimamsa__Activation__DevelopmentTrust"] = "true",
+                // R1 profile: the switch harness exercises the separately qualified (unqualified today) capability; the
+                // soak mode measures the default restricted product configuration
+                ["Mimamsa__Activation__RepeatedLiveSwitching"] = o.Soak ? "RESTRICTED" : "UNQUALIFIED_ENABLED",
                 ["Mimamsa__Activation__Pipe"] = i.Pipe, ["Mimamsa__Activation__KeyFile"] = layout.ChannelKeyPath,
                 ["Mimamsa__Text__Store"] = "disk", ["Mimamsa__Text__Dir"] = i.TextDir,
                 ["Mimamsa__Search__Engine"] = "disk", ["Mimamsa__Search__IndexDir"] = i.IndexDir,
@@ -480,6 +483,8 @@ public class V3r2LifecycleHarness(ITestOutputHelper output)
             ["acceptance_level"] = o.Corpus
                 ? "CORPUS-SCALE (exclusive window): copy of a prepared v3r2_* site, development trust, disposable v3r2_* databases; not a production activation"
                 : "FIXTURE (SG-5): copy of the SYN fixture site, development trust, disposable v3r2_* databases; no claim about corpus scale",
+            ["mode"] = o.Soak ? "SOAK (R1 evidence P1): no generation switch; samples every soak_interval_s; slope fields are per SAMPLE, not the per-switch predicate; web host on the default RESTRICTED profile" : "SWITCH (web host opted in to UNQUALIFIED_ENABLED repeated live switching)",
+            ["soak_interval_s"] = o.SoakIntervalSeconds,
             ["config"] = Config, ["scale"] = o.Scale, ["switches_requested"] = o.Switches, ["readers"] = o.Readers,
             ["generation_a"] = o.GenA, ["generation_b"] = o.GenB, ["warmup_fraction"] = o.WarmupFraction,
             ["min_free_ram_mib"] = o.MinFreeRamMiB, ["host_logical_cpus"] = Environment.ProcessorCount,
@@ -563,6 +568,19 @@ public class V3r2LifecycleHarness(ITestOutputHelper output)
                 {
                     aborted = true; abortReason = $"free RAM {fr} MiB < floor {o.MinFreeRamMiB} MiB before switch {i}";
                     break;
+                }
+                if (o.Soak)
+                {
+                    // R1 P1: no switch. Wait one interval while the readers serve generation A, then sample.
+                    await Task.Delay(TimeSpan.FromSeconds(o.SoakIntervalSeconds));
+                    var ds = Diag();
+                    var ss = Sample(i, "A", wall.ElapsedMilliseconds, 0, proc, ds, inst, null);
+                    ss["diag_calls"] = 1; DrainLatency(ss);
+                    Flush(ss);
+                    if (o.DumpAt.Contains(i)) dumps.Add(Dump(o, proc, i));
+                    if (i % 10 == 0 || i == o.Switches)
+                        output.WriteLine(string.Create(CultureInfo.InvariantCulture, $"soak sample {i}/{o.Switches}: private {ss["private_mb"]} MiB, gc heap {ss["gc_heap_size_mb"]} MiB, handles {ss["handles"]}, elapsed {ss["elapsed_s"]} s"));
+                    continue;
                 }
                 bool toB = i % 2 == 1;
                 string to = toB ? o.GenB : o.GenA, from = toB ? o.GenA : o.GenB;

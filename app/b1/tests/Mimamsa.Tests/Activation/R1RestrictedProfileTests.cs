@@ -15,6 +15,9 @@ public class R1RestrictedProfileTests
             Participant = new DirectParticipantLink(p), Disk = new FixedDiskProbe(1L << 40),
         });
         eng.AcquireLock();
+        // a later writer (the activation tool run again) finds the site marked for recovery and must recover first,
+        // exactly as the operational tool does; recovery with nothing in flight changes no generation
+        if (writer != "activator-1") eng.Recover();
         return eng;
     }
 

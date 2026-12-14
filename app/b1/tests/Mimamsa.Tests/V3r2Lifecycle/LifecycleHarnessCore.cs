@@ -31,6 +31,11 @@ public sealed record HarnessOptions
     public string? LeakHook { get; init; }
     public int LeakKiBPerSwitch { get; init; }
     public int LeakBlockKiB { get; init; } = 64;
+    /// R1 evidence P1 (normal-use stability): when > 0, no generation switch is made; a sample is taken every
+    /// SoakIntervalSeconds for Switches samples while the readers keep serving generation A, and the web host runs the
+    /// default RESTRICTED live-switching profile. 0 = the switch harness (which opts in to the unqualified mode).
+    public int SoakIntervalSeconds { get; init; }
+    public bool Soak => SoakIntervalSeconds > 0;
     public string? LeakHookSha256 { get; init; }
     public int MinFreeRamMiB { get; init; } = 3072;
     public int Readers { get; init; } = 2;
@@ -212,6 +217,8 @@ public static class HarnessGuard
             if (!Path.GetFileName(leakHook).Equals("V3r2LeakHook.dll", StringComparison.OrdinalIgnoreCase)) throw new HarnessRefused("BAD_ARGUMENT", "MIMAMSA_V3R2_LEAK_HOOK must be the test-only V3r2LeakHook.dll");
             leakSha = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(leakHook)));
         }
+        int soak = Int(env, "MIMAMSA_V3R2_SOAK_INTERVAL_S", 0, 0, 3600);
+        if (soak > 0 && leakKiB > 0) throw new HarnessRefused("BAD_ARGUMENT", "the soak mode and the leak injector are exclusive");
         return new HarnessOptions
         {
             Switches = n, Root = root, Out = outDir, SiteSource = src, GenA = a, GenB = b, Scale = scale,
@@ -221,6 +228,7 @@ public static class HarnessGuard
             SlopeLimits = limits, DumpExe = dumpExe, DumpAt = dumpAt, KeepDumps = env("MIMAMSA_V3R2_KEEP_DUMPS") == "1", CountersExe = countersExe,
             OwnerDsn = owner, AdminDsn = admin,
             LeakHook = leakHook, LeakKiBPerSwitch = leakKiB, LeakBlockKiB = leakBlock, LeakHookSha256 = leakSha,
+            SoakIntervalSeconds = soak,
         };
     }
 }
