@@ -118,24 +118,51 @@ Mimamsa.Activation accept-exclusion --site <site> --update <media>\u.json --sign
 
 **What the command does:**
 - It runs under the activation journal guard, so it can never race an activation or rollback.
-- It verifies the signature, the structure, that the sequence increases, and the register digest **before** writing
-  anything.
-- It appends the update in the exclusion-store format and re-reads the store independently.
+- **Before writing anything** it checks:
+  - the input sizes;
+  - the signature (purpose `register`);
+  - every constraint of the v1 `exclusion_update` schema: lower-case doc ids and hashes, `authority_ref` on
+    readmissions, `RM-NNN` restriction ids, no unknown fields, contract version 1.x;
+  - the restricted-material register inside the update;
+  - that the sequence increases by at most 1000;
+  - that no pending pair lies between the accepted sequence and the new one.
+- **A dry run comes next.** The store is copied to a private temporary folder and the update is appended there. A fresh
+  reader must read the copy as healthy before the append and at the new sequence after it. So the command never
+  appends to an unhealthy store, and never accepts an update the web service could not read.
+- Only then does it append to the live store and re-read it independently.
 - It prints `OK` with `exclusion_sequence`.
 - Retrying the same update is idempotent and prints `retried: true`.
+- `--development` is refused on any site whose trust list holds a non-development key.
 
-**Refusal codes.** Every refusal leaves the store unchanged:
-- `EXCLUSION_NOT_SIGNED`, `EXCLUSION_SEQUENCE`, `EXCLUSION_INVALID`;
-- `EXCLUSION_STORE_LOCKED`: another writer holds the store, or a stale lock needs investigation;
-- `EXCLUSION_PAIR_CONFLICT`, `EXCLUSION_OPERATION_REUSED`;
-- `LOCK_CONTENDED`: a transition is in progress; retry after it completes;
-- `EXCLUSION_NOT_EFFECTIVE`: the store did not read back as expected. **Investigate before serving.**
+**Refusal codes.** All of these leave the store unchanged:
+- `EXCLUSION_NOT_SIGNED`, `EXCLUSION_SEQUENCE`, `EXCLUSION_INVALID` (the detail names the failed check);
+- `EXCLUSION_INPUT_UNREADABLE`: the media files could not be read;
+- `EXCLUSIONS_UNAVAILABLE`: the live store is not healthy. Halt and investigate (§5); do not retry;
+- `EXCLUSION_PENDING_LOWER_PAIR`: an earlier update was interrupted. Re-run the command with that earlier update
+  first;
+- `EXCLUSION_STORE_LOCKED`: see the stale-lock procedure below;
+- `EXCLUSION_PAIR_CONFLICT`, `EXCLUSION_OPERATION_REUSED`, `EXCLUSION_DEV_ON_PRODUCTION_SITE`;
+- `LOCK_CONTENDED`: a transition is in progress; retry after it completes.
+
+**Codes raised after the write.** `EXCLUSION_NOT_EFFECTIVE`, and `EXCLUSION_STORE_IO` or `EXCLUSION_CAS_FAILED`
+during the final step, mean the store may have changed. **Investigate before serving.** Run `status` and check the
+web service's exclusion health.
+
+**Stale lock.** `exclusions\LOCK` records the pid, host and time of its writer.
+1. Confirm that the process is gone (`Get-Process -Id <pid>` on that host).
+2. Confirm that no Python writer is running.
+3. Then delete `LOCK` and re-run the command.
+
+Never delete a lock whose process is still alive.
+
+**Interrupted first acceptance.** A crash during a site's very first acceptance can leave the latch written while
+`ACCEPTED.json` is not. The site then reports REGRESSED. Re-running the same command completes it.
 
 **Verify** that every surface leaves out the excluded copies: the search, reading and export responses for the
 affected doc ids or copy hashes.
 
-**Limit.** The command does not replicate the Python contract's full JSON-schema validation of `exclusion_update`.
-It replicates the structural checks that the reader and the response boundary depend on.
+**Compatibility.** The command writes the Python store's layout and protocol. Its JSON is compact rather than
+Python's spaced form, so the files are protocol-compatible, not byte-identical. Both readers accept either form.
 
 ## 5. Crash, power loss and recovery
 
