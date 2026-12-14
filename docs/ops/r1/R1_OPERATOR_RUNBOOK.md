@@ -1,109 +1,162 @@
-# Release 1 (Research Edition, Windows): operator runbook for updates, rollback and withdrawal. DRAFT
+# Release 1 (Research Edition, Windows): runbook for updates, rollback, exclusions and recovery. DRAFT r2
 
-**Status.** This is a draft on development branch `claude/r1-restricted-profile`, written after the owner approved
-Path B (2026-12-15).
+**Status.**
+- This is a draft on the development branch `claude/r1-restricted-profile`, written after the owner approved Path B
+  on 2026-12-15.
+- Revision r2 corrects a Fable review against the code at 22475218 (see the end).
+- It approves nothing for production, closes no gate and does not lift the signing HOLD.
+- It applies only after Codex accepts an R1 candidate and its Path B evidence (P1–P6). Apart from the P1a pilot,
+  none of P1–P6 has run.
+- Installation, backup and restore follow `docs/ops/c16/OFFLINE_INSTALL_RESTORE_RUNBOOK.md`.
 
-**What it does not do:**
-- It approves nothing for production and closes no gate.
-- It does not lift the signing HOLD.
-- It applies only once Codex has accepted an R1 candidate and its Path B evidence (P1–P6). P1–P6 have not yet run,
-  except the P1a pilot.
+**Placeholders used below.**
 
-The installation, backup and restore steps are those of `docs/ops/c16/OFFLINE_INSTALL_RESTORE_RUNBOOK.md`. This
-runbook adds the Release 1 rule for changing the served generation.
+| Placeholder | Meaning |
+|---|---|
+| `<site>` | The site root. |
+| `<WEB>` | The web service name. Program.cs sets `MimamsaB1` for the host; the development installer's default is `MimamsaWeb`; it is configurable, so use the installed name. |
+| `<pipe>` | The activation pipe. Default `mimamsa-activation`; configured by `Mimamsa:Activation:Pipe`. |
+| `<PGENV>` | The name of the environment variable holding the site-owner database connection string. Set it in the operator's environment only, never on a command line. |
+
+**Full activation-tool arguments** (written `<ARGS>` below):
+
+```
+--site <site> --pg-env <PGENV> --knowledge-rows --pipe <pipe> --key <site>\<channel key>
+```
+
+**Important.**
+- If `--pipe` is omitted, `activate` and `rollback` are refused with `PARTICIPANT_UNAVAILABLE`.
+- If `--pg-env` and `--knowledge-rows` are omitted, the tool works against the wrong (file) database.
+- **Never pass `--development`** on a production site.
 
 ## 1. The Release 1 rule
 
-> **One generation change per web-service lifetime. After every activation, rollback or withdrawal, restart the web
-> service before anything else.**
+> **The web service may make one generation change (an activation or a rollback) after its start-up load.
+> Before the next change, restart the web service.**
 
-**Background.** Repeated in-process generation switching is not a qualified capability of Release 1 (V3A-16 is
-open). The web service enforces the rule.
+**Why.** Repeated in-process switching is not a qualified Release 1 capability; V3A-16 is open.
 
-**How the web service enforces it:**
-- **Default profile.** `Mimamsa:Activation:RepeatedLiveSwitching` defaults to `RESTRICTED`.
-- **Opt-out refused in production.** The opt-out `UNQUALIFIED_ENABLED` is refused under the production trust list,
-  so the service will not start with it.
-- **One load per process.** A second in-process generation load is refused with `RESTART_REQUIRED`. The cap is
-  enforced at two independent levels.
-- **What clients see.** Once the one change is used, an attempt to change again leaves the service returning 503
-  with `restart_required: true`. Restarting is the only remedy.
+**How the code enforces it:**
+- `Mimamsa:Activation:RepeatedLiveSwitching` defaults to `RESTRICTED`.
+- `UNQUALIFIED_ENABLED` is refused at start-up unless development trust is configured.
+- The one-change budget is held by two counters, in the participant and in the generation host. Both are fed by one
+  policy value in one process. They are verified in tests, not at corpus scale.
 
-**What the rule does not affect.** Normal searching and reading never consume the budget. Only a change of the
-served knowledge or model generation does.
+**What counts against the budget.**
+- **Every attempt counts**, including a failed or abandoned PREPARE.
+- After the budget is used, the next change is refused, with nothing journaled. The refusal shows as:
+  - `RESTART_REQUIRED`; or
+  - after a failed or abandoned attempt, `PARTICIPANT_NOT_PREPARED` with reason `PREPARE_FAILED`.
+- In both cases **the current generation keeps serving**, and the remedy is a restart.
+- **Searching, reading and document exclusions never use the budget.**
 
-**Do not** use restarts to hide memory growth during normal operation. Restarts belong only to the change procedure
-below.
+**503 responses.** The web service returns 503 with `restart_required: true` only when the site's head has moved to
+a generation this process may not load. Example: a change was journaled by another writer, or recovery rolled
+forward. A restart resolves it.
 
-## 2. Activate a new generation (an authenticated offline update)
+**Restarts are for the change procedure only.** Do not use them to hide memory growth in normal operation.
 
-1. **Stage.** Stage the verified release from removable media with the production `stage` command. The signature,
-   trust list and B04 checks must pass. A refusal stops the update.
-2. **Preflight.** Run `Mimamsa.Activation preflight --site <site> --to <generation>`. It must print `PASS`; record
-   `measured_required_bytes` and `free_bytes`. On `FAIL`, stop and free space under the retention rules (`prune`).
-3. **Activate.** Run `Mimamsa.Activation activate --site <site> --to <generation>`, normally through the activation
-   service job. Record the `txn_id`.
-4. **Restart.** Run `Restart-Service MimamsaWeb`. This is a controlled restart: users see a short period of 503 with
-   a Retry-After header.
-5. **Verify.** Check that `/health` and the activation status show the new generation as the journal head. Run the
-   site's serve-and-compare check (smoke questions with known answers) and record the result in the operations log.
+## 2. Activate a new generation (authenticated offline update)
 
-**If step 3 is refused with `RESTART_REQUIRED`,** the web service has already used its change. Restart the web
-service first, then repeat step 3. Never retry in a loop.
+1. **Stage** the verified release from removable media with the production `stage` command (no `--development`).
+   A refusal stops the update.
+2. **Preflight:** `Mimamsa.Activation preflight <ARGS> --to <generation>`. It must print `PASS`. Record
+   `measured_required_bytes` and `free_bytes`. On `FAIL`, run `prune <ARGS>` under the retention rules, or stop.
+3. **Activate:** `Mimamsa.Activation activate <ARGS> --to <generation>`. Record `txn_id`.
+   - If it is refused with `RESTART_REQUIRED` or `PARTICIPANT_NOT_PREPARED`, restart `<WEB>` and repeat step 3 once.
+   - If it is refused again, stop and investigate. Never retry in a loop.
+4. **Restart:** `Restart-Service <WEB>`. While the service starts, clients get refused connections. Start-up took
+   about 35–66 s on the development host; the target host is not measured.
+5. **Verify:**
+   - `Mimamsa.Activation status --site <site>` reports `state` OPEN, the new `knowledge` and `models`, and
+     `in_flight` empty.
+   - An `/api` request returns the new generation in its `X-Mimamsa-Generation` header.
+   - The site's serve-and-compare smoke questions answer as expected. Record the result.
+   - `/health` is static and is **not** a check.
 
 ## 3. Roll back to the previous generation
 
-**Planned rollback:**
-1. Restart the web service, so the budget is fresh.
-2. Run `Mimamsa.Activation rollback --site <site> --to <previous generation>`.
-3. Restart the web service again.
+1. Restart `<WEB>`. This guarantees a fresh budget; it is redundant only if step 4 of §2 was done and no change has
+   been attempted since.
+2. `Mimamsa.Activation rollback <ARGS> --to <previous generation>`.
+3. Restart `<WEB>`.
 4. Verify as in §2 step 5.
 
-**Emergency rollback,** when a bad generation is being served: run **restart → rollback → restart**. The first
-restart is needed whenever the bad generation was activated in the current process lifetime, because the budget is
-already spent. Between the first restart and the rollback, the bad generation is still served. If the bad output must
-not be served at all during that window, stop the web service instead (`Stop-Service MimamsaWeb`), roll back, then
-start it.
+**Emergency rollback** is the same sequence, restart → rollback → restart, per the owner decision. The bad generation
+is served until step 2 completes.
 
-## 4. Withdraw documents
+**If bad output must not reach users at all,** block client access to the service (for example a host firewall rule
+on its listening port) and keep the service running. Then do restart → rollback → restart, verify, and remove the
+block.
 
-A withdrawal is a new generation carrying exclusions (E1 by doc id, E2 by copy hash), staged and activated like any
-update. **Follow §2 in full, including the restart.**
+**Do not stop the web service to roll back.** The rollback needs the running web service and is refused without it
+(`PARTICIPANT_UNAVAILABLE`). The site would stay on the bad generation with the service down.
 
-After the restart, verify that every surface leaves out the withdrawn copies. The journey's response-boundary checks
-are the reference.
+## 4. Exclude (withdraw) documents
+
+Exclusions (E1 by doc id, E2 by copy hash) are **not** generation changes:
+- They are appended to the signed exclusion store.
+- They take effect immediately for every installed generation, at the response boundary.
+- They use no budget and need no restart.
+
+After an exclusion, verify that every surface leaves out the excluded copies.
+
+**Open item:** no operator command for accepting an exclusion exists in the shipped tools. It is exercised only by
+tests (`ActivationEngine.AcceptExclusion`). An operator command, its procedure and its evidence are required before
+Release 1.
 
 ## 5. Crash, power loss and recovery
 
-**Start-up behaviour.** On every start the activation tool recovers first: unfinished transactions are rolled forward
-or back from the journal. A start-up slot that cannot be served does not use up the budget, so a recovery activation
-remains possible after a restart.
+**How recovery happens.** The activation tool recovers on each invocation that mutates the site, rolling unfinished
+transactions forward or back from the journal. The web service does not recover; it returns 503 while the site is
+not OPEN.
 
 **After an unplanned stop:**
-1. Start the services.
-2. Run `Mimamsa.Activation recover --site <site>`. It is idempotent.
-3. Verify as in §2 step 5.
+1. Start `<WEB>`. Recovery needs the running web service as participant.
+2. Run `Mimamsa.Activation recover <ARGS>`. It is idempotent.
+3. Restart `<WEB>`. A rolled-forward OPEN in the running process uses up its one change.
+4. Verify as in §2 step 5.
+
+**Start-up slot.** If the start-up model generation cannot be served, its load does not use up the generation host's
+cap. That exemption covers only the host cap.
 
 ## 6. Backup and restore
 
 Follow `OFFLINE_INSTALL_RESTORE_RUNBOOK.md`: encrypted backup, `verify-backup`, and restore following the journal
-head.
+head. **Restore needs the release media.**
 
-After a restore, the web service starts fresh, so no in-process change has been used.
+After a restore, do §5 steps 1–4 before users are admitted.
 
 ## 7. What operators must not do
 
-- Set `RepeatedLiveSwitching=UNQUALIFIED_ENABLED` or `DevelopmentTrust=true` on a production site. An installer or
-  release-profile check rejecting `DevelopmentTrust=true` is an open [CODEX] item; until it exists, this is a manual
-  check at installation.
+- Set `RepeatedLiveSwitching=UNQUALIFIED_ENABLED`, set `DevelopmentTrust=true`, or pass `--development` on a
+  production site. A release-profile check rejecting these is an open [CODEX] item; until it exists, check this
+  manually at installation.
 - Restart on a schedule to contain memory growth.
-- Retry a refused activation without reading the refusal code.
-- Delete generations by hand. Use `prune` under the retention rules.
+- Retry a refused change without reading its code.
+- Stop the web service to roll back (§3).
+- Delete generations by hand; use `prune`.
 
 ## 8. Open items before this runbook is usable
 
-- **Path B evidence P1–P6.** Each must be pre-registered, reviewed, run, and accepted by Codex. P1's allowances G/H
-  need an owner decision.
-- **Release cadence.** The owner has not stated it.
-- **The `DevelopmentTrust` release-profile check** [CODEX].
-- **Isolated-target rehearsal** of §2–§6 on the OG-1 host.
+- **Path B evidence P1–P6:** pre-registered, reviewed, run and accepted by Codex. P1's allowances G/H are an owner
+  decision.
+- **Release cadence:** an owner decision.
+- **The release-profile check** [CODEX].
+- **The operator exclusion command** (§4).
+- **Measured restart duration** on the target host.
+- **An isolated-target rehearsal** of §2–§6 on the OG-1 host.
+
+## Review (Fable, 2026-12-15) and corrections in r2
+
+| Item | Severity | Correction |
+|---|---|---|
+| B1 "stop the service instead" cannot work: rollback needs the live participant | BLOCKING | Removed. Use a client-access block, then restart → rollback → restart |
+| B2 withdrawal is an exclusion, not a generation; no operator command exists | BLOCKING | §4 rewritten; withdrawal dropped from the rule; missing command listed as open |
+| M1 commands lacked `--pipe`, `--pg-env` and `--knowledge-rows`; "service job" is a test wrapper | MATERIAL | Full arguments given |
+| M2 503 claim wrong | MATERIAL | Corrected: a refused change leaves the current generation serving |
+| M3 `/health` verifies nothing | MATERIAL | Replaced by `status`, the generation header and serve-and-compare |
+| M4 `PARTICIPANT_NOT_PREPARED` also signals the spent budget; failed attempts consume it | MATERIAL | Stated |
+| M5 recovery wording and order | MATERIAL | Corrected: start, recover, restart; same after restore; media needed |
+| M6 release notes implied qualification | MATERIAL | Corrected |
+| Minor items: wording on load, the two levels, start-up slot, restart behaviour, service name, `--development` | MINOR | Applied |
