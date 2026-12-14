@@ -41,13 +41,22 @@ Cache integrity contract (V3 successor corrective package, 2026-12-14; supersede
   only for the offline re-check of a completed S1 (no network), whose result is accepted only by comparison with the
   digest-chained S1 inventory recorded by the build. Missing or malformed identities are never reused: a live run
   re-fetches, an offline run refuses. read() re-verifies bytes against the index at the byte-consumption boundary, and
-  S1 re-hashes every staged copy.
+  S1 re-hashes every staged copy. Residual correction (2026-12-14): a retained tree entry is authenticated against the
+  live listing whether or not the path is indexed, and no bytes are ever downloaded and admitted under a retained
+  identity that this process has not listed live (under the offline retained authority that listing is refused, so a
+  missing index entry refuses rather than trusting the retained tree).
 - Restricted material. The active register is applied before any request (path, doc_id, known SHA-256), again to the
   verified actual SHA-256 BEFORE an object is published or indexed (so a denied object never enters usable shared
   state, even when a sibling transfer fails or the batch is cancelled), and again on every warm reuse. A SHA-256 match
   quarantines the object: it is moved, not deleted, to <cache>/quarantine/<sha256> and every index alias of it is
   dropped, so no alias of any revision can reuse it; quarantined objects await separately authorised cleanup. A path
   or doc_id match only skips that path: an independently permitted alias of the same bytes stays usable.
+  Quarantine is DURABLE (residual correction, 2026-12-14): a tombstone line naming the SHA-256 is appended (fsync) to
+  <cache>/quarantine/QUARANTINE.jsonl before the object moves; every save, disk merge and ownership claim of any
+  instance or process prunes index aliases of a tombstoned SHA-256, reuse and read() refuse them, and quarantined content
+  is never re-published automatically (BUILD_CACHE_QUARANTINED; separately authorised cleanup only). An unreadable or
+  malformed ledger refuses BUILD_CACHE_CORRUPT. The ledger also records the object's remaining hard-link count (staged
+  build copies), whose reads are bound to the active register by the stage reader (stages.Inputs).
 - Publication. Every object enters the CAS through one path (_publish): serialised per content hash across all
   instances; an existing object is accepted only at the exact size and SHA-256, otherwise BUILD_CACHE_CORRUPT (left as
   found, never repaired); a filesystem error is BUILD_CACHE_PUBLISH_FAILED (never retried, never success); the object is
@@ -106,6 +115,9 @@ class _CacheState:
         self.publish_locks: dict[str, threading.Lock] = {}
         self.revs: dict[tuple[str, str], _RevState] = {}
         self.owned = False
+        # (ledger (mtime_ns, size), every SHA-256 the ledger has quarantined): ONE tuple, replaced atomically, so a
+        # concurrent reader never pairs a new stamp with an old tombstone set
+        self.tomb_cache: tuple = (None, frozenset())
 
     def rev(self, repo: str, revision: str, tree_file: Path, index_file: Path) -> _RevState:
         """The shared state of (repo, revision). A later instance re-reads the files and merges what another process
@@ -115,7 +127,8 @@ class _CacheState:
             if rs is None:
                 rs = self.revs[(repo, revision)] = _RevState(tree_file, index_file)
             else:
-                _merge_disk(rs)
+                _merge_disk(rs, _tombstones(self))
+            _prune_tombstoned(rs.index, _tombstones(self))
             return rs
 
     def object_lock(self, sha: str) -> threading.Lock:
@@ -146,9 +159,57 @@ def _load_json(p: Path) -> dict:
     return v
 
 
-def _merge_disk(rs: "_RevState") -> None:
+QUARANTINE_LEDGER = "QUARANTINE.jsonl"
+
+
+def _tombstones(cs: "_CacheState") -> frozenset:
+    """Every SHA-256 the cache's quarantine ledger names (append-only, durable across processes and writers). Re-read
+    whenever the ledger changes; an unreadable or malformed line refuses (a tombstone may never be silently lost)."""
+    led = Path(cs.root) / "quarantine" / QUARANTINE_LEDGER
+    try:
+        st = led.stat()
+    except FileNotFoundError:
+        cs.tomb_cache = (None, frozenset())
+        return frozenset()
+    stamp = (st.st_mtime_ns, st.st_size)
+    cached_stamp, cached = cs.tomb_cache
+    if stamp == cached_stamp:
+        return cached
+    shas = set()
+    try:
+        lines = led.read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeDecodeError):
+        _refuse("BUILD_CACHE_CORRUPT", "the quarantine ledger is unreadable; it is left as found")
+    for line in lines:
+        if not line.strip():
+            continue
+        try:
+            rec = json.loads(line)
+        except ValueError:
+            rec = None
+        sha = rec.get("sha256") if isinstance(rec, dict) else None
+        if sha is None and isinstance(rec, dict) and isinstance(rec.get("object"), str):
+            sha = rec["object"][:64]             # entries written before the sha256 field existed
+        if not (isinstance(sha, str) and HEX64.match(sha)):
+            _refuse("BUILD_CACHE_CORRUPT", "the quarantine ledger has a malformed entry; it is left as found")
+        shas.add(sha)
+    tomb = frozenset(shas)
+    cs.tomb_cache = (stamp, tomb)
+    return tomb
+
+
+def _prune_tombstoned(idx: dict, tomb: frozenset) -> list[str]:
+    drop = [p for p, e in idx.items() if isinstance(e, dict) and e.get("sha256") in tomb]
+    for p in drop:
+        idx.pop(p, None)
+    return drop
+
+
+def _merge_disk(rs: "_RevState", tomb: frozenset = frozenset()) -> None:
     for mem, f in ((rs.tree, rs.tree_file), (rs.index, rs.index_file)):
         for k, v in _load_json(f).items():
+            if mem is rs.index and isinstance(v, dict) and v.get("sha256") in tomb:
+                continue                              # a quarantined alias is never merged back
             if k in mem and mem[k] != v:
                 _refuse("BUILD_CACHE_CORRUPT", "the cache records a different identity for a path this process already "
                         "holds; the cache is left as found", [{"file": f.name}])
@@ -174,8 +235,10 @@ def claim_cache(cache_root: Path) -> None:
     with cs.lock:
         if cs.owned:
             return
+        tomb = _tombstones(cs)
         for rs in cs.revs.values():
-            _merge_disk(rs)
+            _merge_disk(rs, tomb)
+            _prune_tombstoned(rs.index, tomb)
         tmpdir = Path(cache_root) / "tmp"
         if tmpdir.is_dir():
             for stale in tmpdir.glob("*.partial"):
@@ -338,8 +401,12 @@ class PinnedRepo:
 
     # ------------------------------------------------------------------ cache files
     def _save(self) -> None:
+        """Persist this (repository, revision)'s tree and index. Under the cache lock the durable quarantine ledger is
+        re-read and every index alias of a quarantined SHA-256 is dropped first, so a writer whose in-memory state
+        predates a quarantine (another instance or process) can never restore a removed alias."""
         claim_cache(self.cache)
         with self._lock:
+            _prune_tombstoned(self._index, _tombstones(self._cs))
             write_atomic(self.tree_file, json.dumps(self._tree, sort_keys=True, indent=0).encode())
             write_atomic(self.index_file, json.dumps(self._index, sort_keys=True, indent=0).encode())
 
@@ -375,6 +442,8 @@ class PinnedRepo:
             e, t = self._index.get(path), self._tree.get(path)
         if not (_well_formed_index_entry(e) and _well_formed_tree_entry(t)):
             return None
+        if e["sha256"] in _tombstones(self._cs):
+            return None
         if e["bytes"] != t["size"] or (t.get("lfs_sha256") and e["sha256"] != t["lfs_sha256"]) \
                 or (expected_sha256 and e["sha256"] != expected_sha256):
             return None
@@ -384,10 +453,12 @@ class PinnedRepo:
         return {"sha256": e["sha256"], "bytes": e["bytes"]}
 
     # ------------------------------------------------------------------ tree (pinned listing)
-    def _authenticate(self, paths: list[str]) -> None:
-        """Live authority: re-list (once per process) every path whose retained tree entry would be trusted for reuse.
-        A retained entry that contradicts the pinned listing, or names a path the revision does not list, refuses."""
-        if self.authority != "live":
+    def _authenticate(self, paths: list[str], *, force: bool = False) -> None:
+        """Re-list (once per process) every path whose RETAINED tree entry would be trusted, whether or not the path is
+        indexed: live authority for every reuse; any authority (force) before bytes are downloaded and admitted under a
+        retained identity. A retained entry that contradicts the pinned listing, or names a path the revision does not
+        list, refuses. Under the offline retained authority a forced listing is a network request and refuses."""
+        if self.authority != "live" and not force:
             return
         with self._lock:
             todo = sorted({p for p in paths if p in self._tree and p not in self._rs.authenticated})
@@ -580,6 +651,7 @@ class PinnedRepo:
             if register is not None and register.is_restricted(sha256=got, doc_id=doc_id, path=path):
                 self._deny(got, register)   # screened before publication: never a shared object or index entry
                 return None
+            self._refuse_tombstoned(got, path)
             self._publish(tmp, got, n, path)
         finally:
             tmp.unlink(missing_ok=True)
@@ -605,36 +677,54 @@ class PinnedRepo:
                     self.stats.log.append({"path": None, "status": "QUARANTINE_PENDING", "bytes": 0})
 
     def quarantine(self, sha: str) -> bool:
-        """Remove content `sha` from usable cache state without destroying it: the object (if present) is moved to
-        <cache>/quarantine/<sha> and every index alias of it, in every loaded (repository, revision) and every index
-        file of the cache, is dropped. Returns True when an object was moved. Needs writer ownership."""
+        """Remove content `sha` from usable cache state without destroying it. The durable tombstone (a ledger line
+        naming the SHA-256) is written FIRST, so every later writer of any instance or process prunes the aliases on its
+        next save and no reuse, read or re-publication admits the content again; then the object (if present) is moved
+        to <cache>/quarantine/<sha> (its remaining hard-link count, e.g. staged build copies, is recorded) and every
+        index alias of it, in every loaded (repository, revision) and every index file, is dropped. Returns True when an
+        object was moved. Needs writer ownership."""
         claim_cache(self.cache)
         moved = False
         with self._cs.object_lock(sha), self._lock:   # lock order everywhere: object lock, then cache lock
+            qdir = self.cache / "quarantine"
+            qdir.mkdir(parents=True, exist_ok=True)
             src = self.cas_path(sha)
+            links = None
+            try:
+                links = src.stat().st_nlink - 1 if src.exists() else None
+            except OSError:
+                links = None
+            dst = qdir / sha
+            if dst.exists():
+                dst = qdir / f"{sha}.{os.getpid()}-{next(_TMP_SEQ)}"
+            if src.exists() or sha not in _tombstones(self._cs):   # an existing tombstone is not repeated
+                rec = {"sha256": sha, "object": dst.name if src.exists() else None, "other_hard_links": links,
+                       "reason": "RESTRICTED_SHA256", "action": "moved out of usable cache state; awaiting authorised cleanup"}
+                with open(qdir / QUARANTINE_LEDGER, "a", encoding="utf-8") as fh:
+                    fh.write(json.dumps(rec) + "\n")
+                    fh.flush()
+                    os.fsync(fh.fileno())
             if src.exists():
-                qdir = self.cache / "quarantine"
-                qdir.mkdir(parents=True, exist_ok=True)
-                dst = qdir / sha
-                if dst.exists():
-                    dst = qdir / f"{sha}.{os.getpid()}-{next(_TMP_SEQ)}"
                 os.replace(src, dst)
                 moved = True
-                with open(qdir / "QUARANTINE.jsonl", "a", encoding="utf-8") as fh:
-                    fh.write(json.dumps({"object": dst.name, "reason": "RESTRICTED_SHA256",
-                                         "action": "moved out of usable cache state; awaiting authorised cleanup"}) + "\n")
+            tomb = _tombstones(self._cs)
             index_dir = self.cache / "index"
             files = {f for f in index_dir.rglob("*.json")} if index_dir.is_dir() else set()
             loaded = {rs.index_file: rs for rs in self._cs.revs.values()}
             for f in sorted(files | set(loaded)):
                 rs = loaded.get(f)
                 idx = rs.index if rs is not None else _load_json(f)
-                drop = [p for p, e in idx.items() if isinstance(e, dict) and e.get("sha256") == sha]
-                if drop:
-                    for p in drop:
-                        idx.pop(p, None)
+                if _prune_tombstoned(idx, tomb):
                     write_atomic(f, json.dumps(idx, sort_keys=True, indent=0).encode())
         return moved
+
+    def _refuse_tombstoned(self, sha: str, path: str) -> None:
+        """Quarantined content is never re-admitted automatically (only separately authorised cleanup can)."""
+        if sha in _tombstones(self._cs):
+            with self._lock:
+                self.stats.log.append({"path": path, "status": "QUARANTINED_CONTENT", "bytes": 0})
+            _refuse("BUILD_CACHE_QUARANTINED", "content quarantined in this cache is not re-admitted automatically; "
+                    "authorised cleanup is required first", [{"path": path}])
 
     # ------------------------------------------------------------------ CAS publication
     def _object_lock(self, sha: str) -> threading.Lock:
@@ -700,6 +790,7 @@ class PinnedRepo:
         if register is not None and register.is_restricted(sha256=sha, path=path):
             self._deny(sha, register)
             return False
+        self._refuse_tombstoned(sha, path)
         dst = self.cas_path(sha)
         with self._object_lock(sha):
             state = self._object_state(dst, len(data), sha)
@@ -747,9 +838,7 @@ class PinnedRepo:
                         self.quarantine(exp)
                 continue
             wanted.append(p)
-        with self._lock:
-            indexed = [p for p in wanted if p in self._index]
-        self._authenticate(indexed)
+        self._authenticate(wanted)   # every retained tree entry, indexed or not (residual corrective 1)
         for p in wanted:
             c = self.cached(p, expected_sha256.get(p))
             if c is not None:
@@ -763,6 +852,9 @@ class PinnedRepo:
                 continue
             todo.append(p)
         if todo:
+            # a path to be downloaded is admitted only under a tree identity listed live by this process: a retained
+            # entry without an index entry is authenticated here too (never trusted because the index lacks it)
+            self._authenticate(todo, force=True)
             claim_cache(self.cache)   # before any listing write, download or publication
             tree = self.tree(todo)
             absent = [p for p in todo if p not in tree]
@@ -793,6 +885,9 @@ class PinnedRepo:
         """The verified bytes of an indexed path (re-verified here: the byte-consumption boundary)."""
         with self._lock:
             e = self._index[path]
+        if e["sha256"] in _tombstones(self._cs):
+            _refuse("BUILD_CACHE_QUARANTINED", "an indexed object has been quarantined; it is not readable",
+                    [{"path": path}])
         data = self.cas_path(e["sha256"]).read_bytes()
         if len(data) != e["bytes"] or hashlib.sha256(data).hexdigest() != e["sha256"]:
             _refuse("BUILD_CACHE_CORRUPT", "a cached object no longer matches its index entry; it is left as found",

@@ -182,10 +182,21 @@ def _transported_receipts(repo, t: dict, base: str, register, stats) -> dict[str
         if name in denied or not repo.publish_member(base + name, data, sha, register):
             if name in denied:
                 repo._deny(sha, register)
+            denied.add(name)
             continue
         out[base + name] = {"sha256": sha, "bytes": len(data)}
+    # residual corrective 3 (2026-12-14): member-level denial propagates to its containers. An archive envelope that
+    # contains a denied member, and the receipt list that names it, are NOT eligible build inputs: they are withheld
+    # from the S1 inventory and are therefore never staged, hashed into the release inputs or read by a later stage.
+    # (Their bytes stay in the private fetch cache only, where every run re-screens them here before staging.)
+    withheld = []
+    if denied:
+        for p in (t["archive_path"], t["receipt_list_path"]):
+            if out.pop(p, None) is not None:
+                withheld.append(p)
     stats.log.append({"path": t["archive_path"], "status": "RECEIPTS_TRANSPORT", "bytes": 0, "receipts": len(receipts),
-                      "loose_copies_checked": len(loose_paths)})
+                      "loose_copies_checked": len(loose_paths), "denied_members": len(denied),
+                      "envelopes_withheld": len(withheld)})
     return out
 
 
@@ -407,16 +418,37 @@ class Inputs:
         self.s2 = s2
         self.s3 = ctx.stage_dir("S3") if with_s3 else None
 
-        def blob(sha):
-            p = cache / sha
-            return p.read_bytes() if p.is_file() else (s2 / "blobs" / sha).read_bytes()
-        self.blob = blob
-        self.blob_path = lambda sha: cache / sha if (cache / sha).is_file() else s2 / "blobs" / sha
         loc = {x["name"]: x for x in self.inv["local_inputs"]}
         self._loc = loc
+        # residual corrective 4 (2026-12-14): active-register binding at the staged-read boundary. Staged S1 data (hard
+        # links into the fetch cache included) is readable only under the restricted-material register that is ACTIVE
+        # now, and only when that is the register S1 staged under: after a register transition every staged read
+        # refuses (re-run from S1; the planner's normal S1-S9 invalidation is unchanged), and every staged object is
+        # screened against the active register by its SHA-256 at each read, whatever alias it is reached by.
+        try:
+            active = (INPUT_REPO / LOCAL_INPUTS[0][1]).read_bytes()
+        except OSError:
+            _refuse("BUILD_REGISTER_STALE", "the active restricted-material register cannot be read; staged inputs are "
+                    "not readable", None)
+        if sha256_bytes(active) != loc["restricted_register"]["sha256"]:
+            _refuse("BUILD_REGISTER_STALE", "the active restricted-material register is not the register this build's "
+                    "S1 staged its inputs under; staged inputs are not readable (re-run from S1)", None)
+        self.register = register_from_bytes(active, "config/restricted_material.json")
+        register = self.register
+
+        def screen(sha):
+            if register.is_restricted(sha256=sha):
+                _refuse("BUILD_RESTRICTED_STAGED", "a staged input is restricted by the active register; it is not "
+                        "readable", None)
+            return sha
+
+        def blob(sha):
+            p = cache / screen(sha)
+            return p.read_bytes() if p.is_file() else (s2 / "blobs" / sha).read_bytes()
+        self.blob = blob
+        self.blob_path = lambda sha: cache / sha if (cache / screen(sha)).is_file() else s2 / "blobs" / sha
         self.local = lambda name: self.blob(loc[name]["sha256"])
-        self.local_path = lambda name: cache / loc[name]["sha256"]
-        self.register = register_from_bytes(self.local("restricted_register"), "config/restricted_material.json")
+        self.local_path = lambda name: cache / screen(loc[name]["sha256"])
         self.allowlist = json.loads(self.local("knowledge_rows_allowlist"))
         self.gate_status = json.loads(self.local("gate_status"))
         self.defaults = json.loads(self.local("release_defaults"))
@@ -469,7 +501,15 @@ class Inputs:
 
     def reader(self, repo: str, rev: str):
         lst = next(({f["path"]: f["sha256"] for f in h["files"]} for h in self.inv["hf"] if (h["repo"], h["revision"]) == (repo, rev)), {})
-        return lambda p: self.blob(lst[p]) if p in lst else None
+
+        def read(p):
+            if p not in lst:
+                return None
+            if self.register.is_restricted(path=p):
+                _refuse("BUILD_RESTRICTED_STAGED", "a staged input path is restricted by the active register; it is not "
+                        "readable", None)
+            return self.blob(lst[p])
+        return read
 
     def generations_for_accounting(self, unresolved: set[str]) -> list[dict]:
         if self.generation is None:
