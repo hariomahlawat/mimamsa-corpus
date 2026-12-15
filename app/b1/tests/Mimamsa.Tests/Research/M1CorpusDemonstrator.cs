@@ -82,6 +82,10 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
                                   .GroupBy(d => $"v1Quoting={d.DerivativeQuotingPermitted} identityQuoting={d.IdentityQuoting ?? "-"} identityCompleteness={d.IdentityCompleteness ?? "-"} established={d.CompletenessEstablished} bound={d.DerivativeBound} binding={d.TextBinding ?? "-"}")
                                   .OrderByDescending(x => x.Count()))
                 log.WriteLine($"  COMPLETE but not quotable: {grp.Count()} [{grp.Key}] e.g. {grp.First().DocId}");
+            if (Environment.GetEnvironmentVariable("MIMAMSA_M1_PROBE") is { Length: > 0 } probe && search.AgentProvisions is { } pix)
+                foreach (var pq in probe.Split('|'))
+                    foreach (var h in pix.Lookup(pq, ix.Resolver, d => elig.Visible(d) is null, 6).Hits)
+                        log.WriteLine($"  probe [{pq}] -> {h.Unit.DocId} {h.Unit.Kind} {h.Unit.Number} '{h.Unit.Heading}' tier={h.Tier} score={h.Score:0.00} omitted={h.Unit.Omitted}");
             if (Environment.GetEnvironmentVariable("MIMAMSA_M1_COUNTS_ONLY") == "1") return;
         }
         using var model = string.IsNullOrEmpty(llm) ? null : new OnnxGenAiModel(llm);

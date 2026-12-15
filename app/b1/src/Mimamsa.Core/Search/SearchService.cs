@@ -96,7 +96,12 @@ public sealed class SearchService
             int lane = Math.Max(2, k / 3);
             try
             {
-                foreach (var h in pix.Lookup(query, _ix.Resolver, _docHidden, 6).Hits)
+                var hits = pix.Lookup(query, _ix.Resolver, _docHidden, 30).Hits;
+                // a named instrument ("Army Act 1950") puts its own provisions first: the ranked lookup scores the
+                // instrument words like topic words, so a same-named heading in another Act could outrank it
+                var named = NamedInstrument(query);
+                if (named.Count > 0) hits = hits.Where(h => named.Contains(h.Unit.Doc)).Concat(hits.Where(h => !named.Contains(h.Unit.Doc))).ToList();
+                foreach (var h in hits.Take(6))
                 {
                     if (h.Unit.Omitted) continue;
                     foreach (var pi in h.Unit.Passages.Take(2))
@@ -112,6 +117,24 @@ public sealed class SearchService
             if (seen.Add(h.PassageIndex) && admit(h.PassageIndex)) outp.Add(h.PassageIndex);
         }
         return outp;
+    }
+
+    /// The held, visible statute(s) a query names by an instrument phrase ending in Act/Rules/Regulations (optionally
+    /// followed by a year): the longest phrase of up to four words before the keyword that resolves to one scope.
+    HashSet<int> NamedInstrument(string query)
+    {
+        var w = query.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Select(x => x.Trim(',', '.', '?', ';', ':', '(', ')')).ToList();
+        for (int i = 0; i < w.Count; i++)
+        {
+            if (w[i].ToLowerInvariant() is not ("act" or "rules" or "regulations")) continue;
+            int end = i + 1 < w.Count && w[i + 1].Length == 4 && w[i + 1].All(char.IsDigit) ? i + 1 : i;
+            for (int start = Math.Max(0, i - 4); start < i; start++)
+            {
+                var sc = _ix.Resolver.ResolveInstrument(w.GetRange(start, end - start + 1), d => _docHidden(_ix.Docs[d].DocId));
+                if (sc.Kind == Mimamsa.Core.Legal.ScopeKind.Scoped && sc.Docs.Count > 0) return sc.Docs.ToHashSet();
+            }
+        }
+        return new HashSet<int>();
     }
 
     public SearchResult Search(string raw, SearchFilters filters, bool plainAfterConfirmation = false, string? service = null)
