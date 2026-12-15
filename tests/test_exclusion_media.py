@@ -66,3 +66,16 @@ def test_prepare_refuses_a_register_other_than_the_release_pin(tmp_path):
     (rel / "RELEASE.json").write_text(json.dumps({"restricted_material": {"config_sha256": "0" * 64}}))
     code, m = run("prepare", "--register", REG, "--release", rel, "--issued-at", "2026-12-16T00:00:00Z", "--out", tmp_path / "req")
     assert code == 2 and "pinned register" in m["refused"]
+
+
+@pytest.mark.parametrize("seed", [b" " + bytes(range(1, 31)) + b"\n", b"\t" * 32])
+def test_a_raw_key_whose_bytes_are_whitespace_values_signs(tmp_path, seed):
+    # a raw 32-byte key is used exactly as read; only the hex form is whitespace-trimmed
+    run("prepare", "--register", REG, "--issued-at", "2026-12-16T00:00:00Z", "--out", tmp_path / "req")
+    sk = Ed25519PrivateKey.from_private_bytes(seed)
+    pub = sk.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw).hex()
+    (tmp_path / "raw").write_bytes(seed)
+    (tmp_path / "hex").write_bytes(seed.hex().encode() + b"\r\n")
+    for kf in ("raw", "hex"):
+        code, s = run("sign", "--request", tmp_path / "req", "--key-file", tmp_path / kf)
+        assert code == 0 and s["public_key_hex"] == pub, (kf, s)

@@ -72,9 +72,14 @@ def prepare(a):
 def sign(a):
     # Register authority only. The key file holds the raw 32-byte Ed25519 private key (or 64 hex characters).
     from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
-    raw = open(a.key_file, "rb").read().strip()
-    if len(raw) == 64:
-        raw = bytes.fromhex(raw.decode("ascii"))
+    raw = open(a.key_file, "rb").read()
+    if len(raw) != 32:
+        # the textual hex form only: a raw 32-byte key is used exactly as read (its bytes may be whitespace values)
+        text = raw.strip()
+        try:
+            raw = bytes.fromhex(text.decode("ascii")) if len(text) == 64 else raw
+        except (UnicodeDecodeError, ValueError):
+            raise Refused("key file must hold a raw 32-byte Ed25519 private key or its 64-character hex form")
     if len(raw) != 32:
         raise Refused("key file must hold a raw 32-byte Ed25519 private key or its 64-character hex form")
     sk = Ed25519PrivateKey.from_private_bytes(raw)
