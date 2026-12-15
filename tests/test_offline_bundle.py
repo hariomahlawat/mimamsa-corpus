@@ -1,0 +1,140 @@
+"""tools/release/offline_bundle.py: full and update assembly, verification, pinned identities, exclusion scan."""
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+TOOL = Path(__file__).resolve().parents[1] / "tools" / "release" / "offline_bundle.py"
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def tree(root, files):
+    root.mkdir(parents=True, exist_ok=True)
+    lines = []
+    for rel, data in sorted(files.items()):
+        p = root / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(data)
+        lines.append(f"{sha(data)} *{rel}\n")
+    (root / "SHA256SUMS").write_bytes("".join(lines).encode())
+    return sha("".join(lines).encode())
+
+
+def run(*args):
+    p = subprocess.run([sys.executable, "-I", str(TOOL), *map(str, args)], capture_output=True, text=True)
+    return p.returncode, json.loads(p.stdout.strip().splitlines()[-1])
+
+
+@pytest.fixture
+def inputs(tmp_path):
+    app_id = tree(tmp_path / "pkg", {"bin/web/app.dll": b"web-1", "model/m.onnx": b"model"})
+    corp_id = tree(tmp_path / "rel", {"RELEASE.json": b"{}", "text/a.txt": b"a judgment"})
+    (tmp_path / "rel" / "SHA256SUMS.sig").write_bytes(b"sig")
+    (tmp_path / "trust.json").write_bytes(b'{"keys": []}')
+    pre = tmp_path / "pre"
+    (pre / "wheels").mkdir(parents=True)
+    (pre / "wheels" / "x.whl").write_bytes(b"wheel")
+    (pre / "vc.exe").write_bytes(b"vc")
+    wheels_id = sha(f"{sha(b'wheel')}  x.whl\n".encode())
+    (pre / "PREREQUISITES.json").write_text(json.dumps({"items": [
+        {"name": "vc", "file": "vc.exe", "sha256": sha(b"vc"), "version": "14"},
+        {"name": "wheels", "file": "wheels", "sha256": wheels_id, "version": "1"}]}))
+    return tmp_path, app_id, corp_id
+
+
+def spec(tmp, app_id, corp_id, kind="full", base=None, required=("vc", "wheels")):
+    s = {"release": "T1", "kind": kind, "signing": {"class": "DEVELOPMENT"}, "qualification": {"state": "test"}, "restrictions": {},
+         "components": [
+             {"name": "application", "type": "tree", "path": "app", "source": "<T>/pkg", "identity": app_id},
+             {"name": "corpus", "type": "tree", "path": "corpus/release", "source": "<T>/rel", "identity": corp_id,
+              "extra_files": {"SHA256SUMS.sig": sha(b"sig")}},
+             {"name": "trust", "type": "files", "path": "corpus/trust", "files": {"trust_list.json": {"source": "<T>/trust.json", "sha256": sha(b'{"keys": []}')}}},
+             {"name": "prerequisites", "type": "prerequisites", "path": "prerequisites", "source": "<T>/pre",
+              "required": [{"name": n} for n in required]}]}
+    if base:
+        s["base_bundle_json"] = str(base)
+    p = tmp / f"spec-{kind}-{len(os.listdir(tmp))}.json"
+    p.write_text(json.dumps(s))
+    return p
+
+
+def test_full_assemble_and_verify(inputs):
+    tmp, app_id, corp_id = inputs
+    code, o = run("assemble", "--spec", spec(tmp, app_id, corp_id), "--out", tmp / "b", "--root", f"T={tmp}")
+    assert code == 0 and o["status"] == "COMPLETE", o
+    code, v = run("verify", "--bundle", tmp / "b")
+    assert code == 0 and v["ok"] and v["bundle_id"] == o["bundle_id"]
+    meta = json.loads((tmp / "b" / "BUNDLE.json").read_text())
+    assert meta["rebuilt_anything"] is False and meta["applies_to"] is None
+    assert (tmp / "b" / "prerequisites" / "wheels" / "x.whl").read_bytes() == b"wheel"
+    assert not (tmp / "b.staging").exists()
+
+
+def test_verify_detects_tamper_and_unlisted(inputs):
+    tmp, app_id, corp_id = inputs
+    run("assemble", "--spec", spec(tmp, app_id, corp_id), "--out", tmp / "b", "--root", f"T={tmp}")
+    (tmp / "b" / "app" / "model" / "m.onnx").write_bytes(b"modeX")
+    (tmp / "b" / "extra.txt").write_bytes(b"x")
+    code, v = run("verify", "--bundle", tmp / "b")
+    assert code == 1 and "app/model/m.onnx" in v["mismatch"] and "extra.txt" in v["unlisted"] and "application" in v["component_failures"]
+
+
+def test_refuses_identity_mismatch_and_cleans_staging(inputs):
+    tmp, app_id, corp_id = inputs
+    code, o = run("assemble", "--spec", spec(tmp, "0" * 64, corp_id), "--out", tmp / "b", "--root", f"T={tmp}")
+    assert code == 2 and "pinned" in o["refused"]
+    assert not (tmp / "b").exists() and not (tmp / "b.staging").exists()
+
+
+def test_refuses_input_changed_against_own_manifest(inputs):
+    tmp, app_id, corp_id = inputs
+    (tmp / "rel" / "text" / "a.txt").write_bytes(b"changed")
+    code, o = run("assemble", "--spec", spec(tmp, app_id, corp_id), "--out", tmp / "b", "--root", f"T={tmp}")
+    assert code == 2 and "text/a.txt" in o["refused"]
+
+
+@pytest.mark.parametrize("rel,data", [("text/k.txt", b"-----BEGIN OPENSSH PRIVATE KEY-----\nx"), ("secrets/x.json", b"{}"), ("text/db.pw", b"x"),
+                                      ("text/t.txt", b"token hf_" + b"a" * 34)])
+def test_exclusion_scan_refuses(inputs, rel, data):
+    tmp, app_id, corp_id = inputs
+    files = {"RELEASE.json": b"{}", "text/a.txt": b"a judgment", rel: data}
+    corp_id = tree(tmp / "rel", files)
+    code, o = run("assemble", "--spec", spec(tmp, app_id, corp_id), "--out", tmp / "b", "--root", f"T={tmp}")
+    assert code == 2 and "exclusion scan" in o["refused"], o
+
+
+def test_missing_prerequisite_refused_unless_incomplete(inputs):
+    tmp, app_id, corp_id = inputs
+    sp = spec(tmp, app_id, corp_id, required=("vc", "wheels", "postgres"))
+    code, o = run("assemble", "--spec", sp, "--out", tmp / "b", "--root", f"T={tmp}")
+    assert code == 2 and "postgres" in o["refused"]
+    code, o = run("assemble", "--spec", sp, "--out", tmp / "b", "--root", f"T={tmp}", "--allow-incomplete")
+    assert code == 0 and o["status"].startswith("INCOMPLETE") and o["incomplete"] == ["postgres"]
+
+
+def test_update_bundle_carries_only_changes_and_binds_base(inputs):
+    tmp, app_id, corp_id = inputs
+    run("assemble", "--spec", spec(tmp, app_id, corp_id), "--out", tmp / "b1", "--root", f"T={tmp}")
+    base = tmp / "b1" / "BUNDLE.json"
+    corp2 = tree(tmp / "rel", {"RELEASE.json": b'{"v": 2}', "text/a.txt": b"a judgment"})
+    code, o = run("assemble", "--spec", spec(tmp, app_id, corp2, kind="update", base=base), "--out", tmp / "u", "--root", f"T={tmp}")
+    assert code == 0, o
+    meta = json.loads((tmp / "u" / "BUNDLE.json").read_text())
+    assert meta["applies_to"]["bundle_id"] == sha((tmp / "b1" / "SHA256SUMS").read_bytes())
+    changed = {c["name"] for c in meta["components"] if not c.get("unchanged_from_base")}
+    assert changed == {"corpus"}
+    assert not (tmp / "u" / "app").exists() and (tmp / "u" / "corpus" / "release" / "RELEASE.json").exists()
+    assert run("verify", "--bundle", tmp / "u")[1]["ok"]
+
+
+def test_unresolved_placeholder_refused(inputs):
+    tmp, app_id, corp_id = inputs
+    code, o = run("assemble", "--spec", spec(tmp, app_id, corp_id), "--out", tmp / "b")
+    assert code == 2 and "placeholder" in o["refused"]
