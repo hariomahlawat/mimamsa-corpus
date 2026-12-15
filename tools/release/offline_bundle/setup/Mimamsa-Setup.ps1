@@ -328,7 +328,9 @@ function Step-Install {
     $env:PGPASSWORD = Read-Secret 'PostgreSQL administrator (postgres) password'
     try {
         $ownerPw = Role-Pw $Owner
-        $sql = 'DO $m$BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname=''{0}'') THEN CREATE ROLE {0} LOGIN NOSUPERUSER NOCREATEROLE NOCREATEDB PASSWORD ''{1}''; END IF; END$m$;' -f $Owner, (Scram-Verifier $ownerPw)
+        # a role left by an earlier installation (the cluster outlives a clean reinstall) takes the password saved now,
+        # as db-setup does for the roles it creates; attributes are reasserted
+        $sql = 'DO $m$BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname=''{0}'') THEN CREATE ROLE {0} LOGIN NOSUPERUSER NOCREATEROLE NOCREATEDB PASSWORD ''{1}''; ELSE ALTER ROLE {0} LOGIN NOSUPERUSER NOCREATEROLE NOCREATEDB PASSWORD ''{1}''; END IF; END$m$;' -f $Owner, (Scram-Verifier $ownerPw)
         $sql | & (Join-Path $pg 'psql.exe') -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 -q -f - 2>$null | Out-Null
         if ($LASTEXITCODE -ne 0) { throw "creating the owner role failed" }
         $exists = & (Join-Path $pg 'psql.exe') -h 127.0.0.1 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='$DbName'"

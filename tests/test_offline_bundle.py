@@ -151,6 +151,25 @@ def test_update_bundle_carries_only_changes_and_binds_base(inputs):
     assert run("verify", "--bundle", tmp / "u")[1]["ok"]
 
 
+def test_update_with_read_only_unchanged_inputs(inputs):
+    # the accepted package is stored read-only; its unchanged staging copy must still be dropped from an update
+    import stat
+    tmp, app_id, corp_id = inputs
+    run("assemble", "--spec", spec(tmp, app_id, corp_id), "--out", tmp / "b1", "--root", f"T={tmp}")
+    corp2 = tree(tmp / "rel", {"RELEASE.json": b'{"v": 2}', "text/a.txt": b"a judgment"})
+    ro = [p for p in (tmp / "pkg").rglob("*") if p.is_file()]
+    for p in ro:
+        p.chmod(stat.S_IREAD)
+    try:
+        code, o = run("assemble", "--spec", spec(tmp, app_id, corp2, kind="update", base=tmp / "b1" / "BUNDLE.json"),
+                      "--out", tmp / "u", "--root", f"T={tmp}")
+        assert code == 0, o
+        assert not (tmp / "u" / "app").exists() and run("verify", "--bundle", tmp / "u")[1]["ok"]
+    finally:
+        for p in ro:
+            p.chmod(stat.S_IWRITE | stat.S_IREAD)
+
+
 def test_unresolved_placeholder_refused(inputs):
     tmp, app_id, corp_id = inputs
     code, o = run("assemble", "--spec", spec(tmp, app_id, corp_id), "--out", tmp / "b")

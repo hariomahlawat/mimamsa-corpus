@@ -314,7 +314,8 @@ def assemble(o):
             # unchanged = same identity AND same extra files (a re-signed corpus keeps SHA256SUMS but not its .sig)
             if base and c["path"] not in ("", ".") and c.get("update_policy", "if_changed") == "if_changed" \
                     and base_ids.get(c["name"]) == r["identity"] and base_extras.get(c["name"], {}) == r.get("extra_files", {}):
-                shutil.rmtree(os.path.join(stage, c["path"]))
+                if not remove_tree(os.path.join(stage, c["path"])):   # copies of read-only accepted inputs
+                    raise Refused(f"could not remove the unchanged {c['name']} copy from staging")
                 for k in [k for k in file_hashes if k.startswith(c["path"] + "/")]:
                     del file_hashes[k]
                 r = {"name": c["name"], "path": None, "identity": r["identity"], "unchanged_from_base": True}
