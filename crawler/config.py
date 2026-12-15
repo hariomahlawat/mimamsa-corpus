@@ -101,6 +101,15 @@ class Config:
         s = self.source(name)
         return s.get(key, self.defaults[key])
 
+    def requires_https(self, name: str) -> bool:
+        """True if `name` may only be fetched over HTTPS. The global `defaults.require_https` and the
+        per-source `require_https` can each switch it on; a source can never switch the global rule off."""
+        return bool(self.defaults.get("require_https")) or bool(self.source(name).get("require_https"))
+
+    def download_authorised(self, name: str) -> bool:
+        """False when the source is marked `download_authorised: false` (prepared configuration only)."""
+        return self.source(name).get("download_authorised", True) is not False
+
     def is_url_allowed(self, name: str, url: str) -> tuple[bool, str]:
         """Allow-list check. Returns (allowed, reason)."""
         parts = urlsplit(url)
@@ -111,6 +120,8 @@ class Config:
             return False, "no host"
         if self.is_blocked_host(host):
             return False, f"host {host} is on blocked_hosts"
+        if parts.scheme != "https" and self.requires_https(name):
+            return False, f"{name} requires HTTPS (require_https: true); refused {parts.scheme}:// URL"
         if host not in self.allowed_hosts(name):
             return False, f"host {host} not in allowed_hosts for {name}"
         return True, "ok"
@@ -161,6 +172,22 @@ def load_config(path: Path | str = DEFAULT_CONFIG) -> Config:
     return Config(raw=raw, path=path)
 
 
+_HEX = {"expected_sha256": 64, "expected_served_sha256": 64, "expected_md5": 32}
+
+
+def pin_format_problems(doc: dict[str, Any]) -> list[str]:
+    """Malformed integrity pins on a `documents` entry (a pin that cannot be checked must not pass silently)."""
+    out = []
+    for key, n in _HEX.items():
+        v = doc.get(key)
+        if v is not None and not re.fullmatch(rf"[0-9a-fA-F]{{{n}}}", str(v)):
+            out.append(f"{key} must be {n} hex characters")
+    v = doc.get("expected_bytes")
+    if v is not None and (isinstance(v, bool) or not isinstance(v, int) or v <= 0):
+        out.append("expected_bytes must be a positive integer")
+    return out
+
+
 def _iter_urls(src: dict[str, Any]):
     for key in ("seeds", "benches"):
         for item in src.get(key, []) or []:
@@ -206,6 +233,12 @@ def check_config(cfg: Config) -> ConfigReport:
         where = f"sources.{name}"
         if not isinstance(src.get("phase"), int):
             r.errors.append(f"{where}.phase must be an integer")
+        for flag in ("require_https", "download_authorised"):
+            if flag in src and not isinstance(src[flag], bool):
+                r.errors.append(f"{where}.{flag} must be true or false")
+        for i, doc in enumerate(src.get("documents") or []):
+            for why in pin_format_problems(doc):
+                r.errors.append(f"{where}.documents[{i}] ({doc.get('doc_id', '?')}): {why}")
         hosts = cfg.allowed_hosts(name)
         if src.get("enabled") and not hosts:
             r.errors.append(f"{where} is enabled but has no allowed_hosts")
