@@ -1,0 +1,39 @@
+{
+ "allow": [
+  {
+   "path": ".github/workflows/app-ci.yml",
+   "rule": "connection-string password",
+   "reason": "CI-only disposable PostgreSQL service container on 127.0.0.1 inside the runner; not a credential for any real database"
+  },
+  {
+   "path": ".github/workflows/app-windows-poc.yml",
+   "rule": "connection-string password",
+   "reason": "CI-only disposable PostgreSQL service container on 127.0.0.1 inside the runner; not a credential for any real database"
+  },
+  {
+   "path": ".github/workflows/c16-s3c-install.yml",
+   "rule": "connection-string password",
+   "reason": "CI-only disposable PostgreSQL service container on 127.0.0.1 inside the runner; not a credential for any real database"
+  },
+  {
+   "path": "tests/test_check_sensitive_files.py",
+   "rule": "private key",
+   "reason": "test fixture: a synthetic, non-functional sample that the test feeds to the scanner to prove it is refused"
+  },
+  {
+   "path": "tests/test_check_sensitive_files.py",
+   "rule": "connection-string password",
+   "reason": "test fixture: a synthetic, non-functional sample that the test feeds to the scanner to prove it is refused"
+  },
+  {
+   "path": "tests/test_offline_bundle.py",
+   "rule": "private key",
+   "reason": "test fixture: a synthetic, non-functional sample that the test feeds to the scanner to prove it is refused"
+  },
+  {
+   "path": "tests/test_offline_bundle.py",
+   "rule": "connection-string password",
+   "reason": "test fixture: a synthetic, non-functional sample that the test feeds to the scanner to prove it is refused"
+  }
+ ]
+}
