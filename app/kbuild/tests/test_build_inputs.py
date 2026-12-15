@@ -95,6 +95,11 @@ def make_copy(dst: Path) -> Path:
     for rel in _local_input_paths():
         (dst / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(REPO / rel, dst / rel)
+    # files MSBuild imports implicitly from the projects' ancestor folders (Directory.Build.*, global.json, ...)
+    for e in build_inputs.code_inventory(REPO):
+        if e["name"].startswith("msbuild_implicit:") and not (dst / e["path"]).exists():
+            (dst / e["path"]).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(REPO / e["path"], dst / e["path"])
     return dst
 
 

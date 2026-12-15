@@ -1,0 +1,23 @@
+<Project>
+  <!-- HK-2 (R1.1): reproducible builds for every project under app/b1.
+       - Deterministic compiler output (the SDK default, made explicit).
+       - ContinuousIntegrationBuild on CI or for a release build (MIMAMSA_RELEASE_BUILD=true): source paths in PDBs and
+         embedded strings are normalised, so the build output does not depend on the checkout folder.
+       - PathMap maps compiler paths for local builds too, but a plain local build still records its checkout folder
+         through SourceLink. Byte-identical output across folders needs CI or MIMAMSA_RELEASE_BUILD=true.
+       - Release builds embed the PDB in the assembly, so the output does not record the build output folder either.
+       - NuGet lock files (packages.lock.json) record the exact resolved dependency graph and are committed. Locked mode
+         is not enforced: `dotnet publish -r win-x64` restores runtime packs that the RID-less lock files do not list.
+       Test projects (under tests/) keep their real source paths: tests find repository files from their own source
+       location ([CallerFilePath]), and test assemblies are not shipped. -->
+  <PropertyGroup>
+    <MimamsaPathNormalised Condition="!$(MSBuildProjectFullPath.Replace('\','/').Contains('/tests/'))">true</MimamsaPathNormalised>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(MimamsaPathNormalised)' == 'true' and ('$(GITHUB_ACTIONS)' == 'true' or '$(MIMAMSA_RELEASE_BUILD)' == 'true')">true</ContinuousIntegrationBuild>
+    <PathMap Condition="'$(MimamsaPathNormalised)' == 'true'">$(MSBuildThisFileDirectory)=/_/app/b1/</PathMap>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+</Project>

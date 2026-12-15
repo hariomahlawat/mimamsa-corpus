@@ -49,6 +49,10 @@ APP_GROUPS = [
                        "Mimamsa.Activation/Mimamsa.Activation.csproj", "Mimamsa.Activation/Program.cs",
                        "Mimamsa.Core/Mimamsa.Core.csproj", "Mimamsa.Hybrid/Mimamsa.Hybrid.csproj")),
     bi.Group("app:b1_solution", "app/b1/Mimamsa.B1.slnx", "solution built before publish (offline kit)", kind="file"),
+    # HK-2 (R1.1): files MSBuild imports implicitly; they set deterministic output, path mapping, lock files and the SDK
+    bi.Group("app:msbuild_props", "app/b1/Directory.Build.props", "MSBuild properties for every app/b1 project (HK-2)", kind="file"),
+    bi.Group("app:msbuild_targets", "app/b1/Directory.Build.targets", "MSBuild targets for every app/b1 project (HK-2)", kind="file"),
+    bi.Group("app:sdk_pin", "global.json", ".NET SDK pin (HK-2)", kind="file"),
     bi.Group("app:web_tooling", "app/b1/web",
              "UI asset tooling: gen_tokens.py (writes wwwroot/assets/tokens.css), vendor.mjs and the npm pins "
              "(package.json, package-lock.json) that produce wwwroot/vendor",
@@ -77,6 +81,9 @@ BOUNDARY = [
     ("app/b1/src/Mimamsa.Activation/", "both",
      "activation tool: not executed by kbuild; kept in the corpus inventory under the same earlier directive"),
     ("app/b1/Mimamsa.B1.slnx", "app_only", "solution file: kbuild builds KBuildAccel/KBuildVerify projects directly"),
+    ("app/b1/Directory.Build.props", "both", "imported implicitly by every app/b1 project, the kbuild ones included (HK-2)"),
+    ("app/b1/Directory.Build.targets", "both", "imported implicitly by every app/b1 project, the kbuild ones included (HK-2)"),
+    ("global.json", "both", "SDK pin read by every dotnet invocation in the repository (HK-2)"),
     ("app/b1/web/", "app_only", "UI asset tooling and npm pins: no build stage reads them"),
     ("app/design/", "app_only", "design sources of UI assets: no build stage reads them"),
     ("app/installer/", "app_only", "installer scripts: no build stage reads them"),
