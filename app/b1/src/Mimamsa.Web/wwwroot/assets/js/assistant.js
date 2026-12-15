@@ -55,7 +55,9 @@ function render(out, r, nav) {
   }
   if (!r.evidence?.length) return;
   const rel = r.evidence.filter((e) => e.role === "relevant"), con = r.evidence.filter((e) => e.role === "contrary");
-  const badges = (e) => [e.text_quality_flagged ? h("span.chip.chip-gated", { title: "OCR or low-confidence text: check the original page" }, "Text quality: check original") : null,
+  const badges = (e) => [e.kind === "discovery" ? h("span.chip.chip-warning", { title: "Completeness of this document is not established: exact text of the held copy, but not a quotation. Check the original before relying on it." }, "Discovery only, not a quotation")
+      : h("span.chip", { title: "Issued by the claim verifier as an exact quotation of the served page" }, "Quotation"),
+    e.text_quality_flagged ? h("span.chip.chip-gated", { title: "OCR or low-confidence text: check the original page" }, "Text quality: check original") : null,
     e.starts_mid_sentence || e.ends_mid_sentence ? h("span.chip", { title: "The excerpt begins or ends mid-sentence" }, "Partial sentence") : null].filter(Boolean);
   const block = (title, list) => h("section.ask-evidence", h("h2", title), ...list.map((e) => h("article.ask-passage", { id: "ask-" + e.ref },
     h("header", h("strong", `[${e.ref}] `), h("a", { href: passageLink(e), onclick: (ev) => { ev.preventDefault(); nav.go(passageLink(e)); } }, e.title),

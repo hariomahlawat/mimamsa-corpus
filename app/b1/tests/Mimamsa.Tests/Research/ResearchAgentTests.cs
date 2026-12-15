@@ -37,7 +37,7 @@ public class ResearchAgentTests
 
     static AgentDoc Doc(string id, string sha) => new(id, sha, "Synthetic " + id, "judgment", null);
 
-    static ResearchAgent Agent(ILocalModel? m, AgentOptions? o = null, bool cServable = true, bool noHits = false)
+    static ResearchAgent Agent(ILocalModel? m, AgentOptions? o = null, bool cServable = true, bool noHits = false, bool discoveryA = false, IClaimEvidenceSource? discoverySrc = null)
     {
         var passages = new[]
         {
@@ -45,9 +45,10 @@ public class ResearchAgentTests
             new Passage("syn-b", "p1", 1, 0, PageB.Length, null, PageB),
             new Passage("syn-c", "p1", 1, 0, PageC.Length, null, PageC),
         };
-        var docs = new Dictionary<string, AgentDoc> { ["syn-a"] = Doc("syn-a", ShaA), ["syn-b"] = Doc("syn-b", ShaB), ["syn-c"] = Doc("syn-c", ShaC) };
+        var docs = new Dictionary<string, AgentDoc> { ["syn-a"] = discoveryA ? Doc("syn-a", ShaA) with { Quotable = false, DiscoveryAllowed = true } : Doc("syn-a", ShaA),
+                                                       ["syn-b"] = Doc("syn-b", ShaB), ["syn-c"] = Doc("syn-c", ShaC) };
         return new ResearchAgent((q, k) => noHits ? [] : passages.Take(k).ToList(), d => docs.GetValueOrDefault(d),
-            new ClaimVerifier(new Src(cServable), new IssuedPackRegistry()), m, o);
+            new ClaimVerifier(new Src(cServable), new IssuedPackRegistry()), m, o, discoverySrc ?? (discoveryA ? new Src(cServable) : null));
     }
 
     static RequestContext Ctx => new("resp-1", "user-1", "sess-1", OutputClass.ORIGINAL_SOURCE_RESEARCH);
@@ -197,5 +198,35 @@ public class ResearchAgentTests
         Assert.Equal("search_rank", a.SelectedBy);
         Assert.Contains(a.Disclosures, d => d.StartsWith("No contrary-authority assessment was made", StringComparison.Ordinal));
         Assert.DoesNotContain(a.Disclosures, d => d.Contains("identified no contrary"));
+    }
+
+    sealed class ChangedSrc : IClaimEvidenceSource
+    {
+        public SourcePage? Page(string d, string c, int p) => d == "syn-a" ? new SourcePage("syn-a", ShaA, 1, "Changed text entirely, nothing matches any more here.", true, false, "Synthetic A") : null;
+    }
+
+    [Fact]
+    public void A_discovery_only_document_yields_a_labelled_discovery_excerpt_never_a_quotation()
+    {
+        var a = Agent(null, discoveryA: true).Ask(Ctx, Q);
+        var ea = Assert.Single(a.Evidence, e => e.DocId == "syn-a");
+        Assert.Equal(EvidenceKind.DISCOVERY, ea.Kind);
+        Assert.Equal(PageA[ea.Start..ea.End], ea.Text);
+        Assert.All(a.Evidence.Where(e => e.DocId != "syn-a"), e => Assert.Equal(EvidenceKind.QUOTATION, e.Kind));
+        Assert.Contains(a.Disclosures, d => d.Contains("discovery only") && d.Contains("not quotations"));
+        // and it is never put into the issued pack as a quotation
+        Assert.True(a.QuotationsProposed >= 1);
+    }
+
+    [Fact]
+    public void A_discovery_excerpt_whose_page_no_longer_matches_is_not_shown_and_none_appear_without_a_source()
+    {
+        var a = Agent(null, discoveryA: true, discoverySrc: new ChangedSrc()).Ask(Ctx, Q);
+        Assert.DoesNotContain(a.Evidence, e => e.DocId == "syn-a");
+        Assert.False(ResearchAgent.DiscoveryTextMatches(new ChangedSrc(), "syn-a", ShaA, 1, 0, 10, PageA[..10]));
+        var b = new ResearchAgent((q, k) => [new Passage("syn-a", "p1", 1, 0, PageA.Length, null, PageA)],
+            d => d == "syn-a" ? Doc("syn-a", ShaA) with { Quotable = false, DiscoveryAllowed = true } : null,
+            new ClaimVerifier(new Src(true), new IssuedPackRegistry()), null).Ask(Ctx, Q);   // no discovery source supplied
+        Assert.True(b.Abstained);
     }
 }

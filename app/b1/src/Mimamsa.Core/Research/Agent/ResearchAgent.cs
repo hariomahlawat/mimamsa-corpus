@@ -42,11 +42,17 @@ public sealed record AgentOptions
 
 public enum EvidenceRole { RELEVANT, CONTRARY }
 
+/// Kind: QUOTATION = issued by the claim verifier (quotable copy); DISCOVERY = exact text of the current served page of a
+/// copy whose completeness is not established (discovery only, as search shows it): never issued or described as a quotation.
+public enum EvidenceKind { QUOTATION, DISCOVERY }
+
 public sealed record EvidenceItem(string Ref, string DocId, string CopySha256, string Title, int Page, int Start, int End, string Text,
-                                  EvidenceRole Role, string? DocType, string? IssueDate);
+                                  EvidenceRole Role, string? DocType, string? IssueDate, EvidenceKind Kind = EvidenceKind.QUOTATION);
 
 /// The document facts the agent needs (the web layer maps them from the served DocumentRecord).
-public sealed record AgentDoc(string DocId, string CopySha, string? Title, string? DocType, string? IssueDate);
+/// Quotable: the app's single quotation gate. DiscoveryAllowed: not quotable only because completeness is not established
+/// (no other refusal), so search shows it as discovery text and the agent may show labelled discovery excerpts.
+public sealed record AgentDoc(string DocId, string CopySha, string? Title, string? DocType, string? IssueDate, bool Quotable = true, bool DiscoveryAllowed = false);
 
 public sealed record SynthesisSentence(string Text, IReadOnlyList<string> Cites);
 
@@ -78,11 +84,25 @@ public sealed partial class ResearchAgent
     readonly ClaimVerifier _verifier;
     readonly ILocalModel? _model;
     readonly AgentOptions _o;
+    readonly IClaimEvidenceSource? _discovery;
 
-    /// retrieve(query, k): the app's own search, already restricted to what this request may see.
+    /// retrieve(query, k): the app's own search, already restricted to what this request may see. discoverySource: the
+    /// served-page source used to text-match discovery excerpts (null = discovery excerpts are never shown).
     public ResearchAgent(Func<string, int, IReadOnlyList<Passage>> retrieve, Func<string, AgentDoc?> doc, ClaimVerifier verifier,
-                         ILocalModel? model, AgentOptions? options = null)
-    { _retrieve = retrieve; _doc = doc; _verifier = verifier; _model = model; _o = options ?? new(); }
+                         ILocalModel? model, AgentOptions? options = null, IClaimEvidenceSource? discoverySource = null)
+    { _retrieve = retrieve; _doc = doc; _verifier = verifier; _model = model; _o = options ?? new(); _discovery = discoverySource; }
+
+    /// Discovery excerpt check (and delivery-time re-check): the current served page of that exact copy is servable and
+    /// holds exactly this text at these offsets.
+    public static bool DiscoveryTextMatches(IClaimEvidenceSource src, string docId, string sha, int page, int start, int end, string text)
+    {
+        try
+        {
+            var sp = src.Page(docId, sha, page);
+            return sp is not null && sp.Servable && sp.CopySha256 == sha && start >= 0 && end <= sp.Text.Length && start < end && sp.Text[start..end] == text;
+        }
+        catch (Exception) { return false; }
+    }
 
     public ResearchAnswer Ask(RequestContext ctx, string question, CancellationToken ct = default)
     {
@@ -114,16 +134,22 @@ public sealed partial class ResearchAgent
         // 5. propose verbatim quotations (deterministic sentence choice) and verify them (v0, unchanged)
         var terms = Terms(question + " " + string.Join(" ", queries));
         var units = new List<ProposedUnit>(); var proposals = new List<(string id, Passage p, EvidenceRole role, int s, int e)>();
+        var discovery = new List<(Passage p, EvidenceRole role, int s, int e, AgentDoc d)>();
         foreach (var (p, role) in selected.Take(_o.MaxEvidence))
         {
             var (s, e, hits) = BestSpanScored(p.Text, terms, _o.MaxQuoteChars);
             if (e - s < 20 || hits < 1) continue;   // review M4: a quotation must share at least one term with the question
             var d = _doc(p.DocId); if (d is null) continue;
+            if (!d.Quotable)
+            {
+                if (d.DiscoveryAllowed && _discovery is not null) discovery.Add((p, role, p.CharStart + s, p.CharStart + e, d));
+                continue;
+            }
             var id = "q" + units.Count;
             units.Add(new ProposedUnit(id, UnitKind.SOURCE_QUOTATION, p.Text[s..e], new QuoteAnchor(p.DocId, d.CopySha, p.Page, p.CharStart + s, p.CharStart + e)));
             proposals.Add((id, p, role, p.CharStart + s, p.CharStart + e));
         }
-        var outcome = _verifier.Verify(ctx, units);
+        var outcome = units.Count > 0 ? _verifier.Verify(ctx, units) : new VerificationOutcome([], null, null, null);
         var ok = outcome.Units.Where(u => u.Verdict == UnitVerdict.ACCEPTED).Select(u => u.Id).ToHashSet(StringComparer.Ordinal);
         var evidence = new List<EvidenceItem>();
         foreach (var pr in proposals.Where(x => ok.Contains(x.id)))
@@ -132,10 +158,19 @@ public sealed partial class ResearchAgent
             evidence.Add(new EvidenceItem("E" + (evidence.Count + 1), d.DocId, d.CopySha, d.Title ?? d.DocId, pr.p.Page, pr.s, pr.e,
                 units.First(u => u.Id == pr.id).Text, pr.role, d.DocType, d.IssueDate));
         }
+        int discoveryRejected = 0;
+        foreach (var (p, role, s0, e0, d) in discovery)
+        {
+            var text = p.Text[(s0 - p.CharStart)..(e0 - p.CharStart)];
+            if (!DiscoveryTextMatches(_discovery!, d.DocId, d.CopySha, p.Page, s0, e0, text)) { discoveryRejected++; continue; }
+            evidence.Add(new EvidenceItem("E" + (evidence.Count + 1), d.DocId, d.CopySha, d.Title ?? d.DocId, p.Page, s0, e0, text, role, d.DocType, d.IssueDate, EvidenceKind.DISCOVERY));
+        }
+        if (evidence.Any(x => x.Kind == EvidenceKind.DISCOVERY))
+            disclosures.Add("Passages marked \"discovery only\" come from documents whose completeness has not been established. They are the exact text of the held copy, but they are not quotations: check the original document before relying on or citing them.");
         t["verify"] = sw.ElapsedMilliseconds; sw.Restart();
         if (evidence.Count == 0)
-            return Abstain(question, queries, plannedBy, cand.Count, "Candidate passages were found, but none could be verified as an exact quotation from a servable source.", t, disclosures,
-                units.Count, units.Count);
+            return Abstain(question, queries, plannedBy, cand.Count, "Candidate passages were found, but none could be shown: none matched the question closely enough or could be text-matched to a servable source.", t, disclosures,
+                units.Count + discovery.Count, units.Count + discoveryRejected);
         if (_selectedBy != "model")
             disclosures.Add("No contrary-authority assessment was made for this answer (passages are in search-rank order). Contrary or limiting authority may exist.");
         else if (!evidence.Any(e => e.Role == EvidenceRole.CONTRARY))
@@ -147,8 +182,8 @@ public sealed partial class ResearchAgent
         var (synth, dropped, state) = Synthesise(question, evidence, ct, disclosures);
         t["synthesis"] = sw.ElapsedMilliseconds;
 
-        disclosures.Add("Research aid only: passages are verbatim quotations from held sources, not legal advice; currency, amendments, applicability and later treatment are not checked.");
-        return new ResearchAnswer(question, queries, plannedBy, evidence, cand.Count, units.Count, units.Count - evidence.Count,
+        disclosures.Add("Research aid only, not legal advice: passages are exact text from held sources; currency, amendments, applicability and later treatment are not checked.");
+        return new ResearchAnswer(question, queries, plannedBy, evidence, cand.Count, units.Count + discovery.Count, units.Count + discovery.Count - evidence.Count,
             outcome.PackReference, outcome.IssuedSha256, synth, dropped, state, false, disclosures, _model?.ModelId, t, _selectedBy);
     }
 
@@ -239,6 +274,7 @@ public sealed partial class ResearchAgent
     {
         if (!_o.SynthesisEnabled) return ([], 0, "OFF");
         if (_model is null) return ([], 0, "NO_MODEL");
+        ev = ev.Where(x => x.Kind == EvidenceKind.QUOTATION).ToList();   // an AI reading never rests on discovery-only text
         if (ev.Count < _o.MinVerifiedForSynthesis)
         { disc.Add("Too few verified passages for an AI reading; read the passages directly."); return ([], 0, "ABSTAINED"); }
         var sb = new StringBuilder("Question: ").Append(Neutralise(question)).Append("\n\n");

@@ -54,19 +54,31 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
         var ix = SearchIndex.Open(g, Path.Combine(work, "search-index"), new SearchIndexOptions(), s => log.WriteLine(s));
         var search = new SearchService(ix, d => elig.Visible(d) is null);
         log.WriteLine($"corpus loaded in {sw.ElapsedMilliseconds} ms: {ix.Docs.Count} documents, {ix.Passages.Count} passages"); sw.Restart();
+        {
+            var ds = ix.Docs;
+            log.WriteLine($"quotation gate over {ds.Count} indexed docs: QuotingPermitted {ds.Count(d => d.QuotingPermitted)}; " +
+                $"DerivativeQuotingPermitted {ds.Count(d => d.DerivativeQuotingPermitted)}; DiscoveryOnly {ds.Count(d => d.DiscoveryOnly)}; " +
+                $"SourceIncomplete {ds.Count(d => d.SourceIncomplete)}; CompletenessEstablished {ds.Count(d => d.CompletenessEstablished)}; " +
+                $"DerivativeBound {ds.Count(d => d.DerivativeBound)}; QuotePermissionConflict {ds.Count(d => d.QuotePermissionConflict)}; AccessMarking {ds.Count(d => d.AccessMarking is not null)}");
+            foreach (var grp in ds.GroupBy(d => (d.DocType, d.QuotingPermitted)).OrderBy(x => x.Key.DocType)) log.WriteLine($"  {grp.Key.DocType} quotable={grp.Key.QuotingPermitted}: {grp.Count()}");
+            foreach (var grp in ds.GroupBy(d => d.Completeness ?? "(null)").OrderByDescending(x => x.Count()).Take(8)) log.WriteLine($"  completeness {grp.Key}: {grp.Count()}");
+            if (Environment.GetEnvironmentVariable("MIMAMSA_M1_COUNTS_ONLY") == "1") return;
+        }
         using var model = string.IsNullOrEmpty(llm) ? null : new OnnxGenAiModel(llm);
         log.WriteLine($"model {(model is null ? "none" : model.ModelId)} in {sw.ElapsedMilliseconds} ms");
 
         IReadOnlyList<Passage> Retrieve(string q, int k)
         {
             var res = search.Search(q, new SearchFilters(), plainAfterConfirmation: true);
-            return res.Hits.Where(h => ix.Docs[ix.DocOf(h.PassageIndex)] is var d && d.QuotingPermitted && d.AccessMarking is null)
+            return res.Hits.Where(h => ix.Docs[ix.DocOf(h.PassageIndex)] is var d && ((d.QuotingPermitted && d.AccessMarking is null) || Mimamsa.Web.Api.AgentDiscoveryAllowed(d)))
                            .Take(k).Select(h => ix.Passages[h.PassageIndex]).ToList();   // as the web layer (review B1)
         }
-        AgentDoc? Doc(string id) => elig.Visible(id) is { } d && d.QuotingPermitted && d.AccessMarking is null ? new AgentDoc(d.DocId, d.CopySha, d.Title, d.DocType, d.IssueDate) : null;
+        AgentDoc? Doc(string id) => elig.Visible(id) is { } d && ((d.QuotingPermitted && d.AccessMarking is null) || Mimamsa.Web.Api.AgentDiscoveryAllowed(d))
+            ? new AgentDoc(d.DocId, d.CopySha, d.Title, d.DocType, d.IssueDate, d.QuotingPermitted && d.AccessMarking is null, Mimamsa.Web.Api.AgentDiscoveryAllowed(d)) : null;
         var registry = new IssuedPackRegistry();
-        var agent = new ResearchAgent(Retrieve, Doc, new ClaimVerifier(new Src(g, elig), registry), model,
-                                      new AgentOptions { SynthesisEnabled = Environment.GetEnvironmentVariable("MIMAMSA_M1_SYNTHESIS") == "1" });
+        var src = new Src(g, elig);
+        var agent = new ResearchAgent(Retrieve, Doc, new ClaimVerifier(src, registry), model,
+                                      new AgentOptions { SynthesisEnabled = Environment.GetEnvironmentVariable("MIMAMSA_M1_SYNTHESIS") == "1" }, src);
         var results = new List<object>();
         int i = 0;
         foreach (var q in Questions)
@@ -82,7 +94,7 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
             }
             if (a.Abstained) Assert.Empty(a.Evidence);
             results.Add(new { q, ms, a.Queries, a.PlannedBy, a.SelectedBy, a.Abstained, a.SynthesisState, a.Synthesis, a.SynthesisDropped,
-                              evidence = a.Evidence.Select(e => new { e.Ref, e.DocId, e.Title, e.Page, e.Role, e.DocType, e.IssueDate, e.Text }),
+                              evidence = a.Evidence.Select(e => new { e.Ref, e.Kind, e.DocId, e.Title, e.Page, e.Role, e.DocType, e.IssueDate, e.Text }),
                               a.CandidatesConsidered, a.QuotationsRejected, a.Disclosures, a.TimingsMs });
             i++;
         }

@@ -67,6 +67,12 @@ sealed class ServedEvidenceSource(AppServices s, HttpContext ctx) : IClaimEviden
 
 public static partial class Api
 {
+    /// Not quotable ONLY because completeness is not established (no derivative, identity, binding, source-incompleteness
+    /// or marking refusal): search shows such text as discovery only, and the agent may show it the same way.
+    internal static bool AgentDiscoveryAllowed(Mimamsa.Core.Generation.DocumentRecord d) =>
+        !d.QuotingPermitted && d.DiscoveryOnly && !d.SourceIncomplete && d.DerivativeQuotingPermitted && !d.QuotePermissionConflict
+        && d.DerivativeBound && d.AccessMarking is null;
+
     static void MapAgent(WebApplication app, ResearchAgentHost host)
     {
         app.MapGet("/api/research/agent/status", async (HttpContext ctx, AppServices s) =>
@@ -93,15 +99,16 @@ public static partial class Api
                     if (outp.Count >= k) break;
                     var d = ix.Docs[ix.DocOf(h.PassageIndex)];
                     if (s.BoundaryExcluded(ctx, d.DocId, d.CopySha)) continue;
-                    if (!d.QuotingPermitted || d.AccessMarking is not null) { notQuotable.Add(d.DocId); continue; }   // review B1
+                    if (!(d.QuotingPermitted && d.AccessMarking is null) && !AgentDiscoveryAllowed(d)) { notQuotable.Add(d.DocId); continue; }   // review B1
                     outp.Add(ix.Passages[h.PassageIndex]);
                 }
                 return outp;
             }
-            AgentDoc? Doc(string id) => s.VisibleDocument(id) is { } d && d.QuotingPermitted && d.AccessMarking is null && !s.BoundaryExcluded(ctx, d.DocId, d.CopySha)
-                ? new AgentDoc(d.DocId, d.CopySha, d.Title, d.DocType, d.IssueDate) : null;
-            var verifier = new ClaimVerifier(new ServedEvidenceSource(s, ctx), host.Registry);
-            var agent = new ResearchAgent(Retrieve, Doc, verifier, host.Model, new AgentOptions { SynthesisEnabled = host.SynthesisEnabled });
+            AgentDoc? Doc(string id) => s.VisibleDocument(id) is { } d && ((d.QuotingPermitted && d.AccessMarking is null) || AgentDiscoveryAllowed(d)) && !s.BoundaryExcluded(ctx, d.DocId, d.CopySha)
+                ? new AgentDoc(d.DocId, d.CopySha, d.Title, d.DocType, d.IssueDate, d.QuotingPermitted && d.AccessMarking is null, AgentDiscoveryAllowed(d)) : null;
+            var served = new ServedEvidenceSource(s, ctx);
+            var verifier = new ClaimVerifier(served, host.Registry);
+            var agent = new ResearchAgent(Retrieve, Doc, verifier, host.Model, new AgentOptions { SynthesisEnabled = host.SynthesisEnabled }, served);
             var rc = new RequestContext("r-" + Guid.NewGuid().ToString("N")[..20], p!.UserId, p.SessionId, OutputClass.ORIGINAL_SOURCE_RESEARCH);
             ResearchAnswer? ans;
             try { ans = await host.RunExclusive(() => agent.Ask(rc, q, ctx.RequestAborted), TimeSpan.FromSeconds(90), ctx.RequestAborted); }
@@ -112,7 +119,15 @@ public static partial class Api
             var disclosures = ans.Disclosures.ToList();
             var evidence = ans.Evidence.ToList(); var synthesis = ans.Synthesis; var abstained = ans.Abstained; var synthState = ans.SynthesisState;
             var flags = new Dictionary<string, (bool q, bool sm, bool em)>(StringComparer.Ordinal);
-            if (ans.PackReference is not null)
+            // discovery excerpts: the same delivery-time re-check against the current served page
+            bool discoveryOk = evidence.Where(e => e.Kind == EvidenceKind.DISCOVERY)
+                .All(e => ResearchAgent.DiscoveryTextMatches(served, e.DocId, e.CopySha256, e.Page, e.Start, e.End, e.Text));
+            if (!discoveryOk)
+            {
+                evidence.Clear(); synthesis = []; abstained = true; synthState = "WITHHELD";
+                disclosures.Insert(0, "The sources changed while this answer was being prepared (for example a document was withdrawn), so nothing is shown. Ask again.");
+            }
+            else if (ans.PackReference is not null)
             {
                 var dd = verifier.Deliver(ans.PackReference, p.UserId, p.SessionId, ans.PackSha256 ?? "");
                 if (!dd.Allowed)
@@ -133,7 +148,7 @@ public static partial class Api
                 }
             }
             if (notQuotable.Count > 0)
-                disclosures.Add($"{notQuotable.Count} matching document(s) cannot be quoted here (for example OCR-derived or marked text); open them from search to read the source.");
+                disclosures.Add($"{notQuotable.Count} matching document(s) were not used because their text may not be quoted or excerpted here (for example OCR-derived, incomplete at source or marked); open them from search to read the source.");
             await s.Identity.AuditAsync(p.UserId, "research_ask", rc.ResponseId, $"evidence {evidence.Count} synthesis {synthState}");
             return Json(new
             {
@@ -143,7 +158,7 @@ public static partial class Api
                 evidence = evidence.Select(e => new
                 {
                     @ref = e.Ref, doc_id = e.DocId, copy_sha256 = e.CopySha256, title = e.Title, page = e.Page, start = e.Start, end = e.End,
-                    text = e.Text, role = e.Role.ToString().ToLowerInvariant(), doc_type = e.DocType, issue_date = e.IssueDate,
+                    text = e.Text, role = e.Role.ToString().ToLowerInvariant(), kind = e.Kind.ToString().ToLowerInvariant(), doc_type = e.DocType, issue_date = e.IssueDate,
                     link = $"/d/{Uri.EscapeDataString(e.DocId)}?p={e.Page}&copy={e.CopySha256[..12]}",
                     text_quality_flagged = flags.TryGetValue(e.Ref, out var f) && f.q, starts_mid_sentence = f.sm, ends_mid_sentence = f.em,
                 }),
