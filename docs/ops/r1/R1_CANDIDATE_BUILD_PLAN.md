@@ -11,7 +11,8 @@ rebuild for each increment:
 |---|---|
 | Spec | `app/kbuild/specs/mkr2g-0be2b74d.spec.json` (release_sequence 6, DEVELOPMENT, release `R16-mkr2g-0be2b74d-20261215-fd8e06b2`) |
 | Fetch plan | `mkr2e-0be2b74d.fetch.json` (unchanged: 5,471 selected, pin `2a9eeef4`) |
-| Completeness register v3 | `config/completeness_register.json`, pin `fd8e06b2…`, 2,247 entries |
+| Completeness register v3.1 | `config/completeness_register.json`, pin `f12a1bf5…`, 2,159 entries (v3's 2,247 less 88 isolated) |
+| Held copies v2 | `config/held_copies.json`, pin `815f487e…`: the 23 damaged copies + 106 general-law judgments isolated by owner decision 2026-12-15 ("Isolate them"; Fable item review 3cc4c36b; reason `HELD_NOT_MILITARY_LAW_ITEM_REVIEWED`) |
 | Evidence | `config/completeness_evidence.jsonl` (`completeness_evidence` rows copied verbatim; one per entry) |
 | R11 | `mimamsa_kbuild.text_layer` (commit `cf4ba262`): every page of every listed copy must be native text |
 
@@ -42,7 +43,8 @@ Army Rules 1954 (PARTIAL_EXTRACT, pending decision PD-R1-EXTRACT-QUOTING), anyth
 3. Build: `c16_mkr1_run.py --name mkr2g --spec ...mkr2g... --fetch-plan ...mkr2e... --out-root C:\Mimamsa-Build\v3r2_mkr2g
    --hf-cache C:\Mimamsa-Build\v3mkr2\cache --dev-key <dev key> --evidence <SCRATCH>\mkr2g\evidence`. About 95 min.
 4. Post-build acceptance (from the build's own reports, no new test programme):
-   - S2 `completeness_register.applied` + `not_applied` = 2,247; every `not_applied` has a reason; expected R11 refusals exactly the 2 J&K copies above;
+   - S2 `held` lists 129 copies (23 + the 106 isolated, each with its reason), `held_register.not_matched` = [];
+   - S2 `completeness_register.applied` + `not_applied` = 2,159; every `not_applied` has a reason; expected R11 refusals exactly the 2 J&K copies above;
    - `completeness_register_text_layer` lists exactly the R11 refusals;
    - documents.jsonl: `COMPLETE` count = applied; every other record byte-identical to mkr2e;
    - S9 PASS.

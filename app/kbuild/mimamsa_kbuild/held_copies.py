@@ -31,8 +31,9 @@ TOOL = "mimamsa_kbuild.held_copies"
 CONFIG = ("held_copies", "app/kbuild/config/held_copies.json")
 RECORD_KIND = "kbuild_held_copies_register"
 FORMAT = "mimamsa-kbuild-held-copies/1"
-REASONS = frozenset({"HELD_SOURCE_DAMAGED_REPAIRED_XREF"})
-DISPOSITIONS = frozenset({"COMPLETE_COPY_SERVED_UNDER_OTHER_DOC_IDS", "HELD_PENDING_RECOVERY"})
+REASONS = frozenset({"HELD_SOURCE_DAMAGED_REPAIRED_XREF",
+                     "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED"})   # owner 2026-12-15 "Isolate them" (Fable increment6)
+DISPOSITIONS = frozenset({"COMPLETE_COPY_SERVED_UNDER_OTHER_DOC_IDS", "HELD_PENDING_RECOVERY", "ISOLATED_BY_OWNER_DECISION"})
 _SHA = re.compile(r"[0-9a-f]{64}")
 _ENTRY_KEYS = {"doc_id", "sha256", "bytes", "page_count_claimed", "source_url", "completeness_recorded", "reason",
                "disposition", "evidence", "complete_copy", "recovery"}
