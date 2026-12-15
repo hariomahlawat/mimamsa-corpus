@@ -77,3 +77,16 @@ orders with a service member as a party. Both lists are in `records/FILTER_MATCH
 | `records/RELEVANCE_ITEM_REVIEW_109.jsonl` | One row per record: class, subject in the reviewer's words, how "invalidation" is used, identical-text group |
 | `records/FILTER_MATCH_ONLY_INVALIDATION_OR_NONE.jsonl` | The 257 and the 287 |
 | `tools/filter_cause.py` | The count in section 2 |
+
+## 6. Owner decision, 2026-12-15
+
+Asked whether the 106 general-law records should be isolated from the Release 1 corpus or kept and labelled
+only, the owner answered: "Isolate them".
+
+`records/ISOLATION_LIST_GENERAL_LAW_106.jsonl` is the exact list for the producer: document identifier, original
+SHA-256, derived-text SHA-256 and the reviewed subject for each record. The three adjacent records are not on
+it. Isolation means the records are not served in Release 1. The source documents and their records are kept;
+nothing is deleted. The other 148 "invalidation only" judgments are not covered: they have not been
+item-reviewed.
+
+Removing these 106 from the served corpus also removes them from the qualified pool, which becomes 2,253.
