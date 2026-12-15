@@ -1,5 +1,7 @@
 # Release 1: consolidated handover to Codex for focused acceptance of RC-3 (15 Dec 2026)
 
+> **Outcome (15 Dec 2026):** Codex ACCEPTED RC-3 WITH CONDITIONS (d484e3f4). Condition 1 (release media) is satisfied apart from signing (ccbe356c). Conditions 2 to 4 are open. See `R1_RC3_ACCEPTANCE_RECORD.md`.
+
 This is a handover for review. It grants and requests no approval. The following stay reserved to the owner:
 - production signing (**on HOLD**);
 - merges to `main` (PR #101 is not merged);
