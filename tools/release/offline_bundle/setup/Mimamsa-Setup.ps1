@@ -21,10 +21,24 @@ param(
     [string] $BackupPath = '',
     [string] $AdminUser = '',
     [string] $ToGeneration = '',
+    [string] $BackupKey = '',
+    [string[]] $CorpusMedia = @(),
     [int] $Port = 8080,
     [switch] $AcceptDevelopmentBuild
 )
 $ErrorActionPreference = 'Stop'
+# installation settings are recorded at Install and reused, so later steps address the same folders and port
+$SettingsFile = Join-Path $env:ProgramData 'Mimamsa\setup-settings.json'
+if (Test-Path $SettingsFile) {
+    $saved = Get-Content -Raw $SettingsFile | ConvertFrom-Json
+    foreach ($k in 'InstallRoot', 'DataRoot', 'Port') {
+        $v = $saved.$k
+        if (-not $PSBoundParameters.ContainsKey($k)) { Set-Variable -Name $k -Value $v }
+        elseif ("$((Get-Variable $k).Value)" -ne "$v" -and $Step -notin @('Verify', 'Prerequisites')) {
+            throw "an installation is recorded with -$k $v (in $SettingsFile); a different -$k is refused. Uninstall it first to install elsewhere."
+        }
+    }
+}
 $Bundle = Split-Path -Parent $PSScriptRoot
 $Meta = Get-Content -Raw -Encoding UTF8 (Join-Path $Bundle 'BUNDLE.json') | ConvertFrom-Json
 $IsDev = $Meta.signing.class -ne 'PRODUCTION'
@@ -50,6 +64,7 @@ function Log([string]$step, [string]$result, [hashtable]$extra = @{}) {
 function Test-Admin { ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) }
 function Assert-Mutating([string]$what) {
     if (-not (Test-Admin)) { throw "$what needs an elevated (Administrator) PowerShell" }
+    if ($Meta.status -ne 'COMPLETE') { throw "this bundle is $($Meta.status): it must not be installed" }
     if ($IsDev -and -not $AcceptDevelopmentBuild) {
         throw "This bundle is DEVELOPMENT-signed ($($Meta.signing.restrictions -join '; ')). $what is allowed only for a development/test installation: re-run with -AcceptDevelopmentBuild."
     }
@@ -61,9 +76,57 @@ function Read-Secret([string]$prompt) {
     try { [Runtime.InteropServices.Marshal]::PtrToStringBSTR($b) } finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($b) }
 }
 function New-Password { $b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); ([Convert]::ToBase64String($b) -replace '[+/=]', 'x') }
-function Dsn([string]$user, [string]$pw, [string]$db = $DbName) { "Host=127.0.0.1;Port=5432;Database=$db;Username=$user;Password=$pw" }
+function Dsn([string]$user, [string]$pw, [string]$db = $DbName) {
+    # quoted by the framework's connection-string builder (a ';' or quote in a password cannot break the string)
+    $b = New-Object System.Data.Common.DbConnectionStringBuilder
+    $b['Host'] = '127.0.0.1'; $b['Port'] = '5432'; $b['Database'] = $db; $b['Username'] = $user; $b['Password'] = $pw
+    $b.ConnectionString
+}
+function Scram-Verifier([string]$pw) {
+    # PostgreSQL SCRAM-SHA-256 verifier: the role is created from this, so the password itself never reaches SQL text,
+    # psql output or the server log
+    $salt = New-Object byte[] 16; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($salt)
+    $kdf = New-Object Security.Cryptography.Rfc2898DeriveBytes($pw, $salt, 4096, [Security.Cryptography.HashAlgorithmName]::SHA256)
+    $salted = $kdf.GetBytes(32)
+    $h = New-Object Security.Cryptography.HMACSHA256 (, $salted)
+    $clientKey = $h.ComputeHash([Text.Encoding]::ASCII.GetBytes('Client Key'))
+    $serverKey = $h.ComputeHash([Text.Encoding]::ASCII.GetBytes('Server Key'))
+    $stored = [Security.Cryptography.SHA256]::Create().ComputeHash($clientKey)
+    'SCRAM-SHA-256$4096:{0}${1}:{2}' -f [Convert]::ToBase64String($salt), [Convert]::ToBase64String($stored), [Convert]::ToBase64String($serverKey)
+}
+function Get-Installed { $f = Join-Path $Cfg 'INSTALLED_BUNDLE.json'; if (Test-Path $f) { Get-Content -Raw $f | ConvertFrom-Json } else { $null } }
+function Assert-Bound([string]$what) {
+    # steps that use this bundle's payloads act only on the installation made from this same bundle
+    $i = Get-Installed
+    if (-not $i) { throw "${what}: no installation is recorded under $DataRoot (run -Step Install first)" }
+    if ($i.bundle_id -ne $script:BundleId) { throw "${what}: this installation was made from bundle $($i.bundle_id), not this bundle ($script:BundleId). Use that bundle, or an update bundle built on it." }
+}
+function Invoke-Installer([string]$appRoot, [string]$evidence = '') {
+    $a = @{ Config = $InstallJson; WebPublish = (Join-Path $appRoot 'bin\web'); ActivationPublish = (Join-Path $appRoot 'bin\activation') }
+    if ($evidence) { $a.Evidence = $evidence }
+    & (Join-Path $appRoot 'installer\Install-MimamsaDev.ps1') @a | Out-Null
+    # the web service builds its text store and search index on the first start of a generation: it needs Modify on
+    # its own two folders (the installer gives it read-only access to the store roots and resets child grants)
+    foreach ($d in (Join-Path $DataRoot 'text_store\web'), (Join-Path $DataRoot 'search_index\web')) {
+        New-Item -ItemType Directory -Force $d | Out-Null
+        & icacls $d /grant "NT SERVICE\${WebSvc}:(OI)(CI)M" | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw "icacls failed on $d" }
+    }
+}
+function Protect-ServiceKey {
+    # the web service's environment holds its database connection: only SYSTEM and Administrators may read the key
+    $k = "HKLM:\SYSTEM\CurrentControlSet\Services\$WebSvc"
+    $acl = Get-Acl $k
+    $acl.SetAccessRuleProtection($true, $false)
+    foreach ($r in @($acl.Access)) { [void]$acl.RemoveAccessRule($r) }
+    foreach ($id in 'NT AUTHORITY\SYSTEM', 'BUILTIN\Administrators') {
+        $acl.AddAccessRule((New-Object Security.AccessControl.RegistryAccessRule($id, 'FullControl', 'ContainerInherit', 'None', 'Allow')))
+    }
+    Set-Acl $k $acl
+}
 function Role-Pw([string]$role) { (Get-Content -Raw (Join-Path $Secrets "$role.pw")).Trim() }
 function Invoke-Json([string]$exe, [string[]]$argv) {
+    $ErrorActionPreference = 'Continue'   # native stderr (log lines) must not become terminating errors mid-change
     $out = & $exe @argv
     $code = $LASTEXITCODE
     $last = ($out | Where-Object { $_ -match '^\s*\{' } | Select-Object -Last 1)
@@ -233,6 +296,10 @@ function Expand-Python {
 function Step-Install {
     Assert-Mutating 'Install'
     $pg = Get-PgBin; if (-not $pg) { throw "PostgreSQL 18 is not installed (run -Step InstallPrerequisites)" }
+    $prev = Get-Installed
+    if ($prev -and $prev.bundle_id -ne $script:BundleId) {
+        throw "an installation from bundle $($prev.release) $($prev.bundle_id) exists under $DataRoot. Apply an update bundle built on it, or uninstall it first. Nothing was changed."
+    }
     if (-not $PSCmdlet.ShouldProcess("$InstallRoot and $DataRoot", 'install Mimamsa (services, ACLs, firewall rule, database)')) { return }
     $roots = [ordered]@{ application = $AppDir }
     foreach ($k in 'site', 'text_store', 'search_index', 'vectors', 'uploads', 'config', 'backup', 'logs', 'import', 'scratch') { $roots[$k] = Join-Path $DataRoot $k }
@@ -240,9 +307,12 @@ function Step-Install {
     $conf = [ordered]@{ format = 'mimamsa-dev-install/1'; mode = 'development'; roots = $roots; headroom_fraction = 0.1; retention = @{ keep_previous = 2 }
                         database = [ordered]@{ name = $DbName; role_prefix = 'mimamsa_'; pg_bin = $pg } }
     if (-not (Test-Path $InstallJson)) { ($conf | ConvertTo-Json -Depth 6) | Set-Content -Encoding UTF8 $InstallJson }
+    New-Item -ItemType Directory -Force (Split-Path $SettingsFile) | Out-Null
+    ([pscustomobject]@{ InstallRoot = $InstallRoot; DataRoot = $DataRoot; Port = $Port; recorded_at = (Get-Date).ToUniversalTime().ToString('o') } |
+        ConvertTo-Json) | Set-Content -Encoding UTF8 $SettingsFile
     # 1-5: the package's installer (layout, services under virtual accounts, ACLs, firewall)
     $pkg = Join-Path $Bundle 'app'
-    & (Join-Path $pkg 'installer\Install-MimamsaDev.ps1') -Config $InstallJson -WebPublish (Join-Path $pkg 'bin\web') -ActivationPublish (Join-Path $pkg 'bin\activation') -Evidence (Join-Path $DataRoot 'logs\install-evidence')
+    Invoke-Installer $pkg (Join-Path $DataRoot 'logs\install-evidence')
     # application payloads the services read: model, importer source, Python runtime, register, setup tools
     Replace-Dir (Join-Path $pkg 'model') (Join-Path $AppDir 'model')
     Replace-Dir (Join-Path $Bundle 'importer') (Join-Path $AppDir 'importer-src')
@@ -258,8 +328,8 @@ function Step-Install {
     $env:PGPASSWORD = Read-Secret 'PostgreSQL administrator (postgres) password'
     try {
         $ownerPw = Role-Pw $Owner
-        $sql = "DO `$`$BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname='$Owner') THEN CREATE ROLE $Owner LOGIN NOSUPERUSER NOCREATEROLE NOCREATEDB PASSWORD '$ownerPw'; END IF; END`$`$;"
-        $sql | & (Join-Path $pg 'psql.exe') -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 -q -f - | Out-Null
+        $sql = 'DO $m$BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname=''{0}'') THEN CREATE ROLE {0} LOGIN NOSUPERUSER NOCREATEROLE NOCREATEDB PASSWORD ''{1}''; END IF; END$m$;' -f $Owner, (Scram-Verifier $ownerPw)
+        $sql | & (Join-Path $pg 'psql.exe') -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 -q -f - 2>$null | Out-Null
         if ($LASTEXITCODE -ne 0) { throw "creating the owner role failed" }
         $exists = & (Join-Path $pg 'psql.exe') -h 127.0.0.1 -U postgres -d postgres -tAc "SELECT 1 FROM pg_database WHERE datname='$DbName'"
         if ("$exists".Trim() -ne '1') { & (Join-Path $pg 'createdb.exe') -h 127.0.0.1 -U postgres -O $Owner $DbName; if ($LASTEXITCODE -ne 0) { throw "createdb failed" } }
@@ -276,7 +346,7 @@ function Step-Install {
     if (-not (Test-Path $bk)) { $r = Invoke-Json $Act @('new-key', '--out', $bk); if ($r.Code -ne 0) { throw "new-key failed" } }
     Set-WebServiceEnvironment
     # re-assert ACLs over everything written above (the installer is idempotent)
-    & (Join-Path $pkg 'installer\Install-MimamsaDev.ps1') -Config $InstallJson -WebPublish (Join-Path $pkg 'bin\web') -ActivationPublish (Join-Path $pkg 'bin\activation') | Out-Null
+    Invoke-Installer $pkg
     Save-Installed ([pscustomobject]@{ bundle_id = $script:BundleId; release = $Meta.release; signing = $Meta.signing.class
         components = @($Meta.components | ForEach-Object { [pscustomobject]@{ name = $_.name; identity = $_.identity } })
         installed_at = (Get-Date).ToUniversalTime().ToString('o'); pending_update = $null })
@@ -301,6 +371,7 @@ function Set-WebServiceEnvironment {
     if ($IsDev) { $kv['Mimamsa__Activation__DevelopmentTrust'] = 'true' }   # development-signed corpus only (runbook section 7)
     $lines = foreach ($k in $kv.Keys) { "$k=$($kv[$k])" }
     Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\$WebSvc" -Name Environment -Type MultiString -Value $lines
+    Protect-ServiceKey
 }
 
 # ------------------------------------------------------------------------------------------------ Corpus
@@ -328,6 +399,7 @@ function Stage-Generation([string]$gen) {
 }
 function Step-LoadCorpus {
     Assert-Mutating 'Loading the corpus'
+    Step-Verify; Assert-Bound 'LoadCorpus'
     if (-not $PSCmdlet.ShouldProcess($Site, "import and activate corpus release $(($Meta.components | Where-Object name -eq 'corpus').release_id)")) { return }
     if ((Get-Service $WebSvc).Status -ne 'Stopped') { Stop-Service $WebSvc }
     try {
@@ -349,7 +421,7 @@ function Step-LoadCorpus {
             if ($r.Code -ne 0) { throw "journal init refused: $($r.Out.code) $($r.Out.message)" }
         }
     } finally { Remove-Item Env:MIMAMSA_PG_OWNER, Env:MIMAMSA_PG_LOADER -ErrorAction SilentlyContinue }
-    & (Join-Path $Bundle 'app\installer\Install-MimamsaDev.ps1') -Config $InstallJson -WebPublish (Join-Path $Bundle 'app\bin\web') -ActivationPublish (Join-Path $Bundle 'app\bin\activation') | Out-Null
+    Invoke-Installer (Join-Path $Bundle 'app')
     Log 'LoadCorpus' 'DONE' @{ generation = $res.release_id }
     Say "Corpus loaded. Next: -Step CreateAdmin, then -Step StartService" Green
 }
@@ -366,7 +438,8 @@ function Step-CreateAdmin {
     $env:MIMAMSA_NEW_PASSWORD = $p1; $env:Mimamsa__Db = Dsn $Owner (Role-Pw $Owner)
     try { $out = & $WebExe --add-user $user Admin; if ($LASTEXITCODE -ne 0) { throw "account creation failed" } }
     finally { Remove-Item Env:MIMAMSA_NEW_PASSWORD, Env:Mimamsa__Db -ErrorAction SilentlyContinue; $p1 = $null; $p2 = $null }
-    Say "Admin account ${user}: $out" Green
+    if ("$out".Trim() -eq 'exists') { Say "An account named $user already exists: it was NOT changed (its role may not be Admin)." Yellow }
+    else { Say "Admin account ${user}: $out" Green }
     Log 'CreateAdmin' "$out" @{ user = $user }
 }
 function Step-StartService {
@@ -393,16 +466,53 @@ function Step-VerifyBackup {
     Say "Backup verified: $BackupPath" Green; Log 'VerifyBackup' 'PASS' @{ backup = $BackupPath }
 }
 function Step-Restore {
+    # restore onto a CLEAN installation (SiteRestore: TARGET_NOT_CLEAN otherwise): reinstall from the same bundle with
+    # -Step Install (do not run LoadCorpus), then restore with the backup's own key. Afterwards the journal-head release
+    # (and any other retained release whose media are supplied) is re-imported and staged, then recovered.
     Assert-Mutating 'Restore'
+    Step-Verify; Assert-Bound 'Restore'
     if (-not $BackupPath) { throw "-BackupPath is required" }
-    Step-VerifyBackup
-    if (-not $PSCmdlet.ShouldProcess($DataRoot, "restore from $BackupPath (the service is stopped first)")) { return }
+    if (-not $BackupKey) { throw "-BackupKey is required: the key file saved with the backup (a reinstall generates a new key)" }
+    $r = Invoke-Json $Act @('verify-backup', '--key', $BackupKey, '--backup', $BackupPath)
+    if ($r.Code -ne 0) { throw "backup verification FAILED: $($r.Out.code) $($r.Out.message)" }
+    if (-not $PSCmdlet.ShouldProcess($DataRoot, "restore from $BackupPath onto this clean installation")) { return }
     Stop-Service $WebSvc -ErrorAction SilentlyContinue
     $env:MIMAMSA_PG_OWNER = Dsn $Owner (Role-Pw $Owner)
-    try { $r = Invoke-Json $Act @('restore', '--config', $InstallJson, '--key', (Join-Path $Secrets 'backup.key'), '--backup', $BackupPath, '--db-env', 'MIMAMSA_PG_OWNER', '--secrets', $Secrets) }
-    finally { Remove-Item Env:MIMAMSA_PG_OWNER -ErrorAction SilentlyContinue }
-    if ($r.Code -ne 0) { throw "restore refused: $($r.Out.code) $($r.Out.message)" }
-    Say "Restored. Start the service with -Step StartService and check -Step Status." Green; Log 'Restore' 'DONE' @{ backup = $BackupPath }
+    try {
+        $r = Invoke-Json $Act @('restore', '--config', $InstallJson, '--key', $BackupKey, '--backup', $BackupPath, '--db-env', 'MIMAMSA_PG_OWNER', '--secrets', $Secrets)
+        if ($r.Code -ne 0) {
+            $hint = if ($r.Out.code -eq 'TARGET_NOT_CLEAN') { ' Restore needs a clean installation: uninstall, delete the data folders and database, run -Step Install, then -Step Restore.' } else { '' }
+            throw "restore refused: $($r.Out.code) $($r.Out.message).$hint"
+        }
+        $retained = @($r.Out.retained_set) + @($r.Out.report.retained_set) | Where-Object { $_ } | Select-Object -Unique
+        $head = (Get-ActivationStatus).knowledge
+        # media for re-import: this bundle's corpus plus any -CorpusMedia release folders, matched by release id
+        $media = @{}
+        foreach ($d in @((Corpus-Dir)) + $CorpusMedia) {
+            $id = (Get-Content -Raw (Join-Path $d 'KNOWLEDGE_RELEASE.json') | ConvertFrom-Json).release_id
+            $media[$id] = $d
+        }
+        if (-not $media.ContainsKey($head)) { throw "the journal-head release $head is needed to serve; supply its release folder with -CorpusMedia and re-run (the restored data are kept)" }
+        foreach ($g in @($head) + @($retained | Where-Object { $_ -ne $head })) {
+            if (-not $media.ContainsKey($g)) { Say "  retained release ${g}: no media supplied, so it is not a rollback target until re-imported" Yellow; continue }
+            if (-not (Test-Path (Join-Path $Site "generations\$g"))) {
+                $argv = @('-I', (Join-Path $AppDir 'setup\import_corpus.py'), '--src', (Join-Path $AppDir 'importer-src'), '--libs', (Join-Path $AppDir 'python-libs'),
+                          '--site', $Site, '--release', $media[$g], '--trust', (Trust-List), '--register', (Join-Path $Cfg 'restricted_material.json'),
+                          '--work', (Join-Path $DataRoot 'scratch\import-work'), '--mode', 'development', '--stage-only')
+                $ri = Invoke-Json $Py $argv
+                if ($ri.Code -ne 0) { throw "re-import of $g refused: $($ri.Raw)" }
+            }
+            Stage-Generation $g
+            $env:MIMAMSA_PG_OWNER = Dsn $Owner (Role-Pw $Owner)
+        }
+        $argv = @('recover', '--site', $Site, '--pg-env', 'MIMAMSA_PG_OWNER', '--knowledge-rows'); if ($IsDev) { $argv += '--development' }
+        $rc = Invoke-Json $Act $argv
+        if ($rc.Code -ne 0 -or $rc.Out.state -ne 'OPEN') { throw "recover did not reach OPEN: $($rc.Raw)" }
+    } finally { Remove-Item Env:MIMAMSA_PG_OWNER, Env:MIMAMSA_PG_LOADER -ErrorAction SilentlyContinue }
+    Copy-Item -Force $BackupKey (Join-Path $Secrets 'backup.key')
+    Invoke-Installer (Join-Path $Bundle 'app')
+    Say "Restored and recovered (generation $head, state OPEN). Start the service with -Step StartService and check -Step Status." Green
+    Log 'Restore' 'DONE' @{ backup = $BackupPath; head = $head }
 }
 function Get-ActivationStatus {
     $argv = @('status', '--site', $Site); if ($IsDev) { $argv += '--development' }
@@ -437,7 +547,7 @@ function Step-ApplyUpdate {
     if (-not $resuming -and $inst.pending_update) { throw "another update ($($inst.pending_update.bundle_id)) is part-applied: finish it with its own bundle, or -Step Restore" }
     $changed = @($Meta.components | Where-Object { -not $_.unchanged_from_base } | ForEach-Object name)
     if (-not $PSCmdlet.ShouldProcess(($changed -join ', '), 'apply update')) { return }
-    Say "Back up first (-Step Backup) if you have not: a failed corpus or database change is undone by -Step Restore." Yellow
+    Say "Back up first (-Step Backup) and keep the backup key: an application failure is reverted automatically, a corpus change can be rolled back (-Step Rollback), and a damaged installation is rebuilt by a clean reinstall plus -Step Restore." Yellow
     if (-not $resuming) { $inst | Add-Member -Force pending_update ([pscustomobject]@{ bundle_id = $script:BundleId; release = $Meta.release; done = @() }); Save-Installed $inst }
     function Done([string]$n) { $inst.pending_update.done = @($inst.pending_update.done) + $n; Save-Installed $inst }
     function IsDone([string]$n) { @($inst.pending_update.done) -contains $n }
@@ -450,7 +560,7 @@ function Step-ApplyUpdate {
         foreach ($d in 'web', 'activation', 'model') { if (Test-Path (Join-Path $AppDir $d)) { Copy-Item -Recurse (Join-Path $AppDir $d) (Join-Path $prev $d) } }
         Stop-Service $WebSvc -ErrorAction SilentlyContinue
         try {
-            & (Join-Path $Bundle 'app\installer\Install-MimamsaDev.ps1') -Config $InstallJson -WebPublish (Join-Path $Bundle 'app\bin\web') -ActivationPublish (Join-Path $Bundle 'app\bin\activation') | Out-Null
+            Invoke-Installer (Join-Path $Bundle 'app')
             Replace-Dir (Join-Path $Bundle 'app\model') (Join-Path $AppDir 'model')
             Start-Service $WebSvc; Wait-Web
         } catch {
@@ -473,13 +583,18 @@ function Step-ApplyUpdate {
     if ($changed -contains 'corpus' -and -not (IsDone 'corpus')) {
         $rid = ($Meta.components | Where-Object name -eq 'corpus').release_id
         if (-not (Test-Path (Join-Path $Site "generations\$rid"))) { $res = Import-Corpus -StageOnly; $rid = $res.release_id }
-        Stage-Generation $rid
         $env:MIMAMSA_PG_OWNER = Dsn $Owner (Role-Pw $Owner)
         try {
+          if ((Get-ActivationStatus).knowledge -eq $rid) {
+            Say "  generation $rid is already active (an earlier run activated it): not activating again" Yellow
+          } else {
+            Stage-Generation $rid
+            $env:MIMAMSA_PG_OWNER = Dsn $Owner (Role-Pw $Owner)
             $pf = Invoke-Json $Act (@('preflight') + (Activation-Args $rid))
-            if ($pf.Code -ne 0) { throw "activation preflight FAIL: $($pf.Raw). Nothing was activated; re-run -Step ApplyUpdate after freeing space (prune) or -Step Restore." }
+            if ($pf.Code -ne 0) { throw "activation preflight FAIL: $($pf.Raw). Nothing was activated; free disk space (runbook section 2: prune) and re-run -Step ApplyUpdate." }
             $r = Invoke-Change 'activate' $rid
             if ($r.Code -ne 0) { throw "activation refused: $($r.Out.code) $($r.Out.message). The current generation keeps serving; re-run -Step ApplyUpdate to resume, or see runbook section 2." }
+          }
         } finally { Remove-Item Env:MIMAMSA_PG_OWNER -ErrorAction SilentlyContinue }
         Restart-Web
         Done 'corpus'
@@ -508,7 +623,12 @@ function Step-Status {
 # ------------------------------------------------------------------------------------------------ main
 Say "Mimamsa $($Meta.release) - offline $($Meta.kind) bundle - signing $($Meta.signing.class)" Cyan
 if ($IsDev) { Say "DEVELOPMENT-SIGNED: for development, test and demonstration installations only. Deployment qualification: $($Meta.qualification.state)." Yellow }
-$script:BundleId = (Get-FileHash -Algorithm SHA256 (Join-Path $Bundle 'SHA256SUMS')).Hash.ToLower()
+# run from the bundle media (SHA256SUMS present) or from the installed copy of setup (maintenance steps only)
+$sumsFile = Join-Path $Bundle 'SHA256SUMS'
+$script:BundleId = if (Test-Path $sumsFile) { (Get-FileHash -Algorithm SHA256 $sumsFile).Hash.ToLower() } else { $null }
+if (-not $script:BundleId -and $Step -notin @('Status', 'Backup', 'VerifyBackup', 'Rollback', 'StartService', 'CreateAdmin')) {
+    throw "-Step $Step needs the bundle media (this copy of setup has no SHA256SUMS): run it from the bundle"
+}
 switch ($Step) {
     'Verify' { Step-Verify }
     'Prerequisites' { Step-Prerequisites | Out-Null }

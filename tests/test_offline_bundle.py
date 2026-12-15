@@ -2,8 +2,10 @@
 import hashlib
 import json
 import os
+import io
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 import pytest
@@ -27,6 +29,17 @@ def tree(root, files):
     return sha("".join(lines).encode())
 
 
+def wheel(members):
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        for n, d in members.items():
+            z.writestr(n, d)
+    return buf.getvalue()
+
+
+WHEEL = wheel({"pkg/__init__.py": b"x = 1\n"})
+
+
 def run(*args):
     p = subprocess.run([sys.executable, "-I", str(TOOL), *map(str, args)], capture_output=True, text=True)
     return p.returncode, json.loads(p.stdout.strip().splitlines()[-1])
@@ -40,9 +53,9 @@ def inputs(tmp_path):
     (tmp_path / "trust.json").write_bytes(b'{"keys": []}')
     pre = tmp_path / "pre"
     (pre / "wheels").mkdir(parents=True)
-    (pre / "wheels" / "x.whl").write_bytes(b"wheel")
+    (pre / "wheels" / "x.whl").write_bytes(WHEEL)
     (pre / "vc.exe").write_bytes(b"vc")
-    wheels_id = sha(f"{sha(b'wheel')}  x.whl\n".encode())
+    wheels_id = sha(f"{sha(WHEEL)}  x.whl\n".encode())
     (pre / "PREREQUISITES.json").write_text(json.dumps({"items": [
         {"name": "vc", "file": "vc.exe", "sha256": sha(b"vc"), "version": "14"},
         {"name": "wheels", "file": "wheels", "sha256": wheels_id, "version": "1"}]}))
@@ -73,7 +86,7 @@ def test_full_assemble_and_verify(inputs):
     assert code == 0 and v["ok"] and v["bundle_id"] == o["bundle_id"]
     meta = json.loads((tmp / "b" / "BUNDLE.json").read_text())
     assert meta["rebuilt_anything"] is False and meta["applies_to"] is None
-    assert (tmp / "b" / "prerequisites" / "wheels" / "x.whl").read_bytes() == b"wheel"
+    assert (tmp / "b" / "prerequisites" / "wheels" / "x.whl").read_bytes() == WHEEL
     assert not (tmp / "b.staging").exists()
 
 
@@ -101,7 +114,10 @@ def test_refuses_input_changed_against_own_manifest(inputs):
 
 
 @pytest.mark.parametrize("rel,data", [("text/k.txt", b"-----BEGIN OPENSSH PRIVATE KEY-----\nx"), ("secrets/x.json", b"{}"), ("text/db.pw", b"x"),
-                                      ("text/t.txt", b"token hf_" + b"a" * 34)])
+                                      ("text/t.txt", b"token hf_" + b"a" * 34), ("text/site.sql", b"select 1"), ("text/k.pem", b"x"),
+                                      ("text/c.json", b'{"Db": "Host=h;Username=u;Password=s3cr3t-value"}'),
+                                      # beyond the first scan chunk (16 MiB): no file is too large to scan
+                                      ("text/big.txt", b"a" * (17 << 20) + b"-----BEGIN RSA PRIVATE KEY-----")])
 def test_exclusion_scan_refuses(inputs, rel, data):
     tmp, app_id, corp_id = inputs
     files = {"RELEASE.json": b"{}", "text/a.txt": b"a judgment", rel: data}
@@ -138,3 +154,38 @@ def test_unresolved_placeholder_refused(inputs):
     tmp, app_id, corp_id = inputs
     code, o = run("assemble", "--spec", spec(tmp, app_id, corp_id), "--out", tmp / "b")
     assert code == 2 and "placeholder" in o["refused"]
+
+
+def test_connection_string_placeholders_are_not_secrets(inputs):
+    tmp, app_id, corp_id = inputs
+    files = {"RELEASE.json": b"{}", "text/a.txt": b"a judgment", "text/doc.md": b"Password=<pw> or Password=$pw or Password=%PW%"}
+    corp_id = tree(tmp / "rel", files)
+    code, o = run("assemble", "--spec", spec(tmp, app_id, corp_id), "--out", tmp / "b", "--root", f"T={tmp}")
+    assert code == 0, o
+
+
+@pytest.mark.parametrize("data", [wheel({"pkg/k.py": b"-----BEGIN EC PRIVATE KEY-----"}), wheel({"secrets/x.json": b"{}"}), b"not a zip"])
+def test_exclusion_scan_inspects_archives(inputs, data):
+    tmp, app_id, corp_id = inputs
+    pre = tmp / "pre"
+    (pre / "wheels" / "x.whl").write_bytes(data)
+    meta = json.loads((pre / "PREREQUISITES.json").read_text())
+    meta["items"][1]["sha256"] = sha(f"{sha(data)}  x.whl\n".encode())
+    (pre / "PREREQUISITES.json").write_text(json.dumps(meta))
+    code, o = run("assemble", "--spec", spec(tmp, app_id, corp_id), "--out", tmp / "b", "--root", f"T={tmp}")
+    assert code == 2 and "exclusion scan" in o["refused"], o
+
+
+def test_update_carries_resigned_corpus(inputs):
+    # same SHA256SUMS, new signature: the corpus is NOT unchanged and must be carried
+    tmp, app_id, corp_id = inputs
+    run("assemble", "--spec", spec(tmp, app_id, corp_id), "--out", tmp / "b1", "--root", f"T={tmp}")
+    (tmp / "rel" / "SHA256SUMS.sig").write_bytes(b"sig2")
+    sp = json.loads(spec(tmp, app_id, corp_id, kind="update", base=tmp / "b1" / "BUNDLE.json").read_text())
+    sp["components"][1]["extra_files"]["SHA256SUMS.sig"] = sha(b"sig2")
+    p = tmp / "spec-resigned.json"; p.write_text(json.dumps(sp))
+    code, o = run("assemble", "--spec", p, "--out", tmp / "u", "--root", f"T={tmp}")
+    assert code == 0, o
+    meta = json.loads((tmp / "u" / "BUNDLE.json").read_text())
+    assert {c["name"] for c in meta["components"] if not c.get("unchanged_from_base")} == {"corpus"}
+    assert (tmp / "u" / "corpus" / "release" / "SHA256SUMS.sig").read_bytes() == b"sig2"

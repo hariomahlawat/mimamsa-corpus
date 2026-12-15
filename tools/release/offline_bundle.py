@@ -18,11 +18,15 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 
 # §6 of the standard: never in a bundle
 BAD_NAME = re.compile(r"(?i)(^|[\\/])(secrets?|private[-_ ]?miml[-_ ]?store|mimamsa-protected-eval|protected[-_ ]?eval)([\\/]|$)"
-                      r"|\.(pw|key|pfx|p12|env)$|(^|[\\/])\.env|id_(rsa|ed25519)|private[-_]?key")
+                      r"|\.(pw|key|pfx|p12|env|pem|kdbx|snk|dump|pgdump|sql|bak|backup|mbk)$|(^|[\\/])\.env|id_(rsa|ed25519)|private[-_]?key")
 BAD_CONTENT = [re.compile(rb"-----BEGIN [A-Z ]*PRIVATE KEY-----"), re.compile(rb"\bhf_[A-Za-z0-9]{30,}"),
-               re.compile(rb"\bgh[pousr]_[A-Za-z0-9]{30,}"), re.compile(rb"(?i)Mimamsa-Protected-Eval")]
-SCAN_CONTENT_MAX = 64 << 20
-SCAN_SKIP_EXT = {".pdf", ".onnx", ".data", ".bin", ".dll", ".exe", ".msi", ".zip", ".png", ".jpg", ".woff", ".woff2", ".ttf", ".bcmap", ".pfb"}
+               re.compile(rb"\bgh[pousr]_[A-Za-z0-9]{30,}"), re.compile(rb"(?i)Mimamsa-Protected-Eval"),
+               # a literal connection-string password (a variable or placeholder after "Password=" is not a value)
+               re.compile(rb"(?i)\bPassword=[^$;\"'\s<{%]{6,}")]
+SCAN_CHUNK = 16 << 20
+SCAN_OVERLAP = 4096
+ARCHIVE_EXT = {".zip", ".whl"}
+SCAN_SKIP_EXT = {".pdf", ".onnx", ".data", ".bin", ".dll", ".exe", ".msi", ".png", ".jpg", ".woff", ".woff2", ".ttf", ".bcmap", ".pfb", ".pyd"}
 
 
 class Refused(Exception):
@@ -108,6 +112,7 @@ def copy_tree_component(c, stage, file_hashes):
         file_hashes[f"{c['path']}/{rel}"] = got
         nbytes += os.path.getsize(os.path.join(dst, rel))
     return {"name": c["name"], "path": c["path"], "kind": "tree", "identity": ident, "identity_basis": f"sha256({sums_name})",
+            "extra_files": dict(sorted(extras.items())),
             "files": len(present), "bytes": nbytes, **({k: c[k] for k in ("release_id", "commit", "tag", "note") if k in c})}
 
 
@@ -138,7 +143,9 @@ def git_component(c, stage, file_hashes):
         oid = subprocess.run(["git", "-C", REPO, "rev-parse", f"{commit}:{p}"], capture_output=True, text=True, check=True,
                              env=dict(os.environ, MSYS_NO_PATHCONV="1")).stdout.strip()
         ids.append(f"{oid}  {p}")
-    tar = subprocess.run(["git", "-C", REPO, "archive", "--format=tar", commit, "--", *c["paths"]], capture_output=True, check=True).stdout
+    # no autocrlf or eol conversion: the archived bytes are the committed blobs whose ids form the identity
+    tar = subprocess.run(["git", "-C", REPO, "-c", "core.autocrlf=false", "-c", "core.eol=lf", "archive", "--format=tar", commit, "--", *c["paths"]],
+                         capture_output=True, check=True).stdout
     n, nbytes = 0, 0
     with tarfile.open(fileobj=io.BytesIO(tar)) as tf:
         for m in tf.getmembers():
@@ -146,7 +153,9 @@ def git_component(c, stage, file_hashes):
                 if m.isdir() or m.type == tarfile.XGLTYPE or m.type == tarfile.XHDTYPE:
                     continue
                 raise Refused(f"{c['name']}: non-regular entry {m.name}")
-            if any(seg in ("", ".", "..") for seg in m.name.split("/")) or "__pycache__" in m.name:
+            if any(seg in ("", ".", "..") for seg in m.name.split("/")) or m.name.startswith("/") or ":" in m.name:
+                raise Refused(f"{c['name']}: unsafe archive path {m.name!r}")
+            if "__pycache__" in m.name:
                 continue
             data = tf.extractfile(m).read()
             dst = os.path.join(stage, c["path"], *m.name.split("/"))
@@ -194,18 +203,44 @@ def prerequisites_component(c, stage, file_hashes, allow_incomplete):
             "files": len([i for i in items if i["status"] == "PRESENT"]) + 1, "missing": missing}, items
 
 
+def _scan_stream(f):
+    """True if any content pattern occurs; files of any size are read in overlapping chunks (none is skipped)."""
+    tail = b""
+    for b in iter(lambda: f.read(SCAN_CHUNK), b""):
+        buf = tail + b
+        if any(rx.search(buf) for rx in BAD_CONTENT):
+            return True
+        tail = buf[-SCAN_OVERLAP:]
+    return False
+
+
 def exclusion_scan(stage):
+    import zipfile
     bad = []
     for rel in walk(stage):
         if BAD_NAME.search(rel):
             bad.append(("name", rel)); continue
         p = os.path.join(stage, rel)
-        if os.path.splitext(rel)[1].lower() in SCAN_SKIP_EXT or os.path.getsize(p) > SCAN_CONTENT_MAX:
+        ext = os.path.splitext(rel)[1].lower()
+        if ext in ARCHIVE_EXT:
+            # archives shipped as prerequisites (Python runtime, wheels): member names and text members are scanned
+            if not zipfile.is_zipfile(p):
+                bad.append(("unreadable-archive", rel)); continue      # fail closed: an archive that cannot be scanned
+            with zipfile.ZipFile(p) as z:
+                for m in z.infolist():
+                    if BAD_NAME.search(m.filename):
+                        bad.append(("name-in-archive", f"{rel}!{m.filename}")); continue
+                    if m.is_dir() or os.path.splitext(m.filename)[1].lower() in SCAN_SKIP_EXT:
+                        continue
+                    with z.open(m) as f:
+                        if _scan_stream(f):
+                            bad.append(("content-in-archive", f"{rel}!{m.filename}"))
             continue
-        data = open(p, "rb").read()
-        for rx in BAD_CONTENT:
-            if rx.search(data):
-                bad.append(("content:" + rx.pattern.decode(errors="replace")[:24], rel)); break
+        if ext in SCAN_SKIP_EXT:
+            continue
+        with open(p, "rb") as f:
+            if _scan_stream(f):
+                bad.append(("content", rel))
     return bad
 
 
@@ -249,6 +284,7 @@ def assemble(o):
     file_hashes, comps, prereq_items = {}, [], []
     try:
         base_ids = {c["name"]: c["identity"] for c in (base or {}).get("components", [])}
+        base_extras = {c["name"]: c.get("extra_files", {}) for c in (base or {}).get("components", [])}
         for c in spec["components"]:
             if c["type"] == "tree":
                 r = copy_tree_component(c, stage, file_hashes)
@@ -261,7 +297,9 @@ def assemble(o):
             else:
                 raise Refused(f"unknown component type {c['type']}")
             # update bundles carry only what changed; setup tools and documents are always carried (update_policy always)
-            if base and c["path"] not in ("", ".") and c.get("update_policy", "if_changed") == "if_changed" and base_ids.get(c["name"]) == r["identity"]:
+            # unchanged = same identity AND same extra files (a re-signed corpus keeps SHA256SUMS but not its .sig)
+            if base and c["path"] not in ("", ".") and c.get("update_policy", "if_changed") == "if_changed" \
+                    and base_ids.get(c["name"]) == r["identity"] and base_extras.get(c["name"], {}) == r.get("extra_files", {}):
                 shutil.rmtree(os.path.join(stage, c["path"]))
                 for k in [k for k in file_hashes if k.startswith(c["path"] + "/")]:
                     del file_hashes[k]
@@ -278,7 +316,8 @@ def assemble(o):
             "components": comps, "prerequisites": prereq_items, "signing": spec["signing"], "qualification": spec["qualification"],
             "restrictions": spec["restrictions"],
             "excluded_and_scanned": ["private keys", "credentials and password files", "protected evaluation material",
-                                     "private MIML store and restricted-register content", "database dumps and site data"],
+                                     "private MIML store and restricted-register content", "database dumps and site data",
+                                     "literal connection-string passwords", "members of zip and wheel archives"],
             "applies_to": None if not base else {"bundle_id": base_bundle_id, "release": base["release"],
                                                  "components": {c["name"]: c["identity"] for c in base["components"]}},
             "rebuilt_anything": False,

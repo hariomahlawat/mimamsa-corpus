@@ -29,7 +29,10 @@ def main():
     from mimamsa_importer import configure_site, import_release
 
     gdir = os.path.join(a.site, "generations")
-    if not a.stage_only and os.path.isdir(gdir) and os.listdir(gdir):
+    # the importer's own working entries (".tmp-<id>" from an interrupted run) do not make a site "not new":
+    # the next import quarantines an unrenamed generation itself
+    published = [e for e in os.listdir(gdir) if not e.startswith(".")] if os.path.isdir(gdir) else []
+    if not a.stage_only and published:
         print(json.dumps({"ok": False, "code": "SITE_NOT_NEW", "message": "the site already holds generations; use activation for updates"}))
         return 2
     os.makedirs(a.work, exist_ok=True)

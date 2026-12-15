@@ -80,6 +80,12 @@ only; serving other computers is a later qualification step.
 Each step can also be run on its own, for example `Setup.cmd -Step LoadCorpus -AcceptDevelopmentBuild`. Add `-WhatIf`
 to see what a step would do without doing it.
 
+Setup records `-InstallRoot`, `-DataRoot` and `-Port` at Install in `%ProgramData%\Mimamsa\setup-settings.json`, and later
+steps reuse them; a different value on a later step is refused. A step that uses the bundle's contents (LoadCorpus,
+Restore) runs only on the installation made from this same bundle, and Install refuses an installation made from
+another bundle (use that bundle's update instead). A bundle whose status is not `COMPLETE` is refused by every step that
+changes the computer. If LoadCorpus is interrupted, run it again: an already imported generation is not imported again.
+
 ## 5. Backup and restore
 
 ```
@@ -89,16 +95,31 @@ Setup.cmd -Step Restore -BackupPath <dir> -AcceptDevelopmentBuild
 ```
 
 The backup is encrypted with `<DataRoot>\config\secrets\backup.key`:
-- **Keep a copy of the key apart from the backups.** A backup cannot be restored without it.
-- Restore stops the service, verifies the backup and restores the site and database. Afterwards, start the service
-  again with `-Step StartService`.
+- **Keep a copy of the key apart from the backups.** A backup cannot be restored without it, and a reinstall writes a
+  new key.
+
+Restore rebuilds a damaged or lost installation. It needs a **clean** installation and refuses any other
+(`TARGET_NOT_CLEAN`):
+1. Remove the old installation (section 8), and delete its data folders and the `mimamsa` database.
+2. Run `Setup.cmd -Step Install -AcceptDevelopmentBuild` from the same bundle. Do not run LoadCorpus.
+3. Run `Setup.cmd -Step Restore -BackupPath <dir> -BackupKey <saved backup.key> -AcceptDevelopmentBuild [-CorpusMedia <release folder>,...]`.
+
+Restore verifies the backup and restores the site data and database. It then re-imports and stages the corpus
+generation that was serving, from this bundle (or from the release folders given with `-CorpusMedia`), and recovers the
+activation journal until it is OPEN (operator runbook §6). Other retained generations become rollback targets only
+when their release media are supplied. Start the service with `-Step StartService` and check `-Step Status`.
 
 ## 6. Updates and rollback
 
 An **update bundle** names the installed bundle it applies to; setup refuses it on any other installation. To apply
 one:
-1. Take a backup.
+1. Take a backup and keep its key.
 2. Run `Setup.cmd -Step ApplyUpdate -AcceptDevelopmentBuild`.
+
+Setup records the update as pending in `INSTALLED_BUNDLE.json` with each component it completes. If the update stops
+part-way, `-Step Status` reports it, and running `-Step ApplyUpdate` again with the same bundle resumes it; a different
+update is refused until it is finished. A failed application update puts the previous binaries back and restarts the
+service on them. A corpus generation already activated by an interrupted run is not activated again.
 
 Setup replaces only the changed components. A new corpus release is staged, preflighted and activated through the
 activation journal (operator runbook §2). The web service is restarted before and after the change, under the
@@ -114,15 +135,17 @@ Setup.cmd -Step Rollback -ToGeneration <generation id> -AcceptDevelopmentBuild
 Rollback follows the restart, rollback, restart order of operator runbook §3. If the rollback is refused, the current
 generation keeps serving.
 
-A failed application update is undone by `-Step Restore` from the backup taken before the update.
+If activation is refused with `RESTART_REQUIRED` or `PARTICIPANT_NOT_PREPARED`, setup restarts the web service and
+repeats the change once (runbook §2 and §3). A damaged installation is rebuilt from the backup as in section 5.
 
 ## 7. Where things are
 
 | Path | Contents |
 | --- | --- |
 | `C:\Program Files\Mimamsa\application` | Web and activation binaries, the local AI model, the private Python runtime, the importer source and the setup tools |
-| `<DataRoot>\site`, `text_store`, `search_index`, `vectors` | Corpus generations and their indexes. They are written by the activation identity only |
-| `<DataRoot>\config` | `install.json`, `INSTALLED_BUNDLE.json`, the restricted-material register and `secrets\` |
+| `<DataRoot>\site`, `text_store`, `search_index`, `vectors` | Corpus generations and their indexes. They are written by the activation identity, except `text_store\web` and `search_index\web`, which the web service builds on the first start of a generation |
+| `<DataRoot>\config` | `install.json`, `INSTALLED_BUNDLE.json`, the restricted-material register, the corpus trust list and `secrets\` |
+| Service registry key `MimamsaWeb` | The web service's settings, including its database connection. Readable by SYSTEM and Administrators only |
 | `<DataRoot>\setup-log\setup-runs.jsonl` | One line per setup step. It contains no passwords and no document text |
 | `<DataRoot>\logs\install-evidence` | Service configuration, ACL and firewall evidence from the installer |
 
@@ -130,3 +153,4 @@ A failed application update is undone by `-Step Restore` from the backup taken b
 
 Run `app\installer\Uninstall-MimamsaDev.ps1 -Config <DataRoot>\config\install.json` from the bundle, as Administrator. It removes the services, the firewall rule and the web and activation binaries. It does
 not delete data folders or the database: delete them yourself, after a final backup, if they are no longer needed.
+Delete `%ProgramData%\Mimamsa\setup-settings.json` as well before installing to another folder or port.
