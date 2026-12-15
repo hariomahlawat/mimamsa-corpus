@@ -357,6 +357,28 @@ function Step-InstallPrerequisites([switch]$Upgrade) {
 }
 
 # ------------------------------------------------------------------------------------------------ Install
+# Bytes everything Install copies to the application volume: the installer's web and activation publish folders, the model, importer source, setup tools
+# and the unpacked Python runtime and libraries (exact uncompressed sizes from the archives). The unpack is staged under
+# the data root first. Checked per destination volume, combined, with the install headroom, before anything is written.
+function Assert-PayloadSpace {
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    function DirBytes([string]$d) { [int64](Get-ChildItem -LiteralPath $d -Recurse -File -Force | Measure-Object Length -Sum).Sum }
+    function ZipBytes([string]$z) { $a = [IO.Compression.ZipFile]::OpenRead($z); try { [int64]($a.Entries | Measure-Object Length -Sum).Sum } finally { $a.Dispose() } }
+    $unpack = [int64]0
+    foreach ($z in @(Get-ChildItem (Join-Path $Bundle 'prerequisites') -Filter 'python-*-embed-amd64.zip') + @(Get-ChildItem (Join-Path $Bundle 'prerequisites\wheels') -Filter '*.whl' -ErrorAction SilentlyContinue)) { $unpack += ZipBytes $z.FullName }
+    # the installer's web and activation publish folders are included so the volume holds everything together
+    $app = (DirBytes (Join-Path $Bundle 'app\bin\web')) + (DirBytes (Join-Path $Bundle 'app\bin\activation')) + (DirBytes (Join-Path $Bundle 'app\model')) + (DirBytes (Join-Path $Bundle 'importer')) + (DirBytes (Join-Path $Bundle 'setup')) + $unpack
+    $need = @{}
+    foreach ($e in @(@($AppDir, $app), @($DataRoot, $unpack))) {
+        $v = [IO.Path]::GetPathRoot([IO.Path]::GetFullPath($e[0])); $need[$v] = [int64]$need[$v] + $e[1]
+    }
+    foreach ($v in $need.Keys) {
+        $want = [int64]([double]$need[$v] * 1.1)
+        $free = [int64](New-Object IO.DriveInfo $v).AvailableFreeSpace
+        if ($free -lt $want) { throw ("not enough space on {0}: the application, model, importer, setup and Python runtime need {1:N1} GB with headroom, {2:N1} GB is free. Nothing was installed." -f $v, ($want / 1GB), ($free / 1GB)) }
+        Say ("  payload space on {0}: {1:N1} GB needed, {2:N1} GB free" -f $v, ($want / 1GB), ($free / 1GB))
+    }
+}
 function Expand-Python {
     $zip = Get-ChildItem (Join-Path $Bundle 'prerequisites') -Filter 'python-*-embed-amd64.zip' | Select-Object -First 1
     if (-not $zip) { throw "the bundled Python runtime is missing" }
@@ -378,6 +400,7 @@ function Step-Install {
     if ($prev -and $prev.bundle_id -ne $script:BundleId) {
         throw "an installation from bundle $($prev.release) $($prev.bundle_id) exists under $DataRoot. Apply an update bundle built on it, or uninstall it first. Nothing was changed."
     }
+    Assert-PayloadSpace
     if (-not $PSCmdlet.ShouldProcess("$InstallRoot and $DataRoot", 'install Mimamsa (services, ACLs, firewall rule, database)')) { return }
     $roots = [ordered]@{ application = $AppDir }
     foreach ($k in 'site', 'text_store', 'search_index', 'vectors', 'uploads', 'config', 'backup', 'logs', 'import', 'scratch') { $roots[$k] = Join-Path $DataRoot $k }
