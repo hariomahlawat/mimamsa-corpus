@@ -28,7 +28,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from . import REPO, held_copies, pdf_completeness
+from . import REPO, completeness_register, held_copies, pdf_completeness, text_layer
 from .errors import BuildRefused
 from .fsutil import sha256_bytes
 
@@ -307,7 +307,8 @@ def _build_sample():
 
 
 def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[str],
-                      eligible_c16: frozenset | set = frozenset(), held=None) -> tuple[dict[str, bytes | str], dict]:
+                      eligible_c16: frozenset | set = frozenset(), held=None,
+                      established=None) -> tuple[dict[str, bytes | str], dict]:
     # eligible_c16: (doc_id, sha256) with an eligible effective admission in a pinned producer generation. Only those
     # v7-candidate copies keep their v1 publication (B01 §5.3, mimamsa_contract.c16.legacy); every other stays STAGED.
     """Canonical HF layout -> v1 layout files {v1 path: bytes, or the sha256 of bytes already in the S1 cache}, plus a report. `read(path)` returns the cached bytes
@@ -324,7 +325,13 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
 
     `held` (a `held_copies.HeldRegister`, pinned by the spec; None when the spec pins none): a copy whose verified
     bytes hash to a listed (doc_id, sha256) is not converted or bundled and is listed under `held` with its reason
-    (owner decision 2026-12-10). Only that exact pair is held: another sha256 of the doc_id converts normally."""
+    (owner decision 2026-12-10). Only that exact pair is held: another sha256 of the doc_id converts normally.
+
+    `established` (a `completeness_register.CompletenessRegister`, pinned by the spec; None when the spec pins none,
+    which leaves every record and the report exactly as without it): a converted copy is set completeness COMPLETE
+    only when its (doc_id, sha256) is listed, the listed bytes and page count equal this build's own, and this build's
+    own F-2 class is COMPLETE_TAIL (method CQ-1); it is listed under `completeness_established`. A listed doc_id that
+    fails any of these keeps its record unchanged and is listed under `completeness_register_not_applied`."""
     bs = _build_sample()
     from mimamsa_importer.importer import _split_pages
     c = plan["canonical"]
@@ -333,6 +340,7 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
     out: dict[str, bytes] = {}
     docs, derived, sample, dropped, staged_v7, flagged, trailing, undetermined = [], [], [], [], [], [], [], []
     held_out, held_keys = [], set()
+    est_out, est_keys, est_refused, est_text_layer = [], set(), [], []
     derived_by_doc = {}
     for did in c["doc_ids"]:
         r = rows.get(did)
@@ -389,6 +397,22 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
         elif tail["class"] == pdf_completeness.UNDETERMINED:    # V3A-07: reported only; never treated as complete
             undetermined.append({"doc_id": did, "sha256": h, "bytes": tail["bytes"], "follows": tail["follows"],
                                  "last_eof_offset": tail["last_eof_offset"], "revision_ends": tail["revision_ends"]})
+        if established is not None:
+            # CQ-1: COMPLETE only for an exact listed copy that this build's own F-2 pass classifies COMPLETE_TAIL
+            e, why_not = established.decide(did, h, len(data), phys, tail["class"])
+            if e is not None and why_not is None:
+                # R11: COMPLETE (and so quotation) only when every page's text is native, judged from the original's
+                # own render modes, not from the text_method label; an OCR layer or unclear provenance stays discovery only
+                tl = text_layer.inspect(data)
+                if tl["class"] != text_layer.NATIVE_TEXT:
+                    why_not = f"TEXT_LAYER_{tl['class']}"
+                    est_text_layer.append({"doc_id": did, "sha256": h, **tl})
+            if e is not None and why_not is None:
+                doc["source_copy"]["completeness"] = "COMPLETE"
+                est_out.append(completeness_register.record(e))
+                est_keys.add((did, h))
+            elif e is not None:
+                est_refused.append({"doc_id": did, "sha256": h, "reason": why_not})
         if h in v7_shas and (did, h) not in eligible_c16:
             doc["status_axes"]["publication"] = {"value": "STAGED", "basis": "SG-1 (I-5): the copy is a Cycle 15 v7 candidate "
                                                  "original; it is not independently established and is never served on the v1 path"}
@@ -436,6 +460,10 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
            **({"held": sorted(held_out, key=lambda x: x["doc_id"]),
                "held_by_reason": dict(sorted(Counter(x["reason"] for x in held_out).items())),
                "held_register": held.summary(held_keys)} if held is not None else {}),
+           **({"completeness_established": sorted(est_out, key=lambda x: x["doc_id"]),
+               "completeness_register_not_applied": sorted(est_refused, key=lambda x: x["doc_id"]),
+               "completeness_register_text_layer": sorted(est_text_layer, key=lambda x: x["doc_id"]),
+               "completeness_register": established.summary(est_keys, est_refused)} if established is not None else {}),
            "candidates": {"total": len(cands), "a2_outcomes": sum(x["candidate_type"] == "outcome" for x in cands),
                           "a5_graph_edges": sum(x["candidate_type"] == "graph_edge" for x in cands)},
            "research": {"a4_provision_versions": len(a4)},

@@ -25,6 +25,7 @@ from test_f2_truncation import _canonical, _complete_update, _pages, _replace_or
 SPECS = REPO / "app" / "kbuild" / "specs"
 REGISTER = REPO / hc.CONFIG[1]
 REASON = "HELD_SOURCE_DAMAGED_REPAIRED_XREF"
+HELD_V1_SHA = "fcf582af7ca52bccf49fe7001f6c4d45834843d6410a5bea2ba9441652b01573"   # the 23-entry register (mkr2e/mkr2f)
 
 
 def _entry(doc_id: str, sha: str, n: int = 1000, complete=None) -> dict:
@@ -235,6 +236,11 @@ def test_committed_register_and_specs():
     data = REGISTER.read_bytes()
     reg = hc.parse(data)
     assert b"\r\n" not in data                                    # hash-pinned bytes: LF on every checkout (-text)
+    iso = [e for e in reg.entries if e["reason"] == "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED"]
+    # owner 2026-12-15 "Isolate them" (106, Fable increment6 3cc4c36b) and "Isolate the 94 too" (Fable increment7 5fa0874b), "Isolate the 24" (increment8 66ee734b)
+    assert len(iso) == 224 and {e["disposition"] for e in iso} == {"ISOLATED_BY_OWNER_DECISION"}
+    assert all(e["complete_copy"] is None and e["doc_id"].startswith(("hc-", "sc-")) for e in iso)
+    reg.entries = [e for e in reg.entries if e not in iso]
     assert len(reg.entries) == 23 and {e["reason"] for e in reg.entries} == {REASON}
     disp = [e["disposition"] for e in reg.entries]
     assert disp.count("COMPLETE_COPY_SERVED_UNDER_OTHER_DOC_IDS") == 9 and disp.count("HELD_PENDING_RECOVERY") == 14
@@ -248,9 +254,14 @@ def test_committed_register_and_specs():
         if e["complete_copy"]:
             assert set(e["complete_copy"]["served_under_doc_ids"]) <= selection
             assert not set(e["complete_copy"]["served_under_doc_ids"]) & {x["doc_id"] for x in reg.entries}
+    # register v2 (2026-12-15): the 23 + 106 isolated; mkr2g pins it, earlier specs keep the 23-entry pin and refuse it
+    assert hc.load_pinned(json.loads((SPECS / "mkr2g-0be2b74d.spec.json").read_text(encoding="utf-8")), REPO).sha256 == hashlib.sha256(data).hexdigest()
     new = json.loads((SPECS / "mkr2e-0be2b74d.spec.json").read_text(encoding="utf-8"))
     old = json.loads((SPECS / "mkr2d-0be2b74d.spec.json").read_text(encoding="utf-8"))
-    assert hc.load_pinned(new, REPO).sha256 == hashlib.sha256(data).hexdigest()
+    assert next(t["config_sha256"] for t in new["inputs"]["tools"] if t["name"] == hc.TOOL) == HELD_V1_SHA
+    with pytest.raises(BuildRefused) as ei:
+        hc.load_pinned(new, REPO)
+    assert ei.value.code == "BUILD_PIN_MISMATCH"
     assert hc.load_pinned(old, REPO) is None
     # the only differences: ids and the new tool pin (same plan, selection, generations, register, resources)
     # R2 G4 (2026-12-10, owner-approved): the fetch plan pin moved from mkr2d-0be2b74d.fetch.json to
