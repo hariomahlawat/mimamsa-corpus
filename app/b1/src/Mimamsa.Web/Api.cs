@@ -42,7 +42,7 @@ public static partial class Api
         // R1 M2: AI research agent (Api.Agent.cs); OFF unless Mimamsa:Research:Agent:Enabled is "true"
         if (ResearchAgentHost.SwitchOn(k => app.Configuration[k]))
         {
-            var host = new ResearchAgentHost(k => app.Configuration[k], dir => new Mimamsa.Hybrid.OnnxGenAiModel(dir));
+            var host = new ResearchAgentHost(k => app.Configuration[k], dir => new Mimamsa.Hybrid.OnnxGenAiModel(dir, requireChecksums: !string.Equals(app.Configuration["Mimamsa:Research:Agent:SkipChecksums"], "true", StringComparison.OrdinalIgnoreCase) || !app.Environment.IsDevelopment()));
             app.Lifetime.ApplicationStopping.Register(host.Dispose);
             AgentHost = host;
             MapAgent(app, host);

@@ -15,12 +15,38 @@ public sealed class OnnxGenAiModel : ILocalModel, IDisposable
     public string ModelId { get; }
     public int MaxPromptTokens { get; init; } = 3072;
 
-    public OnnxGenAiModel(string modelDir)
+    public const string ChecksumFile = "MODEL_SHA256SUMS";
+
+    /// R1 packaging (application channel): when requireChecksums is true the folder must carry MODEL_SHA256SUMS
+    /// ("<sha256> *<file>" lines, sha256sum format) covering every file in it, and every hash must match before load.
+    public OnnxGenAiModel(string modelDir, bool requireChecksums = false)
     {
         if (!File.Exists(Path.Combine(modelDir, "genai_config.json"))) throw new FileNotFoundException("genai_config.json not found in the model directory");
+        if (requireChecksums) VerifyChecksums(modelDir);
         _model = new Model(modelDir);
         _tok = new Tokenizer(_model);
         ModelId = "onnx-genai:" + new DirectoryInfo(modelDir).Name;
+    }
+
+    public static void VerifyChecksums(string dir)
+    {
+        var sums = Path.Combine(dir, ChecksumFile);
+        if (!File.Exists(sums)) throw new InvalidDataException("MODEL_CHECKSUMS_MISSING");
+        var want = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var line in File.ReadAllLines(sums).Where(l => l.Trim().Length > 0))
+        {
+            var m = System.Text.RegularExpressions.Regex.Match(line.Trim(), @"^([0-9a-f]{64}) [ *]([^\\/:]+)$");
+            if (!m.Success) throw new InvalidDataException("MODEL_CHECKSUMS_MALFORMED");
+            want[m.Groups[2].Value] = m.Groups[1].Value;
+        }
+        var files = Directory.GetFiles(dir).Select(Path.GetFileName).Where(f => !string.Equals(f, ChecksumFile, StringComparison.OrdinalIgnoreCase)).ToList();
+        if (files.Count != want.Count || files.Any(f => !want.ContainsKey(f!))) throw new InvalidDataException("MODEL_CHECKSUMS_INCOMPLETE");
+        foreach (var f in files)
+        {
+            using var fs = File.OpenRead(Path.Combine(dir, f!));
+            var got = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(fs)).ToLowerInvariant();
+            if (got != want[f!]) throw new InvalidDataException("MODEL_CHECKSUM_MISMATCH: " + f);
+        }
     }
 
     public static string ChatPrompt(string system, string user) =>
