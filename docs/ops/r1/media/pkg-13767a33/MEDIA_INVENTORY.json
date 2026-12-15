@@ -25,8 +25,63 @@
   "System.Numerics.Tensors 9.0.0",
   "System.ServiceProcess.ServiceController 10.0.15"
  ],
+ "host_prerequisites": [
+  {
+   "name": "Microsoft .NET runtime and ASP.NET Core runtime, Windows x64",
+   "shipped": false,
+   "evidence": [
+    "Microsoft.AspNetCore.App 10.0.0 (bin/web/Mimamsa.Web.runtimeconfig.json)",
+    "Microsoft.NETCore.App 10.0.0 (bin/activation/Mimamsa.Activation.runtimeconfig.json)",
+    "Microsoft.NETCore.App 10.0.0 (bin/web/Mimamsa.Web.runtimeconfig.json)"
+   ],
+   "deployment_qualification_check": "DQ-1: `dotnet --list-runtimes` on the offline host lists Microsoft.NETCore.App and Microsoft.AspNetCore.App at or above the versions above (roll-forward per runtimeconfig) before first start."
+  },
+  {
+   "name": "Microsoft Visual C++ v14 Redistributable, x64 (Visual Studio 2015-2022+ runtime family)",
+   "shipped": false,
+   "evidence": {
+    "msvcp140.dll": [
+     "bin/web/onnxruntime-genai.dll",
+     "bin/web/onnxruntime.dll"
+    ],
+    "msvcp140_1.dll": [
+     "bin/web/onnxruntime.dll"
+    ],
+    "msvcp140_atomic_wait.dll": [
+     "bin/web/onnxruntime-genai.dll"
+    ],
+    "vcruntime140.dll": [
+     "bin/web/onnxruntime-genai.dll",
+     "bin/web/onnxruntime.dll",
+     "bin/web/onnxruntime_providers_shared.dll"
+    ],
+    "vcruntime140_1.dll": [
+     "bin/web/onnxruntime-genai.dll",
+     "bin/web/onnxruntime.dll"
+    ]
+   },
+   "deployment_qualification_check": "DQ-1: before first start, confirm on the offline host that the x64 v14 runtime is installed (HKLM\\SOFTWARE\\Microsoft\\VisualStudio\\14.0\\VC\\Runtimes\\x64: Installed=1, and its Version) and that the imported DLLs listed here resolve from %SystemRoot%\\System32; if absent, install Microsoft's latest supported v14 x64 redistributable from offline media obtained from Microsoft. The minimum build version is not derived by this tool; Microsoft advises the latest supported redistributable. The package neither ships nor installs it."
+  },
+  {
+   "name": "Universal C Runtime (UCRT, api-ms-win-crt-*)",
+   "shipped": false,
+   "evidence": [
+    "api-ms-win-crt-convert-l1-1-0.dll",
+    "api-ms-win-crt-environment-l1-1-0.dll",
+    "api-ms-win-crt-filesystem-l1-1-0.dll",
+    "api-ms-win-crt-heap-l1-1-0.dll",
+    "api-ms-win-crt-locale-l1-1-0.dll",
+    "api-ms-win-crt-math-l1-1-0.dll",
+    "api-ms-win-crt-runtime-l1-1-0.dll",
+    "api-ms-win-crt-stdio-l1-1-0.dll",
+    "api-ms-win-crt-string-l1-1-0.dll",
+    "api-ms-win-crt-time-l1-1-0.dll"
+   ],
+   "deployment_qualification_check": "Part of Windows 10 / Windows Server 2016 and later; confirm the host OS version in DQ-1."
+  }
+ ],
+ "model_disposition": "model.onnx (1,408,943,689 bytes) is disposed by authenticated provenance (immutable upstream revision 3231b522c6e703b2f9b3cd8ea27426a1289a02f2, Git/LFS object binding, MODEL_SHA256SUMS), accepted by Codex (5bbbb973). The textual residue scan result for it remains NOT_SCANNED_TOO_LARGE; provenance is not a scan PASS.",
  "problems": [],
- "not_shipped_prerequisite": "Microsoft .NET 10 runtime and ASP.NET Core runtime (framework-dependent publish); installed separately on the host under Microsoft's licence",
  "rows": [
   {
    "path": "APPLICATION_RELEASE.json",
