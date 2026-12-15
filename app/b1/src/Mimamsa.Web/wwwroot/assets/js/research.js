@@ -433,6 +433,7 @@ export async function openDocument({ docId, page, passage, copy, notice, citeSta
   let t = R.tabs.findIndex((x) => x.docId === docId && (x.copy || null) === (copy || null));
   if (t < 0) {
     const tab = { docId, copy: copy || null, page: page || 1, passage: passage || null, span: span || null, view: span && !copy ? "text" : "original", doc: null, viewer: null, hits: hitsFor(docId), hitIndex: -1, notice, citeState, currentCopy, preview, copyPages, firstRelease };
+    if (!R.tabs[R.active]) R.active = R.tabs.length - 1;   // a stale active index (e.g. a direct /d/ load) never dereferences a missing tab
     if (!newTab && R.active >= 0 && (R.tabs[R.active].preview || R.tabs.length >= 12)) { disposeTab(R.tabs[R.active]); R.tabs[R.active] = tab; t = R.active; }
     else if (!newTab && R.active >= 0 && !preview) { disposeTab(R.tabs[R.active]); R.tabs[R.active] = tab; t = R.active; }
     else { if (R.tabs.length >= 12) { disposeTab(R.tabs.shift()); } R.tabs.push(tab); t = R.tabs.length - 1; }
