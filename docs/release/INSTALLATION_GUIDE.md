@@ -107,7 +107,7 @@ Restore rebuilds a damaged or lost installation. It needs a **clean** installati
 Restore verifies the backup and restores the site data and database. It then re-imports and stages the corpus
 generation that was serving, from this bundle (or from the release folders given with `-CorpusMedia`), and recovers the
 activation journal until it is OPEN (operator runbook §6). Other retained generations become rollback targets only
-when their release media are supplied. Start the service with `-Step StartService` and check `-Step Status`. A DELTA generation is re-imported after its FULL base, so the base's release folder must be supplied too (`-CorpusMedia` or `-BaseCorpusMedia`).
+when their release media are supplied. Start the service with `-Step StartService` and check `-Step Status`. A DELTA generation is re-imported after its FULL base, so the base's release folder must be supplied too (`-CorpusMedia` or `-BaseCorpusMedia`). Once the data are restored, Restore records its progress (`config\restore-pending.json`). If a later part stops, for example because release media are missing, supply what is needed and run the same command again. It resumes without restoring again, and the record is removed once the site is OPEN.
 
 ## 6. Updates and rollback
 

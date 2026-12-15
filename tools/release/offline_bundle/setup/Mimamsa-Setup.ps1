@@ -426,7 +426,8 @@ function Step-LoadCorpus {
     try {
         $rid = ($Meta.components | Where-Object name -eq 'corpus').release_id
         # resumable: a generation already imported by an earlier, interrupted run is not imported again (the importer
-        # refuses a site that is not new); stage re-verifies its bound files, and init is skipped once the journal exists
+        # refuses a site that is not new); stage re-verifies its bound files, and init is skipped once the site is
+        # initialised (SITE_INIT.json; the journal folder itself is created by the installer's layout)
         if ($rid -and (Test-Path (Join-Path $Site "generations\$rid"))) {
             Say "  generation $rid is already imported: continuing with stage and journal" Yellow
             $res = [pscustomobject]@{ release_id = $rid }
@@ -436,7 +437,7 @@ function Step-LoadCorpus {
             Say ("  imported {0}: documents {1}" -f $res.release_id, $res.verified.documents) Green
         }
         Stage-Generation $res.release_id
-        if (-not (Test-Path (Join-Path $Site 'journal'))) {
+        if (-not (Test-Path (Join-Path $Site 'activation-state\SITE_INIT.json'))) {
             $argv = @('init', '--site', $Site, '--knowledge', $res.release_id); if ($IsDev) { $argv += '--development' }
             $r = Invoke-Json $Act $argv
             if ($r.Code -ne 0) { throw "journal init refused: $($r.Out.code) $($r.Out.message)" }
@@ -499,24 +500,38 @@ function Step-Restore {
     if (-not $PSCmdlet.ShouldProcess($DataRoot, "restore from $BackupPath onto this clean installation")) { return }
     Stop-Service $WebSvc -ErrorAction SilentlyContinue
     $env:MIMAMSA_PG_OWNER = Dsn $Owner (Role-Pw $Owner)
+    # checkpoint: once the data are restored, a re-run (after supplying missing media, or after a failed import or stage)
+    # resumes re-import, staging and recovery; restoring again would be refused (TARGET_NOT_CLEAN)
+    $ckpt = Join-Path $Cfg 'restore-pending.json'
     try {
-        $r = Invoke-Json $Act @('restore', '--config', $InstallJson, '--key', $BackupKey, '--backup', $BackupPath, '--db-env', 'MIMAMSA_PG_OWNER', '--secrets', $Secrets)
-        if ($r.Code -ne 0) {
-            $hint = if ($r.Out.code -eq 'TARGET_NOT_CLEAN') { ' Restore needs a clean installation: uninstall, delete the data folders and database, run -Step Install, then -Step Restore.' } else { '' }
-            throw "restore refused: $($r.Out.code) $($r.Out.message).$hint"
+        if (Test-Path $ckpt) {
+            $p = Get-Content -Raw $ckpt | ConvertFrom-Json
+            if ($p.backup -ne $BackupPath) { throw "a restore from $($p.backup) is part-way (data restored, recovery pending): re-run -Step Restore with -BackupPath $($p.backup)" }
+            Say "Resuming the restore from $($p.backup): data already restored; re-importing, staging and recovering" Yellow
+            $head = $p.head; $retained = @($p.retained) | Where-Object { $_ }
+        } else {
+            $r = Invoke-Json $Act @('restore', '--config', $InstallJson, '--key', $BackupKey, '--backup', $BackupPath, '--db-env', 'MIMAMSA_PG_OWNER', '--secrets', $Secrets)
+            if ($r.Code -ne 0) {
+                $hint = if ($r.Out.code -eq 'TARGET_NOT_CLEAN') { ' Restore needs a clean installation: uninstall, delete the data folders and database, run -Step Install, then -Step Restore.' } else { '' }
+                throw "restore refused: $($r.Out.code) $($r.Out.message).$hint"
+            }
+            # the restore result names what must be re-imported: on a clean reinstall no generation exists yet and the
+            # ACTIVE pointer stays absent until recovery, so the activation status cannot supply the head
+            $retained = @($r.Out.retained_set) | Where-Object { $_ } | Select-Object -Unique
+            $head = $r.Out.journal_head.knowledge
+            if (-not $head) { throw "the restore result names no journal-head release; nothing was re-imported (the restored data are kept). Result: $($r.Raw)" }
+            $tmp = "$ckpt.tmp"
+            ([pscustomobject]@{ backup = $BackupPath; head = $head; retained = @($retained); restored_at = (Get-Date).ToUniversalTime().ToString('o') } |
+                ConvertTo-Json) | Set-Content -Encoding UTF8 $tmp
+            Move-Item -Force $tmp $ckpt
         }
-        # the restore result names what must be re-imported: on a clean reinstall no generation exists yet and the ACTIVE
-        # pointer stays absent until recovery, so the activation status cannot supply the head
-        $retained = @($r.Out.retained_set) | Where-Object { $_ } | Select-Object -Unique
-        $head = $r.Out.journal_head.knowledge
-        if (-not $head) { throw "the restore result names no journal-head release; nothing was re-imported (the restored data are kept). Result: $($r.Raw)" }
         # media for re-import: this bundle's corpus plus any -CorpusMedia release folders, matched by release id
         $media = @{}
         foreach ($d in @((Corpus-Dir)) + $CorpusMedia + @($BaseCorpusMedia | Where-Object { $_ })) {
             $id = (Get-Content -Raw (Join-Path $d 'KNOWLEDGE_RELEASE.json') | ConvertFrom-Json).release_id
             $media[$id] = $d
         }
-        if (-not $media.ContainsKey($head)) { throw "the journal-head release $head is needed to serve; supply its release folder with -CorpusMedia and re-run (the restored data are kept)" }
+        if (-not $media.ContainsKey($head)) { throw "the journal-head release $head is needed to serve; supply its release folder with -CorpusMedia and re-run -Step Restore with the same -BackupPath (the restored data are kept; it resumes)" }
         # a DELTA generation needs its FULL base imported first (base policy "retained": nothing is active yet)
         $order = [System.Collections.Generic.List[string]]::new()
         function Add-WithBase([string]$g) {
@@ -536,7 +551,8 @@ function Step-Restore {
         }
         $argv = @('recover', '--site', $Site, '--pg-env', 'MIMAMSA_PG_OWNER', '--knowledge-rows'); if ($IsDev) { $argv += '--development' }
         $rc = Invoke-Json $Act $argv
-        if ($rc.Code -ne 0 -or $rc.Out.state -ne 'OPEN') { throw "recover did not reach OPEN: $($rc.Raw)" }
+        if ($rc.Code -ne 0 -or $rc.Out.state -ne 'OPEN') { throw "recover did not reach OPEN: $($rc.Raw). Fix the cause and re-run -Step Restore with the same -BackupPath: it resumes" }
+        Remove-Item -Force $ckpt
     } finally { Remove-Item Env:MIMAMSA_PG_OWNER, Env:MIMAMSA_PG_LOADER -ErrorAction SilentlyContinue }
     Copy-Item -Force $BackupKey (Join-Path $Secrets 'backup.key')
     Invoke-Installer (Join-Path $Bundle 'app')
