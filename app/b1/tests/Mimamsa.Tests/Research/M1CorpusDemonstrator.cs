@@ -65,6 +65,23 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
                 $"DerivativeBound {ds.Count(d => d.DerivativeBound)}; QuotePermissionConflict {ds.Count(d => d.QuotePermissionConflict)}; AccessMarking {ds.Count(d => d.AccessMarking is not null)}");
             foreach (var grp in ds.GroupBy(d => (d.DocType, d.QuotingPermitted)).OrderBy(x => x.Key.DocType)) log.WriteLine($"  {grp.Key.DocType} quotable={grp.Key.QuotingPermitted}: {grp.Count()}");
             foreach (var grp in ds.GroupBy(d => d.Completeness ?? "(null)").OrderByDescending(x => x.Count()).Take(8)) log.WriteLine($"  completeness {grp.Key}: {grp.Count()}");
+            {   // generation documents not in the search index (removed at load, e.g. unbound text, or hidden)
+                var inIx = ds.Select(d => d.DocId).ToHashSet();
+                var gone = g.Documents.Values.Where(d => !inIx.Contains(d.DocId)).ToList();
+                log.WriteLine($"  generation {g.Documents.Count}, not indexed {gone.Count}");
+                if (Environment.GetEnvironmentVariable("MIMAMSA_M1_BUNDLE_DOCS") is { Length: > 0 } bd)
+                    foreach (var line in File.ReadLines(bd))
+                    {
+                        var id = System.Text.Json.JsonDocument.Parse(line).RootElement.GetProperty("doc_id").GetString()!;
+                        if (!g.Documents.ContainsKey(id)) log.WriteLine($"    not in generation: {id}");
+                    }
+                foreach (var d in gone) log.WriteLine($"    not indexed: {d.DocId} completeness={d.Completeness} hidden={elig.Visible(d.DocId) is null} binding={d.TextBinding ?? "-"}");
+            }
+            // why a copy recorded COMPLETE is still not quotable (each gate signal)
+            foreach (var grp in ds.Where(d => d.Completeness == "COMPLETE" && !d.QuotingPermitted)
+                                  .GroupBy(d => $"v1Quoting={d.DerivativeQuotingPermitted} identityQuoting={d.IdentityQuoting ?? "-"} identityCompleteness={d.IdentityCompleteness ?? "-"} established={d.CompletenessEstablished} bound={d.DerivativeBound} binding={d.TextBinding ?? "-"}")
+                                  .OrderByDescending(x => x.Count()))
+                log.WriteLine($"  COMPLETE but not quotable: {grp.Count()} [{grp.Key}] e.g. {grp.First().DocId}");
             if (Environment.GetEnvironmentVariable("MIMAMSA_M1_COUNTS_ONLY") == "1") return;
         }
         using var model = string.IsNullOrEmpty(llm) ? null : new OnnxGenAiModel(llm);
