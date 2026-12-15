@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -56,9 +57,9 @@ def read_sums(path: Path) -> dict[str, str]:
     for line in path.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
-        sha, _, rel = line.partition("  ")
-        rel = rel.strip().lstrip("*")
-        if len(sha) != 64 or not rel or ".." in rel.replace("\\", "/").split("/"):
+        m = re.fullmatch(r"([0-9a-fA-F]{64}) [ *](.+)", line.rstrip())   # sha256sum text ("  ") or binary (" *") form
+        sha, rel = (m.group(1), m.group(2)) if m else ("", "")
+        if not rel or ".." in rel.replace("\\", "/").split("/"):
             raise SystemExit(f"malformed line in {path}: {line[:80]}")
         out[rel.replace("\\", "/")] = sha.lower()
     return out
