@@ -70,6 +70,46 @@ function Invoke-Json([string]$exe, [string[]]$argv) {
     $obj = if ($last) { $last | ConvertFrom-Json } else { $null }
     [pscustomobject]@{ Code = $code; Out = $obj; Raw = ($out -join "`n") }
 }
+function Replace-Dir([string]$src, [string]$dst) {
+    # copy the CONTENTS of src to dst without nesting or stale files: build dst.new, then swap (old kept as dst.old until done)
+    $new = "$dst.new"; $old = "$dst.old"
+    foreach ($d in @($new, $old)) { if (Test-Path $d) { Remove-Item -Recurse -Force $d } }
+    New-Item -ItemType Directory -Force $new | Out-Null
+    Copy-Item -Recurse -Force (Join-Path $src '*') $new
+    if (Test-Path $dst) { Rename-Item $dst (Split-Path -Leaf $old) }
+    Rename-Item $new (Split-Path -Leaf $dst)
+    if (Test-Path $old) { Remove-Item -Recurse -Force $old }
+}
+function Wait-Web([int]$seconds = 240) {
+    # the web service must be listening before a journaled change (it is the activation participant)
+    $deadline = (Get-Date).AddSeconds($seconds)
+    while ((Get-Date) -lt $deadline) {
+        try { $r = Invoke-WebRequest -UseBasicParsing -TimeoutSec 5 "http://127.0.0.1:$Port/health"; if ($r.StatusCode -eq 200) { return } } catch { }
+        if ((Get-Service $WebSvc).Status -eq 'Stopped') { throw "the web service stopped while starting: see <DataRoot>\logs and the Windows event log" }
+        Start-Sleep -Seconds 3
+    }
+    throw "the web service did not start within $seconds s"
+}
+function Restart-Web { Restart-Service $WebSvc; Wait-Web }
+function Invoke-Change([string]$cmd, [string]$to) {
+    # runbook section 2/3: restart, change; on RESTART_REQUIRED or PARTICIPANT_NOT_PREPARED restart once and repeat once
+    Restart-Web
+    $r = Invoke-Json $Act (@($cmd) + (Activation-Args $to))
+    if ($r.Code -ne 0 -and $r.Out.code -in @('RESTART_REQUIRED', 'PARTICIPANT_NOT_PREPARED')) {
+        Say "  $cmd refused with $($r.Out.code): restarting the web service and repeating once (runbook)" Yellow
+        Restart-Web
+        $r = Invoke-Json $Act (@($cmd) + (Activation-Args $to))
+    }
+    $r
+}
+function Trust-List {
+    # an update bundle carries the trust list only when it changed; otherwise the installed copy is used
+    $b = Join-Path $Bundle 'corpus\trust\trust_list.json'
+    if (Test-Path $b) { return $b }
+    $i = Join-Path $Cfg 'trust_list.json'
+    if (Test-Path $i) { return $i }
+    throw "no corpus trust list in the bundle or the installation"
+}
 function Get-PgBin {
     foreach ($k in (Get-ChildItem 'HKLM:\SOFTWARE\PostgreSQL\Installations' -ErrorAction SilentlyContinue)) {
         $p = Get-ItemProperty $k.PSPath
@@ -177,17 +217,18 @@ function Step-InstallPrerequisites {
 
 # ------------------------------------------------------------------------------------------------ Install
 function Expand-Python {
-    $pyDir = Join-Path $AppDir 'python'
     $zip = Get-ChildItem (Join-Path $Bundle 'prerequisites') -Filter 'python-*-embed-amd64.zip' | Select-Object -First 1
     if (-not $zip) { throw "the bundled Python runtime is missing" }
-    New-Item -ItemType Directory -Force $pyDir | Out-Null
-    Expand-Archive -Force $zip.FullName $pyDir
-    $libs = Join-Path $AppDir 'python-libs'
-    New-Item -ItemType Directory -Force $libs | Out-Null
+    $tmp = Join-Path $DataRoot 'scratch\python-unpack'
+    if (Test-Path $tmp) { Remove-Item -Recurse -Force $tmp }
+    Expand-Archive -Force $zip.FullName (Join-Path $tmp 'python')
     foreach ($w in Get-ChildItem (Join-Path $Bundle 'prerequisites\wheels') -Filter '*.whl') {
-        $tmp = Join-Path $libs ($w.BaseName + '.zip'); Copy-Item $w.FullName $tmp -Force
-        Expand-Archive -Force $tmp $libs; Remove-Item $tmp
+        $z = Join-Path $tmp ($w.BaseName + '.zip'); Copy-Item $w.FullName $z -Force
+        Expand-Archive -Force $z (Join-Path $tmp 'libs'); Remove-Item $z
     }
+    Replace-Dir (Join-Path $tmp 'python') (Join-Path $AppDir 'python')
+    Replace-Dir (Join-Path $tmp 'libs') (Join-Path $AppDir 'python-libs')
+    Remove-Item -Recurse -Force $tmp
 }
 function Step-Install {
     Assert-Mutating 'Install'
@@ -203,12 +244,13 @@ function Step-Install {
     $pkg = Join-Path $Bundle 'app'
     & (Join-Path $pkg 'installer\Install-MimamsaDev.ps1') -Config $InstallJson -WebPublish (Join-Path $pkg 'bin\web') -ActivationPublish (Join-Path $pkg 'bin\activation') -Evidence (Join-Path $DataRoot 'logs\install-evidence')
     # application payloads the services read: model, importer source, Python runtime, register, setup tools
-    Copy-Item -Recurse -Force (Join-Path $pkg 'model') (Join-Path $AppDir 'model')
-    Copy-Item -Recurse -Force (Join-Path $Bundle 'importer\*') (Join-Path $AppDir 'importer-src')
-    Copy-Item -Recurse -Force (Join-Path $Bundle 'setup') (Join-Path $AppDir 'setup')
+    Replace-Dir (Join-Path $pkg 'model') (Join-Path $AppDir 'model')
+    Replace-Dir (Join-Path $Bundle 'importer') (Join-Path $AppDir 'importer-src')
+    Replace-Dir (Join-Path $Bundle 'setup') (Join-Path $AppDir 'setup')
     Copy-Item -Force (Join-Path $Bundle 'BUNDLE.json') (Join-Path $AppDir 'BUNDLE.json')
     Expand-Python
     Copy-Item -Force (Join-Path $Bundle 'importer\config\restricted_material.json') (Join-Path $Cfg 'restricted_material.json')
+    Copy-Item -Force (Join-Path $Bundle 'corpus\trust\trust_list.json') (Join-Path $Cfg 'trust_list.json')
     # database: a dedicated non-superuser owner role; db-setup then creates the web, backup and loader roles
     New-Item -ItemType Directory -Force $Secrets | Out-Null
     $ownerPwFile = Join-Path $Secrets "$Owner.pw"
@@ -235,10 +277,16 @@ function Step-Install {
     Set-WebServiceEnvironment
     # re-assert ACLs over everything written above (the installer is idempotent)
     & (Join-Path $pkg 'installer\Install-MimamsaDev.ps1') -Config $InstallJson -WebPublish (Join-Path $pkg 'bin\web') -ActivationPublish (Join-Path $pkg 'bin\activation') | Out-Null
-    @{ bundle_id = $script:BundleId; release = $Meta.release; components = $Meta.components | ForEach-Object { @{ name = $_.name; identity = $_.identity } }
-       installed_at = (Get-Date).ToUniversalTime().ToString('o'); signing = $Meta.signing.class } | ConvertTo-Json -Depth 5 | Set-Content -Encoding UTF8 (Join-Path $Cfg 'INSTALLED_BUNDLE.json')
+    Save-Installed ([pscustomobject]@{ bundle_id = $script:BundleId; release = $Meta.release; signing = $Meta.signing.class
+        components = @($Meta.components | ForEach-Object { [pscustomobject]@{ name = $_.name; identity = $_.identity } })
+        installed_at = (Get-Date).ToUniversalTime().ToString('o'); pending_update = $null })
     Log 'Install' 'DONE'
     Say "Installed. Next: -Step LoadCorpus" Green
+}
+function Save-Installed($o) {
+    $f = Join-Path $Cfg 'INSTALLED_BUNDLE.json'
+    ($o | ConvertTo-Json -Depth 6) | Set-Content -Encoding UTF8 "$f.tmp"
+    Move-Item -Force "$f.tmp" $f
 }
 function Set-WebServiceEnvironment {
     $kv = [ordered]@{
@@ -263,7 +311,7 @@ function Activation-Args([string]$to) {
 }
 function Import-Corpus([switch]$StageOnly) {
     $argv = @('-I', (Join-Path $AppDir 'setup\import_corpus.py'), '--src', (Join-Path $AppDir 'importer-src'), '--libs', (Join-Path $AppDir 'python-libs'),
-              '--site', $Site, '--release', (Corpus-Dir), '--trust', (Join-Path $Bundle 'corpus\trust\trust_list.json'),
+              '--site', $Site, '--release', (Corpus-Dir), '--trust', (Trust-List),
               '--register', (Join-Path $Cfg 'restricted_material.json'), '--work', (Join-Path $DataRoot 'scratch\import-work'), '--mode', 'development')
     if ($StageOnly) { $argv += '--stage-only' }
     $r = Invoke-Json $Py $argv
@@ -283,13 +331,23 @@ function Step-LoadCorpus {
     if (-not $PSCmdlet.ShouldProcess($Site, "import and activate corpus release $(($Meta.components | Where-Object name -eq 'corpus').release_id)")) { return }
     if ((Get-Service $WebSvc).Status -ne 'Stopped') { Stop-Service $WebSvc }
     try {
-        Say "Importing the signed corpus release (signature, hashes and the restricted-material register are checked)..." Cyan
-        $res = Import-Corpus
-        Say ("  imported {0}: documents {1}" -f $res.release_id, $res.verified.documents) Green
+        $rid = ($Meta.components | Where-Object name -eq 'corpus').release_id
+        # resumable: a generation already imported by an earlier, interrupted run is not imported again (the importer
+        # refuses a site that is not new); stage re-verifies its bound files, and init is skipped once the journal exists
+        if ($rid -and (Test-Path (Join-Path $Site "generations\$rid"))) {
+            Say "  generation $rid is already imported: continuing with stage and journal" Yellow
+            $res = [pscustomobject]@{ release_id = $rid }
+        } else {
+            Say "Importing the signed corpus release (signature, hashes and the restricted-material register are checked)..." Cyan
+            $res = Import-Corpus
+            Say ("  imported {0}: documents {1}" -f $res.release_id, $res.verified.documents) Green
+        }
         Stage-Generation $res.release_id
-        $argv = @('init', '--site', $Site, '--knowledge', $res.release_id); if ($IsDev) { $argv += '--development' }
-        $r = Invoke-Json $Act $argv
-        if ($r.Code -ne 0) { throw "journal init refused: $($r.Out.code) $($r.Out.message)" }
+        if (-not (Test-Path (Join-Path $Site 'journal'))) {
+            $argv = @('init', '--site', $Site, '--knowledge', $res.release_id); if ($IsDev) { $argv += '--development' }
+            $r = Invoke-Json $Act $argv
+            if ($r.Code -ne 0) { throw "journal init refused: $($r.Out.code) $($r.Out.message)" }
+        }
     } finally { Remove-Item Env:MIMAMSA_PG_OWNER, Env:MIMAMSA_PG_LOADER -ErrorAction SilentlyContinue }
     & (Join-Path $Bundle 'app\installer\Install-MimamsaDev.ps1') -Config $InstallJson -WebPublish (Join-Path $Bundle 'app\bin\web') -ActivationPublish (Join-Path $Bundle 'app\bin\activation') | Out-Null
     Log 'LoadCorpus' 'DONE' @{ generation = $res.release_id }
@@ -359,11 +417,10 @@ function Step-Rollback {
     if ($others -notcontains $ToGeneration) { throw "$ToGeneration is not an installed generation. Installed: $($others -join ', ')" }
     $prev = $ToGeneration
     if (-not $PSCmdlet.ShouldProcess("$($st.knowledge) -> $prev", 'roll back (restart, rollback, restart; runbook section 3)')) { return }
-    Restart-Service $WebSvc; Start-Sleep -Seconds 5
     $env:MIMAMSA_PG_OWNER = Dsn $Owner (Role-Pw $Owner)
-    try { $r = Invoke-Json $Act (@('rollback') + (Activation-Args $prev)) } finally { Remove-Item Env:MIMAMSA_PG_OWNER -ErrorAction SilentlyContinue }
+    try { $r = Invoke-Change 'rollback' $prev } finally { Remove-Item Env:MIMAMSA_PG_OWNER -ErrorAction SilentlyContinue }
     if ($r.Code -ne 0) { throw "rollback refused: $($r.Out.code) $($r.Out.message). The current generation keeps serving." }
-    Restart-Service $WebSvc
+    Restart-Web
     Say "Rolled back to $prev." Green; Log 'Rollback' 'DONE' @{ to = $prev }
 }
 
@@ -372,40 +429,77 @@ function Step-ApplyUpdate {
     Assert-Mutating 'Applying an update'
     if ($Meta.kind -ne 'update') { throw "this is a full bundle; use the Install steps" }
     $inst = Get-Content -Raw (Join-Path $Cfg 'INSTALLED_BUNDLE.json') | ConvertFrom-Json
-    if ($inst.bundle_id -ne $Meta.applies_to.bundle_id) { throw "this update applies to bundle $($Meta.applies_to.bundle_id); the installed bundle is $($inst.bundle_id). Nothing was changed." }
+    # version binding: the update applies only to the bundle it was built on, or resumes its own interrupted run
+    $resuming = $inst.pending_update -and $inst.pending_update.bundle_id -eq $script:BundleId
+    if (-not $resuming -and $inst.bundle_id -ne $Meta.applies_to.bundle_id) {
+        throw "this update applies to bundle $($Meta.applies_to.bundle_id); the installed bundle is $($inst.bundle_id). Nothing was changed."
+    }
+    if (-not $resuming -and $inst.pending_update) { throw "another update ($($inst.pending_update.bundle_id)) is part-applied: finish it with its own bundle, or -Step Restore" }
     $changed = @($Meta.components | Where-Object { -not $_.unchanged_from_base } | ForEach-Object name)
     if (-not $PSCmdlet.ShouldProcess(($changed -join ', '), 'apply update')) { return }
-    Say "Back up first (-Step Backup) if you have not: a failed update is undone by -Step Restore." Yellow
-    if ($changed -contains 'application') {
-        Stop-Service $WebSvc
-        & (Join-Path $Bundle 'app\installer\Install-MimamsaDev.ps1') -Config $InstallJson -WebPublish (Join-Path $Bundle 'app\bin\web') -ActivationPublish (Join-Path $Bundle 'app\bin\activation')
-        Copy-Item -Recurse -Force (Join-Path $Bundle 'app\model') (Join-Path $AppDir 'model')
-        Start-Service $WebSvc
+    Say "Back up first (-Step Backup) if you have not: a failed corpus or database change is undone by -Step Restore." Yellow
+    if (-not $resuming) { $inst | Add-Member -Force pending_update ([pscustomobject]@{ bundle_id = $script:BundleId; release = $Meta.release; done = @() }); Save-Installed $inst }
+    function Done([string]$n) { $inst.pending_update.done = @($inst.pending_update.done) + $n; Save-Installed $inst }
+    function IsDone([string]$n) { @($inst.pending_update.done) -contains $n }
+
+    if ($changed -contains 'application' -and -not (IsDone 'application')) {
+        # keep the running binaries; on any failure they are put back and the service restarted on them
+        $prev = Join-Path $AppDir "previous-$($inst.bundle_id.Substring(0,12))"
+        if (Test-Path $prev) { Remove-Item -Recurse -Force $prev }
+        New-Item -ItemType Directory -Force $prev | Out-Null
+        foreach ($d in 'web', 'activation', 'model') { if (Test-Path (Join-Path $AppDir $d)) { Copy-Item -Recurse (Join-Path $AppDir $d) (Join-Path $prev $d) } }
+        Stop-Service $WebSvc -ErrorAction SilentlyContinue
+        try {
+            & (Join-Path $Bundle 'app\installer\Install-MimamsaDev.ps1') -Config $InstallJson -WebPublish (Join-Path $Bundle 'app\bin\web') -ActivationPublish (Join-Path $Bundle 'app\bin\activation') | Out-Null
+            Replace-Dir (Join-Path $Bundle 'app\model') (Join-Path $AppDir 'model')
+            Start-Service $WebSvc; Wait-Web
+        } catch {
+            Say "Application update failed ($($_.Exception.Message)): restoring the previous binaries" Red
+            Stop-Service $WebSvc -ErrorAction SilentlyContinue
+            foreach ($d in 'web', 'activation', 'model') { if (Test-Path (Join-Path $prev $d)) { Replace-Dir (Join-Path $prev $d) (Join-Path $AppDir $d) } }
+            Start-Service $WebSvc
+            throw "application update failed and was reverted; the installation is unchanged apart from the pending-update record ($($_.Exception.Message))"
+        }
+        Done 'application'
     }
-    if ($changed -contains 'importer') { Copy-Item -Recurse -Force (Join-Path $Bundle 'importer\*') (Join-Path $AppDir 'importer-src') }
-    Copy-Item -Recurse -Force (Join-Path $Bundle 'setup') (Join-Path $AppDir 'setup')
-    if ($changed -contains 'corpus') {
-        $res = Import-Corpus -StageOnly
-        Stage-Generation $res.release_id
-        Restart-Service $WebSvc; Start-Sleep -Seconds 5
+    if ($changed -contains 'prerequisites' -and -not (IsDone 'prerequisites')) { Expand-Python; Done 'prerequisites' }
+    if ($changed -contains 'importer' -and -not (IsDone 'importer')) {
+        Replace-Dir (Join-Path $Bundle 'importer') (Join-Path $AppDir 'importer-src')
+        Copy-Item -Force (Join-Path $Bundle 'importer\config\restricted_material.json') (Join-Path $Cfg 'restricted_material.json')
+        Done 'importer'
+    }
+    if ($changed -contains 'corpus-trust' -and -not (IsDone 'corpus-trust')) { Copy-Item -Force (Join-Path $Bundle 'corpus\trust\trust_list.json') (Join-Path $Cfg 'trust_list.json'); Done 'corpus-trust' }
+    Replace-Dir (Join-Path $Bundle 'setup') (Join-Path $AppDir 'setup')
+    if ($changed -contains 'corpus' -and -not (IsDone 'corpus')) {
+        $rid = ($Meta.components | Where-Object name -eq 'corpus').release_id
+        if (-not (Test-Path (Join-Path $Site "generations\$rid"))) { $res = Import-Corpus -StageOnly; $rid = $res.release_id }
+        Stage-Generation $rid
         $env:MIMAMSA_PG_OWNER = Dsn $Owner (Role-Pw $Owner)
         try {
-            $pf = Invoke-Json $Act (@('preflight') + (Activation-Args $res.release_id))
-            if ($pf.Code -ne 0) { throw "activation preflight FAIL: $($pf.Raw). Nothing was activated." }
-            $r = Invoke-Json $Act (@('activate') + (Activation-Args $res.release_id))
-            if ($r.Code -ne 0) { throw "activation refused: $($r.Out.code) $($r.Out.message). The current generation keeps serving; see runbook section 2." }
+            $pf = Invoke-Json $Act (@('preflight') + (Activation-Args $rid))
+            if ($pf.Code -ne 0) { throw "activation preflight FAIL: $($pf.Raw). Nothing was activated; re-run -Step ApplyUpdate after freeing space (prune) or -Step Restore." }
+            $r = Invoke-Change 'activate' $rid
+            if ($r.Code -ne 0) { throw "activation refused: $($r.Out.code) $($r.Out.message). The current generation keeps serving; re-run -Step ApplyUpdate to resume, or see runbook section 2." }
         } finally { Remove-Item Env:MIMAMSA_PG_OWNER -ErrorAction SilentlyContinue }
-        Restart-Service $WebSvc
+        Restart-Web
+        Done 'corpus'
     }
-    $inst.bundle_id = $script:BundleId; $inst.release = $Meta.release
-    $inst | ConvertTo-Json -Depth 5 | Set-Content -Encoding UTF8 (Join-Path $Cfg 'INSTALLED_BUNDLE.json')
+    # committed: the installed record now names this bundle and every component identity it carries
+    $ids = @{}; foreach ($c in $inst.components) { $ids[$c.name] = $c.identity }
+    foreach ($c in $Meta.components) { $ids[$c.name] = $c.identity }
+    Save-Installed ([pscustomobject]@{ bundle_id = $script:BundleId; release = $Meta.release; signing = $Meta.signing.class
+        components = @($ids.Keys | Sort-Object | ForEach-Object { [pscustomobject]@{ name = $_; identity = $ids[$_] } })
+        installed_at = $inst.installed_at; updated_at = (Get-Date).ToUniversalTime().ToString('o'); previous_bundle_id = $inst.bundle_id; pending_update = $null })
     Log 'ApplyUpdate' 'DONE' @{ changed = $changed }
     Say "Update applied: $($changed -join ', ')." Green
 }
 
 function Step-Status {
     $ib = Join-Path $Cfg 'INSTALLED_BUNDLE.json'
-    if (Test-Path $ib) { $i = Get-Content -Raw $ib | ConvertFrom-Json; Say "Installed bundle: $($i.release) $($i.bundle_id) ($($i.signing))" }
+    if (Test-Path $ib) {
+        $i = Get-Content -Raw $ib | ConvertFrom-Json; Say "Installed bundle: $($i.release) $($i.bundle_id) ($($i.signing))"
+        if ($i.pending_update) { Say "PART-APPLIED update $($i.pending_update.release) $($i.pending_update.bundle_id): done [$(@($i.pending_update.done) -join ', ')]. Re-run -Step ApplyUpdate with that bundle to finish, or -Step Restore." Red }
+    }
     else { Say "No installation recorded under $DataRoot" Yellow; return }
     $svc = Get-Service $WebSvc -ErrorAction SilentlyContinue; Say "Service ${WebSvc}: $(if ($svc) { $svc.Status } else { 'not installed' })"
     if (Test-Path $Act) { $st = Get-ActivationStatus; Say "Activation: state $($st.state); knowledge $($st.knowledge); in flight $($st.in_flight)" }
