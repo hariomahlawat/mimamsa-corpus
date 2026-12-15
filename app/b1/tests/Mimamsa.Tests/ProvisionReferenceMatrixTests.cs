@@ -182,3 +182,39 @@ public class ProvisionReferenceServingTests
         if (q.Contains("999")) Assert.Equal("unresolved", state);
     }
 }
+
+/// R1.1: shape of the research agent's statute lane (SearchService.LanePassages, used by AgentCandidates): one opening
+/// passage from each of several provisions, not two passages of one. Measured on the development sets in
+/// legal_knowledge/audit_work/R11-RETRIEVAL. Constructed provision hits (no site needed).
+public class AgentStatuteLaneTests
+{
+    static ProvisionHit Hit(string n, bool omitted, params int[] passages) =>
+        new(new ProvisionUnit("act-x#s" + n, 0, "act-x", "X Act", "section", n, "heading " + n, omitted, 1, passages[0], passages, false), "ranked", 1, []);
+
+    static readonly ProvisionHit[] Hits = { Hit("39", false, 10, 11, 12), Hit("40", true, 20, 21), Hit("80", false, 30, 31), Hit("82", false, 40), Hit("91", false, 50, 51) };
+
+    [Fact] public void OnePassageFromEachOfSeveralProvisions()
+    {
+        var seen = new HashSet<int>();
+        Assert.Equal(new[] { 10, 30, 40 }, SearchService.LanePassages(Hits, 3, 1, _ => true, seen));   // omitted s.40 skipped
+        Assert.Equal(new HashSet<int> { 10, 30, 40 }, seen);
+    }
+
+    [Fact] public void R1ShapeTookTwoPassagesOfOneProvision()
+    {
+        Assert.Equal(new[] { 10, 11 }, SearchService.LanePassages(Hits, 2, 2, _ => true, new HashSet<int>()));
+        Assert.Equal(new[] { 10, 30 }, SearchService.LanePassages(Hits, 2, 1, _ => true, new HashSet<int>()));
+    }
+
+    [Fact] public void AdmissionAndSeenAreRespected()
+    {
+        var seen = new HashSet<int> { 30 };
+        Assert.Equal(new[] { 40, 50 }, SearchService.LanePassages(Hits, 2, 1, p => p != 10, seen));
+    }
+
+    [Fact] public void DefaultsAreTheMeasuredShape()
+    {
+        var svc = new SearchService(SearchIndex.Build(Syn.Gen), _ => false);
+        Assert.Equal((3, 2, 1), (svc.AgentLaneDivisor, svc.AgentLaneMin, svc.AgentLanePassagesPerProvision));
+    }
+}

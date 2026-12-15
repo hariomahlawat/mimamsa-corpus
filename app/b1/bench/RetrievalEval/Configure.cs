@@ -4,6 +4,7 @@
 //   s2      + exact case-name order (SearchService.CaseNameExactOrder).
 //   s3      + provision index (SearchService.Provisions), notes field off.
 //   notes   + the printed NOTES field searchable in the provision index (pending roadmap M3; measured only).
+//   r1lane  the research agent's statute lane in its R1 shape (before/after comparison of AgentCandidates).
 using System.Text.Json.Nodes;
 using Mimamsa.Core.Search;
 
@@ -15,7 +16,15 @@ static class Configure
             Headings = ProvisionHeadings.Build(ix),
             CaseNameExactOrder = flags.Contains("s2"),
             Provisions = flags.Contains("s3") ? ProvisionIndex.Build(ix, includeNotes: flags.Contains("notes")) : null,
+            // r1lane: the R1 statute-lane shape (max(2, k/3) passages, two per provision), for before/after comparison
+            AgentLaneDivisor = Lane(flags, 0) ?? 3,
+            AgentLaneMin = Lane(flags, 1) ?? 2,
+            AgentLanePassagesPerProvision = Lane(flags, 2) ?? (flags.Contains("r1lane") ? 2 : 1),
         };
+
+    // "laneD-M-P": explicit lane shape (divisor, minimum, passages per provision) for a parameter scan
+    static int? Lane(ISet<string> flags, int i) =>
+        flags.FirstOrDefault(f => f.StartsWith("lane", StringComparison.Ordinal)) is { } f ? int.Parse(f[4..].Split('-')[i]) : null;
 
     public static JsonObject Describe(SearchService s) => new()
     {
