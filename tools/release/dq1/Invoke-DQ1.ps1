@@ -65,13 +65,26 @@ function Record([string]$id, [string]$name, [string]$state, [string]$detail = ''
 }
 function Ok([string]$id) { $results.Contains($id) -and $results[$id].state -in 'PASS', 'EXPECTED_REFUSAL' }
 $common = @('-InstallRoot', $InstallRoot, '-DataRoot', $DataRoot, '-Port', "$Port") + $(if ($AcceptDevelopmentBuild) { @('-AcceptDevelopmentBuild') } else { @() })
+$script:run = 0
 function Setup([string]$step, [string[]]$more = @()) {
-    $log = Join-Path $Evidence "setup-$step.txt"
+    # Windows PowerShell 5.1 turns redirected native stderr into error records, which 'Stop' would make terminating
+    # before the exit code and text are captured (an expected refusal must reach its classification): local Continue
+    $ErrorActionPreference = 'Continue'
+    $script:run++
+    $log = Join-Path $Evidence ("setup-{0:D2}-{1}.txt" -f $script:run, $step)   # numbered: steps run more than once
     # what Setup.cmd runs, called directly with an argument array so paths with spaces stay one argument each
     $ps = if (Get-Command pwsh.exe -ErrorAction SilentlyContinue) { 'pwsh.exe' } else { 'powershell.exe' }
     $argv = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $Bundle 'setup\Mimamsa-Setup.ps1'), '-Step', $step) + $common + $more
     & $ps @argv 2>&1 | Tee-Object -FilePath $log | Out-Host
     [pscustomobject]@{ Code = $LASTEXITCODE; Text = (Get-Content -Raw $log) }
+}
+function Save-SiteLogs([string]$tag) {
+    # the site logs and Setup's own journal (<DataRoot>\setup-log\setup-runs.jsonl)
+    $dest = Join-Path $Evidence "site-$tag"
+    foreach ($d in 'logs', 'setup-log') {
+        $src = Join-Path $DataRoot $d
+        if (Test-Path $src) { New-Item -ItemType Directory -Force $dest | Out-Null; Copy-Item -Recurse -Force $src (Join-Path $dest $d) }
+    }
 }
 function Health { try { (Invoke-WebRequest -UseBasicParsing -TimeoutSec 10 "http://127.0.0.1:$Port/health").StatusCode -eq 200 } catch { $false } }
 function Phase([string]$id, [string]$name, [string[]]$needs, [scriptblock]$body) {
@@ -109,6 +122,7 @@ Phase 'I' 'install' @('P') {
     Record 'I' 'install' $(if ($r.Code -eq 0 -and (Get-Service MimamsaWeb -ErrorAction SilentlyContinue)) { 'PASS' } else { 'FAIL' }) "exit $($r.Code)"
 }
 Phase 'A' 'service identities, ACLs, firewall' @('I') {
+    $ErrorActionPreference = 'Continue'   # native stderr is captured, not terminating; exit codes decide
     $cfg = Join-Path $DataRoot 'config\install.json'
     $out = Join-Path $Evidence 'acl-matrix'
     & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $inst 'Test-MimamsaDevInstall.ps1') -Config $cfg `
@@ -119,6 +133,7 @@ Phase 'A' 'service identities, ACLs, firewall' @('I') {
     Record 'A' 'service identities, ACLs, firewall' $(if ($code -eq 0 -and $r.Code -eq 0) { 'PASS' } else { 'FAIL' }) "matrix exit $code; reinstall exit $($r.Code)"
 }
 Phase 'F' 'filled-volume preflight' @('I') {
+    $ErrorActionPreference = 'Continue'
     & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $inst 'Test-FilledVolumePreflight.ps1') `
         -ActivationPublish (Join-Path $Bundle 'app\bin\activation') -Work (Join-Path $env:TEMP 'dq1-fill') -Out (Join-Path $Evidence 'filled-volume') 2>&1 |
         Tee-Object -FilePath (Join-Path $Evidence 'filled-volume.txt') | Out-Host
@@ -160,6 +175,7 @@ Phase 'R' 'rollback' @('S') {
 if ($IncludeRestore) {
     Phase 'X' 'restore onto a rebuilt installation' @('B') {
         & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $inst 'Uninstall-MimamsaDev.ps1') -Config (Join-Path $DataRoot 'config\install.json') | Out-Host
+        Save-SiteLogs 'before-restore'   # the data root (and its logs) is deleted next
         Remove-Item -Recurse -Force $DataRoot
         # a clean target also means a fresh database (SiteRestore refuses existing objects: TARGET_NOT_CLEAN); the
         # cluster outlives the uninstall, so the disposable 'mimamsa' database is dropped as the postgres administrator
@@ -179,9 +195,7 @@ if ($IncludeRestore) {
 }
 
 # ---------------------------------------------------------------- E: evidence
-foreach ($d in @((Join-Path $DataRoot 'logs'), (Join-Path $DataRoot 'config\setup-runs.jsonl'))) {
-    if (Test-Path $d) { Copy-Item -Recurse -Force $d (Join-Path $Evidence 'site') -ErrorAction SilentlyContinue }
-}
+Save-SiteLogs 'final'
 Stop-Transcript | Out-Null
 $summary = [ordered]@{ format = 'mimamsa-dq1/1'; bundle = $Bundle; finished_at = (Get-Date).ToUniversalTime().ToString('o')
                        passed = @($order | Where-Object { Ok $_ }).Count; phases = $order.Count
