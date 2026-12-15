@@ -73,3 +73,13 @@ evidence in an unreadable or two-line order is not a finding.
 |---|---|
 | `records/RELEVANCE_ITEM_REVIEW_287.jsonl` | One row per record: class, subject in the reviewer's words, basis, legibility |
 | `records/CANDIDATE_ISOLATION_GENERAL_LAW_24.jsonl` | Candidate list only |
+
+## 6. Owner decision, 2026-12-15
+
+Asked whether the 24 general-law records should be isolated from Release 1 as well or kept for now, the owner
+answered: "Isolate the 24".
+
+`records/ISOLATION_LIST_GENERAL_LAW_24.jsonl` is the exact list for the producer. One row carries medium
+reviewer confidence (a contempt petition against a district officer styled "Capt."). None of the 24 is in the
+qualified pool, which stays at 2,238. The adjacent, military and unclear records are not on the list. Sources
+and records are kept; nothing is deleted.
