@@ -57,3 +57,15 @@ Studio version line and date column; the wording of the Graph and Admin pages; a
 - **Q11 "Can he be tried again?"** re-run on RC-2, 36 seconds, passages chosen by the model: the criminal-procedure double-jeopardy provisions are still shown, and the Army Act section prohibiting a second trial now appears second, with the same Supreme Court judgment as before. Mixed to good; no regression.
 - **Q10** shows one criminal-procedure passage in RC-2 against four in RC-1. Neither build showed the Penal Code, the new Sanhita's commencement or savings provisions, or the Army Act section on civil offences, so this is not a loss of the answering code; it remains the open date-question finding (PE-15).
 - **Rank words:** no rank-related miss was seen in the re-run questions (sepoy, jawan and soldier all resolved to the Army). Corporal, naik and the other ranks Opus listed as missing were not re-tested.
+
+## 6. RC-3 confirmation (package pkg-13767a33), three checks
+
+Same disposable copy and accounts, tested as the test Admin at 1366x768, 15 December 2026.
+
+| Check | Verdict | What I saw |
+| --- | --- | --- |
+| PE-25, Evidence panel with the search column open, /d/act-army-1950?p=19 | Fixed | The panel has its own column and every toolbar button is visible. Small remainder: with three columns the Original/Text switch is squeezed so the 'Original' label is cut to 'Ori', and the page needs sideways scrolling at fit-width. The label 'Research only: not legally reviewed' has replaced the internal term. |
+| Q08, writ against a Tribunal order | Improved; acceptable | 50 s. No criminal-code passage. Order: Tribunal Act (short-title section, Q); the Supreme Court decision on the Act's appeal sections (D); an older Supreme Court decision; a High Court order; one unrelated Army Rules passage. The Act's appeal sections themselves are still not shown, and the list is in search order (model did not choose). Poor in RC-1, mixed in RC-2, now acceptable as a starting point. |
+| Criminal-code caution: Q10 and Q11 | No regression | Q11 (36 s) identical to RC-2: criminal-procedure provisions retained, Army Act second-trial section second. Q10 (38 s) identical to RC-2: one criminal-procedure passage, so the codes are not suppressed when named; the question itself remains unanswered (PE-15, queued). |
+
+Nothing in these checks needs a further build. Remaining before-release items from my register: none that I would hold a Research Edition for.
