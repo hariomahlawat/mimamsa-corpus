@@ -60,6 +60,7 @@ def main():
     wanted = [json.load(open(p, encoding="utf-8")) for p in DEFS]
     for w in wanted:
         assert w["name"].startswith("D8-") and w["bypass_actors"] == [], w["name"]
+    failures = []
     existing = {r["name"]: r["id"] for r in gh(f"{GH}/rulesets", "--paginate") or []}
     print(json.dumps({"existing_rulesets": existing}))
     for w in wanted:
@@ -78,10 +79,21 @@ def main():
                else gh(f"{GH}/rulesets", "--method", "POST", input_json=w))
         ok = matches(gh(f"{GH}/rulesets/{res['id']}"), w)
         print(json.dumps({"ruleset": w["name"], "result": f"{action}d", "id": res["id"], "read_back_matches": ok}))
+        if not ok:
+            failures.append(f"read-back mismatch: {w['name']} (id {res['id']})")
     if o.execute:
+        # every protected branch must show the planned rule types in effect (deletion, non_fast_forward, pull_request)
+        need = {"deletion", "non_fast_forward", "pull_request"}
         for ref in ("branches/main", "branches/release%2Fr1", "branches/release%2Fr1.1"):
             rules = gh(f"{GH}/rules/{ref}") or []
-            print(json.dumps({"effective_rules": ref, "types": sorted({r["type"] for r in rules})}))
+            types = {r["type"] for r in rules}
+            print(json.dumps({"effective_rules": ref, "types": sorted(types), "missing": sorted(need - types)}))
+            if need - types:
+                failures.append(f"effective rules on {ref} lack {sorted(need - types)}")
+    if failures:
+        # a protection change that cannot be verified is not applied: callers must not see success
+        print(json.dumps({"result": "VERIFICATION_FAILED", "failures": failures}))
+        sys.exit(1)
 
 
 if __name__ == "__main__":
