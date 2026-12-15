@@ -24,8 +24,8 @@ records (not 148 as first stated), which are 133 distinct texts. Each distinct t
 - **Unclear (4):** very short orders (640 to 4,200 characters) about discharge or a recruitment medical that
   never name the force. The court file would be needed.
 - **General law (94):** 47 Supreme Court, 18 Delhi, 9 Punjab and Haryana, 8 Allahabad (distinct texts).
-  Constitutional, tax, education, environmental and civilian service cases. Three calls are open to argument and
-  are marked medium or low confidence: a Railway Protection Force disability case, an invalid-pension suit under
+  Constitutional, tax, education, environmental and civilian service cases. Three calls are open to argument (the first two
+  are marked medium or low confidence): a Railway Protection Force disability case, an invalid-pension suit under
   the civil pension rules whose department is never named, and a Major General's private land case.
 
 I checked the four military, the four unclear, two of the arguable calls and six general-law items against their
