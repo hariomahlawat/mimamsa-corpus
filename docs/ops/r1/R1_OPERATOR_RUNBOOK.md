@@ -269,19 +269,29 @@ Still required before use: the OG-1 rehearsal and the open items in §8.
 
 ## 9. AI research assistant (R1, offline)
 
-**What it is.** The Assistant workspace answers plain-English research questions from the published library:
+**What it is.** The **Ask** mode of the Research workspace (beside Search; `/assistant` redirects to `/r?mode=ask`) answers plain-English research questions from the published library:
 1. It plans searches.
 2. It retrieves passages with the app's own search, so eligibility, withdrawals and exclusions all apply.
 3. It selects relevant and contrary passages.
-4. It shows only verbatim quotations that the claim verifier has checked against the served page, at exact offsets.
+4. It shows only exact text of the served page, at exact offsets: **quotations** issued by the claim verifier for
+   quotable documents, and **discovery-only** excerpts (exact text, but the document's completeness is not established:
+   never presented as a quotation, never used for generated text). Discovery eligibility is rechecked at delivery.
 
-When nothing can be verified, it abstains. It runs entirely on the host, with no network or cloud service.
+Each passage opens in the reader beside the list, at its page. While a question runs the user sees its stages (plan,
+search, select, text-match, deliver) with an elapsed time and can cancel. The progress route
+(`GET /api/research/ask/progress`) is content-free: stage, a count and elapsed time only.
+
+When nothing can be shown, it abstains. It runs entirely on the host, with no network or cloud service.
 
 **Model.** Qwen3-1.7B, instruction-tuned, int4 ONNX, CPU (Apache-2.0; the LICENSE is shipped beside the weights).
 - Files: about 1.42 GB.
-- Pinned hashes: `models\qwen3-1.7b.SHA256SUMS`. Verify them before installing.
+- Pinned hashes: `MODEL_SHA256SUMS` inside the model folder; the app refuses a model whose files do not match, and the
+  package builder (`app/b1/build/r1_package.py`) checks them before packaging.
 - Resources: about 2.5–3.5 GB of extra RAM while loaded; one question takes roughly 20–60 s on a 6-core laptop CPU.
-  Questions run one at a time; a second user receives "busy" (HTTP 429) after 30 s.
+  Questions run one at a time; a second user waits, and receives "busy" (HTTP 429) after 90 s.
+- Selection quality: the 1.7B model's relevance and "possibly contrary" judgments are weak. Every answer says who
+  selected the passages (local model or search rank) and every contrary label is marked as the model's unverified
+  suggestion.
 
 **Configuration** (appsettings or environment):
 
@@ -298,3 +308,16 @@ When nothing can be verified, it abstains. It runs entirely on the host, with no
 
 **Audit.** Each question writes an audit row `research_ask` with the response id and counts. The question text is not
 written to the audit log.
+
+## 10. The R1 application package (B4)
+
+Built with `python -I app/b1/build/r1_package.py build --out <dir> --pdfjs-dist <pdfjs-dist 6.5.438> --model <model dir>
+--model-license <Qwen3 LICENSE>`; verified on the target with `... r1_package.py verify --package <dir>` (every file
+against `SHA256SUMS`). Contents: `bin/web`, `bin/activation` (win-x64, framework-dependent; PDF.js vendored into
+`wwwroot/vendor/pdfjs` and checked), `model/` (+ LICENSE, NOTICE), `installer/`, `config/r1.appsettings.example.json`,
+`docs/`, `APPLICATION_RELEASE.json`, `PACKAGE_MANIFEST.json`.
+
+Not in the package: the corpus (a separately signed release bundle, activated as in §2), any key or trust list, the
+.NET 10 runtime and PostgreSQL. The package is unsigned; Authenticode and production release signing are owner gates.
+The application does not write into its install folder (checked: the package verifies after running the app from it).
+
