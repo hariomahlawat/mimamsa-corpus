@@ -69,3 +69,14 @@ is a candidate list only.
 |---|---|
 | `records/RELEVANCE_ITEM_REVIEW_150.jsonl` | One row per record: class, subject in the reviewer's words, how "invalidation" is used |
 | `records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl` | The 94 general-law records with identifiers and hashes |
+
+## 5. Owner decision, 2026-12-15
+
+Asked whether the 94 general-law records should be isolated from Release 1 as well or kept for now, the owner
+answered: "Isolate the 94".
+
+`records/ISOLATION_LIST_GENERAL_LAW_94.jsonl` is the exact list for the producer (identifier, original SHA-256,
+derived-text SHA-256, reviewed subject). It includes the two records marked medium or low confidence; they are
+named in the handover so the producer and owner can see them. The adjacent, military and unclear records are
+not on it. Sources and records are kept; nothing is deleted. Fifteen of the 94 were in the qualified pool,
+which becomes 2,238.
