@@ -34,7 +34,7 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
         {
             var d = e.Visible(docId);
             if (d is null || d.CopySha != sha || !d.Pages.TryGetValue(page, out var pt)) return null;
-            return new SourcePage(d.DocId, d.CopySha, page, pt.Text, true, d.AccessMarking is null, d.Title ?? d.DocId, pt.LowConfidence || pt.Method == "ocr");
+            return new SourcePage(d.DocId, d.CopySha, page, pt.Text, true, d.QuotingPermitted && d.AccessMarking is null, d.Title ?? d.DocId, pt.LowConfidence || pt.Method == "ocr");
         }
     }
 
@@ -60,9 +60,10 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
         IReadOnlyList<Passage> Retrieve(string q, int k)
         {
             var res = search.Search(q, new SearchFilters(), plainAfterConfirmation: true);
-            return res.Hits.Take(k).Select(h => ix.Passages[h.PassageIndex]).ToList();
+            return res.Hits.Where(h => ix.Docs[ix.DocOf(h.PassageIndex)] is var d && d.QuotingPermitted && d.AccessMarking is null)
+                           .Take(k).Select(h => ix.Passages[h.PassageIndex]).ToList();   // as the web layer (review B1)
         }
-        AgentDoc? Doc(string id) => elig.Visible(id) is { } d ? new AgentDoc(d.DocId, d.CopySha, d.Title, d.DocType, d.IssueDate) : null;
+        AgentDoc? Doc(string id) => elig.Visible(id) is { } d && d.QuotingPermitted && d.AccessMarking is null ? new AgentDoc(d.DocId, d.CopySha, d.Title, d.DocType, d.IssueDate) : null;
         var registry = new IssuedPackRegistry();
         var agent = new ResearchAgent(Retrieve, Doc, new ClaimVerifier(new Src(g, elig), registry), model,
                                       new AgentOptions { SynthesisEnabled = Environment.GetEnvironmentVariable("MIMAMSA_M1_SYNTHESIS") == "1" });
@@ -80,7 +81,7 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
                 Assert.Equal(e.Text, d.Pages[e.Page].Text[e.Start..e.End]);              // verbatim at the stated offsets
             }
             if (a.Abstained) Assert.Empty(a.Evidence);
-            results.Add(new { q, ms, a.Queries, a.PlannedBy, a.Abstained, a.SynthesisState, a.Synthesis, a.SynthesisDropped,
+            results.Add(new { q, ms, a.Queries, a.PlannedBy, a.SelectedBy, a.Abstained, a.SynthesisState, a.Synthesis, a.SynthesisDropped,
                               evidence = a.Evidence.Select(e => new { e.Ref, e.DocId, e.Title, e.Page, e.Role, e.DocType, e.IssueDate, e.Text }),
                               a.CandidatesConsidered, a.QuotationsRejected, a.Disclosures, a.TimingsMs });
             i++;
