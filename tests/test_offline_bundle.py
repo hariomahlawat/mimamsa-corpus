@@ -270,3 +270,32 @@ def test_files_from_a_commit_are_checkout_independent(tmp_path):
     assert b"\r\n" in cmd and b"\n" not in cmd.replace(b"\r\n", b"")            # cmd.exe gets CRLF
     stored = subprocess.run(["git", "-C", REPO, "cat-file", "blob", "HEAD:tools/release/offline_bundle/README-FIRST.txt"], capture_output=True).stdout
     assert txt == stored                                                         # everything else: the stored bytes
+
+
+def _ob():
+    import importlib.util
+    s = importlib.util.spec_from_file_location("ob", str(TOOL))
+    m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
+    return m
+
+
+def test_committed_files_ignore_user_attributes_and_filters(tmp_path, monkeypatch):
+    # a machine-wide attributes file asking for CRLF on .txt must not change the shipped bytes (identity stays put)
+    ob = _ob()
+    c = {"name": "root", "path": ".", "commit": "HEAD", "files": {"README-FIRST.txt": {"source": "tools/release/offline_bundle/README-FIRST.txt"}}}
+    before = ob.copy_files_component(c, str(tmp_path / "a"), {})
+    attrs = tmp_path / "user-attributes"; attrs.write_text("*.txt text eol=crlf\n* filter=nope\n")
+    monkeypatch.setenv("GIT_CONFIG_COUNT", "2")
+    monkeypatch.setenv("GIT_CONFIG_KEY_0", "core.attributesFile"); monkeypatch.setenv("GIT_CONFIG_VALUE_0", str(attrs))
+    monkeypatch.setenv("GIT_CONFIG_KEY_1", "core.autocrlf"); monkeypatch.setenv("GIT_CONFIG_VALUE_1", "true")
+    after = ob.copy_files_component(c, str(tmp_path / "b"), {})
+    assert before["identity"] == after["identity"]
+    assert b"\r\n" not in (tmp_path / "b" / "README-FIRST.txt").read_bytes()
+
+
+def test_committed_files_refuse_a_destination_already_written(tmp_path):
+    ob = _ob()
+    c = {"name": "root", "path": ".", "commit": "HEAD", "files": {"Setup.cmd": {"source": "tools/release/offline_bundle/Setup.cmd"}}}
+    ob.copy_files_component(c, str(tmp_path), {})
+    with pytest.raises(FileExistsError):
+        ob.copy_files_component(dict(c, name="other"), str(tmp_path), {})

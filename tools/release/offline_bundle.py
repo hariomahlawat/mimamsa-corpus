@@ -119,13 +119,19 @@ def copy_tree_component(c, stage, file_hashes):
             "files": len(present), "bytes": nbytes, **({k: c[k] for k in ("release_id", "commit", "tag", "note") if k in c})}
 
 
+CRLF_SUFFIXES = (".cmd", ".bat")   # parsed by cmd.exe; mirrors .gitattributes "*.cmd text eol=crlf"
+
+
 def committed_bytes(commit, path):
-    """A repository file's committed bytes with that commit's .gitattributes applied (e.g. *.cmd eol=crlf) and no user
-    or platform conversion (core.autocrlf/core.eol pinned), so the same commit always yields the same bytes (R1.1 5.7)."""
+    """A repository file's committed blob, converted by this tool alone: batch files get CRLF, everything else is the
+    stored bytes. No git filter or attribute runs, so no user or machine setting (core.autocrlf, core.attributesFile,
+    info/attributes, filter drivers) can change the shipped bytes or the bundle identity (R1.1 5.7)."""
     import subprocess
-    return subprocess.run(["git", "-C", REPO, "-c", "core.autocrlf=false", "-c", "core.eol=lf", f"--attr-source={commit}",
-                           "cat-file", "--filters", f"{commit}:{path}"], capture_output=True, check=True,
-                          env=dict(os.environ, MSYS_NO_PATHCONV="1")).stdout
+    b = subprocess.run(["git", "-C", REPO, "cat-file", "blob", f"{commit}:{path}"], capture_output=True, check=True,
+                       env=dict(os.environ, MSYS_NO_PATHCONV="1")).stdout
+    if path.lower().endswith(CRLF_SUFFIXES):
+        b = b.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+    return b
 
 
 def copy_files_component(c, stage, file_hashes):
@@ -142,7 +148,7 @@ def copy_files_component(c, stage, file_hashes):
         if commit and not os.path.isabs(f["source"]):
             b = committed_bytes(commit, f["source"].replace("\\", "/"))
             os.makedirs(os.path.dirname(dst), exist_ok=True)
-            with open(dst, "wb") as o:
+            with open(dst, "xb") as o:   # exclusive, as copy_hash: a destination two components claim is refused
                 o.write(b)
             got = hashlib.sha256(b).hexdigest()
             if f.get("sha256") and got != f["sha256"]:
