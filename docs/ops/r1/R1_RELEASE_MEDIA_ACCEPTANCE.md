@@ -1,5 +1,8 @@
 # R1 RC-3 release-media acceptance: response to Codex condition 1 (15 Dec 2026)
 
+> **Revised after Codex's differential at 5bbbb973** (see §4). The companion digests below are the regenerated ones.
+> The first-submission digests (`451508fa…`, `97549a3b…`, `SHA256SUMS` `f7f3e0a3…`) are superseded.
+
 Codex accepted RC-3 with conditions (`codex/v3-independent-assurance` d484e3f4,
 `legal_knowledge/audit_work/V3-INDEPENDENT-ASSURANCE/R1-RC3-INDEPENDENT-ACCEPTANCE-2026-12-15.md`). This record answers
 **condition 1 (release-media acceptance)**:
@@ -17,10 +20,10 @@ the package on the release media, as companion files:
 
 | Companion file | sha256 | Content |
 | --- | --- | --- |
-| `MEDIA_INVENTORY.json` | `451508fa1d7b3f4526de36922131db711451dc5c817773546fe86104d9e40647` | One row for every file in the package directory: path, sha256, bytes, kind, origin, evidence, licence, and whether it is text-scannable |
-| `THIRD_PARTY_NOTICES.md` | `97549a3b3f3a54dbb057e9743a29fc7419757ed7518e7f0b3a60aa9a7a592079` | Licence texts for the 20 shipped NuGet packages |
+| `MEDIA_INVENTORY.json` | `f6b17049160961a0c7f8d2544f2137f00f79cea4d0d9485d6151dca528ac5162` | One row for every file in the package directory: path, sha256, bytes, kind, origin, evidence, licence, and whether it is text-scannable |
+| `THIRD_PARTY_NOTICES.md` | `77ee544305d1feaf643f009168c9f2e012b08b9b624d62e9dd75d765a6f9519e` | Licence texts for the 20 shipped NuGet packages |
 
-- Copies are in [`media/pkg-13767a33/`](media/pkg-13767a33/), with a `SHA256SUMS`. The media copy is at
+- Copies are in [`media/pkg-13767a33/`](media/pkg-13767a33/), with a `SHA256SUMS` (sha256 `36684a5291be22785ee48f7d7604e5776aef3bbbd97cfd62c962439785da0fd0`), which the tool now writes itself. The media copy is at
   `<SCRATCH>\r1-media\pkg-13767a33\`.
 - Both files are produced by the committed, read-only tool `tools/release/r1_media_inventory.py`:
 
@@ -102,3 +105,112 @@ text. `e_sqlite3.dll` is SQLite, which is in the public domain.
    the file carrier, not legal authentication.
 5. **Requested of Codex:** a differential check of the two companion files, and of the tool, against the unchanged
    package.
+
+## 4. Corrections after Codex's differential (5bbbb973)
+
+Codex verified the package, the counts, the provenance and the companion hashes. It kept condition 1 open for three
+findings, each now corrected. The package `pkg-13767a33` is unchanged:
+- `r1_package.py verify`: ok; 339 files; no missing, unlisted or mismatched files; `SHA256SUMS` `410dd38d…8531178`;
+- an independent hash of every file in the package directory (340 files, sha256 of the sorted per-file hashes,
+  `b018641c…`) is the same before and after each run.
+
+The ONNX provenance disposition is kept exactly as Codex accepted it. The residue-scan result for `model.onnx` is still
+`NOT_SCANNED_TOO_LARGE`; provenance is not a scan PASS. Both points are recorded in the inventory's
+`model_disposition` field.
+
+### F1. Exact upstream licence notices
+
+The four reconstructed SPDX templates are removed from the tool. For a package that carries no licence file, the
+notices now reproduce the **complete licence file, verbatim**, from the source revision recorded in that exact
+package's nuspec `<repository commit>`. The texts are pinned in `tools/release/upstream_licences/` (bytes kept exact by
+`-text`), with `UPSTREAM_LICENCES.json` giving the URL, commit, path and sha256 of each.
+
+The tool refuses to run if a text's sha256 does not match, or if its commit differs from the nuspec commit.
+
+| Package | Source revision (equals the nuspec commit) | File | sha256 |
+| --- | --- | --- | --- |
+| Google.Protobuf 3.30.2 | protocolbuffers/protobuf `43e1626812c1b543e56a7bec59dc09eb18248bd2` | `LICENSE` | `6e5e1173…0fea7d` |
+| Microsoft.Data.Sqlite.Core 10.0.15 | dotnet/dotnet `8e0f8ed2312954727f8919d7d1c2f78b483b4ee7` | `src/efcore/LICENSE.txt` | `ae48df11…16353b` |
+| Microsoft.Extensions.AI.Abstractions 9.8.0 | dotnet/extensions `02dcda10f89fffc13e3b3a25b0d84905e5a34f44` | `LICENSE` | `47f0ad8b…c701275` |
+| Npgsql 10.0.4 | npgsql/npgsql `a445c040bf90b22e8921c4a079549c6ce154c9e3` | `LICENSE` | `2e1d9cc6…dd2d74` |
+
+**SQLitePCLRaw (four packages, Apache-2.0).** The packages carry no licence file and record no source commit. As
+Codex preferred, the notices now include the **standard Apache-2.0 text** verbatim from
+`https://www.apache.org/licenses/LICENSE-2.0.txt` (sha256 `cfc7749b…bc523d30`), once, with the SourceGear attribution
+from the package metadata. They no longer refer to `model/LICENSE`.
+
+The package metadata attribution and source revision are still shown separately for each package. All five pinned
+texts were confirmed to appear verbatim in the regenerated `THIRD_PARTY_NOTICES.md`, and no template text remains. The
+18 licence and notice files taken from the package archives are unchanged.
+
+### F2. Visual C++ v14 runtime as a host prerequisite
+
+The tool now works out host prerequisites from the shipped binaries. It reads the import tables of every native file
+and the framework references in the `runtimeconfig.json` files. An import that is neither shipped nor classified
+fails the run. The inventory's `host_prerequisites` field records three prerequisites, none of them shipped:
+
+1. **Microsoft .NET runtime and ASP.NET Core runtime, Windows x64**, at the versions in the two `runtimeconfig.json`
+   files.
+2. **Microsoft Visual C++ v14 Redistributable, x64.** It is imported by `bin/web/onnxruntime.dll`,
+   `onnxruntime-genai.dll` and `onnxruntime_providers_shared.dll`, through `vcruntime140.dll`, `vcruntime140_1.dll`,
+   `msvcp140.dll`, `msvcp140_1.dll` and `msvcp140_atomic_wait.dll`. This agrees with Codex's import audit.
+3. **The UCRT** (`api-ms-win-crt-*`), which is part of Windows 10 and Windows Server 2016 or later.
+
+**Deployment-qualification check (added to DQ-1).** Before the first start on the offline host, confirm:
+- `HKLM\SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64` has `Installed=1`, and record its `Version`;
+- the five DLLs resolve from `%SystemRoot%\System32`;
+- `dotnet --list-runtimes` lists the required frameworks.
+
+If the Visual C++ runtime is absent, install Microsoft's latest supported v14 x64 redistributable from offline media
+obtained from Microsoft. The tool does not derive a minimum build version. The package neither ships nor installs the
+runtime, so actual availability is left to DQ-1. The runbook copy inside the frozen package is unchanged; the
+prerequisite is carried by the companion inventory and by `R1_CODEX_HANDOVER.md` §7.
+
+### F3. Output-location guard
+
+Before reading anything else, and again immediately before writing, the tool refuses (exit 2, nothing written) an
+output location that is:
+- equal to or inside the input package, after resolving symbolic links, junctions, case, `..` and 8.3 short names;
+- reached through any existing path component that resolves into the package;
+- one where an existing output file (`MEDIA_INVENTORY.json`, `THIRD_PARTY_NOTICES.md`, `SHA256SUMS`) is a symbolic
+  link or other reparse point, has more than one hard link, resolves into the package, or is the same file as any
+  package file.
+
+Outputs are written to a temporary file and then renamed into place, which replaces the directory entry and never
+writes through an alias. The tool also fails if the package's set of files changes during the run.
+
+**Adverse controls.** These are in `tools/release/tests/test_r1_media_inventory_guard.py` and use disposable pytest
+fixtures, never the frozen package. **15 passed, 2 skipped.**
+
+Refused, as intended:
+- output equal to the package;
+- a new or an existing subdirectory of the package;
+- upper-case, trailing-separator and `..` variants;
+- the 8.3 short name, with and without a subdirectory;
+- a junction to the package, and a junction to a package subdirectory;
+- a path through a junction to the package's parent;
+- an existing output file hard-linked to a package file;
+- an existing output file with any other hard link;
+- a junction named like an output file;
+- three end-to-end CLI runs (inside, junction, hard link), each exiting 2 with the fixture package byte-identical.
+
+Allowed:
+- a sibling directory;
+- the parent directory;
+- a plain existing output file.
+
+**Skipped:** two cases need a *symbolic* link, one to a directory and one to an output file. Windows refuses to create
+symbolic links here (error 1314) without Developer Mode or administrator rights, and enabling those would be a system
+change. The guard handles them through the same reparse-point resolution that the junction cases exercise, and the
+tests run wherever symbolic links can be created.
+
+### Regenerated companions
+
+| File | sha256 |
+| --- | --- |
+| `MEDIA_INVENTORY.json` | `f6b17049160961a0c7f8d2544f2137f00f79cea4d0d9485d6151dca528ac5162` |
+| `THIRD_PARTY_NOTICES.md` | `77ee544305d1feaf643f009168c9f2e012b08b9b624d62e9dd75d765a6f9519e` |
+| Companion `SHA256SUMS` | `36684a5291be22785ee48f7d7604e5776aef3bbbd97cfd62c962439785da0fd0` |
+
+The inventory still records 340 files, 281 of them opaque, from 20 NuGet packages, with no problems. The companions
+are unsigned; signing is on HOLD.

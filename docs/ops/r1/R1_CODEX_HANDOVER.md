@@ -178,6 +178,12 @@ Review `git diff r1-rc1-app..r1-rc3-app -- app/b1` (commits bb045559, 0f38bbdc, 
     keeping data, and the filled-volume VHDX preflight;
   - the owner has no separate host, so it is deferred by owner decision;
   - it must not be run on the owner's development machine, because that would make system-wide changes.
+- **Host prerequisites (added after the Codex media differential 5bbbb973), checked within DQ-1 before the first start:**
+  - the .NET and ASP.NET Core x64 runtimes at the `runtimeconfig.json` versions;
+  - the **Microsoft Visual C++ v14 x64 Redistributable**, which ONNX Runtime and GenAI import (`vcruntime140*.dll`, `msvcp140*.dll`). Confirm `HKLM\SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64` `Installed=1` and record its version; if it is absent, install Microsoft's latest supported v14 x64 redistributable from offline media;
+  - Windows 10 or Server 2016 or later, for the UCRT.
+
+  None of these is shipped. See `MEDIA_INVENTORY.json` `host_prerequisites`.
 - **FG-REAL-RESTORE-TEST:** restore on the owner's offline host. The journey above was at fixture level.
 - **Production signing:** on HOLD. The package and the generation are development-signed.
 
