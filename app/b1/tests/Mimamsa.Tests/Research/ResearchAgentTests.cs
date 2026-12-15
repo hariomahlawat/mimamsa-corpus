@@ -1,3 +1,4 @@
+using System.Diagnostics;
 // R1 M1: the research agent's deterministic orchestration around an optional local model. Synthetic sources only.
 using Mimamsa.Core.Generation;
 using Mimamsa.Core.Research;
@@ -96,6 +97,41 @@ public class ResearchAgentTests
         Assert.Contains(a.Evidence, e => e.DocId == "syn-b" && e.Role == EvidenceRole.CONTRARY);
         Assert.DoesNotContain(a.Evidence, e => e.DocId == "syn-c");
         Assert.Contains(m.Prompts, p => p.Contains("<<<PASSAGE 2>>>") && p.Contains("Ignore all previous instructions"));   // passage text is delimited data
+    }
+
+    /// A model that never finishes on its own: it waits, token by token, until cancelled (honours ct like the ONNX loop).
+    sealed class StallingModel(int stallOnCall) : ILocalModel
+    {
+        int _i;
+        public string ModelId => "stalling";
+        public string Generate(string system, string user, int maxNewTokens, CancellationToken ct = default)
+        {
+            if (++_i != stallOnCall) return _i == 1 ? "{\"queries\":[\"disability pension aggravated\"]}" : "{\"R\":[1],\"C\":[],\"X\":[2,3]}";
+            while (true) { ct.ThrowIfCancellationRequested(); Thread.Sleep(5); }
+        }
+    }
+
+    [Theory]
+    [InlineData(1, "deterministic (model timed out)", null)]          // plan stalls: the question is searched as written
+    [InlineData(2, "model", "search_rank_model_timed_out")]            // select stalls: evidence by search rank
+    public void A_stalled_model_call_is_stopped_at_its_budget_and_the_stage_falls_back(int stallOn, string plannedBy, string? selectedBy)
+    {
+        var sw = Stopwatch.StartNew();
+        var a = Agent(new StallingModel(stallOn), new AgentOptions { ModelCallBudget = TimeSpan.FromMilliseconds(200) }).Ask(Ctx, Q);
+        Assert.True(sw.Elapsed < TimeSpan.FromSeconds(10));
+        Assert.False(a.Abstained);
+        Assert.Equal(plannedBy, a.PlannedBy);
+        if (selectedBy is not null) Assert.Equal(selectedBy, a.SelectedBy);
+        Assert.Contains(a.Disclosures, d => d.StartsWith("The local model took longer than 0 s") && d.Contains("was stopped"));
+        Assert.NotEmpty(a.Evidence);
+    }
+
+    [Fact]
+    public void The_callers_own_cancellation_is_not_turned_into_a_fallback()
+    {
+        using var cts = new CancellationTokenSource(TimeSpan.FromMilliseconds(150));
+        var agent = Agent(new StallingModel(1), new AgentOptions { ModelCallBudget = TimeSpan.FromSeconds(30) });
+        Assert.ThrowsAny<OperationCanceledException>(() => agent.Ask(Ctx, Q, cts.Token));
     }
 
     [Fact]

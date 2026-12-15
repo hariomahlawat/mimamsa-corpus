@@ -289,6 +289,9 @@ When nothing can be shown, it abstains. It runs entirely on the host, with no ne
   package builder (`app/b1/build/r1_package.py`) checks them before packaging.
 - Resources: about 2.5–3.5 GB of extra RAM while loaded; one question takes roughly 20–60 s on a 6-core laptop CPU.
   Questions run one at a time; a second user waits, and receives "busy" (HTTP 429) after 90 s.
+  Each local-model step (planning the searches, assessing the passages) is stopped after 120 s; the answer then falls back
+  to the question searched as written, or to search-rank order, and says so. A slow or overloaded machine therefore
+  degrades the selection, never the verification of the passages shown.
 - Selection quality: the 1.7B model's relevance and "possibly contrary" judgments are weak. Every answer says who
   selected the passages (local model or search rank) and every contrary label is marked as the model's unverified
   suggestion.

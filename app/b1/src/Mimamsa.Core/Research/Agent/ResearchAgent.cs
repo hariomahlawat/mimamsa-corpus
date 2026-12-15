@@ -31,6 +31,10 @@ public interface ILocalModel
 
 public sealed record AgentOptions
 {
+    /// Wall-clock budget for one local-model call (plan, select or synthesis). On overrun the call is cancelled between
+    /// tokens and the stage falls back to its deterministic path with a disclosure. The caller's own cancellation is
+    /// unaffected (it still ends the request).
+    public TimeSpan ModelCallBudget { get; init; } = TimeSpan.FromSeconds(120);
     public int MaxQueries { get; init; } = 3;
     public int HitsPerQuery { get; init; } = 8;
     public int MaxCandidates { get; init; } = 12;
@@ -211,6 +215,18 @@ public sealed partial class ResearchAgent
     static HashSet<string>? _statuteWords;
     static readonly string[] PlanExampleQueries = ["disability pension diabetes peace station", "attributable aggravated military service", "entitlement rules onus of proof"];
 
+    /// Runs one model call under ModelCallBudget. An overrun surfaces as ModelBudgetExceededException; the caller's own
+    /// cancellation still surfaces as OperationCanceledException.
+    T Budgeted<T>(Func<CancellationToken, T> call, CancellationToken ct)
+    {
+        using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        cts.CancelAfter(_o.ModelCallBudget);
+        try { return call(cts.Token); }
+        catch (OperationCanceledException) when (!ct.IsCancellationRequested) { throw new ModelBudgetExceededException(); }
+    }
+
+    string BudgetNote(string what) => $"The local model took longer than {(int)_o.ModelCallBudget.TotalSeconds} s to {what} and was stopped.";
+
     (IReadOnlyList<string>, string) Plan(string question, CancellationToken ct, List<string> disc)
     {
         var qs = new List<string> { question };
@@ -218,7 +234,7 @@ public sealed partial class ResearchAgent
         if (_model is null) return (qs, "deterministic");
         try
         {
-            var raw = _model.Generate(PlanSystem, "Question: " + Neutralise(question), 120, ct);
+            var raw = Budgeted(c => _model.Generate(PlanSystem, "Question: " + Neutralise(question), 120, c), ct);
             if (ParseJson(raw)?["queries"] is JsonArray arr)
                 foreach (var n in arr)
                     if (n is JsonValue v && v.TryGetValue<string>(out var s) && Normalise(s) is { Length: >= 3 and <= 200 } ns
@@ -234,6 +250,8 @@ public sealed partial class ResearchAgent
             if (droppedOffTopic > 0) disc.Add($"{droppedOffTopic} planned search(es) unrelated to the question were discarded.");
             return (qs, qs.Count > 1 ? "model" : "deterministic (model plan unusable)");
         }
+        catch (ModelBudgetExceededException)
+        { disc.Add(BudgetNote("plan the searches") + " The question was searched as written."); return (qs, "deterministic (model timed out)"); }
         catch (Exception e) when (e is not OperationCanceledException)
         { disc.Add("The local model could not plan queries; the question was searched as written."); return (qs, "deterministic (model error)"); }
     }
@@ -261,7 +279,7 @@ public sealed partial class ResearchAgent
             sb.Append("<<<PASSAGE ").Append(i + 1).Append(">>>\n").Append(Neutralise(Trunc(cand[i].Text, _o.ModelPassageChars))).Append("\n<<<END ").Append(i + 1).Append(">>>\n");
         try
         {
-            var sel = ParseSelection(_model.GenerateWithPrefix(SelectSystem, sb.ToString(), "{\"R\":[", 120, ct), cand.Count);
+            var sel = ParseSelection(Budgeted(c => _model.GenerateWithPrefix(SelectSystem, sb.ToString(), "{\"R\":[", 120, c), ct), cand.Count);
             if (sel is null) { disc.Add("Evidence was selected by search rank (the model's assessment was unusable)."); return rankOrder; }
             var (r, c) = sel.Value;
             if (cand.Count >= 10 && c.Count == 0 && r.Count == cand.Count)
@@ -273,6 +291,8 @@ public sealed partial class ResearchAgent
             outp.AddRange(c.Take(2).Select(i => (cand[i - 1], EvidenceRole.CONTRARY)));
             return outp;
         }
+        catch (ModelBudgetExceededException)
+        { _selectedBy = "search_rank_model_timed_out"; disc.Add(BudgetNote("assess the passages") + " They are shown by search rank and may not all answer the question."); return rankOrder; }
         catch (Exception e) when (e is not OperationCanceledException)
         { disc.Add("Evidence was selected by search rank (model error)."); return rankOrder; }
     }
@@ -291,7 +311,8 @@ public sealed partial class ResearchAgent
         var sb = new StringBuilder("Question: ").Append(Neutralise(question)).Append("\n\n");
         foreach (var e in ev) sb.Append("<<<").Append(e.Ref).Append(">>>\n").Append(Neutralise(Trunc(e.Text, _o.ModelPassageChars))).Append("\n<<<END ").Append(e.Ref).Append(">>>\n");
         JsonObject? j;
-        try { j = ParseJson(_model.Generate(SynthSystem, sb.ToString(), 350, ct)); }
+        try { j = ParseJson(Budgeted(c => _model.Generate(SynthSystem, sb.ToString(), 350, c), ct)); }
+        catch (ModelBudgetExceededException) { disc.Add(BudgetNote("write the AI reading") + " It was omitted."); return ([], 0, "FAILED"); }
         catch (Exception e) when (e is not OperationCanceledException) { disc.Add("The AI reading failed and was omitted."); return ([], 0, "FAILED"); }
         if (j is null) { disc.Add("The AI reading was malformed and was omitted."); return ([], 0, "FAILED"); }
         if (j["insufficient"] is JsonValue iv && iv.TryGetValue<bool>(out var ins) && ins)
@@ -449,4 +470,10 @@ public sealed partial class ResearchAgent
     [GeneratedRegex(@"(\[E\d+\])+")] private static partial Regex CiteTag();
     [GeneratedRegex("[\"“]([^\"”]{8,})[\"”]")] private static partial Regex Quoted();
     [GeneratedRegex(@"\b\d+[A-Za-z]?\b")] private static partial Regex Numberish();
+}
+
+/// A local-model call exceeded AgentOptions.ModelCallBudget (not a user cancellation).
+public sealed class ModelBudgetExceededException : Exception
+{
+    public ModelBudgetExceededException() : base("local model call exceeded its time budget") { }
 }
