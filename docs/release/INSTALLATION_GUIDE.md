@@ -114,6 +114,10 @@ when their release media are supplied. Start the service with `-Step StartServic
 
 ## 6. Updates and rollback
 
+> **R1-RC3 limitation.** The RC-3 web service admits only its own identity on the activation pipe. So on a service
+> installation, Setup refuses a corpus update or a rollback (`GENERATION_CHANGE_UNAVAILABLE`) before changing anything
+> (R1.1 item 5.6). Application-only updates are not affected. To restore a site, use Restore, which needs no pipe.
+
 An **update bundle** names the installed bundle it applies to; setup refuses it on any other installation. To apply
 one:
 1. Take a backup and keep its key.

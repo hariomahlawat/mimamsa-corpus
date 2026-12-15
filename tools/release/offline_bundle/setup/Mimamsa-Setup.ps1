@@ -200,7 +200,17 @@ function Register-ForRelease([string]$release) {
     }
     throw "the restricted-material register $want pinned by release $release is not held (config\registers, this bundle); supply the bundle that carries it. Nothing was imported."
 }
+function Assert-GenerationChange([string]$what) {
+    # A generation change goes through the web service's activation pipe. The R1-RC3 web admits only its own service
+    # identity on that pipe (ControlChannelOptions.AllowedSids is not configurable), so an operator-run activation client
+    # is refused. Admitting the maintenance identity is an application change (R1.1 register 5.6); until a bundle carries
+    # it, generation changes on a service installation are refused here, before anything changes.
+    if (-not $Meta.capabilities -or $Meta.capabilities -notcontains 'activation-pipe-maintenance-identity') {
+        throw "GENERATION_CHANGE_UNAVAILABLE: this application does not admit the maintenance identity on its activation pipe (R1.1 item 5.6), so $what cannot run on a service installation. Nothing was changed; the current generation keeps serving."
+    }
+}
 function Invoke-Change([string]$cmd, [string]$to) {
+    Assert-GenerationChange "$cmd to $to"
     # runbook section 2/3: restart, change; on RESTART_REQUIRED or PARTICIPANT_NOT_PREPARED restart once and repeat once.
     # The web restarts on the ACTIVE generation's register; the target's register is put in place for the change.
     $from = (Get-ActivationStatus).knowledge
@@ -219,13 +229,24 @@ function Invoke-Change([string]$cmd, [string]$to) {
     if ($r.Code -ne 0 -and $from) { Set-RegisterFor $from }
     $r
 }
+# Corpus trust lists are archived by hash (config\trust-lists\<sha256>.json; backups carry config\, so a restore brings
+# back the lists later updates installed). Imports use the newest list by sequence among this bundle's and the archive's.
+function Save-TrustList([string]$file) {
+    $d = Join-Path $Cfg 'trust-lists'; New-Item -ItemType Directory -Force $d | Out-Null
+    $h = (Get-FileHash -Algorithm SHA256 $file).Hash.ToLower()
+    $t = Join-Path $d "$h.json"; if (-not (Test-Path $t)) { Copy-Item $file $t }
+}
 function Trust-List {
-    # an update bundle carries the trust list only when it changed; otherwise the installed copy is used
-    $b = Join-Path $Bundle 'corpus\trust\trust_list.json'
-    if (Test-Path $b) { return $b }
-    $i = Join-Path $Cfg 'trust_list.json'
-    if (Test-Path $i) { return $i }
-    throw "no corpus trust list in the bundle or the installation"
+    $c = @(Join-Path $Bundle 'corpus\trust\trust_list.json') + @(Get-ChildItem (Join-Path $Cfg 'trust-lists') -Filter *.json -ErrorAction SilentlyContinue | ForEach-Object FullName) +
+         @(Join-Path $Cfg 'trust_list.json')
+    $best = $null; $seq = -1
+    foreach ($f in $c) {
+        if (-not (Test-Path $f)) { continue }
+        $q = [int64](Get-Content -Raw $f | ConvertFrom-Json).sequence
+        if ($q -gt $seq) { $best = $f; $seq = $q }
+    }
+    if (-not $best) { throw "no corpus trust list in the bundle or the installation" }
+    $best
 }
 function Get-PgBin {
     foreach ($k in (Get-ChildItem 'HKLM:\SOFTWARE\PostgreSQL\Installations' -ErrorAction SilentlyContinue)) {
@@ -382,6 +403,7 @@ function Step-Install {
     Copy-Item -Force (Join-Path $Bundle 'importer\config\restricted_material.json') (Register-File)
     [void](Save-Register (Register-File))
     Copy-Item -Force (Join-Path $Bundle 'corpus\trust\trust_list.json') (Join-Path $Cfg 'trust_list.json')
+    Save-TrustList (Join-Path $Cfg 'trust_list.json')
     # database: a dedicated non-superuser owner role; db-setup then creates the web, backup and loader roles
     New-Item -ItemType Directory -Force $Secrets | Out-Null
     $ownerPwFile = Join-Path $Secrets "$Owner.pw"
@@ -630,6 +652,7 @@ function Get-ActivationStatus {
 }
 function Step-Rollback {
     Assert-Mutating 'Rollback'
+    Assert-GenerationChange 'Rollback'
     $st = Get-ActivationStatus
     $others = @($st.installed | Where-Object { $_ -ne $st.knowledge })
     if (-not $others.Count) { throw "there is no other installed generation to roll back to (active: $($st.knowledge))" }
@@ -656,6 +679,8 @@ function Step-ApplyUpdate {
     }
     if (-not $resuming -and $inst.pending_update) { throw "another update ($($inst.pending_update.bundle_id)) is part-applied: finish it with its own bundle, or -Step Restore" }
     $changed = @($Meta.components | Where-Object { -not $_.unchanged_from_base } | ForEach-Object name)
+    # a corpus change activates a generation: refused before any component is touched if this application cannot
+    if ($changed -contains 'corpus') { Assert-GenerationChange 'a corpus update' }
     if (-not $PSCmdlet.ShouldProcess(($changed -join ', '), 'apply update')) { return }
     Say "Back up first (-Step Backup) and keep the backup key: an application failure is reverted automatically, a corpus change can be rolled back (-Step Rollback), and a damaged installation is rebuilt by a clean reinstall plus -Step Restore." Yellow
     if (-not $resuming) { $inst | Add-Member -Force pending_update ([pscustomobject]@{ bundle_id = $script:BundleId; release = $Meta.release; done = @() }); Save-Installed $inst }
@@ -690,7 +715,7 @@ function Step-ApplyUpdate {
         [void](Save-Register (Join-Path $Bundle 'importer\config\restricted_material.json'))
         Done 'importer'
     }
-    if ($changed -contains 'corpus-trust' -and -not (IsDone 'corpus-trust')) { Copy-Item -Force (Join-Path $Bundle 'corpus\trust\trust_list.json') (Join-Path $Cfg 'trust_list.json'); Done 'corpus-trust' }
+    if ($changed -contains 'corpus-trust' -and -not (IsDone 'corpus-trust')) { Copy-Item -Force (Join-Path $Bundle 'corpus\trust\trust_list.json') (Join-Path $Cfg 'trust_list.json'); Save-TrustList (Join-Path $Cfg 'trust_list.json'); Done 'corpus-trust' }
     Replace-Dir (Join-Path $Bundle 'setup') (Join-Path $AppDir 'setup')
     if ($changed -contains 'corpus' -and -not (IsDone 'corpus')) {
         $rid = ($Meta.components | Where-Object name -eq 'corpus').release_id

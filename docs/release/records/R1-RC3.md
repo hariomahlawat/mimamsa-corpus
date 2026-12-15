@@ -67,3 +67,5 @@ of them has not been executed.
 4. Initial exclusion media. A new site needs the register authority's signed initial exclusion update and trust list
    (`-ExclusionMedia`). This bundle does not carry them, and none has been issued for RC-3. Issuing them is a register
    authority action, so it is an owner decision.
+5. R1.1 register 5.6: generation changes (corpus updates and rollback) on a service installation need the web to
+   admit the maintenance identity on its activation pipe. Until then Setup refuses them.
