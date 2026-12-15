@@ -214,3 +214,50 @@ tests run wherever symbolic links can be created.
 
 The inventory still records 340 files, 281 of them opaque, from 20 NuGet packages, with no problems. The companions
 are unsigned; signing is on HOLD.
+
+## 5. F3 temporary-output correction (after Codex closure review 7f313ca8)
+
+Codex closed F1 and F2 and kept F3 open. The tool wrote each companion through a **predictably named** temporary file,
+`.<name>.tmp-<pid>`, using ordinary truncating creation. A hard link pre-planted at that name could therefore redirect
+the write into an input payload, with exit 0. The in-place change also kept the file's inode, so the file-identity
+comparison missed it.
+
+**Correction** (`tools/release/r1_media_inventory.py`, `write_atomic`):
+- Temporary files are created with the standard library's `tempfile.mkstemp(dir=<validated output dir>)`. It uses
+  exclusive `O_CREAT|O_EXCL` creation (with `O_NOINHERIT`/`O_BINARY` on Windows) under a random name, and retries on a
+  name that already exists. **No pre-existing file is ever opened for writing.**
+- The new file is checked to be a fresh, empty, single-link regular file. It is then written, flushed and fsynced, and
+  published with `os.replace`, which swaps the directory entry and never writes into the old target.
+- On any failure the temporary file is removed and the destination is left as it was.
+- **Additional check:** after publication the tool re-hashes every input file and fails (exit 1) if any byte or file
+  identity changed. The earlier identity-only check could not see an in-place rewrite.
+- The destination and alias guard from §4 F3 is unchanged: before reading, and again before writing, with exit 2.
+
+**Adverse controls** (`tools/release/tests/test_r1_media_inventory_tempfile.py`, disposable fixtures only). The tests
+run a complete, valid miniature package through the normal entry point, `main()`:
+
+| Control | Result |
+| --- | --- |
+| Fixture check: the old writer, with a hard link to an input payload at `.<name>.tmp-<pid>` | the input **changes**, reproducing Codex's case |
+| Corrected tool: hard links to the input payload planted at all three old predictable names **and** at the first name the temporary-name generator proposes (forced) | exit 0. Every input byte is unchanged, the planted links still hold the original bytes, the published companions each have one link and match their `SHA256SUMS`, and no temporary files are left |
+| Original inside-package output (`--out <package>/companion`) on the valid fixture | exit 2; nothing created; package unchanged |
+| Rename failure during publication | temporary file removed; previous destination intact |
+| Destination entry hard-linked to an outside file | the entry is replaced; the outside file is untouched |
+| An input rewritten in place during the run (same inode) | detected; exit 1 |
+
+Focused tool suite: **21 passed, 2 skipped**. The skips are the two symbolic-link cases already described in §4, where
+this host refuses symlink creation with error 1314.
+
+**Regeneration on the frozen package:**
+- the corrected tool exited 0 with 340 files, 281 opaque, 20 packages and no problems;
+- the per-file hash list of all 340 package files is identical before and after (`b018641c…`);
+- `r1_package.py verify`: ok, `SHA256SUMS` `410dd38d…8531178`.
+
+The companions are **byte-identical** to the digests Codex verified, because only the write mechanism changed:
+- `MEDIA_INVENTORY.json`: `f6b17049160961a0c7f8d2544f2137f00f79cea4d0d9485d6151dca528ac5162`;
+- `THIRD_PARTY_NOTICES.md`: `77ee544305d1feaf643f009168c9f2e012b08b9b624d62e9dd75d765a6f9519e`;
+- `SHA256SUMS`: `36684a5291be22785ee48f7d7604e5776aef3bbbd97cfd62c962439785da0fd0`.
+
+The ONNX provenance disposition and the `NOT_SCANNED_TOO_LARGE` result are unchanged. Concurrent retargeting of the
+output directory itself between the guard check and creation is not claimed as covered. The exclusive-creation and
+post-run byte checks bound its effect on the input, but no separate concurrency qualification is offered.

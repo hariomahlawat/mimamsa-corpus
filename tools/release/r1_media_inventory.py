@@ -9,7 +9,7 @@ Exit 2 (nothing written) if --out is in, equal to or aliases the package (symlin
 Each row: path, sha256, bytes, kind, origin, evidence, licence, text_scannable. Exit 1 if any file is left undisposed
 or any third-party binary does not byte-match its declared NuGet package.
 """
-import argparse, gzip, hashlib, json, os, re, sys, xml.etree.ElementTree as ET
+import argparse, gzip, hashlib, json, os, re, stat, sys, tempfile, xml.etree.ElementTree as ET
 try:
     import brotli  # optional
 except ImportError:
@@ -121,10 +121,30 @@ def package_file_ids(pkg):
 
 
 def write_atomic(out, name, data):
-    tmp = os.path.join(out, f".{name}.tmp-{os.getpid()}")
-    with open(tmp, "wb") as fh:
-        fh.write(data)
-    os.replace(tmp, os.path.join(out, name))  # replaces the directory entry, never writes through an alias
+    """Publish `data` as out/name without ever opening a pre-existing file for writing.
+
+    tempfile.mkstemp creates a NEW file with O_CREAT|O_EXCL (plus O_NOINHERIT/O_BINARY on Windows) under a random
+    name in the validated output directory, so a pre-planted file, hard link, symlink or junction at any name cannot
+    be opened or written through. The temporary is checked to be a fresh single-link regular file, written, flushed
+    and fsynced, then atomically renamed over the destination entry (os.replace replaces the directory entry; it
+    never writes into the old target). The temporary is removed on any failure."""
+    fd, tmp = tempfile.mkstemp(prefix=f".{name}.", suffix=".tmp", dir=out)
+    try:
+        st = os.fstat(fd)
+        if st.st_nlink != 1 or not stat.S_ISREG(st.st_mode) or st.st_size != 0:
+            raise GuardError(f"temporary file {tmp} is not a fresh single-link regular file")
+        with os.fdopen(fd, "wb") as fh:
+            fd = None
+            fh.write(data)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp, os.path.join(out, name))
+        tmp = None
+    finally:
+        if fd is not None:
+            os.close(fd)
+        if tmp is not None and os.path.lexists(tmp):
+            os.unlink(tmp)
 
 
 def pe_imports(path):
@@ -408,13 +428,19 @@ def main():
         print(json.dumps({"refused": str(e)})); sys.exit(2)
     inv_bytes = (json.dumps(inv, indent=1) + "\n").encode("utf-8")
     not_bytes = ("\n".join(NL)).encode("utf-8")
-    write_atomic(o.out, "MEDIA_INVENTORY.json", inv_bytes)
-    write_atomic(o.out, "THIRD_PARTY_NOTICES.md", not_bytes)
     sums_txt = "".join(f"{hashlib.sha256(b).hexdigest()} *{n}\n" for n, b in
                        (("MEDIA_INVENTORY.json", inv_bytes), ("THIRD_PARTY_NOTICES.md", not_bytes)))
-    write_atomic(o.out, "SHA256SUMS", sums_txt.encode("ascii"))
-    if package_file_ids(pkg) != a_ids:
-        problems.append("package file set changed during the run"); print(json.dumps({"problems": problems})); sys.exit(1)
+    try:
+        write_atomic(o.out, "MEDIA_INVENTORY.json", inv_bytes)
+        write_atomic(o.out, "THIRD_PARTY_NOTICES.md", not_bytes)
+        write_atomic(o.out, "SHA256SUMS", sums_txt.encode("ascii"))
+    except GuardError as e:
+        print(json.dumps({"refused": str(e)})); sys.exit(2)
+    # input integrity after publication: same file identities AND same bytes for every package file
+    changed = [r["path"] for r in rows if sha(os.path.join(pkg, r["path"])) != r["sha256"]]
+    if package_file_ids(pkg) != a_ids or changed:
+        problems.append(f"input package changed during the run: {changed[:10]}")
+        print(json.dumps({"problems": problems})); sys.exit(1)
     print(json.dumps({"files": inv["files"], "opaque": inv["opaque_files"], "packages": len(packages),
                       "vc_runtime_imports": sorted(vc), "problems": problems[:20]}))
     sys.exit(1 if problems else 0)
