@@ -11,9 +11,11 @@ Mimamsa is an offline legal-research system for Indian military law. It has two 
 
 The project brief is [`CLAUDE.md`](CLAUDE.md). The running work log is [`PROGRESS.md`](PROGRESS.md).
 
-> **Status (15 Dec 2026).** Release 1 (Research Edition) is at **RC-3**, frozen and awaiting independent
-> acceptance. It is a research aid. It has **no legal review**: AUTH-LEDGER is v0, and no source is promoted to legal
-> authority. Production signing is **on hold**. See [docs/releases/README.md](docs/releases/README.md).
+> **Status (15 Dec 2026).** Release 1 (Research Edition) **RC-3 is a conditionally accepted technical baseline, not an
+> operational release.** Independent acceptance by Codex gave ACCEPT WITH CONDITIONS. Release-media condition 1 is satisfied apart from
+> signing. DQ-1, the restricted operating profile and owner authorisation remain open. It is a research aid with **no legal
+> review** (AUTH-LEDGER v0). Production signing and operational commissioning are **on hold**. See
+> [docs/releases/README.md](docs/releases/README.md).
 
 ## Repository layout
 

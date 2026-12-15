@@ -235,3 +235,89 @@ spot-checked. No file was changed.
 - the release lines until R1 is released;
 - every historical-evidence branch until its archive tag exists. Their content is never deleted, only the branch
   ref, and only after D4.
+
+## 10. Final consolidation state (after RC-3 technical acceptance)
+
+RC-3 technical acceptance is concluded: Codex gave ACCEPT WITH CONDITIONS at `d484e3f4`, and condition 1 is satisfied
+apart from signing at `ccbe356c`. See `docs/ops/r1/R1_RC3_ACCEPTANCE_RECORD.md`.
+
+`release/r1-integration` now also contains:
+- the final Codex acceptance and media-closure records (`codex/v3-independent-assurance` at `ccbe356c`);
+- the producer records, the media tool and the companions (`claude/r1-ai-research` at `fef3a3c6`).
+
+Every development line named in §4 is contained in it.
+
+### 10.1 Subtree equivalence with the frozen tags (git tree objects)
+
+| Path | Integration branch | `r1-rc3-app` | `r1-rc3-corpus` | Result |
+| --- | --- | --- | --- | --- |
+| `app/b1` (application) | `daffd7e08a77` | `daffd7e08a77` | `84c28ff6d5a7` | **identical to the application tag** |
+| `app/kbuild` (corpus build) | `465cb3e6640f` | `3765e9b31334` | `465cb3e6640f` | **identical to the corpus tag** |
+| `app/contract`, `app/importer`, `app/installer`, `app/design`, `app/poc`, `crawler`, `pipeline`, `schema`, `config`, `scripts`, `requirements.txt`, `.github` | identical | identical | identical | identical to both tags |
+| `tools` | `e743919b…` | `dd31af5a…` | `dd31af5a…` | Only **additions** under `tools/release/`: the media inventory tool, its adverse tests, and the pinned upstream licence texts. These are reviewed and closed by Codex (`5bbbb973` → `ccbe356c`). No existing file changed. Not a package input |
+
+Everything else that differs from the tags is documentation or records:
+- `docs/ops/r1`, `docs/releases`, `docs/repository`, `README.md`, `PROGRESS.md`;
+- 367 added `legal_knowledge/audit_work` records, plus the append-only `V3-STREAM-A/CLOSURE_REGISTER.md` (136 lines
+  added, none removed);
+- `main`'s `reports/ocr_review.md` and `state/wider_terms_hits.json`.
+
+**There is no executable or build-input difference** from the frozen tags in the application or the corpus build. No
+rebuild was run for this check.
+
+### 10.2 Disclosure review of the consolidated tree
+
+- **The full tracked tree** was reviewed in §8. Its open owner decisions are unchanged:
+  - P1: ground-truth and holdout sets that are tracked;
+  - P2: manual-derived text in history;
+  - P3: the personal contact address;
+  - P4: absolute local paths;
+  - P6: the public `raw-data` branch.
+- **The 25 files added or changed since that review** were scanned for credentials, passwords, user-profile and local
+  scratch paths, protected-evaluation references, e-mail addresses and security markings:
+  - credentials, passwords, user-profile paths, scratch or data paths: **none**;
+  - "restricted": refers to the *restricted operating profile*;
+  - "SECRET" and 381 e-mail addresses: appear only inside verbatim upstream licence and notice texts in
+    `THIRD_PARTY_NOTICES.md`. Licences require these attributions to be kept;
+  - "holdout": appears once, in the handover statement that protected holdouts were **not** accessed.
+- **No new disclosure risk.** The repository is public, which the owner accepted.
+
+### 10.3 Final pull-request and branch-retirement plan
+
+Per-branch actions are in [`inventory/retirement_plan.csv`](inventory/retirement_plan.csv), recomputed against the
+integration head at consolidation. Remote branches total 176, including `release/r1-integration`:
+
+| Proposed action | Branches |
+| --- | --- |
+| KEEP: `main`, `raw-data` (pending D7), `release/r1-integration`, `claude/r1-ai-research`, `claude/r1-corpus-sc1` | 5 |
+| KEEP for R1.1 review: `claude/v3-successor`, `claude/v3-fable-corpus-qualification`, `claude/v3-successor-inputs-digest-proposal`, `claude/v3-r2-b7-lifecycle-harness` | 4 |
+| Fully contained in the integration branch: create an `archive/<branch>` tag, delete the branch **only after** the merge to `main` and owner approval | 142 |
+| Unique commits (historical evidence, or partly superseded): create an `archive/<branch>` tag and **keep the branch** until the owner decides | 25 |
+
+**Pull requests:** 34 are open.
+
+| PRs | Proposed action |
+| --- | --- |
+| **20** with heads contained in the integration branch: #1, #82–#84, #86–#101 | Close as superseded by the consolidation PR, **after** it merges. #101 then stays unmerged, as the handover states |
+| #7 and #85 | Close as superseded |
+| #8, #9, #17, #23 | Close only after R1.1 item **HK-1** ports their crawler safeguards (`require_https`, fetch-time pinned integrity) |
+| #58, #59, #62, #63, #64, #65, #76, #81 | Close without merging, as historical, after their archive tags exist and the owner or Codex confirm that the unadopted C14 code is not needed |
+
+**Execution order (each step owner-authorised; none done):**
+1. Owner authorises the consolidation PR. Merge it with a merge commit, **not squash**, so `r1-rc3-app` and
+   `r1-rc3-corpus` stay reachable from `main`.
+2. Create the `archive/*` tags (D4).
+3. Close the superseded pull requests (D2, D3, D6).
+4. Delete the contained branches (D5). A script re-checks that each tip is an ancestor of `main` immediately before
+   deleting it.
+5. Decide `raw-data` (D7).
+6. Apply branch and tag protection (D8).
+
+**Not affected:** the RC-3 tags, the frozen package and its companions, the Hugging Face dataset, repository
+visibility.
+
+### 10.4 Preserved
+
+- `docs/ops/r1/R1_1_IMPROVEMENT_REGISTER.md`, including HK-1 to HK-4, is unchanged and carried on the integration
+  branch.
+- R1.1 starts from `main` after consolidation, on `release/r1.1`, per DEVELOPMENT_WORKFLOW.md.

@@ -2,7 +2,7 @@
 
 | Release | State | Application | Corpus | Package | Record |
 | --- | --- | --- | --- | --- | --- |
-| **R1 RC-3** (Research Edition) | **Frozen**, awaiting Codex acceptance; production signing on HOLD | tag `r1-rc3-app` → `13767a33` | tag `r1-rc3-corpus` → `31f96492`; generation `R16-mkr2g-0be2b74d-20261215-21b41146` | `pkg-13767a33`, `SHA256SUMS` `410dd38d…8531178`, 339 files (held offline, read-only) | [Codex handover](../ops/r1/R1_CODEX_HANDOVER.md), [RC-3 record](../ops/r1/R1_RC2_RECORD.md) |
+| **R1 RC-3** (Research Edition) | **Conditionally accepted technical baseline** (Codex d484e3f4; media condition 1 satisfied apart from signing, ccbe356c). **Not an operational release**; signing and commissioning on HOLD | tag `r1-rc3-app` → `13767a33` | tag `r1-rc3-corpus` → `31f96492`; generation `R16-mkr2g-0be2b74d-20261215-21b41146` | `pkg-13767a33`, `SHA256SUMS` `410dd38d…8531178`, 339 files (held offline, read-only) | [Codex handover](../ops/r1/R1_CODEX_HANDOVER.md), [RC-3 record](../ops/r1/R1_RC2_RECORD.md) |
 | R1 RC-2 | Superseded by RC-3 | `2f181044` | as RC-3 | `pkg-2f181044` (`89b33485…`) | [RC-2 record](../ops/r1/R1_RC2_RECORD.md) |
 | R1 RC-1 | Frozen baseline; superseded | tag `r1-rc1-app` → `acdc424e` | tag `r1-rc1-corpus` → `31f96492` | `pkg-acdc424e` (`7a18948e…`) | [RC-1 record](../ops/r1/R1_RC_RECORD.md) |
 
@@ -20,6 +20,7 @@ It is the branch proposed for merging into `main` once Codex accepts RC-3 and th
 
 | Document | Purpose |
 | --- | --- |
+| [R1_RC3_ACCEPTANCE_RECORD.md](../ops/r1/R1_RC3_ACCEPTANCE_RECORD.md) | **Closing record of the RC-3 technical acceptance**: identities, Codex trail, conditions and their status |
 | [R1_CODEX_HANDOVER.md](../ops/r1/R1_CODEX_HANDOVER.md) | Consolidated acceptance handover covering identities, review scope, verification on record, limitations and deployment qualifications |
 | [R1_RELEASE_NOTES_DRAFT.md](../ops/r1/R1_RELEASE_NOTES_DRAFT.md) | Release notes draft. It was written at RC-1, and the RC-2/RC-3 corrections are listed in the defect register |
 | [R1_OPERATOR_RUNBOOK.md](../ops/r1/R1_OPERATOR_RUNBOOK.md) | Installation, activation, backup, restore and rollback for the operator |
