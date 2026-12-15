@@ -26,6 +26,8 @@ downloaded: every input is a local directory given on the command line.
 from __future__ import annotations
 
 import argparse
+import gzip
+import hashlib
 import json
 import re
 import shutil
@@ -65,10 +67,18 @@ def read_sums(path: Path) -> dict[str, str]:
     return out
 
 
-def check_tree(root: Path, sums_name: str, what: str) -> int:
-    """Every file under root other than the sums file must be listed and match; every listed file must exist."""
+def check_tree(root: Path, sums_name: str, what: str, precompressed: bool = False) -> int:
+    """Every file under root other than the sums file must be listed and match; every listed file must exist. With
+    precompressed, the publish step's .gz/.br copies of a listed file are accepted (each .gz must decompress to the
+    listed bytes; .br, which the standard library cannot read, is covered by the package SHA256SUMS)."""
     listed = read_sums(root / sums_name)
     present = {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()} - {sums_name}
+    if precompressed:
+        derived = {r for r in present if r.endswith((".gz", ".br")) and r[:-3] in listed}
+        for r in derived:
+            if r.endswith(".gz") and hashlib.sha256(gzip.decompress((root / r).read_bytes())).hexdigest() != listed[r[:-3]]:
+                raise SystemExit(f"{what}: {r} does not decompress to the listed {r[:-3]}")
+        present -= derived
     missing, extra = sorted(set(listed) - present), sorted(present - set(listed))
     bad = sorted(r for r, s in listed.items() if r in present and sha256(root / r) != s)
     if missing or extra or bad:
@@ -105,7 +115,7 @@ def build(a) -> int:
     vend = pkg / "bin" / "web" / "wwwroot" / "vendor" / "pdfjs"
     if not (vend / "pdf.min.mjs").is_file():
         raise SystemExit("the published web application has no PDF.js bundle (wwwroot/vendor/pdfjs): the app would not start")
-    npdf = check_tree(vend, "SHA256SUMS", "the vendored PDF.js bundle")
+    npdf = check_tree(vend, "SHA256SUMS", "the vendored PDF.js bundle", precompressed=True)
     for dll in ("Microsoft.ML.OnnxRuntime.dll", "Microsoft.ML.OnnxRuntimeGenAI.dll"):
         if not any((pkg / "bin" / "web").rglob(dll)):
             raise SystemExit(f"the published web application lacks {dll} (local research model runtime)")
