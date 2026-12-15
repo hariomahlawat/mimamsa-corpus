@@ -45,10 +45,12 @@ public class LocalModelSmokeTests(ITestOutputHelper log)
             "However, the punishment of dismissal for a short period of overstayal of leave was held to be disproportionate and the matter was remitted for reconsideration of sentence.",
             "The Tribunal was constituted under the Armed Forces Tribunal Act, 2007 to adjudicate disputes regarding service matters.",
             "Section 39 of the Army Act provides that any person subject to this Act who absents himself without leave, or overstays leave granted to him, shall on conviction by court-martial be liable to suffer imprisonment."];
+        var file = Environment.GetEnvironmentVariable("MIMAMSA_TEST_SELECT_FILE");
+        if (!string.IsNullOrEmpty(file)) texts = System.Text.Json.JsonSerializer.Deserialize<string[]>(File.ReadAllText(file))!.Select(x => x.Length > 360 ? x[..360] : x).ToArray();
         for (int i = 0; i < texts.Length; i++)
             sb.Append("<<<PASSAGE ").Append(i + 1).Append(">>>\n").Append(texts[i % texts.Length]).Append("\n<<<END ").Append(i + 1).Append(">>>\n");
         var sw = Stopwatch.StartNew();
-        var raw = m.Generate(ResearchAgent.SelectSystem, sb.ToString(), 200);
+        var raw = m.GenerateWithPrefix(ResearchAgent.SelectSystem, sb.ToString(), "{\"R\":[", 120);
         log.WriteLine($"select {sw.ElapsedMilliseconds} ms");
         log.WriteLine("RAW<<" + raw + ">>");
         Assert.NotNull(ResearchAgent.ParseSelection(raw, texts.Length));

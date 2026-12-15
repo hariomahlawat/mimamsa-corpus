@@ -24,6 +24,9 @@ public interface ILocalModel
     string ModelId { get; }
     /// Returns the completion text for one system+user turn, at most maxNewTokens tokens.
     string Generate(string system, string user, int maxNewTokens, CancellationToken ct = default);
+    /// As Generate, with the start of the reply fixed to replyPrefix (returned included), to hold a small model to a format.
+    string GenerateWithPrefix(string system, string user, string replyPrefix, int maxNewTokens, CancellationToken ct = default)
+        => replyPrefix + Generate(system, user, maxNewTokens, ct);
 }
 
 public sealed record AgentOptions
@@ -258,10 +261,10 @@ public sealed partial class ResearchAgent
             sb.Append("<<<PASSAGE ").Append(i + 1).Append(">>>\n").Append(Neutralise(Trunc(cand[i].Text, _o.ModelPassageChars))).Append("\n<<<END ").Append(i + 1).Append(">>>\n");
         try
         {
-            var sel = ParseSelection(_model.Generate(SelectSystem, sb.ToString(), 200, ct), cand.Count);
+            var sel = ParseSelection(_model.GenerateWithPrefix(SelectSystem, sb.ToString(), "{\"R\":[", 120, ct), cand.Count);
             if (sel is null) { disc.Add("Evidence was selected by search rank (the model's assessment was unusable)."); return rankOrder; }
             var (r, c) = sel.Value;
-            if (cand.Count >= 4 && c.Count == 0 && r.Count == cand.Count)
+            if (cand.Count >= 10 && c.Count == 0 && r.Count == cand.Count)
             { _selectedBy = "search_rank_model_undiscriminating"; disc.Add("The local model did not distinguish between the retrieved passages; they are shown by search rank and may not all answer the question."); return rankOrder; }
             if (r.Count == 0 && c.Count == 0) { _selectedBy = "search_rank_model_found_none"; disc.Add("The local model judged none of the retrieved passages relevant; they are shown by search rank only and may not answer the question."); return rankOrder; }
             _selectedBy = "model";

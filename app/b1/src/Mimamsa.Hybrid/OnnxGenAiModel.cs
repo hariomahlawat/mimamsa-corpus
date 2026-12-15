@@ -55,8 +55,14 @@ public sealed class OnnxGenAiModel : ILocalModel, IDisposable
         "<|im_start|>system\n" + system + "<|im_end|>\n<|im_start|>user\n" + System.Text.RegularExpressions.Regex.Replace(user, @"<\|[^|<>]{0,40}\|>|</?think>", " ") + "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n";
 
     public string Generate(string system, string user, int maxNewTokens, CancellationToken ct = default)
+        => Run(ChatPrompt(system, user), maxNewTokens, ct);
+
+    public string GenerateWithPrefix(string system, string user, string replyPrefix, int maxNewTokens, CancellationToken ct = default)
+        => replyPrefix + Run(ChatPrompt(system, user) + replyPrefix, maxNewTokens, ct);
+
+    string Run(string prompt, int maxNewTokens, CancellationToken ct)
     {
-        using var seq = _tok.Encode(ChatPrompt(system, user));
+        using var seq = _tok.Encode(prompt);
         int promptLen = seq[0].Length;
         if (promptLen > MaxPromptTokens) throw new ArgumentException($"prompt too long ({promptLen} tokens > {MaxPromptTokens})");
         using var gp = new GeneratorParams(_model);
