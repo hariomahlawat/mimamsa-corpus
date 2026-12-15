@@ -50,9 +50,24 @@ public sealed class ControlChannelOptions
         if (string.IsNullOrWhiteSpace(configured)) return null;
         var sids = configured.Split([';', ','], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
         foreach (var s in sids)
-            if (!System.Text.RegularExpressions.Regex.IsMatch(s, @"^S-1-\d+(-\d+)+$"))
+            if (!IsValidSid(s))
                 throw new InvalidOperationException($"Mimamsa:Activation:AllowedSids: '{s}' is not a SID (S-1-...)");
         return sids.Length == 0 ? null : sids;
+    }
+
+    // The full SID bounds, checked here so a bad setting stops startup instead of faulting the channel loops when
+    // WindowsPipe.Create builds the SecurityIdentifier: revision 1, a decimal identifier authority (within UInt32; larger ones are written in hex), 1-15 subauthorities
+    // each within UInt32 (the limits SecurityIdentifier enforces).
+    internal static bool IsValidSid(string s)
+    {
+        if (!System.Text.RegularExpressions.Regex.IsMatch(s, @"^S-1-\d+(-\d+)+$")) return false;
+        var parts = s.Split('-');
+        if (parts.Length - 3 > 15) return false;
+        if (!ulong.TryParse(parts[2], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var authority)
+            || authority > uint.MaxValue) return false;
+        for (var i = 3; i < parts.Length; i++)
+            if (!uint.TryParse(parts[i], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out _)) return false;
+        return true;
     }
 
     public static byte[] LoadSecret(string path)

@@ -25,8 +25,22 @@ public class ControlChannelAllowedSidsTests
     [InlineData("Administrators")]
     [InlineData("S-1-5-32-544;BUILTIN\\Administrators")]
     [InlineData("S-1")]
+    [InlineData("S-1-5-4294967296")]                              // subauthority beyond UInt32
+    [InlineData("S-1-4294967296-1")]                              // identifier authority beyond the decimal form
+    [InlineData("S-1-5-1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16")]  // 16 subauthorities
     public void A_malformed_sid_is_refused_not_ignored(string configured) =>
         Assert.Contains("is not a SID", Assert.Throws<InvalidOperationException>(() => ControlChannelOptions.ParseSids(configured)).Message);
+
+    [Theory]
+    [InlineData("S-1-5-4294967295")]
+    [InlineData("S-1-4294967295-1")]
+    [InlineData("S-1-5-1-2-3-4-5-6-7-8-9-10-11-12-13-14-15")]
+    public void Every_accepted_sid_is_one_the_pipe_can_build(string sid)
+    {
+        // what ParseSids accepts must never fault WindowsPipe.Create later (it builds a SecurityIdentifier per entry)
+        Assert.Equal([sid], ControlChannelOptions.ParseSids(sid));
+        if (OperatingSystem.IsWindows()) _ = new System.Security.Principal.SecurityIdentifier(sid);
+    }
 
     [Fact]
     public void The_pipe_acl_carries_the_configured_sid_and_still_denies_the_network()
