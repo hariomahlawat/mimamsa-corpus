@@ -1,0 +1,274 @@
+{
+ "note": "What this stage did not settle. Research record; not legal validation. A source listed here was named by the manual, a rule or a judgment and is not held, so nothing was asserted from it. Questions that describe manual content are kept in the private store and only counted here.",
+ "stage": "Post-trial confirmation, revision, review, petitions and remedies",
+ "prefix": "PT",
+ "extraction": {
+  "extractor_A": 232,
+  "extractor_B": 196,
+  "paired": 125,
+  "share_of_A_also_found_by_B": 0.539,
+  "share_of_B_also_found_by_A": 0.638,
+  "within_pairs_agreement": {
+   "kind": 0.632,
+   "modality": 0.864,
+   "modality_basis": 0.936,
+   "verdict": 0.744
+  },
+  "merged_candidates": 282,
+  "merged_with_open_disagreement": 45,
+  "capture_recapture_estimate_of_distinct_statements": 364
+ },
+ "held_back_by_checker": {
+  "candidates": 21,
+  "by_check_family": {
+   "D": 31,
+   "Q": 6,
+   "M": 3
+  },
+  "check_families": "Q quote not found at the stated unit; D modality/basis/verdict rule; M manual anchor not resolved; J judgment quote not at the stated line; W run of manual wording; L link form"
+ },
+ "candidates_by_state": {
+  "AI_REVIEWED_NO_OPEN_FINDING": 161,
+  "AI_REVIEWED_CORRECTED": 64,
+  "RETIRED_DUPLICATE": 40,
+  "HUMAN_REVIEW_QUEUE": 19
+ },
+ "candidates_by_verdict": {
+  "CONFIRMED_BY_STATUTE": 48,
+  "LAW_LATER_THAN_MANUAL": 42,
+  "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL": 38,
+  "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED": 32,
+  "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE": 18,
+  "MANUAL_INTERPRETATION_STATUTE_SILENT": 14,
+  "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND": 13,
+  "REGULATION_NOT_HELD": 8,
+  "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE": 8,
+  "MANUAL_WIDER_THAN_CITED_AUTHORITY": 7,
+  "MANUAL_DIFFERS_FROM_STATUTE": 5,
+  "STATUTE_RULE_DIFFERENCE": 3,
+  "CONFIRMED_BY_JUDGMENT": 2,
+  "FOLLOWS_FROM_RULE_TEXT": 2,
+  "FOLLOWS_FROM_STATUTE_TEXT": 2,
+  "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED": 1,
+  "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED": 1
+ },
+ "typed_links": 249,
+ "missing_sources_declared_before_extraction": [
+  "Regulations for the Army (paragraphs on petitions and post-confirmation review)",
+  "Army Orders on petitions under section 164"
+ ],
+ "missing_sources_found_during_extraction": [
+  {
+   "instrument": "Regulations for the Army 1987, paras 364, 365 (incl. 365(k)), 448, 471-474",
+   "needed_for": "Confirmation practice, petitions, promulgation, forfeiture and copies",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Central Government confirmation warrants (A-2, A-3 and formation warrants)",
+   "needed_for": "Identity of confirming authorities, reservations such as death sentences",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "SRO 135-A of 1950 (and successors)",
+   "needed_for": "Authorities for SCM countersignature/reference under r.133 and s.162",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Pay and Allowances Regulations / forfeiture provisions",
+   "needed_for": "Forfeiture consequences of sentences",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Prisoners Act 1900",
+   "needed_for": "Removal of military prisoners to civil prisons (s.169 context)",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "1960 gazette notification inserting r.147A",
+   "needed_for": "Version and commencement of r.147A",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Rule prescribing time for appeals under AFT Act s.15(2)",
+   "needed_for": "Limitation for court-martial appeals",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Constitution of India, Articles 32, 33, 136(2), 226, 227",
+   "needed_for": "Writ and special leave remedies against court-martial and Tribunal decisions",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Official Secrets Act 1923",
+   "needed_for": "Withholding of copies under r.147",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Earlier versions of r.147 and r.68 (pre-1987/1993 amendments)",
+   "needed_for": "Applying older judgments (Mukherjee, Bajpai) to current text",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Authentic complete text of AFT Act s.22(1)(b)",
+   "needed_for": "Limitation where no final order is made",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Regulations for the Army (paras 364, 365(k), 448, 471, 472, 473, 474)",
+   "needed_for": "channel of petitions, advice before annulment, who should not confirm, promulgation practice, subordinate use of s.179",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Confirmation warrants A-2 and A-3",
+   "needed_for": "who holds confirming power and the reservation of death sentences",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "SRO 135-A of 22 July 1950",
+   "needed_for": "area and sub-area table for s.162",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "AFT (Procedure) Rules",
+   "needed_for": "form, manner and time of an appeal under AFTA s.15(2)",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "MoD Gazette Notification E-7 of 17 June 1960",
+   "needed_for": "insertion of rule 147A",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "SRO 169 of 15 May 1987 and SRO 17(E) of 6 December 1993",
+   "needed_for": "amendment history of rule 147",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Pay and Allowances Regulations",
+   "needed_for": "automatic forfeiture after mitigation or remission",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Bajwa (decision cited in Delhi HC W.P.(C) 1864/2025)",
+   "needed_for": "rule 147 timing of copies",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Army Act ss.19, 90, 91, 139 and Army Rules 14, 62(4), 64 (not read for this stage)",
+   "needed_for": "administrative route after non-confirmation, forfeiture, special finding",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Appendix IV Part II to the Army Rules (committal warrant forms)",
+   "needed_for": "warrant form under s.169(2)",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Bharatiya Sakshya Adhiniyam counterparts of Evidence Act ss.123 and 124 (held, not read)",
+   "needed_for": "AFTA s.14(4)(d)",
+   "listed_by": "B"
+  }
+ ],
+ "unresolved_questions_public": [
+  {
+   "question": "Does a confirming authority remain bound by its own earlier view after a revision under s.160, given the divergent statements in Bajpai, Kukrety and Sandhu?",
+   "raised_by": "A"
+  },
+  {
+   "question": "May a fresh trial be ordered after non-confirmation, and how often may confirmation be refused before further proceedings become oppressive?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Can a pre-confirmation petition under s.164(1) be made by an accused, given Harish Uppal 1972 and the reasoning in Mukherjee?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Does r.201 restrict petitions in a way inconsistent with s.164(2)?",
+   "raised_by": "A"
+  },
+  {
+   "question": "What period governs appeals under AFT Act s.15(2), and can delay be condoned?",
+   "raised_by": "A"
+  },
+  {
+   "question": "What is the authentic text and period of AFT Act s.22(1)(b)?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Must a s.164(2) petition be exhausted before a s.15 appeal, given that s.21 speaks only of applications?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Is a summary court martial challenged under s.15 or s.14 of the AFT Act, and what happens to SCM punishments outside the s.3(o) carve-back?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Which BNS and BNSS provisions now replace the IPC and CrPC references in AFT Act s.15(7) and IPC s.53A?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Do the suspension and bail powers in AFT Act s.30(3) extend to appeals under s.30(1)?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Does the S.K. Jain reference to s.162 as the analogue of AFT Act s.15(6) mean s.163?",
+   "raised_by": "A"
+  },
+  {
+   "question": "After Mukherjee, what is the legal status of a pre-confirmation petition against a finding or sentence under s.164(1)?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does a post-confirmation petition under s.164(2) lie for a summary court-martial, whose findings are not confirmed, or only through rule 201?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Is the confirming authority bound after a second identical finding (Bajpai) or free to refuse reasonably (Sandhu)?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Can an accused whose finding is not confirmed be retried by a fresh court-martial, given Kukrety?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Which version of rule 147 applies to a given trial and is a pre-confirmation copy obtainable as of right?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Which version of rule 68 (four or seven sub-rules) and of rule 168(2) applies, and from when?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Is Sanjay Marutirao Patil (2020) consistent with s.161(1) and Purushottam (2015) on the finality of an unconfirmed summary court-martial sentence?",
+   "raised_by": "B"
+  },
+  {
+   "question": "After Parashotam Dass, is any residue of the Shri Kant Sharma restriction on High Court writs against Tribunal orders left?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Do AFTA ss.21 and 22 apply to appeals under s.15, and what time applies to a s.15 appeal?",
+   "raised_by": "B"
+  },
+  {
+   "question": "How does AFTA s.15(7), which names the repealed IPC and CrPC, operate after 1 July 2024?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Which Army Act provision did the Supreme Court mean by 'Section 162 of the 1950 Act' in S.K. Jain (2025)?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does rule 203 displace or supplement the statutory officer under s.169(1)?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does 'transportation' in ss.158(2), 163, 167, 179 and 182 retain any operation?",
+   "raised_by": "B"
+  }
+ ],
+ "unresolved_questions_kept_private": 2,
+ "searches_recorded": 33,
+ "items_deliberately_not_extracted": 11,
+ "deterministic_step_seconds": 17.5
+}

@@ -1,0 +1,304 @@
+{
+ "stage": "Supplement: hearing of charge (provisions outside the first bundle)",
+ "units": [
+  {
+   "unit": "mml:ar:r26",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.153",
+   "sha256_16": "d6641fa71bd2849f"
+  },
+  {
+   "unit": "mml:ar:r27",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.154",
+   "sha256_16": "c3eceade214790ad"
+  },
+  {
+   "unit": "mml:ar:r34",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.159",
+   "sha256_16": "bb39e41445362bc7"
+  },
+  {
+   "unit": "mml:ar:r36",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.161",
+   "sha256_16": "95096f72a32b123b"
+  },
+  {
+   "unit": "mml:ar:r41",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.165",
+   "sha256_16": "7b6d812076604a5c"
+  },
+  {
+   "unit": "mml:ar:r53",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.172",
+   "sha256_16": "33c14b592ecc02d8"
+  },
+  {
+   "unit": "mml:ar:r130",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.204",
+   "sha256_16": "bf94c909428265ad"
+  },
+  {
+   "unit": "mml:ar:r180",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.222",
+   "sha256_16": "bfcce2acc92edc50"
+  },
+  {
+   "unit": "mml:aa:s121",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.88",
+   "sha256_16": "b535a63c25870b8f"
+  },
+  {
+   "unit": "mml:aa:s122",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.89",
+   "sha256_16": "01eae5f2851027c1"
+  },
+  {
+   "unit": "r.26",
+   "class": "HELD_RULE",
+   "sub_rules": [
+    "1",
+    "2",
+    "3"
+   ],
+   "sha256_16": "dafdad8a8df4a400",
+   "omitted": false
+  },
+  {
+   "unit": "r.27",
+   "class": "HELD_RULE",
+   "sub_rules": [
+    "1",
+    "2",
+    "3"
+   ],
+   "sha256_16": "2a4eb348e5d7232d",
+   "omitted": false
+  },
+  {
+   "unit": "r.34",
+   "class": "HELD_RULE",
+   "sub_rules": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "sha256_16": "6aa11a7804038e2c",
+   "omitted": false
+  },
+  {
+   "unit": "r.36",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "2114943533479a2a",
+   "omitted": false
+  },
+  {
+   "unit": "r.41",
+   "class": "HELD_RULE",
+   "sub_rules": [
+    "1",
+    "2",
+    "3"
+   ],
+   "sha256_16": "f23c58cfcd7958ec",
+   "omitted": false
+  },
+  {
+   "unit": "r.53",
+   "class": "HELD_RULE",
+   "sub_rules": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "sha256_16": "161a7605cd165d00",
+   "omitted": false
+  },
+  {
+   "unit": "r.130",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "e971d236c7d95942",
+   "omitted": false
+  },
+  {
+   "unit": "r.180",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "b0ece795456d9dec",
+   "omitted": false
+  },
+  {
+   "unit": "india-code-notes:r.26",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "077bda350e5ba4c2"
+  },
+  {
+   "unit": "india-code-notes:r.27",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "e4e3e7930f7f6892"
+  },
+  {
+   "unit": "india-code-notes:r.34",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "55766d345b3d0a87"
+  },
+  {
+   "unit": "india-code-notes:r.36",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "4264951ca686ab1f"
+  },
+  {
+   "unit": "india-code-notes:r.41",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "0baaba0fa451f008"
+  },
+  {
+   "unit": "india-code-notes:r.53",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "5f92a035ae0c20d9"
+  },
+  {
+   "unit": "india-code-notes:r.130",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "0fdfe1b89ab83b06"
+  },
+  {
+   "unit": "india-code-notes:r.180",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "a22d994e8f2af325"
+  },
+  {
+   "unit": "s.121",
+   "class": "HELD_SECTION",
+   "status": "in_force",
+   "sha256_16": "b2c39b02316f576f",
+   "amendment_events": 0
+  },
+  {
+   "unit": "s.122",
+   "class": "HELD_SECTION",
+   "status": "amended",
+   "sha256_16": "648d3fff7e5bbbbc",
+   "amendment_events": 1
+  }
+ ],
+ "judgment_leads": {
+  "s.121": {
+   "files_naming_it": 11,
+   "listed": [
+    "sc-2016-extra-judicial-execution-victi-2016insc527",
+    "sc-1985-chief-of-the-army-staff-and-ot-1985insc65",
+    "sc-1990-chief-of-army-staff-and-ors-1990insc399",
+    "sc-2015-union-of-india-anr-2015insc2",
+    "sc-2001-union-of-india-and-ors-2001insc202",
+    "hc-jkl-2023-lpasw-137-2010-jkhc020079912010-1-2023-09-12"
+   ]
+  },
+  "s.122": {
+   "files_naming_it": 24,
+   "listed": [
+    "sc-2001-union-of-india-and-ors-2001insc202",
+    "sc-2010-union-of-india-ors-2010insc201",
+    "sc-2012-rajvir-singh-2012insc91",
+    "sc-2010-j-s-sekhon-2010insc492",
+    "sc-2008-union-of-india-anr-2008insc437",
+    "sc-2022-ic-56663x-col-anil-kumar-gupta-2022insc1182"
+   ]
+  },
+  "r.26": {
+   "files_naming_it": 2,
+   "listed": [
+    "sc-1996-union-of-india-and-ors-1996insc425",
+    "hc-delhi-2025-w-p-c-840-2017-dlhc013422562016-1-2025-10-10"
+   ]
+  },
+  "r.27": {
+   "files_naming_it": 4,
+   "listed": [
+    "sc-1993-bhuwneshwar-singh-1993insc280",
+    "sc-1996-union-of-india-and-ors-1996insc425",
+    "hc-ph-2015-cwp-15348-1999-phhc010216661999-1-2015-04-30",
+    "hc-allahabad-2025-wria-12938-2024-uphc020924972024-1-2025-01-03"
+   ]
+  },
+  "r.34": {
+   "files_naming_it": 4,
+   "listed": [
+    "sc-2009-union-of-india-ors-2009insc1139",
+    "sc-1996-union-of-india-and-ors-1996insc425",
+    "hc-allahabad-2025-wria-12446-2024-uphc020867392024-1-2025-01-02",
+    "hc-delhi-2015-w-p-c-350-2010-dlhc010077432010-1-2015-09-14"
+   ]
+  },
+  "r.36": {
+   "files_naming_it": 2,
+   "listed": [
+    "sc-1996-union-of-india-and-ors-1996insc425",
+    "hc-ph-2015-cwp-15348-1999-phhc010216661999-1-2015-04-30"
+   ]
+  },
+  "r.41": {
+   "files_naming_it": 30,
+   "listed": [
+    "sc-1996-union-of-india-and-ors-1996insc425",
+    "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+    "sc-1983-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+    "sc-2004-union-of-india-and-ors-2004insc205",
+    "hc-delhi-2025-w-p-c-10384-2024-dlhc010445722024-1-2025-11-11",
+    "hc-delhi-2025-w-p-c-10904-2024-dlhc010482102024-1-2025-11-11"
+   ]
+  },
+  "r.53": {
+   "files_naming_it": 6,
+   "listed": [
+    "sc-1990-major-suresh-chand-mehra-1990insc347",
+    "sc-2012-chandra-kumar-chopra-2012insc231",
+    "sc-1996-union-of-india-and-ors-1996insc425",
+    "hc-delhi-2024-w-p-c-12202-2023-dlhc010366402023-1-2024-03-18",
+    "hc-ph-2015-cwp-17387-2015-phhc010811672015-1-2015-09-24",
+    "hc-ph-2025-crwp-6067-2025-phhc010935412025-1-2025-07-01"
+   ]
+  },
+  "r.130": {
+   "files_naming_it": 1,
+   "listed": [
+    "hc-delhi-2011-w-p-c-3952-2010-dlhc010899452010-1-2011-01-20"
+   ]
+  },
+  "r.180": {
+   "files_naming_it": 55,
+   "listed": [
+    "sc-2013-union-of-india-and-others-2013insc705",
+    "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+    "sc-1983-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+    "sc-2022-union-of-india-and-others-2022insc332",
+    "sc-1997-union-of-india-and-others-1997insc793",
+    "sc-2019-union-of-india-ors-2019insc1290"
+   ]
+  }
+ },
+ "held_rules_document_sha256_16": "94b464018d4c36fd",
+ "rules_not_located": [
+  "84",
+  "172",
+  "173",
+  "174",
+  "175",
+  "176",
+  "185",
+  "187"
+ ]
+}

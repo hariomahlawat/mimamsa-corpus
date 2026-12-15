@@ -1,0 +1,425 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "mimamsa/research/knowledge-candidate-manifest/2.1",
+ "title": "Sanitised knowledge candidate manifest (research layer)",
+ "description": "Version 2.1 (7 December 2026). One file per procedural stage, written by sanitise_candidates.py. Research candidates only: legal_validation is always NONE. Statements whose disclosure is PRIVATE_MANUAL_DERIVED are null here and present only by hash.",
+ "type": "object",
+ "required": [
+  "stage",
+  "format",
+  "revision",
+  "candidates",
+  "counts_by_state",
+  "counts"
+ ],
+ "properties": {
+  "stage": {
+   "type": "string"
+  },
+  "format": {
+   "type": "integer"
+  },
+  "revision": {
+   "type": "integer"
+  },
+  "private_file_sha256_16": {
+   "type": "string"
+  },
+  "counts_by_state": {
+   "type": "object"
+  },
+  "counts": {
+   "type": "object"
+  },
+  "revision_log": {
+   "type": "array"
+  },
+  "review_items": {
+   "type": "array"
+  },
+  "candidates": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/candidate"
+   }
+  }
+ },
+ "$defs": {
+  "candidate": {
+   "type": "object",
+   "required": [
+    "id",
+    "kind",
+    "topic",
+    "modality",
+    "modality_basis",
+    "verdict",
+    "disclosure",
+    "statement_sha256_16",
+    "authority",
+    "judicial",
+    "manual",
+    "state",
+    "legal_validation",
+    "links"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Z]{2}-[0-9]{2,3}[A-Z]?$"
+    },
+    "kind": {
+     "enum": [
+      "DEFINITION",
+      "POWER",
+      "DUTY",
+      "RIGHT",
+      "CONDITION",
+      "EXCEPTION",
+      "PROCEDURE_STEP",
+      "CONSEQUENCE",
+      "RELATIONSHIP",
+      "EVIDENCE_REQUIREMENT",
+      "FORM"
+     ]
+    },
+    "topic": {
+     "type": "string",
+     "description": "At most 8 words, own words"
+    },
+    "modality": {
+     "enum": [
+      "MUST",
+      "MUST_NOT",
+      "MAY",
+      "SHOULD",
+      "DEFINES",
+      "EXEMPTS",
+      "INTERPRETS",
+      "CONSEQUENCE"
+     ]
+    },
+    "modality_basis": {
+     "enum": {
+      "STATUTE": {
+       "allowed_modalities": [
+        "MUST",
+        "MUST_NOT",
+        "MAY",
+        "DEFINES",
+        "EXEMPTS",
+        "CONSEQUENCE",
+        "INTERPRETS"
+       ],
+       "requires": {
+        "authority_src": [
+         "AA",
+         "AFTA",
+         "CRPC",
+         "BNSS",
+         "IEA",
+         "BSA",
+         "IPC",
+         "BNS"
+        ],
+        "min_verified_quotes": 1
+       },
+       "display_label": "Required or permitted by the Act",
+       "public_statement": true
+      },
+      "RULE": {
+       "allowed_modalities": [
+        "MUST",
+        "MUST_NOT",
+        "MAY",
+        "DEFINES",
+        "EXEMPTS",
+        "CONSEQUENCE",
+        "INTERPRETS"
+       ],
+       "requires": {
+        "authority_src": "AR",
+        "min_verified_quotes": 1
+       },
+       "display_label": "Required or permitted by the Rules (amendment state unresolved)",
+       "public_statement": true
+      },
+      "BINDING_REGULATION_AUTHENTICATED": {
+       "allowed_modalities": [
+        "MUST",
+        "MUST_NOT",
+        "MAY",
+        "DEFINES",
+        "EXEMPTS",
+        "CONSEQUENCE",
+        "INTERPRETS"
+       ],
+       "requires": {
+        "authority_src": "REG",
+        "min_verified_quotes": 1,
+        "authentication_record": true
+       },
+       "display_label": "Required by Regulations",
+       "public_statement": true,
+       "available": false,
+       "why_unavailable": "No edition of any regulation is held and authenticated. The checker rejects every candidate on this basis until an authentication record exists."
+      },
+      "ADMINISTRATIVE_ORDER_UNDER_RULE": {
+       "allowed_modalities": [
+        "MAY",
+        "DEFINES",
+        "CONSEQUENCE"
+       ],
+       "requires": {
+        "min_verified_quotes": 0
+       },
+       "display_label": "Order made under the Rules",
+       "public_statement": true
+      },
+      "ADMINISTRATIVE_DIRECTION": {
+       "allowed_modalities": [
+        "SHOULD",
+        "MAY"
+       ],
+       "requires": {
+        "min_verified_quotes": 0
+       },
+       "display_label": "Administrative direction (binding character not established)",
+       "public_statement": false
+      },
+      "JUDGMENT": {
+       "allowed_modalities": [
+        "CONSEQUENCE",
+        "INTERPRETS"
+       ],
+       "requires": {
+        "min_verified_judicial_quotes": 1
+       },
+       "display_label": "Held by the court",
+       "public_statement": true,
+       "why_no_must": "A decision is shown in the court's words with its date and bench. Turning a holding into a standing MUST for all cases is a legal judgment on ratio and current status, which is a review item, not an extraction step."
+      },
+      "MANUAL_COMMENTARY": {
+       "allowed_modalities": [
+        "INTERPRETS"
+       ],
+       "requires": {
+        "min_manual_anchors": 1
+       },
+       "display_label": "The manual's reading",
+       "public_statement": false
+      },
+      "MANUAL_ADVICE": {
+       "allowed_modalities": [
+        "SHOULD",
+        "MAY"
+       ],
+       "requires": {
+        "min_manual_anchors": 1
+       },
+       "display_label": "The manual advises",
+       "public_statement": false
+      },
+      "CUSTOM_OR_UNAUTHENTICATED_REGULATION": {
+       "allowed_modalities": [
+        "SHOULD",
+        "MAY"
+       ],
+       "requires": {
+        "min_manual_anchors": 1
+       },
+       "display_label": "Service practice (source not held)",
+       "public_statement": false
+      }
+     }
+    },
+    "verdict": {
+     "type": "string",
+     "pattern": "^[A-Z_]+$",
+     "description": "How the held law bears on the statement. Open vocabulary; the checker enforces consistency with modality_basis (modality_rules.json)."
+    },
+    "disclosure": {
+     "enum": [
+      "PUBLIC_LAW_STATEMENT",
+      "PRIVATE_MANUAL_DERIVED"
+     ]
+    },
+    "statement": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "description": "Null when disclosure is PRIVATE_MANUAL_DERIVED"
+    },
+    "statement_sha256_16": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{16}$"
+    },
+    "actor": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "time_limit": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "form": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "manual": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "pattern": "^mml:"
+     },
+     "description": "Locators into the manual; never text"
+    },
+    "authority": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "src",
+       "unit",
+       "quote"
+      ],
+      "properties": {
+       "src": {
+        "enum": [
+         "AA",
+         "AR",
+         "ORD",
+         "AFTA",
+         "CRPC",
+         "BNSS",
+         "IEA",
+         "BSA",
+         "IPC",
+         "BNS"
+        ]
+       },
+       "unit": {
+        "type": "string"
+       },
+       "quote": {
+        "type": "string",
+        "description": "Exact words of the held text of that unit (whitespace normalised)"
+       }
+      }
+     }
+    },
+    "judicial": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "doc_id",
+       "line",
+       "quote",
+       "effect"
+      ],
+      "properties": {
+       "doc_id": {
+        "type": "string"
+       },
+       "line": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "quote": {
+        "type": "string"
+       },
+       "effect": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "links": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "type",
+       "target"
+      ],
+      "properties": {
+       "type": {
+        "enum": [
+         "PRECONDITION_OF",
+         "EXCEPTION_TO",
+         "REQUIRES_APPROVAL_UNDER",
+         "TIME_LIMIT_FOR",
+         "SAFEGUARD_IN",
+         "CONSEQUENCE_OF_BREACH_OF",
+         "REMEDY_AGAINST",
+         "NEXT_STEP_AFTER",
+         "USES_FORM_FOR",
+         "DEFINES_TERM_USED_IN",
+         "PRESCRIBES_FOR",
+         "LIMITS_POWER_UNDER"
+        ]
+       },
+       "target": {
+        "type": "string",
+        "pattern": "^[A-Z]+:(s|r)\\.[0-9]+[A-Z]?(\\([0-9A-Za-z]+\\))*$"
+       },
+       "both": {
+        "type": "boolean"
+       }
+      }
+     }
+    },
+    "state": {
+     "enum": [
+      "EXTRACTED_NOT_CONSOLIDATED",
+      "AI_REVIEWED_NO_OPEN_FINDING",
+      "AI_REVIEWED_CORRECTED",
+      "HUMAN_REVIEW_QUEUE",
+      "RETIRED_DUPLICATE",
+      "RETIRED_UNSUPPORTED",
+      null
+     ],
+     "description": "null is read as EXTRACTED_NOT_CONSOLIDATED"
+    },
+    "legal_validation": {
+     "const": "NONE"
+    },
+    "duplicate_of": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "queue_reason": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "ai_review_flags": {
+     "type": "array"
+    },
+    "extractors": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "origin": {
+     "type": [
+      "array",
+      "null"
+     ]
+    }
+   }
+  }
+ }
+}

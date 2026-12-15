@@ -1,0 +1,32 @@
+{
+ "record_kind": "v3_streamA_page_ocr_summary",
+ "configuration": {
+  "engine": "tesseract",
+  "engine_version": "tesseract v5.3.0.20221214",
+  "languages": [
+   "eng"
+  ],
+  "psm": 1,
+  "dpi": 300,
+  "preprocessing": [
+   "exif_transpose",
+   "grayscale",
+   "autocontrast"
+  ],
+  "output": "TSV word boxes, lines joined",
+  "language_model_sha256": {
+   "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+  },
+  "low_confidence_threshold": 60.0,
+  "page_mode_rule": "one content image covering >60% of the page -> page rendered at 300 dpi; otherwise the image's own pixels",
+  "basis": "generation-v5 / P2-4 OCR configuration (same engine, psm, preprocessing, dpi), English model only",
+  "configuration_sha256": "b1f2d8d31526c8518b4a9f968ddcf01ba455457bf37cf349324f51d15c2df42c"
+ },
+ "copies": 794,
+ "pages": 2990,
+ "copies_with_low_confidence_pages": 8,
+ "low_confidence_pages": 18,
+ "copies_with_failed_pages": 0,
+ "purpose": "whole-copy page OCR (300 dpi page render) for copies whose text layer is unreadable or absent: relevance evidence, and the OCR derivative where the native layer is unreadable",
+ "register_sha256": "e7338200a126382ba23575752a376dcf57ec714458e98095b79d021c13526782"
+}

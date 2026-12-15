@@ -1,0 +1,3522 @@
+{
+ "note": "Research-layer edges between provisions, derived from typed links on unvalidated candidates. Provision identifiers and counts only. Not law; not for production use.",
+ "edges": [
+  {
+   "from": "r.101",
+   "to": "r.96",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.109",
+   "to": "r.108",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.109",
+   "to": "r.111",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.11",
+   "to": "r.13",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.11",
+   "to": "s.22",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.11",
+   "to": "s.22",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.11",
+   "to": "s.22",
+   "type": "TIME_LIMIT_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.111",
+   "to": "r.115",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.112",
+   "to": "r.111",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.114",
+   "to": "r.51",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "r.114",
+   "to": "r.53",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "r.114",
+   "to": "s.116",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.115",
+   "to": "r.111",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.115",
+   "to": "r.116",
+   "type": "PRECONDITION_OF",
+   "candidates": 2
+  },
+  {
+   "from": "r.115",
+   "to": "r.117",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.116",
+   "to": "r.115",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.116",
+   "to": "r.115",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.118",
+   "to": "r.115",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.119",
+   "to": "r.118",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.12",
+   "to": "s.23",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.12",
+   "to": "s.23",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.12",
+   "to": "s.23",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.120",
+   "to": "r.118",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.121",
+   "to": "r.120",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.122",
+   "to": "r.121",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.123",
+   "to": "r.121",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.123",
+   "to": "s.144",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.124",
+   "to": "r.123",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.13",
+   "to": "s.17",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.13",
+   "to": "s.22",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "r.13",
+   "to": "s.22",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.13",
+   "to": "s.22",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 10
+  },
+  {
+   "from": "r.13",
+   "to": "s.22",
+   "type": "SAFEGUARD_IN",
+   "candidates": 3
+  },
+  {
+   "from": "r.130",
+   "to": "r.22",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "r.130",
+   "to": "s.120",
+   "type": "USES_FORM_FOR",
+   "candidates": 4
+  },
+  {
+   "from": "r.131",
+   "to": "r.132",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "r.131",
+   "to": "s.161",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.132",
+   "to": "s.161",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "r.132",
+   "to": "s.161",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "r.132",
+   "to": "s.161",
+   "type": "REQUIRES_APPROVAL_UNDER",
+   "candidates": 2
+  },
+  {
+   "from": "r.133",
+   "to": "r.131",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.133",
+   "to": "s.162",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "r.133",
+   "to": "s.162",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 3
+  },
+  {
+   "from": "r.133",
+   "to": "s.162",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.134",
+   "to": "r.141",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.135",
+   "to": "r.141",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.136",
+   "to": "r.137",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.136",
+   "to": "r.34",
+   "type": "CONSEQUENCE_OF_BREACH_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.136",
+   "to": "r.34",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "r.137",
+   "to": "r.138",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.137",
+   "to": "r.33",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.137",
+   "to": "r.34",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.137",
+   "to": "r.34",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.138",
+   "to": "r.137",
+   "type": "CONSEQUENCE_OF_BREACH_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.138",
+   "to": "r.137",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 2
+  },
+  {
+   "from": "r.138",
+   "to": "r.34",
+   "type": "REMEDY_AGAINST",
+   "candidates": 1
+  },
+  {
+   "from": "r.14",
+   "to": "r.15",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.14",
+   "to": "s.122",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "r.14",
+   "to": "s.19",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 4
+  },
+  {
+   "from": "r.14",
+   "to": "s.19",
+   "type": "REQUIRES_APPROVAL_UNDER",
+   "candidates": 2
+  },
+  {
+   "from": "r.14",
+   "to": "s.19",
+   "type": "SAFEGUARD_IN",
+   "candidates": 2
+  },
+  {
+   "from": "r.14",
+   "to": "s.19",
+   "type": "TIME_LIMIT_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.140",
+   "to": "r.181",
+   "type": "USES_FORM_FOR",
+   "candidates": 2
+  },
+  {
+   "from": "r.140",
+   "to": "s.106",
+   "type": "USES_FORM_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.140",
+   "to": "s.131",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.142",
+   "to": "r.141",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "r.143",
+   "to": "r.141",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "r.143",
+   "to": "s.144",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.146",
+   "to": "r.147",
+   "type": "TIME_LIMIT_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.146",
+   "to": "s.162",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 2
+  },
+  {
+   "from": "r.147",
+   "to": "r.125",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.147",
+   "to": "r.146",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.147",
+   "to": "s.164",
+   "type": "SAFEGUARD_IN",
+   "candidates": 2
+  },
+  {
+   "from": "r.147A",
+   "to": "r.147",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "r.147A",
+   "to": "s.164",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.149",
+   "to": "r.109",
+   "type": "CONSEQUENCE_OF_BREACH_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.149",
+   "to": "r.34",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "r.149",
+   "to": "r.95",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "r.149",
+   "to": "s.131",
+   "type": "EXCEPTION_TO",
+   "candidates": 2
+  },
+  {
+   "from": "r.15",
+   "to": "r.14",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.15",
+   "to": "s.19",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "r.15",
+   "to": "s.19",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.15",
+   "to": "s.19",
+   "type": "REQUIRES_APPROVAL_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "r.15",
+   "to": "s.19",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.157",
+   "to": "s.112",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.16",
+   "to": "s.22",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.162",
+   "to": "r.69",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.162",
+   "to": "s.153",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.164",
+   "to": "r.74",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "r.164",
+   "to": "s.112",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.164",
+   "to": "s.157",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.168",
+   "to": "s.153",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.168",
+   "to": "s.182",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "r.168",
+   "to": "s.190",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 2
+  },
+  {
+   "from": "r.17",
+   "to": "s.20",
+   "type": "PRECONDITION_OF",
+   "candidates": 2
+  },
+  {
+   "from": "r.17",
+   "to": "s.20",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.17",
+   "to": "s.20",
+   "type": "SAFEGUARD_IN",
+   "candidates": 5
+  },
+  {
+   "from": "r.177",
+   "to": "r.180",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.177",
+   "to": "r.22",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.177",
+   "to": "s.106",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.177",
+   "to": "s.121",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "r.179",
+   "to": "r.177",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.179",
+   "to": "r.177",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.179",
+   "to": "r.180",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.179",
+   "to": "r.195",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.18",
+   "to": "r.13",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.18",
+   "to": "r.14",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.18",
+   "to": "r.15",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.18",
+   "to": "r.17",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.18",
+   "to": "s.19",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "r.18",
+   "to": "s.19",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.18",
+   "to": "s.20",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.18",
+   "to": "s.22",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "r.18",
+   "to": "s.22",
+   "type": "TIME_LIMIT_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.180",
+   "to": "r.177",
+   "type": "SAFEGUARD_IN",
+   "candidates": 6
+  },
+  {
+   "from": "r.180",
+   "to": "r.22",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "r.180",
+   "to": "r.22",
+   "type": "PRECONDITION_OF",
+   "candidates": 2
+  },
+  {
+   "from": "r.181",
+   "to": "r.140",
+   "type": "USES_FORM_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.181",
+   "to": "s.106",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 2
+  },
+  {
+   "from": "r.182",
+   "to": "r.177",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "r.182",
+   "to": "r.179",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.182",
+   "to": "r.22",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.182",
+   "to": "s.133",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "r.182",
+   "to": "s.83",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.182",
+   "to": "s.84",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.182",
+   "to": "s.85",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.183",
+   "to": "s.106",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 2
+  },
+  {
+   "from": "r.183",
+   "to": "s.106",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 3
+  },
+  {
+   "from": "r.183",
+   "to": "s.106",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.183",
+   "to": "s.142",
+   "type": "USES_FORM_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.185",
+   "to": "r.186",
+   "type": "PRECONDITION_OF",
+   "candidates": 2
+  },
+  {
+   "from": "r.188",
+   "to": "s.3",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.191",
+   "to": "s.78",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.192",
+   "to": "s.80",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 2
+  },
+  {
+   "from": "r.192",
+   "to": "s.80",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 2
+  },
+  {
+   "from": "r.193",
+   "to": "s.90",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.193",
+   "to": "s.91",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.194",
+   "to": "s.93",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.195",
+   "to": "s.91",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "r.195",
+   "to": "s.97",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.197",
+   "to": "s.107",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.197A",
+   "to": "s.125",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.197A",
+   "to": "s.125",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 3
+  },
+  {
+   "from": "r.198",
+   "to": "s.142",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.2",
+   "to": "s.83",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.2",
+   "to": "s.83",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "r.200",
+   "to": "s.162",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 4
+  },
+  {
+   "from": "r.201",
+   "to": "s.164",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 4
+  },
+  {
+   "from": "r.202",
+   "to": "s.165",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "r.202",
+   "to": "s.165",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 2
+  },
+  {
+   "from": "r.203",
+   "to": "s.169",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 3
+  },
+  {
+   "from": "r.204",
+   "to": "s.179",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.22",
+   "to": "r.180",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.22",
+   "to": "r.23",
+   "type": "CONSEQUENCE_OF_BREACH_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.22",
+   "to": "r.23",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.22",
+   "to": "r.24",
+   "type": "CONSEQUENCE_OF_BREACH_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.22",
+   "to": "s.120",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "r.22",
+   "to": "s.120",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "r.22",
+   "to": "s.120",
+   "type": "REQUIRES_APPROVAL_UNDER",
+   "candidates": 10
+  },
+  {
+   "from": "r.22",
+   "to": "s.120",
+   "type": "USES_FORM_FOR",
+   "candidates": 2
+  },
+  {
+   "from": "r.22",
+   "to": "s.80",
+   "type": "PRECONDITION_OF",
+   "candidates": 3
+  },
+  {
+   "from": "r.22",
+   "to": "s.80",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 4
+  },
+  {
+   "from": "r.22",
+   "to": "s.80",
+   "type": "SAFEGUARD_IN",
+   "candidates": 3
+  },
+  {
+   "from": "r.22",
+   "to": "s.80",
+   "type": "USES_FORM_FOR",
+   "candidates": 3
+  },
+  {
+   "from": "r.24",
+   "to": "r.23",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.24",
+   "to": "r.41",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.26",
+   "to": "s.83",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.26",
+   "to": "s.83",
+   "type": "PRECONDITION_OF",
+   "candidates": 2
+  },
+  {
+   "from": "r.26",
+   "to": "s.83",
+   "type": "SAFEGUARD_IN",
+   "candidates": 3
+  },
+  {
+   "from": "r.26",
+   "to": "s.83",
+   "type": "TIME_LIMIT_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.26",
+   "to": "s.83",
+   "type": "USES_FORM_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.26",
+   "to": "s.84",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.26",
+   "to": "s.84",
+   "type": "PRECONDITION_OF",
+   "candidates": 2
+  },
+  {
+   "from": "r.26",
+   "to": "s.84",
+   "type": "SAFEGUARD_IN",
+   "candidates": 3
+  },
+  {
+   "from": "r.26",
+   "to": "s.84",
+   "type": "USES_FORM_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.26",
+   "to": "s.85",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.26",
+   "to": "s.85",
+   "type": "PRECONDITION_OF",
+   "candidates": 2
+  },
+  {
+   "from": "r.26",
+   "to": "s.85",
+   "type": "SAFEGUARD_IN",
+   "candidates": 3
+  },
+  {
+   "from": "r.26",
+   "to": "s.85",
+   "type": "USES_FORM_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.26",
+   "to": "s.86",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.27",
+   "to": "s.103",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "r.27",
+   "to": "s.103",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.30",
+   "to": "s.69",
+   "type": "USES_FORM_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.30",
+   "to": "s.71",
+   "type": "USES_FORM_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.30",
+   "to": "s.83",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.30",
+   "to": "s.90",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.30",
+   "to": "s.91",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.30",
+   "to": "s.94",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "r.33",
+   "to": "r.137",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.33",
+   "to": "r.137",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.33",
+   "to": "r.36",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.33",
+   "to": "r.95",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.34",
+   "to": "r.111",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.34",
+   "to": "r.111",
+   "type": "TIME_LIMIT_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.34",
+   "to": "r.137",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.34",
+   "to": "r.138",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.34",
+   "to": "s.130",
+   "type": "PRECONDITION_OF",
+   "candidates": 2
+  },
+  {
+   "from": "r.36",
+   "to": "r.22",
+   "type": "CONSEQUENCE_OF_BREACH_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.36",
+   "to": "r.23",
+   "type": "CONSEQUENCE_OF_BREACH_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.36",
+   "to": "r.23",
+   "type": "EXCEPTION_TO",
+   "candidates": 2
+  },
+  {
+   "from": "r.36",
+   "to": "r.24",
+   "type": "CONSEQUENCE_OF_BREACH_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.36",
+   "to": "r.24",
+   "type": "EXCEPTION_TO",
+   "candidates": 2
+  },
+  {
+   "from": "r.36",
+   "to": "r.33",
+   "type": "EXCEPTION_TO",
+   "candidates": 2
+  },
+  {
+   "from": "r.36",
+   "to": "r.33",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.36",
+   "to": "r.34",
+   "type": "EXCEPTION_TO",
+   "candidates": 2
+  },
+  {
+   "from": "r.36",
+   "to": "r.41",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.36",
+   "to": "r.95",
+   "type": "EXCEPTION_TO",
+   "candidates": 2
+  },
+  {
+   "from": "r.39",
+   "to": "r.177",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.41",
+   "to": "s.109",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.41",
+   "to": "s.110",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.41",
+   "to": "s.113",
+   "type": "CONSEQUENCE_OF_BREACH_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.41",
+   "to": "s.129",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.42",
+   "to": "r.41",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.42",
+   "to": "r.51",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.42",
+   "to": "s.119",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.42",
+   "to": "s.120",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.42",
+   "to": "s.2",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.44",
+   "to": "s.130",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.45",
+   "to": "s.131",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.47",
+   "to": "s.131",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.51",
+   "to": "s.118",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.51",
+   "to": "s.119",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.51",
+   "to": "s.120",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.51",
+   "to": "s.153",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "r.51",
+   "to": "s.2",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.53",
+   "to": "r.22",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.53",
+   "to": "s.121",
+   "type": "SAFEGUARD_IN",
+   "candidates": 3
+  },
+  {
+   "from": "r.53",
+   "to": "s.122",
+   "type": "REMEDY_AGAINST",
+   "candidates": 1
+  },
+  {
+   "from": "r.53",
+   "to": "s.122",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.53",
+   "to": "s.153",
+   "type": "REQUIRES_APPROVAL_UNDER",
+   "candidates": 2
+  },
+  {
+   "from": "r.56",
+   "to": "r.33",
+   "type": "REMEDY_AGAINST",
+   "candidates": 1
+  },
+  {
+   "from": "r.56",
+   "to": "r.34",
+   "type": "REMEDY_AGAINST",
+   "candidates": 1
+  },
+  {
+   "from": "r.62",
+   "to": "r.68",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.64",
+   "to": "s.144",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "r.67",
+   "to": "r.68",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.67",
+   "to": "r.69",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.67",
+   "to": "s.153",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.68",
+   "to": "s.153",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.68",
+   "to": "s.160",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "r.68",
+   "to": "s.160",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 3
+  },
+  {
+   "from": "r.68",
+   "to": "s.160",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.69",
+   "to": "r.67",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.69",
+   "to": "s.154",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.69",
+   "to": "s.155",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.70",
+   "to": "s.153",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.71",
+   "to": "r.70",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 2
+  },
+  {
+   "from": "r.71",
+   "to": "s.153",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.71",
+   "to": "s.158",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.71",
+   "to": "s.164",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.71",
+   "to": "s.179",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.72",
+   "to": "s.158",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "r.72",
+   "to": "s.165",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 2
+  },
+  {
+   "from": "r.72",
+   "to": "s.179",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "r.73",
+   "to": "s.158",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "r.74",
+   "to": "s.154",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "r.74",
+   "to": "s.154",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "r.74",
+   "to": "s.155",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "r.74",
+   "to": "s.155",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "r.74",
+   "to": "s.157",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "r.77",
+   "to": "r.95",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.95",
+   "to": "r.33",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "r.95",
+   "to": "r.97",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.95",
+   "to": "r.99",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.96",
+   "to": "r.97",
+   "type": "REQUIRES_APPROVAL_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "r.97",
+   "to": "r.95",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "r.97",
+   "to": "r.96",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "r.99",
+   "to": "r.95",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.102",
+   "to": "s.101",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.102",
+   "to": "s.103",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "s.103",
+   "to": "r.27",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "s.103",
+   "to": "s.101",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.104",
+   "to": "s.101",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.104",
+   "to": "s.102",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.106",
+   "to": "s.142",
+   "type": "USES_FORM_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "s.108",
+   "to": "s.118",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.108",
+   "to": "s.119",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.108",
+   "to": "s.120",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.109",
+   "to": "r.41",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.110",
+   "to": "r.41",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.112",
+   "to": "r.41",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.113",
+   "to": "r.41",
+   "type": "PRECONDITION_OF",
+   "candidates": 2
+  },
+  {
+   "from": "s.114",
+   "to": "r.41",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.114",
+   "to": "s.153",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.115",
+   "to": "r.41",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.115",
+   "to": "s.153",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.116",
+   "to": "s.120",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.116",
+   "to": "s.3",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 2
+  },
+  {
+   "from": "s.117",
+   "to": "s.113",
+   "type": "CONSEQUENCE_OF_BREACH_OF",
+   "candidates": 2
+  },
+  {
+   "from": "s.117",
+   "to": "s.121",
+   "type": "EXCEPTION_TO",
+   "candidates": 2
+  },
+  {
+   "from": "s.119",
+   "to": "s.110",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.119",
+   "to": "s.120",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.119",
+   "to": "s.69",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.119",
+   "to": "s.70",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.120",
+   "to": "r.22",
+   "type": "EXCEPTION_TO",
+   "candidates": 2
+  },
+  {
+   "from": "s.120",
+   "to": "r.22",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 2
+  },
+  {
+   "from": "s.120",
+   "to": "r.22",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 2
+  },
+  {
+   "from": "s.120",
+   "to": "r.22",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.120",
+   "to": "s.110",
+   "type": "REQUIRES_APPROVAL_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.120",
+   "to": "s.112",
+   "type": "REQUIRES_APPROVAL_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.120",
+   "to": "s.116",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.120",
+   "to": "s.119",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.120",
+   "to": "s.3",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 2
+  },
+  {
+   "from": "s.120",
+   "to": "s.69",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.121",
+   "to": "r.53",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.121",
+   "to": "r.70",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.121",
+   "to": "s.118",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.121",
+   "to": "s.118",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.121",
+   "to": "s.69",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.121",
+   "to": "s.80",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "s.121",
+   "to": "s.80",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 4
+  },
+  {
+   "from": "s.121",
+   "to": "s.80",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.121",
+   "to": "s.83",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 3
+  },
+  {
+   "from": "s.121",
+   "to": "s.84",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 3
+  },
+  {
+   "from": "s.121",
+   "to": "s.85",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 3
+  },
+  {
+   "from": "s.122",
+   "to": "r.14",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.122",
+   "to": "r.53",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.122",
+   "to": "s.109",
+   "type": "TIME_LIMIT_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "s.122",
+   "to": "s.110",
+   "type": "TIME_LIMIT_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "s.122",
+   "to": "s.112",
+   "type": "TIME_LIMIT_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "s.122",
+   "to": "s.116",
+   "type": "TIME_LIMIT_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "s.122",
+   "to": "s.123",
+   "type": "TIME_LIMIT_FOR",
+   "candidates": 2
+  },
+  {
+   "from": "s.122",
+   "to": "s.125",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.122",
+   "to": "s.139",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.122",
+   "to": "s.19",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.122",
+   "to": "s.19",
+   "type": "TIME_LIMIT_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "s.122",
+   "to": "s.37",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.122",
+   "to": "s.38",
+   "type": "TIME_LIMIT_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "s.122",
+   "to": "s.39",
+   "type": "TIME_LIMIT_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "s.122",
+   "to": "s.69",
+   "type": "TIME_LIMIT_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "s.123",
+   "to": "s.122",
+   "type": "TIME_LIMIT_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "s.123",
+   "to": "s.125",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.123",
+   "to": "s.125",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.123",
+   "to": "s.125",
+   "type": "REMEDY_AGAINST",
+   "candidates": 1
+  },
+  {
+   "from": "s.123",
+   "to": "s.2",
+   "type": "EXCEPTION_TO",
+   "candidates": 4
+  },
+  {
+   "from": "s.126",
+   "to": "s.125",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "s.126",
+   "to": "s.125",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 4
+  },
+  {
+   "from": "s.126",
+   "to": "s.125",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.126",
+   "to": "s.125",
+   "type": "REMEDY_AGAINST",
+   "candidates": 1
+  },
+  {
+   "from": "s.127",
+   "to": "s.121",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "s.127",
+   "to": "s.121",
+   "type": "REMEDY_AGAINST",
+   "candidates": 1
+  },
+  {
+   "from": "s.130",
+   "to": "s.131",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 2
+  },
+  {
+   "from": "s.130",
+   "to": "s.3",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.131",
+   "to": "r.140",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "s.131",
+   "to": "r.141",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.131",
+   "to": "s.130",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.131",
+   "to": "s.133",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.131",
+   "to": "s.3",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.132",
+   "to": "s.118",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.133",
+   "to": "r.105",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.134",
+   "to": "s.133",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "s.135",
+   "to": "r.137",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.135",
+   "to": "r.179",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.135",
+   "to": "s.59",
+   "type": "PRECONDITION_OF",
+   "candidates": 2
+  },
+  {
+   "from": "s.136",
+   "to": "s.135",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "s.136",
+   "to": "s.135",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.137",
+   "to": "r.138",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.137",
+   "to": "s.138",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.137",
+   "to": "s.138",
+   "type": "SAFEGUARD_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.138",
+   "to": "s.137",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.138",
+   "to": "s.137",
+   "type": "SAFEGUARD_IN",
+   "candidates": 2
+  },
+  {
+   "from": "s.139",
+   "to": "s.121",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.139",
+   "to": "s.69",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.140",
+   "to": "s.133",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "s.141",
+   "to": "s.133",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "s.142",
+   "to": "r.198",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "s.142",
+   "to": "s.106",
+   "type": "CONSEQUENCE_OF_BREACH_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.142",
+   "to": "s.106",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.142",
+   "to": "s.133",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "s.142",
+   "to": "s.3",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.144",
+   "to": "r.134",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "s.144",
+   "to": "r.64",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "s.144",
+   "to": "s.139",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.153",
+   "to": "r.71",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.153",
+   "to": "s.121",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "s.153",
+   "to": "s.158",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.153",
+   "to": "s.164",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.154",
+   "to": "s.158",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.155",
+   "to": "s.158",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.156",
+   "to": "s.154",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.156",
+   "to": "s.158",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.157",
+   "to": "s.158",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.158",
+   "to": "s.179",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.158",
+   "to": "s.179",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.160",
+   "to": "r.68",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "s.160",
+   "to": "r.68",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.160",
+   "to": "s.119",
+   "type": "REMEDY_AGAINST",
+   "candidates": 1
+  },
+  {
+   "from": "s.160",
+   "to": "s.153",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "s.160",
+   "to": "s.153",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.160",
+   "to": "s.153",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 2
+  },
+  {
+   "from": "s.161",
+   "to": "s.153",
+   "type": "EXCEPTION_TO",
+   "candidates": 2
+  },
+  {
+   "from": "s.161",
+   "to": "s.160",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "s.161",
+   "to": "s.160",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.162",
+   "to": "s.153",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "s.162",
+   "to": "s.161",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.162",
+   "to": "s.161",
+   "type": "REMEDY_AGAINST",
+   "candidates": 1
+  },
+  {
+   "from": "s.163",
+   "to": "s.119",
+   "type": "REMEDY_AGAINST",
+   "candidates": 1
+  },
+  {
+   "from": "s.163",
+   "to": "s.122",
+   "type": "REMEDY_AGAINST",
+   "candidates": 1
+  },
+  {
+   "from": "s.163",
+   "to": "s.153",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 2
+  },
+  {
+   "from": "s.163",
+   "to": "s.153",
+   "type": "REMEDY_AGAINST",
+   "candidates": 2
+  },
+  {
+   "from": "s.163",
+   "to": "s.158",
+   "type": "CONSEQUENCE_OF_BREACH_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.163",
+   "to": "s.158",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.164",
+   "to": "s.153",
+   "type": "REMEDY_AGAINST",
+   "candidates": 2
+  },
+  {
+   "from": "s.164",
+   "to": "s.154",
+   "type": "REMEDY_AGAINST",
+   "candidates": 1
+  },
+  {
+   "from": "s.165",
+   "to": "r.72",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.165",
+   "to": "s.153",
+   "type": "REMEDY_AGAINST",
+   "candidates": 1
+  },
+  {
+   "from": "s.167",
+   "to": "s.71",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.169",
+   "to": "r.124",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.169",
+   "to": "r.70",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.169A",
+   "to": "s.71",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.174",
+   "to": "s.69",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.179",
+   "to": "s.153",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.180",
+   "to": "s.179",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.181",
+   "to": "s.179",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.182",
+   "to": "s.158",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 2
+  },
+  {
+   "from": "s.182",
+   "to": "s.183",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.182",
+   "to": "s.186",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.183",
+   "to": "s.153",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "s.183",
+   "to": "s.158",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.183",
+   "to": "s.182",
+   "type": "REQUIRES_APPROVAL_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.184",
+   "to": "s.182",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.185",
+   "to": "s.184",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.186",
+   "to": "s.182",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.187",
+   "to": "s.182",
+   "type": "TIME_LIMIT_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "s.188",
+   "to": "s.182",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 2
+  },
+  {
+   "from": "s.189",
+   "to": "s.182",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.189",
+   "to": "s.186",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 2
+  },
+  {
+   "from": "s.19",
+   "to": "r.14",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.19",
+   "to": "s.165",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.190",
+   "to": "r.168",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "s.191",
+   "to": "r.177",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "s.191",
+   "to": "r.179",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "s.191",
+   "to": "s.20",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.191",
+   "to": "s.22",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.191",
+   "to": "s.22",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "s.191",
+   "to": "s.89",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "s.2",
+   "to": "s.106",
+   "type": "EXCEPTION_TO",
+   "candidates": 2
+  },
+  {
+   "from": "s.2",
+   "to": "s.118",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 2
+  },
+  {
+   "from": "s.2",
+   "to": "s.119",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.2",
+   "to": "s.120",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.2",
+   "to": "s.123",
+   "type": "PRECONDITION_OF",
+   "candidates": 2
+  },
+  {
+   "from": "s.2",
+   "to": "s.124",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.2",
+   "to": "s.125",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.2",
+   "to": "s.22",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.2",
+   "to": "s.3",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 2
+  },
+  {
+   "from": "s.2",
+   "to": "s.6",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 2
+  },
+  {
+   "from": "s.2",
+   "to": "s.69",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.20",
+   "to": "r.17",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 2
+  },
+  {
+   "from": "s.20",
+   "to": "s.164",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.23",
+   "to": "r.13",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.23",
+   "to": "s.20",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.23",
+   "to": "s.22",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.23",
+   "to": "s.22",
+   "type": "USES_FORM_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "s.24",
+   "to": "s.22",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.24",
+   "to": "s.22",
+   "type": "TIME_LIMIT_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "s.25",
+   "to": "s.90",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.25",
+   "to": "s.91",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.26",
+   "to": "s.101",
+   "type": "REMEDY_AGAINST",
+   "candidates": 1
+  },
+  {
+   "from": "s.26",
+   "to": "s.80",
+   "type": "REMEDY_AGAINST",
+   "candidates": 1
+  },
+  {
+   "from": "s.26",
+   "to": "s.83",
+   "type": "REMEDY_AGAINST",
+   "candidates": 1
+  },
+  {
+   "from": "s.26",
+   "to": "s.85",
+   "type": "REMEDY_AGAINST",
+   "candidates": 1
+  },
+  {
+   "from": "s.27",
+   "to": "s.101",
+   "type": "REMEDY_AGAINST",
+   "candidates": 1
+  },
+  {
+   "from": "s.27",
+   "to": "s.83",
+   "type": "REMEDY_AGAINST",
+   "candidates": 1
+  },
+  {
+   "from": "s.27",
+   "to": "s.84",
+   "type": "REMEDY_AGAINST",
+   "candidates": 1
+  },
+  {
+   "from": "s.28",
+   "to": "s.90",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "s.28",
+   "to": "s.91",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "s.3",
+   "to": "r.13",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.3",
+   "to": "r.27",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 3
+  },
+  {
+   "from": "s.3",
+   "to": "s.101",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 3
+  },
+  {
+   "from": "s.3",
+   "to": "s.102",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 3
+  },
+  {
+   "from": "s.3",
+   "to": "s.103",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 3
+  },
+  {
+   "from": "s.3",
+   "to": "s.104",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 5
+  },
+  {
+   "from": "s.3",
+   "to": "s.104",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.3",
+   "to": "s.105",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 4
+  },
+  {
+   "from": "s.3",
+   "to": "s.112",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.3",
+   "to": "s.116",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 3
+  },
+  {
+   "from": "s.3",
+   "to": "s.119",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 4
+  },
+  {
+   "from": "s.3",
+   "to": "s.120",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 4
+  },
+  {
+   "from": "s.3",
+   "to": "s.121",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.3",
+   "to": "s.122",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 5
+  },
+  {
+   "from": "s.3",
+   "to": "s.123",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.3",
+   "to": "s.125",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 4
+  },
+  {
+   "from": "s.3",
+   "to": "s.126",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 2
+  },
+  {
+   "from": "s.3",
+   "to": "s.130",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.3",
+   "to": "s.131",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 2
+  },
+  {
+   "from": "s.3",
+   "to": "s.142",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.3",
+   "to": "s.144",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.3",
+   "to": "s.2",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.3",
+   "to": "s.20",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.3",
+   "to": "s.22",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 2
+  },
+  {
+   "from": "s.3",
+   "to": "s.22",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "s.3",
+   "to": "s.23",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.3",
+   "to": "s.69",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 6
+  },
+  {
+   "from": "s.3",
+   "to": "s.69",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "s.3",
+   "to": "s.70",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 6
+  },
+  {
+   "from": "s.3",
+   "to": "s.71",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 2
+  },
+  {
+   "from": "s.3",
+   "to": "s.71",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.3",
+   "to": "s.80",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 5
+  },
+  {
+   "from": "s.3",
+   "to": "s.80",
+   "type": "EXCEPTION_TO",
+   "candidates": 4
+  },
+  {
+   "from": "s.3",
+   "to": "s.80",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.3",
+   "to": "s.80",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.3",
+   "to": "s.81",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.3",
+   "to": "s.83",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.3",
+   "to": "s.84",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.3",
+   "to": "s.85",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 3
+  },
+  {
+   "from": "s.3",
+   "to": "s.9",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.30",
+   "to": "s.135",
+   "type": "SAFEGUARD_IN",
+   "candidates": 3
+  },
+  {
+   "from": "s.37",
+   "to": "s.122",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "s.42",
+   "to": "s.107",
+   "type": "CONSEQUENCE_OF_BREACH_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.50",
+   "to": "s.101",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.54",
+   "to": "s.106",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.59",
+   "to": "s.131",
+   "type": "CONSEQUENCE_OF_BREACH_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.59",
+   "to": "s.135",
+   "type": "CONSEQUENCE_OF_BREACH_OF",
+   "candidates": 5
+  },
+  {
+   "from": "s.6",
+   "to": "s.120",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.60",
+   "to": "r.182",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "s.60",
+   "to": "s.131",
+   "type": "CONSEQUENCE_OF_BREACH_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.69",
+   "to": "s.125",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.69",
+   "to": "s.3",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.69",
+   "to": "s.71",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.70",
+   "to": "s.118",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.70",
+   "to": "s.119",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.70",
+   "to": "s.120",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.70",
+   "to": "s.69",
+   "type": "EXCEPTION_TO",
+   "candidates": 2
+  },
+  {
+   "from": "s.70",
+   "to": "s.69",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.71",
+   "to": "s.72",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.71",
+   "to": "s.80",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.71",
+   "to": "s.84",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.71",
+   "to": "s.90",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.71",
+   "to": "s.91",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.71",
+   "to": "s.94",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.75",
+   "to": "s.69",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.75",
+   "to": "s.80",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.76",
+   "to": "s.80",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.8",
+   "to": "s.109",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "s.80",
+   "to": "r.22",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 2
+  },
+  {
+   "from": "s.80",
+   "to": "s.81",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.80",
+   "to": "s.91",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.81",
+   "to": "s.80",
+   "type": "EXCEPTION_TO",
+   "candidates": 6
+  },
+  {
+   "from": "s.81",
+   "to": "s.80",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 2
+  },
+  {
+   "from": "s.82",
+   "to": "s.80",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "s.83",
+   "to": "s.80",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.83",
+   "to": "s.84",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.83",
+   "to": "s.85",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.84",
+   "to": "s.83",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.84",
+   "to": "s.85",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.85",
+   "to": "r.22",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.85",
+   "to": "s.83",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.85",
+   "to": "s.84",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.86",
+   "to": "s.83",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.86",
+   "to": "s.84",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.86",
+   "to": "s.85",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.87",
+   "to": "s.80",
+   "type": "REMEDY_AGAINST",
+   "candidates": 1
+  },
+  {
+   "from": "s.87",
+   "to": "s.83",
+   "type": "REMEDY_AGAINST",
+   "candidates": 1
+  },
+  {
+   "from": "s.87",
+   "to": "s.84",
+   "type": "REMEDY_AGAINST",
+   "candidates": 1
+  },
+  {
+   "from": "s.87",
+   "to": "s.85",
+   "type": "REMEDY_AGAINST",
+   "candidates": 1
+  },
+  {
+   "from": "s.88",
+   "to": "s.86",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 2
+  },
+  {
+   "from": "s.88",
+   "to": "s.87",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 2
+  },
+  {
+   "from": "s.89",
+   "to": "r.185",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.9",
+   "to": "r.27",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.9",
+   "to": "s.103",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.9",
+   "to": "s.112",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.9",
+   "to": "s.122",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.9",
+   "to": "s.2",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.9",
+   "to": "s.70",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 2
+  },
+  {
+   "from": "s.9",
+   "to": "s.71",
+   "type": "DEFINES_TERM_USED_IN",
+   "candidates": 1
+  },
+  {
+   "from": "s.90",
+   "to": "r.30",
+   "type": "USES_FORM_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "s.90",
+   "to": "s.122",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "s.90",
+   "to": "s.69",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.90",
+   "to": "s.83",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.90",
+   "to": "s.91",
+   "type": "PRESCRIBES_FOR",
+   "candidates": 1
+  },
+  {
+   "from": "s.90",
+   "to": "s.93",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.90",
+   "to": "s.96",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.91",
+   "to": "s.122",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  },
+  {
+   "from": "s.91",
+   "to": "s.80",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 4
+  },
+  {
+   "from": "s.91",
+   "to": "s.83",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.91",
+   "to": "s.84",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.91",
+   "to": "s.85",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.91",
+   "to": "s.89",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.91",
+   "to": "s.93",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.91",
+   "to": "s.94",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.92",
+   "to": "s.91",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 3
+  },
+  {
+   "from": "s.93",
+   "to": "s.90",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.93",
+   "to": "s.91",
+   "type": "PRECONDITION_OF",
+   "candidates": 1
+  },
+  {
+   "from": "s.94",
+   "to": "s.80",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 1
+  },
+  {
+   "from": "s.94",
+   "to": "s.89",
+   "type": "NEXT_STEP_AFTER",
+   "candidates": 1
+  },
+  {
+   "from": "s.94",
+   "to": "s.91",
+   "type": "LIMITS_POWER_UNDER",
+   "candidates": 6
+  },
+  {
+   "from": "s.97",
+   "to": "s.91",
+   "type": "EXCEPTION_TO",
+   "candidates": 1
+  }
+ ],
+ "co_authority_pairs": 130
+}

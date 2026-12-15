@@ -1,0 +1,83 @@
+[
+ {
+  "golden_id": "GS-0139",
+  "citation": "L. Chandra Kumar v. Union of India (1997)",
+  "sha256": "a59ab09ddeb36a2861ee3b139b7bfea7d9ad28e122bf245dfef3a684c6f57682",
+  "bytes": 2334803,
+  "hash_recomputed_from_file": true,
+  "source_per_research_record": "indian-supreme-court-judgments open-data bucket (third-party reproduction)",
+  "status": "HELD_BY_RESEARCH; not re-fetched here; for governed ingestion by Stream A (ACQUISITION_RECORD_ADDENDUM_2)"
+ },
+ {
+  "golden_id": "GS-0142",
+  "citation": "Rojer Mathew v. South Indian Bank Ltd (2019)",
+  "sha256": "3480f36be885c42a62bd23785ea14ba8c9f6a6d9c6b7792ae5506a637209ea65",
+  "bytes": 2989387,
+  "hash_recomputed_from_file": true,
+  "source_per_research_record": "indian-supreme-court-judgments open-data bucket (third-party reproduction)",
+  "status": "HELD_BY_RESEARCH; not re-fetched here; for governed ingestion by Stream A (ACQUISITION_RECORD_ADDENDUM_2)"
+ },
+ {
+  "golden_id": "GS-0167",
+  "citation": "Joginder Singh v. State of Himachal Pradesh (1970)",
+  "sha256": "d4bb609bc01c04ee5f68cce027aa39096be69abef4884006d66acd5ec9bbdaf8",
+  "bytes": 531398,
+  "hash_recomputed_from_file": true,
+  "source_per_research_record": "indian-supreme-court-judgments open-data bucket (third-party reproduction)",
+  "status": "HELD_BY_RESEARCH; not re-fetched here; for governed ingestion by Stream A (ACQUISITION_RECORD_ADDENDUM_2)"
+ },
+ {
+  "golden_id": "GS-0168",
+  "citation": "Balbir Singh v. State of Punjab (1994)",
+  "sha256": "0e73e51899af0d9354ec795f9f0961a2d13d4525c7c073268629c5115ce35f2e",
+  "bytes": 722834,
+  "hash_recomputed_from_file": true,
+  "source_per_research_record": "indian-supreme-court-judgments open-data bucket (third-party reproduction)",
+  "status": "HELD_BY_RESEARCH; not re-fetched here; for governed ingestion by Stream A (ACQUISITION_RECORD_ADDENDUM_2)"
+ },
+ {
+  "golden_id": "GS-0207",
+  "citation": "D.S. Nakara v. Union of India (1982)",
+  "sha256": "bde0abe96a14989375712a42beaa7861f3db7cdfdb562effde10b94e5f2ebc8d",
+  "bytes": 1561133,
+  "hash_recomputed_from_file": true,
+  "source_per_research_record": "indian-supreme-court-judgments open-data bucket (third-party reproduction)",
+  "status": "HELD_BY_RESEARCH; not re-fetched here; for governed ingestion by Stream A (ACQUISITION_RECORD_ADDENDUM_2)"
+ },
+ {
+  "golden_id": "GS-0208",
+  "citation": "Union of India v. SPS Vains (2008)",
+  "sha256": "28a441fcf6ffa107f3370556f56a81c55c5ba6aaafbf15ea6cff16eb4d4fbc07",
+  "bytes": 379399,
+  "hash_recomputed_from_file": true,
+  "source_per_research_record": "indian-supreme-court-judgments open-data bucket (third-party reproduction)",
+  "status": "HELD_BY_RESEARCH; not re-fetched here; for governed ingestion by Stream A (ACQUISITION_RECORD_ADDENDUM_2)"
+ },
+ {
+  "golden_id": "GS-0217",
+  "citation": "Major General I.P.S. Dewan v. Union of India (1995)",
+  "sha256": "2b67e86631cf53c0677e9bb53cf2ee9d4c4d154e751500337a83f4d48bc75207",
+  "bytes": 405934,
+  "hash_recomputed_from_file": true,
+  "source_per_research_record": "indian-supreme-court-judgments open-data bucket (third-party reproduction)",
+  "status": "HELD_BY_RESEARCH; not re-fetched here; for governed ingestion by Stream A (ACQUISITION_RECORD_ADDENDUM_2)"
+ },
+ {
+  "golden_id": "GS-0218",
+  "citation": "Union of India v. Major Bahadur Singh (2005)",
+  "sha256": "c54ae9b922f1a29c78fab86e1d0771058a38c6f2477fee6ebe52517901796627",
+  "bytes": 405811,
+  "hash_recomputed_from_file": true,
+  "source_per_research_record": "indian-supreme-court-judgments open-data bucket (third-party reproduction)",
+  "status": "HELD_BY_RESEARCH; not re-fetched here; for governed ingestion by Stream A (ACQUISITION_RECORD_ADDENDUM_2)"
+ },
+ {
+  "golden_id": "GS-0219",
+  "citation": "Sukhdev Singh v. Union of India (2013)",
+  "sha256": "5177eb34ebaacc67fedb22ede716d6ae1e62c1e1d85b94148f40d6d553100d57",
+  "bytes": 281507,
+  "hash_recomputed_from_file": true,
+  "source_per_research_record": "indian-supreme-court-judgments open-data bucket (third-party reproduction)",
+  "status": "HELD_BY_RESEARCH; not re-fetched here; for governed ingestion by Stream A (ACQUISITION_RECORD_ADDENDUM_2)"
+ }
+]

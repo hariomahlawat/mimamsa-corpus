@@ -1,0 +1,379 @@
+{
+ "note": "Development questions written by the lead author, who had read the manual. Gold = core provisions chosen by the author before any retrieval run for MQ13 to MQ36; MQ01 to MQ12 carry the lists of the earlier demonstrations. Not legally reviewed. Not a protected holdout.",
+ "questions": [
+  {
+   "id": "MQ01",
+   "area": "summary_powers",
+   "question": "A sepoy overstayed leave by three days and has rejoined on his own. What must the commanding officer do, and what can he award?",
+   "gold_author": [
+    "s.39",
+    "s.80",
+    "s.82",
+    "r.22",
+    "s.91",
+    "s.92",
+    "s.97",
+    "r.195"
+   ]
+  },
+  {
+   "id": "MQ02",
+   "area": "court_of_inquiry",
+   "question": "A sepoy has been absent without leave for five weeks. What must the unit do now?",
+   "gold_author": [
+    "s.38",
+    "s.39",
+    "s.106",
+    "r.183",
+    "s.104",
+    "s.105",
+    "s.142"
+   ]
+  },
+  {
+   "id": "MQ03",
+   "area": "arrest_custody",
+   "question": "A soldier was placed in close arrest on Friday. It is Monday and the charge has not been heard. What is required?",
+   "gold_author": [
+    "s.101",
+    "s.102",
+    "s.103",
+    "r.27"
+   ]
+  },
+  {
+   "id": "MQ04",
+   "area": "summary_powers",
+   "question": "A JCO was insubordinate to the adjutant. Who can deal with him summarily, and can he ask for a court-martial?",
+   "gold_author": [
+    "s.41",
+    "s.84",
+    "s.85",
+    "r.26",
+    "s.87",
+    "s.88"
+   ]
+  },
+  {
+   "id": "MQ05",
+   "area": "hearing_summary_of_evidence",
+   "question": "The summary of evidence is being recorded. Must the accused be cautioned before he makes a statement, and in what words?",
+   "gold_author": [
+    "r.23",
+    "r.24",
+    "r.22"
+   ]
+  },
+  {
+   "id": "MQ06",
+   "area": "court_of_inquiry",
+   "question": "A rifle is missing from the unit kote. Can a collective fine be imposed, and how?",
+   "gold_author": [
+    "s.89",
+    "r.186",
+    "s.54",
+    "s.106"
+   ]
+  },
+  {
+   "id": "MQ07",
+   "area": "limitation_jurisdiction",
+   "question": "A jawan has been arrested by the civil police for theft in the town. Who tries him, and what does the commanding officer do?",
+   "gold_author": [
+    "s.69",
+    "s.70",
+    "s.125",
+    "s.126",
+    "s.104",
+    "s.105"
+   ]
+  },
+  {
+   "id": "MQ08",
+   "area": "summary_powers",
+   "question": "On active service, can a commanding officer award field punishment?",
+   "gold_author": [
+    "s.75",
+    "s.76",
+    "s.77",
+    "s.80",
+    "r.172"
+   ]
+  },
+  {
+   "id": "MQ09",
+   "area": "summary_court_martial",
+   "question": "A sepoy struck his company commander. Can the commanding officer hold a summary court-martial at once?",
+   "gold_author": [
+    "s.40",
+    "s.116",
+    "s.120",
+    "r.22",
+    "r.106",
+    "r.130"
+   ]
+  },
+  {
+   "id": "MQ10",
+   "area": "court_of_inquiry",
+   "question": "A court of inquiry into a vehicle accident is likely to blame the driver. What are his rights before the court?",
+   "gold_author": [
+    "r.177",
+    "r.179",
+    "r.180",
+    "r.182",
+    "r.184"
+   ]
+  },
+  {
+   "id": "MQ11",
+   "area": "administrative_discharge",
+   "question": "The commanding officer wants an undesirable soldier with repeated red ink entries discharged. What procedure applies?",
+   "gold_author": [
+    "r.13",
+    "r.17",
+    "s.20",
+    "s.22",
+    "s.23"
+   ]
+  },
+  {
+   "id": "MQ12",
+   "area": "limitation_jurisdiction",
+   "question": "An offence came to the commanding officer's knowledge two years and ten months ago. Is there still time to try it?",
+   "gold_author": [
+    "s.122",
+    "s.123"
+   ]
+  },
+  {
+   "id": "MQ13",
+   "area": "summary_powers",
+   "question": "A havildar turned up drunk for guard duty. Can the commanding officer deal with it himself, and what can he give him?",
+   "gold_author": [
+    "s.48",
+    "s.80",
+    "s.81",
+    "r.22"
+   ]
+  },
+  {
+   "id": "MQ14",
+   "area": "summary_powers",
+   "question": "A soldier says his company commander treats him badly and that nobody listens to his grievance. What channel does the law give him?",
+   "gold_author": [
+    "s.26",
+    "s.47"
+   ]
+  },
+  {
+   "id": "MQ15",
+   "area": "summary_powers",
+   "question": "A soldier lost his kit. His pay is to be cut to make good the cost. How much can be taken and on whose order?",
+   "gold_author": [
+    "s.91",
+    "s.94",
+    "s.54",
+    "s.25",
+    "r.205"
+   ]
+  },
+  {
+   "id": "MQ16",
+   "area": "summary_court_martial",
+   "question": "The accused wants someone to help him at his summary court-martial. Is that allowed, and what may that person do?",
+   "gold_author": [
+    "r.129"
+   ]
+  },
+  {
+   "id": "MQ17",
+   "area": "summary_court_martial",
+   "question": "When a commanding officer sits as a summary court-martial, who else must be present, and are they put on oath?",
+   "gold_author": [
+    "s.116",
+    "r.109"
+   ]
+  },
+  {
+   "id": "MQ18",
+   "area": "summary_court_martial",
+   "question": "The soldier says he is guilty at his summary court-martial. What must the court do before acting on that?",
+   "gold_author": [
+    "r.115",
+    "r.116"
+   ]
+  },
+  {
+   "id": "MQ19",
+   "area": "summary_court_martial",
+   "question": "What is the heaviest sentence a summary court-martial can pass, and who has to see the proceedings afterwards?",
+   "gold_author": [
+    "s.120",
+    "s.161",
+    "s.162",
+    "r.133"
+   ]
+  },
+  {
+   "id": "MQ20",
+   "area": "summary_court_martial",
+   "question": "After a summary court-martial the soldier says the sentence is unjust. What can he do about it?",
+   "gold_author": [
+    "s.164",
+    "s.162",
+    "s.163"
+   ]
+  },
+  {
+   "id": "MQ21",
+   "area": "court_of_inquiry",
+   "question": "Must witnesses before a court of inquiry speak on oath, and can what they say be used against them at a later trial?",
+   "gold_author": [
+    "r.181",
+    "r.182"
+   ]
+  },
+  {
+   "id": "MQ22",
+   "area": "court_of_inquiry",
+   "question": "Who can order a court of inquiry, how many officers sit on it, and are the members sworn?",
+   "gold_author": [
+    "r.177",
+    "r.178"
+   ]
+  },
+  {
+   "id": "MQ23",
+   "area": "limitation_jurisdiction",
+   "question": "A man who ran away from the unit two years ago has been caught by the police in his village. What happens when he is brought back?",
+   "gold_author": [
+    "s.105",
+    "s.38",
+    "s.122",
+    "s.106"
+   ]
+  },
+  {
+   "id": "MQ24",
+   "area": "arrest_custody",
+   "question": "An accused has been locked up for more than two months waiting for his trial. What does the law require?",
+   "gold_author": [
+    "s.103",
+    "r.27",
+    "s.102"
+   ]
+  },
+  {
+   "id": "MQ25",
+   "area": "arrest_custody",
+   "question": "During a brawl in the mess a junior officer wants to put a senior officer under arrest. Can he?",
+   "gold_author": [
+    "s.101"
+   ]
+  },
+  {
+   "id": "MQ26",
+   "area": "arrest_custody",
+   "question": "A sentry let a prisoner slip away from the quarter guard. What has the sentry done wrong in law, and what about the prisoner?",
+   "gold_author": [
+    "s.49",
+    "s.51"
+   ]
+  },
+  {
+   "id": "MQ27",
+   "area": "hearing_summary_of_evidence",
+   "question": "The commanding officer has heard the witnesses and thinks there is nothing in the accusation. Can he simply drop it?",
+   "gold_author": [
+    "r.22"
+   ]
+  },
+  {
+   "id": "MQ28",
+   "area": "hearing_summary_of_evidence",
+   "question": "The written record of the witnesses' statements has been put before the commanding officer. What choices does he now have?",
+   "gold_author": [
+    "r.24",
+    "r.23",
+    "r.22"
+   ]
+  },
+  {
+   "id": "MQ29",
+   "area": "hearing_summary_of_evidence",
+   "question": "How must the accusation be worded on paper for a trial, and who signs it?",
+   "gold_author": [
+    "r.28",
+    "r.29",
+    "r.30",
+    "r.31"
+   ]
+  },
+  {
+   "id": "MQ30",
+   "area": "administrative_discharge",
+   "question": "A soldier has been convicted by a civil criminal court. Can he be removed from the Army without a court-martial, and what notice must he get?",
+   "gold_author": [
+    "s.20",
+    "r.17"
+   ]
+  },
+  {
+   "id": "MQ31",
+   "area": "administrative_discharge",
+   "question": "It turns out a recruit hid an earlier dismissal from another regiment when he joined. What can be done?",
+   "gold_author": [
+    "s.43",
+    "s.44"
+   ]
+  },
+  {
+   "id": "MQ32",
+   "area": "administrative_discharge",
+   "question": "A soldier leaving the service asks for a paper recording his service and the reason he is going. Must the unit give it, and how quickly must he be let go?",
+   "gold_author": [
+    "s.23",
+    "r.12",
+    "r.11"
+   ]
+  },
+  {
+   "id": "MQ33",
+   "area": "limitation_jurisdiction",
+   "question": "A man left the Army six months ago. Something he did while serving has just come to light. Can the Army still try him?",
+   "gold_author": [
+    "s.123",
+    "s.122"
+   ]
+  },
+  {
+   "id": "MQ34",
+   "area": "limitation_jurisdiction",
+   "question": "A soldier has already been punished by his commanding officer for an act. Can he be court-martialled for the same act?",
+   "gold_author": [
+    "s.121",
+    "r.53"
+   ]
+  },
+  {
+   "id": "MQ35",
+   "area": "limitation_jurisdiction",
+   "question": "A soldier is accused of murdering a civilian in the cantonment in peacetime. Can a court-martial try him?",
+   "gold_author": [
+    "s.70",
+    "s.69",
+    "s.125"
+   ]
+  },
+  {
+   "id": "MQ36",
+   "area": "limitation_jurisdiction",
+   "question": "The magistrate demands that a soldier held by the unit be handed over to the civil court. Must the commanding officer comply?",
+   "gold_author": [
+    "s.125",
+    "s.126"
+   ]
+  }
+ ]
+}

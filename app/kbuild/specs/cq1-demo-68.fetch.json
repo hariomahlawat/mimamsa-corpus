@@ -1,0 +1,151 @@
+{
+ "canonical": {
+  "doc_ids": [
+   "act-air-force-1950",
+   "act-armed-forces-tribunal-2007",
+   "act-army-1950",
+   "act-army-af-disposal-private-property-1950",
+   "act-bns-2023",
+   "act-bnss-2023",
+   "act-bsa-2023",
+   "act-navy-1957",
+   "hc-allahabad-2023-wria-7699-2023-uphc020695412023-1-2023-10-09",
+   "hc-allahabad-2023-wria-8297-2023-uphc020753262023-1-2023-10-19",
+   "hc-allahabad-2023-wria-8782-2022-uphc020784192022-1-2023-11-30",
+   "hc-delhi-2007-w-p-c-11366-2006-dlhc010672192006-1-2007-12-12",
+   "hc-delhi-2008-lpa-254-2001-dlhc010168232001-1-2008-01-17",
+   "hc-delhi-2008-w-p-c-17349-2006-dlhc010706402006-1-2008-02-08",
+   "hc-delhi-2008-w-p-c-2003-2006-dlhc010718282006-1-2008-10-16",
+   "hc-delhi-2008-w-p-c-3068-2003-dlhc010229572003-1-2008-07-04",
+   "hc-delhi-2008-w-p-c-3831-2007-dlhc010345332007-1-2008-06-02",
+   "hc-delhi-2008-w-p-c-6614-2007-dlhc011188712007-1-2008-09-05",
+   "hc-delhi-2008-w-p-c-6959-2004-dlhc010288742004-1-2008-08-22",
+   "hc-delhi-2009-crl-rev-p-482-2007-dlhc010838732007-1-2009-04-28",
+   "hc-delhi-2011-lpa-603-2002-dlhc010169132002-1-2011-02-17",
+   "hc-delhi-2011-w-p-c-815-2010-dlhc010199772010-1-2011-08-30",
+   "hc-delhi-2012-w-p-c-13367-2009-dlhc011805942009-1-2012-07-09",
+   "hc-delhi-2012-w-p-c-2313-2012-dlhc010660772012-1-2012-04-24",
+   "hc-delhi-2012-w-p-c-3357-2012-dlhc010801082012-1-2012-05-29",
+   "hc-delhi-2012-w-p-c-5529-2012-dlhc011430052012-1-2012-12-07",
+   "hc-delhi-2013-w-p-c-5749-2011-dlhc011121412011-1-2013-12-12",
+   "hc-delhi-2013-w-p-c-7208-2011-dlhc011436702011-1-2013-01-11",
+   "hc-delhi-2013-w-p-c-8763-2011-dlhc011783572011-1-2013-02-19",
+   "hc-delhi-2014-w-p-c-3849-2013-dlhc010870672013-1-2014-09-09",
+   "hc-delhi-2015-w-p-c-5373-2012-dlhc011393862012-1-2015-01-21",
+   "hc-delhi-2015-w-p-c-5374-2012-dlhc011361602012-1-2015-01-21",
+   "hc-delhi-2015-w-p-c-6178-2011-dlhc011228352011-1-2015-03-20",
+   "hc-delhi-2016-w-p-c-7123-2016-dlhc011956282016-1-2016-11-04",
+   "hc-delhi-2017-w-p-c-7219-2016-dlhc011763562016-1-2017-05-26",
+   "hc-delhi-2018-w-p-c-9141-2018-dlhc012339042018-1-2018-08-30",
+   "hc-delhi-2019-w-p-c-11005-2019-dlhc010413702019-1-2019-10-21",
+   "hc-delhi-2019-w-p-c-1488-2017-dlhc010581842017-1-2019-01-31",
+   "hc-delhi-2019-w-p-c-3010-2010-dlhc010695042010-1-2019-04-12",
+   "hc-delhi-2020-w-p-c-4181-2020-dlhc010196372020-1-2020-08-05",
+   "hc-delhi-2020-w-p-c-4781-2012-dlhc011245922012-1-2020-01-28",
+   "hc-delhi-2020-w-p-c-664-2020-dlhc010088632020-1-2020-01-17",
+   "hc-delhi-2020-w-p-c-8889-2020-dlhc010304602020-1-2020-11-10",
+   "hc-delhi-2021-w-p-c-5495-2021-dlhc010180182021-1-2021-05-27",
+   "hc-delhi-2022-w-p-c-1364-2022-dlhc010039982022-1-2022-02-03",
+   "hc-delhi-2023-w-p-c-5173-2022-dlhc010122412022-1-2023-09-11",
+   "hc-delhi-2024-w-p-c-12202-2023-dlhc010366402023-1-2024-03-18",
+   "hc-delhi-2025-w-p-c-10080-2024-dlhc010429342024-1-2025-07-01",
+   "hc-delhi-2025-w-p-c-1018-2025-dlhc011031182024-1-2025-07-01",
+   "hc-delhi-2025-w-p-c-12380-2024-dlhc010576382024-1-2025-07-01",
+   "hc-delhi-2025-w-p-c-13109-2025-dlhc010620612025-1-2025-09-02",
+   "hc-delhi-2025-w-p-c-13248-2022-dlhc010346542022-1-2025-01-15",
+   "hc-delhi-2025-w-p-c-14516-2024-dlhc010707222024-1-2025-11-19",
+   "hc-delhi-2025-w-p-c-1864-2025-dlhc010071302025-1-2025-12-06",
+   "hc-delhi-2025-w-p-c-1865-2025-dlhc010071312025-1-2025-12-06",
+   "hc-delhi-2025-w-p-c-2098-2019-dlhc010128372019-1-2025-08-25",
+   "hc-delhi-2025-w-p-c-3545-2025-dlhc010148412025-1-2025-03-27",
+   "hc-delhi-2025-w-p-c-3667-2025-dlhc011121642024-1-2025-03-27",
+   "hc-delhi-2025-w-p-c-5765-2023-dlhc010165592023-1-2025-03-19",
+   "hc-delhi-2025-w-p-c-7564-2021-dlhc010230902021-1-2025-05-30",
+   "hc-delhi-2025-w-p-c-8006-2019-dlhc010307362019-1-2025-08-25",
+   "hc-delhi-2025-w-p-c-840-2017-dlhc013422562016-1-2025-10-10",
+   "hc-delhi-2026-w-p-c-12769-2024-dlhc010601992024-1-2026-02-23",
+   "hc-delhi-2026-w-p-c-16100-2024-dlhc010818942024-1-2026-01-08",
+   "hc-delhi-2026-w-p-c-254-2026-dlhc011083512025-1-2026-01-09",
+   "hc-delhi-2026-w-p-c-384-2026-dlhc010005002026-1-2026-01-13",
+   "hc-delhi-2026-w-p-c-4005-2026-dlhc010121892026-1-2026-04-27",
+   "hc-delhi-2026-w-p-c-5992-2026-dlhc010190732026-1-2026-05-05"
+  ],
+  "layout": "HF_CANONICAL_V1",
+  "manifest_additions": {
+   "data/manifest_additions/v3a_2026-12-07_manifest.csv": "1f6a27993aa24c0bbe06f08a12ae3beeab29c8e4072e1aad5bf71a8ff17b21b6",
+   "data/manifest_additions/v3a_2026-12-07_raw_manifest.csv": "98b8c1e61660c702dd97fa31a31b84dae86b2c7c6142b46b1dc0d3f747cd7140"
+  },
+  "manifests": {
+   "data/manifest.csv": "59e38ab2ba314f2297d8646a54f283e78c1394ca8c10226031ac789f153620da",
+   "data/raw_manifest.csv": "6a76e7a3b13b48b4b6963248983138aa62522389c6e70d6026ddad5a0eb3f270"
+  },
+  "pin_record": {
+   "branch": "stream-a-mkr2",
+   "decided_by": "owner",
+   "decided_on": "2026-12-07",
+   "decision_text": "MKR-2 construction from pinned HF revision 2a9eeef4 (Mimamsa V3.0 Engineering Continuation Directive)",
+   "excluded": "the 18 additions-only documents of earlier additions files (left undecided at the MKR-1 pin): not selected and their additions file is not pinned",
+   "not": "not production approval, legal authority promotion, acceptance, merge permission or production activation",
+   "population_ref": "legal_knowledge/audit_work/V3-STREAM-A/P2/mkr2/DRY_RUN_POPULATION_2a9eeef4.json (read_additions; 5,502 canonical, 4,408 eligible by the v1-path rule; the 1,069 route B copies are v7 candidates held under SG-1 by that rule and become servable only through C16 eligibility)",
+   "record_kind": "owner_revision_pin",
+   "repo": "hariomahlawat/mimamsa-corpus",
+   "revision": "2a9eeef413b85f845af8b34748a2db59d4754906",
+   "revision_status": "pinned_by_owner",
+   "scope": "second candidate release (MKR-2, development signing): MKR-1's 4,314 canonical documents (base manifests unchanged from f8a46dfa) plus the 1,157 documents of data/manifest_additions/v3a_2026-12-07 (88 route A; 1,069 route B served only through their eligible admissions in producer generation CG-20261206-streama-c14-e4732b81, whose receipts are read from the receipts transport archive)"
+  },
+  "reconcile_inputs": {
+   "prefixes": [
+    "data/manifest_additions/",
+    "data/meta/",
+    "data/text/"
+   ],
+   "purpose": "inputs of the S2 public-inventory reconcile (tools/legal_audit/miml_public_reconcile.py): every top-level data/text/<doc>.txt, data/meta/<doc>.json and admission manifest at the canonical revision; never part of the release selection or bundle"
+  },
+  "repo": "hariomahlawat/mimamsa-corpus",
+  "research": [
+   {
+    "as": "abbreviations",
+    "path": "legal_knowledge/reference_data/abbreviations/v1.0/army_abbreviations_versioned_union_v1.0.json"
+   }
+  ],
+  "revision": "2a9eeef413b85f845af8b34748a2db59d4754906",
+  "selection_basis": "doc_ids of app/kbuild/specs/cq1-demo-68.doc-ids.txt"
+ },
+ "format": "mimamsa-kbuild-fetch-plan/1",
+ "name": "cq1-demo-68",
+ "record_kind": "kbuild_fetch_plan",
+ "transfer": {
+  "max_bytes_per_second": 8388608,
+  "max_workers": 2,
+  "min_free_disk_bytes": 10737418240,
+  "retries": 4,
+  "timeout_seconds": 120
+ },
+ "v7": [
+  {
+   "branch_at_receipt": "cycle15-candidates",
+   "expected_sha256": {
+    "pages.jsonl.gz": "929c58b49574f1fdfa5c4b38aab8ce5a9780a7395ea02a56c7faa479a47aac9f",
+    "portable-manifest.json": "9acbff093d2a2c497e8b87df21bac6efbab388642f2b0efc24dfeb1e7a8a80ab",
+    "records.jsonl": "f4f1e4c3e91a50e0a87185c499382c6871281093bb96378d4805fab816ea87e2",
+    "source-manifest.json": "f649b8b21d0334cd0e7d023ba377415cadaa026607b87a48eb04732f0f6c53c9"
+   },
+   "files": [
+    "records.jsonl",
+    "pages.jsonl.gz",
+    "portable-manifest.json",
+    "source-manifest.json"
+   ],
+   "name": "cycle15-v7",
+   "namespace": "legal_knowledge/candidates/cycle15/v7",
+   "receipt": {
+    "git_commit": "ba1f4c16c3a2acae8d68b0ddc0859294e5091ec8",
+    "git_ref": "origin/corpus/c14-collection-discovery-20261126",
+    "path": "legal_knowledge/audit_work/C15-CORPUS-ENGINEERING/candidate-v7-hf-receipt.json",
+    "sha256": "e9a18321bf8802572e047106ea90b17ceaed78398f6e7fc2254ea4cd34cf7c75"
+   },
+   "repo": "hariomahlawat/mimamsa-corpus",
+   "revision": "217020dbd969e14c2373697f4094fa00557962a6"
+  }
+ ]
+}

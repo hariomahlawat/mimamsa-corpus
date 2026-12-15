@@ -1,0 +1,45 @@
+>   Failed Mimamsa.Tests.C16S4ModelReleasePackTests.AnIncompatibleModelKeyedPackRefusesTheWholeRelease(id: "component_declares_other_model", condition: "component") [950 ms]
+>   Error Message:
+     Assert.StartsWith() Failure: String start does not match
+>   Failed Mimamsa.Tests.C16S4ModelReleasePackTests.AnIncompatibleModelKeyedPackRefusesTheWholeRelease(id: "keys_built_by_other_model_relabelled", condition: "keys") [293 ms]
+>   Error Message:
+     keys_built_by_other_model_relabelled: staged (vectors for [])
+>   Failed Mimamsa.Tests.C16S4ModelReleasePackTests.AnIncompatibleModelKeyedPackRefusesTheWholeRelease(id: "second_pack_other_max_tokens", condition: "embedding") [351 ms]
+>   Error Message:
+     second_pack_other_max_tokens: staged (vectors for [R13-syn-fixture-20261125-00000002,R13-syn-fixture-20261125-00000002])
+>   Failed Mimamsa.Tests.C16S4ModelReleasePackTests.AnIncompatibleModelKeyedPackRefusesTheWholeRelease(id: "params_dimension_differs_from_model", condition: "dimension") [260 ms]
+>   Error Message:
+     Assert.StartsWith() Failure: String start does not match
+>   Failed Mimamsa.Tests.C16S4ModelReleasePackTests.AnIncompatibleModelKeyedPackRefusesTheWholeRelease(id: "files_named_for_other_model", condition: "file_name") [332 ms]
+>   Error Message:
+     files_named_for_other_model: staged (vectors for [R13-syn-fixture-20261125-00000002])
+>   Failed Mimamsa.Tests.C16S4ModelReleasePackTests.AnIncompatibleModelKeyedPackRefusesTheWholeRelease(id: "pack_header_dimension_differs_from_params", condition: "dimension") [255 ms]
+>   Error Message:
+     Assert.StartsWith() Failure: String start does not match
+>   Failed Mimamsa.Tests.C16S4ModelReleasePackTests.AnIncompatibleModelKeyedPackRefusesTheWholeRelease(id: "pack_built_without_locally_excluded_copies", condition: "generation") [293 ms]
+>   Error Message:
+     pack_built_without_locally_excluded_copies: staged (vectors for [])
+>   Failed Mimamsa.Tests.C16S4ModelReleasePackTests.AnIncompatibleModelKeyedPackRefusesTheWholeRelease(id: "second_pack_other_query_prefix", condition: "embedding") [336 ms]
+>   Error Message:
+     second_pack_other_query_prefix: staged (vectors for [R13-syn-fixture-20261125-00000002,R13-syn-fixture-20261125-00000002])
+>   Failed Mimamsa.Tests.C16S4ModelReleasePackTests.AnIncompatibleModelKeyedPackRefusesTheWholeRelease(id: "params_name_other_model", condition: "params") [264 ms]
+>   Error Message:
+     params_name_other_model: staged (vectors for [])
+>   Failed Mimamsa.Tests.C16S4ModelReleasePackTests.AnIncompatibleModelKeyedPackRefusesTheWholeRelease(id: "params_pooling_cls", condition: "embedding") [268 ms]
+>   Error Message:
+     Assert.StartsWith() Failure: String start does not match
+>   Failed Mimamsa.Tests.C16S4ModelReleasePackTests.AnIncompatibleModelKeyedPackRefusesTheWholeRelease(id: "params_not_normalised", condition: "embedding") [228 ms]
+>   Error Message:
+     Assert.StartsWith() Failure: String start does not match
+>   Failed Mimamsa.Tests.C16S4ModelReleasePackTests.AValidReleaseStillStagesIncludingOnASiteWithALocalWithdrawal(withdraw: False) [305 ms]
+>   Error Message:
+     Assert.Equal() Failure: Collections differ
+>   Failed Mimamsa.Tests.C16S4ModelReleasePackTests.AValidReleaseStillStagesIncludingOnASiteWithALocalWithdrawal(withdraw: True) [348 ms]
+>   Error Message:
+     Assert.Equal() Failure: Collections differ
+>   Passed Mimamsa.Tests.C16S4ModelReleasePackTests.APackForAGenerationNotInstalledHereIsStillStagedButNotUsed [274 ms]
+  
+> Total tests: 14
+>      Passed: 1
+>      Failed: 13
+   Total time: 5.8912 Seconds

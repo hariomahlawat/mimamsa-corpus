@@ -1,0 +1,8 @@
+# MKR1-GRAPH-01: the server-side exception from the failed full-scale run 3 (web log, first 600 chars, redacted)
+2026-12-06T11:45:21.3551760+05:30fail: Microsoft.AspNetCore.Server.Kestrel[13] Connection id "0HNQJBS9MVH0J", Request id "0HNQJBS9MVH0J:0000013E": An unhandled exception was thrown by the application. Npgsql.NpgsqlException (0x80004005): Exception while reading from stream  ---> System.TimeoutException: Timeout during reading attempt    at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)    at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`
+
+Application frames of the same exception (from the full log line, paths reduced to <REPO>):
+  at Mimamsa.Core.Graph.GraphStore.StatsUncachedAsync ... Group(...)   <REPO>\app\b1\src\Mimamsa.Core\Graph\GraphStore.cs:line 277
+  at Mimamsa.Core.Graph.GraphStore.StatsAsync(String gen, String[] hidden)   <REPO>\app\b1\src\Mimamsa.Core\Graph\GraphStore.cs:line 262
+  at Mimamsa.Web.Api ... MapGraph ... /api/graph/stats   <REPO>\app\b1\src\Mimamsa.Web\Api.Graph.cs:line 50
+Client side: S3AcceptanceJourney.cs:158 (CaptureBaseline) read a null JSON body; journey failed after 14 min 16 s.

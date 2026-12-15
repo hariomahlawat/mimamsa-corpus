@@ -1,0 +1,709 @@
+{
+ "note": "Research candidates from an AI reading of held judgments. Evidence locators verified by program; legal_validation NONE. Not for production use.",
+ "family": "F06",
+ "title": "Summary court-martial: immediacy, reference, conduct and review",
+ "legal_validation": "NONE",
+ "anchors_read": [
+  "sc-2016-union-of-india-ors-2016insc495",
+  "sc-1991-ex-havildar-rat-an-singh-1991insc300",
+  "sc-1987-ranjit-thakur-1987insc285",
+  "sc-2019-randhir-singh-2019insc729",
+  "sc-2018-jaswant-singh-2018insc1182",
+  "sc-2015-union-of-india-anr-2015insc2",
+  "hc-delhi-2020-w-p-c-4781-2012-dlhc011245922012-1-2020-01-28",
+  "hc-delhi-2015-w-p-c-350-2010-dlhc010077432010-1-2015-09-14",
+  "hc-ph-2022-lpa-349-2018-phhc011206032018-1-2022-11-24",
+  "hc-delhi-2025-w-p-c-3127-2018-dlhc010888812018-1-2025-02-06",
+  "sc-2003-union-of-india-and-ors-2003insc254",
+  "sc-2001-union-of-india-and-ors-2001insc492",
+  "hc-delhi-2025-w-p-c-10384-2024-dlhc010445722024-1-2025-11-11",
+  "sc-2012-chandra-kumar-chopra-2012insc231",
+  "sc-2011-union-of-india-ors-2011insc672",
+  "hc-delhi-2025-w-p-c-154-2015-dlhc012717212014-1-2025-10-15",
+  "hc-delhi-2022-w-p-c-3169-2022-dlhc010078522022-1-2022-02-21"
+ ],
+ "propositions": [
+  {
+   "pid": "F06-P01",
+   "doc_id": "sc-2016-union-of-india-ors-2016insc495",
+   "court": "SC",
+   "year": 2016,
+   "line": 1508,
+   "quote": "has thus given drastic power to one single individual, namely, the CO",
+   "proposition": "The SCM provisions give drastic power to a single individual, the commanding officer, who alone constitutes the court.",
+   "provisions": [
+    "AA:s.116",
+    "AA:s.120"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F06-P02",
+   "doc_id": "sc-2016-union-of-india-ors-2016insc495",
+   "court": "SC",
+   "year": 2016,
+   "line": 1561,
+   "quote": "absolutely imperative that immediate action is called for. The satisfaction",
+   "proposition": "The SCM power must be exercised rarely and only when immediate action is absolutely imperative, and that satisfaction must be recorded in writing or be evident from the record.",
+   "provisions": [
+    "AA:s.120(2)",
+    "AA:s.116"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "Before ordering an SCM, record why immediate action is needed (requirement applies from 5 July 2016 per the later review order)."
+  },
+  {
+   "pid": "F06-P03",
+   "doc_id": "sc-2016-union-of-india-ors-2016insc495",
+   "court": "SC",
+   "year": 2016,
+   "line": 1612,
+   "quote": "restriction applies in cases other than Sections 34, 37, and 69 oftheAct",
+   "proposition": "The section 120(2) requirement of reference to the superior authority applies only to offences under sections 34, 37 and 69 and offences against the officer holding the court.",
+   "provisions": [
+    "AA:s.120(2)",
+    "AR:r.22(3)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F06-P04",
+   "doc_id": "sc-2016-union-of-india-ors-2016insc495",
+   "court": "SC",
+   "year": 2016,
+   "line": 1623,
+   "quote": "Sections 34,37 and 69 of the Act could betried by an SCM is not correct.",
+   "proposition": "An SCM may try offences other than those under sections 34, 37 and 69; the Delhi High Court's statement to the contrary was incorrect.",
+   "provisions": [
+    "AA:s.120(1)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F06-P05",
+   "doc_id": "sc-2016-union-of-india-ors-2016insc495",
+   "court": "SC",
+   "year": 2016,
+   "line": 1628,
+   "quote": "exercise of drastic power conferred upon a CO and must be scrupulously",
+   "proposition": "The reference requirement in section 120(2) and the proviso to rule 22(3) is a check on the CO's drastic power that must be scrupulously observed, and any deviation must be justified on record.",
+   "provisions": [
+    "AA:s.120(2)",
+    "AR:r.22(3)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "For section 34, 37 or 69 offences or offences against yourself, refer to the DCM-convening officer unless a grave reason for immediate action is recorded."
+  },
+  {
+   "pid": "F06-P06",
+   "doc_id": "sc-2016-union-of-india-ors-2016insc495",
+   "court": "SC",
+   "year": 2016,
+   "line": 1717,
+   "quote": "such attached Unit is competent to convene, constitute and complete",
+   "proposition": "If section 120(2) is otherwise satisfied, the CO of the unit to which the accused is attached is competent to hold the SCM.",
+   "provisions": [
+    "AA:s.116",
+    "AA:s.120"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F06-P07",
+   "doc_id": "sc-2016-union-of-india-ors-2016insc495",
+   "court": "SC",
+   "year": 2016,
+   "line": 1887,
+   "quote": "an exception and it is imperative that a case must be made out for",
+   "proposition": "An SCM is an exception: a case for immediacy of action must be made out, and the decision must be supported by well-articulated reasons or a record that justifies it.",
+   "provisions": [
+    "AA:s.116",
+    "AA:s.120"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "Write down the reasons for choosing an SCM over reference or a higher court-martial."
+  },
+  {
+   "pid": "F06-P08",
+   "doc_id": "sc-1991-ex-havildar-rat-an-singh-1991insc300",
+   "court": "SC",
+   "year": 1991,
+   "line": 182,
+   "quote": "The position, thus, is that if the offence is covered by section 34 and",
+   "proposition": "If the offence falls under section 34 and immediate action for the specified reasons is not warranted, an SCM cannot try it without reference under section 120(2).",
+   "provisions": [
+    "AA:s.120(2)",
+    "AA:s.34"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "A section 34 offence needs reference unless a grave reason for immediate action exists."
+  },
+  {
+   "pid": "F06-P09",
+   "doc_id": "sc-1991-ex-havildar-rat-an-singh-1991insc300",
+   "court": "SC",
+   "year": 1991,
+   "line": 249,
+   "quote": "impugned trial by summary court martial and the decision thereby must be",
+   "proposition": "An SCM held in breach of section 120(2) is without jurisdiction and its decision must be set aside, though a fresh lawful trial is not barred.",
+   "provisions": [
+    "AA:s.120(2)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F06-P10",
+   "doc_id": "sc-1987-ranjit-thakur-1987insc285",
+   "court": "SC",
+   "year": 1987,
+   "line": 516,
+   "quote": "non-compliance with the mandate of section 130 with the attendant",
+   "proposition": "Failure to ask the accused whether he objects to any member of the court, as section 130 requires, renders the summary court-martial proceedings infirm in law.",
+   "provisions": [
+    "AA:s.130"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "Put the right of objection to the accused at the start of the trial and record the answer."
+  },
+  {
+   "pid": "F06-P11",
+   "doc_id": "sc-1987-ranjit-thakur-1987insc285",
+   "court": "SC",
+   "year": 1987,
+   "line": 523,
+   "quote": "bias is whether a reasonable person, in possession of relevant informa-",
+   "proposition": "The test of bias is whether a reasonable person with the relevant information would think bias likely; the participation of an officer with prior hostile involvement vitiates the trial.",
+   "provisions": [
+    "AA:s.130"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "An officer personally involved in the dispute should not hold or sit on the court."
+  },
+  {
+   "pid": "F06-P12",
+   "doc_id": "sc-1987-ranjit-thakur-1987insc285",
+   "court": "SC",
+   "year": 1987,
+   "line": 737,
+   "quote": "In the present case lhe punishment is so strikingly disproportion-",
+   "proposition": "A court-martial sentence so strikingly disproportionate to the offence calls for judicial interference.",
+   "provisions": [
+    "AA:s.71"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F06-P13",
+   "doc_id": "sc-2019-randhir-singh-2019insc729",
+   "court": "SC",
+   "year": 2019,
+   "line": 438,
+   "quote": "been enunciated is that the power to order an SCM is a drastic power",
+   "proposition": "Whatever the prospective reach of the reasons requirement, the principle stands that the drastic SCM power may be used only where immediate action is absolutely imperative.",
+   "provisions": [
+    "AA:s.120(2)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F06-P14",
+   "doc_id": "sc-2019-randhir-singh-2019insc729",
+   "court": "SC",
+   "year": 2019,
+   "line": 443,
+   "quote": "2007, the SCM took place on 22 May 2008. The convening of an SCM",
+   "proposition": "An SCM held about nine months after the incident, with no immediacy, was contrary to law.",
+   "provisions": [
+    "AA:s.120(2)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "Long delay before an SCM undermines any claim of immediacy."
+  },
+  {
+   "pid": "F06-P15",
+   "doc_id": "sc-2018-jaswant-singh-2018insc1182",
+   "court": "SC",
+   "year": 2018,
+   "line": 219,
+   "quote": "whether a legal adviser or any other person. The expression ‘may’ must",
+   "proposition": "Under Army Rule 129 an accused at an SCM is entitled, at his option, to be assisted by a legal adviser or other person.",
+   "provisions": [
+    "AR:r.129"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "Do not refuse an accused's request for a lawyer or friend at an SCM."
+  },
+  {
+   "pid": "F06-P16",
+   "doc_id": "sc-2018-jaswant-singh-2018insc1182",
+   "court": "SC",
+   "year": 2018,
+   "line": 239,
+   "quote": "Officer was evidently in error in declining the assistance of a lawyer on",
+   "proposition": "Refusing the accused a lawyer at an SCM was an error that, on the facts, caused evident prejudice and vitiated the trial.",
+   "provisions": [
+    "AR:r.129"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F06-P17",
+   "doc_id": "sc-2015-union-of-india-anr-2015insc2",
+   "court": "SC",
+   "year": 2015,
+   "line": 1362,
+   "quote": "technical ground - which Section 162 expressly prohibits - that",
+   "proposition": "A reviewing authority may not set aside SCM proceedings on a merely technical ground (there, that a 'not guilty' plea should have been recorded under rule 116(4)); section 162 permits interference only on the merits.",
+   "provisions": [
+    "AA:s.162",
+    "AR:r.116(4)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F06-P18",
+   "doc_id": "sc-2015-union-of-india-anr-2015insc2",
+   "court": "SC",
+   "year": 2015,
+   "line": 426,
+   "quote": "Rule 133 no doubt mentions this officer, but his role is restricted",
+   "proposition": "Under rule 133 the Deputy Judge-Advocate General only forwards SCM proceedings to the reviewing officer; he cannot himself effectively review them.",
+   "provisions": [
+    "AR:r.133",
+    "AA:s.162"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F06-P19",
+   "doc_id": "hc-delhi-2015-w-p-c-350-2010-dlhc010077432010-1-2015-09-14",
+   "court": "HC-Delhi",
+   "year": 2015,
+   "line": 513,
+   "quote": "In the present case, the Commanding Officer was competent to try by",
+   "proposition": "For an offence outside the section 120(2) list, the CO could hold an SCM without reference, and an 11-month gap did not invalidate it.",
+   "provisions": [
+    "AA:s.120(2)",
+    "AR:r.22(3)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F06-P20",
+   "doc_id": "hc-delhi-2015-w-p-c-350-2010-dlhc010077432010-1-2015-09-14",
+   "court": "HC-Delhi",
+   "year": 2015,
+   "line": 527,
+   "quote": "the proceedings of the court martial if no prejudice has been caused to the",
+   "proposition": "A breach of the rules does not invalidate court-martial proceedings where no prejudice is caused to the accused.",
+   "provisions": [
+    "AA:s.120"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F06-P21",
+   "doc_id": "hc-delhi-2020-w-p-c-4781-2012-dlhc011245922012-1-2020-01-28",
+   "court": "HC-Delhi",
+   "year": 2020,
+   "line": 474,
+   "quote": "Vishav Priya Singh (supra) is categorical in this regard. It is significant that",
+   "proposition": "An SCM by the CO of the unit to which the accused was attached is valid where the offence was committed in that unit and against its CO.",
+   "provisions": [
+    "AA:s.116",
+    "AA:s.120"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F06-P22",
+   "doc_id": "hc-delhi-2025-w-p-c-3127-2018-dlhc010888812018-1-2025-02-06",
+   "court": "HC-Delhi",
+   "year": 2025,
+   "line": 1227,
+   "quote": "be convened when there is a requirement of an ‘immediate action’ and",
+   "proposition": "A Summary Security Force Court under the BSF Act may be convened only when immediate action is required and after reasons justifying it are recorded.",
+   "provisions": [],
+   "passage_is": "HOLDING",
+   "force_and_statute": "BSF Act 1968",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F06-P23",
+   "doc_id": "hc-ph-2022-lpa-349-2018-phhc011206032018-1-2022-11-24",
+   "court": "HC-Punjab and Haryana",
+   "year": 2022,
+   "line": 542,
+   "quote": "that a summary court martial is only to be done in extreme cases. The",
+   "proposition": "A summary court-martial (under the Sashastra Seema Bal Act) is to be used only in extreme cases, and a dismissal without real urgency is unsustainable.",
+   "provisions": [],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Sashastra Seema Bal Act 2007",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F06-P24",
+   "doc_id": "sc-2003-union-of-india-and-ors-2003insc254",
+   "court": "SC",
+   "year": 2003,
+   "line": 1216,
+   "quote": "provision, the consequences will be the same. We, therefore, hold that non-",
+   "proposition": "Non-compliance with the mandatory objection procedure in section 102 of the Navy Act vitiates the court-martial, just as non-compliance with section 130 of the Army Act does.",
+   "provisions": [
+    "NA:s.102",
+    "AA:s.130"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Navy Act 1957",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F06-P25",
+   "doc_id": "sc-2001-union-of-india-and-ors-2001insc492",
+   "court": "SC",
+   "year": 2001,
+   "line": 508,
+   "quote": "observations are not to be taken to mean that a Court can, while exercising",
+   "proposition": "Ranjit Thakur's proportionality observations do not let courts interfere with a sentence merely because they think it disproportionate; only extreme, perverse cases qualify.",
+   "provisions": [
+    "AA:s.71"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  }
+ ],
+ "treatments": [
+  {
+   "tid": "F06-T01",
+   "from_pid": "F06-P02",
+   "to_case": "Ex. LN Vishav Priya Singh v. Union of India (Delhi High Court, 2008)",
+   "type": "FOLLOWS",
+   "doc_id": "sc-2016-union-of-india-ors-2016insc495",
+   "line": 1559,
+   "quote": "20. The High Court of Delhi was therefore completely correct in",
+   "bench_strength_from": 2,
+   "bench_strength_to": 2,
+   "note": "Supreme Court approves the Delhi High Court's view that the SCM power is to be used rarely and with recorded satisfaction.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "The Supreme Court says in its own reasoning that the Delhi High Court was completely correct; this is an affirmation on appeal, and the reasons limb is prospective only per the 2017 review clarification.",
+    "lines_read": "sc-2016-union-of-india-ors-2016insc495: 1-40, 1520-1650, 1860-1915"
+   }
+  },
+  {
+   "tid": "F06-T02",
+   "from_pid": "F06-P04",
+   "to_case": "Ex. LN Vishav Priya Singh v. Union of India (Delhi High Court, 2008)",
+   "type": "DISAPPROVES",
+   "doc_id": "sc-2016-union-of-india-ors-2016insc495",
+   "line": 1620,
+   "quote": "accept the submission that the sentence appearing in Paragraph No.20",
+   "bench_strength_from": 2,
+   "bench_strength_to": 2,
+   "note": "Rejects the Delhi High Court's statement that only sections 34, 37 and 69 offences can be tried by SCM.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Para 22 holds the High Court's statement that only ss.34, 37, 69 offences can be tried by SCM to be incorrect.",
+    "lines_read": "sc-2016-union-of-india-ors-2016insc495: 1569-1640"
+   }
+  },
+  {
+   "tid": "F06-T03",
+   "from_pid": "F06-P13",
+   "to_pid": "F06-P07",
+   "type": "FOLLOWS",
+   "doc_id": "sc-2019-randhir-singh-2019insc729",
+   "line": 437,
+   "quote": "from 5 July 2016. However, the fundamental principle of law which has",
+   "bench_strength_from": 2,
+   "bench_strength_to": 2,
+   "note": "Randhir Singh treats Vishav Priya's 'drastic power, immediate action' principle as applying even though the reasons requirement is prospective; it calls Vishav Priya a three-judge bench (line 368) but the held header lists two judges.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Randhir treats the immediacy principle as surviving the prospective reasons requirement; it wrongly calls Vishav Priya a three-judge bench (header shows two).",
+    "lines_read": "sc-2019-randhir-singh-2019insc729: 340-480, 95-166; sc-2016-union-of-india-ors-2016insc495: 1860-1890"
+   }
+  },
+  {
+   "tid": "F06-T04",
+   "from_pid": "F06-P14",
+   "to_pid": "F06-P02",
+   "type": "QUALIFIES",
+   "doc_id": "sc-2019-randhir-singh-2019insc729",
+   "line": 436,
+   "quote": "recording reasons for convening a Summary Court Martial shall apply",
+   "bench_strength_from": 2,
+   "bench_strength_to": 2,
+   "note": "Records the review clarification of 16 Feb 2017: the recording-reasons requirement of paras 20 and 33 applies from 5 July 2016.",
+   "type_as_extracted": "EXPLAINS",
+   "ai_examination": {
+    "decision": "WRONG_TYPE",
+    "explanation": "Lines 425-437 recite the review clarification that the recording-reasons limb applies from 5 July 2016, which qualifies P02's reasons limb; the from-proposition should be P13, not P14.",
+    "lines_read": "sc-2019-randhir-singh-2019insc729: 340-480"
+   },
+   "needs_legal_review": true
+  },
+  {
+   "tid": "F06-T07",
+   "from_pid": "F06-P21",
+   "to_pid": "F06-P06",
+   "type": "APPLIES",
+   "doc_id": "hc-delhi-2020-w-p-c-4781-2012-dlhc011245922012-1-2020-01-28",
+   "line": 474,
+   "quote": "Vishav Priya Singh (supra) is categorical in this regard. It is significant that",
+   "bench_strength_from": 2,
+   "bench_strength_to": 2,
+   "note": "Delhi HC applies Vishav Priya's attached-unit holding.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "The Delhi court quotes para 33 of Vishav Priya and applies it to an offence against the CO of the attached unit.",
+    "lines_read": "hc-delhi-2020-w-p-c-4781-2012-dlhc011245922012-1-2020-01-28: 430-540; sc-2016-union-of-india-ors-2016insc495: 1690-1740"
+   }
+  },
+  {
+   "tid": "F06-T09",
+   "from_pid": "F06-P24",
+   "to_pid": "F06-P10",
+   "type": "APPLIES",
+   "doc_id": "sc-2003-union-of-india-and-ors-2003insc254",
+   "line": 1210,
+   "quote": "application of the principles laid down by this Court in the aforesaid decisions.",
+   "bench_strength_from": 2,
+   "bench_strength_to": 2,
+   "note": "Ranjit Thakur's section 130 reasoning extended to the differently worded section 102 of the Navy Act.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "The court expressly extends Ranjit Thakur's s.130 reasoning to Navy Act s.102, noting it is differently worded but mandatory.",
+    "lines_read": "sc-2003-union-of-india-and-ors-2003insc254: 1130-1250"
+   }
+  },
+  {
+   "tid": "F06-T10",
+   "from_pid": "F06-P25",
+   "to_pid": "F06-P12",
+   "type": "LIMITED_TO_FACTS",
+   "doc_id": "sc-2001-union-of-india-and-ors-2001insc492",
+   "line": 504,
+   "quote": "declared unfit for any future civil employment. It was on such gross facts that",
+   "bench_strength_from": 2,
+   "bench_strength_to": 2,
+   "note": "Ranjit Thakur's disproportionality finding confined to its gross facts; the general power of review survives only for extreme cases.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "R.K. Sharma says it was on such gross facts that Ranjit Thakur found the sentence strikingly disproportionate.",
+    "lines_read": "sc-2001-union-of-india-and-ors-2001insc492: 440-520; sc-1987-ranjit-thakur-1987insc285: 690-760"
+   }
+  },
+  {
+   "tid": "F06-T11",
+   "from_pid": "F06-P16",
+   "to_case": "Major G.S. Sodhi v. Union of India (1991) 2 SCC 382",
+   "type": "DISTINGUISHES",
+   "doc_id": "sc-2018-jaswant-singh-2018insc1182",
+   "line": 250,
+   "quote": "of a General Court Martial. The circumstances of the case have been",
+   "bench_strength_from": 2,
+   "bench_strength_to": null,
+   "note": "G.S. Sodhi (no prejudice from lack of counsel) distinguished as a GCM case on different circumstances.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Jaswant Singh distinguishes Sodhi as a GCM case with a different factual basis and finds evident prejudice at the SCM.",
+    "lines_read": "sc-2018-jaswant-singh-2018insc1182: 190-430"
+   }
+  },
+  {
+   "tid": "F06-T12",
+   "from_pid": "F06-P20",
+   "to_case": "Major G.S. Sodhi v. Union of India (1991) 2 SCC 382",
+   "type": "FOLLOWS",
+   "doc_id": "hc-delhi-2015-w-p-c-350-2010-dlhc010077432010-1-2015-09-14",
+   "line": 529,
+   "quote": "accused as held in Major G.S. Sodhi v. Union of India (1991) 2 SCC 382.",
+   "bench_strength_from": 2,
+   "bench_strength_to": null,
+   "note": "Delhi HC applies the G.S. Sodhi no-prejudice principle to an SCM procedural breach.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Paragraph 21 relies on Sodhi's no-prejudice principle and concludes in the court's own opinion the SCM was valid; wording is cursory, and Jaswant Singh later confines Sodhi.",
+    "lines_read": "hc-delhi-2015-w-p-c-350-2010-dlhc010077432010-1-2015-09-14: 470-560"
+   }
+  }
+ ],
+ "amendments": [
+  {
+   "provision": "AA:s.162",
+   "change": "'the Chief of the Army Staff' substituted for 'the Commander-in-Chief' by Act 19 of 1955; the merits-not-technical-grounds limit is unchanged.",
+   "effective": null,
+   "evidence": {
+    "section_file": "act-army-1950/s162.json",
+    "line": null,
+    "quote": "Subs. by Act 19 of 1955, s. 2 and the Schedule, for \"the Commander-in-Chief \"."
+   },
+   "propositions_affected": [
+    "F06-P17",
+    "F06-P18"
+   ],
+   "effect": "UNAFFECTED"
+  },
+  {
+   "provision": "AA:s.120 (Note 5 in the Manual)",
+   "change": "Note 5 below section 120 in the Manual of Military Law, which suggested limits on attaching an accused to another unit for SCM, was deleted with effect from 28.08.2001.",
+   "effective": "2001-08-28",
+   "evidence": {
+    "doc_id": "sc-2016-union-of-india-ors-2016insc495",
+    "line": 1877,
+    "quote": "Note stood deleted on and with effect from 28.08.2001."
+   },
+   "propositions_affected": [
+    "F06-P06",
+    "F06-P21"
+   ],
+   "effect": "UNAFFECTED"
+  },
+  {
+   "provision": "AA:s.120(2)",
+   "change": "No amendment is recorded in the held section file; the reference requirement is in force in the same words the cases apply.",
+   "effective": null,
+   "evidence": {
+    "section_file": "act-army-1950/s120.json",
+    "line": null,
+    "quote": "When there is no grave reason for immediate action and reference can without detriment to discipline be made"
+   },
+   "propositions_affected": [
+    "F06-P03",
+    "F06-P05",
+    "F06-P08",
+    "F06-P09",
+    "F06-P14"
+   ],
+   "effect": "UNAFFECTED"
+  },
+  {
+   "provision": "AA:s.130(1)",
+   "change": "No amendment recorded; the held current text lists general, district and summary general courts-martial but not the summary court-martial to which Ranjit Thakur applied it.",
+   "effective": null,
+   "evidence": {
+    "section_file": "act-army-1950/s130.json",
+    "line": null,
+    "quote": "At all trials by general, district or summary general court-martial"
+   },
+   "propositions_affected": [
+    "F06-P10"
+   ],
+   "effect": "UNCLEAR"
+  }
+ ],
+ "missing": [
+  {
+   "name": "Union of India v. Vishav Priya Singh, review order dated 16.02.2017 (RP 3927/2016)",
+   "cited_in": "sc-2019-randhir-singh-2019insc729",
+   "why_needed": "Makes the reasons requirement prospective from 05.07.2016; held only as quoted in Randhir Singh and Delhi HC 2025."
+  },
+  {
+   "name": "Ex. LN Vishav Priya Singh v. Union of India, Delhi High Court 2008 (147 (2008) DLT 202)",
+   "cited_in": "sc-2016-union-of-india-ors-2016insc495",
+   "why_needed": "The High Court judgment the Supreme Court partly approved and partly corrected."
+  },
+  {
+   "name": "Union of India v. Dinesh Prasad (2012) 12 SCC 63",
+   "cited_in": "hc-delhi-2015-w-p-c-350-2010-dlhc010077432010-1-2015-09-14",
+   "why_needed": "Cited for the view that no reasons need be recorded by the court-martial; bears on the reasons requirement."
+  },
+  {
+   "name": "Major G.S. Sodhi v. Union of India (1991) 2 SCC 382",
+   "cited_in": "sc-2018-jaswant-singh-2018insc1182",
+   "why_needed": "Source of the no-prejudice principle applied by Delhi HC 2015 and distinguished in Jaswant Singh."
+  },
+  {
+   "name": "Ex-Havildar K.P. Pandey v. Union of India 2003 (3) SLJ 463 (Delhi)",
+   "cited_in": "hc-delhi-2015-w-p-c-350-2010-dlhc010077432010-1-2015-09-14",
+   "why_needed": "Relied on for invalidity of a delayed SCM without reference."
+  },
+  {
+   "name": "Brijesh Kumar Singh v. Union of India, Allahabad HC WP 6840 (S/S) of 2002",
+   "cited_in": "hc-delhi-2015-w-p-c-350-2010-dlhc010077432010-1-2015-09-14",
+   "why_needed": "Relied on by Delhi HC 2015 for the view that an offence outside the section 120(2) list needs no reference."
+  }
+ ],
+ "unresolved": [
+  "Does the immediacy requirement of Vishav Priya para 33 and Randhir Singh apply to SCMs for offences outside the section 120(2) list, given para 22 says no reference restriction applies to them?",
+  "Is Randhir Singh's use of the immediacy principle for a 2008 SCM consistent with the review order making the reasons requirement prospective from 5 July 2016?",
+  "Does section 130 (objection to members) apply to a summary court-martial, given the held text names only general, district and summary general courts-martial while Ranjit Thakur applied it to an SCM?",
+  "Was Vishav Priya Singh decided by two judges (held header) or three (as Randhir Singh and P&H 2022 describe it)?",
+  "Is non-compliance with Army Rule 116(4) always a 'merely technical ground' under section 162, or only on facts like Purushottam's?",
+  "Does a refusal of assistance under Army Rule 129 vitiate an SCM without shown prejudice?"
+ ],
+ "withdrawn_after_examination": [
+  {
+   "tid": "F06-T05",
+   "type_as_extracted": "FOLLOWS",
+   "from_pid": "F06-P13",
+   "to_pid": "F06-P08",
+   "to_case": null,
+   "doc_id": "sc-2019-randhir-singh-2019insc729",
+   "line": 367,
+   "decision": "WRONG_TYPE",
+   "examiner_suggested": "CITES",
+   "explanation": "Randhir only says the provisions were interpreted in Ratan Singh; it states no reading of s.120(2) and does not apply Ratan Singh's holding."
+  },
+  {
+   "tid": "F06-T06",
+   "type_as_extracted": "CONTRARY_VIEW_EARLIER_CASE_NOT_NOTICED",
+   "from_pid": "F06-P14",
+   "to_pid": "F06-P19",
+   "to_case": null,
+   "doc_id": "sc-2019-randhir-singh-2019insc729",
+   "line": 443,
+   "decision": "NOT_SUPPORTED",
+   "examiner_suggested": null,
+   "explanation": "Randhir does not cite the Delhi case and does not name the offence; the Delhi case concerned a s.47 offence outside the s.120(2) list; a direct conflict is not established and the Supreme Court prevails."
+  },
+  {
+   "tid": "F06-T08",
+   "type_as_extracted": "FOLLOWS",
+   "from_pid": "F06-P23",
+   "to_pid": "F06-P07",
+   "to_case": null,
+   "doc_id": "hc-ph-2022-lpa-349-2018-phhc011206032018-1-2022-11-24",
+   "line": 540,
+   "decision": "DIFFERENT_STATUTE_OR_FORCE",
+   "examiner_suggested": null,
+   "explanation": "This is a Sashastra Seema Bal case applying Army Act s.120 authority without analysing the SSB Act; it also misdescribes Randhir's facts and bench."
+  }
+ ]
+}

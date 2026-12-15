@@ -1,0 +1,59 @@
+{
+ "final_stage_manifest_sha256": [
+  "8ef43da0a2f7235d19ae16d76d14154e2761292b36e26d3bb7e3a211d0129b66",
+  "8ef43da0a2f7235d19ae16d76d14154e2761292b36e26d3bb7e3a211d0129b66"
+ ],
+ "stage_manifests": {
+  "S0": "EQUAL",
+  "S1": "EQUAL",
+  "S2": "EQUAL",
+  "S3": "EQUAL",
+  "S4": "EQUAL",
+  "S5": "EQUAL",
+  "S6": "EQUAL",
+  "S7": "EQUAL",
+  "S8": "EQUAL",
+  "S9": "EQUAL"
+ },
+ "signed_bundle": {
+  "files_a": 22307,
+  "files_b": 22307,
+  "differing_paths": 0,
+  "first_differences": [],
+  "SHA256SUMS": [
+   "3b43a5cbef7ef53afaee052c8f1e76e4dff5803164c7756847b046e8fad21ac9",
+   "3b43a5cbef7ef53afaee052c8f1e76e4dff5803164c7756847b046e8fad21ac9"
+  ]
+ },
+ "reference_import_equal": true,
+ "peaks_gib": {
+  "baseline": {
+   "S0": 0.023,
+   "S1": 0.2,
+   "S2": 1.419,
+   "S3": 1.419,
+   "S4": 1.419,
+   "S5": 1.419,
+   "S6": 1.835,
+   "S7": 1.835,
+   "S8": 1.835,
+   "S9": 2.309
+  },
+  "rebuild": {
+   "S0": 0.024,
+   "S1": 0.178,
+   "S2": 1.424,
+   "S3": 1.424,
+   "S4": 1.424,
+   "S5": 1.424,
+   "S6": 1.83,
+   "S7": 1.83,
+   "S8": 1.83,
+   "S9": 2.405
+  }
+ },
+ "wall_seconds": [
+  5156.3,
+  5614.9
+ ]
+}

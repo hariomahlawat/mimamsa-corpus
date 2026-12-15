@@ -1,0 +1,96 @@
+{
+ "addendum": "r1: R2-ACQ3 documented official copies added (owner decision 2026-12-10)",
+ "date": "2026-12-10",
+ "mkr2c_units_still_failing": [
+  "accelerators/text-store/text.sqlite!texts#2",
+  "text/aft-guw-1066.txt",
+  "text/aft-guw-536.txt",
+  "text/aft-guw-54.txt",
+  "text/aft-guw-570.txt",
+  "text/aft-guw-596.txt",
+  "text/aft-guw-648.txt",
+  "text/aft-guw-758.txt",
+  "text/aft-guw-783.txt",
+  "text/aft-guw-841.txt"
+ ],
+ "prediction_mkr2c_additive_only": {
+  "index_9grams_subtracted": 640,
+  "mkr2c_findings_before_by_subclass": {
+   "A1_OFFICIAL_SOURCE_AFTER_INVENTORY": 78,
+   "A2_UNDOCUMENTED_C5_OFFICIAL_COPY": 33,
+   "A3_VERIFIED_QUOTATION_WORDING_VARIANT": 3,
+   "UNDETERMINED_PARTIAL_ALIGNMENT": 1
+  },
+  "mkr2c_findings_still_failing_by_subclass_upper_bound": {
+   "A1_OFFICIAL_SOURCE_AFTER_INVENTORY": 40
+  },
+  "new_texts": 460,
+  "public_inputs": 0,
+  "residue_12gram_fps_subtracted": 678
+ },
+ "reconcile_candidate": {
+  "corpus_tree_sha256": "6c50fe77b9257060372bca6c9d14c68d197aac2443f5c3afd44ed3397da3dbeb",
+  "counts": {
+   "corpus_texts": 5481,
+   "eligible": 4763,
+   "ineligible": {
+    "access_marking": 3,
+    "c5_provenance_undocumented": 31,
+    "host_not_allow_listed": 683
+   },
+   "inventory_corpus_text_docs": 4763,
+   "inventory_rows": 7799,
+   "missing": 0,
+   "not_in_scope": 3036,
+   "obsolete": {
+    "now_ineligible": 0,
+    "superseded_version": 0,
+    "withdrawn": 0
+   },
+   "restricted": 1,
+   "restricted_in_inventory": 0,
+   "stale": 0,
+   "unresolved": {}
+  },
+  "inventory_source": "CANDIDATE_TSV",
+  "missing": [],
+  "obsolete": {
+   "now_ineligible": [],
+   "superseded_version": [],
+   "withdrawn": []
+  },
+  "provenance_register_revisions": {
+   "c5_source_copy_register": "415c85f4a2434dfbdd9e0ea0c35a3c0abbb9d64b9481c8b043c8256d145ff73b",
+   "restricted_register": "fc7ea07e62e7e41f348639973f19187540593e7b3237933758f64e865b95b2b6",
+   "sources_yaml": "d2564be50705c4d55407ea8396d6a871c3618e9c15dade472e6b545f2681b3c8"
+  },
+  "restricted_in_inventory": [],
+  "result": "PASS",
+  "stale": [],
+  "unresolved": {}
+ },
+ "refresh_candidate": {
+  "base_corpus_text_rows": 4323,
+  "base_corpus_text_rows_dropped": 10,
+  "base_corpus_text_rows_kept": 4313,
+  "base_rows": 7349,
+  "base_tsv_sha256": "cdabad60439f8499cd668d9f8ac3c61224d3ae9b0578181691e2bd63afa4d261",
+  "documented_copies_commit": "90498239",
+  "documented_copies_sha256": "644c35f99ad648e8b6503f540c50be30e829f3fb201a8b55d6f3c9f3869b3e31",
+  "documented_copy_rows": 10,
+  "dry_run": false,
+  "kept_not_in_scope_rows": 3026,
+  "new_bytes": 5761289,
+  "new_corpus_text_rows": 450,
+  "new_rows_by_host": {
+   "archive.org": 3,
+   "egazette.gov.in": 17,
+   "indiacode.gov.in": 1,
+   "indian-high-court-judgments.s3.ap-south-1.amazonaws.com": 417,
+   "indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com": 12
+  },
+  "revision": "2a9eeef413b85f845af8b34748a2db59d4754906",
+  "total_rows": 7799,
+  "tsv_sha256": "db5c43eba4c19eb5a23a29ebb0a8607cebf07e9efff36514b1c99008dde07d76"
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "admissions": 3748,
+ "by_decision": {
+  "ADMITTED_AS_PRIMARY": 682,
+  "HELD_IDENTITY_UNRESOLVED": 1,
+  "HELD_OCR_REQUIRED": 204,
+  "HELD_RELEVANCE_UNRESOLVED": 1496,
+  "final:ADMITTED_AS_PRIMARY": 1069,
+  "final:HELD_IDENTITY_UNRESOLVED": 1,
+  "final:HELD_OCR_REQUIRED": 10,
+  "final:HELD_RELEVANCE_UNRESOLVED": 442,
+  "final:REJECTED_NON_RELEVANT": 861
+ },
+ "config_sha256": "dc4592149e8baa0fdf37eec5c6cae59b1944e1af4ea4614928a7febb35de013e",
+ "corpus_generation_id": "CG-20261209-streama-c14-ae63b116",
+ "eligible": 1182,
+ "exchange_issues": [],
+ "extraction_runtime": [
+  {
+   "commit": null,
+   "config_sha256": null,
+   "name": "PyMuPDF",
+   "version": "1.26.6"
+  },
+  {
+   "commit": null,
+   "config_sha256": null,
+   "name": "MuPDF",
+   "version": "1.26.11"
+  }
+ ],
+ "g06_rule2_revisions": 113,
+ "generation_manifest_sha256": "9fea65d72228baf17513c3edf5a345de16fdcd5ec4d9a6f8aea880a5931dc231",
+ "identities": 2383,
+ "input_commit": "b0d624a70390b39983ce190f0d2471bbcc4cb234",
+ "inputs": {
+  "decorative_images": 42,
+  "decorative_images_sha256": "d506fa4d8d1382ab6a530975d899f790a46f15dec448b7e97ac4c1041cf36711",
+  "image_ocr_configuration_sha256": "b1f2d8d31526c8518b4a9f968ddcf01ba455457bf37cf349324f51d15c2df42c",
+  "image_ocr_images": 3766,
+  "image_ocr_register_sha256": "40146d257fac02c26544c6f121d6d0e0366d369429a241d88a4616c6200d5e85",
+  "native_unreadable_overlap_threshold": 0.5,
+  "page_ocr_configuration_sha256": "b1f2d8d31526c8518b4a9f968ddcf01ba455457bf37cf349324f51d15c2df42c",
+  "page_ocr_copies": 794,
+  "page_ocr_register_sha256": "e7338200a126382ba23575752a376dcf57ec714458e98095b79d021c13526782",
+  "page_rederive_config_sha256": "b596db980e70fcfd45d063da323a54798bde07e18babeae40b5bb1a932baf209",
+  "pinned_index_sha256": "cc18311b38088ac803bde196fbf7fb0377c81a778cd713cf0d1f93075d5074d8",
+  "relevance_decisions": 1698,
+  "relevance_decisions_sha256": "530100b1551c63608c242309fc22721984bc19d7080a1e204e72213bfb900a4e",
+  "restricted_register_sha256": "fc7ea07e62e7e41f348639973f19187540593e7b3237933758f64e865b95b2b6",
+  "v7_pages_sha256": "929c58b49574f1fdfa5c4b38aab8ce5a9780a7395ea02a56c7faa479a47aac9f",
+  "v7_records_sha256": "f4f1e4c3e91a50e0a87185c499382c6871281093bb96378d4805fab816ea87e2"
+ },
+ "original": {
+  "corpus_generation_id": "CG-20261206-streama-c14-e4732b81",
+  "generation_manifest_sha256": "0591ee5b58fb2b4bbb93c3f37b0866f3fd6772e3a6ad3d3f8b983328ffc7806e",
+  "hf_revision": "2a9eeef413b85f845af8b34748a2db59d4754906"
+ },
+ "pinned_repo_inputs": {
+  "binary_register": {
+   "path": "legal_knowledge/audit_work/V3-STREAM-A/P1/BINARY_REGISTER.jsonl",
+   "sha256": "998ca687966423b9b73820081b27b83fec83193f54309e5a60b2e3d99e056987"
+  },
+  "decorative_images": {
+   "path": "legal_knowledge/audit_work/V3-STREAM-A/P2/DECORATIVE_IMAGES.json",
+   "sha256": "d506fa4d8d1382ab6a530975d899f790a46f15dec448b7e97ac4c1041cf36711"
+  },
+  "image_ocr": {
+   "path": "legal_knowledge/audit_work/V3-STREAM-A/P2/IMAGE_OCR_REGISTER.jsonl",
+   "sha256": "40146d257fac02c26544c6f121d6d0e0366d369429a241d88a4616c6200d5e85"
+  },
+  "image_ocr_summary": {
+   "path": "legal_knowledge/audit_work/V3-STREAM-A/P2/IMAGE_OCR_SUMMARY.json",
+   "sha256": "2536243e6ce889887ff2f65ab414539048164883046e0081b9e37017e8effdbf"
+  },
+  "page_ocr": {
+   "path": "legal_knowledge/audit_work/V3-STREAM-A/P2/PAGE_OCR_REGISTER.jsonl",
+   "sha256": "e7338200a126382ba23575752a376dcf57ec714458e98095b79d021c13526782"
+  },
+  "page_ocr_summary": {
+   "path": "legal_knowledge/audit_work/V3-STREAM-A/P2/PAGE_OCR_SUMMARY.json",
+   "sha256": "ba110c1452336ae2d765856a765485b70ee3082cb3f0e78751eea54639c1f187"
+  },
+  "page_rederive_config": {
+   "path": "app/kbuild/config/page_rederive.json",
+   "sha256": "b596db980e70fcfd45d063da323a54798bde07e18babeae40b5bb1a932baf209"
+  },
+  "relevance_decisions": {
+   "path": "legal_knowledge/audit_work/V3-STREAM-A/P2/RELEVANCE_DECISIONS.jsonl",
+   "sha256": "530100b1551c63608c242309fc22721984bc19d7080a1e204e72213bfb900a4e"
+  },
+  "restricted_register": {
+   "path": "config/restricted_material.json",
+   "sha256": "fc7ea07e62e7e41f348639973f19187540593e7b3237933758f64e865b95b2b6"
+  }
+ },
+ "population": 2383,
+ "predecessor": {
+  "corpus_generation_id": "CG-20261207-streama-c14-95dfc4c6",
+  "generation_manifest_sha256": "e7cb8225e0e15833f1b2504ad38654f61e0471b9219ec69e5c8266f4a118a3f7",
+  "hf_revision": "78d211362c7b41e16929c8e9497c3d5a82b6eaf6"
+ },
+ "producer_commit": "b0d624a70390b39983ce190f0d2471bbcc4cb234",
+ "producer_config_sha256": "dc4592149e8baa0fdf37eec5c6cae59b1944e1af4ea4614928a7febb35de013e",
+ "pymupdf": "1.26.6",
+ "receipt_artefacts": 10141,
+ "receipt_issues": [],
+ "receipt_verification": {
+  "ASSERTED_BOUND": 3207,
+  "SITE_VERIFIED": 6821
+ },
+ "record_kind": "v3_streamA_route_b_report",
+ "runtime": {
+  "mupdf": "1.26.11",
+  "pymupdf": "1.26.6",
+  "python": "CPython 3.13.14",
+  "zlib": "1.3.1"
+ },
+ "strict_valid": true,
+ "tool_version": "1.2.1"
+}

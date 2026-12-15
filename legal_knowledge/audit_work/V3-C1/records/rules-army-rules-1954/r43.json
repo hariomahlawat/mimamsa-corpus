@@ -1,0 +1,108 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r43",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "43",
+  "number_as_printed": "43.",
+  "heading": "Appearance of prosecutor and accused.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 48,
+  "text": "When the court has satisfied itself that the\nprovisions of rules 41 and 42 have been complied with, it shall cause the accused to be brought\nbefore the court and the prosecutor, who must be a person subject to the Act, shall take his due\nplace in the court.",
+  "record_source": "compilation",
+  "text_normalised": "When the court has satisfied itself that the provisions of rules 41 and 42 have been complied with, it shall cause the accused to be brought before the court and the prosecutor, who must be a person subject to the Act, shall take his due place in the court.",
+  "clauses": [],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 73,
+  "page_end": 74,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "The duty of appointing the prosecutor devolves on the convening officer who\nordinarily selects the adjutant of the accused persons unit; but the convening officer should\nnot appoint himself to be the prosecutor.  The prosecutor cannot confirm the finding and\nsentence of a court-martial.  Se AR 74.  In trials by GCM and in complicated cases a\nprosecutor should be specially selected for his experience and knowledge of military law,\nand should be, as far as possible, relieved from ordinary military duty, so that he may be\nenabled fully to master the case.  In ordinary cases one of the officers mentioned in AR 39\n(2) may suitably be detailed to act as prosecutor.",
+      "page": 73,
+      "caption_printed": true,
+      "source_char_start": 120289,
+      "source_char_end": 120956,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "As to duties of the prosecutor, see ARs 56 and 59 and 77 and memoranda at page\n437.",
+      "page": 74,
+      "caption_printed": true,
+      "source_char_start": 120973,
+      "source_char_end": 121056,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "As to counsel, see ARs 96 to 101.",
+      "page": 74,
+      "caption_printed": true,
+      "source_char_start": 121061,
+      "source_char_end": 121094,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Procedure at Trial – Challenge and Swearing"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 120020,
+    "text_char_end": 120277,
+    "unit_char_start": 119976,
+    "unit_char_end": 121094,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

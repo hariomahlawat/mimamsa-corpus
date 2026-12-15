@@ -1,0 +1,169 @@
+{
+ "stage": "HEARING_OF_CHARGE_AND_SUMMARY_OF_EVIDENCE",
+ "units": [
+  {
+   "unit": "mml:p1:chIII:para10",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00110",
+   "sha256_16": "897eac00c824aff2"
+  },
+  {
+   "unit": "mml:p1:chIII:para11",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00112",
+   "sha256_16": "c54bb122bd8d55e1"
+  },
+  {
+   "unit": "mml:p1:chIII:para12",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00114",
+   "sha256_16": "15dcb68a138f27ed"
+  },
+  {
+   "unit": "mml:p1:chIII:para13",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00116",
+   "sha256_16": "ee84e8a90518e142"
+  },
+  {
+   "unit": "mml:p1:chIII:para14",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00119",
+   "sha256_16": "95684dba420e661c"
+  },
+  {
+   "unit": "mml:p1:chIII:para15",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00121",
+   "sha256_16": "42d76572c4d41690"
+  },
+  {
+   "unit": "mml:p1:chIII:para16",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00124",
+   "sha256_16": "b198b9789c554e47"
+  },
+  {
+   "unit": "mml:p1:chIII:para17",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00125",
+   "sha256_16": "05c96d70b5898321"
+  },
+  {
+   "unit": "mml:p1:chIII:para18",
+   "class": "MANUAL_PART_I",
+   "locator": "MML 1.doc L00127",
+   "sha256_16": "2aff1a9b843f2cb5"
+  },
+  {
+   "unit": "mml:ar:r22",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.150",
+   "sha256_16": "6914ea493e1397a1"
+  },
+  {
+   "unit": "mml:ar:r23",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.151",
+   "sha256_16": "b54cd51df3619ea0"
+  },
+  {
+   "unit": "mml:ar:r24",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.153",
+   "sha256_16": "4d5979c2f8581ff2"
+  },
+  {
+   "unit": "mml:ar:r25",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.153",
+   "sha256_16": "e3b0c44298fc1c14"
+  },
+  {
+   "unit": "mml:aa:s80",
+   "class": "MANUAL_NOTES",
+   "locator": "MML 2.pdf PDF p.63",
+   "sha256_16": "8159c4d84b4aa2c6"
+  },
+  {
+   "unit": "r.22",
+   "class": "HELD_RULE",
+   "sub_rules": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "sha256_16": "43c88a831986aff9",
+   "omitted": false
+  },
+  {
+   "unit": "r.23",
+   "class": "HELD_RULE",
+   "sub_rules": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "sha256_16": "57cd183697672404",
+   "omitted": false
+  },
+  {
+   "unit": "r.24",
+   "class": "HELD_RULE",
+   "sub_rules": [
+    "1",
+    "2"
+   ],
+   "sha256_16": "08244937334ab8b8",
+   "omitted": false
+  },
+  {
+   "unit": "r.25",
+   "class": "HELD_RULE",
+   "sub_rules": [],
+   "sha256_16": "e3b0c44298fc1c14",
+   "omitted": true
+  },
+  {
+   "unit": "india-code-notes:r.22",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "539b7b6cbe1d2ea3"
+  },
+  {
+   "unit": "india-code-notes:r.23",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "f0cde28b5219f882"
+  },
+  {
+   "unit": "india-code-notes:r.24",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "6d1bb5025795bbc9"
+  },
+  {
+   "unit": "india-code-notes:r.25",
+   "class": "HELD_EDITORIAL_NOTES",
+   "sha256_16": "9408cf14149e56a2"
+  },
+  {
+   "unit": "s.80",
+   "class": "HELD_SECTION",
+   "status": "amended",
+   "sha256_16": "7429ffc85cd456ed"
+  }
+ ],
+ "held_rules_document_sha256_16": "94b464018d4c36fd",
+ "rules_not_located": [
+  "84",
+  "172",
+  "173",
+  "174",
+  "175",
+  "176",
+  "185",
+  "187"
+ ]
+}

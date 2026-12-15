@@ -1,0 +1,86 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r91",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "91",
+  "number_as_printed": "91.",
+  "heading": "Evidence to be translated.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 98,
+  "text": "When any evidence is given in a language which any of the\nofficers composing the court, the judge- advocate, the prosecutor or the accused, or his defending\nofficer or counsel does not understand, that the evidence shall be interpreted to such officer or\ncounsel does not understand, that evidence shall be interpreted to such officer or person in a\nlanguage which he knows understand.  If an interpreter in such language has been appointed by the\nconvening officer, and duly sworn of affirmed, the evidence shall be interpreted by him.  If no such\ninterpreter has been appointed and sworn or affirmed by the court as required by rule 90.  When\ndocuments are put in for purpose of formal proof, it shall be in the discretion of the court to cause a\nmuch to be interpreted a s appears necessary.",
+  "record_source": "compilation",
+  "text_normalised": "When any evidence is given in a language which any of the officers composing the court, the judge- advocate, the prosecutor or the accused, or his defending officer or counsel does not understand, that the evidence shall be interpreted to such officer or counsel does not understand, that evidence shall be interpreted to such officer or person in a language which he knows understand. If an interpreter in such language has been appointed by the convening officer, and duly sworn of affirmed, the evidence shall be interpreted by him. If no such interpreter has been appointed and sworn or affirmed by the court as required by rule 90. When documents are put in for purpose of formal proof, it shall be in the discretion of the court to cause a much to be interpreted a s appears necessary.",
+  "clauses": [],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 136,
+  "page_end": 136,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": null,
+      "text": "As the charge–sheet and documentary evidence as to character will be in English, an\ninterpreter in the language of the accused person should be appointed in every case in\nwhich the accused does not know enough  English to understand these documents.\nWhoever interprets any evidence must be sworn or affirmed as an interpreter before doing\nso, See AR 90 and notes thereto.",
+      "page": 136,
+      "caption_printed": false,
+      "source_char_start": 238241,
+      "source_char_end": 238612,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Proceedings of General and District Court-Martial"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 237445,
+    "text_char_end": 238239,
+    "unit_char_start": 237414,
+    "unit_char_end": 238612,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

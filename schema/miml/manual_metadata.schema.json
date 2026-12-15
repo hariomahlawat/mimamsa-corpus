@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mimamsa.local/schema/miml/manual_metadata.schema.json",
+  "title": "MIML manual metadata and provenance record",
+  "description": "Metadata-only records for the Manual of Military Law (MIML) files held in the private text store. PROPOSED (roadmap C4/M1, ADR draft docs/architecture/decisions/ADR-PROPOSED-MIML-PRIVATE-TEXT-STORE.md). A record never carries manual wording: only hashes, locators, counts, named states, headings or markings of 60 characters or fewer, tool versions and references. Defaults are the most conservative named state. No value means 'current law', 'verified' or 'authenticated' unless it names a recorded owner or Legal Reviewer decision.",
+  "x-schema-version": "miml-1.0.0",
+  "type": "object",
+  "required": ["schema_version", "record_kind"],
+  "properties": {
+    "schema_version": {"const": "miml-1.0.0"},
+    "record_kind": {"enum": ["manual_work", "manual_rendition", "manual_state_event"]}
+  },
+  "allOf": [
+    {"if": {"properties": {"record_kind": {"const": "manual_work"}}}, "then": {"$ref": "#/$defs/manual_work"}},
+    {"if": {"properties": {"record_kind": {"const": "manual_rendition"}}}, "then": {"$ref": "#/$defs/manual_rendition"}},
+    {"if": {"properties": {"record_kind": {"const": "manual_state_event"}}}, "then": {"$ref": "#/$defs/manual_state_event"}}
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "short60": {"type": "string", "maxLength": 60},
+    "repo_relative_path": {
+      "type": "string",
+      "description": "Repository-relative path, optionally with a #row or #id suffix. Never a local absolute path.",
+      "pattern": "^(?![A-Za-z]:)(?![\\\\/])(?!.*\\.\\.)[^\\\\]+$"
+    },
+    "decision_ref": {
+      "description": "Identifier of a recorded owner or Legal Reviewer decision (repository-relative path or register row id). null means no decision exists.",
+      "type": ["string", "null"],
+      "minLength": 3
+    },
+    "work_id": {"enum": ["mml-work-part1", "mml-work-annotated-typeset", "mml-work-annotated-transcription", "mml-work-vol3"]},
+
+    "manual_work": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "record_kind", "work_id", "title_as_shown", "content_scope", "authority_classes"],
+      "properties": {
+        "schema_version": {"const": "miml-1.0.0"},
+        "record_kind": {"const": "manual_work"},
+        "work_id": {"$ref": "#/$defs/work_id"},
+        "title_as_shown": {"$ref": "#/$defs/short60"},
+        "content_scope": {"$ref": "#/$defs/short60"},
+        "authority_classes": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {"enum": ["MANUAL_REPRODUCED_LEGAL_TEXT", "MANUAL_COMMENTARY", "MANUAL_FORM_OR_SPECIMEN", "CUSTOM_OF_SERVICE"]}
+        },
+        "note": {"type": ["string", "null"], "maxLength": 200}
+      }
+    },
+
+    "manual_rendition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "record_kind", "rendition_id", "work_id", "filename_as_supplied", "format", "bytes", "pages", "lines",
+                   "source", "acquisition", "authority", "edition", "verification", "access", "publication", "derived", "provenance_refs"],
+      "properties": {
+        "schema_version": {"const": "miml-1.0.0"},
+        "record_kind": {"const": "manual_rendition"},
+        "rendition_id": {"type": "string", "pattern": "^mml-rend-[0-9a-f]{12}$", "description": "mml-rend- + first 12 hex of the original sha256"},
+        "work_id": {"$ref": "#/$defs/work_id"},
+        "filename_as_supplied": {"type": "string", "maxLength": 80},
+        "format": {"enum": ["PDF", "DOC"]},
+        "bytes": {"type": "integer", "minimum": 1},
+        "pages": {"type": ["integer", "null"], "minimum": 1, "description": "PDF page count from the pinned toolchain; null for DOC or when not yet extracted"},
+        "lines": {"type": ["integer", "null"], "minimum": 1, "description": "Derived line count for DOC; null for PDF or when not yet extracted"},
+
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["sha256", "manifest_path", "manifest_sha256"],
+          "properties": {
+            "sha256": {"$ref": "#/$defs/sha256"},
+            "manifest_path": {"$ref": "#/$defs/repo_relative_path"},
+            "manifest_sha256": {"$ref": "#/$defs/sha256"}
+          }
+        },
+
+        "acquisition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["source_class", "carrier_provenance", "receipt_ref", "preserved_copy", "admitted_from", "admitted_at", "admitted_by_role", "integrity_check"],
+          "properties": {
+            "source_class": {"const": "manual_user_upload"},
+            "carrier_provenance": {"const": "USER_SUPPLIED"},
+            "receipt_ref": {"$ref": "#/$defs/repo_relative_path"},
+            "preserved_copy": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["location_class", "dataset_path", "pinned_commit"],
+              "properties": {
+                "location_class": {"enum": ["HF_PRIVATE_DATASET", "NOT_PRESERVED_CENTRALLY"]},
+                "dataset_path": {"type": ["string", "null"], "maxLength": 200},
+                "pinned_commit": {"type": ["string", "null"], "pattern": "^[0-9a-f]{40}$"}
+              }
+            },
+            "admitted_from": {
+              "enum": ["NOT_YET_ADMITTED", "PINNED_DATASET_COMMIT", "LOCAL_AUTHORISED_COPY", "SYNTHETIC_TEST"],
+              "description": "Where the bytes entering the private store came from. NOT_YET_ADMITTED for metadata compiled from committed registers only."
+            },
+            "admitted_at": {"type": ["string", "null"], "format": "date-time"},
+            "admitted_by_role": {"enum": ["ADMIN", null]},
+            "integrity_check": {
+              "enum": ["NOT_CHECKED", "MANIFEST_MATCH"],
+              "description": "Byte identity against the committed manifest. A mismatch stops admission, so no record carries a mismatch state."
+            }
+          },
+          "allOf": [
+            {"if": {"properties": {"admitted_from": {"const": "NOT_YET_ADMITTED"}}},
+             "then": {"properties": {"admitted_at": {"const": null}, "admitted_by_role": {"const": null}}}},
+            {"if": {"properties": {"admitted_from": {"enum": ["PINNED_DATASET_COMMIT", "LOCAL_AUTHORISED_COPY", "SYNTHETIC_TEST"]}}},
+             "then": {"properties": {"admitted_at": {"type": "string"}, "admitted_by_role": {"const": "ADMIN"}, "integrity_check": {"const": "MANIFEST_MATCH"}}}}
+          ]
+        },
+
+        "authority": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["document_authority", "review_status", "copy_fidelity", "amendment_chain_status", "legal_review", "may_support_statement_of_law"],
+          "properties": {
+            "document_authority": {"const": "UNVERIFIED_MANUAL"},
+            "review_status": {"const": "UNVERIFIED"},
+            "copy_fidelity": {"enum": ["NOT_CHECKED", "HASH_ONLY", "PAGE_IMAGE_CHECKED"], "description": "CUSTODIAN_AUTHENTICATED is deliberately absent: only a recorded decision outside this schema version can introduce it"},
+            "amendment_chain_status": {"const": "NOT_CHECKED"},
+            "legal_review": {"const": "NONE"},
+            "may_support_statement_of_law": {"const": false}
+          }
+        },
+
+        "edition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["edition_as_shown", "edition_authentication", "decision_ref", "evidence_ref"],
+          "properties": {
+            "edition_as_shown": {"anyOf": [{"$ref": "#/$defs/short60"}, {"type": "null"}], "description": "Only what the file itself shows; null when none is shown. Never inferred."},
+            "edition_authentication": {"enum": ["NONE", "COVER_EVIDENCE_RECORDED", "CUSTODIAN_CONFIRMED"]},
+            "decision_ref": {"$ref": "#/$defs/decision_ref"},
+            "evidence_ref": {"anyOf": [{"$ref": "#/$defs/repo_relative_path"}, {"type": "null"}]}
+          },
+          "allOf": [
+            {"if": {"properties": {"edition_authentication": {"const": "NONE"}}}, "then": {"properties": {"decision_ref": {"const": null}}}},
+            {"if": {"properties": {"edition_authentication": {"enum": ["COVER_EVIDENCE_RECORDED", "CUSTODIAN_CONFIRMED"]}}}, "then": {"properties": {"decision_ref": {"type": "string"}}}}
+          ]
+        },
+
+        "verification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["authenticity_state", "decision_ref"],
+          "properties": {
+            "authenticity_state": {
+              "enum": ["UNVERIFIED", "EVIDENCE_RECORDED_NOT_AUTHENTICATED", "AUTHENTICATED_BY_RECORDED_DECISION"],
+              "description": "Whether the copy is a genuine issued edition. Distinct from byte integrity (acquisition.integrity_check). Default UNVERIFIED."
+            },
+            "decision_ref": {"$ref": "#/$defs/decision_ref"}
+          },
+          "allOf": [
+            {"if": {"properties": {"authenticity_state": {"const": "AUTHENTICATED_BY_RECORDED_DECISION"}}}, "then": {"properties": {"decision_ref": {"type": "string"}}}},
+            {"if": {"properties": {"authenticity_state": {"enum": ["UNVERIFIED", "EVIDENCE_RECORDED_NOT_AUTHENTICATED"]}}}, "then": {"properties": {"decision_ref": {"const": null}}}}
+          ]
+        },
+
+        "access": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["access_marking", "marking_observed_60", "restricted_register", "decision_ref", "evidence_ref"],
+          "properties": {
+            "access_marking": {"enum": ["NOT_YET_ASSESSED", "NO_MARKING_OBSERVED_PENDING_DECISION", "MARKING_OBSERVED_PENDING_DECISION", "OWNER_DECIDED_UNRESTRICTED", "OWNER_DECIDED_RESTRICTED"]},
+            "marking_observed_60": {"anyOf": [{"$ref": "#/$defs/short60"}, {"type": "null"}]},
+            "restricted_register": {"enum": ["NOT_DECIDED", "LISTED", "NOT_LISTED"]},
+            "decision_ref": {"$ref": "#/$defs/decision_ref"},
+            "evidence_ref": {"anyOf": [{"$ref": "#/$defs/repo_relative_path"}, {"type": "null"}]}
+          },
+          "allOf": [
+            {"if": {"properties": {"access_marking": {"enum": ["OWNER_DECIDED_UNRESTRICTED", "OWNER_DECIDED_RESTRICTED"]}}}, "then": {"properties": {"decision_ref": {"type": "string"}}}},
+            {"if": {"properties": {"restricted_register": {"enum": ["LISTED", "NOT_LISTED"]}}}, "then": {"properties": {"decision_ref": {"type": "string"}}}}
+          ]
+        },
+
+        "publication": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "decision_ref"],
+          "properties": {
+            "mode": {"enum": ["LOCATOR_ONLY", "TEXT_ADMIN", "TEXT_ALL_USERS", "WITHDRAWN"], "description": "Default LOCATOR_ONLY. Text modes need a recorded owner access decision."},
+            "decision_ref": {"$ref": "#/$defs/decision_ref"}
+          },
+          "allOf": [
+            {"if": {"properties": {"mode": {"enum": ["TEXT_ADMIN", "TEXT_ALL_USERS"]}}}, "then": {"properties": {"decision_ref": {"type": "string"}}}}
+          ]
+        },
+
+        "derived": {
+          "description": "Reproducible text rendition held in the private store; null until extracted.",
+          "anyOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["derived_sha256", "locator_format", "tool", "tool_versions", "derived_manifest_ref"],
+              "properties": {
+                "derived_sha256": {"$ref": "#/$defs/sha256"},
+                "locator_format": {"enum": ["PDF_PAGE", "DOC_LINE"]},
+                "tool": {"$ref": "#/$defs/repo_relative_path"},
+                "tool_versions": {"type": "object", "additionalProperties": {"type": ["string", "null"], "maxLength": 80}},
+                "derived_manifest_ref": {"$ref": "#/$defs/repo_relative_path"}
+              }
+            }
+          ]
+        },
+
+        "provenance_refs": {"type": "array", "items": {"$ref": "#/$defs/repo_relative_path"}}
+      }
+    },
+
+    "manual_state_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Append-only state change. A change is a new event; earlier events are never edited. There is deliberately no axis or value meaning 'current'.",
+      "required": ["schema_version", "record_kind", "event_id", "subject_id", "axis", "value", "decision_ref", "evidence_ref", "set_at", "set_by_role", "supersedes_event_id"],
+      "properties": {
+        "schema_version": {"const": "miml-1.0.0"},
+        "record_kind": {"const": "manual_state_event"},
+        "event_id": {"type": "string", "pattern": "^mml-ev-[0-9a-f]{16}$"},
+        "subject_id": {"type": "string", "pattern": "^(mml-rend-[0-9a-f]{12}|mml:[a-z0-9:._-]{1,120})$"},
+        "axis": {"enum": ["publication", "access_marking", "restricted_register", "edition_authentication", "authenticity_state", "copy_fidelity", "fidelity", "legal_review", "dependency_freshness"]},
+        "value": {"type": "string", "maxLength": 40, "not": {"pattern": "(?i)current|in_force|verified_law|authoritative"}},
+        "decision_ref": {"$ref": "#/$defs/decision_ref"},
+        "evidence_ref": {"anyOf": [{"$ref": "#/$defs/repo_relative_path"}, {"type": "null"}]},
+        "set_at": {"type": "string", "format": "date-time"},
+        "set_by_role": {"enum": ["ADMIN", "OWNER", "LEGAL_REVIEWER", "BUILD"]},
+        "supersedes_event_id": {"type": ["string", "null"], "pattern": "^mml-ev-[0-9a-f]{16}$"}
+      },
+      "allOf": [
+        {"if": {"properties": {"axis": {"enum": ["edition_authentication", "authenticity_state", "legal_review", "access_marking", "restricted_register"]}, "set_by_role": {"enum": ["ADMIN", "BUILD"]}}, "required": ["axis", "set_by_role"]},
+         "then": {"properties": {"value": {"enum": ["NONE", "UNVERIFIED", "NOT_YET_ASSESSED", "NO_MARKING_OBSERVED_PENDING_DECISION", "MARKING_OBSERVED_PENDING_DECISION", "NOT_DECIDED", "EVIDENCE_RECORDED_NOT_AUTHENTICATED"]}}}},
+        {"if": {"properties": {"set_by_role": {"enum": ["OWNER", "LEGAL_REVIEWER"]}}, "required": ["set_by_role"]},
+         "then": {"properties": {"decision_ref": {"type": "string"}}}},
+        {"if": {"properties": {"axis": {"const": "publication"}, "value": {"enum": ["TEXT_ADMIN", "TEXT_ALL_USERS"]}}, "required": ["axis", "value"]},
+         "then": {"properties": {"decision_ref": {"type": "string"}}}}
+      ]
+    }
+  }
+}

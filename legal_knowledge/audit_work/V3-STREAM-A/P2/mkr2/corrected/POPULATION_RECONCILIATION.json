@@ -1,0 +1,117 @@
+{
+ "balance": "5471 selected = 5458 served + 13 not served",
+ "build_id": "B-20261208-mkr2c-78d21136",
+ "bundled": 5459,
+ "bundled_not_selected": 0,
+ "not_served": [
+  {
+   "codes": null,
+   "doc_id": "hc-delhi-2025-arb-p-1129-2025-dlhc010522572025-1-2025-09-19",
+   "sha256": null,
+   "state": "DROPPED_AT_S2:PDF_UNOPENABLE",
+   "truncated_at_source": false
+  },
+  {
+   "codes": null,
+   "doc_id": "hc-delhi-2025-la-app-18-2016-dlhc010097512016-1-2025-09-26",
+   "sha256": null,
+   "state": "DROPPED_AT_S2:PDF_UNOPENABLE",
+   "truncated_at_source": false
+  },
+  {
+   "codes": null,
+   "doc_id": "hc-delhi-2025-la-app-316-2010-dlhc010467072010-1-2025-09-26",
+   "sha256": null,
+   "state": "DROPPED_AT_S2:PDF_UNOPENABLE",
+   "truncated_at_source": false
+  },
+  {
+   "codes": null,
+   "doc_id": "hc-delhi-2025-o-m-p-comm-151-2024-dlhc010180002024-1-2025-07-31",
+   "sha256": null,
+   "state": "DROPPED_AT_S2:PDF_UNOPENABLE",
+   "truncated_at_source": false
+  },
+  {
+   "codes": null,
+   "doc_id": "hc-delhi-2025-w-p-c-13219-2025-dlhc010623652025-1-2025-09-16",
+   "sha256": null,
+   "state": "DROPPED_AT_S2:PDF_UNOPENABLE",
+   "truncated_at_source": false
+  },
+  {
+   "codes": null,
+   "doc_id": "hc-delhi-2025-w-p-c-14312-2025-dlhc010688322025-1-2025-09-16",
+   "sha256": null,
+   "state": "DROPPED_AT_S2:PDF_UNOPENABLE",
+   "truncated_at_source": false
+  },
+  {
+   "codes": null,
+   "doc_id": "hc-delhi-2025-w-p-c-274-2023-dlhc010004012023-1-2025-09-08",
+   "sha256": null,
+   "state": "DROPPED_AT_S2:PDF_UNOPENABLE",
+   "truncated_at_source": false
+  },
+  {
+   "codes": null,
+   "doc_id": "hc-delhi-2025-w-p-c-3447-2025-dlhc010142802025-1-2025-08-07",
+   "sha256": null,
+   "state": "DROPPED_AT_S2:PDF_UNOPENABLE",
+   "truncated_at_source": false
+  },
+  {
+   "codes": null,
+   "doc_id": "hc-delhi-2025-w-p-c-3631-2022-dlhc010089442022-1-2025-08-27",
+   "sha256": null,
+   "state": "DROPPED_AT_S2:PDF_UNOPENABLE",
+   "truncated_at_source": false
+  },
+  {
+   "codes": null,
+   "doc_id": "hc-delhi-2025-w-p-c-792-2025-dlhc010019982025-1-2025-08-01",
+   "sha256": null,
+   "state": "DROPPED_AT_S2:PDF_UNOPENABLE",
+   "truncated_at_source": false
+  },
+  {
+   "codes": null,
+   "doc_id": "hc-delhi-2025-w-p-c-800-2025-dlhc010020062025-1-2025-08-01",
+   "sha256": null,
+   "state": "DROPPED_AT_S2:PDF_UNOPENABLE",
+   "truncated_at_source": false
+  },
+  {
+   "codes": null,
+   "doc_id": "hc-delhi-2026-w-p-c-9615-2026-dlhc010306612026-1-2026-08-25",
+   "sha256": null,
+   "state": "DROPPED_AT_S2:PDF_UNOPENABLE",
+   "truncated_at_source": false
+  },
+  {
+   "codes": [
+    "C16_RECEIPT_UNVERIFIABLE",
+    "C16_SUBJECT_NOT_SERVABLE"
+   ],
+   "doc_id": "hc-jkl-2025-wp-c-2914-2024-jkhc020064662024-1-2025-01-03",
+   "sha256": "cc1422f940098a9786bc21487b056439d8000a63263995f573e84502e265b544",
+   "state": "BUNDLED_C16_QUARANTINED",
+   "truncated_at_source": false
+  }
+ ],
+ "record_kind": "v3_streamA_mkr2_population_reconciliation",
+ "selected": 5471,
+ "served_by_reconciliation": 5458,
+ "served_by_site_importer": 5458,
+ "served_c16_copies": 1068,
+ "served_c16_documents": 1068,
+ "served_equal": true,
+ "served_v1_only_documents": 4390,
+ "states": {
+  "BUNDLED_C16_QUARANTINED": 1,
+  "DROPPED_AT_S2:PDF_UNOPENABLE": 12,
+  "SERVED": 5458
+ },
+ "truncated_at_source_flagged": 22,
+ "truncated_at_source_served": 22
+}

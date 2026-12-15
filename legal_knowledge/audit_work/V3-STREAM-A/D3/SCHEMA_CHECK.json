@@ -1,0 +1,27 @@
+{
+ "corpus_generation_id": "CG-20261208-streama-c14-ef6a2cc9",
+ "error_examples": [],
+ "errors": 0,
+ "extraction_runtime_tools": [
+  {
+   "commit": null,
+   "config_sha256": null,
+   "name": "PyMuPDF",
+   "version": "1.26.6"
+  },
+  {
+   "commit": null,
+   "config_sha256": null,
+   "name": "MuPDF",
+   "version": "1.26.11"
+  }
+ ],
+ "record_kind": "v3_streamA_d3_schema_check",
+ "records_checked": {
+  "corpus_admission": 3748,
+  "corpus_generation_manifest": 1,
+  "document_identity": 2383,
+  "gate_receipt_artefact": 10141
+ },
+ "valid": true
+}

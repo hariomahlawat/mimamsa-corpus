@@ -1,0 +1,79 @@
+C16 round 3 — R3-04 reproduction on the BASELINE model-staging code (ModelStaging.cs as at e7c9a7ab + the manifest:before-read hook point). Expected: the manifest-swap case FAILS (the alternate release id stages under the original signature), the two external-data cases FAIL (staged / servable); the existing RR04 cases pass.
+
+Test run for <REPO>\app\b1\tests\Mimamsa.Tests\bin\Release\net10.0\Mimamsa.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.37]   Discovering: Mimamsa.Tests
+[xUnit.net 00:00:00.54]   Discovered:  Mimamsa.Tests
+[xUnit.net 00:00:00.58]   Starting:    Mimamsa.Tests
+[xUnit.net 00:00:03.46]     Mimamsa.Tests.C16IrRr01ModelStagingRaceTests.R3_04_a_manifest_swapped_after_the_inventory_check_cannot_stage_under_the_original_signature [FAIL]
+[xUnit.net 00:00:03.46]       Assert.False() Failure
+[xUnit.net 00:00:03.46]       Expected: False
+[xUnit.net 00:00:03.46]       Actual:   True
+[xUnit.net 00:00:03.46]       Stack Trace:
+[xUnit.net 00:00:03.46]         <REPO>\app\b1\tests\Mimamsa.Tests\C16IrRr01ModelStagingRaceTests.cs(287,0): at Mimamsa.Tests.C16IrRr01ModelStagingRaceTests.R3_04_a_manifest_swapped_after_the_inventory_check_cannot_stage_under_the_original_signature()
+[xUnit.net 00:00:03.46]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:03.46]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Mimamsa.Tests.C16IrRr01ModelStagingRaceTests.R3_04_a_manifest_swapped_after_the_inventory_check_cannot_stage_under_the_original_signature [2 s]
+  Error Message:
+   Assert.False() Failure
+Expected: False
+Actual:   True
+  Stack Trace:
+     at Mimamsa.Tests.C16IrRr01ModelStagingRaceTests.R3_04_a_manifest_swapped_after_the_inventory_check_cannot_stage_under_the_original_signature() in <REPO>\app\b1\tests\Mimamsa.Tests\C16IrRr01ModelStagingRaceTests.cs:line 287
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Passed Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(what: "query_max_tokens") [2 s]
+  Passed Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(what: "query_prefix") [2 s]
+  Passed Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(what: "pooling") [2 s]
+  Passed Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(what: "dim") [2 s]
+  Passed Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(what: "passage_prefix") [2 s]
+  Passed Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_embedding_configuration_mismatch_is_not_servable_even_with_identical_model_files(what: "undeclared") [2 s]
+[xUnit.net 00:00:18.04]     Mimamsa.Tests.C16IrRr04ModelIdentityTests.R3_04_a_model_release_with_onnx_external_data_is_refused_at_staging [FAIL]
+[xUnit.net 00:00:18.04]       Assert.False() Failure
+[xUnit.net 00:00:18.04]       Expected: False
+[xUnit.net 00:00:18.04]       Actual:   True
+[xUnit.net 00:00:18.04]       Stack Trace:
+[xUnit.net 00:00:18.04]         <REPO>\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs(154,0): at Mimamsa.Tests.C16IrRr04ModelIdentityTests.R3_04_a_model_release_with_onnx_external_data_is_refused_at_staging()
+[xUnit.net 00:00:18.04]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+[xUnit.net 00:00:18.04]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:18.04]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Mimamsa.Tests.C16IrRr04ModelIdentityTests.R3_04_a_model_release_with_onnx_external_data_is_refused_at_staging [2 s]
+  Error Message:
+   Assert.False() Failure
+Expected: False
+Actual:   True
+  Stack Trace:
+     at Mimamsa.Tests.C16IrRr04ModelIdentityTests.R3_04_a_model_release_with_onnx_external_data_is_refused_at_staging() in <REPO>\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs:line 154
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:20.41]     Mimamsa.Tests.C16IrRr04ModelIdentityTests.R3_04_an_installed_identity_that_records_external_data_is_never_servable [FAIL]
+[xUnit.net 00:00:20.41]       Assert.Throws() Failure: No exception was thrown
+[xUnit.net 00:00:20.41]       Expected: typeof(Mimamsa.Web.ModelNotServableException)
+[xUnit.net 00:00:20.41]       Stack Trace:
+[xUnit.net 00:00:20.41]         <REPO>\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs(178,0): at Mimamsa.Tests.C16IrRr04ModelIdentityTests.R3_04_an_installed_identity_that_records_external_data_is_never_servable()
+[xUnit.net 00:00:20.41]            at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+[xUnit.net 00:00:20.41]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:20.41]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Mimamsa.Tests.C16IrRr04ModelIdentityTests.R3_04_an_installed_identity_that_records_external_data_is_never_servable [2 s]
+  Error Message:
+   Assert.Throws() Failure: No exception was thrown
+Expected: typeof(Mimamsa.Web.ModelNotServableException)
+  Stack Trace:
+     at Mimamsa.Tests.C16IrRr04ModelIdentityTests.R3_04_an_installed_identity_that_records_external_data_is_never_servable() in <REPO>\app\b1\tests\Mimamsa.Tests\C16IrRr04ModelIdentityTests.cs:line 178
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Passed Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_a_wrong_or_undeclared_tokenizer_override_is_not_servable [2 s]
+  Passed Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_staging_records_the_full_embedder_identity_in_the_release_evidence [2 s]
+  Passed Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_onnx_external_data_is_part_of_the_identity [2 s]
+  Passed Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_staging_refuses_a_loaded_model_whose_tokenizer_is_not_the_releases [2 s]
+[xUnit.net 00:00:32.29]   Finished:    Mimamsa.Tests
+  Passed Mimamsa.Tests.C16IrRr04ModelIdentityTests.RR04_an_identical_onnx_with_a_different_tokenizer_is_not_servable [2 s]
+
+Test Run Failed.
+Total tests: 14
+     Passed: 11
+     Failed: 3
+ Total time: 32.9215 Seconds

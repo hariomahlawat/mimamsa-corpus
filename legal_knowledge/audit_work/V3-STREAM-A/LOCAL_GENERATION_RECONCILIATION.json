@@ -1,0 +1,70 @@
+{
+ "disposition_differences": 301,
+ "dispositions_27nov": {
+  "EXACT_DUPLICATE": 1,
+  "IDENTITY_UNRESOLVED": 762,
+  "NEW_DOCUMENT": 1004,
+  "NON_RELEVANT": 166,
+  "RELEVANCE_UNRESOLVED": 32
+ },
+ "dispositions_28nov": {
+  "ACCESS_RESTRICTED": 1,
+  "EXACT_DUPLICATE": 1,
+  "IDENTITY_UNRESOLVED": 1062,
+  "NEW_DOCUMENT": 845,
+  "NON_RELEVANT": 36,
+  "RELEVANCE_UNRESOLVED": 20
+ },
+ "field_changes_on_non_differing_records": {
+  "access_disposition": 1664,
+  "historical_recovery_hash_match": 1,
+  "secondary_flags": 141
+ },
+ "fields_differing_on_those": {
+  "access_disposition": 301,
+  "disposition": 301,
+  "secondary_flags": 300
+ },
+ "generations": {
+  "27nov_local_inventory": {
+   "mtime_utc": 1795786572.550354,
+   "sha256": "2e291670dbf16f1d1fa34cd65900276cd230d39e0d1515cc2e9efe21bba43415"
+  },
+  "28nov_legal_identity_assessment": {
+   "mtime_utc": 1795806386.4892964,
+   "sha256": "24b86b2deb38ca4067fa2a337dc7d9a1008a5ff05e8b0bc1757201a30cbcc1a0"
+  }
+ },
+ "identities": 1965,
+ "mode": "READ_ONLY_EVIDENCE_REVIEW",
+ "same_identity_set": true,
+ "schema": "mimamsa.v3.streamA.local-generation-reconciliation/1",
+ "screening_registers": {
+  "access-screening-interim": {
+   "agreement_with_28nov_access_disposition": 1965,
+   "mtime_utc": 1795806266.6948483,
+   "rows": 1965,
+   "sha256": "36af756351395627adb335f660724339790d677cd8ec398f3e7d1f9970387940"
+  },
+  "access-screening-r2": {
+   "agreement_with_28nov_access_disposition": 1666,
+   "mtime_utc": 1795861464.82246,
+   "rows": 1965,
+   "sha256": "cea5f92264ec93f4f5dbcebe80c6730369dadcea4de9edb80b93103c6c7c4d43"
+  },
+  "access-screening-v2": {
+   "agreement_with_28nov_access_disposition": 1666,
+   "mtime_utc": 1795857440.5201905,
+   "rows": 1965,
+   "sha256": "cea5f92264ec93f4f5dbcebe80c6730369dadcea4de9edb80b93103c6c7c4d43"
+  }
+ },
+ "transitions(27nov | 28nov | access_28nov | access_r2 | proposed)": {
+  "NEW_DOCUMENT | ACCESS_RESTRICTED | HELD_ACCESS_MARKING_REVIEW | HELD_ACCESS_MARKING_REVIEW | KEEP_28NOV_HELD": 1,
+  "NEW_DOCUMENT | IDENTITY_UNRESOLVED | HELD_UNREADABLE_OR_PROCESSING_ERROR | HELD_UNREADABLE_OR_PROCESSING_ERROR | KEEP_28NOV_HELD": 71,
+  "NEW_DOCUMENT | IDENTITY_UNRESOLVED | HELD_UNREADABLE_OR_PROCESSING_ERROR | SCREENED_NO_MARKING_DETECTED | REVERT_TO_27NOV_DISPOSITION_AFTER_R2_CLEARANCE_CANDIDATE": 87,
+  "NON_RELEVANT | IDENTITY_UNRESOLVED | HELD_UNREADABLE_OR_PROCESSING_ERROR | HELD_UNREADABLE_OR_PROCESSING_ERROR | KEEP_28NOV_HELD": 7,
+  "NON_RELEVANT | IDENTITY_UNRESOLVED | HELD_UNREADABLE_OR_PROCESSING_ERROR | SCREENED_NO_MARKING_DETECTED | REVERT_TO_27NOV_DISPOSITION_AFTER_R2_CLEARANCE_CANDIDATE": 123,
+  "RELEVANCE_UNRESOLVED | IDENTITY_UNRESOLVED | HELD_UNREADABLE_OR_PROCESSING_ERROR | SCREENED_NO_MARKING_DETECTED | REVERT_TO_27NOV_DISPOSITION_AFTER_R2_CLEARANCE_CANDIDATE": 12
+ }
+}

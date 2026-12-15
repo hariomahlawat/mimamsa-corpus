@@ -1,0 +1,144 @@
+{
+ "base_bundle": "E:\\Mimamsa-Data\\c16mkr1\\devbase\\build\\B-20261205-mkr1-devbase-f8a46dfa\\S8\\bundle",
+ "build_record": {
+  "budget": {
+   "applied": {
+    "io_priority_set_status": 0,
+    "job": {
+     "assigned": true,
+     "cpu_rate_hard_cap_percent": 16.66,
+     "error": null,
+     "job_memory_limit_bytes": 4294967296,
+     "priority_class": "BELOW_NORMAL",
+     "set_cpu_rate": true,
+     "set_limits": true
+    },
+    "platform": "windows",
+    "process_io_priority": "LOW",
+    "process_priority_class": "BELOW_NORMAL"
+   },
+   "cpu_priority": "BELOW_NORMAL",
+   "disk_bytes": 34359738368,
+   "io_priority": "LOW",
+   "measured_now": {
+    "free_disk_bytes": 30793232384,
+    "logical_cpus": 12,
+    "memory_bytes": 16929980416
+   },
+   "memory_bytes": 4294967296,
+   "shared_host": true,
+   "workers": 2
+  },
+  "chain_valid": true,
+  "final_stage_manifest_sha256": "449159177c79187de4cfe44d0840082c8ed9c9d0ea3521cafe19e5a1049464b3",
+  "resources_observed": {
+   "build_root_bytes": 10021345255,
+   "cpu_seconds": 1081.7,
+   "peak_working_set_bytes": 1207476224
+  },
+  "stage_timings": {
+   "S0": {
+    "build_tree_bytes": 4758,
+    "seconds": 0.099,
+    "volume_free_bytes": 30793224192
+   },
+   "S1": {
+    "build_tree_bytes": 2141963926,
+    "seconds": 127.483,
+    "volume_free_bytes": 30780538880
+   },
+   "S2": {
+    "build_tree_bytes": 2311596215,
+    "seconds": 175.571,
+    "volume_free_bytes": 30610845696
+   },
+   "S3": {
+    "build_tree_bytes": 2567847913,
+    "seconds": 80.409,
+    "volume_free_bytes": 30336913408
+   },
+   "S4": {
+    "build_tree_bytes": 4482111525,
+    "seconds": 87.174,
+    "volume_free_bytes": 30156333056
+   },
+   "S5": {
+    "build_tree_bytes": 6344257597,
+    "seconds": 372.277,
+    "volume_free_bytes": 28275367936
+   },
+   "S6": {
+    "build_tree_bytes": 6618760575,
+    "seconds": 77.534,
+    "volume_free_bytes": 28000862208
+   },
+   "S7": {
+    "build_tree_bytes": 9415857780,
+    "seconds": 253.871,
+    "volume_free_bytes": 27973726208
+   },
+   "S8": {
+    "build_tree_bytes": 10021337587,
+    "seconds": 3.716,
+    "volume_free_bytes": 27972755456
+   },
+   "S9": {
+    "build_tree_bytes": 10021345255,
+    "seconds": 645.297,
+    "volume_free_bytes": 27972702208
+   }
+  },
+  "stages_ran": [
+   "S0",
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "S5",
+   "S6",
+   "S7",
+   "S8",
+   "S9"
+  ],
+  "stages_reused": []
+ },
+ "ended_at": "2026-12-05T16:08:39+00:00",
+ "exit_code": 0,
+ "from_stage": null,
+ "git_commit": "eb3fb56582f9a5f836c3cf837acef30f8ffe0f11",
+ "level": "FULL-CORPUS (development build; not acceptance)",
+ "name": "devdelta",
+ "outcome": {
+  "bundle": "E:\\Mimamsa-Data\\c16mkr1\\devdelta\\build\\B-20261205-mkr1-devdelta-f8a46dfa\\S8\\bundle",
+  "outcome": "BUILT",
+  "ran": [
+   "S0",
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "S5",
+   "S6",
+   "S7",
+   "S8",
+   "S9"
+  ],
+  "record": "E:\\Mimamsa-Data\\c16mkr1\\devdelta\\build\\B-20261205-mkr1-devdelta-f8a46dfa\\BUILD_RECORD.json",
+  "reused": []
+ },
+ "peak_disk_bytes": {
+  "build_tree": 17201400796,
+  "hf_cache": 1708234101
+ },
+ "peak_process_tree_rss_bytes": 3674935296,
+ "places": {
+  "hf_cache": "E:\\Mimamsa-Data\\c16mkr1\\cache",
+  "log": "E:\\Mimamsa-Data\\c16mkr1\\devdelta\\devdelta.log",
+  "out_root": "E:\\Mimamsa-Data\\c16mkr1\\devdelta"
+ },
+ "python": "3.13.14",
+ "record_kind": "c16_mkr1_build_run",
+ "spec": "app\\kbuild\\specs\\mkr1-dev-delta.spec.json",
+ "started_at": "2026-12-05T15:37:39+00:00",
+ "wall_seconds": 1860.9
+}

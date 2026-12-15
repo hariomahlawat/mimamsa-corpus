@@ -1,0 +1,133 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r83",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "83",
+  "number_as_printed": "83.",
+  "heading": "Suspension of trial.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 90,
+  "text": "(1)\nWhere, in consequence of anything arising while the court is sitting, the court is\nunable by reason of dissolution as specified in section 117, or otherwise, to continue the\ntrial, the presiding officer or, in his absence, the senior member, present, will immediately\nreport the facts to the convening authority.\n\n(2)\nWhere a court-martial is dissolved before the finding, or, in case of a finding of\nguilty, before the award of the sentence, the entire proceedings before the court-martial\nshall be null and the accused may be tried before another court-martial.",
+  "record_source": "compilation",
+  "text_normalised": "(1) Where, in consequence of anything arising while the court is sitting, the court is unable by reason of dissolution as specified in section 117, or otherwise, to continue the trial, the presiding officer or, in his absence, the senior member, present, will immediately report the facts to the convening authority. (2) Where a court-martial is dissolved before the finding, or, in case of a finding of guilty, before the award of the sentence, the entire proceedings before the court-martial shall be null and the accused may be tried before another court-martial.",
+  "clauses": [
+    {
+      "address": "r83(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 316,
+      "source_char_start": 226859,
+      "source_char_end": 227175,
+      "text_normalised": "(1) Where, in consequence of anything arising while the court is sitting, the court is unable by reason of dissolution as specified in section 117, or otherwise, to continue the trial, the presiding officer or, in his absence, the senior member, present, will immediately report the facts to the convening authority.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r83(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 318,
+      "rel_end": 567,
+      "source_char_start": 227177,
+      "source_char_end": 227426,
+      "text_normalised": "(2) Where a court-martial is dissolved before the finding, or, in case of a finding of guilty, before the award of the sentence, the entire proceedings before the court-martial shall be null and the accused may be tried before another court-martial.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 129,
+  "page_end": 130,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "See AA.s.117 and notes thereto.",
+      "page": 130,
+      "caption_printed": true,
+      "source_char_start": 227438,
+      "source_char_end": 227469,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "As to substitution of JA, see AR 104.",
+      "page": 130,
+      "caption_printed": true,
+      "source_char_start": 227474,
+      "source_char_end": 227511,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "When a court is dissolved under sub-rule (2), every member thereof will be\ndisqualified to sit as a member of the fresh court convened for the trial of the accused; see\nAR 39(2)(c).",
+      "page": 130,
+      "caption_printed": true,
+      "source_char_start": 227516,
+      "source_char_end": 227697,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Proceedings of General and District Court-Martial"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 226859,
+    "text_char_end": 227426,
+    "unit_char_start": 226820,
+    "unit_char_end": 227697,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

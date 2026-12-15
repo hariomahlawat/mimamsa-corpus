@@ -1,0 +1,155 @@
+{
+ "associations_recovered_by_kind": {
+  "associated_with_provision": 123,
+  "classified_under_chapter": 58,
+  "classified_under_subject": 1830
+ },
+ "associations_recovered_by_reconciliation": 2011,
+ "copies_in_groups": 677,
+ "copies_touched_by_degenerate_identities": 406,
+ "degenerate_text_identities_not_used": 123,
+ "documents_with_resolved_provision": 1189,
+ "documents_with_several_provisions": 140,
+ "duplicate_group_sizes": {
+  "2": 209,
+  "3": 63,
+  "4": 11,
+  "5": 2,
+  "7": 1,
+  "9": 1
+ },
+ "duplicate_rendition_groups": 287,
+ "edges": {
+  "associated_with_provision|FILENAME_EMBEDDED_REFERENCE|RESOLVED": 46,
+  "associated_with_provision|FILENAME_EMBEDDED_REFERENCE|UNRESOLVED": 7,
+  "associated_with_provision|FILENAME_PATTERN|RESOLVED": 765,
+  "associated_with_provision|FOLDER_PATH|RESOLVED": 586,
+  "associated_with_provision|FOLDER_PATH|UNRESOLVED": 41,
+  "classified_under_chapter|FOLDER_PATH|RESOLVED": 628,
+  "classified_under_subject|FOLDER_PATH|RESOLVED": 4587,
+  "provision_outside_folder_chapter_range|FOLDER_RANGE|RESOLVED": 16,
+  "provision_within_chapter|FOLDER_RANGE|RESOLVED": 686,
+  "subject_concerns_provision|FOLDER_LABEL|RESOLVED": 174
+ },
+ "file_status": {
+  "FULL": 1821,
+  "PARTIAL": 9,
+  "UNRESOLVED": 135
+ },
+ "filename_elements_extracted": {
+  "case_numbers": 33,
+  "citations": 132,
+  "contains_personal_identifier_redacted": 18,
+  "court": 232,
+  "curator_note": 295,
+  "embedded_provisions": 53,
+  "instrument_from_filename": 654,
+  "judgment_date": 741,
+  "parties": 1725,
+  "provisions": 654,
+  "year_only": 134
+ },
+ "filename_flags": {
+  "BARE_AFT_IS_FORUM_NOT_ACT": 1,
+  "CITATION_PINPOINT_RESIDUE_REMOVED": 16,
+  "INCOMPLETE_CITATION_TEXT": 14,
+  "RANGE_EXPANDED": 12,
+  "SINGLE_PARTY_ONLY": 5,
+  "SPACE_READ_AS_LIST_SEPARATOR": 4,
+  "TRUNCATED_SHORT_NAME_UNRESOLVABLE": 18,
+  "UNKNOWN_COURT_CODE": 1
+ },
+ "filename_patterns": {
+  "CASE_NAME_ONLY|FULL": 399,
+  "CASE_NUMBER_DATE|FULL": 2,
+  "CURATOR_NOTE_WITH_CASE|FULL": 20,
+  "DESCRIPTIVE_OR_NON_JUDGMENT|FULL": 47,
+  "DESCRIPTIVE_OR_NON_JUDGMENT|PARTIAL": 5,
+  "DESCRIPTIVE_OR_NON_JUDGMENT|UNRESOLVED": 117,
+  "KANOON_STYLE|FULL": 650,
+  "PERSON_WITH_CURATOR_NOTE|FULL": 5,
+  "PROVISION_PREFIX|FULL": 650,
+  "PROVISION_PREFIX|PARTIAL": 4,
+  "SCC_DOWNLOAD_TP|FULL": 18,
+  "SCI_JUDGMENT_DOWNLOAD|FULL": 28,
+  "SCI_ORDER_DOWNLOAD|FULL": 2,
+  "TRUNCATED_8_3_NAME|UNRESOLVED": 18
+ },
+ "files_examined": 1965,
+ "files_matched_to_inventory": 1965,
+ "folder_instrument_basis": {
+  "ANCESTOR_CONTEXT_INFERRED": 53,
+  "ANCESTOR_EXPLICIT": 55,
+  "EXPLICIT_LABEL": 27,
+  "NONE": 23,
+  "SIBLING_LABEL_INFERRED": 42,
+  "SIBLING_LABEL_INFERRED_VIA_CONTEXT_FOLDER": 24
+ },
+ "folder_lexicon_hits": {
+  "AL CL": 4,
+  "CHARACHTER": 2,
+  "CULAPABLE": 3,
+  "DOLLI INCAPAX": 3,
+  "DSR": 1,
+  "EVID": 3,
+  "HR": 1,
+  "PWRS": 2,
+  "RED INK ENTRIES": 2,
+  "SCM": 2
+ },
+ "folder_segments": {
+  "CHAPTER|PARSED": 34,
+  "CHAPTER|PARSED_WITH_INFERENCE": 9,
+  "CONTAINER|PARSED": 5,
+  "INSTRUMENT|PARSED": 21,
+  "PROVISION|PARSED": 48,
+  "PROVISION|PARSED_WITH_INFERENCE": 110,
+  "PROVISION|UNRESOLVED_INSTRUMENT": 23,
+  "SUBJECT|PARSED": 116,
+  "TOOL_ARTEFACT|PARSED": 3
+ },
+ "folders_examined": 369,
+ "folders_for_review": 158,
+ "groups_by_identity_basis": {
+  "RENDITION_OR_TEXT_IDENTITY": 287
+ },
+ "inputs": {
+  "inventory_records": 1965,
+  "inventory_sha256": "2e291670dbf16f1d1fa34cd65900276cd230d39e0d1515cc2e9efe21bba43415"
+ },
+ "nodes": {
+  "chapter": 19,
+  "provision": 221,
+  "statutory_instrument": 8,
+  "subject_folder": 369
+ },
+ "provision_nodes_by_instrument": {
+  "AA-1950": 101,
+  "AR-1954": 53,
+  "COI-1950": 3,
+  "CRPC-1973": 21,
+  "IEA-1872": 19,
+  "IPC-1860": 20,
+  "NA-1957": 1,
+  "RTI-2005": 3
+ },
+ "record_kind": "v3_streamA_nomenclature_completeness",
+ "tool": {
+  "name": "v3-streamA-nomenclature",
+  "rule": "V3A-NOMENCLATURE/1.0",
+  "version": "1.0.0"
+ },
+ "unresolved_files_by_pattern": {
+  "DESCRIPTIVE_OR_NON_JUDGMENT": 117,
+  "TRUNCATED_8_3_NAME": 18
+ },
+ "v2_comparison": {
+  "provisions_added": 115,
+  "provisions_dropped": 17,
+  "v2_ambiguity": 12,
+  "v2_case_name": 633,
+  "v2_files_with_filename_provisions": 633,
+  "v3_files_with_filename_provisions": 654,
+  "v3_parties": 1725
+ }
+}

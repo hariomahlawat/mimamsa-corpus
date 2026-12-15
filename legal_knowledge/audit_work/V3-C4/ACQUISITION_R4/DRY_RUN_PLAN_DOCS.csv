@@ -1,0 +1,13 @@
+step,targets,purpose,url,expected_item,condition
+D01,"T01,T02,T03,T04,T06,T09,T11,T14,T15,T19,T21,T23,T26,T29",document,https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content,"armyrules1954.pdf of India Code record 'Army Rules,1954' (listed 1,091,506 bytes; the held copy from the same bitstream id is 1,525,458 bytes, so the file has changed)",always
+D02,T07,document,https://indiacode.gov.in/server/api/core/bitstreams/bdca137d-d65d-46a4-9d9b-213466a4fcca/content,"a1901-02.pdf, Indian Tolls (Army and Air Force) Act, 1901",always
+D03,T07,document,https://indiacode.gov.in/server/api/core/bitstreams/2d92e871-12a3-4066-8bee-b99c55335b07/content,"H1901-2.pdf, Indian Tolls (Army and Air Force) Act, 1901 (second file of the record)",always
+D04,T08,document,https://indiacode.gov.in/server/api/core/bitstreams/ec25d251-8d88-46dc-98ce-96b20ad2eb50/content,"A1925-04.pdf, Indian Soldiers (Litigation) Act, 1925",always
+D05,T08,document,https://indiacode.gov.in/server/api/core/bitstreams/848ac6b9-2e7c-4f5c-af37-a0cd4ef3d204/content,"H1925-4.pdf, Indian Soldiers (Litigation) Act, 1925 (second file of the record)",always
+D06,T16,document,https://indiacode.gov.in/server/api/core/bitstreams/69b84c11-66a7-4470-90ea-e2c6e50b9681/content,"'TA Rules 1948.pdf' filed under the record 'Territorial Army (Amendment) Rules, 1964' (identity to be read from the text)",always
+D07,T05,document,https://indiacode.gov.in/server/api/core/bitstreams/876c5ccd-bce9-4df4-bb0a-d23bc1a61ffc/content,"Army and Air Force (Disposal of Private Property) Rules, 1953 (listed 539,292 bytes; held copy from the same bitstream id is 555,235 bytes)",always
+D08,T24,document,https://indiacode.gov.in/server/api/core/bitstreams/79065401-2062-42d5-a475-cadde1e09955/content,"A1955-19.pdf, Commanders-in-Chief (Change in Designation) Act, 1955 (Act 19 of 1955) repealed record",always
+D09,T24,document,https://indiacode.gov.in/server/api/core/bitstreams/d4cb2142-ec1d-46ca-88b1-6ae2b9c603d7/content,"1975-13.pdf, Air Force and Army Laws (Amendment) Act, 1975 (Act 13 of 1975), record linked to the Army Act",always
+D10,T24,document,https://indiacode.gov.in/server/api/core/bitstreams/50f544c3-5182-40a6-b013-b3f01fa42180/content,"A1975-13.pdf, same Act, repealed-Acts record",always
+D11,T25,document,https://indiacode.gov.in/server/api/core/bitstreams/4a3677bf-e488-4689-bf30-6ae29255a3ba/content,"A1872-1.pdf, Indian Evidence Act, 1872 repealed record (listed 639,810 bytes; held 822,186 bytes)",always
+D12,T28,document,https://indiacode.gov.in/server/api/core/bitstreams/f40e830f-5fd8-4220-87f9-88a60b35d3de/content,"1974-2.pdf, Code of Criminal Procedure, 1973 repealed record (listed 8,961,665 bytes; held 9,176,717 bytes)",always

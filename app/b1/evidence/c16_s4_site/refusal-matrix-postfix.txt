@@ -1,0 +1,17 @@
+Passed Mimamsa.Tests.C16S4ModelReleasePackTests.AnIncompatibleModelKeyedPackRefusesTheWholeRelease(id: "component_declares_other_model", condition: "component") [919 ms]
+Passed Mimamsa.Tests.C16S4ModelReleasePackTests.AnIncompatibleModelKeyedPackRefusesTheWholeRelease(id: "keys_built_by_other_model_relabelled", condition: "keys") [393 ms]
+Passed Mimamsa.Tests.C16S4ModelReleasePackTests.AnIncompatibleModelKeyedPackRefusesTheWholeRelease(id: "second_pack_other_max_tokens", condition: "embedding") [409 ms]
+Passed Mimamsa.Tests.C16S4ModelReleasePackTests.AnIncompatibleModelKeyedPackRefusesTheWholeRelease(id: "params_dimension_differs_from_model", condition: "dimension") [343 ms]
+Passed Mimamsa.Tests.C16S4ModelReleasePackTests.AnIncompatibleModelKeyedPackRefusesTheWholeRelease(id: "files_named_for_other_model", condition: "file_name") [339 ms]
+Passed Mimamsa.Tests.C16S4ModelReleasePackTests.AnIncompatibleModelKeyedPackRefusesTheWholeRelease(id: "pack_header_dimension_differs_from_params", condition: "dimension") [363 ms]
+Passed Mimamsa.Tests.C16S4ModelReleasePackTests.AnIncompatibleModelKeyedPackRefusesTheWholeRelease(id: "pack_built_without_locally_excluded_copies", condition: "generation") [608 ms]
+Passed Mimamsa.Tests.C16S4ModelReleasePackTests.AnIncompatibleModelKeyedPackRefusesTheWholeRelease(id: "second_pack_other_query_prefix", condition: "embedding") [593 ms]
+Passed Mimamsa.Tests.C16S4ModelReleasePackTests.AnIncompatibleModelKeyedPackRefusesTheWholeRelease(id: "params_name_other_model", condition: "params") [429 ms]
+Passed Mimamsa.Tests.C16S4ModelReleasePackTests.AnIncompatibleModelKeyedPackRefusesTheWholeRelease(id: "params_pooling_cls", condition: "embedding") [467 ms]
+Passed Mimamsa.Tests.C16S4ModelReleasePackTests.AnIncompatibleModelKeyedPackRefusesTheWholeRelease(id: "params_not_normalised", condition: "embedding") [351 ms]
+Passed Mimamsa.Tests.C16S4ModelReleasePackTests.AValidReleaseStillStagesIncludingOnASiteWithALocalWithdrawal(withdraw: False) [329 ms]
+Passed Mimamsa.Tests.C16S4ModelReleasePackTests.AValidReleaseStillStagesIncludingOnASiteWithALocalWithdrawal(withdraw: True) [406 ms]
+Passed Mimamsa.Tests.C16S4ModelReleasePackTests.APackForAGenerationNotInstalledHereIsStillStagedButNotUsed [331 ms]
+Passed Mimamsa.Tests.C16S4ModelReleasePackTests.ThePackHeaderDimensionIsReadWithoutLoadingThePack [29 ms]
+Total tests: 46
+Passed: 46

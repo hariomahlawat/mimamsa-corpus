@@ -1,0 +1,2 @@
+upstream_licences/** -text
+tests/** text eol=lf

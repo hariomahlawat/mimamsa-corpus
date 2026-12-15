@@ -1,0 +1,71 @@
+{
+ "producer": "legal_knowledge/audit_work/C13-A4-STATUTORY/tools/build_versions_c13.py (change_summary_ar)",
+ "records": {
+  "before": 488,
+  "after": 488,
+  "changed": 66,
+  "changed_family": {
+   "AR1954": 66
+  },
+  "changed_fields": {
+   "change_summary": 66
+  },
+  "other_fields_changed": 0
+ },
+ "change_summary_chars_in_changed_records": {
+  "before": 9906,
+  "after": 9352
+ },
+ "locator_kind_in_changed_records": {
+  "page_image_checked": 27,
+  "page_not_image_verified": 39
+ },
+ "PROVISION_VERSIONS_C13_sha256": {
+  "before": "7619e344708f2d97f270c55d8c0a605331cb318e9542aa270a1867aec32bbb64",
+  "after": "baa119df45dc2cd5f669b8eb0dfd54c493ccc7b498fb2989d03b2a93264da3ed"
+ },
+ "build_versions_c13_sha256": {
+  "before": "54be200a841e69df1df3e303cfc20eeb688c8a6325864fedca8a474c5865ce95",
+  "after": "e7fd9b9d6f28d0690974cb70f0275cf75654315f676bdbd11b4d3f7d6ae46afb"
+ },
+ "build_sample_a4_output": {
+  "old_transform_equals_mkr2c_release_file": true,
+  "sha256_before": "759bcf4d12f0f270aa0036418951184125b139cff396592622d44c747c84cb6b",
+  "sha256_after": "4d411d974c216daae587934737a3edb01e0d49c56d1268ebaae0af965d1372ed",
+  "records": 488,
+  "records_changed": 66,
+  "changed_top_level_fields": {
+   "change_summary": 66
+  }
+ },
+ "miml_release_gate_on_version_records": {
+  "before": {
+   "gate": "FAIL",
+   "findings": 5,
+   "lines": [
+    232,
+    309,
+    327,
+    329,
+    332
+   ],
+   "units_with_9gram_runs": 1
+  },
+  "after": {
+   "gate": "PASS",
+   "findings": 0,
+   "units_with_9gram_runs": 0
+  }
+ },
+ "checks": {
+  "build_versions_c13 --check (committed inputs, before change)": "CHECK OK 4 outputs byte-for-byte",
+  "build_versions_c13 (after change) outputs other than the records": "VERSION_COVERAGE_C13.json, TEMPORAL_AXES_A4.csv, CRIMINAL_LAW_TRANSITION_LINKS_A4.csv unchanged",
+  "build_packets_c13 --check": "CHECK OK 3 outputs",
+  "validate_versions_c13": "VALIDATION OK 488",
+  "render_pages_c13 --verify": "21/21",
+  "SHA256SUMS (Linux path order, as committed)": "OK",
+  "unittest c13_statutory": "50 of 54 pass; 4 fail only on Windows (symlink privilege in subprocess-run tools; case-insensitive path sort in sha256sums_c13 --check); the same tools pass through the copy wrapper",
+  "build_evidence_c13 --check": "not reproducible here: 7 held judgment copies are not available locally (unexpected state movement C10Q-CW-0011); the evidence builder does not read the version records"
+ },
+ "revision": "r2 (owner condition 2026-12-10: verified instrument locators only)"
+}

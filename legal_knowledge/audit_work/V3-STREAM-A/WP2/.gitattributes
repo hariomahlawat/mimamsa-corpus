@@ -1,0 +1,3 @@
+# Git-held HF upload authorities: byte-exact on every checkout (their sha256 values are pinned in manifests and on HF)
+HF_* -text
+SUCCESSOR_* -text

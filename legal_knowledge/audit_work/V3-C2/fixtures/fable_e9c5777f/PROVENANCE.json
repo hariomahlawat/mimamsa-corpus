@@ -1,0 +1,22 @@
+{
+ "note": "Byte-identical copies of committed Fable research outputs, used read-only as test fixtures. They contain no manual wording: candidate statements are the author's own words, quotes are public statute, rule or judgment text, manual material is cited by unit id only (see the candidates file's own note). Do not edit; corrections belong upstream and arrive as a new fixture folder.",
+ "source_commit": "e9c5777fdca07cbc716a3775794ed139f46736ef",
+ "source_root": "legal_knowledge/audit_work/V3-FABLE/",
+ "files": {
+  "PROVISION_EVIDENCE_STATES.csv": {
+   "source_path": "M_manual/PROVISION_EVIDENCE_STATES.csv",
+   "bytes": 77780,
+   "sha256": "eaf4f1462714ee7dabe69f7e6c22f191568cdca19284dd0a46bf5cd68cb3c9a6"
+  },
+  "candidates.json": {
+   "source_path": "M_manual/pilot_arrest_custody/candidates.json",
+   "bytes": 53337,
+   "sha256": "cb2c7418bd486a6c3ff4ea4cba0c129d86d63f5328411957b6436047f26d8fc5"
+  },
+  "VERIFICATION.json": {
+   "source_path": "M_manual/pilot_arrest_custody/VERIFICATION.json",
+   "bytes": 33355,
+   "sha256": "5657cf6114bee37549469b174fa2edae32080ed27b6693284f31ca5bb2e65c0b"
+  }
+ }
+}

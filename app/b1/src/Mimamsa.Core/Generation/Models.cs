@@ -1,0 +1,207 @@
+using System.Text.Json.Nodes;
+
+namespace Mimamsa.Core.Generation;
+
+/// One page of verified derived text (importer page format: text after the [[page N]] marker line).
+/// C16 WP04: the text is either held (memory store, the reference) or read on demand from the generation's verified
+/// disk text store through a `DocumentText` handle (disk store). Callers read `Text` either way and get identical
+/// strings; `Length` needs no text read.
+public sealed record PageText
+{
+    readonly string? _text;
+    readonly DocumentText? _source;
+
+    public PageText(int Page, string Text, string Method, bool LowConfidence, double? OcrConfidence)
+    {
+        this.Page = Page; _text = Text; this.Method = Method; this.LowConfidence = LowConfidence; this.OcrConfidence = OcrConfidence; Length = Text.Length;
+    }
+
+    internal PageText(int page, DocumentText source, int length, string method, bool lowConfidence, double? ocrConfidence)
+    {
+        Page = page; _source = source; Length = length; Method = method; LowConfidence = lowConfidence; OcrConfidence = ocrConfidence;
+    }
+
+    public int Page { get; init; }
+    /// Page text (UTF-16). Disk store: verified against the derivative's text_sha256 before first use.
+    public string Text => _text ?? _source!.Page(Page);
+    /// Length of `Text` in UTF-16 code units, known without reading the text.
+    public int Length { get; }
+    public string Method { get; init; }
+    public bool LowConfidence { get; init; }
+    public double? OcrConfidence { get; init; }
+}
+
+/// A paragraph-sized span with an exact page anchor (contract derived_text.passages).
+/// C16 WP04: the identity (DocId, PassageId, Page, CharStart, CharEnd, ParagraphLabel) is always held; `Text` is held
+/// (memory store) or sliced on demand from the verified page text (disk store). Both give identical strings.
+public sealed record Passage
+{
+    readonly string? _text;
+    readonly DocumentText? _source;
+
+    public Passage(string DocId, string PassageId, int Page, int CharStart, int CharEnd, string? ParagraphLabel, string Text)
+    {
+        this.DocId = DocId; this.PassageId = PassageId; this.Page = Page; this.CharStart = CharStart; this.CharEnd = CharEnd;
+        this.ParagraphLabel = ParagraphLabel; _text = Text;
+    }
+
+    internal Passage(string docId, string passageId, int page, int charStart, int charEnd, string? paragraphLabel, DocumentText source)
+    {
+        DocId = docId; PassageId = passageId; Page = page; CharStart = charStart; CharEnd = charEnd; ParagraphLabel = paragraphLabel; _source = source;
+    }
+
+    public string DocId { get; init; }
+    public string PassageId { get; init; }
+    public int Page { get; init; }
+    /// UTF-16 offsets into the page text.
+    public int CharStart { get; init; }
+    public int CharEnd { get; init; }
+    public string? ParagraphLabel { get; init; }
+    public string Text => _text ?? _source!.Slice(Page, CharStart, CharEnd);
+    /// Length of `Text` in UTF-16 code units, known without reading the text.
+    public int Length => _text?.Length ?? CharEnd - CharStart;
+    public string Key => DocId + "#" + PassageId;
+}
+
+public sealed record Judicial(string? Court, string? Bench, IReadOnlyList<string> CaseNumbers, string? NeutralCitation,
+                              IReadOnlyList<string> ReportedCitations, string? Petitioner, string? Respondent, IReadOnlyList<string> Judges);
+
+/// Served candidate evidence anchor as recorded by the importer (unbound spans are already stripped to page-only).
+public sealed record ServedAnchor(string CopySha, int Page, bool PageOnly, string? PassageId, int? CharStart, int? CharEnd, string? Quote);
+
+public sealed record Candidate(string CandidateId, string Type, string SourceDocId, string Status, string CapabilityRestriction,
+                               IReadOnlyList<string> DeferredFindings, JsonObject? EvaluationRef, JsonObject Payload,
+                               JsonObject Extractor, IReadOnlyList<ServedAnchor> Anchors);
+
+/// Verified document in the active generation, bound to exactly one verified source copy.
+public sealed class DocumentRecord
+{
+    public required string DocId { get; init; }
+    public required string DocType { get; init; }
+    public string? Title { get; init; }
+    public string? Number { get; init; }
+    public string? IssuingAuthority { get; init; }
+    public string? IssueDate { get; init; }
+    public string? EffectiveDate { get; init; }
+    public string? Language { get; init; }
+    public string CorpusStatus { get; init; } = "unknown";
+    public string? CorpusStatusNote { get; init; }
+    public string? CorpusStatusAsOf { get; init; }
+    public string? TextMethod { get; init; }
+    public double? OcrConfidence { get; init; }
+    public required string CopySha { get; init; }
+    public long CopyBytes { get; init; }
+    public int PageCount { get; init; }
+    public string? Completeness { get; init; }
+    public string Publication { get; init; } = "PUBLISHED";
+    public string? AccessMarking { get; init; }
+    public Judicial? Judicial { get; init; }
+    public required JsonObject Provenance { get; init; }
+    public required JsonObject StatusAxes { get; init; }
+    public required JsonObject Restriction { get; init; }
+    public required JsonObject FieldOrigin { get; init; }
+    public string? DerivativeId { get; set; }
+    public string? DerivativeTextSha { get; set; }
+    public string? PipelineName { get; set; }
+    public string? PipelineVersion { get; set; }
+    /// Quoting permission recorded on the verified derivative (false for OCR text). Not the serving decision.
+    public bool DerivativeQuotingPermitted { get; set; } = true;
+    /// V3A-02: how the served derivative is bound. G06_BOUND: a served C16 copy whose derivative is exactly the one its
+    /// effective G06 receipt verified; NOT_C16_GOVERNED: a v1 copy without C16 governance; null: no derivative loaded;
+    /// UNBOUND: never served (GenerationStore removes the document).
+    public string? TextBinding { get; set; }
+    /// V3A-02: the served derived text is the bound derivative (or there is no derived text, so nothing of it is offered).
+    public bool DerivativeBound => DerivativeTextSha is null || TextBinding is "G06_BOUND" or "NOT_C16_GOVERNED";
+    /// V3A-03: the copy is known to be incomplete or damaged at source (SourceCompleteness.IsIncomplete).
+    public bool SourceIncomplete => SourceCompleteness.IsIncomplete(Completeness, SourceCompleteness.IntegrityValue(StatusAxes));
+    /// R2-B1 (B1): the C16 identity's quotation permission for this copy (GenerationStore.IdentitySignals): PERMITTED only
+    /// when its research_eligibility AND its declared derivative equal to the bound text both permit quoting;
+    /// NOT_PERMITTED; UNKNOWN (identity missing, duplicated, unverified, or naming no such derivative). Null: no C16
+    /// identity governs the copy.
+    public string? IdentityQuoting { get; set; }
+    /// R2-B1 (B8): the C16 identity's representation.completeness (UNKNOWN when it cannot be read); null: no identity.
+    public string? IdentityCompleteness { get; set; }
+    /// A G06-bound copy is C16-governed, so its identity signals must exist (fail closed when they were not attached).
+    bool IdentityRequired => TextBinding == "G06_BOUND" || IdentityQuoting is not null || IdentityCompleteness is not null;
+    /// R2-B1 (B1): the identity signal, where one must exist, affirmatively permits quotation.
+    bool IdentityPermitsQuoting => !IdentityRequired || IdentityQuoting == SourceCompleteness.IdentityPermitted;
+    /// R2-B1 (B1): the v1 derivative flag permits quotation but the identity signal does not (it denies, is missing or is
+    /// unknown). Uncertainty never confers permission. (When the v1 flag already refuses, the reason stays OCR_TEXT.)
+    public bool QuotePermissionConflict => DerivativeQuotingPermitted && !IdentityPermitsQuoting;
+    /// R2-B1 (B8): completeness is established (SourceCompleteness.IsEstablished over every completeness signal).
+    public bool CompletenessEstablished => SourceCompleteness.IsEstablished(Completeness, SourceCompleteness.IntegrityValue(StatusAxes),
+        IdentityCompleteness, IdentityRequired);
+    /// V3A-03 + R2-B1 (B8): the copy is served for discovery only: incomplete at source, or completeness not established.
+    public bool DiscoveryOnly => SourceIncomplete || !CompletenessEstablished;
+    /// The serving decision (V3A-02 + V3A-03 + R2-B1, fail closed): text may be offered as a quotation only when every
+    /// permission signal that exists permits it (the derivative flag AND, for a C16 copy, the identity) AND the copy is
+    /// not discovery-only (incomplete at source, or completeness not established) AND the derivative is bound. Every
+    /// surface (snippet, detail, citation, export, graph, API) reads this.
+    public bool QuotingPermitted => DerivativeQuotingPermitted && IdentityPermitsQuoting && !DiscoveryOnly && DerivativeBound;
+    /// V3A-02 name for the same single quotation gate.
+    public bool QuotableText => QuotingPermitted;
+    /// Whole-work inference (disposition, absence of a provision or record) may rest on this copy only when it is not
+    /// discovery-only. Discovery (search, navigation) is unaffected.
+    public bool WholeWorkInferencePermitted => !DiscoveryOnly;
+    /// Why quotation is refused, or null when it is permitted. Non-null exactly when QuotingPermitted is false. Fixed
+    /// precedence (SourceCompleteness.RefusalOrder): SOURCE_INCOMPLETE, TEXT_NOT_BOUND, OCR_TEXT,
+    /// QUOTE_PERMISSION_CONFLICT, SOURCE_COMPLETENESS_NOT_ESTABLISHED.
+    public string? QuoteRefusal => SourceIncomplete ? SourceCompleteness.RefusalIncomplete
+        : !DerivativeBound ? SourceCompleteness.RefusalUnbound
+        : !DerivativeQuotingPermitted ? SourceCompleteness.RefusalOcr
+        : QuotePermissionConflict ? SourceCompleteness.RefusalConflict
+        : !CompletenessEstablished ? SourceCompleteness.RefusalNotEstablished : null;
+    /// Verified copy links from this incomplete copy to complete copies of the same work (never merged; never quotable here).
+    public List<CopyLink> CompleteCopies { get; } = new();
+    public Dictionary<int, PageText> Pages { get; } = new();
+    public List<Passage> Passages { get; } = new();
+    public List<Candidate> Candidates { get; } = new();
+    public bool OriginalVerified { get; set; }
+    /// Detected language and extracted-text reliability (C14 F07); null until the derivative is loaded.
+    public TextAssessment? TextAssessment { get; set; }
+    /// Unreliable extracted text is not indexed for search (the document stays openable and labelled).
+    public bool TextExcludedFromSearch => TextAssessment?.Reliability == Generation.TextQuality.Unreliable;
+    public int? Year => IssueDate is { Length: >= 4 } d && int.TryParse(d[..4], out var y) ? y : null;
+    /// R1-D012: a tribunal's or court's order is a judicial order, not a statutory instrument (AFT orders are recorded with
+    /// doc_type "order"); only an executive order (e.g. Ministry of Defence) counts as a statute.
+    public bool IsStatute => DocType is "act" or "rules" or "regulations" or "notification"
+                             || (DocType == "order" && Judicial is null && !DocId.StartsWith("aft-", StringComparison.Ordinal)
+                                 && (IssuingAuthority ?? "").IndexOf("Tribunal", StringComparison.OrdinalIgnoreCase) < 0
+                                 && (IssuingAuthority ?? "").IndexOf("Court", StringComparison.OrdinalIgnoreCase) < 0);
+
+    /// R1-D013: internal acquisition labels in recorded titles ("(C5-ACQ-01)", "(C5C-007)", "PR #23 archive_acq03: ") are
+    /// project bookkeeping, not part of the document's title; they are removed for display and search. The record is unchanged.
+    public static string? CleanTitle(string? t, string? number = null)
+    {
+        if (string.IsNullOrWhiteSpace(t)) return t;
+        // PE-09: a placeholder recorded for a missing title is not a title; the document's number stands in for it
+        if (t.Trim().StartsWith("(untitled", StringComparison.OrdinalIgnoreCase))
+            return string.IsNullOrWhiteSpace(number) ? "Untitled document" : number.Trim() + " (title not recorded)";
+        var c = System.Text.RegularExpressions.Regex.Replace(t, @"^\s*PR\s*#\d+\s+archive_acq\d+\s*:\s*", "");
+        c = System.Text.RegularExpressions.Regex.Replace(c, @"\s*\((?:C5-ACQ-\d+|C5C-\d+)\)\s*$", "");
+        return c.Length > 0 ? c : t;
+    }
+    public string CourtOrIssuer => Judicial?.Court ?? IssuingAuthority ?? "Not recorded";
+}
+
+/// A copy held by an activated generation (current or earlier): what citation resolution may open (ASR-E06).
+/// Keyed by (sha, doc_id): byte-identical twins are separate held copies. `Published` is the copy's publication value
+/// in the generation that held it (from that generation's materialized records; false when unknown: fail closed).
+public sealed record HeldCopy(string Sha, string DocId, int PageCount, string FirstRelease, string GenerationId, long Bytes, bool Published)
+{
+    public string Key => Sha + "|" + DocId;
+}
+
+/// Release identity shown in the banner, footer and provenance (from the importer-written release/RELEASE.json).
+public sealed record ReleaseInfo(string ReleaseId, long Sequence, string CreatedAt, string? HfRepo, string? HfRevision,
+                                 string? ToolsCommit, string BannerText, int AuthLedgerVersion, string ExclusionChannel, string? RegisterSha256);
+
+/// A4 provision-version research aid with its evidence resolved against verified copies (never authority).
+public sealed record ProvisionVersion(string VersionId, string Family, string Provision, string VersionKind, string? ChangeSummary,
+                                      string? EffectiveFromStatus, string? EffectiveFromDate, string? ReportedDate,
+                                      string? EffectiveToStatus, string? CurrencyStatus, string DeterminationState,
+                                      IReadOnlyList<ResolvedEvidence> Evidence, JsonObject Raw);
+
+public sealed record ResolvedEvidence(string Role, string? Sha, string? DocId, int? Page, string? Edition, string Resolution);
+
+public sealed record Abbreviation(string Code, IReadOnlyList<string> Preferred, string Origin);

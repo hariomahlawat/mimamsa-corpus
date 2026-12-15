@@ -1,0 +1,145 @@
+{
+ "note": "Program output. A duplicate or conflict signal is a prompt for a reader, not a finding. Statements are in the private store.",
+ "summary": {
+  "candidates_examined": 107,
+  "pairs_examined": 419,
+  "duplicate_pairs": 0,
+  "near_pairs": 7,
+  "duplicate_groups": 0,
+  "candidates_in_duplicate_groups": 0,
+  "pairs_with_a_conflict_signal": 0,
+  "signals": {}
+ },
+ "groups": [],
+ "pairs": [
+  {
+   "a": "CO-031",
+   "b": "CO-032",
+   "class": "NEAR",
+   "jaccard": 0.46,
+   "shared_evidence": [
+    "mml:p1:chVI:para1"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "EXEMPTS",
+    "EXEMPTS"
+   ]
+  },
+  {
+   "a": "CO-080",
+   "b": "CO-081",
+   "class": "NEAR",
+   "jaccard": 0.41,
+   "shared_evidence": [
+    "J:sc-1987-union-of-india-through-major-g-1987insc164"
+   ],
+   "signals": [],
+   "verdicts": [
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "CO-032",
+   "b": "CO-033",
+   "class": "NEAR",
+   "jaccard": 0.4,
+   "shared_evidence": [
+    "mml:p1:chVI:para1"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "EXEMPTS",
+    "EXEMPTS"
+   ]
+  },
+  {
+   "a": "CO-031",
+   "b": "CO-033",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "mml:p1:chVI:para1"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "EXEMPTS",
+    "EXEMPTS"
+   ]
+  },
+  {
+   "a": "CO-079",
+   "b": "CO-080",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "J:sc-1987-union-of-india-through-major-g-1987insc164",
+    "mml:aa:s125:n2"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_JUDGMENT",
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "CO-082",
+   "b": "CO-083",
+   "class": "NEAR",
+   "jaccard": 0.37,
+   "shared_evidence": [
+    "J:sc-1972-delhi-special-police-establish-1972insc187"
+   ],
+   "signals": [],
+   "verdicts": [
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL"
+   ],
+   "modalities": [
+    "CONSEQUENCE",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "CO-014",
+   "b": "CO-015",
+   "class": "NEAR",
+   "jaccard": 0.35,
+   "shared_evidence": [
+    "AA:s.69",
+    "J:sc-2025-s-k-jain-2025insc1215",
+    "mml:p1:chVI:para1"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "CONSEQUENCE",
+    "CONSEQUENCE"
+   ]
+  }
+ ]
+}

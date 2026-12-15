@@ -1,0 +1,301 @@
+{
+ "note": "What this stage did not settle. Research record; not legal validation. A source listed here was named by the manual, a rule or a judgment and is not held, so nothing was asserted from it. Questions that describe manual content are kept in the private store and only counted here.",
+ "stage": "Summary powers and punishments",
+ "prefix": "SP",
+ "extraction": {
+  "extractor_A": 157,
+  "extractor_B": 164,
+  "paired": 74,
+  "share_of_A_also_found_by_B": 0.471,
+  "share_of_B_also_found_by_A": 0.451,
+  "within_pairs_agreement": {
+   "kind": 0.541,
+   "modality": 0.865,
+   "modality_basis": 0.905,
+   "verdict": 0.581
+  },
+  "merged_candidates": 214,
+  "merged_with_open_disagreement": 30,
+  "capture_recapture_estimate_of_distinct_statements": 348
+ },
+ "held_back_by_checker": {
+  "candidates": 33,
+  "by_check_family": {
+   "D": 30,
+   "Q": 18,
+   "M": 9,
+   "W": 5,
+   "S": 2
+  },
+  "check_families": "Q quote not found at the stated unit; D modality/basis/verdict rule; M manual anchor not resolved; J judgment quote not at the stated line; W run of manual wording; L link form"
+ },
+ "candidates_by_state": {
+  "HUMAN_REVIEW_QUEUE": 22,
+  "RETIRED_DUPLICATE": 21,
+  "AI_REVIEWED_NO_OPEN_FINDING": 152,
+  "AI_REVIEWED_CORRECTED": 27
+ },
+ "candidates_by_verdict": {
+  "CONFIRMED_BY_STATUTE": 66,
+  "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED": 25,
+  "FOLLOWS_FROM_STATUTE_TEXT": 16,
+  "REGULATION_NOT_HELD": 13,
+  "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE": 13,
+  "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED": 11,
+  "LAW_LATER_THAN_MANUAL": 11,
+  "MANUAL_INTERPRETATION_STATUTE_SILENT": 11,
+  "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND": 8,
+  "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL": 8,
+  "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED": 5,
+  "MANUAL_WIDER_THAN_CITED_AUTHORITY": 4,
+  "MANUAL_DIFFERS_FROM_STATUTE": 4,
+  "SOURCES_DIFFER_ON_INSTRUMENT": 2,
+  "FOLLOWS_FROM_RULE_TEXT": 2,
+  "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE": 2
+ },
+ "typed_links": 212,
+ "missing_sources_declared_before_extraction": [
+  "Regulations for the Army (paragraphs on summary disposal and on recording of punishments)",
+  "Army Orders and forms governing summary punishment records",
+  "any S.R.O. amending rules 191 and 192"
+ ],
+ "missing_sources_found_during_extraction": [
+  {
+   "instrument": "Regulations for the Army (any edition), paras 387, 442, 443, 444, 449, 509, 510 and others",
+   "needed_for": "officers specified under s.80/s.83-85, additional punishments under s.82, review of s.80 awards, red ink entries, conduct of punishments",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "COAS specification (with Central Government consent) of officers and additional punishments under ss.80, 82, 83, 84, 85",
+   "needed_for": "who besides the CO may award summary punishments and what extra punishments exist",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "COAS specification under s.88(b) of superior military authority",
+   "needed_for": "identifying the reviewing authority under ss.86-87",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Army Rules Appendix III (offence report / s.80 disposal form, delay report form)",
+   "needed_for": "prescribed manner and form for s.80 disposal and r.27 delay reports",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Army Rules Appendix IV Part I, Forms 1 and 2 and their notes",
+   "needed_for": "recording ss.83-85 summary proceedings and election question",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Pay and Allowances Regulations (Officers) and (Other Ranks), incl. para 528 and rule 51",
+   "needed_for": "whether ss.90/91 deductions are mandatory; arrest vs confinement for s.91(b)",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Army Amendment Act 37 of 1992 (text and commencement)",
+   "needed_for": "omission of field punishment from s.80, s.81(1), s.91; substitution of s.85; amendment of s.90",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "SRO 17(E) of 6 Dec 1993 and SRO 258 of 27 Nov 2002",
+   "needed_for": "omission of r.25 and amendment of r.22",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "COAS order of 17 Dec 1987 / AHQ letter 91515/AG/DV-I of 11 Jan 1998 under r.27(3)(i)",
+   "needed_for": "who may sanction custody beyond two months",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Army Order dated 17 Jul 2020 (06/2020/AG/DV) and AO 2/2001 on maintenance",
+   "needed_for": "procedure and limits for s.90(i)/s.91(i) maintenance deductions",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Pension Regulations",
+   "needed_for": "effect of forfeiture of service and dismissal on pension",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Administrative instructions on discharge for red ink entries",
+   "needed_for": "consequence of summary punishments on retention",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "General Clauses Act 1897",
+   "needed_for": null,
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Regulations for the Army 1987 (para 443 and Table; paras 442, 444, 449, 494, 509, 510)",
+   "needed_for": "Specification of s.80 officers and extra punishments; review of summary awards; manner of s.83-85 proceedings; both-route disposal; short sentences in military custody; military instruction on impriso",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Army Order 70/84 (Hearing of a Charge by the Commanding Officer)",
+   "needed_for": "Status of the r.22 hearing after a court of inquiry",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Appendix III (offence report, delay report forms, summons form) and Appendix IV Part I (Forms 1 and 2) to the Army Rules 1954",
+   "needed_for": "Prescribed manner and forms for s.80 and ss.83-85 disposal, r.26(3), r.27(1)",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "COAS specification of the Officer Commanding the Army Corps as superior military authority under s.88(b)",
+   "needed_for": "Who reviews awards under ss.83 and 84",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Army Order 06/2020/AG/DV dated 17-07-2020 (maintenance to wives and children of army personnel) and Army Order 02/2001",
+   "needed_for": "Procedure, caps and duration for s.90(i) / s.91(i) maintenance deductions",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Army Headquarters letter number 91515 (AG/DV-I series) of January 1998 and COAS order of 17 Dec 1987 authorising GOCs-in-C under r.27(3)(i)",
+   "needed_for": "Who may sanction detention beyond two months",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Pension Regulations for the Army (regulations 16(a) and 113) and Regulations for the Army para 703(a)",
+   "needed_for": "Effect of cashiering and dismissal on pension, gratuity and decorations",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Army Rules 1954 rules in force since the 2002 and later amendments",
+   "needed_for": "Whether held r.22, r.26 and r.168 text is current",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Army Act amendments by Act 37 of 1992 (text of the amending Act) and Act 19 of 1955",
+   "needed_for": "Exact pre-1992 text of ss.80, 81(4), 85, 90(e) and the omitted s.80 clause",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Instruments specifying \"such other officer\" under ss.80, 83, 84, 85 and any s.82 punishments",
+   "needed_for": "Who else may award summary punishments and which extra punishments exist",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Instrument specifying the manner and authority for statutory complaints under ss.26 and 27",
+   "needed_for": "Time and manner of complaint against summary awards",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Armed Forces Tribunal Rules (practice) for applications against summary awards",
+   "needed_for": "Admission of applications on summary awards",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Army Act s.9 notification of active service (for s.71(j)); Army Act s.84 specification by COAS of rank for field officers",
+   "needed_for": "Active service forfeiture clause",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Suneel v. Union of India, AIR 2004 Delhi 95, and Major Jaideep Singh Sandhu v. Union of India, 1995 SCC OnLine Del 357",
+   "needed_for": "Maintenance deductions under s.90(i) without a civil decree",
+   "listed_by": "B"
+  }
+ ],
+ "unresolved_questions_public": [
+  {
+   "question": "Whether section 122's three-year limitation applies to summary disposals under sections 80 and 83 to 85.",
+   "raised_by": "A"
+  },
+  {
+   "question": "Whether the twelve-month cap in section 84(a) governs forfeiture of seniority as well as forfeiture of service for promotion.",
+   "raised_by": "A"
+  },
+  {
+   "question": "Whether 'field rank' in rule 192 bears the rule 2(c) meaning of 'Field Officer'.",
+   "raised_by": "A"
+  },
+  {
+   "question": "Whether compliance with rule 22(1)-(3) is mandatory for a specified officer other than the CO acting under section 80, given the Explanation's mixed wording.",
+   "raised_by": "A"
+  },
+  {
+   "question": "What procedure now governs investigation of charges against officers after rule 25 was omitted in 1993.",
+   "raised_by": "A"
+  },
+  {
+   "question": "Whether a summary disposal of an officer may still proceed on an abstract of evidence rather than a summary of evidence.",
+   "raised_by": "A"
+  },
+  {
+   "question": "Whether a section 80, 83, 84 or 85 award can be challenged before the Armed Forces Tribunal.",
+   "raised_by": "A"
+  },
+  {
+   "question": "Which authority is currently specified under section 88(b) for review of section 83 and 84 awards.",
+   "raised_by": "A"
+  },
+  {
+   "question": "What legal source supports an awarding officer's power to mitigate or remit his own section 80 award before completion.",
+   "raised_by": "A"
+  },
+  {
+   "question": "Whether a rule 22(2) dismissal bars a later summary award, since section 121 omits dismissal.",
+   "raised_by": "A"
+  },
+  {
+   "question": "Whether section 91(c) requires a conviction or only a medical certificate.",
+   "raised_by": "A"
+  },
+  {
+   "question": "Whether the rule 186 weapon table is exhaustive and whether its fixed sums or current prices govern.",
+   "raised_by": "A"
+  },
+  {
+   "question": "What construes 'transportation' in sections 71 and 91 after the repeal of the IPC.",
+   "raised_by": "A"
+  },
+  {
+   "question": "Whether a commanding officer may summarily dispose of a section 34, 37 or 69 offence without the reference section 120(2) requires for SCM trial.",
+   "raised_by": "A"
+  },
+  {
+   "question": "Whether rank limits in sections 83 and 84 are judged at the time of offence, reference or award, and whether acting rank counts.",
+   "raised_by": "A"
+  },
+  {
+   "question": "Whether the held Army Rules text for r.22, r.26 and r.27 is the text in force after all amendments since 2002.",
+   "raised_by": "B"
+  },
+  {
+   "question": "Whether s.122 limitation, the plea-in-bar grounds of pardon and condonation, and the r.53 plea apply to summary disposal under ss.80 and 83-85 or only to trial by court-martial.",
+   "raised_by": "B"
+  },
+  {
+   "question": "Whether s.121 bars non-punitive administrative action (discharge, removal) after a summary award for the same facts, as the J&K High Court (LPASW 137/2010) held on its facts.",
+   "raised_by": "B"
+  },
+  {
+   "question": "Whether the twelve-month ceiling in s.84(a) covers forfeiture of seniority or only forfeiture of service for promotion.",
+   "raised_by": "B"
+  },
+  {
+   "question": "Whether lesser summary awards (reprimand, fine) fall within \"service matters\" for an application to the Armed Forces Tribunal.",
+   "raised_by": "B"
+  },
+  {
+   "question": "Whether the Regulations for the Army and the Pay and Allowances Regulations, not held, make forfeitures under s.91 items (a) to (c) and (f) automatic or leave a discretion to the commanding officer.",
+   "raised_by": "B"
+  },
+  {
+   "question": "Whether any statutory power exists to review a summary award under s.80 other than complaint under ss.26-27.",
+   "raised_by": "B"
+  },
+  {
+   "question": "Whether r.22(1) applies to charges against officers, JCOs and WOs after the omission of r.25.",
+   "raised_by": "B"
+  },
+  {
+   "question": "Whether a court-martial may award community service under s.69 for a civil offence under the BNS, and what replaced IPC s.53A, s.57 and CrPC-based recovery in s.174.",
+   "raised_by": "B"
+  }
+ ],
+ "unresolved_questions_kept_private": 1,
+ "searches_recorded": 33,
+ "items_deliberately_not_extracted": 21,
+ "deterministic_step_seconds": 43.8
+}

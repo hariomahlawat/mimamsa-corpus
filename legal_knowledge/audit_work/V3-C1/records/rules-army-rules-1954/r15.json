@@ -1,0 +1,240 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r15",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "15",
+  "number_as_printed": "15.",
+  "heading": "Termination of Service by the Central Government on grounds other than misconduct.",
+  "chapter": {
+    "number": "III",
+    "title": "DISMISSAL, DISCHARGE, ETC."
+  },
+  "order": 16,
+  "text": "(1)\nWhen the Chief of the Army Staff is satisfied that an officer is unfit to be retained in\nthe service due to inefficiency, or physical disability, the officer -\n\n(a)\nshall be so informed.\n\n(b)\nshall be furnished with the particulars of all matters adverse to him, and\n\n(c)\nshall be called upon to urge any reasons he may wish to put forward in\nfavour of his retention in the service;\n\nProvided that clauses (a), (b) and (c) shall not apply if the Central\nGovernment is satisfied that for reasons, to be recorded by it in writing, it is not\nexpedient or reasonable practicable to comply with the provisions thereof :\n\n[[page 21]]\nProvided further that the Chief of the Army Staff may not furnish to the\nofficer any matter adverse to him, if in his opinion, it is not in the interest of the\nsecurity of the State to do so.\n\n(2)\nIn the event of the explanation being considered by the Chief of the Army Staff\nunsatisfactory, the matter shall be submitted to the Central Government for orders,\ntogether with the officer’s explanation and the recommendation of the Chief of the Army\nStaff as to whether the officer should be -\n\n(a)\ncalled upon to retire; or\n\n(b)\ncalled upon to resign.\n\n(3)\nThe central Government after considering the reports, the explanation, if any, of the\nofficer and the recommendation of the Chief of the Army Staff, may call upon the officer to\nretire or resign, and on his refusing to do so, the officer may be compulsorily retired or\nremoved from the service on pension or gratuity, if any admissible to him.",
+  "record_source": "compilation",
+  "text_normalised": "(1) When the Chief of the Army Staff is satisfied that an officer is unfit to be retained in the service due to inefficiency, or physical disability, the officer - (a) shall be so informed. (b) shall be furnished with the particulars of all matters adverse to him, and (c) shall be called upon to urge any reasons he may wish to put forward in favour of his retention in the service; Provided that clauses (a), (b) and (c) shall not apply if the Central Government is satisfied that for reasons, to be recorded by it in writing, it is not expedient or reasonable practicable to comply with the provisions thereof : Provided further that the Chief of the Army Staff may not furnish to the officer any matter adverse to him, if in his opinion, it is not in the interest of the security of the State to do so. (2) In the event of the explanation being considered by the Chief of the Army Staff unsatisfactory, the matter shall be submitted to the Central Government for orders, together with the officer’s explanation and the recommendation of the Chief of the Army Staff as to whether the officer should be - (a) called upon to retire; or (b) called upon to resign. (3) The central Government after considering the reports, the explanation, if any, of the officer and the recommendation of the Chief of the Army Staff, may call upon the officer to retire or resign, and on his refusing to do so, the officer may be compulsorily retired or removed from the service on pension or gratuity, if any admissible to him.",
+  "clauses": [
+    {
+      "address": "r15(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 823,
+      "source_char_start": 26216,
+      "source_char_end": 27039,
+      "text_normalised": "(1) When the Chief of the Army Staff is satisfied that an officer is unfit to be retained in the service due to inefficiency, or physical disability, the officer - (a) shall be so informed. (b) shall be furnished with the particulars of all matters adverse to him, and (c) shall be called upon to urge any reasons he may wish to put forward in favour of his retention in the service; Provided that clauses (a), (b) and (c) shall not apply if the Central Government is satisfied that for reasons, to be recorded by it in writing, it is not expedient or reasonable practicable to comply with the provisions thereof : Provided further that the Chief of the Army Staff may not furnish to the officer any matter adverse to him, if in his opinion, it is not in the interest of the security of the State to do so.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r15(1)(a)",
+      "kind": "clause",
+      "label_as_printed": "(a)",
+      "level": 2,
+      "rel_start": 165,
+      "rel_end": 190,
+      "source_char_start": 26381,
+      "source_char_end": 26406,
+      "text_normalised": "(a) shall be so informed.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r15(1)(b)",
+      "kind": "clause",
+      "label_as_printed": "(b)",
+      "level": 2,
+      "rel_start": 192,
+      "rel_end": 270,
+      "source_char_start": 26408,
+      "source_char_end": 26486,
+      "text_normalised": "(b) shall be furnished with the particulars of all matters adverse to him, and",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r15(1)(c)",
+      "kind": "clause",
+      "label_as_printed": "(c)",
+      "level": 2,
+      "rel_start": 272,
+      "rel_end": 823,
+      "source_char_start": 26488,
+      "source_char_end": 27039,
+      "text_normalised": "(c) shall be called upon to urge any reasons he may wish to put forward in favour of his retention in the service; Provided that clauses (a), (b) and (c) shall not apply if the Central Government is satisfied that for reasons, to be recorded by it in writing, it is not expedient or reasonable practicable to comply with the provisions thereof : Provided further that the Chief of the Army Staff may not furnish to the officer any matter adverse to him, if in his opinion, it is not in the interest of the security of the State to do so.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r15(1)(c)-proviso-1",
+      "kind": "proviso",
+      "label_as_printed": "Provided",
+      "level": 3,
+      "rel_start": 388,
+      "rel_end": 618,
+      "source_char_start": 26604,
+      "source_char_end": 26834,
+      "text_normalised": "Provided that clauses (a), (b) and (c) shall not apply if the Central Government is satisfied that for reasons, to be recorded by it in writing, it is not expedient or reasonable practicable to comply with the provisions thereof :",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r15(1)(c)-proviso-2",
+      "kind": "proviso",
+      "label_as_printed": "Provided",
+      "level": 3,
+      "rel_start": 632,
+      "rel_end": 823,
+      "source_char_start": 26848,
+      "source_char_end": 27039,
+      "text_normalised": "Provided further that the Chief of the Army Staff may not furnish to the officer any matter adverse to him, if in his opinion, it is not in the interest of the security of the State to do so.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r15(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 825,
+      "rel_end": 1183,
+      "source_char_start": 27041,
+      "source_char_end": 27399,
+      "text_normalised": "(2) In the event of the explanation being considered by the Chief of the Army Staff unsatisfactory, the matter shall be submitted to the Central Government for orders, together with the officer’s explanation and the recommendation of the Chief of the Army Staff as to whether the officer should be - (a) called upon to retire; or (b) called upon to resign.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r15(2)(a)",
+      "kind": "clause",
+      "label_as_printed": "(a)",
+      "level": 2,
+      "rel_start": 1126,
+      "rel_end": 1155,
+      "source_char_start": 27342,
+      "source_char_end": 27371,
+      "text_normalised": "(a) called upon to retire; or",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r15(2)(b)",
+      "kind": "clause",
+      "label_as_printed": "(b)",
+      "level": 2,
+      "rel_start": 1157,
+      "rel_end": 1183,
+      "source_char_start": 27373,
+      "source_char_end": 27399,
+      "text_normalised": "(b) called upon to resign.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r15(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 1185,
+      "rel_end": 1532,
+      "source_char_start": 27401,
+      "source_char_end": 27748,
+      "text_normalised": "(3) The central Government after considering the reports, the explanation, if any, of the officer and the recommendation of the Chief of the Army Staff, may call upon the officer to retire or resign, and on his refusing to do so, the officer may be compulsorily retired or removed from the service on pension or gratuity, if any admissible to him.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 20,
+  "page_end": 21,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "See notes to AR 14.",
+      "page": 21,
+      "caption_printed": true,
+      "source_char_start": 27760,
+      "source_char_end": 27779,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "It would appear that action is to be initiated under this rule when it is intended to\nterminate the service of an officer on grounds of inefficiency only.  When it is intended to\nterminate his services on grounds of physical disability, action should be initiated under AR\n15-A and not under this rule.",
+      "page": 21,
+      "caption_printed": true,
+      "source_char_start": 27784,
+      "source_char_end": 28086,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "For the date from which the termination of services becomes effective, see AR 18\nand notes thereto.",
+      "page": 21,
+      "caption_printed": true,
+      "source_char_start": 28091,
+      "source_char_end": 28190,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "Services under this rule cannot be terminated with retrospective effect, nor can such\ntermination be cancelled with the officer’s consent.",
+      "page": 21,
+      "caption_printed": true,
+      "source_char_start": 28195,
+      "source_char_end": 28333,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": null,
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 26216,
+    "text_char_end": 27748,
+    "unit_char_start": 26128,
+    "unit_char_end": 28333,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

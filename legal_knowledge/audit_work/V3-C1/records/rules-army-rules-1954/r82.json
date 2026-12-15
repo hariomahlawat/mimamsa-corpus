@@ -1,0 +1,246 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r82",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "82",
+  "number_as_printed": "82.",
+  "heading": "Continuity of trial and adjournment of court.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 89,
+  "text": "(1)\n When a court is once assembled and the accused has been arraigned the court shall\ncontinue the trial from day to day, in accordance with rule 81, unless it appears to the court\nthat an adjournment is necessary for the ends of justice or that such continuance is\nimpracticable.\n\n(2)\nA court may adjourn from time to time and from place to place and may, when\nnecessary, view any place.\n\n(3)\nThe senior officer on the spot may also, for military exigencies adjourn or prolong\nthe adjournment of the court.\n\n(4)\nA court-martial, in the absence of a judge-advocate (if such has been appointed for\nthat court-martial) shall not proceed, and shall adjourn.\n\n(5)\nIf the time to which an adjournment is made is not specified, the adjournment shall\nbe until further orders from the proper military authority; and, if the place to which an\nadjournment is made is not specified in further orders from the proper military authority.",
+  "record_source": "compilation",
+  "text_normalised": "(1) When a court is once assembled and the accused has been arraigned the court shall continue the trial from day to day, in accordance with rule 81, unless it appears to the court that an adjournment is necessary for the ends of justice or that such continuance is impracticable. (2) A court may adjourn from time to time and from place to place and may, when necessary, view any place. (3) The senior officer on the spot may also, for military exigencies adjourn or prolong the adjournment of the court. (4) A court-martial, in the absence of a judge-advocate (if such has been appointed for that court-martial) shall not proceed, and shall adjourn. (5) If the time to which an adjournment is made is not specified, the adjournment shall be until further orders from the proper military authority; and, if the place to which an adjournment is made is not specified in further orders from the proper military authority.",
+  "clauses": [
+    {
+      "address": "r82(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 281,
+      "source_char_start": 223803,
+      "source_char_end": 224084,
+      "text_normalised": "(1) When a court is once assembled and the accused has been arraigned the court shall continue the trial from day to day, in accordance with rule 81, unless it appears to the court that an adjournment is necessary for the ends of justice or that such continuance is impracticable.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r82(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 283,
+      "rel_end": 389,
+      "source_char_start": 224086,
+      "source_char_end": 224192,
+      "text_normalised": "(2) A court may adjourn from time to time and from place to place and may, when necessary, view any place.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r82(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 391,
+      "rel_end": 508,
+      "source_char_start": 224194,
+      "source_char_end": 224311,
+      "text_normalised": "(3) The senior officer on the spot may also, for military exigencies adjourn or prolong the adjournment of the court.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r82(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 510,
+      "rel_end": 655,
+      "source_char_start": 224313,
+      "source_char_end": 224458,
+      "text_normalised": "(4) A court-martial, in the absence of a judge-advocate (if such has been appointed for that court-martial) shall not proceed, and shall adjourn.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r82(5)",
+      "kind": "subrule",
+      "label_as_printed": "(5)",
+      "level": 1,
+      "rel_start": 657,
+      "rel_end": 925,
+      "source_char_start": 224460,
+      "source_char_end": 224728,
+      "text_normalised": "(5) If the time to which an adjournment is made is not specified, the adjournment shall be until further orders from the proper military authority; and, if the place to which an adjournment is made is not specified in further orders from the proper military authority.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 128,
+  "page_end": 129,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "It is very important that a trial, once begun should proceed without interruption to\nits conclusion.  This rule, therefore, requires the court to sit from day to day unless an\nadjournment is necessary for the ends of justice.",
+      "page": 128,
+      "caption_printed": true,
+      "source_char_start": 224740,
+      "source_char_end": 224965,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "Apart from specific provisions under the AR, an adjournment should be allowed for\nobtaining the opinion of the confirming authority or of the DJAG/AJAG of the command on\nany point of law or procedure, for enabling the accused to prepare his defence, the\nprosecutor to prepare his reply or the JA to prepare his summing-up.",
+      "page": 128,
+      "caption_printed": true,
+      "source_char_start": 224970,
+      "source_char_end": 225292,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "The court should not, as a rule, permit an adjournment to enable the prosecutor to\ncall new witnesses, unless the necessity for their presence at the trial could not reasonably\nhave been foreseen.  The court should adjourn if it considers that the accused has not had\nsufficient opportunity for procuring the attendance of any witnesses whom he desires to\ncall, or where it would be unjust to the accused not so to adjourn.",
+      "page": 129,
+      "caption_printed": true,
+      "source_char_start": 225310,
+      "source_char_end": 225733,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "The reasons for any adjournment must be entered in the proceedings, and either\nannounced in court in presence of the accused, or communicated to the prosecutor and\naccused.",
+      "page": 129,
+      "caption_printed": true,
+      "source_char_start": 225738,
+      "source_char_end": 225910,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "Prolonged sittings unduly strain the attention of members of the court and may\noperate unfairly upon the accused, who should never be required to make his defence at the\nclose of a prolonged sitting.  See AR 81.",
+      "page": 129,
+      "caption_printed": true,
+      "source_char_start": 225915,
+      "source_char_end": 226126,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "6",
+      "text": "Where civilian witnesses are present, the court should, if reasonably possible,\ncomplete their evidence before adjourning.",
+      "page": 129,
+      "caption_printed": true,
+      "source_char_start": 226131,
+      "source_char_end": 226253,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "7",
+      "text": "Sub-rule (2) meets the case where a “view” is necessary, or where a court-martial is\nheld on the line of march, or where an adjournment to a hospital for the purpose of taking\nthe evidence of a sick witness is rendered necessary.",
+      "page": 129,
+      "caption_printed": true,
+      "source_char_start": 226258,
+      "source_char_end": 226487,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "8",
+      "text": "As to “view”, see AR 80 and notes thereto.",
+      "page": 129,
+      "caption_printed": true,
+      "source_char_start": 226492,
+      "source_char_end": 226534,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "9",
+      "text": "The military exigencies referred to in sub-rule (3) can seldom occur except on active\nservice.",
+      "page": 129,
+      "caption_printed": true,
+      "source_char_start": 226539,
+      "source_char_end": 226633,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "10",
+      "text": "As to procedure on death of JA or his inability to attend, see AR 104.  Where the\nabsence of the JA is due to temporary cause, the court should adjourn until he is able to\nattend.",
+      "page": 129,
+      "caption_printed": true,
+      "source_char_start": 226639,
+      "source_char_end": 226818,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Proceedings of General and District Court-Martial"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 223803,
+    "text_char_end": 224728,
+    "unit_char_start": 223752,
+    "unit_char_end": 226818,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

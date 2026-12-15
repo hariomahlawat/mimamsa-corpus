@@ -1,0 +1,119 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r140",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "140",
+  "number_as_printed": "140.",
+  "heading": "Oath or affirmation to be administered to witnesses.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 147,
+  "text": "An oath or affirmation shall, if so\nrequired by the Act, be administered to every witness before he gives his evidence by the judge-\n\n[[page 168]]\nadvocate (if any), a member of the court, or some other person empowered by the court in one of\nthe following forms or in such other form to the same purport as the court ascertains to be\naccording to the religion or otherwise binding on the conscience of the witness.\n\nForm of Oath\n\n“I …………………………… swear by almighty God that what I shall state shall be the truth,\nthe whole truth, and nothing but the truth”\n\nForm of Affirmation\n\n“I …………………………… do solemnly, sincerely and truly declare and affirm that what I\nshall state shall be the truth, the whole truth, and nothing but the truth”",
+  "record_source": "compilation",
+  "text_normalised": "An oath or affirmation shall, if so required by the Act, be administered to every witness before he gives his evidence by the judge-advocate (if any), a member of the court, or some other person empowered by the court in one of the following forms or in such other form to the same purport as the court ascertains to be according to the religion or otherwise binding on the conscience of the witness. Form of Oath “I …………………………… swear by almighty God that what I shall state shall be the truth, the whole truth, and nothing but the truth” Form of Affirmation “I …………………………… do solemnly, sincerely and truly declare and affirm that what I shall state shall be the truth, the whole truth, and nothing but the truth”",
+  "clauses": [],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 167,
+  "page_end": 169,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "For manner of administering and taking oaths and affirmations see notes to ARs 45\nand 47.",
+      "page": 168,
+      "caption_printed": true,
+      "source_char_start": 294557,
+      "source_char_end": 294646,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "The following is a translation into Hindi of the above oath:-\n\n(Form of Oath)\n\n(Main …………………………. Parmeshwar ki shapath leta hun, kih main jo kuchh kahunga\nvah satya, purna satya, aur kewal satya hoga).",
+      "page": 168,
+      "caption_printed": true,
+      "source_char_start": 294651,
+      "source_char_end": 294852,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "The following is a translation into Hindi of the above affirmations:-\n\n(Form of Affirmation)\n\n[[page 169]]\n(Main …………………………… satya nishtha, shudh hridaya tatha sachhai se ghoshana\nkarta hun aur partigya karta hun ki main jo kuchh kahunga vah satya, purna satya aur kewal\nsatya hoga).",
+      "page": 168,
+      "caption_printed": true,
+      "source_char_start": 294857,
+      "source_char_end": 295140,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "As to power of dealing with recalcitrant witnesses, see AA.s. 59 (in the case of\npersons subject to AA) and AR 150 (in other cases).  See also AA.s. 152 and notes thereto.",
+      "page": 169,
+      "caption_printed": true,
+      "source_char_start": 295145,
+      "source_char_end": 295316,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 4 – GENERAL PROVISIONS",
+    "heading": "Witnesses and evidence"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 293813,
+    "text_char_end": 294545,
+    "unit_char_start": 293753,
+    "unit_char_end": 295316,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

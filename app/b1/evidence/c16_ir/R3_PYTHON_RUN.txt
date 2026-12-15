@@ -1,0 +1,9 @@
+C16 round 3 — Python suites at the corrected head (venv Python, Windows host, TEMP on E:).
+
+importer (app/importer/tests), head fe544c04:          302 passed in 101.72s
+importer parity (MIMAMSA_IMPORTER_PARITY=1), fe544c04: 302 passed in 168.65s
+kbuild (app/kbuild/tests), head fe544c04:              138 passed in 233.79s   (135 before round 3 + 3 R3-05 tests)
+
+Note: the first parity run at bdb7a773 had 1 failure (test_n1_unconfigured_site_denies: "site trees differ:
+['SITE_OPERATION.lock']"), the empty lock file the importer now creates for a new site root (R3-05); harness
+adjusted in fe544c04 (register §2.3).

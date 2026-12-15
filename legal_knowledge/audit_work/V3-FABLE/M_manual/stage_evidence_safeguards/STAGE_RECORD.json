@@ -1,0 +1,450 @@
+{
+ "note": "What this stage did not settle. Research record; not legal validation. A source listed here was named by the manual, a rule or a judgment and is not held, so nothing was asserted from it. Questions that describe manual content are kept in the private store and only counted here.",
+ "stage": "Evidence and procedural safeguards at trial",
+ "prefix": "EV",
+ "extraction": {
+  "extractor_A": 258,
+  "extractor_B": 299,
+  "paired": 187,
+  "share_of_A_also_found_by_B": 0.725,
+  "share_of_B_also_found_by_A": 0.625,
+  "within_pairs_agreement": {
+   "kind": 0.583,
+   "modality": 0.711,
+   "modality_basis": 0.877,
+   "verdict": 0.754
+  },
+  "merged_candidates": 357,
+  "merged_with_open_disagreement": 81,
+  "capture_recapture_estimate_of_distinct_statements": 413
+ },
+ "held_back_by_checker": {
+  "candidates": 13,
+  "by_check_family": {
+   "W": 4,
+   "D": 7,
+   "M": 3
+  },
+  "check_families": "Q quote not found at the stated unit; D modality/basis/verdict rule; M manual anchor not resolved; J judgment quote not at the stated line; W run of manual wording; L link form"
+ },
+ "candidates_by_state": {
+  "HUMAN_REVIEW_QUEUE": 17,
+  "AI_REVIEWED_NO_OPEN_FINDING": 208,
+  "AI_REVIEWED_CORRECTED": 67,
+  "RETIRED_DUPLICATE": 68
+ },
+ "candidates_by_verdict": {
+  "CONFIRMED_BY_STATUTE": 86,
+  "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED": 62,
+  "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE": 30,
+  "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND": 24,
+  "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL": 15,
+  "MANUAL_INTERPRETATION_STATUTE_SILENT": 15,
+  "LAW_LATER_THAN_MANUAL": 13,
+  "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE": 11,
+  "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED": 10,
+  "REGULATION_NOT_HELD": 5,
+  "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED": 4,
+  "FOLLOWS_FROM_STATUTE_TEXT": 4,
+  "MANUAL_DIFFERS_FROM_RULE": 4,
+  "CONFIRMED_BY_JUDGMENT": 3,
+  "MANUAL_WIDER_THAN_CITED_AUTHORITY": 3,
+  "MANUAL_DIFFERS_FROM_STATUTE": 2,
+  "FOLLOWS_FROM_RULE_TEXT": 1
+ },
+ "typed_links": 306,
+ "missing_sources_declared_before_extraction": [
+  "none identified in advance; record any found"
+ ],
+ "missing_sources_found_during_extraction": [
+  {
+   "instrument": "General Clauses Act 1897 (s.8, effect of references to repealed enactments)",
+   "needed_for": "Whether AA s.133, s.136(1), s.137(3)-(4), s.139(6) and r.150(3) now refer to the BSA and BNSS",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Gazette notification of the commencement of the BSA 2023 and BNSS 2023",
+   "needed_for": "Transition date for courts-martial and pending proceedings under BSA s.170(2)",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Gazette text of BSA 2023 s.138 (accomplice)",
+   "needed_for": "Confirming whether the enacted text reads \"corroborated\" or \"uncorroborated\"",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Oaths Act 1873 / Oaths Act 1969",
+   "needed_for": "Child witness exception and oath forms",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Regulations for the Army (paras on regimental books, witnesses not leaving station, official privilege, defending counsel at SCM such as para 479)",
+   "needed_for": null,
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Army Order 256 (or 265) of 1972 on confessions in military police custody",
+   "needed_for": "Procedure where a person in military police custody wishes to confess",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Appendix III forms to the Army Rules (summons to witness) and forms IAFD-910 / IAFD-918",
+   "needed_for": "Form of summons under AA s.135 and police surrender certificate under s.142(6)",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Amendment history of Army Rules 23, 58, 97 and 182",
+   "needed_for": "Dating the r.58(2) sworn-evidence option, the r.182 proviso and the r.97(3) cross-references",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Pakala Narayana Swami v Emperor (PC 1939); Palvinder Kaur v State of Punjab (SC 1952)",
+   "needed_for": null,
+   "listed_by": "A"
+  },
+  {
+   "instrument": "State of Maharashtra v Bhagwan Singh Rana style 1976 SC decision on tendering whole confession (citation as in the manual)",
+   "needed_for": "Whole-confession rule",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Major G.S. Sodhi v Union of India (SC 1991)",
+   "needed_for": "Reading of counsel rules r.96-r.101",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Notifications declaring active service under AA s.9",
+   "needed_for": "Whether the 24-hour periods in r.33(7) and r.34(1) apply",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Form of declaration under r.36",
+   "needed_for": "Suspension of pre-trial safeguards",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Army Rules 1954 rules 23, 35, 36, 39(2), 48, 49, 58, 59, 77(3), 102, 118, 119, 129, 133, 150, 159, 198 (cited by manual or judgments; not in section C; no quote made).",
+   "needed_for": null,
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Appendix III Part III (form of summons) and other Army Rules appendices.",
+   "needed_for": null,
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Regulations for the Army 1987 paras 320 and 456 (no edition held; recorded as REGULATION_NOT_HELD where relied on).",
+   "needed_for": null,
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Travel Regulations (witness expenses).",
+   "needed_for": null,
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Oaths Act 1873 s.5 and proviso (child witness oath).",
+   "needed_for": null,
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Pakala Narayana Swami, Palvinder Kaur, Bhagwan Singh Rana (cited by manual on confessions; not held).",
+   "needed_for": null,
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Army Order 256/265 of 1972 distinguishing Military Police (discussed in Sandeep Kumar 2019; Order itself not held).",
+   "needed_for": null,
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Rule 96 as it stood in 1982 (the Supreme Court describes it differently from the held text).",
+   "needed_for": null,
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Authenticated current text of Army Rules (amendment state of every held rule is unresolved).",
+   "needed_for": null,
+   "listed_by": "B"
+  },
+  {
+   "instrument": "BNSS s.353 and CrPC s.315 text for the accused-as-witness question was not placed in the bundle.",
+   "needed_for": null,
+   "listed_by": "B"
+  }
+ ],
+ "unresolved_questions_public": [
+  {
+   "question": "Does AA s.133 now operate as a reference to the BSA 2023, and from what date for courts-martial?",
+   "raised_by": "A"
+  },
+  {
+   "question": "How does the BSA applying to courts-martial of its own force (s.1(2)) interact with the subject-to clause of AA s.133?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Under BSA s.138 may a court-martial convict on uncorroborated accomplice testimony?",
+   "raised_by": "A"
+  },
+  {
+   "question": "When did r.58(2) begin to allow the accused to give sworn evidence, and does the same apply at summary courts-martial?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Does the s.130 challenge requirement apply to every summary court-martial, as Ranjit Thakur applied it, despite the wording of s.130(1)?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Can an r.36 declaration or an adjournment under r.34(4) or r.56 cure a short r.34(1) interval that A.K. Pandey treats as mandatory?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Which safeguards in this stage are mandatory so that r.149 cannot save a breach, and which require proof of prejudice?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Does the Sandeep Kumar military-police reading of IEA s.25 carry over to BSA s.23(1)?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Is a summary-of-evidence statement made without the r.23(3) caution admissible at trial?",
+   "raised_by": "A"
+  },
+  {
+   "question": "May the accused interview prosecution witnesses as of right under r.33(4) subject only to an officer being present?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Are communications between an accused and a defending officer or friend of the accused privileged?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Is the reference to CrPC Chapter XXII in AA s.137(4) an error for Chapter XXIII, and which BNSS provisions now apply?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Which statements of the accused does r.97(3) now preserve, given its cross-references do not match held r.58 and r.59?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Can a person subject to the Act who disobeys an order (not a summons) to attend as a witness be charged under s.59(a)?",
+   "raised_by": "A"
+  },
+  {
+   "question": "When was the cross-examination proviso added to r.182, and can a statement so used become evidence of its truth?",
+   "raised_by": "A"
+  },
+  {
+   "question": "B-002 | Does any provision outside this bundle (for example rule 44 or the summary court-martial rules) give an accused at a summary court-martial an equivalent right to object to the officer holding the trial?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-005 | What do rules 38, 44 and 89 of the held Army Rules prescribe for filling a vacancy after challenge, and is that text current?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-008 | Does any rule (for example on appointment or disqualification of judge advocate or prosecutor) give the accused a way to raise bias of the judge advocate or prosecutor?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-009 | Does the Ranjit Thakur rule on non-compliance with s.130 survive rule 149 (deviation from rules not invalidating a finding unless injustice), given that s.130 is a statutory rather than rule-based safeguard?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-010 | Is the holding on non-waiver under the Navy Act equivalent transferable to a s.130 defect raised first in a post-trial petition?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-013 | What does the Act or the Rules require instead of an oath for such a child (for example caution or recorded finding of understanding) and how is the opinion to be recorded?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-023 | How does a member's oath to put aside private knowledge fit with the power in s.134 to take judicial notice of general military knowledge of the members?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-024 | Does the s.130(3) power to fill a vacancy after a successful challenge operate only before the members are sworn?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-033 | Is this single Division Bench view on rules prevailing over the Evidence Act followed by other benches, and does the same reasoning apply to the Bharatiya Sakshya Adhiniyam?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-035 | For a court-martial trial begun before and continuing after 1 July 2024, or begun after, which evidence law applies, and does a reference in s.133 to the 1872 Act operate as a reference to the Adhiniyam?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-036 | Does the Adhiniyam apply to courts-martial of its own force, making s.133 of the Army Act superfluous, or does s.133 still govern and make the Adhiniyam \"subject to the provisions of this Act\"?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-038 | Where are the limits of \"general military knowledge of the members\" when members come from different arms or services?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-039 | What exact limit do rules 82, 128 and 163(1) set on inspection of things or places by the members?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-040 | Does the omission of an Articles of War item from BSA s.52 affect proof of Army Act provisions before a court-martial, or is Army Act text covered as a law in force?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-042 | Does rule 105 (held rules text) or any held judgment require a court to follow or give reasons for departing from the judge advocate on a point of law?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-051 | Does s.139(6), which refers to the Code of Criminal Procedure 1973, now read as referring to BNSS ss.244-245, and does BNSS s.531 savings matter for pending courts-martial?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-052 | What do rules 62(4)-(5) and 121(3)-(4) allow, and is the line between material and immaterial particulars drawn anywhere in a held judgment?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-069 | What is the effect on a civilian witness's default if the summons was delivered by other means (rule 150(3), not in bundle)?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-074 | What authority supports compliance by sending a document without attendance in a court-martial?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-079 | Does the printed reference in s.136(1) to IEA ss.123 and 124 now operate as a reference to BSA ss.129 and 130?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-084 | Is the word \"when\" in the held text of BSA s.131 a transcription slip for \"whence\", and what does the authenticated text read?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-090 | Which BNSS provisions now stand for the warrant-case procedure referred to in s.137(3), and does the printed reference to the 1973 Code still operate for commissions?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-091 | Does the printed reference to Chapter XXII of the 1973 Code correspond to the actual chapter on commissions and letters of request in the repealed Code and in BNSS?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-114 | Is a court-martial finding invalidated where a material defence witness was not produced, given rule 149 (no invalidity unless injustice)?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-118 | Does \"an officer in the service of the Government\" in s.140 include commissioned officers of the Army, or only civil officers of Government?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-124 | What authority requires production of an enrolment paper through a witness on oath, as opposed to its being handed in?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-132 | What does s.106 require before an inquiry finding can be recorded, and does a breach make the regimental record inadmissible?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-151 | Which Adhiniyam section carries the corresponding definition of character (not located in this task)?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-165 | The held text of r.33(6) reads \"forty-eight days\"; is that the authentic period (as against a transcription of hours) and what is the amended text?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-169 | Is breach of rule 33 a ground to invalidate a finding in light of rule 149 (deviation not invalidating unless injustice)?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-170 | Does this observation create an enforceable right to documents beyond the summary of evidence required by rule 33(7)?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-171 | What exactly does rule 36 allow to be dispensed with, and does it affect the 96-hour interval that the Supreme Court held mandatory in A.K. Pandey?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-175 | Does the A.K. Pandey holding stand with rule 149, which validates findings despite deviation from the Rules unless injustice appears (the judgment does not mention rule 149)?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-185 | Who is legally responsible for giving the rule 34 warning, and is the person who gives it recorded on the proceedings?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-195 | Does the Chopra holding on choice of defending officer survive where the accused names suitable officers who are available?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-201 | Which text of rule 96 is current: the version the Court described in 1982 (declaration of expediency, CoAS or convening officer) or the held text (declaration of inexpediency, convening officer)?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-206 | Does the seven-day notice in rule 97(2) apply when a legally qualified officer is appointed prosecutor without being called counsel?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-208 | What exactly are the statements in rules 58(2)(a) and 59(b) that the accused may still make personally?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-212 | The rule says the prosecutor \"should ordinarily\" call; is a failure to call a witness the accused asks for ever a ground to set aside a finding, and with what effect under rule 149?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-214 | What is a \"reasonable time\" for the rule 135 notice, and is it measured from the witness being called or from the summary being given?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-216 | Does the rule 135 duty to inform the accused of his right to demand postponement leave the court any discretion to refuse a request that it thinks obstructive?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-247 | Does this saving rule survive the BSA/BNSS era where interpreter oaths are tied to statute (the AA s.131 position was not reviewed against later law)?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-249 | Which rules are \"mandatory provisions\" whose violation invalidates regardless of prejudice: is rule 34(1) the only one so far identified by the Supreme Court?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-250 | Does rule 149 apply to a breach of the mandatory rule 34 interval? The Supreme Court in Pandey held the interval mandatory but does not mention rule 149; a legal adviser should check later authority outside the held set.",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-257 | Does the Hussain observation extend to statements the prosecution actually relies on at trial, and to the later AFT/Rules position on supply of documents?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-258 | Does the BSA successor (s.17 and following) carry the same rule? The BSA sections for admissions other than s.25 were not examined.",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-263 | Is the burden on the accused to show involuntariness consistent with the court's duty under the Act and with the burden allocation in BSA s.104-109?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-269 | Does a military police officer count as a \"police officer\" for the custody rule, and does a magistrate-presence route exist in military custody? Sandeep Kumar discusses a route (military police officer taking the accused before a magistrate) but turns on the first rule.",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-274 | What exactly does AR 23(3) require and what is the legal effect of omitting the caution (admissibility, weight)?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-281 | Does later case law (not held) change the \"prima facie case\" formulation for the accused's burden?",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-286 | Is the accused still barred from giving evidence on oath at court-martial after the CrPC (s.315) was replaced by BNSS (s.353)? Section 133 of the Army Act applies the Evidence Act to courts-martial but the interaction with the CrPC provision is not shown in the held material.",
+   "raised_by": "B"
+  },
+  {
+   "question": "B-296 | BSA s.131 uses \"when\" where the older Act has \"whence\"; the held text shows \"when\". Was the older word \"whence\" and is the BSA text an error?",
+   "raised_by": "B"
+  }
+ ],
+ "unresolved_questions_kept_private": 20,
+ "searches_recorded": 31,
+ "items_deliberately_not_extracted": 14,
+ "deterministic_step_seconds": 17.6
+}

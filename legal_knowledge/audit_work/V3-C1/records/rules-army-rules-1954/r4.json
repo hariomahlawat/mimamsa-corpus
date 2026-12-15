@@ -1,0 +1,111 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r4",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "4",
+  "number_as_printed": "4.",
+  "heading": "Forms in Appendices.",
+  "chapter": {
+    "number": "I",
+    "title": "PRELIMINARY"
+  },
+  "order": 4,
+  "text": "(1)\nThe forms set forth in the appendices to these rules, with such variations as the\ncircumstances of each case may require, may be used for the respective purposes therein\nmentioned, and if used, shall be sufficient, but a deviation from such forms shall not, by\nreason only of such deviation, render invalid any change, warrant, order, proceedings or any\nother document relevant to these rules.\n\n[[page 3]]\n(2)\nAny omission of any such form shall not, by reason only of such omission, render any\nact or thing invalid.\n\n(3)\nThe directions in the notes to, and the instructions in, the forms shall be duly\ncomplied with in all cases to which they relate, but any omission to comply with any such\ndirections in the notes or instructions shall not, merely by reason of such omission, render\nany act or thing invalid.",
+  "record_source": "compilation",
+  "text_normalised": "(1) The forms set forth in the appendices to these rules, with such variations as the circumstances of each case may require, may be used for the respective purposes therein mentioned, and if used, shall be sufficient, but a deviation from such forms shall not, by reason only of such deviation, render invalid any change, warrant, order, proceedings or any other document relevant to these rules. (2) Any omission of any such form shall not, by reason only of such omission, render any act or thing invalid. (3) The directions in the notes to, and the instructions in, the forms shall be duly complied with in all cases to which they relate, but any omission to comply with any such directions in the notes or instructions shall not, merely by reason of such omission, render any act or thing invalid.",
+  "clauses": [
+    {
+      "address": "r4(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 397,
+      "source_char_start": 2450,
+      "source_char_end": 2847,
+      "text_normalised": "(1) The forms set forth in the appendices to these rules, with such variations as the circumstances of each case may require, may be used for the respective purposes therein mentioned, and if used, shall be sufficient, but a deviation from such forms shall not, by reason only of such deviation, render invalid any change, warrant, order, proceedings or any other document relevant to these rules.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r4(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 410,
+      "rel_end": 520,
+      "source_char_start": 2860,
+      "source_char_end": 2970,
+      "text_normalised": "(2) Any omission of any such form shall not, by reason only of such omission, render any act or thing invalid.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r4(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 522,
+      "rel_end": 815,
+      "source_char_start": 2972,
+      "source_char_end": 3265,
+      "text_normalised": "(3) The directions in the notes to, and the instructions in, the forms shall be duly complied with in all cases to which they relate, but any omission to comply with any such directions in the notes or instructions shall not, merely by reason of such omission, render any act or thing invalid.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 2,
+  "page_end": 3,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": null,
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 2450,
+    "text_char_end": 3265,
+    "unit_char_start": 2425,
+    "unit_char_end": 3265,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

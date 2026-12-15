@@ -1,0 +1,180 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r33",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "33",
+  "number_as_printed": "33.",
+  "heading": "Rights of accused to prepare defence.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 38,
+  "text": "(1)\nCorrespondence between the accused and his legal advisers shall not be liable to be\ncensored.  The accused shall inform his commanding officer of the names of such advisers\nand shall also inform him of any distinctive marks that such correspondence will bear.\n\n(2)\nAn accused person shall have the right to interview any witnesses whom he may\nwish to call in his defence.  The provision of rule 137 shall apply to procuring the attendance\nof such witnesses.\n\n(3)\nIf the accused so desires, the commanding officer of the accused shall take such\nsteps as the circumstances of the case permit to obtain a written statement from a witness\nwhom the accused may wish to call in his defence.  The statement shall be obtained in a\nclosed envelope which shall be given to the accused person unopened.\n\n(4)\nIf the accused person gives to his commanding officer the name of any person whom\nhe wishes to call in his defence, no person shall interview such witness with reference to the\ncharges against the accused except in the presence of the accused, unless the accused\nagrees to dispense with his presence in writing.  Similarly if the accused wishes to interview\na witness whom the prosecutor intends to all, the interview shall be in the presence of an\nofficer detailed by the commanding officer of the accused person.\n\n(5)\nThe commanding officer of the accused person or the officer responsible for his\ncustody shall take adequate precautions so that no conversation which the accused person\nmay have with his legal advisers or witnesses is liable to be overheard.\n\n6.\nThe accused person shall have the right to address an application to the Deputy or\nAssistant Judge Advocate General of the command within which he for the time being is, if\nhe is kept  under arrest longer that forty-eight days with out being brought to trial or is not\ngiven full liberty for preparing his defence.\n\n7.\nAs soon as practicable after an accused has been remanded for trial by a general or\ndistrict court-martial, and in any case not less than ninety-six hours or on active service\ntwenty-four hours before his trial, an officer shall give to him free of charge a copy of the\nsummary of evidence, and explain to him his rights under these rules as to preparing his\ndefence and being assisted or represented at the trial, and shall ask him to state in writing\n\n[[page 59]]\nwhether or not he wishes to have an officer assigned by the convening officer to represent\nhim at the trial, if a suitable officer should be available.  The convening officer shall be\ninformed whether or not the accused so elects.",
+  "record_source": "compilation",
+  "text_normalised": "(1) Correspondence between the accused and his legal advisers shall not be liable to be censored. The accused shall inform his commanding officer of the names of such advisers and shall also inform him of any distinctive marks that such correspondence will bear. (2) An accused person shall have the right to interview any witnesses whom he may wish to call in his defence. The provision of rule 137 shall apply to procuring the attendance of such witnesses. (3) If the accused so desires, the commanding officer of the accused shall take such steps as the circumstances of the case permit to obtain a written statement from a witness whom the accused may wish to call in his defence. The statement shall be obtained in a closed envelope which shall be given to the accused person unopened. (4) If the accused person gives to his commanding officer the name of any person whom he wishes to call in his defence, no person shall interview such witness with reference to the charges against the accused except in the presence of the accused, unless the accused agrees to dispense with his presence in writing. Similarly if the accused wishes to interview a witness whom the prosecutor intends to all, the interview shall be in the presence of an officer detailed by the commanding officer of the accused person. (5) The commanding officer of the accused person or the officer responsible for his custody shall take adequate precautions so that no conversation which the accused person may have with his legal advisers or witnesses is liable to be overheard. 6. The accused person shall have the right to address an application to the Deputy or Assistant Judge Advocate General of the command within which he for the time being is, if he is kept under arrest longer that forty-eight days with out being brought to trial or is not given full liberty for preparing his defence. 7. As soon as practicable after an accused has been remanded for trial by a general or district court-martial, and in any case not less than ninety-six hours or on active service twenty-four hours before his trial, an officer shall give to him free of charge a copy of the summary of evidence, and explain to him his rights under these rules as to preparing his defence and being assisted or represented at the trial, and shall ask him to state in writing whether or not he wishes to have an officer assigned by the convening officer to represent him at the trial, if a suitable officer should be available. The convening officer shall be informed whether or not the accused so elects.",
+  "clauses": [
+    {
+      "address": "r33(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 263,
+      "source_char_start": 89698,
+      "source_char_end": 89961,
+      "text_normalised": "(1) Correspondence between the accused and his legal advisers shall not be liable to be censored. The accused shall inform his commanding officer of the names of such advisers and shall also inform him of any distinctive marks that such correspondence will bear.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r33(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 265,
+      "rel_end": 461,
+      "source_char_start": 89963,
+      "source_char_end": 90159,
+      "text_normalised": "(2) An accused person shall have the right to interview any witnesses whom he may wish to call in his defence. The provision of rule 137 shall apply to procuring the attendance of such witnesses.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r33(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 463,
+      "rel_end": 795,
+      "source_char_start": 90161,
+      "source_char_end": 90493,
+      "text_normalised": "(3) If the accused so desires, the commanding officer of the accused shall take such steps as the circumstances of the case permit to obtain a written statement from a witness whom the accused may wish to call in his defence. The statement shall be obtained in a closed envelope which shall be given to the accused person unopened.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r33(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 797,
+      "rel_end": 1315,
+      "source_char_start": 90495,
+      "source_char_end": 91013,
+      "text_normalised": "(4) If the accused person gives to his commanding officer the name of any person whom he wishes to call in his defence, no person shall interview such witness with reference to the charges against the accused except in the presence of the accused, unless the accused agrees to dispense with his presence in writing. Similarly if the accused wishes to interview a witness whom the prosecutor intends to all, the interview shall be in the presence of an officer detailed by the commanding officer of the accused person.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r33(5)",
+      "kind": "subrule",
+      "label_as_printed": "(5)",
+      "level": 1,
+      "rel_start": 1317,
+      "rel_end": 2582,
+      "source_char_start": 91015,
+      "source_char_end": 92280,
+      "text_normalised": "(5) The commanding officer of the accused person or the officer responsible for his custody shall take adequate precautions so that no conversation which the accused person may have with his legal advisers or witnesses is liable to be overheard. 6. The accused person shall have the right to address an application to the Deputy or Assistant Judge Advocate General of the command within which he for the time being is, if he is kept under arrest longer that forty-eight days with out being brought to trial or is not given full liberty for preparing his defence. 7. As soon as practicable after an accused has been remanded for trial by a general or district court-martial, and in any case not less than ninety-six hours or on active service twenty-four hours before his trial, an officer shall give to him free of charge a copy of the summary of evidence, and explain to him his rights under these rules as to preparing his defence and being assisted or represented at the trial, and shall ask him to state in writing whether or not he wishes to have an officer assigned by the convening officer to represent him at the trial, if a suitable officer should be available. The convening officer shall be informed whether or not the accused so elects.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 58,
+  "page_end": 59,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "For power to dispense with this rule see AR 36.",
+      "page": 59,
+      "caption_printed": true,
+      "source_char_start": 92292,
+      "source_char_end": 92339,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "The freest communication which is consistent with the necessities of discipline and\nwith the same custody of the accused should be allowed.  Failure to give the accused full\nopportunity of preparing his defence, and free communication with others for the purpose,\nmay invalidate the proceedings.  The accused, however, or the defending officer is not\nentitled to interview witnesses for the prosecution, without special authority.  When so\nauthorized, the accused or the defending officer should interview witnesses  for the\nprosecution in the presence of an officer deputed by the CO.  An accused is not bound to call\nas a witness everyone with whom he communicates as a possible witness on his behalf.",
+      "page": 59,
+      "caption_printed": true,
+      "source_char_start": 92344,
+      "source_char_end": 93047,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "Neither the accused not his defending officer or counsel should be permitted to\ninterview for the purpose of general examination or interrogation any witness who has\nalready given evidence for the prosecution at the taking of the summary of evidence, or\nwhose evidence is included in the abstract of evidence as a witness for the prosecution\nunless the prosecution have, before the trial, definitely decided not to call such witness for\nthe prosecution.  If the accused or his defending officer or counsel desire to put any specific\nquestion or questions to such a witness for the prosecution with a view to ascertaining some\nspecific fact or facts which it may be of assistance in the preparation of the defence to know,\nthe Convening officer should permit such question or questions to be put subject to any\nsafeguard such as the presence of a representative of the prosecution as the Convening\nOfficer may think fit.  The converse holds goods as regards interviews by the prosecution of\nwitness for the defence.",
+      "page": 59,
+      "caption_printed": true,
+      "source_char_start": 93052,
+      "source_char_end": 94066,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "As to defending officer and friend of the accused see AR 95; and as to counsel at\nGCsM and DCsM, see ARs 96 to 101.  As to the right of the accused to consult the JA on any\nquestion of law or procedure, see AR 105.",
+      "page": 59,
+      "caption_printed": true,
+      "source_char_start": 94071,
+      "source_char_end": 94285,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION I – INVESTIGATION OF CHARGES AND REMAND FOR TRIAL",
+    "heading": "Preparation for defence by accused person"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 89698,
+    "text_char_end": 92280,
+    "unit_char_start": 89655,
+    "unit_char_end": 94285,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

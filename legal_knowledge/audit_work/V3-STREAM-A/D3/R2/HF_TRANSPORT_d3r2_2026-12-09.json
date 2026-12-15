@@ -1,0 +1,27 @@
+{
+ "record_kind": "v3_streamA_hf_receipts_transport",
+ "batch_id": "d3r2_2026-12-09",
+ "corpus_generation_id": "CG-20261209-streama-c14-ae63b116",
+ "generation_dir": "legal_knowledge/producer_generations/CG-20261209-streama-c14-ae63b116/",
+ "reason": "Hugging Face allows at most 10,000 files per folder; contract 2.1 requires the flat registers/receipts/ folder; the generation has more receipts than one folder allows",
+ "contract_unchanged": true,
+ "archive_path": "legal_knowledge/producer_generations_transport/CG-20261209-streama-c14-ae63b116/registers_receipts.tar",
+ "archive_sha256": "114b4b08828687398a3bfeeeb86d1fb30c2bfec7ef565e2445b05f96bd0c9a48",
+ "archive_bytes": 18483200,
+ "format": "POSIX ustar, uncompressed; one regular-file member per receipt sorted by name; member name = canonical generation-relative path registers/receipts/<sha256>.json; mode 0644; uid 0; gid 0; uname/gname empty; mtime 0; no directory, link, device or PAX/GNU members; default record padding",
+ "receipt_count": 10141,
+ "receipt_list_path": "legal_knowledge/producer_generations_transport/CG-20261209-streama-c14-ae63b116/HF_TRANSPORT_RECEIPTS.tsv",
+ "receipt_list_sha256": "01d9c39487c6beca0a62c8eeae8f492ed7ce9e1020f3ef2fd2f57da425d314d3",
+ "logical_manifest_sha256": "f4971a8549ec04feb32c243d11c74eaedae560b9279e32b7749e05bfbdd5f00a",
+ "loose_receipts": {
+  "status": "NONE",
+  "count": 0,
+  "note": "generation-only batch planned with the transport from the start; no receipt travels as a loose file"
+ },
+ "physical_list": {
+  "path_in_git": "HF_UPLOAD_PHYSICAL_d3r2_2026-12-09.tsv",
+  "files_excluding_this_manifest": 4850,
+  "sha256_excluding_this_manifest": "453f67109ef29998cddb7ea2b9f3c0f8fa89b9ec7fd204f57bbb4095ba186314",
+  "note": "every file that travels: the non-receipt generation files, the archive, the receipt list and this manifest"
+ }
+}

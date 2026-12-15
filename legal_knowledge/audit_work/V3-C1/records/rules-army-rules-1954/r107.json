@@ -1,0 +1,108 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r107",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "107",
+  "number_as_printed": "107.",
+  "heading": "Evidence when to be translated.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 114,
+  "text": "When any evidence is given in a language which the court\nor the accused does not understand, that evidence shall interpreted to the court or officers or junior\ncommissioned officers attending the proceedings in accordance with sub-section (2) of section 116\nor the accused as the case may be in a language which it or he does understand.  The court shall, for\nthis purpose, either appoint an interpreter, or shall itself take the oath or affirmation prescribed for\nan interpreter at a summary court-martial.  When  documents are put in for the purpose of formal\n\n[[page 148]]\nproof, it shall be in the discretion of the court to cause as much to be interpreted as appears\nnecessary.",
+  "record_source": "compilation",
+  "text_normalised": "When any evidence is given in a language which the court or the accused does not understand, that evidence shall interpreted to the court or officers or junior commissioned officers attending the proceedings in accordance with sub-section (2) of section 116 or the accused as the case may be in a language which it or he does understand. The court shall, for this purpose, either appoint an interpreter, or shall itself take the oath or affirmation prescribed for an interpreter at a summary court-martial. When documents are put in for the purpose of formal proof, it shall be in the discretion of the court to cause as much to be interpreted as appears necessary.",
+  "clauses": [],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 147,
+  "page_end": 148,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "See note to AR 91.",
+      "page": 148,
+      "caption_printed": true,
+      "source_char_start": 259144,
+      "source_char_end": 259162,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "Any evidence not understood by the persons attending the trial should also be\ntranslated to them.",
+      "page": 148,
+      "caption_printed": true,
+      "source_char_start": 259167,
+      "source_char_end": 259264,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "The CO should, as a general rule, take the interpreter’s oath or affirmation himself,\nin addition to the oath or affirmation prescribed in AR109 for the court.  In the rare cases\nwhere the CO does not know the language of the accused he should appoint a competent\ninterpreter.  Whoever interprets any evidence must be sworn or affirmed as an interpreter\nbefore his doing so; but see AR 149.",
+      "page": 148,
+      "caption_printed": true,
+      "source_char_start": 259270,
+      "source_char_end": 259660,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 3 – SUMMARY COURTS-MARTIAL",
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 258450,
+    "text_char_end": 259132,
+    "unit_char_start": 258411,
+    "unit_char_end": 259660,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

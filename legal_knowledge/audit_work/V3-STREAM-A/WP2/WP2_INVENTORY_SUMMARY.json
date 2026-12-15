@@ -1,0 +1,36 @@
+{
+ "corpus_generation_id": "CG-20261206-streama-c14-e4732b81",
+ "counts": {
+  "F1C_only": 35,
+  "IN_GENERATION_PATH_BY_COPY_SHA_REPRODUCIBLE": 113,
+  "also_F1B_pdf_images": 78
+ },
+ "derivatives_folder_named_by_copy_sha": 2383,
+ "eligible_copies": 1069,
+ "eligible_g06_derivative_not_named_in_generation": 1069,
+ "generation_derivative_files": {
+  "derivatives": 2383,
+  "image_ocr": 2237,
+  "page_ocr": 279
+ },
+ "generation_manifest_sha256": "0591ee5b58fb2b4bbb93c3f37b0866f3fd6772e3a6ad3d3f8b983328ffc7806e",
+ "hf_revision": "2a9eeef413b85f845af8b34748a2db59d4754906",
+ "inventory_sha256": "b10d4f6fa3f382664c45c089c9bebea3102ce222a93dba6bb534e313d1bae46e",
+ "population": 113,
+ "producer_commit": "8c5b237b9e04cbf0ef97161e8b9f18ece291d2ec",
+ "record_kind": "v3_streamA_wp2_inventory_summary",
+ "reference_release_id": "R16-mkr2-pilot-p1-20261207-4fdd8927",
+ "tool_pins": {
+  "page_format_blob_head": "631dd10e542edc4d085201a89a262c14c262d3ec",
+  "page_format_blob_producer": "631dd10e542edc4d085201a89a262c14c262d3ec",
+  "page_rederive_config_blob_head": "f675ee9dc28f82d9dc30a34c8c97d46f8d1a8274",
+  "page_rederive_config_blob_producer": "f675ee9dc28f82d9dc30a34c8c97d46f8d1a8274",
+  "page_rederive_config_sha256": "b596db980e70fcfd45d063da323a54798bde07e18babeae40b5bb1a932baf209",
+  "route_b_blob_producer": "1f197b8c63532a5497b3c89542a63cc69d5a547c"
+ },
+ "v7_inputs": {
+  "pages_sha256": "929c58b49574f1fdfa5c4b38aab8ce5a9780a7395ea02a56c7faa479a47aac9f",
+  "records_sha256": "f4f1e4c3e91a50e0a87185c499382c6871281093bb96378d4805fab816ea87e2"
+ },
+ "v7_package_hf_revision": "217020dbd969e14c2373697f4094fa00557962a6"
+}

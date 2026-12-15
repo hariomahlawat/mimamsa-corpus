@@ -1,0 +1,168 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r18",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "18",
+  "number_as_printed": "18.",
+  "heading": "Date from which retirement, resignation, removal, release, discharge or dismissal otherwise than by sentence or court-martial takes effect.",
+  "chapter": {
+    "number": "III",
+    "title": "DISMISSAL, DISCHARGE, ETC."
+  },
+  "order": 23,
+  "text": "(1)\nThe dismissal of an officer under Section 19 or the retirement, resignation, release\nor removal of such officer shall take effect from the date specified in that behalf in the\nnotification of such dismissal, retirement or removal in the official Gazette.\n\n(2)\nThe dismissal of a person subject to the Act, other than an officer whose dismissal\notherwise than by sentence of a court-martial is duly authorised or the discharge of a person\nso subject whose discharge, if duly authorised, shall be carried out by the commanding\nofficer of such person with all convenient speed.  The authority competent to authorize such\ndismissal or discharge may, when authorising the dismissal or discharge, specify any future\ndate from which it shall take effect:\n\nProvided that if no such date is specified the dismissal or discharge shall take effect\nfrom the date on which it was duly authorised or from the date on which the person\ndismissed or discharged, ceased to perform military duty, whichever is the later date.\n\n(3)\nThe retirement, removal, resignation, release, discharge or dismissal of a person\nsubject to the Act shall not be retrospective.",
+  "record_source": "compilation",
+  "text_normalised": "(1) The dismissal of an officer under Section 19 or the retirement, resignation, release or removal of such officer shall take effect from the date specified in that behalf in the notification of such dismissal, retirement or removal in the official Gazette. (2) The dismissal of a person subject to the Act, other than an officer whose dismissal otherwise than by sentence of a court-martial is duly authorised or the discharge of a person so subject whose discharge, if duly authorised, shall be carried out by the commanding officer of such person with all convenient speed. The authority competent to authorize such dismissal or discharge may, when authorising the dismissal or discharge, specify any future date from which it shall take effect: Provided that if no such date is specified the dismissal or discharge shall take effect from the date on which it was duly authorised or from the date on which the person dismissed or discharged, ceased to perform military duty, whichever is the later date. (3) The retirement, removal, resignation, release, discharge or dismissal of a person subject to the Act shall not be retrospective.",
+  "clauses": [
+    {
+      "address": "r18(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 258,
+      "source_char_start": 46061,
+      "source_char_end": 46319,
+      "text_normalised": "(1) The dismissal of an officer under Section 19 or the retirement, resignation, release or removal of such officer shall take effect from the date specified in that behalf in the notification of such dismissal, retirement or removal in the official Gazette.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r18(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 260,
+      "rel_end": 1010,
+      "source_char_start": 46321,
+      "source_char_end": 47071,
+      "text_normalised": "(2) The dismissal of a person subject to the Act, other than an officer whose dismissal otherwise than by sentence of a court-martial is duly authorised or the discharge of a person so subject whose discharge, if duly authorised, shall be carried out by the commanding officer of such person with all convenient speed. The authority competent to authorize such dismissal or discharge may, when authorising the dismissal or discharge, specify any future date from which it shall take effect: Provided that if no such date is specified the dismissal or discharge shall take effect from the date on which it was duly authorised or from the date on which the person dismissed or discharged, ceased to perform military duty, whichever is the later date.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r18(2)-proviso-1",
+      "kind": "proviso",
+      "label_as_printed": "Provided",
+      "level": 2,
+      "rel_start": 753,
+      "rel_end": 1010,
+      "source_char_start": 46814,
+      "source_char_end": 47071,
+      "text_normalised": "Provided that if no such date is specified the dismissal or discharge shall take effect from the date on which it was duly authorised or from the date on which the person dismissed or discharged, ceased to perform military duty, whichever is the later date.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r18(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 1012,
+      "rel_end": 1144,
+      "source_char_start": 47073,
+      "source_char_end": 47205,
+      "text_normalised": "(3) The retirement, removal, resignation, release, discharge or dismissal of a person subject to the Act shall not be retrospective.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 33,
+  "page_end": 35,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "See ARs 11 and 12 and notes thereto.  As cashiering and dismissal awarded by court-\nmartial, see AR 168 and notes thereto.",
+      "page": 34,
+      "caption_printed": true,
+      "source_char_start": 47217,
+      "source_char_end": 47339,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "In the case of a person serving in India with his unit it will generally be convenient\nfor authorities authorising the dismissal or discharge not to specify any date but permit the\nCO to relieve the person of military duty on the most convenient date.  In other cases, it may\nsometimes be more convenient for the authority to specify the date.",
+      "page": 34,
+      "caption_printed": true,
+      "source_char_start": 47344,
+      "source_char_end": 47687,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "The competent authority cannot make the dismissal or discharge retrospective.\nMoreover, he must if he desires to specify a date, specify it at the time he authorises the\ndismissal or discharge.  There is no legal objection to the “future date” being specified in\nsuitable cases, e.g., “date of disembarkation”; but whenever possible a precise date should\nbe specified.  For dismissal or discharge when out of India, see AAs. 24 and notes thereto.",
+      "page": 34,
+      "caption_printed": true,
+      "source_char_start": 47692,
+      "source_char_end": 48138,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "If the dismissal or discharge of a person is found to be illegal, e.g., if it was not\nauthorised by a competent authority, that person will be entitled to pay from the date of his\nillegal discharge although he performed no military duty.  Also see AR 11(2).",
+      "page": 35,
+      "caption_printed": true,
+      "source_char_start": 48155,
+      "source_char_end": 48412,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": null,
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 46061,
+    "text_char_end": 47205,
+    "unit_char_start": 45904,
+    "unit_char_end": 48412,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

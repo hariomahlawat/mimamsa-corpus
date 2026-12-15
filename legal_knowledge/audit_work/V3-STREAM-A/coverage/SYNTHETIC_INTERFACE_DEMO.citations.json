@@ -1,0 +1,20 @@
+{
+ "schema": "mimamsa.v3.evaluation.source-citation-set/1",
+ "set_id": "synthetic-interface-demo",
+ "purpose": "CORPUS_COVERAGE",
+ "protected": false,
+ "version": "1",
+ "prepared_by": "Stream A (interface demonstration only; NOT golden-set content, NOT evaluation questions)",
+ "items": [
+  {"question_id": "DEMO-01", "topic": "interface demo: statute section", "citations": [
+   {"citation_type": "section", "raw": "Army Act 1950, s.69", "instrument": "Army Act 1950", "section": "69"}]},
+  {"question_id": "DEMO-02", "topic": "interface demo: judgment by neutral citation", "citations": [
+   {"citation_type": "judgment", "raw": "2013 INSC 408", "neutral_citation": "2013 INSC 408"}]},
+  {"question_id": "DEMO-03", "topic": "interface demo: an absent judgment", "citations": [
+   {"citation_type": "judgment", "raw": "2026 INSC 993", "neutral_citation": "2026 INSC 993"}]},
+  {"question_id": "DEMO-04", "topic": "interface demo: a citation without an exact identifier", "citations": [
+   {"citation_type": "judgment", "raw": "a judgment described only by party names"}]},
+  {"question_id": "DEMO-05", "topic": "interface demo: excluded source defect by digest", "citations": [
+   {"citation_type": "judgment", "raw": "known truncated DHC original", "sha256": "2137dd14d58a2c7269e2a36e6d0f00683150e2441d8903c833ca27d7c2cfc9ab"}]}
+ ]
+}

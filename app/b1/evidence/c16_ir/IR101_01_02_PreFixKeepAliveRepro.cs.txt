@@ -1,0 +1,105 @@
+// Pre-fix reproduction of C16-IR101-01/02 using only the API that exists at 8b5e8215/a6dba5e1 (not committed as a test;
+// its output is the reproduction evidence).
+using Mimamsa.Core.Activation;
+
+namespace Mimamsa.Tests.Activation;
+
+public class PreFixKeepAliveRepro
+{
+    sealed class ScriptedPrepareLink(IParticipantLink inner, Action script) : IParticipantLink
+    {
+        public PrepareAck Prepare(string txnId, string target, string to, long lockEpoch) { script(); return inner.Prepare(txnId, target, to, lockEpoch); }
+        public SwitchAck EnterSwitching(string txnId, long lockEpoch) => inner.EnterSwitching(txnId, lockEpoch);
+        public void Open(string txnId, string knowledge, string? models, long exclusionSeq, long lockEpoch) => inner.Open(txnId, knowledge, models, exclusionSeq, lockEpoch);
+        public IReadOnlySet<string>? PinnedGenerations(long lockEpoch) => inner.PinnedGenerations(lockEpoch);
+    }
+
+    sealed class ControllableExternalLock : IExternalWriterLock
+    {
+        public readonly ManualResetEventSlim Release = new(true);
+        public Action? OnVerify;
+        public bool TryAcquire(bool takeover) => true;
+        public void Verify() { OnVerify?.Invoke(); Release.Wait(); }
+        public void Dispose() { Release.Set(); }
+    }
+
+    static ActivationEngine Eng(FixtureSite site, ActivationParticipant p, Action script, IExternalWriterLock? ext = null, Func<long>? clock = null) =>
+        new(new ActivationEngineOptions
+        {
+            Site = site.Layout, WriterId = "activator-pre", Database = site.Db, Exclusions = site.NewReader(),
+            Participant = new ScriptedPrepareLink(new DirectParticipantLink(p), script), Disk = new FixedDiskProbe(1L << 40),
+            StaleAfterSeconds = 30, ExternalLock = ext, Clock = clock ?? (() => DateTimeOffset.UtcNow.ToUnixTimeSeconds()),
+        });
+
+    [Fact]
+    public void IR101_01_contention_refused_beat_with_fresh_lease_still_commits()
+    {
+        var site = FixtureSite.Simple("pre-contend", "R1", "R2", "R3");
+        using var _s = site;
+        var p = new ActivationParticipant(new SiteInspector(site.Layout, site.NewReader()));
+        p.LoadHead();
+        // keep-alive beats at t=10 s; the guard is held t=9..21 s, so that beat waits 10 s and is refused LOCK_CONTENDED
+        using var eng = Eng(site, p, () =>
+        {
+            Thread.Sleep(9000);
+            var t = new Thread(() => WriterLease.UnderGuard(site.Layout, () => { Thread.Sleep(12000); return 0; }));
+            t.Start(); t.Join();
+        });
+        eng.AcquireLock();
+        var ex = Record.Exception(() => eng.Transition("KNOWLEDGE", "R2"));
+        // the review's expected (fail-closed) behaviour:
+        Assert.True(ex is ActivationRefused, "Transition COMMITTED although a keep-alive beat was refused; pointer=" + site.Layout.ReadPointer("KNOWLEDGE"));
+    }
+
+    [Fact]
+    public void IR101_02_stalled_external_verify_makes_dispose_unbounded()
+    {
+        var site = FixtureSite.Simple("pre-stall", "R1", "R2", "R3");
+        using var _s = site;
+        var p = new ActivationParticipant(new SiteInspector(site.Layout, site.NewReader()));
+        p.LoadHead();
+        var ext = new ControllableExternalLock();
+        using var eng = Eng(site, p, () => { }, ext);
+        eng.AcquireLock();
+        var scope = eng.Lease.KeepAlive(TimeSpan.FromMilliseconds(100));
+        ext.Release.Reset();
+        Thread.Sleep(300);
+        var d = Task.Run(scope.Dispose);
+        bool returned = d.Wait(TimeSpan.FromSeconds(5));
+        ext.Release.Set();
+        Assert.True(returned, "KeepAlive Dispose did not return within 5 s while a beat was stalled in external verification");
+    }
+
+    [Fact]
+    public void IR101_02_freshness_not_rechecked_after_slow_external_verify()
+    {
+        var site = FixtureSite.Simple("pre-slow-verify", "R1", "R2", "R3");
+        using var _s = site;
+        var p = new ActivationParticipant(new SiteInspector(site.Layout, site.NewReader()));
+        p.LoadHead();
+        long now = 1_000_000;
+        var ext = new ControllableExternalLock();
+        using var eng = Eng(site, p, () => { }, ext, () => now);
+        eng.AcquireLock();
+        ext.OnVerify = () => now += 31;
+        var ex = Record.Exception(eng.Lease.Heartbeat);
+        Assert.True(ex is ActivationRefused, "heartbeat was written although freshness expired during external verification");
+    }
+
+    [Fact]
+    public void IR101_02_io_fault_in_background_beat_crashes_the_process()
+    {
+        if (!OperatingSystem.IsWindows()) return;   // uses a Windows share-mode lock on LOCK.json to inject the fault
+        var site = FixtureSite.Simple("pre-io", "R1", "R2", "R3");
+        using var _s = site;
+        var p = new ActivationParticipant(new SiteInspector(site.Layout, site.NewReader()));
+        p.LoadHead();
+        using var eng = Eng(site, p, () =>
+        {
+            Thread.Sleep(9000);
+            using (new FileStream(site.Layout.LockRecordPath, FileMode.Open, FileAccess.ReadWrite, FileShare.None)) Thread.Sleep(3000);
+        });
+        eng.AcquireLock();
+        try { eng.Transition("KNOWLEDGE", "R2"); } catch (ActivationRefused) { }
+    }
+}

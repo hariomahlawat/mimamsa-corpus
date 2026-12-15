@@ -1,0 +1,157 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r42",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "42",
+  "number_as_printed": "42.",
+  "heading": "Inquiry by court as to amenability of accused and validity of charge.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 47,
+  "text": "(1)\nIf the court is satisfied that the requirement of rule 41 have been complied with, it\nshall further satisfy itself in respect of each charge about to be brought before it-\n\n(a)\nthat it appears to be laid against a person subject to the Act, and subject to\nthe jurisdiction of the court, and\n\n[[page 73]]\n(b)\nthat each charge discloses an offence under the Act and is framed in\naccordance with these rules, and is so explicit as to enable the accused readily to\nunderstand what he has to answer.\n\n(2)\nThe court, if not satisfied on the above matters, shall report its opinion to the\nconvening authority and may adjourn for that purpose.",
+  "record_source": "compilation",
+  "text_normalised": "(1) If the court is satisfied that the requirement of rule 41 have been complied with, it shall further satisfy itself in respect of each charge about to be brought before it- (a) that it appears to be laid against a person subject to the Act, and subject to the jurisdiction of the court, and (b) that each charge discloses an offence under the Act and is framed in accordance with these rules, and is so explicit as to enable the accused readily to understand what he has to answer. (2) The court, if not satisfied on the above matters, shall report its opinion to the convening authority and may adjourn for that purpose.",
+  "clauses": [
+    {
+      "address": "r42(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 498,
+      "source_char_start": 119061,
+      "source_char_end": 119559,
+      "text_normalised": "(1) If the court is satisfied that the requirement of rule 41 have been complied with, it shall further satisfy itself in respect of each charge about to be brought before it- (a) that it appears to be laid against a person subject to the Act, and subject to the jurisdiction of the court, and (b) that each charge discloses an offence under the Act and is framed in accordance with these rules, and is so explicit as to enable the accused readily to understand what he has to answer.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r42(1)(a)",
+      "kind": "clause",
+      "label_as_printed": "(a)",
+      "level": 2,
+      "rel_start": 177,
+      "rel_end": 294,
+      "source_char_start": 119238,
+      "source_char_end": 119355,
+      "text_normalised": "(a) that it appears to be laid against a person subject to the Act, and subject to the jurisdiction of the court, and",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r42(1)(b)",
+      "kind": "clause",
+      "label_as_printed": "(b)",
+      "level": 2,
+      "rel_start": 308,
+      "rel_end": 498,
+      "source_char_start": 119369,
+      "source_char_end": 119559,
+      "text_normalised": "(b) that each charge discloses an offence under the Act and is framed in accordance with these rules, and is so explicit as to enable the accused readily to understand what he has to answer.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r42(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 500,
+      "rel_end": 639,
+      "source_char_start": 119561,
+      "source_char_end": 119700,
+      "text_normalised": "(2) The court, if not satisfied on the above matters, shall report its opinion to the convening authority and may adjourn for that purpose.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 72,
+  "page_end": 73,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "The enquiry by the court under this and the preceding rule should be in closed court.",
+      "page": 73,
+      "caption_printed": true,
+      "source_char_start": 119712,
+      "source_char_end": 119797,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "For amenability to military law, i.e. to the AA, see AA.s. 2 and notes thereto.",
+      "page": 73,
+      "caption_printed": true,
+      "source_char_start": 119802,
+      "source_char_end": 119881,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "As to validity of charge, see ARs 28 to 32.",
+      "page": 73,
+      "caption_printed": true,
+      "source_char_start": 119886,
+      "source_char_end": 119929,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Procedure at Trial – Constitution of Court"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 119061,
+    "text_char_end": 119700,
+    "unit_char_start": 118986,
+    "unit_char_end": 119929,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

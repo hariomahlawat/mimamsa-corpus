@@ -1,0 +1,168 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r143",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "143",
+  "number_as_printed": "143.",
+  "heading": "Re-calling of witnesses and calling of witnesses in reply.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 150,
+  "text": "(1)\nAt the request of the prosecutor or of the accused, a witness may, by leave of the\ncourt, be recalled at any time before the closing address of or on behalf of the accused (or at\na summary court-martial at any time before the finding of the court) for the purpose of\nhaving any question put to him through the presiding officer, the judge-advocate (if any), or\nthe officer holding the trial.\n\n[[page 172]]\n(2)\nThe court may, if it considers it expedient, in the interest of justice, so to do allow a\nwitness to be called or recalled by the prosecutor, before the closing address of or on behalf\nof the accused, for the purpose of rebutting any material statement made by a witness for\nthe defence or for the purpose of giving evidence on any new matter which the prosecutor\ncould not reasonably have foreseen.\n\n(3)\nWhere the accused has called witnesses to character, the prosecutor before the\nclosing address of or on behalf of the accused, may call or re-call witnesses for the purpose\nof proving a previous conviction or entries in the defaulters’ book against the accused.\n\n(4)\nThe court may call or re-call any witness at any time before the finding, if it\nconsiders that it is necessary for the ends of justice.",
+  "record_source": "compilation",
+  "text_normalised": "(1) At the request of the prosecutor or of the accused, a witness may, by leave of the court, be recalled at any time before the closing address of or on behalf of the accused (or at a summary court-martial at any time before the finding of the court) for the purpose of having any question put to him through the presiding officer, the judge-advocate (if any), or the officer holding the trial. (2) The court may, if it considers it expedient, in the interest of justice, so to do allow a witness to be called or recalled by the prosecutor, before the closing address of or on behalf of the accused, for the purpose of rebutting any material statement made by a witness for the defence or for the purpose of giving evidence on any new matter which the prosecutor could not reasonably have foreseen. (3) Where the accused has called witnesses to character, the prosecutor before the closing address of or on behalf of the accused, may call or re-call witnesses for the purpose of proving a previous conviction or entries in the defaulters’ book against the accused. (4) The court may call or re-call any witness at any time before the finding, if it considers that it is necessary for the ends of justice.",
+  "clauses": [
+    {
+      "address": "r143(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 395,
+      "source_char_start": 300592,
+      "source_char_end": 300987,
+      "text_normalised": "(1) At the request of the prosecutor or of the accused, a witness may, by leave of the court, be recalled at any time before the closing address of or on behalf of the accused (or at a summary court-martial at any time before the finding of the court) for the purpose of having any question put to him through the presiding officer, the judge-advocate (if any), or the officer holding the trial.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r143(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 410,
+      "rel_end": 813,
+      "source_char_start": 301002,
+      "source_char_end": 301405,
+      "text_normalised": "(2) The court may, if it considers it expedient, in the interest of justice, so to do allow a witness to be called or recalled by the prosecutor, before the closing address of or on behalf of the accused, for the purpose of rebutting any material statement made by a witness for the defence or for the purpose of giving evidence on any new matter which the prosecutor could not reasonably have foreseen.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r143(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 815,
+      "rel_end": 1080,
+      "source_char_start": 301407,
+      "source_char_end": 301672,
+      "text_normalised": "(3) Where the accused has called witnesses to character, the prosecutor before the closing address of or on behalf of the accused, may call or re-call witnesses for the purpose of proving a previous conviction or entries in the defaulters’ book against the accused.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r143(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 1082,
+      "rel_end": 1221,
+      "source_char_start": 301674,
+      "source_char_end": 301813,
+      "text_normalised": "(4) The court may call or re-call any witness at any time before the finding, if it considers that it is necessary for the ends of justice.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 171,
+  "page_end": 173,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "The presiding officer, JA or officer holding the trial should also put to a witness\nrecalled under the provisions of sub-rule (1) any further questions which they consider\nnecessary in view of the answers given.",
+      "page": 172,
+      "caption_printed": true,
+      "source_char_start": 301825,
+      "source_char_end": 302036,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "Sub rules (2) and (3) are inapplicable to a SCM where there is no prosecutor, Sub-\nrule (4) will , however, admit of the officer holding the trial calling or recalling witnesses in\nsimilar circumstances when the ends of justice require it.  See also AR 119.",
+      "page": 172,
+      "caption_printed": true,
+      "source_char_start": 302041,
+      "source_char_end": 302298,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "The power given under sub-rule (4) of calling or recalling a witness should only be\nexercised in exceptional circumstances, e.g., where it appears for the first time from the\nevidence given at the trial that a person, who has not been called either by the prosecutor or\non behalf of the defence, was present at, and probably witnessed the occurrence which\nforms the subject of the charge which is being tried.  Witnesses should not be called or\nrecalled under this provision in order to supplement any negligent conduct on the part of\nthe prosecution.  If witnesses are called or recalled under this provision, the prosecutor and\nthe accused should be invited to put or suggest any relevant questions which in their opinion\nshould be put by the court.  If new evidence is given after the closing address by or on behalf\nof the accused, the court should permit the accused or his representative to make a further\naddress upon the new matter which has been elicited (if any).",
+      "page": 172,
+      "caption_printed": true,
+      "source_char_start": 302303,
+      "source_char_end": 303276,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "If a witness is recalled, he should not be sworn or affirmed again, but reminded of\nhis previous oath or affirmation.  The fact of his being so reminded should be recorded in the\nproceedings.",
+      "page": 173,
+      "caption_printed": true,
+      "source_char_start": 303294,
+      "source_char_end": 303485,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 4 – GENERAL PROVISIONS",
+    "heading": "Witnesses and evidence"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 300592,
+    "text_char_end": 301813,
+    "unit_char_start": 300527,
+    "unit_char_end": 303485,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

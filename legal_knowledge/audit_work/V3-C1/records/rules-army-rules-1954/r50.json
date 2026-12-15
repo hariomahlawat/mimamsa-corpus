@@ -1,0 +1,144 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r50",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "50",
+  "number_as_printed": "50.",
+  "heading": "Amendment of charge.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 55,
+  "text": "(1)\nAt any time during the trial, if it appears to the court that there is any mistake in the\nname or description of the accused in the charge-sheet, the court may amend the charge-\nsheet so as to correct that mistake.\n\n(2)\nIf, on the trial of any charge, it appears to the court at any time before it has begun\nto examine the witnesses, that in the interest of justice any addition to, omission form, or\nalteration in the charge is required, it may report its opinion to the convening authority, and\nmay, adjourn and the convening authority may either direct the new trial to be commenced,\nor amend the charge, and order the trial to proceed with such amended charge after due\nnotice to the accused.",
+  "record_source": "compilation",
+  "text_normalised": "(1) At any time during the trial, if it appears to the court that there is any mistake in the name or description of the accused in the charge-sheet, the court may amend the charge-sheet so as to correct that mistake. (2) If, on the trial of any charge, it appears to the court at any time before it has begun to examine the witnesses, that in the interest of justice any addition to, omission form, or alteration in the charge is required, it may report its opinion to the convening authority, and may, adjourn and the convening authority may either direct the new trial to be commenced, or amend the charge, and order the trial to proceed with such amended charge after due notice to the accused.",
+  "clauses": [
+    {
+      "address": "r50(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 218,
+      "source_char_start": 137563,
+      "source_char_end": 137781,
+      "text_normalised": "(1) At any time during the trial, if it appears to the court that there is any mistake in the name or description of the accused in the charge-sheet, the court may amend the charge-sheet so as to correct that mistake.",
+      "hyphen_joins": 1
+    },
+    {
+      "address": "r50(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 220,
+      "rel_end": 700,
+      "source_char_start": 137783,
+      "source_char_end": 138263,
+      "text_normalised": "(2) If, on the trial of any charge, it appears to the court at any time before it has begun to examine the witnesses, that in the interest of justice any addition to, omission form, or alteration in the charge is required, it may report its opinion to the convening authority, and may, adjourn and the convening authority may either direct the new trial to be commenced, or amend the charge, and order the trial to proceed with such amended charge after due notice to the accused.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 83,
+  "page_end": 84,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "a mistake in name or description will only be amended, if it is clear to the court that\nthe accused is the person intended to be charged in the charge-sheet, and that, he is not\nprejudiced in his defence by the mistake having been made.",
+      "page": 83,
+      "caption_printed": true,
+      "source_char_start": 138275,
+      "source_char_end": 138511,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "The court may act under sub-rule (1) whether the objection to the charge is taken by\nthe accused or by the JA, or by a member of the court, and either before or after the\narraignment of the accused; see AR 42 and 49.",
+      "page": 84,
+      "caption_printed": true,
+      "source_char_start": 138528,
+      "source_char_end": 138744,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "The witnesses referred to in sub-rule (2) are the ones on the substance of the\ncharge and not those who are called as to objections to the members, or with respect to a\nspecial plea to the jurisdiction, under AR 51.",
+      "page": 84,
+      "caption_printed": true,
+      "source_char_start": 138750,
+      "source_char_end": 138965,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "If the addition, omission, or alteration can be met by means of a special finding\nunder AR 62 (4) (as, for instance, by omitting from the finding some of the articles alleged to\nhave been stolen or lost by neglect, or by correcting a mistake in an immaterial date), it will\nnot usually be necessary to have the charge amended; but  if the date is material or if any\naddition requires to be made to the particulars of the charge, it will be safer for the court to\nadjourn and apply for the amendment.  If the charge appears not to disclose an offence\nunder the AA, the court must adjourn; see AR 49.",
+      "page": 84,
+      "caption_printed": true,
+      "source_char_start": 138970,
+      "source_char_end": 139568,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Prosecution, Defence and Summing-up"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 137563,
+    "text_char_end": 138263,
+    "unit_char_start": 137537,
+    "unit_char_end": 139568,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

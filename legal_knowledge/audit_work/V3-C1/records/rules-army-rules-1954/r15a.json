@@ -1,0 +1,158 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r15a",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "15A",
+  "number_as_printed": "15-A.",
+  "heading": "Release on medical grounds.",
+  "chapter": {
+    "number": "III",
+    "title": "DISMISSAL, DISCHARGE, ETC."
+  },
+  "order": 17,
+  "text": "(1)\nAn officer who is found by a Medical Board to be permanently unfit for any form of\nmilitary service may be released from the service in accordance with the procedure laid\ndown in this rule.\n\n(2)\nThe President of the Medical Board shall, immediately after the Medical Board has\ncome to the conclusion that the officer is permanently unfit for any form of military service,\nissue, a notice specifying the nature of the disease or disability he is suffering from and the\nfinding of the Medical Board and also intimating him that in view of the finding he may be\nreleased from the service; every such notice shall also specify that the officer may, within\nfifteen days of the date of receipt of the notice, prefer a petition against the finding of the\nMedical Board to the Chief of the Army Staff through the President of the Medical Board:\n\nProvided that where in the opinion of the medical board the officer is suffering from\na mental disease and it is either unsafe to communicate the nature of the disease or\ndisability to the officer or the officer is unfit to look after his interests, the nature of the\ndisease or disability shall be communicated to the officer’s next-of-kin who shall have the\nlike right to petition.\n\n(3)\nIf no petition is preferred within the time specified in sub-rule (2), the officer may be\nreleased from the service by an order to that effect by the Chief of the Army Staff.\n\n(4)\nIf a petition is preferred within the time specified in sub-rule (2), it shall be\nforwarded to the Central Government together with the records thereof and the\nrecommendation of the Chief of the Army Staff.  The Central Government may, after\nconsidering the petition and the recommendation of the Chief of the Army Staff, pass such\norder as it deems fit.",
+  "record_source": "compilation",
+  "text_normalised": "(1) An officer who is found by a Medical Board to be permanently unfit for any form of military service may be released from the service in accordance with the procedure laid down in this rule. (2) The President of the Medical Board shall, immediately after the Medical Board has come to the conclusion that the officer is permanently unfit for any form of military service, issue, a notice specifying the nature of the disease or disability he is suffering from and the finding of the Medical Board and also intimating him that in view of the finding he may be released from the service; every such notice shall also specify that the officer may, within fifteen days of the date of receipt of the notice, prefer a petition against the finding of the Medical Board to the Chief of the Army Staff through the President of the Medical Board: Provided that where in the opinion of the medical board the officer is suffering from a mental disease and it is either unsafe to communicate the nature of the disease or disability to the officer or the officer is unfit to look after his interests, the nature of the disease or disability shall be communicated to the officer’s next-of-kin who shall have the like right to petition. (3) If no petition is preferred within the time specified in sub-rule (2), the officer may be released from the service by an order to that effect by the Chief of the Army Staff. (4) If a petition is preferred within the time specified in sub-rule (2), it shall be forwarded to the Central Government together with the records thereof and the recommendation of the Chief of the Army Staff. The Central Government may, after considering the petition and the recommendation of the Chief of the Army Staff, pass such order as it deems fit.",
+  "clauses": [
+    {
+      "address": "r15a(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 193,
+      "source_char_start": 28382,
+      "source_char_end": 28575,
+      "text_normalised": "(1) An officer who is found by a Medical Board to be permanently unfit for any form of military service may be released from the service in accordance with the procedure laid down in this rule.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r15a(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 195,
+      "rel_end": 1225,
+      "source_char_start": 28577,
+      "source_char_end": 29607,
+      "text_normalised": "(2) The President of the Medical Board shall, immediately after the Medical Board has come to the conclusion that the officer is permanently unfit for any form of military service, issue, a notice specifying the nature of the disease or disability he is suffering from and the finding of the Medical Board and also intimating him that in view of the finding he may be released from the service; every such notice shall also specify that the officer may, within fifteen days of the date of receipt of the notice, prefer a petition against the finding of the Medical Board to the Chief of the Army Staff through the President of the Medical Board: Provided that where in the opinion of the medical board the officer is suffering from a mental disease and it is either unsafe to communicate the nature of the disease or disability to the officer or the officer is unfit to look after his interests, the nature of the disease or disability shall be communicated to the officer’s next-of-kin who shall have the like right to petition.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r15a(2)-proviso-1",
+      "kind": "proviso",
+      "label_as_printed": "Provided",
+      "level": 2,
+      "rel_start": 842,
+      "rel_end": 1225,
+      "source_char_start": 29224,
+      "source_char_end": 29607,
+      "text_normalised": "Provided that where in the opinion of the medical board the officer is suffering from a mental disease and it is either unsafe to communicate the nature of the disease or disability to the officer or the officer is unfit to look after his interests, the nature of the disease or disability shall be communicated to the officer’s next-of-kin who shall have the like right to petition.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r15a(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 1227,
+      "rel_end": 1405,
+      "source_char_start": 29609,
+      "source_char_end": 29787,
+      "text_normalised": "(3) If no petition is preferred within the time specified in sub-rule (2), the officer may be released from the service by an order to that effect by the Chief of the Army Staff.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r15a(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 1407,
+      "rel_end": 1765,
+      "source_char_start": 29789,
+      "source_char_end": 30147,
+      "text_normalised": "(4) If a petition is preferred within the time specified in sub-rule (2), it shall be forwarded to the Central Government together with the records thereof and the recommendation of the Chief of the Army Staff. The Central Government may, after considering the petition and the recommendation of the Chief of the Army Staff, pass such order as it deems fit.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 22,
+  "page_end": 23,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "Action is to be initiated under this rule when the release of an officer is to be\ninitiated on medical grounds or because of physical disability and he is found to be\npermanently unfit for any form of military service.",
+      "page": 23,
+      "caption_printed": true,
+      "source_char_start": 30171,
+      "source_char_end": 30389,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "The COAS would be competent to order the release of an officer under this rule, if\nno petition is preferred within the time specified in sub-rule (2), either by the officer or his\nnext of kin.  Where such a petition is preferred, within the stipulated time, the Central\nGovernment alone would be competent to order the release.",
+      "page": 23,
+      "caption_printed": true,
+      "source_char_start": 30394,
+      "source_char_end": 30721,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": null,
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 28382,
+    "text_char_end": 30147,
+    "unit_char_start": 28347,
+    "unit_char_end": 30721,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

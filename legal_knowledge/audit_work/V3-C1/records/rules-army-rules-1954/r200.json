@@ -1,0 +1,99 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r200",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "200",
+  "number_as_printed": "200.",
+  "heading": "Prescribed Officer under Section 162.",
+  "chapter": {
+    "number": "VII",
+    "title": "PRRECRIBED OFFICERS, AUTHORITIES AND OTHER MATTERS"
+  },
+  "order": 211,
+  "text": "The prescribed officer for the purposes of section\n162 shall, whenever any division or brigade is temporarily withdrawn from its territorial area, be the\nofficer, not being below the rank of field officer commanding the corresponding divisional or brigade\narea, within which the trial is held;\n\nProvided that, when the officer who held the trial is himself the commander of such\narea, he shall forward the proceedings to superior authority.\n\n[[page 212]]\nWhen the trial is held on board a ship the prescribed officer shall be the officer\ncommanding the troops on board the ship, or the officer who would have had power  to deal\nwith the proceedings had the trial been held at the port of disembarkation;\n\nProvided that, when the officer who held the trial is himself the officer commanding\nthe troops on board the ship, he shall forward the proceedings to the authority at the port\nof disembarkation.",
+  "record_source": "compilation",
+  "text_normalised": "The prescribed officer for the purposes of section 162 shall, whenever any division or brigade is temporarily withdrawn from its territorial area, be the officer, not being below the rank of field officer commanding the corresponding divisional or brigade area, within which the trial is held; Provided that, when the officer who held the trial is himself the commander of such area, he shall forward the proceedings to superior authority. When the trial is held on board a ship the prescribed officer shall be the officer commanding the troops on board the ship, or the officer who would have had power to deal with the proceedings had the trial been held at the port of disembarkation; Provided that, when the officer who held the trial is himself the officer commanding the troops on board the ship, he shall forward the proceedings to the authority at the port of disembarkation.",
+  "clauses": [
+    {
+      "address": "r200-proviso-1",
+      "kind": "proviso",
+      "label_as_printed": "Provided",
+      "level": 1,
+      "rel_start": 295,
+      "rel_end": 703,
+      "source_char_start": 369187,
+      "source_char_end": 369595,
+      "text_normalised": "Provided that, when the officer who held the trial is himself the commander of such area, he shall forward the proceedings to superior authority. When the trial is held on board a ship the prescribed officer shall be the officer commanding the troops on board the ship, or the officer who would have had power to deal with the proceedings had the trial been held at the port of disembarkation;",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r200-proviso-2",
+      "kind": "proviso",
+      "label_as_printed": "Provided",
+      "level": 1,
+      "rel_start": 705,
+      "rel_end": 900,
+      "source_char_start": 369597,
+      "source_char_end": 369792,
+      "text_normalised": "Provided that, when the officer who held the trial is himself the officer commanding the troops on board the ship, he shall forward the proceedings to the authority at the port of disembarkation.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 211,
+  "page_end": 212,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": null,
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 368892,
+    "text_char_end": 369792,
+    "unit_char_start": 368847,
+    "unit_char_end": 369792,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

@@ -1,0 +1,272 @@
+{
+ "note": "What this stage did not settle. Research record; not legal validation. A source listed here was named by the manual, a rule or a judgment and is not held, so nothing was asserted from it. Questions that describe manual content are kept in the private store and only counted here.",
+ "stage": "Court of Inquiry",
+ "prefix": "CI",
+ "extraction": {
+  "extractor_A": 110,
+  "extractor_B": 102,
+  "paired": 69,
+  "share_of_A_also_found_by_B": 0.627,
+  "share_of_B_also_found_by_A": 0.676,
+  "within_pairs_agreement": {
+   "kind": 0.609,
+   "modality": 0.855,
+   "modality_basis": 0.928,
+   "verdict": 0.768
+  },
+  "merged_candidates": 131,
+  "merged_with_open_disagreement": 20,
+  "capture_recapture_estimate_of_distinct_statements": 163
+ },
+ "held_back_by_checker": {
+  "candidates": 12,
+  "by_check_family": {
+   "M": 1,
+   "D": 15,
+   "W": 2,
+   "Q": 8
+  },
+  "check_families": "Q quote not found at the stated unit; D modality/basis/verdict rule; M manual anchor not resolved; J judgment quote not at the stated line; W run of manual wording; L link form"
+ },
+ "candidates_by_state": {
+  "AI_REVIEWED_NO_OPEN_FINDING": 88,
+  "AI_REVIEWED_CORRECTED": 27,
+  "RETIRED_DUPLICATE": 9,
+  "HUMAN_REVIEW_QUEUE": 14
+ },
+ "candidates_by_verdict": {
+  "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED": 37,
+  "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL": 27,
+  "CONFIRMED_BY_STATUTE": 17,
+  "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED": 6,
+  "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND": 6,
+  "FOLLOWS_FROM_RULE_TEXT": 6,
+  "MANUAL_INTERPRETATION_STATUTE_SILENT": 6,
+  "FOLLOWS_FROM_STATUTE_TEXT": 4,
+  "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE": 3,
+  "REGULATION_NOT_HELD": 3,
+  "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED": 3,
+  "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE": 3,
+  "MANUAL_WIDER_THAN_CITED_AUTHORITY": 2,
+  "MANUAL_DIFFERS_FROM_STATUTE": 2,
+  "STATUTE_RULE_DIFFERENCE": 2,
+  "LAW_LATER_THAN_MANUAL": 1,
+  "CONFIRMED_BY_JUDGMENT": 1
+ },
+ "typed_links": 140,
+ "missing_sources_declared_before_extraction": [
+  "Regulations for the Army (paragraphs on courts of inquiry)",
+  "Army Orders on courts of inquiry"
+ ],
+ "missing_sources_found_during_extraction": [
+  {
+   "instrument": "Regulations for the Army (paras 516 to 526, 522, 376, 418, 456, 320)",
+   "needed_for": "general court of inquiry procedure, second inquiry on returned prisoners, striking off deserters",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Army Rule 185 as an addressable held unit (and r.186)",
+   "needed_for": "compulsory court of inquiry on loss or theft of weapons before collective fines",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Army Order 70/84",
+   "needed_for": "whether hearing of charge may be dispensed with after a compliant court of inquiry",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Major G.S. Sodhi v. Union of India (1991) 2 SCC 382",
+   "needed_for": "natural justice and court of inquiry as preliminary stage",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Maj. Gen. Inder Jit Kumar v. Union of India (1997) 9 SCC 1",
+   "needed_for": "no right to court of inquiry report; r.180 as adequate protection",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Lt. Gen. S.K. Sahni v. Chief of Army Staff, Delhi HC WP(C) 11839/2006 (11 Jan 2007)",
+   "needed_for": "r.180 mandatory character and documents",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Col. A.K. Bansal v. Union of India, Delhi HC CWP 1990/88 (18 Jan 1991)",
+   "needed_for": "four rights under r.180",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Lt. Col. Ramesh Mohan v. Union of India, Mil LJ 2002 J&K 166; Maj. A.R. Malhotra v. Union of India, Mil LJ 2005 J&K 184",
+   "needed_for": "contrary view on when r.180 is attracted and on recall of witnesses",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "R.P. Shukla v. Central Officer Commanding-in-Chief, AIR 1996 MP 233 (FB)",
+   "needed_for": "presence of accused at court of inquiry; mandatory r.180",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Union of India v. Rajbir Singh Khanna, AIR 2001 SC 3327",
+   "needed_for": "r.180 mandatory",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Army Rules Appendix III (summons form) verified text",
+   "needed_for": "form of court of inquiry summons under r.179(5A)",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Form IAFD-918",
+   "needed_for": "copy of s.106 declaration for court-martial",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Territorial Army Rules 1948 (r.24, Schedule II); Indian Reserve Forces Rules 1925 (r.9)",
+   "needed_for": "exclusion of s.106 procedure for TA and reservists",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Amendment history (SROs) of Army Rules 22, 179(5A), 182 proviso and 184",
+   "needed_for": "dating which text governs a given inquiry",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Right to Information Act 2005",
+   "needed_for": "disclosure of court of inquiry proceedings beyond r.184",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Appendix III to the Army Rules (Part III form of summons)",
+   "needed_for": "Form of summons under r.179(5A) and s.135",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Territorial Army Rules 1948 (rule 24 and Schedule II)",
+   "needed_for": "Whether s.106 and r.183 apply to enrolled Territorial Army persons",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Indian Reserve Forces Rules 1925 (rule 9)",
+   "needed_for": "Dispensing with inquiry for reservists who fail to attend training",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "SRO 258 of 27 November 2002 (as notified)",
+   "needed_for": "Exact scope and commencement of the proviso to r.22(1)",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "SRO 44 of 24 January 1985",
+   "needed_for": "Replacement of r.184 text",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Army Order 70/84 as issued",
+   "needed_for": "Hearing of charge instructions and their relation to the r.22 proviso",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Major General Inder Jit Kumar v Union of India (1997) 9 SCC 1",
+   "needed_for": "Court of inquiry as fact-finding; no right to the inquiry report",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "J&K High Court: Lt Col Ramesh Mohan (2002) and Maj A.R. Malhotra (2005); M.P. High Court R.P. Shukla AIR 1996 MP 233; Delhi HC Major R.K. Sareen ILR 2011 (2) Del 684; Maj Gen Rakesh Kumar Loomba",
+   "needed_for": "Contrary or narrower views on rule 180 and rule 184",
+   "listed_by": "B"
+  }
+ ],
+ "unresolved_questions_public": [
+  {
+   "question": "Does the r.22(1) proviso (2002) apply to charges whose court of inquiry or hearing predates its insertion?",
+   "raised_by": "A"
+  },
+  {
+   "question": "When the r.22(1) hearing is dispensed with, what evidence may the commanding officer rely on for r.22(2)-(3) decisions, given r.182 bars court of inquiry material as evidence against the accused?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Does r.182 bar reliance on court of inquiry statements in administrative action (censure, discharge), or only in trials and hearings?",
+   "raised_by": "A"
+  },
+  {
+   "question": "After the 1992 insertion in s.135(1), who may issue a compelling summons for a court of inquiry, and can civilians be compelled through a magistrate?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Can r.179(5A) validly vest the summons power in the assembling officer when s.135(1) names others?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Is a court of inquiry a court 'competent under this Act to administer an oath' for false-evidence liability under s.60?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Is belated r.180 compliance cured by recalling witnesses for cross-examination?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Must a court of inquiry recommendation be challenged before the Tribunal under AFTA s.14 at the recommendation stage or only after a final order?",
+   "raised_by": "A"
+  },
+  {
+   "question": "How do destruction of s.106 proceedings (r.183(3)) and r.184(1) copy rights interact at a later court-martial?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Does 'thirty days' in s.106(1) mean clear days, and what follows if the court assembles early?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Is the s.106 duty displaced when the person has returned before the court assembles?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Does any disqualification analogous to r.39(2)(c) apply to summary courts-martial?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Does the rule 180 protection apply to a person not identified at the start of an inquiry, and from what point, given the Delhi and J&K High Court positions?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does the proviso to r.22(1) remove the summary of evidence step or only the hearing, and does it reach officers whose cases go through r.25?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Is the Army Order 70/84 paragraph on rules 22 to 25 still in force after the 2002 proviso?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does breach of rule 180 invalidate the whole inquiry irrespective of prejudice, or only where prejudice is shown?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Is a court of inquiry a court competent to administer oaths for the purposes of s.60, and does r.182 exception refer to that offence?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does s.135(1), as amended in 1992, give the presiding officer of a court of inquiry power to summon, and how does it relate to r.179(5A)?",
+   "raised_by": "B"
+  },
+  {
+   "question": "What sanction follows default by a civilian summoned to a court of inquiry, given s.59(a) is limited to courts-martial?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does an entry in the court-martial book made after a premature s.106 inquiry remain evidence under s.142(3) as made in pursuance of military duty?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Who is the assembling authority for a s.106 inquiry?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Which edition of the Army Rules (version history of rules 22, 180 and 184) governs a given inquiry date?",
+   "raised_by": "B"
+  }
+ ],
+ "unresolved_questions_kept_private": 2,
+ "searches_recorded": 24,
+ "items_deliberately_not_extracted": 13,
+ "deterministic_step_seconds": 8.8
+}

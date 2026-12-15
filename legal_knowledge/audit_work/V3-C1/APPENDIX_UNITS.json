@@ -1,0 +1,14 @@
+{
+  "schema": "mimamsa.v3.c1.appendix-units/1",
+  "purpose": "Roadmap Q8: Army Rules appendices and forms as separately addressed units. The held India Code compilation (sha256 48f52219...) contains NO appendices (its text ends after rule 205; page 214 is blank). The 1954 principal notification held by Stream A (S.R.O. 484 of 1954) prints Appendices I-V as made in 1954. Units below are LOCATORS ONLY: no text is cut, because (a) the 1954 forms are the original versions and later amendments to the appendices are not held or resolved, and (b) that document is staged (route A READY_FOR_STAGING), not in the served corpus. Page ranges come from appendix headings found in the text layer (OCR quality) and are not image-checked.",
+  "missing_from_held_compilation": true,
+  "source": {"doc_id": "notification-army-rules-1954-s-r-o-484-1954", "sha256": "c5ef95a9d553685aa655f041b71d8360d6272e2775a19a3d6e7273c6cbd0aca6", "list_of_appendices_page": 58},
+  "units": [
+    {"address": "rules-army-rules-1954/appendix-i", "title_as_listed": "Enrolment Forms", "pdf_pages": [59, 64], "state": "LOCATED_1954_ORIGINAL_ONLY"},
+    {"address": "rules-army-rules-1954/appendix-ii", "title_as_listed": "Form of Charges", "pdf_pages": [65, 71], "state": "LOCATED_1954_ORIGINAL_ONLY"},
+    {"address": "rules-army-rules-1954/appendix-iii", "title_as_listed": "Part I Forms as to courts-martial; Part II Form as to summary disposal of charges against non-commissioned officers and other ranks; Part III Forms of summons to witnesses; Part IV Form of delay report", "pdf_pages": [72, 74], "state": "LOCATED_1954_ORIGINAL_ONLY", "note": "page range is short for four parts; parts not separately located"},
+    {"address": "rules-army-rules-1954/appendix-iv", "title_as_listed": "Part I Form as to summary disposal of charges against officers, junior commissioned officers and warrant officers; Part II Forms of warrants of commitment to prison in cases of sentences of transportation or imprisonment", "pdf_pages": [75, 83], "state": "LOCATED_1954_ORIGINAL_ONLY"},
+    {"address": "rules-army-rules-1954/appendix-v", "title_as_listed": "Forms of warrants of commitment to prison in cases of sentence of death", "pdf_pages": [84, 88], "state": "LOCATED_1954_ORIGINAL_ONLY"}
+  ],
+  "open": ["current (amended) text of the appendices: not held", "appendix parts as separate units: not located", "Document Studio templates depend on this (roadmap R3.7, D1)"]
+}

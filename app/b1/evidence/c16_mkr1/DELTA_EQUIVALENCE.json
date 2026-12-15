@@ -1,0 +1,158 @@
+{
+ "acceptance_level": "FULL-CORPUS: isolated dev releases devbase (3,712) -> devdelta (DELTA, MKR-1 selection, 602 judgments added); development-signed; local host only",
+ "base_import_delta_site": {
+  "activated": true,
+  "contract_errors": [],
+  "import_seconds": 193.6,
+  "peak_working_set_bytes": 167170048,
+  "refused": [],
+  "staged": false,
+  "verified": {
+   "candidates": 34866,
+   "derived_text": 3700,
+   "documents": 3700
+  }
+ },
+ "base_import_full_site": {
+  "activated": true,
+  "contract_errors": [],
+  "import_seconds": 140.5,
+  "peak_working_set_bytes": 167686144,
+  "refused": [],
+  "staged": false,
+  "verified": {
+   "candidates": 34866,
+   "derived_text": 3700,
+   "documents": 3700
+  }
+ },
+ "comparison": {
+  "byte_identical_except_provenance": true,
+  "decision_index_identical": true,
+  "delta": {
+   "base_manifest_sha256": "6399487bb10709f2ee5484085ddc668324287ea73f73cb3e7df21dfff72528ca",
+   "base_policy": "active",
+   "base_release_id": "R16-mkr1-devbase-f8a46dfa-20261205-ab2655a3",
+   "delta_manifest_sha256": "07fedb353ed8f5ff69a8075b42837259ba5c89659e089441cb1f132fd1a7f072",
+   "full_manifest_sha256": "c9e561d343c2eb7540e762252cd6a263accd3419ae1179d2c09640428b9fc5b2",
+   "shipped_files": 1201,
+   "unchanged_from_base": [
+    "KNOWLEDGE_ROWS",
+    "RESEARCH_AIDS"
+   ]
+  },
+  "differing_files": [],
+  "generation_files_compared": 3786,
+  "generation_json_differing_keys": [],
+  "provenance_fields": {
+   "delta": true,
+   "sums_sha256": true
+  },
+  "vault_identical": true
+ },
+ "delta_import": {
+  "activated": false,
+  "contract_errors": [],
+  "import_seconds": 529.4,
+  "peak_working_set_bytes": 298897408,
+  "refused": [],
+  "staged": true,
+  "verified": {
+   "candidates": 40349,
+   "derived_text": 4302,
+   "documents": 4302
+  }
+ },
+ "full_import": {
+  "activated": false,
+  "contract_errors": [],
+  "import_seconds": 220.7,
+  "peak_working_set_bytes": 275828736,
+  "refused": [],
+  "staged": true,
+  "verified": {
+   "candidates": 40349,
+   "derived_text": 4302,
+   "documents": 4302
+  }
+ },
+ "ok": true,
+ "refusals": {
+  "all_refused": true,
+  "base_import_activated": true,
+  "rows": [
+   {
+    "acceptance_level": "REAL-SAMPLE",
+    "contract_errors": [
+     "C16_DELTA_BASE_NOT_RETAINED"
+    ],
+    "expected_any": [
+     "C16_DELTA_BASE_NOT_RETAINED"
+    ],
+    "id": "base_media_absent",
+    "matched": [
+     "C16_DELTA_BASE_NOT_RETAINED"
+    ],
+    "refused": true
+   },
+   {
+    "acceptance_level": "REAL-SAMPLE",
+    "contract_errors": [
+     "C16_DELTA_BASE_MISMATCH"
+    ],
+    "expected_any": [
+     "C16_DELTA_BASE_MISMATCH",
+     "C16_DELTA_BASE_NOT_FULL"
+    ],
+    "id": "wrong_base_media_full_350",
+    "matched": [
+     "C16_DELTA_BASE_MISMATCH"
+    ],
+    "refused": true
+   },
+   {
+    "acceptance_level": "REAL-SAMPLE",
+    "contract_errors": [
+     "C16_DELTA_BASE_MISMATCH"
+    ],
+    "expected_any": [
+     "C16_DELTA_BASE_MISMATCH"
+    ],
+    "id": "base_manifest_sha256_mismatch",
+    "matched": [
+     "C16_DELTA_BASE_MISMATCH"
+    ],
+    "refused": true
+   },
+   {
+    "acceptance_level": "REAL-SAMPLE",
+    "contract_errors": [
+     "CHECKSUM_MISMATCH"
+    ],
+    "expected_any": [
+     "CHECKSUM_MISMATCH"
+    ],
+    "id": "tampered_original",
+    "matched": [
+     "CHECKSUM_MISMATCH"
+    ],
+    "refused": true
+   },
+   {
+    "acceptance_level": "REAL-SAMPLE",
+    "contract_errors": [
+     "KR_RESULT_DIGEST"
+    ],
+    "expected_any": [
+     "KR_RESULT_DIGEST"
+    ],
+    "id": "forged_full_state_digest",
+    "matched": [
+     "KR_RESULT_DIGEST"
+    ],
+    "refused": true
+   }
+  ]
+ },
+ "release_id": "R16-mkr1-devdelta-f8a46dfa-20261205-d4b30c9c"
+}

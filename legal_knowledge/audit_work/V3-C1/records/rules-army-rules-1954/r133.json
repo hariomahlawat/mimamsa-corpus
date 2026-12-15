@@ -1,0 +1,86 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r133",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "133",
+  "number_as_printed": "133.",
+  "heading": "Review of proceedings.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 140,
+  "text": "The proceedings of a summary court-martial shall, immediately on\npromulgation, be forwarded (through the Deputy Judge-Advocate General of the command in which\nthe trial is held) to the officer authorised to deal with them in pursuance of section 162.  After\nreview by him, they will be returned to the accused person’s corps for preservation in accordance\nwith sub-rule (2) of rule 146.",
+  "record_source": "compilation",
+  "text_normalised": "The proceedings of a summary court-martial shall, immediately on promulgation, be forwarded (through the Deputy Judge-Advocate General of the command in which the trial is held) to the officer authorised to deal with them in pursuance of section 162. After review by him, they will be returned to the accused person’s corps for preservation in accordance with sub-rule (2) of rule 146.",
+  "clauses": [],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 163,
+  "page_end": 163,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": null,
+      "text": "See AA.s. 162.  The proceedings of a SCM will not be set aside on merely technical\ngrounds.  The words “merits of the case” refer to cases where the charge discloses no\noffence, or where the evidence is insufficient to support the charge, or where there is some\nmaterial irregularity in procedure which, in the opinion of the reviewing authority has led to\ninjustice.  But where the accused is not misled by any defect in the charge and the statement\nof offence and the particulars taken together disclose an offence under the AA and supply\nthe accused with sufficient information of the particulars of the charge, which he has to\nmeet, the evidence on which the accused is convicted is given on oath or affirmation and is\nlegally admissible and reasonably sufficient to support the charge, and the accused has not\nbeen prejudiced by any irregularity in procedure and has been allowed to call his witnesses\nand to cross-examine the witnesses against him, the proceedings may legally be upheld, the\nirregularities calling for no more that a remark for future guidance.",
+      "page": 163,
+      "caption_printed": true,
+      "source_char_start": 284566,
+      "source_char_end": 285633,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 3 – SUMMARY COURTS-MARTIAL",
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 284172,
+    "text_char_end": 284558,
+    "unit_char_start": 284142,
+    "unit_char_end": 285633,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

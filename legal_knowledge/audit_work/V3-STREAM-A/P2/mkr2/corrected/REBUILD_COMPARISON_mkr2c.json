@@ -1,0 +1,71 @@
+{
+ "commits": [
+  "1cf71059103127507a96399b453ed77a02c7b679",
+  "1cf71059103127507a96399b453ed77a02c7b679"
+ ],
+ "final_equal": true,
+ "final_stage_manifest_sha256": [
+  "65bcd1c917ccb23c7a7887d94dd7122d5fca4196bcae216e543b2bd98ee1fb19",
+  "65bcd1c917ccb23c7a7887d94dd7122d5fca4196bcae216e543b2bd98ee1fb19"
+ ],
+ "hf_cache_rebuild": "fresh, empty at start (independent re-download)",
+ "outcomes": [
+  "BUILT",
+  "BUILT"
+ ],
+ "peaks_gib": {
+  "build": {
+   "S0": 0.022,
+   "S1": 0.185,
+   "S2": 1.526,
+   "S3": 1.526,
+   "S4": 1.526,
+   "S5": 1.526,
+   "S6": 1.933,
+   "S7": 1.933,
+   "S8": 1.933,
+   "S9": 2.605
+  },
+  "rebuild": {
+   "S0": 0.022,
+   "S1": 0.179,
+   "S2": 1.525,
+   "S3": 1.525,
+   "S4": 1.525,
+   "S5": 1.525,
+   "S6": 1.955,
+   "S7": 1.955,
+   "S8": 1.955,
+   "S9": 2.539
+  }
+ },
+ "record_kind": "v3_streamA_mkr2c_rebuild_comparison",
+ "reference_import_equal": true,
+ "signed_bundle": {
+  "SHA256SUMS": [
+   "9649484faa6439389ab6881d9715a1f46fb68890f31ddf983c7405a14a13e3cf",
+   "9649484faa6439389ab6881d9715a1f46fb68890f31ddf983c7405a14a13e3cf"
+  ],
+  "differing_paths": 0,
+  "files_a": 22419,
+  "files_b": 22419,
+  "first_differences": []
+ },
+ "stage_manifests": {
+  "S0": "EQUAL",
+  "S1": "EQUAL",
+  "S2": "EQUAL",
+  "S3": "EQUAL",
+  "S4": "EQUAL",
+  "S5": "EQUAL",
+  "S6": "EQUAL",
+  "S7": "EQUAL",
+  "S8": "EQUAL",
+  "S9": "EQUAL"
+ },
+ "verify_equal": true,
+ "wall_seconds": [
+  5688.6,
+  7057.7
+ ]
+}

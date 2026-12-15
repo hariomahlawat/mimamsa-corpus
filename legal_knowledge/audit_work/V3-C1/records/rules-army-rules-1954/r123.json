@@ -1,0 +1,111 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r123",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "123",
+  "number_as_printed": "123.",
+  "heading": "Procedure on conviction.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 130,
+  "text": "(1)\nIf the finding on any charge is “Guilty”, the court may record of its own knowledge,\nor take evidence of and record, the general character, age, service, rank, and any recognised\nacts of gallantry or distinguished conduct of the accused, and previous convictions of the\naccused either by a court-martial, or a criminal court, any previous punishments awarded to\nhim by an officer exercising authority under section 80, the length of time he has been in\narrest or in confinement on any previous sentence, and any military decoration, or military\nreward, of which he may be in possession or to which he is entitled.\n\n(2)\nIf the court does not record the matters mentioned in this rule of its own\nknowledge, evidence on these matters may be taken in the manner provided in rule 64 for\nsimilar evidence at general and district court-martial.",
+  "record_source": "compilation",
+  "text_normalised": "(1) If the finding on any charge is “Guilty”, the court may record of its own knowledge, or take evidence of and record, the general character, age, service, rank, and any recognised acts of gallantry or distinguished conduct of the accused, and previous convictions of the accused either by a court-martial, or a criminal court, any previous punishments awarded to him by an officer exercising authority under section 80, the length of time he has been in arrest or in confinement on any previous sentence, and any military decoration, or military reward, of which he may be in possession or to which he is entitled. (2) If the court does not record the matters mentioned in this rule of its own knowledge, evidence on these matters may be taken in the manner provided in rule 64 for similar evidence at general and district court-martial.",
+  "clauses": [
+    {
+      "address": "r123(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 617,
+      "source_char_start": 278283,
+      "source_char_end": 278900,
+      "text_normalised": "(1) If the finding on any charge is “Guilty”, the court may record of its own knowledge, or take evidence of and record, the general character, age, service, rank, and any recognised acts of gallantry or distinguished conduct of the accused, and previous convictions of the accused either by a court-martial, or a criminal court, any previous punishments awarded to him by an officer exercising authority under section 80, the length of time he has been in arrest or in confinement on any previous sentence, and any military decoration, or military reward, of which he may be in possession or to which he is entitled.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r123(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 619,
+      "rel_end": 841,
+      "source_char_start": 278902,
+      "source_char_end": 279124,
+      "text_normalised": "(2) If the court does not record the matters mentioned in this rule of its own knowledge, evidence on these matters may be taken in the manner provided in rule 64 for similar evidence at general and district court-martial.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 159,
+  "page_end": 159,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": null,
+      "text": "See notes to AR 64.",
+      "page": 159,
+      "caption_printed": true,
+      "source_char_start": 279132,
+      "source_char_end": 279151,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 3 – SUMMARY COURTS-MARTIAL",
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 278283,
+    "text_char_end": 279124,
+    "unit_char_start": 278252,
+    "unit_char_end": 279151,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

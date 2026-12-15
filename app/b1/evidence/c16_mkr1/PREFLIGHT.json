@@ -1,0 +1,156 @@
+{
+ "build_window": "2026-12-05T17:45+05:30/2026-12-06T09:00+05:30",
+ "checks": [
+  {
+   "check": "disk E: keeps its floor after the planned build trees",
+   "detail": "free 36.10 GiB - planned 13.12 GiB = 22.98 GiB vs floor 10 GiB",
+   "ok": true
+  },
+  {
+   "check": "disk C: keeps its floor after the planned build trees",
+   "detail": "free 33.74 GiB - planned 11.13 GiB = 22.61 GiB vs floor 5 GiB",
+   "ok": true
+  },
+  {
+   "check": "cache is outside the repository",
+   "detail": "E:\\Mimamsa-Data\\c16mkr1\\cache",
+   "ok": true
+  },
+  {
+   "check": "build1 is outside the repository",
+   "detail": "E:\\Mimamsa-Data\\c16mkr1\\build1",
+   "ok": true
+  },
+  {
+   "check": "build2 is outside the repository",
+   "detail": "C:\\Mimamsa-Build\\c16mkr1\\build2",
+   "ok": true
+  },
+  {
+   "check": "no competing process above 50% of a core during the sample",
+   "detail": "none",
+   "ok": true
+  }
+ ],
+ "estimates": {
+  "basis": "DRY_RUN_POPULATION.md section 4 (upper bounds)",
+  "build_tree_bytes": 11950100000,
+  "cache_bytes": 2136900000
+ },
+ "host": {
+  "logical_cpus": 12,
+  "memory": {
+   "free_bytes": 2477518848,
+   "total_bytes": 16929980416
+  },
+  "os": "Windows-11-10.0.26200-SP0"
+ },
+ "level": "MEASURED (host state at this time; not a build result)",
+ "measured_at": "2026-12-05T12:11:25+00:00",
+ "note": "Measures only. Nothing deleted, moved or relocated. A FAIL means the build must not start.",
+ "outcome": "PASS",
+ "places": {
+  "build1": "E:\\Mimamsa-Data\\c16mkr1\\build1",
+  "build2": "C:\\Mimamsa-Build\\c16mkr1\\build2",
+  "cache": "E:\\Mimamsa-Data\\c16mkr1\\cache"
+ },
+ "process_sample_seconds": 30,
+ "record_kind": "c16_mkr1_preflight",
+ "top_processes": [
+  {
+   "core_pct": 6.4,
+   "name": "claude",
+   "pid": 18612,
+   "ws_mb": 95.0
+  },
+  {
+   "core_pct": 4.4,
+   "name": "du",
+   "pid": 26352,
+   "ws_mb": 6.0
+  },
+  {
+   "core_pct": 3.6,
+   "name": "claude",
+   "pid": 23488,
+   "ws_mb": 297.0
+  },
+  {
+   "core_pct": 2.3,
+   "name": "claude",
+   "pid": 19168,
+   "ws_mb": 666.0
+  },
+  {
+   "core_pct": 2.0,
+   "name": "WhatsApp.Root",
+   "pid": 10864,
+   "ws_mb": 187.0
+  },
+  {
+   "core_pct": 1.8,
+   "name": "svchost",
+   "pid": 12248,
+   "ws_mb": 28.0
+  },
+  {
+   "core_pct": 1.5,
+   "name": "claude",
+   "pid": 19304,
+   "ws_mb": 342.0
+  },
+  {
+   "core_pct": 1.4,
+   "name": "explorer",
+   "pid": 11448,
+   "ws_mb": 308.0
+  },
+  {
+   "core_pct": 1.0,
+   "name": "Grammarly.Desktop",
+   "pid": 21728,
+   "ws_mb": 322.0
+  },
+  {
+   "core_pct": 0.8,
+   "name": "NVIDIA Share",
+   "pid": 17756,
+   "ws_mb": 32.0
+  },
+  {
+   "core_pct": 0.5,
+   "name": "chrome",
+   "pid": 12816,
+   "ws_mb": 306.0
+  },
+  {
+   "core_pct": 0.4,
+   "name": "cut",
+   "pid": 20136,
+   "ws_mb": 5.0
+  }
+ ],
+ "volumes": {
+  "C:": {
+   "floor_bytes": 5368709120,
+   "free_after_plan_bytes": 24276169184,
+   "free_bytes": 36226269184,
+   "planned_bytes": 11950100000,
+   "roles": [
+    "build2"
+   ],
+   "total_bytes": 505189232640
+  },
+  "E:": {
+   "floor_bytes": 10737418240,
+   "free_after_plan_bytes": 24677236800,
+   "free_bytes": 38764236800,
+   "planned_bytes": 14087000000,
+   "roles": [
+    "cache",
+    "build1"
+   ],
+   "total_bytes": 328203235328
+  }
+ }
+}

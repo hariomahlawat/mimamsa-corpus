@@ -1,0 +1,96 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r59a",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "59A",
+  "number_as_printed": null,
+  "heading": null,
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 65,
+  "text": null,
+  "record_source": "gazette",
+  "text_normalised": null,
+  "clauses": [],
+  "version_interval": {
+    "text_basis": "no text held: rule not printed in the India Code compilation (sha256 48f52219...)",
+    "known_as_of": "2026-12-07",
+    "valid_from": "1993-12-06",
+    "valid_from_basis": "omitted state in force from the commencement stated in S.R.O. 17(E)/1993 (ARMY-RULES-CHAIN-01 AR-029)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": null,
+  "page_end": null,
+  "status": "omitted",
+  "status_note": "Not printed in the held India Code compilation. Inserted by S.R.O. 246 (12 Oct 1982, Gazette of India Part II s.4 No. 45, 13 Nov 1982) and omitted by S.R.O. 17(E)/1993 clause 17 (Gazette of India Extraordinary Part II s.4 No. 13, 6 Dec 1993), in force on publication (clause 1(2)). Record built from the Gazette; see EXAMINATIONS_R16A_R59A.md. S.R.O. 235/1991 not held.",
+  "amendment_history": [
+    {
+      "action": "inserted",
+      "by_ref_raw": "S.R.O. 246/1982",
+      "by_doc_id": null,
+      "effective_date": null,
+      "effective_date_raw": "no commencement stated (ARMY-RULES-CHAIN-01 AR-017: NOT_STATED_PENDING_ADVICE, AQ-05)",
+      "footnote_text": "2. In the Army Rules, 1954, after rule 59, following rule shall be inserted, namely :—• \"59A. Accused competent witness for defence.—",
+      "confidence": "extracted",
+      "origin": "gazette"
+    },
+    {
+      "action": "omitted",
+      "by_ref_raw": "S.R.O. 17(E)/1993",
+      "by_doc_id": null,
+      "effective_date": "1993-12-06",
+      "effective_date_raw": "(2) They shall come into force on the date of tfeii publication in the Official Gazette. (STATED_IN_INSTRUMENT, ARMY-RULES-CHAIN-01 AR-029)",
+      "footnote_text": "17. Rule 59-A of the said rules, shall be omitted.",
+      "confidence": "extracted",
+      "origin": "gazette"
+    }
+  ],
+  "explanatory_notes": [],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Prosecution, Defence and Summing-up"
+  },
+  "notes": [
+    "Heading in the inserting instrument (OCR text layer; not rule text held by this record): 'Accused competent witness for defence.'",
+    "rule 58 as substituted by S.R.O. 17(E)/1993 clause 15 ('Examination of the accused and defence witnesses') covers related ground: review candidate only, no edge"
+  ],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": null,
+  "gazette_evidence": [
+    {
+      "instrument": "S.R.O. 246/1982",
+      "file_sha256": "d283767e91508eb9239ca8291904d381a94dc27abb5275a3870b318b57d3d868",
+      "pdf_pages": [
+        11
+      ],
+      "check": "page image and text layer (OCR); quotation matched on text layer"
+    },
+    {
+      "instrument": "S.R.O. 17(E)/1993",
+      "file_sha256": "e9bf2114ab633716ea954db6e100be858e45949384f9fc0667364308bff46912",
+      "pdf_pages": [
+        12,
+        16
+      ],
+      "check": "page image and text layer (OCR); quotation matched on text layer"
+    }
+  ],
+  "field_provenance": {
+    "status": "rule",
+    "amendment_history": "rule",
+    "record_source": "rule",
+    "gazette_evidence": "rule",
+    "version_interval": "rule"
+  }
+}

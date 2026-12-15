@@ -1,0 +1,29 @@
+_ test_a_released_reservation_never_unlinks_a_live_reservation_of_the_same_release _
+app\kbuild\tests\test_rr02_site_operations.py:114: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\importer\mimamsa_importer\siteops.py:182: in release
+app\kbuild\tests\test_rr02_site_operations.py:97: in unlink
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+E           PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'E:\\Mimamsa-Data\\ir-tmp\\pytest-of-<user>\\pytest-2\\test_a_released_reservation_ne0\\site\\import-reservations\\R9.json'
+_______ test_a_release_leaves_a_reservation_record_that_is_not_its_own ________
+E       KeyError: 'token'
+app\kbuild\tests\test_rr02_site_operations.py:128: KeyError
+_ test_a_second_importer_is_refused_and_never_touches_a_running_imports_temporary_generation _
+E       AssertionError: a running import's temporary generation was quarantined
+E       assert (not True)
+E        +  where True = ImportResult(release_id='R16-cp1-slice-20261128-00000002', activated=False, noop=False, resumed=False, refused_reasons...dba77fc6447d722b478', 'site_sha256': 'b43d740960d0a11c34c0b44c9c6805576b47888f5798916b7fae17fff6cc03d3'}}, staged=True).staged
+app\kbuild\tests\test_rr02_site_operations.py:149: AssertionError
+___ test_the_importer_lock_is_held_for_the_whole_import_and_released_after ____
+E       AssertionError: assert ([('after_vault_object', False), ('after_vault_object', False), ('after_vault_object', False), ('after_vault_object', False), ('after_vault_object', False), ('after_vault_object', False), ...] and False)
+E        +  where False = all(<generator object test_the_importer_lock_is_held_for_the_whole_import_and_released_after.<locals>.<genexpr> at 0x0000028C47D57780>)
+app\kbuild\tests\test_rr02_site_operations.py:164: AssertionError
+____________ test_importer_lock_offset_matches_the_activation_tool ____________
+E       AttributeError: module 'mimamsa_importer.siteops' has no attribute 'IMPORTER_OFFSET'
+app\kbuild\tests\test_rr02_site_operations.py:170: AttributeError
+PASSED app/kbuild/tests/test_rr02_site_operations.py::test_a_late_refusal_leaves_only_monotone_effects_and_the_same_import_succeeds_afterwards
+FAILED app/kbuild/tests/test_rr02_site_operations.py::test_a_released_reservation_never_unlinks_a_live_reservation_of_the_same_release
+FAILED app/kbuild/tests/test_rr02_site_operations.py::test_a_release_leaves_a_reservation_record_that_is_not_its_own
+FAILED app/kbuild/tests/test_rr02_site_operations.py::test_a_second_importer_is_refused_and_never_touches_a_running_imports_temporary_generation
+FAILED app/kbuild/tests/test_rr02_site_operations.py::test_the_importer_lock_is_held_for_the_whole_import_and_released_after
+FAILED app/kbuild/tests/test_rr02_site_operations.py::test_importer_lock_offset_matches_the_activation_tool
+5 failed, 1 passed in 34.24s

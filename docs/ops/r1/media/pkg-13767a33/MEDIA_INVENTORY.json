@@ -1,0 +1,3487 @@
+{
+ "package": "pkg-13767a33",
+ "package_sha256sums_sha256": "410dd38d6db66add755608c2703076aa23b5680919cc720e3ca8178b68531178",
+ "files": 340,
+ "opaque_files": 281,
+ "third_party_packages": [
+  "BouncyCastle.Cryptography 2.6.2",
+  "Google.Protobuf 3.30.2",
+  "Microsoft.Data.Sqlite.Core 10.0.15",
+  "Microsoft.Extensions.AI.Abstractions 9.8.0",
+  "Microsoft.Extensions.DependencyInjection.Abstractions 10.0.0",
+  "Microsoft.Extensions.Hosting.WindowsServices 10.0.15",
+  "Microsoft.Extensions.Logging.Abstractions 10.0.0",
+  "Microsoft.ML.OnnxRuntime 1.31.1",
+  "Microsoft.ML.OnnxRuntime.Managed 1.31.1",
+  "Microsoft.ML.OnnxRuntimeGenAI 0.19.0",
+  "Microsoft.ML.OnnxRuntimeGenAI.Managed 0.19.0",
+  "Microsoft.ML.Tokenizers 2.0.1",
+  "Npgsql 10.0.4",
+  "SQLitePCLRaw.bundle_e_sqlite3 2.1.13",
+  "SQLitePCLRaw.core 2.1.13",
+  "SQLitePCLRaw.lib.e_sqlite3 2.1.13",
+  "SQLitePCLRaw.provider.e_sqlite3 2.1.13",
+  "System.Diagnostics.EventLog 10.0.15",
+  "System.Numerics.Tensors 9.0.0",
+  "System.ServiceProcess.ServiceController 10.0.15"
+ ],
+ "host_prerequisites": [
+  {
+   "name": "Microsoft .NET runtime and ASP.NET Core runtime, Windows x64",
+   "shipped": false,
+   "evidence": [
+    "Microsoft.AspNetCore.App 10.0.0 (bin/web/Mimamsa.Web.runtimeconfig.json)",
+    "Microsoft.NETCore.App 10.0.0 (bin/activation/Mimamsa.Activation.runtimeconfig.json)",
+    "Microsoft.NETCore.App 10.0.0 (bin/web/Mimamsa.Web.runtimeconfig.json)"
+   ],
+   "deployment_qualification_check": "DQ-1: `dotnet --list-runtimes` on the offline host lists Microsoft.NETCore.App and Microsoft.AspNetCore.App at or above the versions above (roll-forward per runtimeconfig) before first start."
+  },
+  {
+   "name": "Microsoft Visual C++ v14 Redistributable, x64 (Visual Studio 2015-2022+ runtime family)",
+   "shipped": false,
+   "evidence": {
+    "msvcp140.dll": [
+     "bin/web/onnxruntime-genai.dll",
+     "bin/web/onnxruntime.dll"
+    ],
+    "msvcp140_1.dll": [
+     "bin/web/onnxruntime.dll"
+    ],
+    "msvcp140_atomic_wait.dll": [
+     "bin/web/onnxruntime-genai.dll"
+    ],
+    "vcruntime140.dll": [
+     "bin/web/onnxruntime-genai.dll",
+     "bin/web/onnxruntime.dll",
+     "bin/web/onnxruntime_providers_shared.dll"
+    ],
+    "vcruntime140_1.dll": [
+     "bin/web/onnxruntime-genai.dll",
+     "bin/web/onnxruntime.dll"
+    ]
+   },
+   "deployment_qualification_check": "DQ-1: before first start, confirm on the offline host that the x64 v14 runtime is installed (HKLM\\SOFTWARE\\Microsoft\\VisualStudio\\14.0\\VC\\Runtimes\\x64: Installed=1, and its Version) and that the imported DLLs listed here resolve from %SystemRoot%\\System32; if absent, install Microsoft's latest supported v14 x64 redistributable from offline media obtained from Microsoft. The minimum build version is not derived by this tool; Microsoft advises the latest supported redistributable. The package neither ships nor installs it."
+  },
+  {
+   "name": "Universal C Runtime (UCRT, api-ms-win-crt-*)",
+   "shipped": false,
+   "evidence": [
+    "api-ms-win-crt-convert-l1-1-0.dll",
+    "api-ms-win-crt-environment-l1-1-0.dll",
+    "api-ms-win-crt-filesystem-l1-1-0.dll",
+    "api-ms-win-crt-heap-l1-1-0.dll",
+    "api-ms-win-crt-locale-l1-1-0.dll",
+    "api-ms-win-crt-math-l1-1-0.dll",
+    "api-ms-win-crt-runtime-l1-1-0.dll",
+    "api-ms-win-crt-stdio-l1-1-0.dll",
+    "api-ms-win-crt-string-l1-1-0.dll",
+    "api-ms-win-crt-time-l1-1-0.dll"
+   ],
+   "deployment_qualification_check": "Part of Windows 10 / Windows Server 2016 and later; confirm the host OS version in DQ-1."
+  }
+ ],
+ "model_disposition": "model.onnx (1,408,943,689 bytes) is disposed by authenticated provenance (immutable upstream revision 3231b522c6e703b2f9b3cd8ea27426a1289a02f2, Git/LFS object binding, MODEL_SHA256SUMS), accepted by Codex (5bbbb973). The textual residue scan result for it remains NOT_SCANNED_TOO_LARGE; provenance is not a scan PASS.",
+ "problems": [],
+ "rows": [
+  {
+   "path": "APPLICATION_RELEASE.json",
+   "sha256": "55f9581fa85aa45b96bf892b50bf5ae6ba4d9dd9ac729cb03142eba77b8414fe",
+   "bytes": 56623,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "package build (r1_package.py)",
+   "evidence": "package identity files",
+   "licence": "project"
+  },
+  {
+   "path": "PACKAGE_MANIFEST.json",
+   "sha256": "41b5b12bb6655e07c6fea159e0c078e29924679219ba5b615af11d701b54e577",
+   "bytes": 2044,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "package build (r1_package.py)",
+   "evidence": "package identity files",
+   "licence": "project"
+  },
+  {
+   "path": "SHA256SUMS",
+   "sha256": "410dd38d6db66add755608c2703076aa23b5680919cc720e3ca8178b68531178",
+   "bytes": 38944,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "package build (r1_package.py)",
+   "evidence": "package identity files",
+   "licence": "project"
+  },
+  {
+   "path": "bin/activation/BouncyCastle.Cryptography.dll",
+   "sha256": "e5eeaf6d263c493619982fd3638e6135077311d08c961e1fe128f9107d29ebc6",
+   "bytes": 4924576,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet BouncyCastle.Cryptography 2.6.2 (lib/net6.0/BouncyCastle.Cryptography.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) 7oWOcvnntmMKNzDLsdxAYqApt+AjpRpP2CShjMfIa3umZ42UQMvH0tl1qAliYPNYO6vTdcGMqnRrCPmsfzTI1w==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: BouncyCastle.Cryptography"
+  },
+  {
+   "path": "bin/activation/Microsoft.Data.Sqlite.dll",
+   "sha256": "6db4849bbdfd10a8f675cbd30f188903b9e1c193894c9d30f84bdbc41442e202",
+   "bytes": 177504,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet Microsoft.Data.Sqlite.Core 10.0.15 (lib/net8.0/Microsoft.Data.Sqlite.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) mjDz/zleAF78J1KRN9FludN2bzbsMWoXYSLVcawADle7RBhZYpFZYivGRvbvlH/RtXT/gjO0yhG99tzdFiET+A==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: Microsoft.Data.Sqlite.Core"
+  },
+  {
+   "path": "bin/activation/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+   "sha256": "7c97c4463fe0fc11d1f22f4d160b2bd2288981adf1de2717a6ff3fb993ddf294",
+   "bytes": 66312,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet Microsoft.Extensions.DependencyInjection.Abstractions 10.0.0 (lib/net10.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) L3AdmZ1WOK4XXT5YFPEwyt0ep6l8lGIPs7F5OOBZc77Zqeo01Of7XXICy47628sdVl0v/owxYJTe86DTgFwKCA==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: Microsoft.Extensions.DependencyInjection.Abstractions"
+  },
+  {
+   "path": "bin/activation/Microsoft.Extensions.Logging.Abstractions.dll",
+   "sha256": "a76a735b63e6ef3b0bf41ff92423cbd16103b8952e8306140a9bd650346034dc",
+   "bytes": 67344,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet Microsoft.Extensions.Logging.Abstractions 10.0.0 (lib/net10.0/Microsoft.Extensions.Logging.Abstractions.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) FU/IfjDfwaMuKr414SSQNTIti/69bHEMb+QKrskRb26oVqpx3lNFXMjs/RC9ZUuhBhcwDM2BwOgoMw+PZ+beqQ==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: Microsoft.Extensions.Logging.Abstractions"
+  },
+  {
+   "path": "bin/activation/Mimamsa.Activation.deps.json",
+   "sha256": "6a7e300270b5338c1ecb2d8a343469edaa52c3b787deaa40e4dada97c3f77b5a",
+   "bytes": 9135,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project build (dotnet publish of app/b1 at r1-rc3-app)",
+   "evidence": "built from tagged source; identity in PACKAGE_MANIFEST.json",
+   "licence": "project"
+  },
+  {
+   "path": "bin/activation/Mimamsa.Activation.dll",
+   "sha256": "1226220c9511056d8809d7c2fca5d36086fef65d971795bd02871c5279658812",
+   "bytes": 9728,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "project build (dotnet publish of app/b1 at r1-rc3-app)",
+   "evidence": "built from tagged source; identity in PACKAGE_MANIFEST.json",
+   "licence": "project"
+  },
+  {
+   "path": "bin/activation/Mimamsa.Activation.exe",
+   "sha256": "20afd9c538591b5418843b1fa282634e47933a78e4c541554b5ccc472563f999",
+   "bytes": 162816,
+   "kind": "application host",
+   "text_scannable": false,
+   "origin": "project build (dotnet publish of app/b1 at r1-rc3-app)",
+   "evidence": "built from tagged source; identity in PACKAGE_MANIFEST.json",
+   "licence": "project"
+  },
+  {
+   "path": "bin/activation/Mimamsa.Activation.pdb",
+   "sha256": "a39b5a1b729735042622eff4dca10d623d3b9af760ef06e423f01b11976b995d",
+   "bytes": 13564,
+   "kind": "debug symbols",
+   "text_scannable": false,
+   "origin": "project build (dotnet publish of app/b1 at r1-rc3-app)",
+   "evidence": "built from tagged source; identity in PACKAGE_MANIFEST.json",
+   "licence": "project"
+  },
+  {
+   "path": "bin/activation/Mimamsa.Activation.runtimeconfig.json",
+   "sha256": "c230a317a54dd960bcbeb5f347f52e18dc665a26f7efda2159fced9a5ac7e097",
+   "bytes": 342,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project build (dotnet publish of app/b1 at r1-rc3-app)",
+   "evidence": "built from tagged source; identity in PACKAGE_MANIFEST.json",
+   "licence": "project"
+  },
+  {
+   "path": "bin/activation/Mimamsa.Core.dll",
+   "sha256": "0de0b71d296a76c8b6a0b89b9ad1dcf74aa105ac2e7840ffcf3b62e445baff5b",
+   "bytes": 1885184,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "project build (dotnet publish of app/b1 at r1-rc3-app)",
+   "evidence": "built from tagged source; identity in PACKAGE_MANIFEST.json",
+   "licence": "project"
+  },
+  {
+   "path": "bin/activation/Mimamsa.Core.pdb",
+   "sha256": "b9c517adebdd5124a80d3c10a0969da7d0c4a36f401eba761b063fc2f6f6b591",
+   "bytes": 510212,
+   "kind": "debug symbols",
+   "text_scannable": false,
+   "origin": "project build (dotnet publish of app/b1 at r1-rc3-app)",
+   "evidence": "built from tagged source; identity in PACKAGE_MANIFEST.json",
+   "licence": "project"
+  },
+  {
+   "path": "bin/activation/Npgsql.dll",
+   "sha256": "8e8e3ab73fbb8a424be58647427f82172d7894a75b7ea12e374cde5c38d71beb",
+   "bytes": 1478656,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet Npgsql 10.0.4 (lib/net10.0/Npgsql.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) m2VCpcU9MKD8lLxTn+YaNIRWd+Gz3y/9wIaM+2ifDF24xZ2Kvvjx4CDB2BIgobr1Gj6a/gsdmfz1sQ+kmd7liw==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: Npgsql"
+  },
+  {
+   "path": "bin/activation/SQLitePCLRaw.batteries_v2.dll",
+   "sha256": "bc69777001eb4db81c580f62835396f67e74aaa381eef446193a904499d5310b",
+   "bytes": 5120,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet SQLitePCLRaw.bundle_e_sqlite3 2.1.13 (lib/netstandard2.0/SQLitePCLRaw.batteries_v2.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) NlDixlC7uHmo+ojXRgkNvN0tQtVGpLDZ3x2OpgNj+G07VHh5cXSszFDrAiC4BpUiPwkcaeuQkMV9WQ123xVtmQ==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: SQLitePCLRaw.bundle_e_sqlite3"
+  },
+  {
+   "path": "bin/activation/SQLitePCLRaw.core.dll",
+   "sha256": "50c999a1ab2afeacc93bce5ac2948d3bb630d99d23efc3cfcbd8bc11d3426eb7",
+   "bytes": 51200,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet SQLitePCLRaw.core 2.1.13 (lib/netstandard2.0/SQLitePCLRaw.core.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) 2joofoinuHBFs0nMX3nKuXgxpXryRkCOdM2Ua6HBqQLLy6IW+5f28ZI+HAvMyF8vG7XfNz/lwfBfE6V4juru8Q==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: SQLitePCLRaw.core"
+  },
+  {
+   "path": "bin/activation/SQLitePCLRaw.provider.e_sqlite3.dll",
+   "sha256": "02ad639f45a26de1919ffbb6696bdb399ad01afc149970a163c3867162f310b3",
+   "bytes": 36864,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet SQLitePCLRaw.provider.e_sqlite3 2.1.13 (lib/net6.0/SQLitePCLRaw.provider.e_sqlite3.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) ZU60dSqoSNRe49KcQDUmOVgdRtjITOssVXFtiISs+zJXDI4D2Sndwpn2NOtzDQNPu0ZAvpoLPQ+GLKv6iEZn8Q==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: SQLitePCLRaw.provider.e_sqlite3"
+  },
+  {
+   "path": "bin/activation/System.Diagnostics.EventLog.Messages.dll",
+   "sha256": "c03238dc0843945462d9ec0abb80478eafbcb71e94e254dfddf15854d1dd1233",
+   "bytes": 800592,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet System.Diagnostics.EventLog 10.0.15 (runtimes/win/lib/net10.0/System.Diagnostics.EventLog.Messages.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) d1ynyO/BvCyi8SI1m6/xASazxrZm20V/mTDJay4qmL947RsA5MEiMk1JWvafw6JX005VVBAHvjWQP1dRRBvYKw==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: System.Diagnostics.EventLog"
+  },
+  {
+   "path": "bin/activation/System.Diagnostics.EventLog.dll",
+   "sha256": "e7f182c6a864d09e22db7793e6dc79b163dffa9fe4467812762763fb0f44ff97",
+   "bytes": 176424,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet System.Diagnostics.EventLog 10.0.15 (runtimes/win/lib/net10.0/System.Diagnostics.EventLog.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) d1ynyO/BvCyi8SI1m6/xASazxrZm20V/mTDJay4qmL947RsA5MEiMk1JWvafw6JX005VVBAHvjWQP1dRRBvYKw==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: System.Diagnostics.EventLog"
+  },
+  {
+   "path": "bin/activation/System.ServiceProcess.ServiceController.dll",
+   "sha256": "a3b4258145ceab490a7ff991cbbca0eda96f08e5a11035cf9ef35514086ffe7c",
+   "bytes": 91944,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet System.ServiceProcess.ServiceController 10.0.15 (runtimes/win/lib/net10.0/System.ServiceProcess.ServiceController.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) F76lv6rSZM/tooJREAFeq9RUPEyW48ubG4co8oPN1RBG/h/Ob7dUjQfLRhaApCWqwhAeIPxzAHIPrUkE2eatzg==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: System.ServiceProcess.ServiceController"
+  },
+  {
+   "path": "bin/activation/e_sqlite3.dll",
+   "sha256": "b7385d722c83fb52142a00477a726723745916d22a555711ee89834c1111fb2e",
+   "bytes": 1978880,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet SQLitePCLRaw.lib.e_sqlite3 2.1.13 (runtimes/win-x64/native/e_sqlite3.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) D2UAuiGxFYBqeRXjjjGgvJ5UQifzn6wefmSqeKU7XcNGKLbJRP6X7kcPZ6opOBJGdCIlgbSxTvDpBbLvsN594A==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: SQLitePCLRaw.lib.e_sqlite3"
+  },
+  {
+   "path": "bin/web/BouncyCastle.Cryptography.dll",
+   "sha256": "e5eeaf6d263c493619982fd3638e6135077311d08c961e1fe128f9107d29ebc6",
+   "bytes": 4924576,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet BouncyCastle.Cryptography 2.6.2 (lib/net6.0/BouncyCastle.Cryptography.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) 7oWOcvnntmMKNzDLsdxAYqApt+AjpRpP2CShjMfIa3umZ42UQMvH0tl1qAliYPNYO6vTdcGMqnRrCPmsfzTI1w==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: BouncyCastle.Cryptography"
+  },
+  {
+   "path": "bin/web/Google.Protobuf.dll",
+   "sha256": "b71be7a4e721d1b79456a0b52602a01a4414eb09bab4a04400f6f9d8a3895157",
+   "bytes": 489568,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet Google.Protobuf 3.30.2 (lib/net5.0/Google.Protobuf.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) Y2aOVLIt75yeeEWigg9V9YnjsEm53sADtLGq0gLhwaXpk3iu8tYSoauolyhenagA2sWno2TQ2WujI0HQd6s1Vw==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: Google.Protobuf"
+  },
+  {
+   "path": "bin/web/Microsoft.Data.Sqlite.dll",
+   "sha256": "6db4849bbdfd10a8f675cbd30f188903b9e1c193894c9d30f84bdbc41442e202",
+   "bytes": 177504,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet Microsoft.Data.Sqlite.Core 10.0.15 (lib/net8.0/Microsoft.Data.Sqlite.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) mjDz/zleAF78J1KRN9FludN2bzbsMWoXYSLVcawADle7RBhZYpFZYivGRvbvlH/RtXT/gjO0yhG99tzdFiET+A==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: Microsoft.Data.Sqlite.Core"
+  },
+  {
+   "path": "bin/web/Microsoft.Extensions.AI.Abstractions.dll",
+   "sha256": "87ffacff127727a30a70d3a921c0fe56557bb4f9683e124ab576c92df579fc57",
+   "bytes": 424496,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet Microsoft.Extensions.AI.Abstractions 9.8.0 (lib/net9.0/Microsoft.Extensions.AI.Abstractions.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) 0++t+lPqX5amr7Kgh+ZFm1C5hhzMmFc5Dhoc6siNZ4sPXxy0pLTFRk+4vHn0hZf7Xe8Y9OoqL2cL4oTdjt8STQ==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: Microsoft.Extensions.AI.Abstractions"
+  },
+  {
+   "path": "bin/web/Microsoft.Extensions.Hosting.WindowsServices.dll",
+   "sha256": "f1d15f304575972c2dc4a62134128f9fe52791d74a1402e4e80459ca60c0f51a",
+   "bytes": 29008,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet Microsoft.Extensions.Hosting.WindowsServices 10.0.15 (lib/net10.0/Microsoft.Extensions.Hosting.WindowsServices.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) QMbDnOMh6f5OPa2St7d6iIfZhoTG1Io/hTz5g9VVSZa59Bo4j8WQ13XTpFcryeJ/qtE7SGTPZQjuKHpLWWdR/g==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: Microsoft.Extensions.Hosting.WindowsServices"
+  },
+  {
+   "path": "bin/web/Microsoft.ML.OnnxRuntime.dll",
+   "sha256": "739fc785c73691941355105c7fe6362bd0614538b8e48c32473cce9090c6cd8e",
+   "bytes": 253752,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet Microsoft.ML.OnnxRuntime.Managed 1.31.1 (lib/net8.0/Microsoft.ML.OnnxRuntime.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) 158JCbNXN9/90LtjF4vHFiJYCF0bqF7CxLjm031jq7dJLEn/CtlHpMJm3UItQSIhQenlx+9Zuqi3zulwnsRVtA==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: Microsoft.ML.OnnxRuntime.Managed"
+  },
+  {
+   "path": "bin/web/Microsoft.ML.OnnxRuntimeGenAI.dll",
+   "sha256": "513616dbc45df27b7b961c8862af39289ba6d659dae3403729c56892db437308",
+   "bytes": 60216,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet Microsoft.ML.OnnxRuntimeGenAI.Managed 0.19.0 (lib/net8.0/Microsoft.ML.OnnxRuntimeGenAI.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) NkeT1JO776BCbg9bdPhvK52ReP4p9Z1BHs4PqHc/9d1EkuPQ4T0ir7fc7lTKolVeEXjaGNw0e+dT42tmjkOw2Q==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: Microsoft.ML.OnnxRuntimeGenAI.Managed"
+  },
+  {
+   "path": "bin/web/Microsoft.ML.Tokenizers.dll",
+   "sha256": "3130d6ab12517ce8b0bae3c59cc6edc8145b1bcc64221c06ad7d603a802ee5b5",
+   "bytes": 325416,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet Microsoft.ML.Tokenizers 2.0.1 (lib/net8.0/Microsoft.ML.Tokenizers.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) RZN3zslVWinBCMDAnbZWEY8lQbMkP54Yxm1s5NigPcrvYFzXMrDjNcVM9afq4SZHf1BV1rEmO0p7ZdfBLDbu4g==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: Microsoft.ML.Tokenizers"
+  },
+  {
+   "path": "bin/web/Mimamsa.Core.dll",
+   "sha256": "0de0b71d296a76c8b6a0b89b9ad1dcf74aa105ac2e7840ffcf3b62e445baff5b",
+   "bytes": 1885184,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "project build (dotnet publish of app/b1 at r1-rc3-app)",
+   "evidence": "built from tagged source; identity in PACKAGE_MANIFEST.json",
+   "licence": "project"
+  },
+  {
+   "path": "bin/web/Mimamsa.Core.pdb",
+   "sha256": "b9c517adebdd5124a80d3c10a0969da7d0c4a36f401eba761b063fc2f6f6b591",
+   "bytes": 510212,
+   "kind": "debug symbols",
+   "text_scannable": false,
+   "origin": "project build (dotnet publish of app/b1 at r1-rc3-app)",
+   "evidence": "built from tagged source; identity in PACKAGE_MANIFEST.json",
+   "licence": "project"
+  },
+  {
+   "path": "bin/web/Mimamsa.Hybrid.dll",
+   "sha256": "9f2dc9d3a62d6da57788787735f2fe08b604fe20367380eea12c658a5cddc163",
+   "bytes": 48640,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "project build (dotnet publish of app/b1 at r1-rc3-app)",
+   "evidence": "built from tagged source; identity in PACKAGE_MANIFEST.json",
+   "licence": "project"
+  },
+  {
+   "path": "bin/web/Mimamsa.Hybrid.pdb",
+   "sha256": "1bc138dcc2c056cd32334178433e513b7c25d44156206c41498b6e5811ecfa51",
+   "bytes": 23364,
+   "kind": "debug symbols",
+   "text_scannable": false,
+   "origin": "project build (dotnet publish of app/b1 at r1-rc3-app)",
+   "evidence": "built from tagged source; identity in PACKAGE_MANIFEST.json",
+   "licence": "project"
+  },
+  {
+   "path": "bin/web/Mimamsa.Web.deps.json",
+   "sha256": "96b87805cc72a5075c3205777d2f4b77ffbeef4be7723ecc0c7d69d524836e95",
+   "bytes": 13607,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project build (dotnet publish of app/b1 at r1-rc3-app)",
+   "evidence": "built from tagged source; identity in PACKAGE_MANIFEST.json",
+   "licence": "project"
+  },
+  {
+   "path": "bin/web/Mimamsa.Web.dll",
+   "sha256": "b8a6f05048874d279f40f5f8413f2c49154d72cd55ec7ac7c4fc4dcf2f97647e",
+   "bytes": 626176,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "project build (dotnet publish of app/b1 at r1-rc3-app)",
+   "evidence": "built from tagged source; identity in PACKAGE_MANIFEST.json",
+   "licence": "project"
+  },
+  {
+   "path": "bin/web/Mimamsa.Web.exe",
+   "sha256": "06d7a753b0169f919a19cc047b071bfe3ad5693924829bcbd1b24cf40ed05bae",
+   "bytes": 162304,
+   "kind": "application host",
+   "text_scannable": false,
+   "origin": "project build (dotnet publish of app/b1 at r1-rc3-app)",
+   "evidence": "built from tagged source; identity in PACKAGE_MANIFEST.json",
+   "licence": "project"
+  },
+  {
+   "path": "bin/web/Mimamsa.Web.pdb",
+   "sha256": "43e99aba8524bee5e6906f36085785f1ebc74ea4a1b86988486e9408de309e50",
+   "bytes": 77460,
+   "kind": "debug symbols",
+   "text_scannable": false,
+   "origin": "project build (dotnet publish of app/b1 at r1-rc3-app)",
+   "evidence": "built from tagged source; identity in PACKAGE_MANIFEST.json",
+   "licence": "project"
+  },
+  {
+   "path": "bin/web/Mimamsa.Web.runtimeconfig.json",
+   "sha256": "87811b68b8d7057c1a7c3604b753c655637b8522a7f7f1b92cf549950e386d14",
+   "bytes": 492,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project build (dotnet publish of app/b1 at r1-rc3-app)",
+   "evidence": "built from tagged source; identity in PACKAGE_MANIFEST.json",
+   "licence": "project"
+  },
+  {
+   "path": "bin/web/Mimamsa.Web.staticwebassets.endpoints.json",
+   "sha256": "165c6b3be6b5a747df86ecf21d40ba6415db77bd9deaff955f6542939857f7a8",
+   "bytes": 401771,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project build (dotnet publish of app/b1 at r1-rc3-app)",
+   "evidence": "built from tagged source; identity in PACKAGE_MANIFEST.json",
+   "licence": "project"
+  },
+  {
+   "path": "bin/web/Npgsql.dll",
+   "sha256": "8e8e3ab73fbb8a424be58647427f82172d7894a75b7ea12e374cde5c38d71beb",
+   "bytes": 1478656,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet Npgsql 10.0.4 (lib/net10.0/Npgsql.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) m2VCpcU9MKD8lLxTn+YaNIRWd+Gz3y/9wIaM+2ifDF24xZ2Kvvjx4CDB2BIgobr1Gj6a/gsdmfz1sQ+kmd7liw==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: Npgsql"
+  },
+  {
+   "path": "bin/web/SQLitePCLRaw.batteries_v2.dll",
+   "sha256": "bc69777001eb4db81c580f62835396f67e74aaa381eef446193a904499d5310b",
+   "bytes": 5120,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet SQLitePCLRaw.bundle_e_sqlite3 2.1.13 (lib/netstandard2.0/SQLitePCLRaw.batteries_v2.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) NlDixlC7uHmo+ojXRgkNvN0tQtVGpLDZ3x2OpgNj+G07VHh5cXSszFDrAiC4BpUiPwkcaeuQkMV9WQ123xVtmQ==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: SQLitePCLRaw.bundle_e_sqlite3"
+  },
+  {
+   "path": "bin/web/SQLitePCLRaw.core.dll",
+   "sha256": "50c999a1ab2afeacc93bce5ac2948d3bb630d99d23efc3cfcbd8bc11d3426eb7",
+   "bytes": 51200,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet SQLitePCLRaw.core 2.1.13 (lib/netstandard2.0/SQLitePCLRaw.core.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) 2joofoinuHBFs0nMX3nKuXgxpXryRkCOdM2Ua6HBqQLLy6IW+5f28ZI+HAvMyF8vG7XfNz/lwfBfE6V4juru8Q==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: SQLitePCLRaw.core"
+  },
+  {
+   "path": "bin/web/SQLitePCLRaw.provider.e_sqlite3.dll",
+   "sha256": "02ad639f45a26de1919ffbb6696bdb399ad01afc149970a163c3867162f310b3",
+   "bytes": 36864,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet SQLitePCLRaw.provider.e_sqlite3 2.1.13 (lib/net6.0/SQLitePCLRaw.provider.e_sqlite3.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) ZU60dSqoSNRe49KcQDUmOVgdRtjITOssVXFtiISs+zJXDI4D2Sndwpn2NOtzDQNPu0ZAvpoLPQ+GLKv6iEZn8Q==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: SQLitePCLRaw.provider.e_sqlite3"
+  },
+  {
+   "path": "bin/web/System.Numerics.Tensors.dll",
+   "sha256": "9d96dc759fdb54cbc3c26ee65cfd78ff32e3745f418119cc0811e63d3f29ecb9",
+   "bytes": 410936,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet System.Numerics.Tensors 9.0.0 (lib/net9.0/System.Numerics.Tensors.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) hyJB4UlpAi19Xr9AXzu2NuagKC4lPfHObNMEAA0HmqFz2rX7wKgzeYzO/jM/eBHDhnUGFFEjk5cOoJaxqg5J4A==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: System.Numerics.Tensors"
+  },
+  {
+   "path": "bin/web/System.ServiceProcess.ServiceController.dll",
+   "sha256": "a3b4258145ceab490a7ff991cbbca0eda96f08e5a11035cf9ef35514086ffe7c",
+   "bytes": 91944,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet System.ServiceProcess.ServiceController 10.0.15 (runtimes/win/lib/net10.0/System.ServiceProcess.ServiceController.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) F76lv6rSZM/tooJREAFeq9RUPEyW48ubG4co8oPN1RBG/h/Ob7dUjQfLRhaApCWqwhAeIPxzAHIPrUkE2eatzg==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: System.ServiceProcess.ServiceController"
+  },
+  {
+   "path": "bin/web/e_sqlite3.dll",
+   "sha256": "b7385d722c83fb52142a00477a726723745916d22a555711ee89834c1111fb2e",
+   "bytes": 1978880,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet SQLitePCLRaw.lib.e_sqlite3 2.1.13 (runtimes/win-x64/native/e_sqlite3.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) D2UAuiGxFYBqeRXjjjGgvJ5UQifzn6wefmSqeKU7XcNGKLbJRP6X7kcPZ6opOBJGdCIlgbSxTvDpBbLvsN594A==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: SQLitePCLRaw.lib.e_sqlite3"
+  },
+  {
+   "path": "bin/web/onnxruntime-genai.dll",
+   "sha256": "141de7db2ef79851ba3c9235c5697fda64e375078b6e9e95d997bf4a8fc784c0",
+   "bytes": 9737056,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet Microsoft.ML.OnnxRuntimeGenAI 0.19.0 (runtimes/win-x64/native/onnxruntime-genai.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) xisDZ/lobxRbl8VxhwMGRtvMKLxstufhPL2z+qiF0FctQ9swMd7xKSYaD0SulizmWfrrJ8+tffws6+0ApNmsjg==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: Microsoft.ML.OnnxRuntimeGenAI"
+  },
+  {
+   "path": "bin/web/onnxruntime-genai.lib",
+   "sha256": "91427c9687cb5ad3f324c099207295b97afb75ef8fd24397b68a7a98d924520b",
+   "bytes": 66324,
+   "kind": "native import library",
+   "text_scannable": false,
+   "origin": "NuGet Microsoft.ML.OnnxRuntimeGenAI 0.19.0 (runtimes/win-x64/native/onnxruntime-genai.lib)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) xisDZ/lobxRbl8VxhwMGRtvMKLxstufhPL2z+qiF0FctQ9swMd7xKSYaD0SulizmWfrrJ8+tffws6+0ApNmsjg==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: Microsoft.ML.OnnxRuntimeGenAI"
+  },
+  {
+   "path": "bin/web/onnxruntime.dll",
+   "sha256": "cb2fa518b18356617f6f9f460c012501da2819ec7e5c1d80bd8f5de20492db0c",
+   "bytes": 17253728,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet Microsoft.ML.OnnxRuntime 1.31.1 (runtimes/win-x64/native/onnxruntime.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) XtsO/1JoKepkWbGk9/DcYtRUTduwJD68kw0eeaH5yy77YBivUZWhC1NBNlVecsBt9EitlQIjCd1hHDNXJ2jbQA==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: Microsoft.ML.OnnxRuntime"
+  },
+  {
+   "path": "bin/web/onnxruntime.lib",
+   "sha256": "8022d994b1abb84d4b8b25e37937dfa921ef1e2a2ebba66f5a9af1f8433fa05c",
+   "bytes": 2124,
+   "kind": "native import library",
+   "text_scannable": false,
+   "origin": "NuGet Microsoft.ML.OnnxRuntime 1.31.1 (runtimes/win-x64/native/onnxruntime.lib)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) XtsO/1JoKepkWbGk9/DcYtRUTduwJD68kw0eeaH5yy77YBivUZWhC1NBNlVecsBt9EitlQIjCd1hHDNXJ2jbQA==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: Microsoft.ML.OnnxRuntime"
+  },
+  {
+   "path": "bin/web/onnxruntime_providers_shared.dll",
+   "sha256": "8cea20be64259950cda8643af0ed42c2a424400fc3bb9bb29f9a35cee6b3419f",
+   "bytes": 21816,
+   "kind": "managed or native library",
+   "text_scannable": false,
+   "origin": "NuGet Microsoft.ML.OnnxRuntime 1.31.1 (runtimes/win-x64/native/onnxruntime_providers_shared.dll)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) XtsO/1JoKepkWbGk9/DcYtRUTduwJD68kw0eeaH5yy77YBivUZWhC1NBNlVecsBt9EitlQIjCd1hHDNXJ2jbQA==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: Microsoft.ML.OnnxRuntime"
+  },
+  {
+   "path": "bin/web/onnxruntime_providers_shared.lib",
+   "sha256": "04e1ee653cbefa7ed5dd342747484d20422463710577bdc597d2b323d332bcee",
+   "bytes": 2314,
+   "kind": "native import library",
+   "text_scannable": false,
+   "origin": "NuGet Microsoft.ML.OnnxRuntime 1.31.1 (runtimes/win-x64/native/onnxruntime_providers_shared.lib)",
+   "evidence": "byte-identical to restored package file; nupkg contentHash(sha512) XtsO/1JoKepkWbGk9/DcYtRUTduwJD68kw0eeaH5yy77YBivUZWhC1NBNlVecsBt9EitlQIjCd1hHDNXJ2jbQA==; package carries NuGet signature (.signature.p7s, not re-validated here)",
+   "licence": "see THIRD_PARTY_NOTICES: Microsoft.ML.OnnxRuntime"
+  },
+  {
+   "path": "bin/web/web.config",
+   "sha256": "f76cc2cb052ff7910bf115991cfbf74f8c8cf71b511cb3f5cc36c2811949348e",
+   "bytes": 478,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project build (dotnet publish of app/b1 at r1-rc3-app)",
+   "evidence": "built from tagged source; identity in PACKAGE_MANIFEST.json",
+   "licence": "project"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/app.css",
+   "sha256": "5c0a2d04f6809f01af5b9e65dfd283a66f103a9daddf0bfa84fed9150f971bcb",
+   "bytes": 56540,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project web assets (app/b1/src/Mimamsa.Web/wwwroot)",
+   "evidence": "tagged source",
+   "licence": "project"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/app.css.br",
+   "sha256": "f6d50167bf655b41cf5b7652fa4027bf9b622e75bbb977b143247bebe0d0af75",
+   "bytes": 9344,
+   "kind": "Brotli-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/app.css",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/app.css.gz",
+   "sha256": "aa5449f2431ba28e6b19fba3c379cc9d19101002421ac67a38b7b500c281cfef",
+   "bytes": 10861,
+   "kind": "gzip-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/app.css",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/api.js",
+   "sha256": "9eb4b548ad9d1f5f94f5dfe532380f138716cb8cad2124c5b55932c376cde9a2",
+   "bytes": 2316,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project web assets (app/b1/src/Mimamsa.Web/wwwroot)",
+   "evidence": "tagged source",
+   "licence": "project"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/api.js.br",
+   "sha256": "2e41f8e776e82dc1be97a120083dd22236fa3e293ab80a98b71042e50a335fec",
+   "bytes": 926,
+   "kind": "Brotli-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/js/api.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/api.js.gz",
+   "sha256": "c663263d1fdc94656d8ee696a71146ba22c285742c2630cf047301393dde14c4",
+   "bytes": 1082,
+   "kind": "gzip-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/js/api.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/app.js",
+   "sha256": "b1f28a09519f186f7dd7d0c0a0fa1117b3cff71785ed1f0d77bfc60056050d97",
+   "bytes": 22596,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project web assets (app/b1/src/Mimamsa.Web/wwwroot)",
+   "evidence": "tagged source",
+   "licence": "project"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/app.js.br",
+   "sha256": "31995d3b316a0926352291ada9efb310ca71b367685b1f13aa80f6eb184ad124",
+   "bytes": 6371,
+   "kind": "Brotli-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/js/app.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/app.js.gz",
+   "sha256": "e961cc08c0bb954152014fa0af9089be208a9fe7a8b0a58cbee7642af71ad648",
+   "bytes": 7418,
+   "kind": "gzip-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/js/app.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/assistant.js",
+   "sha256": "7ae0d6e3bbb69ed0f4893156183d05bb049372aa5f603bc65fb6f16a8575d389",
+   "bytes": 15633,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project web assets (app/b1/src/Mimamsa.Web/wwwroot)",
+   "evidence": "tagged source",
+   "licence": "project"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/assistant.js.br",
+   "sha256": "b219dde0d4c324fdfe50c014a1b694203416bfd0236fd1db41fabf45720dd5d4",
+   "bytes": 5023,
+   "kind": "Brotli-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/js/assistant.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/assistant.js.gz",
+   "sha256": "683edcb7f54aaa216d0514fde51f613f0a916d97ccf754f36b99286a21b07a0a",
+   "bytes": 5867,
+   "kind": "gzip-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/js/assistant.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/graph.js",
+   "sha256": "ca1ab0a26e04a805d520262ff705a1c179ae00abd2d869fd7bd8062abb295730",
+   "bytes": 10517,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project web assets (app/b1/src/Mimamsa.Web/wwwroot)",
+   "evidence": "tagged source",
+   "licence": "project"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/graph.js.br",
+   "sha256": "be5fd5e893ca9c052f96bddfe4cb12411734579ec7babd68c1f72bbc21185fdb",
+   "bytes": 3345,
+   "kind": "Brotli-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/js/graph.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/graph.js.gz",
+   "sha256": "9396f6b00f64fe4e1f3e8e2d1d32cc0a8370d66f622bd08bfaf066132bfb857e",
+   "bytes": 3969,
+   "kind": "gzip-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/js/graph.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/home.js",
+   "sha256": "127d6409f4ab1fc2fcbc472b83e1dc1bd10af523343b3cfb306290ab92809152",
+   "bytes": 6412,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project web assets (app/b1/src/Mimamsa.Web/wwwroot)",
+   "evidence": "tagged source",
+   "licence": "project"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/home.js.br",
+   "sha256": "463d2d8deb9b448e5c8201fed1309180540f3c57860ffdfc410cddfd7a345b6d",
+   "bytes": 2034,
+   "kind": "Brotli-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/js/home.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/home.js.gz",
+   "sha256": "123be6600b118263ee7c757100f7b2d282d3734072d4d6f75a405e732871aabe",
+   "bytes": 2430,
+   "kind": "gzip-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/js/home.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/pages.js",
+   "sha256": "e4731d4db361e2fb141fdb1155388589142b228beea2da678d91f34f700ef956",
+   "bytes": 26740,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project web assets (app/b1/src/Mimamsa.Web/wwwroot)",
+   "evidence": "tagged source",
+   "licence": "project"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/pages.js.br",
+   "sha256": "9c41004a581f06811697da19b53719819154e6346441aed318b55224075a139e",
+   "bytes": 7037,
+   "kind": "Brotli-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/js/pages.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/pages.js.gz",
+   "sha256": "aefb1e280c2b4cf8afa5bf73b2f67df32949de9e481a1383b6f572fba86f80c9",
+   "bytes": 8245,
+   "kind": "gzip-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/js/pages.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/relations.js",
+   "sha256": "f09321dc9022ab080867447dc459ee5075f85080d0c48d825ea5a3a3ed9f958e",
+   "bytes": 7594,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project web assets (app/b1/src/Mimamsa.Web/wwwroot)",
+   "evidence": "tagged source",
+   "licence": "project"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/relations.js.br",
+   "sha256": "faf2a086c0c00e59e84d41e6fe713926b6568857baddec53f8cd29731630c74d",
+   "bytes": 2493,
+   "kind": "Brotli-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/js/relations.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/relations.js.gz",
+   "sha256": "9e73fe27bca3ec182cd14a4adc03985efa4c1696985bcf91dbd1f5da18530edd",
+   "bytes": 2951,
+   "kind": "gzip-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/js/relations.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/research.js",
+   "sha256": "df854af24615b64dcebdb4ce164eabfa6d28e73ed3ee21acaa76acb438937706",
+   "bytes": 79903,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project web assets (app/b1/src/Mimamsa.Web/wwwroot)",
+   "evidence": "tagged source",
+   "licence": "project"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/research.js.br",
+   "sha256": "d8de34f8d1c444c390d59e4b6208ebf4a3a87e2a4a8f5dfeb410d89d016c32e5",
+   "bytes": 20479,
+   "kind": "Brotli-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/js/research.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/research.js.gz",
+   "sha256": "3cacd94d078dbae42a8a09d96009511e0932bf9babee9cfbaee4ee6f393c02f5",
+   "bytes": 23883,
+   "kind": "gzip-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/js/research.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/researchlayer.js",
+   "sha256": "16054ec559cff1358c39bb1e304edcff5702f57f6dfdcb2d8ae80bd8e559d299",
+   "bytes": 6391,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project web assets (app/b1/src/Mimamsa.Web/wwwroot)",
+   "evidence": "tagged source",
+   "licence": "project"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/researchlayer.js.br",
+   "sha256": "e1a4b0ee67a59c0049636bb1cef946966c12128cb03c83eca7a52bb211b7738d",
+   "bytes": 1879,
+   "kind": "Brotli-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/js/researchlayer.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/researchlayer.js.gz",
+   "sha256": "d774478a735591a11d2c4af07fe3a034591c4ed20f6c481c24a8169ff013039a",
+   "bytes": 2206,
+   "kind": "gzip-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/js/researchlayer.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/ui.js",
+   "sha256": "f1dcdc0358ed05322eeb9b02e19e9b1983bee9476c25a0e4b101dee3cfd935ef",
+   "bytes": 6746,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project web assets (app/b1/src/Mimamsa.Web/wwwroot)",
+   "evidence": "tagged source",
+   "licence": "project"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/ui.js.br",
+   "sha256": "fd3259eab0283540bd58d6b58045b503cac48185309fb66a7874bd5f1897bf72",
+   "bytes": 2520,
+   "kind": "Brotli-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/js/ui.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/ui.js.gz",
+   "sha256": "54cd7a94c50be74a7a819190d8b6c4246db0ab999b813590cb3fce9a4520b459",
+   "bytes": 2995,
+   "kind": "gzip-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/js/ui.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/viewer.js",
+   "sha256": "a7c35841fe2240b2d61ba382efb6c2e7cae8c903f7e2bfc20e2920c57dbb48d7",
+   "bytes": 11527,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project web assets (app/b1/src/Mimamsa.Web/wwwroot)",
+   "evidence": "tagged source",
+   "licence": "project"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/viewer.js.br",
+   "sha256": "f8684fee298080538364718a09e9f3454a9705184eb7cfd981999eb1bcc180e7",
+   "bytes": 3588,
+   "kind": "Brotli-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/js/viewer.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/viewer.js.gz",
+   "sha256": "802e263200cfca4b5965a6efe981eb1840f9d65e63ec150f98248c0de5d87f73",
+   "bytes": 4164,
+   "kind": "gzip-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/js/viewer.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/workspace.js",
+   "sha256": "9b82aec2f58860e13e867d38fe79af1a64d935db312fa37eb55d1815e1fa908e",
+   "bytes": 25675,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project web assets (app/b1/src/Mimamsa.Web/wwwroot)",
+   "evidence": "tagged source",
+   "licence": "project"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/workspace.js.br",
+   "sha256": "af5af074b48e25676f1480941009d0e73d5479077766dc2cd85c53548aec9e8d",
+   "bytes": 6712,
+   "kind": "Brotli-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/js/workspace.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/js/workspace.js.gz",
+   "sha256": "902144c24ceb97222a1499e0e483cb1b7e2db1d71692f6abd3e4ab5987ed85f3",
+   "bytes": 7750,
+   "kind": "gzip-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/js/workspace.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/tokens.css",
+   "sha256": "904d79becb4e1eca32f824c3cda7df6102ba1293ceea9c88812986b66d5d97b2",
+   "bytes": 4981,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project web assets (app/b1/src/Mimamsa.Web/wwwroot)",
+   "evidence": "tagged source",
+   "licence": "project"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/tokens.css.br",
+   "sha256": "377e883f6a8c93c988753c6b9bec58524d9d770022fffc377f2c87cf6c14a73b",
+   "bytes": 1093,
+   "kind": "Brotli-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/tokens.css",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/assets/tokens.css.gz",
+   "sha256": "8095396652b2448ebcce5970b5d3e8ebdd095c56b4fcf6e1be10d9cc224252f6",
+   "bytes": 1375,
+   "kind": "gzip-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/assets/tokens.css",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/index.html",
+   "sha256": "28caca36567827b8e94d4cc50e83c11ada4b97406978df81256957a4d54fc801",
+   "bytes": 2784,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project web assets (app/b1/src/Mimamsa.Web/wwwroot)",
+   "evidence": "tagged source",
+   "licence": "project"
+  },
+  {
+   "path": "bin/web/wwwroot/index.html.br",
+   "sha256": "23ad50a1ab91560cd42764c55a7f4f8b89da534b959f8d236075a158f7623a0b",
+   "bytes": 859,
+   "kind": "Brotli-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/index.html",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/index.html.gz",
+   "sha256": "806c7d50a77715df32fdc1a5f9e961bf7852f659d427cdb24fcb552094189c24",
+   "bytes": 1172,
+   "kind": "gzip-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/index.html",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/LICENSE",
+   "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+   "bytes": 10174,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/SHA256SUMS",
+   "sha256": "f244e5764c0f62fc3d41e031e575eeb882e9baf6f09d523686e1e0d773422934",
+   "bytes": 18561,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/78-EUC-H.bcmap",
+   "sha256": "d92a261336dc18b8c03a46eb4d462382d33f4338fa195d303256b2031434c874",
+   "bytes": 2404,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/78-EUC-V.bcmap",
+   "sha256": "61670bebc4e4827b67230c054fd0d820d6e30c3584d02e386804e62bbedc032a",
+   "bytes": 173,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/78-H.bcmap",
+   "sha256": "ece6415b853d61e1b2560165151407d35cf16e6556932b85a13ea75276b77402",
+   "bytes": 2379,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/78-RKSJ-H.bcmap",
+   "sha256": "696b1f973c97623496703809eaaa5f9b40696c77540057413f4b826a08edfa7b",
+   "bytes": 2398,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/78-RKSJ-V.bcmap",
+   "sha256": "53cb6d560ab377da48cf65d6dcacb0bdb31f13fab7066c580de38c12a73a7ff9",
+   "bytes": 173,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/78-V.bcmap",
+   "sha256": "289000f02fd34872b6975503217f33abae6bee676e7d28f640473a67c8db1712",
+   "bytes": 169,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/78ms-RKSJ-H.bcmap",
+   "sha256": "a2442595218f5f8bd8e1b42188e368587d876cfe0cc4cd87196f077c878f72e2",
+   "bytes": 2651,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/78ms-RKSJ-V.bcmap",
+   "sha256": "f8ddceba96bfd9d3740bd1789ee30d1f47c78371520a8084f71f7df58f19be0b",
+   "bytes": 290,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/83pv-RKSJ-H.bcmap",
+   "sha256": "44040051ec818fe09b9703472bea72efd2759d5eeb5ff0d77c718d6bb5e6d1df",
+   "bytes": 905,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/90ms-RKSJ-H.bcmap",
+   "sha256": "c13e043e85ff715b75bb03801e8fd0fb8f3a75e4a48496faa6baaf92b5b48ba1",
+   "bytes": 721,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/90ms-RKSJ-V.bcmap",
+   "sha256": "499bb916ce1adbe4289b6e5811f4dc20eb238cdc2ffad20cf26ae56716885bab",
+   "bytes": 290,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/90msp-RKSJ-H.bcmap",
+   "sha256": "7b8b3b8bbf821702e9a4df9f3596ce292380c8c1b0925dedadbb4e4b2d80498b",
+   "bytes": 715,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/90msp-RKSJ-V.bcmap",
+   "sha256": "6296c2b5c07dca8128e96d5296d621a3268803d4fa0e5812a21e52fe2802aacb",
+   "bytes": 291,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/90pv-RKSJ-H.bcmap",
+   "sha256": "fb5103f03d3a34547e18d316e52b6d9b26e485c662999222f84d2ba54c2e4fa8",
+   "bytes": 982,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/90pv-RKSJ-V.bcmap",
+   "sha256": "7bcb5ad2ba55b9662ce379e16c2d9cc2b82d621a579807353741172e4af615c2",
+   "bytes": 260,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Add-H.bcmap",
+   "sha256": "a2ffab28b990998181bcca9b0e914bb2207820f100ae31d5c469444892e5ad8e",
+   "bytes": 2419,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Add-RKSJ-H.bcmap",
+   "sha256": "b29f4b52e2465d0485856d5e69f1ba69927deb2848d8fd328c8035583b35bb7e",
+   "bytes": 2413,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Add-RKSJ-V.bcmap",
+   "sha256": "2aa2232c283a3f5d0997c2834a36cead0b79ce2657944cfeed08140c293460ff",
+   "bytes": 287,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Add-V.bcmap",
+   "sha256": "25125d3b1be64e86b2df5b3344170b45a42bcaa0b46e43a34314ef73c166e542",
+   "bytes": 282,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-CNS1-0.bcmap",
+   "sha256": "8c65be9d51a9f269a547dc12460707aaf4031ab67ebe8a2900f4b4cc6b3e450e",
+   "bytes": 317,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-CNS1-1.bcmap",
+   "sha256": "73152bc1a59cc594b414ac6068be48e5512b96ae85920c40e32a99269fdb0c04",
+   "bytes": 371,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-CNS1-2.bcmap",
+   "sha256": "a1b8d353bdef9584c820464e8f1c9e2013d64ebf433cba0aa831dddf515818c2",
+   "bytes": 376,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-CNS1-3.bcmap",
+   "sha256": "2ffc0c75c79fafde506163d3c08c390d183251009f3fbf6ae50d1167d14b9570",
+   "bytes": 401,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-CNS1-4.bcmap",
+   "sha256": "98a1f470c878c6b9691a4d7aef776af8ac9b55f5587c9fafa00547f3bf655716",
+   "bytes": 405,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-CNS1-5.bcmap",
+   "sha256": "ddd6e29955eb8cb545f2ebd09c628c3bbda5023256eda1b728f743c75fb77829",
+   "bytes": 406,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-CNS1-6.bcmap",
+   "sha256": "317bb2db71e0e5b7b0c47b75de1da915c2e22f65f0c0861507f9ca7ba238f8a2",
+   "bytes": 406,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-CNS1-UCS2.bcmap",
+   "sha256": "e665837f2197c6bd08cd8955ad4d6932cee2398e2e328b25b00e6bfb3bd72af9",
+   "bytes": 41193,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-GB1-0.bcmap",
+   "sha256": "8b81cce8a11d510e505704953cfa4e4ab080c1a0cab991145a3512ee433946b9",
+   "bytes": 217,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-GB1-1.bcmap",
+   "sha256": "0426983081788ec7202703e71f1efa4b860f75b936994236010b39d89251a81e",
+   "bytes": 250,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-GB1-2.bcmap",
+   "sha256": "e67b37a83b160ab3831306a71a605893b24454ee81ac9b6123bf2d3984d268d5",
+   "bytes": 465,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-GB1-3.bcmap",
+   "sha256": "aa299afc3e12a28726147305f191be28c7498078c8b182ece7886ac79cd99078",
+   "bytes": 470,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-GB1-4.bcmap",
+   "sha256": "8fbd7d74c2ddb1350c1cecce54a73fde3f5453093d4bed445283ec0033d2097f",
+   "bytes": 601,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-GB1-5.bcmap",
+   "sha256": "c22cb2fcff24112fa31dab2111bdc51957006576d31aad5a25e67793ac01428c",
+   "bytes": 625,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-GB1-UCS2.bcmap",
+   "sha256": "20507620260c0c935c35afc1e70e5888aa7125d5ec7ffc03cef1959feb2c1641",
+   "bytes": 33974,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-Japan1-0.bcmap",
+   "sha256": "464f08905236f5703b1f5cf8358767c8b18e6bcc808840d081f1de2c7ab38134",
+   "bytes": 225,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-Japan1-1.bcmap",
+   "sha256": "4c823848722187d1ffe75ae3f5f9126ccd2d7895a05fad14c919fb119e037008",
+   "bytes": 226,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-Japan1-2.bcmap",
+   "sha256": "7810fb808e367e70429e90a9478fe6a3fdc3e214f25c7582ce9c2da6a242315c",
+   "bytes": 233,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-Japan1-3.bcmap",
+   "sha256": "84deb1828711ad3d390c9899c38abce1bf619d65ff7bf1a326ec95acc45f08f8",
+   "bytes": 242,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-Japan1-4.bcmap",
+   "sha256": "3f8a4f974919c2b8bae5d10175ffa2673be140481e00840542c85d48ef184067",
+   "bytes": 337,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-Japan1-5.bcmap",
+   "sha256": "1d3ce4ff28d977f8cf37a912ae4ec811f4175c3167b1ec0b2567feec3e79e1db",
+   "bytes": 430,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-Japan1-6.bcmap",
+   "sha256": "5609797b9401b30be72ef9645da62a87829f058c3be4b5c623383119f584b1d9",
+   "bytes": 485,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-Japan1-UCS2.bcmap",
+   "sha256": "66c5d0dc4964f4093e77b194023f3a0f689324028ec8330e1e1d0570bcba7c2f",
+   "bytes": 40951,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-Korea1-0.bcmap",
+   "sha256": "dfb8c3874f0e5a8c3acf597d2c12d2b63e90bc5e4f0fce990ec4c56077d80b32",
+   "bytes": 241,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-Korea1-1.bcmap",
+   "sha256": "62f277b7b1c441c007797ae707d5c37258d029ce4661a2b911e2e1ee35e6adc1",
+   "bytes": 386,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-Korea1-2.bcmap",
+   "sha256": "1d77068af462f96d7ad28ad7e7d43eef6423c685b479d7dc25ff5df38db0380d",
+   "bytes": 391,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Adobe-Korea1-UCS2.bcmap",
+   "sha256": "857b723088be97255053562bfa41bd1075a7f7910d3bab59a0645c8bbc7060ff",
+   "bytes": 23293,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/B5-H.bcmap",
+   "sha256": "718ad0ffbef4c34f8f3f31292c462e519cd567a5511fc8b346c60010d64f4ef9",
+   "bytes": 1086,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/B5-V.bcmap",
+   "sha256": "b5c37383517477620ced927b6b4ffd4f4cc6230d8051b5b46a21d6768e07f7d8",
+   "bytes": 142,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/B5pc-H.bcmap",
+   "sha256": "bab6028aead1d6149400e904ab10cfd319082d826473ed4c582c8eeed920f17e",
+   "bytes": 1099,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/B5pc-V.bcmap",
+   "sha256": "41543142b9767f3b76133899fc8453282b01ad3c653acaeea42d78c5a7d08c63",
+   "bytes": 144,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/CNS-EUC-H.bcmap",
+   "sha256": "e8f89cd61e6486b948205da46499d659ed0aed949b7095fd3c8e95ffe2b0e7a9",
+   "bytes": 1780,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/CNS-EUC-V.bcmap",
+   "sha256": "cae422bec2ac6dbe86bf921cec942bacd2d0b733ffcca5f91b3ba14e917025a0",
+   "bytes": 1920,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/CNS1-H.bcmap",
+   "sha256": "e8487971ab20cd16f3de3e8ac56ec994b72b658ad113f2818239dfd5108f501a",
+   "bytes": 706,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/CNS1-V.bcmap",
+   "sha256": "42df8076aaa7574505e7304af83a3323ec032c4177d64b1309db8c043d594a8a",
+   "bytes": 143,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/CNS2-H.bcmap",
+   "sha256": "bc6024d274d440f0625c69e25f37036ef6cb6689432ceaa160d3432a2a716ca7",
+   "bytes": 504,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/CNS2-V.bcmap",
+   "sha256": "2e4f70a8afd23a121030fc2e5b5f3816e903b11e7ba8b8c09654b31c80399c38",
+   "bytes": 93,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/ETHK-B5-H.bcmap",
+   "sha256": "d2f10fa519336bc4efcc7b6deb9604b75429946b40d82e311cb3a97a1994c89a",
+   "bytes": 4426,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/ETHK-B5-V.bcmap",
+   "sha256": "1fea3fd0d9f0f679f80505800851ef2e4131d81127e18c006938ffa2f4c8b247",
+   "bytes": 158,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/ETen-B5-H.bcmap",
+   "sha256": "87ee6b3f5bfda5fe26fa35431264c7d73070d10dbbf398a75185d63ae322c18d",
+   "bytes": 1125,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/ETen-B5-V.bcmap",
+   "sha256": "47dc0d2c21e3bde317947aec1675ceabc1d5460a60bf9c24334b8c407a17172c",
+   "bytes": 158,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/ETenms-B5-H.bcmap",
+   "sha256": "d5f5a73da4173b7da9a3a20e16f26f9cd5d12deb1553409919e0cec6fd37fdee",
+   "bytes": 101,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/ETenms-B5-V.bcmap",
+   "sha256": "18252fca90f472f479af1bddd60d6ab51c8e1b55dcf6845951426504934543e0",
+   "bytes": 172,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/EUC-H.bcmap",
+   "sha256": "f9939cd57fccdc65c5d9f4c205fd497ebdbd283643308da5663801a8c1d9c595",
+   "bytes": 578,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/EUC-V.bcmap",
+   "sha256": "1283a50a706507c4436da83ede9ad7a4440be25378f2e96f6c81a430081426a3",
+   "bytes": 170,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Ext-H.bcmap",
+   "sha256": "4000ed4e61a1c668ef453bbd0603cfa383defa793abd46a57ed870d7f527350b",
+   "bytes": 2536,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Ext-RKSJ-H.bcmap",
+   "sha256": "e0d2f0df337660e73813238dd4a725f11f0621b90f3273857db253d0e7694caa",
+   "bytes": 2542,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Ext-RKSJ-V.bcmap",
+   "sha256": "f617a22b6d67febb187990952006c91a9f5a4db21155d268c656252d0c21985d",
+   "bytes": 218,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Ext-V.bcmap",
+   "sha256": "c2087fb845a9e3acea0c2922cd40e6af67e11957bec74dcd597f1285edd490ce",
+   "bytes": 215,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/GB-EUC-H.bcmap",
+   "sha256": "928bad06fd84a48f5ba7150d7716609119fb660f2aaa73eccad81ddab9b9d203",
+   "bytes": 549,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/GB-EUC-V.bcmap",
+   "sha256": "a9ad88ac2479da529b16dc48abc5952332e27bc355335f91df5729a587533324",
+   "bytes": 179,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/GB-H.bcmap",
+   "sha256": "1018c777a8910b5bb46d7d54a4aee9d51ca5cff8addb2b41c969d9101cb3fd1c",
+   "bytes": 528,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/GB-V.bcmap",
+   "sha256": "0b96789143c0bbf9f1641ae7165b3456dccd14dabffcbb0bd654d5bf6f94f863",
+   "bytes": 175,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/GBK-EUC-H.bcmap",
+   "sha256": "2103fed28650ede096a2281104a1a8a4304dae0db414342c636867522307123b",
+   "bytes": 14692,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/GBK-EUC-V.bcmap",
+   "sha256": "a7fd35dd14d9dbdb955f34e6c0630618b6620dfd09d4283b2f65a65ce77fcaea",
+   "bytes": 180,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/GBK2K-H.bcmap",
+   "sha256": "3d919ae72af16c5cc6846ec87a4326a9f125e493c59d3628429d35c2c95fe8c4",
+   "bytes": 19662,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/GBK2K-V.bcmap",
+   "sha256": "b927fdfd595c07ce9158bf2ec13f4641b2e83b01c70989dadfabd6ed7c6ac2dc",
+   "bytes": 219,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/GBKp-EUC-H.bcmap",
+   "sha256": "d15ebd8e81fb4fe8a244f1b1e877922e03500ac69eddf5001093e502430451d2",
+   "bytes": 14686,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/GBKp-EUC-V.bcmap",
+   "sha256": "fdc736d46e642625dccc8ad8c59f2c69fc7db7a13f2e799c6c6b779e707bb97a",
+   "bytes": 181,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/GBT-EUC-H.bcmap",
+   "sha256": "dc5f44e48a39f3367ae28665027d8ab1d8cedb5a9dcc5068a900acd6709f60f9",
+   "bytes": 7290,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/GBT-EUC-V.bcmap",
+   "sha256": "a1ad24e63653b8aa388c18fa5e498f007564e43dde699a9f91ccb4645c999be8",
+   "bytes": 180,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/GBT-H.bcmap",
+   "sha256": "8afda745a505763f3ff54c8126eeb48ef376ea9ed07d9f42ff9a22c5c547ec57",
+   "bytes": 7269,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/GBT-V.bcmap",
+   "sha256": "cdc2ec5c3c7c7033290c9a8894878202f08674eb9b1ae7d36218430326768771",
+   "bytes": 176,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/GBTpc-EUC-H.bcmap",
+   "sha256": "7b23e2f7bfdb6c918f567b7324bf858f398bd8cd5f268d74ece19a3c91bf4f32",
+   "bytes": 7298,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/GBTpc-EUC-V.bcmap",
+   "sha256": "d7a1b13ead9ab511cf2cd01de6ce8b02aa8e8767e84895337d7a3b67f039f93b",
+   "bytes": 182,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/GBpc-EUC-H.bcmap",
+   "sha256": "3c4a4eb82f05abe51f6650985c630e180438bfdd491318f5d20d2ec29236e1c3",
+   "bytes": 557,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/GBpc-EUC-V.bcmap",
+   "sha256": "215bdfa2842705624b4cf4cd29b8e3c720f1e192365e0305c11030a424c84d7c",
+   "bytes": 181,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/H.bcmap",
+   "sha256": "a0233e21047ec00b852125b243cbcf30abee511155b6d8159c24f944384bc9ee",
+   "bytes": 553,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/HKdla-B5-H.bcmap",
+   "sha256": "5242bce18fb13ab4cc59b146a03eba36e4ce42667eeff09e10981a9d2aa4996b",
+   "bytes": 2654,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/HKdla-B5-V.bcmap",
+   "sha256": "2e0537f786c0791d41a925f72bad2d4e7268aa6cbf15a1400a722672cec38e2c",
+   "bytes": 148,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/HKdlb-B5-H.bcmap",
+   "sha256": "fdc8159984bf5dbe475c0d5dfcb621ecee4dea07c38c668bd77f4c679e23b9b3",
+   "bytes": 2414,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/HKdlb-B5-V.bcmap",
+   "sha256": "b249eb9dcb915ab45057c5d4d7aa55ef88d0efbb092af6bae0b2d4705d139abf",
+   "bytes": 148,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/HKgccs-B5-H.bcmap",
+   "sha256": "ab64c7fc5e9b2e97750cc4f269b0da14fd8649e49151b7598c8df86599bac591",
+   "bytes": 2292,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/HKgccs-B5-V.bcmap",
+   "sha256": "02ebdf7cdffb5395fb21091cd58a013a18ae5388922822f9dc6292ef16b98956",
+   "bytes": 149,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/HKm314-B5-H.bcmap",
+   "sha256": "bfd8bbde6b36a9da4c1c902c74121a30d9807a7079a00eeea218be6adc223cef",
+   "bytes": 1772,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/HKm314-B5-V.bcmap",
+   "sha256": "2a64a815cfb6fdd480674a868762e3d161fda17543b20c9209978559f0667164",
+   "bytes": 149,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/HKm471-B5-H.bcmap",
+   "sha256": "49d7c037758826b5b6c0fa329c35bbf25d3943197754e72ecd30c6fb04d745e6",
+   "bytes": 2171,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/HKm471-B5-V.bcmap",
+   "sha256": "be24c109e78aa4fe3c1f27d30aab3ed0741e783fa1b6b6c2719741072b54b132",
+   "bytes": 149,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/HKscs-B5-H.bcmap",
+   "sha256": "08599378f41d96b40537adef6e6edcc4a787bc63f5accf47c026df4905a13914",
+   "bytes": 4437,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/HKscs-B5-V.bcmap",
+   "sha256": "d073542b7dad1c4cbf01c1af5f0cd13218d1281a491956e310c55702fc8705c4",
+   "bytes": 159,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Hankaku.bcmap",
+   "sha256": "b454701f7aecd7856769016dfd04ca64280a060f2c67a2466d50b4395d24974e",
+   "bytes": 132,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Hiragana.bcmap",
+   "sha256": "2ed669394756dd9458651cd9995ab29ab691ecb7686659003306cdf22767a414",
+   "bytes": 124,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/KSC-EUC-H.bcmap",
+   "sha256": "6784e16dbc5861c036c23d3e55f0d4ba0975a3e464da0ee8e49bcfff0be070c4",
+   "bytes": 1848,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/KSC-EUC-V.bcmap",
+   "sha256": "fdb36bad85e9924823d49db374067988e024cf80fc894711f2c9178951cbbe95",
+   "bytes": 164,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/KSC-H.bcmap",
+   "sha256": "c1f6d61f1d3304fd539a65ae72624fa567ecc3853bf52e283958a7a2515b3eee",
+   "bytes": 1831,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/KSC-Johab-H.bcmap",
+   "sha256": "939993d213f68db763bf156217c217ae23af082b91a0eacecf3d11eb4ff8ef8c",
+   "bytes": 16791,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/KSC-Johab-V.bcmap",
+   "sha256": "5d61967aac0e666def721e8b8d0fed8f95a879a14f2e76ce516c3d11c621e519",
+   "bytes": 166,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/KSC-V.bcmap",
+   "sha256": "d7da5afd9f1fe74816d79c9325f0139a4efb6438664ebfdf9a7aa92f3034360f",
+   "bytes": 160,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/KSCms-UHC-H.bcmap",
+   "sha256": "5b70d8f6a4fa9e2283dc649f0ff95d906d56efbee50a20e8d2faec3a8fed078e",
+   "bytes": 2787,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/KSCms-UHC-HW-H.bcmap",
+   "sha256": "a5e6ba22aceb02fdedee11bfb9ed138463d89e85b87810b9f075b469d936f8ec",
+   "bytes": 2789,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/KSCms-UHC-HW-V.bcmap",
+   "sha256": "890332a6a26880d463a12f2a6ff048bf9cf7e45077cfb1ca8815b89baa7bf411",
+   "bytes": 169,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/KSCms-UHC-V.bcmap",
+   "sha256": "1631b531c9a40c8cbe24c2317dba107362e49fa6e18af620414d627c111d570c",
+   "bytes": 166,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/KSCpc-EUC-H.bcmap",
+   "sha256": "709480682c55cedbb0124b9960d78e28febeee0df2e34607d61aac6601647ec7",
+   "bytes": 2024,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/KSCpc-EUC-V.bcmap",
+   "sha256": "031707887d6fc2378a36cdb6775334fd7a236c3f95048d8436abf43fe26fc49d",
+   "bytes": 166,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Katakana.bcmap",
+   "sha256": "3b6ca6642fbf8822da00d5e58a8aa275216d5c32dbf2bd73e934197fc9fc5c53",
+   "bytes": 100,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/LICENSE",
+   "sha256": "aa92ab5a472974865a96fd4a4e9c13bb41bf6fe1b309cb6b8da48bc9e19839a2",
+   "bytes": 2080,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/NWP-H.bcmap",
+   "sha256": "286c6c9e335da330928a01edc3c97a3a623f1f7f3c42762b0a7dc2f651b1a78f",
+   "bytes": 2765,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/NWP-V.bcmap",
+   "sha256": "3a75fb7b59adfb172710758c425d8ac6c93fd5360a64dd4afd5dd04e60ab4b4d",
+   "bytes": 252,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/RKSJ-H.bcmap",
+   "sha256": "a70de61a22a898f693f02cc011c3e3cff2e10aaa7cddb4661e456a21ae859f78",
+   "bytes": 534,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/RKSJ-V.bcmap",
+   "sha256": "68c1a64506471a524ea5cfc3b3a9f8f70031989a6bd95427b1351f33ccf50b06",
+   "bytes": 170,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/Roman.bcmap",
+   "sha256": "1c6b3ef9d9e5cb1aa329142ce9414b90f9b6d7f9182a2a9e927378dab8f0d43f",
+   "bytes": 96,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniCNS-UCS2-H.bcmap",
+   "sha256": "779428116752f34e2490a1941d24e4634c71e3c22d053b811d2090ae2fb3c704",
+   "bytes": 48280,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniCNS-UCS2-V.bcmap",
+   "sha256": "1e5cc184b850ea44abc2df8ae5674279df668e8edf5e2a1a2ea2bd77adbd280f",
+   "bytes": 156,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniCNS-UTF16-H.bcmap",
+   "sha256": "32ff139b3c7b91d6ad25f994701f3ce7b242906022c418fd73e6493fc228bfe5",
+   "bytes": 50419,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniCNS-UTF16-V.bcmap",
+   "sha256": "278eb1e68d1a236c60ef59472cf0176ee0d45f364285e76ca12419a08d46fb9a",
+   "bytes": 156,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniCNS-UTF32-H.bcmap",
+   "sha256": "bf26eb67fe19ee5ba915799e80ca72408400aa8342fdf6a244a4f44de8f97336",
+   "bytes": 52679,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniCNS-UTF32-V.bcmap",
+   "sha256": "f7da3caf83ceb1cb37936fa10700d9ba6e9c3f72c5bc9724e3ac79bff0c0179e",
+   "bytes": 160,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniCNS-UTF8-H.bcmap",
+   "sha256": "2f2a742bcd1a84a148a4a518b9eed51a8f9c6ca5ed3bc5e2e41fff97de5dc2d8",
+   "bytes": 53629,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniCNS-UTF8-V.bcmap",
+   "sha256": "b7c3f10780a8c62dd1c8ff6c30dc1e4e23b6cdc87c3a96fcd514cc98ffd3af9d",
+   "bytes": 157,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniGB-UCS2-H.bcmap",
+   "sha256": "9201569b402e81ad8860650bd86350c4fa28e5dd5971f05fcacaf40f51de18ed",
+   "bytes": 43366,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniGB-UCS2-V.bcmap",
+   "sha256": "f10282335e4d64203bc2a653a3a47d745ec76c8ae04549f4d50180c1899be216",
+   "bytes": 193,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniGB-UTF16-H.bcmap",
+   "sha256": "386fd39581245c034da016a92d23f3df1117d169f996100050b264fc09a84e35",
+   "bytes": 44086,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniGB-UTF16-V.bcmap",
+   "sha256": "0473cfbba612b92dd9918f0ff8aee9112897c48e0ffdc0eb82da3144ed8ea84a",
+   "bytes": 178,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniGB-UTF32-H.bcmap",
+   "sha256": "f48a145dc4e3ed1dca1dde7111716a72306a2a4191ab05c6bae3a5c3a961cd2f",
+   "bytes": 45738,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniGB-UTF32-V.bcmap",
+   "sha256": "106acc49b7118bdef944e32107b4f348238f3929a0a15d3b7aab7b9101535993",
+   "bytes": 182,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniGB-UTF8-H.bcmap",
+   "sha256": "f217b439c80ee5fa1bc2cf6d1defcc319f8d84483d166a00ee199e05a68588df",
+   "bytes": 46837,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniGB-UTF8-V.bcmap",
+   "sha256": "a64df947632878eacc532fa193c735c92a383b7d66e6f8374ac193af7c64fc63",
+   "bytes": 181,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniJIS-UCS2-H.bcmap",
+   "sha256": "ad2352f40870880fbf7f8ee5abadff743fbd025fbf9830b8ada472d1c5e4da0b",
+   "bytes": 25439,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniJIS-UCS2-HW-H.bcmap",
+   "sha256": "16e87edca954177c0881c874859d6783220925d821b5cdfb8755b61ebd93f9ce",
+   "bytes": 119,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniJIS-UCS2-HW-V.bcmap",
+   "sha256": "1973457e2c0192819947e56068625b34fb9a72ecc8a476ce6d7eaae5f73e2e5c",
+   "bytes": 680,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniJIS-UCS2-V.bcmap",
+   "sha256": "42a133d8e2ce9dd6d2288018e01592d2bf2435b326d39b94ea0b6e6a44ac33d3",
+   "bytes": 664,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniJIS-UTF16-H.bcmap",
+   "sha256": "f6a89c5688978548c83fcee990e205bc63c74274d5c69b49032a3bd4c49a05ee",
+   "bytes": 39443,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniJIS-UTF16-V.bcmap",
+   "sha256": "c67126fc7c73850855186bb0d6482ac0a365057e0b58778c4ab9f234683fef53",
+   "bytes": 643,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniJIS-UTF32-H.bcmap",
+   "sha256": "96195950ce0fe24443d8eb426fa6b88534ec421d7bef9046f0b2362809cfba73",
+   "bytes": 40539,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniJIS-UTF32-V.bcmap",
+   "sha256": "ed4dafda402bdd19c4d5d8bf2ab41473c0f86f384552b4c7b963d6627daedeb1",
+   "bytes": 677,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniJIS-UTF8-H.bcmap",
+   "sha256": "798fb0bf06ab0788d1f6a91c2db7de581612eef03c628f10e8f7ecd8f70ab448",
+   "bytes": 41695,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniJIS-UTF8-V.bcmap",
+   "sha256": "1021611424f913b2df0bfdbe94bd327c04e224ec89d8e821c6501ea3d21f4265",
+   "bytes": 678,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniJIS2004-UTF16-H.bcmap",
+   "sha256": "710a32d7cb43fd6bd9dbf30da5971f8c941590f74441e208d852c2be0e74cc97",
+   "bytes": 39534,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniJIS2004-UTF16-V.bcmap",
+   "sha256": "3b149aff5c5707b57fb3215d1775852c8b1f413ec0f679ea628f25cf87fe098d",
+   "bytes": 647,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniJIS2004-UTF32-H.bcmap",
+   "sha256": "8d2658e18741af7937d586a57c89729a6fec0d86121197c1f8518aa58b29cdfb",
+   "bytes": 40630,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniJIS2004-UTF32-V.bcmap",
+   "sha256": "6dd475782f2897648a683c48b2fa015a15b8f06856760bddc8a17a63f418bacb",
+   "bytes": 681,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniJIS2004-UTF8-H.bcmap",
+   "sha256": "691c614ce432b3e62486efb54e5c84c6da5afe9b51b21253bde4758feb484183",
+   "bytes": 41779,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniJIS2004-UTF8-V.bcmap",
+   "sha256": "40a8c7ea2d46711c5f78fc9a878a7db68b1543ba5cd60ecf14f519a2deb829b7",
+   "bytes": 682,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniJISPro-UCS2-HW-V.bcmap",
+   "sha256": "6826f94d789d7bf1960668c1c5819c34c9585c1b23152fbc19ee81c7df08524b",
+   "bytes": 705,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniJISPro-UCS2-V.bcmap",
+   "sha256": "493de9fd1a08f7946065d8ab58f0c3c9fe489f5a0f109f2d05a3169b4bd5789f",
+   "bytes": 689,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniJISPro-UTF8-V.bcmap",
+   "sha256": "6181d382cf736c5e09492e8be9f26f31fa25b7462253f23ab16646af432cad81",
+   "bytes": 726,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniJISX0213-UTF32-H.bcmap",
+   "sha256": "692044e1fb33445668632bc9fe7386805c624864be1ddeb29d65bb0c99fc630c",
+   "bytes": 40517,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniJISX0213-UTF32-V.bcmap",
+   "sha256": "dd54e16ca7bffb3a886242549b2bf7d78a277087f7c60d2636f118c21a5b0646",
+   "bytes": 684,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniJISX02132004-UTF32-H.bcmap",
+   "sha256": "f80ea5a989be30ccda5a8804baef6d3b4b044d2b339bf8b31c671b2466171cf6",
+   "bytes": 40608,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniJISX02132004-UTF32-V.bcmap",
+   "sha256": "94c22bd99e771c5fbe0dd8dc39850570d4db0075074aca13e272813edd7cc57f",
+   "bytes": 688,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniKS-UCS2-H.bcmap",
+   "sha256": "a1081396ab4adb6f4a5b6c15f896963c244c1c9bcb65ce5616d06096a1b9811c",
+   "bytes": 25783,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniKS-UCS2-V.bcmap",
+   "sha256": "6cab547431958fbdc1d401d06ebd4dd61a73f5509a10f974df32bcbca11a2e43",
+   "bytes": 178,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniKS-UTF16-H.bcmap",
+   "sha256": "42d35b396286499dfae1737a07adb3a64500df37b426580bfb1d3ea872938519",
+   "bytes": 26327,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniKS-UTF16-V.bcmap",
+   "sha256": "5bdb7390c80dcc136cb47d41dc7460082560969c17322ee739fe3020fb642410",
+   "bytes": 164,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniKS-UTF32-H.bcmap",
+   "sha256": "3a01ec51ed1b828101351e337ffb8250abe11880032e5210f881170fed2588de",
+   "bytes": 26451,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniKS-UTF32-V.bcmap",
+   "sha256": "dfda895eceaed081af030dbbb962b49629eea817fc3c02bae15db93d0c68acd7",
+   "bytes": 168,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniKS-UTF8-H.bcmap",
+   "sha256": "3fac9c65145f72d7d42157a3b9c5ed6904632184e6a0888f2b828699afd2002f",
+   "bytes": 27790,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/UniKS-UTF8-V.bcmap",
+   "sha256": "9ecc6cf30dd354b9778ddba163b6cc7302b087ce9f39d1ba73472d2b75ed13ca",
+   "bytes": 169,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/V.bcmap",
+   "sha256": "b9ad1c0c09ff14bca52f9a28a9767eb857ad0e8946e64ba14c7387a7eb69866a",
+   "bytes": 166,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/cmaps/WP-Symbol.bcmap",
+   "sha256": "543923bead225732aba30976690ee89095a19628277b5863efecc2c728d5d7bf",
+   "bytes": 179,
+   "kind": "binary CMap",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/iccs/CGATS001Compat-v2-micro.icc",
+   "sha256": "73e1ba37d2bad5bab2a964f40a9eed96209666efc067c3322626214bbef234a0",
+   "bytes": 8464,
+   "kind": "colour profile",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "per iccs/LICENSE"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/iccs/LICENSE",
+   "sha256": "286e4fd7b447330b2c88e23890e3cd0a9d38cb398d4a59cb247f578ccbda3213",
+   "bytes": 6553,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "per iccs/LICENSE"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/pdf.min.mjs",
+   "sha256": "3a88402882cfa3e7e72c2c9b5149f52f0f88baf1c5b62aa11a41abdbc2072440",
+   "bytes": 474284,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/pdf.min.mjs.br",
+   "sha256": "e2bfa8b7d5138225ae3766237ea90fa3eba21d3ab03b5dbb9270421ecef55c98",
+   "bytes": 113443,
+   "kind": "Brotli-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/vendor/pdfjs/pdf.min.mjs",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/pdf.min.mjs.gz",
+   "sha256": "c03e9657ec5b21ab4141152bfa9efe82921642b1d1e14648266e00fa2643537b",
+   "bytes": 138336,
+   "kind": "gzip-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/vendor/pdfjs/pdf.min.mjs",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/pdf.worker.min.mjs",
+   "sha256": "1e64c8240e54735ec5913b37acd5134747799cb8c6bb3777c70adbc01232d2aa",
+   "bytes": 1271915,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/pdf.worker.min.mjs.br",
+   "sha256": "a2c215ae639374c1c4c380bcc7eb942115bcf8ed4b4e2135b8fa42551a973735",
+   "bytes": 310889,
+   "kind": "Brotli-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/vendor/pdfjs/pdf.worker.min.mjs",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/pdf.worker.min.mjs.gz",
+   "sha256": "c123ea75272f2d49c3fff94c5df259c39646e338985f3ce55f1c1f9377dbda5a",
+   "bytes": 384404,
+   "kind": "gzip-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/vendor/pdfjs/pdf.worker.min.mjs",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/standard_fonts/FoxitDingbats.pfb",
+   "sha256": "845c752392b6c914fb989c75a08b7792b88f542d2499042ef2889f8c814a16ed",
+   "bytes": 29513,
+   "kind": "font",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Foxit licence (standard_fonts/LICENSE_FOXIT)"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/standard_fonts/FoxitFixed.pfb",
+   "sha256": "b6c8fe53f134b8b6d4578cd2d544df4cee9624c4efa8d51a560fb40ea296101b",
+   "bytes": 17597,
+   "kind": "font",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Foxit licence (standard_fonts/LICENSE_FOXIT)"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/standard_fonts/FoxitFixedBold.pfb",
+   "sha256": "f1b7159702973f54fc86254ea38bcf3712b2a736eb3a0995751e9f4bb45ad603",
+   "bytes": 18055,
+   "kind": "font",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Foxit licence (standard_fonts/LICENSE_FOXIT)"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/standard_fonts/FoxitFixedBoldItalic.pfb",
+   "sha256": "8a000945843bd31add06aee63bf9fd41b7578b4f3242a4b7cd46349ad9d24d4d",
+   "bytes": 19151,
+   "kind": "font",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Foxit licence (standard_fonts/LICENSE_FOXIT)"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/standard_fonts/FoxitFixedItalic.pfb",
+   "sha256": "5007faf8320fa1fcc08b8894b356ad976f60b992ba29ee5272578bbdebaf3876",
+   "bytes": 18746,
+   "kind": "font",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Foxit licence (standard_fonts/LICENSE_FOXIT)"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/standard_fonts/FoxitSerif.pfb",
+   "sha256": "4f57d2b9d884af8f907bf22df6019b52d86cbf6214fdbd02b1ae05472a543f35",
+   "bytes": 19469,
+   "kind": "font",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Foxit licence (standard_fonts/LICENSE_FOXIT)"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/standard_fonts/FoxitSerifBold.pfb",
+   "sha256": "0bdf4b04e964139818d51eda03d566ba999fc3ba2421b1c6c51f9dc969022e80",
+   "bytes": 19395,
+   "kind": "font",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Foxit licence (standard_fonts/LICENSE_FOXIT)"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/standard_fonts/FoxitSerifBoldItalic.pfb",
+   "sha256": "a406cac82583bf98175cb62c87ed5e95c45fbb34eece63a10b0a13e793cb2e10",
+   "bytes": 20733,
+   "kind": "font",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Foxit licence (standard_fonts/LICENSE_FOXIT)"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/standard_fonts/FoxitSerifItalic.pfb",
+   "sha256": "610ae0687198045c4db5d1a6650fd5e92536631706382eb8b72e38df578d0ae9",
+   "bytes": 21227,
+   "kind": "font",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Foxit licence (standard_fonts/LICENSE_FOXIT)"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/standard_fonts/FoxitSymbol.pfb",
+   "sha256": "47967d055530e7357088a08403115425643ec2cdfd6201ba8af0fbd7116c1539",
+   "bytes": 16729,
+   "kind": "font",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Foxit licence (standard_fonts/LICENSE_FOXIT)"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/standard_fonts/LICENSE_FOXIT",
+   "sha256": "b578cdd2345840ada550bd12519533812320d5f1d21cf4c1c7e1b1b0a31c98b7",
+   "bytes": 1553,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/standard_fonts/LICENSE_LIBERATION",
+   "sha256": "d2c4d5b3e115a519cb58eb691aa64538397e2611f9ebe801392cf9667997e7dc",
+   "bytes": 22154,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "Apache-2.0 (pdfjs LICENSE); cmaps: Adobe, see LICENSE in cmaps/"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/standard_fonts/LiberationSans-Bold.ttf",
+   "sha256": "361c61b82d575c5c35fd9157fda8b0194bcfcd0d88ea8521a4fb5dd53d33dddc",
+   "bytes": 137052,
+   "kind": "font",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "SIL OFL 1.1 (standard_fonts/LICENSE_LIBERATION)"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/standard_fonts/LiberationSans-BoldItalic.ttf",
+   "sha256": "a224075ac17495ad0a3af3bc0a419ac0704a8b3fd1095456201fb9b095fc281d",
+   "bytes": 135124,
+   "kind": "font",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "SIL OFL 1.1 (standard_fonts/LICENSE_LIBERATION)"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/standard_fonts/LiberationSans-Italic.ttf",
+   "sha256": "832b4406dbef23628800d3aaad21048534ac84d7e3ad955be83b8172ed8ef512",
+   "bytes": 162036,
+   "kind": "font",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "SIL OFL 1.1 (standard_fonts/LICENSE_LIBERATION)"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/standard_fonts/LiberationSans-Regular.ttf",
+   "sha256": "f8ace1f892b2bd9dc1792ba7f097fa7588f84fed48321480e04de5390828221f",
+   "bytes": 139512,
+   "kind": "font",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "SIL OFL 1.1 (standard_fonts/LICENSE_LIBERATION)"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/LICENSE_JBIG2",
+   "sha256": "9e66b7f1b934a28b37f3bc4dac97915de1674271e79a0a88182a18ed9731b4d1",
+   "bytes": 12862,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "per wasm/LICENSE_* for the component"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/LICENSE_OPENJPEG",
+   "sha256": "a6af136f3e15038a666b61f376612a07d9a4e48cb7c01adbf3e33b3f14ab49b6",
+   "bytes": 2112,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "per wasm/LICENSE_* for the component"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/LICENSE_PDFJS_JBIG2",
+   "sha256": "aad3cce09842e00e9e11ad5e8fef8cc02fbc3a3768fe2f007443b9cee37aaee5",
+   "bytes": 555,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "per wasm/LICENSE_* for the component"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/LICENSE_PDFJS_OPENJPEG",
+   "sha256": "717fc62da03292dbb4dd0c8280bd4ce7bb8550dcf31d772bc93455fb50313425",
+   "bytes": 1285,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "per wasm/LICENSE_* for the component"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/LICENSE_PDFJS_QCMS",
+   "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1",
+   "bytes": 1036,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "per wasm/LICENSE_* for the component"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/LICENSE_PDFJS_QUICKJS",
+   "sha256": "7fdaed3d938f3dfce7189db07e74773c23789143a55db81a95d09dcbfda267b0",
+   "bytes": 1075,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "per wasm/LICENSE_* for the component"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/LICENSE_QCMS",
+   "sha256": "36d847ae882f6574ebc72f56a4f354e4f104fde4a584373496482e97d52d31bc",
+   "bytes": 1121,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "per wasm/LICENSE_* for the component"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/LICENSE_QUICKJS",
+   "sha256": "598fd7fc928e4350abce36e337ba5a1346923c5c692f5be92c3d8e29ddd7c18d",
+   "bytes": 1130,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "per wasm/LICENSE_* for the component"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/jbig2.wasm",
+   "sha256": "466f45c2a61a698152fb5400c27e56ff2ceb73dcb71fde3fc366a502308eaab0",
+   "bytes": 103671,
+   "kind": "WebAssembly module",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "per wasm/LICENSE_* for the component"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/jbig2.wasm.br",
+   "sha256": "466043d7f3b8b3f7aba4c452398143f15957d880928110d3916a95d147e05576",
+   "bytes": 32806,
+   "kind": "Brotli-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/vendor/pdfjs/wasm/jbig2.wasm",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/jbig2.wasm.gz",
+   "sha256": "fcfbce3339809550db9d6eec0083a3c2aae63271feecf0a70ef5b573858db39c",
+   "bytes": 41648,
+   "kind": "gzip-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/vendor/pdfjs/wasm/jbig2.wasm",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/jbig2_nowasm_fallback.js",
+   "sha256": "70150223396487e1ccfef7eac61fc780074ad7fcc9e843b702a8a3bc23107494",
+   "bytes": 132439,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "per wasm/LICENSE_* for the component"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/jbig2_nowasm_fallback.js.br",
+   "sha256": "bb547314e587f84d249360a2fa2db0797aa9c7a2bb364dc2a672776f5f81ad6e",
+   "bytes": 34666,
+   "kind": "Brotli-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/vendor/pdfjs/wasm/jbig2_nowasm_fallback.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/jbig2_nowasm_fallback.js.gz",
+   "sha256": "8bc0944ec971c410e8fbdbc121c80d74b6889375bb3ecc0e68b90f851416a763",
+   "bytes": 42468,
+   "kind": "gzip-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/vendor/pdfjs/wasm/jbig2_nowasm_fallback.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/openjpeg.wasm",
+   "sha256": "7ea4b2b04613370ad4e9c1162da750cc88b4b176eac0d0c164b3caff23fc0a46",
+   "bytes": 220817,
+   "kind": "WebAssembly module",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "per wasm/LICENSE_* for the component"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/openjpeg.wasm.br",
+   "sha256": "c212406de8564ce4e709e7de9b4677ee3144d76ed515965e067ee9bc4b42b1f5",
+   "bytes": 58938,
+   "kind": "Brotli-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/vendor/pdfjs/wasm/openjpeg.wasm",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/openjpeg.wasm.gz",
+   "sha256": "e6bb12ffc829c0108b6bf8006708719a8899c255cd73495f1d49f13088757681",
+   "bytes": 71921,
+   "kind": "gzip-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/vendor/pdfjs/wasm/openjpeg.wasm",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/openjpeg_nowasm_fallback.js",
+   "sha256": "2855f1590e7fd7abbbf204cd13a5c09d30c92fe2c9313fb72b64aa763fe8b4f3",
+   "bytes": 338458,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "per wasm/LICENSE_* for the component"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/openjpeg_nowasm_fallback.js.br",
+   "sha256": "e451bb625954d66701db3e543d9e87619e14d09ac3791f699cae590d2752a57f",
+   "bytes": 73174,
+   "kind": "Brotli-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/vendor/pdfjs/wasm/openjpeg_nowasm_fallback.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/openjpeg_nowasm_fallback.js.gz",
+   "sha256": "4bc29997e457d1a41187a32066e6b75a51df76ca4428efa9190e8e70db204f55",
+   "bytes": 91633,
+   "kind": "gzip-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/vendor/pdfjs/wasm/openjpeg_nowasm_fallback.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/qcms_bg.wasm",
+   "sha256": "663d86126d5f5fcb1c61490f94353e2a8375660b8c5498ab3ebab5a34b08800e",
+   "bytes": 96589,
+   "kind": "WebAssembly module",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "per wasm/LICENSE_* for the component"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/qcms_bg.wasm.br",
+   "sha256": "b15389930e43273675b72629d42db4107f3c54b6198d83309e6090465bf1a779",
+   "bytes": 29090,
+   "kind": "Brotli-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/vendor/pdfjs/wasm/qcms_bg.wasm",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/qcms_bg.wasm.gz",
+   "sha256": "0df5e0206991fd24a41c3daedbc1d7bafe6879443d83a40bbc13bebd0469b637",
+   "bytes": 36089,
+   "kind": "gzip-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/vendor/pdfjs/wasm/qcms_bg.wasm",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/quickjs-eval.js",
+   "sha256": "fe7930418e869791ce892567dbd0bc4698152b7e550b5cefa553992c56ddc325",
+   "bytes": 6232,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "per wasm/LICENSE_* for the component"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/quickjs-eval.js.br",
+   "sha256": "2130ea18a3603a77a0c4adbbc3d9fb2fb1983ddafffd9442c06e6dc3a2277a5c",
+   "bytes": 2697,
+   "kind": "Brotli-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/vendor/pdfjs/wasm/quickjs-eval.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/quickjs-eval.js.gz",
+   "sha256": "9de57e970aedd27bf683dc4d6ae3914d97c08c06466fbe06c176951c738beb6d",
+   "bytes": 3030,
+   "kind": "gzip-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/vendor/pdfjs/wasm/quickjs-eval.js",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/quickjs-eval.wasm",
+   "sha256": "7bcacc9f22cacf7e9b23866d2a6d1639693d40c7f144e41b7c69ed37ba9cbe8f",
+   "bytes": 469105,
+   "kind": "WebAssembly module",
+   "text_scannable": false,
+   "origin": "pdfjs-dist 6.5.438 (vendored)",
+   "evidence": "listed in vendored pdfjs SHA256SUMS (checked at packaging)",
+   "licence": "per wasm/LICENSE_* for the component"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/quickjs-eval.wasm.br",
+   "sha256": "320bb1cfe35b2f1f1957099b39899da3b8be12b6b126f9d7fa48bb7663e43eb2",
+   "bytes": 187051,
+   "kind": "Brotli-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/vendor/pdfjs/wasm/quickjs-eval.wasm",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "bin/web/wwwroot/vendor/pdfjs/wasm/quickjs-eval.wasm.gz",
+   "sha256": "227578035c7601f1d3f2df92d35e010291610f7a7491a44f21a81a1e017609d4",
+   "bytes": 220692,
+   "kind": "gzip-compressed twin",
+   "text_scannable": false,
+   "origin": "ASP.NET static-asset compression of bin/web/wwwroot/vendor/pdfjs/wasm/quickjs-eval.wasm",
+   "evidence": "decompresses byte-identical to its plaintext twin",
+   "licence": "as plaintext twin"
+  },
+  {
+   "path": "config/r1.appsettings.example.json",
+   "sha256": "69582ac6451cb2f637c3831effb0a368f299dd452439023ad8271e3934518514",
+   "bytes": 623,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project (app/b1/installer, config example, docs/ops/r1)",
+   "evidence": "tagged source",
+   "licence": "project"
+  },
+  {
+   "path": "docs/R1_OPERATOR_RUNBOOK.md",
+   "sha256": "a3d466ab6c988bd0ba37502be7d2bb25048b3f9a635b349bddf99b0528a3b9b4",
+   "bytes": 20187,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project (app/b1/installer, config example, docs/ops/r1)",
+   "evidence": "tagged source",
+   "licence": "project"
+  },
+  {
+   "path": "docs/R1_RELEASE_NOTES_DRAFT.md",
+   "sha256": "8b83e386556552686f1e521046f488d1f27d2701600b5f89c336ff5a10b3683b",
+   "bytes": 6287,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project (app/b1/installer, config example, docs/ops/r1)",
+   "evidence": "tagged source",
+   "licence": "project"
+  },
+  {
+   "path": "installer/Install-MimamsaDev.ps1",
+   "sha256": "a498bd5b19ab41d777043668b155751d680d39190a30bc4c56209876365bea24",
+   "bytes": 8420,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project (app/b1/installer, config example, docs/ops/r1)",
+   "evidence": "tagged source",
+   "licence": "project"
+  },
+  {
+   "path": "installer/Invoke-MimamsaOfflineKit.ps1",
+   "sha256": "9b958d8990002b13265ead0574aaaa48e3eb82684c017a201e3943f569692438",
+   "bytes": 11125,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project (app/b1/installer, config example, docs/ops/r1)",
+   "evidence": "tagged source",
+   "licence": "project"
+  },
+  {
+   "path": "installer/Test-FilledVolumePreflight.ps1",
+   "sha256": "6932d423e9dd90c4fc829e5950641e4f1e48ef1ddd07e1777ba4502c6b59f84e",
+   "bytes": 3910,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project (app/b1/installer, config example, docs/ops/r1)",
+   "evidence": "tagged source",
+   "licence": "project"
+  },
+  {
+   "path": "installer/Test-MimamsaDevInstall.ps1",
+   "sha256": "c4c69bdef6984d38298d4db1b1f57f210d3a420da137b0d97deb726c1e9924cb",
+   "bytes": 8495,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project (app/b1/installer, config example, docs/ops/r1)",
+   "evidence": "tagged source",
+   "licence": "project"
+  },
+  {
+   "path": "installer/Uninstall-MimamsaDev.ps1",
+   "sha256": "fd64b7e550699bd51c9200a4dbc4a5df6a25015c3e13b4059e0401cc186acfc5",
+   "bytes": 1417,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "project (app/b1/installer, config example, docs/ops/r1)",
+   "evidence": "tagged source",
+   "licence": "project"
+  },
+  {
+   "path": "model/LICENSE",
+   "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+   "bytes": 11343,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "onnx-community/Qwen3-1.7B-ONNX @3231b522c6e703b2f9b3cd8ea27426a1289a02f2, onnxruntime/cpu_and_mobile/cpu-int4-kld-block-128",
+   "evidence": "MODEL_SHA256SUMS; upstream Git/LFS object binding verified independently by Codex (d484e3f4)",
+   "licence": "Apache-2.0 (model/LICENSE, model/NOTICE; base Qwen/Qwen3-1.7B)"
+  },
+  {
+   "path": "model/NOTICE",
+   "sha256": "112cfb1e2fbbe4d965af1133f6f6230911c17d10c7a1dec27294394f180ae0d2",
+   "bytes": 420,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "onnx-community/Qwen3-1.7B-ONNX @3231b522c6e703b2f9b3cd8ea27426a1289a02f2, onnxruntime/cpu_and_mobile/cpu-int4-kld-block-128",
+   "evidence": "MODEL_SHA256SUMS; upstream Git/LFS object binding verified independently by Codex (d484e3f4)",
+   "licence": "Apache-2.0 (model/LICENSE, model/NOTICE; base Qwen/Qwen3-1.7B)"
+  },
+  {
+   "path": "model/cpu-int4-kld-block-128/MODEL_SHA256SUMS",
+   "sha256": "f53d922da4f22978e74d7a52121859e4da69f64501de8d8623cd8a767d91d1d2",
+   "bytes": 494,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "onnx-community/Qwen3-1.7B-ONNX @3231b522c6e703b2f9b3cd8ea27426a1289a02f2, onnxruntime/cpu_and_mobile/cpu-int4-kld-block-128",
+   "evidence": "MODEL_SHA256SUMS; upstream Git/LFS object binding verified independently by Codex (d484e3f4)",
+   "licence": "Apache-2.0 (model/LICENSE, model/NOTICE; base Qwen/Qwen3-1.7B)"
+  },
+  {
+   "path": "model/cpu-int4-kld-block-128/chat_template.jinja",
+   "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+   "bytes": 4168,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "onnx-community/Qwen3-1.7B-ONNX @3231b522c6e703b2f9b3cd8ea27426a1289a02f2, onnxruntime/cpu_and_mobile/cpu-int4-kld-block-128",
+   "evidence": "MODEL_SHA256SUMS; upstream Git/LFS object binding verified independently by Codex (d484e3f4)",
+   "licence": "Apache-2.0 (model/LICENSE, model/NOTICE; base Qwen/Qwen3-1.7B)"
+  },
+  {
+   "path": "model/cpu-int4-kld-block-128/config.json",
+   "sha256": "14c4e163fc54e5c7301a7f26054386ac77734401355fecd530ce4a98233f070c",
+   "bytes": 8697,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "onnx-community/Qwen3-1.7B-ONNX @3231b522c6e703b2f9b3cd8ea27426a1289a02f2, onnxruntime/cpu_and_mobile/cpu-int4-kld-block-128",
+   "evidence": "MODEL_SHA256SUMS; upstream Git/LFS object binding verified independently by Codex (d484e3f4)",
+   "licence": "Apache-2.0 (model/LICENSE, model/NOTICE; base Qwen/Qwen3-1.7B)"
+  },
+  {
+   "path": "model/cpu-int4-kld-block-128/genai_config.json",
+   "sha256": "d328d2ad4cbd7915eee3ad047eabfc562d8daf7307b202c1e6aaef4e8a236ba2",
+   "bytes": 1520,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "onnx-community/Qwen3-1.7B-ONNX @3231b522c6e703b2f9b3cd8ea27426a1289a02f2, onnxruntime/cpu_and_mobile/cpu-int4-kld-block-128",
+   "evidence": "MODEL_SHA256SUMS; upstream Git/LFS object binding verified independently by Codex (d484e3f4)",
+   "licence": "Apache-2.0 (model/LICENSE, model/NOTICE; base Qwen/Qwen3-1.7B)"
+  },
+  {
+   "path": "model/cpu-int4-kld-block-128/model.onnx",
+   "sha256": "9fddc5a0a7f9c51132c376db8fe44774b17a8e42d721c4d289ade16af87da0bd",
+   "bytes": 1408943689,
+   "kind": "model weights",
+   "text_scannable": false,
+   "origin": "onnx-community/Qwen3-1.7B-ONNX @3231b522c6e703b2f9b3cd8ea27426a1289a02f2, onnxruntime/cpu_and_mobile/cpu-int4-kld-block-128",
+   "evidence": "MODEL_SHA256SUMS; upstream Git/LFS object binding verified independently by Codex (d484e3f4)",
+   "licence": "Apache-2.0 (model/LICENSE, model/NOTICE; base Qwen/Qwen3-1.7B)"
+  },
+  {
+   "path": "model/cpu-int4-kld-block-128/tokenizer.json",
+   "sha256": "979d160e081df25a1bf7f4e2e8f4c441b5dfdc9a8e84aec9f32e80445e1b59b8",
+   "bytes": 11422648,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "onnx-community/Qwen3-1.7B-ONNX @3231b522c6e703b2f9b3cd8ea27426a1289a02f2, onnxruntime/cpu_and_mobile/cpu-int4-kld-block-128",
+   "evidence": "MODEL_SHA256SUMS; upstream Git/LFS object binding verified independently by Codex (d484e3f4)",
+   "licence": "Apache-2.0 (model/LICENSE, model/NOTICE; base Qwen/Qwen3-1.7B)"
+  },
+  {
+   "path": "model/cpu-int4-kld-block-128/tokenizer_config.json",
+   "sha256": "bfd13b57b2e0c2cb582f311c0895f077d16a868c0dc61e4dbbba544a835341d6",
+   "bytes": 663,
+   "kind": "text",
+   "text_scannable": true,
+   "origin": "onnx-community/Qwen3-1.7B-ONNX @3231b522c6e703b2f9b3cd8ea27426a1289a02f2, onnxruntime/cpu_and_mobile/cpu-int4-kld-block-128",
+   "evidence": "MODEL_SHA256SUMS; upstream Git/LFS object binding verified independently by Codex (d484e3f4)",
+   "licence": "Apache-2.0 (model/LICENSE, model/NOTICE; base Qwen/Qwen3-1.7B)"
+  }
+ ]
+}

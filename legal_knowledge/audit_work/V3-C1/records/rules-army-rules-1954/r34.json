@@ -1,0 +1,212 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r34",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "34",
+  "number_as_printed": "34.",
+  "heading": "Warning of accused for trial.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 39,
+  "text": "(1)\nThe accused before he is arraigned shall be informed by an officer of every charge\nfor which he is to be tried and also that, on his giving the names of witnesses whom he\ndesires to call in his defence reasonable steps will be taken for procuring their attendance,\nand those steps shall be taken accordingly.\n\nThe interval between his being so informed and his arraignment shall not be less\nthat ninety-six hours or where the accused person is on active service less than twenty-four\nhours.\n\n(2)\nThe officer at the time of so informing the accused shall give him a copy of the\ncharge sheet and shall, if necessary, read and explain to him the charges brought against\nhim.  If the accused desires to have it in a language which he understands, a translation\nthereof shall also be given to him.\n\n(3)\nThe officer shall also deliver to the accused a list of the names, rank and corps (if\nany) , of the officers who are to form the court, and where officers in waiting are named,\nalso of those officers in courts-martial other than summary courts-martial.\n\n(4)\nIf it appears to the court that the accused is liable to be prejudiced at his trial by any\nnon-compliance with this rule, the court shall take steps and, if necessary, adjourn to avoid\nthe accused being so prejudiced.",
+  "record_source": "compilation",
+  "text_normalised": "(1) The accused before he is arraigned shall be informed by an officer of every charge for which he is to be tried and also that, on his giving the names of witnesses whom he desires to call in his defence reasonable steps will be taken for procuring their attendance, and those steps shall be taken accordingly. The interval between his being so informed and his arraignment shall not be less that ninety-six hours or where the accused person is on active service less than twenty-four hours. (2) The officer at the time of so informing the accused shall give him a copy of the charge sheet and shall, if necessary, read and explain to him the charges brought against him. If the accused desires to have it in a language which he understands, a translation thereof shall also be given to him. (3) The officer shall also deliver to the accused a list of the names, rank and corps (if any) , of the officers who are to form the court, and where officers in waiting are named, also of those officers in courts-martial other than summary courts-martial. (4) If it appears to the court that the accused is liable to be prejudiced at his trial by any non-compliance with this rule, the court shall take steps and, if necessary, adjourn to avoid the accused being so prejudiced.",
+  "clauses": [
+    {
+      "address": "r34(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 494,
+      "source_char_start": 94334,
+      "source_char_end": 94828,
+      "text_normalised": "(1) The accused before he is arraigned shall be informed by an officer of every charge for which he is to be tried and also that, on his giving the names of witnesses whom he desires to call in his defence reasonable steps will be taken for procuring their attendance, and those steps shall be taken accordingly. The interval between his being so informed and his arraignment shall not be less that ninety-six hours or where the accused person is on active service less than twenty-four hours.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r34(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 496,
+      "rel_end": 796,
+      "source_char_start": 94830,
+      "source_char_end": 95130,
+      "text_normalised": "(2) The officer at the time of so informing the accused shall give him a copy of the charge sheet and shall, if necessary, read and explain to him the charges brought against him. If the accused desires to have it in a language which he understands, a translation thereof shall also be given to him.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r34(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 798,
+      "rel_end": 1054,
+      "source_char_start": 95132,
+      "source_char_end": 95388,
+      "text_normalised": "(3) The officer shall also deliver to the accused a list of the names, rank and corps (if any) , of the officers who are to form the court, and where officers in waiting are named, also of those officers in courts-martial other than summary courts-martial.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r34(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 1056,
+      "rel_end": 1277,
+      "source_char_start": 95390,
+      "source_char_end": 95611,
+      "text_normalised": "(4) If it appears to the court that the accused is liable to be prejudiced at his trial by any non-compliance with this rule, the court shall take steps and, if necessary, adjourn to avoid the accused being so prejudiced.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 59,
+  "page_end": 61,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "For power to dispense with this rule see AR 36.",
+      "page": 60,
+      "caption_printed": true,
+      "source_char_start": 95623,
+      "source_char_end": 95670,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "The duty of complying with the provisions of this rule will usually devolve upon the\nCO in the case of summary and the prosecutor in the case of other courts-martial, who\nshould, in any case, satisfy himself before the trial that it has been properly performed.\nEven if this rule is dispensed with under AR 36, the accused must have information of the\ncharge, and opportunity of calling his witnesses.",
+      "page": 60,
+      "caption_printed": true,
+      "source_char_start": 95675,
+      "source_char_end": 96076,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "As to arraignment, see AR 48 and notes thereto.",
+      "page": 60,
+      "caption_printed": true,
+      "source_char_start": 96081,
+      "source_char_end": 96128,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "The duty of procuring attendance of witnesses at GCM and DCM devolves, under AR\n137(1) upon the CO or convening officer or, after assembly of the court, the presiding\nofficer.  The duty of procuring attendance of witnesses at SCM devolves under AR 137(2)\nupon the CO.",
+      "page": 61,
+      "caption_printed": true,
+      "source_char_start": 96145,
+      "source_char_end": 96412,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "The request on an accused person for witnesses to be called on his behalf should\nonly be refused if it is quite clear that their evidence would be immaterial, or if their\nattendance cannot be secured within a reasonable time.  If the request is refused, the\nrefusal and reasons for it should be communicated to the court, who will deal with the\nmatter under sub-rule (4) and AR 138.  If an essential witness is absent, the court should\nalways adjourn for the purposes of enabling him to attend or of procuring his examination\non commission.",
+      "page": 61,
+      "caption_printed": true,
+      "source_char_start": 96417,
+      "source_char_end": 96957,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "6",
+      "text": "For form of summons to witnesses, see Appendix III, Part III.",
+      "page": 61,
+      "caption_printed": true,
+      "source_char_start": 96962,
+      "source_char_end": 97023,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "7",
+      "text": "A copy and translation of the charge-sheet must always be given, unless that rule\nhas been dispensed with under AR 36.  Even where it is so dispensed with, the charges must\nbe clearly explained to the accused, as otherwise he may not have proper opportunity to\nprepare his defence.  If the accused objects to the charge he will have an opportunity of\nmaking his objection when called on to plead (AR 49).",
+      "page": 61,
+      "caption_printed": true,
+      "source_char_start": 97028,
+      "source_char_end": 97432,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "8",
+      "text": "The list of names, rank and corps of the members if the court should normally be\ndelivered to the accused, irrespective of any demand on his part, as soon as the names of\nthe members are known.",
+      "page": 61,
+      "caption_printed": true,
+      "source_char_start": 97437,
+      "source_char_end": 97630,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION I – INVESTIGATION OF CHARGES AND REMAND FOR TRIAL",
+    "heading": "Preparation for defence by accused person"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 94334,
+    "text_char_end": 95611,
+    "unit_char_start": 94287,
+    "unit_char_end": 97630,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

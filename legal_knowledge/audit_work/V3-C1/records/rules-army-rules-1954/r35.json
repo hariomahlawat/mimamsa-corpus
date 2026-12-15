@@ -1,0 +1,190 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r35",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "35",
+  "number_as_printed": "35.",
+  "heading": "Joint trial of several accused persons.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 40,
+  "text": "(1)\nAny number of accused persons may be charged jointly and tried together for an\noffence averred to have been committed by them collectively.\n\n(2)\nAny number of accused persons although not charged jointly, may be tried together\nfor an offence averred to have been committed by one or more of them and to have been\nabetted by the other or others.\n\n[[page 62]]\n(3)\nWhere the accused are so charged under sub-rules (1) and (2), any one or more of\nthem may at the same time be charged with and tried for any offence averred to have been\ncommitted individually or collectively, provided that all the said offences are based on the\nsame facts, or form or are part of a series of offences of the same or similar character.\n\n(4)\nIn the cases mentioned above, notice of the intention to try the accused persons\ntogether shall be given to each of the accused at the time of his being informed of the\ncharges, and any accused person may claim, either by notice to the authority convening the\ncourt or, when arraigned before the court, by notice to the court, that he or some other\naccused be tried separately on one or more of the charges included in the charge-sheet, on\nthe ground that the evidence of one or more or the other accused persons proposed to be\ntried together with him, will be material to his defence, or that otherwise he would be\nprejudiced or embarrassed in his defence.  The convening authority or court, if satisfied that\nthe evidence will be material or that the accused may be prejudiced or embarrassed in his\ndefence as aforesaid, and if the nature of the charge admits of this shall allow the claim, and\nsuch accused person, or, as the case may  be, the other accused person or persons whose\nseparate trial has been claimed, shall be tried separately.  Where nay such claim has been\nmade and disallowed by the authority convening the court, or by the court, the disallowance\nof such claim will not be a ground for refusing confirmation of the finding or sentence\nunless, in the opinion of the confirming authority, substantial miscarriage of justice has\noccurred by reason of the disallowance of such claim.",
+  "record_source": "compilation",
+  "text_normalised": "(1) Any number of accused persons may be charged jointly and tried together for an offence averred to have been committed by them collectively. (2) Any number of accused persons although not charged jointly, may be tried together for an offence averred to have been committed by one or more of them and to have been abetted by the other or others. (3) Where the accused are so charged under sub-rules (1) and (2), any one or more of them may at the same time be charged with and tried for any offence averred to have been committed individually or collectively, provided that all the said offences are based on the same facts, or form or are part of a series of offences of the same or similar character. (4) In the cases mentioned above, notice of the intention to try the accused persons together shall be given to each of the accused at the time of his being informed of the charges, and any accused person may claim, either by notice to the authority convening the court or, when arraigned before the court, by notice to the court, that he or some other accused be tried separately on one or more of the charges included in the charge-sheet, on the ground that the evidence of one or more or the other accused persons proposed to be tried together with him, will be material to his defence, or that otherwise he would be prejudiced or embarrassed in his defence. The convening authority or court, if satisfied that the evidence will be material or that the accused may be prejudiced or embarrassed in his defence as aforesaid, and if the nature of the charge admits of this shall allow the claim, and such accused person, or, as the case may be, the other accused person or persons whose separate trial has been claimed, shall be tried separately. Where nay such claim has been made and disallowed by the authority convening the court, or by the court, the disallowance of such claim will not be a ground for refusing confirmation of the finding or sentence unless, in the opinion of the confirming authority, substantial miscarriage of justice has occurred by reason of the disallowance of such claim.",
+  "clauses": [
+    {
+      "address": "r35(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 143,
+      "source_char_start": 97677,
+      "source_char_end": 97820,
+      "text_normalised": "(1) Any number of accused persons may be charged jointly and tried together for an offence averred to have been committed by them collectively.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r35(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 145,
+      "rel_end": 348,
+      "source_char_start": 97822,
+      "source_char_end": 98025,
+      "text_normalised": "(2) Any number of accused persons although not charged jointly, may be tried together for an offence averred to have been committed by one or more of them and to have been abetted by the other or others.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r35(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 362,
+      "rel_end": 718,
+      "source_char_start": 98039,
+      "source_char_end": 98395,
+      "text_normalised": "(3) Where the accused are so charged under sub-rules (1) and (2), any one or more of them may at the same time be charged with and tried for any offence averred to have been committed individually or collectively, provided that all the said offences are based on the same facts, or form or are part of a series of offences of the same or similar character.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r35(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 720,
+      "rel_end": 2124,
+      "source_char_start": 98397,
+      "source_char_end": 99801,
+      "text_normalised": "(4) In the cases mentioned above, notice of the intention to try the accused persons together shall be given to each of the accused at the time of his being informed of the charges, and any accused person may claim, either by notice to the authority convening the court or, when arraigned before the court, by notice to the court, that he or some other accused be tried separately on one or more of the charges included in the charge-sheet, on the ground that the evidence of one or more or the other accused persons proposed to be tried together with him, will be material to his defence, or that otherwise he would be prejudiced or embarrassed in his defence. The convening authority or court, if satisfied that the evidence will be material or that the accused may be prejudiced or embarrassed in his defence as aforesaid, and if the nature of the charge admits of this shall allow the claim, and such accused person, or, as the case may be, the other accused person or persons whose separate trial has been claimed, shall be tried separately. Where nay such claim has been made and disallowed by the authority convening the court, or by the court, the disallowance of such claim will not be a ground for refusing confirmation of the finding or sentence unless, in the opinion of the confirming authority, substantial miscarriage of justice has occurred by reason of the disallowance of such claim.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 61,
+  "page_end": 63,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "If two accused persons are charged separately with committing the same offence,\nthey cannot, even  at their own request, be tried together, because they have not been\ncharged jointly.",
+      "page": 62,
+      "caption_printed": true,
+      "source_char_start": 99813,
+      "source_char_end": 99996,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "Whether a joint or a separate summary of evidence is recorded against the accused\npersons, they can still be charged jointly and tried together under the circumstances\nspecified in this rule.",
+      "page": 62,
+      "caption_printed": true,
+      "source_char_start": 100001,
+      "source_char_end": 100192,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "As to swearing the court to try several accused persons, see AR 89 and notes, and as\nto form of proceedings in the case of a joint trial, see para. 28 of memoranda on page 436.",
+      "page": 62,
+      "caption_printed": true,
+      "source_char_start": 100197,
+      "source_char_end": 100373,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "If one accused pleads guilty and another not guilty, the trial of the latter upto and\nincluding the finding must be carried out before the court deals with the case of the accused\nwho has pleaded guilty.",
+      "page": 63,
+      "caption_printed": true,
+      "source_char_start": 100390,
+      "source_char_end": 100593,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "To admit of a joint charge and trial, the accused must have acted together with the\ncommon purpose of committing the offence charged.",
+      "page": 63,
+      "caption_printed": true,
+      "source_char_start": 100598,
+      "source_char_end": 100731,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "6",
+      "text": "The nature of the charge may not admit of a separate trial, e.g., in the case of\nconspiring to cause or joining in a mutiny, the essence of the charge is combination between\nthe accused persons.  Certain offences, on the other hand, cannot from their nature, be\ncommitted collectively, e.g., intoxication, sentry sleeping upon or leaving his post;\nmalingering; giving false evidence, cowardice, etc, and speaking generally, all offences where\na person’s individual state of body or mind is of the essence of the offence.  In case of doubt\nthe accused should be tried separately.",
+      "page": 63,
+      "caption_printed": true,
+      "source_char_start": 100736,
+      "source_char_end": 101314,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION I – INVESTIGATION OF CHARGES AND REMAND FOR TRIAL",
+    "heading": "Preparation for defence by accused person"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 97677,
+    "text_char_end": 99801,
+    "unit_char_start": 97632,
+    "unit_char_end": 101314,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

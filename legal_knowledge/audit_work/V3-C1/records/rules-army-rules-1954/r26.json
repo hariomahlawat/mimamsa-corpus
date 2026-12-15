@@ -1,0 +1,222 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r26",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "26",
+  "number_as_printed": "26.",
+  "heading": "Summary disposal of charges against Officer, Junior Commissioned Officer or Warrant Officer.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 31,
+  "text": "(1)\nWhere an officer, a junior commissioned officer or a warrant officer is remanded for\nthe disposal of a charge against him by an authority empowered under section 83, 84 or 85\nto deal summarily with that charge, the summary of evidence shall be delivered to him, free\nof charge, with a copy  of the charge as soon as practicable after its preparation and in any\ncase not less than twenty for hours before the disposal.\n\n[[page 46]]\n(2)\nWhere the authority empowered under section 83, 84 or 85 decides to deal\nsummarily with a charge against an officer, junior commissioned officer or warrant officer,\nhe shall unless he dismisses the charge, or unless the accused has consented in writing to\ndispense with the attendance of the witnesses, hear the evidence in the presence of the\naccused.  The accused shall have full liberty to cross-examine any witness against him, and\nto call any witnesses and make a statement in his defence.\n\n(3)\nThe proceedings shall be recorded as far as practicable in accordance with the form\nin Appendix IV and in every case in which punishment is awarded, the proceedings together\nwith the conduct sheet, summary of evidence and written consent to dispense with the\nattendance of witnesses (if any) of the accused, shall be forwarded through the proper\nchannel to the superior military authority as defined in section 88.",
+  "record_source": "compilation",
+  "text_normalised": "(1) Where an officer, a junior commissioned officer or a warrant officer is remanded for the disposal of a charge against him by an authority empowered under section 83, 84 or 85 to deal summarily with that charge, the summary of evidence shall be delivered to him, free of charge, with a copy of the charge as soon as practicable after its preparation and in any case not less than twenty for hours before the disposal. (2) Where the authority empowered under section 83, 84 or 85 decides to deal summarily with a charge against an officer, junior commissioned officer or warrant officer, he shall unless he dismisses the charge, or unless the accused has consented in writing to dispense with the attendance of the witnesses, hear the evidence in the presence of the accused. The accused shall have full liberty to cross-examine any witness against him, and to call any witnesses and make a statement in his defence. (3) The proceedings shall be recorded as far as practicable in accordance with the form in Appendix IV and in every case in which punishment is awarded, the proceedings together with the conduct sheet, summary of evidence and written consent to dispense with the attendance of witnesses (if any) of the accused, shall be forwarded through the proper channel to the superior military authority as defined in section 88.",
+  "clauses": [
+    {
+      "address": "r26(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 421,
+      "source_char_start": 67594,
+      "source_char_end": 68015,
+      "text_normalised": "(1) Where an officer, a junior commissioned officer or a warrant officer is remanded for the disposal of a charge against him by an authority empowered under section 83, 84 or 85 to deal summarily with that charge, the summary of evidence shall be delivered to him, free of charge, with a copy of the charge as soon as practicable after its preparation and in any case not less than twenty for hours before the disposal.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r26(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 435,
+      "rel_end": 933,
+      "source_char_start": 68029,
+      "source_char_end": 68527,
+      "text_normalised": "(2) Where the authority empowered under section 83, 84 or 85 decides to deal summarily with a charge against an officer, junior commissioned officer or warrant officer, he shall unless he dismisses the charge, or unless the accused has consented in writing to dispense with the attendance of the witnesses, hear the evidence in the presence of the accused. The accused shall have full liberty to cross-examine any witness against him, and to call any witnesses and make a statement in his defence.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r26(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 935,
+      "rel_end": 1353,
+      "source_char_start": 68529,
+      "source_char_end": 68947,
+      "text_normalised": "(3) The proceedings shall be recorded as far as practicable in accordance with the form in Appendix IV and in every case in which punishment is awarded, the proceedings together with the conduct sheet, summary of evidence and written consent to dispense with the attendance of witnesses (if any) of the accused, shall be forwarded through the proper channel to the superior military authority as defined in section 88.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 45,
+  "page_end": 47,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "The accused should be warned for trial at least 24 hours before his summary trial.",
+      "page": 46,
+      "caption_printed": true,
+      "source_char_start": 68959,
+      "source_char_end": 69041,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "An authority can dispose of the case summarily not only if asked to do so, but also if\nhe is asked to convene a court-martial for the trial of the offender.  Even if he is asked to\ndeal summarily with a case he can, if he thinks it desirable, convene a court-martial.  If on\nperusal of the summary (or abstract) of evidence and other documents, he thinks fit, he can\nat once, without bringing the accused before him order dismissal of the charge, or order a\ncourt-martial, or he can decide to hear the evidence with a view to dealing summarily with\nthe case.  After hearing the evidence the authority can still dismiss the case or order a court-\nmartial or he can deal summarily with it but if he proposes to award a punishment of\nforfeiture of seniority or service for promotion, the accused has a right to claim trial by\ncourt-martial.  See AA.s. 84.",
+      "page": 46,
+      "caption_printed": true,
+      "source_char_start": 69046,
+      "source_char_end": 69898,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "Form 1 in Appendix IV Part I is to be used when the accused has given his consent in\nwriting to dispense with attendance of witness at the trial.",
+      "page": 46,
+      "caption_printed": true,
+      "source_char_start": 69903,
+      "source_char_end": 70048,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "The oral statement of the accused made in reply to question 4 I  Form 1 or 2, will be\nrecorded or a gist thereof prepared and attached.  If the accused submits a written\nstatement, it would be attached to the proceedings.",
+      "page": 46,
+      "caption_printed": true,
+      "source_char_start": 70053,
+      "source_char_end": 70274,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "Question numbers, 5 in form 1 or Question number 6 in form 2 is to be put to an\nofficer, JCO or WO, if the authority proposes to award a punishment other than reprimand,\nsevere reprimand or stoppages.",
+      "page": 47,
+      "caption_printed": true,
+      "source_char_start": 70291,
+      "source_char_end": 70491,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "6",
+      "text": "See notes to form 1 and 2 regarding their disposal.  After disposal of a charge if the\nfinding is that of guilty, the form accompanied by the conduct sheet (IAFF-3013), in\nduplicate, summary or abstract of evidence, statement of the accused and written consent\nof the accused is to be forwarded through the usual channels to the Headquarters of the\ncommand concerned, who will show them to the DJAG of the command.  In the case of\npunishments awarded by GOC-in-C of a command, these documents will be forwarded to\nthe AG’s Branch (PS-1) at Army Headquarters.  When the finding is that of not guilty, only\nthe finding will be communicated to Headquarters command concerned in the case of JCOs\n& WOs, and to Army Headquarters in the case of officers.",
+      "page": 47,
+      "caption_printed": true,
+      "source_char_start": 70496,
+      "source_char_end": 71244,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "7",
+      "text": "In the case of JCOs and WOs, the form together with the summary of evidence,\nstatement of the accused and written consent of the accused is required to be returned to\nthe unit for attachment to his Regimental conduct sheet (IAFF-3013).",
+      "page": 47,
+      "caption_printed": true,
+      "source_char_start": 71249,
+      "source_char_end": 71484,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "8",
+      "text": "Form 2 in Appendix IV Part I is to be used when the accused does not consent to\ndispense with attendance of witness at his summary trial.",
+      "page": 47,
+      "caption_printed": true,
+      "source_char_start": 71489,
+      "source_char_end": 71626,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "9",
+      "text": "A statutory review of summary trial proceedings is provided.  See AA.s. 86 to 88.",
+      "page": 47,
+      "caption_printed": true,
+      "source_char_start": 71631,
+      "source_char_end": 71712,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "10",
+      "text": "Civilian witnesses cannot be summoned to attend summary trials under AA.ss. 83,\n84 or 85.",
+      "page": 47,
+      "caption_printed": true,
+      "source_char_start": 71718,
+      "source_char_end": 71807,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION I – INVESTIGATION OF CHARGES AND REMAND FOR TRIAL",
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 67594,
+    "text_char_end": 68947,
+    "unit_char_start": 67496,
+    "unit_char_end": 71807,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

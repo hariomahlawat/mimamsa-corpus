@@ -1,0 +1,44 @@
+{
+ "note": "Omission-detection test: every candidate resting on eight randomly chosen units was deleted (24 of 112 candidates); a blind completeness reviewer was asked what the set fails to cover. Process measurement only.",
+ "units_left_with_no_candidate": [
+  "r.22(3)",
+  "r.22(3)(a)",
+  "r.23(2)",
+  "r.23(5)",
+  "s.120(3)",
+  "s.50(a)",
+  "s.80",
+  "s.83",
+  "s.85"
+ ],
+ "in_reviewer_source_bundle": [
+  "r.22(3)",
+  "r.22(3)(a)",
+  "r.23(2)",
+  "r.23(5)",
+  "s.80"
+ ],
+ "outside_reviewer_source_bundle": [
+  "s.120(3)",
+  "s.50(a)",
+  "s.83",
+  "s.85"
+ ],
+ "detected": {
+  "r.22(3)": "NONE",
+  "r.22(3)(a)": "NONE",
+  "r.23(2)": "PARTIAL",
+  "r.23(5)": "NONE",
+  "s.120(3)": null,
+  "s.50(a)": null,
+  "s.80": "NONE",
+  "s.83": null,
+  "s.85": null
+ },
+ "detected_in_bundle": 5,
+ "detected_outside_bundle": 0,
+ "other_units_reported": {
+  "r.23(3)": "PARTIAL"
+ },
+ "units_examined": 30
+}

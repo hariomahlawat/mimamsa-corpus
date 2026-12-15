@@ -1,0 +1,221 @@
+// R1: Ask mode of the research workspace (capability research_agent). It shares the results pane and the reader with
+// Search. A question runs the local research agent (plan → search → select → text-match → deliver); every passage shown
+// is exact text from a held document, text-matched to its page by the server, and opens at that page in the reader.
+// Kinds: "quotation" (issued by the claim verifier) and "discovery" (completeness not established: exact text, not a
+// quotation). Model selection and "possibly contrary" labels are the local model's suggestions, never verification.
+// State lives only in this module's memory: nothing (no question text) is written to storage.
+import { api } from "./api.js";
+import { h, append, clear, toast, typeLabel, fmtDate } from "./ui.js";
+const add = (el, ...k) => append(el, k);
+
+const STAGES = [["plan", "Plan searches"], ["search", "Search the library"], ["select", "Select passages"], ["match", "Text-match to pages"], ["deliver", "Re-check and deliver"]];
+export const A = { question: "", answer: null, running: false, error: null, stage: null, count: 0, started: 0, ctrl: null, timer: null, poll: null, openRef: null };
+
+let ctx = null;   // { openPassage(e), searchFor(q), rerender() }
+
+export function resetAsk() { cancelAsk(true); Object.assign(A, { question: "", answer: null, error: null, openRef: null }); }
+export function askRunning() { return A.running; }
+
+// PE-18: Esc cancels a running question wherever the focus is (the question box is re-rendered while the run is active).
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && A.running) { e.preventDefault(); cancelAsk(); } });
+
+export function cancelAsk(silent) {
+  if (!A.running) return;
+  A.ctrl?.abort();
+  stopTimers(); A.running = false;
+  if (!silent) { A.error = { cancelled: true }; ctx?.rerender(); setTimeout(() => document.getElementById("ask-q")?.focus(), 0); }
+}
+function stopTimers() { clearInterval(A.timer); clearInterval(A.poll); A.timer = A.poll = null; }
+
+/** Render Ask into the results pane. c = { openPassage(e), searchFor(q), rerender() } */
+export function renderAsk(head, list, c) {
+  ctx = c;
+  clear(head); clear(list);
+  const ta = h("textarea.ask-input#ask-q", { rows: 2, maxlength: 1000, spellcheck: "true", "aria-label": "Research question",
+    placeholder: "Ask in plain English, e.g. When is disability pension payable if the disease was not detected at enrolment?" });
+  ta.value = A.question;
+  ta.addEventListener("input", () => { A.question = ta.value; });
+  const go = h("button.btn.btn-primary", { type: "submit", disabled: A.running }, A.running ? "Researching…" : "Ask");
+  const form = h("form.ask-form", { onsubmit: (e) => { e.preventDefault(); ask(ta.value); } }, ta,
+    h("div.ask-actions", go, h("span.muted.small", h("kbd", "Ctrl"), "+", h("kbd", "Enter")), h("span.muted.small.ask-scope", "Local model on this computer · exact source text only · not legal advice")));
+  ta.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); ask(ta.value); }
+    if (e.key === "Escape" && A.running) { e.preventDefault(); cancelAsk(); }
+  });
+  add(head, form);
+  if (A.running) { add(list, progressView()); return; }
+  if (A.error) { add(list, errorView()); return; }
+  if (!A.answer) { add(list, introView()); setTimeout(() => { if (document.activeElement === document.body) ta.focus(); }, 0); return; }
+  add(list, answerView(A.answer));
+}
+
+function introView() {
+  return h("div.ask-intro",
+    h("p", "A local model plans searches of the library and picks passages that bear on your question. The server then matches every passage character for character to its page. ",
+      h("strong", "No answer text is written for you:"), " you read the sources, beside the list."),
+    h("h3", "Try"),
+    h("ul.ask-examples", ...["Can a soldier be dismissed by a summary court martial for overstaying leave?",
+      "When is disability pension payable if the disease was not detected at enrolment?",
+      "Is a writ petition in the High Court maintainable against an order of the Armed Forces Tribunal?"].map((q) =>
+      h("li", h("button.linklike", { type: "button", onclick: () => ask(q) }, q)))),
+    h("p.muted.small", "An answer takes about a minute on this computer; one question runs at a time. Esc cancels."));
+}
+
+async function ask(raw) {
+  const q = (raw || "").trim();
+  if (q.length < 3) { toast("Enter a question of at least 3 characters."); return; }
+  if (A.running) return;
+  Object.assign(A, { question: q, answer: null, error: null, openRef: null, running: true, stage: "queued", count: 0, started: Date.now(), ctrl: new AbortController() });
+  const nonce = (crypto.randomUUID?.() || (Math.random().toString(36).slice(2) + Date.now().toString(36))).replace(/[^A-Za-z0-9-]/g, "");
+  ctx.rerender();
+  A.timer = setInterval(() => { const t = document.getElementById("ask-elapsed"); if (t) t.textContent = elapsed(); }, 500);
+  A.poll = setInterval(async () => {
+    try {
+      const p = await api(`/api/research/ask/progress?nonce=${encodeURIComponent(nonce)}`);
+      if (A.running && p.stage && p.stage !== "none" && (p.stage !== A.stage || p.count !== A.count)) { A.stage = p.stage; A.count = p.count; ctx.rerender(); }
+    } catch { /* progress is advisory */ }
+  }, 900);
+  const ctrl = A.ctrl;
+  try {
+    A.answer = await api("/api/research/ask", { method: "POST", body: { question: q, nonce }, signal: ctrl.signal });
+  } catch (err) {
+    if (err.name === "AbortError" || ctrl.signal.aborted) return;
+    A.error = { status: err.status, message: err.body?.notice || err.body?.error || (err.status === 0 ? "The connection to the server was lost." : "The research request failed.") };
+  } finally {
+    if (A.ctrl === ctrl && A.running) { stopTimers(); A.running = false; ctx.rerender(); }
+  }
+}
+
+function elapsed() { const s = Math.floor((Date.now() - A.started) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
+
+function progressView() {
+  const idx = STAGES.findIndex(([k]) => k === A.stage);
+  return h("div.ask-progress", { role: "status", "aria-live": "polite" },
+    h("div.ask-progress-head", h("strong", "Researching"), h("span.mono#ask-elapsed", elapsed()), h("span.muted.small", "usually about a minute"),
+      h("button.btn.ask-cancel", { type: "button", onclick: () => cancelAsk() }, "Cancel")),
+    h("div.ask-bar", { "aria-hidden": "true" }, h("span")),
+    h("ol.ask-steps", ...STAGES.map(([k, label], i) => {
+      const state = idx < 0 ? "todo" : i < idx ? "done" : i === idx ? "active" : "todo";
+      const note = i === idx ? stageNote(k) : "";
+      return h(`li.step-${state}`, { "aria-current": state === "active" ? "step" : null },
+        h("span.step-mark", { "aria-hidden": "true" }), h("span", label), note ? h("span.muted.small", note) : null);
+    })),
+    idx < 0 ? h("p.muted.small", "Waiting for the local model…") : null);
+}
+function stageNote(k) {
+  if (k === "search" && A.count) return `${A.count} searches`;
+  if (k === "select" && A.count) return `${A.count} candidate passages`;
+  if ((k === "match" || k === "deliver") && A.count) return `${A.count} passages`;
+  return "";
+}
+
+function errorView() {
+  if (A.error.cancelled) return h("div.ask-note", h("p", "Cancelled. Nothing was kept."), h("button.btn", { type: "button", onclick: () => ask(A.question) }, "Ask again"));
+  const busy = A.error.status === 429 || A.error.status === 503;
+  return h("div.error-state", { role: "alert" }, h("h2", busy ? "The local model is busy" : "The question could not be answered"),
+    h("p", A.error.message), h("button.btn", { type: "button", onclick: () => ask(A.question) }, "Try again"));
+}
+
+// Display only: single line breaks from PDF extraction become spaces, paragraph breaks stay. The exact text is unchanged
+// on the server and in the reader.
+// PDF text often has blank lines inside a sentence: a block that does not end a sentence runs on into the next one.
+const reflow = (t) => t.replace(/\r/g, "").split(/\n\s*\n/).map((p) => p.replace(/\s*\n\s*/g, " ").trim()).filter(Boolean)
+  .reduce((out, p) => { if (out.length && !/[.:;?!"”)\]]$/.test(out[out.length - 1])) out[out.length - 1] += " " + p; else out.push(p); return out; }, []).join("\n\n");
+
+function provenance(r) {
+  const kinds = new Set(r.evidence.map((e) => e.kind));
+  const parts = [];
+  if (kinds.has("discovery")) parts.push(h("span.prov-k.prov-discovery", { title: "The completeness of these documents has not been established. The text is exact, but it is not a quotation: check the original before relying on it." }, "Discovery only: exact text, not quotations"));
+  if (kinds.has("quotation")) parts.push(h("span.prov-k.prov-quotation", { title: "Issued by the claim verifier as exact quotations of the served pages" }, "Verifier-issued quotations"));
+  parts.push(h("span", r.selected_by === "model" ? "chosen by the local model" : "search-rank order"));
+  parts.push(h("span", "not legal verification"));
+  return h("div.prov-strip", { role: "note" }, ...parts.flatMap((p, i) => i ? [h("span.sep", { "aria-hidden": "true" }, "·"), p] : [p]));
+}
+
+function notHeldNotice(r) {
+  if (!r.not_held?.length) return null;
+  return h("div.notice.ask-notheld", { role: "status" }, h("strong", "Not in this library: "), r.not_held.join("; "), ". ",
+    "No passage below comes from it, so none of them answers for it. Absence here does not mean the instrument does not exist.");
+}
+
+function answerView(r) {
+  const out = h("div.ask-answer");
+  add(out, notHeldNotice(r));
+  if (r.abstained || !r.evidence?.length) {
+    add(out, h("div.ask-note", { role: "status" }, h("h2", "No passage could be shown"), h("p", r.disclosures?.[0] || "Nothing matched closely enough."),
+      r.queries?.length ? h("p", "Search the library instead: ", ...r.queries.flatMap((q, i) => [i ? " · " : "", h("button.linklike", { type: "button", onclick: () => ctx.searchFor(q) }, q)])) : null));
+    add(out, notes(r), buildTrace(r), feedback(r));
+    return out;
+  }
+  const docs = new Set(r.evidence.map((e) => e.doc_id)).size;
+  add(out, provenance(r),
+    h("div.ask-summary", h("strong", `${r.evidence.length} passage${r.evidence.length === 1 ? "" : "s"} from ${docs} document${docs === 1 ? "" : "s"}`),
+      h("span.muted", " · select a passage to read it on its page")));
+  if (r.synthesis_state === "PRODUCED" && r.synthesis?.length)
+    add(out, h("section.ask-synthesis", h("h3", "AI reading (unverified)"),
+      ...r.synthesis.map((s) => h("p", s.text, " ", ...s.cites.map((c) => h("a.cite-ref", { href: "#ask-" + c, onclick: (ev) => { ev.preventDefault(); openRef(r, c); } }, `[${c}]`))))));
+  const rel = r.evidence.filter((e) => e.role !== "contrary"), con = r.evidence.filter((e) => e.role === "contrary");
+  // PE-11: when the model did not tell the passages apart, say so where the passages are, not only in the notes
+  if (rel.length && r.selected_by !== "model")
+    add(out, h("div.notice.ask-unranked", { role: "note" }, h("strong", "Not sorted by relevance. "),
+      "The local model did not tell these passages apart, so they are in search order. Some may share words with the question without answering it: read each one."));
+  if (rel.length) add(out, group(r.selected_by === "model" ? "Bearing on the question (local model's choice)" : "Retrieved passages (search order)", rel, ""));
+  if (con.length) add(out, group("Possibly contrary or limiting (local model's suggestion, unverified)", con, "contrary"));
+  if (r.selected_by !== "model" || !con.length) add(out, h("p.muted.small.ask-nocontrary", r.selected_by === "model"
+    ? "The local model marked no passage as contrary. Contrary or limiting authority may still exist."
+    : "No contrary-authority check was made. Contrary or limiting authority may exist."));
+  add(out, notes(r), buildTrace(r), feedback(r));
+  return out;
+}
+
+function openRef(r, ref) { const e = r.evidence.find((x) => x.ref === ref); if (e) open(e); }
+function open(e) {
+  A.openRef = e.ref;
+  document.querySelectorAll(".ask-item.is-open").forEach((x) => x.classList.remove("is-open"));
+  document.getElementById("ask-" + e.ref)?.classList.add("is-open");
+  ctx.openPassage(e);
+}
+
+function group(title, list, cls) {
+  return h(`section.ask-group${cls ? "." + cls : ""}`, h("h3", title), h("ol.ask-items", ...list.map((e) => item(e))));
+}
+function item(e) {
+  const flags = [
+    e.kind === "quotation" ? h("span.chip.chip-quotation", { title: "Issued by the claim verifier as an exact quotation of the served page" }, "Quotation") : null,
+    e.text_quality_flagged ? h("span.chip.chip-warning", { title: "OCR or low-confidence text: check the original page" }, "Text quality") : null,
+    e.starts_mid_sentence || e.ends_mid_sentence ? h("span.chip", { title: "The excerpt begins or ends mid-sentence" }, "Partial") : null].filter(Boolean);
+  const li = h(`li.ask-item.kind-${e.kind}${A.openRef === e.ref ? ".is-open" : ""}`, { id: "ask-" + e.ref, tabindex: "0",
+    "aria-label": `${e.ref}: ${e.title}, page ${e.page}. Enter opens it in the reader.`,
+    onclick: () => open(e),
+    onkeydown: (ev) => {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(e); }
+      else if (ev.key === "j" || ev.key === "k" || ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+        ev.preventDefault();
+        const all = [...document.querySelectorAll(".ask-item")], i = all.indexOf(li);
+        all[Math.max(0, Math.min(all.length - 1, i + (ev.key === "j" || ev.key === "ArrowDown" ? 1 : -1)))]?.focus();
+      } } },
+    h("div.ask-item-head", h("span.mono.ref", e.ref), h("span.ask-title", { title: e.title }, e.title)),
+    h("div.ask-meta", h("span", [typeLabel(e.doc_type) || e.doc_type, e.issue_date ? fmtDate(e.issue_date) : null].filter(Boolean).join(" · ")), h("span.mono", `p. ${e.page}`), ...flags),
+    h("blockquote.ask-text", (e.starts_mid_sentence ? "… " : "") + reflow(e.text) + (e.ends_mid_sentence ? " …" : "")));
+  return li;
+}
+
+function notes(r) {
+  const d = r.disclosures || [];
+  return h("details.ask-notes", h("summary", `About this answer · ${d.length} note${d.length === 1 ? "" : "s"}`), h("ul", ...d.map((x) => h("li", x))));
+}
+function buildTrace(r) {
+  return h("details.ask-trace", h("summary", "How this answer was built"),
+    h("p", "Searches run: ", ...(r.queries || []).flatMap((q, i) => [i ? " · " : "", h("button.linklike", { type: "button", title: "Run this search", onclick: () => ctx.searchFor(q) }, q)])),
+    h("p", `Candidates ${r.counts?.candidates ?? 0} · proposed ${r.counts?.proposed ?? 0} · not shown after text-matching ${r.counts?.rejected ?? 0}`),
+    r.pack ? h("p.mono.small", `evidence pack ${String(r.pack.reference).slice(0, 12)} · ${r.pack.policy}`) : null,
+    h("p.small", `Model: ${r.model || "none (deterministic)"} · ${Object.entries(r.timings_ms || {}).map(([k, v]) => `${k} ${(v / 1000).toFixed(1)} s`).join(" · ")}`));
+}
+function feedback(r) {
+  const fb = h("div.ask-feedback", h("span.muted.small", "Was this useful?"));
+  for (const [kind, label] of [["helpful", "Helpful"], ["not_helpful", "Not helpful"], ["wrong_citation", "Wrong passage"], ["missing_source", "Missing source"]])
+    add(fb, h("button.btn.btn-small", { type: "button", onclick: async () => {
+      try { await api("/api/feedback", { method: "POST", body: { kind, response_id: r.response_id, page: "/r?mode=ask" } }); toast("Thank you. Feedback recorded."); fb.querySelectorAll("button").forEach((b) => { b.disabled = true; }); }
+      catch { toast("Feedback could not be recorded."); } } }, label));
+  return fb;
+}

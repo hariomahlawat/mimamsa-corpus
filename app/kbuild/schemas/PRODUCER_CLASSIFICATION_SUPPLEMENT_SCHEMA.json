@@ -1,0 +1,83 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://mimamsa.invalid/kbuild/producer-classification-supplement/1",
+ "title": "Producer classification supplement (reference only; proposed additive contract 2.1 item 12)",
+ "description": "The producer's own label-based classifications, kept verbatim beside a consumer re-projected exchange (owner decision OD-C16-B01-CLS-01). Never admitted, served or used for eligibility.",
+ "$defs": {
+  "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+  "none": {"const": "NONE"},
+  "provenance": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["producer_generation_manifest_sha256", "producer_transfer_inventory_sha256", "producer_file", "producer_file_sha256", "producer_line"],
+   "properties": {
+    "producer_generation_manifest_sha256": {"$ref": "#/$defs/sha256"},
+    "producer_transfer_inventory_sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+    "producer_file": {"enum": ["exchange/relationships.jsonl", "exchange/taxonomy.jsonl"]},
+    "producer_file_sha256": {"$ref": "#/$defs/sha256"},
+    "producer_line": {"type": "integer", "minimum": 1}
+   }
+  },
+  "entry": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["record_kind", "format", "entry_id", "entry_kind", "status", "admission_effect", "serving_effect", "eligibility_effect",
+                "pinned_adapter_equivalent", "producer_record", "producer_record_sha256", "provenance"],
+   "properties": {
+    "record_kind": {"const": "producer_classification_supplement_entry"},
+    "format": {"const": "mimamsa-producer-classification-supplement/1"},
+    "entry_id": {"type": "string", "pattern": "^PCS-[0-9a-f]{32}$"},
+    "entry_kind": {"enum": ["relationship", "taxonomy_node"]},
+    "status": {"const": "REFERENCE_ONLY_NOT_ADMITTED"},
+    "admission_effect": {"$ref": "#/$defs/none"},
+    "serving_effect": {"$ref": "#/$defs/none"},
+    "eligibility_effect": {"$ref": "#/$defs/none"},
+    "pinned_adapter_equivalent": {"type": "boolean", "description": "true when the same canonical bytes are in the admitted (re-projected) set; informational only"},
+    "producer_record": {"type": "object", "description": "the producer's record, verbatim"},
+    "producer_record_sha256": {"$ref": "#/$defs/sha256"},
+    "provenance": {"$ref": "#/$defs/provenance"}
+   }
+  },
+  "manifest": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["record_kind", "format", "schema_sha256", "entries_path", "entries_sha256", "entries", "by_kind", "pinned_adapter_equivalent",
+                "status", "admission_effect", "serving_effect", "eligibility_effect", "producer", "reprojected", "adapter", "contract_status"],
+   "properties": {
+    "record_kind": {"const": "producer_classification_supplement"},
+    "format": {"const": "mimamsa-producer-classification-supplement/1"},
+    "schema_sha256": {"$ref": "#/$defs/sha256"},
+    "entries_path": {"const": "entries.jsonl"},
+    "entries_sha256": {"$ref": "#/$defs/sha256"},
+    "entries": {"type": "integer", "minimum": 0},
+    "by_kind": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+    "pinned_adapter_equivalent": {"type": "integer", "minimum": 0},
+    "status": {"const": "REFERENCE_ONLY_NOT_ADMITTED"},
+    "admission_effect": {"$ref": "#/$defs/none"},
+    "serving_effect": {"$ref": "#/$defs/none"},
+    "eligibility_effect": {"$ref": "#/$defs/none"},
+    "producer": {
+     "type": "object", "additionalProperties": false,
+     "required": ["producer_generation_manifest_sha256", "producer_transfer_inventory_sha256", "relationships_sha256", "taxonomy_sha256"],
+     "properties": {
+      "producer_generation_manifest_sha256": {"$ref": "#/$defs/sha256"},
+      "producer_transfer_inventory_sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+      "relationships_sha256": {"$ref": "#/$defs/sha256"},
+      "taxonomy_sha256": {"$ref": "#/$defs/sha256"}
+     }
+    },
+    "reprojected": {
+     "type": "object", "additionalProperties": false,
+     "required": ["generation_manifest_sha256", "relationships_sha256", "taxonomy_sha256"],
+     "properties": {
+      "generation_manifest_sha256": {"$ref": "#/$defs/sha256"},
+      "relationships_sha256": {"$ref": "#/$defs/sha256"},
+      "taxonomy_sha256": {"$ref": "#/$defs/sha256"}
+     }
+    },
+    "adapter": {"type": "object"},
+    "contract_status": {"const": "PROPOSED_ADDITIVE_2_1_ITEM_12_UNDER_INDEPENDENT_REVIEW"}
+   }
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "note": "Consolidation result. AI consolidation is not legal validation; every candidate carries legal_validation NONE.",
+ "revision": 3,
+ "resolver": "resolver-opus (AI; not a legal reviewer)",
+ "examiner": "examiner-claude",
+ "counts": {
+  "proposals": 116,
+  "proposed_KEEP": 29,
+  "kept": 29,
+  "proposed_RETIRE_DUPLICATE": 24,
+  "retired_duplicate": 20,
+  "proposed_AMEND": 48,
+  "amended": 48,
+  "RESOLVER_EXAMINER_DISAGREE": 4,
+  "proposed_ADD": 15,
+  "added": 14,
+  "add_failed_checks": 1,
+  "examiner_additional_findings": 7,
+  "links": 55,
+  "links_rejected_by_examiner": 4
+ },
+ "states": {
+  "AI_REVIEWED_NO_OPEN_FINDING": 106,
+  "HUMAN_REVIEW_QUEUE": 10,
+  "RETIRED_DUPLICATE": 20,
+  "AI_REVIEWED_CORRECTED": 46
+ },
+ "active_candidates": 162,
+ "active_passing_deterministic_checks": 162,
+ "human_review_queue": [
+  {
+   "id": "SC-011",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "SC-136",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "SC-035",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "SC-143",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": null,
+   "reason": "ADD_FAILED_CHECKS"
+  },
+  {
+   "id": "SC-131",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "SC-069",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "SC-011",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "SC-004",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "SC-118",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "SC-014",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "SC-037",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  }
+ ],
+ "queue_by_reason": {
+  "RESOLVER_EXAMINER_DISAGREE": 4,
+  "ADD_FAILED_CHECKS": 1,
+  "EXAMINER_ADDITIONAL_FINDING": 7
+ },
+ "missing_sources": [
+  "Regulations for the Army / Defence Service Regulations (paras 9, 365, 381, 448, 458), authenticated edition",
+  "SRO 135-A of 22 July 1950 (table extending division or brigade to area and sub-area)",
+  "SRO 34 of 5 January 1963 (declaration under Army Rule 188(e))",
+  "Prithvi Pal Singh v. Union of India, AIR 1982 SC 1413 (relied on in Ranjit Thakur); not located in the held corpus by file name",
+  "Sukanta Mitra v. Union of India, 2007 (J&K) and Union of India v. Ex-Havildar Clerk Prithpal Singh, KLJ 1991 p.513 (quoted in Delhi LPA 254/2001); not checked as held"
+ ],
+ "unresolved_questions_count": 9
+}

@@ -1,0 +1,178 @@
+{
+ "note": "Program output. A duplicate or conflict signal is a prompt for a reader, not a finding. Statements are in the private store.",
+ "summary": {
+  "candidates_examined": 244,
+  "pairs_examined": 732,
+  "duplicate_pairs": 1,
+  "near_pairs": 7,
+  "duplicate_groups": 1,
+  "candidates_in_duplicate_groups": 2,
+  "pairs_with_a_conflict_signal": 2,
+  "signals": {
+   "MODALITY_CONFLICT": 1,
+   "NEGATION_MISMATCH": 2,
+   "BASIS_DIFFERS": 1
+  }
+ },
+ "groups": [
+  [
+   "PT-139",
+   "PT-142"
+  ]
+ ],
+ "pairs": [
+  {
+   "a": "PT-139",
+   "b": "PT-142",
+   "class": "DUPLICATE",
+   "jaccard": 0.54,
+   "shared_evidence": [
+    "mml:aa:s179:n5"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "PT-084",
+   "b": "PT-231",
+   "class": "NEAR",
+   "jaccard": 0.47,
+   "shared_evidence": [
+    "mml:p1:chIV:para122"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "CONSEQUENCE",
+    "CONSEQUENCE"
+   ]
+  },
+  {
+   "a": "PT-086",
+   "b": "PT-222",
+   "class": "NEAR",
+   "jaccard": 0.45,
+   "shared_evidence": [
+    "AA:s.161(2)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "EXEMPTS"
+   ]
+  },
+  {
+   "a": "PT-010",
+   "b": "PT-011",
+   "class": "NEAR",
+   "jaccard": 0.44,
+   "shared_evidence": [
+    "AR:r.74"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT",
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST"
+   ]
+  },
+  {
+   "a": "PT-161",
+   "b": "PT-283",
+   "class": "NEAR",
+   "jaccard": 0.42,
+   "shared_evidence": [
+    "mml:p1:chIV:para123"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "CONSEQUENCE",
+    "CONSEQUENCE"
+   ]
+  },
+  {
+   "a": "PT-015",
+   "b": "PT-016",
+   "class": "NEAR",
+   "jaccard": 0.4,
+   "shared_evidence": [
+    "AR:r.69",
+    "mml:ar:r69:n1"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "PT-130",
+   "b": "PT-133",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "AA:s.165"
+   ],
+   "signals": [
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "STATUTE_RULE_DIFFERENCE"
+   ],
+   "modalities": [
+    "MAY",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "PT-020",
+   "b": "PT-071",
+   "class": "NEAR",
+   "jaccard": 0.37,
+   "shared_evidence": [
+    "J:sc-1972-captain-harish-uppal-1972insc286",
+    "J:sc-1973-captain-harish-uppal-1972insc286"
+   ],
+   "signals": [],
+   "verdicts": [
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "INTERPRETS"
+   ]
+  }
+ ]
+}

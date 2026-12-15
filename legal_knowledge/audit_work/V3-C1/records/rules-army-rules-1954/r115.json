@@ -1,0 +1,135 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r115",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "115",
+  "number_as_printed": "115.",
+  "heading": "General plea of “Guilty” or “Not guilty”.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 122,
+  "text": "(1)\n“Guilty” or “Not guilty” (or if he refuses to plead, or does not plead intelligibly either\none or the other, a plea of “Not guilty) shall be recorded on each charge.\n\n(2).\nIf an accused person pleads “Guilty”, that plea shall be recorded as the finding of the\ncourt; but before it is recorded, the court shall ascertain that the accused understands the\nnature of the charge to which he has pleaded guilty and shall inform him of the general\neffect of that plea, and in particular of the meaning of the charge to which he has pleaded\nguilty, and of the difference in procedure which will be made by the plea of guilty, and shall\nadvice him to withdraw that plea if it appears from the summary of evidence (if any) or\notherwise that the accused ought to plead not guilty.\n\n(2A)\nWhere an accused pleads Guilty, such plea and the factum of compliance of sub-rule\n(2) of this rule, shall be recorded by the court in the following manner:-\n\n[[page 154]]\nBefore recording the plea of Guilty of the accused, the court explained to\nthe accused the meaning of the charge(s) to which he had pleaded Guilty and\nascertained that the accused had understood the nature of the charge(s) to which\nhe had pleaded Guilty.  The court also informed the accused the general effect of\nthe plea and the difference in procedure, which will be followed consequent to the\nsaid plea.  The court having satisfied itself that the accused understands the\ncharge(s) and the effect of his plea of Guilty, accepts and records the same.  The\nprovisions of rule 115 (2) are thus complied with.\n\n(3)\nWhere an accused person pleads guilty to the first of two or more charges laid in the\nalternative, the court may, after sub-rule (2) of this rule has been complied with and before\nthe accused is arraigned on the alternative charge or charges, withdraw such alternative\ncharge or charges without requiring the accused to plead thereto, and a record to that effect\nshall be made upon the proceedings of the court.",
+  "record_source": "compilation",
+  "text_normalised": "(1) “Guilty” or “Not guilty” (or if he refuses to plead, or does not plead intelligibly either one or the other, a plea of “Not guilty) shall be recorded on each charge. (2). If an accused person pleads “Guilty”, that plea shall be recorded as the finding of the court; but before it is recorded, the court shall ascertain that the accused understands the nature of the charge to which he has pleaded guilty and shall inform him of the general effect of that plea, and in particular of the meaning of the charge to which he has pleaded guilty, and of the difference in procedure which will be made by the plea of guilty, and shall advice him to withdraw that plea if it appears from the summary of evidence (if any) or otherwise that the accused ought to plead not guilty. (2A) Where an accused pleads Guilty, such plea and the factum of compliance of sub-rule (2) of this rule, shall be recorded by the court in the following manner:- Before recording the plea of Guilty of the accused, the court explained to the accused the meaning of the charge(s) to which he had pleaded Guilty and ascertained that the accused had understood the nature of the charge(s) to which he had pleaded Guilty. The court also informed the accused the general effect of the plea and the difference in procedure, which will be followed consequent to the said plea. The court having satisfied itself that the accused understands the charge(s) and the effect of his plea of Guilty, accepts and records the same. The provisions of rule 115 (2) are thus complied with. (3) Where an accused person pleads guilty to the first of two or more charges laid in the alternative, the court may, after sub-rule (2) of this rule has been complied with and before the accused is arraigned on the alternative charge or charges, withdraw such alternative charge or charges without requiring the accused to plead thereto, and a record to that effect shall be made upon the proceedings of the court.",
+  "clauses": [
+    {
+      "address": "r115(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 169,
+      "source_char_start": 267016,
+      "source_char_end": 267185,
+      "text_normalised": "(1) “Guilty” or “Not guilty” (or if he refuses to plead, or does not plead intelligibly either one or the other, a plea of “Not guilty) shall be recorded on each charge.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r115(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 171,
+      "rel_end": 773,
+      "source_char_start": 267187,
+      "source_char_end": 267789,
+      "text_normalised": "(2). If an accused person pleads “Guilty”, that plea shall be recorded as the finding of the court; but before it is recorded, the court shall ascertain that the accused understands the nature of the charge to which he has pleaded guilty and shall inform him of the general effect of that plea, and in particular of the meaning of the charge to which he has pleaded guilty, and of the difference in procedure which will be made by the plea of guilty, and shall advice him to withdraw that plea if it appears from the summary of evidence (if any) or otherwise that the accused ought to plead not guilty.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r115(2a)",
+      "kind": "subrule",
+      "label_as_printed": "(2A)",
+      "level": 1,
+      "rel_start": 775,
+      "rel_end": 1561,
+      "source_char_start": 267791,
+      "source_char_end": 268577,
+      "text_normalised": "(2A) Where an accused pleads Guilty, such plea and the factum of compliance of sub-rule (2) of this rule, shall be recorded by the court in the following manner:- Before recording the plea of Guilty of the accused, the court explained to the accused the meaning of the charge(s) to which he had pleaded Guilty and ascertained that the accused had understood the nature of the charge(s) to which he had pleaded Guilty. The court also informed the accused the general effect of the plea and the difference in procedure, which will be followed consequent to the said plea. The court having satisfied itself that the accused understands the charge(s) and the effect of his plea of Guilty, accepts and records the same. The provisions of rule 115 (2) are thus complied with.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r115(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 1563,
+      "rel_end": 1978,
+      "source_char_start": 268579,
+      "source_char_end": 268994,
+      "text_normalised": "(3) Where an accused person pleads guilty to the first of two or more charges laid in the alternative, the court may, after sub-rule (2) of this rule has been complied with and before the accused is arraigned on the alternative charge or charges, withdraw such alternative charge or charges without requiring the accused to plead thereto, and a record to that effect shall be made upon the proceedings of the court.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 153,
+  "page_end": 154,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": null,
+      "text": "See notes to AR 52 which apply mutatis mutandis to this rule.",
+      "page": 154,
+      "caption_printed": true,
+      "source_char_start": 269002,
+      "source_char_end": 269063,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 3 – SUMMARY COURTS-MARTIAL",
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 267016,
+    "text_char_end": 268994,
+    "unit_char_start": 266968,
+    "unit_char_end": 269063,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

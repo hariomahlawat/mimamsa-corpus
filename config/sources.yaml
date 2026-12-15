@@ -190,7 +190,10 @@ sources:
     priority: 1
     heavy: true
     verify: true
-    allowed_hosts: [www.aftdelhi.nic.in, aftdelhi.nic.in, aftlko.up.nic.in, aftkolkata.nic.in, aftjabalpur.in]
+    # aftrbghy.nic.in (AFT Regional Bench Guwahati) added 2026-12-10 on owner confirmation: the owner saw the official
+    # AFT Principal Bench site www.aftdelhi.nic.in link aftrbghy.nic.in as the Guwahati bench, in a browser on
+    # 2026-12-10, and confirmed it in this session's chat. No machine-retrieved copy (aftdelhi.nic.in was unreachable).
+    allowed_hosts: [www.aftdelhi.nic.in, aftdelhi.nic.in, aftlko.up.nic.in, aftkolkata.nic.in, aftrbghy.nic.in]
     base_url: https://www.aftdelhi.nic.in
     discovery: "Per bench: read its judgment listing page(s) and queue every PDF link with what the row says about it."
     benches:
@@ -205,6 +208,9 @@ sources:
           page_link_pattern: "/judgements/index/page:\\d+$" }
       # Layout known (table of PDF links) but the listing page addresses were not recorded in 2023:
       - { key: lucknow,     name: "Regional Bench, Lucknow",  style: table, listing_urls: [] }
+      # Jabalpur: the host previously listed for this bench was removed on 2026-11-22 (it no longer serves
+      # the Tribunal; see blocked_hosts). No official address is known; find one on an official AFT
+      # source before adding any host here.
       - { key: jabalpur,    name: "Regional Bench, Jabalpur", style: table, listing_urls: [] }
       # Nothing known yet:
       - { key: guwahati,    name: "Regional Bench, Guwahati" }
@@ -278,6 +284,24 @@ sources:
     allowed_hosts: [archive.org]
     verify: true
     discovery: "Digital Library of India items; record the archive.org item identifier in metadata."
+    # Item-scoped storage-node access (owner decision C1, 2026-12-10: "source-specific allow-listing of
+    # archive.org storage hosts for the identified public Gazette facsimiles"). NOT a domain allow: a storage
+    # node (ia<N>.us.archive.org / dn<N>.<region>.archive.org) may be contacted only for the exact path
+    # /<n>/items/<identifier>/<file> of an item listed here, and only on a node that archive.org's own
+    # metadata API (archive.org/metadata/<identifier>: server, d1, d2, dir) named for that item in the same
+    # run. The bytes must equal the pinned md5 and size. Scope: the 1956-1974 Army Rules amendment Gazettes
+    # that the C4 R4 run (2026-12-09) left NOT_OBTAINED because they exist only on archive.org storage nodes.
+    # Pins: C13-A7-ACQUISITION/allowlist/ARCHIVE_ITEM_NODES.csv (archive.org metadata, 2026-11-25).
+    item_scopes:
+      - { identifier: in.gazette.central.w.1956-04-21.100216, file: 100216.pdf, md5: e7beb1e93861fa1675082279d642c2fe, size: 301028 }   # Army Rules App. I amendment, 1956
+      - { identifier: in.gazette.central.w.1960-10-08.88375, file: 88375.pdf, md5: 55ae76e704c63890433eb09113733d53, size: 485922 }    # S.R.O. 331/1960
+      - { identifier: in.gazette.central.w.1960-10-15.88376, file: 88376.pdf, md5: ed9ca1f86e2f8da64945b942cdb8405a, size: 214636 }    # S.R.O. 348/1960
+      - { identifier: in.gazette.central.w.1960-12-03.88383, file: 88383.pdf, md5: d17443252551a276c5288e154e625c71, size: 205584 }    # S.R.O. 404/1960
+      - { identifier: in.gazette.central.w.1966-08-27.76274, file: 76274.pdf, md5: db421593aff8a9d834387d16288f2c99, size: 216518 }    # Army (First Amendment) Rules 1966
+      - { identifier: in.gazette.central.w.1968-11-16.72289, file: 72289.pdf, md5: d890fc7f2c663eeb103e5623d9a89a75, size: 419587 }    # Army Amendment Rules 1968
+      - { identifier: in.gazette.central.w.1969-03-01.68684, file: 68684.pdf, md5: 55514cdfc31328a5a096d6d73a4d906e, size: 119819 }    # S.R.O. 66/1969
+      - { identifier: in.gazette.central.w.1974-08-17.55730, file: 55730.pdf, md5: c2685d66ecf87a6d4e4b6b5e73bfbb21, size: 881772 }    # Army (Amendment) Rules 1974
+      - { identifier: in.gazette.central.w.1974-11-16.55738, file: 55738.pdf, md5: fcd50df7fd3a6bb11c2b8af7cbb2f8cc, size: 963606 }    # Army (Second Amendment) Rules 1974
     targets:
       - { doc_id: act-indian-army-1911, title: "Indian Army Act, 1911", status_hint: superseded }
       - { doc_id: book-manual-military-law, title: "Manual of Military Law (editions)", status_hint: superseded }
@@ -292,8 +316,12 @@ sources:
       - { identifier: in.ernet.dli.2015.279009, title: "Manual Of Military Law War Office 1907", year: null, note: "British manual; possibly a duplicate scan" }
       - { identifier: dli.ernet.237370,         title: "Manual Of Military Law (1929)", year: 1929, note: "British manual" }
 
-# Explicitly forbidden: never fetch, even if linked.
+# Explicitly forbidden: never fetch, even if linked. Subdomains of a blocked host are blocked too.
 blocked_hosts:
+  # Formerly configured for AFT Regional Bench Jabalpur; found on 2026-11-22 to serve unrelated (betting)
+  # content. Not an official Tribunal host. Never visit; tests/test_crawler_security.py guards this.
+  - aftjabalpur.in
+  - www.aftjabalpur.in
   - indiankanoon.org
   - www.indiankanoon.org
   - www.casemine.com

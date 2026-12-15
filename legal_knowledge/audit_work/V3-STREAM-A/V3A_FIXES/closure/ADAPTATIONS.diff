@@ -1,0 +1,118 @@
+diff -u probes/adv_g06.py adapted/adv_g06.py
+--- probes/adv_g06.py	2026-12-14 13:32:20.075541900 +0530
++++ adapted/adv_g06.py	2026-12-14 13:54:28.751792700 +0530
+@@ -15,12 +15,8 @@
+ 
+ def explain(a, b, ta, tb):
+     """Exactly the sequence parity.checked applies."""
+-    try:
+-        q, problems = parity._q_copies(a, b)
+-        if not problems:
+-            problems = parity._g06_result(a, b, q)
+-        if not problems:
+-            problems = parity._g06_tree(ta, tb, q) + parity._g06_digest(b, tb)
++    try:   # ADAPTED (closure replay): the rule's own public sequence, exactly what parity.checked applies
++        q, problems = parity.g06_problems(a, b, ta, tb)
+     except Exception as exc:   # an unhandled error is not an acceptance; recorded as such
+         CRASHES.append(type(exc).__name__)
+         return set(), [f"comparator raised {type(exc).__name__}"]
+@@ -33,6 +29,7 @@
+     if candidates is not None:
+         real = cc.write_bundle
+         def wb(path, m, **kw):
++            kw.pop("candidates", None)   # ADAPTED (closure replay): c16_cases.bundle now passes candidates=[] itself
+             return real(path, m, candidates=candidates(hn), **kw)
+         cc.write_bundle = wb
+     try:
+@@ -142,6 +139,14 @@
+     p_drop, p_keep = explain(a, b, ta2, drop)[1], explain(a, b, ta2, keep)[1]
+     emit("G2 receipt shared with a surviving copy", removed_while_referenced="REJECTED" if p_drop else "ACCEPTED",
+          kept_while_referenced="ACCEPTED" if not p_keep else "REJECTED", detail=(p_drop[:1] + p_keep[:2]))
++    # ADDED (closure replay): the same 'kept' tree with the directory entry of the kept file restored (the original
++    # construction restores the file but not its now-empty parent directory, which the site tree records as <dir>)
++    keep2 = dict(keep); d = f.rsplit("/", 1)[0]
++    if ta.get(d) == b"<dir>":
++        keep2[d] = b"<dir>"
++    p_keep2 = explain(a, b, ta2, keep2)[1]
++    emit("G2b receipt shared with a surviving copy, directory entry restored",
++         kept_while_referenced="ACCEPTED" if not p_keep2 else "REJECTED", detail=p_keep2[:2])
+ 
+ def g3_candidate_of_quarantined_document():
+     def cands(hn):
+diff -u probes/adv_kbuild.py adapted/adv_kbuild.py
+--- probes/adv_kbuild.py	2026-12-14 13:32:20.129958100 +0530
++++ adapted/adv_kbuild.py	2026-12-14 13:53:31.788298800 +0530
+@@ -120,9 +120,9 @@
+     subject, other = repo(fake, root), repo(fake, root)
+     real_publish = subject._publish
+ 
+-    def publish(tmpf, s, size, path):     # the interleaving: another instance quarantines `s` after the tombstone check
++    def publish(tmpf, s, size, path, **kw):     # the interleaving: another instance quarantines `s` after the tombstone check
+         other.quarantine(s)
+-        return real_publish(tmpf, s, size, path)
++        return real_publish(tmpf, s, size, path, **kw)
+     subject._publish = publish
+     code, got = refused(lambda: subject.fetch(["a.bin"]))
+     tomb = hf_fetch._tombstones(subject._cs)
+@@ -148,12 +148,14 @@
+     saved = led.read_bytes()
+     led.unlink()                                   # the ledger is lost; the quarantined object is still in quarantine/
+     fresh()
+-    r2 = repo(fake, root)
+-    code_after, got = refused(lambda: r2.fetch(["a.bin"]))
++    # ADAPTED (closure replay): construction itself may refuse now; it is inside refused() so the refusal is recorded
++    code_after, r2 = refused(lambda: repo(fake, root))
++    if r2 is not None:
++        code_after, got = refused(lambda: r2.fetch(["a.bin"]))
+     emit("K3a ledger lost while the quarantined object remains", before="REFUSED " + str(code_before),
+          after="REFUSED " + code_after if code_after else "READMITTED",
+          quarantined_object_still_present=(root / "quarantine" / sha(data)).is_file(),
+-         object_live_in_cas_again=r2.cas_path(sha(data)).exists(), alias_in_disk_index="a.bin" in disk(r2.index_file))
++         object_live_in_cas_again=r.cas_path(sha(data)).exists(), alias_in_disk_index="a.bin" in disk(r.index_file))  # ADAPTED: same root, r2 may not exist
+     led.write_bytes(saved + b'{"sha256": "ab')    # a torn final line (writer lost mid-append)
+     fresh()
+     r3 = repo.__call__(fake, root) if False else None
+diff -u probes/adv_reconcile.py adapted/adv_reconcile.py
+--- probes/adv_reconcile.py	2026-12-14 13:32:20.179651100 +0530
++++ adapted/adv_reconcile.py	2026-12-14 13:53:31.788298800 +0530
+@@ -70,7 +70,10 @@
+     first = hf_fetch.PinnedRepo(RID, REV, root, lister=ls, opener=op, transfer=T)
+     first.fetch(sorted(set(first.list_prefix("data/meta")) | set(first.list_prefix("data/text")) | {"data/manifest.csv"}))
+     def state(label):
+-        rev = R.Revision(root, REV, RID, [])
++        try:   # ADAPTED (closure replay): the tool may refuse the revision itself now; recorded, not raised
++            rev = R.Revision(root, REV, RID, [])
++        except R.Unverified as exc:
++            return {"revision": "UNVERIFIED " + exc.code}
+         out = {"inputs_digest": R.corpus_inputs_sha256(rev)[0][:12], "meta_entry": rev.entry("data/meta/d1.json") is not None}
+         try:
+             basis = E.load_basis(CO)
+@@ -88,8 +91,9 @@
+     obj.parent.mkdir(parents=True, exist_ok=True); obj.write_bytes(forged)
+     hf_fetch._CACHES.clear()
+     fake.listed.clear()
+-    second = hf_fetch.PinnedRepo(RID, REV, root, lister=ls, opener=op, transfer=T)       # a later connected (live) run
+-    try:
++    second = None
++    try:   # ADAPTED (closure replay): construction is inside the try so a refusal at load is recorded
++        second = hf_fetch.PinnedRepo(RID, REV, root, lister=ls, opener=op, transfer=T)       # a later connected (live) run
+         listed = sorted(set(second.list_prefix("data/meta")) | set(second.list_prefix("data/text")) | {"data/manifest.csv"})
+         second.fetch(listed)
+         live_run = "COMPLETED"
+@@ -99,10 +103,12 @@
+     emit("R2 forged retained entry for an unlisted path under a live-relisted prefix", live_run=live_run,
+          live_listing_names_forged_path="data/meta/d1.json" in listed,
+          forged_entry_still_in_tree_file="data/meta/d1.json" in json.loads(tf.read_text()),
+-         forged_path_marked_authenticated="data/meta/d1.json" in second._rs.authenticated,
++         forged_path_marked_authenticated=second is not None and "data/meta/d1.json" in second._rs.authenticated,
+          reconcile_before=before, reconcile_after=after)
+     # control: the same forged entry when the path is REQUESTED is refused
+     try:
++        if second is None:
++            second = hf_fetch.PinnedRepo(RID, REV, root, lister=ls, opener=op, transfer=T)
+         second.fetch(["data/meta/d1.json"]); ctl = "ACCEPTED"
+     except BuildRefused as exc:
+         ctl = "REFUSED " + exc.code
+Only in probes: results_g06.jsonl
+Only in probes: results_kbuild.jsonl
+Only in probes: results_reconcile.jsonl

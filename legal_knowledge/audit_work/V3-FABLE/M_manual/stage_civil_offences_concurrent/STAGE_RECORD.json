@@ -1,0 +1,275 @@
+{
+ "note": "What this stage did not settle. Research record; not legal validation. A source listed here was named by the manual, a rule or a judgment and is not held, so nothing was asserted from it. Questions that describe manual content are kept in the private store and only counted here.",
+ "stage": "Civil offences and concurrent jurisdiction of criminal courts and courts-martial",
+ "prefix": "CO",
+ "extraction": {
+  "extractor_A": 95,
+  "extractor_B": 92,
+  "paired": 58,
+  "share_of_A_also_found_by_B": 0.611,
+  "share_of_B_also_found_by_A": 0.63,
+  "within_pairs_agreement": {
+   "kind": 0.69,
+   "modality": 0.81,
+   "modality_basis": 0.948,
+   "verdict": 0.741
+  },
+  "merged_candidates": 118,
+  "merged_with_open_disagreement": 19,
+  "capture_recapture_estimate_of_distinct_statements": 151
+ },
+ "held_back_by_checker": {
+  "candidates": 11,
+  "by_check_family": {
+   "D": 6,
+   "M": 7,
+   "W": 1
+  },
+  "check_families": "Q quote not found at the stated unit; D modality/basis/verdict rule; M manual anchor not resolved; J judgment quote not at the stated line; W run of manual wording; L link form"
+ },
+ "candidates_by_state": {
+  "AI_REVIEWED_NO_OPEN_FINDING": 62,
+  "AI_REVIEWED_CORRECTED": 33,
+  "RETIRED_DUPLICATE": 20,
+  "HUMAN_REVIEW_QUEUE": 12
+ },
+ "candidates_by_verdict": {
+  "CONFIRMED_BY_STATUTE": 43,
+  "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL": 29,
+  "FOLLOWS_FROM_STATUTE_TEXT": 7,
+  "LAW_LATER_THAN_MANUAL": 5,
+  "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE": 4,
+  "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE": 4,
+  "CONFIRMED_BY_JUDGMENT": 4,
+  "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED": 2,
+  "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED": 2,
+  "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND": 2,
+  "REGULATION_NOT_HELD": 2,
+  "MANUAL_DIFFERS_FROM_STATUTE": 1,
+  "MANUAL_WIDER_THAN_CITED_AUTHORITY": 1,
+  "MANUAL_INTERPRETATION_STATUTE_SILENT": 1
+ },
+ "typed_links": 128,
+ "missing_sources_declared_before_extraction": [
+  "Criminal Courts and Court-martial (Adjustment of Jurisdiction) Rules 1978 and any successor rules made under BNSS section 521",
+  "Regulations for the Army (paragraphs on trial by civil courts)"
+ ],
+ "missing_sources_found_during_extraction": [
+  {
+   "instrument": "Adjustment of Jurisdiction Rules 1978 for criminal courts and courts-martial (MHA notification S.O. 488 of 9 February 1978 per the manual)",
+   "needed_for": "Magistrate's notice, waiting period, stay, delivery, reporting and reference procedure (rules 3 to 8)",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Jammu and Kashmir Adjustment of Jurisdiction Rules 1983 (criminal courts and courts-martial)",
+   "needed_for": "Forum adjustment in former J&K cases",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Adjustment of Jurisdiction Rules 1952 (criminal courts and courts-martial) and the 1962 rules (S.R.O. 709 of 17 April 1962)",
+   "needed_for": "Historical versions (seven-day period) relevant to older decisions",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Regulations for the Army paras 377, 391 to 397, 418, 419(a)",
+   "needed_for": "Desertion action, arrest and confinement, civil-offence procedure and choice of forum",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Central Government notifications specifying frontier posts under s.70(c)",
+   "needed_for": "Exception (c) to the s.70 bar",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Central Government notifications declaring active service under s.9",
+   "needed_for": "Exception (a) to the s.70 bar",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Army Rules r.187 (corps prescribed) as a quotable unit in the bundle",
+   "needed_for": "Meaning of corps in s.105",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Balbir Singh v State of Punjab (1995) 1 SCC 90",
+   "needed_for": "First option with service authorities; non-compliance with rules and jurisdiction",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Ram Sarup v Union of India AIR 1965 SC 247",
+   "needed_for": "Validity of the s.125 discretion under Article 14 and guiding factors",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Ajit Singh v State of Punjab AIR 1970 P&H 351 (FB)",
+   "needed_for": "Effect of non-compliance with the rules on criminal court jurisdiction",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Madan Lal v Union of India (2002) 10 SCC 185",
+   "needed_for": "Scope of s.70 bar (attempt to rape)",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "State of Assam v Jasbir Singh (2022) 7 SCC 287 and S.K. Jha v State of Kerala (2011) 15 SCC 492",
+   "needed_for": "Stage at which the service option may be exercised",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "General Clauses Act 1897 (s.6 and any provision on references to repealed enactments)",
+   "needed_for": "Reading Army Act references to the repealed IPC and CrPC after 1 July 2024",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Armed Forces (J&K) Special Powers Act 1990 and AFSPA 1958",
+   "needed_for": "Sanction requirement discussed with ss.125 and 70 in GOC v CBI",
+   "listed_by": "A"
+  },
+  {
+   "instrument": "Criminal Courts and Court-Martial (Adjustment of Jurisdiction) Rules, 1978 (S.O. 488 of 9 Feb 1978)",
+   "needed_for": "time limits, notice, stay and delivery steps of the s.125 / CrPC s.475 mechanism",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Earlier Adjustment Rules (SRO 709 of 1952 or 1962) and amendments",
+   "needed_for": "the seven-day period and cases before 1978",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Jammu and Kashmir adjustment rules (1983)",
+   "needed_for": "cases arising in that State",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Notifications under s.70(c) specifying frontier posts",
+   "needed_for": "the third exception to the s.70 bar",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Notifications under s.9 declaring persons on active service",
+   "needed_for": "the active service exception in s.70(a)",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Army (Amendment) Act 1992 (37 of 1992) and Act 13 of 1975",
+   "needed_for": "omission of ss.75 and 127, and the 1975 changes to ss.3 and 70",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "General Clauses Act 1897 ss.6 and 8",
+   "needed_for": "effect of repeal of IPC and CrPC on pending matters",
+   "listed_by": "B"
+  },
+  {
+   "instrument": "Manual note block for s.69",
+   "needed_for": null,
+   "listed_by": "B"
+  }
+ ],
+ "unresolved_questions_public": [
+  {
+   "question": "Can the s.125 officer still claim an accused for court-martial after the Magistrate has taken cognizance or committed the case, given the different positions in S.K. Sharma (1987), GOC v CBI (2012) and the Delhi HC (2009)?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Are the 1978 Adjustment Rules in force under BNSS s.521 by virtue of BNSS s.531(2)(b), and how are their CrPC cross-references read?",
+   "raised_by": "A"
+  },
+  {
+   "question": "After the omission of s.127 in 1992, may a criminal court try a person already convicted or acquitted by court-martial for the same offence or facts, and with what sanction if any?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Does the 1990 Chadha holding (Army may send a case back to the criminal court after opting for court-martial) survive the omission of s.127?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Who may exercise the s.125 choice in a s.69 case in which death has resulted, and may a GOC Area do so?",
+   "raised_by": "A"
+  },
+  {
+   "question": "What now converts 'transportation' in s.69(a) into imprisonment for life after repeal of IPC s.53A?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Do Army Act references to the IPC (s.3(xxv)) now operate on the BNS, and on what authority?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Does s.69(a) allow a court-martial to go below a mandatory civil-law sentence such as that for murder?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Do the adjustment rules and s.125 bind a Special Judge or Special Court?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Does non-compliance with the adjustment rules invalidate a criminal trial or leave jurisdiction intact?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Where an accused retires after the offence but within the s.123(2) period, does s.125 still apply?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Can a commanding officer use s.104 to obtain custody of an accused already before a criminal court for a civil offence?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Is a Central Government determination under s.126(2) open to judicial review?",
+   "raised_by": "A"
+  },
+  {
+   "question": "Does the choice under s.125 end at the charge-sheet stage (GOC 2012), at the magistrate's finding of a case for trial (Sharma 1987), or at committal (Delhi HC 2009)?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Is s.126(2), giving the Central Government a final say over the criminal court's view, open to attack on vires as Purushottam 2015 doubted?",
+   "raised_by": "B"
+  },
+  {
+   "question": "After the omission of s.127 in 1992, can a criminal court try a person already tried by court-martial, given Article 20(2) and CrPC s.300 / BNSS s.337?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does BNSS s.531(2)(b) carry the 1978 Adjustment Rules into BNSS s.521, and for conduct before 1 July 2024 which code applies?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does s.3(xxv), which names the Indian Penal Code, now resolve to the BNS after the repeal of the IPC, and has the Army Act been adapted?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does the held s.69(a) wording (transportation) need reading as imprisonment for life, and by what instrument?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Who is the prescribed officer under rule 197A where a s.69 offence has caused death?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does s.123(1) allow court-martial of a retired person, against the J&K High Court 2018 view, and does that revive a s.125 choice?",
+   "raised_by": "B"
+  },
+  {
+   "question": "What was the Rules' year and period (7 versus 15 days) for each case, and how did the labels 1973, 1978 and 1983 arise?",
+   "raised_by": "B"
+  },
+  {
+   "question": "GOC 2012 refers to s.70 for post-option court-martial proceedings; is that a slip for another section?",
+   "raised_by": "B"
+  },
+  {
+   "question": "Does Balam Singh's full-application rule for special-statute safeguards extend beyond the NDPS Act?",
+   "raised_by": "B"
+  },
+  {
+   "question": "If a penal law behind a s.69 charge is struck down or repealed, can the conduct still be tried under s.69?",
+   "raised_by": "B"
+  }
+ ],
+ "unresolved_questions_kept_private": 0,
+ "searches_recorded": 27,
+ "items_deliberately_not_extracted": 15,
+ "deterministic_step_seconds": 9.5
+}

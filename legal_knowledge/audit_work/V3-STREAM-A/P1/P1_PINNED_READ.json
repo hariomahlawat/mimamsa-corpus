@@ -1,0 +1,32 @@
+{
+ "missing_original_path_sha256": [],
+ "plan": {
+  "binaries_wanted": 2505,
+  "binaries_with_original_path": 2505,
+  "by_role": {
+   "original": 2505,
+   "sidecar": 118,
+   "text": 2387
+  },
+  "bytes_planned": 669921304,
+  "files": 5010,
+  "git_blob_originals": 1692,
+  "missing_original_path": 0
+ },
+ "repo": "hariomahlawat/mimamsa-corpus",
+ "result": {
+  "downloaded_bytes": 669921304,
+  "downloaded_files": 5010,
+  "files_verified": 5010,
+  "git_blob_originals_byte_proven": 1692,
+  "originals_sha256_equal_content_address": 2505,
+  "restricted_skipped": 0,
+  "retries": 0,
+  "reused_files": 0,
+  "sidecars_verified": 118,
+  "texts_verified": 2387
+ },
+ "revision": "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9",
+ "schema": "mimamsa.v3.streamA.p1-pinned-read/1",
+ "verification": "each file: size + pinned tree object id (git blob sha1 or LFS sha256); originals also sha256 == content address"
+}

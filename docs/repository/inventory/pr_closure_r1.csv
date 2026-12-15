@@ -1,0 +1,36 @@
+pr,head,head_oid,branch_action,pr_action
+1,legal-knowledge/v2.5-staging,5bdc8e68abf564f7a1c1765f0319d4f4e90738ab,DELETE,CLOSE with reference to baseline
+7,claude/crawler-security-aftjabalpur,feec010375bc029d82569552651cb35124c78841,RETAIN,KEEP OPEN (retained safeguard/proposal)
+8,claude/acq-01-config,1b948727eeb359da45886c208e6433c394d251ba,RETAIN,KEEP OPEN (retained safeguard/proposal)
+9,claude/desw-allowlist,97933ccf4e7deb27715c18ea767eeec01cdcd802,RETAIN,KEEP OPEN (retained safeguard/proposal)
+17,claude/acq-02-config,b8ee3176cfbb587b0df10f8344f0665503a0de80,RETAIN,KEEP OPEN (retained safeguard/proposal)
+23,claude/acq-03-config,60715342b3f002dc4c08778c3eef672abcd1226f,RETAIN,KEEP OPEN (retained safeguard/proposal)
+58,corpus/c14-ca01-reconciliation-20261126,f1bbd15dc9a57531b0b061578fdceba94ff35753,ARCHIVE_TAG_THEN_DELETE,CLOSE with reference to baseline
+59,corpus/c14-ca03-adoption-gate,8ed353a882feaac54d4b3d4d1613501a3851977f,ARCHIVE_TAG_THEN_DELETE,CLOSE with reference to baseline
+62,corpus/cloud-wp1-20261126,276b3acdc1e03025f59ff7ca5178014a5ff3d272,ARCHIVE_TAG_THEN_DELETE,CLOSE with reference to baseline
+63,corpus/cloud-wp1-dispatch-registration,645c88279883d9b934982a6422279369a19d7b6f,ARCHIVE_TAG_THEN_DELETE,CLOSE with reference to baseline
+64,claude/c14-walkthrough-audit,571cf14045eada24e0c7f5c7115881494bde929f,ARCHIVE_TAG_THEN_DELETE,CLOSE with reference to baseline
+65,corpus/c14-collection-discovery-20261126,9837bb3827c091d823ea0bfa28448b9343b69a2d,ARCHIVE_TAG_THEN_DELETE,CLOSE with reference to baseline
+76,codex/c16-local-corpus-reconciliation,21e711712b4d4f6720bbb2b8708c9f25c2764f31,ARCHIVE_TAG_THEN_DELETE,CLOSE with reference to baseline
+81,claude/c16-tranche-b-plan,65bae509cd3281cd0f6f3a74b27a35098f1ca842,ARCHIVE_TAG_THEN_DELETE,CLOSE with reference to baseline
+82,claude/c16-b-interfaces,1e3060def474d8486d853b62bd5a25d9bc04372b,DELETE,CLOSE with reference to baseline
+83,claude/c16-b03-rows,423e47541cf1f9457fca9a213d876a1cb141aba7,DELETE,CLOSE with reference to baseline
+84,claude/c16-b02-build,9b082d1381634f262da2518c9ad71e7908f32b9f,DELETE,CLOSE with reference to baseline
+85,claude/c16-b01-importer,33df109ac4adf6af5f4276769fcceba966963ac4,ARCHIVE_TAG_THEN_DELETE,CLOSE with reference to baseline
+86,claude/c16-b06-journal,81b9253fbae3e5e6a69cd293b97325d560cb01dc,DELETE,CLOSE with reference to baseline
+87,claude/c16-cp1,4ba059fa136edf478c8dd7bd12bfe0221988145c,DELETE,CLOSE with reference to baseline
+88,claude/c16-s3c-install,55f0636a2b93a1667a4ce418f698a7ad40687e0c,DELETE,CLOSE with reference to baseline
+89,claude/c16-s3d-runtime,6e59eb2b9ed0e17fd32ec1d6280a8f3614baf594,DELETE,CLOSE with reference to baseline
+90,claude/c16-s3b-verify,0626ea723677250a592e64f3d3b4d0b0337d3d29,DELETE,CLOSE with reference to baseline
+91,claude/c16-s3a-build,548c205d7fb675a95d42a0a705ee478da107ca5f,DELETE,CLOSE with reference to baseline
+92,claude/c16-s3e-hybrid,bf22a76ece9e478daa10170b5c68b97948a884be,DELETE,CLOSE with reference to baseline
+93,claude/c16-s3-integration,8d263a0c0746e40ae7481efe9641e9e1eda6d060,DELETE,CLOSE with reference to baseline
+94,claude/c16-stage4-plan,fe9e6cd2888472f6723400e1577a5f8e46acce00,DELETE,CLOSE with reference to baseline
+95,claude/c16-b01-classification,7af86eacae3f753da544c6b9067aa5525f8c05e6,DELETE,CLOSE with reference to baseline
+96,claude/c16-s3-acceptance,f6b2609df973e279608366523dc6388afc5c7891,DELETE,CLOSE with reference to baseline
+97,claude/c16-s3-review,fa69e18bcc8cbd03745e1ae173e6cf5f3cc73bdd,DELETE,CLOSE with reference to baseline
+98,claude/c16-s4-site,ed23f96be83387f86a14789f9a1dec20891d9a0e,DELETE,CLOSE with reference to baseline
+99,claude/c16-s4-corpus,72156611da4607282215afbc278b8e66dd336257,DELETE,CLOSE with reference to baseline
+100,claude/c16-s4-core,33b035c5dc8c597b72914a3ad09151287a4ef5ae,DELETE,CLOSE with reference to baseline
+101,claude/c16-s4-integration,88dfcc5d53c0a6d362fd71461b31f247dd3d9e75,DELETE,CLOSE with reference to baseline
+102,release/r1-integration,6a08dbce6d5c64ef6c1e665d63165b55394cf7de,DELETE,MERGE (owner-authorised consolidation PR)

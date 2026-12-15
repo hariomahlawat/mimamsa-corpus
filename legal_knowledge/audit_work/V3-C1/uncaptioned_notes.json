@@ -1,0 +1,8 @@
+{
+  "purpose": "Explanatory notes printed WITHOUT a NOTES/NOTE caption in the held India Code text. Each entry was identified by the notes-style detector (build_army_rule_records.notes_style_suspects) and read by the C1 engineer on 2026-12-07. Offsets are character offsets in the held text (sha256 94b46401...); no wording is stored here. Moving these paragraphs out of the rule text is an editorial judgement and is listed for human review.",
+  "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+  "items": [
+    {"rule": "65", "notes_start_offset": 187812, "reason": "numbered items 1-7 after the rule text, in the notes style (AR/AA abbreviations, 'notes thereto'); no caption printed"},
+    {"rule": "91", "notes_start_offset": 238241, "reason": "unnumbered paragraph after the rule text, in the notes style ('See AR 90 and notes thereto'); no caption printed"}
+  ]
+}

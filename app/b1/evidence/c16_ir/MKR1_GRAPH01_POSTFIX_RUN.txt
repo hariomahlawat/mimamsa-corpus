@@ -1,0 +1,2 @@
+# MKR1-GRAPH-01: GraphStoreTests after the fix (redacted)
+Passed!  - Failed:     0, Passed:     5, Skipped:     0, Total:     5, Duration: 2 s - Mimamsa.Tests.dll (net10.0)

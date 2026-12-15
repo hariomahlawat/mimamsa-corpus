@@ -1,0 +1,155 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r76",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "76",
+  "number_as_printed": "76.",
+  "heading": "Responsibility of presiding officer.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 82,
+  "text": "(1)\nThe presiding officer is responsible for the trial being conducted in proper order, and\nin accordance with the Act, rules made thereunder and in a manner befitting a court of\njustice.\n\n(2)\nIt is the duty of the presiding officer to see that justice is administered, that the\naccused has a fair trial, and that he does not suffer any disadvantage in consequence of his\nposition as a person under trial, or of his ignorance, or of his incapacity to examine or cross-\nexamine witnesses, or otherwise.",
+  "record_source": "compilation",
+  "text_normalised": "(1) The presiding officer is responsible for the trial being conducted in proper order, and in accordance with the Act, rules made thereunder and in a manner befitting a court of justice. (2) It is the duty of the presiding officer to see that justice is administered, that the accused has a fair trial, and that he does not suffer any disadvantage in consequence of his position as a person under trial, or of his ignorance, or of his incapacity to examine or cross-examine witnesses, or otherwise.",
+  "clauses": [
+    {
+      "address": "r76(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 187,
+      "source_char_start": 206344,
+      "source_char_end": 206531,
+      "text_normalised": "(1) The presiding officer is responsible for the trial being conducted in proper order, and in accordance with the Act, rules made thereunder and in a manner befitting a court of justice.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r76(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 189,
+      "rel_end": 501,
+      "source_char_start": 206533,
+      "source_char_end": 206845,
+      "text_normalised": "(2) It is the duty of the presiding officer to see that justice is administered, that the accused has a fair trial, and that he does not suffer any disadvantage in consequence of his position as a person under trial, or of his ignorance, or of his incapacity to examine or cross-examine witnesses, or otherwise.",
+      "hyphen_joins": 1
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 119,
+  "page_end": 120,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "The court should always have at its disposal the AA, AR, Regs Army and other official\nbooks or orders which are necessary for the purpose of its proceedings.",
+      "page": 120,
+      "caption_printed": true,
+      "source_char_start": 206870,
+      "source_char_end": 207027,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "The presiding officer should be careful to safeguard the dignity of the court and the\nsolemnity of its proceedings.",
+      "page": 120,
+      "caption_printed": true,
+      "source_char_start": 207032,
+      "source_char_end": 207147,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "If any person, other than the accused, interrupts the proceedings, he should\nordinarily be excluded from the court.  The court has, however, further posers under AR 150\nfor dealing with persons who interrupt its proceedings.  See also AA.s. 152 and notes\nthereto.  The trial of a person cannot proceed in his absence, even though he interrupts the\nproceedings.",
+      "page": 120,
+      "caption_printed": true,
+      "source_char_start": 207152,
+      "source_char_end": 207512,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "If the accused is not represented by counsel or defending of officer, the presiding\nofficer should assist him in putting forward his defence, and take care that he is not\nprejudiced by his inability to put proper questions to the witnesses or bring out clearly the\npoints upon which he relies.  If there is a JA, he has a similar duty (AR 105(7)), but the\npresence of a JA does not relieve the presiding officer of his responsibility under this rule.  If\na witness gives evidence different from that given by him when the summary of evidence\nwas taken, he should be questioned as to the difference.",
+      "page": 120,
+      "caption_printed": true,
+      "source_char_start": 207517,
+      "source_char_end": 208115,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "The presiding officer should always put to the witness any questions which appear\nto him necessary or desirable for the purpose of eliciting the truth; see AR 143 and notes\nthereto.",
+      "page": 120,
+      "caption_printed": true,
+      "source_char_start": 208120,
+      "source_char_end": 208301,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Proceedings of General and District Court-Martial"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 206344,
+    "text_char_end": 206845,
+    "unit_char_start": 206302,
+    "unit_char_end": 208301,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

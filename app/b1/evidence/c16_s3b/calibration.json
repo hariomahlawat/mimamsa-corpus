@@ -1,0 +1,763 @@
+{
+  "study": "C16 S3-B B04 sampled-check calibration",
+  "generated_utc": "2026-11-28T04:44:17.1716822Z",
+  "host": {
+    "logical_cpus": 12,
+    "os": "Microsoft Windows NT 10.0.26200.0",
+    "threads_used": 6
+  },
+  "population": {
+    "generation": "R13-b1-sample-20261126-4b31855f",
+    "documents": 290,
+    "indexed_documents": 285,
+    "passages": 37558,
+    "by_type": {
+      "act": 22,
+      "judgment": 223,
+      "notification": 16,
+      "order": 1,
+      "other": 3,
+      "regulations": 5,
+      "rules": 15
+    }
+  },
+  "note": "Evidence for owner decision only. No contract value is changed; production keeps refusing (OD-C16-UNCALIBRATED-PRODUCTION).",
+  "inclusion": {
+    "real_documents_k1": {
+      "population": 285,
+      "corrupted": 1,
+      "seeds": 100,
+      "by_sample_size": [
+        {
+          "sample": 1,
+          "measured": 0.02,
+          "hypergeometric": 0.0035
+        },
+        {
+          "sample": 4,
+          "measured": 0.03,
+          "hypergeometric": 0.014
+        },
+        {
+          "sample": 16,
+          "measured": 0.06,
+          "hypergeometric": 0.0561
+        },
+        {
+          "sample": 32,
+          "measured": 0.11,
+          "hypergeometric": 0.1123
+        },
+        {
+          "sample": 64,
+          "measured": 0.24,
+          "hypergeometric": 0.2246
+        },
+        {
+          "sample": 128,
+          "measured": 0.45,
+          "hypergeometric": 0.4491
+        },
+        {
+          "sample": 256,
+          "measured": 0.89,
+          "hypergeometric": 0.8982
+        }
+      ]
+    },
+    "real_documents_k1pct": {
+      "population": 285,
+      "corrupted": 2,
+      "seeds": 100,
+      "by_sample_size": [
+        {
+          "sample": 1,
+          "measured": 0.03,
+          "hypergeometric": 0.007
+        },
+        {
+          "sample": 4,
+          "measured": 0.05,
+          "hypergeometric": 0.0279
+        },
+        {
+          "sample": 16,
+          "measured": 0.16,
+          "hypergeometric": 0.1093
+        },
+        {
+          "sample": 32,
+          "measured": 0.23,
+          "hypergeometric": 0.2123
+        },
+        {
+          "sample": 64,
+          "measured": 0.41,
+          "hypergeometric": 0.3993
+        },
+        {
+          "sample": 128,
+          "measured": 0.68,
+          "hypergeometric": 0.6974
+        },
+        {
+          "sample": 256,
+          "measured": 0.99,
+          "hypergeometric": 0.99
+        }
+      ]
+    },
+    "real_documents_k5pct": {
+      "population": 285,
+      "corrupted": 14,
+      "seeds": 100,
+      "by_sample_size": [
+        {
+          "sample": 1,
+          "measured": 0.03,
+          "hypergeometric": 0.0491
+        },
+        {
+          "sample": 4,
+          "measured": 0.16,
+          "hypergeometric": 0.1834
+        },
+        {
+          "sample": 16,
+          "measured": 0.56,
+          "hypergeometric": 0.5633
+        },
+        {
+          "sample": 32,
+          "measured": 0.75,
+          "hypergeometric": 0.819
+        },
+        {
+          "sample": 64,
+          "measured": 0.98,
+          "hypergeometric": 0.9742
+        },
+        {
+          "sample": 128,
+          "measured": 1,
+          "hypergeometric": 0.9998
+        },
+        {
+          "sample": 256,
+          "measured": 1,
+          "hypergeometric": 1
+        }
+      ]
+    },
+    "synthetic_2900_k1pct": {
+      "population": 2901,
+      "corrupted": 29,
+      "seeds": 100,
+      "by_sample_size": [
+        {
+          "sample": 1,
+          "measured": 0.01,
+          "hypergeometric": 0.01
+        },
+        {
+          "sample": 4,
+          "measured": 0.04,
+          "hypergeometric": 0.0394
+        },
+        {
+          "sample": 16,
+          "measured": 0.19,
+          "hypergeometric": 0.1489
+        },
+        {
+          "sample": 32,
+          "measured": 0.3,
+          "hypergeometric": 0.2762
+        },
+        {
+          "sample": 64,
+          "measured": 0.56,
+          "hypergeometric": 0.478
+        },
+        {
+          "sample": 128,
+          "measured": 0.77,
+          "hypergeometric": 0.7316
+        },
+        {
+          "sample": 256,
+          "measured": 0.95,
+          "hypergeometric": 0.9323
+        },
+        {
+          "sample": 512,
+          "measured": 1,
+          "hypergeometric": 0.9965
+        }
+      ]
+    },
+    "synthetic_2900_k01pct": {
+      "population": 2901,
+      "corrupted": 2,
+      "seeds": 100,
+      "by_sample_size": [
+        {
+          "sample": 1,
+          "measured": 0,
+          "hypergeometric": 0.0007
+        },
+        {
+          "sample": 4,
+          "measured": 0.01,
+          "hypergeometric": 0.0028
+        },
+        {
+          "sample": 16,
+          "measured": 0.01,
+          "hypergeometric": 0.011
+        },
+        {
+          "sample": 32,
+          "measured": 0.01,
+          "hypergeometric": 0.0219
+        },
+        {
+          "sample": 64,
+          "measured": 0.02,
+          "hypergeometric": 0.0436
+        },
+        {
+          "sample": 128,
+          "measured": 0.07,
+          "hypergeometric": 0.0863
+        },
+        {
+          "sample": 256,
+          "measured": 0.18,
+          "hypergeometric": 0.1687
+        },
+        {
+          "sample": 512,
+          "measured": 0.32,
+          "hypergeometric": 0.3219
+        }
+      ]
+    },
+    "synthetic_29000_k1pct": {
+      "population": 29000,
+      "corrupted": 290,
+      "seeds": 100,
+      "by_sample_size": [
+        {
+          "sample": 1,
+          "measured": 0.01,
+          "hypergeometric": 0.01
+        },
+        {
+          "sample": 4,
+          "measured": 0.06,
+          "hypergeometric": 0.0394
+        },
+        {
+          "sample": 16,
+          "measured": 0.2,
+          "hypergeometric": 0.1486
+        },
+        {
+          "sample": 32,
+          "measured": 0.27,
+          "hypergeometric": 0.2751
+        },
+        {
+          "sample": 64,
+          "measured": 0.52,
+          "hypergeometric": 0.4748
+        },
+        {
+          "sample": 128,
+          "measured": 0.75,
+          "hypergeometric": 0.7245
+        },
+        {
+          "sample": 256,
+          "measured": 0.94,
+          "hypergeometric": 0.9246
+        },
+        {
+          "sample": 512,
+          "measured": 1,
+          "hypergeometric": 0.9944
+        }
+      ]
+    },
+    "synthetic_29000_k01pct": {
+      "population": 29000,
+      "corrupted": 29,
+      "seeds": 100,
+      "by_sample_size": [
+        {
+          "sample": 1,
+          "measured": 0,
+          "hypergeometric": 0.001
+        },
+        {
+          "sample": 4,
+          "measured": 0,
+          "hypergeometric": 0.004
+        },
+        {
+          "sample": 16,
+          "measured": 0,
+          "hypergeometric": 0.0159
+        },
+        {
+          "sample": 32,
+          "measured": 0.01,
+          "hypergeometric": 0.0315
+        },
+        {
+          "sample": 64,
+          "measured": 0.05,
+          "hypergeometric": 0.0621
+        },
+        {
+          "sample": 128,
+          "measured": 0.11,
+          "hypergeometric": 0.1205
+        },
+        {
+          "sample": 256,
+          "measured": 0.19,
+          "hypergeometric": 0.2268
+        },
+        {
+          "sample": 512,
+          "measured": 0.39,
+          "hypergeometric": 0.4036
+        }
+      ]
+    },
+    "synthetic_290000_k1pct": {
+      "population": 290001,
+      "corrupted": 2900,
+      "seeds": 40,
+      "by_sample_size": [
+        {
+          "sample": 1,
+          "measured": 0.025,
+          "hypergeometric": 0.01
+        },
+        {
+          "sample": 4,
+          "measured": 0.05,
+          "hypergeometric": 0.0394
+        },
+        {
+          "sample": 16,
+          "measured": 0.175,
+          "hypergeometric": 0.1485
+        },
+        {
+          "sample": 32,
+          "measured": 0.275,
+          "hypergeometric": 0.275
+        },
+        {
+          "sample": 64,
+          "measured": 0.45,
+          "hypergeometric": 0.4744
+        },
+        {
+          "sample": 128,
+          "measured": 0.6,
+          "hypergeometric": 0.7238
+        },
+        {
+          "sample": 256,
+          "measured": 0.825,
+          "hypergeometric": 0.9238
+        },
+        {
+          "sample": 512,
+          "measured": 1,
+          "hypergeometric": 0.9942
+        }
+      ]
+    },
+    "synthetic_290000_k01pct": {
+      "population": 290001,
+      "corrupted": 290,
+      "seeds": 40,
+      "by_sample_size": [
+        {
+          "sample": 1,
+          "measured": 0,
+          "hypergeometric": 0.001
+        },
+        {
+          "sample": 4,
+          "measured": 0.025,
+          "hypergeometric": 0.004
+        },
+        {
+          "sample": 16,
+          "measured": 0.05,
+          "hypergeometric": 0.0159
+        },
+        {
+          "sample": 32,
+          "measured": 0.05,
+          "hypergeometric": 0.0315
+        },
+        {
+          "sample": 64,
+          "measured": 0.075,
+          "hypergeometric": 0.062
+        },
+        {
+          "sample": 128,
+          "measured": 0.125,
+          "hypergeometric": 0.1202
+        },
+        {
+          "sample": 256,
+          "measured": 0.275,
+          "hypergeometric": 0.226
+        },
+        {
+          "sample": 512,
+          "measured": 0.525,
+          "hypergeometric": 0.4011
+        }
+      ]
+    }
+  },
+  "LEXICAL_INDEX": {
+    "false_rejects_clean": [
+      {
+        "sample_docs": 1,
+        "query_sample": 32,
+        "runs": 6,
+        "false_rejects": 0
+      },
+      {
+        "sample_docs": 4,
+        "query_sample": 32,
+        "runs": 6,
+        "false_rejects": 0
+      },
+      {
+        "sample_docs": 16,
+        "query_sample": 32,
+        "runs": 6,
+        "false_rejects": 0
+      },
+      {
+        "sample_docs": 64,
+        "query_sample": 32,
+        "runs": 6,
+        "false_rejects": 0
+      },
+      {
+        "sample_docs": "ALL",
+        "query_sample": 32,
+        "runs": 2,
+        "false_rejects": 0
+      }
+    ],
+    "cost_ms_by_sample": [
+      {
+        "sample_docs": 1,
+        "median_ms": 2519,
+        "runs": 6
+      },
+      {
+        "sample_docs": 4,
+        "median_ms": 1256,
+        "runs": 6
+      },
+      {
+        "sample_docs": 16,
+        "median_ms": 3124,
+        "runs": 6
+      },
+      {
+        "sample_docs": 64,
+        "median_ms": 11281,
+        "runs": 6
+      },
+      {
+        "sample_docs": "ALL",
+        "median_ms": 55478,
+        "runs": 2
+      }
+    ],
+    "index_bytes": 12754944,
+    "conditional_detection": {
+      "DROP": {
+        "instances": 8,
+        "detected_any_check_when_sampled": 1,
+        "postings_rederive_detects": 1,
+        "query_parity_detects_all_docs_32_queries": 0,
+        "query_parity_detects_16_docs_32_queries": 0
+      },
+      "SHIFT": {
+        "instances": 8,
+        "detected_any_check_when_sampled": 1,
+        "postings_rederive_detects": 1,
+        "query_parity_detects_all_docs_32_queries": 0,
+        "query_parity_detects_16_docs_32_queries": 0
+      },
+      "LEN": {
+        "instances": 8,
+        "detected_any_check_when_sampled": 1,
+        "postings_rederive_detects": 1,
+        "query_parity_detects_all_docs_32_queries": 0.875,
+        "query_parity_detects_16_docs_32_queries": 0.25
+      },
+      "EXTRA": {
+        "instances": 8,
+        "detected_any_check_when_sampled": 1,
+        "postings_rederive_detects": 1,
+        "query_parity_detects_all_docs_32_queries": 0,
+        "query_parity_detects_16_docs_32_queries": 0
+      }
+    }
+  },
+  "GRAPH": {
+    "full_rebuild_parity_ms": 1083,
+    "full_rebuild_parity_issues_clean": 0,
+    "false_rejects_clean": [
+      {
+        "sample_docs": 1,
+        "runs": 6,
+        "false_rejects": 0
+      },
+      {
+        "sample_docs": 4,
+        "runs": 6,
+        "false_rejects": 0
+      },
+      {
+        "sample_docs": 16,
+        "runs": 6,
+        "false_rejects": 0
+      },
+      {
+        "sample_docs": 64,
+        "runs": 6,
+        "false_rejects": 0
+      },
+      {
+        "sample_docs": 128,
+        "runs": 6,
+        "false_rejects": 0
+      },
+      {
+        "sample_docs": "ALL",
+        "runs": 2,
+        "false_rejects": 0
+      }
+    ],
+    "cost_ms_by_sample": [
+      {
+        "sample_docs": 1,
+        "median_ms": 491,
+        "runs": 6
+      },
+      {
+        "sample_docs": 4,
+        "median_ms": 368,
+        "runs": 6
+      },
+      {
+        "sample_docs": 16,
+        "median_ms": 640,
+        "runs": 6
+      },
+      {
+        "sample_docs": 64,
+        "median_ms": 707,
+        "runs": 6
+      },
+      {
+        "sample_docs": 128,
+        "median_ms": 1034,
+        "runs": 6
+      },
+      {
+        "sample_docs": "ALL",
+        "median_ms": 1103,
+        "runs": 2
+      }
+    ],
+    "rows": {
+      "nodes": 7529,
+      "edges": 9161
+    },
+    "conditional_detection": {
+      "FIELD": {
+        "instances": 8,
+        "detected_when_sampled": 1,
+        "structural_recheck_detects": 0,
+        "rebuild_parity_detects": 1
+      },
+      "TEMPORAL": {
+        "instances": 8,
+        "detected_when_sampled": 1,
+        "structural_recheck_detects": 0,
+        "rebuild_parity_detects": 1
+      },
+      "DROP": {
+        "instances": 8,
+        "detected_when_sampled": 1,
+        "structural_recheck_detects": 0,
+        "rebuild_parity_detects": 1
+      },
+      "REVIEWED": {
+        "instances": 8,
+        "detected_when_sampled": 1,
+        "structural_recheck_detects": 1,
+        "rebuild_parity_detects": 1
+      },
+      "NODE_LABEL": {
+        "instances": 8,
+        "detected_when_sampled": 1,
+        "structural_recheck_detects": 0,
+        "rebuild_parity_detects": 1
+      }
+    }
+  },
+  "VECTOR_PACK": {
+    "trailer_and_index_ms": 181,
+    "result_digest_ms": 199,
+    "keys_recompute_ms": 195,
+    "entries": 34918,
+    "distinct_passages": 34918,
+    "pack_bytes": 54192788,
+    "strata": {
+      "len0": 6809,
+      "len1": 20005,
+      "len2": 5704,
+      "len3": 1669,
+      "len4": 618,
+      "len5": 79,
+      "len6": 8,
+      "len7": 26
+    },
+    "clean_reembed": {
+      "passages": 128,
+      "max_abs_difference_max": 0,
+      "p99": 0,
+      "median": 0,
+      "repeat_same_threads_max": 0,
+      "threads_1_vs_n_max": 0,
+      "embed_ms_median": 67.2,
+      "embed_ms_p95": 81,
+      "note": "pack vectors were embedded centrally in batches of 16 (padded); the site re-embeds one input per call"
+    },
+    "conditional_detection_by_tolerance": {
+      "SWAP_WITH_OTHER_PASSAGE": {
+        "tol_1e-6": 1,
+        "tol_1e-5": 1,
+        "tol_1e-4": 1,
+        "tol_1e-3": 1,
+        "tol_1e-2": 1
+      },
+      "NOISE_1e-2": {
+        "tol_1e-6": 1,
+        "tol_1e-5": 1,
+        "tol_1e-4": 1,
+        "tol_1e-3": 1,
+        "tol_1e-2": 0.914
+      },
+      "NOISE_1e-3": {
+        "tol_1e-6": 1,
+        "tol_1e-5": 1,
+        "tol_1e-4": 1,
+        "tol_1e-3": 0.852,
+        "tol_1e-2": 0
+      },
+      "NOISE_1e-4": {
+        "tol_1e-6": 1,
+        "tol_1e-5": 1,
+        "tol_1e-4": 0.898,
+        "tol_1e-3": 0,
+        "tol_1e-2": 0
+      },
+      "NOISE_1e-5": {
+        "tol_1e-6": 1,
+        "tol_1e-5": 0.828,
+        "tol_1e-4": 0,
+        "tol_1e-3": 0,
+        "tol_1e-2": 0
+      },
+      "SIGN_FLIP_ONE_COMPONENT": {
+        "tol_1e-6": 1,
+        "tol_1e-5": 1,
+        "tol_1e-4": 1,
+        "tol_1e-3": 0.984,
+        "tol_1e-2": 0.906
+      }
+    },
+    "false_reject_by_tolerance": {
+      "tol_1e-6": 0,
+      "tol_1e-5": 0,
+      "tol_1e-4": 0,
+      "tol_1e-3": 0,
+      "tol_1e-2": 0
+    },
+    "inclusion_k1pct": {
+      "population": 34918,
+      "corrupted": 349,
+      "seeds": 50,
+      "by_sample_size": [
+        {
+          "sample": 1,
+          "measured": 0.02,
+          "hypergeometric": 0.01
+        },
+        {
+          "sample": 4,
+          "measured": 0.04,
+          "hypergeometric": 0.0394
+        },
+        {
+          "sample": 16,
+          "measured": 0.2,
+          "hypergeometric": 0.1485
+        },
+        {
+          "sample": 32,
+          "measured": 0.3,
+          "hypergeometric": 0.275
+        },
+        {
+          "sample": 64,
+          "measured": 0.46,
+          "hypergeometric": 0.4745
+        },
+        {
+          "sample": 128,
+          "measured": 0.76,
+          "hypergeometric": 0.7242
+        },
+        {
+          "sample": 256,
+          "measured": 0.96,
+          "hypergeometric": 0.9243
+        },
+        {
+          "sample": 512,
+          "measured": 0.98,
+          "hypergeometric": 0.9944
+        }
+      ]
+    },
+    "synthetic_100k_pack": {
+      "bytes": 155200052,
+      "trailer_and_index_ms": 522,
+      "result_digest_ms": 522
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r72",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "72",
+  "number_as_printed": "72.",
+  "heading": "Mitigation of sentence on partial confirmation.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 78,
+  "text": "(1)\nWhere a sentence has been awarded by a court-martial in respect of offences in\nseveral charges, and the confirming authority confirms the finding on some but not on all\nsuch charges, the authority shall take into consideration the fact of such non-confirmation,\nand shall, if it seems just mitigate, remit, or commute the punishment awarded according as\nit seems just, having regard to the offences in the charges in respect of the findings which\nare confirmed.\n\n(2)\nWhere  a sentence has been awarded by a court-martial in respect of offences in\nseveral charges and has been confirmed and any one of such charges or the finding thereon\nis found to be invalid, the authority having poser to mitigate, remit, or commute the\npunishment awarded by the sentence shall take into consideration the fact of such invalidity,\nand if it seems just, mitigate, remit or commute the punishment awarded according as it\nseems just, having regard to the offences in the charges which with the findings thereon are\nnot invalid, and the punishment as so modified shall be as valid as if it had been originally\nawarded only in respect of those offences.",
+  "record_source": "compilation",
+  "text_normalised": "(1) Where a sentence has been awarded by a court-martial in respect of offences in several charges, and the confirming authority confirms the finding on some but not on all such charges, the authority shall take into consideration the fact of such non-confirmation, and shall, if it seems just mitigate, remit, or commute the punishment awarded according as it seems just, having regard to the offences in the charges in respect of the findings which are confirmed. (2) Where a sentence has been awarded by a court-martial in respect of offences in several charges and has been confirmed and any one of such charges or the finding thereon is found to be invalid, the authority having poser to mitigate, remit, or commute the punishment awarded by the sentence shall take into consideration the fact of such invalidity, and if it seems just, mitigate, remit or commute the punishment awarded according as it seems just, having regard to the offences in the charges which with the findings thereon are not invalid, and the punishment as so modified shall be as valid as if it had been originally awarded only in respect of those offences.",
+  "clauses": [
+    {
+      "address": "r72(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 465,
+      "source_char_start": 201307,
+      "source_char_end": 201772,
+      "text_normalised": "(1) Where a sentence has been awarded by a court-martial in respect of offences in several charges, and the confirming authority confirms the finding on some but not on all such charges, the authority shall take into consideration the fact of such non-confirmation, and shall, if it seems just mitigate, remit, or commute the punishment awarded according as it seems just, having regard to the offences in the charges in respect of the findings which are confirmed.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r72(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 467,
+      "rel_end": 1138,
+      "source_char_start": 201774,
+      "source_char_end": 202445,
+      "text_normalised": "(2) Where a sentence has been awarded by a court-martial in respect of offences in several charges and has been confirmed and any one of such charges or the finding thereon is found to be invalid, the authority having poser to mitigate, remit, or commute the punishment awarded by the sentence shall take into consideration the fact of such invalidity, and if it seems just, mitigate, remit or commute the punishment awarded according as it seems just, having regard to the offences in the charges which with the findings thereon are not invalid, and the punishment as so modified shall be as valid as if it had been originally awarded only in respect of those offences.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 117,
+  "page_end": 118,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "As to the meaning of the terms mitigation, remission and commutation, see notes\nto AA.s. 158.",
+      "page": 117,
+      "caption_printed": true,
+      "source_char_start": 202458,
+      "source_char_end": 202551,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "Where a sepoy  has been convicted of (a) desertion on active service under AA.s.\n38(1) and (b) of theft of government property under AA.s. 52 (a), and has been sentenced to\nrigorous imprisonment for 14 years; and the confirming officer confirms the finding on the\nsecond charge but not that on the first which alone justified the sentence of 14 years\nrigorous imprisonment, he is bound under this rule to remit the sentence at least to rigorous\nimprisonment for 10 years, which is the maximum sentence under AA.s. 52 (a).  If, however,\nthe confirming officer confirms the finding of the first charge and not that on the second, he\nmay mitigate or commute it to some less punishment, if he considers that a sentence of\n\n[[page 118]]\nrigorous imprisonment for 14 years on the first charge alone is, in the circumstances, too\nsevere.",
+      "page": 117,
+      "caption_printed": true,
+      "source_char_start": 202556,
+      "source_char_end": 203386,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "Sub-rule (2) gives to the authority prescribed under AA.s. 179 similar powers to do\nafter confirmation that which under sub-rule (1) the confirming officer may do before\nconfirmation.  But it will be not it will be noted that the prescribed authority is only required\nto act under sub-rule (2) where any one of the charges, or the finding thereon, is found to be\ninvalid and has been set aside.  The prescribed authority derives the ordinary powers of\nmitigation etc., from AA.s. 179.",
+      "page": 118,
+      "caption_printed": true,
+      "source_char_start": 203391,
+      "source_char_end": 203875,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "As to substitution of a valid for an invalid sentence, see AA.s. 163.",
+      "page": 118,
+      "caption_printed": true,
+      "source_char_start": 203880,
+      "source_char_end": 203949,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Confirmation and Revision"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 201307,
+    "text_char_end": 202445,
+    "unit_char_start": 201254,
+    "unit_char_end": 203949,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

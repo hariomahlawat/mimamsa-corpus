@@ -1,0 +1,266 @@
+{
+ "record_kind": "c16_s4_development_load_test",
+ "level": "REAL-SAMPLE",
+ "label": "DEVELOPMENT LOAD TEST - not acceptance, not a capacity claim for any production host",
+ "generated_utc": "2026-12-05T09:24:07+00:00",
+ "host": {
+  "logical_cpus": 12,
+  "platform": "win32",
+  "note": "shared dev host (Windows 11 Home, 12 logical CPUs); service and load generator together at below-normal priority, affinity 6 of 12 CPUs; other work running (host CPU ~37% before start); memory search engine; default mode (activation off); Npgsql Maximum Pool Size 100"
+ },
+ "mix_weights": {
+  "search": 40,
+  "text": 20,
+  "citation": 15,
+  "graph": 10,
+  "statutes": 10,
+  "sign_in": 5
+ },
+ "closed_loop": true,
+ "catalogue": {
+  "hits": 140,
+  "documents": 40,
+  "statutes": 64,
+  "graph_nodes": 49
+ },
+ "profiles": [
+  {
+   "users": 1,
+   "seconds": 60.0,
+   "warmup_s": 10.0,
+   "think_ms": 0,
+   "requests": 9819,
+   "throughput_rps": 163.6,
+   "overall": {
+    "ok": 9819,
+    "p50_ms": 2.5,
+    "p95_ms": 37.6,
+    "p99_ms": 57.3,
+    "max_ms": 340.4
+   },
+   "errors": 0,
+   "error_rate": 0.0,
+   "pool_error_responses": 0,
+   "operations": {
+    "search": {
+     "ok": 3988,
+     "p50_ms": 4.5,
+     "p95_ms": 10.0,
+     "p99_ms": 21.1,
+     "max_ms": 37.6,
+     "errors": {}
+    },
+    "text": {
+     "ok": 1963,
+     "p50_ms": 1.4,
+     "p95_ms": 1.9,
+     "p99_ms": 2.2,
+     "max_ms": 7.2,
+     "errors": {}
+    },
+    "citation": {
+     "ok": 1458,
+     "p50_ms": 1.3,
+     "p95_ms": 1.8,
+     "p99_ms": 2.0,
+     "max_ms": 3.1,
+     "errors": {}
+    },
+    "graph": {
+     "ok": 969,
+     "p50_ms": 4.7,
+     "p95_ms": 16.7,
+     "p99_ms": 21.4,
+     "max_ms": 38.0,
+     "errors": {}
+    },
+    "statutes": {
+     "ok": 952,
+     "p50_ms": 1.6,
+     "p95_ms": 4.1,
+     "p99_ms": 6.1,
+     "max_ms": 17.2,
+     "errors": {}
+    },
+    "sign_in": {
+     "ok": 489,
+     "p50_ms": 49.1,
+     "p95_ms": 67.8,
+     "p99_ms": 83.0,
+     "max_ms": 340.4,
+     "errors": {}
+    }
+   },
+   "memory_mb": {
+    "before_profile_working_set": 591.3,
+    "working_set_max": 653.4,
+    "working_set_mean": 536.8,
+    "private_max": 629.5,
+    "managed_heap_max": 473.6,
+    "samples": 30,
+    "gc_gen2_during": 5,
+    "threads_max": 34
+   }
+  },
+  {
+   "users": 10,
+   "seconds": 60.0,
+   "warmup_s": 10.0,
+   "think_ms": 0,
+   "requests": 30533,
+   "throughput_rps": 508.9,
+   "overall": {
+    "ok": 30533,
+    "p50_ms": 10.4,
+    "p95_ms": 103.5,
+    "p99_ms": 163.1,
+    "max_ms": 515.1
+   },
+   "errors": 0,
+   "error_rate": 0.0,
+   "pool_error_responses": 0,
+   "operations": {
+    "search": {
+     "ok": 12149,
+     "p50_ms": 14.7,
+     "p95_ms": 39.0,
+     "p99_ms": 67.3,
+     "max_ms": 287.2,
+     "errors": {}
+    },
+    "text": {
+     "ok": 6184,
+     "p50_ms": 5.6,
+     "p95_ms": 19.0,
+     "p99_ms": 37.3,
+     "max_ms": 248.4,
+     "errors": {}
+    },
+    "citation": {
+     "ok": 4593,
+     "p50_ms": 5.0,
+     "p95_ms": 17.8,
+     "p99_ms": 33.1,
+     "max_ms": 102.4,
+     "errors": {}
+    },
+    "graph": {
+     "ok": 3110,
+     "p50_ms": 14.7,
+     "p95_ms": 49.9,
+     "p99_ms": 73.3,
+     "max_ms": 134.4,
+     "errors": {}
+    },
+    "statutes": {
+     "ok": 2973,
+     "p50_ms": 6.5,
+     "p95_ms": 22.4,
+     "p99_ms": 45.1,
+     "max_ms": 241.7,
+     "errors": {}
+    },
+    "sign_in": {
+     "ok": 1524,
+     "p50_ms": 128.1,
+     "p95_ms": 221.8,
+     "p99_ms": 300.5,
+     "max_ms": 515.1,
+     "errors": {}
+    }
+   },
+   "memory_mb": {
+    "before_profile_working_set": 509.5,
+    "working_set_max": 654.1,
+    "working_set_mean": 586.8,
+    "private_max": 631.1,
+    "managed_heap_max": 502,
+    "samples": 30,
+    "gc_gen2_during": 7,
+    "threads_max": 35
+   }
+  },
+  {
+   "users": 25,
+   "seconds": 60.0,
+   "warmup_s": 10.0,
+   "think_ms": 0,
+   "requests": 33144,
+   "throughput_rps": 552.1,
+   "overall": {
+    "ok": 33144,
+    "p50_ms": 32.8,
+    "p95_ms": 132.5,
+    "p99_ms": 219.4,
+    "max_ms": 770.2
+   },
+   "errors": 0,
+   "error_rate": 0.0,
+   "pool_error_responses": 0,
+   "operations": {
+    "search": {
+     "ok": 13291,
+     "p50_ms": 41.2,
+     "p95_ms": 98.4,
+     "p99_ms": 136.7,
+     "max_ms": 532.4,
+     "errors": {}
+    },
+    "text": {
+     "ok": 6673,
+     "p50_ms": 22.9,
+     "p95_ms": 62.1,
+     "p99_ms": 95.7,
+     "max_ms": 291.6,
+     "errors": {}
+    },
+    "citation": {
+     "ok": 4919,
+     "p50_ms": 21.7,
+     "p95_ms": 58.2,
+     "p99_ms": 95.4,
+     "max_ms": 466.0,
+     "errors": {}
+    },
+    "graph": {
+     "ok": 3371,
+     "p50_ms": 38.3,
+     "p95_ms": 108.1,
+     "p99_ms": 156.3,
+     "max_ms": 303.9,
+     "errors": {}
+    },
+    "statutes": {
+     "ok": 3238,
+     "p50_ms": 24.1,
+     "p95_ms": 62.7,
+     "p99_ms": 98.5,
+     "max_ms": 464.6,
+     "errors": {}
+    },
+    "sign_in": {
+     "ok": 1652,
+     "p50_ms": 158.2,
+     "p95_ms": 322.7,
+     "p99_ms": 525.6,
+     "max_ms": 770.2,
+     "errors": {}
+    }
+   },
+   "memory_mb": {
+    "before_profile_working_set": 648.5,
+    "working_set_max": 678.6,
+    "working_set_mean": 628.0,
+    "private_max": 654.9,
+    "managed_heap_max": 508,
+    "samples": 30,
+    "gc_gen2_during": 7,
+    "threads_max": 36
+   }
+  }
+ ],
+ "service_log": {
+  "pool_error_lines": 0,
+  "error_or_exception_lines": 0
+ }
+}

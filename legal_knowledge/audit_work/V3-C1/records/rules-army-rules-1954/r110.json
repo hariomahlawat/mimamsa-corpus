@@ -1,0 +1,123 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r110",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "110",
+  "number_as_printed": "110.",
+  "heading": "Swearing of court to try several accused persons.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 117,
+  "text": "(1)\nA summary court-martial may be sworn or affirmed at one time to try any number\nof accused persons then present before it whether those persons are to be tried collectively\nor separately.\n\n(2)\nIn the case of several accused persons to be tried separately, the court, when sworn\nor affirmed, shall proceed with one case postponing the other cases and taking them\nafterwards in succession.\n\n(3)\nWhere several accused persons are tried separately upon charges arising out of the\nsame transaction, the court may, if it considers it to be desirable in the interests of justice,\npostpone consideration of any sentence to be awarded to any one or more such accused\npersons until the trails of all such accused persons have been completed.",
+  "record_source": "compilation",
+  "text_normalised": "(1) A summary court-martial may be sworn or affirmed at one time to try any number of accused persons then present before it whether those persons are to be tried collectively or separately. (2) In the case of several accused persons to be tried separately, the court, when sworn or affirmed, shall proceed with one case postponing the other cases and taking them afterwards in succession. (3) Where several accused persons are tried separately upon charges arising out of the same transaction, the court may, if it considers it to be desirable in the interests of justice, postpone consideration of any sentence to be awarded to any one or more such accused persons until the trails of all such accused persons have been completed.",
+  "clauses": [
+    {
+      "address": "r110(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 190,
+      "source_char_start": 262312,
+      "source_char_end": 262502,
+      "text_normalised": "(1) A summary court-martial may be sworn or affirmed at one time to try any number of accused persons then present before it whether those persons are to be tried collectively or separately.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r110(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 192,
+      "rel_end": 390,
+      "source_char_start": 262504,
+      "source_char_end": 262702,
+      "text_normalised": "(2) In the case of several accused persons to be tried separately, the court, when sworn or affirmed, shall proceed with one case postponing the other cases and taking them afterwards in succession.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r110(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 392,
+      "rel_end": 734,
+      "source_char_start": 262704,
+      "source_char_end": 263046,
+      "text_normalised": "(3) Where several accused persons are tried separately upon charges arising out of the same transaction, the court may, if it considers it to be desirable in the interests of justice, postpone consideration of any sentence to be awarded to any one or more such accused persons until the trails of all such accused persons have been completed.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 150,
+  "page_end": 150,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": null,
+      "text": "See notes to AR 89 which apply mutatis mutandis to this rule.",
+      "page": 150,
+      "caption_printed": true,
+      "source_char_start": 263054,
+      "source_char_end": 263115,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 3 – SUMMARY COURTS-MARTIAL",
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 262312,
+    "text_char_end": 263046,
+    "unit_char_start": 262256,
+    "unit_char_end": 263115,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

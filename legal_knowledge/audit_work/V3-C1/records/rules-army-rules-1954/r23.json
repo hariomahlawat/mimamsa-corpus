@@ -1,0 +1,302 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r23",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "23",
+  "number_as_printed": "23.",
+  "heading": "Procedure for taking down the summary of evidence.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 28,
+  "text": "(1)\nWhere the case is adjourned for the purpose of having the evidence reduced to\nwriting, at the adjourned hearing evidence of the witnesses who were present and gave\nevidence before the commanding officer, whether against or for the accused, and of any\nother person whose evidence appears to be relevant, shall be taken down in writing in the\npresence and hearing of the accused before the commanding officer or such officer as he\ndirects.\n\n(2)\nThe accused may put in cross-examination such question as he thinks fit to any\nwitness, and the questions together with the answers thereto shall be added to the evidence\nrecorded.\n\n(3)\nThe evidence of each witness after it has been recorded as provided in the rule\nwhen taken down, shall be read over to him, and shall be signed by him, or if he cannot\nwrite his name shall be attested by the mark and witnessed as a token of the correctness of\nthe evidence recorded.  After all the evidence against the accused has been recorded, the\naccused will be asked; “Do you wish to make any statement?  You are obliged to say\nanything unless you wish to do so, but whatever you say will be taken down in writing and\nmay be given in evidence”.  Any statement thereupon made by the accused shall be taken\ndown and read over to him, but he will not be cross-examined upon it.  The accused may\nthen call his witnesses, including if he so desires, any witnesses as to character.\n\n(4)\nThe evidence of the witnesses and the statement (if any) of the accused shall be\nrecorded in the English language.  If the witness or accused, as the case may be, does not\nunderstand the English language, the evidence or statement, as recorded, shall be\ninterpreted to him in a language which he understands.\n\n(5)\nIf a person cannot be compelled to attend as a witness, or if owing to the exigencies\nof service or any other grounds (including the expense and loss of time involved), the\n\n[[page 42]]\nattendance of any witness cannot in the opinion of the officer taking the summary (to be\ncertified by him in writing, be readily procured, a written statement of his evidence\npurporting to be signed by him may be read to the accused and included in the summary of\nevidence.\n\n(6)\nAny witness who is not subject to military law may be summoned to attend by order\nunder the hand of the commanding officer of the accused.  The summons shall be in the\nform provided in Appendix III.",
+  "record_source": "compilation",
+  "text_normalised": "(1) Where the case is adjourned for the purpose of having the evidence reduced to writing, at the adjourned hearing evidence of the witnesses who were present and gave evidence before the commanding officer, whether against or for the accused, and of any other person whose evidence appears to be relevant, shall be taken down in writing in the presence and hearing of the accused before the commanding officer or such officer as he directs. (2) The accused may put in cross-examination such question as he thinks fit to any witness, and the questions together with the answers thereto shall be added to the evidence recorded. (3) The evidence of each witness after it has been recorded as provided in the rule when taken down, shall be read over to him, and shall be signed by him, or if he cannot write his name shall be attested by the mark and witnessed as a token of the correctness of the evidence recorded. After all the evidence against the accused has been recorded, the accused will be asked; “Do you wish to make any statement? You are obliged to say anything unless you wish to do so, but whatever you say will be taken down in writing and may be given in evidence”. Any statement thereupon made by the accused shall be taken down and read over to him, but he will not be cross-examined upon it. The accused may then call his witnesses, including if he so desires, any witnesses as to character. (4) The evidence of the witnesses and the statement (if any) of the accused shall be recorded in the English language. If the witness or accused, as the case may be, does not understand the English language, the evidence or statement, as recorded, shall be interpreted to him in a language which he understands. (5) If a person cannot be compelled to attend as a witness, or if owing to the exigencies of service or any other grounds (including the expense and loss of time involved), the attendance of any witness cannot in the opinion of the officer taking the summary (to be certified by him in writing, be readily procured, a written statement of his evidence purporting to be signed by him may be read to the accused and included in the summary of evidence. (6) Any witness who is not subject to military law may be summoned to attend by order under the hand of the commanding officer of the accused. The summons shall be in the form provided in Appendix III.",
+  "clauses": [
+    {
+      "address": "r23(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 441,
+      "source_char_start": 58491,
+      "source_char_end": 58932,
+      "text_normalised": "(1) Where the case is adjourned for the purpose of having the evidence reduced to writing, at the adjourned hearing evidence of the witnesses who were present and gave evidence before the commanding officer, whether against or for the accused, and of any other person whose evidence appears to be relevant, shall be taken down in writing in the presence and hearing of the accused before the commanding officer or such officer as he directs.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r23(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 443,
+      "rel_end": 627,
+      "source_char_start": 58934,
+      "source_char_end": 59118,
+      "text_normalised": "(2) The accused may put in cross-examination such question as he thinks fit to any witness, and the questions together with the answers thereto shall be added to the evidence recorded.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r23(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 629,
+      "rel_end": 1413,
+      "source_char_start": 59120,
+      "source_char_end": 59904,
+      "text_normalised": "(3) The evidence of each witness after it has been recorded as provided in the rule when taken down, shall be read over to him, and shall be signed by him, or if he cannot write his name shall be attested by the mark and witnessed as a token of the correctness of the evidence recorded. After all the evidence against the accused has been recorded, the accused will be asked; “Do you wish to make any statement? You are obliged to say anything unless you wish to do so, but whatever you say will be taken down in writing and may be given in evidence”. Any statement thereupon made by the accused shall be taken down and read over to him, but he will not be cross-examined upon it. The accused may then call his witnesses, including if he so desires, any witnesses as to character.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r23(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 1415,
+      "rel_end": 1727,
+      "source_char_start": 59906,
+      "source_char_end": 60218,
+      "text_normalised": "(4) The evidence of the witnesses and the statement (if any) of the accused shall be recorded in the English language. If the witness or accused, as the case may be, does not understand the English language, the evidence or statement, as recorded, shall be interpreted to him in a language which he understands.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r23(5)",
+      "kind": "subrule",
+      "label_as_printed": "(5)",
+      "level": 1,
+      "rel_start": 1729,
+      "rel_end": 2192,
+      "source_char_start": 60220,
+      "source_char_end": 60683,
+      "text_normalised": "(5) If a person cannot be compelled to attend as a witness, or if owing to the exigencies of service or any other grounds (including the expense and loss of time involved), the attendance of any witness cannot in the opinion of the officer taking the summary (to be certified by him in writing, be readily procured, a written statement of his evidence purporting to be signed by him may be read to the accused and included in the summary of evidence.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r23(6)",
+      "kind": "subrule",
+      "label_as_printed": "(6)",
+      "level": 1,
+      "rel_start": 2194,
+      "rel_end": 2396,
+      "source_char_start": 60685,
+      "source_char_end": 60887,
+      "text_normalised": "(6) Any witness who is not subject to military law may be summoned to attend by order under the hand of the commanding officer of the accused. The summons shall be in the form provided in Appendix III.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 41,
+  "page_end": 44,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "The adjourned hearing for the purpose of reducing the evidence to writing should if\npossible be held on the same day as the investigation.  The CO may direct another officer to\ntake down the evidence, but an officer who has given material evidence at the investigation\nmust not be appointed for this purpose.  He should be an officer of some experience and\nwith a good knowledge of the vernacular.  The adjutant or the accused’s squadron or\ncompany commander, should usually be detailed (see note to AR 43).  The record of\nevidence under this rule is called ‘the summary of evidence’.  The summary of evidence can\nbe ordered only by the CO of the accused.  See AR 23 (3)(c).  When it is recorded under the\norders of an officer other than the accused’s CO, summary disposal of a charge under AA. ss.\n83, 84 or 85 or the trial of the offender by GCM or DCM, on the basis of such a summary of\nevidence may render the proceedings invalid.",
+      "page": 42,
+      "caption_printed": true,
+      "source_char_start": 60899,
+      "source_char_end": 61833,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "Summary of evidence cannot be taken on oath or affirmation.",
+      "page": 42,
+      "caption_printed": true,
+      "source_char_start": 61838,
+      "source_char_end": 61897,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "The accused cannot claim to be represented by counsel at the taking of summary of\nevidence.",
+      "page": 42,
+      "caption_printed": true,
+      "source_char_start": 61902,
+      "source_char_end": 61993,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "The evidence (so far as it is relevant and admissible) of every witness who gave\nevidence before the CO must be taken down unless good reason renders if not reasonably\npracticable to call him.  The evidence of witnesses who did not appear before the CO may\nalso be taken for either prosecution or defence, so long as it appears to be relevant.  In\nreducing the evidence to writing immaterial statements may be omitted and all hearsay and\nirrelevant matter should be excluded.",
+      "page": 42,
+      "caption_printed": true,
+      "source_char_start": 61998,
+      "source_char_end": 62473,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "The accused must be allowed to put reasonable question to a witness, and especially\nto put questions respecting any variance between the evidence taken down and that given\nbefore the CO.  If the accused declines to cross-examination any witness the fact should\naccordingly be stated.",
+      "page": 43,
+      "caption_printed": true,
+      "source_char_start": 62490,
+      "source_char_end": 62773,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "6",
+      "text": "The formal caution provided for in sub-rule (3) must be given as soon as the\nevidence for the prosecution is closed.  If it is necessary to take additional summary, the\naccused must again be formally cautioned before he makes any further statement.  The fact\nthat he was duly cautioned should be recorded in the summary.  It is advisable to have an\nindependent witness present when the accused is cautioned and when he makes the\nstatement.  Such independent witness apart from the officer recording the summary, would\nalso be competent to prove the statement of the accused at the trial subsequently if\nnecessary.",
+      "page": 43,
+      "caption_printed": true,
+      "source_char_start": 62778,
+      "source_char_end": 63391,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "7",
+      "text": "The statement of an accused person can only be given in evidence at the trial if it is\nvoluntary.  If it was made voluntarily, the mere fact that the caution was not given will not\nprevent it being used as evidence, but in no case must he be authoritatively called on to\naccount for his proceedings, or required to make any statement, or cross-questions will not\nbe admissible in evidence against him.",
+      "page": 43,
+      "caption_printed": true,
+      "source_char_start": 63396,
+      "source_char_end": 63797,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "8",
+      "text": "The accused may call witnesses on his behalf, and their evidence will be taken down\nand included in the summary; but he is not bound to call a witness because such witness\ngave evidence before the CO.",
+      "page": 43,
+      "caption_printed": true,
+      "source_char_start": 63802,
+      "source_char_end": 64002,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "9",
+      "text": "The certificate referred to in sub-rule (5) can conveniently be written below the\nsignature of the absent witness on his written statement or abstract of evidence.",
+      "page": 43,
+      "caption_printed": true,
+      "source_char_start": 64007,
+      "source_char_end": 64170,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "10",
+      "text": "In many cases, the provisions of sub-rule (5) will effect a saving of time and expense,\ne.g., where a civilian witness is required to prove some fact not really in dispute.  Such\nwitness must, however, attend in person at the trial.",
+      "page": 43,
+      "caption_printed": true,
+      "source_char_start": 64176,
+      "source_char_end": 64408,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "11",
+      "text": "If it is found necessary to call at the trial some witness for the prosecution whose\nevidence is not included in the summary, an abstract of the evidence to be given by him\nshould be supplied to the accused as early as possible.  See AR 135 and notes thereto.",
+      "page": 43,
+      "caption_printed": true,
+      "source_char_start": 64414,
+      "source_char_end": 64673,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "12",
+      "text": "For the issue of summons see AA.s. 135.  For form of summons see Appendix III Part\nIII.",
+      "page": 44,
+      "caption_printed": true,
+      "source_char_start": 64691,
+      "source_char_end": 64778,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "13",
+      "text": "For power to dispense with sub-rules (1) to (5) see AR 36.",
+      "page": 44,
+      "caption_printed": true,
+      "source_char_start": 64784,
+      "source_char_end": 64842,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "14",
+      "text": "For memoranda for the guidance of officers taking down a summary of evidence,\nsee pages 436 to 439.",
+      "page": 44,
+      "caption_printed": true,
+      "source_char_start": 64848,
+      "source_char_end": 64947,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION I – INVESTIGATION OF CHARGES AND REMAND FOR TRIAL",
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 58491,
+    "text_char_end": 60887,
+    "unit_char_start": 58435,
+    "unit_char_end": 64947,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

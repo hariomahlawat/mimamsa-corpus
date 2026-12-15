@@ -1,0 +1,123 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r170a",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "170A",
+  "number_as_printed": "170A.",
+  "heading": "Death Warrant.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 179,
+  "text": "(1)\nThe officer commanding the army, army corps or division or an officer commanding\nforces in the field shall nominate a provost marshal or other officer not below the rank of\nLieutenant Colonel who shall be responsible for the due execution of the sentence of death\npassed under the Act, and shall issue to such officer the death warrant in the relevant form\ncontained in Appendix V.\n\n(2)\nThe officer specified in sub-rule (1) shall not issue the death warrant until he is\nsatisfied that having regard to the provisions of rule 170, the sentence of death may be\ncarried into effect.\n\n(3)\nNo sentence of death passed under the Act shall be carried into effect until the\ndeath warrant has been received by the provost marshal or other officer nominated under\nsub-rule (1).\n\n(4)\nIf the authority specified in sub-rule (1) is of the opinion that the sentence of death\nbe carried out in a civil prison, he shall forward a warrant in one of the forms in Appendix V\ntogether with an order of the confirming authority certifying the confirmation of the\nsentence, to the civil prison for the execution of the sentence.",
+  "record_source": "compilation",
+  "text_normalised": "(1) The officer commanding the army, army corps or division or an officer commanding forces in the field shall nominate a provost marshal or other officer not below the rank of Lieutenant Colonel who shall be responsible for the due execution of the sentence of death passed under the Act, and shall issue to such officer the death warrant in the relevant form contained in Appendix V. (2) The officer specified in sub-rule (1) shall not issue the death warrant until he is satisfied that having regard to the provisions of rule 170, the sentence of death may be carried into effect. (3) No sentence of death passed under the Act shall be carried into effect until the death warrant has been received by the provost marshal or other officer nominated under sub-rule (1). (4) If the authority specified in sub-rule (1) is of the opinion that the sentence of death be carried out in a civil prison, he shall forward a warrant in one of the forms in Appendix V together with an order of the confirming authority certifying the confirmation of the sentence, to the civil prison for the execution of the sentence.",
+  "clauses": [
+    {
+      "address": "r170a(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 385,
+      "source_char_start": 340077,
+      "source_char_end": 340462,
+      "text_normalised": "(1) The officer commanding the army, army corps or division or an officer commanding forces in the field shall nominate a provost marshal or other officer not below the rank of Lieutenant Colonel who shall be responsible for the due execution of the sentence of death passed under the Act, and shall issue to such officer the death warrant in the relevant form contained in Appendix V.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r170a(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 387,
+      "rel_end": 584,
+      "source_char_start": 340464,
+      "source_char_end": 340661,
+      "text_normalised": "(2) The officer specified in sub-rule (1) shall not issue the death warrant until he is satisfied that having regard to the provisions of rule 170, the sentence of death may be carried into effect.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r170a(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 586,
+      "rel_end": 772,
+      "source_char_start": 340663,
+      "source_char_end": 340849,
+      "text_normalised": "(3) No sentence of death passed under the Act shall be carried into effect until the death warrant has been received by the provost marshal or other officer nominated under sub-rule (1).",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r170a(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 774,
+      "rel_end": 1111,
+      "source_char_start": 340851,
+      "source_char_end": 341188,
+      "text_normalised": "(4) If the authority specified in sub-rule (1) is of the opinion that the sentence of death be carried out in a civil prison, he shall forward a warrant in one of the forms in Appendix V together with an order of the confirming authority certifying the confirmation of the sentence, to the civil prison for the execution of the sentence.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 191,
+  "page_end": 192,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 6 – EXECUTION OF SENTENCES",
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 340077,
+    "text_char_end": 341188,
+    "unit_char_start": 340042,
+    "unit_char_end": 341188,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

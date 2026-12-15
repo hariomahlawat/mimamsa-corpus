@@ -1,0 +1,65 @@
+{
+ "base_bundle": null,
+ "build_record": {
+  "budget": {
+   "applied": {
+    "io_priority_set_status": 0,
+    "job": {
+     "assigned": true,
+     "cpu_rate_hard_cap_percent": 16.66,
+     "error": null,
+     "job_memory_limit_bytes": 4294967296,
+     "priority_class": "BELOW_NORMAL",
+     "set_cpu_rate": true,
+     "set_limits": true
+    },
+    "platform": "windows",
+    "process_io_priority": "LOW",
+    "process_priority_class": "BELOW_NORMAL"
+   },
+   "cpu_priority": "BELOW_NORMAL",
+   "disk_bytes": 34359738368,
+   "io_priority": "LOW",
+   "measured_now": {
+    "free_disk_bytes": 234655330304,
+    "logical_cpus": 12,
+    "memory_bytes": 16929980416
+   },
+   "memory_bytes": 4294967296,
+   "shared_host": true,
+   "workers": 2
+  },
+  "chain_valid": null,
+  "final_stage_manifest_sha256": null,
+  "resources_observed": {
+   "build_root_bytes": 5903,
+   "cpu_seconds": 37.0,
+   "peak_working_set_bytes": 204894208
+  },
+  "stage_timings": null,
+  "stages_ran": null,
+  "stages_reused": null
+ },
+ "ended_at": "2026-12-07T20:07:20+00:00",
+ "exit_code": 2,
+ "from_stage": null,
+ "git_commit": "84298ba1d3c4531d4631a9cf0a62810064226d9d",
+ "level": "FULL-CORPUS (development build; not acceptance)",
+ "name": "mkr2c-full",
+ "outcome": null,
+ "peak_disk_bytes": {
+  "build_tree": 343364988,
+  "hf_cache": 2272804946
+ },
+ "peak_process_tree_rss_bytes": 561750016,
+ "places": {
+  "hf_cache": "<BUILD>/cache",
+  "log": "<BUILD>/corrected/mkr2c-full.log",
+  "out_root": "<BUILD>/corrected"
+ },
+ "python": "3.13.14",
+ "record_kind": "c16_mkr1_build_run",
+ "spec": "app/kbuild/specs/mkr2c-78d21136.spec.json",
+ "started_at": "2026-12-07T20:03:14+00:00",
+ "wall_seconds": 245.2
+}

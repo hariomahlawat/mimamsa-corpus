@@ -1,0 +1,220 @@
+{
+ "note": "Aggregates only. Heading and note detection is by layout pattern and is approximate; compare with provision_index.csv.",
+ "pages": 339,
+ "parts": {
+  "ACT": {
+   "provision_headings_detected": 175,
+   "distinct_numbers": 175,
+   "provisions_with_notes": 133,
+   "numbered_notes": 778,
+   "max_notes_on_one_provision": 25,
+   "outgoing_note_cross_references": 55,
+   "lines_with_feature": {
+    "amendment_footnote": 31,
+    "ipc_ref": 48,
+    "regs_army_para": 41,
+    "form": 8,
+    "proof_requirement": 47,
+    "crpc_ref": 11,
+    "charge_framing": 34,
+    "evidence_act_ref": 15,
+    "illustration_or_specimen": 44
+   },
+   "provisions_with_feature": {
+    "amendment_footnote": 19,
+    "ipc_ref": 30,
+    "regs_army_para": 25,
+    "form": 4,
+    "proof_requirement": 21,
+    "crpc_ref": 9,
+    "charge_framing": 20,
+    "evidence_act_ref": 12,
+    "illustration_or_specimen": 30
+   },
+   "most_annotated": [
+    {
+     "num": "52",
+     "page": 42,
+     "notes": 25
+    },
+    {
+     "num": "91",
+     "page": 73,
+     "notes": 25
+    },
+    {
+     "num": "3",
+     "page": 2,
+     "notes": 22
+    },
+    {
+     "num": "71",
+     "page": 58,
+     "notes": 22
+    },
+    {
+     "num": "90",
+     "page": 70,
+     "notes": 22
+    },
+    {
+     "num": "34",
+     "page": 19,
+     "notes": 21
+    },
+    {
+     "num": "38",
+     "page": 26,
+     "notes": 20
+    },
+    {
+     "num": "45",
+     "page": 38,
+     "notes": 20
+    },
+    {
+     "num": "39",
+     "page": 28,
+     "notes": 18
+    },
+    {
+     "num": "40",
+     "page": 31,
+     "notes": 18
+    },
+    {
+     "num": "79",
+     "page": 63,
+     "notes": 16
+    },
+    {
+     "num": "142",
+     "page": 99,
+     "notes": 16
+    },
+    {
+     "num": "19",
+     "page": 11,
+     "notes": 14
+    },
+    {
+     "num": "106",
+     "page": 81,
+     "notes": 13
+    },
+    {
+     "num": "2",
+     "page": 1,
+     "notes": 12
+    }
+   ]
+  },
+  "RULES": {
+   "provision_headings_detected": 165,
+   "distinct_numbers": 165,
+   "provisions_with_notes": 98,
+   "numbered_notes": 507,
+   "max_notes_on_one_provision": 16,
+   "outgoing_note_cross_references": 17,
+   "lines_with_feature": {
+    "form": 45,
+    "regs_army_para": 11,
+    "proof_requirement": 52,
+    "illustration_or_specimen": 57,
+    "amendment_footnote": 49,
+    "charge_framing": 36,
+    "crpc_ref": 6,
+    "ipc_ref": 16,
+    "evidence_act_ref": 1
+   },
+   "provisions_with_feature": {
+    "form": 5,
+    "regs_army_para": 6,
+    "proof_requirement": 24,
+    "illustration_or_specimen": 27,
+    "amendment_footnote": 32,
+    "charge_framing": 17,
+    "crpc_ref": 1,
+    "ipc_ref": 2,
+    "evidence_act_ref": 1
+   },
+   "most_annotated": [
+    {
+     "num": "24",
+     "page": 153,
+     "notes": 16
+    },
+    {
+     "num": "30",
+     "page": 156,
+     "notes": 15
+    },
+    {
+     "num": "43",
+     "page": 166,
+     "notes": 15
+    },
+    {
+     "num": "150",
+     "page": 212,
+     "notes": 15
+    },
+    {
+     "num": "35",
+     "page": 160,
+     "notes": 14
+    },
+    {
+     "num": "13",
+     "page": 136,
+     "notes": 13
+    },
+    {
+     "num": "21",
+     "page": 149,
+     "notes": 13
+    },
+    {
+     "num": "23",
+     "page": 151,
+     "notes": 13
+    },
+    {
+     "num": "68",
+     "page": 183,
+     "notes": 13
+    },
+    {
+     "num": "37",
+     "page": 162,
+     "notes": 12
+    },
+    {
+     "num": "54",
+     "page": 173,
+     "notes": 12
+    },
+    {
+     "num": "79",
+     "page": 187,
+     "notes": 11
+    },
+    {
+     "num": "41",
+     "page": 165,
+     "notes": 10
+    },
+    {
+     "num": "56",
+     "page": 175,
+     "notes": 10
+    },
+    {
+     "num": "64",
+     "page": 181,
+     "notes": 10
+    }
+   ]
+  }
+ }
+}

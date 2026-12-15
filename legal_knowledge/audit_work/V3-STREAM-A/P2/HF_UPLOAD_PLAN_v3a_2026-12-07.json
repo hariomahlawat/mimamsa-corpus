@@ -1,0 +1,45 @@
+{
+ "record_kind": "v3_streamA_hf_upload_plan",
+ "repo": "hariomahlawat/mimamsa-corpus",
+ "repo_type": "dataset",
+ "branch": "stream-a-mkr2",
+ "parent_revision": "7575e44c72246ec82e89e19a29999d2ab53d650c",
+ "batch_id": "v3a_2026-12-07",
+ "corpus_generation_id": "CG-20261206-streama-c14-e4732b81",
+ "generation_dir": "legal_knowledge/producer_generations/CG-20261206-streama-c14-e4732b81/",
+ "generation_manifest_sha256": "0591ee5b58fb2b4bbb93c3f37b0866f3fd6772e3a6ad3d3f8b983328ffc7806e",
+ "restricted_register_sha256": "fc7ea07e62e7e41f348639973f19187540593e7b3237933758f64e865b95b2b6",
+ "files": 16894,
+ "bytes": 438038223,
+ "by_area": {
+  "generation": {
+   "files": 14934,
+   "bytes": 55191836
+  },
+  "manifest_additions": {
+   "files": 3,
+   "bytes": 711205
+  },
+  "meta": {
+   "files": 1071,
+   "bytes": 2739692
+  },
+  "raw": {
+   "files": 443,
+   "bytes": 374750499
+  },
+  "text": {
+   "files": 443,
+   "bytes": 4644991
+  }
+ },
+ "v1_records": {
+  "route_b": 1069,
+  "route_a": 88
+ },
+ "metadata_record_updates": 628,
+ "unchanged_paths_not_resent": 1514,
+ "updates_sha256": "1c1c038f9e6640efcc35b48e844da68b542e895cea3993641c4c517e9aa78c25",
+ "problems": [],
+ "manifest_sha256": "6472fe1341b9ee01038cd45d0edbba204b536eb8fe8e8a22ba98a5c4aa22dd00"
+}

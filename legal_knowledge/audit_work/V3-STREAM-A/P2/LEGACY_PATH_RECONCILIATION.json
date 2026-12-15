@@ -1,0 +1,28 @@
+{
+ "record_kind": "v3_streamA_legacy_path_reconciliation",
+ "repo": "hariomahlawat/mimamsa-corpus",
+ "revision": "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9",
+ "population_rule": "data/raw/* paths at the pinned revision stored as git blobs (no LFS sha256)",
+ "paths": 1650,
+ "by_area": {
+  "data/raw/hc": 1608,
+  "data/raw/indiacode": 36,
+  "data/raw/sci": 6
+ },
+ "verdicts": {
+  "BYTE_VERIFIED": 1650
+ },
+ "byte_sources": {
+  "LOCAL_CAS": 1617,
+  "PINNED_DOWNLOAD": 33
+ },
+ "in_raw_manifest": 1644,
+ "raw_manifest_disagrees": 0,
+ "in_binary_register": 1617,
+ "binary_register_outcomes": {
+  "MKR1_SERVED": 1612,
+  "null": 33,
+  "MKR1_EXCLUDED_SOURCE_DEFECT": 5
+ },
+ "register_sha256": "cbfb3f5d0a101ce70970f925ddba1f3ac068585177991dae0cce3b4c32437f5a"
+}

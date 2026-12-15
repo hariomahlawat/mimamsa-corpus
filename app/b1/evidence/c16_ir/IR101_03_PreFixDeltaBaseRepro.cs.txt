@@ -1,0 +1,30 @@
+// Pre-fix reproduction of the C16-IR101-03 fail-open delta-base classification (API present at a6dba5e1 only).
+using Mimamsa.Core.Activation;
+using Mimamsa.Tests.Activation;
+
+namespace Mimamsa.Tests;
+
+public class PreFixDeltaBaseRepro
+{
+    [Theory]
+    [InlineData("{\"release_id\": \"R5\", \"delta\": {\"base_release_id\": \"R1\"")]
+    [InlineData("{\"release_id\": \"R5\", \"delta\": \"R1\"}")]
+    [InlineData("{\"release_id\": \"R5\", \"delta\": {\"base_release_id\": 1}}")]
+    [InlineData("[\"not an object\"]")]
+    public void IR101_03_prune_removes_the_base_of_a_staged_delta_whose_record_is_malformed(string record)
+    {
+        using var fx = FixtureSite.Simple("pre-ir101-03", "R1", "R2", "R3", "R4", "R5");
+        var p = new ActivationParticipant(new SiteInspector(fx.Layout, fx.NewReader()));
+        p.LoadHead();
+        using var eng = new ActivationEngine(new ActivationEngineOptions
+        {
+            Site = fx.Layout, WriterId = "pre-ir101-03", Database = fx.Db, Exclusions = fx.NewReader(), Participant = new DirectParticipantLink(p),
+            Disk = new FixedDiskProbe(1L << 40), KeepPrevious = 1, Production = false,
+        });
+        eng.AcquireLock();
+        eng.Transition("KNOWLEDGE", "R2"); eng.Transition("KNOWLEDGE", "R3"); eng.Transition("KNOWLEDGE", "R4");
+        File.WriteAllText(Path.Combine(fx.Layout.GenerationsDir, "R5", "generation.json"), record);   // R5: a staged delta on R1, record damaged
+        var removed = eng.Prune();
+        Assert.True(!removed.Contains("R1"), "prune removed R1, the base of the staged delta R5 (removed: " + string.Join(",", removed) + ")");
+    }
+}

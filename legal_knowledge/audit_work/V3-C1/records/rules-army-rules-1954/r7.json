@@ -1,0 +1,145 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r7",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "7",
+  "number_as_printed": "7.",
+  "heading": "Enrolling officer.",
+  "chapter": {
+    "number": "II",
+    "title": "ENROLMENT AND ATTESTATION"
+  },
+  "order": 7,
+  "text": "The following persons shall be the “enrolling officers” for the purpose of\nsection 13, namely :-\n\n(a)\nall recruiting and assistant recruiting officers including officers of the Indian Navy or\nof the Air Force, who may be appointed as such,\n\n(b)\nthe officer commanding a regiment, battalion or training or regimental centre, and\n\n(c)\nany extra assistant recruiting officer or other person who may be appointed as an\n“enrolling officer’ by the Adjutant General.",
+  "record_source": "compilation",
+  "text_normalised": "The following persons shall be the “enrolling officers” for the purpose of section 13, namely :- (a) all recruiting and assistant recruiting officers including officers of the Indian Navy or of the Air Force, who may be appointed as such, (b) the officer commanding a regiment, battalion or training or regimental centre, and (c) any extra assistant recruiting officer or other person who may be appointed as an “enrolling officer’ by the Adjutant General.",
+  "clauses": [
+    {
+      "address": "r7(a)",
+      "kind": "clause",
+      "label_as_printed": "(a)",
+      "level": 2,
+      "rel_start": 98,
+      "rel_end": 239,
+      "source_char_start": 4014,
+      "source_char_end": 4155,
+      "text_normalised": "(a) all recruiting and assistant recruiting officers including officers of the Indian Navy or of the Air Force, who may be appointed as such,",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r7(b)",
+      "kind": "clause",
+      "label_as_printed": "(b)",
+      "level": 2,
+      "rel_start": 241,
+      "rel_end": 327,
+      "source_char_start": 4157,
+      "source_char_end": 4243,
+      "text_normalised": "(b) the officer commanding a regiment, battalion or training or regimental centre, and",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r7(c)",
+      "kind": "clause",
+      "label_as_printed": "(c)",
+      "level": 2,
+      "rel_start": 329,
+      "rel_end": 459,
+      "source_char_start": 4245,
+      "source_char_end": 4375,
+      "text_normalised": "(c) any extra assistant recruiting officer or other person who may be appointed as an “enrolling officer’ by the Adjutant General.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 3,
+  "page_end": 4,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "For forms of enrolment see Appendix I.  Enrolling officer must himself sign the form.",
+      "page": 4,
+      "caption_printed": true,
+      "source_char_start": 4398,
+      "source_char_end": 4483,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "For “Corps” se AA. S. 3(i) and AR 187(1).  Every person enrolled under the AA must\nbelong to some corps or department from which he can ordinarily be transferred in\naccordance with the conditions of his enrolment (if they provide for such transfer) or with\nhis own consent; but see AR 10 and notes thereto.  He can be transferred with or without his\nconsent from one portion of his corps or department to another.",
+      "page": 4,
+      "caption_printed": true,
+      "source_char_start": 4488,
+      "source_char_end": 4901,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "Direct enrolment into the reserve of a corps can be effected either by the officer\ncommanding the reserve centre or by the ordinary enrolling officers of the corps of which\nthe reserve forms part.",
+      "page": 4,
+      "caption_printed": true,
+      "source_char_start": 4906,
+      "source_char_end": 5102,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": null,
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 3916,
+    "text_char_end": 4375,
+    "unit_char_start": 3893,
+    "unit_char_end": 5102,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

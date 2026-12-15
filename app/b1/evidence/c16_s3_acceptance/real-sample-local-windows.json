@@ -1,0 +1,1307 @@
+{
+ "acceptance_level": "REAL-SAMPLE: the real 290-document kbuild build (development-signed, S3-A), local host only; not full-corpus",
+ "journey": {
+  "acceptance_level": "REAL-SAMPLE: real 290-document build (development-signed, S3-A); local host only; not full-corpus",
+  "baseline_subjects": {
+   "domains": 6,
+   "identifier_chip_names_statute_before": true,
+   "node_a": true,
+   "node_s": true,
+   "path_from": true,
+   "section": "1",
+   "speller_probe_copy_hash": null,
+   "speller_probe_doc_id": null
+  },
+  "checks": {
+   "acc_baseline_search_probe_hits_an_excluded_copy real": {
+    "detail": "army act",
+    "ok": true
+   },
+   "acc_baseline_studio_citations_available real": true,
+   "acc_baseline_studio_document_saved real": {
+    "detail": "200",
+    "ok": true
+   },
+   "acc_baseline_subjects_served real": true,
+   "acc_surface real FALLBACK content-free": {
+    "detail": "200 SPA shell carries no document content",
+    "ok": true
+   },
+   "acc_surface real GET /api/admin/accounts content-free": {
+    "detail": "200 served without either excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/admin/audit E1+E2": {
+    "detail": "200 audit rows naming an excluded copy lose object and detail",
+    "ok": true
+   },
+   "acc_surface real GET /api/admin/overview E1+E2": {
+    "detail": "200 served without either excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/admin/overview E1+E2 counts": {
+    "detail": "200 290 -> 288",
+    "ok": true
+   },
+   "acc_surface real GET /api/admin/overview non-admin": {
+    "detail": "403 a User is refused (admin-only)",
+    "ok": true
+   },
+   "acc_surface real GET /api/admin/withdraw-scope E1": {
+    "detail": "404 withheld (404, content-free)",
+    "ok": true
+   },
+   "acc_surface real GET /api/admin/withdraw-scope E2": {
+    "detail": "404 withheld (404, content-free)",
+    "ok": true
+   },
+   "acc_surface real GET /api/admin/withdraw-scope control": {
+    "detail": "200 control served, names no excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/cite E1": {
+    "detail": "404 withheld (404, content-free)",
+    "ok": true
+   },
+   "acc_surface real GET /api/cite E2": {
+    "detail": "404 withheld (404, content-free)",
+    "ok": true
+   },
+   "acc_surface real GET /api/cite control": {
+    "detail": "200 control served, names no excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/commander/domains E1+E2": {
+    "detail": "200 served without either excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/commander/domains/{id} E1+E2 administrative-action": {
+    "detail": "200 served without either excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/commander/domains/{id} E1+E2 court-of-inquiry": {
+    "detail": "200 served without either excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/commander/domains/{id} E1+E2 disciplinary": {
+    "detail": "200 served without either excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/commander/domains/{id} E1+E2 forms": {
+    "detail": "200 served without either excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/commander/domains/{id} E1+E2 service-pension": {
+    "detail": "200 served without either excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/commander/domains/{id} E1+E2 summary-of-evidence": {
+    "detail": "200 served without either excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/diag/memory content-free": {
+    "detail": "200 diagnostics carry no document content",
+    "ok": true
+   },
+   "acc_surface real GET /api/documents/{docId} E1": {
+    "detail": "404 withheld (404, content-free)",
+    "ok": true
+   },
+   "acc_surface real GET /api/documents/{docId} E2": {
+    "detail": "404 withheld (404, content-free)",
+    "ok": true
+   },
+   "acc_surface real GET /api/documents/{docId} control": {
+    "detail": "200 control served, names no excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/documents/{docId}/citation E1": {
+    "detail": "404 withheld (404, content-free)",
+    "ok": true
+   },
+   "acc_surface real GET /api/documents/{docId}/citation E2": {
+    "detail": "404 withheld (404, content-free)",
+    "ok": true
+   },
+   "acc_surface real GET /api/documents/{docId}/citation control": {
+    "detail": "200 control served, names no excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/documents/{docId}/relations E1": {
+    "detail": "404 withheld (404, content-free)",
+    "ok": true
+   },
+   "acc_surface real GET /api/documents/{docId}/relations E2": {
+    "detail": "404 withheld (404, content-free)",
+    "ok": true
+   },
+   "acc_surface real GET /api/documents/{docId}/relations control": {
+    "detail": "200 control served, names no excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/documents/{docId}/sections E1": {
+    "detail": "404 withheld (404, content-free)",
+    "ok": true
+   },
+   "acc_surface real GET /api/documents/{docId}/sections E2": {
+    "detail": "404 withheld (404, content-free)",
+    "ok": true
+   },
+   "acc_surface real GET /api/documents/{docId}/sections control": {
+    "detail": "200 control served, names no excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/documents/{docId}/text E1": {
+    "detail": "404 withheld (404, content-free)",
+    "ok": true
+   },
+   "acc_surface real GET /api/documents/{docId}/text E2": {
+    "detail": "404 withheld (404, content-free)",
+    "ok": true
+   },
+   "acc_surface real GET /api/documents/{docId}/text control": {
+    "detail": "200 control served, names no excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/graph/node E1": {
+    "detail": "404 withheld (404, content-free)",
+    "ok": true
+   },
+   "acc_surface real GET /api/graph/node E2": {
+    "detail": "404 withheld (404, content-free)",
+    "ok": true
+   },
+   "acc_surface real GET /api/graph/node control": {
+    "detail": "200 control served, names no excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/graph/path E1": {
+    "detail": "200 a path to the excluded node names nothing excluded",
+    "ok": true
+   },
+   "acc_surface real GET /api/graph/path E1 self": {
+    "detail": "200 self path of an excluded node: not found",
+    "ok": true
+   },
+   "acc_surface real GET /api/graph/path E2": {
+    "detail": "200 a path to the excluded node names nothing excluded",
+    "ok": true
+   },
+   "acc_surface real GET /api/graph/path E2 self": {
+    "detail": "200 self path of an excluded node: not found",
+    "ok": true
+   },
+   "acc_surface real GET /api/graph/resolve E1": {
+    "detail": "404 withheld (404, content-free)",
+    "ok": true
+   },
+   "acc_surface real GET /api/graph/resolve E2": {
+    "detail": "404 withheld (404, content-free)",
+    "ok": true
+   },
+   "acc_surface real GET /api/graph/resolve control hc-allahabad-2018-wria-12895-2018-uphc011047492018-1-2018-05-28": {
+    "detail": "200 control served, names no excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/graph/stats E1+E2": {
+    "detail": "200 served without either excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/graph/stats E1+E2 counts": {
+    "detail": "200 nodes 7529 -> 7332",
+    "ok": true
+   },
+   "acc_surface real GET /api/library E1+E2": {
+    "detail": "200 served without either excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/library E1+E2 counts": {
+    "detail": "200 290 -> 288",
+    "ok": true
+   },
+   "acc_surface real GET /api/policy content-free": {
+    "detail": "200 served without either excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/reasoning/assess E1": {
+    "detail": "404 not assessed, content-free",
+    "ok": true
+   },
+   "acc_surface real GET /api/reasoning/assess E2": {
+    "detail": "404 withheld (404, content-free)",
+    "ok": true
+   },
+   "acc_surface real GET /api/reasoning/rule-gate E1+E2": {
+    "detail": "200 served without either excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/search E1+E2 counts": {
+    "detail": "200 totals 222->220 (page of 50: 1 excluded on the page, drop 2); type facets recounted over the survivors",
+    "ok": true
+   },
+   "acc_surface real GET /api/search E1+E2 hits/snippets/facets": {
+    "detail": "200 no excluded copy in hits, snippets, chips or facets",
+    "ok": true
+   },
+   "acc_surface real GET /api/search E2 legal-identifier chips": {
+    "detail": "200 no identifier/alias chip names the excluded instrument",
+    "ok": true
+   },
+   "acc_surface real GET /api/session content-free": {
+    "detail": "200 served without either excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/statutes E1+E2": {
+    "detail": "200 served without either excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/studio/documents E1+E2": {
+    "detail": "200 served without either excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/studio/documents/{id} E1+E2 citations": {
+    "detail": "200 excluded citations in the C15 'source no longer available' form; control available",
+    "ok": true
+   },
+   "acc_surface real GET /api/studio/documents/{id}/export E1+E2 html": {
+    "detail": "200 export carries no excluded source text or id",
+    "ok": true
+   },
+   "acc_surface real GET /api/studio/documents/{id}/export E1+E2 md": {
+    "detail": "200 export carries no excluded source text or id",
+    "ok": true
+   },
+   "acc_surface real GET /api/studio/documents/{id}/versions E1+E2": {
+    "detail": "200 served without either excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/studio/notes E1": {
+    "detail": "200 note reference unavailable, content-free",
+    "ok": true
+   },
+   "acc_surface real GET /api/studio/templates E1+E2": {
+    "detail": "200 served without either excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /api/v2/documents/{docId}/copies/{sha}/range E1": {
+    "detail": "404 withheld before the first byte (404)",
+    "ok": true
+   },
+   "acc_surface real GET /api/v2/documents/{docId}/copies/{sha}/range E2": {
+    "detail": "404 withheld before the first byte (404)",
+    "ok": true
+   },
+   "acc_surface real GET /api/v2/documents/{docId}/copies/{sha}/range control": {
+    "detail": "206 control 206, 100 bytes",
+    "ok": true
+   },
+   "acc_surface real GET /api/v2/documents/{docId}/pdf-meta E1": {
+    "detail": "404 withheld (404, content-free)",
+    "ok": true
+   },
+   "acc_surface real GET /api/v2/documents/{docId}/pdf-meta E2": {
+    "detail": "404 withheld (404, content-free)",
+    "ok": true
+   },
+   "acc_surface real GET /api/v2/documents/{docId}/pdf-meta control": {
+    "detail": "200 control served, names no excluded copy",
+    "ok": true
+   },
+   "acc_surface real GET /health content-free": {
+    "detail": "200 served without either excluded copy",
+    "ok": true
+   },
+   "acc_surface real POST /api/admin/reinstate E1": {
+    "detail": "404 a local reinstatement never overrides the signed exclusion",
+    "ok": true
+   },
+   "acc_surface real POST /api/admin/reinstate E2": {
+    "detail": "404 a local reinstatement never overrides the signed exclusion",
+    "ok": true
+   },
+   "acc_surface real POST /api/admin/unlock content-free": {
+    "detail": "200 content-free",
+    "ok": true
+   },
+   "acc_surface real POST /api/admin/withdraw E1": {
+    "detail": "200 protective action; names only what the Admin asked about",
+    "ok": true
+   },
+   "acc_surface real POST /api/login content-free": {
+    "detail": "200 login succeeded (no document content)",
+    "ok": true
+   },
+   "acc_surface real POST /api/logout content-free": {
+    "detail": "200 content-free",
+    "ok": true
+   },
+   "acc_surface real POST /api/studio/documents E1+E2": {
+    "detail": "201 created, content-free",
+    "ok": true
+   },
+   "acc_surface real POST /api/studio/documents/{id}/append E2": {
+    "detail": "200 a citation of the excluded copy is appended only in the unavailable form",
+    "ok": true
+   },
+   "acc_surface real POST /api/studio/documents/{id}/delete E1+E2": {
+    "detail": "200 deleted, content-free",
+    "ok": true
+   },
+   "acc_surface real POST /api/studio/documents/{id}/save E1+E2": {
+    "detail": "200 saved; excluded citations stay unavailable",
+    "ok": true
+   },
+   "acc_surface real POST /api/studio/notes E2": {
+    "detail": "201 note stored, response content-free",
+    "ok": true
+   },
+   "acc_surface real POST /api/studio/notes/{id}/delete E2": {
+    "detail": "200 deleted, content-free",
+    "ok": true
+   },
+   "acc_surface_inventory_fully_covered real": {
+    "detail": "",
+    "ok": true
+   },
+   "acc_vectors_real_from_verified_pack_zero_passage_embeds": {
+    "detail": "verified; calls 0; passages 37558",
+    "ok": true
+   },
+   "acc_vectors_real_intelligence_release_verified_and_staged": {
+    "detail": "ok=True vectors_for=[R16-real-sample-290-20261128-291c8de3] gen=R16-real-sample-290-20261128-291c8de3 g=R16-real-sample-290-20261128-291c8de3 issues= ev={\"mode\":\"development\",\"purpose\":\"model\",\"key_id\":\"dev-3c6bbaeee940d7d66abbfd8c09dcbf21fca958694ffe331d536eab6a52ec3ed4\",\"key_holder\":\"DEVELOPMENT\",\"release_id\":\"M-acc-ok\",\"model_sha256\":\"2426b25b531b1ef27ee1bad3907f241cb44d8d4eee96953e9d7e74c753e57ded\",\"files\":{\"onnx/model.onnx\":\"2426b25b531b1ef27ee1bad3907f241cb44d8d4eee96953e9d7e74c753e57ded\",\"onnx/sentencepiece.bpe.model\":\"516591197179fc74621ff",
+    "ok": true
+   },
+   "acc_vectors_real_missing_component_gives_no_vectors_for_generation": {
+    "detail": "",
+    "ok": true
+   },
+   "acc_vectors_real_only_the_query_is_embedded": {
+    "detail": "calls 1",
+    "ok": true
+   },
+   "acc_vectors_real_refused serve_missing_pack_after_staging": {
+    "detail": "installed model M-acc-ok: pack missing",
+    "ok": true
+   },
+   "acc_vectors_real_refused serve_tampered_pack_after_staging": {
+    "detail": "installed model M-acc-ok: pack failed its trailer (SHA-256 trailer does not verify)",
+    "ok": true
+   },
+   "acc_vectors_real_refused serve_wrong_dimension": {
+    "detail": "installed model M-acc-ok: model and pack mismatch",
+    "ok": true
+   },
+   "acc_vectors_real_refused serve_wrong_model": {
+    "detail": "no verified vector pack for this generation and model",
+    "ok": true
+   },
+   "acc_vectors_real_refused serve_wrong_passage_context": {
+    "detail": "installed model M-acc-ok: QUERY_EMBEDDING_PARAMS_MISMATCH (passage_context)",
+    "ok": true
+   },
+   "acc_vectors_real_refused serve_wrong_passage_prefix": {
+    "detail": "installed model M-acc-ok: QUERY_EMBEDDING_PARAMS_MISMATCH (passage_prefix)",
+    "ok": true
+   },
+   "acc_vectors_real_refused serve_wrong_pooling": {
+    "detail": "installed model M-acc-ok: QUERY_EMBEDDING_PARAMS_MISMATCH (pooling)",
+    "ok": true
+   },
+   "acc_vectors_real_refused serve_wrong_query_prefix": {
+    "detail": "installed model M-acc-ok: QUERY_EMBEDDING_PARAMS_MISMATCH (query_prefix)",
+    "ok": true
+   },
+   "acc_vectors_real_refused stage_missing_file": {
+    "detail": "MODEL_INVENTORY: files differ from SHA256SUMS (missing or unlisted)",
+    "ok": true
+   },
+   "acc_vectors_real_refused stage_model_self_test_mismatch": {
+    "detail": "MODEL_SELFTEST: the loaded model is not the pinned model or does not embed a probe to a finite unit vector",
+    "ok": true
+   },
+   "acc_vectors_real_refused stage_tampered_signature": {
+    "detail": "MODEL_SIGNATURE: no key trusted for purpose `model` verifies SHA256SUMS (a `release` key never signs models)",
+    "ok": true
+   },
+   "acc_vectors_real_refused stage_tampered_vector_pack": {
+    "detail": "MODEL_INVENTORY: accelerators/vectors/g0/2426b25b531b1ef27ee1bad3907f241cb44d8d4eee96953e9d7e74c753e57ded.mimvec does not hash to SHA256SUMS",
+    "ok": true
+   },
+   "acc_vectors_real_refused stage_wrong_dimension": {
+    "detail": "MODEL_VECTOR_PACK: the vector pack for R16-real-sample-290-20261128-291c8de3 does not verify (REFUSE_RELEASE): VECTOR_SPOT_REEMBED: the installed model is not the pack's model (model and pack mismatch)",
+    "ok": true
+   },
+   "acc_vectors_real_refused stage_wrong_model": {
+    "detail": "",
+    "ok": true
+   },
+   "acc_vectors_real_refused stage_wrong_pooling": {
+    "detail": "MODEL_VECTOR_PACK: vector pack params unreadable",
+    "ok": true
+   },
+   "acc_vectors_real_refused stage_wrong_vectors": {
+    "detail": "MODEL_VECTOR_PACK: the vector pack for R16-real-sample-290-20261128-291c8de3 does not verify (REFUSE_RELEASE): VECTOR_SPOT_REEMBED: a sampled vector differs from a fresh embedding beyond the tolerance (max 5.288E-002)",
+    "ok": true
+   },
+   "acc_vectors_real_restored_pack_verifies_again": true,
+   "real_b01_streaming_import_signature_sums_digests_verified": {
+    "detail": "{\"activated\": true, \"ok\": true, \"refused\": [], \"release_id\": \"R16-real-sample-290-20261128-291c8de3\", \"staged\": false}\r\n",
+    "ok": true
+   },
+   "real_db_setup_hardened_probe_matrix": {
+    "detail": "{\"database\":\"c16s3c_acc446c9df4_real\",\"roles\":[\"c16s3c_acc446c9df4_web\",\"c16s3c_acc446c9df4_backup\",\"c16s3c_acc446c9df4_kr_loader\"],\"probe\":{\"all_ok\":true,\"probes\":[{\"probe\":\"c16s3c_acc446c9df4_web: CREATE on schema public\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_acc446c9df4_web: TEMPORARY on database\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_acc446c9df4_web: CREATE on database\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_acc446c9df4_backup: CREATE on schema public\",\"expected\":false,\"actual\":false,\"ok\":true},{\"probe\":\"c16s3c_acc446c9df4_ba",
+    "ok": true
+   },
+   "real_exclusions_e1_e2_accepted": true,
+   "real_install_layout_with_measured_preflight": {
+    "detail": "{\"record\":{\"format\":\"mimamsa-dev-install-record/1\",\"mode\":\"test\",\"config_sha256\":\"d75d2284a7f31b41119fbcb7b129589cec325a114d1f74996da2ea701605790c\",\"tool_version\":\"1.0.0\\u002Bf097393d16339c330079fe2cc32dc594f7c476de\",\"recorded_at\":\"2026-12-05T07:26:46Z\",\"releases\":{\"application\":[\"E:\\\\Mimamsa-Data\\\\c16s3acc\\\\real\\\\site\\\\application\"],\"knowledge\":[\"E:\\\\Mimamsa-Data\\\\c16s3acc\\\\real\\\\site\\\\site\\\\vault\",\"E:\\\\Mimamsa-Data\\\\c16s3acc\\\\real\\\\site\\\\site\\\\generations\",\"E:\\\\Mimamsa-Data\\\\c16s3acc\\\\real\\\\site\\\\text-store\",\"E:\\\\Mimamsa-Data\\\\c16s3acc\\\\real\\\\site\\\\search-index\",\"E:\\\\Mimamsa-Data\\\\c16s3acc\\\\",
+    "ok": true
+   },
+   "real_journal_init": {
+    "detail": "{\"ok\":true,\"code\":\"OK\",\"message\":\"initialised\"}",
+    "ok": true
+   },
+   "real_release_media_path_safe": {
+    "detail": "{\"files\":604,\"issues\":[],\"ok\":true,\"code\":\"OK\",\"message\":\"release-check\"}",
+    "ok": true
+   },
+   "real_route_inventory_startup_self_check": true,
+   "real_signed_exclusion_channel": {
+    "detail": "{\"ok\": true}\r\n",
+    "ok": true
+   },
+   "real_stage_b03_rows_b04_components_outcome": {
+    "detail": "{\"generation\":\"R16-real-sample-290-20261128-291c8de3\",\"release_sequence\":1,\"staged\":true,\"issues\":[],\"components\":{\"GRAPH\":\"VERIFIED\",\"KNOWLEDGE_ROWS\":\"VERIFIED\",\"LEXICAL_INDEX\":\"VERIFIED\",\"TEXT_STORE\":\"VERIFIED\",\"VECTOR_PACK\":\"NOT_USED\"},\"inputs\":{\"LEXICAL_INDEX\":\"VERIFIED\",\"VECTOR_PACK\":\"MISSING\",\"KNOWLEDGE_ROWS\":\"VERIFIED\",\"GRAPH\":\"VERIFIED\",\"TEXT_STORE\":\"VERIFIED\"},\"loaded_tables\":[\"document_identities:0\",\"evidence_anchors:0\",\"corpus_relationships:0\",\"taxonomy_nodes:0\",\"corpus_admissions:0\",\"graph_nodes:7529\",\"graph_edges:9161\"],\"text_store_origin\":\"adopted\",\"declared_service_level\":\"DEGRA",
+    "ok": true
+   },
+   "real_staging_marker_bound_and_valid": true,
+   "real_subjects_found": true,
+   "real_web_adopted_shipped_lexical_index_b04": {
+    "detail": "text store: adopted shipped store for R16-real-sample-290-20261128-291c8de3 (no rebuild)\ntext store: opened <path>\\site\\text-store\\web\\R16-real-sample-290-20261128-291c8de3 (bound 290 documents to the generation's records in 1441 ms)\nsearch index: adopted the shipped index for R16-real-sample-290-20261128-291c8de3 (B04 checks passed; no rebuild)\nsearch index: opened <path>\\site\\search-index\\web\\R16-real-sample-290-20261128-291c8de3\n2026-12-05T12:57:37.1278898+05:30info: mimamsa[0] text store: disk at <path>\\site\\text-store\\we",
+    "ok": true
+   }
+  },
+  "stage": {
+   "code": "STAGED",
+   "components": {
+    "GRAPH": "VERIFIED",
+    "KNOWLEDGE_ROWS": "VERIFIED",
+    "LEXICAL_INDEX": "VERIFIED",
+    "TEXT_STORE": "VERIFIED",
+    "VECTOR_PACK": "NOT_USED"
+   },
+   "declared_service_level": "DEGRADED_LEXICAL_ONLY",
+   "generation": "R16-real-sample-290-20261128-291c8de3",
+   "inputs": {
+    "GRAPH": "VERIFIED",
+    "KNOWLEDGE_ROWS": "VERIFIED",
+    "LEXICAL_INDEX": "VERIFIED",
+    "TEXT_STORE": "VERIFIED",
+    "VECTOR_PACK": "MISSING"
+   },
+   "issues": [],
+   "lexical_only": true,
+   "loaded_tables": [
+    "document_identities:0",
+    "evidence_anchors:0",
+    "corpus_relationships:0",
+    "taxonomy_nodes:0",
+    "corpus_admissions:0",
+    "graph_nodes:7529",
+    "graph_edges:9161"
+   ],
+   "message": "stage",
+   "ok": true,
+   "outcome": {
+    "components": {
+     "GRAPH": {
+      "state": "VERIFIED"
+     },
+     "KNOWLEDGE_ROWS": {
+      "state": "VERIFIED"
+     },
+     "LEXICAL_INDEX": {
+      "state": "VERIFIED"
+     },
+     "TEXT_STORE": {
+      "state": "VERIFIED"
+     },
+     "VECTOR_PACK": {
+      "input_state": "MISSING",
+      "state": "NOT_USED"
+     }
+    },
+    "reasons": [
+     "vectors missing or failed: lexical-only service, no site embedding",
+     "uncalibrated sampled checks (development only): GRAPH, LEXICAL_INDEX"
+    ],
+    "refusal": null,
+    "result": "ACTIVE_DEGRADED",
+    "service_level": "DEGRADED_LEXICAL_ONLY",
+    "site_embedding": "NEVER",
+    "uncalibrated_in_use": [
+     "GRAPH",
+     "LEXICAL_INDEX"
+    ]
+   },
+   "production": false,
+   "release_sequence": 1,
+   "staged": true,
+   "staging_schema": "kr_1_staging",
+   "text_store_origin": "adopted"
+  },
+  "subjects": {
+   "control": "hc-allahabad-2018-wria-12895-2018-uphc011047492018-1-2018-05-28",
+   "e1_doc_id": "hc-allahabad-2018-wria-10243-2018-uphc010750362018-1-2018-04-19",
+   "e2_statute": "act-air-force-1950"
+  },
+  "surface_matrix": {
+   "real": {
+    "FALLBACK": {
+     "content-free": "200 SPA shell carries no document content"
+    },
+    "GET /api/admin/accounts": {
+     "content-free": "200 served without either excluded copy"
+    },
+    "GET /api/admin/audit": {
+     "E1+E2": "200 audit rows naming an excluded copy lose object and detail"
+    },
+    "GET /api/admin/overview": {
+     "E1+E2": "200 served without either excluded copy",
+     "E1+E2 counts": "200 290 -> 288",
+     "non-admin": "403 a User is refused (admin-only)"
+    },
+    "GET /api/admin/withdraw-scope": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/cite": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/commander/domains": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/commander/domains/{id}": {
+     "E1+E2 administrative-action": "200 served without either excluded copy",
+     "E1+E2 court-of-inquiry": "200 served without either excluded copy",
+     "E1+E2 disciplinary": "200 served without either excluded copy",
+     "E1+E2 forms": "200 served without either excluded copy",
+     "E1+E2 service-pension": "200 served without either excluded copy",
+     "E1+E2 summary-of-evidence": "200 served without either excluded copy"
+    },
+    "GET /api/diag/memory": {
+     "content-free": "200 diagnostics carry no document content"
+    },
+    "GET /api/documents/{docId}": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/documents/{docId}/citation": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/documents/{docId}/relations": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/documents/{docId}/sections": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/documents/{docId}/text": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/graph/node": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /api/graph/path": {
+     "E1": "200 a path to the excluded node names nothing excluded",
+     "E1 self": "200 self path of an excluded node: not found",
+     "E2": "200 a path to the excluded node names nothing excluded",
+     "E2 self": "200 self path of an excluded node: not found"
+    },
+    "GET /api/graph/resolve": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control hc-allahabad-2018-wria-12895-2018-uphc011047492018-1-2018-05-28": "200 control served, names no excluded copy"
+    },
+    "GET /api/graph/stats": {
+     "E1+E2": "200 served without either excluded copy",
+     "E1+E2 counts": "200 nodes 7529 -> 7332"
+    },
+    "GET /api/library": {
+     "E1+E2": "200 served without either excluded copy",
+     "E1+E2 counts": "200 290 -> 288"
+    },
+    "GET /api/policy": {
+     "content-free": "200 served without either excluded copy"
+    },
+    "GET /api/reasoning/assess": {
+     "E1": "404 not assessed, content-free",
+     "E2": "404 withheld (404, content-free)"
+    },
+    "GET /api/reasoning/rule-gate": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/search": {
+     "E1 speller": "n/a: the fixture holds no speller term unique to this copy (recorded, not asserted)",
+     "E1+E2 counts": "200 totals 222->220 (page of 50: 1 excluded on the page, drop 2); type facets recounted over the survivors",
+     "E1+E2 hits/snippets/facets": "200 no excluded copy in hits, snippets, chips or facets",
+     "E2 legal-identifier chips": "200 no identifier/alias chip names the excluded instrument",
+     "E2 speller": "n/a: the fixture holds no speller term unique to this copy (recorded, not asserted)"
+    },
+    "GET /api/session": {
+     "content-free": "200 served without either excluded copy"
+    },
+    "GET /api/statutes": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/studio/documents": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/studio/documents/{id}": {
+     "E1+E2 citations": "200 excluded citations in the C15 'source no longer available' form; control available"
+    },
+    "GET /api/studio/documents/{id}/export": {
+     "E1+E2 html": "200 export carries no excluded source text or id",
+     "E1+E2 md": "200 export carries no excluded source text or id"
+    },
+    "GET /api/studio/documents/{id}/versions": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/studio/notes": {
+     "E1": "200 note reference unavailable, content-free"
+    },
+    "GET /api/studio/templates": {
+     "E1+E2": "200 served without either excluded copy"
+    },
+    "GET /api/v2/documents/{docId}/copies/{sha}/range": {
+     "E1": "404 withheld before the first byte (404)",
+     "E2": "404 withheld before the first byte (404)",
+     "control": "206 control 206, 100 bytes"
+    },
+    "GET /api/v2/documents/{docId}/pdf-meta": {
+     "E1": "404 withheld (404, content-free)",
+     "E2": "404 withheld (404, content-free)",
+     "control": "200 control served, names no excluded copy"
+    },
+    "GET /health": {
+     "content-free": "200 served without either excluded copy"
+    },
+    "POST /api/admin/reinstate": {
+     "E1": "404 a local reinstatement never overrides the signed exclusion",
+     "E2": "404 a local reinstatement never overrides the signed exclusion"
+    },
+    "POST /api/admin/unlock": {
+     "content-free": "200 content-free"
+    },
+    "POST /api/admin/withdraw": {
+     "E1": "200 protective action; names only what the Admin asked about"
+    },
+    "POST /api/login": {
+     "content-free": "200 login succeeded (no document content)"
+    },
+    "POST /api/logout": {
+     "content-free": "200 content-free"
+    },
+    "POST /api/studio/documents": {
+     "E1+E2": "201 created, content-free"
+    },
+    "POST /api/studio/documents/{id}/append": {
+     "E2": "200 a citation of the excluded copy is appended only in the unavailable form"
+    },
+    "POST /api/studio/documents/{id}/delete": {
+     "E1+E2": "200 deleted, content-free"
+    },
+    "POST /api/studio/documents/{id}/save": {
+     "E1+E2": "200 saved; excluded citations stay unavailable"
+    },
+    "POST /api/studio/notes": {
+     "E2": "201 note stored, response content-free"
+    },
+    "POST /api/studio/notes/{id}/delete": {
+     "E2": "200 deleted, content-free"
+    },
+    "_coverage": {
+     "exercised": 45,
+     "inventory_routes": 45,
+     "missing": []
+    }
+   }
+  },
+  "timings_ms": {
+   "baseline": 3089,
+   "install": 1875,
+   "stage": 19716,
+   "streaming_import": 16960,
+   "surface_matrix": 943,
+   "vector_phase": 29565,
+   "web_start": 12113
+  },
+  "vectors": {
+   "load_ms": 366,
+   "passage_embeds_on_site": 0,
+   "passages": 37558,
+   "program_one_densebuild_default_path_only": true,
+   "query_embeds": 1,
+   "refusals": {
+    "missing_component_vector_pack": {
+     "class": "incomplete",
+     "refused": true,
+     "stage": "staging + serving",
+     "staged": true,
+     "vectors_for": [],
+     "what": "intelligence release without a VECTOR_PACK for the generation"
+    },
+    "serve_missing_pack_after_staging": {
+     "class": "incomplete",
+     "expected": "pack missing",
+     "outcome": "lexical-only",
+     "reason": "installed model M-acc-ok: pack missing",
+     "refused": true,
+     "stage": "serving (VerifiedVectors.Load)"
+    },
+    "serve_tampered_pack_after_staging": {
+     "class": "tampered",
+     "expected": "trailer",
+     "outcome": "lexical-only",
+     "reason": "installed model M-acc-ok: pack failed its trailer (SHA-256 trailer does not verify)",
+     "refused": true,
+     "stage": "serving (VerifiedVectors.Load)"
+    },
+    "serve_wrong_dimension": {
+     "class": "incompatible",
+     "expected": "model and pack mismatch",
+     "outcome": "lexical-only",
+     "reason": "installed model M-acc-ok: model and pack mismatch",
+     "refused": true,
+     "stage": "serving (VerifiedVectors.Load)"
+    },
+    "serve_wrong_model": {
+     "class": "incompatible",
+     "expected": "no verified vector pack for this generation and model",
+     "outcome": "lexical-only",
+     "reason": "no verified vector pack for this generation and model",
+     "refused": true,
+     "stage": "serving (VerifiedVectors.Load)"
+    },
+    "serve_wrong_passage_context": {
+     "class": "incompatible",
+     "expected": "QUERY_EMBEDDING_PARAMS_MISMATCH",
+     "outcome": "lexical-only",
+     "reason": "installed model M-acc-ok: QUERY_EMBEDDING_PARAMS_MISMATCH (passage_context)",
+     "refused": true,
+     "stage": "serving (VerifiedVectors.Load)"
+    },
+    "serve_wrong_passage_prefix": {
+     "class": "incompatible",
+     "expected": "QUERY_EMBEDDING_PARAMS_MISMATCH",
+     "outcome": "lexical-only",
+     "reason": "installed model M-acc-ok: QUERY_EMBEDDING_PARAMS_MISMATCH (passage_prefix)",
+     "refused": true,
+     "stage": "serving (VerifiedVectors.Load)"
+    },
+    "serve_wrong_pooling": {
+     "class": "incompatible",
+     "expected": "QUERY_EMBEDDING_PARAMS_MISMATCH",
+     "outcome": "lexical-only",
+     "reason": "installed model M-acc-ok: QUERY_EMBEDDING_PARAMS_MISMATCH (pooling)",
+     "refused": true,
+     "stage": "serving (VerifiedVectors.Load)"
+    },
+    "serve_wrong_query_prefix": {
+     "class": "incompatible",
+     "expected": "QUERY_EMBEDDING_PARAMS_MISMATCH",
+     "outcome": "lexical-only",
+     "reason": "installed model M-acc-ok: QUERY_EMBEDDING_PARAMS_MISMATCH (query_prefix)",
+     "refused": true,
+     "stage": "serving (VerifiedVectors.Load)"
+    },
+    "stage_missing_file": {
+     "class": "incomplete",
+     "expected": "MODEL_INVENTORY",
+     "first_issue": "MODEL_INVENTORY: files differ from SHA256SUMS (missing or unlisted)",
+     "refused": true,
+     "stage": "staging (ModelStaging.VerifyAndStage)",
+     "staged": false,
+     "vectors_for_generation": false,
+     "what": "the pack's params.json deleted after signing"
+    },
+    "stage_model_self_test_mismatch": {
+     "class": "incompatible",
+     "expected": "MODEL_SELFTEST",
+     "first_issue": "MODEL_SELFTEST: the loaded model is not the pinned model or does not embed a probe to a finite unit vector",
+     "refused": true,
+     "stage": "staging (ModelStaging.VerifyAndStage)",
+     "staged": false,
+     "vectors_for_generation": false,
+     "what": "the installed model file is not the pinned one"
+    },
+    "stage_tampered_signature": {
+     "class": "tampered",
+     "expected": "MODEL_SIGNATURE",
+     "first_issue": "MODEL_SIGNATURE: no key trusted for purpose `model` verifies SHA256SUMS (a `release` key never signs models)",
+     "refused": true,
+     "stage": "staging (ModelStaging.VerifyAndStage)",
+     "staged": false,
+     "vectors_for_generation": false,
+     "what": "one byte flipped in SHA256SUMS.sig"
+    },
+    "stage_tampered_vector_pack": {
+     "class": "tampered",
+     "expected": "MODEL_INVENTORY",
+     "first_issue": "MODEL_INVENTORY: accelerators/vectors/g0/2426b25b531b1ef27ee1bad3907f241cb44d8d4eee96953e9d7e74c753e57ded.mimvec does not hash to SHA256SUMS",
+     "refused": true,
+     "stage": "staging (ModelStaging.VerifyAndStage)",
+     "staged": false,
+     "vectors_for_generation": false,
+     "what": "one byte flipped in the .mimvec after signing"
+    },
+    "stage_wrong_dimension": {
+     "class": "incompatible",
+     "expected": "MODEL_VECTOR_PACK",
+     "first_issue": "MODEL_VECTOR_PACK: the vector pack for R16-real-sample-290-20261128-291c8de3 does not verify (REFUSE_RELEASE): VECTOR_SPOT_REEMBED: the installed model is not the pack's model (model and pack mismatch)",
+     "refused": true,
+     "stage": "staging (ModelStaging.VerifyAndStage)",
+     "staged": false,
+     "vectors_for_generation": false,
+     "what": "pack of dimension 16 for an 8-dimension model"
+    },
+    "stage_wrong_model": {
+     "class": "incompatible",
+     "expected": "NOT_USED",
+     "first_issue": null,
+     "refused": true,
+     "stage": "staging (ModelStaging.VerifyAndStage)",
+     "staged": true,
+     "vectors_for_generation": false,
+     "what": "pack keyed by another model inside this model's release: matches no installed generation, never used"
+    },
+    "stage_wrong_pooling": {
+     "class": "incompatible",
+     "expected": "MODEL_VECTOR_PACK",
+     "first_issue": "MODEL_VECTOR_PACK: vector pack params unreadable",
+     "refused": true,
+     "stage": "staging (ModelStaging.VerifyAndStage)",
+     "staged": false,
+     "vectors_for_generation": false,
+     "what": "params.json records pooling 'cls' (validly signed)"
+    },
+    "stage_wrong_vectors": {
+     "class": "incompatible",
+     "expected": "MODEL_VECTOR_PACK",
+     "first_issue": "MODEL_VECTOR_PACK: the vector pack for R16-real-sample-290-20261128-291c8de3 does not verify (REFUSE_RELEASE): VECTOR_SPOT_REEMBED: a sampled vector differs from a fresh embedding beyond the tolerance (max 5.288E-002)",
+     "refused": true,
+     "stage": "staging (ModelStaging.VerifyAndStage)",
+     "staged": false,
+     "vectors_for_generation": false,
+     "what": "vectors of another model labelled with this model (keys match, vectors differ)"
+    }
+   },
+   "staging_ms": 13452,
+   "vector_pack_checks": {
+    "RESULT_DIGEST": "PASS",
+    "SOURCE_DIGEST_EQUALS_SITE": "PASS",
+    "VECTOR_KEYS_RECOMPUTED": "PASS",
+    "VECTOR_SPOT_REEMBED": "PASS",
+    "VECTOR_TRAILER": "PASS"
+   }
+  }
+ },
+ "journey_exit_code": 0,
+ "refusals": {
+  "acceptance_level": "REAL-SAMPLE",
+  "all_refused": true,
+  "failures": [],
+  "rows": [
+   {
+    "acceptance_level": "REAL-SAMPLE",
+    "class": "tampered",
+    "expected_any": [
+     "CHECKSUM_MISMATCH"
+    ],
+    "id": "tampered_original",
+    "matched": [
+     "CHECKSUM_MISMATCH"
+    ],
+    "refused": true,
+    "resigned": false,
+    "result": {
+     "activated": false,
+     "c16_codes": [],
+     "contract_errors": [
+      "CHECKSUM_MISMATCH"
+     ],
+     "ms": 2050,
+     "noop": false,
+     "refused": [
+      "contract validation failed: CHECKSUM_MISMATCH"
+     ],
+     "release_id": "R16-real-sample-290-20261128-291c8de3",
+     "staged": false
+    },
+    "what": "one byte flipped in an original (SHA256SUMS still signed over the old bytes)"
+   },
+   {
+    "acceptance_level": "REAL-SAMPLE",
+    "class": "tampered",
+    "expected_any": [
+     "claimed original not present",
+     "MANIFEST",
+     "CHECKSUM"
+    ],
+    "id": "tampered_original_resigned",
+    "matched": [
+     "claimed original not present"
+    ],
+    "refused": true,
+    "resigned": true,
+    "result": {
+     "activated": false,
+     "c16_codes": [],
+     "contract_errors": [],
+     "ms": 11726,
+     "noop": false,
+     "refused": [
+      "document sc-2019-union-of-india-ors-2019insc1290: claimed original not present in the bundle (no bundled bytes with this SHA-256)"
+     ],
+     "release_id": "R16-real-sample-290-20261128-291c8de3",
+     "staged": false
+    },
+    "what": "one byte flipped in an original and the bundle RE-SIGNED: the record's source-copy hash still refuses it"
+   },
+   {
+    "acceptance_level": "REAL-SAMPLE",
+    "class": "tampered",
+    "expected_any": [
+     "CHECKSUM_MISMATCH"
+    ],
+    "id": "tampered_text",
+    "matched": [
+     "CHECKSUM_MISMATCH"
+    ],
+    "refused": true,
+    "resigned": false,
+    "result": {
+     "activated": false,
+     "c16_codes": [],
+     "contract_errors": [
+      "CHECKSUM_MISMATCH"
+     ],
+     "ms": 1583,
+     "noop": false,
+     "refused": [
+      "contract validation failed: CHECKSUM_MISMATCH"
+     ],
+     "release_id": "R16-real-sample-290-20261128-291c8de3",
+     "staged": false
+    },
+    "what": "one byte flipped in a derivative text"
+   },
+   {
+    "acceptance_level": "REAL-SAMPLE",
+    "class": "tampered",
+    "expected_any": [
+     "KR_INVENTORY"
+    ],
+    "id": "tampered_text_resigned",
+    "matched": [
+     "KR_INVENTORY"
+    ],
+    "refused": true,
+    "resigned": true,
+    "result": {
+     "activated": false,
+     "c16_codes": [],
+     "contract_errors": [
+      "KR_INVENTORY"
+     ],
+     "ms": 12843,
+     "noop": false,
+     "refused": [
+      "C16 exchange refused: KR_INVENTORY"
+     ],
+     "release_id": "R16-real-sample-290-20261128-291c8de3",
+     "staged": false
+    },
+    "what": "one byte flipped in a derivative text and the bundle RE-SIGNED: the signed component inventory (TEXT_DERIVATIVES) refuses it"
+   },
+   {
+    "acceptance_level": "REAL-SAMPLE",
+    "class": "tampered",
+    "expected_any": [
+     "CHECKSUM_MISMATCH"
+    ],
+    "id": "tampered_component",
+    "matched": [
+     "CHECKSUM_MISMATCH"
+    ],
+    "refused": true,
+    "resigned": false,
+    "result": {
+     "activated": false,
+     "c16_codes": [],
+     "contract_errors": [
+      "CHECKSUM_MISMATCH"
+     ],
+     "ms": 1544,
+     "noop": false,
+     "refused": [
+      "contract validation failed: CHECKSUM_MISMATCH"
+     ],
+     "release_id": "R16-real-sample-290-20261128-291c8de3",
+     "staged": false
+    },
+    "what": "one byte flipped in a shipped component (lexical index search.sqlite)"
+   },
+   {
+    "acceptance_level": "REAL-SAMPLE",
+    "class": "tampered",
+    "expected_any": [
+     "KR_INVENTORY"
+    ],
+    "id": "tampered_component_resigned",
+    "matched": [
+     "KR_INVENTORY"
+    ],
+    "refused": true,
+    "resigned": true,
+    "result": {
+     "activated": false,
+     "c16_codes": [],
+     "contract_errors": [
+      "KR_INVENTORY"
+     ],
+     "ms": 12011,
+     "noop": false,
+     "refused": [
+      "C16 exchange refused: KR_INVENTORY"
+     ],
+     "release_id": "R16-real-sample-290-20261128-291c8de3",
+     "staged": false
+    },
+    "what": "one byte flipped in the lexical index and the bundle RE-SIGNED: the signed component inventory refuses it"
+   },
+   {
+    "acceptance_level": "REAL-SAMPLE",
+    "class": "tampered",
+    "expected_any": [
+     "SIGNATURE_INVALID"
+    ],
+    "id": "tampered_signature",
+    "matched": [
+     "SIGNATURE_INVALID"
+    ],
+    "refused": true,
+    "resigned": false,
+    "result": {
+     "activated": false,
+     "c16_codes": [],
+     "contract_errors": [
+      "SIGNATURE_INVALID"
+     ],
+     "ms": 10,
+     "noop": false,
+     "refused": [
+      "contract validation failed: SIGNATURE_INVALID"
+     ],
+     "release_id": "R16-real-sample-290-20261128-291c8de3",
+     "staged": false
+    },
+    "what": "one byte flipped in SHA256SUMS.sig"
+   },
+   {
+    "acceptance_level": "REAL-SAMPLE",
+    "class": "tampered",
+    "expected_any": [
+     "SIGNATURE_INVALID"
+    ],
+    "id": "tampered_sums_not_resigned",
+    "matched": [
+     "SIGNATURE_INVALID"
+    ],
+    "refused": true,
+    "resigned": false,
+    "result": {
+     "activated": false,
+     "c16_codes": [],
+     "contract_errors": [
+      "SIGNATURE_INVALID"
+     ],
+     "ms": 12,
+     "noop": false,
+     "refused": [
+      "contract validation failed: SIGNATURE_INVALID"
+     ],
+     "release_id": "R16-real-sample-290-20261128-291c8de3",
+     "staged": false
+    },
+    "what": "SHA256SUMS rewritten to match a changed original, not re-signed"
+   },
+   {
+    "acceptance_level": "REAL-SAMPLE",
+    "class": "incomplete",
+    "expected_any": [
+     "MISSING_FILE"
+    ],
+    "id": "incomplete_missing_file",
+    "matched": [
+     "MISSING_FILE"
+    ],
+    "refused": true,
+    "resigned": false,
+    "result": {
+     "activated": false,
+     "c16_codes": [],
+     "contract_errors": [
+      "MISSING_FILE"
+     ],
+     "ms": 1582,
+     "noop": false,
+     "refused": [
+      "contract validation failed: MISSING_FILE"
+     ],
+     "release_id": "R16-real-sample-290-20261128-291c8de3",
+     "staged": false
+    },
+    "what": "one derivative text deleted"
+   },
+   {
+    "acceptance_level": "REAL-SAMPLE",
+    "class": "incomplete",
+    "expected_any": [
+     "KR_"
+    ],
+    "id": "incomplete_missing_component",
+    "matched": [
+     "KR_"
+    ],
+    "refused": true,
+    "resigned": true,
+    "result": {
+     "activated": false,
+     "c16_codes": [],
+     "contract_errors": [
+      "KR_ACCOUNTING"
+     ],
+     "ms": 11973,
+     "noop": false,
+     "refused": [
+      "C16 exchange refused: KR_ACCOUNTING"
+     ],
+     "release_id": "R16-real-sample-290-20261128-291c8de3",
+     "staged": false
+    },
+    "what": "the TEXT_STORE component (manifest entry and files) removed, bundle RE-SIGNED"
+   },
+   {
+    "acceptance_level": "REAL-SAMPLE",
+    "class": "incompatible",
+    "expected_any": [
+     "INCOMPATIBLE_CONTRACT"
+    ],
+    "id": "incompatible_contract_major",
+    "matched": [
+     "INCOMPATIBLE_CONTRACT"
+    ],
+    "refused": true,
+    "resigned": true,
+    "result": {
+     "activated": false,
+     "c16_codes": [],
+     "contract_errors": [
+      "INCOMPATIBLE_CONTRACT",
+      "SCHEMA"
+     ],
+     "ms": 10318,
+     "noop": false,
+     "refused": [
+      "contract validation failed: INCOMPATIBLE_CONTRACT, SCHEMA"
+     ],
+     "release_id": "R16-real-sample-290-20261128-291c8de3",
+     "staged": false
+    },
+    "what": "RELEASE.json compatibility.contract_major = 2, bundle RE-SIGNED"
+   },
+   {
+    "acceptance_level": "REAL-SAMPLE",
+    "accepted": true,
+    "class": "baseline",
+    "id": "stale_baseline_import",
+    "refused": false,
+    "result": {
+     "activated": true,
+     "c16_codes": [],
+     "contract_errors": [],
+     "ms": 15462,
+     "noop": false,
+     "refused": [],
+     "release_id": "R16-real-sample-290-20261128-291c8de3",
+     "staged": false
+    },
+    "what": "the release itself imports and activates on a fresh site"
+   },
+   {
+    "acceptance_level": "REAL-SAMPLE",
+    "class": "stale",
+    "id": "stale_replay_same_release",
+    "refused": true,
+    "result": {
+     "activated": false,
+     "c16_codes": [],
+     "contract_errors": [],
+     "ms": 31,
+     "noop": true,
+     "refused": [],
+     "release_id": "R16-real-sample-290-20261128-291c8de3",
+     "staged": false
+    },
+    "what": "the identical signed release offered again: a no-op, nothing rewritten (on a journal-managed site a stage-only re-import is refused: see the journey)"
+   },
+   {
+    "acceptance_level": "REAL-SAMPLE",
+    "class": "stale",
+    "expected_any": [
+     "DOWNGRADE_OR_REPLAY"
+    ],
+    "id": "stale_equal_sequence_new_release_id",
+    "refused": true,
+    "result": {
+     "activated": false,
+     "c16_codes": [],
+     "contract_errors": [
+      "DOWNGRADE_OR_REPLAY",
+      "SCHEMA"
+     ],
+     "ms": 10323,
+     "noop": false,
+     "refused": [
+      "contract validation failed: DOWNGRADE_OR_REPLAY, SCHEMA"
+     ],
+     "release_id": "R16-real-sample-290-20261128-291c8de3-replay",
+     "staged": false
+    },
+    "what": "a validly re-signed release with a new release id at the SAME release_sequence as the active one"
+   }
+  ]
+ },
+ "release": {
+  "release_id": "R16-real-sample-290-20261128-291c8de3",
+  "release_sequence": 1
+ },
+ "timings_ms": {
+  "journey_process": 88608,
+  "refusal_matrix": 113871
+ }
+}

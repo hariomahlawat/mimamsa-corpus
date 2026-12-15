@@ -1,0 +1,263 @@
+{
+ "note": "Git copy of the independent adversarial review of revision 1 of the custody candidates. The findings discuss restricted manual passages, so their text is held in the private store (owner decision, 7 December 2026). Each finding is represented by id, candidate, category, severity and a hash.",
+ "categories": {
+  "A": "statement not faithful to the manual passage",
+  "B": "statement not supported by the cited law",
+  "C": "verdict or basis wrong",
+  "D": "knowledge in the cited passages not extracted",
+  "E": "judgment quote or its role",
+  "F": "other"
+ },
+ "findings": [
+  {
+   "id": "R1",
+   "candidate": "AC-36",
+   "category": "A",
+   "severity": "HIGH",
+   "finding_sha256_16": "334f67f584dd7768"
+  },
+  {
+   "id": "R2",
+   "candidate": "AC-37",
+   "category": "A",
+   "severity": "HIGH",
+   "finding_sha256_16": "83706055bb285362"
+  },
+  {
+   "id": "R3",
+   "candidate": null,
+   "category": "F",
+   "severity": "HIGH",
+   "finding_sha256_16": "c445849e8bc1c1ba"
+  },
+  {
+   "id": "R4",
+   "candidate": "AC-15",
+   "category": "E",
+   "severity": "MEDIUM",
+   "finding_sha256_16": "2ddf4d74525c4e84"
+  },
+  {
+   "id": "R5",
+   "candidate": "AC-25",
+   "category": "B",
+   "severity": "MEDIUM",
+   "finding_sha256_16": "4a0234d19f741a67"
+  },
+  {
+   "id": "R6",
+   "candidate": null,
+   "category": "D",
+   "severity": "MEDIUM",
+   "finding_sha256_16": "47d3e8d7f226b94c"
+  },
+  {
+   "id": "R7",
+   "candidate": "AC-12",
+   "category": "B",
+   "severity": "MEDIUM",
+   "finding_sha256_16": "71ffd00762dd543e"
+  },
+  {
+   "id": "R8",
+   "candidate": "AC-31",
+   "category": "A",
+   "severity": "MEDIUM",
+   "finding_sha256_16": "3c9f86923670c89b"
+  },
+  {
+   "id": "R9",
+   "candidate": "AC-10",
+   "category": "E",
+   "severity": "MEDIUM",
+   "finding_sha256_16": "1b57ddf220a8b656"
+  },
+  {
+   "id": "R10",
+   "candidate": "AC-23",
+   "category": "C",
+   "severity": "MEDIUM",
+   "finding_sha256_16": "df21d479806abf90"
+  },
+  {
+   "id": "R11",
+   "candidate": "AC-33",
+   "category": "F",
+   "severity": "MEDIUM",
+   "finding_sha256_16": "d7340b875a27f551"
+  },
+  {
+   "id": "R12",
+   "candidate": "AC-06",
+   "category": "D",
+   "severity": "MEDIUM",
+   "finding_sha256_16": "a39d585df0255f06"
+  },
+  {
+   "id": "R13",
+   "candidate": "AC-34",
+   "category": "C",
+   "severity": "MEDIUM",
+   "finding_sha256_16": "34a12dd3653e69f6"
+  },
+  {
+   "id": "R14",
+   "candidate": "AC-07",
+   "category": "B",
+   "severity": "MEDIUM",
+   "finding_sha256_16": "4675db6380dd3876"
+  },
+  {
+   "id": "R15",
+   "candidate": "AC-17",
+   "category": "D",
+   "severity": "MEDIUM",
+   "finding_sha256_16": "22c3b04e169c9e08"
+  },
+  {
+   "id": "R16",
+   "candidate": "AC-32",
+   "category": "B",
+   "severity": "MEDIUM",
+   "finding_sha256_16": "e15021c763d08818"
+  },
+  {
+   "id": "R17",
+   "candidate": null,
+   "category": "E",
+   "severity": "MEDIUM",
+   "finding_sha256_16": "4b4ecdc93f4e0f74"
+  },
+  {
+   "id": "R18",
+   "candidate": "AC-20",
+   "category": "E",
+   "severity": "MEDIUM",
+   "finding_sha256_16": "8ca41f7737bbbae7"
+  },
+  {
+   "id": "R19",
+   "candidate": null,
+   "category": "D",
+   "severity": "MEDIUM",
+   "finding_sha256_16": "6d95882adc471b36"
+  },
+  {
+   "id": "R20",
+   "candidate": null,
+   "category": "D",
+   "severity": "MEDIUM",
+   "finding_sha256_16": "f0d6cd8c4c90b18c"
+  },
+  {
+   "id": "R21",
+   "candidate": "AC-14",
+   "category": "A",
+   "severity": "LOW",
+   "finding_sha256_16": "7451cb415ca30e0a"
+  },
+  {
+   "id": "R22",
+   "candidate": "AC-08",
+   "category": "A",
+   "severity": "LOW",
+   "finding_sha256_16": "da9d5c0b63ddd642"
+  },
+  {
+   "id": "R23",
+   "candidate": "AC-03",
+   "category": "B",
+   "severity": "LOW",
+   "finding_sha256_16": "22fd46e71c73d091"
+  },
+  {
+   "id": "R24",
+   "candidate": "AC-16",
+   "category": "B",
+   "severity": "LOW",
+   "finding_sha256_16": "349189744b352bb8"
+  },
+  {
+   "id": "R25",
+   "candidate": "AC-21",
+   "category": "B",
+   "severity": "LOW",
+   "finding_sha256_16": "eedc9b465be400ee"
+  },
+  {
+   "id": "R26",
+   "candidate": "AC-22",
+   "category": "B",
+   "severity": "LOW",
+   "finding_sha256_16": "433492db25d8ba60"
+  },
+  {
+   "id": "R27",
+   "candidate": "AC-27",
+   "category": "C",
+   "severity": "LOW",
+   "finding_sha256_16": "8999c96356d3b557"
+  },
+  {
+   "id": "R28",
+   "candidate": "AC-28",
+   "category": "C",
+   "severity": "LOW",
+   "finding_sha256_16": "3a392d19ca4efb78"
+  },
+  {
+   "id": "R29",
+   "candidate": "AC-29",
+   "category": "B",
+   "severity": "LOW",
+   "finding_sha256_16": "019d26358a7fe8dc"
+  },
+  {
+   "id": "R30",
+   "candidate": "AC-38",
+   "category": "C",
+   "severity": "LOW",
+   "finding_sha256_16": "4a916b562734f5ae"
+  },
+  {
+   "id": "R31",
+   "candidate": "AC-35",
+   "category": "D",
+   "severity": "LOW",
+   "finding_sha256_16": "fd1c4cdeeb2ae9f8"
+  },
+  {
+   "id": "R32",
+   "candidate": null,
+   "category": "E",
+   "severity": "LOW",
+   "finding_sha256_16": "114e23d661642a80"
+  },
+  {
+   "id": "R33",
+   "candidate": null,
+   "category": "C",
+   "severity": "LOW",
+   "finding_sha256_16": "a90979900e0c2f6f"
+  }
+ ],
+ "by_severity": {
+  "HIGH": 3,
+  "MEDIUM": 17,
+  "LOW": 13
+ },
+ "candidates_with_no_issue_found": [
+  "AC-01 (scope note only, see R20)",
+  "AC-02",
+  "AC-04",
+  "AC-05",
+  "AC-09",
+  "AC-11",
+  "AC-13 (verdict label only, see R7)",
+  "AC-18",
+  "AC-19",
+  "AC-24 (apart from provenance note R17)",
+  "AC-26 (apart from provenance note R17)",
+  "AC-30"
+ ]
+}

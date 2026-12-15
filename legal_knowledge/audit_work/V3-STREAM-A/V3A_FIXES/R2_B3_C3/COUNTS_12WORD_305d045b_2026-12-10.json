@@ -1,0 +1,62 @@
+{
+ "after_outside_before_span": 0,
+ "files_with_dropped_runs": 8,
+ "matches_12word": {
+  "after": {
+   "by_class": {
+    "UNRESOLVED": 358,
+    "VERIFIED": 484
+   },
+   "total": 842
+  },
+  "before": {
+   "by_class": {
+    "UNRESOLVED": 358,
+    "VERIFIED": 505
+   },
+   "total": 863
+  }
+ },
+ "pin_verified_after": true,
+ "rev": "305d045b",
+ "rows": 159,
+ "rows_by_file_class": {
+  "after": {
+   "NO_12WORD_MATCH": 70,
+   "UNRESOLVED": 52,
+   "VERIFIED": 37
+  },
+  "before": {
+   "NO_12WORD_MATCH": 69,
+   "UNRESOLVED": 52,
+   "VERIFIED": 38
+  }
+ },
+ "rows_moved": {
+  "VERIFIED -> NO_12WORD_MATCH": 1
+ },
+ "rows_moved_paths": [
+  "legal_knowledge/audit_work/C13-A1-OCR/inputs/TEXT_LAYER_USABLE_PAGES.jsonl"
+ ],
+ "runs_12word": {
+  "after": {
+   "by_class": {
+    "UNRESOLVED": 452,
+    "VERIFIED": 706
+   },
+   "total": 1158
+  },
+  "before": {
+   "by_class": {
+    "UNRESOLVED": 452,
+    "VERIFIED": 732
+   },
+   "total": 1184
+  }
+ },
+ "runs_dropped_by_r3_rule": {
+  "R1": 13,
+  "R1A": 13
+ },
+ "unmapped_files": 0
+}

@@ -1,0 +1,29 @@
+{
+ "active_generation": "R16-real-full-f8a46dfa-20261205-d4b30c9c",
+ "full_marker_revalidation": {
+  "bound_bytes": 466326901,
+  "bound_files": 17,
+  "first_full_rehash_seconds": 1.21,
+  "second_full_rehash_seconds": 1.15,
+  "size_only_check_seconds": 0.0004
+ },
+ "host_logical_cpus": 12,
+ "level": "FULL-CORPUS (development build; isolated site)",
+ "priority": "BELOW_NORMAL (child)",
+ "record_kind": "c16_mkr1_serving_site",
+ "release_id": "R16-real-full-f8a46dfa-20261205-d4b30c9c",
+ "streaming_full_import": {
+  "activated": true,
+  "import_seconds": 227.2,
+  "peak_working_set_bytes": 181985280,
+  "refused": [],
+  "sampled_peak_rss_bytes": 168472576,
+  "staged": false,
+  "verified": {
+   "candidates": 40349,
+   "derived_text": 4302,
+   "documents": 4302
+  },
+  "wall_seconds": 227.9
+ }
+}

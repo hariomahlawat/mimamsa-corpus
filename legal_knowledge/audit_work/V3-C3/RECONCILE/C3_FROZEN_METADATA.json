@@ -1,0 +1,5572 @@
+{
+ "blob_store": "<SCRATCH>/v3-acq/raw (C3 acquisition bytes, named by sha256)",
+ "compound_sources": {
+  "GS-0046": {
+   "acquired_component_index": [
+    0
+   ],
+   "components": [
+    "Rights of Persons with Disabilities Act 2016",
+    "exemption notification for the armed forces"
+   ]
+  }
+ },
+ "content_sha256": "21246faf936271bfb1a97c58d3e765adbd88d259cfc36a85447ee5cf0e3f0453",
+ "coverage": {
+  "by_status": {
+   "MISSING": 70,
+   "PRESENT_IDENTITY_UNCHECKED": 5,
+   "PRESENT_VERIFIED": 147
+  },
+  "drift_note": "The producer's coverage run pinned the outcome register but not the metadata records it read. An independent rerun against held metadata classified GS-0150, GS-0151 and GS-0155 PRESENT_VERIFIED (150/2) where this file has PRESENT_IDENTITY_UNCHECKED (147/5). None of the three is MISSING in either run, so the 70 missing ids are unaffected; their coverage status stays unchecked until the run is repeated with a pinned metadata digest (golden_coverage.py now records one).",
+  "file": "GOLDEN_COVERAGE.json",
+  "metadata_dir_digest": "NOT_RECORDED",
+  "missing_ids": [
+   "GS-0003",
+   "GS-0006",
+   "GS-0007",
+   "GS-0008",
+   "GS-0009",
+   "GS-0011",
+   "GS-0012",
+   "GS-0013",
+   "GS-0015",
+   "GS-0020",
+   "GS-0021",
+   "GS-0032",
+   "GS-0037",
+   "GS-0038",
+   "GS-0039",
+   "GS-0040",
+   "GS-0041",
+   "GS-0042",
+   "GS-0043",
+   "GS-0044",
+   "GS-0045",
+   "GS-0046",
+   "GS-0047",
+   "GS-0048",
+   "GS-0049",
+   "GS-0050",
+   "GS-0051",
+   "GS-0052",
+   "GS-0053",
+   "GS-0054",
+   "GS-0055",
+   "GS-0056",
+   "GS-0057",
+   "GS-0059",
+   "GS-0060",
+   "GS-0061",
+   "GS-0062",
+   "GS-0063",
+   "GS-0064",
+   "GS-0065",
+   "GS-0067",
+   "GS-0068",
+   "GS-0069",
+   "GS-0070",
+   "GS-0071",
+   "GS-0072",
+   "GS-0073",
+   "GS-0074",
+   "GS-0139",
+   "GS-0142",
+   "GS-0146",
+   "GS-0159",
+   "GS-0160",
+   "GS-0164",
+   "GS-0165",
+   "GS-0167",
+   "GS-0168",
+   "GS-0170",
+   "GS-0183",
+   "GS-0203",
+   "GS-0205",
+   "GS-0207",
+   "GS-0208",
+   "GS-0209",
+   "GS-0211",
+   "GS-0216",
+   "GS-0217",
+   "GS-0218",
+   "GS-0219",
+   "GS-0220"
+  ],
+  "outcome_register_sha256": "22e507763709e1d049115f2042f1e45df8df431c1297af0ec0cb90b934b4d786",
+  "release": "R16-real-full-f8a46dfa-20261205-d4b30c9c (MKR-1 outcome register)"
+ },
+ "finding": "V3A-09",
+ "inputs": {
+  "ACQUISITION/DISPOSITION.json": {
+   "file": "ACQUISITION/DISPOSITION.json",
+   "sha256_lf": "f941106bff383b2bc598b5e0f95e76d9000f16b645e1a2f4f421bd58f793cdb0"
+  },
+  "ACQUISITION/HELD_BY_RESEARCH.json": {
+   "file": "ACQUISITION/HELD_BY_RESEARCH.json",
+   "sha256_lf": "7367b2280906653c76dba92282ea38b219eba468beeba4a543618713642b619d"
+  },
+  "ACQUISITION/MANIFEST.json": {
+   "file": "ACQUISITION/MANIFEST.json",
+   "sha256_lf": "3d37499ec35578073908ce34a64337d7274eca01ab709402153a14e650321c78"
+  },
+  "ACQUISITION/ROUTE_A_RECOVERY.json": {
+   "file": "ACQUISITION/ROUTE_A_RECOVERY.json",
+   "sha256_lf": "5f74f63a74631133fd98b2e76821d4e66fb203ea89dccfd384ac3613133833e0"
+  },
+  "ACQUISITION/manifest_indiacode.json": {
+   "file": "ACQUISITION/manifest_indiacode.json",
+   "sha256_lf": "f635742a929bff256c6d4d49a4bae180896fe050d7ddd2af7d85bc11d89abfd9"
+  },
+  "ACQUISITION/manifest_items.json": {
+   "file": "ACQUISITION/manifest_items.json",
+   "sha256_lf": "50f13d37e04a41e21728ad999c82ac9e0410bb2e208b7c3092f69a4973425a80"
+  },
+  "ACQUISITION/manifest_sc.json": {
+   "file": "ACQUISITION/manifest_sc.json",
+   "sha256_lf": "e5fc7fe4e42fb05d96d930a14732212ae5a9770144a579d7c623d7cad2e05d90"
+  },
+  "ACQUISITION/request_log.csv": {
+   "file": "ACQUISITION/request_log.csv",
+   "sha256_lf": "7c3a17a940a38c37112a8902edc11a7d2373505d3f1f3d841c59c3fac6614249"
+  },
+  "GOLDEN_COVERAGE.json": {
+   "file": "GOLDEN_COVERAGE.json",
+   "sha256_lf": "e8e3895f39af618ef737dc91cd96c4c738f2745a301f867ab7029f49317da82f"
+  },
+  "config/sources.yaml": {
+   "file": "config/sources.yaml",
+   "sha256_lf": "3b5efaf1678a8c9b9f2a1fe9f80418538e5662d0261f5ee635cf38c4a4542bb0"
+  }
+ },
+ "items": [
+  {
+   "blob": {
+    "bytes": 165367,
+    "claimed_bytes": 165367,
+    "claimed_sha256": "b9f759e8f5d2923bb0885f653ceaa2e57e207b65f1383b85721bb6585a09fd87",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "b9f759e8f5d2923bb0885f653ceaa2e57e207b65f1383b85721bb6585a09fd87"
+   },
+   "checks": [
+    {
+     "check": "C0_CITATION_EQUALS_REGISTER",
+     "detail": "package 'Army (Amendment) Act 1992 (Act 37 of 1992)' vs register 'Army (Amendment) Act 1992 (Act 37 of 1992)'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.sha256",
+     "detail": "package 'b9f759e8f5d2923bb0885f653ceaa2e57e207b65f1383b85721bb6585a09fd87' vs per-source 'b9f759e8f5d2923bb0885f653ceaa2e57e207b65f1383b85721bb6585a09fd87'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.bytes",
+     "detail": "package 165367 vs per-source 165367",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.source_url",
+     "detail": "package 'https://indiacode.gov.in/server/api/core/bitstreams/7a05a1f5-506a-4e9c-afae-c2e4fc1e989e/content' vs per-source 'https://indiacode.gov.in/server/api/core/bitstreams/7a05a1f5-506a-4e9c-afae-c2e4fc1e989e/content'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.retrieved_at",
+     "detail": "package '2026-12-07T15:03:52+00:00' vs per-source '2026-12-07T15:03:52+00:00'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.identity_status",
+     "detail": "package 'VERIFIED_FROM_OWN_TEXT' vs per-source 'VERIFIED_FROM_OWN_TEXT'",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "host indiacode.gov.in",
+     "result": "AGREE"
+    },
+    {
+     "check": "H1_ONE_SUCCESSFUL_DOWNLOAD_LOGGED",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged [165367] vs claimed 165367",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "logged ['application/pdf']",
+     "result": "AGREE"
+    },
+    {
+     "check": "H4_LOG_TIME_MATCHES_RETRIEVED_AT",
+     "detail": "retrieved_at 2026-12-07T15:03:52+00:00; logged ['2026-12-07T15:03:54+00:00']; window 300s",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "the producer's log kept status, bytes and content type only; no validator headers were recorded",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed b9f759e8f5d2923bb0885f653ceaa2e57e207b65f1383b85721bb6585a09fd87 vs claimed b9f759e8f5d2923bb0885f653ceaa2e57e207b65f1383b85721bb6585a09fd87",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 165367 vs claimed 165367",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    },
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I2_RECORD_TITLE_EQUALS_CLAIMED",
+     "detail": "record title 'The Army (Amendment) Act, 1992' vs claimed 'Army (Amendment) Act, 1992'",
+     "result": "AGREE"
+    },
+    {
+     "check": "I3_RECORD_ACT_NUMBER_EQUALS_CITATION",
+     "detail": "citation Act 37 of 1992 vs record act_number 46, act_year 1950",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I4_RECORD_ACT_YEAR_EQUALS_CLAIMED_YEAR",
+     "detail": "record act_year 1950 vs year in the claimed title 1992",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I5_RECORD_IS_CENTRAL",
+     "detail": "record state_name None; the producer's stated rule requires the CENTRAL record",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I1_PRODUCER_OWN_TEXT_IDENTITY",
+     "detail": "producer identity_status VERIFIED_FROM_OWN_TEXT",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "Army (Amendment) Act 1992 (Act 37 of 1992)",
+   "disagreements": [
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I3_RECORD_ACT_NUMBER_EQUALS_CITATION",
+     "detail": "citation Act 37 of 1992 vs record act_number 46, act_year 1950",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I4_RECORD_ACT_YEAR_EQUALS_CLAIMED_YEAR",
+     "detail": "record act_year 1950 vs year in the claimed title 1992",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I5_RECORD_IS_CENTRAL",
+     "detail": "record state_name None; the producer's stated rule requires the CENTRAL record",
+     "result": "DISAGREE"
+    }
+   ],
+   "file_name_recorded_not_used": "1992-37.pdf",
+   "golden_id": "GS-0007",
+   "http": {
+    "content_length_header": "NOT_RECORDED",
+    "etag": "NOT_RECORDED",
+    "last_modified": "NOT_RECORDED",
+    "log_rows": [
+     {
+      "bytes": "165367",
+      "content_type": "application/pdf;charset=UTF-8",
+      "status": "200",
+      "time_utc": "2026-12-07T15:03:54+00:00"
+     }
+    ],
+    "retrieved_at": "2026-12-07T15:03:52+00:00",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/7a05a1f5-506a-4e9c-afae-c2e4fc1e989e/content"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "producer_identity_evidence": {
+    "latin_ratio": 1.0,
+    "pdf_text_chars_first_3_pages": 9910,
+    "record_title_equals_target": true,
+    "title_words_in_pdf_first_3_pages": true,
+    "year_in_pdf_text": true
+   },
+   "producer_identity_status": "VERIFIED_FROM_OWN_TEXT",
+   "role": "acquired",
+   "route": "indiacode_act_search",
+   "source_record": {
+    "act_number": "46",
+    "act_year": "1950",
+    "enact_date": null,
+    "enforcement_date": null,
+    "ministry": null,
+    "repealed": null,
+    "state": null,
+    "title": "The Army (Amendment) Act, 1992",
+    "uuid": "53aa36bb-a143-4324-9717-ac946144e169"
+   },
+   "upstream_digest": {
+    "algorithm": "MD5 (India Code bitstream checkSum)",
+    "declared_value": "NOT_RECORDED",
+    "producer_recorded_match": false
+   }
+  },
+  {
+   "blob": {
+    "bytes": 202178,
+    "claimed_bytes": 202178,
+    "claimed_sha256": "3c7f1ac7d95ae5ff806b9b5221bd2ce26b87399815a3f15d7b4b46df8dc0f947",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "3c7f1ac7d95ae5ff806b9b5221bd2ce26b87399815a3f15d7b4b46df8dc0f947"
+   },
+   "checks": [
+    {
+     "check": "C0_CITATION_EQUALS_REGISTER",
+     "detail": "package 'Territorial Army Act 1948' vs register 'Territorial Army Act 1948'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.sha256",
+     "detail": "package '3c7f1ac7d95ae5ff806b9b5221bd2ce26b87399815a3f15d7b4b46df8dc0f947' vs per-source '3c7f1ac7d95ae5ff806b9b5221bd2ce26b87399815a3f15d7b4b46df8dc0f947'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.bytes",
+     "detail": "package 202178 vs per-source 202178",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.source_url",
+     "detail": "package 'https://indiacode.gov.in/server/api/core/bitstreams/79aac818-52f2-406d-8753-fe86042eed38/content' vs per-source 'https://indiacode.gov.in/server/api/core/bitstreams/79aac818-52f2-406d-8753-fe86042eed38/content'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.retrieved_at",
+     "detail": "package '2026-12-07T15:03:58+00:00' vs per-source '2026-12-07T15:03:58+00:00'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.identity_status",
+     "detail": "package 'VERIFIED_FROM_OWN_TEXT' vs per-source 'VERIFIED_FROM_OWN_TEXT'",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "host indiacode.gov.in",
+     "result": "AGREE"
+    },
+    {
+     "check": "H1_ONE_SUCCESSFUL_DOWNLOAD_LOGGED",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged [202178] vs claimed 202178",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "logged ['application/pdf']",
+     "result": "AGREE"
+    },
+    {
+     "check": "H4_LOG_TIME_MATCHES_RETRIEVED_AT",
+     "detail": "retrieved_at 2026-12-07T15:03:58+00:00; logged ['2026-12-07T15:04:00+00:00']; window 300s",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "the producer's log kept status, bytes and content type only; no validator headers were recorded",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed 3c7f1ac7d95ae5ff806b9b5221bd2ce26b87399815a3f15d7b4b46df8dc0f947 vs claimed 3c7f1ac7d95ae5ff806b9b5221bd2ce26b87399815a3f15d7b4b46df8dc0f947",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 202178 vs claimed 202178",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    },
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I2_RECORD_TITLE_EQUALS_CLAIMED",
+     "detail": "record title 'The Territorial Army Act, 1948' vs claimed 'Territorial Army Act, 1948'",
+     "result": "AGREE"
+    },
+    {
+     "check": "I4_RECORD_ACT_YEAR_EQUALS_CLAIMED_YEAR",
+     "detail": "record act_year 1948 vs year in the claimed title 1948",
+     "result": "AGREE"
+    },
+    {
+     "check": "I5_RECORD_IS_CENTRAL",
+     "detail": "record state_name 'CENTRAL'; the producer's stated rule requires the CENTRAL record",
+     "result": "AGREE"
+    },
+    {
+     "check": "I1_PRODUCER_OWN_TEXT_IDENTITY",
+     "detail": "producer identity_status VERIFIED_FROM_OWN_TEXT",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "Territorial Army Act 1948",
+   "disagreements": [
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    }
+   ],
+   "file_name_recorded_not_used": "a1948-56.pdf",
+   "golden_id": "GS-0008",
+   "http": {
+    "content_length_header": "NOT_RECORDED",
+    "etag": "NOT_RECORDED",
+    "last_modified": "NOT_RECORDED",
+    "log_rows": [
+     {
+      "bytes": "202178",
+      "content_type": "application/pdf;charset=UTF-8",
+      "status": "200",
+      "time_utc": "2026-12-07T15:04:00+00:00"
+     }
+    ],
+    "retrieved_at": "2026-12-07T15:03:58+00:00",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/79aac818-52f2-406d-8753-fe86042eed38/content"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "producer_identity_evidence": {
+    "latin_ratio": 1.0,
+    "pdf_text_chars_first_3_pages": 8992,
+    "record_title_equals_target": true,
+    "title_words_in_pdf_first_3_pages": true,
+    "year_in_pdf_text": true
+   },
+   "producer_identity_status": "VERIFIED_FROM_OWN_TEXT",
+   "role": "acquired",
+   "route": "indiacode_act_search",
+   "source_record": {
+    "act_number": "56",
+    "act_year": "1948",
+    "enact_date": "1948-09-10",
+    "enforcement_date": "10-09-1948",
+    "ministry": "Ministry of Defence",
+    "repealed": "false",
+    "state": "CENTRAL",
+    "title": "The Territorial Army Act, 1948",
+    "uuid": "b8db3705-aa6d-4b2f-b700-d29d91b8de44"
+   },
+   "upstream_digest": {
+    "algorithm": "MD5 (India Code bitstream checkSum)",
+    "declared_value": "NOT_RECORDED",
+    "producer_recorded_match": false
+   }
+  },
+  {
+   "blob": {
+    "bytes": 293900,
+    "claimed_bytes": 293900,
+    "claimed_sha256": "5092fb47929cb4dcbb81bc9a77a792ba44008970601454554322290f65346e50",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "5092fb47929cb4dcbb81bc9a77a792ba44008970601454554322290f65346e50"
+   },
+   "checks": [
+    {
+     "check": "C0_CITATION_EQUALS_REGISTER",
+     "detail": "package 'Reserve and Auxiliary Air Forces Act 1952' vs register 'Reserve and Auxiliary Air Forces Act 1952'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.sha256",
+     "detail": "package '5092fb47929cb4dcbb81bc9a77a792ba44008970601454554322290f65346e50' vs per-source '5092fb47929cb4dcbb81bc9a77a792ba44008970601454554322290f65346e50'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.bytes",
+     "detail": "package 293900 vs per-source 293900",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.source_url",
+     "detail": "package 'https://indiacode.gov.in/server/api/core/bitstreams/14ce9f48-d2a2-4bd0-a6c0-c8c4dab6eb01/content' vs per-source 'https://indiacode.gov.in/server/api/core/bitstreams/14ce9f48-d2a2-4bd0-a6c0-c8c4dab6eb01/content'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.retrieved_at",
+     "detail": "package '2026-12-07T15:04:04+00:00' vs per-source '2026-12-07T15:04:04+00:00'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.identity_status",
+     "detail": "package 'VERIFIED_FROM_OWN_TEXT' vs per-source 'VERIFIED_FROM_OWN_TEXT'",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "host indiacode.gov.in",
+     "result": "AGREE"
+    },
+    {
+     "check": "H1_ONE_SUCCESSFUL_DOWNLOAD_LOGGED",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged [293900] vs claimed 293900",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "logged ['application/pdf']",
+     "result": "AGREE"
+    },
+    {
+     "check": "H4_LOG_TIME_MATCHES_RETRIEVED_AT",
+     "detail": "retrieved_at 2026-12-07T15:04:04+00:00; logged ['2026-12-07T15:04:06+00:00']; window 300s",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "the producer's log kept status, bytes and content type only; no validator headers were recorded",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed 5092fb47929cb4dcbb81bc9a77a792ba44008970601454554322290f65346e50 vs claimed 5092fb47929cb4dcbb81bc9a77a792ba44008970601454554322290f65346e50",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 293900 vs claimed 293900",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    },
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I2_RECORD_TITLE_EQUALS_CLAIMED",
+     "detail": "record title 'The Reserve and Auxiliary Air Forces Act, 1952' vs claimed 'Reserve and Auxiliary Air Forces Act, 1952'",
+     "result": "AGREE"
+    },
+    {
+     "check": "I4_RECORD_ACT_YEAR_EQUALS_CLAIMED_YEAR",
+     "detail": "record act_year 1952 vs year in the claimed title 1952",
+     "result": "AGREE"
+    },
+    {
+     "check": "I5_RECORD_IS_CENTRAL",
+     "detail": "record state_name 'CENTRAL'; the producer's stated rule requires the CENTRAL record",
+     "result": "AGREE"
+    },
+    {
+     "check": "I1_PRODUCER_OWN_TEXT_IDENTITY",
+     "detail": "producer identity_status VERIFIED_FROM_OWN_TEXT",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "Reserve and Auxiliary Air Forces Act 1952",
+   "disagreements": [
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    }
+   ],
+   "file_name_recorded_not_used": "A1952-62.pdf",
+   "golden_id": "GS-0013",
+   "http": {
+    "content_length_header": "NOT_RECORDED",
+    "etag": "NOT_RECORDED",
+    "last_modified": "NOT_RECORDED",
+    "log_rows": [
+     {
+      "bytes": "293900",
+      "content_type": "application/pdf;charset=UTF-8",
+      "status": "200",
+      "time_utc": "2026-12-07T15:04:06+00:00"
+     }
+    ],
+    "retrieved_at": "2026-12-07T15:04:04+00:00",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/14ce9f48-d2a2-4bd0-a6c0-c8c4dab6eb01/content"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "producer_identity_evidence": {
+    "latin_ratio": 1.0,
+    "pdf_text_chars_first_3_pages": 2758,
+    "record_title_equals_target": true,
+    "title_words_in_pdf_first_3_pages": true,
+    "year_in_pdf_text": true
+   },
+   "producer_identity_status": "VERIFIED_FROM_OWN_TEXT",
+   "role": "acquired",
+   "route": "indiacode_act_search",
+   "source_record": {
+    "act_number": "62",
+    "act_year": "1952",
+    "enact_date": "1952-08-22",
+    "enforcement_date": "15-08-1955",
+    "ministry": "Ministry of Defence",
+    "repealed": "false",
+    "state": "CENTRAL",
+    "title": "The Reserve and Auxiliary Air Forces Act, 1952",
+    "uuid": "243ae348-2690-4157-aa4e-17eb23949b99"
+   },
+   "upstream_digest": {
+    "algorithm": "MD5 (India Code bitstream checkSum)",
+    "declared_value": "NOT_RECORDED",
+    "producer_recorded_match": false
+   }
+  },
+  {
+   "blob": {
+    "bytes": 267041,
+    "claimed_bytes": 267041,
+    "claimed_sha256": "7e57bc9795a7443371ad428da97e746bb014fbd68983625505662649a8bcb284",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "7e57bc9795a7443371ad428da97e746bb014fbd68983625505662649a8bcb284"
+   },
+   "checks": [
+    {
+     "check": "C0_CITATION_EQUALS_REGISTER",
+     "detail": "package 'Inter-Services Organisations (Command, Control and Discipline) Act 2023' vs register 'Inter-Services Organisations (Command, Control and Discipline) Act 2023'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.sha256",
+     "detail": "package '7e57bc9795a7443371ad428da97e746bb014fbd68983625505662649a8bcb284' vs per-source '7e57bc9795a7443371ad428da97e746bb014fbd68983625505662649a8bcb284'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.bytes",
+     "detail": "package 267041 vs per-source 267041",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.source_url",
+     "detail": "package 'https://indiacode.gov.in/server/api/core/bitstreams/13d7b38f-28e1-460b-99c6-77880b89d8f3/content' vs per-source 'https://indiacode.gov.in/server/api/core/bitstreams/13d7b38f-28e1-460b-99c6-77880b89d8f3/content'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.retrieved_at",
+     "detail": "package '2026-12-07T15:04:10+00:00' vs per-source '2026-12-07T15:04:10+00:00'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.identity_status",
+     "detail": "package 'VERIFIED_FROM_OWN_TEXT' vs per-source 'VERIFIED_FROM_OWN_TEXT'",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "host indiacode.gov.in",
+     "result": "AGREE"
+    },
+    {
+     "check": "H1_ONE_SUCCESSFUL_DOWNLOAD_LOGGED",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged [267041] vs claimed 267041",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "logged ['application/pdf']",
+     "result": "AGREE"
+    },
+    {
+     "check": "H4_LOG_TIME_MATCHES_RETRIEVED_AT",
+     "detail": "retrieved_at 2026-12-07T15:04:10+00:00; logged ['2026-12-07T15:04:12+00:00']; window 300s",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "the producer's log kept status, bytes and content type only; no validator headers were recorded",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed 7e57bc9795a7443371ad428da97e746bb014fbd68983625505662649a8bcb284 vs claimed 7e57bc9795a7443371ad428da97e746bb014fbd68983625505662649a8bcb284",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 267041 vs claimed 267041",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    },
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I2_RECORD_TITLE_EQUALS_CLAIMED",
+     "detail": "record title 'The Inter-Services Organisations (Command, Control and Discipline) Act, 2023' vs claimed 'Inter-Services Organisations (Command, Control and Discipline) Act, 2023'",
+     "result": "AGREE"
+    },
+    {
+     "check": "I4_RECORD_ACT_YEAR_EQUALS_CLAIMED_YEAR",
+     "detail": "record act_year 2023 vs year in the claimed title 2023",
+     "result": "AGREE"
+    },
+    {
+     "check": "I5_RECORD_IS_CENTRAL",
+     "detail": "record state_name 'CENTRAL'; the producer's stated rule requires the CENTRAL record",
+     "result": "AGREE"
+    },
+    {
+     "check": "I1_PRODUCER_OWN_TEXT_IDENTITY",
+     "detail": "producer identity_status VERIFIED_FROM_OWN_TEXT",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "Inter-Services Organisations (Command, Control and Discipline) Act 2023",
+   "disagreements": [
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    }
+   ],
+   "file_name_recorded_not_used": "A2023-28.pdf",
+   "golden_id": "GS-0020",
+   "http": {
+    "content_length_header": "NOT_RECORDED",
+    "etag": "NOT_RECORDED",
+    "last_modified": "NOT_RECORDED",
+    "log_rows": [
+     {
+      "bytes": "267041",
+      "content_type": "application/pdf;charset=UTF-8",
+      "status": "200",
+      "time_utc": "2026-12-07T15:04:12+00:00"
+     }
+    ],
+    "retrieved_at": "2026-12-07T15:04:10+00:00",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/13d7b38f-28e1-460b-99c6-77880b89d8f3/content"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "producer_identity_evidence": {
+    "latin_ratio": 1.0,
+    "pdf_text_chars_first_3_pages": 2105,
+    "record_title_equals_target": true,
+    "title_words_in_pdf_first_3_pages": true,
+    "year_in_pdf_text": true
+   },
+   "producer_identity_status": "VERIFIED_FROM_OWN_TEXT",
+   "role": "acquired",
+   "route": "indiacode_act_search",
+   "source_record": {
+    "act_number": "28",
+    "act_year": "2023",
+    "enact_date": "2023-08-15",
+    "enforcement_date": "10-05-2023",
+    "ministry": "Ministry of Defence",
+    "repealed": "false",
+    "state": "CENTRAL",
+    "title": "The Inter-Services Organisations (Command, Control and Discipline) Act, 2023",
+    "uuid": "eb894a2b-5d22-4b2e-9304-ab392ea42b7f"
+   },
+   "upstream_digest": {
+    "algorithm": "MD5 (India Code bitstream checkSum)",
+    "declared_value": "NOT_RECORDED",
+    "producer_recorded_match": false
+   }
+  },
+  {
+   "blob": {
+    "bytes": 555335,
+    "claimed_bytes": 555335,
+    "claimed_sha256": "d7d0ecef3be849698690ffae1679a3ec8bc31ec4ad138a8be9c3256e14e2befb",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "d7d0ecef3be849698690ffae1679a3ec8bc31ec4ad138a8be9c3256e14e2befb"
+   },
+   "checks": [
+    {
+     "check": "C0_CITATION_EQUALS_REGISTER",
+     "detail": "package 'General Clauses Act 1897' vs register 'General Clauses Act 1897'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.sha256",
+     "detail": "package 'd7d0ecef3be849698690ffae1679a3ec8bc31ec4ad138a8be9c3256e14e2befb' vs per-source 'd7d0ecef3be849698690ffae1679a3ec8bc31ec4ad138a8be9c3256e14e2befb'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.bytes",
+     "detail": "package 555335 vs per-source 555335",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.source_url",
+     "detail": "package 'https://indiacode.gov.in/server/api/core/bitstreams/aa44ec9f-8753-466b-9889-a53a4868733a/content' vs per-source 'https://indiacode.gov.in/server/api/core/bitstreams/aa44ec9f-8753-466b-9889-a53a4868733a/content'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.retrieved_at",
+     "detail": "package '2026-12-07T15:04:16+00:00' vs per-source '2026-12-07T15:04:16+00:00'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.identity_status",
+     "detail": "package 'VERIFIED_FROM_OWN_TEXT' vs per-source 'VERIFIED_FROM_OWN_TEXT'",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "host indiacode.gov.in",
+     "result": "AGREE"
+    },
+    {
+     "check": "H1_ONE_SUCCESSFUL_DOWNLOAD_LOGGED",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged [555335] vs claimed 555335",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "logged ['application/pdf']",
+     "result": "AGREE"
+    },
+    {
+     "check": "H4_LOG_TIME_MATCHES_RETRIEVED_AT",
+     "detail": "retrieved_at 2026-12-07T15:04:16+00:00; logged ['2026-12-07T15:04:18+00:00']; window 300s",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "the producer's log kept status, bytes and content type only; no validator headers were recorded",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed d7d0ecef3be849698690ffae1679a3ec8bc31ec4ad138a8be9c3256e14e2befb vs claimed d7d0ecef3be849698690ffae1679a3ec8bc31ec4ad138a8be9c3256e14e2befb",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 555335 vs claimed 555335",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    },
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I2_RECORD_TITLE_EQUALS_CLAIMED",
+     "detail": "record title 'The General Clauses Act, 1897' vs claimed 'General Clauses Act, 1897'",
+     "result": "AGREE"
+    },
+    {
+     "check": "I4_RECORD_ACT_YEAR_EQUALS_CLAIMED_YEAR",
+     "detail": "record act_year 1897 vs year in the claimed title 1897",
+     "result": "AGREE"
+    },
+    {
+     "check": "I5_RECORD_IS_CENTRAL",
+     "detail": "record state_name 'CENTRAL'; the producer's stated rule requires the CENTRAL record",
+     "result": "AGREE"
+    },
+    {
+     "check": "I1_PRODUCER_OWN_TEXT_IDENTITY",
+     "detail": "producer identity_status VERIFIED_FROM_OWN_TEXT",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "General Clauses Act 1897",
+   "disagreements": [
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    }
+   ],
+   "file_name_recorded_not_used": "a1897-10.pdf",
+   "golden_id": "GS-0037",
+   "http": {
+    "content_length_header": "NOT_RECORDED",
+    "etag": "NOT_RECORDED",
+    "last_modified": "NOT_RECORDED",
+    "log_rows": [
+     {
+      "bytes": "555335",
+      "content_type": "application/pdf;charset=UTF-8",
+      "status": "200",
+      "time_utc": "2026-12-07T15:04:18+00:00"
+     }
+    ],
+    "retrieved_at": "2026-12-07T15:04:16+00:00",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/aa44ec9f-8753-466b-9889-a53a4868733a/content"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "producer_identity_evidence": {
+    "latin_ratio": 1.0,
+    "pdf_text_chars_first_3_pages": 6793,
+    "record_title_equals_target": true,
+    "title_words_in_pdf_first_3_pages": true,
+    "year_in_pdf_text": true
+   },
+   "producer_identity_status": "VERIFIED_FROM_OWN_TEXT",
+   "role": "acquired",
+   "route": "indiacode_act_search",
+   "source_record": {
+    "act_number": "10",
+    "act_year": "1897",
+    "enact_date": "1897-03-11",
+    "enforcement_date": "1897-03-11",
+    "ministry": "Ministry of Law and Justice",
+    "repealed": "false",
+    "state": "CENTRAL",
+    "title": "The General Clauses Act, 1897",
+    "uuid": "9ce13761-0b81-44c8-b84e-8b42207ba88f"
+   },
+   "upstream_digest": {
+    "algorithm": "MD5 (India Code bitstream checkSum)",
+    "declared_value": "NOT_RECORDED",
+    "producer_recorded_match": false
+   }
+  },
+  {
+   "blob": {
+    "bytes": 242996,
+    "claimed_bytes": 242996,
+    "claimed_sha256": "bc6dd3eacb3ad34dddf3f223c133c1ec608d210977d6a61d5dbdbfb33c988a27",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "bc6dd3eacb3ad34dddf3f223c133c1ec608d210977d6a61d5dbdbfb33c988a27"
+   },
+   "checks": [
+    {
+     "check": "C0_CITATION_EQUALS_REGISTER",
+     "detail": "package 'Armed Forces (Special Powers) Act 1958' vs register 'Armed Forces (Special Powers) Act 1958'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.sha256",
+     "detail": "package 'bc6dd3eacb3ad34dddf3f223c133c1ec608d210977d6a61d5dbdbfb33c988a27' vs per-source 'bc6dd3eacb3ad34dddf3f223c133c1ec608d210977d6a61d5dbdbfb33c988a27'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.bytes",
+     "detail": "package 242996 vs per-source 242996",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.source_url",
+     "detail": "package 'https://indiacode.gov.in/server/api/core/bitstreams/8fd8807b-9c1a-4250-a75f-82073c945c49/content' vs per-source 'https://indiacode.gov.in/server/api/core/bitstreams/8fd8807b-9c1a-4250-a75f-82073c945c49/content'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.retrieved_at",
+     "detail": "package '2026-12-07T15:04:22+00:00' vs per-source '2026-12-07T15:04:22+00:00'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.identity_status",
+     "detail": "package 'VERIFIED_FROM_OWN_TEXT' vs per-source 'VERIFIED_FROM_OWN_TEXT'",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "host indiacode.gov.in",
+     "result": "AGREE"
+    },
+    {
+     "check": "H1_ONE_SUCCESSFUL_DOWNLOAD_LOGGED",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged [242996] vs claimed 242996",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "logged ['application/pdf']",
+     "result": "AGREE"
+    },
+    {
+     "check": "H4_LOG_TIME_MATCHES_RETRIEVED_AT",
+     "detail": "retrieved_at 2026-12-07T15:04:22+00:00; logged ['2026-12-07T15:04:24+00:00']; window 300s",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "the producer's log kept status, bytes and content type only; no validator headers were recorded",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed bc6dd3eacb3ad34dddf3f223c133c1ec608d210977d6a61d5dbdbfb33c988a27 vs claimed bc6dd3eacb3ad34dddf3f223c133c1ec608d210977d6a61d5dbdbfb33c988a27",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 242996 vs claimed 242996",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    },
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I2_RECORD_TITLE_EQUALS_CLAIMED",
+     "detail": "record title 'The Armed Forces (Special Powers) Act, 1958' vs claimed 'Armed Forces (Special Powers) Act, 1958'",
+     "result": "AGREE"
+    },
+    {
+     "check": "I4_RECORD_ACT_YEAR_EQUALS_CLAIMED_YEAR",
+     "detail": "record act_year 1958 vs year in the claimed title 1958",
+     "result": "AGREE"
+    },
+    {
+     "check": "I5_RECORD_IS_CENTRAL",
+     "detail": "record state_name 'CENTRAL'; the producer's stated rule requires the CENTRAL record",
+     "result": "AGREE"
+    },
+    {
+     "check": "I1_PRODUCER_OWN_TEXT_IDENTITY",
+     "detail": "producer identity_status VERIFIED_FROM_OWN_TEXT",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "Armed Forces (Special Powers) Act 1958",
+   "disagreements": [
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    }
+   ],
+   "file_name_recorded_not_used": "A1958-28.pdf",
+   "golden_id": "GS-0039",
+   "http": {
+    "content_length_header": "NOT_RECORDED",
+    "etag": "NOT_RECORDED",
+    "last_modified": "NOT_RECORDED",
+    "log_rows": [
+     {
+      "bytes": "242996",
+      "content_type": "application/pdf;charset=UTF-8",
+      "status": "200",
+      "time_utc": "2026-12-07T15:04:24+00:00"
+     }
+    ],
+    "retrieved_at": "2026-12-07T15:04:22+00:00",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/8fd8807b-9c1a-4250-a75f-82073c945c49/content"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "producer_identity_evidence": {
+    "latin_ratio": 1.0,
+    "pdf_text_chars_first_3_pages": 1591,
+    "record_title_equals_target": true,
+    "title_words_in_pdf_first_3_pages": true,
+    "year_in_pdf_text": true
+   },
+   "producer_identity_status": "VERIFIED_FROM_OWN_TEXT",
+   "role": "acquired",
+   "route": "indiacode_act_search",
+   "source_record": {
+    "act_number": "28",
+    "act_year": "1958",
+    "enact_date": "1958-09-11",
+    "enforcement_date": "11-09-1958",
+    "ministry": "Ministry of Home Affairs",
+    "repealed": "false",
+    "state": "CENTRAL",
+    "title": "The Armed Forces (Special Powers) Act, 1958",
+    "uuid": "14da6411-be34-44df-9f03-71a6ec270c75"
+   },
+   "upstream_digest": {
+    "algorithm": "MD5 (India Code bitstream checkSum)",
+    "declared_value": "NOT_RECORDED",
+    "producer_recorded_match": false
+   }
+  },
+  {
+   "blob": {
+    "bytes": 260665,
+    "claimed_bytes": 260665,
+    "claimed_sha256": "e3c5bb206fa46fb83c96f1739b9719929ae57151150b4423bc0557aa24ad241b",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "e3c5bb206fa46fb83c96f1739b9719929ae57151150b4423bc0557aa24ad241b"
+   },
+   "checks": [
+    {
+     "check": "C0_CITATION_EQUALS_REGISTER",
+     "detail": "package 'Armed Forces (Jammu and Kashmir) Special Powers Act 1990' vs register 'Armed Forces (Jammu and Kashmir) Special Powers Act 1990'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.sha256",
+     "detail": "package 'e3c5bb206fa46fb83c96f1739b9719929ae57151150b4423bc0557aa24ad241b' vs per-source 'e3c5bb206fa46fb83c96f1739b9719929ae57151150b4423bc0557aa24ad241b'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.bytes",
+     "detail": "package 260665 vs per-source 260665",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.source_url",
+     "detail": "package 'https://indiacode.gov.in/server/api/core/bitstreams/ef57fe96-ab29-4dac-a695-df2946ff3d06/content' vs per-source 'https://indiacode.gov.in/server/api/core/bitstreams/ef57fe96-ab29-4dac-a695-df2946ff3d06/content'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.retrieved_at",
+     "detail": "package '2026-12-07T15:04:28+00:00' vs per-source '2026-12-07T15:04:28+00:00'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.identity_status",
+     "detail": "package 'VERIFIED_FROM_OWN_TEXT' vs per-source 'VERIFIED_FROM_OWN_TEXT'",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "host indiacode.gov.in",
+     "result": "AGREE"
+    },
+    {
+     "check": "H1_ONE_SUCCESSFUL_DOWNLOAD_LOGGED",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged [260665] vs claimed 260665",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "logged ['application/pdf']",
+     "result": "AGREE"
+    },
+    {
+     "check": "H4_LOG_TIME_MATCHES_RETRIEVED_AT",
+     "detail": "retrieved_at 2026-12-07T15:04:28+00:00; logged ['2026-12-07T15:04:30+00:00']; window 300s",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "the producer's log kept status, bytes and content type only; no validator headers were recorded",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed e3c5bb206fa46fb83c96f1739b9719929ae57151150b4423bc0557aa24ad241b vs claimed e3c5bb206fa46fb83c96f1739b9719929ae57151150b4423bc0557aa24ad241b",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 260665 vs claimed 260665",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    },
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I2_RECORD_TITLE_EQUALS_CLAIMED",
+     "detail": "record title 'The Armed Forces (Jammu and Kashmir) Special Powers Act, 1990' vs claimed 'Armed Forces (Jammu and Kashmir) Special Powers Act, 1990'",
+     "result": "AGREE"
+    },
+    {
+     "check": "I4_RECORD_ACT_YEAR_EQUALS_CLAIMED_YEAR",
+     "detail": "record act_year 1990 vs year in the claimed title 1990",
+     "result": "AGREE"
+    },
+    {
+     "check": "I5_RECORD_IS_CENTRAL",
+     "detail": "record state_name 'CENTRAL'; the producer's stated rule requires the CENTRAL record",
+     "result": "AGREE"
+    },
+    {
+     "check": "I1_PRODUCER_OWN_TEXT_IDENTITY",
+     "detail": "producer identity_status VERIFIED_FROM_OWN_TEXT",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "Armed Forces (Jammu and Kashmir) Special Powers Act 1990",
+   "disagreements": [
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    }
+   ],
+   "file_name_recorded_not_used": "a1990-21.pdf",
+   "golden_id": "GS-0040",
+   "http": {
+    "content_length_header": "NOT_RECORDED",
+    "etag": "NOT_RECORDED",
+    "last_modified": "NOT_RECORDED",
+    "log_rows": [
+     {
+      "bytes": "260665",
+      "content_type": "application/pdf;charset=UTF-8",
+      "status": "200",
+      "time_utc": "2026-12-07T15:04:30+00:00"
+     }
+    ],
+    "retrieved_at": "2026-12-07T15:04:28+00:00",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/ef57fe96-ab29-4dac-a695-df2946ff3d06/content"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "producer_identity_evidence": {
+    "latin_ratio": 1.0,
+    "pdf_text_chars_first_3_pages": 1482,
+    "record_title_equals_target": true,
+    "title_words_in_pdf_first_3_pages": true,
+    "year_in_pdf_text": true
+   },
+   "producer_identity_status": "VERIFIED_FROM_OWN_TEXT",
+   "role": "acquired",
+   "route": "indiacode_act_search",
+   "source_record": {
+    "act_number": "21",
+    "act_year": "1990",
+    "enact_date": "1990-09-10",
+    "enforcement_date": "05-07-1990",
+    "ministry": "Ministry of Home Affairs",
+    "repealed": "false",
+    "state": "CENTRAL",
+    "title": "The Armed Forces (Jammu and Kashmir) Special Powers Act, 1990",
+    "uuid": "a15c889d-0991-416a-8843-7e3054954b22"
+   },
+   "upstream_digest": {
+    "algorithm": "MD5 (India Code bitstream checkSum)",
+    "declared_value": "NOT_RECORDED",
+    "producer_recorded_match": false
+   }
+  },
+  {
+   "blob": {
+    "bytes": 346161,
+    "claimed_bytes": 346161,
+    "claimed_sha256": "081cf7023abe2af60cc51d7ecadfe260d07effa0fd893def723558ffcd5935a0",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "081cf7023abe2af60cc51d7ecadfe260d07effa0fd893def723558ffcd5935a0"
+   },
+   "checks": [
+    {
+     "check": "C0_CITATION_EQUALS_REGISTER",
+     "detail": "package 'Official Secrets Act 1923' vs register 'Official Secrets Act 1923'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.sha256",
+     "detail": "package '081cf7023abe2af60cc51d7ecadfe260d07effa0fd893def723558ffcd5935a0' vs per-source '081cf7023abe2af60cc51d7ecadfe260d07effa0fd893def723558ffcd5935a0'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.bytes",
+     "detail": "package 346161 vs per-source 346161",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.source_url",
+     "detail": "package 'https://indiacode.gov.in/server/api/core/bitstreams/b02ea6d6-6262-4089-a5d9-89436ce79e74/content' vs per-source 'https://indiacode.gov.in/server/api/core/bitstreams/b02ea6d6-6262-4089-a5d9-89436ce79e74/content'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.retrieved_at",
+     "detail": "package '2026-12-07T15:04:34+00:00' vs per-source '2026-12-07T15:04:34+00:00'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.identity_status",
+     "detail": "package 'VERIFIED_FROM_OWN_TEXT' vs per-source 'VERIFIED_FROM_OWN_TEXT'",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "host indiacode.gov.in",
+     "result": "AGREE"
+    },
+    {
+     "check": "H1_ONE_SUCCESSFUL_DOWNLOAD_LOGGED",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged [346161] vs claimed 346161",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "logged ['application/pdf']",
+     "result": "AGREE"
+    },
+    {
+     "check": "H4_LOG_TIME_MATCHES_RETRIEVED_AT",
+     "detail": "retrieved_at 2026-12-07T15:04:34+00:00; logged ['2026-12-07T15:04:36+00:00']; window 300s",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "the producer's log kept status, bytes and content type only; no validator headers were recorded",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed 081cf7023abe2af60cc51d7ecadfe260d07effa0fd893def723558ffcd5935a0 vs claimed 081cf7023abe2af60cc51d7ecadfe260d07effa0fd893def723558ffcd5935a0",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 346161 vs claimed 346161",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    },
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I2_RECORD_TITLE_EQUALS_CLAIMED",
+     "detail": "record title 'The Official Secrets Act, 1923' vs claimed 'Official Secrets Act, 1923'",
+     "result": "AGREE"
+    },
+    {
+     "check": "I4_RECORD_ACT_YEAR_EQUALS_CLAIMED_YEAR",
+     "detail": "record act_year 1923 vs year in the claimed title 1923",
+     "result": "AGREE"
+    },
+    {
+     "check": "I5_RECORD_IS_CENTRAL",
+     "detail": "record state_name 'CENTRAL'; the producer's stated rule requires the CENTRAL record",
+     "result": "AGREE"
+    },
+    {
+     "check": "I1_PRODUCER_OWN_TEXT_IDENTITY",
+     "detail": "producer identity_status VERIFIED_FROM_OWN_TEXT",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "Official Secrets Act 1923",
+   "disagreements": [
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    }
+   ],
+   "file_name_recorded_not_used": "a1923-19.pdf",
+   "golden_id": "GS-0041",
+   "http": {
+    "content_length_header": "NOT_RECORDED",
+    "etag": "NOT_RECORDED",
+    "last_modified": "NOT_RECORDED",
+    "log_rows": [
+     {
+      "bytes": "346161",
+      "content_type": "application/pdf;charset=UTF-8",
+      "status": "200",
+      "time_utc": "2026-12-07T15:04:36+00:00"
+     }
+    ],
+    "retrieved_at": "2026-12-07T15:04:34+00:00",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/b02ea6d6-6262-4089-a5d9-89436ce79e74/content"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "producer_identity_evidence": {
+    "latin_ratio": 1.0,
+    "pdf_text_chars_first_3_pages": 7548,
+    "record_title_equals_target": true,
+    "title_words_in_pdf_first_3_pages": true,
+    "year_in_pdf_text": true
+   },
+   "producer_identity_status": "VERIFIED_FROM_OWN_TEXT",
+   "role": "acquired",
+   "route": "indiacode_act_search",
+   "source_record": {
+    "act_number": "19",
+    "act_year": "1923",
+    "enact_date": "1923-04-02",
+    "enforcement_date": "1923-04-02",
+    "ministry": "Ministry of Home Affairs",
+    "repealed": "false",
+    "state": "CENTRAL",
+    "title": "The Official Secrets Act, 1923",
+    "uuid": "1f3a00a8-2f8a-4646-9e0d-cef239b84b27"
+   },
+   "upstream_digest": {
+    "algorithm": "MD5 (India Code bitstream checkSum)",
+    "declared_value": "NOT_RECORDED",
+    "producer_recorded_match": false
+   }
+  },
+  {
+   "blob": {
+    "bytes": 447103,
+    "claimed_bytes": 447103,
+    "claimed_sha256": "c1ef189ec4f34d4f346886d6c2fc4a6e8aec2da0eedcfeff9c10401ec9cfb2f5",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "c1ef189ec4f34d4f346886d6c2fc4a6e8aec2da0eedcfeff9c10401ec9cfb2f5"
+   },
+   "checks": [
+    {
+     "check": "C0_CITATION_EQUALS_REGISTER",
+     "detail": "package 'Right to Information Act 2005' vs register 'Right to Information Act 2005'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.sha256",
+     "detail": "package 'c1ef189ec4f34d4f346886d6c2fc4a6e8aec2da0eedcfeff9c10401ec9cfb2f5' vs per-source 'c1ef189ec4f34d4f346886d6c2fc4a6e8aec2da0eedcfeff9c10401ec9cfb2f5'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.bytes",
+     "detail": "package 447103 vs per-source 447103",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.source_url",
+     "detail": "package 'https://indiacode.gov.in/server/api/core/bitstreams/78f68a27-8902-4081-8d53-a3932264ca52/content' vs per-source 'https://indiacode.gov.in/server/api/core/bitstreams/78f68a27-8902-4081-8d53-a3932264ca52/content'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.retrieved_at",
+     "detail": "package '2026-12-07T15:04:40+00:00' vs per-source '2026-12-07T15:04:40+00:00'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.identity_status",
+     "detail": "package 'VERIFIED_FROM_OWN_TEXT' vs per-source 'VERIFIED_FROM_OWN_TEXT'",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "host indiacode.gov.in",
+     "result": "AGREE"
+    },
+    {
+     "check": "H1_ONE_SUCCESSFUL_DOWNLOAD_LOGGED",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged [447103] vs claimed 447103",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "logged ['application/pdf']",
+     "result": "AGREE"
+    },
+    {
+     "check": "H4_LOG_TIME_MATCHES_RETRIEVED_AT",
+     "detail": "retrieved_at 2026-12-07T15:04:40+00:00; logged ['2026-12-07T15:04:42+00:00']; window 300s",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "the producer's log kept status, bytes and content type only; no validator headers were recorded",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed c1ef189ec4f34d4f346886d6c2fc4a6e8aec2da0eedcfeff9c10401ec9cfb2f5 vs claimed c1ef189ec4f34d4f346886d6c2fc4a6e8aec2da0eedcfeff9c10401ec9cfb2f5",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 447103 vs claimed 447103",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    },
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I2_RECORD_TITLE_EQUALS_CLAIMED",
+     "detail": "record title 'The Right to Information Act, 2005' vs claimed 'Right to Information Act, 2005'",
+     "result": "AGREE"
+    },
+    {
+     "check": "I4_RECORD_ACT_YEAR_EQUALS_CLAIMED_YEAR",
+     "detail": "record act_year 2005 vs year in the claimed title 2005",
+     "result": "AGREE"
+    },
+    {
+     "check": "I5_RECORD_IS_CENTRAL",
+     "detail": "record state_name 'CENTRAL'; the producer's stated rule requires the CENTRAL record",
+     "result": "AGREE"
+    },
+    {
+     "check": "I1_PRODUCER_OWN_TEXT_IDENTITY",
+     "detail": "producer identity_status VERIFIED_FROM_OWN_TEXT",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "Right to Information Act 2005",
+   "disagreements": [
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    }
+   ],
+   "file_name_recorded_not_used": "A2005-22.pdf",
+   "golden_id": "GS-0042",
+   "http": {
+    "content_length_header": "NOT_RECORDED",
+    "etag": "NOT_RECORDED",
+    "last_modified": "NOT_RECORDED",
+    "log_rows": [
+     {
+      "bytes": "447103",
+      "content_type": "application/pdf;charset=UTF-8",
+      "status": "200",
+      "time_utc": "2026-12-07T15:04:42+00:00"
+     }
+    ],
+    "retrieved_at": "2026-12-07T15:04:40+00:00",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/78f68a27-8902-4081-8d53-a3932264ca52/content"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "producer_identity_evidence": {
+    "latin_ratio": 1.0,
+    "pdf_text_chars_first_3_pages": 3076,
+    "record_title_equals_target": true,
+    "title_words_in_pdf_first_3_pages": true,
+    "year_in_pdf_text": true
+   },
+   "producer_identity_status": "VERIFIED_FROM_OWN_TEXT",
+   "role": "acquired",
+   "route": "indiacode_act_search",
+   "source_record": {
+    "act_number": "22",
+    "act_year": "2005",
+    "enact_date": "2005-06-15",
+    "enforcement_date": "Ss. 4(1), 5(1) (2), 12, 13, 15, 16, 24, 27, 28 (15-06-2005) and rest provisions on 120th day of its enactment.",
+    "ministry": "Ministry of Personnel, Public Grievances and Pensions",
+    "repealed": "false",
+    "state": "CENTRAL",
+    "title": "The Right to Information Act, 2005",
+    "uuid": "37520cf3-5c3f-4c0b-aa4a-5985e6f522bf"
+   },
+   "upstream_digest": {
+    "algorithm": "MD5 (India Code bitstream checkSum)",
+    "declared_value": "NOT_RECORDED",
+    "producer_recorded_match": false
+   }
+  },
+  {
+   "blob": {
+    "bytes": 354751,
+    "claimed_bytes": 354751,
+    "claimed_sha256": "e212dcd55dbb418f0a3ae0a12f3203e67d5466da1238d18a3cb4317971afa9e2",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "e212dcd55dbb418f0a3ae0a12f3203e67d5466da1238d18a3cb4317971afa9e2"
+   },
+   "checks": [
+    {
+     "check": "C0_CITATION_EQUALS_REGISTER",
+     "detail": "package 'Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act 2013' vs register 'Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act 2013'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.sha256",
+     "detail": "package 'e212dcd55dbb418f0a3ae0a12f3203e67d5466da1238d18a3cb4317971afa9e2' vs per-source 'e212dcd55dbb418f0a3ae0a12f3203e67d5466da1238d18a3cb4317971afa9e2'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.bytes",
+     "detail": "package 354751 vs per-source 354751",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.source_url",
+     "detail": "package 'https://indiacode.gov.in/server/api/core/bitstreams/2a5ab29a-5f3e-4893-803e-a29aba53f640/content' vs per-source 'https://indiacode.gov.in/server/api/core/bitstreams/2a5ab29a-5f3e-4893-803e-a29aba53f640/content'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.retrieved_at",
+     "detail": "package '2026-12-07T15:04:46+00:00' vs per-source '2026-12-07T15:04:46+00:00'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.identity_status",
+     "detail": "package 'VERIFIED_FROM_OWN_TEXT' vs per-source 'VERIFIED_FROM_OWN_TEXT'",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "host indiacode.gov.in",
+     "result": "AGREE"
+    },
+    {
+     "check": "H1_ONE_SUCCESSFUL_DOWNLOAD_LOGGED",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged [354751] vs claimed 354751",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "logged ['application/pdf']",
+     "result": "AGREE"
+    },
+    {
+     "check": "H4_LOG_TIME_MATCHES_RETRIEVED_AT",
+     "detail": "retrieved_at 2026-12-07T15:04:46+00:00; logged ['2026-12-07T15:04:48+00:00']; window 300s",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "the producer's log kept status, bytes and content type only; no validator headers were recorded",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed e212dcd55dbb418f0a3ae0a12f3203e67d5466da1238d18a3cb4317971afa9e2 vs claimed e212dcd55dbb418f0a3ae0a12f3203e67d5466da1238d18a3cb4317971afa9e2",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 354751 vs claimed 354751",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    },
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I2_RECORD_TITLE_EQUALS_CLAIMED",
+     "detail": "record title 'The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013' vs claimed 'Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013'",
+     "result": "AGREE"
+    },
+    {
+     "check": "I4_RECORD_ACT_YEAR_EQUALS_CLAIMED_YEAR",
+     "detail": "record act_year 2013 vs year in the claimed title 2013",
+     "result": "AGREE"
+    },
+    {
+     "check": "I5_RECORD_IS_CENTRAL",
+     "detail": "record state_name 'CENTRAL'; the producer's stated rule requires the CENTRAL record",
+     "result": "AGREE"
+    },
+    {
+     "check": "I1_PRODUCER_OWN_TEXT_IDENTITY",
+     "detail": "producer identity_status VERIFIED_FROM_OWN_TEXT",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act 2013",
+   "disagreements": [
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    }
+   ],
+   "file_name_recorded_not_used": "A2013-14.pdf",
+   "golden_id": "GS-0043",
+   "http": {
+    "content_length_header": "NOT_RECORDED",
+    "etag": "NOT_RECORDED",
+    "last_modified": "NOT_RECORDED",
+    "log_rows": [
+     {
+      "bytes": "354751",
+      "content_type": "application/pdf;charset=UTF-8",
+      "status": "200",
+      "time_utc": "2026-12-07T15:04:48+00:00"
+     }
+    ],
+    "retrieved_at": "2026-12-07T15:04:46+00:00",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/2a5ab29a-5f3e-4893-803e-a29aba53f640/content"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "producer_identity_evidence": {
+    "latin_ratio": 1.0,
+    "pdf_text_chars_first_3_pages": 3002,
+    "record_title_equals_target": true,
+    "title_words_in_pdf_first_3_pages": true,
+    "year_in_pdf_text": true
+   },
+   "producer_identity_status": "VERIFIED_FROM_OWN_TEXT",
+   "role": "acquired",
+   "route": "indiacode_act_search",
+   "source_record": {
+    "act_number": "14",
+    "act_year": "2013",
+    "enact_date": "2013-04-22",
+    "enforcement_date": "09-12-2013",
+    "ministry": "Ministry of Women and Child Development",
+    "repealed": "false",
+    "state": "CENTRAL",
+    "title": "The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
+    "uuid": "6497706b-d8a5-4486-a968-9975498de966"
+   },
+   "upstream_digest": {
+    "algorithm": "MD5 (India Code bitstream checkSum)",
+    "declared_value": "NOT_RECORDED",
+    "producer_recorded_match": false
+   }
+  },
+  {
+   "blob": {
+    "bytes": 512357,
+    "claimed_bytes": 512357,
+    "claimed_sha256": "f1f45722c942240de893349b8906c7655523c20b7b195395c826b471c4f60cff",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "f1f45722c942240de893349b8906c7655523c20b7b195395c826b471c4f60cff"
+   },
+   "checks": [
+    {
+     "check": "C0_CITATION_EQUALS_REGISTER",
+     "detail": "package 'Protection of Human Rights Act 1993' vs register 'Protection of Human Rights Act 1993'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.sha256",
+     "detail": "package 'f1f45722c942240de893349b8906c7655523c20b7b195395c826b471c4f60cff' vs per-source 'f1f45722c942240de893349b8906c7655523c20b7b195395c826b471c4f60cff'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.bytes",
+     "detail": "package 512357 vs per-source 512357",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.source_url",
+     "detail": "package 'https://indiacode.gov.in/server/api/core/bitstreams/7400c487-8064-4728-b6ff-7af971e4e164/content' vs per-source 'https://indiacode.gov.in/server/api/core/bitstreams/7400c487-8064-4728-b6ff-7af971e4e164/content'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.retrieved_at",
+     "detail": "package '2026-12-07T15:04:52+00:00' vs per-source '2026-12-07T15:04:52+00:00'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.identity_status",
+     "detail": "package 'VERIFIED_FROM_OWN_TEXT' vs per-source 'VERIFIED_FROM_OWN_TEXT'",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "host indiacode.gov.in",
+     "result": "AGREE"
+    },
+    {
+     "check": "H1_ONE_SUCCESSFUL_DOWNLOAD_LOGGED",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged [512357] vs claimed 512357",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "logged ['application/pdf']",
+     "result": "AGREE"
+    },
+    {
+     "check": "H4_LOG_TIME_MATCHES_RETRIEVED_AT",
+     "detail": "retrieved_at 2026-12-07T15:04:52+00:00; logged ['2026-12-07T15:04:54+00:00']; window 300s",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "the producer's log kept status, bytes and content type only; no validator headers were recorded",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed f1f45722c942240de893349b8906c7655523c20b7b195395c826b471c4f60cff vs claimed f1f45722c942240de893349b8906c7655523c20b7b195395c826b471c4f60cff",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 512357 vs claimed 512357",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    },
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I2_RECORD_TITLE_EQUALS_CLAIMED",
+     "detail": "record title 'The Protection of Human Rights Act, 1993' vs claimed 'Protection of Human Rights Act, 1993'",
+     "result": "AGREE"
+    },
+    {
+     "check": "I4_RECORD_ACT_YEAR_EQUALS_CLAIMED_YEAR",
+     "detail": "record act_year 1994 vs year in the claimed title 1993",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I5_RECORD_IS_CENTRAL",
+     "detail": "record state_name 'CENTRAL'; the producer's stated rule requires the CENTRAL record",
+     "result": "AGREE"
+    },
+    {
+     "check": "I1_PRODUCER_OWN_TEXT_IDENTITY",
+     "detail": "producer identity_status VERIFIED_FROM_OWN_TEXT",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "Protection of Human Rights Act 1993",
+   "disagreements": [
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I4_RECORD_ACT_YEAR_EQUALS_CLAIMED_YEAR",
+     "detail": "record act_year 1994 vs year in the claimed title 1993",
+     "result": "DISAGREE"
+    }
+   ],
+   "file_name_recorded_not_used": "A1994-10.pdf",
+   "golden_id": "GS-0044",
+   "http": {
+    "content_length_header": "NOT_RECORDED",
+    "etag": "NOT_RECORDED",
+    "last_modified": "NOT_RECORDED",
+    "log_rows": [
+     {
+      "bytes": "512357",
+      "content_type": "application/pdf;charset=UTF-8",
+      "status": "200",
+      "time_utc": "2026-12-07T15:04:54+00:00"
+     }
+    ],
+    "retrieved_at": "2026-12-07T15:04:52+00:00",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/7400c487-8064-4728-b6ff-7af971e4e164/content"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "producer_identity_evidence": {
+    "latin_ratio": 1.0,
+    "pdf_text_chars_first_3_pages": 3498,
+    "record_title_equals_target": true,
+    "title_words_in_pdf_first_3_pages": true,
+    "year_in_pdf_text": true
+   },
+   "producer_identity_status": "VERIFIED_FROM_OWN_TEXT",
+   "role": "acquired",
+   "route": "indiacode_act_search",
+   "source_record": {
+    "act_number": "10",
+    "act_year": "1994",
+    "enact_date": "1994-01-08",
+    "enforcement_date": "28-09-1993",
+    "ministry": "Ministry of Home Affairs",
+    "repealed": "false",
+    "state": "CENTRAL",
+    "title": "The Protection of Human Rights Act, 1993",
+    "uuid": "d6e9c3c9-5ac2-413f-90a9-0f49c462c648"
+   },
+   "upstream_digest": {
+    "algorithm": "MD5 (India Code bitstream checkSum)",
+    "declared_value": "NOT_RECORDED",
+    "producer_recorded_match": false
+   }
+  },
+  {
+   "blob": {
+    "bytes": 472793,
+    "claimed_bytes": 472793,
+    "claimed_sha256": "7696d19f33678c31a805f8acb05ac115f73229a0c75b0c0ca134dc34f3effca7",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "7696d19f33678c31a805f8acb05ac115f73229a0c75b0c0ca134dc34f3effca7"
+   },
+   "checks": [
+    {
+     "check": "C0_CITATION_EQUALS_REGISTER",
+     "detail": "package 'Prevention of Corruption Act 1988' vs register 'Prevention of Corruption Act 1988'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.sha256",
+     "detail": "package '7696d19f33678c31a805f8acb05ac115f73229a0c75b0c0ca134dc34f3effca7' vs per-source '7696d19f33678c31a805f8acb05ac115f73229a0c75b0c0ca134dc34f3effca7'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.bytes",
+     "detail": "package 472793 vs per-source 472793",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.source_url",
+     "detail": "package 'https://indiacode.gov.in/server/api/core/bitstreams/54dfd58e-7946-4041-b25d-5e0c85ba9aca/content' vs per-source 'https://indiacode.gov.in/server/api/core/bitstreams/54dfd58e-7946-4041-b25d-5e0c85ba9aca/content'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.retrieved_at",
+     "detail": "package '2026-12-07T15:04:58+00:00' vs per-source '2026-12-07T15:04:58+00:00'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.identity_status",
+     "detail": "package 'VERIFIED_FROM_OWN_TEXT' vs per-source 'VERIFIED_FROM_OWN_TEXT'",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "host indiacode.gov.in",
+     "result": "AGREE"
+    },
+    {
+     "check": "H1_ONE_SUCCESSFUL_DOWNLOAD_LOGGED",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged [472793] vs claimed 472793",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "logged ['application/pdf']",
+     "result": "AGREE"
+    },
+    {
+     "check": "H4_LOG_TIME_MATCHES_RETRIEVED_AT",
+     "detail": "retrieved_at 2026-12-07T15:04:58+00:00; logged ['2026-12-07T15:05:00+00:00']; window 300s",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "the producer's log kept status, bytes and content type only; no validator headers were recorded",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed 7696d19f33678c31a805f8acb05ac115f73229a0c75b0c0ca134dc34f3effca7 vs claimed 7696d19f33678c31a805f8acb05ac115f73229a0c75b0c0ca134dc34f3effca7",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 472793 vs claimed 472793",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    },
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I2_RECORD_TITLE_EQUALS_CLAIMED",
+     "detail": "record title 'The Prevention of Corruption Act, 1988' vs claimed 'Prevention of Corruption Act, 1988'",
+     "result": "AGREE"
+    },
+    {
+     "check": "I4_RECORD_ACT_YEAR_EQUALS_CLAIMED_YEAR",
+     "detail": "record act_year 1988 vs year in the claimed title 1988",
+     "result": "AGREE"
+    },
+    {
+     "check": "I5_RECORD_IS_CENTRAL",
+     "detail": "record state_name 'CENTRAL'; the producer's stated rule requires the CENTRAL record",
+     "result": "AGREE"
+    },
+    {
+     "check": "I1_PRODUCER_OWN_TEXT_IDENTITY",
+     "detail": "producer identity_status VERIFIED_FROM_OWN_TEXT",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "Prevention of Corruption Act 1988",
+   "disagreements": [
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    }
+   ],
+   "file_name_recorded_not_used": "a1988-49.pdf",
+   "golden_id": "GS-0045",
+   "http": {
+    "content_length_header": "NOT_RECORDED",
+    "etag": "NOT_RECORDED",
+    "last_modified": "NOT_RECORDED",
+    "log_rows": [
+     {
+      "bytes": "472793",
+      "content_type": "application/pdf;charset=UTF-8",
+      "status": "200",
+      "time_utc": "2026-12-07T15:05:00+00:00"
+     }
+    ],
+    "retrieved_at": "2026-12-07T15:04:58+00:00",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/54dfd58e-7946-4041-b25d-5e0c85ba9aca/content"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "producer_identity_evidence": {
+    "latin_ratio": 1.0,
+    "pdf_text_chars_first_3_pages": 3377,
+    "record_title_equals_target": true,
+    "title_words_in_pdf_first_3_pages": true,
+    "year_in_pdf_text": true
+   },
+   "producer_identity_status": "VERIFIED_FROM_OWN_TEXT",
+   "role": "acquired",
+   "route": "indiacode_act_search",
+   "source_record": {
+    "act_number": "49",
+    "act_year": "1988",
+    "enact_date": "1988-09-09",
+    "enforcement_date": "09-09-1988",
+    "ministry": "Ministry of Personnel, Public Grievances and Pensions",
+    "repealed": "false",
+    "state": "CENTRAL",
+    "title": "The Prevention of Corruption Act, 1988",
+    "uuid": "5b300920-4878-4e39-8d87-fa87d4953f09"
+   },
+   "upstream_digest": {
+    "algorithm": "MD5 (India Code bitstream checkSum)",
+    "declared_value": "NOT_RECORDED",
+    "producer_recorded_match": false
+   }
+  },
+  {
+   "blob": {
+    "bytes": 505969,
+    "claimed_bytes": 505969,
+    "claimed_sha256": "52b7527a80195912b79c34e52d181e71792ff7a62a485ad38b61379f89502d97",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "52b7527a80195912b79c34e52d181e71792ff7a62a485ad38b61379f89502d97"
+   },
+   "checks": [
+    {
+     "check": "C0_CITATION_EQUALS_REGISTER",
+     "detail": "package 'Rights of Persons with Disabilities Act 2016 and exemption notification for armed forces' vs register 'Rights of Persons with Disabilities Act 2016 and exemption notification for armed forces'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.sha256",
+     "detail": "package '52b7527a80195912b79c34e52d181e71792ff7a62a485ad38b61379f89502d97' vs per-source '52b7527a80195912b79c34e52d181e71792ff7a62a485ad38b61379f89502d97'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.bytes",
+     "detail": "package 505969 vs per-source 505969",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.source_url",
+     "detail": "package 'https://indiacode.gov.in/server/api/core/bitstreams/017c6ff1-388e-4442-8b3e-6a3b0d995224/content' vs per-source 'https://indiacode.gov.in/server/api/core/bitstreams/017c6ff1-388e-4442-8b3e-6a3b0d995224/content'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.retrieved_at",
+     "detail": "package '2026-12-07T15:05:04+00:00' vs per-source '2026-12-07T15:05:04+00:00'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.identity_status",
+     "detail": "package 'VERIFIED_FROM_OWN_TEXT' vs per-source 'VERIFIED_FROM_OWN_TEXT'",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "host indiacode.gov.in",
+     "result": "AGREE"
+    },
+    {
+     "check": "H1_ONE_SUCCESSFUL_DOWNLOAD_LOGGED",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged [505969] vs claimed 505969",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "logged ['application/pdf']",
+     "result": "AGREE"
+    },
+    {
+     "check": "H4_LOG_TIME_MATCHES_RETRIEVED_AT",
+     "detail": "retrieved_at 2026-12-07T15:05:04+00:00; logged ['2026-12-07T15:05:06+00:00']; window 300s",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "the producer's log kept status, bytes and content type only; no validator headers were recorded",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed 52b7527a80195912b79c34e52d181e71792ff7a62a485ad38b61379f89502d97 vs claimed 52b7527a80195912b79c34e52d181e71792ff7a62a485ad38b61379f89502d97",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 505969 vs claimed 505969",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    },
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I2_RECORD_TITLE_EQUALS_CLAIMED",
+     "detail": "record title 'The Rights of Persons with Disabilities Act, 2016.' vs claimed 'Rights of Persons with Disabilities Act, 2016'",
+     "result": "AGREE"
+    },
+    {
+     "check": "I4_RECORD_ACT_YEAR_EQUALS_CLAIMED_YEAR",
+     "detail": "record act_year 2016 vs year in the claimed title 2016",
+     "result": "AGREE"
+    },
+    {
+     "check": "I5_RECORD_IS_CENTRAL",
+     "detail": "record state_name 'CENTRAL'; the producer's stated rule requires the CENTRAL record",
+     "result": "AGREE"
+    },
+    {
+     "check": "I1_PRODUCER_OWN_TEXT_IDENTITY",
+     "detail": "producer identity_status VERIFIED_FROM_OWN_TEXT",
+     "result": "AGREE"
+    },
+    {
+     "check": "P1_COMPOUND_SOURCE_COMPLETE",
+     "detail": "citation names 2 instruments (Rights of Persons with Disabilities Act 2016; exemption notification for the armed forces); acquired 1: Rights of Persons with Disabilities Act 2016. Partial compound source",
+     "result": "DISAGREE"
+    }
+   ],
+   "claimed_identity": "Rights of Persons with Disabilities Act 2016 and exemption notification for armed forces",
+   "disagreements": [
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "P1_COMPOUND_SOURCE_COMPLETE",
+     "detail": "citation names 2 instruments (Rights of Persons with Disabilities Act 2016; exemption notification for the armed forces); acquired 1: Rights of Persons with Disabilities Act 2016. Partial compound source",
+     "result": "DISAGREE"
+    }
+   ],
+   "file_name_recorded_not_used": "A2016-49.pdf",
+   "golden_id": "GS-0046",
+   "http": {
+    "content_length_header": "NOT_RECORDED",
+    "etag": "NOT_RECORDED",
+    "last_modified": "NOT_RECORDED",
+    "log_rows": [
+     {
+      "bytes": "505969",
+      "content_type": "application/pdf;charset=UTF-8",
+      "status": "200",
+      "time_utc": "2026-12-07T15:05:06+00:00"
+     }
+    ],
+    "retrieved_at": "2026-12-07T15:05:04+00:00",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/017c6ff1-388e-4442-8b3e-6a3b0d995224/content"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "producer_identity_evidence": {
+    "latin_ratio": 1.0,
+    "pdf_text_chars_first_3_pages": 3102,
+    "record_title_equals_target": true,
+    "title_words_in_pdf_first_3_pages": true,
+    "year_in_pdf_text": true
+   },
+   "producer_identity_status": "VERIFIED_FROM_OWN_TEXT",
+   "role": "acquired",
+   "route": "indiacode_act_search",
+   "source_record": {
+    "act_number": "49",
+    "act_year": "2016",
+    "enact_date": "2016-12-27",
+    "enforcement_date": "19-04-2017",
+    "ministry": "Ministry of Social Justice and Empowerment",
+    "repealed": "false",
+    "state": "CENTRAL",
+    "title": "The Rights of Persons with Disabilities Act, 2016.",
+    "uuid": "a2ccc006-552f-4598-886f-217d79088b9d"
+   },
+   "upstream_digest": {
+    "algorithm": "MD5 (India Code bitstream checkSum)",
+    "declared_value": "NOT_RECORDED",
+    "producer_recorded_match": false
+   }
+  },
+  {
+   "blob": {
+    "bytes": 1474824,
+    "claimed_bytes": 1474824,
+    "claimed_sha256": "2438874052a4dbdaa702b64dd117d0ac89483565a42b1c841da28e80b20d34d6",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "2438874052a4dbdaa702b64dd117d0ac89483565a42b1c841da28e80b20d34d6"
+   },
+   "checks": [
+    {
+     "check": "C0_CITATION_EQUALS_REGISTER",
+     "detail": "package 'Cantonments Act 2006' vs register 'Cantonments Act 2006'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.sha256",
+     "detail": "package '2438874052a4dbdaa702b64dd117d0ac89483565a42b1c841da28e80b20d34d6' vs per-source '2438874052a4dbdaa702b64dd117d0ac89483565a42b1c841da28e80b20d34d6'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.bytes",
+     "detail": "package 1474824 vs per-source 1474824",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.source_url",
+     "detail": "package 'https://indiacode.gov.in/server/api/core/bitstreams/70e9942e-07c0-47f1-89a6-b053075412cb/content' vs per-source 'https://indiacode.gov.in/server/api/core/bitstreams/70e9942e-07c0-47f1-89a6-b053075412cb/content'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.retrieved_at",
+     "detail": "package '2026-12-07T15:05:10+00:00' vs per-source '2026-12-07T15:05:10+00:00'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.identity_status",
+     "detail": "package 'VERIFIED_FROM_OWN_TEXT' vs per-source 'VERIFIED_FROM_OWN_TEXT'",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "host indiacode.gov.in",
+     "result": "AGREE"
+    },
+    {
+     "check": "H1_ONE_SUCCESSFUL_DOWNLOAD_LOGGED",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged [1474824] vs claimed 1474824",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "logged ['application/pdf']",
+     "result": "AGREE"
+    },
+    {
+     "check": "H4_LOG_TIME_MATCHES_RETRIEVED_AT",
+     "detail": "retrieved_at 2026-12-07T15:05:10+00:00; logged ['2026-12-07T15:05:12+00:00']; window 300s",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "the producer's log kept status, bytes and content type only; no validator headers were recorded",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed 2438874052a4dbdaa702b64dd117d0ac89483565a42b1c841da28e80b20d34d6 vs claimed 2438874052a4dbdaa702b64dd117d0ac89483565a42b1c841da28e80b20d34d6",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 1474824 vs claimed 1474824",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    },
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I2_RECORD_TITLE_EQUALS_CLAIMED",
+     "detail": "record title 'The Cantonments Act, 2006' vs claimed 'Cantonments Act, 2006'",
+     "result": "AGREE"
+    },
+    {
+     "check": "I4_RECORD_ACT_YEAR_EQUALS_CLAIMED_YEAR",
+     "detail": "record act_year 2006 vs year in the claimed title 2006",
+     "result": "AGREE"
+    },
+    {
+     "check": "I5_RECORD_IS_CENTRAL",
+     "detail": "record state_name 'CENTRAL'; the producer's stated rule requires the CENTRAL record",
+     "result": "AGREE"
+    },
+    {
+     "check": "I1_PRODUCER_OWN_TEXT_IDENTITY",
+     "detail": "producer identity_status VERIFIED_FROM_OWN_TEXT",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "Cantonments Act 2006",
+   "disagreements": [
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    }
+   ],
+   "file_name_recorded_not_used": "A2006-41.pdf",
+   "golden_id": "GS-0047",
+   "http": {
+    "content_length_header": "NOT_RECORDED",
+    "etag": "NOT_RECORDED",
+    "last_modified": "NOT_RECORDED",
+    "log_rows": [
+     {
+      "bytes": "1474824",
+      "content_type": "application/pdf;charset=UTF-8",
+      "status": "200",
+      "time_utc": "2026-12-07T15:05:12+00:00"
+     }
+    ],
+    "retrieved_at": "2026-12-07T15:05:10+00:00",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/70e9942e-07c0-47f1-89a6-b053075412cb/content"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "producer_identity_evidence": {
+    "latin_ratio": 1.0,
+    "pdf_text_chars_first_3_pages": 2909,
+    "record_title_equals_target": true,
+    "title_words_in_pdf_first_3_pages": true,
+    "year_in_pdf_text": true
+   },
+   "producer_identity_status": "VERIFIED_FROM_OWN_TEXT",
+   "role": "acquired",
+   "route": "indiacode_act_search",
+   "source_record": {
+    "act_number": "41",
+    "act_year": "2006",
+    "enact_date": "2006-09-13",
+    "enforcement_date": "18-12-2006",
+    "ministry": "Ministry of Defence",
+    "repealed": "false",
+    "state": "CENTRAL",
+    "title": "The Cantonments Act, 2006",
+    "uuid": "9398cc83-b9d0-4cfc-bf79-d58c2a22b071"
+   },
+   "upstream_digest": {
+    "algorithm": "MD5 (India Code bitstream checkSum)",
+    "declared_value": "NOT_RECORDED",
+    "producer_recorded_match": false
+   }
+  },
+  {
+   "blob": {
+    "bytes": 265008,
+    "claimed_bytes": 265008,
+    "claimed_sha256": "255883477d7531d9e64c7813081d56e380a99b83c5eef30b0c8d2a2a05d4bb22",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "255883477d7531d9e64c7813081d56e380a99b83c5eef30b0c8d2a2a05d4bb22"
+   },
+   "checks": [
+    {
+     "check": "C0_CITATION_EQUALS_REGISTER",
+     "detail": "package 'Indian Soldiers (Litigation) Act 1925' vs register 'Indian Soldiers (Litigation) Act 1925'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.sha256",
+     "detail": "package '255883477d7531d9e64c7813081d56e380a99b83c5eef30b0c8d2a2a05d4bb22' vs per-source '255883477d7531d9e64c7813081d56e380a99b83c5eef30b0c8d2a2a05d4bb22'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.bytes",
+     "detail": "package 265008 vs per-source 265008",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.source_url",
+     "detail": "package 'https://indiacode.gov.in/server/api/core/bitstreams/ec25d251-8d88-46dc-98ce-96b20ad2eb50/content' vs per-source 'https://indiacode.gov.in/server/api/core/bitstreams/ec25d251-8d88-46dc-98ce-96b20ad2eb50/content'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.retrieved_at",
+     "detail": "package '2026-12-07T15:05:16+00:00' vs per-source '2026-12-07T15:05:16+00:00'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.identity_status",
+     "detail": "package 'VERIFIED_FROM_OWN_TEXT' vs per-source 'VERIFIED_FROM_OWN_TEXT'",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "host indiacode.gov.in",
+     "result": "AGREE"
+    },
+    {
+     "check": "H1_ONE_SUCCESSFUL_DOWNLOAD_LOGGED",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged [265008] vs claimed 265008",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "logged ['application/pdf']",
+     "result": "AGREE"
+    },
+    {
+     "check": "H4_LOG_TIME_MATCHES_RETRIEVED_AT",
+     "detail": "retrieved_at 2026-12-07T15:05:16+00:00; logged ['2026-12-07T15:05:18+00:00']; window 300s",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "the producer's log kept status, bytes and content type only; no validator headers were recorded",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed 255883477d7531d9e64c7813081d56e380a99b83c5eef30b0c8d2a2a05d4bb22 vs claimed 255883477d7531d9e64c7813081d56e380a99b83c5eef30b0c8d2a2a05d4bb22",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 265008 vs claimed 265008",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    },
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I2_RECORD_TITLE_EQUALS_CLAIMED",
+     "detail": "record title 'The Indian Soldiers (Litigation) Act, 1925' vs claimed 'Indian Soldiers (Litigation) Act, 1925'",
+     "result": "AGREE"
+    },
+    {
+     "check": "I4_RECORD_ACT_YEAR_EQUALS_CLAIMED_YEAR",
+     "detail": "record act_year 1925 vs year in the claimed title 1925",
+     "result": "AGREE"
+    },
+    {
+     "check": "I5_RECORD_IS_CENTRAL",
+     "detail": "record state_name 'CENTRAL'; the producer's stated rule requires the CENTRAL record",
+     "result": "AGREE"
+    },
+    {
+     "check": "I1_PRODUCER_OWN_TEXT_IDENTITY",
+     "detail": "producer identity_status VERIFIED_FROM_OWN_TEXT",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "Indian Soldiers (Litigation) Act 1925",
+   "disagreements": [
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    }
+   ],
+   "file_name_recorded_not_used": "A1925-04.pdf",
+   "golden_id": "GS-0048",
+   "http": {
+    "content_length_header": "NOT_RECORDED",
+    "etag": "NOT_RECORDED",
+    "last_modified": "NOT_RECORDED",
+    "log_rows": [
+     {
+      "bytes": "265008",
+      "content_type": "application/pdf;charset=UTF-8",
+      "status": "200",
+      "time_utc": "2026-12-07T15:05:18+00:00"
+     }
+    ],
+    "retrieved_at": "2026-12-07T15:05:16+00:00",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/ec25d251-8d88-46dc-98ce-96b20ad2eb50/content"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "producer_identity_evidence": {
+    "latin_ratio": 1.0,
+    "pdf_text_chars_first_3_pages": 9100,
+    "record_title_equals_target": true,
+    "title_words_in_pdf_first_3_pages": true,
+    "year_in_pdf_text": true
+   },
+   "producer_identity_status": "VERIFIED_FROM_OWN_TEXT",
+   "role": "acquired",
+   "route": "indiacode_act_search",
+   "source_record": {
+    "act_number": "4",
+    "act_year": "1925",
+    "enact_date": "1925-02-26",
+    "enforcement_date": "1925-04-01",
+    "ministry": "Ministry of Defence",
+    "repealed": "false",
+    "state": "CENTRAL",
+    "title": "The Indian Soldiers (Litigation) Act, 1925",
+    "uuid": "57918ee4-abb5-402a-b23f-639b79636634"
+   },
+   "upstream_digest": {
+    "algorithm": "MD5 (India Code bitstream checkSum)",
+    "declared_value": "NOT_RECORDED",
+    "producer_recorded_match": false
+   }
+  },
+  {
+   "blob": {
+    "bytes": 470962,
+    "claimed_bytes": 470962,
+    "claimed_sha256": "c1312d46dcb8ce51b033e7bfa1a6f8f5509c2ba4518162f931fcfd7aab0fc993",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "c1312d46dcb8ce51b033e7bfa1a6f8f5509c2ba4518162f931fcfd7aab0fc993"
+   },
+   "checks": [
+    {
+     "check": "C0_CITATION_EQUALS_REGISTER",
+     "detail": "package 'Works of Defence Act 1903' vs register 'Works of Defence Act 1903'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.sha256",
+     "detail": "package 'c1312d46dcb8ce51b033e7bfa1a6f8f5509c2ba4518162f931fcfd7aab0fc993' vs per-source 'c1312d46dcb8ce51b033e7bfa1a6f8f5509c2ba4518162f931fcfd7aab0fc993'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.bytes",
+     "detail": "package 470962 vs per-source 470962",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.source_url",
+     "detail": "package 'https://indiacode.gov.in/server/api/core/bitstreams/f7da3e67-6a64-4c3a-afb4-daa2cd7eedf7/content' vs per-source 'https://indiacode.gov.in/server/api/core/bitstreams/f7da3e67-6a64-4c3a-afb4-daa2cd7eedf7/content'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.retrieved_at",
+     "detail": "package '2026-12-07T15:05:22+00:00' vs per-source '2026-12-07T15:05:22+00:00'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.identity_status",
+     "detail": "package 'VERIFIED_FROM_OWN_TEXT' vs per-source 'VERIFIED_FROM_OWN_TEXT'",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "host indiacode.gov.in",
+     "result": "AGREE"
+    },
+    {
+     "check": "H1_ONE_SUCCESSFUL_DOWNLOAD_LOGGED",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged [470962] vs claimed 470962",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "logged ['application/pdf']",
+     "result": "AGREE"
+    },
+    {
+     "check": "H4_LOG_TIME_MATCHES_RETRIEVED_AT",
+     "detail": "retrieved_at 2026-12-07T15:05:22+00:00; logged ['2026-12-07T15:05:24+00:00']; window 300s",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "the producer's log kept status, bytes and content type only; no validator headers were recorded",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed c1312d46dcb8ce51b033e7bfa1a6f8f5509c2ba4518162f931fcfd7aab0fc993 vs claimed c1312d46dcb8ce51b033e7bfa1a6f8f5509c2ba4518162f931fcfd7aab0fc993",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 470962 vs claimed 470962",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    },
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I2_RECORD_TITLE_EQUALS_CLAIMED",
+     "detail": "record title 'The Works of Defence Act, 1903' vs claimed 'Works of Defence Act, 1903'",
+     "result": "AGREE"
+    },
+    {
+     "check": "I4_RECORD_ACT_YEAR_EQUALS_CLAIMED_YEAR",
+     "detail": "record act_year 1903 vs year in the claimed title 1903",
+     "result": "AGREE"
+    },
+    {
+     "check": "I5_RECORD_IS_CENTRAL",
+     "detail": "record state_name 'CENTRAL'; the producer's stated rule requires the CENTRAL record",
+     "result": "AGREE"
+    },
+    {
+     "check": "I1_PRODUCER_OWN_TEXT_IDENTITY",
+     "detail": "producer identity_status VERIFIED_FROM_OWN_TEXT",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "Works of Defence Act 1903",
+   "disagreements": [
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    }
+   ],
+   "file_name_recorded_not_used": "A1903-07.pdf",
+   "golden_id": "GS-0049",
+   "http": {
+    "content_length_header": "NOT_RECORDED",
+    "etag": "NOT_RECORDED",
+    "last_modified": "NOT_RECORDED",
+    "log_rows": [
+     {
+      "bytes": "470962",
+      "content_type": "application/pdf;charset=UTF-8",
+      "status": "200",
+      "time_utc": "2026-12-07T15:05:24+00:00"
+     }
+    ],
+    "retrieved_at": "2026-12-07T15:05:22+00:00",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/f7da3e67-6a64-4c3a-afb4-daa2cd7eedf7/content"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "producer_identity_evidence": {
+    "latin_ratio": 1.0,
+    "pdf_text_chars_first_3_pages": 3239,
+    "record_title_equals_target": true,
+    "title_words_in_pdf_first_3_pages": true,
+    "year_in_pdf_text": true
+   },
+   "producer_identity_status": "VERIFIED_FROM_OWN_TEXT",
+   "role": "acquired",
+   "route": "indiacode_act_search",
+   "source_record": {
+    "act_number": "7",
+    "act_year": "1903",
+    "enact_date": "1903-03-20",
+    "enforcement_date": "1903-03-20",
+    "ministry": "Ministry of Defence",
+    "repealed": "false",
+    "state": "CENTRAL",
+    "title": "The Works of Defence Act, 1903",
+    "uuid": "b4349321-618c-4d07-8dcf-aa5ddf1f8800"
+   },
+   "upstream_digest": {
+    "algorithm": "MD5 (India Code bitstream checkSum)",
+    "declared_value": "NOT_RECORDED",
+    "producer_recorded_match": false
+   }
+  },
+  {
+   "blob": {
+    "bytes": 168856,
+    "claimed_bytes": 168856,
+    "claimed_sha256": "d31ce77622e530ad36d154cc5bf3b6818bc3e4c975e045234bb00b61997cc1ca",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "d31ce77622e530ad36d154cc5bf3b6818bc3e4c975e045234bb00b61997cc1ca"
+   },
+   "checks": [
+    {
+     "check": "C0_CITATION_EQUALS_REGISTER",
+     "detail": "package 'Manoeuvres, Field Firing and Artillery Practice Act 1938' vs register 'Manoeuvres, Field Firing and Artillery Practice Act 1938'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.sha256",
+     "detail": "package 'd31ce77622e530ad36d154cc5bf3b6818bc3e4c975e045234bb00b61997cc1ca' vs per-source 'd31ce77622e530ad36d154cc5bf3b6818bc3e4c975e045234bb00b61997cc1ca'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.bytes",
+     "detail": "package 168856 vs per-source 168856",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.source_url",
+     "detail": "package 'https://indiacode.gov.in/server/api/core/bitstreams/e8d7d1bd-7603-4a96-a074-83bbc2d6213e/content' vs per-source 'https://indiacode.gov.in/server/api/core/bitstreams/e8d7d1bd-7603-4a96-a074-83bbc2d6213e/content'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.retrieved_at",
+     "detail": "package '2026-12-07T15:05:28+00:00' vs per-source '2026-12-07T15:05:28+00:00'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.identity_status",
+     "detail": "package 'VERIFIED_FROM_OWN_TEXT' vs per-source 'VERIFIED_FROM_OWN_TEXT'",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "host indiacode.gov.in",
+     "result": "AGREE"
+    },
+    {
+     "check": "H1_ONE_SUCCESSFUL_DOWNLOAD_LOGGED",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged [168856] vs claimed 168856",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "logged ['application/pdf']",
+     "result": "AGREE"
+    },
+    {
+     "check": "H4_LOG_TIME_MATCHES_RETRIEVED_AT",
+     "detail": "retrieved_at 2026-12-07T15:05:28+00:00; logged ['2026-12-07T15:05:30+00:00']; window 300s",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "the producer's log kept status, bytes and content type only; no validator headers were recorded",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed d31ce77622e530ad36d154cc5bf3b6818bc3e4c975e045234bb00b61997cc1ca vs claimed d31ce77622e530ad36d154cc5bf3b6818bc3e4c975e045234bb00b61997cc1ca",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 168856 vs claimed 168856",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    },
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I2_RECORD_TITLE_EQUALS_CLAIMED",
+     "detail": "record title 'The Manoeuvres, Field Firing and Artillery Practice Act, 1938' vs claimed 'Manoeuvres, Field Firing and Artillery Practice Act, 1938'",
+     "result": "AGREE"
+    },
+    {
+     "check": "I4_RECORD_ACT_YEAR_EQUALS_CLAIMED_YEAR",
+     "detail": "record act_year 1938 vs year in the claimed title 1938",
+     "result": "AGREE"
+    },
+    {
+     "check": "I5_RECORD_IS_CENTRAL",
+     "detail": "record state_name 'CENTRAL'; the producer's stated rule requires the CENTRAL record",
+     "result": "AGREE"
+    },
+    {
+     "check": "I1_PRODUCER_OWN_TEXT_IDENTITY",
+     "detail": "producer identity_status VERIFIED_FROM_OWN_TEXT",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "Manoeuvres, Field Firing and Artillery Practice Act 1938",
+   "disagreements": [
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    }
+   ],
+   "file_name_recorded_not_used": "a1938-5.pdf",
+   "golden_id": "GS-0050",
+   "http": {
+    "content_length_header": "NOT_RECORDED",
+    "etag": "NOT_RECORDED",
+    "last_modified": "NOT_RECORDED",
+    "log_rows": [
+     {
+      "bytes": "168856",
+      "content_type": "application/pdf;charset=UTF-8",
+      "status": "200",
+      "time_utc": "2026-12-07T15:05:30+00:00"
+     }
+    ],
+    "retrieved_at": "2026-12-07T15:05:28+00:00",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/e8d7d1bd-7603-4a96-a074-83bbc2d6213e/content"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "producer_identity_evidence": {
+    "latin_ratio": 1.0,
+    "pdf_text_chars_first_3_pages": 8947,
+    "record_title_equals_target": true,
+    "title_words_in_pdf_first_3_pages": true,
+    "year_in_pdf_text": true
+   },
+   "producer_identity_status": "VERIFIED_FROM_OWN_TEXT",
+   "role": "acquired",
+   "route": "indiacode_act_search",
+   "source_record": {
+    "act_number": "5",
+    "act_year": "1938",
+    "enact_date": "1938-03-12",
+    "enforcement_date": "12-03-1938",
+    "ministry": "Ministry of Defence",
+    "repealed": "false",
+    "state": "CENTRAL",
+    "title": "The Manoeuvres, Field Firing and Artillery Practice Act, 1938",
+    "uuid": "7a14d6b0-4b7d-41fb-a6ae-fa3bb210be65"
+   },
+   "upstream_digest": {
+    "algorithm": "MD5 (India Code bitstream checkSum)",
+    "declared_value": "NOT_RECORDED",
+    "producer_recorded_match": false
+   }
+  },
+  {
+   "blob": {
+    "bytes": 244401,
+    "claimed_bytes": 244401,
+    "claimed_sha256": "2c4fbfeb9293afb05a5ed7e8ce45228adca95872ea3a11a92a620ae0e59696a4",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "2c4fbfeb9293afb05a5ed7e8ce45228adca95872ea3a11a92a620ae0e59696a4"
+   },
+   "checks": [
+    {
+     "check": "C0_CITATION_EQUALS_REGISTER",
+     "detail": "package 'National Cadet Corps Act 1948' vs register 'National Cadet Corps Act 1948'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.sha256",
+     "detail": "package '2c4fbfeb9293afb05a5ed7e8ce45228adca95872ea3a11a92a620ae0e59696a4' vs per-source '2c4fbfeb9293afb05a5ed7e8ce45228adca95872ea3a11a92a620ae0e59696a4'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.bytes",
+     "detail": "package 244401 vs per-source 244401",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.source_url",
+     "detail": "package 'https://indiacode.gov.in/server/api/core/bitstreams/022cbc71-8e42-4703-aba5-f353202a4c60/content' vs per-source 'https://indiacode.gov.in/server/api/core/bitstreams/022cbc71-8e42-4703-aba5-f353202a4c60/content'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.retrieved_at",
+     "detail": "package '2026-12-07T15:05:34+00:00' vs per-source '2026-12-07T15:05:34+00:00'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.identity_status",
+     "detail": "package 'VERIFIED_FROM_OWN_TEXT' vs per-source 'VERIFIED_FROM_OWN_TEXT'",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "host indiacode.gov.in",
+     "result": "AGREE"
+    },
+    {
+     "check": "H1_ONE_SUCCESSFUL_DOWNLOAD_LOGGED",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged [244401] vs claimed 244401",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "logged ['application/pdf']",
+     "result": "AGREE"
+    },
+    {
+     "check": "H4_LOG_TIME_MATCHES_RETRIEVED_AT",
+     "detail": "retrieved_at 2026-12-07T15:05:34+00:00; logged ['2026-12-07T15:05:36+00:00']; window 300s",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "the producer's log kept status, bytes and content type only; no validator headers were recorded",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed 2c4fbfeb9293afb05a5ed7e8ce45228adca95872ea3a11a92a620ae0e59696a4 vs claimed 2c4fbfeb9293afb05a5ed7e8ce45228adca95872ea3a11a92a620ae0e59696a4",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 244401 vs claimed 244401",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    },
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I2_RECORD_TITLE_EQUALS_CLAIMED",
+     "detail": "record title 'The National Cadet Corps Act, 1948' vs claimed 'National Cadet Corps Act, 1948'",
+     "result": "AGREE"
+    },
+    {
+     "check": "I4_RECORD_ACT_YEAR_EQUALS_CLAIMED_YEAR",
+     "detail": "record act_year 1948 vs year in the claimed title 1948",
+     "result": "AGREE"
+    },
+    {
+     "check": "I5_RECORD_IS_CENTRAL",
+     "detail": "record state_name 'CENTRAL'; the producer's stated rule requires the CENTRAL record",
+     "result": "AGREE"
+    },
+    {
+     "check": "I1_PRODUCER_OWN_TEXT_IDENTITY",
+     "detail": "producer identity_status VERIFIED_FROM_OWN_TEXT",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "National Cadet Corps Act 1948",
+   "disagreements": [
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    }
+   ],
+   "file_name_recorded_not_used": "A1948-31.pdf",
+   "golden_id": "GS-0051",
+   "http": {
+    "content_length_header": "NOT_RECORDED",
+    "etag": "NOT_RECORDED",
+    "last_modified": "NOT_RECORDED",
+    "log_rows": [
+     {
+      "bytes": "244401",
+      "content_type": "application/pdf;charset=UTF-8",
+      "status": "200",
+      "time_utc": "2026-12-07T15:05:36+00:00"
+     }
+    ],
+    "retrieved_at": "2026-12-07T15:05:34+00:00",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/022cbc71-8e42-4703-aba5-f353202a4c60/content"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "producer_identity_evidence": {
+    "latin_ratio": 1.0,
+    "pdf_text_chars_first_3_pages": 8380,
+    "record_title_equals_target": true,
+    "title_words_in_pdf_first_3_pages": true,
+    "year_in_pdf_text": true
+   },
+   "producer_identity_status": "VERIFIED_FROM_OWN_TEXT",
+   "role": "acquired",
+   "route": "indiacode_act_search",
+   "source_record": {
+    "act_number": "31",
+    "act_year": "1948",
+    "enact_date": "1948-04-16",
+    "enforcement_date": "16-04-1948",
+    "ministry": "Ministry of Defence",
+    "repealed": "false",
+    "state": "CENTRAL",
+    "title": "The National Cadet Corps Act, 1948",
+    "uuid": "d7215253-67b5-4d34-a90d-24a8fdf2d671"
+   },
+   "upstream_digest": {
+    "algorithm": "MD5 (India Code bitstream checkSum)",
+    "declared_value": "NOT_RECORDED",
+    "producer_recorded_match": false
+   }
+  },
+  {
+   "blob": {
+    "bytes": 166686,
+    "claimed_bytes": 166686,
+    "claimed_sha256": "09ccb34865962a0a4cc751d759eadc7a27e18d4e35bf9897cb02540d58fc0549",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "09ccb34865962a0a4cc751d759eadc7a27e18d4e35bf9897cb02540d58fc0549"
+   },
+   "checks": [
+    {
+     "check": "C0_CITATION_EQUALS_REGISTER",
+     "detail": "package 'Pensions Act 1871' vs register 'Pensions Act 1871'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.sha256",
+     "detail": "package '09ccb34865962a0a4cc751d759eadc7a27e18d4e35bf9897cb02540d58fc0549' vs per-source '09ccb34865962a0a4cc751d759eadc7a27e18d4e35bf9897cb02540d58fc0549'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.bytes",
+     "detail": "package 166686 vs per-source 166686",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.source_url",
+     "detail": "package 'https://indiacode.gov.in/server/api/core/bitstreams/611ce72a-6abb-4b36-ab6d-0d1d105e74b8/content' vs per-source 'https://indiacode.gov.in/server/api/core/bitstreams/611ce72a-6abb-4b36-ab6d-0d1d105e74b8/content'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.retrieved_at",
+     "detail": "package '2026-12-07T15:05:40+00:00' vs per-source '2026-12-07T15:05:40+00:00'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.identity_status",
+     "detail": "package 'VERIFIED_FROM_OWN_TEXT' vs per-source 'VERIFIED_FROM_OWN_TEXT'",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "host indiacode.gov.in",
+     "result": "AGREE"
+    },
+    {
+     "check": "H1_ONE_SUCCESSFUL_DOWNLOAD_LOGGED",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged [166686] vs claimed 166686",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "logged ['application/pdf']",
+     "result": "AGREE"
+    },
+    {
+     "check": "H4_LOG_TIME_MATCHES_RETRIEVED_AT",
+     "detail": "retrieved_at 2026-12-07T15:05:40+00:00; logged ['2026-12-07T15:05:42+00:00']; window 300s",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "the producer's log kept status, bytes and content type only; no validator headers were recorded",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed 09ccb34865962a0a4cc751d759eadc7a27e18d4e35bf9897cb02540d58fc0549 vs claimed 09ccb34865962a0a4cc751d759eadc7a27e18d4e35bf9897cb02540d58fc0549",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 166686 vs claimed 166686",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    },
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I2_RECORD_TITLE_EQUALS_CLAIMED",
+     "detail": "record title 'The Pensions Act, 1871' vs claimed 'Pensions Act, 1871'",
+     "result": "AGREE"
+    },
+    {
+     "check": "I4_RECORD_ACT_YEAR_EQUALS_CLAIMED_YEAR",
+     "detail": "record act_year 1871 vs year in the claimed title 1871",
+     "result": "AGREE"
+    },
+    {
+     "check": "I5_RECORD_IS_CENTRAL",
+     "detail": "record state_name 'CENTRAL'; the producer's stated rule requires the CENTRAL record",
+     "result": "AGREE"
+    },
+    {
+     "check": "I1_PRODUCER_OWN_TEXT_IDENTITY",
+     "detail": "producer identity_status VERIFIED_FROM_OWN_TEXT",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "Pensions Act 1871",
+   "disagreements": [
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "the source record's declared MD5 does not match the received bytes; the held bytes are not shown to be the bitstream the record describes (the declared MD5 value itself was not kept by the producer)",
+     "result": "DISAGREE"
+    }
+   ],
+   "file_name_recorded_not_used": "a1871-23.pdf",
+   "golden_id": "GS-0060",
+   "http": {
+    "content_length_header": "NOT_RECORDED",
+    "etag": "NOT_RECORDED",
+    "last_modified": "NOT_RECORDED",
+    "log_rows": [
+     {
+      "bytes": "166686",
+      "content_type": "application/pdf;charset=UTF-8",
+      "status": "200",
+      "time_utc": "2026-12-07T15:05:42+00:00"
+     }
+    ],
+    "retrieved_at": "2026-12-07T15:05:40+00:00",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/611ce72a-6abb-4b36-ab6d-0d1d105e74b8/content"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "producer_identity_evidence": {
+    "latin_ratio": 1.0,
+    "pdf_text_chars_first_3_pages": 9752,
+    "record_title_equals_target": true,
+    "title_words_in_pdf_first_3_pages": true,
+    "year_in_pdf_text": true
+   },
+   "producer_identity_status": "VERIFIED_FROM_OWN_TEXT",
+   "role": "acquired",
+   "route": "indiacode_act_search",
+   "source_record": {
+    "act_number": "23",
+    "act_year": "1871",
+    "enact_date": "1871-08-18",
+    "enforcement_date": "1871-08-18",
+    "ministry": "Ministry of Personnel, Public Grievances and Pensions",
+    "repealed": "false",
+    "state": "CENTRAL",
+    "title": "The Pensions Act, 1871",
+    "uuid": "32fbc3a7-1902-4012-89fb-c0aaf849bc92"
+   },
+   "upstream_digest": {
+    "algorithm": "MD5 (India Code bitstream checkSum)",
+    "declared_value": "NOT_RECORDED",
+    "producer_recorded_match": false
+   }
+  },
+  {
+   "blob": {
+    "bytes": 1604533,
+    "claimed_bytes": 1604533,
+    "claimed_sha256": "72788fbf4bff9b857680639327adbccc42bde92e6e0b4991353b52a436f8ff78",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "72788fbf4bff9b857680639327adbccc42bde92e6e0b4991353b52a436f8ff78"
+   },
+   "checks": [
+    {
+     "check": "C0_CITATION_EQUALS_REGISTER",
+     "detail": "package 'Indian Ex-Servicemen Movement v. Union of India (2022)' vs register 'Indian Ex-Servicemen Movement v. Union of India (2022)'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.sha256",
+     "detail": "package '72788fbf4bff9b857680639327adbccc42bde92e6e0b4991353b52a436f8ff78' vs per-source '72788fbf4bff9b857680639327adbccc42bde92e6e0b4991353b52a436f8ff78'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.bytes",
+     "detail": "package 1604533 vs per-source 1604533",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.source_url",
+     "detail": "package 'https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2022/english/2022_9_885_943_EN.pdf' vs per-source 'https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2022/english/2022_9_885_943_EN.pdf'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.retrieved_at",
+     "detail": "package '2026-12-07T15:04:58+00:00' vs per-source '2026-12-07T15:04:58+00:00'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.identity_status",
+     "detail": "package 'VERIFIED_FROM_OWN_TEXT' vs per-source 'VERIFIED_FROM_OWN_TEXT'",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "host indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com",
+     "result": "AGREE"
+    },
+    {
+     "check": "H1_ONE_SUCCESSFUL_DOWNLOAD_LOGGED",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged [1604533] vs claimed 1604533",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "logged ['application/pdf']",
+     "result": "AGREE"
+    },
+    {
+     "check": "H4_LOG_TIME_MATCHES_RETRIEVED_AT",
+     "detail": "retrieved_at 2026-12-07T15:04:58+00:00; logged ['2026-12-07T15:04:58+00:00']; window 300s",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "the producer's log kept status, bytes and content type only; no validator headers were recorded",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed 72788fbf4bff9b857680639327adbccc42bde92e6e0b4991353b52a436f8ff78 vs claimed 72788fbf4bff9b857680639327adbccc42bde92e6e0b4991353b52a436f8ff78",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 1604533 vs claimed 1604533",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    },
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "no upstream digest (e.g. S3 ETag) was recorded for this file",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "I6_NEUTRAL_CITATION_YEAR_EQUALS_CLAIMED",
+     "detail": "bucket index neutral citation 2022INSC315 vs claimed year 2022",
+     "result": "AGREE"
+    },
+    {
+     "check": "I7_PARTY_TOKENS_IN_OWN_TEXT",
+     "detail": "tokens {'indian': True, 'ex': True, 'servicemen': True, 'movement': True, 'union of india': True}",
+     "result": "AGREE"
+    },
+    {
+     "check": "I1_PRODUCER_OWN_TEXT_IDENTITY",
+     "detail": "producer identity_status VERIFIED_FROM_OWN_TEXT",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "Indian Ex-Servicemen Movement v. Union of India (2022)",
+   "disagreements": [],
+   "file_name_recorded_not_used": null,
+   "golden_id": "GS-0209",
+   "http": {
+    "content_length_header": "NOT_RECORDED",
+    "etag": "NOT_RECORDED",
+    "last_modified": "NOT_RECORDED",
+    "log_rows": [
+     {
+      "bytes": "1604533",
+      "content_type": "application/pdf",
+      "status": "200",
+      "time_utc": "2026-12-07T15:04:58+00:00"
+     }
+    ],
+    "retrieved_at": "2026-12-07T15:04:58+00:00",
+    "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2022/english/2022_9_885_943_EN.pdf"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+    "U1_UPSTREAM_DIGEST"
+   ],
+   "producer_identity_evidence": {
+    "neutral_citation_in_bucket_index": "2022INSC315",
+    "pdf_text_chars": 10178,
+    "tokens_in_pdf_first_4_pages": {
+     "ex": true,
+     "indian": true,
+     "movement": true,
+     "servicemen": true,
+     "union of india": true
+    },
+    "year_token_present": true
+   },
+   "producer_identity_status": "VERIFIED_FROM_OWN_TEXT",
+   "role": "acquired",
+   "route": "sc_open_data_bucket",
+   "source_record": null,
+   "upstream_digest": {
+    "algorithm": null,
+    "declared_value": "NOT_RECORDED",
+    "producer_recorded_match": null
+   }
+  },
+  {
+   "blob": {
+    "bytes": 779051,
+    "claimed_bytes": 779051,
+    "claimed_sha256": "3e1c9fca080223e746055a4871c60e0f9fefee06662d107b21c69f6eda3c0e01",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "3e1c9fca080223e746055a4871c60e0f9fefee06662d107b21c69f6eda3c0e01"
+   },
+   "checks": [
+    {
+     "check": "C0_CITATION_EQUALS_REGISTER",
+     "detail": "package 'Union of India v. Lt Gen Rajendra Singh Kadyan (2000)' vs register 'Union of India v. Lt Gen Rajendra Singh Kadyan (2000)'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.sha256",
+     "detail": "package '3e1c9fca080223e746055a4871c60e0f9fefee06662d107b21c69f6eda3c0e01' vs per-source '3e1c9fca080223e746055a4871c60e0f9fefee06662d107b21c69f6eda3c0e01'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.bytes",
+     "detail": "package 779051 vs per-source 779051",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.source_url",
+     "detail": "package 'https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2000/english/S_2000_1_722_744_EN.pdf' vs per-source 'https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2000/english/S_2000_1_722_744_EN.pdf'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.retrieved_at",
+     "detail": "package '2026-12-07T15:05:01+00:00' vs per-source '2026-12-07T15:05:01+00:00'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.identity_status",
+     "detail": "package 'VERIFIED_FROM_OWN_TEXT' vs per-source 'VERIFIED_FROM_OWN_TEXT'",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "host indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com",
+     "result": "AGREE"
+    },
+    {
+     "check": "H1_ONE_SUCCESSFUL_DOWNLOAD_LOGGED",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged [779051] vs claimed 779051",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "logged ['application/pdf']",
+     "result": "AGREE"
+    },
+    {
+     "check": "H4_LOG_TIME_MATCHES_RETRIEVED_AT",
+     "detail": "retrieved_at 2026-12-07T15:05:01+00:00; logged ['2026-12-07T15:05:02+00:00']; window 300s",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "the producer's log kept status, bytes and content type only; no validator headers were recorded",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed 3e1c9fca080223e746055a4871c60e0f9fefee06662d107b21c69f6eda3c0e01 vs claimed 3e1c9fca080223e746055a4871c60e0f9fefee06662d107b21c69f6eda3c0e01",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 779051 vs claimed 779051",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    },
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "no upstream digest (e.g. S3 ETag) was recorded for this file",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "I6_NEUTRAL_CITATION_YEAR_EQUALS_CLAIMED",
+     "detail": "bucket index neutral citation 2000INSC358 vs claimed year 2000",
+     "result": "AGREE"
+    },
+    {
+     "check": "I7_PARTY_TOKENS_IN_OWN_TEXT",
+     "detail": "tokens {'kadyan': True, 'union of india': True}",
+     "result": "AGREE"
+    },
+    {
+     "check": "I1_PRODUCER_OWN_TEXT_IDENTITY",
+     "detail": "producer identity_status VERIFIED_FROM_OWN_TEXT",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "Union of India v. Lt Gen Rajendra Singh Kadyan (2000)",
+   "disagreements": [],
+   "file_name_recorded_not_used": null,
+   "golden_id": "GS-0216",
+   "http": {
+    "content_length_header": "NOT_RECORDED",
+    "etag": "NOT_RECORDED",
+    "last_modified": "NOT_RECORDED",
+    "log_rows": [
+     {
+      "bytes": "779051",
+      "content_type": "application/pdf",
+      "status": "200",
+      "time_utc": "2026-12-07T15:05:02+00:00"
+     }
+    ],
+    "retrieved_at": "2026-12-07T15:05:01+00:00",
+    "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2000/english/S_2000_1_722_744_EN.pdf"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+    "U1_UPSTREAM_DIGEST"
+   ],
+   "producer_identity_evidence": {
+    "neutral_citation_in_bucket_index": "2000INSC358",
+    "pdf_text_chars": 10225,
+    "tokens_in_pdf_first_4_pages": {
+     "kadyan": true,
+     "union of india": true
+    },
+    "year_token_present": true
+   },
+   "producer_identity_status": "VERIFIED_FROM_OWN_TEXT",
+   "role": "acquired",
+   "route": "sc_open_data_bucket",
+   "source_record": null,
+   "upstream_digest": {
+    "algorithm": null,
+    "declared_value": "NOT_RECORDED",
+    "producer_recorded_match": null
+   }
+  },
+  {
+   "blob": {
+    "bytes": 2963302,
+    "claimed_bytes": 2963302,
+    "claimed_sha256": "dd3a039bf5a2935d55ea0afdb6e0081cb1912e52668bf98adcbae0434702179f",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "dd3a039bf5a2935d55ea0afdb6e0081cb1912e52668bf98adcbae0434702179f"
+   },
+   "checks": [
+    {
+     "check": "C0_CITATION_EQUALS_REGISTER",
+     "detail": "package 'Indian Air Force Act 1932' vs register 'Indian Air Force Act 1932'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.sha256",
+     "detail": "package 'dd3a039bf5a2935d55ea0afdb6e0081cb1912e52668bf98adcbae0434702179f' vs per-source 'dd3a039bf5a2935d55ea0afdb6e0081cb1912e52668bf98adcbae0434702179f'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.bytes",
+     "detail": "package 2963302 vs per-source 2963302",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.source_url",
+     "detail": "package 'https://indiacode.gov.in/server/api/core/bitstreams/f94b2d21-d749-499c-8020-0becf856f09f/content' vs per-source 'https://indiacode.gov.in/server/api/core/bitstreams/f94b2d21-d749-499c-8020-0becf856f09f/content'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.retrieved_at",
+     "detail": "package '2026-12-07T15:06:56+00:00' vs per-source '2026-12-07T15:06:56+00:00'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.identity_status",
+     "detail": "per-source manifest records tokens, not a status",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "host indiacode.gov.in",
+     "result": "AGREE"
+    },
+    {
+     "check": "H1_ONE_SUCCESSFUL_DOWNLOAD_LOGGED",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged [2963302] vs claimed 2963302",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "logged ['application/pdf']",
+     "result": "AGREE"
+    },
+    {
+     "check": "H4_LOG_TIME_MATCHES_RETRIEVED_AT",
+     "detail": "retrieved_at 2026-12-07T15:06:56+00:00; logged ['2026-12-07T15:06:59+00:00']; window 300s",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "the producer's log kept status, bytes and content type only; no validator headers were recorded",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed dd3a039bf5a2935d55ea0afdb6e0081cb1912e52668bf98adcbae0434702179f vs claimed dd3a039bf5a2935d55ea0afdb6e0081cb1912e52668bf98adcbae0434702179f",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 2963302 vs claimed 2963302",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    },
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "no upstream digest comparison was recorded for this file",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "I2_RECORD_TITLE_EQUALS_CLAIMED",
+     "detail": "record title 'The Indian Air Force Act 1932, 14 of 1932, (Rep., pt Act 45 of 1950)' vs claimed 'Indian Air Force Act 1932'",
+     "result": "AGREE"
+    },
+    {
+     "check": "I4_RECORD_ACT_YEAR_EQUALS_CLAIMED_YEAR",
+     "detail": "record has no act_year",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "I1_PRODUCER_OWN_TEXT_IDENTITY",
+     "detail": "producer identity_status UNVERIFIED",
+     "result": "DISAGREE"
+    }
+   ],
+   "claimed_identity": "Indian Air Force Act 1932",
+   "disagreements": [
+    {
+     "check": "I1_PRODUCER_OWN_TEXT_IDENTITY",
+     "detail": "producer identity_status UNVERIFIED",
+     "result": "DISAGREE"
+    }
+   ],
+   "file_name_recorded_not_used": null,
+   "golden_id": "GS-0071",
+   "http": {
+    "content_length_header": "NOT_RECORDED",
+    "etag": "NOT_RECORDED",
+    "last_modified": "NOT_RECORDED",
+    "log_rows": [
+     {
+      "bytes": "2963302",
+      "content_type": "application/pdf;charset=UTF-8",
+      "status": "200",
+      "time_utc": "2026-12-07T15:06:59+00:00"
+     }
+    ],
+    "retrieved_at": "2026-12-07T15:06:56+00:00",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/f94b2d21-d749-499c-8020-0becf856f09f/content"
+   },
+   "not_recorded": [
+    "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.identity_status",
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+    "U1_UPSTREAM_DIGEST",
+    "I4_RECORD_ACT_YEAR_EQUALS_CLAIMED_YEAR"
+   ],
+   "producer_identity_evidence": {
+    "note": "PDF has no usable text layer (scanned); identity rests on the India Code record title only; needs OCR before it is treated as verified",
+    "pdf_text_chars": 5749,
+    "record_title": "The Indian Air Force Act 1932, 14 of 1932, (Rep., pt Act 45 of 1950)",
+    "tokens_in_pdf_first_3_pages": {
+     "1932": false,
+     "indian air force act": false
+    }
+   },
+   "producer_identity_status": "UNVERIFIED",
+   "role": "acquired",
+   "route": "indiacode_record_uuid",
+   "source_record": {
+    "collection": null,
+    "title": "The Indian Air Force Act 1932, 14 of 1932, (Rep., pt Act 45 of 1950)",
+    "uuid": "e2cf41b3-2777-4a30-9401-ddcc49796044"
+   },
+   "upstream_digest": {
+    "algorithm": "MD5 (India Code bitstream checkSum)",
+    "declared_value": "NOT_RECORDED",
+    "producer_recorded_match": null
+   }
+  },
+  {
+   "blob": {
+    "bytes": 2291331,
+    "claimed_bytes": 2291331,
+    "claimed_sha256": "d9318c61e563f52bf3403a8288ade8ab794f1cbc6aebd7cfd8136a6f4667c7c4",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "d9318c61e563f52bf3403a8288ade8ab794f1cbc6aebd7cfd8136a6f4667c7c4"
+   },
+   "checks": [
+    {
+     "check": "C0_CITATION_EQUALS_REGISTER",
+     "detail": "package 'Navy (Discipline) Act 1934' vs register 'Navy (Discipline) Act 1934'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.sha256",
+     "detail": "package 'd9318c61e563f52bf3403a8288ade8ab794f1cbc6aebd7cfd8136a6f4667c7c4' vs per-source 'd9318c61e563f52bf3403a8288ade8ab794f1cbc6aebd7cfd8136a6f4667c7c4'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.bytes",
+     "detail": "package 2291331 vs per-source 2291331",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.source_url",
+     "detail": "package 'https://indiacode.gov.in/server/api/core/bitstreams/466a867f-8a93-4932-8ec1-714aa90b5e24/content' vs per-source 'https://indiacode.gov.in/server/api/core/bitstreams/466a867f-8a93-4932-8ec1-714aa90b5e24/content'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.retrieved_at",
+     "detail": "package '2026-12-07T15:07:02+00:00' vs per-source '2026-12-07T15:07:02+00:00'",
+     "result": "AGREE"
+    },
+    {
+     "check": "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.identity_status",
+     "detail": "per-source manifest records tokens, not a status",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "host indiacode.gov.in",
+     "result": "AGREE"
+    },
+    {
+     "check": "H1_ONE_SUCCESSFUL_DOWNLOAD_LOGGED",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged [2291331] vs claimed 2291331",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "logged ['application/pdf']",
+     "result": "AGREE"
+    },
+    {
+     "check": "H4_LOG_TIME_MATCHES_RETRIEVED_AT",
+     "detail": "retrieved_at 2026-12-07T15:07:02+00:00; logged ['2026-12-07T15:07:05+00:00']; window 300s",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "the producer's log kept status, bytes and content type only; no validator headers were recorded",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed d9318c61e563f52bf3403a8288ade8ab794f1cbc6aebd7cfd8136a6f4667c7c4 vs claimed d9318c61e563f52bf3403a8288ade8ab794f1cbc6aebd7cfd8136a6f4667c7c4",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 2291331 vs claimed 2291331",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    },
+    {
+     "check": "U1_UPSTREAM_DIGEST",
+     "detail": "no upstream digest comparison was recorded for this file",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "I2_RECORD_TITLE_EQUALS_CLAIMED",
+     "detail": "record title 'The Indian Navy (Discipline) Act, 1934, 34 of 1934 (Rep., Act 62 of 1957)' vs claimed 'Navy (Discipline) Act 1934'",
+     "result": "DISAGREE"
+    },
+    {
+     "check": "I4_RECORD_ACT_YEAR_EQUALS_CLAIMED_YEAR",
+     "detail": "record has no act_year",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "I1_PRODUCER_OWN_TEXT_IDENTITY",
+     "detail": "producer identity_status VERIFIED_FROM_OWN_TEXT",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "Navy (Discipline) Act 1934",
+   "disagreements": [
+    {
+     "check": "I2_RECORD_TITLE_EQUALS_CLAIMED",
+     "detail": "record title 'The Indian Navy (Discipline) Act, 1934, 34 of 1934 (Rep., Act 62 of 1957)' vs claimed 'Navy (Discipline) Act 1934'",
+     "result": "DISAGREE"
+    }
+   ],
+   "file_name_recorded_not_used": null,
+   "golden_id": "GS-0072",
+   "http": {
+    "content_length_header": "NOT_RECORDED",
+    "etag": "NOT_RECORDED",
+    "last_modified": "NOT_RECORDED",
+    "log_rows": [
+     {
+      "bytes": "2291331",
+      "content_type": "application/pdf;charset=UTF-8",
+      "status": "200",
+      "time_utc": "2026-12-07T15:07:05+00:00"
+     }
+    ],
+    "retrieved_at": "2026-12-07T15:07:02+00:00",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/466a867f-8a93-4932-8ec1-714aa90b5e24/content"
+   },
+   "not_recorded": [
+    "C1_PACKAGE_EQUALS_SOURCE_MANIFEST.identity_status",
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+    "U1_UPSTREAM_DIGEST",
+    "I4_RECORD_ACT_YEAR_EQUALS_CLAIMED_YEAR"
+   ],
+   "producer_identity_evidence": {
+    "note": null,
+    "pdf_text_chars": 10012,
+    "record_title": "The Indian Navy (Discipline) Act, 1934, 34 of 1934 (Rep., Act 62 of 1957)",
+    "tokens_in_pdf_first_3_pages": {
+     "1934": true,
+     "discipline": true,
+     "navy": true
+    }
+   },
+   "producer_identity_status": "VERIFIED_FROM_OWN_TEXT",
+   "role": "acquired",
+   "route": "indiacode_record_uuid",
+   "source_record": {
+    "collection": null,
+    "title": "The Indian Navy (Discipline) Act, 1934, 34 of 1934 (Rep., Act 62 of 1957)",
+    "uuid": "1f53dc3f-0325-4ea0-b79b-4f9c42aec5a3"
+   },
+   "upstream_digest": {
+    "algorithm": "MD5 (India Code bitstream checkSum)",
+    "declared_value": "NOT_RECORDED",
+    "producer_recorded_match": null
+   }
+  },
+  {
+   "blob": {
+    "bytes": 69521,
+    "claimed_bytes": 69521,
+    "claimed_sha256": "9cf9eb3432cf1c658a58a43f095318432288492c68551ef5f3df26357779f83f",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "9cf9eb3432cf1c658a58a43f095318432288492c68551ef5f3df26357779f83f"
+   },
+   "checks": [
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "host indiacode.gov.in",
+     "result": "AGREE"
+    },
+    {
+     "check": "H1_ONE_SUCCESSFUL_DOWNLOAD_LOGGED",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged [69521] vs claimed 69521",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "logged ['application/pdf']",
+     "result": "AGREE"
+    },
+    {
+     "check": "H4_LOG_TIME_MATCHES_RETRIEVED_AT",
+     "detail": "retrieved_at 2026-12-07T15:07:16+00:00; logged ['2026-12-07T15:07:18+00:00']; window 300s",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "the producer's log kept status, bytes and content type only; no validator headers were recorded",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed 9cf9eb3432cf1c658a58a43f095318432288492c68551ef5f3df26357779f83f vs claimed 9cf9eb3432cf1c658a58a43f095318432288492c68551ef5f3df26357779f83f",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 69521 vs claimed 69521",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    },
+    {
+     "check": "R1_EQUALS_HELD_COPY",
+     "detail": "candidate sha256 vs the held copy's sha256",
+     "result": "DISAGREE"
+    }
+   ],
+   "claimed_identity": "The Air Force and Army Laws (Amendment) Act, 1975",
+   "disagreements": [
+    {
+     "check": "R1_EQUALS_HELD_COPY",
+     "detail": "candidate sha256 vs the held copy's sha256",
+     "result": "DISAGREE"
+    }
+   ],
+   "golden_id": "ROUTEA-ACT13-1975",
+   "http": {
+    "content_length_header": "NOT_RECORDED",
+    "etag": "NOT_RECORDED",
+    "last_modified": "NOT_RECORDED",
+    "log_rows": [
+     {
+      "bytes": "69521",
+      "content_type": "application/pdf;charset=UTF-8",
+      "status": "200",
+      "time_utc": "2026-12-07T15:07:18+00:00"
+     }
+    ],
+    "retrieved_at": "2026-12-07T15:07:16+00:00",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/e9ccb558-76ad-4053-b78e-3a71b57c574c/content"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "role": "route_a_candidate"
+  },
+  {
+   "blob": {
+    "bytes": 69521,
+    "claimed_bytes": 69521,
+    "claimed_sha256": "2cae00b0132a62fd51c474a90c62ea08e9939322266b2b9e04ed79443e76b27d",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "2cae00b0132a62fd51c474a90c62ea08e9939322266b2b9e04ed79443e76b27d"
+   },
+   "checks": [
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "host indiacode.gov.in",
+     "result": "AGREE"
+    },
+    {
+     "check": "H1_ONE_SUCCESSFUL_DOWNLOAD_LOGGED",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged [69521] vs claimed 69521",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "logged ['application/pdf']",
+     "result": "AGREE"
+    },
+    {
+     "check": "H4_LOG_TIME_MATCHES_RETRIEVED_AT",
+     "detail": "retrieved_at 2026-12-07T15:07:22+00:00; logged ['2026-12-07T15:07:24+00:00']; window 300s",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "the producer's log kept status, bytes and content type only; no validator headers were recorded",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed 2cae00b0132a62fd51c474a90c62ea08e9939322266b2b9e04ed79443e76b27d vs claimed 2cae00b0132a62fd51c474a90c62ea08e9939322266b2b9e04ed79443e76b27d",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 69521 vs claimed 69521",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    },
+    {
+     "check": "R1_EQUALS_HELD_COPY",
+     "detail": "candidate sha256 vs the held copy's sha256",
+     "result": "DISAGREE"
+    }
+   ],
+   "claimed_identity": "The Air Force and Army Laws (Amendment)Act, 1975",
+   "disagreements": [
+    {
+     "check": "R1_EQUALS_HELD_COPY",
+     "detail": "candidate sha256 vs the held copy's sha256",
+     "result": "DISAGREE"
+    }
+   ],
+   "golden_id": "ROUTEA-ACT13-1975",
+   "http": {
+    "content_length_header": "NOT_RECORDED",
+    "etag": "NOT_RECORDED",
+    "last_modified": "NOT_RECORDED",
+    "log_rows": [
+     {
+      "bytes": "69521",
+      "content_type": "application/pdf;charset=UTF-8",
+      "status": "200",
+      "time_utc": "2026-12-07T15:07:24+00:00"
+     }
+    ],
+    "retrieved_at": "2026-12-07T15:07:22+00:00",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/d4cb2142-ec1d-46ca-88b1-6ae2b9c603d7/content"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "role": "route_a_candidate"
+  },
+  {
+   "blob": {
+    "bytes": 69891,
+    "claimed_bytes": 69891,
+    "claimed_sha256": "50a2e1d6227191a822e05dfb07aa1d3a5f8122c8e8609480c0e0ca4888f46979",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "50a2e1d6227191a822e05dfb07aa1d3a5f8122c8e8609480c0e0ca4888f46979"
+   },
+   "checks": [
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "host indiacode.gov.in",
+     "result": "AGREE"
+    },
+    {
+     "check": "H1_ONE_SUCCESSFUL_DOWNLOAD_LOGGED",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged [69891] vs claimed 69891",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "logged ['application/pdf']",
+     "result": "AGREE"
+    },
+    {
+     "check": "H4_LOG_TIME_MATCHES_RETRIEVED_AT",
+     "detail": "retrieved_at 2026-12-07T15:07:28+00:00; logged ['2026-12-07T15:07:30+00:00']; window 300s",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "the producer's log kept status, bytes and content type only; no validator headers were recorded",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed 50a2e1d6227191a822e05dfb07aa1d3a5f8122c8e8609480c0e0ca4888f46979 vs claimed 50a2e1d6227191a822e05dfb07aa1d3a5f8122c8e8609480c0e0ca4888f46979",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 69891 vs claimed 69891",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    },
+    {
+     "check": "R1_EQUALS_HELD_COPY",
+     "detail": "candidate sha256 vs the held copy's sha256",
+     "result": "DISAGREE"
+    }
+   ],
+   "claimed_identity": "The Air Force and Army Laws (Amendment) Act 1975, 13 of 1975 (Rep., Act 38 of 1978)",
+   "disagreements": [
+    {
+     "check": "R1_EQUALS_HELD_COPY",
+     "detail": "candidate sha256 vs the held copy's sha256",
+     "result": "DISAGREE"
+    }
+   ],
+   "golden_id": "ROUTEA-ACT13-1975",
+   "http": {
+    "content_length_header": "NOT_RECORDED",
+    "etag": "NOT_RECORDED",
+    "last_modified": "NOT_RECORDED",
+    "log_rows": [
+     {
+      "bytes": "69891",
+      "content_type": "application/pdf;charset=UTF-8",
+      "status": "200",
+      "time_utc": "2026-12-07T15:07:30+00:00"
+     }
+    ],
+    "retrieved_at": "2026-12-07T15:07:28+00:00",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/50f544c3-5182-40a6-b013-b3f01fa42180/content"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "role": "route_a_candidate"
+  },
+  {
+   "blob": {
+    "bytes": 2334803,
+    "claimed_bytes": 2334803,
+    "claimed_sha256": "a59ab09ddeb36a2861ee3b139b7bfea7d9ad28e122bf245dfef3a684c6f57682",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "a59ab09ddeb36a2861ee3b139b7bfea7d9ad28e122bf245dfef3a684c6f57682"
+   },
+   "checks": [
+    {
+     "check": "H1_RESEARCH_LOG_ROW",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged 2334803 vs claimed 2334803",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "application/pdf",
+     "result": "AGREE"
+    },
+    {
+     "check": "I8_RESEARCH_LOG_NAMES_SAME_GOLDEN_ID",
+     "detail": "research log note names GS-0139",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "not recorded by research",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed a59ab09ddeb36a2861ee3b139b7bfea7d9ad28e122bf245dfef3a684c6f57682 vs claimed a59ab09ddeb36a2861ee3b139b7bfea7d9ad28e122bf245dfef3a684c6f57682",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 2334803 vs claimed 2334803",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "L. Chandra Kumar v. Union of India (1997)",
+   "disagreements": [],
+   "golden_id": "GS-0139",
+   "http": {
+    "log_rows": [
+     {
+      "bytes": "2334803",
+      "content_type": "application/pdf",
+      "status": "200",
+      "time_utc": "2026-12-06T19:12:07.256262+00:00"
+     }
+    ],
+    "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1997/english/1997_2_1186_1250_EN.pdf"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "role": "research_held"
+  },
+  {
+   "blob": {
+    "bytes": 2989387,
+    "claimed_bytes": 2989387,
+    "claimed_sha256": "3480f36be885c42a62bd23785ea14ba8c9f6a6d9c6b7792ae5506a637209ea65",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "3480f36be885c42a62bd23785ea14ba8c9f6a6d9c6b7792ae5506a637209ea65"
+   },
+   "checks": [
+    {
+     "check": "H1_RESEARCH_LOG_ROW",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged 2989387 vs claimed 2989387",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "application/pdf",
+     "result": "AGREE"
+    },
+    {
+     "check": "I8_RESEARCH_LOG_NAMES_SAME_GOLDEN_ID",
+     "detail": "research log note names GS-0142",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "not recorded by research",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed 3480f36be885c42a62bd23785ea14ba8c9f6a6d9c6b7792ae5506a637209ea65 vs claimed 3480f36be885c42a62bd23785ea14ba8c9f6a6d9c6b7792ae5506a637209ea65",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 2989387 vs claimed 2989387",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "Rojer Mathew v. South Indian Bank Ltd (2019)",
+   "disagreements": [],
+   "golden_id": "GS-0142",
+   "http": {
+    "log_rows": [
+     {
+      "bytes": "2989387",
+      "content_type": "application/pdf",
+      "status": "200",
+      "time_utc": "2026-12-06T19:12:09.759345+00:00"
+     }
+    ],
+    "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2019/english/2019_16_1_251_EN.pdf"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "role": "research_held"
+  },
+  {
+   "blob": {
+    "bytes": 531398,
+    "claimed_bytes": 531398,
+    "claimed_sha256": "d4bb609bc01c04ee5f68cce027aa39096be69abef4884006d66acd5ec9bbdaf8",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "d4bb609bc01c04ee5f68cce027aa39096be69abef4884006d66acd5ec9bbdaf8"
+   },
+   "checks": [
+    {
+     "check": "H1_RESEARCH_LOG_ROW",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged 531398 vs claimed 531398",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "application/pdf",
+     "result": "AGREE"
+    },
+    {
+     "check": "I8_RESEARCH_LOG_NAMES_SAME_GOLDEN_ID",
+     "detail": "research log note names GS-0167",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "not recorded by research",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed d4bb609bc01c04ee5f68cce027aa39096be69abef4884006d66acd5ec9bbdaf8 vs claimed d4bb609bc01c04ee5f68cce027aa39096be69abef4884006d66acd5ec9bbdaf8",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 531398 vs claimed 531398",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "Joginder Singh v. State of Himachal Pradesh (1970)",
+   "disagreements": [],
+   "golden_id": "GS-0167",
+   "http": {
+    "log_rows": [
+     {
+      "bytes": "531398",
+      "content_type": "application/pdf",
+      "status": "200",
+      "time_utc": "2026-12-06T19:12:12.471290+00:00"
+     }
+    ],
+    "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1970/english/1971_2_857_870_EN.pdf"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "role": "research_held"
+  },
+  {
+   "blob": {
+    "bytes": 722834,
+    "claimed_bytes": 722834,
+    "claimed_sha256": "0e73e51899af0d9354ec795f9f0961a2d13d4525c7c073268629c5115ce35f2e",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "0e73e51899af0d9354ec795f9f0961a2d13d4525c7c073268629c5115ce35f2e"
+   },
+   "checks": [
+    {
+     "check": "H1_RESEARCH_LOG_ROW",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged 722834 vs claimed 722834",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "application/pdf",
+     "result": "AGREE"
+    },
+    {
+     "check": "I8_RESEARCH_LOG_NAMES_SAME_GOLDEN_ID",
+     "detail": "research log note names GS-0168",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "not recorded by research",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed 0e73e51899af0d9354ec795f9f0961a2d13d4525c7c073268629c5115ce35f2e vs claimed 0e73e51899af0d9354ec795f9f0961a2d13d4525c7c073268629c5115ce35f2e",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 722834 vs claimed 722834",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "Balbir Singh v. State of Punjab (1994)",
+   "disagreements": [],
+   "golden_id": "GS-0168",
+   "http": {
+    "log_rows": [
+     {
+      "bytes": "722834",
+      "content_type": "application/pdf",
+      "status": "200",
+      "time_utc": "2026-12-06T19:12:14.756416+00:00"
+     }
+    ],
+    "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1994/english/S_1994_5_422_439_EN.pdf"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "role": "research_held"
+  },
+  {
+   "blob": {
+    "bytes": 1561133,
+    "claimed_bytes": 1561133,
+    "claimed_sha256": "bde0abe96a14989375712a42beaa7861f3db7cdfdb562effde10b94e5f2ebc8d",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "bde0abe96a14989375712a42beaa7861f3db7cdfdb562effde10b94e5f2ebc8d"
+   },
+   "checks": [
+    {
+     "check": "H1_RESEARCH_LOG_ROW",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged 1561133 vs claimed 1561133",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "application/pdf",
+     "result": "AGREE"
+    },
+    {
+     "check": "I8_RESEARCH_LOG_NAMES_SAME_GOLDEN_ID",
+     "detail": "research log note names GS-0207",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "not recorded by research",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed bde0abe96a14989375712a42beaa7861f3db7cdfdb562effde10b94e5f2ebc8d vs claimed bde0abe96a14989375712a42beaa7861f3db7cdfdb562effde10b94e5f2ebc8d",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 1561133 vs claimed 1561133",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "D.S. Nakara v. Union of India (1982)",
+   "disagreements": [],
+   "golden_id": "GS-0207",
+   "http": {
+    "log_rows": [
+     {
+      "bytes": "1561133",
+      "content_type": "application/pdf",
+      "status": "200",
+      "time_utc": "2026-12-06T19:12:17.060649+00:00"
+     }
+    ],
+    "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1982/english/1983_2_165_210_EN.pdf"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "role": "research_held"
+  },
+  {
+   "blob": {
+    "bytes": 379399,
+    "claimed_bytes": 379399,
+    "claimed_sha256": "28a441fcf6ffa107f3370556f56a81c55c5ba6aaafbf15ea6cff16eb4d4fbc07",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "28a441fcf6ffa107f3370556f56a81c55c5ba6aaafbf15ea6cff16eb4d4fbc07"
+   },
+   "checks": [
+    {
+     "check": "H1_RESEARCH_LOG_ROW",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged 379399 vs claimed 379399",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "application/pdf",
+     "result": "AGREE"
+    },
+    {
+     "check": "I8_RESEARCH_LOG_NAMES_SAME_GOLDEN_ID",
+     "detail": "research log note names GS-0208",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "not recorded by research",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed 28a441fcf6ffa107f3370556f56a81c55c5ba6aaafbf15ea6cff16eb4d4fbc07 vs claimed 28a441fcf6ffa107f3370556f56a81c55c5ba6aaafbf15ea6cff16eb4d4fbc07",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 379399 vs claimed 379399",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "Union of India v. SPS Vains (2008)",
+   "disagreements": [],
+   "golden_id": "GS-0208",
+   "http": {
+    "log_rows": [
+     {
+      "bytes": "379399",
+      "content_type": "application/pdf",
+      "status": "200",
+      "time_utc": "2026-12-06T19:12:19.507347+00:00"
+     }
+    ],
+    "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2008/english/2008_13_257_268_EN.pdf"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "role": "research_held"
+  },
+  {
+   "blob": {
+    "bytes": 405934,
+    "claimed_bytes": 405934,
+    "claimed_sha256": "2b67e86631cf53c0677e9bb53cf2ee9d4c4d154e751500337a83f4d48bc75207",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "2b67e86631cf53c0677e9bb53cf2ee9d4c4d154e751500337a83f4d48bc75207"
+   },
+   "checks": [
+    {
+     "check": "H1_RESEARCH_LOG_ROW",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged 405934 vs claimed 405934",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "application/pdf",
+     "result": "AGREE"
+    },
+    {
+     "check": "I8_RESEARCH_LOG_NAMES_SAME_GOLDEN_ID",
+     "detail": "research log note names GS-0217",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "not recorded by research",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed 2b67e86631cf53c0677e9bb53cf2ee9d4c4d154e751500337a83f4d48bc75207 vs claimed 2b67e86631cf53c0677e9bb53cf2ee9d4c4d154e751500337a83f4d48bc75207",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 405934 vs claimed 405934",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "Major General I.P.S. Dewan v. Union of India (1995)",
+   "disagreements": [],
+   "golden_id": "GS-0217",
+   "http": {
+    "log_rows": [
+     {
+      "bytes": "405934",
+      "content_type": "application/pdf",
+      "status": "200",
+      "time_utc": "2026-12-06T19:12:21.749320+00:00"
+     }
+    ],
+    "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1995/english/1995_2_532_541_EN.pdf"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "role": "research_held"
+  },
+  {
+   "blob": {
+    "bytes": 405811,
+    "claimed_bytes": 405811,
+    "claimed_sha256": "c54ae9b922f1a29c78fab86e1d0771058a38c6f2477fee6ebe52517901796627",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "c54ae9b922f1a29c78fab86e1d0771058a38c6f2477fee6ebe52517901796627"
+   },
+   "checks": [
+    {
+     "check": "H1_RESEARCH_LOG_ROW",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged 405811 vs claimed 405811",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "application/pdf",
+     "result": "AGREE"
+    },
+    {
+     "check": "I8_RESEARCH_LOG_NAMES_SAME_GOLDEN_ID",
+     "detail": "research log note names GS-0218",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "not recorded by research",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed c54ae9b922f1a29c78fab86e1d0771058a38c6f2477fee6ebe52517901796627 vs claimed c54ae9b922f1a29c78fab86e1d0771058a38c6f2477fee6ebe52517901796627",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 405811 vs claimed 405811",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "Union of India v. Major Bahadur Singh (2005)",
+   "disagreements": [],
+   "golden_id": "GS-0218",
+   "http": {
+    "log_rows": [
+     {
+      "bytes": "405811",
+      "content_type": "application/pdf",
+      "status": "200",
+      "time_utc": "2026-12-06T19:12:24.029167+00:00"
+     }
+    ],
+    "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2005/english/S_2005_5_385_394_EN.pdf"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "role": "research_held"
+  },
+  {
+   "blob": {
+    "bytes": 281507,
+    "claimed_bytes": 281507,
+    "claimed_sha256": "5177eb34ebaacc67fedb22ede716d6ae1e62c1e1d85b94148f40d6d553100d57",
+    "pdf_magic": true,
+    "present": true,
+    "sha256": "5177eb34ebaacc67fedb22ede716d6ae1e62c1e1d85b94148f40d6d553100d57"
+   },
+   "checks": [
+    {
+     "check": "H1_RESEARCH_LOG_ROW",
+     "detail": "exactly one",
+     "result": "AGREE"
+    },
+    {
+     "check": "H0_HOST_ALLOW_LISTED",
+     "detail": "indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com",
+     "result": "AGREE"
+    },
+    {
+     "check": "H2_LOGGED_BYTES_EQUAL_CLAIMED",
+     "detail": "logged 281507 vs claimed 281507",
+     "result": "AGREE"
+    },
+    {
+     "check": "H3_CONTENT_TYPE_PDF",
+     "detail": "application/pdf",
+     "result": "AGREE"
+    },
+    {
+     "check": "I8_RESEARCH_LOG_NAMES_SAME_GOLDEN_ID",
+     "detail": "research log note names GS-0219",
+     "result": "AGREE"
+    },
+    {
+     "check": "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH",
+     "detail": "not recorded by research",
+     "result": "NOT_RECORDED"
+    },
+    {
+     "check": "B1_BLOB_PRESENT",
+     "detail": "stored under its sha256",
+     "result": "AGREE"
+    },
+    {
+     "check": "B2_BLOB_SHA256_EQUALS_CLAIMED",
+     "detail": "recomputed 5177eb34ebaacc67fedb22ede716d6ae1e62c1e1d85b94148f40d6d553100d57 vs claimed 5177eb34ebaacc67fedb22ede716d6ae1e62c1e1d85b94148f40d6d553100d57",
+     "result": "AGREE"
+    },
+    {
+     "check": "B3_BLOB_BYTES_EQUAL_CLAIMED",
+     "detail": "recomputed 281507 vs claimed 281507",
+     "result": "AGREE"
+    },
+    {
+     "check": "B4_BLOB_IS_PDF",
+     "detail": "starts with %PDF",
+     "result": "AGREE"
+    }
+   ],
+   "claimed_identity": "Sukhdev Singh v. Union of India (2013)",
+   "disagreements": [],
+   "golden_id": "GS-0219",
+   "http": {
+    "log_rows": [
+     {
+      "bytes": "281507",
+      "content_type": "application/pdf",
+      "status": "200",
+      "time_utc": "2026-12-06T19:12:26.337880+00:00"
+     }
+    ],
+    "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2013/english/2013_5_1004_1012_EN.pdf"
+   },
+   "not_recorded": [
+    "H5_ETAG_LAST_MODIFIED_CONTENT_LENGTH"
+   ],
+   "role": "research_held"
+  }
+ ],
+ "network_access": "none",
+ "producer_disposition": [
+  {
+   "citation": "Regulations for the Army (Defence Service Regulations), revised edition 1987",
+   "detail": "Not on any official site (Fable); custodian request A4-ACQ-041. Suspected restricted uploads deliberately not acquired",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0003",
+   "tier": "P1"
+  },
+  {
+   "citation": "Criminal Courts and Court-Martial (Adjustment of Jurisdiction) Rules 1978",
+   "detail": "Searched India Code (title search, all collections): no record. No other allow-listed source tried",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0006",
+   "tier": "P1"
+  },
+  {
+   "citation": "Army (Amendment) Act 1992 (Act 37 of 1992)",
+   "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT",
+   "disposition": "OBTAINED",
+   "golden_id": "GS-0007",
+   "tier": "P2"
+  },
+  {
+   "citation": "Territorial Army Act 1948",
+   "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT",
+   "disposition": "OBTAINED",
+   "golden_id": "GS-0008",
+   "tier": "P2"
+  },
+  {
+   "citation": "Territorial Army Rules 1948",
+   "detail": "Searched India Code (title search, all collections): no record. No other allow-listed source tried",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0009",
+   "tier": "P3"
+  },
+  {
+   "citation": "Air Force Rules 1969",
+   "detail": "India Code record 'Air Force Rules 1969' exists but has no downloadable file (empty ORIGINAL bundle)",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0011",
+   "tier": "P1"
+  },
+  {
+   "citation": "Regulations for the Air Force 1964",
+   "detail": "Not on India Code. The MoD acts/rules page is a JavaScript-rendered shell with no document links in its HTML (Fable); listing cannot be enumerated without running site scripts, which I did not do",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0012",
+   "tier": "P2"
+  },
+  {
+   "citation": "Reserve and Auxiliary Air Forces Act 1952",
+   "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT",
+   "disposition": "OBTAINED",
+   "golden_id": "GS-0013",
+   "tier": "P3"
+  },
+  {
+   "citation": "Navy (Discipline and Miscellaneous Provisions) Regulations 1965",
+   "detail": "Searched India Code (title search, all collections): no record. No other allow-listed source tried",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0015",
+   "tier": "P1"
+  },
+  {
+   "citation": "Inter-Services Organisations (Command, Control and Discipline) Act 2023",
+   "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT",
+   "disposition": "OBTAINED",
+   "golden_id": "GS-0020",
+   "tier": "P1"
+  },
+  {
+   "citation": "Inter-Services Organisations (Command, Control and Discipline) Rules 2025",
+   "detail": "Searched India Code (title search, all collections): no record. No other allow-listed source tried",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0021",
+   "tier": "P1"
+  },
+  {
+   "citation": "Commencement notifications for BNS, BNSS and BSA (in force 1 July 2024)",
+   "detail": "e-Gazette: robots.txt unavailable (503 per Fable on 6-7 Dec; one retry this session with the Let's Encrypt chain bundle timed out). Stop-rule applies; retry outside working hours",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0032",
+   "tier": "P1"
+  },
+  {
+   "citation": "General Clauses Act 1897",
+   "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT",
+   "disposition": "OBTAINED",
+   "golden_id": "GS-0037",
+   "tier": "P1"
+  },
+  {
+   "citation": "Constitution of India (Arts 21, 33, 34, 136(2), 226, 227(4), 309-311)",
+   "detail": "India Code record 'Constitution of India' exists but has no downloadable file (empty ORIGINAL bundle); the legislative.gov.in Constitution text was not tried",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0038",
+   "tier": "P1"
+  },
+  {
+   "citation": "Armed Forces (Special Powers) Act 1958",
+   "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT",
+   "disposition": "OBTAINED",
+   "golden_id": "GS-0039",
+   "tier": "P1"
+  },
+  {
+   "citation": "Armed Forces (Jammu and Kashmir) Special Powers Act 1990",
+   "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT",
+   "disposition": "OBTAINED",
+   "golden_id": "GS-0040",
+   "tier": "P1"
+  },
+  {
+   "citation": "Official Secrets Act 1923",
+   "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT",
+   "disposition": "OBTAINED",
+   "golden_id": "GS-0041",
+   "tier": "P2"
+  },
+  {
+   "citation": "Right to Information Act 2005",
+   "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT",
+   "disposition": "OBTAINED",
+   "golden_id": "GS-0042",
+   "tier": "P2"
+  },
+  {
+   "citation": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act 2013",
+   "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT",
+   "disposition": "OBTAINED",
+   "golden_id": "GS-0043",
+   "tier": "P2"
+  },
+  {
+   "citation": "Protection of Human Rights Act 1993",
+   "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT",
+   "disposition": "OBTAINED",
+   "golden_id": "GS-0044",
+   "tier": "P2"
+  },
+  {
+   "citation": "Prevention of Corruption Act 1988",
+   "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT",
+   "disposition": "OBTAINED",
+   "golden_id": "GS-0045",
+   "tier": "P2"
+  },
+  {
+   "citation": "Rights of Persons with Disabilities Act 2016 and exemption notification for armed forces",
+   "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT",
+   "disposition": "OBTAINED",
+   "golden_id": "GS-0046",
+   "tier": "P2"
+  },
+  {
+   "citation": "Cantonments Act 2006",
+   "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT",
+   "disposition": "OBTAINED",
+   "golden_id": "GS-0047",
+   "tier": "P3"
+  },
+  {
+   "citation": "Indian Soldiers (Litigation) Act 1925",
+   "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT",
+   "disposition": "OBTAINED",
+   "golden_id": "GS-0048",
+   "tier": "P3"
+  },
+  {
+   "citation": "Works of Defence Act 1903",
+   "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT",
+   "disposition": "OBTAINED",
+   "golden_id": "GS-0049",
+   "tier": "P3"
+  },
+  {
+   "citation": "Manoeuvres, Field Firing and Artillery Practice Act 1938",
+   "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT",
+   "disposition": "OBTAINED",
+   "golden_id": "GS-0050",
+   "tier": "P3"
+  },
+  {
+   "citation": "National Cadet Corps Act 1948",
+   "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT",
+   "disposition": "OBTAINED",
+   "golden_id": "GS-0051",
+   "tier": "P3"
+  },
+  {
+   "citation": "Pension Regulations for the Army 1961 (Parts I and II)",
+   "detail": "Not on India Code. The MoD acts/rules page is a JavaScript-rendered shell with no document links in its HTML (Fable); listing cannot be enumerated without running site scripts, which I did not do",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0052",
+   "tier": "P1"
+  },
+  {
+   "citation": "Pension Regulations for the Army 2008 (Parts I and II)",
+   "detail": "Not on India Code. The MoD acts/rules page is a JavaScript-rendered shell with no document links in its HTML (Fable); listing cannot be enumerated without running site scripts, which I did not do",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0053",
+   "tier": "P1"
+  },
+  {
+   "citation": "Entitlement Rules for Casualty Pensionary Awards 1982",
+   "detail": "Not on India Code. The MoD acts/rules page is a JavaScript-rendered shell with no document links in its HTML (Fable); listing cannot be enumerated without running site scripts, which I did not do",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0054",
+   "tier": "P1"
+  },
+  {
+   "citation": "Entitlement Rules for Casualty Pensionary Awards to Armed Forces Personnel 2008",
+   "detail": "Not on India Code. The MoD acts/rules page is a JavaScript-rendered shell with no document links in its HTML (Fable); listing cannot be enumerated without running site scripts, which I did not do",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0055",
+   "tier": "P1"
+  },
+  {
+   "citation": "Guide to Medical Officers (Military Pensions) 2002 and 2008 amendment",
+   "detail": "Not on India Code. The MoD acts/rules page is a JavaScript-rendered shell with no document links in its HTML (Fable); listing cannot be enumerated without running site scripts, which I did not do",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0056",
+   "tier": "P1"
+  },
+  {
+   "citation": "Pension Regulations for the Air Force 1961",
+   "detail": "Not on India Code. The MoD acts/rules page is a JavaScript-rendered shell with no document links in its HTML (Fable); listing cannot be enumerated without running site scripts, which I did not do",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0057",
+   "tier": "P2"
+  },
+  {
+   "citation": "MoD letter 31 Jan 2001 (broad-banding / rounding off of disability element)",
+   "detail": "Not on India Code. The MoD acts/rules page is a JavaScript-rendered shell with no document links in its HTML (Fable); listing cannot be enumerated without running site scripts, which I did not do",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0059",
+   "tier": "P2"
+  },
+  {
+   "citation": "Pensions Act 1871",
+   "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT",
+   "disposition": "OBTAINED",
+   "golden_id": "GS-0060",
+   "tier": "P3"
+  },
+  {
+   "citation": "Notifications under Army Act s.9 declaring persons to be on active service (incl. SRO 17E of 1977, J&K)",
+   "detail": "e-Gazette: robots.txt unavailable (503 per Fable on 6-7 Dec; one retry this session with the Let's Encrypt chain bundle timed out). Stop-rule applies; retry outside working hours",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0061",
+   "tier": "P1"
+  },
+  {
+   "citation": "AFSPA disturbed-area notifications (current and historical)",
+   "detail": "e-Gazette: robots.txt unavailable (503 per Fable on 6-7 Dec; one retry this session with the Let's Encrypt chain bundle timed out). Stop-rule applies; retry outside working hours",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0062",
+   "tier": "P2"
+  },
+  {
+   "citation": "Commencement notification of the Inter-Services Organisations Act 2023",
+   "detail": "e-Gazette: robots.txt unavailable (503 per Fable on 6-7 Dec; one retry this session with the Let's Encrypt chain bundle timed out). Stop-rule applies; retry outside working hours",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0063",
+   "tier": "P2"
+  },
+  {
+   "citation": "Commencement notification of the Army (Amendment) Act 1992",
+   "detail": "e-Gazette: robots.txt unavailable (503 per Fable on 6-7 Dec; one retry this session with the Let's Encrypt chain bundle timed out). Stop-rule applies; retry outside working hours",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0064",
+   "tier": "P2"
+  },
+  {
+   "citation": "Army Rules amendment notifications (SROs), 1954 to date",
+   "detail": "e-Gazette: robots.txt unavailable (503 per Fable on 6-7 Dec; one retry this session with the Let's Encrypt chain bundle timed out). Stop-rule applies; retry outside working hours",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0065",
+   "tier": "P2"
+  },
+  {
+   "citation": "Manual of Military Law (India), current edition, Vols I-III",
+   "detail": "Not on India Code. The MoD acts/rules page is a JavaScript-rendered shell with no document links in its HTML (Fable); listing cannot be enumerated without running site scripts, which I did not do",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0067",
+   "tier": "P1"
+  },
+  {
+   "citation": "Manual of Air Force Law",
+   "detail": "Not on India Code. The MoD acts/rules page is a JavaScript-rendered shell with no document links in its HTML (Fable); listing cannot be enumerated without running site scripts, which I did not do",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0068",
+   "tier": "P2"
+  },
+  {
+   "citation": "Manual of Naval Law",
+   "detail": "Not on India Code. The MoD acts/rules page is a JavaScript-rendered shell with no document links in its HTML (Fable); listing cannot be enumerated without running site scripts, which I did not do",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0069",
+   "tier": "P2"
+  },
+  {
+   "citation": "Indian Army Act 1911",
+   "detail": "Not on India Code (0 search results). Archive.org is allow-listed but was not searched",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0070",
+   "tier": "P3"
+  },
+  {
+   "citation": "Indian Air Force Act 1932",
+   "detail": "PDF has no usable text layer (scanned); identity rests on the India Code record title only; needs OCR before it is treated as verified",
+   "disposition": "OBTAINED_IDENTITY_UNVERIFIED",
+   "golden_id": "GS-0071",
+   "tier": "P3"
+  },
+  {
+   "citation": "Navy (Discipline) Act 1934",
+   "detail": "India Code; identity VERIFIED_FROM_OWN_TEXT",
+   "disposition": "OBTAINED",
+   "golden_id": "GS-0072",
+   "tier": "P3"
+  },
+  {
+   "citation": "Criminal Courts and Court-Martial (Adjustment of Jurisdiction) Rules 1952",
+   "detail": "Searched India Code (title search, all collections): no record. No other allow-listed source tried",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0073",
+   "tier": "P3"
+  },
+  {
+   "citation": "Code of Criminal Procedure 1898 (s.549)",
+   "detail": "CrPC 1898: India Code returned only section-level records referring to it, no Act record",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0074",
+   "tier": "P3"
+  },
+  {
+   "citation": "L. Chandra Kumar v. Union of India (1997)",
+   "detail": "sha256 in HELD_BY_RESEARCH.json",
+   "disposition": "HELD_BY_RESEARCH",
+   "golden_id": "GS-0139",
+   "tier": "P1"
+  },
+  {
+   "citation": "Rojer Mathew v. South Indian Bank Ltd (2019)",
+   "detail": "sha256 in HELD_BY_RESEARCH.json",
+   "disposition": "HELD_BY_RESEARCH",
+   "golden_id": "GS-0142",
+   "tier": "P1"
+  },
+  {
+   "citation": "Union of India v. Thomas Vaidyan M. (CA 5327/2015) (2023)",
+   "detail": "Fable's record: already in the held corpus or the engineering working store (not in MKR-1 under the golden identity; register alias needed, roadmap Q6/Q12). Not re-fetched",
+   "disposition": "HELD_ELSEWHERE_PER_RESEARCH",
+   "golden_id": "GS-0146",
+   "tier": "P2"
+  },
+  {
+   "citation": "Major G.S. Sodhi v. Union of India (1991)",
+   "detail": "Supreme Court host needed; none on the allow-list (config/sources.yaml); bucket year index has no matching reported judgment (Fable addendum 2). Owner must add a verified court host and a direct document address, or a person supplies it",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0159",
+   "tier": "P2"
+  },
+  {
+   "citation": "Major General Inder Jit Kumar v. Union of India (1997)",
+   "detail": "as GS-0159",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0160",
+   "tier": "P2"
+  },
+  {
+   "citation": "Ram Sarup v. Union of India (1963)",
+   "detail": "Fable's record: already in the held corpus or the engineering working store (not in MKR-1 under the golden identity; register alias needed, roadmap Q6/Q12). Not re-fetched",
+   "disposition": "HELD_ELSEWHERE_PER_RESEARCH",
+   "golden_id": "GS-0164",
+   "tier": "P1"
+  },
+  {
+   "citation": "Major E.G. Barsay v. State of Bombay (1961)",
+   "detail": "Fable's record: already in the held corpus or the engineering working store (not in MKR-1 under the golden identity; register alias needed, roadmap Q6/Q12). Not re-fetched",
+   "disposition": "HELD_ELSEWHERE_PER_RESEARCH",
+   "golden_id": "GS-0165",
+   "tier": "P1"
+  },
+  {
+   "citation": "Joginder Singh v. State of Himachal Pradesh (1970)",
+   "detail": "sha256 in HELD_BY_RESEARCH.json",
+   "disposition": "HELD_BY_RESEARCH",
+   "golden_id": "GS-0167",
+   "tier": "P1"
+  },
+  {
+   "citation": "Balbir Singh v. State of Punjab (1994)",
+   "detail": "sha256 in HELD_BY_RESEARCH.json",
+   "disposition": "HELD_BY_RESEARCH",
+   "golden_id": "GS-0168",
+   "tier": "P1"
+  },
+  {
+   "citation": "State of Sikkim v. Jasbir Singh (2022)",
+   "detail": "Fable's record: already in the held corpus or the engineering working store (not in MKR-1 under the golden identity; register alias needed, roadmap Q6/Q12). Not re-fetched",
+   "disposition": "HELD_ELSEWHERE_PER_RESEARCH",
+   "golden_id": "GS-0170",
+   "tier": "P1"
+  },
+  {
+   "citation": "Ex-Havildar Ratan Singh v. Union of India (1991)",
+   "detail": "Fable's record: already in the held corpus or the engineering working store (not in MKR-1 under the golden identity; register alias needed, roadmap Q6/Q12). Not re-fetched",
+   "disposition": "HELD_ELSEWHERE_PER_RESEARCH",
+   "golden_id": "GS-0183",
+   "tier": "P2"
+  },
+  {
+   "citation": "Union of India v. Ram Avtar (2014)",
+   "detail": "Not located: the bucket's year index carries only paths and neutral citations (no titles) and I have no Parquet reader (pyarrow not installed; installing is a system change I did not make). The 2014 order may not be a reported judgment, so it may not be in the bucket at all",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0203",
+   "tier": "P1"
+  },
+  {
+   "citation": "Union of India v. Col. NC Isaac (Retd.) (2026)",
+   "detail": "Fable's record: already in the held corpus or the engineering working store (not in MKR-1 under the golden identity; register alias needed, roadmap Q6/Q12). Not re-fetched",
+   "disposition": "HELD_ELSEWHERE_PER_RESEARCH",
+   "golden_id": "GS-0205",
+   "tier": "P1"
+  },
+  {
+   "citation": "D.S. Nakara v. Union of India (1982)",
+   "detail": "sha256 in HELD_BY_RESEARCH.json",
+   "disposition": "HELD_BY_RESEARCH",
+   "golden_id": "GS-0207",
+   "tier": "P1"
+  },
+  {
+   "citation": "Union of India v. SPS Vains (2008)",
+   "detail": "sha256 in HELD_BY_RESEARCH.json",
+   "disposition": "HELD_BY_RESEARCH",
+   "golden_id": "GS-0208",
+   "tier": "P2"
+  },
+  {
+   "citation": "Indian Ex-Servicemen Movement v. Union of India (2022)",
+   "detail": "open-data bucket; identity VERIFIED_FROM_OWN_TEXT",
+   "disposition": "OBTAINED",
+   "golden_id": "GS-0209",
+   "tier": "P2"
+  },
+  {
+   "citation": "Major (Retd) Hari Chand Pahwa v. Union of India (1994)",
+   "detail": "as GS-0159",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0211",
+   "tier": "P2"
+  },
+  {
+   "citation": "Union of India v. Lt Gen Rajendra Singh Kadyan (2000)",
+   "detail": "open-data bucket; identity VERIFIED_FROM_OWN_TEXT",
+   "disposition": "OBTAINED",
+   "golden_id": "GS-0216",
+   "tier": "P2"
+  },
+  {
+   "citation": "Major General I.P.S. Dewan v. Union of India (1995)",
+   "detail": "sha256 in HELD_BY_RESEARCH.json",
+   "disposition": "HELD_BY_RESEARCH",
+   "golden_id": "GS-0217",
+   "tier": "P2"
+  },
+  {
+   "citation": "Union of India v. Major Bahadur Singh (2005)",
+   "detail": "sha256 in HELD_BY_RESEARCH.json",
+   "disposition": "HELD_BY_RESEARCH",
+   "golden_id": "GS-0218",
+   "tier": "P2"
+  },
+  {
+   "citation": "Sukhdev Singh v. Union of India (2013)",
+   "detail": "sha256 in HELD_BY_RESEARCH.json",
+   "disposition": "HELD_BY_RESEARCH",
+   "golden_id": "GS-0219",
+   "tier": "P2"
+  },
+  {
+   "citation": "Union of India v. Colonel G.S. Grewal (2014)",
+   "detail": "as GS-0159",
+   "disposition": "NOT_OBTAINED",
+   "golden_id": "GS-0220",
+   "tier": "P2"
+  }
+ ],
+ "research_blob_store": "<DATA>/v3-fable/acquisition/raw (research-held bytes)",
+ "schema": "mimamsa.v3a09.c3-frozen-metadata/1",
+ "unreferenced_blobs": [
+  "1eeb226c8625baaf1166ab503031d27d090d4ca24eafcf91cd91237dbcc96332",
+  "44e60243b4b8d6dc039984a590014a2bbeb467c819e9a052526dc5549f1745ce"
+ ]
+}

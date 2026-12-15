@@ -1,0 +1,5 @@
+# MKR1-GRAPH-01 reproduction: GraphStoreTests on 34ac78b1 plus the new test, before the fix (redacted)
+  Failed Mimamsa.Tests.GraphStoreTests.PublicationRefreshesPlannerStatisticsForTheNewGeneration [1 s]
+  Error Message:
+   graph_nodes: planner estimates 1 rows for the new generation, it holds 18
+Failed!  - Failed:     1, Passed:     3, Skipped:     0, Total:     4, Duration: 1 s - Mimamsa.Tests.dll (net10.0)

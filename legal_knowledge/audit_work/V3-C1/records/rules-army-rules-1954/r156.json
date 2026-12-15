@@ -1,0 +1,108 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r156",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "156",
+  "number_as_printed": "156.",
+  "heading": "Arraignment.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 164,
+  "text": "When the court is sworn or affirmed, the judge-advocate (if any) or the\npresiding officer shall state to the accused then to be tried, the offence with which he is charged\nwith, if necessary, an explanation giving him full information of the act or omission with which he is\ncharged and shall ask the accused whether he is guilty or not guilty of the offence.",
+  "record_source": "compilation",
+  "text_normalised": "When the court is sworn or affirmed, the judge-advocate (if any) or the presiding officer shall state to the accused then to be tried, the offence with which he is charged with, if necessary, an explanation giving him full information of the act or omission with which he is charged and shall ask the accused whether he is guilty or not guilty of the offence.",
+  "clauses": [],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 183,
+  "page_end": 184,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "As to objection by accused to charge, see AR 49 which by AR 164 is applied, so far as\npracticable, to a SGCM.  As to responsibility of presiding officer, see AR76.",
+      "page": 183,
+      "caption_printed": true,
+      "source_char_start": 325662,
+      "source_char_end": 325825,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "As to general plea of “Guilty” or “Not Guilty”, see AR 52 and notes; as to procedure\nafter plea of “Guilty”, see AR 54.  Both these rules are, by AR 164 applied, so far as\npracticable, to a SGCM.",
+      "page": 184,
+      "caption_printed": true,
+      "source_char_start": 325843,
+      "source_char_end": 326038,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "A plea of “Guilty” will not be accepted by the court if the charge or charges upon\nwhich an accused is arraigned render him liable, on conviction, to be sentenced to death.  If\nsuch plea is offered, the court will enter a plea of “Not Guilty” and proceed with the trial\naccordingly.  See AR 52 (4).",
+      "page": 184,
+      "caption_printed": true,
+      "source_char_start": 326043,
+      "source_char_end": 326341,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 4 – GENERAL PROVISIONS",
+    "heading": "Offences of witnesses and others"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 325291,
+    "text_char_end": 325650,
+    "unit_char_start": 325271,
+    "unit_char_end": 326341,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

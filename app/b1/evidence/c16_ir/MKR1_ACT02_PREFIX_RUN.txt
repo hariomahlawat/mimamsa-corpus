@@ -1,0 +1,5 @@
+# MKR1-ACT-02 reproduction: C16LockSessionTests on 46cbf11c, before the fix (redacted)
+  Failed Mimamsa.Tests.C16LockSessionTests.Staged_evidence_revalidation_never_uses_the_advisory_lock_session [2 s]
+  Error Message:
+   System.InvalidOperationException : Connection is busy
+Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 2 s - Mimamsa.Tests.dll (net10.0)

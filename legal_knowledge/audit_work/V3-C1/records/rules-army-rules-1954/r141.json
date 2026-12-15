@@ -1,0 +1,202 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r141",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "141",
+  "number_as_printed": "141.",
+  "heading": "Mode of questioning witness.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 148,
+  "text": "(1)\nEvery question shall be put to a witness orally by the officer holding the trial, by the\nprosecutor, by or on behalf of the accused, or by the judge-advocate and the witness will\nforthwith reply, unless an objection is made by the court, judge-advocate, prosecutor, or\naccused, in which case he shall not reply until the objection is disposed of.  The witness shall\naddress his reply to the court.\n\n(2)\nThe evidence of a witness as taken down shall be read to him if he so requests\nbefore he leaves the court, and shall, if necessary, be corrected.  If he makes any explanation\nor correction, the prosecutor and accused or counsel or the defending officer may\nrespectively examine him respecting the same.\n\n(3)\nIf the witness denies the correctness of any part of the evidence when the same is\nread over to him, the court may instead of correcting the evidence, record the objection\nmade to it by the witness.\n\n(4)\nIf the evidence is not given in English and the witness does not understand the\nlanguage, the evidence as recorded shall be interpreted to him in the language in which it\nwas given, or in a language which he understands if he so requests before he leaves the\ncourt.\n\n(5)\nWhere evidence is recorded by shorthand writer, it shall not be necessary to read\nthe evidence of the witness to him under sub-rule (2) or (4), if, in the opinion of the court\nand the judge-advocate, if any (such opinion to be recorded in the proceedings), it is\nunnecessary to do so.",
+  "record_source": "compilation",
+  "text_normalised": "(1) Every question shall be put to a witness orally by the officer holding the trial, by the prosecutor, by or on behalf of the accused, or by the judge-advocate and the witness will forthwith reply, unless an objection is made by the court, judge-advocate, prosecutor, or accused, in which case he shall not reply until the objection is disposed of. The witness shall address his reply to the court. (2) The evidence of a witness as taken down shall be read to him if he so requests before he leaves the court, and shall, if necessary, be corrected. If he makes any explanation or correction, the prosecutor and accused or counsel or the defending officer may respectively examine him respecting the same. (3) If the witness denies the correctness of any part of the evidence when the same is read over to him, the court may instead of correcting the evidence, record the objection made to it by the witness. (4) If the evidence is not given in English and the witness does not understand the language, the evidence as recorded shall be interpreted to him in the language in which it was given, or in a language which he understands if he so requests before he leaves the court. (5) Where evidence is recorded by shorthand writer, it shall not be necessary to read the evidence of the witness to him under sub-rule (2) or (4), if, in the opinion of the court and the judge-advocate, if any (such opinion to be recorded in the proceedings), it is unnecessary to do so.",
+  "clauses": [
+    {
+      "address": "r141(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 401,
+      "source_char_start": 295353,
+      "source_char_end": 295754,
+      "text_normalised": "(1) Every question shall be put to a witness orally by the officer holding the trial, by the prosecutor, by or on behalf of the accused, or by the judge-advocate and the witness will forthwith reply, unless an objection is made by the court, judge-advocate, prosecutor, or accused, in which case he shall not reply until the objection is disposed of. The witness shall address his reply to the court.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r141(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 403,
+      "rel_end": 709,
+      "source_char_start": 295756,
+      "source_char_end": 296062,
+      "text_normalised": "(2) The evidence of a witness as taken down shall be read to him if he so requests before he leaves the court, and shall, if necessary, be corrected. If he makes any explanation or correction, the prosecutor and accused or counsel or the defending officer may respectively examine him respecting the same.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r141(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 711,
+      "rel_end": 913,
+      "source_char_start": 296064,
+      "source_char_end": 296266,
+      "text_normalised": "(3) If the witness denies the correctness of any part of the evidence when the same is read over to him, the court may instead of correcting the evidence, record the objection made to it by the witness.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r141(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 915,
+      "rel_end": 1184,
+      "source_char_start": 296268,
+      "source_char_end": 296537,
+      "text_normalised": "(4) If the evidence is not given in English and the witness does not understand the language, the evidence as recorded shall be interpreted to him in the language in which it was given, or in a language which he understands if he so requests before he leaves the court.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r141(5)",
+      "kind": "subrule",
+      "label_as_printed": "(5)",
+      "level": 1,
+      "rel_start": 1186,
+      "rel_end": 1474,
+      "source_char_start": 296539,
+      "source_char_end": 296827,
+      "text_normalised": "(5) Where evidence is recorded by shorthand writer, it shall not be necessary to read the evidence of the witness to him under sub-rule (2) or (4), if, in the opinion of the court and the judge-advocate, if any (such opinion to be recorded in the proceedings), it is unnecessary to do so.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 169,
+  "page_end": 170,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "The court and JA must carefully listen to the actual questions put by the prosecutor\nand by or on behalf of the accused, as well as to the form in which such questions are put,\nand they must intervene before the witness replies if in their opinion, any question is\nimproper or “leading”.  If either the prosecutor or the accused, or the officer or counsel\nrepresenting him, considers that a particular question about to be put by him may be\nobjected to, he should submit the propriety of the question to the decision of the court,\nhaving first informed the witness that he must not make his reply until the decision of the\ncourt ahs been given.",
+      "page": 170,
+      "caption_printed": true,
+      "source_char_start": 296852,
+      "source_char_end": 297496,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "A witness is first examined by the person calling him, then cross-examined by the\nopposite party, after which he may be re-examined by the party calling him on matters\nraised in the cross-examination.  The court should, if requested by either party, allow the\ncross-examination of a witness by the party to be postponed, especially if his evidence\ncomes as a surprise; see also AR 135 where a witness is called whose evidence is not\ncontained in the summary or abstract of evidence.  A request for postponement should not\nbe acceded to, if, in the opinion of the court, it is made for purposes of obstruction.",
+      "page": 170,
+      "caption_printed": true,
+      "source_char_start": 297501,
+      "source_char_end": 298110,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "When the evidence of a witness has been read to him, he should be asked whether\nit is correct.  Any material alteration or explanation should be inserted at the end of the\nrecord of his evidence, and not by way of interlineations or erasure.",
+      "page": 170,
+      "caption_printed": true,
+      "source_char_start": 298115,
+      "source_char_end": 298356,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "If the witness makes any explanation or correction, the prosecutor and accused or\ncounsel or defending officer may respectively examine him respecting the same.",
+      "page": 170,
+      "caption_printed": true,
+      "source_char_start": 298361,
+      "source_char_end": 298521,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "Under the sub-rule (2) and (4) evidence of a witness is required to be read over or\ntranslated to him if he so wishes.  The fact that the witness was informed of his right under\nthe said sub-rules should be recorded in the proceedings, if he declines to have his\nstatement read over or translated to him.",
+      "page": 170,
+      "caption_printed": true,
+      "source_char_start": 298526,
+      "source_char_end": 298830,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "6",
+      "text": "After a witness has given his evidence every effort should be made to keep him\nseparate from other witnesses who have not given their evidence before the court.",
+      "page": 170,
+      "caption_printed": true,
+      "source_char_start": 298835,
+      "source_char_end": 298995,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 4 – GENERAL PROVISIONS",
+    "heading": "Witnesses and evidence"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 295353,
+    "text_char_end": 296827,
+    "unit_char_start": 295318,
+    "unit_char_end": 298995,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

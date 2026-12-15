@@ -1,0 +1,141 @@
+{
+ "record_kind": "v3_streamA_hf_write_record",
+ "repo": "hariomahlawat/mimamsa-corpus",
+ "repo_type": "dataset",
+ "branch": "stream-a-mkr2",
+ "batch_id": "v3a_2026-12-07",
+ "parent_revision": "7575e44c72246ec82e89e19a29999d2ab53d650c",
+ "manifest_sha256": "6472fe1341b9ee01038cd45d0edbba204b536eb8fe8e8a22ba98a5c4aa22dd00",
+ "updates_sha256": "1c1c038f9e6640efcc35b48e844da68b542e895cea3993641c4c517e9aa78c25",
+ "commits": [
+  {
+   "part": 1,
+   "commit": "2044c0f9dce292bd7632ab7395751c39c4d85765",
+   "parent": "7575e44c72246ec82e89e19a29999d2ab53d650c",
+   "files": 2500,
+   "bytes": 397108881,
+   "paths_first_last": [
+    "data/manifest_additions/v3a_2026-12-07_README.md",
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-e4732b81/derivatives/36/366146a8d56c4f1ce856baa0eb1956265ebcacd7534b62bceb09f372084685af.txt"
+   ],
+   "at": "2026-12-07T00:38:07+00:00"
+  },
+  {
+   "part": 2,
+   "commit": "d4434ea74409cc2484a0bb368101fa001390aa20",
+   "parent": "2044c0f9dce292bd7632ab7395751c39c4d85765",
+   "files": 2500,
+   "bytes": 25826278,
+   "paths_first_last": [
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-e4732b81/derivatives/36/367ce10ed312852309e094979a71c6afecc32642df8f80c1b793fe8e99a68376.txt",
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-e4732b81/image_ocr/49/49afbcee4940fce17af64f5634d152de78ada974431e7ddbb6f6e6b1dbf4b1e3.txt"
+   ],
+   "at": "2026-12-07T00:38:30+00:00"
+  },
+  {
+   "part": 3,
+   "commit": "8293c3fc939739f9fd2c41444903413273a3c9f5",
+   "parent": "d4434ea74409cc2484a0bb368101fa001390aa20",
+   "files": 2500,
+   "bytes": 4813614,
+   "paths_first_last": [
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-e4732b81/image_ocr/49/49b4da04fc68dbb5770e343e11c88602690a461da5fe4ac84aff97d444b7a314.txt",
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-e4732b81/registers/receipts/0fc86a7f45af0b4c34daba1770877ccbfdeed4d6834d75a7b8d9db3ba3e8775b.json"
+   ],
+   "at": "2026-12-07T00:38:52+00:00"
+  },
+  {
+   "part": 4,
+   "commit": "c2aab608df147aa7b0bf457f75ba2021c0ef05ab",
+   "parent": "8293c3fc939739f9fd2c41444903413273a3c9f5",
+   "files": 2500,
+   "bytes": 2726387,
+   "paths_first_last": [
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-e4732b81/registers/receipts/0fd37c691ebb486e0f6502bf69ba1010489b57a68e331204eca988c0bbecb565.json",
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-e4732b81/registers/receipts/4fcb1f5228c0f494983bcb25318198dc3a294f211779a554de335d3f15a557c7.json"
+   ],
+   "at": "2026-12-07T00:39:09+00:00"
+  },
+  {
+   "part": 5,
+   "commit": "88ff21e2fa3ed66889452dfda816d98e4b999617",
+   "parent": "c2aab608df147aa7b0bf457f75ba2021c0ef05ab",
+   "files": 2500,
+   "bytes": 2763341,
+   "paths_first_last": [
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-e4732b81/registers/receipts/4fd30bcd3776b63ef3037ad864ab4091738cb4b8a1cb500fd557ffad15d44b68.json",
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-e4732b81/registers/receipts/8f20ccce6dd2a181cbd70dc0dfc1324c63679dcee0534ccb23e235fc20fa45f3.json"
+   ],
+   "at": "2026-12-07T00:39:27+00:00"
+  },
+  {
+   "part": 6,
+   "commit": "a10e32810857fa93f2a0639d5aeb615afc4659e0",
+   "parent": "88ff21e2fa3ed66889452dfda816d98e4b999617",
+   "files": 2500,
+   "bytes": 2733989,
+   "paths_first_last": [
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-e4732b81/registers/receipts/8f36bd322aa6b4a2660e51d032bf99215a288ea3a3554a0b56bcd222ac136e2a.json",
+    "legal_knowledge/producer_generations/CG-20261206-streama-c14-e4732b81/registers/receipts/cf05a4ee8599918ce6dc28a07eef22acca692868b209976ba00919a881ea3f73.json"
+   ],
+   "at": "2026-12-07T00:39:45+00:00"
+  },
+  {
+   "part": 7,
+   "commit": "2a9eeef413b85f845af8b34748a2db59d4754906",
+   "parent": "a10e32810857fa93f2a0639d5aeb615afc4659e0",
+   "files": 6,
+   "bytes": 20529571,
+   "transport": true,
+   "logical_files_sent": 3,
+   "transport_files": [
+    "legal_knowledge/producer_generations_transport/CG-20261206-streama-c14-e4732b81/HF_TRANSPORT.json",
+    "legal_knowledge/producer_generations_transport/CG-20261206-streama-c14-e4732b81/HF_TRANSPORT_RECEIPTS.tsv",
+    "legal_knowledge/producer_generations_transport/CG-20261206-streama-c14-e4732b81/registers_receipts.tar"
+   ],
+   "at": "2026-12-07T05:36:49+00:00"
+  }
+ ],
+ "final_revision": "2a9eeef413b85f845af8b34748a2db59d4754906",
+ "network": "process-scoped IPv4 resolution; xet transfer disabled in this process",
+ "verification": {
+  "at": "2026-12-07T06:11:58+00:00",
+  "revision": "2a9eeef413b85f845af8b34748a2db59d4754906",
+  "method": "fresh-directory download at the pinned revision of every physical file (sha256 and size against the git-held manifests), the unchanged batch-1 v1 meta and text, a full tree comparison with the parent, then fail-closed materialisation of the contract 2.1 stage layout from the archive and the loose files, every logical file compared with the upload manifest",
+  "physical_files": 15006,
+  "unchanged_v1_files_fetched": 800,
+  "mismatched_or_failed": 0,
+  "first_failures": [],
+  "parent_paths": 31255,
+  "parent_paths_changed_or_missing": 0,
+  "first_changed": [],
+  "paths_added": 14378,
+  "added_equals_physical_new_paths": true,
+  "metadata_records_replaced": 628,
+  "replaced_equals_update_list": true,
+  "attributes_file_change": {
+   "append_only": true,
+   "lines_appended": 255,
+   "all_lfs_rules_for_physical_paths": true
+  },
+  "reconstruction": {
+   "logical_files": 14934,
+   "receipts_from_archive": 10028,
+   "loose_receipts_compared_identical": 8137,
+   "sha256sums_sha256": "7ece4fe8b3774f5d96c7a9f34de78a5f4bbb10401278c086a477b51ac154c2d1"
+  },
+  "main_revision": "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9",
+  "main_unchanged": true,
+  "all_ok": true
+ },
+ "transport": {
+  "manifest": "HF_TRANSPORT_v3a_2026-12-07.json",
+  "archive_path": "legal_knowledge/producer_generations_transport/CG-20261206-streama-c14-e4732b81/registers_receipts.tar",
+  "archive_sha256": "701fa388dd2582343542ed2acc0d390b3333c82077914edfa49914d8d79131d4",
+  "receipt_count": 10028,
+  "loose_receipts_on_branch": 8137,
+  "loose_receipts_status": "REDUNDANT_PARTIAL_TRANSPORT_COPY",
+  "part7_rejected_attempt": "the first attempt at part 7 (2,500 files incl. loose receipts) was refused by Hugging Face (10,000 files per folder); nothing from it landed"
+ },
+ "main_unchanged_after_upload": true
+}

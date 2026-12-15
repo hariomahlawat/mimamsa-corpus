@@ -1,0 +1,20 @@
+{
+ "counts": {
+  "admission_equal_except_ids_generation_receipt_refs": 3635,
+  "derivative_contents_equal": 1,
+  "identities_predecessor": 2383,
+  "identities_successor": 2383,
+  "identity_equal_except_generation_and_history": 2383,
+  "image_ocr_equal": 1,
+  "page_ocr_equal": 1,
+  "predecessor_derivative_files": 2383,
+  "receipt_equal_except_generation_config_producer_identity_hashes": 10028,
+  "receipt_keys_equal": 1,
+  "successor_derivatives_misnamed": 0,
+  "successor_derivatives_named_by_own_sha256": 2324
+ },
+ "only_intended_differences": true,
+ "predecessor": "CG-20261206-streama-c14-e4732b81",
+ "record_kind": "v3_streamA_wp2_generation_comparison",
+ "successor": "CG-20261207-streama-c14-95dfc4c6"
+}

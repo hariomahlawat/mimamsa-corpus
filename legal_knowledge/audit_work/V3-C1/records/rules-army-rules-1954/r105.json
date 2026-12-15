@@ -1,0 +1,228 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r105",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "105",
+  "number_as_printed": "105.",
+  "heading": "Powers and duties of judge-advocate.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 112,
+  "text": "The powers and duties of a judge-advocate are as\nfollows:-\n\n(1)\nThe prosecutor and the accused respectively, are, at all times after the judge-\nadvocate is named to act on the court, entitled to his opinion on any question of law relative\nto the charge or trial, whether he is in or out of court, subject, when he is in court, to the\npermission of the court.\n\n(2)\nAt a court-martial, he represents the Judge-Advocate General.\n\n[[page 146]]\n(3)\nHe is responsible for informing the court of any informality or irregularity in the\nproceedings.  Whether consulted or not, he shall inform the convening officer and the court\nof any informality or defect in the charge, or in the constitution of the court, and shall give\nhis advice on any matter before the court.\n\n(4)\nAny information or advice given to the court, on any matter before the court shall, if\nhe or the court desires, it be entered in the proceedings.\n\n(5)\nAt the conclusion of the case, he shall sum up the evidence and give his opinion\nupon the legal bearing of the case, before the court proceeds to deliberate upon its finding.\n\n(6)\nThe court, in following the opinion of the judge-advocate on a legal point, may\nrecord that it has decided in consequence of that opinion.\n\n(7)\nThe judge-advocate has, equally with the presiding officer, the duty of taking care\nthat the accused does not suffer any disadvantages in consequence of his position as such,\nor of his ignorance or incapacity to examine or cross-examine witnesses or otherwise, and\nmay, for that purpose, with the permission of the court, call witnesses and put questions to\nwitnesses, which appear to him necessary or desirable to elicit the truth.\n\n(7)\nIn fulfilling his duties, the judge advocate must be careful to maintain an entirely\nimpartial position.",
+  "record_source": "compilation",
+  "text_normalised": "The powers and duties of a judge-advocate are as follows:- (1) The prosecutor and the accused respectively, are, at all times after the judge-advocate is named to act on the court, entitled to his opinion on any question of law relative to the charge or trial, whether he is in or out of court, subject, when he is in court, to the permission of the court. (2) At a court-martial, he represents the Judge-Advocate General. (3) He is responsible for informing the court of any informality or irregularity in the proceedings. Whether consulted or not, he shall inform the convening officer and the court of any informality or defect in the charge, or in the constitution of the court, and shall give his advice on any matter before the court. (4) Any information or advice given to the court, on any matter before the court shall, if he or the court desires, it be entered in the proceedings. (5) At the conclusion of the case, he shall sum up the evidence and give his opinion upon the legal bearing of the case, before the court proceeds to deliberate upon its finding. (6) The court, in following the opinion of the judge-advocate on a legal point, may record that it has decided in consequence of that opinion. (7) The judge-advocate has, equally with the presiding officer, the duty of taking care that the accused does not suffer any disadvantages in consequence of his position as such, or of his ignorance or incapacity to examine or cross-examine witnesses or otherwise, and may, for that purpose, with the permission of the court, call witnesses and put questions to witnesses, which appear to him necessary or desirable to elicit the truth. (7) In fulfilling his duties, the judge advocate must be careful to maintain an entirely impartial position.",
+  "clauses": [
+    {
+      "address": "r105(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 60,
+      "rel_end": 358,
+      "source_char_start": 254880,
+      "source_char_end": 255178,
+      "text_normalised": "(1) The prosecutor and the accused respectively, are, at all times after the judge-advocate is named to act on the court, entitled to his opinion on any question of law relative to the charge or trial, whether he is in or out of court, subject, when he is in court, to the permission of the court.",
+      "hyphen_joins": 1
+    },
+    {
+      "address": "r105(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 360,
+      "rel_end": 425,
+      "source_char_start": 255180,
+      "source_char_end": 255245,
+      "text_normalised": "(2) At a court-martial, he represents the Judge-Advocate General.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r105(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 440,
+      "rel_end": 758,
+      "source_char_start": 255260,
+      "source_char_end": 255578,
+      "text_normalised": "(3) He is responsible for informing the court of any informality or irregularity in the proceedings. Whether consulted or not, he shall inform the convening officer and the court of any informality or defect in the charge, or in the constitution of the court, and shall give his advice on any matter before the court.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r105(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 760,
+      "rel_end": 909,
+      "source_char_start": 255580,
+      "source_char_end": 255729,
+      "text_normalised": "(4) Any information or advice given to the court, on any matter before the court shall, if he or the court desires, it be entered in the proceedings.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r105(5)",
+      "kind": "subrule",
+      "label_as_printed": "(5)",
+      "level": 1,
+      "rel_start": 911,
+      "rel_end": 1089,
+      "source_char_start": 255731,
+      "source_char_end": 255909,
+      "text_normalised": "(5) At the conclusion of the case, he shall sum up the evidence and give his opinion upon the legal bearing of the case, before the court proceeds to deliberate upon its finding.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r105(6)",
+      "kind": "subrule",
+      "label_as_printed": "(6)",
+      "level": 1,
+      "rel_start": 1091,
+      "rel_end": 1233,
+      "source_char_start": 255911,
+      "source_char_end": 256053,
+      "text_normalised": "(6) The court, in following the opinion of the judge-advocate on a legal point, may record that it has decided in consequence of that opinion.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r105(7)",
+      "kind": "subrule",
+      "label_as_printed": "(7)",
+      "level": 1,
+      "rel_start": 1235,
+      "rel_end": 1671,
+      "source_char_start": 256055,
+      "source_char_end": 256491,
+      "text_normalised": "(7) The judge-advocate has, equally with the presiding officer, the duty of taking care that the accused does not suffer any disadvantages in consequence of his position as such, or of his ignorance or incapacity to examine or cross-examine witnesses or otherwise, and may, for that purpose, with the permission of the court, call witnesses and put questions to witnesses, which appear to him necessary or desirable to elicit the truth.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r105(7)~2",
+      "kind": "subrule",
+      "label_as_printed": "(7)",
+      "level": 1,
+      "rel_start": 1673,
+      "rel_end": 1781,
+      "source_char_start": 256493,
+      "source_char_end": 256601,
+      "text_normalised": "(7) In fulfilling his duties, the judge advocate must be careful to maintain an entirely impartial position.",
+      "hyphen_joins": 0,
+      "address_duplicate": true
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 145,
+  "page_end": 147,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "For the documents to be forwarded to JA by the convening officer see AR 37(4).",
+      "page": 146,
+      "caption_printed": true,
+      "source_char_start": 256613,
+      "source_char_end": 256691,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "As to summing up, see AR 60 and notes thereto.",
+      "page": 146,
+      "caption_printed": true,
+      "source_char_start": 256696,
+      "source_char_end": 256742,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "Upon any point of law or procedure which arises at the trial, the court should be\nguided by the opinion of the JA, and not disregard it, except for very weighty reasons.  The\ncourt is responsible for the legality of its decision, but it must consider the grave\nconsequences which may result from its disregard to the advice of the JA on any legal point.\nIf a court-martial,  acting without jurisdiction or in excess of jurisdiction, convicts a person\n\n[[page 147]]\nsubject to AA, the members of the court may be held liable in damages by a civil court and\nsuch liability – or atleast the amount of the damages – may depend upon the question\nwhether they exercised a bona fide judgement, and the fact that they accepted the advice of\nthe JA, even if such advice was held to be wrong, might practically exonerate the members\nfrom liability.",
+      "page": 146,
+      "caption_printed": true,
+      "source_char_start": 256747,
+      "source_char_end": 257585,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "For the duty of presiding officer, see AR 76(2).",
+      "page": 147,
+      "caption_printed": true,
+      "source_char_start": 257590,
+      "source_char_end": 257638,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "Permission to call and question witnesses should never be refused unless the court\nconsiders that the JA is acting improperly or in such a manner as to obstruct the\nproceedings.  The court should record its reason for refusing permission.",
+      "page": 147,
+      "caption_printed": true,
+      "source_char_start": 257643,
+      "source_char_end": 257881,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Judge-Advocate"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 254820,
+    "text_char_end": 256601,
+    "unit_char_start": 254776,
+    "unit_char_end": 257881,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

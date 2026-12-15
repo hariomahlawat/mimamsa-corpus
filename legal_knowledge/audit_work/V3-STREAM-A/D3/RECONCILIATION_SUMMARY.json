@@ -1,0 +1,63 @@
+{
+ "build_id": "B-20261208-mkr2c-78d21136",
+ "image_ocr": {
+  "all_named_by_identity": true,
+  "all_ocr_derivatives_in_hf": true,
+  "by_cause": {
+   "BUILD_SCOPE_INELIGIBLE_COPY_NOT_SHIPPED": 60
+  },
+  "by_decision_and_g07": {
+   "HELD_IDENTITY_UNRESOLVED / G07 NOT_RUN": 1,
+   "HELD_OCR_REQUIRED / G07 NOT_RUN": 5,
+   "HELD_OCR_REQUIRED / G07 PASS": 4,
+   "HELD_RELEVANCE_UNRESOLVED / G07 PASS": 35,
+   "REJECTED_NON_RELEVANT / G07 NOT_RUN": 1,
+   "REJECTED_NON_RELEVANT / G07 PASS": 14
+  },
+  "by_effective_decision": {
+   "HELD_IDENTITY_UNRESOLVED": 1,
+   "HELD_OCR_REQUIRED": 9,
+   "HELD_RELEVANCE_UNRESOLVED": 35,
+   "REJECTED_NON_RELEVANT": 15
+  },
+  "copies_with_done_images": {
+   "eligible/not_flagged": 358,
+   "not_eligible/flagged": 60,
+   "not_eligible/not_flagged": 86
+  },
+  "eligible_flagged": 0,
+  "fetched_only_where_shared_with_an_eligible_copy": true,
+  "flagged_copies": 60,
+  "hf_image_ocr_files_blob_verified": 2237,
+  "hf_image_ocr_files_checked": 2237
+ },
+ "producer_generation": "CG-20261207-streama-c14-95dfc4c6",
+ "record_kind": "v3_streamA_d3_reconciliation",
+ "served": {
+  "by_served_pipeline_g06_pipeline_text_method": [
+   {
+    "copies": 193,
+    "g06": "c15-candidate-v7-pagelist/page-rederive-1",
+    "served": "c15-candidate-v7-pagelist/page-rederive-1",
+    "text_method": "ocr"
+   },
+   {
+    "copies": 763,
+    "g06": "c15-candidate-v7-pagelist/page-rederive-1",
+    "served": "c15-candidate-v7-pagelist/page-rederive-1",
+    "text_method": "pdf_text"
+   },
+   {
+    "copies": 113,
+    "g06": "c15-candidate-v7-pagelist/page-rederive-1",
+    "served": "v3a-page-ocr/tesseract-eng-psm1-300dpi-1",
+    "text_method": "ocr"
+   }
+  ],
+  "copies_changing_under_rule2": 113,
+  "document_record_copy_mismatch": 0,
+  "eligible_copies": 1069,
+  "g06_binds_served_today": 956,
+  "rule2_selects_served": 1069
+ }
+}

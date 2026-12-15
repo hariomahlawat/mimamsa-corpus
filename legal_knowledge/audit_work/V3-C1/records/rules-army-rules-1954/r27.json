@@ -1,0 +1,232 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r27",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "27",
+  "number_as_printed": "27.",
+  "heading": "Delay reports.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 32,
+  "text": "(1)\nIn every case where a person subject to the Act, who is not on active service, is in\nmilitary custody for a period longer that eight days without a court-martial for his trial\nhaving been ordered to assemble, or without a punishment having been awarded him under\nsection 80, the commanding officer shall make a report in the form specified in Appendix III\nto the officer empowered to convene a general or a district court-martial for the trial of such\nperson.  Such report shall be made to the authority mentioned in this rule at intervals of\nevery eight days until a court-martial is ordered to assemble, or a punishment is awarded\nunder section 80, or such person is released from custody as the case may be.\n\n[[page 48]]\n(2)\nA copy of every such report made on or after the forty-eighth day of such custody\nshall be sent by the commanding officer direct to the Deputy Judge Advocate General of the\ncommand in which such person is held in custody.\n\n(3)\n(i)\nDetention in military custody beyond two months of a person subject to the\nAct, who is not on active service and in whose case a court-martial for trial has not\nbeen ordered to assemble, shall require the sanction of the Chief of the Army Staff,\nor any officer authorised by him in this behalf with the approval of the Central\nGovernment, who may sanction further detention for a specific period, which he\nmay extend from time to time, subject to a total period of detention of three\nmonths.\n\n(ii)\nAny such detention beyond a period of three months shall require the\napproval of the Central Government.",
+  "record_source": "compilation",
+  "text_normalised": "(1) In every case where a person subject to the Act, who is not on active service, is in military custody for a period longer that eight days without a court-martial for his trial having been ordered to assemble, or without a punishment having been awarded him under section 80, the commanding officer shall make a report in the form specified in Appendix III to the officer empowered to convene a general or a district court-martial for the trial of such person. Such report shall be made to the authority mentioned in this rule at intervals of every eight days until a court-martial is ordered to assemble, or a punishment is awarded under section 80, or such person is released from custody as the case may be. (2) A copy of every such report made on or after the forty-eighth day of such custody shall be sent by the commanding officer direct to the Deputy Judge Advocate General of the command in which such person is held in custody. (3) (i) Detention in military custody beyond two months of a person subject to the Act, who is not on active service and in whose case a court-martial for trial has not been ordered to assemble, shall require the sanction of the Chief of the Army Staff, or any officer authorised by him in this behalf with the approval of the Central Government, who may sanction further detention for a specific period, which he may extend from time to time, subject to a total period of detention of three months. (ii) Any such detention beyond a period of three months shall require the approval of the Central Government.",
+  "clauses": [
+    {
+      "address": "r27(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 714,
+      "source_char_start": 71829,
+      "source_char_end": 72543,
+      "text_normalised": "(1) In every case where a person subject to the Act, who is not on active service, is in military custody for a period longer that eight days without a court-martial for his trial having been ordered to assemble, or without a punishment having been awarded him under section 80, the commanding officer shall make a report in the form specified in Appendix III to the officer empowered to convene a general or a district court-martial for the trial of such person. Such report shall be made to the authority mentioned in this rule at intervals of every eight days until a court-martial is ordered to assemble, or a punishment is awarded under section 80, or such person is released from custody as the case may be.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r27(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 728,
+      "rel_end": 953,
+      "source_char_start": 72557,
+      "source_char_end": 72782,
+      "text_normalised": "(2) A copy of every such report made on or after the forty-eighth day of such custody shall be sent by the commanding officer direct to the Deputy Judge Advocate General of the command in which such person is held in custody.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r27(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 955,
+      "rel_end": 1565,
+      "source_char_start": 72784,
+      "source_char_end": 73394,
+      "text_normalised": "(3) (i) Detention in military custody beyond two months of a person subject to the Act, who is not on active service and in whose case a court-martial for trial has not been ordered to assemble, shall require the sanction of the Chief of the Army Staff, or any officer authorised by him in this behalf with the approval of the Central Government, who may sanction further detention for a specific period, which he may extend from time to time, subject to a total period of detention of three months. (ii) Any such detention beyond a period of three months shall require the approval of the Central Government.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r27(3)(i)",
+      "kind": "clause",
+      "label_as_printed": "(i)",
+      "level": 2,
+      "rel_start": 959,
+      "rel_end": 1454,
+      "source_char_start": 72788,
+      "source_char_end": 73283,
+      "text_normalised": "(i) Detention in military custody beyond two months of a person subject to the Act, who is not on active service and in whose case a court-martial for trial has not been ordered to assemble, shall require the sanction of the Chief of the Army Staff, or any officer authorised by him in this behalf with the approval of the Central Government, who may sanction further detention for a specific period, which he may extend from time to time, subject to a total period of detention of three months.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r27(3)(ii)",
+      "kind": "clause",
+      "label_as_printed": "(ii)",
+      "level": 2,
+      "rel_start": 1456,
+      "rel_end": 1565,
+      "source_char_start": 73285,
+      "source_char_end": 73394,
+      "text_normalised": "(ii) Any such detention beyond a period of three months shall require the approval of the Central Government.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 47,
+  "page_end": 50,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "See AA.ss. 102 and 103 and notes thereto.",
+      "page": 49,
+      "caption_printed": true,
+      "source_char_start": 74230,
+      "source_char_end": 74271,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "For active service, see AA.ss.3(i) & 9.",
+      "page": 49,
+      "caption_printed": true,
+      "source_char_start": 74276,
+      "source_char_end": 74315,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "For military custody, see AA.s.3(xiii).\n\n[[page 50]]\nArrest whether open or close amounts to military custody.",
+      "page": 49,
+      "caption_printed": true,
+      "source_char_start": 74320,
+      "source_char_end": 74430,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "Detention in custody beyond 2 months of a person who is not on active\nservice and in whose case a court-martial is not ordered to assemble, requires the\nsanction of the sanction of the Central Government.",
+      "page": 50,
+      "caption_printed": true,
+      "source_char_start": 74435,
+      "source_char_end": 74639,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "Once a court-martial has been ordered to assemble, e.g., a convening order\nis issued, the sanction of the COAS or the Central Government will not be necessary.\nThe requirement of the rule for obtaining sanction should not be circumvented by\nissue of a convening order far in advance of the date of trial.",
+      "page": 50,
+      "caption_printed": true,
+      "source_char_start": 74644,
+      "source_char_end": 74948,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "6",
+      "text": "If necessary an accused person may be released from arrest without\nprejudice to his re-arrest, if trial cannot be convened within 2 or 3 months.  If his\ndetention beyond a period of two or three months is considered necessary, steps\nshould be taken to obtain the sanction well in advance.  An accused person should\nnot be kept in such detention in anticipation of a sanction.  Detaining an accused in\ncustody beyond two or three months without a sanction, makes such detention\nillegal and a post-facto sanction obtained would not render such detention legal.",
+      "page": 50,
+      "caption_printed": true,
+      "source_char_start": 74953,
+      "source_char_end": 75511,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "7",
+      "text": "Under AR 33(6), an accused person has a right to address a petition to the\nDJAG or AJAG of the command concerned if he is kept in custody longer that 48 days\nwithout being brought to trial or is not given full liberty  for preparing his defence.",
+      "page": 50,
+      "caption_printed": true,
+      "source_char_start": 75516,
+      "source_char_end": 75761,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "8",
+      "text": "Unnecessary detention in custody of an accused without bringing him to\ntrial amounts to an offence under AA.s. 50(a).",
+      "page": 50,
+      "caption_printed": true,
+      "source_char_start": 75766,
+      "source_char_end": 75883,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [
+    {
+      "label": "material printed after the rule in the official publication; not rule text",
+      "text": "ORDER\n\nAUTHORISATION TO SANCTION DETENTION IN MILITARY CUSTODY\n\n[[page 49]]\nOF PERSONS SUBJECT TO THE ARMY ACT BEYOND TWO MONTHS\n\n UNDER ARMY RULE 27(3)\n\nIn pursuance of clause (i) of sub rule 27 of the Army Rules, 1954 and in supersession\nof\n\norder dated 12th September, 1983 issued in this behalf, the Chief of Army Staff, with the\naproval of the Central Government, hereby authorizes the General Officer Commanding-in-\nChief of the commands to sanction in military custody beyond two months of a person\nsubject to the Army Act, 1950, including an officer or a Junior Commissioned Officer, who is\nnot on active service and in whose case a Court Martial for trial has not been ordered to\nassemble.\n\nSigned at New Delhi on this Seventeenth day of December 1987.\n\n(Sd/- x x x\n\n(K Sundarji)\n\nGeneral\n\nChief of the Army\nStaff",
+      "page": 48,
+      "source_char_start": 73396,
+      "source_char_end": 74218
+    }
+  ],
+  "group_headings": {
+    "section": "SECTION I – INVESTIGATION OF CHARGES AND REMAND FOR TRIAL",
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 71829,
+    "text_char_end": 73394,
+    "unit_char_start": 71809,
+    "unit_char_end": 75883,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r181",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "181",
+  "number_as_printed": "181.",
+  "heading": "Evidence when to be taken on oath or affirmation.",
+  "chapter": {
+    "number": "VI",
+    "title": "COURTS OF INQUIRY"
+  },
+  "order": 191,
+  "text": "Evidence shall be recorded on oath or\naffirmation when a court of inquiry is assembled-\n\n(a)\non a prisoner of war, or\n\n(b)\nto inquire into illegal absence under section 106, or\n\n(c)\nin any other case when so directed by officer assembling the court.\n\nExplanation.   The court shall administer the oath or affirmation to witnesses as if\nthe court were a court-martial.",
+  "record_source": "compilation",
+  "text_normalised": "Evidence shall be recorded on oath or affirmation when a court of inquiry is assembled- (a) on a prisoner of war, or (b) to inquire into illegal absence under section 106, or (c) in any other case when so directed by officer assembling the court. Explanation. The court shall administer the oath or affirmation to witnesses as if the court were a court-martial.",
+  "clauses": [
+    {
+      "address": "r181(a)",
+      "kind": "clause",
+      "label_as_printed": "(a)",
+      "level": 2,
+      "rel_start": 89,
+      "rel_end": 117,
+      "source_char_start": 350248,
+      "source_char_end": 350276,
+      "text_normalised": "(a) on a prisoner of war, or",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r181(b)",
+      "kind": "clause",
+      "label_as_printed": "(b)",
+      "level": 2,
+      "rel_start": 119,
+      "rel_end": 176,
+      "source_char_start": 350278,
+      "source_char_end": 350335,
+      "text_normalised": "(b) to inquire into illegal absence under section 106, or",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r181(c)",
+      "kind": "clause",
+      "label_as_printed": "(c)",
+      "level": 2,
+      "rel_start": 178,
+      "rel_end": 249,
+      "source_char_start": 350337,
+      "source_char_end": 350408,
+      "text_normalised": "(c) in any other case when so directed by officer assembling the court.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r181-explanation",
+      "kind": "explanation",
+      "label_as_printed": "Explanation",
+      "level": 1,
+      "rel_start": 251,
+      "rel_end": 367,
+      "source_char_start": 350410,
+      "source_char_end": 350526,
+      "text_normalised": "Explanation. The court shall administer the oath or affirmation to witnesses as if the court were a court-martial.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 197,
+  "page_end": 197,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": null,
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 350159,
+    "text_char_end": 350526,
+    "unit_char_start": 350103,
+    "unit_char_end": 350526,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

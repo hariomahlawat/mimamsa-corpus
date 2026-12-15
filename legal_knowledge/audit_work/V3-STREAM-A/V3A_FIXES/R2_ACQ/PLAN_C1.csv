@@ -1,0 +1,19 @@
+step,target,purpose,host,url,accept
+C1-01a,in.gazette.central.w.1956-04-21.100216,discovery,archive.org,https://archive.org/metadata/in.gazette.central.w.1956-04-21.100216,application/json
+C1-01b,in.gazette.central.w.1956-04-21.100216,document,<node named by C1-01a>,https://<node>/<n>/items/in.gazette.central.w.1956-04-21.100216/100216.pdf,application/pdf
+C1-02a,in.gazette.central.w.1960-10-08.88375,discovery,archive.org,https://archive.org/metadata/in.gazette.central.w.1960-10-08.88375,application/json
+C1-02b,in.gazette.central.w.1960-10-08.88375,document,<node named by C1-02a>,https://<node>/<n>/items/in.gazette.central.w.1960-10-08.88375/88375.pdf,application/pdf
+C1-03a,in.gazette.central.w.1960-10-15.88376,discovery,archive.org,https://archive.org/metadata/in.gazette.central.w.1960-10-15.88376,application/json
+C1-03b,in.gazette.central.w.1960-10-15.88376,document,<node named by C1-03a>,https://<node>/<n>/items/in.gazette.central.w.1960-10-15.88376/88376.pdf,application/pdf
+C1-04a,in.gazette.central.w.1960-12-03.88383,discovery,archive.org,https://archive.org/metadata/in.gazette.central.w.1960-12-03.88383,application/json
+C1-04b,in.gazette.central.w.1960-12-03.88383,document,<node named by C1-04a>,https://<node>/<n>/items/in.gazette.central.w.1960-12-03.88383/88383.pdf,application/pdf
+C1-05a,in.gazette.central.w.1966-08-27.76274,discovery,archive.org,https://archive.org/metadata/in.gazette.central.w.1966-08-27.76274,application/json
+C1-05b,in.gazette.central.w.1966-08-27.76274,document,<node named by C1-05a>,https://<node>/<n>/items/in.gazette.central.w.1966-08-27.76274/76274.pdf,application/pdf
+C1-06a,in.gazette.central.w.1968-11-16.72289,discovery,archive.org,https://archive.org/metadata/in.gazette.central.w.1968-11-16.72289,application/json
+C1-06b,in.gazette.central.w.1968-11-16.72289,document,<node named by C1-06a>,https://<node>/<n>/items/in.gazette.central.w.1968-11-16.72289/72289.pdf,application/pdf
+C1-07a,in.gazette.central.w.1969-03-01.68684,discovery,archive.org,https://archive.org/metadata/in.gazette.central.w.1969-03-01.68684,application/json
+C1-07b,in.gazette.central.w.1969-03-01.68684,document,<node named by C1-07a>,https://<node>/<n>/items/in.gazette.central.w.1969-03-01.68684/68684.pdf,application/pdf
+C1-08a,in.gazette.central.w.1974-08-17.55730,discovery,archive.org,https://archive.org/metadata/in.gazette.central.w.1974-08-17.55730,application/json
+C1-08b,in.gazette.central.w.1974-08-17.55730,document,<node named by C1-08a>,https://<node>/<n>/items/in.gazette.central.w.1974-08-17.55730/55730.pdf,application/pdf
+C1-09a,in.gazette.central.w.1974-11-16.55738,discovery,archive.org,https://archive.org/metadata/in.gazette.central.w.1974-11-16.55738,application/json
+C1-09b,in.gazette.central.w.1974-11-16.55738,document,<node named by C1-09a>,https://<node>/<n>/items/in.gazette.central.w.1974-11-16.55738/55738.pdf,application/pdf

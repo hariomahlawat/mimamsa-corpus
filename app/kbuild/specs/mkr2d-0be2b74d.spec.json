@@ -1,0 +1,177 @@
+{
+ "build_id": "B-20261210-mkr2d-0be2b74d",
+ "contract": "mimamsa-corpus-contract/2.1",
+ "inputs": {
+  "contracts": {
+   "corpus": "mimamsa-corpus-contract/2.1",
+   "v1": "1.0.0"
+  },
+  "git": [
+   {
+    "commit": "2541aec304b9504542d0c6f5626cc596932b84f3",
+    "purpose": "CP-1 integrated stack (PR #87 on the 2.1 interfaces of PR #82) that the S3-A real-corpus build extends"
+   },
+   {
+    "commit": "ba1f4c16c3a2acae8d68b0ddc0859294e5091ec8",
+    "purpose": "Cycle 15 candidate v7 HF receipt (legal_knowledge/audit_work/C15-CORPUS-ENGINEERING/candidate-v7-hf-receipt.json)"
+   },
+   {
+    "commit": "e4d669646d9598bbbb6ccea3f2765e9b261cbe4e",
+    "purpose": "route B 1.1.0 successor mode (P2/build_route_b.py) that produced CG-20261207-streama-c14-95dfc4c6; tool inputs identical to 0fe8f519 (tag wp2-successor-tool-0fe8f519)"
+   },
+   {
+    "commit": "b0d624a70390b39983ce190f0d2471bbcc4cb234",
+    "purpose": "route B 1.2.1 (producer-scoped admission rule set streama-route-b-admission 1.2, owner decision Q2 of 2026-12-09) that produced CG-20261209-streama-c14-ae63b116 (D-3 successor r2)"
+   }
+  ],
+  "hf": [
+   {
+    "purpose": "branch stream-a-mkr2, owner-pinned 2026-12-07: canonical corpus, additions v3a_2026-12-07, producer generation e4732b81 and its receipts transport",
+    "repo": "hariomahlawat/mimamsa-corpus",
+    "revision": "2a9eeef413b85f845af8b34748a2db59d4754906"
+   },
+   {
+    "purpose": "branch stream-a-mkr2: WP-2 successor generation CG-20261207-streama-c14-95dfc4c6 and its receipts transport (batch wp2_2026-12-07, new paths only on 2a9eeef4)",
+    "repo": "hariomahlawat/mimamsa-corpus",
+    "revision": "78d211362c7b41e16929c8e9497c3d5a82b6eaf6"
+   },
+   {
+    "purpose": "branch stream-a-mkr2: D-3 successor generation CG-20261209-streama-c14-ae63b116 and its receipts transport (batch d3r2_2026-12-09, new paths only on parent fc51640c; HF main f8a46dfa unchanged)",
+    "repo": "hariomahlawat/mimamsa-corpus",
+    "revision": "0be2b74d4dfaa6157e8109f9310854e63c035770"
+   },
+   {
+    "purpose": "Cycle 15 candidate package v7 (branch cycle15-candidates at the receipt revision): V7_REFERENCE candidate sets only, never served",
+    "repo": "hariomahlawat/mimamsa-corpus",
+    "revision": "217020dbd969e14c2373697f4094fa00557962a6"
+   }
+  ],
+  "models": [],
+  "producer_generations": [
+   {
+    "corpus_generation_id": "CG-20261206-streama-c14-e4732b81",
+    "generation_manifest_sha256": "0591ee5b58fb2b4bbb93c3f37b0866f3fd6772e3a6ad3d3f8b983328ffc7806e",
+    "hf_repo": "hariomahlawat/mimamsa-corpus",
+    "hf_revision": "2a9eeef413b85f845af8b34748a2db59d4754906",
+    "path": "legal_knowledge/producer_generations/CG-20261206-streama-c14-e4732b81/GENERATION.json"
+   },
+   {
+    "corpus_generation_id": "CG-20261207-streama-c14-95dfc4c6",
+    "generation_manifest_sha256": "e7cb8225e0e15833f1b2504ad38654f61e0471b9219ec69e5c8266f4a118a3f7",
+    "hf_repo": "hariomahlawat/mimamsa-corpus",
+    "hf_revision": "78d211362c7b41e16929c8e9497c3d5a82b6eaf6",
+    "path": "legal_knowledge/producer_generations/CG-20261207-streama-c14-95dfc4c6/GENERATION.json"
+   },
+   {
+    "corpus_generation_id": "CG-20261209-streama-c14-ae63b116",
+    "generation_manifest_sha256": "9fea65d72228baf17513c3edf5a345de16fdcd5ec4d9a6f8aea880a5931dc231",
+    "hf_repo": "hariomahlawat/mimamsa-corpus",
+    "hf_revision": "0be2b74d4dfaa6157e8109f9310854e63c035770",
+    "path": "legal_knowledge/producer_generations/CG-20261209-streama-c14-ae63b116/GENERATION.json"
+   }
+  ],
+  "restricted_register_sha256": "fc7ea07e62e7e41f348639973f19187540593e7b3237933758f64e865b95b2b6",
+  "tools": [
+   {
+    "commit": null,
+    "config_sha256": null,
+    "name": "mimamsa_kbuild",
+    "version": "0.2.0"
+   },
+   {
+    "commit": null,
+    "config_sha256": "e4f768c7a0b7bdf687c3cb3bf9be72235b5bbdcf1db4be14693e7be6e7ce5076",
+    "name": "mimamsa_kbuild.fetch_plan",
+    "version": "1"
+   },
+   {
+    "commit": null,
+    "config_sha256": "b596db980e70fcfd45d063da323a54798bde07e18babeae40b5bb1a932baf209",
+    "name": "mimamsa_kbuild.page_rederive",
+    "version": "1"
+   }
+  ]
+ },
+ "output_dir": "build/B-20261210-mkr2d-0be2b74d",
+ "pinned_build_time": "2026-12-10T00:00:00Z",
+ "record_kind": "mkr_build_spec",
+ "release": {
+  "base_mode": "FULL",
+  "base_release_id": null,
+  "release_id": "R16-mkr2d-0be2b74d-20261210-e4f768c7",
+  "release_sequence": 4,
+  "signing_mode": "DEVELOPMENT"
+ },
+ "resources": {
+  "cpu_priority": "BELOW_NORMAL",
+  "io_priority": "LOW",
+  "max_disk_bytes": 34359738368,
+  "max_memory_bytes": 4294967296,
+  "max_workers": 2,
+  "measured_logical_cpus": 12,
+  "measured_memory_bytes": 16929980416,
+  "shared_host": true
+ },
+ "stages": [
+  {
+   "max_workers": 1,
+   "name": "spec",
+   "network": false,
+   "stage_id": "S0"
+  },
+  {
+   "max_workers": 2,
+   "name": "fetch",
+   "network": true,
+   "stage_id": "S1"
+  },
+  {
+   "max_workers": 1,
+   "name": "validate",
+   "network": false,
+   "stage_id": "S2"
+  },
+  {
+   "max_workers": 1,
+   "name": "text",
+   "network": false,
+   "stage_id": "S3"
+  },
+  {
+   "max_workers": 1,
+   "name": "bundle",
+   "network": false,
+   "stage_id": "S4"
+  },
+  {
+   "max_workers": 1,
+   "name": "ref-import",
+   "network": false,
+   "stage_id": "S5"
+  },
+  {
+   "max_workers": 2,
+   "name": "accelerate",
+   "network": false,
+   "stage_id": "S6"
+  },
+  {
+   "max_workers": 1,
+   "name": "assemble",
+   "network": false,
+   "stage_id": "S7"
+  },
+  {
+   "max_workers": 1,
+   "name": "sign",
+   "network": false,
+   "stage_id": "S8"
+  },
+  {
+   "max_workers": 1,
+   "name": "verify",
+   "network": false,
+   "stage_id": "S9"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "record_kind": "v3_streamA_image_ocr_summary",
+ "configuration": {
+  "engine": "tesseract",
+  "engine_version": "tesseract v5.3.0.20221214",
+  "languages": [
+   "eng"
+  ],
+  "psm": 1,
+  "dpi": 300,
+  "preprocessing": [
+   "exif_transpose",
+   "grayscale",
+   "autocontrast"
+  ],
+  "output": "TSV word boxes, lines joined",
+  "language_model_sha256": {
+   "eng": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2"
+  },
+  "low_confidence_threshold": 60.0,
+  "page_mode_rule": "one content image covering >60% of the page -> page rendered at 300 dpi; otherwise the image's own pixels",
+  "basis": "generation-v5 / P2-4 OCR configuration (same engine, psm, preprocessing, dpi), English model only",
+  "configuration_sha256": "b1f2d8d31526c8518b4a9f968ddcf01ba455457bf37cf349324f51d15c2df42c"
+ },
+ "images": 3766,
+ "copies": 504,
+ "failed": 0,
+ "low_confidence_images": 1498,
+ "copies_with_low_confidence": 267,
+ "empty_text_images": 819,
+ "review_class_rule": "OK: mean word confidence >= threshold. FAILED: OCR error (the image stays unread). HOLD_LOW_CONFIDENCE_TEXT: below threshold and either a page render (a scanned page) or >= 5 recognised words, so wrong text could be kept; the copy stays HELD_OCR_REQUIRED and the image is listed for review. REVIEW_NO_LEGIBLE_TEXT: below threshold, an embedded image (not a page scan) in which OCR recognised < 5 words: court-emblem watermarks, signature-verification badges and neutral-citation QR stamps on the sample checked visually (2026-12-06: 8 small images and 3 pages with large ones). OCR was run (DONE); no body text is at stake, so the copy is not held; the image is listed in the review queue.",
+ "fallback_rule": "IMAGE_AREA_RENDER_300DPI: where an embedded image's pixels cannot be decoded, the image's area of the page is rendered at 300 dpi and OCR'd with the same configuration",
+ "review_classes": {
+  "HOLD_LOW_CONFIDENCE_TEXT": 20,
+  "OK": 2268,
+  "REVIEW_NO_LEGIBLE_TEXT": 1478
+ },
+ "copies_held_low_confidence_text": 7,
+ "copies_with_review_queue_images": 262,
+ "by_basis": {
+  "IMAGE_AREA_RENDER_300DPI": 3,
+  "IMAGE_PIXELS": 1750,
+  "PAGE_RENDER_300DPI": 2013
+ },
+ "register_sha256": "d9aaa2378a45956e6f012d318413d3f4c488e62ba447a23297ba7932860fa1d5"
+}

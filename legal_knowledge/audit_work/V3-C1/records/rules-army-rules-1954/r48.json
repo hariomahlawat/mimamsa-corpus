@@ -1,0 +1,143 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r48",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "48",
+  "number_as_printed": "48.",
+  "heading": "Arraignment of accused.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 53,
+  "text": "(1)\nAfter the members of the court and other persons are sworn or affirmed as\nabovementioned, the accused shall be arraigned on the charges against him.\n\n[[page 82]]\n2.\nThe charges upon which the accused is arraigned shall be read and, if necessary,\ntranslated to him, and he shall be required to plead separately to each charge.",
+  "record_source": "compilation",
+  "text_normalised": "(1) After the members of the court and other persons are sworn or affirmed as abovementioned, the accused shall be arraigned on the charges against him. 2. The charges upon which the accused is arraigned shall be read and, if necessary, translated to him, and he shall be required to plead separately to each charge.",
+  "clauses": [
+    {
+      "address": "r48(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 329,
+      "source_char_start": 135066,
+      "source_char_end": 135395,
+      "text_normalised": "(1) After the members of the court and other persons are sworn or affirmed as abovementioned, the accused shall be arraigned on the charges against him. 2. The charges upon which the accused is arraigned shall be read and, if necessary, translated to him, and he shall be required to plead separately to each charge.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 81,
+  "page_end": 82,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "The accused should be arraigned by the presiding officer or JA (if any).",
+      "page": 82,
+      "caption_printed": true,
+      "source_char_start": 135407,
+      "source_char_end": 135479,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "“Arraignment” consists of (a) calling upon the accused by his number (if any), Rank,\nName and Description as given in the charge-sheet and asking him “Is that your number,\nrank, name and unit (or description)”; (b) reading the charge to him; and (c) asking him\nwhether he is guilty or not guilty.",
+      "page": 82,
+      "caption_printed": true,
+      "source_char_start": 135484,
+      "source_char_end": 135780,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "Where two or more persons are jointly charged and tried for the same offence, each\nis separately arraigned.  Where there are more charge-sheets that one against an accused,\nhe must be arraigned and until after the finding tried upon the first charge-sheet, before\narraignment upon the second or subsequent charge-sheet; see AR 79.",
+      "page": 82,
+      "caption_printed": true,
+      "source_char_start": 135785,
+      "source_char_end": 136115,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "The charge-sheet, containing the charges as settled by the convening officer, will be\nin the possession of the presiding officer (AR 34(4)), who will lay the charge-sheet before the\ncourt immediately before arraignment, and the charge-sheet will then be annexed to the\nproceedings.",
+      "page": 82,
+      "caption_printed": true,
+      "source_char_start": 136120,
+      "source_char_end": 136401,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "The plea of the accused must be taken on all the charges in a charge-sheet.  This\napplies to alternative charges if the accused has been arraigned upon them, but see AR 52\n(3).",
+      "page": 82,
+      "caption_printed": true,
+      "source_char_start": 136406,
+      "source_char_end": 136582,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 2 – GENERAL AND DISTRICT COURTS-MARTIAL",
+    "heading": "Prosecution, Defence and Summing-up"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 135066,
+    "text_char_end": 135395,
+    "unit_char_start": 135037,
+    "unit_char_end": 136582,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

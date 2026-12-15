@@ -1,0 +1,36 @@
+{
+ "record_kind": "v3_streamA_route_a_identity_checks",
+ "version": "1.0",
+ "reviewed_by": {"kind": "PRODUCER_OPERATOR", "id": "claude-streamA-identity-check"},
+ "method": "The held copy's own text (native text layer, both language parts) was read. The identity is confirmed when the Gazette identifier printed on the copy equals the locator's file id and the notification number and date are printed. The C13 md5/size pin mismatch then means a different rendition of the same Gazette issue, not a different document. Titles and numbers are taken as printed (English part). No legal effect, status or applicability is asserted.",
+ "checks": [
+  {
+   "doc_id": "c13-g1-ar-post2022-241268",
+   "sha256": "7bb4c7a3ee9149ed30683b174654a5c99d78a4bd660afc81b207643222855f1a",
+   "hold_resolved": "C13_DOWNLOAD_PIN_MISMATCH_IDENTITY_CHECK_OUTSTANDING",
+   "disposition": "IDENTITY_CONFIRMED_GAZETTE_ISSUE",
+   "printed_gazette_id": "CG-DL-E-21122022-241268",
+   "locator_file_id": "241268",
+   "title_as_printed": "Ministry of Defence (Department of Military Affairs) Notification S.R.O. 24(E), New Delhi, 21 December 2022 (Navy Act, 1957, s.184 read with s.11: Agniveers enrolled in the Indian Navy to form a distinct rank)",
+   "number": "S.R.O. 24(E)",
+   "issue_date": "2022-12-21",
+   "issuing_authority": "Ministry of Defence (Department of Military Affairs)",
+   "register_title_correction": "The C13 register described this as a 'possible Army Rules amendment'. The printed text is a Navy Act notification.",
+   "evidence_pages": [1, 2]
+  },
+  {
+   "doc_id": "c13-g1-ar-post2022-236757",
+   "sha256": "c785b4d7d98b5329f785779008b786dea75b24aabcfa8633859fc340c8ecdefd",
+   "hold_resolved": "C13_DOWNLOAD_PIN_MISMATCH_IDENTITY_CHECK_OUTSTANDING",
+   "disposition": "IDENTITY_CONFIRMED_GAZETTE_ISSUE",
+   "printed_gazette_id": "CG-DL-E-23062022-236757",
+   "locator_file_id": "236757",
+   "title_as_printed": "Ministry of Defence (Department of Military Affairs) Notification S.R.O. 9(E), New Delhi, 23 June 2022 (Navy Act, 1957, s.9(2): women eligible for enrolment in the Indian Navy as sailors in specified branches)",
+   "number": "S.R.O. 9(E)",
+   "issue_date": "2022-06-23",
+   "issuing_authority": "Ministry of Defence (Department of Military Affairs)",
+   "register_title_correction": "The C13 register described this as a 'possible Army Rules amendment (subject unconfirmed)'. The printed text is a Navy Act notification.",
+   "evidence_pages": [1, 2]
+  }
+ ]
+}

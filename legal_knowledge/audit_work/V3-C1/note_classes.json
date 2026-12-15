@@ -1,0 +1,11 @@
+{
+  "schema": "mimamsa.v3.c1.note-classes/1",
+  "purpose": "Class of explanatory-note items in the C1 records. Items not listed get the default class. The classification comes from an AI-assisted examination of held sources; it is not legal validation. AUTH-LEDGER v0.",
+  "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+  "default": {"note_class": "explanatory", "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"},
+  "items": [
+    {"section_id": "rules-army-rules-1954#r16a", "source_char_start": 38385,
+     "note_class": "statutory_origin_not_reenacted_1993",
+     "note_class_basis": "EXAMINATIONS_R16A_R59A.md Q1: text made by S.R.O. 188/1979 (Gazette 28 Jul 1979 p.8-9) as NOTES within rule 16A; rule 16A substituted by S.R.O. 17(E)/1993 cl.3 without NOTES (Gazette Extraordinary 6 Dec 1993 pp.12-14). Retained legacy text; not part of the current rule. Whether it survives is a legal question (roadmap C6)."}
+  ]
+}

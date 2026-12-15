@@ -1,0 +1,49 @@
+{
+ "act_13_of_1975": {
+  "held_copy_sha256": "8358d2b3882b2a7407655fe5f0cd469879b2b9d27bf458b129020af17de9b7f4",
+  "result": "EXACT_URL_NOT_CONFIRMED",
+  "explanation": "India Code holds three records titled for the Air Force and Army Laws (Amendment) Act 1975. Each file's own text names the Act and 1975, but none of the three downloads has the held copy's sha256, so none can be stated as the held copy's source. They are different renditions of the same Act.",
+  "candidates": [
+   {
+    "record_uuid": "b76d8b1b-b2aa-423e-bb73-42324b612451",
+    "record_title": "The Air Force and Army Laws (Amendment) Act, 1975",
+    "collection": "ACT_AMENDMENT",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/e9ccb558-76ad-4053-b78e-3a71b57c574c/content",
+    "sha256": "9cf9eb3432cf1c658a58a43f095318432288492c68551ef5f3df26357779f83f",
+    "bytes": 69521,
+    "retrieved_at": "2026-12-07T15:07:16+00:00",
+    "equals_held_copy": false
+   },
+   {
+    "record_uuid": "eff2c36e-1e1a-4b16-8b58-043bcb86e596",
+    "record_title": "The Air Force and Army Laws (Amendment)Act, 1975",
+    "collection": "ACT_AMENDMENT",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/d4cb2142-ec1d-46ca-88b1-6ae2b9c603d7/content",
+    "sha256": "2cae00b0132a62fd51c474a90c62ea08e9939322266b2b9e04ed79443e76b27d",
+    "bytes": 69521,
+    "retrieved_at": "2026-12-07T15:07:22+00:00",
+    "equals_held_copy": false
+   },
+   {
+    "record_uuid": "83da9287-1a3e-40d6-8542-9e38de918290",
+    "record_title": "The Air Force and Army Laws (Amendment) Act 1975, 13 of 1975 (Rep., Act 38 of 1978)",
+    "collection": null,
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/50f544c3-5182-40a6-b013-b3f01fa42180/content",
+    "sha256": "50a2e1d6227191a822e05dfb07aa1d3a5f8122c8e8609480c0e0ca4888f46979",
+    "bytes": 69891,
+    "retrieved_at": "2026-12-07T15:07:28+00:00",
+    "equals_held_copy": false
+   }
+  ]
+ },
+ "four_c14_only_copies": {
+  "result": "NOT_ATTEMPTED",
+  "doc_ids": [
+   "mkr2-13e2b6eb66add222",
+   "mkr2-5e60e2afe30d0fe7",
+   "mkr2-c9da896e7a16c481",
+   "mkr2-e68752502a3e1f64"
+  ],
+  "reason": "Nothing identifying these copies (title, number, date) is in the registers I may read, and the copies themselves (Hugging Face preservation paths and the Stream A worktree) were out of reach: the worktree is off-limits and I made no Hugging Face reads. Their identity text is needed before a source can be searched. Stream A can supply the first-page text or a title and number per sha256."
+ }
+}

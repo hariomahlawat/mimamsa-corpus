@@ -1,0 +1,76 @@
+{
+ "record_kind": "v3_streamA_hf_write_record",
+ "repo": "hariomahlawat/mimamsa-corpus",
+ "repo_type": "dataset",
+ "branch": "stream-a-mkr2",
+ "batch_id": "d3r2_2026-12-09",
+ "parent_revision": "fc51640c9abbd1b6adc44c43015f2030ffcf4b91",
+ "manifest_sha256": "f4971a8549ec04feb32c243d11c74eaedae560b9279e32b7749e05bfbdd5f00a",
+ "updates_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "commits": [
+  {
+   "part": 1,
+   "commit": "566cf28981647953fc541c6b778fe0dbcebc69df",
+   "parent": "fc51640c9abbd1b6adc44c43015f2030ffcf4b91",
+   "files": 2500,
+   "bytes": 40710282,
+   "paths_first_last": [
+    "legal_knowledge/producer_generations/CG-20261209-streama-c14-ae63b116/GENERATION.json",
+    "legal_knowledge/producer_generations/CG-20261209-streama-c14-ae63b116/image_ocr/12/127e2e3ee407c70e7f8a4082725c0a09403fac049a4fbabc0370dfb1696a5733.txt"
+   ],
+   "at": "2026-12-09T15:34:36+00:00"
+  },
+  {
+   "part": 2,
+   "commit": "0be2b74d4dfaa6157e8109f9310854e63c035770",
+   "parent": "566cf28981647953fc541c6b778fe0dbcebc69df",
+   "files": 2351,
+   "bytes": 25512767,
+   "paths_first_last": [
+    "legal_knowledge/producer_generations/CG-20261209-streama-c14-ae63b116/image_ocr/12/1294b29bc37f32f2e55539e4f044723e0b9099fc54e75ef5e0e21ea5088a8e82.txt",
+    "legal_knowledge/producer_generations_transport/CG-20261209-streama-c14-ae63b116/registers_receipts.tar"
+   ],
+   "at": "2026-12-09T15:35:00+00:00"
+  }
+ ],
+ "final_revision": "0be2b74d4dfaa6157e8109f9310854e63c035770",
+ "network": "process-scoped IPv4 resolution; xet transfer disabled in this process",
+ "verification": {
+  "at": "2026-12-09T15:58:54+00:00",
+  "revision": "0be2b74d4dfaa6157e8109f9310854e63c035770",
+  "method": "fresh-directory download at the pinned revision of every physical file (sha256 and size against the git-held manifests), the unchanged batch-1 v1 meta and text, a full tree comparison with the parent, then fail-closed materialisation of the contract 2.1 stage layout from the archive and the loose files, every logical file compared with the upload manifest",
+  "physical_files": 4851,
+  "unchanged_v1_files_fetched": 0,
+  "mismatched_or_failed": 0,
+  "first_failures": [],
+  "parent_paths": 50485,
+  "parent_paths_changed_or_missing": 0,
+  "first_changed": [],
+  "paths_added": 4851,
+  "added_equals_physical_new_paths": true,
+  "metadata_records_replaced": 0,
+  "replaced_equals_update_list": true,
+  "attributes_file_change": {
+   "append_only": true,
+   "lines_appended": 2,
+   "all_lfs_rules_for_physical_paths": true
+  },
+  "reconstruction": {
+   "logical_files": 14989,
+   "receipts_from_archive": 10141,
+   "loose_receipts_compared_identical": 0,
+   "sha256sums_sha256": "7847cb5e58106b9c4cba69cb898592542b48247554656a9572159c77b5183163"
+  },
+  "main_revision": "f8a46dfaec55a13f2aaac2fde4139ca0acd5cff9",
+  "main_unchanged": true,
+  "all_ok": true
+ },
+ "transport": {
+  "archive_path": "legal_knowledge/producer_generations_transport/CG-20261209-streama-c14-ae63b116/registers_receipts.tar",
+  "archive_sha256": "114b4b08828687398a3bfeeeb86d1fb30c2bfec7ef565e2445b05f96bd0c9a48",
+  "receipt_count": 10141,
+  "loose_receipts_on_branch": 0,
+  "physical_manifest_sha256": "90aa9ed82c29eea8eb2f42a52440269a8cedd0379262a8f81fc8e4ae2065b101"
+ },
+ "main_unchanged_after_upload": true
+}

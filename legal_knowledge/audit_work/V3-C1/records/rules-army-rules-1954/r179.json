@@ -1,0 +1,182 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r179",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "179",
+  "number_as_printed": "179.",
+  "heading": "Procedure.",
+  "chapter": {
+    "number": "VI",
+    "title": "COURTS OF INQUIRY"
+  },
+  "order": 189,
+  "text": "(1)\nThe court shall be guided by the written instructions of the authority who assembled\nthe court.  The instructions shall be full and specific and shall state the general character of\nthe information required.  They shall also state whether a report is required or not.\n\n(2)\nThe officer who assembled the court shall, when the court is held on a returned\nprisoner of war or on a prisoner of war who is still absent, direct the court to record its\nopinion whether the person concerned was taken prisoner through his own wilful neglect of\nduty, or whether he served with or under, or aided the enemy; he shall also direct the court\nto record its opinion in the case of a returned prisoner of war; whether he returned as soon\nas possible to the service and in the case of a prisoner of war still absent whether he failed\nto return to the service when it was possible for him to do so.  The officer who assembled\nthe court shall also record his own opinion on these points.\n\n(3)\nPrevious notice should be given of the time and place of the meeting of a court of\ninquiry, and of all adjournments of the court, to all persons concerned in the inquiry except\na prisoner of war who is still absent.\n\n[[page 196]]\n(4)\nThe court may put such questions to a witness as it thinks desirable for testing the\ntruth or accuracy of any evidence he has given and otherwise for eliciting the truth.\n\n(5)\nThe court may be re-assembled as often as the officer who assembled the court may\ndirect, for the purpose of examining additional witnesses, or further examining any witness,\nor recording further information.\n\n(5A)\nAny witness may be summoned to attend by order under the hand of the officer\nassembling the court.  The summons shall be in the form provided in Appendix III.\n\n(6)\nThe whole of the proceedings of a court of inquiry shall be forwarded by the\npresiding officer to the officer who assembled the court.",
+  "record_source": "compilation",
+  "text_normalised": "(1) The court shall be guided by the written instructions of the authority who assembled the court. The instructions shall be full and specific and shall state the general character of the information required. They shall also state whether a report is required or not. (2) The officer who assembled the court shall, when the court is held on a returned prisoner of war or on a prisoner of war who is still absent, direct the court to record its opinion whether the person concerned was taken prisoner through his own wilful neglect of duty, or whether he served with or under, or aided the enemy; he shall also direct the court to record its opinion in the case of a returned prisoner of war; whether he returned as soon as possible to the service and in the case of a prisoner of war still absent whether he failed to return to the service when it was possible for him to do so. The officer who assembled the court shall also record his own opinion on these points. (3) Previous notice should be given of the time and place of the meeting of a court of inquiry, and of all adjournments of the court, to all persons concerned in the inquiry except a prisoner of war who is still absent. (4) The court may put such questions to a witness as it thinks desirable for testing the truth or accuracy of any evidence he has given and otherwise for eliciting the truth. (5) The court may be re-assembled as often as the officer who assembled the court may direct, for the purpose of examining additional witnesses, or further examining any witness, or recording further information. (5A) Any witness may be summoned to attend by order under the hand of the officer assembling the court. The summons shall be in the form provided in Appendix III. (6) The whole of the proceedings of a court of inquiry shall be forwarded by the presiding officer to the officer who assembled the court.",
+  "clauses": [
+    {
+      "address": "r179(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 271,
+      "source_char_start": 345750,
+      "source_char_end": 346021,
+      "text_normalised": "(1) The court shall be guided by the written instructions of the authority who assembled the court. The instructions shall be full and specific and shall state the general character of the information required. They shall also state whether a report is required or not.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r179(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 273,
+      "rel_end": 971,
+      "source_char_start": 346023,
+      "source_char_end": 346721,
+      "text_normalised": "(2) The officer who assembled the court shall, when the court is held on a returned prisoner of war or on a prisoner of war who is still absent, direct the court to record its opinion whether the person concerned was taken prisoner through his own wilful neglect of duty, or whether he served with or under, or aided the enemy; he shall also direct the court to record its opinion in the case of a returned prisoner of war; whether he returned as soon as possible to the service and in the case of a prisoner of war still absent whether he failed to return to the service when it was possible for him to do so. The officer who assembled the court shall also record his own opinion on these points.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r179(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 973,
+      "rel_end": 1192,
+      "source_char_start": 346723,
+      "source_char_end": 346942,
+      "text_normalised": "(3) Previous notice should be given of the time and place of the meeting of a court of inquiry, and of all adjournments of the court, to all persons concerned in the inquiry except a prisoner of war who is still absent.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r179(4)",
+      "kind": "subrule",
+      "label_as_printed": "(4)",
+      "level": 1,
+      "rel_start": 1207,
+      "rel_end": 1381,
+      "source_char_start": 346957,
+      "source_char_end": 347131,
+      "text_normalised": "(4) The court may put such questions to a witness as it thinks desirable for testing the truth or accuracy of any evidence he has given and otherwise for eliciting the truth.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r179(5)",
+      "kind": "subrule",
+      "label_as_printed": "(5)",
+      "level": 1,
+      "rel_start": 1383,
+      "rel_end": 1595,
+      "source_char_start": 347133,
+      "source_char_end": 347345,
+      "text_normalised": "(5) The court may be re-assembled as often as the officer who assembled the court may direct, for the purpose of examining additional witnesses, or further examining any witness, or recording further information.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r179(5a)",
+      "kind": "subrule",
+      "label_as_printed": "(5A)",
+      "level": 1,
+      "rel_start": 1597,
+      "rel_end": 1760,
+      "source_char_start": 347347,
+      "source_char_end": 347510,
+      "text_normalised": "(5A) Any witness may be summoned to attend by order under the hand of the officer assembling the court. The summons shall be in the form provided in Appendix III.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r179(6)",
+      "kind": "subrule",
+      "label_as_printed": "(6)",
+      "level": 1,
+      "rel_start": 1762,
+      "rel_end": 1900,
+      "source_char_start": 347512,
+      "source_char_end": 347650,
+      "text_normalised": "(6) The whole of the proceedings of a court of inquiry shall be forwarded by the presiding officer to the officer who assembled the court.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 195,
+  "page_end": 196,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "As to the authorities who can remit the forfeiture of pay and allowances incurred by\nabsence as a prisoner of war, see AR 195(c).  If the officer who assembles the court is not\none of these authorities, he should forward the proceedings with his recommendation, to\none of these authorities.  A court of inquiry on a prisoner of war who is still absent may be\nassembled in order to assist the authorities prescribed in AR 195(c) and 196, in determining\nwhat remission of forfeiture of pay and allowances shall be ordered and what provision in\nterms of AA.ss.98 and 99 shall be made for the dependants of such prisoner of war.  A\nsecond court of inquiry must be assembled as soon as possible after the return of the\nprisoner of war.  See Regs Army para 522.",
+      "page": 196,
+      "caption_printed": true,
+      "source_char_start": 347662,
+      "source_char_end": 348417,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "For form of oath and affirmation see AR 140.",
+      "page": 196,
+      "caption_printed": true,
+      "source_char_start": 348422,
+      "source_char_end": 348466,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": null,
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 345750,
+    "text_char_end": 347650,
+    "unit_char_start": 345733,
+    "unit_char_end": 348466,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

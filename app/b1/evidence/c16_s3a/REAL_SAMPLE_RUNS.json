@@ -1,0 +1,308 @@
+{
+ "budget_applied": {
+  "io_priority_set_status": 0,
+  "job": {
+   "assigned": true,
+   "cpu_rate_hard_cap_percent": 16.66,
+   "error": null,
+   "job_memory_limit_bytes": 4294967296,
+   "priority_class": "BELOW_NORMAL",
+   "set_cpu_rate": true,
+   "set_limits": true
+  },
+  "platform": "windows",
+  "process_io_priority": "LOW",
+  "process_priority_class": "BELOW_NORMAL"
+ },
+ "build_seconds": 1644.629,
+ "bundle_files": 602,
+ "conversion": {
+  "canonical": {
+   "by_type": {
+    "act": 27,
+    "judgment": 223,
+    "notification": 16,
+    "order": 1,
+    "other": 3,
+    "regulations": 5,
+    "rules": 15
+   },
+   "candidates": {
+    "a2_outcomes": 503,
+    "a5_graph_edges": 2759,
+    "total": 3262
+   },
+   "converted": 290,
+   "dropped": [],
+   "dropped_by_reason": {},
+   "logic": "app/b1/build/build_sample.py document_record / derived_record / a2_candidates / a5_candidates (unchanged)",
+   "original_bytes": 423445719,
+   "pages": 11352,
+   "research": {
+    "a4_provision_versions": 488
+   },
+   "selected": 290,
+   "v7_overlap_staged_not_servable": []
+  },
+  "dropped_before_download": [],
+  "restricted_skipped_before_download": 0,
+  "v7": [
+   {
+    "application_eligible_true": 0,
+    "candidate_originals": 2383,
+    "candidate_set_sha256": "917259dda382857d65555dabe1810da4d999d38df41ddf076d1f21102806e221",
+    "from_v7_record": {
+     "anchors": 2671,
+     "relationships": 2671,
+     "unique_anchor_ids": 2671,
+     "use": "reference only: not shipped, not admitted, not served"
+    },
+    "name": "cycle15-v7",
+    "records": 2383,
+    "restricted_omitted_from_set": 0,
+    "source": "v7:cycle15-v7"
+   }
+  ]
+ },
+ "delta_real_350": {
+  "base_manifest_sha256": "97ed4472f1d38bc18198abfbe242509a2b238134de5382f8b59e45ffbb2d0f6e",
+  "base_plus_delta_equals_full_state": true,
+  "base_release_id": "R16-real-sample-290-20261128-291c8de3",
+  "build_root_bytes": 3099773032,
+  "build_seconds": 1119.5,
+  "candidates": 4628,
+  "documents": 350,
+  "expected_activation": "ACTIVE_DEGRADED",
+  "fetch_note": "the 60 added documents (122 MB) were fetched by an earlier, interrupted run of the same spec; this run re-read 1,052 verified cache files (589 MB) with no network",
+  "full_state_files": 718,
+  "original_bytes": 545173344,
+  "pages": 13713,
+  "python_peak_working_set_bytes": 229068800,
+  "reconstructed_full_state_import": {
+   "served_documents": 350,
+   "verified": {
+    "candidates": 4628,
+    "derived_text": 350,
+    "documents": 350
+   }
+  },
+  "release_id": "R16-real-sample-350-delta-20261128-1b78b64c",
+  "shipped_bytes": 207713178,
+  "shipped_files": 135,
+  "spec": "app/kbuild/specs/real-sample-350-delta.spec.json",
+  "stage_seconds": {
+   "S0": 0.137,
+   "S1": 91.9,
+   "S2": 88.3,
+   "S3": 124.2,
+   "S4": 12.5,
+   "S5": 123.2,
+   "S6": 107.7,
+   "S7": 91.6,
+   "S8": 6.9,
+   "S9": 465.9
+  },
+  "transport": {
+   "ADMISSION_REGISTER": "FULL",
+   "GRAPH": "FULL",
+   "INTEGRITY_REGISTER": "FULL",
+   "LEXICAL_INDEX": "FULL",
+   "ORIGINALS": "DELTA",
+   "RECORDS": "FULL",
+   "TEXT_DERIVATIVES": "DELTA",
+   "TEXT_STORE": "FULL"
+  },
+  "unchanged_from_base": [
+   "KNOWLEDGE_ROWS",
+   "RESEARCH_AIDS"
+  ]
+ },
+ "fetch": {
+  "downloaded_bytes": 463711018,
+  "downloaded_files": 873,
+  "log_entries": 873,
+  "requests": 882,
+  "restricted_skipped": 0,
+  "retries": 0,
+  "reused_bytes": 0,
+  "reused_files": 0,
+  "seconds": 644.3901742000016
+ },
+ "importer_memory_real_290": {
+  "note": "same bundle, same host load, stage_only, normal priority",
+  "pre_streaming": {
+   "import_seconds": 128.2,
+   "peak_working_set_bytes": 690925568
+  },
+  "streaming": {
+   "import_seconds": 173.4,
+   "peak_working_set_bytes": 178184192
+  },
+  "streaming_note": "measured before the one-pass-fewer change (275d3e7f): originals are now indexed from the SHA256SUMS-verified manifest instead of re-hashed"
+ },
+ "label": "REAL-SAMPLE acceptance (SG-5): neither fixture nor full-corpus",
+ "legacy_sg1": {
+  "not_servable_not_established": [],
+  "servable_relabels": 0,
+  "v1_documents": 290,
+  "v7_candidate_hashes": 2383,
+  "v7_inventory": "v7 candidate sets: cycle15-v7"
+ },
+ "production_refuses": [
+  "SIGNATURE_DEV_KEY_IN_PRODUCTION"
+ ],
+ "release_id": "R16-real-sample-290-20261128-291c8de3",
+ "reproducibility": {
+  "second_clean_build": {
+   "build_seconds": 364.6,
+   "byte_identical_SHA256SUMS": true,
+   "code": "275d3e7f (streaming) vs the first build on 665e69b6 (pre-streaming)",
+   "fetch": "873 verified cache files (464 MB) re-read, no network",
+   "note": "first build python peak 741,015,552 bytes (pre-streaming); host load differed between runs, so durations are indicative only",
+   "out_root": "separate (out-repro)",
+   "python_peak_working_set_bytes": 212185088,
+   "sha256sums_sha256": "5b6d0262a0c68fa4133702fc39739d79deef30ef9d361ea20361cd8fb076a0a4",
+   "signature_bytes_equal": true,
+   "stage_seconds": {
+    "S0": 0.03,
+    "S1": 23.8,
+    "S2": 26.3,
+    "S3": 26.4,
+    "S4": 8.6,
+    "S5": 171.3,
+    "S6": 24.2,
+    "S7": 13.3,
+    "S8": 2.9,
+    "S9": 64.2
+   }
+  }
+ },
+ "resources_observed": {
+  "build_root_bytes": 2585012639,
+  "cpu_seconds": 239.8,
+  "peak_working_set_bytes": 741015552
+ },
+ "sha256sums_sha256": "5b6d0262a0c68fa4133702fc39739d79deef30ef9d361ea20361cd8fb076a0a4",
+ "site_importer": {
+  "accounting_digests": {
+   "declared_sha256": "b73f1675bc9e431ad90761dfb3c582fe4a40f6345d60286f44862d4e66b45656",
+   "site_sha256": "396135da64206132abe382990e375ae40cc3dde6ac4b3422d942935db4f55aa2"
+  },
+  "c16_active": true,
+  "served_documents": 290,
+  "verified": {
+   "candidates": 3262,
+   "derived_text": 290,
+   "documents": 290
+  }
+ },
+ "source_accounting": [
+  {
+   "by_decision": {},
+   "effective_admissions": 0,
+   "eligible": 290,
+   "held": 0,
+   "identities": 290,
+   "input": 290,
+   "not_served_reasons": {},
+   "path": "V1",
+   "provenance": {
+    "candidate_set_sha256": null,
+    "generation_manifest_sha256": null,
+    "hf_repo": "hariomahlawat/mimamsa-corpus",
+    "hf_revision": "3864faf3bb24edef4bfb18fa0916cc788eb68d79"
+   },
+   "quarantined": 0,
+   "rejected": 0,
+   "served": 290,
+   "source": "v1:hf:hariomahlawat/mimamsa-corpus@3864faf3bb24edef4bfb18fa0916cc788eb68d79"
+  },
+  {
+   "by_decision": {},
+   "effective_admissions": 0,
+   "eligible": 0,
+   "held": 2383,
+   "identities": 2383,
+   "input": 2383,
+   "not_served_reasons": {
+    "V7_REFERENCE_ONLY": 2383
+   },
+   "path": "V7_REFERENCE",
+   "provenance": {
+    "candidate_set_sha256": "917259dda382857d65555dabe1810da4d999d38df41ddf076d1f21102806e221",
+    "generation_manifest_sha256": null,
+    "hf_repo": null,
+    "hf_revision": null
+   },
+   "quarantined": 0,
+   "rejected": 0,
+   "served": 0,
+   "source": "v7:cycle15-v7"
+  }
+ ],
+ "spec": "app/kbuild/specs/real-sample-290.spec.json",
+ "stage_only_import_isolated_site": {
+  "activated": false,
+  "active_file_present": false,
+  "c16_codes": {},
+  "seconds": 54.7,
+  "staged": true,
+  "verified": {
+   "candidates": 3262,
+   "derived_text": 290,
+   "documents": 290
+  }
+ },
+ "stage_seconds": {
+  "S0": 1.334,
+  "S1": 1131.666,
+  "S2": 234.684,
+  "S3": 45.1,
+  "S4": 21.322,
+  "S5": 54.138,
+  "S6": 32.187,
+  "S7": 11.451,
+  "S8": 4.112,
+  "S9": 104.632
+ },
+ "text": {
+  "ocr_run": false,
+  "v1_derivatives_verified": 290,
+  "v1_rederived": 0,
+  "v7_rederived_reference_only": [
+   {
+    "derivative_bytes": 18341254,
+    "documents": 2383,
+    "name": "cycle15-v7",
+    "page_hash_differs": 0,
+    "page_hash_equal": 10739,
+    "pages": 10739,
+    "pages_absent_from_package": 0,
+    "skipped_restricted": 0,
+    "spans": 2671,
+    "spans_bound": 2671,
+    "spans_unbound": 0
+   }
+  ]
+ },
+ "text_store": {
+  "note": "bundle-independent 2.1 source digest (digests.text_store_source_digest, B04 section 5)",
+  "shipped": true,
+  "site_build_documents": 290,
+  "site_build_passages": 38445,
+  "source_digest_equals_site": true
+ },
+ "verify": {
+  "acceptance_level": "REAL-SAMPLE (SG-5): real canonical documents fetched at pinned HF revisions; neither fixture nor actual full-corpus acceptance; closes no FG gate",
+  "declared_service_level": "DEGRADED_LEXICAL_ONLY",
+  "expected_activation": {
+   "reasons": [
+    "vectors missing or failed: lexical-only service, no site embedding",
+    "uncalibrated sampled checks (development only): GRAPH, LEXICAL_INDEX"
+   ],
+   "result": "ACTIVE_DEGRADED",
+   "service_level": "DEGRADED_LEXICAL_ONLY",
+   "site_embedding": "NEVER"
+  }
+ }
+}

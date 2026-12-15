@@ -1,0 +1,277 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r150",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "150",
+  "number_as_printed": "150.",
+  "heading": "Offences of witnesses and others.",
+  "chapter": {
+    "number": "V",
+    "title": "INVESTIGATION OF CHARGES AND TRIAL BY COURT-MARTIAL"
+  },
+  "order": 158,
+  "text": "When any court-martial is of opinion that there is\nground for inquiring into any offence specified in sections 59 and 60 and committed before it or\nbrought under its notice in the course of its proceedings, or into any act done by a person subject to\nthe Act, have constituted such an offence, such court-martial may proceed as follows that is to say:-\n\n(1)\nIf the person who appears to have committed the offence is subject to the Act, the\ncourt may bring his conduct to the notice of the proper military authority, and may also\norder him to be placed in military custody with a view to his punishment by an officer\nexercising authority under section 80, 83, 84 or 85 to his trial by a court-martial.\n\n(2)\nIf the person who appears to have done the act is amenable to naval or air force law,\nthe court may bring his conduct to the notice of the proper naval or air force authority, as\nthe case may be.\n\n[[page 179]]\n(3)\nIf the person who appears to have done the act is not subject to military, naval or air\nforce law, then in the case of acts which would, if done by a person subject to the Act, have\nconstituted an offence under clause (a), (b), (c) or (d) of section 59, the officer who\nsummoned the witness to appear or the presiding officer or officer holding the court, as the\ncase may be, may forward a written complaint to the nearest Magistrate of the first class\nhaving jurisdiction, and in the case of acts which would, if done as aforesaid, l have\nconstituted an offence under clause (e) of section 59 of section 60, the court, after making\nany preliminary inquiry that may be necessary, may send the case to the nearest Magistrate\nof the first class having jurisdiction for inquiry or trial in accordance with section 340 of the\nCode of Criminal Procedure, 1973(Act 2 of 1974).",
+  "record_source": "compilation",
+  "text_normalised": "When any court-martial is of opinion that there is ground for inquiring into any offence specified in sections 59 and 60 and committed before it or brought under its notice in the course of its proceedings, or into any act done by a person subject to the Act, have constituted such an offence, such court-martial may proceed as follows that is to say:- (1) If the person who appears to have committed the offence is subject to the Act, the court may bring his conduct to the notice of the proper military authority, and may also order him to be placed in military custody with a view to his punishment by an officer exercising authority under section 80, 83, 84 or 85 to his trial by a court-martial. (2) If the person who appears to have done the act is amenable to naval or air force law, the court may bring his conduct to the notice of the proper naval or air force authority, as the case may be. (3) If the person who appears to have done the act is not subject to military, naval or air force law, then in the case of acts which would, if done by a person subject to the Act, have constituted an offence under clause (a), (b), (c) or (d) of section 59, the officer who summoned the witness to appear or the presiding officer or officer holding the court, as the case may be, may forward a written complaint to the nearest Magistrate of the first class having jurisdiction, and in the case of acts which would, if done as aforesaid, l have constituted an offence under clause (e) of section 59 of section 60, the court, after making any preliminary inquiry that may be necessary, may send the case to the nearest Magistrate of the first class having jurisdiction for inquiry or trial in accordance with section 340 of the Code of Criminal Procedure, 1973(Act 2 of 1974).",
+  "clauses": [
+    {
+      "address": "r150(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 354,
+      "rel_end": 701,
+      "source_char_start": 313693,
+      "source_char_end": 314040,
+      "text_normalised": "(1) If the person who appears to have committed the offence is subject to the Act, the court may bring his conduct to the notice of the proper military authority, and may also order him to be placed in military custody with a view to his punishment by an officer exercising authority under section 80, 83, 84 or 85 to his trial by a court-martial.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r150(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 703,
+      "rel_end": 902,
+      "source_char_start": 314042,
+      "source_char_end": 314241,
+      "text_normalised": "(2) If the person who appears to have done the act is amenable to naval or air force law, the court may bring his conduct to the notice of the proper naval or air force authority, as the case may be.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r150(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 917,
+      "rel_end": 1791,
+      "source_char_start": 314256,
+      "source_char_end": 315130,
+      "text_normalised": "(3) If the person who appears to have done the act is not subject to military, naval or air force law, then in the case of acts which would, if done by a person subject to the Act, have constituted an offence under clause (a), (b), (c) or (d) of section 59, the officer who summoned the witness to appear or the presiding officer or officer holding the court, as the case may be, may forward a written complaint to the nearest Magistrate of the first class having jurisdiction, and in the case of acts which would, if done as aforesaid, l have constituted an offence under clause (e) of section 59 of section 60, the court, after making any preliminary inquiry that may be necessary, may send the case to the nearest Magistrate of the first class having jurisdiction for inquiry or trial in accordance with section 340 of the Code of Criminal Procedure, 1973(Act 2 of 1974).",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 178,
+  "page_end": 182,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "A trial by court-martial is deemed to be a judicial proceeding within the meaning of\nIPC.ss. 193 and 228.  A court-martial is deemed to be a court within the meaning of CrPC.ss.\n480 and 482 (CrPC 1973, ss. 345 and 346); see AA.s. 152 and notes thereto.",
+      "page": 179,
+      "caption_printed": true,
+      "source_char_start": 315142,
+      "source_char_end": 315394,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "An act includes an illegal omission, See AA.s. 3(xxv) and IPC.s. 32.",
+      "page": 179,
+      "caption_printed": true,
+      "source_char_start": 315399,
+      "source_char_end": 315467,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "When a person subject to AA commits an offence under any of the clauses of AA.s.\n59, or when a corresponding offence is committed by a person subject to naval or air force\nlaw or by a civilian, court-martial will often act wisely in accepting an apology sufficient to\nvindicate their dignity instead of resorting to the more severe measures here indicated.  As\nalready pointed out (note 3 to AR 76) the best course to adopt when a person, other than\nthe accused, interrupts the proceedings will ordinarily be to order his exclusion from the\ncourt.",
+      "page": 179,
+      "caption_printed": true,
+      "source_char_start": 315472,
+      "source_char_end": 316019,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "Courts-martial should exercise the greatest discretion in instituting proceedings or in\ntaking measures which may result in the institution of proceedings, against a person subject\nof AA for the offence specified in AA.s. 60, or against a person subject to naval or air force\nlaw, or a civilian for corresponding offence.  It is not enough that the court-martial has by its\nverdict shown that it did not believe the witness, for it may have thought him to be mistaken\nor, on the balance of probabilities, it may have accepted another version of what took place.\nBefore instituting proceedings as indicated in this rule against a witness, the court should be\nsatisfied that there are good grounds for believing that the witness has willfully given false\nevidence on some point which is material to the issue, and that his conviction is likely.  The\ncredit of another witness is a point material to the issue.",
+      "page": 179,
+      "caption_printed": true,
+      "source_char_start": 316024,
+      "source_char_end": 316931,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "5",
+      "text": "When it is likely that a witness will be prosecuted for giving false evidence, the exact\nwords used, in the language in which the evidence was given, should be recorded; see AR\n92(2).",
+      "page": 180,
+      "caption_printed": true,
+      "source_char_start": 316949,
+      "source_char_end": 317132,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "6",
+      "text": "In the case of a person subject to AA, the court-martial may, in its discretion either\nmerely report his conduct to the proper military authority, or may in addition order him into\nmilitary custody pending disposal of his case.",
+      "page": 180,
+      "caption_printed": true,
+      "source_char_start": 317137,
+      "source_char_end": 317364,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "7",
+      "text": "If a person is so ordered into custody this fact should be mentioned in the report;\nand it then becomes the duty of the officer receiving the report to see that the case is\npromptly investigated in accordance with AA.s. 102(1).  The report should be in sufficient\ndetail to place the officer in full possession of the facts and enable him to exercise his\ndiscretion whether to order trial by court-martial if he is competent to do so, or to direct\nsummary disposal.",
+      "page": 180,
+      "caption_printed": true,
+      "source_char_start": 317369,
+      "source_char_end": 317834,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "8",
+      "text": "As to “proper military authority”, see AR 2 (d).  This will depend on the status of the\noffender, and the authority under whose orders the court has been convened.",
+      "page": 180,
+      "caption_printed": true,
+      "source_char_start": 317839,
+      "source_char_end": 318002,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "9",
+      "text": "In the case of a SCM the officer holding the trial would ordinarily report to the next\nsuperior authority and a GDM, DCM or SGCM would report to the convening officer\nobserving in each case the usual channel of correspondence.",
+      "page": 180,
+      "caption_printed": true,
+      "source_char_start": 318007,
+      "source_char_end": 318233,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "10",
+      "text": "As explained in the notes to AA.s. 59, the members of a court-martial reporting an\nofficer under this rule are individually disqualified (AR 39(2)(c) and (e) from trying him on\ncharges arising out of their report.  If the officer, to whom the case is finally referred,\ndecides on trial, he must convene a new court for the purpose.  For similar reasons it is\nundesirable that a CO should try by SCM a person under his command who has offended\nagainst his authority when holding a SCM or when sitting as a member of a GCM, DCM or\nSGCM.  He could, save in grave emergency, only do so with the sanction of superior\nauthority which should, therefore, as a rule, be withheld – AA.s 120(2).",
+      "page": 180,
+      "caption_printed": true,
+      "source_char_start": 318239,
+      "source_char_end": 318923,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "11",
+      "text": "A court-martial convened or assembled under AA has, as such, no authority over a\nperson subject to naval or air force law and cannot as a court order him into military\ncustody.  Sub-rule (2) enables the court merely to report offences of contempt or of giving\nfalse evidence committed by such persons to proper naval or air force authority for disposal\nunder the appropriate act.  See, however, AA.s. 152 and notes thereto.",
+      "page": 180,
+      "caption_printed": true,
+      "source_char_start": 318929,
+      "source_char_end": 319352,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "12",
+      "text": "When a person subject to AA commits contempt or gives false evidence before a\ncourt-martial other than the one convened under AA, the charge can only be framed under\nAA.s. 63, as a court-martial convened under an Act other than AA is not a court-martial for\nthe purpose of charges under AA.s. 59 to 60.",
+      "page": 181,
+      "caption_printed": true,
+      "source_char_start": 319371,
+      "source_char_end": 319673,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "13",
+      "text": "Sub rule (3) deals with civilian offenders; Cr PC.ss. 195 and 476 (Cr PC 1973, ss. 195\nand 340/341) provide for the institution of proceedings for certain offences against the IPC,\non the written complaint of the public servant concerned or of the court before which the\noffence complained of was committed.  A court-martial is a “criminal court” for the purpose\nof the above sections and is also a “court of justice” for the purpose of the IPC.  See Cr PC.s.\n6 and IPC.s. 20.  The effect of this is that all the acts and omissions which are punishable\nunder AA.s. 59 clause (a), (b), (c) or (d), when committed by person subject to AA, are, when\ncommitted by civilians, offences under IPC.ss.174, 175, 178 and 179, for which the officer\nwho summoned the witness to appear or the officer conducting the proceedings of the\ncourt-martial, as the case may be, can institute proceedings under Cr PC.s. 195(1)(a); and\nthat all acts and omissions which are punishable under AA.ss. 59(e) and 60 when committed\nby persons subject to AA are, when committed by civilians, offences under IPC.ss. 193, 194\nand 228, for which the aggrieved court-martial can institute proceedings under Cr PC.s. 476\n(Cr PC 1973, s. 340).  Before instituting such proceedings, the officer (in the case of offences\ncorresponding to those in AA.s. 59, clauses (a), (b), (c) or (d)), and a court-martial (in the case\nof offences corresponding to those in AA.s. 59(e) or (60) must prima facie be satisfied that a\ndefinite offence has been committed by some definite person or persons against whom\nproceedings in a criminal court are to be taken.  It is not sufficient that the circumstances\nmay raise some sort of a suspicion against someone.  In such a case the officer or the court-\nmartial, as the case may be, should either allow the matter to drop, or should make or hold\na preliminary inquiry to see who is to be prosecuted and for what. A court’s decision to\ninstitute proceedings must be a judicial one, i.e., either based on what the court has itself\nheard or seen and considered, or on evidence taken before it and considered.  Similarly an\nofficer’s decision to institute proceedings must be a reasonable one, based on sufficient\ngrounds.",
+      "page": 181,
+      "caption_printed": true,
+      "source_char_start": 319679,
+      "source_char_end": 321893,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "14",
+      "text": "The report to the magistrate may be in letter form, and should be sufficiently\ndetailed to place him in full possession of all the materials on which the decision to\nprosecute was based.  It should set forth the name and identity of the person accused and of\nthe witnesses who can substantiate the accusation.  A narrative of the events complained of,\nshould be included in the report and a record of the evidence taken in preliminary inquiry (if\nany) attached.",
+      "page": 181,
+      "caption_printed": true,
+      "source_char_start": 321899,
+      "source_char_end": 322360,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "15",
+      "text": "In the case of a person subject to naval or air force law the proper course is to report\nthe offence to the proper naval or air force authority, though proceedings could be taken\nunder sub-rule (3).\n\nSECTION 5 – SUMMARY GENERAL COURTS-MARTIAL\n\nThe foregoing rules in this Chapter shall not, save as hereinafter mentioned, apply to a\nsummary general court-martial which shall be subject to the following rules, namely-",
+      "page": 182,
+      "caption_printed": true,
+      "source_char_start": 322379,
+      "source_char_end": 322796,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": "SECTION 4 – GENERAL PROVISIONS",
+    "heading": "Offences of witnesses and others"
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 313339,
+    "text_char_end": 315130,
+    "unit_char_start": 313298,
+    "unit_char_end": 322796,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

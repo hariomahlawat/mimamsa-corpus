@@ -1,0 +1,158 @@
+{
+ "acceptance_level": "REAL-SAMPLE: the real 290 -> 350 DELTA (S3-A specs, development-signed), local host only; not full-corpus",
+ "base_import_delta_site": {
+  "activated": true,
+  "contract_errors": [],
+  "import_seconds": 25.5,
+  "peak_working_set_bytes": 137154560,
+  "refused": [],
+  "staged": false,
+  "verified": {
+   "candidates": 3262,
+   "derived_text": 290,
+   "documents": 290
+  }
+ },
+ "base_import_full_site": {
+  "activated": true,
+  "contract_errors": [],
+  "import_seconds": 22.5,
+  "peak_working_set_bytes": 137281536,
+  "refused": [],
+  "staged": false,
+  "verified": {
+   "candidates": 3262,
+   "derived_text": 290,
+   "documents": 290
+  }
+ },
+ "comparison": {
+  "byte_identical_except_provenance": true,
+  "decision_index_identical": true,
+  "delta": {
+   "base_manifest_sha256": "97ed4472f1d38bc18198abfbe242509a2b238134de5382f8b59e45ffbb2d0f6e",
+   "base_policy": "active",
+   "base_release_id": "R16-real-sample-290-20261128-291c8de3",
+   "delta_manifest_sha256": "2a488d047642b872b2e8ea0ef58c038ace85f23c870dc867dd3211a5acb54f2c",
+   "full_manifest_sha256": "0e343eefbff92b5f725f790f4c0bd88a3590538a837fc5e50633ae77ba4f5359",
+   "shipped_files": 135,
+   "unchanged_from_base": [
+    "KNOWLEDGE_ROWS",
+    "RESEARCH_AIDS"
+   ]
+  },
+  "differing_files": [],
+  "generation_files_compared": 364,
+  "generation_json_differing_keys": [],
+  "provenance_fields": {
+   "delta": true,
+   "sums_sha256": true
+  },
+  "vault_identical": true
+ },
+ "delta_import": {
+  "activated": false,
+  "contract_errors": [],
+  "import_seconds": 75.1,
+  "peak_working_set_bytes": 153767936,
+  "refused": [],
+  "staged": true,
+  "verified": {
+   "candidates": 4628,
+   "derived_text": 350,
+   "documents": 350
+  }
+ },
+ "full_import": {
+  "activated": false,
+  "contract_errors": [],
+  "import_seconds": 36.7,
+  "peak_working_set_bytes": 146710528,
+  "refused": [],
+  "staged": true,
+  "verified": {
+   "candidates": 4628,
+   "derived_text": 350,
+   "documents": 350
+  }
+ },
+ "ok": true,
+ "refusals": {
+  "all_refused": true,
+  "base_import_activated": true,
+  "rows": [
+   {
+    "acceptance_level": "REAL-SAMPLE",
+    "contract_errors": [
+     "C16_DELTA_BASE_NOT_RETAINED"
+    ],
+    "expected_any": [
+     "C16_DELTA_BASE_NOT_RETAINED"
+    ],
+    "id": "base_media_absent",
+    "matched": [
+     "C16_DELTA_BASE_NOT_RETAINED"
+    ],
+    "refused": true
+   },
+   {
+    "acceptance_level": "REAL-SAMPLE",
+    "contract_errors": [
+     "C16_DELTA_BASE_MISMATCH"
+    ],
+    "expected_any": [
+     "C16_DELTA_BASE_MISMATCH",
+     "C16_DELTA_BASE_NOT_FULL"
+    ],
+    "id": "wrong_base_media_full_350",
+    "matched": [
+     "C16_DELTA_BASE_MISMATCH"
+    ],
+    "refused": true
+   },
+   {
+    "acceptance_level": "REAL-SAMPLE",
+    "contract_errors": [
+     "C16_DELTA_BASE_MISMATCH"
+    ],
+    "expected_any": [
+     "C16_DELTA_BASE_MISMATCH"
+    ],
+    "id": "base_manifest_sha256_mismatch",
+    "matched": [
+     "C16_DELTA_BASE_MISMATCH"
+    ],
+    "refused": true
+   },
+   {
+    "acceptance_level": "REAL-SAMPLE",
+    "contract_errors": [
+     "CHECKSUM_MISMATCH"
+    ],
+    "expected_any": [
+     "CHECKSUM_MISMATCH"
+    ],
+    "id": "tampered_original",
+    "matched": [
+     "CHECKSUM_MISMATCH"
+    ],
+    "refused": true
+   },
+   {
+    "acceptance_level": "REAL-SAMPLE",
+    "contract_errors": [
+     "KR_RESULT_DIGEST"
+    ],
+    "expected_any": [
+     "KR_RESULT_DIGEST"
+    ],
+    "id": "forged_full_state_digest",
+    "matched": [
+     "KR_RESULT_DIGEST"
+    ],
+    "refused": true
+   }
+  ]
+ },
+ "release_id": "R16-real-sample-350-delta-20261128-1b78b64c"
+}

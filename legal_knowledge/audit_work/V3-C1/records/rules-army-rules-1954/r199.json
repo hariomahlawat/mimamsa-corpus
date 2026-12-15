@@ -1,0 +1,135 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r199",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "199",
+  "number_as_printed": "199.",
+  "heading": "Prescribed Manner of Custody and Prescribed Officers under Sections 145 and 146.",
+  "chapter": {
+    "number": "VII",
+    "title": "PRRECRIBED OFFICERS, AUTHORITIES AND OTHER MATTERS"
+  },
+  "order": 210,
+  "text": "(1)\nThe prescribed officer for the purposes of section 146 shall be -\n\n(a)\nin the case of trial by summary court-martial, the commanding officer of the\nCorps, Department or Detachment to which the accused person belongs, or any\nauthority to the commanding officer.\n\n(b)\nin the case of trial by any other court-martial, the convening officer or any\nauthority superior to him.\n\n(2)\nWhere an officer who proposes to act as a prescribed officer under sub-rule (1) is\nunder the command of the officer who has taken action in the case under sub-section (4) of\nsection 145, he shall ordinarily obtain the approval of such officer before he acts; but, if he is\nof the opinion that military exigencies, or the necessities of discipline, render it impossible or\ninexpedient to obtain such approval, he may act without obtaining such approval, but shall\nreport his action and the reasons therefore to such officer.\n\n(3)\nFor the purpose of sub-section (4) of section 145 the manner in which an accused\nperson shall be kept in custody shall be as follows:-\n\nThe accused shall be confined  in such manner as may, in the opinion of the proper\nmilitary authority, be best calculated to keep him securely without unnecessary harshness,\nas he is not to be considered as a criminal but as a person labouring under a disease.",
+  "record_source": "compilation",
+  "text_normalised": "(1) The prescribed officer for the purposes of section 146 shall be - (a) in the case of trial by summary court-martial, the commanding officer of the Corps, Department or Detachment to which the accused person belongs, or any authority to the commanding officer. (b) in the case of trial by any other court-martial, the convening officer or any authority superior to him. (2) Where an officer who proposes to act as a prescribed officer under sub-rule (1) is under the command of the officer who has taken action in the case under sub-section (4) of section 145, he shall ordinarily obtain the approval of such officer before he acts; but, if he is of the opinion that military exigencies, or the necessities of discipline, render it impossible or inexpedient to obtain such approval, he may act without obtaining such approval, but shall report his action and the reasons therefore to such officer. (3) For the purpose of sub-section (4) of section 145 the manner in which an accused person shall be kept in custody shall be as follows:- The accused shall be confined in such manner as may, in the opinion of the proper military authority, be best calculated to keep him securely without unnecessary harshness, as he is not to be considered as a criminal but as a person labouring under a disease.",
+  "clauses": [
+    {
+      "address": "r199(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 374,
+      "source_char_start": 367540,
+      "source_char_end": 367914,
+      "text_normalised": "(1) The prescribed officer for the purposes of section 146 shall be - (a) in the case of trial by summary court-martial, the commanding officer of the Corps, Department or Detachment to which the accused person belongs, or any authority to the commanding officer. (b) in the case of trial by any other court-martial, the convening officer or any authority superior to him.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r199(1)(a)",
+      "kind": "clause",
+      "label_as_printed": "(a)",
+      "level": 2,
+      "rel_start": 71,
+      "rel_end": 264,
+      "source_char_start": 367611,
+      "source_char_end": 367804,
+      "text_normalised": "(a) in the case of trial by summary court-martial, the commanding officer of the Corps, Department or Detachment to which the accused person belongs, or any authority to the commanding officer.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r199(1)(b)",
+      "kind": "clause",
+      "label_as_printed": "(b)",
+      "level": 2,
+      "rel_start": 266,
+      "rel_end": 374,
+      "source_char_start": 367806,
+      "source_char_end": 367914,
+      "text_normalised": "(b) in the case of trial by any other court-martial, the convening officer or any authority superior to him.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r199(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 376,
+      "rel_end": 903,
+      "source_char_start": 367916,
+      "source_char_end": 368443,
+      "text_normalised": "(2) Where an officer who proposes to act as a prescribed officer under sub-rule (1) is under the command of the officer who has taken action in the case under sub-section (4) of section 145, he shall ordinarily obtain the approval of such officer before he acts; but, if he is of the opinion that military exigencies, or the necessities of discipline, render it impossible or inexpedient to obtain such approval, he may act without obtaining such approval, but shall report his action and the reasons therefore to such officer.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r199(3)",
+      "kind": "subrule",
+      "label_as_printed": "(3)",
+      "level": 1,
+      "rel_start": 905,
+      "rel_end": 1305,
+      "source_char_start": 368445,
+      "source_char_end": 368845,
+      "text_normalised": "(3) For the purpose of sub-section (4) of section 145 the manner in which an accused person shall be kept in custody shall be as follows:- The accused shall be confined in such manner as may, in the opinion of the proper military authority, be best calculated to keep him securely without unnecessary harshness, as he is not to be considered as a criminal but as a person labouring under a disease.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 210,
+  "page_end": 211,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": null,
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 367540,
+    "text_char_end": 368845,
+    "unit_char_start": 367440,
+    "unit_char_end": 368845,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

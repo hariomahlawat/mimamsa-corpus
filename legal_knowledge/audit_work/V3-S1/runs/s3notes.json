@@ -1,0 +1,4007 @@
+{
+  "label": "s3notes",
+  "record_kind": "v3_s1_retrieval_measurement",
+  "note": "Development query files only (not protected). Small sets written by one author; figures are counts on these queries, not accuracy rates. Relevance lists are known items only.",
+  "code_commit": "5b6bcca7919e09b93d8423aa8b8d55779372b86e",
+  "flags": [
+    "notes",
+    "s2",
+    "s3"
+  ],
+  "configuration": {
+    "provision_headings": true,
+    "semantic": false,
+    "reranker": false,
+    "service_preference": null,
+    "case_name_exact_order": true,
+    "provision_index": true,
+    "provision_index_notes": true
+  },
+  "index": {
+    "engine": "memory",
+    "release_id": "R16-real-full-f8a46dfa-20261205-d4b30c9c",
+    "generation_id": "R16-real-full-f8a46dfa-20261205-d4b30c9c",
+    "documents_loaded": 4302,
+    "documents_indexed": 4297,
+    "passages": 266832,
+    "vocabulary": 126704,
+    "load_ms": 19773,
+    "index_build_ms": 18808,
+    "extras_build_ms": 869,
+    "provision_units": 3127
+  },
+  "query_files": {
+    "judgment_queries_sha256": "8e1b61f6844197d1e3ca5742bc3f1625141dba62c813d055bc0ca4a0cf868560",
+    "provision_questions_sha256": "bfd29e9154eff2607a8e276cff78531cf489bab5d3b32df6f92215afede141a3"
+  },
+  "latency_note": "In-process SearchService.Search wall time, 3 timed repeats per query after one warm-up call; no HTTP, no paging. Shared development host; indicative only.",
+  "judgments": {
+    "summary": {
+      "situation": {
+        "queries": 30,
+        "first_relevant_at_1": 2,
+        "any_relevant_in_top_10": 21,
+        "any_relevant_in_top_20": 25,
+        "none_in_top_100": 2,
+        "mean_recall_at_10": 0.556,
+        "mean_recall_at_20": 0.739,
+        "mrr": 0.269
+      },
+      "name": {
+        "queries": 8,
+        "first_relevant_at_1": 8,
+        "any_relevant_in_top_10": 8,
+        "any_relevant_in_top_20": 8,
+        "none_in_top_100": 0,
+        "mean_recall_at_10": 1,
+        "mean_recall_at_20": 1,
+        "mrr": 1
+      }
+    },
+    "latency_ms": {
+      "p50": 34.56,
+      "p95": 109.27,
+      "max": 130.33
+    },
+    "rows": [
+      {
+        "id": "RD01",
+        "class": "situation",
+        "ranks": {
+          "sc-2023-union-of-india-ors-2023insc265": 6,
+          "sc-2020-balkrishna-ram-2020insc26": null,
+          "sc-2015-union-of-india-ors-2015insc206": 2
+        },
+        "first_relevant_rank": 2,
+        "recall_at_10": 0.667,
+        "recall_at_20": 0.667,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "hc-ph-2015-cwp-6958-2012-phhc010887172012-1-2015-05-18",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 101.21,
+        "superseded_ranked_above_current": true
+      },
+      {
+        "id": "RD02",
+        "class": "situation",
+        "ranks": {
+          "sc-2012-union-of-india-and-ors-2012insc146": 3
+        },
+        "first_relevant_rank": 3,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2019-ex-lac-yogesh-pathania-2019insc33",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 109.27
+      },
+      {
+        "id": "RD03",
+        "class": "situation",
+        "ranks": {
+          "sc-1990-s-n-mukherjee-1990insc257": 3,
+          "sc-1968-som-datt-datta-1968insc246": 31
+        },
+        "first_relevant_rank": 3,
+        "recall_at_10": 0.5,
+        "recall_at_20": 0.5,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "act-army-1950",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 40.27
+      },
+      {
+        "id": "RD04",
+        "class": "situation",
+        "ranks": {
+          "sc-1987-ranjit-thakur-1987insc285": 4,
+          "sc-2012-chandra-kumar-chopra-2012insc231": 9
+        },
+        "first_relevant_rank": 4,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2003-union-of-india-and-ors-2003insc254",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 31.51
+      },
+      {
+        "id": "RD05",
+        "class": "situation",
+        "ranks": {
+          "sc-1999-union-of-india-1999insc242": 20,
+          "sc-1997-union-of-india-and-others-1997insc793": 10
+        },
+        "first_relevant_rank": 10,
+        "recall_at_10": 0.5,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2004-union-of-india-and-ors-2004insc205",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 44.19
+      },
+      {
+        "id": "RD06",
+        "class": "situation",
+        "ranks": {
+          "sc-2000-union-of-india-and-anr-2000insc231": 2
+        },
+        "first_relevant_rank": 2,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2024-union-of-india-ors-2024insc672",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 36.55
+      },
+      {
+        "id": "RD07",
+        "class": "situation",
+        "ranks": {
+          "sc-1987-ajmer-singh-etc-etc-1987insc142": 9
+        },
+        "first_relevant_rank": 9,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "act-bnss-2023|act-bnss-2023-alt-60d145",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 81.48
+      },
+      {
+        "id": "RD08",
+        "class": "situation",
+        "ranks": {
+          "sc-1968-som-datt-datta-1968insc246": 14,
+          "sc-1972-delhi-special-police-establish-1972insc187": 10,
+          "sc-2012-general-officer-commanding-2012insc196": 22
+        },
+        "first_relevant_rank": 10,
+        "recall_at_10": 0.333,
+        "recall_at_20": 0.667,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "hc-delhi-2009-crl-rev-p-482-2007-dlhc010838732007-1-2009-04-28",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 128.59
+      },
+      {
+        "id": "RD09",
+        "class": "situation",
+        "ranks": {
+          "sc-2010-union-of-india-ors-2010insc201": 10,
+          "sc-2010-j-s-sekhon-2010insc492": 5,
+          "sc-2008-rajiv-arora-2008insc990": 39
+        },
+        "first_relevant_rank": 5,
+        "recall_at_10": 0.667,
+        "recall_at_20": 0.667,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2018-ex-sig-man-kanhaiya-kumar-2018insc13",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 47.35
+      },
+      {
+        "id": "RD10",
+        "class": "situation",
+        "ranks": {
+          "sc-2001-union-of-india-and-ors-2001insc202": 2,
+          "sc-1985-chief-of-the-army-staff-and-ot-1985insc65": 18
+        },
+        "first_relevant_rank": 2,
+        "recall_at_10": 0.5,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2010-j-s-sekhon-2010insc492",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 42.7
+      },
+      {
+        "id": "RD11",
+        "class": "situation",
+        "ranks": {
+          "sc-1996-union-of-india-and-ors-1996insc425": 8
+        },
+        "first_relevant_rank": 8,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2003-union-of-india-and-ors-2003insc254",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 33.95
+      },
+      {
+        "id": "RD12",
+        "class": "situation",
+        "ranks": {
+          "sc-2016-union-of-india-ors-2016insc495": 3
+        },
+        "first_relevant_rank": 3,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2012-union-of-india-ors-2012insc497",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 35.61
+      },
+      {
+        "id": "RD13",
+        "class": "situation",
+        "ranks": {
+          "sc-2010-union-of-india-anr-2010insc99": 31
+        },
+        "first_relevant_rank": 31,
+        "recall_at_10": 0,
+        "recall_at_20": 0,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "act-army-1950",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 42.32
+      },
+      {
+        "id": "RD14",
+        "class": "situation",
+        "ranks": {
+          "sc-2015-veerendra-kumar-dubey-2015insc797": 2
+        },
+        "first_relevant_rank": 2,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2019-narain-singh-2019insc1064",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 22.8
+      },
+      {
+        "id": "RD15",
+        "class": "situation",
+        "ranks": {
+          "sc-2023-ex-sepoy-madan-prasad-2023insc656": 11,
+          "sc-1988-vidya-prakash-1988insc39": null
+        },
+        "first_relevant_rank": 11,
+        "recall_at_10": 0,
+        "recall_at_20": 0.5,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2017-union-of-india-and-ors-2017insc732",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 13.34
+      },
+      {
+        "id": "RD16",
+        "class": "situation",
+        "ranks": {
+          "sc-2019-amit-kumar-roy-2019insc720": 10
+        },
+        "first_relevant_rank": 10,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "rules-army-rules-1954",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 39
+      },
+      {
+        "id": "RD17",
+        "class": "situation",
+        "ranks": {
+          "sc-1983-r-viswan-others-1983insc60": 7,
+          "sc-1975-ous-kutilingal-achudan-nair-an-1975insc286": 22,
+          "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65": 5
+        },
+        "first_relevant_rank": 5,
+        "recall_at_10": 0.667,
+        "recall_at_20": 0.667,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "hc-ph-2024-cwp-17048-2018-phhc010877112018-1-2024-03-13",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 24.23
+      },
+      {
+        "id": "RD18",
+        "class": "situation",
+        "ranks": {
+          "sc-1997-naga-people-s-movement-of-huma-1997insc763": 2,
+          "sc-2016-extra-judicial-execution-victi-2016insc527": 1,
+          "sc-2012-general-officer-commanding-2012insc196": 3
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2016-extra-judicial-execution-victi-2016insc527",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 23.79
+      },
+      {
+        "id": "RD19",
+        "class": "situation",
+        "ranks": {
+          "sc-2013-dharamvir-singh-2013insc408": null,
+          "sc-2015-union-of-india-anr-2015insc114": null,
+          "sc-2025-bijender-singh-2025insc549": null
+        },
+        "first_relevant_rank": null,
+        "recall_at_10": 0,
+        "recall_at_20": 0,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "hc-ph-2025-cwp-25953-2025-phhc011227432025-1-2025-09-02",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 67.9
+      },
+      {
+        "id": "RD20",
+        "class": "situation",
+        "ranks": {
+          "sc-2009-secretary-ministry-of-defence-2009insc1059": 70,
+          "sc-2007-union-of-india-and-ors-2007insc446": null,
+          "sc-2005-controller-of-defence-accounts-2005insc515": null
+        },
+        "first_relevant_rank": 70,
+        "recall_at_10": 0,
+        "recall_at_20": 0,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "hc-ph-2011-lpa-57-2011-phhc010977242011-1-2011-02-03",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 65.74
+      },
+      {
+        "id": "RD21",
+        "class": "situation",
+        "ranks": {
+          "sc-2014-sukhvinder-singh-2014insc421": 12
+        },
+        "first_relevant_rank": 12,
+        "recall_at_10": 0,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "regs-the-navy-pension-regulations-1964",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 49.24
+      },
+      {
+        "id": "RD22",
+        "class": "situation",
+        "ranks": {
+          "sc-2013-veer-pal-singh-2013insc404": 13
+        },
+        "first_relevant_rank": 13,
+        "recall_at_10": 0,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2007-union-of-india-and-ors-2007insc446",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 23.32
+      },
+      {
+        "id": "RD23",
+        "class": "situation",
+        "ranks": {
+          "sc-2019-no-1466828m-ex-cfn-narsingh-ya-2019insc1121": 3,
+          "sc-2022-union-of-india-ors-2022insc731": null
+        },
+        "first_relevant_rank": 3,
+        "recall_at_10": 0.5,
+        "recall_at_20": 0.5,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "hc-ph-2013-cwp-6014-2012-phhc010876722012-1-2013-01-25",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 34.32
+      },
+      {
+        "id": "RD24",
+        "class": "situation",
+        "ranks": {
+          "sc-2008-union-of-india-ors-2008insc930": 13
+        },
+        "first_relevant_rank": 13,
+        "recall_at_10": 0,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "hc-delhi-2025-w-p-c-6466-2019-dlhc010261742019-1-2025-05-19",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 38.87
+      },
+      {
+        "id": "RD25",
+        "class": "situation",
+        "ranks": {
+          "sc-1994-union-of-india-and-ors-1994insc583": 2
+        },
+        "first_relevant_rank": 2,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2011-union-of-india-ors-2011insc672",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 36.62
+      },
+      {
+        "id": "RD26",
+        "class": "situation",
+        "ranks": {
+          "sc-2020-the-secretary-ministry-of-defe-2020insc198": 7,
+          "sc-2020-union-of-india-ors-2020insc300": 12,
+          "sc-2021-lt-col-nitisha-ors-2021insc210": 14
+        },
+        "first_relevant_rank": 7,
+        "recall_at_10": 0.333,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "hc-delhi-2018-w-p-c-10498-2015-dlhc015368942015-1-2018-01-05",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 34.96
+      },
+      {
+        "id": "RD27",
+        "class": "situation",
+        "ranks": {
+          "sc-2021-lt-col-nitisha-ors-2021insc210": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2021-lt-col-nitisha-ors-2021insc210",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 25.78
+      },
+      {
+        "id": "RD28",
+        "class": "situation",
+        "ranks": {
+          "sc-2019-air-commodore-naveen-jain-2019insc1120": 35,
+          "sc-2019-lt-gen-ravi-dastane-avsm-vsm-2019insc301": null
+        },
+        "first_relevant_rank": 35,
+        "recall_at_10": 0,
+        "recall_at_20": 0,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "hc-delhi-2023-w-p-c-11613-2023-dlhc010345032023-1-2023-09-22",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 17.9
+      },
+      {
+        "id": "RD29",
+        "class": "situation",
+        "ranks": {
+          "sc-2002-union-of-india-and-ors-2002insc224": 2
+        },
+        "first_relevant_rank": 2,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2022-vijay-madanlal-choudhary-ors-2022insc757",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 31.32
+      },
+      {
+        "id": "RD30",
+        "class": "situation",
+        "ranks": {
+          "sc-2011-k-j-s-buttar-2011insc249": null
+        },
+        "first_relevant_rank": null,
+        "recall_at_10": 0,
+        "recall_at_20": 0,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2007-p-k-kapur-2007insc89",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 35.92
+      },
+      {
+        "id": "RN01",
+        "class": "name",
+        "ranks": {
+          "sc-2023-union-of-india-ors-2023insc265": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "identifier",
+        "top1": "sc-2023-union-of-india-ors-2023insc265",
+        "tier_of_first_hit": "case_name",
+        "median_ms": 0.7
+      },
+      {
+        "id": "RN02",
+        "class": "name",
+        "ranks": {
+          "sc-2015-union-of-india-ors-2015insc206": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "identifier",
+        "top1": "sc-2015-union-of-india-ors-2015insc206",
+        "tier_of_first_hit": "case_name",
+        "median_ms": 8.71
+      },
+      {
+        "id": "RN03",
+        "class": "name",
+        "ranks": {
+          "sc-2013-dharamvir-singh-2013insc408": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "identifier",
+        "top1": "sc-2013-dharamvir-singh-2013insc408",
+        "tier_of_first_hit": "case_name",
+        "median_ms": 28.58
+      },
+      {
+        "id": "RN04",
+        "class": "name",
+        "ranks": {
+          "sc-1987-ranjit-thakur-1987insc285": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "identifier",
+        "top1": "sc-1987-ranjit-thakur-1987insc285",
+        "tier_of_first_hit": "case_name",
+        "median_ms": 1.26
+      },
+      {
+        "id": "RN05",
+        "class": "name",
+        "ranks": {
+          "sc-2016-union-of-india-ors-2016insc495": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "identifier",
+        "top1": "sc-2016-union-of-india-ors-2016insc495",
+        "tier_of_first_hit": "case_name",
+        "median_ms": 10.78
+      },
+      {
+        "id": "RN06",
+        "class": "name",
+        "ranks": {
+          "sc-2015-veerendra-kumar-dubey-2015insc797": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "identifier",
+        "top1": "sc-2015-veerendra-kumar-dubey-2015insc797",
+        "tier_of_first_hit": "case_name",
+        "median_ms": 7.59
+      },
+      {
+        "id": "RN07",
+        "class": "name",
+        "ranks": {
+          "sc-2020-the-secretary-ministry-of-defe-2020insc198": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "identifier",
+        "top1": "sc-2020-the-secretary-ministry-of-defe-2020insc198",
+        "tier_of_first_hit": "case_name",
+        "median_ms": 0.44
+      },
+      {
+        "id": "RN08",
+        "class": "name",
+        "ranks": {
+          "sc-1996-union-of-india-and-ors-1996insc425": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "identifier",
+        "top1": "sc-1996-union-of-india-and-ors-1996insc425",
+        "tier_of_first_hit": "case_name",
+        "median_ms": 2.26
+      }
+    ]
+  },
+  "provisions": {
+    "unit_note": "passages_type_filter: the application's passage results with the type filter act+rules; each Army Act / Army Rules passage is attributed to every provision it overlaps (ProvisionSegmenter), in hit order. provision_index (S3): the provision result list; _army_only drops units of other instruments.",
+    "summary": {
+      "passages_type_filter": {
+        "questions": 36,
+        "gold_elements": 122,
+        "gold_found_at_5": 29,
+        "gold_found_at_10": 43,
+        "gold_found_at_20": 57,
+        "first_gold_at_1": 12,
+        "no_gold_in_top_20": 9,
+        "mean_recall_at_5": 0.266,
+        "mean_recall_at_10": 0.354,
+        "mean_recall_at_20": 0.468,
+        "mrr": 0.466
+      },
+      "provision_index": {
+        "questions": 36,
+        "gold_elements": 122,
+        "gold_found_at_5": 19,
+        "gold_found_at_10": 25,
+        "gold_found_at_20": 41,
+        "first_gold_at_1": 9,
+        "no_gold_in_top_20": 10,
+        "mean_recall_at_5": 0.139,
+        "mean_recall_at_10": 0.195,
+        "mean_recall_at_20": 0.342,
+        "mrr": 0.342
+      },
+      "provision_index_army_only": {
+        "questions": 36,
+        "gold_elements": 122,
+        "gold_found_at_5": 30,
+        "gold_found_at_10": 44,
+        "gold_found_at_20": 52,
+        "first_gold_at_1": 13,
+        "no_gold_in_top_20": 6,
+        "mean_recall_at_5": 0.217,
+        "mean_recall_at_10": 0.38,
+        "mean_recall_at_20": 0.453,
+        "mrr": 0.473
+      }
+    },
+    "latency_ms": {
+      "p50": 18,
+      "p95": 34.91,
+      "max": 44.32
+    },
+    "rows": [
+      {
+        "id": "MQ01",
+        "area": "summary_powers",
+        "gold": [
+          "s.39",
+          "s.80",
+          "s.82",
+          "r.22",
+          "s.91",
+          "s.92",
+          "s.97",
+          "r.195"
+        ],
+        "median_ms": 18.02,
+        "unfiltered_first_gold_passage_rank": 29,
+        "passages_type_filter": {
+          "ranks": {
+            "s.39": 2,
+            "s.80": 25,
+            "s.82": 82,
+            "r.22": 29,
+            "s.91": 6,
+            "s.92": null,
+            "s.97": null,
+            "r.195": 3
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 2,
+          "found_at_10": 3,
+          "found_at_20": 3,
+          "top5": [
+            "s.143",
+            "s.39",
+            "r.195",
+            "r.192",
+            "r.193"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.39": 2,
+            "s.80": 23,
+            "s.82": null,
+            "r.22": 15,
+            "s.91": 7,
+            "s.92": null,
+            "s.97": null,
+            "r.195": 19
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 1,
+          "found_at_10": 2,
+          "found_at_20": 4,
+          "top5": [
+            "other:act-air-force-1950#s39",
+            "s.39",
+            "other:act-air-force-1950#s142",
+            "s.143",
+            "other:act-air-force-1950#s92"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.39": 1,
+            "s.80": 13,
+            "s.82": null,
+            "r.22": 8,
+            "s.91": 4,
+            "s.92": null,
+            "s.97": null,
+            "r.195": 10
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 2,
+          "found_at_10": 4,
+          "found_at_20": 5,
+          "top5": [
+            "s.39",
+            "s.143",
+            "s.90",
+            "s.91",
+            "r.27"
+          ]
+        }
+      },
+      {
+        "id": "MQ02",
+        "area": "court_of_inquiry",
+        "gold": [
+          "s.38",
+          "s.39",
+          "s.106",
+          "r.183",
+          "s.104",
+          "s.105",
+          "s.142"
+        ],
+        "median_ms": 8.57,
+        "unfiltered_first_gold_passage_rank": 9,
+        "passages_type_filter": {
+          "ranks": {
+            "s.38": 24,
+            "s.39": 3,
+            "s.106": 7,
+            "r.183": 2,
+            "s.104": null,
+            "s.105": 6,
+            "s.142": 29
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 2,
+          "found_at_10": 4,
+          "found_at_20": 4,
+          "top5": [
+            "r.195",
+            "r.183",
+            "s.39",
+            "s.138",
+            "s.139"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.38": null,
+            "s.39": 3,
+            "s.106": 4,
+            "r.183": 9,
+            "s.104": null,
+            "s.105": null,
+            "s.142": null
+          },
+          "first_gold_rank": 3,
+          "found_at_5": 2,
+          "found_at_10": 3,
+          "found_at_20": 3,
+          "top5": [
+            "other:act-air-force-1950#s107",
+            "other:act-air-force-1950#s39",
+            "s.39",
+            "s.106",
+            "other:act-navy-1957#s51"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.38": null,
+            "s.39": 1,
+            "s.106": 2,
+            "r.183": 4,
+            "s.104": null,
+            "s.105": null,
+            "s.142": null
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 3,
+          "found_at_10": 3,
+          "found_at_20": 3,
+          "top5": [
+            "s.39",
+            "s.106",
+            "r.195",
+            "r.183",
+            "s.139"
+          ]
+        }
+      },
+      {
+        "id": "MQ03",
+        "area": "arrest_custody",
+        "gold": [
+          "s.101",
+          "s.102",
+          "s.103",
+          "r.27"
+        ],
+        "median_ms": 10.86,
+        "unfiltered_first_gold_passage_rank": 218,
+        "passages_type_filter": {
+          "ranks": {
+            "s.101": 68,
+            "s.102": null,
+            "s.103": null,
+            "r.27": 12
+          },
+          "first_gold_rank": 12,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 1,
+          "top5": [
+            "r.79",
+            "r.30",
+            "r.122",
+            "r.123",
+            "r.56"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.101": null,
+            "s.102": null,
+            "s.103": null,
+            "r.27": 39
+          },
+          "first_gold_rank": 39,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "r.79",
+            "other:act-bnss-2023#s55",
+            "other:act-bnss-2023#s238",
+            "r.57",
+            "other:act-bnss-2023#s269"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.101": null,
+            "s.102": null,
+            "s.103": null,
+            "r.27": 6
+          },
+          "first_gold_rank": 6,
+          "found_at_5": 0,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.79",
+            "r.57",
+            "s.42",
+            "r.58",
+            "r.41"
+          ]
+        }
+      },
+      {
+        "id": "MQ04",
+        "area": "summary_powers",
+        "gold": [
+          "s.41",
+          "s.84",
+          "s.85",
+          "r.26",
+          "s.87",
+          "s.88"
+        ],
+        "median_ms": 6.35,
+        "unfiltered_first_gold_passage_rank": 1,
+        "passages_type_filter": {
+          "ranks": {
+            "s.41": null,
+            "s.84": 20,
+            "s.85": 21,
+            "r.26": 1,
+            "s.87": null,
+            "s.88": null
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 2,
+          "top5": [
+            "r.26",
+            "s.45",
+            "s.46",
+            "s.120",
+            "s.119"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.41": null,
+            "s.84": null,
+            "s.85": null,
+            "r.26": 1,
+            "s.87": null,
+            "s.88": null
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.26",
+            "r.32",
+            "r.28",
+            "other:act-air-force-1950#s138",
+            "s.139"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.41": null,
+            "s.84": null,
+            "s.85": null,
+            "r.26": 1,
+            "s.87": null,
+            "s.88": null
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.26",
+            "r.32",
+            "r.28",
+            "s.139",
+            "r.170"
+          ]
+        }
+      },
+      {
+        "id": "MQ05",
+        "area": "hearing_summary_of_evidence",
+        "gold": [
+          "r.23",
+          "r.24",
+          "r.22"
+        ],
+        "median_ms": 21.24,
+        "unfiltered_first_gold_passage_rank": 1,
+        "passages_type_filter": {
+          "ranks": {
+            "r.23": 1,
+            "r.24": 12,
+            "r.22": 11
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 3,
+          "top5": [
+            "r.23",
+            "r.54",
+            "r.37",
+            "r.116",
+            "r.26"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "r.23": 1,
+            "r.24": 17,
+            "r.22": 24
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 2,
+          "top5": [
+            "r.23",
+            "r.54",
+            "r.26",
+            "r.141",
+            "other:act-bnss-2023#s183"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "r.23": 1,
+            "r.24": 12,
+            "r.22": 17
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 3,
+          "top5": [
+            "r.23",
+            "r.54",
+            "r.26",
+            "r.141",
+            "r.64"
+          ]
+        }
+      },
+      {
+        "id": "MQ06",
+        "area": "court_of_inquiry",
+        "gold": [
+          "s.89",
+          "r.186",
+          "s.54",
+          "s.106"
+        ],
+        "median_ms": 3.28,
+        "unfiltered_first_gold_passage_rank": 1,
+        "passages_type_filter": {
+          "ranks": {
+            "s.89": 4,
+            "r.186": 2,
+            "s.54": null,
+            "s.106": null
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 2,
+          "found_at_10": 2,
+          "found_at_20": 2,
+          "top5": [
+            "r.185",
+            "r.186",
+            "s.88",
+            "s.89",
+            "r.184"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.89": 4,
+            "r.186": 1,
+            "s.54": null,
+            "s.106": null
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 2,
+          "found_at_10": 2,
+          "found_at_20": 2,
+          "top5": [
+            "r.186",
+            "r.185",
+            "other:act-air-force-1950#s90",
+            "s.89",
+            "other:act-army-af-disposal-private-property-1950#s14"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.89": 3,
+            "r.186": 1,
+            "s.54": null,
+            "s.106": null
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 2,
+          "found_at_10": 2,
+          "found_at_20": 2,
+          "top5": [
+            "r.186",
+            "r.185",
+            "s.89",
+            "s.174",
+            "s.169A"
+          ]
+        }
+      },
+      {
+        "id": "MQ07",
+        "area": "limitation_jurisdiction",
+        "gold": [
+          "s.69",
+          "s.70",
+          "s.125",
+          "s.126",
+          "s.104",
+          "s.105"
+        ],
+        "median_ms": 11.28,
+        "unfiltered_first_gold_passage_rank": 4,
+        "passages_type_filter": {
+          "ranks": {
+            "s.69": null,
+            "s.70": null,
+            "s.125": null,
+            "s.126": null,
+            "s.104": 1,
+            "s.105": 2
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 2,
+          "found_at_10": 2,
+          "found_at_20": 2,
+          "top5": [
+            "s.104",
+            "s.105",
+            "r.30",
+            "r.185",
+            "r.186"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.69": null,
+            "s.70": null,
+            "s.125": null,
+            "s.126": null,
+            "s.104": 1,
+            "s.105": 5
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 2,
+          "found_at_10": 2,
+          "found_at_20": 2,
+          "top5": [
+            "s.104",
+            "other:act-air-force-1950#s105",
+            "other:act-bnss-2023#s148",
+            "other:act-navy-1957#s83",
+            "s.105"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.69": null,
+            "s.70": null,
+            "s.125": null,
+            "s.126": null,
+            "s.104": 1,
+            "s.105": 2
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 2,
+          "found_at_10": 2,
+          "found_at_20": 2,
+          "top5": [
+            "s.104",
+            "s.105",
+            "r.30",
+            "r.22",
+            "r.39"
+          ]
+        }
+      },
+      {
+        "id": "MQ08",
+        "area": "summary_powers",
+        "gold": [
+          "s.75",
+          "s.76",
+          "s.77",
+          "s.80",
+          "r.172"
+        ],
+        "median_ms": 33.98,
+        "unfiltered_first_gold_passage_rank": 12,
+        "passages_type_filter": {
+          "ranks": {
+            "s.75": 8,
+            "s.76": 9,
+            "s.77": 10,
+            "s.80": 19,
+            "r.172": null
+          },
+          "first_gold_rank": 8,
+          "found_at_5": 0,
+          "found_at_10": 3,
+          "found_at_20": 4,
+          "top5": [
+            "r.192",
+            "r.193",
+            "r.27",
+            "r.124",
+            "s.87"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.75": null,
+            "s.76": null,
+            "s.77": null,
+            "s.80": 13,
+            "r.172": null
+          },
+          "first_gold_rank": 13,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 1,
+          "top5": [
+            "other:act-air-force-1950#s77",
+            "other:act-air-force-1950#s82",
+            "r.204",
+            "r.192",
+            "r.124"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.75": null,
+            "s.76": null,
+            "s.77": null,
+            "s.80": 7,
+            "r.172": null
+          },
+          "first_gold_rank": 7,
+          "found_at_5": 0,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.204",
+            "r.192",
+            "r.124",
+            "s.112",
+            "r.27"
+          ]
+        }
+      },
+      {
+        "id": "MQ09",
+        "area": "summary_court_martial",
+        "gold": [
+          "s.40",
+          "s.116",
+          "s.120",
+          "r.22",
+          "r.106",
+          "r.130"
+        ],
+        "median_ms": 17.99,
+        "unfiltered_first_gold_passage_rank": 3,
+        "passages_type_filter": {
+          "ranks": {
+            "s.40": null,
+            "s.116": 10,
+            "s.120": 1,
+            "r.22": 11,
+            "r.106": 35,
+            "r.130": 54
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 2,
+          "found_at_20": 3,
+          "top5": [
+            "s.120",
+            "r.39",
+            "r.200",
+            "r.201",
+            "s.161"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.40": null,
+            "s.116": 12,
+            "s.120": 6,
+            "r.22": 15,
+            "r.106": 28,
+            "r.130": 36
+          },
+          "first_gold_rank": 6,
+          "found_at_5": 0,
+          "found_at_10": 1,
+          "found_at_20": 3,
+          "top5": [
+            "r.39",
+            "r.201",
+            "s.112",
+            "other:act-navy-1957#s97",
+            "other:act-air-force-1950#s113"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.40": null,
+            "s.116": 10,
+            "s.120": 4,
+            "r.22": 13,
+            "r.106": 23,
+            "r.130": 30
+          },
+          "first_gold_rank": 4,
+          "found_at_5": 1,
+          "found_at_10": 2,
+          "found_at_20": 3,
+          "top5": [
+            "r.39",
+            "r.201",
+            "s.112",
+            "s.120",
+            "s.161"
+          ]
+        }
+      },
+      {
+        "id": "MQ10",
+        "area": "court_of_inquiry",
+        "gold": [
+          "r.177",
+          "r.179",
+          "r.180",
+          "r.182",
+          "r.184"
+        ],
+        "median_ms": 33.05,
+        "unfiltered_first_gold_passage_rank": 158,
+        "passages_type_filter": {
+          "ranks": {
+            "r.177": 18,
+            "r.179": 17,
+            "r.180": 3,
+            "r.182": 2,
+            "r.184": 9
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 2,
+          "found_at_10": 3,
+          "found_at_20": 5,
+          "top5": [
+            "r.181",
+            "r.182",
+            "r.180",
+            "r.40",
+            "r.41"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "r.177": null,
+            "r.179": null,
+            "r.180": 19,
+            "r.182": 26,
+            "r.184": 2
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 2,
+          "top5": [
+            "other:act-bnss-2023#s166",
+            "r.184",
+            "other:act-ipc-1860#s304A",
+            "other:act-bnss-2023#s156",
+            "other:act-bns-2023#s101"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "r.177": null,
+            "r.179": null,
+            "r.180": 3,
+            "r.182": 4,
+            "r.184": 1
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 3,
+          "found_at_10": 3,
+          "found_at_20": 3,
+          "top5": [
+            "r.184",
+            "r.77",
+            "r.180",
+            "r.182",
+            "r.90"
+          ]
+        }
+      },
+      {
+        "id": "MQ11",
+        "area": "administrative_discharge",
+        "gold": [
+          "r.13",
+          "r.17",
+          "s.20",
+          "s.22",
+          "s.23"
+        ],
+        "median_ms": 21.35,
+        "unfiltered_first_gold_passage_rank": 252,
+        "passages_type_filter": {
+          "ranks": {
+            "r.13": 1,
+            "r.17": 29,
+            "s.20": 37,
+            "s.22": null,
+            "s.23": 7
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 2,
+          "found_at_20": 2,
+          "top5": [
+            "r.13",
+            "s.35",
+            "r.14",
+            "r.22",
+            "r.23"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "r.13": 3,
+            "r.17": 20,
+            "s.20": null,
+            "s.22": null,
+            "s.23": 18
+          },
+          "first_gold_rank": 3,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 3,
+          "top5": [
+            "other:regs-regulations-for-the-navy-part-iii#reg47",
+            "other:act-bnss-2023#s521",
+            "r.13",
+            "other:regs-regulations-for-the-navy-part-iii#reg73",
+            "other:regs-the-navy-pension-regulations-1964#reg227"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "r.13": 1,
+            "r.17": 4,
+            "s.20": null,
+            "s.22": null,
+            "s.23": 2
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 3,
+          "found_at_10": 3,
+          "found_at_20": 3,
+          "top5": [
+            "r.13",
+            "s.23",
+            "r.14",
+            "r.17",
+            "r.64"
+          ]
+        }
+      },
+      {
+        "id": "MQ12",
+        "area": "limitation_jurisdiction",
+        "gold": [
+          "s.122",
+          "s.123"
+        ],
+        "median_ms": 25.33,
+        "unfiltered_first_gold_passage_rank": null,
+        "passages_type_filter": {
+          "ranks": {
+            "s.122": 30,
+            "s.123": 44
+          },
+          "first_gold_rank": 30,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "s.119",
+            "s.120",
+            "s.42",
+            "s.43",
+            "r.35"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.122": 40,
+            "s.123": null
+          },
+          "first_gold_rank": 40,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "other:act-navy-1957#s93",
+            "other:act-bns-2023#s8",
+            "s.120",
+            "other:act-ipc-1860#s69",
+            "r.27"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.122": 11,
+            "s.123": null
+          },
+          "first_gold_rank": 11,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 1,
+          "top5": [
+            "s.120",
+            "r.27",
+            "r.89",
+            "r.30",
+            "r.22"
+          ]
+        }
+      },
+      {
+        "id": "MQ13",
+        "area": "summary_powers",
+        "gold": [
+          "s.48",
+          "s.80",
+          "s.81",
+          "r.22"
+        ],
+        "median_ms": 17.9,
+        "unfiltered_first_gold_passage_rank": 52,
+        "passages_type_filter": {
+          "ranks": {
+            "s.48": 6,
+            "s.80": 30,
+            "s.81": null,
+            "r.22": 65
+          },
+          "first_gold_rank": 6,
+          "found_at_5": 0,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.200",
+            "r.201",
+            "s.27",
+            "s.28",
+            "r.13"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.48": null,
+            "s.80": 15,
+            "s.81": null,
+            "r.22": null
+          },
+          "first_gold_rank": 15,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 1,
+          "top5": [
+            "other:regs-regulations-for-the-navy-part-iii#reg76",
+            "other:act-navy-1957#s87",
+            "r.200",
+            "other:act-bns-2023#s17",
+            "r.56"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.48": null,
+            "s.80": 7,
+            "s.81": null,
+            "r.22": null
+          },
+          "first_gold_rank": 7,
+          "found_at_5": 0,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.200",
+            "r.56",
+            "r.13",
+            "s.49",
+            "s.34"
+          ]
+        }
+      },
+      {
+        "id": "MQ14",
+        "area": "summary_powers",
+        "gold": [
+          "s.26",
+          "s.47"
+        ],
+        "median_ms": 15.7,
+        "unfiltered_first_gold_passage_rank": null,
+        "passages_type_filter": {
+          "ranks": {
+            "s.26": 25,
+            "s.47": null
+          },
+          "first_gold_rank": 25,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "s.83",
+            "s.84",
+            "r.39",
+            "r.13",
+            "r.46"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.26": null,
+            "s.47": 34
+          },
+          "first_gold_rank": 34,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "other:act-navy-1957#s46",
+            "other:act-air-force-1950#s55",
+            "s.55",
+            "other:act-bnss-2023#s521",
+            "other:act-navy-1957#s171"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.26": null,
+            "s.47": 6
+          },
+          "first_gold_rank": 6,
+          "found_at_5": 0,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "s.55",
+            "r.39",
+            "s.83",
+            "s.84",
+            "s.85"
+          ]
+        }
+      },
+      {
+        "id": "MQ15",
+        "area": "summary_powers",
+        "gold": [
+          "s.91",
+          "s.94",
+          "s.54",
+          "s.25",
+          "r.205"
+        ],
+        "median_ms": 20.15,
+        "unfiltered_first_gold_passage_rank": 4,
+        "passages_type_filter": {
+          "ranks": {
+            "s.91": 1,
+            "s.94": 22,
+            "s.54": null,
+            "s.25": 79,
+            "r.205": 26
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "s.91",
+            "s.90",
+            "r.183",
+            "s.80",
+            "r.56"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.91": 5,
+            "s.94": null,
+            "s.54": null,
+            "s.25": null,
+            "r.205": null
+          },
+          "first_gold_rank": 5,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "other:act-air-force-1950#s91",
+            "s.90",
+            "other:act-bnss-2023#s145",
+            "other:act-air-force-1950#s92",
+            "s.91"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.91": 2,
+            "s.94": null,
+            "s.54": null,
+            "s.25": null,
+            "r.205": null
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "s.90",
+            "s.91",
+            "r.183",
+            "r.137",
+            "r.148"
+          ]
+        }
+      },
+      {
+        "id": "MQ16",
+        "area": "summary_court_martial",
+        "gold": [
+          "r.129"
+        ],
+        "median_ms": 15.37,
+        "unfiltered_first_gold_passage_rank": 1,
+        "passages_type_filter": {
+          "ranks": {
+            "r.129": 3
+          },
+          "first_gold_rank": 3,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.127",
+            "r.128",
+            "r.129",
+            "r.164",
+            "s.117"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "r.129": 10
+          },
+          "first_gold_rank": 10,
+          "found_at_5": 0,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.96",
+            "r.135",
+            "other:act-air-force-1950#s129",
+            "s.130",
+            "r.164"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "r.129": 9
+          },
+          "first_gold_rank": 9,
+          "found_at_5": 0,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.96",
+            "r.135",
+            "s.130",
+            "r.164",
+            "r.37"
+          ]
+        }
+      },
+      {
+        "id": "MQ17",
+        "area": "summary_court_martial",
+        "gold": [
+          "s.116",
+          "r.109"
+        ],
+        "median_ms": 18.46,
+        "unfiltered_first_gold_passage_rank": 5,
+        "passages_type_filter": {
+          "ranks": {
+            "s.116": 3,
+            "r.109": 15
+          },
+          "first_gold_rank": 3,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 2,
+          "top5": [
+            "s.114",
+            "s.115",
+            "s.116",
+            "r.107",
+            "r.22"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.116": 12,
+            "r.109": null
+          },
+          "first_gold_rank": 12,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 1,
+          "top5": [
+            "other:act-navy-1957#s97",
+            "r.107",
+            "r.80A",
+            "r.143",
+            "r.24"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.116": 9,
+            "r.109": null
+          },
+          "first_gold_rank": 9,
+          "found_at_5": 0,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.107",
+            "r.80A",
+            "r.143",
+            "r.24",
+            "r.23"
+          ]
+        }
+      },
+      {
+        "id": "MQ18",
+        "area": "summary_court_martial",
+        "gold": [
+          "r.115",
+          "r.116"
+        ],
+        "median_ms": 30.84,
+        "unfiltered_first_gold_passage_rank": 456,
+        "passages_type_filter": {
+          "ranks": {
+            "r.115": 47,
+            "r.116": 87
+          },
+          "first_gold_rank": 47,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "s.139",
+            "s.132",
+            "s.133",
+            "s.138",
+            "s.59"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "r.115": 22,
+            "r.116": 38
+          },
+          "first_gold_rank": 22,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "s.108",
+            "other:act-air-force-1950#s109",
+            "r.37",
+            "other:act-air-force-1950#s59",
+            "s.59"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "r.115": 12,
+            "r.116": 23
+          },
+          "first_gold_rank": 12,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 1,
+          "top5": [
+            "s.108",
+            "r.37",
+            "s.59",
+            "s.139",
+            "r.26"
+          ]
+        }
+      },
+      {
+        "id": "MQ19",
+        "area": "summary_court_martial",
+        "gold": [
+          "s.120",
+          "s.161",
+          "s.162",
+          "r.133"
+        ],
+        "median_ms": 13.89,
+        "unfiltered_first_gold_passage_rank": 1,
+        "passages_type_filter": {
+          "ranks": {
+            "s.120": 7,
+            "s.161": 1,
+            "s.162": 2,
+            "r.133": 9
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 2,
+          "found_at_10": 4,
+          "found_at_20": 4,
+          "top5": [
+            "s.161",
+            "s.162",
+            "s.132",
+            "s.133",
+            "r.145"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.120": 5,
+            "s.161": 30,
+            "s.162": 1,
+            "r.133": null
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 2,
+          "found_at_10": 2,
+          "found_at_20": 2,
+          "top5": [
+            "s.162",
+            "other:act-air-force-1950#s159",
+            "s.160",
+            "r.37",
+            "s.120"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.120": 4,
+            "s.161": 26,
+            "s.162": 1,
+            "r.133": null
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 2,
+          "found_at_10": 2,
+          "found_at_20": 2,
+          "top5": [
+            "s.162",
+            "s.160",
+            "r.37",
+            "s.120",
+            "s.118"
+          ]
+        }
+      },
+      {
+        "id": "MQ20",
+        "area": "summary_court_martial",
+        "gold": [
+          "s.164",
+          "s.162",
+          "s.163"
+        ],
+        "median_ms": 11.98,
+        "unfiltered_first_gold_passage_rank": 1,
+        "passages_type_filter": {
+          "ranks": {
+            "s.164": 26,
+            "s.162": 2,
+            "s.163": 57
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "s.161",
+            "s.162",
+            "r.131",
+            "r.132",
+            "s.182"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.164": null,
+            "s.162": 7,
+            "s.163": null
+          },
+          "first_gold_rank": 7,
+          "found_at_5": 0,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "s.108",
+            "other:act-air-force-1950#s156",
+            "s.157",
+            "other:act-air-force-1950#s162",
+            "s.165"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.164": null,
+            "s.162": 5,
+            "s.163": null
+          },
+          "first_gold_rank": 5,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "s.108",
+            "s.157",
+            "s.165",
+            "s.161",
+            "s.162"
+          ]
+        }
+      },
+      {
+        "id": "MQ21",
+        "area": "court_of_inquiry",
+        "gold": [
+          "r.181",
+          "r.182"
+        ],
+        "median_ms": 27.83,
+        "unfiltered_first_gold_passage_rank": 1,
+        "passages_type_filter": {
+          "ranks": {
+            "r.181": 1,
+            "r.182": 2
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 2,
+          "found_at_10": 2,
+          "found_at_20": 2,
+          "top5": [
+            "r.181",
+            "r.182",
+            "s.131",
+            "r.58",
+            "r.21"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "r.181": 21,
+            "r.182": 4
+          },
+          "first_gold_rank": 4,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "other:act-air-force-1950#s130",
+            "s.131",
+            "other:act-bnss-2023#s353",
+            "r.182",
+            "other:act-bnss-2023#s351"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "r.181": 10,
+            "r.182": 2
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 1,
+          "found_at_10": 2,
+          "found_at_20": 2,
+          "top5": [
+            "s.131",
+            "r.182",
+            "r.39",
+            "r.58",
+            "r.23"
+          ]
+        }
+      },
+      {
+        "id": "MQ22",
+        "area": "court_of_inquiry",
+        "gold": [
+          "r.177",
+          "r.178"
+        ],
+        "median_ms": 34.91,
+        "unfiltered_first_gold_passage_rank": 2,
+        "passages_type_filter": {
+          "ranks": {
+            "r.177": 1,
+            "r.178": 2
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 2,
+          "found_at_10": 2,
+          "found_at_20": 2,
+          "top5": [
+            "r.177",
+            "r.178",
+            "r.151",
+            "r.152",
+            "r.153"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "r.177": 11,
+            "r.178": 1
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 2,
+          "top5": [
+            "r.178",
+            "other:regs-regulations-for-the-navy-part-ii#reg16",
+            "other:act-navy-1957#s97",
+            "r.151",
+            "r.89"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "r.177": 9,
+            "r.178": 1
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 2,
+          "found_at_20": 2,
+          "top5": [
+            "r.178",
+            "r.151",
+            "r.89",
+            "r.80A",
+            "r.39"
+          ]
+        }
+      },
+      {
+        "id": "MQ23",
+        "area": "limitation_jurisdiction",
+        "gold": [
+          "s.105",
+          "s.38",
+          "s.122",
+          "s.106"
+        ],
+        "median_ms": 12.98,
+        "unfiltered_first_gold_passage_rank": null,
+        "passages_type_filter": {
+          "ranks": {
+            "s.105": 39,
+            "s.38": 28,
+            "s.122": null,
+            "s.106": 58
+          },
+          "first_gold_rank": 28,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "s.54",
+            "r.187",
+            "s.55",
+            "r.16A",
+            "r.111"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.105": null,
+            "s.38": null,
+            "s.122": null,
+            "s.106": null
+          },
+          "first_gold_rank": null,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "other:act-bsa-2023#s119",
+            "other:act-ipc-1860#s498",
+            "other:act-bns-2023#s84",
+            "other:act-bns-2023#s212",
+            "other:act-ipc-1860#s177"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.105": null,
+            "s.38": null,
+            "s.122": null,
+            "s.106": null
+          },
+          "first_gold_rank": null,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "s.54",
+            "r.43",
+            "r.28"
+          ]
+        }
+      },
+      {
+        "id": "MQ24",
+        "area": "arrest_custody",
+        "gold": [
+          "s.103",
+          "r.27",
+          "s.102"
+        ],
+        "median_ms": 16.66,
+        "unfiltered_first_gold_passage_rank": 6,
+        "passages_type_filter": {
+          "ranks": {
+            "s.103": null,
+            "r.27": 1,
+            "s.102": null
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.27",
+            "r.89",
+            "r.54",
+            "r.37",
+            "r.77"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.103": null,
+            "r.27": 1,
+            "s.102": null
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.27",
+            "r.44",
+            "other:act-bnss-2023#s481",
+            "r.78",
+            "r.37"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.103": null,
+            "r.27": 1,
+            "s.102": null
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.27",
+            "r.44",
+            "r.78",
+            "r.37",
+            "r.54"
+          ]
+        }
+      },
+      {
+        "id": "MQ25",
+        "area": "arrest_custody",
+        "gold": [
+          "s.101"
+        ],
+        "median_ms": 18.65,
+        "unfiltered_first_gold_passage_rank": null,
+        "passages_type_filter": {
+          "ranks": {
+            "s.101": 59
+          },
+          "first_gold_rank": 59,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "r.13",
+            "s.3",
+            "r.107",
+            "r.142",
+            "s.83"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.101": null
+          },
+          "first_gold_rank": null,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "other:regs-regulations-for-the-navy-part-iii#reg20",
+            "other:regs-regulations-for-the-navy-part-i#reg38",
+            "other:regs-regulations-for-the-navy-part-iii#reg76",
+            "other:regs-regulations-for-the-navy-part-iii#reg25",
+            "other:act-navy-1957#s3"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.101": null
+          },
+          "first_gold_rank": null,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "r.142",
+            "s.3",
+            "r.26",
+            "r.107",
+            "s.83"
+          ]
+        }
+      },
+      {
+        "id": "MQ26",
+        "area": "arrest_custody",
+        "gold": [
+          "s.49",
+          "s.51"
+        ],
+        "median_ms": 11.9,
+        "unfiltered_first_gold_passage_rank": 96,
+        "passages_type_filter": {
+          "ranks": {
+            "s.49": 10,
+            "s.51": 96
+          },
+          "first_gold_rank": 10,
+          "found_at_5": 0,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "s.34",
+            "s.35",
+            "s.36",
+            "s.177",
+            "s.178"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.49": 13,
+            "s.51": null
+          },
+          "first_gold_rank": 13,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 1,
+          "top5": [
+            "s.34",
+            "other:act-air-force-1950#s34",
+            "s.36",
+            "other:act-air-force-1950#s36",
+            "other:act-navy-1957#s166"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.49": 3,
+            "s.51": null
+          },
+          "first_gold_rank": 3,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "s.34",
+            "s.36",
+            "s.49",
+            "s.96",
+            "s.177"
+          ]
+        }
+      },
+      {
+        "id": "MQ27",
+        "area": "hearing_summary_of_evidence",
+        "gold": [
+          "r.22"
+        ],
+        "median_ms": 13.32,
+        "unfiltered_first_gold_passage_rank": 17,
+        "passages_type_filter": {
+          "ranks": {
+            "r.22": 2
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.21",
+            "r.22",
+            "r.179",
+            "r.33",
+            "r.56"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "r.22": 16
+          },
+          "first_gold_rank": 16,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 1,
+          "top5": [
+            "other:act-bnss-2023#s482",
+            "other:act-bsa-2023#s55",
+            "r.33",
+            "other:act-navy-1957#s134",
+            "other:act-bsa-2023#s152"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "r.22": 7
+          },
+          "first_gold_rank": 7,
+          "found_at_5": 0,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.33",
+            "r.26",
+            "r.150",
+            "s.135",
+            "r.97"
+          ]
+        }
+      },
+      {
+        "id": "MQ28",
+        "area": "hearing_summary_of_evidence",
+        "gold": [
+          "r.24",
+          "r.23",
+          "r.22"
+        ],
+        "median_ms": 24.26,
+        "unfiltered_first_gold_passage_rank": 6,
+        "passages_type_filter": {
+          "ranks": {
+            "r.24": 48,
+            "r.23": 1,
+            "r.22": 10
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 2,
+          "found_at_20": 2,
+          "top5": [
+            "r.23",
+            "r.33",
+            "r.58",
+            "r.26",
+            "r.183"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "r.24": 27,
+            "r.23": 1,
+            "r.22": null
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.23",
+            "r.26",
+            "r.33",
+            "other:act-bnss-2023#s266",
+            "r.141"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "r.24": 13,
+            "r.23": 1,
+            "r.22": null
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 2,
+          "top5": [
+            "r.23",
+            "r.26",
+            "r.33",
+            "r.141",
+            "r.143"
+          ]
+        }
+      },
+      {
+        "id": "MQ29",
+        "area": "hearing_summary_of_evidence",
+        "gold": [
+          "r.28",
+          "r.29",
+          "r.30",
+          "r.31"
+        ],
+        "median_ms": 16.34,
+        "unfiltered_first_gold_passage_rank": 6,
+        "passages_type_filter": {
+          "ranks": {
+            "r.28": 1,
+            "r.29": 88,
+            "r.30": 12,
+            "r.31": 78
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 2,
+          "top5": [
+            "r.28",
+            "s.56",
+            "s.141",
+            "s.142",
+            "r.137"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "r.28": 7,
+            "r.29": null,
+            "r.30": null,
+            "r.31": 27
+          },
+          "first_gold_rank": 7,
+          "found_at_5": 0,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "other:act-bns-2023#s308",
+            "other:act-ipc-1860#s383",
+            "other:act-air-force-1950#s140",
+            "s.141",
+            "other:act-ipc-1860#s464"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "r.28": 2,
+            "r.29": null,
+            "r.30": null,
+            "r.31": 7
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 1,
+          "found_at_10": 2,
+          "found_at_20": 2,
+          "top5": [
+            "s.141",
+            "r.28",
+            "s.14",
+            "s.56",
+            "r.92"
+          ]
+        }
+      },
+      {
+        "id": "MQ30",
+        "area": "administrative_discharge",
+        "gold": [
+          "s.20",
+          "r.17"
+        ],
+        "median_ms": 30.22,
+        "unfiltered_first_gold_passage_rank": 21,
+        "passages_type_filter": {
+          "ranks": {
+            "s.20": null,
+            "r.17": 3
+          },
+          "first_gold_rank": 3,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.14",
+            "s.91",
+            "r.17",
+            "r.16C",
+            "s.123"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.20": null,
+            "r.17": 1
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.17",
+            "r.14",
+            "other:act-bnss-2023#s457",
+            "r.22",
+            "other:act-air-force-1950#s143"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.20": null,
+            "r.17": 1
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.17",
+            "r.14",
+            "r.22",
+            "s.179",
+            "s.90"
+          ]
+        }
+      },
+      {
+        "id": "MQ31",
+        "area": "administrative_discharge",
+        "gold": [
+          "s.43",
+          "s.44"
+        ],
+        "median_ms": 9.49,
+        "unfiltered_first_gold_passage_rank": null,
+        "passages_type_filter": {
+          "ranks": {
+            "s.43": null,
+            "s.44": null
+          },
+          "first_gold_rank": null,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "r.7",
+            "r.187",
+            "r.13",
+            "r.18",
+            "r.14"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.43": null,
+            "s.44": null
+          },
+          "first_gold_rank": null,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "r.7",
+            "other:act-bns-2023#s17",
+            "other:act-bsa-2023#s8",
+            "other:act-ipc-1860#s35",
+            "other:act-ipc-1860#s79"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.43": null,
+            "s.44": null
+          },
+          "first_gold_rank": null,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "r.7",
+            "r.187",
+            "r.10",
+            "r.13",
+            "s.190"
+          ]
+        }
+      },
+      {
+        "id": "MQ32",
+        "area": "administrative_discharge",
+        "gold": [
+          "s.23",
+          "r.12",
+          "r.11"
+        ],
+        "median_ms": 43.07,
+        "unfiltered_first_gold_passage_rank": null,
+        "passages_type_filter": {
+          "ranks": {
+            "s.23": 88,
+            "r.12": null,
+            "r.11": null
+          },
+          "first_gold_rank": 88,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "r.33",
+            "r.79",
+            "r.14",
+            "r.145",
+            "r.48"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.23": null,
+            "r.12": null,
+            "r.11": null
+          },
+          "first_gold_rank": null,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "other:act-air-force-1950#s17",
+            "other:act-bns-2023#s294",
+            "other:act-ipc-1860#s292",
+            "other:act-bsa-2023#s152",
+            "other:regs-the-navy-pension-regulations-1964#reg227"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.23": null,
+            "r.12": null,
+            "r.11": null
+          },
+          "first_gold_rank": null,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "s.17",
+            "r.111",
+            "r.56",
+            "r.151",
+            "r.13"
+          ]
+        }
+      },
+      {
+        "id": "MQ33",
+        "area": "limitation_jurisdiction",
+        "gold": [
+          "s.123",
+          "s.122"
+        ],
+        "median_ms": 18.31,
+        "unfiltered_first_gold_passage_rank": null,
+        "passages_type_filter": {
+          "ranks": {
+            "s.123": 20,
+            "s.122": 46
+          },
+          "first_gold_rank": 20,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 1,
+          "top5": [
+            "r.27",
+            "r.109",
+            "s.1",
+            "s.2",
+            "r.9"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.123": 43,
+            "s.122": 16
+          },
+          "first_gold_rank": 16,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 1,
+          "top5": [
+            "other:act-bsa-2023#s119",
+            "other:act-navy-1957#s93",
+            "other:act-ipc-1860#s69",
+            "other:act-bns-2023#s8",
+            "other:act-air-force-1950#s122"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.123": 10,
+            "s.122": 2
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 1,
+          "found_at_10": 2,
+          "found_at_20": 2,
+          "top5": [
+            "r.179",
+            "s.122",
+            "r.53",
+            "r.45",
+            "r.188"
+          ]
+        }
+      },
+      {
+        "id": "MQ34",
+        "area": "limitation_jurisdiction",
+        "gold": [
+          "s.121",
+          "r.53"
+        ],
+        "median_ms": 21.77,
+        "unfiltered_first_gold_passage_rank": null,
+        "passages_type_filter": {
+          "ranks": {
+            "s.121": null,
+            "r.53": null
+          },
+          "first_gold_rank": null,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "s.7",
+            "s.8",
+            "s.6",
+            "s.123",
+            "s.124"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.121": null,
+            "r.53": null
+          },
+          "first_gold_rank": null,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "other:act-bnss-2023#s521",
+            "other:act-bns-2023#s14",
+            "other:act-ipc-1860#s76",
+            "other:act-bns-2023#s166",
+            "other:act-ipc-1860#s131"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.121": null,
+            "r.53": null
+          },
+          "first_gold_rank": null,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "s.182",
+            "s.102",
+            "s.41",
+            "r.199",
+            "r.33"
+          ]
+        }
+      },
+      {
+        "id": "MQ35",
+        "area": "limitation_jurisdiction",
+        "gold": [
+          "s.70",
+          "s.69",
+          "s.125"
+        ],
+        "median_ms": 5.61,
+        "unfiltered_first_gold_passage_rank": 140,
+        "passages_type_filter": {
+          "ranks": {
+            "s.70": 14,
+            "s.69": 13,
+            "s.125": 20
+          },
+          "first_gold_rank": 13,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 3,
+          "top5": [
+            "s.117",
+            "s.118",
+            "r.109",
+            "r.110",
+            "r.45"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.70": 14,
+            "s.69": null,
+            "s.125": 45
+          },
+          "first_gold_rank": 14,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 1,
+          "top5": [
+            "r.24",
+            "r.150",
+            "r.110",
+            "r.137",
+            "r.22"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.70": 12,
+            "s.69": null,
+            "s.125": 28
+          },
+          "first_gold_rank": 12,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 1,
+          "top5": [
+            "r.24",
+            "r.150",
+            "r.110",
+            "r.137",
+            "r.22"
+          ]
+        }
+      },
+      {
+        "id": "MQ36",
+        "area": "limitation_jurisdiction",
+        "gold": [
+          "s.125",
+          "s.126"
+        ],
+        "median_ms": 33.3,
+        "unfiltered_first_gold_passage_rank": null,
+        "passages_type_filter": {
+          "ranks": {
+            "s.125": 82,
+            "s.126": 97
+          },
+          "first_gold_rank": 82,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "s.104",
+            "s.105",
+            "s.88",
+            "s.89",
+            "r.200"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.125": null,
+            "s.126": null
+          },
+          "first_gold_rank": null,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "other:act-bnss-2023#s521",
+            "other:act-air-force-1950#s90",
+            "s.89",
+            "other:act-air-force-1950#s106",
+            "other:act-air-force-1950#s141"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.125": null,
+            "s.126": null
+          },
+          "first_gold_rank": null,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "s.89",
+            "s.135",
+            "s.104",
+            "r.170B",
+            "r.81"
+          ]
+        }
+      }
+    ]
+  },
+  "lookups": {
+    "note": "Derived deterministically from the development files: citations recorded in the metadata of the name-query targets; one provision query per distinct gold element.",
+    "summary": {
+      "citation_queries": 16,
+      "citation_target_at_rank_1": 16,
+      "provision_queries": 84,
+      "provision_first_passage_contains_target": 76,
+      "provision_first_passage_is_target_only": 15,
+      "provision_record_at_rank_1": 84
+    },
+    "citation_rows": [
+      {
+        "from": "RN01",
+        "query": "2023 INSC 265",
+        "target": "sc-2023-union-of-india-ors-2023insc265",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN01",
+        "query": "[2023] 3 S.C.R. 598",
+        "target": "sc-2023-union-of-india-ors-2023insc265",
+        "rank": 1,
+        "tier_of_first_hit": "identifier"
+      },
+      {
+        "from": "RN02",
+        "query": "2015 INSC 206",
+        "target": "sc-2015-union-of-india-ors-2015insc206",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN02",
+        "query": "[2015] 4 S.C.R. 676",
+        "target": "sc-2015-union-of-india-ors-2015insc206",
+        "rank": 1,
+        "tier_of_first_hit": "identifier"
+      },
+      {
+        "from": "RN03",
+        "query": "2013 INSC 408",
+        "target": "sc-2013-dharamvir-singh-2013insc408",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN03",
+        "query": "[2013] 8 S.C.R. 1119",
+        "target": "sc-2013-dharamvir-singh-2013insc408",
+        "rank": 1,
+        "tier_of_first_hit": "identifier"
+      },
+      {
+        "from": "RN04",
+        "query": "1987 INSC 285",
+        "target": "sc-1987-ranjit-thakur-1987insc285",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN04",
+        "query": "[1988] 1 S.C.R. 512",
+        "target": "sc-1987-ranjit-thakur-1987insc285",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN05",
+        "query": "2016 INSC 495",
+        "target": "sc-2016-union-of-india-ors-2016insc495",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN05",
+        "query": "[2016] 5 S.C.R. 473",
+        "target": "sc-2016-union-of-india-ors-2016insc495",
+        "rank": 1,
+        "tier_of_first_hit": "identifier"
+      },
+      {
+        "from": "RN06",
+        "query": "2015 INSC 797",
+        "target": "sc-2015-veerendra-kumar-dubey-2015insc797",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN06",
+        "query": "[2015] 10 S.C.R. 1013",
+        "target": "sc-2015-veerendra-kumar-dubey-2015insc797",
+        "rank": 1,
+        "tier_of_first_hit": "identifier"
+      },
+      {
+        "from": "RN07",
+        "query": "2020 INSC 198",
+        "target": "sc-2020-the-secretary-ministry-of-defe-2020insc198",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN07",
+        "query": "[2020] 3 S.C.R. 833",
+        "target": "sc-2020-the-secretary-ministry-of-defe-2020insc198",
+        "rank": 1,
+        "tier_of_first_hit": "identifier"
+      },
+      {
+        "from": "RN08",
+        "query": "1996 INSC 425",
+        "target": "sc-1996-union-of-india-and-ors-1996insc425",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN08",
+        "query": "[1996] 3 S.C.R. 785",
+        "target": "sc-1996-union-of-india-and-ors-1996insc425",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      }
+    ],
+    "provision_rows": [
+      {
+        "gold": "r.106",
+        "query": "Army Rules rule 106",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.109",
+        "query": "Army Rules rule 109",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.11",
+        "query": "Army Rules rule 11",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.115",
+        "query": "Army Rules rule 115",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.116",
+        "query": "Army Rules rule 116",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.12",
+        "query": "Army Rules rule 12",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.129",
+        "query": "Army Rules rule 129",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 3,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.13",
+        "query": "Army Rules rule 13",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.130",
+        "query": "Army Rules rule 130",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.133",
+        "query": "Army Rules rule 133",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.17",
+        "query": "Army Rules rule 17",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": false,
+        "passage_attribution_rank": 3,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.172",
+        "query": "Army Rules rule 172",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": false,
+        "passage_attribution_rank": null,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.177",
+        "query": "Army Rules rule 177",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 7,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.178",
+        "query": "Army Rules rule 178",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.179",
+        "query": "Army Rules rule 179",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.180",
+        "query": "Army Rules rule 180",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.181",
+        "query": "Army Rules rule 181",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.182",
+        "query": "Army Rules rule 182",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.183",
+        "query": "Army Rules rule 183",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.184",
+        "query": "Army Rules rule 184",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.186",
+        "query": "Army Rules rule 186",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.195",
+        "query": "Army Rules rule 195",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.205",
+        "query": "Army Rules rule 205",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.22",
+        "query": "Army Rules rule 22",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.23",
+        "query": "Army Rules rule 23",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.24",
+        "query": "Army Rules rule 24",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.26",
+        "query": "Army Rules rule 26",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 3,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.27",
+        "query": "Army Rules rule 27",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.28",
+        "query": "Army Rules rule 28",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.29",
+        "query": "Army Rules rule 29",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.30",
+        "query": "Army Rules rule 30",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.31",
+        "query": "Army Rules rule 31",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.53",
+        "query": "Army Rules rule 53",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": false,
+        "passage_attribution_rank": 3,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.101",
+        "query": "Army Act section 101",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.102",
+        "query": "Army Act section 102",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.103",
+        "query": "Army Act section 103",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.104",
+        "query": "Army Act section 104",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.105",
+        "query": "Army Act section 105",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.106",
+        "query": "Army Act section 106",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.116",
+        "query": "Army Act section 116",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 3,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.120",
+        "query": "Army Act section 120",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.121",
+        "query": "Army Act section 121",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.122",
+        "query": "Army Act section 122",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 3,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.123",
+        "query": "Army Act section 123",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.125",
+        "query": "Army Act section 125",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 3,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.126",
+        "query": "Army Act section 126",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.142",
+        "query": "Army Act section 142",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.161",
+        "query": "Army Act section 161",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.162",
+        "query": "Army Act section 162",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.163",
+        "query": "Army Act section 163",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.164",
+        "query": "Army Act section 164",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.20",
+        "query": "Army Act section 20",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.22",
+        "query": "Army Act section 22",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.23",
+        "query": "Army Act section 23",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.25",
+        "query": "Army Act section 25",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.26",
+        "query": "Army Act section 26",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.38",
+        "query": "Army Act section 38",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.39",
+        "query": "Army Act section 39",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.40",
+        "query": "Army Act section 40",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.41",
+        "query": "Army Act section 41",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.43",
+        "query": "Army Act section 43",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.44",
+        "query": "Army Act section 44",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.47",
+        "query": "Army Act section 47",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.48",
+        "query": "Army Act section 48",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.49",
+        "query": "Army Act section 49",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.51",
+        "query": "Army Act section 51",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.54",
+        "query": "Army Act section 54",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.69",
+        "query": "Army Act section 69",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.70",
+        "query": "Army Act section 70",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.75",
+        "query": "Army Act section 75",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": false,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.76",
+        "query": "Army Act section 76",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": false,
+        "passage_attribution_rank": 3,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.77",
+        "query": "Army Act section 77",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": false,
+        "passage_attribution_rank": 4,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.80",
+        "query": "Army Act section 80",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": false,
+        "passage_attribution_rank": 1,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.81",
+        "query": "Army Act section 81",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.82",
+        "query": "Army Act section 82",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.84",
+        "query": "Army Act section 84",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": false,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.85",
+        "query": "Army Act section 85",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.87",
+        "query": "Army Act section 87",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.88",
+        "query": "Army Act section 88",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.89",
+        "query": "Army Act section 89",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.91",
+        "query": "Army Act section 91",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.92",
+        "query": "Army Act section 92",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.94",
+        "query": "Army Act section 94",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.97",
+        "query": "Army Act section 97",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      }
+    ]
+  },
+  "segmentation": {
+    "act-army-1950": {
+      "units": 196,
+      "omitted_units": 5,
+      "highest_number": 194,
+      "numbers_not_found": [],
+      "units_with_notes": 0
+    },
+    "rules-army-rules-1954": {
+      "units": 215,
+      "omitted_units": 6,
+      "highest_number": 205,
+      "numbers_not_found": [],
+      "units_with_notes": 158
+    }
+  }
+}

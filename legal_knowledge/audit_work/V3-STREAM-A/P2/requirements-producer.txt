@@ -1,0 +1,8 @@
+# V3 Stream A producer tools (route B build_route_b.py, image_ocr.py, d3_successor_checks.py): pinned runtime.
+# Owner decision D-5 (2026-12-08): PyMuPDF is pinned to the version every Stream A producer generation was built with
+# and that the site's PDF image accounting emulates (PyMuPDF 1.26.6 / MuPDF 1.26.11). The repository-wide
+# requirements.txt pins pymupdf 2.1 for the crawler pipeline; producer runs use this file in their own environment.
+# Route B 1.2.0 refuses to run under any other PyMuPDF version and records the runtime in GENERATION.json.
+pymupdf==1.26.6
+jsonschema==4.26.0
+pytest==9.2.0

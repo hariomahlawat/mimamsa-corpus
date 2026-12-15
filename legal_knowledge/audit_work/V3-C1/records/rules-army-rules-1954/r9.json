@@ -1,0 +1,144 @@
+{
+  "schema_version": "0.3.0",
+  "section_id": "rules-army-rules-1954#r9",
+  "parent_doc_id": "rules-army-rules-1954",
+  "unit": "rule",
+  "number": "9",
+  "number_as_printed": "9.",
+  "heading": "Oath or affirmation to be taken on attestation.",
+  "chapter": {
+    "number": "II",
+    "title": "ENROLMENT AND ATTESTATION"
+  },
+  "order": 9,
+  "text": "(1)\nEvery person required to be attested under section 16 shall make and subscribe an\noath or affirmation in one of the following forms or in such other form to the same purport\nas the attesting officer ascertains to be in accordance with the religion of the person to be\nattested, or otherwise binding on his conscience.\n\n[[page 5]]\nForm of Oath\n\nI, ……………………………………… do swear in the name in the name of  GOD that I will\nbear true faith and allegiance to the Constitution of India as by the law established and that\nI will, as in duty bound, honesty and faithfully serve in the regular  Army of the union of India\nand go wherever ordered by land, sea or air, and that I will observe and obey all commands\nof the President of the Union of India and the commands of any officer set over me even to\nthe peril of my life.\n\nForm of Affirmation\n\nI, ………………………………………do solemnly affirm that I will bear true faith and\nallegiance to the Constitution of India as by law established and that I will, as in duty bound,\nhonestly and faithfully serve in the regular Army of the Union of India and go wherever\nordered by land, sea or air, and that I will observe and obey all commands of the President\nof the Union of India and the commands of any officer set over me  even to the peril of my\nlife.\n\n(2)\nThe aforesaid oath or affirmation shall, whenever practicable, be\nadministered by the commanding officer of the person to be attested (or in the presence of\nsuch officer by a person empowered by him in this behalf) in the manner provided in section\n17.  If it is not administered, it may be administered by a magistrate or a recruiting officer or\nan assistant recruiting officer commanding the station.",
+  "record_source": "compilation",
+  "text_normalised": "(1) Every person required to be attested under section 16 shall make and subscribe an oath or affirmation in one of the following forms or in such other form to the same purport as the attesting officer ascertains to be in accordance with the religion of the person to be attested, or otherwise binding on his conscience. Form of Oath I, ……………………………………… do swear in the name in the name of GOD that I will bear true faith and allegiance to the Constitution of India as by the law established and that I will, as in duty bound, honesty and faithfully serve in the regular Army of the union of India and go wherever ordered by land, sea or air, and that I will observe and obey all commands of the President of the Union of India and the commands of any officer set over me even to the peril of my life. Form of Affirmation I, ………………………………………do solemnly affirm that I will bear true faith and allegiance to the Constitution of India as by law established and that I will, as in duty bound, honestly and faithfully serve in the regular Army of the Union of India and go wherever ordered by land, sea or air, and that I will observe and obey all commands of the President of the Union of India and the commands of any officer set over me even to the peril of my life. (2) The aforesaid oath or affirmation shall, whenever practicable, be administered by the commanding officer of the person to be attested (or in the presence of such officer by a person empowered by him in this behalf) in the manner provided in section 17. If it is not administered, it may be administered by a magistrate or a recruiting officer or an assistant recruiting officer commanding the station.",
+  "clauses": [
+    {
+      "address": "r9(1)",
+      "kind": "subrule",
+      "label_as_printed": "(1)",
+      "level": 1,
+      "rel_start": 0,
+      "rel_end": 1281,
+      "source_char_start": 5430,
+      "source_char_end": 6711,
+      "text_normalised": "(1) Every person required to be attested under section 16 shall make and subscribe an oath or affirmation in one of the following forms or in such other form to the same purport as the attesting officer ascertains to be in accordance with the religion of the person to be attested, or otherwise binding on his conscience. Form of Oath I, ……………………………………… do swear in the name in the name of GOD that I will bear true faith and allegiance to the Constitution of India as by the law established and that I will, as in duty bound, honesty and faithfully serve in the regular Army of the union of India and go wherever ordered by land, sea or air, and that I will observe and obey all commands of the President of the Union of India and the commands of any officer set over me even to the peril of my life. Form of Affirmation I, ………………………………………do solemnly affirm that I will bear true faith and allegiance to the Constitution of India as by law established and that I will, as in duty bound, honestly and faithfully serve in the regular Army of the Union of India and go wherever ordered by land, sea or air, and that I will observe and obey all commands of the President of the Union of India and the commands of any officer set over me even to the peril of my life.",
+      "hyphen_joins": 0
+    },
+    {
+      "address": "r9(2)",
+      "kind": "subrule",
+      "label_as_printed": "(2)",
+      "level": 1,
+      "rel_start": 1283,
+      "rel_end": 1689,
+      "source_char_start": 6713,
+      "source_char_end": 7119,
+      "text_normalised": "(2) The aforesaid oath or affirmation shall, whenever practicable, be administered by the commanding officer of the person to be attested (or in the presence of such officer by a person empowered by him in this behalf) in the manner provided in section 17. If it is not administered, it may be administered by a magistrate or a recruiting officer or an assistant recruiting officer commanding the station.",
+      "hyphen_joins": 0
+    }
+  ],
+  "version_interval": {
+    "text_basis": "India Code compilation as held (sha256 48f52219...)",
+    "known_as_of": "2026-11-21",
+    "valid_from": null,
+    "valid_from_basis": "NOT_DETERMINED (amendment chain not resolved, roadmap C6)",
+    "valid_to": null,
+    "valid_to_basis": "OPEN (no later change known to this build)"
+  },
+  "page_start": 4,
+  "page_end": 6,
+  "status": "in_force",
+  "status_note": "State as printed in the held India Code compilation (status read 2026-11-21). Amendment chain to the present not verified (roadmap C6).",
+  "amendment_history": [],
+  "explanatory_notes": [
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "1",
+      "text": "AR 9(2) prescribes the persons, in addition to the commanding officers who\ncan attest enrolled persons.",
+      "page": 5,
+      "caption_printed": true,
+      "source_char_start": 7131,
+      "source_char_end": 7234,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "2",
+      "text": "See AA. ss. 16 and 17 and notes thereto.",
+      "page": 5,
+      "caption_printed": true,
+      "source_char_start": 7239,
+      "source_char_end": 7279,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "3",
+      "text": "The following is a translation into Hindi of the above oath and affirmation:-\n\n     “Shapath Patra”\n\n“Main ………………………………. Parmatma ki Shapath lekar pratigya karta hum\nki main qanundwara nishchit kie hue Bharat ke Vidhan ka sachche man se wafadar\nrahunga, aur main apne kartavya ke anusar Bharat ki Regular Army (Sthayi Sena)\nmen imandari aur sachehe jeaga, mein khushi se jaunga.  Main, Bharat ke\nRashtrapati ki aur us officer ki jo mere upper niyukt kia jae, sab agyaon ki manunga\naur unka palan karunga : chahe is men mujhe apna Jiwan bhi balidan karna pare”.\n\n“Pratigya Patra”\n\n“Main ………………………………..drith pratigya karta hum kih main qanum dwara\nnischit kie hue Bharat ke Vidhan ka sachche man se wafadar rahunaga, aur main\napne kartavya ke anusar Bharat ki regular Army ( (Sthayi Sena) men imandari aur\nsachche man se sewa karunga.  aur kahin mujhe prithi, samundar ya hawa ke raste\nbheja,jaega, main  khusi se jaunga.  Main Bharat ke Rashtrapati ki aur us officer ke jo\nmere upar niyukt  kia jae, sab agyaon ko manunga aur unka palan karunga; chahe is\nmen mujhe apna  jiwan bhi balidan karna pare”.",
+      "page": 6,
+      "caption_printed": true,
+      "source_char_start": 7295,
+      "source_char_end": 8395,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    },
+    {
+      "label": "notes printed in the official publication; not rule text",
+      "number": "4",
+      "text": "In the case of Sikhs/Muslims the oath will be with “Main ………………..  Sri\nGuru Granth Sahib/Pak Khudai Taala” etc.",
+      "page": 6,
+      "caption_printed": true,
+      "source_char_start": 8400,
+      "source_char_end": 8511,
+      "note_class": "explanatory",
+      "note_class_basis": "compilation default: notes printed in the India Code publication; not individually verified"
+    }
+  ],
+  "editorial_notes": [],
+  "appended_material": [],
+  "group_headings": {
+    "section": null,
+    "heading": null
+  },
+  "notes": [],
+  "source_record": {
+    "system": "indiacode",
+    "record_id": "059789cd-ce11-4078-bf8d-5c7a0b99d85a",
+    "handle": "123456789/509254",
+    "listing_raw_path": "data/raw/indiacode/1950/9da416b5fecb3136daf5963b06522786eefc5aa5dd0ace9fa4a167308cfcc39c.json"
+  },
+  "source_provenance": {
+    "source_doc_id": "rules-army-rules-1954",
+    "source_sha256": "48f52219121bf74d070bc832e4573f2f512b239e0a0441ba96b1daca2983a727",
+    "text_sha256": "94b464018d4c36fd62d1713bee6adbf48b4d711e04098125085c1da2904d5976",
+    "text_path": "data/text/rules-army-rules-1954.txt",
+    "source_url": "https://indiacode.gov.in/server/api/core/bitstreams/a7bf1768-b4b2-4729-98de-c1cf0da72b9e/content",
+    "retrieved_at": "2026-11-21T14:23:11+00:00",
+    "text_char_start": 5430,
+    "text_char_end": 7119,
+    "unit_char_start": 5378,
+    "unit_char_end": 8511,
+    "builder": "V3-C1/build_army_rule_records.py",
+    "builder_version": "2"
+  },
+  "field_provenance": {
+    "text": "rule",
+    "heading": "rule",
+    "chapter": "rule",
+    "status": "rule",
+    "amendment_history": "rule",
+    "explanatory_notes": "rule",
+    "editorial_notes": "rule",
+    "appended_material": "rule",
+    "group_headings": "rule",
+    "clauses": "rule",
+    "text_normalised": "rule",
+    "version_interval": "rule",
+    "record_source": "rule"
+  }
+}

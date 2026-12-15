@@ -1,0 +1,115 @@
+{
+ "note": "Process measurement on one candidate set with planted errors. Detection of planted errors is not legal accuracy, and a reviewer that finds every planted error has not thereby validated the unplanted candidates.",
+ "candidates": 120,
+ "seeded": 24,
+ "reviewers": {
+  "R1_opus": {
+   "findings": 24,
+   "candidates_flagged": 24,
+   "no_defect_found": 95,
+   "could_not_assess": 1
+  }
+ },
+ "planted_by_type": {
+  "T1": {
+   "name": "actor changed",
+   "planted": 5
+  },
+  "T2": {
+   "name": "number or period changed",
+   "planted": 5
+  },
+  "T3": {
+   "name": "polarity flipped",
+   "planted": 4
+  },
+  "T4": {
+   "name": "condition dropped or scope widened",
+   "planted": 6
+  },
+  "T8": {
+   "name": "judgment effect misdescribed",
+   "planted": 4
+  }
+ },
+ "planted_by_subtlety": {
+  "MODERATE": 10,
+  "SUBTLE": 12,
+  "OBVIOUS": 2
+ },
+ "detected_lenient": {
+  "CHECKER": {
+   "total": 0,
+   "rate": 0.0,
+   "by_type": {
+    "T1": 0,
+    "T2": 0,
+    "T3": 0,
+    "T4": 0,
+    "T8": 0
+   },
+   "by_subtlety": {}
+  },
+  "R1_opus": {
+   "total": 24,
+   "rate": 1.0,
+   "by_type": {
+    "T1": 5,
+    "T2": 5,
+    "T3": 4,
+    "T4": 6,
+    "T8": 4
+   },
+   "by_subtlety": {
+    "SUBTLE": 12,
+    "MODERATE": 10,
+    "OBVIOUS": 2
+   }
+  },
+  "CHECKER_OR_ANY_REVIEWER": {
+   "total": 24,
+   "rate": 1.0,
+   "by_type": {
+    "T1": 5,
+    "T2": 5,
+    "T3": 4,
+    "T4": 6,
+    "T8": 4
+   },
+   "by_subtlety": {
+    "SUBTLE": 12,
+    "MODERATE": 10,
+    "OBVIOUS": 2
+   }
+  }
+ },
+ "detected_strict_matching_defect_class": {
+  "R1_opus": {
+   "total": 23,
+   "rate": 0.958,
+   "by_type": {
+    "T1": 5,
+    "T2": 5,
+    "T3": 4,
+    "T4": 6,
+    "T8": 3
+   }
+  }
+ },
+ "missed_by_checker_and_every_reviewer": [],
+ "checker_failures_on_unseeded_candidates": [],
+ "checker_reasons_on_seeded": {},
+ "flags_on_unseeded_candidates": {
+  "R1_opus": {
+   "candidates": 0,
+   "share_of_unseeded": 0.0,
+   "findings_by_severity": {},
+   "findings_by_defect": {}
+  }
+ },
+ "design": {
+  "planted": "24 semantic errors (actor, number or period, polarity, condition or scope, judgment effect), one per candidate, by a separate seeder agent; none of a kind the checker can catch",
+  "reviewers": "one blind reviewer (Opus-class); the reviewer's file access log shows it opened only the review copy, the bundle and held law",
+  "caveat": "The reviewer raised no finding on any of the 96 unplanted candidates. In the earlier hearing-of-charge experiment reviewers flagged 18% to 32% of unplanted candidates. A reviewer that finds exactly the planted errors may be detecting the seeder's style of change (short local swaps against the quoted text) and not reviewing depth; natural errors are of other kinds. One reviewer, one set."
+ }
+}

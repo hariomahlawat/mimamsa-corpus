@@ -1,0 +1,65 @@
+{
+ "record_kind": "v3_streamA_p27_reconciliation",
+ "population": 793,
+ "decisions_after": {
+  "BORDERLINE": 446,
+  "RELEVANT": 196,
+  "NOT_RELEVANT": 151
+ },
+ "criteria_after": {
+  "B3": 311,
+  "B4": 135,
+  "N1": 106,
+  "N2": 18,
+  "N3": 8,
+  "N4": 19,
+  "R1": 59,
+  "R2": 102,
+  "R3": 35
+ },
+ "reconciliation": {
+  "BOTH_BORDERLINE": 337,
+  "AGREED": 347,
+  "DISAGREED_TO_BORDERLINE": 109
+ },
+ "pass1_decisions": {
+  "BORDERLINE": 403,
+  "RELEVANT": 226,
+  "NOT_RELEVANT": 164
+ },
+ "pass2_decisions": {
+  "BORDERLINE": 378,
+  "RELEVANT": 235,
+  "NOT_RELEVANT": 180
+ },
+ "by_p2_3_code": {
+  "B1->BORDERLINE:B4": 2,
+  "B1->NOT_RELEVANT:N2": 2,
+  "B1->NOT_RELEVANT:N4": 7,
+  "B1->RELEVANT:R3": 1,
+  "B2->BORDERLINE:B3": 18,
+  "B2->BORDERLINE:B4": 33,
+  "B2->NOT_RELEVANT:N1": 15,
+  "B2->NOT_RELEVANT:N3": 2,
+  "B2->RELEVANT:R1": 4,
+  "B2->RELEVANT:R3": 31,
+  "B3->BORDERLINE:B3": 274,
+  "B3->BORDERLINE:B4": 62,
+  "B3->NOT_RELEVANT:N1": 81,
+  "B3->NOT_RELEVANT:N2": 16,
+  "B3->NOT_RELEVANT:N3": 6,
+  "B3->NOT_RELEVANT:N4": 12,
+  "B3->RELEVANT:R1": 53,
+  "B3->RELEVANT:R2": 102,
+  "B3->RELEVANT:R3": 2,
+  "B4->BORDERLINE:B3": 19,
+  "B4->BORDERLINE:B4": 38,
+  "B4->NOT_RELEVANT:N1": 10,
+  "B4->RELEVANT:R1": 2,
+  "B4->RELEVANT:R3": 1
+ },
+ "round2_items": 383,
+ "round2_changed_from_round1": 107,
+ "register_rows": 1698,
+ "register_sha256": "530100b1551c63608c242309fc22721984bc19d7080a1e204e72213bfb900a4e"
+}

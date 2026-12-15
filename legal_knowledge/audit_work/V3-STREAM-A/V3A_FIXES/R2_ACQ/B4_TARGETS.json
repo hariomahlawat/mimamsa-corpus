@@ -1,0 +1,192 @@
+[
+ {
+  "golden_id": "GS-0007",
+  "content_url": "https://indiacode.gov.in/server/api/core/bitstreams/7a05a1f5-506a-4e9c-afae-c2e4fc1e989e/content",
+  "bitstream_url": "https://indiacode.gov.in/server/api/core/bitstreams/7a05a1f5-506a-4e9c-afae-c2e4fc1e989e",
+  "bitstream_uuid": "7a05a1f5-506a-4e9c-afae-c2e4fc1e989e",
+  "held_sha256": "b9f759e8f5d2923bb0885f653ceaa2e57e207b65f1383b85721bb6585a09fd87",
+  "held_bytes": 165367,
+  "record_uuid": "53aa36bb-a143-4324-9717-ac946144e169",
+  "claimed_identity": "Army (Amendment) Act 1992 (Act 37 of 1992)"
+ },
+ {
+  "golden_id": "GS-0008",
+  "content_url": "https://indiacode.gov.in/server/api/core/bitstreams/79aac818-52f2-406d-8753-fe86042eed38/content",
+  "bitstream_url": "https://indiacode.gov.in/server/api/core/bitstreams/79aac818-52f2-406d-8753-fe86042eed38",
+  "bitstream_uuid": "79aac818-52f2-406d-8753-fe86042eed38",
+  "held_sha256": "3c7f1ac7d95ae5ff806b9b5221bd2ce26b87399815a3f15d7b4b46df8dc0f947",
+  "held_bytes": 202178,
+  "record_uuid": "b8db3705-aa6d-4b2f-b700-d29d91b8de44",
+  "claimed_identity": "Territorial Army Act 1948"
+ },
+ {
+  "golden_id": "GS-0013",
+  "content_url": "https://indiacode.gov.in/server/api/core/bitstreams/14ce9f48-d2a2-4bd0-a6c0-c8c4dab6eb01/content",
+  "bitstream_url": "https://indiacode.gov.in/server/api/core/bitstreams/14ce9f48-d2a2-4bd0-a6c0-c8c4dab6eb01",
+  "bitstream_uuid": "14ce9f48-d2a2-4bd0-a6c0-c8c4dab6eb01",
+  "held_sha256": "5092fb47929cb4dcbb81bc9a77a792ba44008970601454554322290f65346e50",
+  "held_bytes": 293900,
+  "record_uuid": "243ae348-2690-4157-aa4e-17eb23949b99",
+  "claimed_identity": "Reserve and Auxiliary Air Forces Act 1952"
+ },
+ {
+  "golden_id": "GS-0020",
+  "content_url": "https://indiacode.gov.in/server/api/core/bitstreams/13d7b38f-28e1-460b-99c6-77880b89d8f3/content",
+  "bitstream_url": "https://indiacode.gov.in/server/api/core/bitstreams/13d7b38f-28e1-460b-99c6-77880b89d8f3",
+  "bitstream_uuid": "13d7b38f-28e1-460b-99c6-77880b89d8f3",
+  "held_sha256": "7e57bc9795a7443371ad428da97e746bb014fbd68983625505662649a8bcb284",
+  "held_bytes": 267041,
+  "record_uuid": "eb894a2b-5d22-4b2e-9304-ab392ea42b7f",
+  "claimed_identity": "Inter-Services Organisations (Command, Control and Discipline) Act 2023"
+ },
+ {
+  "golden_id": "GS-0037",
+  "content_url": "https://indiacode.gov.in/server/api/core/bitstreams/aa44ec9f-8753-466b-9889-a53a4868733a/content",
+  "bitstream_url": "https://indiacode.gov.in/server/api/core/bitstreams/aa44ec9f-8753-466b-9889-a53a4868733a",
+  "bitstream_uuid": "aa44ec9f-8753-466b-9889-a53a4868733a",
+  "held_sha256": "d7d0ecef3be849698690ffae1679a3ec8bc31ec4ad138a8be9c3256e14e2befb",
+  "held_bytes": 555335,
+  "record_uuid": "9ce13761-0b81-44c8-b84e-8b42207ba88f",
+  "claimed_identity": "General Clauses Act 1897"
+ },
+ {
+  "golden_id": "GS-0039",
+  "content_url": "https://indiacode.gov.in/server/api/core/bitstreams/8fd8807b-9c1a-4250-a75f-82073c945c49/content",
+  "bitstream_url": "https://indiacode.gov.in/server/api/core/bitstreams/8fd8807b-9c1a-4250-a75f-82073c945c49",
+  "bitstream_uuid": "8fd8807b-9c1a-4250-a75f-82073c945c49",
+  "held_sha256": "bc6dd3eacb3ad34dddf3f223c133c1ec608d210977d6a61d5dbdbfb33c988a27",
+  "held_bytes": 242996,
+  "record_uuid": "14da6411-be34-44df-9f03-71a6ec270c75",
+  "claimed_identity": "Armed Forces (Special Powers) Act 1958"
+ },
+ {
+  "golden_id": "GS-0040",
+  "content_url": "https://indiacode.gov.in/server/api/core/bitstreams/ef57fe96-ab29-4dac-a695-df2946ff3d06/content",
+  "bitstream_url": "https://indiacode.gov.in/server/api/core/bitstreams/ef57fe96-ab29-4dac-a695-df2946ff3d06",
+  "bitstream_uuid": "ef57fe96-ab29-4dac-a695-df2946ff3d06",
+  "held_sha256": "e3c5bb206fa46fb83c96f1739b9719929ae57151150b4423bc0557aa24ad241b",
+  "held_bytes": 260665,
+  "record_uuid": "a15c889d-0991-416a-8843-7e3054954b22",
+  "claimed_identity": "Armed Forces (Jammu and Kashmir) Special Powers Act 1990"
+ },
+ {
+  "golden_id": "GS-0041",
+  "content_url": "https://indiacode.gov.in/server/api/core/bitstreams/b02ea6d6-6262-4089-a5d9-89436ce79e74/content",
+  "bitstream_url": "https://indiacode.gov.in/server/api/core/bitstreams/b02ea6d6-6262-4089-a5d9-89436ce79e74",
+  "bitstream_uuid": "b02ea6d6-6262-4089-a5d9-89436ce79e74",
+  "held_sha256": "081cf7023abe2af60cc51d7ecadfe260d07effa0fd893def723558ffcd5935a0",
+  "held_bytes": 346161,
+  "record_uuid": "1f3a00a8-2f8a-4646-9e0d-cef239b84b27",
+  "claimed_identity": "Official Secrets Act 1923"
+ },
+ {
+  "golden_id": "GS-0042",
+  "content_url": "https://indiacode.gov.in/server/api/core/bitstreams/78f68a27-8902-4081-8d53-a3932264ca52/content",
+  "bitstream_url": "https://indiacode.gov.in/server/api/core/bitstreams/78f68a27-8902-4081-8d53-a3932264ca52",
+  "bitstream_uuid": "78f68a27-8902-4081-8d53-a3932264ca52",
+  "held_sha256": "c1ef189ec4f34d4f346886d6c2fc4a6e8aec2da0eedcfeff9c10401ec9cfb2f5",
+  "held_bytes": 447103,
+  "record_uuid": "37520cf3-5c3f-4c0b-aa4a-5985e6f522bf",
+  "claimed_identity": "Right to Information Act 2005"
+ },
+ {
+  "golden_id": "GS-0043",
+  "content_url": "https://indiacode.gov.in/server/api/core/bitstreams/2a5ab29a-5f3e-4893-803e-a29aba53f640/content",
+  "bitstream_url": "https://indiacode.gov.in/server/api/core/bitstreams/2a5ab29a-5f3e-4893-803e-a29aba53f640",
+  "bitstream_uuid": "2a5ab29a-5f3e-4893-803e-a29aba53f640",
+  "held_sha256": "e212dcd55dbb418f0a3ae0a12f3203e67d5466da1238d18a3cb4317971afa9e2",
+  "held_bytes": 354751,
+  "record_uuid": "6497706b-d8a5-4486-a968-9975498de966",
+  "claimed_identity": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act 2013"
+ },
+ {
+  "golden_id": "GS-0044",
+  "content_url": "https://indiacode.gov.in/server/api/core/bitstreams/7400c487-8064-4728-b6ff-7af971e4e164/content",
+  "bitstream_url": "https://indiacode.gov.in/server/api/core/bitstreams/7400c487-8064-4728-b6ff-7af971e4e164",
+  "bitstream_uuid": "7400c487-8064-4728-b6ff-7af971e4e164",
+  "held_sha256": "f1f45722c942240de893349b8906c7655523c20b7b195395c826b471c4f60cff",
+  "held_bytes": 512357,
+  "record_uuid": "d6e9c3c9-5ac2-413f-90a9-0f49c462c648",
+  "claimed_identity": "Protection of Human Rights Act 1993"
+ },
+ {
+  "golden_id": "GS-0045",
+  "content_url": "https://indiacode.gov.in/server/api/core/bitstreams/54dfd58e-7946-4041-b25d-5e0c85ba9aca/content",
+  "bitstream_url": "https://indiacode.gov.in/server/api/core/bitstreams/54dfd58e-7946-4041-b25d-5e0c85ba9aca",
+  "bitstream_uuid": "54dfd58e-7946-4041-b25d-5e0c85ba9aca",
+  "held_sha256": "7696d19f33678c31a805f8acb05ac115f73229a0c75b0c0ca134dc34f3effca7",
+  "held_bytes": 472793,
+  "record_uuid": "5b300920-4878-4e39-8d87-fa87d4953f09",
+  "claimed_identity": "Prevention of Corruption Act 1988"
+ },
+ {
+  "golden_id": "GS-0046",
+  "content_url": "https://indiacode.gov.in/server/api/core/bitstreams/017c6ff1-388e-4442-8b3e-6a3b0d995224/content",
+  "bitstream_url": "https://indiacode.gov.in/server/api/core/bitstreams/017c6ff1-388e-4442-8b3e-6a3b0d995224",
+  "bitstream_uuid": "017c6ff1-388e-4442-8b3e-6a3b0d995224",
+  "held_sha256": "52b7527a80195912b79c34e52d181e71792ff7a62a485ad38b61379f89502d97",
+  "held_bytes": 505969,
+  "record_uuid": "a2ccc006-552f-4598-886f-217d79088b9d",
+  "claimed_identity": "Rights of Persons with Disabilities Act 2016 and exemption notification for armed forces"
+ },
+ {
+  "golden_id": "GS-0047",
+  "content_url": "https://indiacode.gov.in/server/api/core/bitstreams/70e9942e-07c0-47f1-89a6-b053075412cb/content",
+  "bitstream_url": "https://indiacode.gov.in/server/api/core/bitstreams/70e9942e-07c0-47f1-89a6-b053075412cb",
+  "bitstream_uuid": "70e9942e-07c0-47f1-89a6-b053075412cb",
+  "held_sha256": "2438874052a4dbdaa702b64dd117d0ac89483565a42b1c841da28e80b20d34d6",
+  "held_bytes": 1474824,
+  "record_uuid": "9398cc83-b9d0-4cfc-bf79-d58c2a22b071",
+  "claimed_identity": "Cantonments Act 2006"
+ },
+ {
+  "golden_id": "GS-0048",
+  "content_url": "https://indiacode.gov.in/server/api/core/bitstreams/ec25d251-8d88-46dc-98ce-96b20ad2eb50/content",
+  "bitstream_url": "https://indiacode.gov.in/server/api/core/bitstreams/ec25d251-8d88-46dc-98ce-96b20ad2eb50",
+  "bitstream_uuid": "ec25d251-8d88-46dc-98ce-96b20ad2eb50",
+  "held_sha256": "255883477d7531d9e64c7813081d56e380a99b83c5eef30b0c8d2a2a05d4bb22",
+  "held_bytes": 265008,
+  "record_uuid": "57918ee4-abb5-402a-b23f-639b79636634",
+  "claimed_identity": "Indian Soldiers (Litigation) Act 1925"
+ },
+ {
+  "golden_id": "GS-0049",
+  "content_url": "https://indiacode.gov.in/server/api/core/bitstreams/f7da3e67-6a64-4c3a-afb4-daa2cd7eedf7/content",
+  "bitstream_url": "https://indiacode.gov.in/server/api/core/bitstreams/f7da3e67-6a64-4c3a-afb4-daa2cd7eedf7",
+  "bitstream_uuid": "f7da3e67-6a64-4c3a-afb4-daa2cd7eedf7",
+  "held_sha256": "c1312d46dcb8ce51b033e7bfa1a6f8f5509c2ba4518162f931fcfd7aab0fc993",
+  "held_bytes": 470962,
+  "record_uuid": "b4349321-618c-4d07-8dcf-aa5ddf1f8800",
+  "claimed_identity": "Works of Defence Act 1903"
+ },
+ {
+  "golden_id": "GS-0050",
+  "content_url": "https://indiacode.gov.in/server/api/core/bitstreams/e8d7d1bd-7603-4a96-a074-83bbc2d6213e/content",
+  "bitstream_url": "https://indiacode.gov.in/server/api/core/bitstreams/e8d7d1bd-7603-4a96-a074-83bbc2d6213e",
+  "bitstream_uuid": "e8d7d1bd-7603-4a96-a074-83bbc2d6213e",
+  "held_sha256": "d31ce77622e530ad36d154cc5bf3b6818bc3e4c975e045234bb00b61997cc1ca",
+  "held_bytes": 168856,
+  "record_uuid": "7a14d6b0-4b7d-41fb-a6ae-fa3bb210be65",
+  "claimed_identity": "Manoeuvres, Field Firing and Artillery Practice Act 1938"
+ },
+ {
+  "golden_id": "GS-0051",
+  "content_url": "https://indiacode.gov.in/server/api/core/bitstreams/022cbc71-8e42-4703-aba5-f353202a4c60/content",
+  "bitstream_url": "https://indiacode.gov.in/server/api/core/bitstreams/022cbc71-8e42-4703-aba5-f353202a4c60",
+  "bitstream_uuid": "022cbc71-8e42-4703-aba5-f353202a4c60",
+  "held_sha256": "2c4fbfeb9293afb05a5ed7e8ce45228adca95872ea3a11a92a620ae0e59696a4",
+  "held_bytes": 244401,
+  "record_uuid": "d7215253-67b5-4d34-a90d-24a8fdf2d671",
+  "claimed_identity": "National Cadet Corps Act 1948"
+ },
+ {
+  "golden_id": "GS-0060",
+  "content_url": "https://indiacode.gov.in/server/api/core/bitstreams/611ce72a-6abb-4b36-ab6d-0d1d105e74b8/content",
+  "bitstream_url": "https://indiacode.gov.in/server/api/core/bitstreams/611ce72a-6abb-4b36-ab6d-0d1d105e74b8",
+  "bitstream_uuid": "611ce72a-6abb-4b36-ab6d-0d1d105e74b8",
+  "held_sha256": "09ccb34865962a0a4cc751d759eadc7a27e18d4e35bf9897cb02540d58fc0549",
+  "held_bytes": 166686,
+  "record_uuid": "32fbc3a7-1902-4012-89fb-c0aaf849bc92",
+  "claimed_identity": "Pensions Act 1871"
+ }
+]

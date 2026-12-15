@@ -1,0 +1,112 @@
+{
+ "build_a": "E:\\Mimamsa-Data\\c16mkr1\\build1\\build\\B-20261205-real-full-f8a46dfa",
+ "build_b": "C:\\Mimamsa-Build\\c16mkr1\\build2\\build\\B-20261205-real-full-f8a46dfa",
+ "bundle_bytes": {
+  "a": 2189603447,
+  "b": 2189603447
+ },
+ "bundle_files": {
+  "a": 8325,
+  "b": 8325
+ },
+ "byte_identical": true,
+ "counts": {
+  "differing": 0,
+  "only_in_a": 0,
+  "only_in_b": 0
+ },
+ "differing_files": [],
+ "exact_files": {
+  "S0/STAGE.json": {
+   "a": "68b0af0aa3132f958f6d23880ff3d8cd899788117ac49d572348fa206f8c17be",
+   "b": "68b0af0aa3132f958f6d23880ff3d8cd899788117ac49d572348fa206f8c17be",
+   "identical": true
+  },
+  "S1/STAGE.json": {
+   "a": "567fe0b2baf7469fcf72fd06b9e1def015ab8ec75c4bb26926419118d834c47a",
+   "b": "567fe0b2baf7469fcf72fd06b9e1def015ab8ec75c4bb26926419118d834c47a",
+   "identical": true
+  },
+  "S2/STAGE.json": {
+   "a": "362b7797f7b04a280dbab559fde45a1a48281377332e706294412618da9490b9",
+   "b": "362b7797f7b04a280dbab559fde45a1a48281377332e706294412618da9490b9",
+   "identical": true
+  },
+  "S3/STAGE.json": {
+   "a": "d138b57e5b2e65a9822a6b34af5a5acabbe995606f65b31ffc35ba0a459bd953",
+   "b": "d138b57e5b2e65a9822a6b34af5a5acabbe995606f65b31ffc35ba0a459bd953",
+   "identical": true
+  },
+  "S4/STAGE.json": {
+   "a": "0e1aeacc1ebf3a0274bbc6b120fefc8ccdb455ebb0ca073483383a924b9f3216",
+   "b": "0e1aeacc1ebf3a0274bbc6b120fefc8ccdb455ebb0ca073483383a924b9f3216",
+   "identical": true
+  },
+  "S5/STAGE.json": {
+   "a": "87acb2815628176a7c6ee3f29c86bdf64c9af916d37fc6df9099b3eb04b0205c",
+   "b": "87acb2815628176a7c6ee3f29c86bdf64c9af916d37fc6df9099b3eb04b0205c",
+   "identical": true
+  },
+  "S6/STAGE.json": {
+   "a": "2c6e229ea0bf4957fd169060564fecfb5e52c6b1d6ddecd6460b095b902eca44",
+   "b": "2c6e229ea0bf4957fd169060564fecfb5e52c6b1d6ddecd6460b095b902eca44",
+   "identical": true
+  },
+  "S7/STAGE.json": {
+   "a": "ed0594c3861c64d1adb392165aa718f24052c4d631ff19d902c9bde0eca56c4b",
+   "b": "ed0594c3861c64d1adb392165aa718f24052c4d631ff19d902c9bde0eca56c4b",
+   "identical": true
+  },
+  "S8/STAGE.json": {
+   "a": "86d918ebf0c3be470a5101d8a6f2e2cd91dc5e927d83aa81e906074faa0cf63a",
+   "b": "86d918ebf0c3be470a5101d8a6f2e2cd91dc5e927d83aa81e906074faa0cf63a",
+   "identical": true
+  },
+  "S8/bundle/KNOWLEDGE_RELEASE.json": {
+   "a": "012b5e7534ac2482ac534d5e1fd5eb4c68ea294d944c25a3ac087be6b7964b01",
+   "b": "012b5e7534ac2482ac534d5e1fd5eb4c68ea294d944c25a3ac087be6b7964b01",
+   "identical": true
+  },
+  "S8/bundle/RELEASE.json": {
+   "a": "cd0ce57faaaafd30aa5e209740fc0053630358923bb8629d179e9003de57bbb5",
+   "b": "cd0ce57faaaafd30aa5e209740fc0053630358923bb8629d179e9003de57bbb5",
+   "identical": true
+  },
+  "S8/bundle/SHA256SUMS": {
+   "a": "28466f2fbd1594292043bcaee748c3e1ccea8767b73abe5b5d2c4896c851f81e",
+   "b": "28466f2fbd1594292043bcaee748c3e1ccea8767b73abe5b5d2c4896c851f81e",
+   "identical": true
+  },
+  "S8/bundle/SHA256SUMS.sig": {
+   "a": "e7837acb5c979f262700b6450c7f5e20626128a0a1d9f4f1db0a12837009f965",
+   "b": "e7837acb5c979f262700b6450c7f5e20626128a0a1d9f4f1db0a12837009f965",
+   "identical": true
+  },
+  "S9/STAGE.json": {
+   "a": "f67e63860a1a41b5a78dedc09da1f9841fd2ad850c41676d844bff1f22d32ae3",
+   "b": "f67e63860a1a41b5a78dedc09da1f9841fd2ad850c41676d844bff1f22d32ae3",
+   "identical": true
+  },
+  "S9/VERIFY.json": {
+   "a": "cafdbc87c324ef390a38d36d8fa3473a5052112bec449020256d317e1b172118",
+   "b": "cafdbc87c324ef390a38d36d8fa3473a5052112bec449020256d317e1b172118",
+   "identical": true
+  }
+ },
+ "excluded": {
+  "BUILD_RECORD.json": "timings and budget; not deterministic by design (engine.py)"
+ },
+ "full_state_sha256": {
+  "a": "5c68000ba64baac6d4420ea43941b15c31904494cabedd3bb7da1cbc6bdb8860",
+  "b": "5c68000ba64baac6d4420ea43941b15c31904494cabedd3bb7da1cbc6bdb8860"
+ },
+ "level": "FULL-CORPUS (development builds)",
+ "only_in_a": [],
+ "only_in_b": [],
+ "record_kind": "c16_mkr1_reproducibility",
+ "signature_bytes_hex": {
+  "a": "4e9a5d4eccc87f4535f2591f596a8d9217cb92861ff189ccc0b8894d19edce87c34f3a7eb84d1676430b595fbce4f28be57591cfcab5871668ca9d2e51f0e10f",
+  "b": "4e9a5d4eccc87f4535f2591f596a8d9217cb92861ff189ccc0b8894d19edce87c34f3a7eb84d1676430b595fbce4f28be57591cfcab5871668ca9d2e51f0e10f",
+  "identical": true
+ }
+}
