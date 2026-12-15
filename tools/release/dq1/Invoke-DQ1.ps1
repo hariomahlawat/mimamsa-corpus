@@ -64,10 +64,13 @@ function Record([string]$id, [string]$name, [string]$state, [string]$detail = ''
     ($results | ConvertTo-Json -Depth 5) | Set-Content -Encoding UTF8 (Join-Path $Evidence 'DQ1_RESULT.json')
 }
 function Ok([string]$id) { $results.Contains($id) -and $results[$id].state -in 'PASS', 'EXPECTED_REFUSAL' }
-$common = @('-InstallRoot', $InstallRoot, '-DataRoot', $DataRoot, '-Port', $Port) + $(if ($AcceptDevelopmentBuild) { @('-AcceptDevelopmentBuild') } else { @() })
+$common = @('-InstallRoot', $InstallRoot, '-DataRoot', $DataRoot, '-Port', "$Port") + $(if ($AcceptDevelopmentBuild) { @('-AcceptDevelopmentBuild') } else { @() })
 function Setup([string]$step, [string[]]$more = @()) {
     $log = Join-Path $Evidence "setup-$step.txt"
-    & cmd.exe /c "`"$setup`" -Step $step $($common -join ' ') $($more -join ' ')" 2>&1 | Tee-Object -FilePath $log | Out-Host
+    # what Setup.cmd runs, called directly with an argument array so paths with spaces stay one argument each
+    $ps = if (Get-Command pwsh.exe -ErrorAction SilentlyContinue) { 'pwsh.exe' } else { 'powershell.exe' }
+    $argv = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $Bundle 'setup\Mimamsa-Setup.ps1'), '-Step', $step) + $common + $more
+    & $ps @argv 2>&1 | Tee-Object -FilePath $log | Out-Host
     [pscustomobject]@{ Code = $LASTEXITCODE; Text = (Get-Content -Raw $log) }
 }
 function Health { try { (Invoke-WebRequest -UseBasicParsing -TimeoutSec 10 "http://127.0.0.1:$Port/health").StatusCode -eq 200 } catch { $false } }
@@ -85,7 +88,7 @@ Phase 'H' 'host facts' @() {
         ram_gb = [math]::Round($os.TotalVisibleMemorySize / 1MB, 1)
         disks = @(Get-PSDrive -PSProvider FileSystem | ForEach-Object { "$($_.Name): free $([math]::Round($_.Free / 1GB, 1)) GB" })
         vc_runtime_x64 = if ($vc) { "Installed=$($vc.Installed) Version=$($vc.Version)" } else { 'absent' }
-        dotnet = @(& dotnet --list-runtimes 2>$null)
+        dotnet = if (Get-Command dotnet -ErrorAction SilentlyContinue) { @(& dotnet --list-runtimes 2>$null) } else { 'absent (installed by phase P)' }
         bundle_id = (Get-FileHash -Algorithm SHA256 (Join-Path $Bundle 'SHA256SUMS')).Hash.ToLower()
     }
     ($facts | ConvertTo-Json -Depth 4) | Set-Content -Encoding UTF8 (Join-Path $Evidence 'host.json')
@@ -123,7 +126,7 @@ Phase 'F' 'filled-volume preflight' @('I') {
 }
 Phase 'L' 'corpus load' @('I') {
     if (-not $ExclusionMedia) { Record 'L' 'corpus load' 'BLOCKED' 'no -ExclusionMedia (register authority media not issued)'; return }
-    $r = Setup 'LoadCorpus' @('-ExclusionMedia', "`"$ExclusionMedia`"")
+    $r = Setup 'LoadCorpus' @('-ExclusionMedia', $ExclusionMedia)
     Record 'L' 'corpus load' $(if ($r.Code -eq 0) { 'PASS' } else { 'FAIL' }) "exit $($r.Code)"
 }
 Phase 'C' 'first Admin' @('L') {
@@ -132,6 +135,7 @@ Phase 'C' 'first Admin' @('L') {
 }
 Phase 'S' 'service start, health, restart' @('L') {
     $r = Setup 'StartService'
+    $deadline = (Get-Date).AddSeconds(240); while (-not (Health) -and (Get-Date) -lt $deadline) { Start-Sleep 3 }   # StartService does not wait
     $h1 = Health
     Restart-Service MimamsaWeb; $deadline = (Get-Date).AddSeconds(240); while (-not (Health) -and (Get-Date) -lt $deadline) { Start-Sleep 3 }
     $h2 = Health
@@ -142,8 +146,8 @@ Phase 'S' 'service start, health, restart' @('L') {
 $backupPath = Join-Path $env:SystemDrive 'MimamsaDQ1Backup'
 $keyCopy = Join-Path $env:SystemDrive 'MimamsaDQ1Key\backup.key'     # outside the data root and the evidence folder
 Phase 'B' 'backup and verify' @('S') {
-    $r = Setup 'Backup' @('-BackupPath', "`"$backupPath`"")
-    $v = Setup 'VerifyBackup' @('-BackupPath', "`"$backupPath`"")
+    $r = Setup 'Backup' @('-BackupPath', $backupPath)
+    $v = Setup 'VerifyBackup' @('-BackupPath', $backupPath)
     $key = Get-ChildItem -Recurse -File -Filter 'backup.key' $DataRoot -ErrorAction SilentlyContinue | Select-Object -First 1
     if ($key) { New-Item -ItemType Directory -Force (Split-Path $keyCopy) | Out-Null; Copy-Item -Force $key.FullName $keyCopy }
     Record 'B' 'backup and verify' $(if ($r.Code -eq 0 -and $v.Code -eq 0 -and $key) { 'PASS' } else { 'FAIL' }) "backup exit $($r.Code); verify exit $($v.Code); key copied: $([bool]$key)"
@@ -157,11 +161,20 @@ if ($IncludeRestore) {
     Phase 'X' 'restore onto a rebuilt installation' @('B') {
         & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $inst 'Uninstall-MimamsaDev.ps1') -Config (Join-Path $DataRoot 'config\install.json') | Out-Host
         Remove-Item -Recurse -Force $DataRoot
+        # a clean target also means a fresh database (SiteRestore refuses existing objects: TARGET_NOT_CLEAN); the
+        # cluster outlives the uninstall, so the disposable 'mimamsa' database is dropped as the postgres administrator
+        $dropdb = Get-ChildItem "$env:ProgramFiles\PostgreSQL\*\bin\dropdb.exe" -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | Select-Object -First 1
+        if (-not $dropdb) { throw "PostgreSQL's dropdb.exe was not found" }
+        $sec = Read-Host -AsSecureString 'PostgreSQL administrator (postgres) password, to drop the disposable mimamsa database'
+        $env:PGPASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec))
+        try { & $dropdb.FullName -h 127.0.0.1 -U postgres --if-exists --force mimamsa; if ($LASTEXITCODE -ne 0) { throw "dropping the mimamsa database failed" } }
+        finally { Remove-Item Env:PGPASSWORD -ErrorAction SilentlyContinue }
         $i = Setup 'Install'
-        $r = Setup 'Restore' @('-BackupPath', "`"$backupPath`"", '-BackupKey', "`"$keyCopy`"")   # the exclusion store returns with the site
+        $r = Setup 'Restore' @('-BackupPath', $backupPath, '-BackupKey', $keyCopy)   # the exclusion store returns with the site
+        $st = if ($r.Code -eq 0) { Setup 'StartService' } else { $null }            # Restore leaves the service stopped
         $deadline = (Get-Date).AddSeconds(240); while (-not (Health) -and (Get-Date) -lt $deadline) { Start-Sleep 3 }
         [void](Setup 'Status')
-        Record 'X' 'restore onto a rebuilt installation' $(if ($i.Code -eq 0 -and $r.Code -eq 0 -and (Health)) { 'PASS' } else { 'FAIL' }) "install exit $($i.Code); restore exit $($r.Code)"
+        Record 'X' 'restore onto a rebuilt installation' $(if ($i.Code -eq 0 -and $r.Code -eq 0 -and $st.Code -eq 0 -and (Health)) { 'PASS' } else { 'FAIL' }) "install exit $($i.Code); restore exit $($r.Code); start exit $($st.Code)"
     }
 }
 
