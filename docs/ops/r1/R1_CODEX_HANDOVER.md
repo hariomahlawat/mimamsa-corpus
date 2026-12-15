@@ -89,3 +89,15 @@ RC-2 is RC-1 plus a corrective cycle that followed Fable's browser evaluation. T
 
 Tests: 239 of 239 focused tests, including the new `R1EvaluationFixTests`. Fable's re-test results are in the register.
 The package and its hash are in `<SCRATCH>\r1-rc\RC2_PACKAGE.json`.
+
+### RC-3 delta (review together with §6)
+
+`git diff 2f181044..13767a33 -- app/b1`:
+- **`AgentCandidates(query, k, admit, question)`:** the service cue and any criminal-code mention are read from the
+  user's question. Under a service cue, the general codes leave the statute lane and go last in the plain ranking. A
+  code mention (`CodeMention`) switches this off. Every candidate still passes `Admit`.
+- **`ServiceCues`:** more rank words.
+- **CSS:** the Evidence panel gets its own column at 1280–1599 px.
+- **UI:** label wording and focus after Esc.
+
+The current candidate package is `pkg-13767a33`; `<SCRATCH>\r1-rc\RC3_PACKAGE.json` records it.

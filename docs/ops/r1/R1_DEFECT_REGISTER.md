@@ -37,7 +37,7 @@ Source:
 | R1-D012 | S2 | Statutes / search | The Statutes "Army (32)" list contained AFT orders (OA 10/2025, OA 7/2023): all 604 AFT orders (doc_type "order") were treated as statutory instruments | FABLE-EVAL | FIXED | `IsStatute` excludes tribunal and court orders; the one MoD executive order stays. Unit test R1EvaluationFixTests |
 | R1-D013 | S3 | Display | Internal acquisition codes in titles ("C5-ACQ-19", "PR #23 archive_acq03:", "C5C-007") | FABLE-EVAL | FIXED | labels removed at load for display and search; corpus records unchanged. Unit test R1EvaluationFixTests |
 | R1-D014 | S3 | Search | The placeholder example "OA 411/2021" returned no results (not in the corpus; it came from the dev fixture) | FABLE-EVAL | FIXED | example changed to "OA 10/2019", which is held (aft-guw-576) |
-| R1-D015 | S3 | AI research | Rank cues incomplete: naik, lance naik, subedar (Army), corporal, sergeant (Air Force), petty officer, leading seaman (Navy) | FABLE-EVAL (RC-2 caution) | OPEN | add to `ServiceCues` with Codex findings or RC-3; ordering aid only |
+| R1-D015 | S3 | AI research | Rank cues incomplete: naik, lance naik, subedar (Army), corporal, sergeant (Air Force), petty officer, leading seaman (Navy) | FABLE-EVAL (RC-2 caution) | FIXED | RC-3 13767a33: added to `ServiceCues` |
 | R1-D007 | S3 | AI research | Model selection is mostly undiscriminating (falls back to search rank) | OPUS (M1 runs) | QUEUED-R1.1 | model-quality issue; no extended experimentation in R1 |
 | R1-C001 | S2 | Corpus | 128 register-complete C16-governed copies are not quotable: identity completeness `NOT_CHECKED` | OPUS (counts) | QUEUED-R1.1 | governed identity change; fail-closed in R1 |
 | R1-C002 | S2 | Corpus | 74 HC judgments (14 register-complete) withheld at import: `C16_SERVED_TEXT_NOT_G06_BOUND` | OPUS (counts) | QUEUED-R1.1 | G06 binding repair; fail-closed in R1 |
@@ -94,3 +94,34 @@ and evaladmin.
 | PE-36 | E | QUEUED-R1.1 | admin conveniences |
 | PE-37 | S3 | QUEUED-R1.1 | edition grouping by shared notification number |
 | PE-38 | E | QUEUED-R1.1 | layout density |
+
+## Fable RC-2 re-test (pkg-2f181044) and RC-3 corrections
+
+Re-test record: `claude/v3-fable-corpus-qualification` 8ff82c42, `.../P_product_eval/2026-12-15/RC2_RETEST.md`.
+
+**Fable's verdicts on RC-2**
+- **FIXED:** PE-01, 02, 10, 11, 14, 24, 28, 31, 33, 34 (empty title).
+- **FIXED (label only):** PE-29.
+- **PARTLY:** PE-12, PE-13, PE-30, PE-09.
+- **FIXED with a remainder:** PE-18 (focus after Esc).
+- **STILL REPRODUCED:** PE-25, with the left search column open.
+
+**Ask verdicts on RC-2**
+- Q04 moved from poor to good, and Q14 to good.
+- Q15 is acceptable.
+- Q16 and Q08 moved from poor to mixed.
+- Q06 is unchanged: one passage, and the leading case is absent.
+- Q10 has not improved. This is PE-15, queued for R1.1.
+
+RC-3 corrections (app `13767a33`, package `pkg-13767a33`, SHA256SUMS 410dd38d…, verify ok):
+
+| Item | Resolution | Evidence (RC-3 package on the candidate-site copy) |
+| --- | --- | --- |
+| PE-25 | from 1280 to 1599 px the opened Evidence panel takes its own column | browser, 1366x768, left search column open, `/d/act-army-1950?p=19`: panel left 1046 px, toolbar right 1038 px, no overlap |
+| PE-12 / Q08 | the service or tribunal cue is read from the user's question, not only the planned sub-query. Under such a cue the general criminal codes leave the statute lane and go last in the plain ranking | API: the AFT writ question gives E1 AFT Act, E2 Maj Gen Shri Kant Sharma, E3 Ranbir Singh Rathaur, E4 Inderjeet Kumar, E5 Army Rules; no BNSS |
+| Fable caution (codes not hidden) | a criminal code mentioned by any name (IPC, CrPC, BNS, BNSS, BSA, Sanhita, Evidence Act…) switches the cue rule off | API, "A soldier committed theft in March 2024. Is he charged under the IPC or the BNS?": Army Act plus the BNS/IPC correspondence table (3 passages) |
+| R1-D015 | rank cues added: naik, lance naik, subedar, rifleman, gunner, sapper, signalman (Army); corporal, sergeant, warrant officer (Air Force); petty officer (Navy) | unit tests 239 of 239 |
+| PE-30 remainder | the search run line shows "word search only" in place of "semantic search not part of B1" (the API value is unchanged and asserted by C16 tests); "T0 Research only" now reads "Research only: not legally reviewed". The AUTH-LEDGER disclosure stays (governance) | build plus tests |
+| PE-18 remainder | after a cancel, focus returns to the question box | code |
+| PE-09 remainder | the storage host shown as source is the actual official fetch URL | QUEUED-R1.1 (wording) |
+| PE-13 remainder | Army Act s.39 absent for Q16; two judgments concern other uniformed forces | QUEUED-R1.1 (ranking quality) |
