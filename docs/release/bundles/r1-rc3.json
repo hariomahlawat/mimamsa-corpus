@@ -19,51 +19,167 @@
  "qualification": {
   "state": "DQ-1 OPEN (isolated-host service installation rehearsal deferred; owner decision 2026-12-15)",
   "rc3_acceptance": "condition 1 satisfied apart from signing; conditions 2-4 open (R1_RC3_ACCEPTANCE_RECORD.md)",
-  "bundle_setup_tested": "Verify, Prerequisites and Status only on the assembly host; Install, LoadCorpus, CreateAdmin, Backup, Restore, Rollback and ApplyUpdate run only under DQ-1"
+  "bundle_setup_tested": "Verify, Prerequisites, Status and the bundled-Python corpus import (into a scratch site) on the assembly host; InstallPrerequisites, Install, CreateAdmin, Backup, Restore, Rollback and ApplyUpdate run only under DQ-1"
  },
  "restrictions": {
   "media_storage": "controlled local storage only",
   "public_upload": "owner authorisation required",
-  "contents_excluded": ["private signing keys", "credentials", "protected evaluation material", "restricted content"]
+  "contents_excluded": [
+   "private signing keys",
+   "credentials",
+   "protected evaluation material",
+   "restricted content"
+  ]
  },
  "components": [
-  {"name": "bundle-root", "type": "files", "path": ".", "update_policy": "always",
+  {
+   "name": "bundle-root",
+   "type": "files",
+   "path": ".",
+   "update_policy": "always",
    "files": {
-    "Setup.cmd": {"source": "tools/release/offline_bundle/Setup.cmd"},
-    "README-FIRST.txt": {"source": "tools/release/offline_bundle/README-FIRST.txt"}}},
-  {"name": "setup", "type": "files", "path": "setup", "update_policy": "always",
+    "Setup.cmd": {
+     "source": "tools/release/offline_bundle/Setup.cmd"
+    },
+    "README-FIRST.txt": {
+     "source": "tools/release/offline_bundle/README-FIRST.txt"
+    }
+   }
+  },
+  {
+   "name": "setup",
+   "type": "files",
+   "path": "setup",
+   "update_policy": "always",
    "files": {
-    "Mimamsa-Setup.ps1": {"source": "tools/release/offline_bundle/setup/Mimamsa-Setup.ps1"},
-    "import_corpus.py": {"source": "tools/release/offline_bundle/setup/import_corpus.py"}}},
-  {"name": "application", "type": "tree", "path": "app", "source": "<SCRATCH>/r1-pkg/pkg-13767a33",
+    "Mimamsa-Setup.ps1": {
+     "source": "tools/release/offline_bundle/setup/Mimamsa-Setup.ps1"
+    },
+    "import_corpus.py": {
+     "source": "tools/release/offline_bundle/setup/import_corpus.py"
+    }
+   }
+  },
+  {
+   "name": "application",
+   "type": "tree",
+   "path": "app",
+   "source": "<SCRATCH>/r1-pkg/pkg-13767a33",
    "identity": "410dd38d6db66add755608c2703076aa23b5680919cc720e3ca8178b68531178",
-   "tag": "r1-rc3-app", "commit": "13767a33acf8ccc908243781e2d99e468c47623c"},
-  {"name": "importer", "type": "git", "path": "importer", "commit": "r1-rc3-app", "commit_sha": "13767a33acf8ccc908243781e2d99e468c47623c", "tag": "r1-rc3-app",
-   "paths": ["app/importer/mimamsa_importer", "app/importer/requirements.txt", "app/contract", "config/restricted_material.json"]},
-  {"name": "corpus", "type": "tree", "path": "corpus/release", "source": "<BUILD>/v3r2_mkr2g/build/B-20261215-mkr2g-0be2b74d/S8/bundle",
+   "tag": "r1-rc3-app",
+   "commit": "13767a33acf8ccc908243781e2d99e468c47623c"
+  },
+  {
+   "name": "importer",
+   "type": "git",
+   "path": "importer",
+   "commit": "r1-rc3-app",
+   "commit_sha": "13767a33acf8ccc908243781e2d99e468c47623c",
+   "tag": "r1-rc3-app",
+   "paths": [
+    "app/importer/mimamsa_importer",
+    "app/importer/requirements.txt",
+    "app/contract",
+    "config/restricted_material.json"
+   ]
+  },
+  {
+   "name": "corpus",
+   "type": "tree",
+   "path": "corpus/release",
+   "source": "<BUILD>/v3r2_mkr2g/build/B-20261215-mkr2g-0be2b74d/S8/bundle",
    "identity": "8272975eed6202dd0a9f5802809ecc0276ab2f8269f553749a9c3101cce2c9da",
-   "release_id": "R16-mkr2g-0be2b74d-20261215-21b41146", "tag": "r1-rc3-corpus",
-   "extra_files": {"SHA256SUMS.sig": "461db7d2d2fcd106026f14639fd92cf45911ff12f496a8f7be1683a2178d51c9"}},
-  {"name": "corpus-trust", "type": "files", "path": "corpus/trust",
-   "files": {"trust_list.json": {"source": "<BUILD>/v3r2_mkr2g/build/B-20261215-mkr2g-0be2b74d/S8/dev-trust/trust_list.json",
-                                 "sha256": "abcb0a1c2dde748fdbf4233830380a7230e4b0e8736707392b0469112c207108"}}},
-  {"name": "licences", "type": "tree", "path": "licences", "source": "<SCRATCH>/r1-media/pkg-13767a33",
-   "identity": "36684a5291be22785ee48f7d7604e5776aef3bbbd97cfd62c962439785da0fd0"},
-  {"name": "docs", "type": "files", "path": "docs", "update_policy": "always",
+   "release_id": "R16-mkr2g-0be2b74d-20261215-21b41146",
+   "tag": "r1-rc3-corpus",
+   "extra_files": {
+    "SHA256SUMS.sig": "461db7d2d2fcd106026f14639fd92cf45911ff12f496a8f7be1683a2178d51c9"
+   }
+  },
+  {
+   "name": "corpus-trust",
+   "type": "files",
+   "path": "corpus/trust",
    "files": {
-    "INSTALLATION_GUIDE.md": {"source": "docs/release/INSTALLATION_GUIDE.md"},
-    "OFFLINE_DISTRIBUTION_STANDARD.md": {"source": "docs/release/OFFLINE_DISTRIBUTION_STANDARD.md"},
-    "R1_RC3_ACCEPTANCE_RECORD.md": {"source": "docs/ops/r1/R1_RC3_ACCEPTANCE_RECORD.md"},
-    "R1_RELEASE_MEDIA_ACCEPTANCE.md": {"source": "docs/ops/r1/R1_RELEASE_MEDIA_ACCEPTANCE.md"},
-    "OFFLINE_INSTALL_RESTORE_RUNBOOK.md": {"source": "docs/ops/c16/OFFLINE_INSTALL_RESTORE_RUNBOOK.md"}}},
-  {"name": "prerequisites", "type": "prerequisites", "path": "prerequisites", "source": "<DIST>/prerequisites",
+    "trust_list.json": {
+     "source": "<BUILD>/v3r2_mkr2g/build/B-20261215-mkr2g-0be2b74d/S8/dev-trust/trust_list.json",
+     "sha256": "abcb0a1c2dde748fdbf4233830380a7230e4b0e8736707392b0469112c207108"
+    }
+   }
+  },
+  {
+   "name": "licences",
+   "type": "tree",
+   "path": "licences",
+   "source": "<SCRATCH>/r1-media/pkg-13767a33",
+   "identity": "36684a5291be22785ee48f7d7604e5776aef3bbbd97cfd62c962439785da0fd0"
+  },
+  {
+   "name": "docs",
+   "type": "files",
+   "path": "docs",
+   "update_policy": "always",
+   "files": {
+    "INSTALLATION_GUIDE.md": {
+     "source": "docs/release/INSTALLATION_GUIDE.md"
+    },
+    "OFFLINE_DISTRIBUTION_STANDARD.md": {
+     "source": "docs/release/OFFLINE_DISTRIBUTION_STANDARD.md"
+    },
+    "R1_RC3_ACCEPTANCE_RECORD.md": {
+     "source": "docs/ops/r1/R1_RC3_ACCEPTANCE_RECORD.md"
+    },
+    "R1_RELEASE_MEDIA_ACCEPTANCE.md": {
+     "source": "docs/ops/r1/R1_RELEASE_MEDIA_ACCEPTANCE.md"
+    },
+    "OFFLINE_INSTALL_RESTORE_RUNBOOK.md": {
+     "source": "docs/ops/c16/OFFLINE_INSTALL_RESTORE_RUNBOOK.md"
+    },
+    "PREREQUISITE_NOTICES.md": {
+     "source": "docs/release/PREREQUISITE_NOTICES.md"
+    }
+   }
+  },
+  {
+   "name": "prerequisites",
+   "type": "prerequisites",
+   "path": "prerequisites",
+   "source": "<DIST>/prerequisites",
    "required": [
-    {"name": ".NET 10 runtime x64", "check": ".NET 10 runtime (Microsoft.NETCore.App 10.x)", "vendor": "Microsoft", "licence": "MIT"},
-    {"name": "ASP.NET Core 10 runtime x64", "check": "ASP.NET Core 10 runtime (Microsoft.AspNetCore.App 10.x)", "vendor": "Microsoft", "licence": "MIT"},
-    {"name": "Visual C++ v14 redistributable x64", "check": "Visual C++ v14 x64 runtime", "vendor": "Microsoft", "licence": "Microsoft Visual C++ Redistributable licence"},
-    {"name": "PostgreSQL 18 x64", "check": "PostgreSQL 18", "vendor": "PostgreSQL Global Development Group (EDB installer)", "licence": "PostgreSQL Licence"},
-    {"name": "Python 3.13 embeddable x64", "vendor": "Python Software Foundation", "licence": "PSF-2.0"},
-    {"name": "importer wheels (cp313 win_amd64)", "vendor": "PyPI (per-wheel licences in THIRD_PARTY_NOTICES)", "licence": "MIT / Apache-2.0 / BSD-3-Clause"}
-   ]}
+    {
+     "name": ".NET 10 runtime x64",
+     "check": ".NET 10 runtime (Microsoft.NETCore.App 10.x)",
+     "vendor": "Microsoft",
+     "licence": "MIT"
+    },
+    {
+     "name": "ASP.NET Core 10 runtime x64",
+     "check": "ASP.NET Core 10 runtime (Microsoft.AspNetCore.App 10.x)",
+     "vendor": "Microsoft",
+     "licence": "MIT"
+    },
+    {
+     "name": "Visual C++ v14 redistributable x64",
+     "check": "Visual C++ v14 x64 runtime",
+     "vendor": "Microsoft",
+     "licence": "Microsoft Visual C++ Redistributable licence"
+    },
+    {
+     "name": "PostgreSQL 18 x64",
+     "check": "PostgreSQL 18",
+     "vendor": "PostgreSQL Global Development Group (EDB installer)",
+     "licence": "PostgreSQL Licence"
+    },
+    {
+     "name": "Python 3.13 embeddable x64",
+     "vendor": "Python Software Foundation",
+     "licence": "PSF-2.0"
+    },
+    {
+     "name": "importer wheels (cp313 win_amd64)",
+     "vendor": "PyPI (per-wheel licences in THIRD_PARTY_NOTICES)",
+     "licence": "MIT / Apache-2.0 / BSD-3-Clause"
+    }
+   ]
+  }
  ]
 }

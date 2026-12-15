@@ -161,13 +161,13 @@ function Step-InstallPrerequisites {
     $state = Get-PrereqState
     foreach ($i in $items) {
         if ($i.status -ne 'PRESENT') { throw "the bundle lacks $($i.name): this bundle is incomplete" }
+        if ($i.kind -in @('bundled-runtime', 'bundled-wheels')) { Say "  $($i.name): unpacked privately by the Install step" Gray; continue }
         if ($i.check -and $state[$i.check]) { Say "  $($i.name): already present" Green; continue }
-        if (-not $i.silent_args -and $i.kind -ne 'bundled-runtime') { Say "  $($i.name): installed by the Install step" Gray; continue }
-        if ($i.kind -eq 'bundled-runtime') { continue }
         $f = Join-Path $Bundle "prerequisites\$($i.file)"
         if ((Get-FileHash -Algorithm SHA256 $f).Hash.ToLower() -ne $i.sha256) { throw "$($i.file) does not match its recorded hash" }
         if ($PSCmdlet.ShouldProcess($i.name, "run $($i.file) $($i.silent_args)")) {
-            $p = Start-Process -FilePath $f -ArgumentList $i.silent_args -Wait -PassThru
+            if ($i.silent_args) { $p = Start-Process -FilePath $f -ArgumentList $i.silent_args -Wait -PassThru }
+            else { Say "  $($i.name): the vendor installer opens now. $($i.operator_note)" Yellow; $p = Start-Process -FilePath $f -Wait -PassThru }
             if ($p.ExitCode -notin @(0, 3010)) { throw "$($i.name) installer exited $($p.ExitCode)" }
             Say "  $($i.name): installed (exit $($p.ExitCode))" Green
             Log 'InstallPrerequisites' 'INSTALLED' @{ item = $i.name; exit = $p.ExitCode }
