@@ -78,6 +78,42 @@ public sealed class SearchService
     SpellingSuggester? _speller;
     SpellingSuggester Speller => _speller ??= new SpellingSuggester(_ix);
 
+    /// R1 research agent only: a provision index used for the agent's statute lane when the UI provision list is off
+    /// (Provisions null). Setting it does not change any search response.
+    public ProvisionIndex? AgentProvisions { get; init; }
+
+    /// R1 research agent candidates for one planned query: up to a third of `k` (at least 2) from the statute lane (the
+    /// opening passages of the best-matching, not omitted provisions of Acts and Rules, via the provision index), then
+    /// plain passage ranking. `admit` applies the caller's eligibility rules to every candidate (both lanes); the order
+    /// is statute lane first. Without a provision index this is exactly the plain passage ranking.
+    public List<int> AgentCandidates(string query, int k, Func<int, bool> admit)
+    {
+        var outp = new List<int>(k);
+        var seen = new HashSet<int>();
+        var pix = Provisions ?? AgentProvisions;
+        if (pix is not null && !string.IsNullOrWhiteSpace(query))
+        {
+            int lane = Math.Max(2, k / 3);
+            try
+            {
+                foreach (var h in pix.Lookup(query, _ix.Resolver, _docHidden, 6).Hits)
+                {
+                    if (h.Unit.Omitted) continue;
+                    foreach (var pi in h.Unit.Passages.Take(2))
+                        if (outp.Count < lane && seen.Add(pi) && admit(pi)) outp.Add(pi);
+                    if (outp.Count >= lane) break;
+                }
+            }
+            catch (Exception) { /* the statute lane is an aid: a lookup failure leaves plain ranking */ }
+        }
+        foreach (var h in Search(query, new SearchFilters(), plainAfterConfirmation: true).Hits)
+        {
+            if (outp.Count >= k) break;
+            if (seen.Add(h.PassageIndex) && admit(h.PassageIndex)) outp.Add(h.PassageIndex);
+        }
+        return outp;
+    }
+
     public SearchResult Search(string raw, SearchFilters filters, bool plainAfterConfirmation = false, string? service = null)
     {
         var semantic = ActiveSemantic;   // C16 B06: null when the activation gate disables semantic search for this request

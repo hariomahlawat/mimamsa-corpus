@@ -15,6 +15,8 @@ public sealed class ResearchAgentHost : IDisposable
     public const string EnabledKey = "Mimamsa:Research:Agent:Enabled";
     public const string ModelPathKey = "Mimamsa:Research:Agent:ModelPath";
     public const string SynthesisKey = "Mimamsa:Research:Agent:Synthesis";
+    /// Statute lane for the agent's retrieval (provision index used by the agent only; default on when the agent is on).
+    public const string ProvisionLaneKey = "Mimamsa:Research:Agent:ProvisionLane";
 
     public bool SynthesisEnabled { get; }
     public string? ModelPath { get; }
@@ -112,17 +114,15 @@ public static partial class Api
             var notQuotable = new HashSet<string>(StringComparer.Ordinal);
             IReadOnlyList<Mimamsa.Core.Generation.Passage> Retrieve(string query, int k)
             {
-                var res = s.Search.Search(query, new Mimamsa.Core.Search.SearchFilters(), plainAfterConfirmation: true);
-                var outp = new List<Mimamsa.Core.Generation.Passage>();
-                foreach (var h in res.Hits)
+                // statute lane (provision index) then plain passage ranking; the same admission rule for both (review B1)
+                bool Admit(int pi)
                 {
-                    if (outp.Count >= k) break;
-                    var d = ix.Docs[ix.DocOf(h.PassageIndex)];
-                    if (s.BoundaryExcluded(ctx, d.DocId, d.CopySha)) continue;
-                    if (!(d.QuotingPermitted && d.AccessMarking is null) && !AgentDiscoveryAllowed(d)) { notQuotable.Add(d.DocId); continue; }   // review B1
-                    outp.Add(ix.Passages[h.PassageIndex]);
+                    var d = ix.Docs[ix.DocOf(pi)];
+                    if (s.BoundaryExcluded(ctx, d.DocId, d.CopySha)) return false;
+                    if (!(d.QuotingPermitted && d.AccessMarking is null) && !AgentDiscoveryAllowed(d)) { notQuotable.Add(d.DocId); return false; }
+                    return true;
                 }
-                return outp;
+                return s.Search.AgentCandidates(query, k, Admit).Select(pi => ix.Passages[pi]).ToList();
             }
             AgentDoc? Doc(string id) => s.VisibleDocument(id) is { } d && ((d.QuotingPermitted && d.AccessMarking is null) || AgentDiscoveryAllowed(d)) && !s.BoundaryExcluded(ctx, d.DocId, d.CopySha)
                 ? new AgentDoc(d.DocId, d.CopySha, d.Title, d.DocType, d.IssueDate, d.QuotingPermitted && d.AccessMarking is null, AgentDiscoveryAllowed(d)) : null;

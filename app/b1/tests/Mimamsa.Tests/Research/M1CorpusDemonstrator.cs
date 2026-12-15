@@ -52,7 +52,10 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
         var register = RestrictedRegister.LoadRequired(Environment.GetEnvironmentVariable("MIMAMSA_M1_REGISTER"), g.Release.RegisterSha256);
         var elig = new Eligibility(g, new ServingState(), register, vault);
         var ix = SearchIndex.Open(g, Path.Combine(work, "search-index"), new SearchIndexOptions(), s => log.WriteLine(s));
-        var search = new SearchService(ix, d => elig.Visible(d) is null);
+        var search = new SearchService(ix, d => elig.Visible(d) is null)
+        {   // as the web host: the agent's statute lane (off with MIMAMSA_M1_PROVISION_LANE=0)
+            AgentProvisions = Environment.GetEnvironmentVariable("MIMAMSA_M1_PROVISION_LANE") == "0" ? null : ProvisionIndex.Build(ix, false),
+        };
         log.WriteLine($"corpus loaded in {sw.ElapsedMilliseconds} ms: {ix.Docs.Count} documents, {ix.Passages.Count} passages"); sw.Restart();
         {
             var ds = ix.Docs;
@@ -69,9 +72,8 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
 
         IReadOnlyList<Passage> Retrieve(string q, int k)
         {
-            var res = search.Search(q, new SearchFilters(), plainAfterConfirmation: true);
-            return res.Hits.Where(h => ix.Docs[ix.DocOf(h.PassageIndex)] is var d && ((d.QuotingPermitted && d.AccessMarking is null) || Mimamsa.Web.Api.AgentDiscoveryAllowed(d)))
-                           .Take(k).Select(h => ix.Passages[h.PassageIndex]).ToList();   // as the web layer (review B1)
+            return search.AgentCandidates(q, k, pi => ix.Docs[ix.DocOf(pi)] is var d && ((d.QuotingPermitted && d.AccessMarking is null) || Mimamsa.Web.Api.AgentDiscoveryAllowed(d)))
+                         .Select(pi => ix.Passages[pi]).ToList();   // as the web layer (review B1)
         }
         AgentDoc? Doc(string id) => elig.Visible(id) is { } d && ((d.QuotingPermitted && d.AccessMarking is null) || Mimamsa.Web.Api.AgentDiscoveryAllowed(d))
             ? new AgentDoc(d.DocId, d.CopySha, d.Title, d.DocType, d.IssueDate, d.QuotingPermitted && d.AccessMarking is null, Mimamsa.Web.Api.AgentDiscoveryAllowed(d)) : null;

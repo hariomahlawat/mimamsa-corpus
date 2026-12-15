@@ -243,6 +243,9 @@ var search = new SearchService(index, HiddenVia(appBox))
     // V3 S3: provision index and the separate provision list in search responses (off by default pending review of the
     // V3-S1 package); ProvisionIndexNotes (printed NOTES field searchable, NOTES cross-references used) off pending M3.
     Provisions = provisionIndex,
+    // R1 research agent statute lane: its own provision index when the UI provision list is off (agent only).
+    AgentProvisions = provisionIndex is null && conf.GetValue(Mimamsa.Web.ResearchAgentHost.EnabledKey, false) && conf.GetValue(Mimamsa.Web.ResearchAgentHost.ProvisionLaneKey, true)
+        ? ProvisionIndex.Build(index, false) : null,
     // V3 S7: glossary expansion of the provision-list query (off by default).
     Glossary = GlossaryFor(provisionIndex),
     // V3 Q14: "related provisions to check" from printed cross-references (off by default).
