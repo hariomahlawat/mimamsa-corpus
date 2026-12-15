@@ -9,7 +9,7 @@ identity and its own manifest while it is copied; the copy is re-verified; an ex
 credentials, protected evaluation material and restricted stores. Output: BUNDLE.json + SHA256SUMS; the bundle
 identity is sha256(SHA256SUMS). The output is built in a staging folder and renamed into place only on success.
 """
-import argparse, datetime, hashlib, json, os, re, shutil, sys
+import argparse, datetime, hashlib, json, os, re, shutil, stat, sys
 
 FORMAT = "mimamsa-offline-bundle/1"
 CHUNK = 4 << 20
@@ -206,6 +206,17 @@ def prerequisites_component(c, stage, file_hashes, allow_incomplete):
             "files": len([i for i in items if i["status"] == "PRESENT"]) + 1, "missing": missing}, items
 
 
+def remove_tree(path):
+    """Remove an own staging tree. Inputs such as the accepted package are stored read-only and copies keep the
+    attribute, which plain rmtree cannot delete on Windows: clear it and retry. Anything left is reported."""
+    def clear_and_retry(func, p, _exc):
+        os.chmod(p, stat.S_IWRITE)
+        func(p)
+    if os.path.exists(path):
+        shutil.rmtree(path, onerror=clear_and_retry)
+    return not os.path.exists(path)
+
+
 def _scan_stream(f):
     """True if any content pattern occurs; files of any size are read in overlapping chunks (none is skipped)."""
     tail = b""
@@ -342,7 +353,8 @@ def assemble(o):
         bundle_id = hashlib.sha256(sums.encode("ascii")).hexdigest()
         os.rename(stage, out)
     except BaseException:
-        shutil.rmtree(stage, ignore_errors=True)
+        if not remove_tree(stage):
+            print(f"WARNING: staging folder could not be removed: {stage}", file=sys.stderr)
         raise
     print(json.dumps({"ok": True, "bundle": out, "bundle_id": bundle_id, "status": bundle["status"], "files": len(file_hashes) + 1,
                       "components": [(c["name"], c.get("identity", "")[:12], c.get("unchanged_from_base", False)) for c in comps],

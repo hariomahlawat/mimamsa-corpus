@@ -194,3 +194,20 @@ def test_update_carries_resigned_corpus(inputs):
     meta = json.loads((tmp / "u" / "BUNDLE.json").read_text())
     assert {c["name"] for c in meta["components"] if not c.get("unchanged_from_base")} == {"corpus"}
     assert (tmp / "u" / "corpus" / "release" / "SHA256SUMS.sig").read_bytes() == b"sig2"
+
+
+def test_refusal_removes_staging_with_read_only_inputs(inputs):
+    # accepted inputs are stored read-only; their copies in staging must still be removed when assembly is refused
+    import stat
+    tmp, app_id, corp_id = inputs
+    corp_id = tree(tmp / "rel", {"RELEASE.json": b"{}", "text/a.txt": b"a judgment", "text/k.txt": KEY})
+    ro = [p for p in (tmp / "pkg").rglob("*") if p.is_file()]
+    for p in ro:
+        p.chmod(stat.S_IREAD)
+    try:
+        code, o = run("assemble", "--spec", spec(tmp, app_id, corp_id), "--out", tmp / "b", "--root", f"T={tmp}")
+        assert code == 2 and "exclusion scan" in o["refused"], o
+        assert not (tmp / "b").exists() and not (tmp / "b.staging").exists()
+    finally:
+        for p in ro:
+            p.chmod(stat.S_IWRITE | stat.S_IREAD)
