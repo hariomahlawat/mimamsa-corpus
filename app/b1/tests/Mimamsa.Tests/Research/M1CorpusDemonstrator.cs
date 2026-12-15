@@ -1,0 +1,90 @@
+// R1 M1 demonstrator: real corpus generation + real local model, headless (no web host). Runs only when
+// MIMAMSA_M1_SITE (a disposable COPY of an importer site), MIMAMSA_M1_REGISTER, MIMAMSA_M1_OUT and (optionally)
+// MIMAMSA_TEST_LLM_DIR are set; otherwise returns immediately. Text and index stores are built under MIMAMSA_M1_WORK.
+// Writes every answer as JSON for review. Asserts only structural safety properties: every issued passage is verbatim
+// page text of a visible copy at the stated offsets; abstention instead of unverified output.
+using System.Diagnostics;
+using System.Text.Json;
+using Mimamsa.Core.Delivery;
+using Mimamsa.Core.Generation;
+using Mimamsa.Core.Research;
+using Mimamsa.Core.Research.Agent;
+using Mimamsa.Core.Search;
+using Mimamsa.Hybrid;
+using Xunit;
+using Xunit.Abstractions;
+
+namespace Mimamsa.Tests.Research;
+
+public class M1CorpusDemonstrator(ITestOutputHelper log)
+{
+    public static readonly string[] Questions =
+    [
+        "Can a soldier be dismissed by a summary court martial for overstaying leave?",
+        "When is disability pension payable if the disease was not detected at the time of enrolment?",
+        "Can the Armed Forces Tribunal grant relief on a claim filed after a long delay?",
+        "What is the punishment for desertion under the Army Act 1950?",
+        "Is a High Court writ petition maintainable against an order of the Armed Forces Tribunal?",
+        "Does a court of inquiry have to give the affected officer an opportunity to cross-examine witnesses?",
+    ];
+
+    sealed class Src(GenerationStore g, Eligibility e) : IClaimEvidenceSource
+    {
+        public SourcePage? Page(string docId, string sha, int page)
+        {
+            var d = e.Visible(docId);
+            if (d is null || d.CopySha != sha || !d.Pages.TryGetValue(page, out var pt)) return null;
+            return new SourcePage(d.DocId, d.CopySha, page, pt.Text, true, d.AccessMarking is null, d.Title ?? d.DocId, pt.LowConfidence || pt.Method == "ocr");
+        }
+    }
+
+    [Fact]
+    public void Real_corpus_questions_produce_verified_answers_or_abstain()
+    {
+        var site = Environment.GetEnvironmentVariable("MIMAMSA_M1_SITE");
+        if (string.IsNullOrEmpty(site)) return;
+        var work = Environment.GetEnvironmentVariable("MIMAMSA_M1_WORK")!;
+        var outPath = Environment.GetEnvironmentVariable("MIMAMSA_M1_OUT")!;
+        var llm = Environment.GetEnvironmentVariable("MIMAMSA_TEST_LLM_DIR");
+        var sw = Stopwatch.StartNew();
+        var vault = new Mimamsa.Core.Delivery.Vault(site);
+        var g = GenerationStore.Load(site, vault, new TextStoreOptions { Store = "disk", Dir = Path.Combine(work, "text-store") }, s => log.WriteLine(s));
+        var register = RestrictedRegister.LoadRequired(Environment.GetEnvironmentVariable("MIMAMSA_M1_REGISTER"), g.Release.RegisterSha256);
+        var elig = new Eligibility(g, new ServingState(), register, vault);
+        var ix = SearchIndex.Open(g, Path.Combine(work, "search-index"), new SearchIndexOptions(), s => log.WriteLine(s));
+        var search = new SearchService(ix, d => elig.Visible(d) is null);
+        log.WriteLine($"corpus loaded in {sw.ElapsedMilliseconds} ms: {ix.Docs.Count} documents, {ix.Passages.Count} passages"); sw.Restart();
+        using var model = string.IsNullOrEmpty(llm) ? null : new OnnxGenAiModel(llm);
+        log.WriteLine($"model {(model is null ? "none" : model.ModelId)} in {sw.ElapsedMilliseconds} ms");
+
+        IReadOnlyList<Passage> Retrieve(string q, int k)
+        {
+            var res = search.Search(q, new SearchFilters(), plainAfterConfirmation: true);
+            return res.Hits.Take(k).Select(h => ix.Passages[h.PassageIndex]).ToList();
+        }
+        AgentDoc? Doc(string id) => elig.Visible(id) is { } d ? new AgentDoc(d.DocId, d.CopySha, d.Title, d.DocType, d.IssueDate) : null;
+        var registry = new IssuedPackRegistry();
+        var agent = new ResearchAgent(Retrieve, Doc, new ClaimVerifier(new Src(g, elig), registry), model,
+                                      new AgentOptions { SynthesisEnabled = Environment.GetEnvironmentVariable("MIMAMSA_M1_SYNTHESIS") == "1" });
+        var results = new List<object>();
+        int i = 0;
+        foreach (var q in Questions)
+        {
+            sw.Restart();
+            var a = agent.Ask(new RequestContext("m1-" + i, "m1-demo", "m1-session", OutputClass.ORIGINAL_SOURCE_RESEARCH), q);
+            var ms = sw.ElapsedMilliseconds;
+            log.WriteLine($"Q{i}: {ms} ms; evidence {a.Evidence.Count}; synthesis {a.SynthesisState}; abstained {a.Abstained}");
+            foreach (var e in a.Evidence)
+            {
+                var d = elig.Visible(e.DocId)!;
+                Assert.Equal(e.Text, d.Pages[e.Page].Text[e.Start..e.End]);              // verbatim at the stated offsets
+            }
+            if (a.Abstained) Assert.Empty(a.Evidence);
+            results.Add(new { q, ms, a.Queries, a.PlannedBy, a.Abstained, a.SynthesisState, a.Synthesis, a.SynthesisDropped,
+                              evidence = a.Evidence.Select(e => new { e.Ref, e.DocId, e.Title, e.Page, e.Role, e.DocType, e.IssueDate, e.Text }),
+                              a.CandidatesConsidered, a.QuotationsRejected, a.Disclosures, a.TimingsMs });
+            i++;
+        }
+        File.WriteAllText(outPath, JsonSerializer.Serialize(results, new JsonSerializerOptions { WriteIndented = true }));
+    }
+}
