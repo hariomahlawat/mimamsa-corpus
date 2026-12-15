@@ -71,7 +71,10 @@ public class C16Cp1BoundaryTests
         Assert.Equal(RouteClass.Boundary, ActivationRouteInventory.Routes["GET /api/research/evidence/{docId}"]);
         Assert.Equal(RouteClass.ContentFree, ActivationRouteInventory.Routes["GET /api/research/treatments"]);
         Assert.Equal(RouteClass.ContentFree, ActivationRouteInventory.Routes["GET /api/research/miml/locators"]);
-        Assert.Equal(4, ActivationRouteInventory.Routes.Keys.Count(k => k.Contains(" /api/research/", StringComparison.Ordinal)));
+        // the V3 research layer keeps exactly its 4 routes; the R1 agent adds exactly 2 under the same prefix (ask, agent/status)
+        static bool IsAgent(string k) => k is "POST /api/research/ask" || k.StartsWith("GET /api/research/agent/", StringComparison.Ordinal);
+        Assert.Equal(4, ActivationRouteInventory.Routes.Keys.Count(k => k.Contains(" /api/research/", StringComparison.Ordinal) && !IsAgent(k)));
+        Assert.Equal(2, ActivationRouteInventory.Routes.Keys.Count(IsAgent));
         Assert.Equal(RouteClass.ProtectiveAction, ActivationRouteInventory.Routes["POST /api/admin/withdraw"]);
     }
 
