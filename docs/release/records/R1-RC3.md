@@ -3,12 +3,12 @@
 | Item | Value |
 | --- | --- |
 | Bundle | `Mimamsa-R1-RC3-win-x64-full` (kind `full`, format `mimamsa-offline-bundle/1`) |
-| Bundle id (sha256 of `SHA256SUMS`) | `c5eaaaf5b57411bd8124419530aa5f2daba77ded58cc2e13b72b3ce12ad3c341` |
-| Status | **COMPLETE**. The first assembly, `8bb8fb1d…`, lacked the prerequisites; it was superseded and removed |
+| Bundle id (sha256 of `SHA256SUMS`) | `f87423c7bb55b04ea71bd90fe6484e8295b153a4e1577d9021b83694cbc9c613` |
+| Status | **COMPLETE**. Assembly history: `8bb8fb1d…` lacked the prerequisites (superseded, removed); `c5eaaaf5…` carried the setup tools before review (superseded; kept in controlled storage as `….superseded-c5eaaaf5`). The two COMPLETE assemblies differ only in `setup/` and `docs/install guide`; every accepted component identity is identical |
 | Signing class | **DEVELOPMENT**. The corpus is signed with development key `dev-7e6941db…`, which production sites refuse. The application has no Authenticode signature. Production signing is on HOLD |
 | Qualification | DQ-1 is OPEN: the isolated-host service installation rehearsal is deferred. RC-3 acceptance conditions 2–4 are open |
 | Storage | Controlled local storage, `<DIST>\bundles\` (outside every Git tree and outside Hugging Face). Public upload needs owner authorisation |
-| Assembled | 15 Dec 2026 from `docs/release/bundles/r1-rc3.json`. 22,781 files, 4.0 GB. Nothing was rebuilt |
+| Assembled | 15 Dec 2026 from `docs/release/bundles/r1-rc3.json` with the tools at `07165788`. 22,781 files, 4.0 GB. Nothing was rebuilt |
 
 ## Components (each verified against its pinned identity before and after copying)
 
@@ -23,7 +23,16 @@
 | prerequisites | `prerequisites/` | `PREREQUISITES.json` (identity `220a447a…`) | .NET and ASP.NET Core 10.0.16, VC++ x64 redistributable, PostgreSQL 18.7-1, Python 3.13.17 embeddable and 10 importer wheels. Retrieved 15 Dec 2026 with owner approval, from the official sources. Licences: `docs/PREREQUISITE_NOTICES.md` |
 
 The exclusion scan (OFFLINE_DISTRIBUTION_STANDARD.md §6) found no private key, credential, password file, `.env`,
-protected-evaluation path or token pattern.
+protected-evaluation path, token pattern or literal connection-string password. It streamed every file whatever its
+size and every member of the Python runtime and wheel archives.
+
+## Review
+
+| Review | Scope | Result |
+| --- | --- | --- |
+| Focused review (Claude) | Orchestration, prerequisite verification, update binding, recovery, rollback | Fixed in `bbe8da16`: re-runs no longer nest or leave stale copies; updates record pending state and resume; a failed application update reverts its binaries; LoadCorpus resumes; rollback and activation wait for the web service and follow the runbook's single restart-and-repeat |
+| Independent differential review (fresh reviewer, diff only; accepted RC-3 components out of scope) | Same, plus the exclusion scan and identities | 12 findings, fixed in `64d7489a`, `fc44829e` and `07165788`: Restore follows the SiteRestore contract (clean reinstall, `-BackupKey`, re-import, stage, recover to OPEN); installation binding and COMPLETE-only; persisted settings; web Modify on `text_store\web` and `search_index\web`; service registry key restricted; SCRAM verifier, so no password in SQL or server logs; streaming and archive scan with tightened patterns; `extra_files` in update identity; read-only staging cleanup |
+| Codex (PR #105) | Diff | Requested on the PR |
 
 ## Verification performed
 
@@ -31,10 +40,13 @@ protected-evaluation path or token pattern.
 | --- | --- |
 | Prerequisite provenance | .NET and ASP.NET Core: sha512 equals Microsoft's release metadata, and Authenticode is valid (CN=.NET). VC++: Authenticode valid (Microsoft Corporation), and the sha256 equals the hash in Microsoft's download path. PostgreSQL: Authenticode valid (EnterpriseDB Corporation). Python: sha256 equals python.org's published checksum. Every wheel: sha256 equals its PyPI digest |
 | Bundled-Python corpus import | `setup/import_corpus.py` ran with the bundle's own Python 3.13.17 and wheels into a scratch site: `ok`, release `R16-mkr2g-…`, 5,138 documents, 5,138 derived texts and 30,964 candidates verified, 0 refusals, 409 s. This matches the accepted candidate site. The scratch site was then removed |
-| `offline_bundle.py verify` | `ok: true`, 0 mismatches, 0 unlisted files, 0 component failures |
-| `Setup.cmd -Step Verify` (the bundled PowerShell verifier) | PASS, same bundle id, in about 60 s |
-| `Setup.cmd -Step Prerequisites` and `Status` | Ran read-only on the assembly host. All six bundled prerequisites are reported PRESENT |
-| `Setup.cmd -Step Install` without elevation | Refused, and nothing was created |
+| Bundled-Python import after review | `import_corpus.py` changed only in its new-site test (it ignores the importer's own `.tmp-*` entries); the importer, Python and wheels are unchanged, so the result above stands |
+| `offline_bundle.py verify` (`f87423c7…`) | `ok: true`, 0 mismatches, 0 unlisted files, 0 component failures |
+| `Setup.cmd -Step Verify` (`f87423c7…`, the bundled PowerShell verifier) | PASS, same bundle id |
+| `Setup.cmd -Step Prerequisites` and `Status` (`c5eaaaf5…`) | Ran read-only on the assembly host. All six bundled prerequisites are reported PRESENT |
+| `Setup.cmd -Step Install` without elevation (`c5eaaaf5…`) | Refused, and nothing was created. Not repeated for `f87423c7…` (the elevation check runs before any other action and is unchanged) |
+| Setup parse and units | Parses under PowerShell 7 and 5.1; `Replace-Dir` and the SCRAM verifier were exercised in isolation (the verifier against an independent Python implementation) |
+| `tests/test_offline_bundle.py` | 21 passed |
 
 **Not run on this machine** (owner instruction: no system changes; deployment qualification is deferred):
 - InstallPrerequisites, Install, CreateAdmin, StartService, and LoadCorpus beyond the Python import;
