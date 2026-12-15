@@ -331,6 +331,9 @@ def assemble(o):
             "status": "INCOMPLETE (do not issue)" if incomplete else "COMPLETE",
             "assembled_at": now(), "assembled_from_spec": os.path.relpath(o.spec, REPO).replace("\\", "/") if inside(o.spec, REPO) else os.path.basename(o.spec),
             "components": comps, "prerequisites": prereq_items, "signing": spec["signing"], "qualification": spec["qualification"],
+            # what the carried application supports (e.g. activation-pipe-maintenance-identity, R1.1 5.6); only when
+            # the spec names it, so earlier specs assemble unchanged
+            **({"capabilities": list(spec["capabilities"])} if "capabilities" in spec else {}),
             "restrictions": spec["restrictions"],
             "excluded_and_scanned": ["private keys", "credentials and password files", "protected evaluation material",
                                      "private MIML store and restricted-register content", "database dumps and site data",

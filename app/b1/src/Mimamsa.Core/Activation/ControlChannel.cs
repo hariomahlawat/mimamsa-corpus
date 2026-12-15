@@ -41,6 +41,20 @@ public sealed class ControlChannelOptions
     /// before anything is journaled: the tool and the web application are upgraded together (B06 section 8).
     public const int Protocol = 2;
 
+    /// R1.1 5.6: the configured SIDs also admitted to the pipe (Mimamsa:Activation:AllowedSids, ';' or ','
+    /// separated), e.g. S-1-5-32-544 (BUILTIN\Administrators) so an elevated operator's activation tool can reach a web
+    /// service running under its own virtual account. Empty or absent: only the server's own identity. A malformed SID
+    /// is refused at startup, never ignored.
+    public static IReadOnlyList<string>? ParseSids(string? configured)
+    {
+        if (string.IsNullOrWhiteSpace(configured)) return null;
+        var sids = configured.Split([';', ','], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        foreach (var s in sids)
+            if (!System.Text.RegularExpressions.Regex.IsMatch(s, @"^S-1-\d+(-\d+)+$"))
+                throw new InvalidOperationException($"Mimamsa:Activation:AllowedSids: '{s}' is not a SID (S-1-...)");
+        return sids.Length == 0 ? null : sids;
+    }
+
     public static byte[] LoadSecret(string path)
     {
         var b = File.ReadAllBytes(path);

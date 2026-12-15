@@ -221,6 +221,18 @@ def test_chained_updates_keep_unchanged_extra_file_pins(inputs):
     assert run("verify", "--bundle", tmp / "u2")[1]["ok"]
 
 
+def test_capabilities_only_when_the_spec_names_them(inputs):
+    # R1.1 5.6: a spec may declare what its application supports; specs without it (R1-RC3) assemble unchanged
+    tmp, app_id, corp_id = inputs
+    run("assemble", "--spec", spec(tmp, app_id, corp_id), "--out", tmp / "b0", "--root", f"T={tmp}")
+    assert "capabilities" not in json.loads((tmp / "b0" / "BUNDLE.json").read_text())
+    sp = json.loads(spec(tmp, app_id, corp_id).read_text()); sp["capabilities"] = ["activation-pipe-maintenance-identity"]
+    p = tmp / "spec-caps.json"; p.write_text(json.dumps(sp))
+    code, o = run("assemble", "--spec", p, "--out", tmp / "b1", "--root", f"T={tmp}")
+    assert code == 0, o
+    assert json.loads((tmp / "b1" / "BUNDLE.json").read_text())["capabilities"] == ["activation-pipe-maintenance-identity"]
+
+
 def test_update_carries_resigned_corpus(inputs):
     # same SHA256SUMS, new signature: the corpus is NOT unchanged and must be carried
     tmp, app_id, corp_id = inputs
