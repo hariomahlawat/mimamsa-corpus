@@ -33,7 +33,7 @@ public sealed record AgentOptions
     public int MaxCandidates { get; init; } = 12;
     public int MaxEvidence { get; init; } = 6;
     public int MaxQuoteChars { get; init; } = 700;
-    public int ModelPassageChars { get; init; } = 500;
+    public int ModelPassageChars { get; init; } = 360;
     /// PD-AI-02: generated synthesis is shown only when this is true (owner decision pending; default OFF).
     public bool SynthesisEnabled { get; init; }
     public double MinSupportOverlap { get; init; } = 0.35;
@@ -154,11 +154,15 @@ public sealed partial class ResearchAgent
 
     // ---------------------------------------------------------------- planning
 
-    public const string PlanSystem = "You turn a legal research question about Indian military law into search queries for a keyword search engine over judgments, Acts and Rules. Each query is 2 to 6 keywords, NOT the question itself: name the statute and section where the question implies them (Army Act 1950, Army Rules 1954, Air Force Act 1950, Navy Act 1957, Armed Forces Tribunal Act 2007, Pension Regulations, Entitlement Rules), and use the legal terms judges use. Reply with JSON only.\n\nExample question: Is an officer entitled to disability pension if his diabetes started during peace posting?\nExample reply: {\"queries\":[\"disability pension diabetes peace station\",\"attributable aggravated military service\",\"Entitlement Rules onus of proof\"]}";
+    public const string PlanSystem = "You turn a legal research question about Indian military law into search queries for a keyword search engine over judgments, Acts and Rules. Each query is 2 to 6 keywords, NOT the question itself: name the statute and section where the question implies them (Army Act 1950, Army Rules 1954, Air Force Act 1950, Navy Act 1957, Armed Forces Tribunal Act 2007, Pension Regulations, Entitlement Rules), and use the legal terms judges use. Reply with JSON only.\n\nExample question: Is an officer entitled to disability pension if his diabetes started during peace posting?\nExample reply: {\"queries\":[\"disability pension diabetes peace station\",\"attributable aggravated military service\"]}";
+    static HashSet<string> StatuteWords => _statuteWords ??= new(ContentWords("army navy force forces tribunal pension pensionary regulations rules entitlement act acts 1950 1954 1957 2007 2008 1982"));
+    static HashSet<string>? _statuteWords;
+    static readonly string[] PlanExampleQueries = ["disability pension diabetes peace station", "attributable aggravated military service", "entitlement rules onus of proof"];
 
     (IReadOnlyList<string>, string) Plan(string question, CancellationToken ct, List<string> disc)
     {
         var qs = new List<string> { question };
+        int droppedOffTopic = 0;
         if (_model is null) return (qs, "deterministic");
         try
         {
@@ -167,12 +171,26 @@ public sealed partial class ResearchAgent
                 foreach (var n in arr)
                     if (n is JsonValue v && v.TryGetValue<string>(out var s) && Normalise(s) is { Length: >= 3 and <= 200 } ns
                         && !qs.Contains(ns, StringComparer.OrdinalIgnoreCase) && qs.Count < _o.MaxQueries + 1)
-                        qs.Add(ns);
+                    {
+                        // M1 demo finding: a small model copies the few-shot example's queries into unrelated questions.
+                        // A planned query that repeats an example query and shares no content word with the question is
+                        // dropped; other expansions (legal terms the question does not use) are kept by design.
+                        bool copied = PlanExampleQueries.Any(x => ns.Contains(x, StringComparison.OrdinalIgnoreCase) || x.Contains(ns, StringComparison.OrdinalIgnoreCase)
+                                                                  || ContentWords(ns).Intersect(ContentWords(x)).Count() >= 2 && ContentWords(ns).Except(ContentWords(x)).All(StatuteWords.Contains));
+                        if (!copied || OnTopic(question, ns)) qs.Add(ns); else droppedOffTopic++;
+                    }
+            if (droppedOffTopic > 0) disc.Add($"{droppedOffTopic} planned search(es) unrelated to the question were discarded.");
             return (qs, qs.Count > 1 ? "model" : "deterministic (model plan unusable)");
         }
         catch (Exception e) when (e is not OperationCanceledException)
         { disc.Add("The local model could not plan queries; the question was searched as written."); return (qs, "deterministic (model error)"); }
     }
+
+    static readonly HashSet<string> PlanStop = new(StringComparer.OrdinalIgnoreCase)
+    { "what","when","where","which","whether","does","have","with","from","under","that","this","there","their","been","being","into","upon","shall","would","could","should","about","after","before","against","than","then","them","they","will","your","case","cases","law","legal" };
+    static IEnumerable<string> ContentWords(string t) =>
+        Regex.Split(t.ToLowerInvariant(), "[^a-z0-9]+").Where(w => w.Length >= 4 && !PlanStop.Contains(w)).Select(w => w.Length > 5 ? w[..5] : w);
+    internal static bool OnTopic(string question, string query) => ContentWords(query).Intersect(ContentWords(question)).Any();
 
     // ---------------------------------------------------------------- selection
 

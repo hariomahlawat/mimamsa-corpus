@@ -155,4 +155,15 @@ public class ResearchAgentTests
         Assert.Equal("a", (string?)ResearchAgent.ParseJson("<think>{\"x\":1}</think>{\"queries\":[\"a\"]}")!["queries"]![0]);
         Assert.Null(ResearchAgent.ParseJson("{\"unterminated\":"));
     }
+
+    [Fact]
+    public void Planned_queries_unrelated_to_the_question_are_discarded_and_disclosed()
+    {
+        var m = new FakeModel("{\"queries\":[\"desertion punishment Army Act section 38\",\"Entitlement Rules onus of proof\",\"Pension Regulations onus of proof\"]}", "{\"R\":[1]}");
+        var a = Agent(m).Ask(Ctx, "What is the punishment for desertion?");
+        Assert.Contains("desertion punishment Army Act section 38", a.Queries);
+        Assert.DoesNotContain("Entitlement Rules onus of proof", a.Queries);
+        Assert.DoesNotContain("Pension Regulations onus of proof", a.Queries);
+        Assert.Contains(a.Disclosures, d => d.Contains("unrelated to the question"));
+    }
 }
