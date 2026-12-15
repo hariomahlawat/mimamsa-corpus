@@ -87,7 +87,7 @@ See `docs/repository/HOUSEKEEPING_2026-12-15.md` §8.
 
 | Item | Priority | What |
 | --- | --- | --- |
-| HK-1 | P2 (safeguard) | Port the crawler's `require_https` and fetch-time pinned-integrity check (`integrity_problem`), with their tests, from the unmerged ACQ pull requests #8/#17/#23. They were never carried into the release line. R1 is unaffected, because its build fetches from HF with pinned hashes |
+| HK-1 | P2 (safeguard) | Port the crawler's `require_https` and fetch-time pinned-integrity check (`integrity_problem`), with their tests, from the unmerged ACQ pull requests #8/#17/#23, with the crawler-security CI workflow (#7) and the DESW allow-list (#9). Their branches are retained for this. They were never carried into the release line. R1 is unaffected, because its build fetches from HF with pinned hashes |
 | HK-2 | P5 (reproducibility) | Repository-wide `.gitattributes` line-ending policy, deterministic .NET build (`PathMap`, `ContinuousIntegrationBuild`), root `.gitignore` hardening. Changes package identity, so not on RC-3 |
 | HK-3 | P3 (data quality) | Identical OCR text for two different Delhi HC writ petitions (C13-A1-OCR); duplicate c14_safety screenshot |
 | HK-4 | P1 (evaluation integrity) | **COMPLETE (15 Dec 2026):** tracked C11/C12/C13/OCR/probe sets reclassified as development benchmarks by owner decision; see `docs/governance/DISCLOSURE_AND_EVALUATION_REGISTER.md` §2 |

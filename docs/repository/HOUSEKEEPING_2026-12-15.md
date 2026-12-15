@@ -269,37 +269,10 @@ scratch or user paths, or protected evaluation content. The current position is 
 
 ### 10.3 Final pull-request and branch-retirement plan
 
-Per-branch actions are in [`inventory/retirement_plan.csv`](inventory/retirement_plan.csv), recomputed against the
-integration head at consolidation. Remote branches total 176, including `release/r1-integration`:
-
-| Proposed action | Branches |
-| --- | --- |
-| KEEP: `main`, `raw-data` (D7: keep or retire), `release/r1-integration`, `claude/r1-ai-research`, `claude/r1-corpus-sc1` | 5 |
-| KEEP for R1.1 review: `claude/v3-successor`, `claude/v3-fable-corpus-qualification`, `claude/v3-successor-inputs-digest-proposal`, `claude/v3-r2-b7-lifecycle-harness` | 4 |
-| Fully contained in the integration branch: create an `archive/<branch>` tag, delete the branch **only after** the merge to `main` and owner approval | 142 |
-| Unique commits (historical evidence, or partly superseded): create an `archive/<branch>` tag and **keep the branch** until the owner decides | 25 |
-
-**Pull requests:** 34 are open.
-
-| PRs | Proposed action |
-| --- | --- |
-| **20** with heads contained in the integration branch: #1, #82–#84, #86–#101 | Close as superseded by the consolidation PR, **after** it merges. #101 then stays unmerged, as the handover states |
-| #7 and #85 | Close as superseded |
-| #8, #9, #17, #23 | Close only after R1.1 item **HK-1** ports their crawler safeguards (`require_https`, fetch-time pinned integrity) |
-| #58, #59, #62, #63, #64, #65, #76, #81 | Close without merging, as historical, after their archive tags exist and the owner or Codex confirm that the unadopted C14 code is not needed |
-
-**Execution order (each step owner-authorised; none done):**
-1. Owner authorises the consolidation PR. Merge it with a merge commit, **not squash**, so `r1-rc3-app` and
-   `r1-rc3-corpus` stay reachable from `main`.
-2. Create the `archive/*` tags (D4).
-3. Close the superseded pull requests (D2, D3, D6).
-4. Delete the contained branches (D5). A script re-checks that each tip is an ancestor of `main` immediately before
-   deleting it.
-5. Decide whether to keep `raw-data` (D7).
-6. Apply branch and tag protection (D8).
-
-**Not affected:** the RC-3 tags, the frozen package and its companions, the Hugging Face dataset, repository
-visibility.
+This is superseded by the exact, executable plan in [`BRANCH_RETIREMENT_R1.md`](BRANCH_RETIREMENT_R1.md), with plan
+digest `a78546b9…`. The plan keeps 12 branches, archives and then deletes 20, deletes 144 that are fully contained,
+creates `release/r1` and `release/r1.1`, closes 29 pull requests and keeps 5 open. `inventory/retirement_plan.csv`
+is kept as the earlier working version.
 
 ### 10.4 Preserved
 

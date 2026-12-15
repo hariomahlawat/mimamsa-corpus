@@ -1,0 +1,177 @@
+branch,tip,last_commit,previous_class,contained,unique_commits,open_prs,action,reason
+claude/acq-01-config,1b948727eeb359da45886c208e6433c394d251ba,2026-11-22,superseded (partly),False,4,#8,RETAIN,"Unincorporated crawler safeguards: require_https, fetch-time pinned integrity (PR #8; HK-1)"
+claude/acq-02-config,b8ee3176cfbb587b0df10f8344f0665503a0de80,2026-11-22,superseded (partly),False,8,#17,RETAIN,"Unincorporated crawler safeguards, stacked on #8 (PR #17; HK-1)"
+claude/acq-03-config,60715342b3f002dc4c08778c3eef672abcd1226f,2026-11-22,superseded (partly),False,13,#23,RETAIN,"Unincorporated crawler safeguards, stacked on #17 (PR #23; HK-1)"
+claude/crawler-security-aftjabalpur,feec010375bc029d82569552651cb35124c78841,2026-11-22,superseded,False,2,#7,RETAIN,Unincorporated crawler safeguard: crawler-security CI workflow (PR #7; R1.1 HK-1)
+claude/desw-allowlist,97933ccf4e7deb27715c18ea767eeec01cdcd802,2026-11-22,superseded (partly),False,6,#9,RETAIN,Unincorporated DESW allow-list proposal (PR #9; HK-1)
+claude/v3-fable-corpus-qualification,249fafa49cd940c28bfcb58e77a6a7399fd71747,2026-12-15,active,True,0,,RETAIN,Active Fable corpus-qualification records (R1.1)
+claude/v3-r2-b7-lifecycle-harness,612206feb694e2150bdaeff6639a4fbc5539ee47,2026-12-10,proposal pending,False,1,,RETAIN,Pending proposal (B7 lifecycle harness)
+claude/v3-successor,bf1c2ef40514fe048e8bcf684836e759baeca256,2026-12-15,active,False,44,,RETAIN,Active successor ledger and registers (44 commits not in the baseline)
+claude/v3-successor-inputs-digest-proposal,d45d804f5363cefb80cdcfc7ce3523ed1765320b,2026-12-14,proposal pending,False,1,,RETAIN,Pending proposal
+codex/v3-independent-assurance,ccbe356c1e76dc738d3876f8d89094e3cf055247,2026-12-15,superseded (contained),True,0,,RETAIN,Active assurance records (Codex writes here)
+main,21de35313397d77c915a9b11c9ea0493be00f4bd,2026-11-22,default branch,True,0,,RETAIN,Permanent line
+raw-data,ad77758d4569ba6aafa955cc7843d874489e10f7,2026-11-22,data branch,False,94,,RETAIN,Secondary raw-file copy of official public sources (D7: kept)
+claude/c11-integration-candidate,0fbd3400e031e3a05b8d17ef0406de4587dc9a3f,2026-11-24,historical evidence,False,5,,ARCHIVE_TAG_THEN_DELETE,5 commits not in the baseline: preserved by annotated tag archive/claude/c11-integration-candidate
+claude/c14-walkthrough-audit,571cf14045eada24e0c7f5c7115881494bde929f,2026-11-26,historical evidence,False,4,#64,ARCHIVE_TAG_THEN_DELETE,4 commits not in the baseline: preserved by annotated tag archive/claude/c14-walkthrough-audit
+claude/c16-b01-importer,33df109ac4adf6af5f4276769fcceba966963ac4,2026-12-05,superseded,False,3,#85,ARCHIVE_TAG_THEN_DELETE,3 commits not in the baseline: preserved by annotated tag archive/claude/c16-b01-importer
+claude/c16-tranche-b-plan,65bae509cd3281cd0f6f3a74b27a35098f1ca842,2026-11-27,historical evidence,False,3,#81,ARCHIVE_TAG_THEN_DELETE,3 commits not in the baseline: preserved by annotated tag archive/claude/c16-tranche-b-plan
+claude/c8-evidence-verification,152045bd5ae851692ee349ff9e78b42ed477e05f,2026-11-23,historical evidence,False,3,,ARCHIVE_TAG_THEN_DELETE,3 commits not in the baseline: preserved by annotated tag archive/claude/c8-evidence-verification
+claude/gifted-bardeen-byeim6,b20843d6f3638fa637084ac49ea49c14ad2d3100,2026-11-22,historical evidence,False,38,,ARCHIVE_TAG_THEN_DELETE,38 commits not in the baseline: preserved by annotated tag archive/claude/gifted-bardeen-byeim6
+claude/v3-r2-acq2-gazettes,05620f45e2bd54a0b4ef9005fa6b3ac18044b047,2026-12-10,historical evidence,False,2,,ARCHIVE_TAG_THEN_DELETE,2 commits not in the baseline: preserved by annotated tag archive/claude/v3-r2-acq2-gazettes
+claude/v3-r2-acq3-a2-documented,29148aa35f668ae531f6e02a1b6134e2956ae234,2026-12-10,historical evidence,False,7,,ARCHIVE_TAG_THEN_DELETE,7 commits not in the baseline: preserved by annotated tag archive/claude/v3-r2-acq3-a2-documented
+codex/c13-n01-poc,fbeda3745b21047278b3477a7db3d701d69994bf,2026-11-25,historical evidence,False,2,,ARCHIVE_TAG_THEN_DELETE,2 commits not in the baseline: preserved by annotated tag archive/codex/c13-n01-poc
+codex/c16-final-independent-verification,ada5927463b49209bbc348ef78d5fbf387fda002,2026-12-06,historical evidence,False,2,,ARCHIVE_TAG_THEN_DELETE,2 commits not in the baseline: preserved by annotated tag archive/codex/c16-final-independent-verification
+codex/c16-local-corpus-reconciliation,21e711712b4d4f6720bbb2b8708c9f25c2764f31,2026-11-29,historical evidence,False,129,#76,ARCHIVE_TAG_THEN_DELETE,129 commits not in the baseline: preserved by annotated tag archive/codex/c16-local-corpus-reconciliation
+corpus/c14-ca01-reconciliation-20261126,f1bbd15dc9a57531b0b061578fdceba94ff35753,2026-11-26,historical evidence,False,53,#58,ARCHIVE_TAG_THEN_DELETE,53 commits not in the baseline: preserved by annotated tag archive/corpus/c14-ca01-reconciliation-20261126
+corpus/c14-ca03-adoption-gate,8ed353a882feaac54d4b3d4d1613501a3851977f,2026-11-26,historical evidence,False,33,#59,ARCHIVE_TAG_THEN_DELETE,33 commits not in the baseline: preserved by annotated tag archive/corpus/c14-ca03-adoption-gate
+corpus/c14-collection-discovery-20261126,9837bb3827c091d823ea0bfa28448b9343b69a2d,2026-11-27,historical evidence,False,104,#65,ARCHIVE_TAG_THEN_DELETE,104 commits not in the baseline: preserved by annotated tag archive/corpus/c14-collection-discovery-20261126
+corpus/cloud-first-transition-20261126,1b9846843287a8888e1c35a19d8e7f8f2a970e97,2026-11-26,historical evidence,False,11,,ARCHIVE_TAG_THEN_DELETE,11 commits not in the baseline: preserved by annotated tag archive/corpus/cloud-first-transition-20261126
+corpus/cloud-wp1-20261126,276b3acdc1e03025f59ff7ca5178014a5ff3d272,2026-11-26,historical evidence,False,67,#62,ARCHIVE_TAG_THEN_DELETE,67 commits not in the baseline: preserved by annotated tag archive/corpus/cloud-wp1-20261126
+corpus/cloud-wp1-dispatch-registration,645c88279883d9b934982a6422279369a19d7b6f,2026-11-26,historical evidence,False,2,#63,ARCHIVE_TAG_THEN_DELETE,2 commits not in the baseline: preserved by annotated tag archive/corpus/cloud-wp1-dispatch-registration
+review/intelligence-architecture-pr53-f1682c66,47b102883aff297a6bbcbd884ddf9335fba19bcc,2026-11-25,historical evidence,False,1,,ARCHIVE_TAG_THEN_DELETE,1 commits not in the baseline: preserved by annotated tag archive/review/intelligence-architecture-pr53-f1682c66
+review/intelligence-architecture-pr53-r2-0c05d5a,ef2b5f2c6a4d94b63c4eeacba567fa9871feacc8,2026-11-25,historical evidence,False,1,,ARCHIVE_TAG_THEN_DELETE,1 commits not in the baseline: preserved by annotated tag archive/review/intelligence-architecture-pr53-r2-0c05d5a
+review/intelligence-architecture-pr53-r3-05cd3bf,e97b3de2656000712bb1cd061d88a78dd86cb8b0,2026-11-25,historical evidence,False,1,,ARCHIVE_TAG_THEN_DELETE,1 commits not in the baseline: preserved by annotated tag archive/review/intelligence-architecture-pr53-r3-05cd3bf
+assurance/c13-technical-acceptance,703d98cb1d34cc4b2a92bf54dd3ee5fef083476c,2026-11-25,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/ai-claim-verifier,8cbc4760eae0d3c2cb9b1feff803422103ed7ab7,2026-12-14,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/audit-pilot-01,71bc88208039f042098e350d952b31b69a638875,2026-11-22,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/baseline-register-fix,c166dac33887cefb6f5d1cb49ee47069e33bd0db,2026-11-22,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c10-auth-ledger-integrity,2ba7b0a4e1f04676141b3149cf7217f3c2badd7a,2026-11-23,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c10-unified-reconciliation,554c46cc87b01a74062ef953edab96ad9043c169,2026-11-24,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c11-judicial-quality,3980a183c348b57745f3e1ce6ad5b9d68dd552e7,2026-11-24,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c11-ledger-fifo-hardening,bdc23f114e01a24c4f98f3403f3024d9835e0721,2026-11-24,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c12-blueprint-fixes,47855e838ca9d29e14ecd788b8d927bb7195aa7d,2026-11-24,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c12-consolidation,44c462f0b73b9ff487a25c7bcc3cf3b196d9f627,2026-11-24,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c12-integration,24a77a3f034a5ec1a4d63adf70d8c5445bc016b9,2026-11-24,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c13-a0-eval,06340486d5f0c1e55aabcd26884f2fa98c4b663d,2026-11-25,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c13-a2-outcome,976ae79b6a001e4d0921b83035c6430561ad6a46,2026-11-25,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c13-a3-holdings,05c7c82ae933da66ba4254ede92b6b15b9be1c7a,2026-11-25,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c13-a4-statutory,c7a93ab6a38eee9d980f5729a09977356924fc8c,2026-11-25,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c13-a5-graph,f915ac11494208a8ebad09f7910ea6cab6f21266,2026-11-25,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c13-a6-forms,e4333086513b9d6a45d5d4617eb6cb24292c1313,2026-11-25,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c13-a7-acquisition,84e10767c3be7a8bc00e34c98531adf816fb3b84,2026-11-25,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c13-b-app,9eeb04a457b532563d80610777d873ab24b52da5,2026-11-25,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c13-b-poc,8636237b788996a7fe9d4a3ec01105407aa9d573,2026-11-25,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c13-b1,b408834483216d8a0fc77b945a2802b205f20bd0,2026-11-26,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c13-eval,6ea94ec923f59c697482c5e472ec1d2ddc03a47a,2026-11-25,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c13-gov,72fe7a75750be9ba90bae80ffbabb80dc8cc1dbd,2026-11-25,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c13-integration,99c7a68fb755f7d83d4bfe831f87f2906e1dd927,2026-11-26,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c13-security-aft,4aa8edf4125e8185d6d411a04cc1be512a2f43c8,2026-11-25,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c14-integration,63c4b37133835360ac44c4a847d0de0c97efc831,2026-11-27,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c14-reader,1ce1a1cdddf30a1cdd7027e59e890111133d04ce,2026-11-26,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c14-safety,94e210ef0557615497b65484596f8e4283ff23c3,2026-11-26,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c14-scale-hybrid,bf57002b321f73ffc09bd79186ce0ed404d34d91,2026-11-26,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c14-search,e1585e14c44b6dc74513f0866bc7e13eb226b1f7,2026-11-26,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c15-graph-reasoning,64d98aec6f1b3948a8b81f0bf3f05c9d6b9632f2,2026-11-27,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c15-hybrid,46d4681df4ecb402ee6d7c2957d3b9ee16f3679c,2026-11-27,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c15-integration,3b2d88d482b1617ee067c630ba5b98882770facc,2026-11-27,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c15-search-index,fb606c320591b53037eb5cf445b39c8260d0a55f,2026-11-27,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c15-workspace-studio,12cd7b7d791cd95cdff645152a9bae9fdd8396c8,2026-11-27,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c16-b-interfaces,1e3060def474d8486d853b62bd5a25d9bc04372b,2026-11-28,superseded (contained),True,0,#82,DELETE,Fully contained in the consolidated baseline
+claude/c16-b01-classification,7af86eacae3f753da544c6b9067aa5525f8c05e6,2026-12-05,superseded (contained),True,0,#95,DELETE,Fully contained in the consolidated baseline
+claude/c16-b02-build,9b082d1381634f262da2518c9ad71e7908f32b9f,2026-11-27,superseded (contained),True,0,#84,DELETE,Fully contained in the consolidated baseline
+claude/c16-b03-rows,423e47541cf1f9457fca9a213d876a1cb141aba7,2026-11-28,superseded (contained),True,0,#83,DELETE,Fully contained in the consolidated baseline
+claude/c16-b06-journal,81b9253fbae3e5e6a69cd293b97325d560cb01dc,2026-11-28,superseded (contained),True,0,#86,DELETE,Fully contained in the consolidated baseline
+claude/c16-contract,8052792186b822881508e0e4b95f586df6772a25,2026-11-27,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c16-cp1,4ba059fa136edf478c8dd7bd12bfe0221988145c,2026-11-28,superseded (contained),True,0,#87,DELETE,Fully contained in the consolidated baseline
+claude/c16-evaluator,dc2e85397e081da35c7a57dce8b84095dbedd765,2026-11-27,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c16-integration,a719da2dd6527f12eb1b488c2f428dbaf9c20649,2026-11-27,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c16-s3-acceptance,f6b2609df973e279608366523dc6388afc5c7891,2026-12-05,superseded (contained),True,0,#96,DELETE,Fully contained in the consolidated baseline
+claude/c16-s3-integration,8d263a0c0746e40ae7481efe9641e9e1eda6d060,2026-12-05,superseded (contained),True,0,#93,DELETE,Fully contained in the consolidated baseline
+claude/c16-s3-review,fa69e18bcc8cbd03745e1ae173e6cf5f3cc73bdd,2026-12-05,superseded (contained),True,0,#97,DELETE,Fully contained in the consolidated baseline
+claude/c16-s3a-build,548c205d7fb675a95d42a0a705ee478da107ca5f,2026-12-05,superseded (contained),True,0,#91,DELETE,Fully contained in the consolidated baseline
+claude/c16-s3b-verify,0626ea723677250a592e64f3d3b4d0b0337d3d29,2026-12-05,superseded (contained),True,0,#90,DELETE,Fully contained in the consolidated baseline
+claude/c16-s3c-install,55f0636a2b93a1667a4ce418f698a7ad40687e0c,2026-12-05,superseded (contained),True,0,#88,DELETE,Fully contained in the consolidated baseline
+claude/c16-s3d-runtime,6e59eb2b9ed0e17fd32ec1d6280a8f3614baf594,2026-11-28,superseded (contained),True,0,#89,DELETE,Fully contained in the consolidated baseline
+claude/c16-s3e-hybrid,bf22a76ece9e478daa10170b5c68b97948a884be,2026-11-28,superseded (contained),True,0,#92,DELETE,Fully contained in the consolidated baseline
+claude/c16-s4-core,33b035c5dc8c597b72914a3ad09151287a4ef5ae,2026-12-05,superseded (contained),True,0,#100,DELETE,Fully contained in the consolidated baseline
+claude/c16-s4-corpus,72156611da4607282215afbc278b8e66dd336257,2026-12-05,superseded (contained),True,0,#99,DELETE,Fully contained in the consolidated baseline
+claude/c16-s4-integration,88dfcc5d53c0a6d362fd71461b31f247dd3d9e75,2026-12-06,superseded (contained),True,0,#101,DELETE,Fully contained in the consolidated baseline
+claude/c16-s4-site,ed23f96be83387f86a14789f9a1dec20891d9a0e,2026-12-05,superseded (contained),True,0,#98,DELETE,Fully contained in the consolidated baseline
+claude/c16-stage4,fa69e18bcc8cbd03745e1ae173e6cf5f3cc73bdd,2026-12-05,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c16-stage4-plan,fe9e6cd2888472f6723400e1577a5f8e46acce00,2026-12-05,superseded (contained),True,0,#94,DELETE,Fully contained in the consolidated baseline
+claude/c16-text-store,3c6af61c3f3cd60f76628f2d598188b2a1f83f85,2026-11-27,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c4-rev-a,22808e7f17e45d1f40d98ec5e9d68118e4cf4a42,2026-11-23,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c4-rev-b,fee2fb0b13ae823bd7d118c1f56d50eacac4f10b,2026-11-23,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c4-rev-c,2c47a3d11f825c71256e460c4aa408a590623b5d,2026-11-23,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c4-rev-d,1802c455bb90a80cd39269639a990748aff433a9,2026-11-23,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c4-rev-e,edd848c3502447062de275527ad1a084fc1cf7ef,2026-11-23,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c7-authentication-overlay,339c420d80a09c0a65eddda69f11fe94597cd4b2,2026-11-23,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c7-ledger-hardening,bb1f09718f713b0f49d54cc88217d807e952fe8e,2026-11-23,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c8-ci-full-history,30f6015fa772331279968a791a8ee3c53099c7bf,2026-11-23,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c8-primary-sources-quality,2d7c02cf02505730e5e1619dd4f151e48f3fd380,2026-11-23,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c8-security-closeout,562a55efc16b12824700ed0d02d630ec247722b3,2026-11-23,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c9-evidence-clean,e4d591960e0c6dac1a50bce4fe8e1e696c374781,2026-11-23,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/c9-legal-evidence,a61c0e572c395022d606213fdfbf5dc6cbb7b359,2026-11-23,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/cycle3-planning,28e3092cc7ac718eed9d8fab72e65b7e37495b82,2026-11-23,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/dev-password-min-6,b5b7d7adb99e65c6cb51f8239a82ab7d1f20a864,2026-11-26,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/hf-sync-guard-staging,4ebbeb893caea60de72332210bd29f7a552eb286,2026-11-22,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/integration-cycle2,6b27abd457fe494f917a49c675a63c1d0900dab5,2026-11-22,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/integration-cycle3,5dd2cb9f59f7ecc3c04a6bf88f0f712382741c27,2026-11-23,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/local-commission-c13,20f8bb1a8126f8c9c4d0db57a478f13cc83612bf,2026-11-26,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/mimamsa-v3-legal-reasoning-395718,0851a18a10a5fbbf771113ccd874dd26042ad0e8,2026-12-14,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/next-stage-proposal,3c9fd63ba7bbb635fca563d2accd8fa45be2d575,2026-11-22,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/r1-ai-research,fef3a3c67cdca683638cb2dd9fd125955625ff1d,2026-12-15,release candidate,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/r1-corpus-cq1,80437ed94300bb3558fb54d49de6609457e2e2b8,2026-12-15,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/r1-corpus-sc1,31f964922727050ca81df5862079c9e328eff1b5,2026-12-15,release candidate,True,0,,DELETE,Fully contained in the consolidated baseline
+claude/r1-exclusion-hardening,a9bb8b94617d8e47c562faca63cc3610965c62c6,2026-12-15,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/r1-restricted-profile,f5b3d3d78ca94f7389f0f86ba58843652619706f,2026-12-15,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-activation-lifecycle,e130c1122a3efc31848ab0336ef08290f21737b3,2026-12-09,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-app-integration-prep,ceaf56f675ac7746f1fa20fbe94ed9cae2946310,2026-12-08,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-build-input-inventory,3c23d17769a67387aeb0b4ecf9180bd42c34ad46,2026-12-09,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-c1-army-rules-2de9e7,0f492fd0573f9abfd6221e88b04f6b87a363ab6d,2026-12-07,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-c2-evidence-state-128f01,f3e61bbee5a6cae32d310051b09b2f04f679c672,2026-12-07,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-c3-golden-coverage-cd1bb5,f26802109ee805dce95bbcfdec6395aa541efb02,2026-12-07,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-c4-miml-remediation,e935648f42093d1a4acf3cb11fa3ff61dbd5dbc5,2026-12-09,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-c4-miml-store-1bf3aa,4546814b0023a18b3f5d6ce7908cb4c2c323f4bf,2026-12-09,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-c4-r3-reclassify,a52369fc15585ae3d30c3f264e5bc5a495c7e9f6,2026-12-09,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-integration,eb33cf5b10b182f45d416bd882dd459c75c228a4,2026-12-08,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-item7-app-integration,d96bb4be19979a35f9139907f3e613509a858782,2026-12-09,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-kbuild-streaming,158f4163f24daede644160a99eaab1e4e1d1d067,2026-12-06,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-r2-acq,a68a73686e06c555ec30f85d49f37ed45927e31d,2026-12-10,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-r2-b1-quote-gate,71be4b34dcb17fed152eb6a1644976b0a0246494,2026-12-10,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-r2-b10-committedpin,aa7a0f2d1841a76658c80156a616a451f42159d2,2026-12-10,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-r2-b2-softmask,aaaa52b4fd1fedec7136ee262013099477c12562,2026-12-10,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-r2-b3-miml-index,379793564575125479fbddf4d4b390683470574f,2026-12-10,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-r2-b6-app-fingerprint,cfa448db980f5da5eab18d68a554ea6295a61242,2026-12-10,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-r2-gate-integration,16a16764d41a6f6f001175e888fa8d1ac24ac01a,2026-12-10,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-r2-gate4,d7277a5ddfa8534af308a10451f616c7fe4d8714,2026-12-10,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-r2-gate5,773a689f7b8efe51a430b5c744646ba296e99ea2,2026-12-10,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-r2-held-damaged-pdfs,def19061e1e9e31f59fd434d33c0753dea85c1ae,2026-12-10,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-r2-p4-gate-pdf-scan,422c2febeaf8931336324aa582b59dc274bd3d3d,2026-12-10,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-reference-resolution,ab2bdefc805f6d2d2dacc793dcda57810090ab56,2026-12-09,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-replacement-r1,305d045b2d6aeaccb3ed439bb43614dc03ccfec1,2026-12-10,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-replacement-r2,32703e75bf0a7de171e6067b64a1f1f988dd4ee0,2026-12-10,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-s1-retrieval-7beecd,611ddfc163865a81bbb9f08ed2358fb0c76eb29a,2026-12-07,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-stage1-mkr2d,cec3d57c0a7d46bbe69316838771106967114013,2026-12-10,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-stage1-mkr2e,d7277a5ddfa8534af308a10451f616c7fe4d8714,2026-12-10,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-streamA-copy-links,684ca4cbb68539c03a1105ba38137267308e1499,2026-12-08,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-streamA-d3-successor,019c769cc2ee187e8d64388da17fe24d7337c8d2,2026-12-08,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-streamA-d3-successor-r2,fbcf3fa661d894c8d2ad3d80e846f57a8f710c15,2026-12-09,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-streamA-exec,2889066d4671e328f587e0f77787725dead2d2e8,2026-12-11,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-streamA-prep,1c60ff4a91afe5a9d7c5a0fb91b5d286999a83e4,2026-12-06,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3-successor-lifecycle-diag,c9f163a95c951414ba2043c7e98154c5868d0e7d,2026-12-14,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3a-01-wp1-occurrence,a04b2a01e9e4f2f9791d62df7e367e1bb2630401,2026-12-09,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3a-02-g06-binding,1ef2fd9a9d5f889d349c91ca5a041821a1ba1d24,2026-12-09,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3a-03-incomplete-source,0c634406f8d155753eb82d55900679e84bd7db50,2026-12-09,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3a-04-c2-export-gate,ef5df98a3ba9d454c128f2884d8776f3472324bf,2026-12-09,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3a-05-c4-strict-coverage,be419748161e926f8515e4e9e5b367dd2a9e5174,2026-12-09,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3a-09-c3-reconcile,81837328aecc218be8f87b14af433c0972a9a088,2026-12-09,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3a-11-hg1-inventory,63095a1e65cbf0ce20cc3faea16d8c01da09c6c1,2026-12-09,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/v3a-15-tar-envelope,2e6813581dbb4109441c03cd626a3d3f4f6f2d71,2026-12-09,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/ws-a-cycle3,2a09a14a9dd0ec20beed2d0b5bf3666d6d4f79bc,2026-11-22,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/ws-a-cycle3-reconcile,18ae107866dd3cf388fbd247b373b23661f8124c,2026-11-22,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/ws-a-statutory,2fc75160251fc9aa2b13592c3e5af5be7670b5d4,2026-11-22,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/ws-b-cycle3,6bdd9eb26c98250b199fec3e6bb1de918f7dc748,2026-11-22,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/ws-b-cycle3-reconcile,e41911141245ba7c4727d3106a3257c73d97e456,2026-11-22,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/ws-b-judgments,97de40b3d17c8ed722539c6cc4a2aea9068867bf,2026-11-22,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/ws-c-cycle3,e9729c66d49002c01fddafea1f2cfd8931ca1752,2026-11-22,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/ws-c-cycle3-reconcile,ac351546eed1053e3bd1c14e0ab76c4a22af3003,2026-11-22,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/ws-c-mml,ba3d370eb3b86ded2f34194fa8530ed944a5a950,2026-11-22,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/ws-d-cycle3,1f47b7be353d909d67829ac91e080384711eeb51,2026-11-22,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/ws-d-cycle3-reconcile,a824686b3de00ccba9f7d0e2e8e82b598e81fb34,2026-11-22,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+claude/ws-d-quality,dcd877b493ee226a445082382c3c3c247b4114f7,2026-11-22,superseded (contained),True,0,,DELETE,Fully contained in the consolidated baseline
+docs/mimamsa-intelligence-architecture-2026-11-25,6a0ae735e4ea0b5e616a25db3019bd212d6604b1,2026-11-25,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+docs/mimamsa-product-blueprint-2026-11-24,c69eee41fc872797949de82a2b51a337dfd69d2e,2026-11-24,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+legal-knowledge/claude-audit-agents-v1,c729f53e1abdfa909a8e6f7db65f61136c000629,2026-11-22,merged,True,0,,DELETE,Fully contained in the consolidated baseline
+legal-knowledge/v2.5-staging,5bdc8e68abf564f7a1c1765f0319d4f4e90738ab,2026-11-27,superseded (contained),True,0,#1,DELETE,Fully contained in the consolidated baseline
+release/r1-integration,6a08dbce6d5c64ef6c1e665d63165b55394cf7de,2026-12-15,new since inventory,True,0,#102,DELETE,Fully contained in the consolidated baseline

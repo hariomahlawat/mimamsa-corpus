@@ -1,4 +1,4 @@
-# Development workflow (proposed, 15 Dec 2026)
+# Development workflow (proposed, 15 Dec 2026; branch structure per `BRANCH_RETIREMENT_R1.md`)
 
 This is a proposal. It takes effect once the owner approves it. Until then, the restrictions below already apply,
 and nothing here authorises a merge, a deletion or a change to a tag.
@@ -9,6 +9,8 @@ and nothing here authorises a merge, a deletion or a change to a tag.
 | --- | --- | --- | --- |
 | `main` | The released, accepted line. Every commit on `main` is either a release merge or an accepted hotfix | Merge only, by pull request, after acceptance and owner authorisation | Permanent |
 | `release/<version>` (e.g. `release/r1-integration`, then `release/r1.1`) | Integration and stabilisation of one release. Candidate builds are cut from here | Pull requests from topic branches; fixes found in acceptance | Until the release is merged to `main` and tagged; then kept read-only (or archive-tagged and deleted, with approval) |
+| `release/r1` | **R1 maintenance** (created at the #102 merge). Fixes to the RC-3 line only | Pull requests after acceptance | Until R1 is retired |
+| `release/r1.1` | **R1.1 development** (created at the #102 merge). Integration branch for `R1_1_IMPROVEMENT_REGISTER.md` | Pull requests from topic branches | Until R1.1 merges to `main` |
 | `dev/<topic>` or `<agent>/<topic>` (e.g. `claude/r11-search-ranking`, `codex/r11-review`) | One change or one evaluation | One author | Short; merged into the release branch, then retired |
 | `evidence/<cycle>/<topic>` | Records that must be preserved but will not be merged (independent reviews, run records) | The reviewer | Kept, or converted to an `archive/…` tag |
 | `raw-data` | Secondary raw-file copy of official public sources | Checkpoint scripts | Keep or retire (D7) |
