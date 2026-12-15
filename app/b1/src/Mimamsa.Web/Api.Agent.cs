@@ -120,8 +120,13 @@ public static partial class Api
             var evidence = ans.Evidence.ToList(); var synthesis = ans.Synthesis; var abstained = ans.Abstained; var synthState = ans.SynthesisState;
             var flags = new Dictionary<string, (bool q, bool sm, bool em)>(StringComparer.Ordinal);
             // discovery excerpts: the same delivery-time re-check against the current served page
-            bool discoveryOk = evidence.Where(e => e.Kind == EvidenceKind.DISCOVERY)
-                .All(e => ResearchAgent.DiscoveryTextMatches(served, e.DocId, e.CopySha256, e.Page, e.Start, e.End, e.Text));
+            // owner 2026-12-15: the FULL discovery-eligibility predicate is re-evaluated at delivery (visible, same copy,
+            // AgentDiscoveryAllowed, not boundary-excluded), then the text identity and servability of the served page
+            bool DiscoveryStillEligible(EvidenceItem e) =>
+                s.VisibleDocument(e.DocId) is { } dv && dv.CopySha == e.CopySha256 && AgentDiscoveryAllowed(dv)
+                && !s.BoundaryExcludedNow(ctx, dv.DocId, dv.CopySha)
+                && ResearchAgent.DiscoveryTextMatches(served, e.DocId, e.CopySha256, e.Page, e.Start, e.End, e.Text);
+            bool discoveryOk = evidence.Where(e => e.Kind == EvidenceKind.DISCOVERY).All(DiscoveryStillEligible);
             if (!discoveryOk)
             {
                 evidence.Clear(); synthesis = []; abstained = true; synthState = "WITHHELD";

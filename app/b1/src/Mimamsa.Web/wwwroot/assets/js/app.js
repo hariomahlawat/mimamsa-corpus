@@ -88,7 +88,7 @@ function renderShell() {
   const link = (href, label, current, extra) => h("a", { href, "aria-current": current ? "page" : null, onclick: (e) => { e.preventDefault(); nav.go(href); } }, extra, h("span.wlabel", label));
   if (S) {
     add(ws, link("/r", "Research", path === "/r" || path.startsWith("/d/") || path.startsWith("/cite/")),
-      link("/s", "Statutes", path.startsWith("/s")), link("/g", "Graph", path.startsWith("/g")),
+      link("/s", "Statutes", path === "/s" || path.startsWith("/s/")), link("/g", "Graph", path.startsWith("/g")),
       link("/c", "Commander", path === "/c" || path.startsWith("/c/")), link("/studio", "Studio", path.startsWith("/studio")),
       S.capabilities?.research_agent === true
         ? link("/assistant", "Assistant", path.startsWith("/assistant"))
@@ -119,7 +119,9 @@ function renderShell() {
   const ft = clear($("#footer"));
   if (rel) add(ft, h("span", `Release ${rel.release_id}`), h("span", `created ${fmtDate(rel.created_at)}`), h("span", `HF ${rel.hf_revision_short}`),
     h("span", `generation ${rel.generation}`), h("span.conn" + (apiState.online ? "" : ".lost"), apiState.online ? "connected" : "connection lost"),
-    h("span", "Lexical search · no generative AI"));
+    h("span", S.capabilities?.research_agent === true
+      ? `Lexical search · local AI assistant (selects passages; ${S.capabilities?.research_agent_synthesis === true ? "labelled AI reading on" : "writes no answer text"})`
+      : "Lexical search · no generative AI"));
   $("#searchform").hidden = !S;
 }
 apiState.listeners.add((online) => {

@@ -229,4 +229,14 @@ public class ResearchAgentTests
             new ClaimVerifier(new Src(true), new IssuedPackRegistry()), null).Ask(Ctx, Q);   // no discovery source supplied
         Assert.True(b.Abstained);
     }
+
+    [Fact]
+    public void A_copied_placeholder_in_model_json_is_treated_as_an_empty_slot()
+    {
+        var j = ResearchAgent.ParseJson("{\"R\":[1,2,...],\"C\":[...],\"X\":[3]}");
+        Assert.NotNull(j);
+        Assert.Equal(2, j!["R"]!.AsArray().Count);
+        Assert.Empty(j["C"]!.AsArray());
+        Assert.DoesNotContain("[...]", ResearchAgent.SelectSystem);
+    }
 }
