@@ -132,3 +132,16 @@ RC-3 corrections (app `13767a33`, package `pkg-13767a33`, SHA256SUMS 410dd38d…
 - **Ranks:** sepoy, jawan and soldier all routed to the Army Act; no rank-related miss.
 
 Fable's only remaining pre-release item, PE-25, is fixed in RC-3 (evidence above). RC-3's code-mention rule keeps Q11's behaviour.
+
+**Fable RC-3 confirmation** (RC2_RETEST.md §6, commit 249fafa4, pkg-13767a33, 1366x768):
+- **PE-25:** FIXED. All toolbar buttons are visible with the search column open.
+- **Q08:** improved and acceptable for R1. No BNSS; AFT Act, then the SC decision on ss.30/31, Ranbir Singh Rathaur and Inderjeet Kumar.
+- **Criminal-code caution:** no regression (Q11 and Q10 unchanged from RC-2).
+- **Fable's conclusion:** "RC-3 can go to Codex acceptance".
+
+New R1.1 items from this confirmation:
+
+| ID | Sev | Area | Finding | Source | Status |
+| --- | --- | --- | --- | --- | --- |
+| R1-D016 | S3 | Reader | With the Evidence panel open at 1366 px, the Original/Text switch is squeezed ("Ori") and the page needs a sideways scroll at fit-width | FABLE-EVAL (RC-3) | QUEUED-R1.1 |
+| R1-D017 | S2 | AI research | Q08: AFT Act ss.30/31 (the appeal provisions) are not retrieved themselves; s.1 is shown instead | FABLE-EVAL (RC-3) | QUEUED-R1.1 |
