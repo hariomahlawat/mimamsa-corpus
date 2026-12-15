@@ -1,0 +1,849 @@
+{
+ "note": "Research candidates from an AI reading of held judgments. Evidence locators verified by program; legal_validation NONE. Not for production use.",
+ "family": "F04",
+ "title": "Criminal court or court-martial (AA ss.69, 70, 125, 126; CrPC s.475 / BNSS s.521; 1978 Rules)",
+ "legal_validation": "NONE",
+ "anchors_read": [
+  "sc-1968-som-datt-datta-1968insc246",
+  "acq:d4bb609bc01c",
+  "acq:0e73e51899af",
+  "sc-1961-major-e-g-barsy-1961insc177",
+  "sc-1972-delhi-special-police-establish-1972insc187",
+  "sc-1987-union-of-india-through-major-g-1987insc164",
+  "sc-1990-chief-of-army-staff-and-ors-1990insc399",
+  "sc-2012-general-officer-commanding-2012insc196",
+  "sc-2016-extra-judicial-execution-victi-2016insc527",
+  "hc-delhi-2009-crl-rev-p-482-2007-dlhc010838732007-1-2009-04-28",
+  "hc-jkl-2024-crm-m-643-2024-jkhc010054142024-1-2024-11-27",
+  "hc-ph-2013-cwp-4801-2013-phhc010923312013-1-2013-04-11",
+  "hc-jkl-2022-wp-c-947-2022-jkhc020021262022-1-2022-06-02",
+  "sections:act-army-1950/s70,s125,s126,s127",
+  "sections:act-crpc-1973/s475",
+  "sections:act-bnss-2023/s521,s531"
+ ],
+ "propositions": [
+  {
+   "pid": "F04-P01",
+   "doc_id": "sc-1968-som-datt-datta-1968insc246",
+   "court": "SC",
+   "year": 1968,
+   "line": 608,
+   "quote": "Section 125 presupposes that in respect of an offence both a,",
+   "proposition": "Section 125 applies only where both a criminal court and a court-martial have concurrent jurisdiction over the same offence, and in that case the s.125 officer decides in the first instance before which court proceedings are instituted.",
+   "provisions": [
+    "AA:s.125",
+    "AA:s.126"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Constitution Bench; AA ss.125-126 (unamended)",
+   "commander_relevance": "The first choice of forum belongs to the designated officer, not to the police or a junior officer."
+  },
+  {
+   "pid": "F04-P02",
+   "doc_id": "sc-1968-som-datt-datta-1968insc246",
+   "court": "SC",
+   "year": 1968,
+   "line": 653,
+   "quote": "the competent authority under s. 125 of the Army Act to exercise",
+   "proposition": "Only the officer competent under s.125 can exercise the choice; a junior officer directing an FIR to be lodged with the civil police is not an exercise of the s.125 discretion in favour of the criminal court.",
+   "provisions": [
+    "AA:s.125"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Constitution Bench; AA s.125",
+   "commander_relevance": "Lodging an FIR on a unit officer's direction does not by itself commit the Army to a civil trial."
+  },
+  {
+   "pid": "F04-P03",
+   "doc_id": "sc-1968-som-datt-datta-1968insc246",
+   "court": "SC",
+   "year": 1968,
+   "line": 897,
+   "quote": "applies to a case where the police had completed investigation and",
+   "proposition": "Rule 3 of the adjustment rules then in force applies only where police investigation is complete and the accused is brought before the magistrate on a charge-sheet; it does not govern the earlier investigation stage.",
+   "provisions": [
+    "CrPC1898:s.549",
+    "AdjRules1952:r.3"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Constitution Bench; Rules under s.549 CrPC 1898 (since replaced)",
+   "commander_relevance": "Magistrate's notice duties start at the charge-sheet stage, not during investigation."
+  },
+  {
+   "pid": "F04-P04",
+   "doc_id": "sc-1961-major-e-g-barsy-1961insc177",
+   "court": "SC",
+   "year": 1961,
+   "line": 1170,
+   "quote": "prohibition by necessary implication. Sections 125,",
+   "proposition": "The Army Act does not expressly or by necessary implication bar ordinary criminal courts from trying offences also triable by court-martial, because ss.125, 126 and (then) 127 assume concurrent jurisdiction.",
+   "provisions": [
+    "AA:s.125",
+    "AA:s.126",
+    "AA:s.127"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC; relies partly on s.127, omitted in 1992",
+   "commander_relevance": "Military status does not oust the ordinary criminal courts."
+  },
+  {
+   "pid": "F04-P05",
+   "doc_id": "sc-1961-major-e-g-barsy-1961insc177",
+   "court": "SC",
+   "year": 1961,
+   "line": 1233,
+   "quote": "instituted. As he has not exercised the discretion,",
+   "proposition": "If the designated officer has not exercised his s.125 discretion in favour of court-martial, the s.126 machinery has no occasion to operate and the criminal court may proceed.",
+   "provisions": [
+    "AA:s.125",
+    "AA:s.126"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC; AA ss.125-126",
+   "commander_relevance": "Inaction by the designated officer leaves the criminal court free to proceed."
+  },
+  {
+   "pid": "F04-P06",
+   "doc_id": "acq:d4bb609bc01c",
+   "court": "SC",
+   "year": 1970,
+   "line": 729,
+   "quote": "the designated officer does not exercise his discretion and decide",
+   "proposition": "The discretion lies first with the s.125 officer, and s.126(1) operates only after he has decided that proceedings should be before a court-martial.",
+   "provisions": [
+    "AA:s.125",
+    "AA:s.126"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges); AA ss.125-126",
+   "commander_relevance": "A criminal court's s.126 requisition presupposes a prior decision for court-martial."
+  },
+  {
+   "pid": "F04-P07",
+   "doc_id": "acq:d4bb609bc01c",
+   "court": "SC",
+   "year": 1970,
+   "line": 461,
+   "quote": "whether non-observance of the Rules by the magistrate trying and",
+   "proposition": "The Court left open whether a magistrate's non-observance of the adjustment rules makes the trial illegal or merely irregular.",
+   "provisions": [
+    "CrPC1898:s.549",
+    "AdjRules1952:r.3",
+    "AdjRules1952:r.4"
+   ],
+   "passage_is": "OBITER",
+   "force_and_statute": "SC (2 judges); question left open",
+   "commander_relevance": "The effect of non-compliance was not settled in this case."
+  },
+  {
+   "pid": "F04-P08",
+   "doc_id": "acq:d4bb609bc01c",
+   "court": "SC",
+   "year": 1970,
+   "line": 1028,
+   "quote": "these circumstances there was no occasion to follow the procedure",
+   "proposition": "Where the competent military authorities, knowing the nature of the offence, themselves hand the accused over to the civil police, that shows a decision against court-martial and the notice procedure of the rules need not be followed.",
+   "provisions": [
+    "AA:s.125",
+    "AdjRules1952:r.4"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "Handing a soldier to the police is treated as choosing the criminal court."
+  },
+  {
+   "pid": "F04-P09",
+   "doc_id": "acq:d4bb609bc01c",
+   "court": "SC",
+   "year": 1970,
+   "line": 551,
+   "quote": "court, but inasmuch as he was on active service at the time of the",
+   "proposition": "A rape offence otherwise excluded from court-martial by s.70 becomes triable by court-martial, giving concurrent jurisdiction, where the accused was on active service under a notification at the time.",
+   "provisions": [
+    "AA:s.70",
+    "AA:s.9"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges); s.70 as it stood before the 1975 omission of its Explanation",
+   "commander_relevance": "The s.70 exclusion is lifted on active service, which then brings s.125 into play."
+  },
+  {
+   "pid": "F04-P10",
+   "doc_id": "sc-1972-delhi-special-police-establish-1972insc187",
+   "court": "SC",
+   "year": 1972,
+   "line": 474,
+   "quote": "procedure specified in the rules framed under s. 549( 1) Cr. P.C.,",
+   "proposition": "Section 549(1) CrPC 1898 and Rule 3 are mandatory, and charges framed by a criminal court without following Rule 3 cannot stand.",
+   "provisions": [
+    "CrPC1898:s.549",
+    "AdjRules1952:r.3",
+    "AA:s.125"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (3 judges); 1898 Code and 1952 Rules (since replaced)",
+   "commander_relevance": "If the magistrate skips the notice to the commanding officer, charges are liable to be quashed."
+  },
+  {
+   "pid": "F04-P11",
+   "doc_id": "sc-1972-delhi-special-police-establish-1972insc187",
+   "court": "SC",
+   "year": 1972,
+   "line": 457,
+   "quote": "The word \"jurisdiction\" in s. 125 really signifies the initial juris-",
+   "proposition": "In s.125 'jurisdiction' means the initial jurisdiction to take cognizance, so s.549(1) CrPC is read with s.126 to avoid collision between the courts.",
+   "provisions": [
+    "AA:s.125",
+    "AA:s.126",
+    "CrPC1898:s.549"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (3 judges)",
+   "commander_relevance": "The forum conflict is resolved at the stage proceedings are instituted, not on merits."
+  },
+  {
+   "pid": "F04-P12",
+   "doc_id": "sc-1987-union-of-india-through-major-g-1987insc164",
+   "court": "SC",
+   "year": 1987,
+   "line": 843,
+   "quote": "G authority is not entitled to ignore the proceeding taken by the Addi-",
+   "proposition": "Once a criminal court has taken proceedings and found the case fit for trial, the Army authority cannot ignore them and deal with the accused administratively (AR 22) or by a court of inquiry.",
+   "provisions": [
+    "CrPC:s.475",
+    "AdjRules1978:r.3",
+    "AR:r.22"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges); CrPC 1973 s.475 and Rules (now BNSS s.521)",
+   "commander_relevance": "Commanders cannot sidestep a pending criminal case by hearing of charge or inquiry."
+  },
+  {
+   "pid": "F04-P13",
+   "doc_id": "sc-1990-chief-of-army-staff-and-ors-1990insc399",
+   "court": "SC",
+   "year": 1990,
+   "line": 505,
+   "quote": "clearly snows that there is no general bar as such prohibiting successive",
+   "proposition": "Because s.127 permitted a later criminal trial, there was no general bar on successive trials, so after a court-martial was dissolved the accused could be handed back to the criminal court.",
+   "provisions": [
+    "AA:s.127",
+    "AA:s.125",
+    "AA:s.121"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges); rests on s.127, omitted w.e.f. 6-9-1992",
+   "commander_relevance": "Reasoning depends on a provision no longer in force."
+  },
+  {
+   "pid": "F04-P14",
+   "doc_id": "acq:0e73e51899af",
+   "court": "SC",
+   "year": 1994,
+   "line": 806,
+   "quote": "offence of which he is accused. It is explicit that the option to try the",
+   "proposition": "The option to try by court-martial or criminal court belongs to the service authorities in the first instance, and the accused has no right to choose the forum.",
+   "provisions": [
+    "AFA:s.124",
+    "AFA:s.125"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges); Air Force Act, parallel to AA ss.125-126",
+   "commander_relevance": "An accused soldier cannot insist on a court-martial or on a civil trial."
+  },
+  {
+   "pid": "F04-P15",
+   "doc_id": "acq:0e73e51899af",
+   "court": "SC",
+   "year": 1994,
+   "line": 913,
+   "quote": "have to take cognizance of civil offences is not taken away by any of the",
+   "proposition": "The inherent jurisdiction of criminal courts to take cognizance of civil offences is not taken away by the service Act, s.475 CrPC or the rules.",
+   "provisions": [
+    "AFA:s.124",
+    "CrPC:s.475"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges); approves Ajit Singh P&H FB (not held)",
+   "commander_relevance": "Civil courts retain jurisdiction; the rules regulate rather than oust it."
+  },
+  {
+   "pid": "F04-P16",
+   "doc_id": "acq:0e73e51899af",
+   "court": "SC",
+   "year": 1994,
+   "line": 949,
+   "quote": "circumstances of each case. It is the substance and not the form of notice",
+   "proposition": "The notice requirement is mandatory insofar as it secures the authorities' first option, but it is the substance, not the form, of the notice that matters.",
+   "provisions": [
+    "CrPC:s.475",
+    "AdjRules:r.3",
+    "AdjRules:r.4"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "Informal but complete information to the authorities may satisfy the rules."
+  },
+  {
+   "pid": "F04-P17",
+   "doc_id": "acq:0e73e51899af",
+   "court": "SC",
+   "year": 1994,
+   "line": 1031,
+   "quote": "trial by the ordinary criminal court, the authorities would be deemed to",
+   "proposition": "Where the authorities voluntarily deliver the accused for trial by the criminal court, they are deemed to have exercised the option not to try him by court-martial.",
+   "provisions": [
+    "AFA:s.124",
+    "AdjRules:r.3"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "Handing over the accused is itself the forum decision."
+  },
+  {
+   "pid": "F04-P18",
+   "doc_id": "sc-2012-general-officer-commanding-2012insc196",
+   "court": "SC",
+   "year": 2012,
+   "line": 3259,
+   "quote": "accused by a court-martial and not by the criminal court is after",
+   "proposition": "Under s.125 the option to try by court-martial is to be made after the charge-sheet is filed and before the criminal court takes cognizance or frames charges.",
+   "provisions": [
+    "AA:s.125",
+    "AA:s.126",
+    "CrPC:s.475"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "Timing: the commander's s.125 option should be made between charge-sheet and cognizance."
+  },
+  {
+   "pid": "F04-P19",
+   "doc_id": "sc-2016-extra-judicial-execution-victi-2016insc527",
+   "court": "SC",
+   "year": 2016,
+   "line": 5454,
+   "quote": "even by Army personnel, there is no concept of absolute immunity from",
+   "proposition": "Army personnel have no absolute immunity from trial by the ordinary criminal court for offences they commit.",
+   "provisions": [
+    "AA:s.125",
+    "AA:s.126",
+    "CrPC:s.475"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "Forum rules allocate jurisdiction; they do not give immunity."
+  },
+  {
+   "pid": "F04-P20",
+   "doc_id": "hc-delhi-2009-crl-rev-p-482-2007-dlhc010838732007-1-2009-04-28",
+   "court": "HC-Delhi",
+   "year": 2009,
+   "line": 924,
+   "quote": "delivered in Balbir Singh‟s case, it is apparent that a conflict has arisen",
+   "proposition": "Where a conflict of jurisdiction arises after committal to Sessions, it is to be referred to the Central Government under s.475 CrPC and the rules, which decides where the trial proceeds.",
+   "provisions": [
+    "CrPC:s.475",
+    "AA:s.125",
+    "AA:s.126"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Delhi HC single judge",
+   "commander_relevance": "A conflict can still be referred to the Central Government after committal."
+  },
+  {
+   "pid": "F04-P21",
+   "doc_id": "hc-jkl-2024-crm-m-643-2024-jkhc010054142024-1-2024-11-27",
+   "court": "HC-J&K",
+   "year": 2024,
+   "line": 1624,
+   "quote": "presentation of the police report/ charge sheet under Section 173 of the Code",
+   "proposition": "The designated officer's discretion can be exercised only after investigation is complete and a police report under s.173 CrPC (now s.193 BNSS) is presented, and before the magistrate takes cognizance.",
+   "provisions": [
+    "AFA:s.124",
+    "CrPC:s.173",
+    "BNSS:s.193"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "J&K HC single judge; post-1 July 2024 decision reading CrPC provisions as BNSS",
+   "commander_relevance": "The option cannot be exercised at FIR or investigation stage."
+  },
+  {
+   "pid": "F04-P22",
+   "doc_id": "hc-jkl-2024-crm-m-643-2024-jkhc010054142024-1-2024-11-27",
+   "court": "HC-J&K",
+   "year": 2024,
+   "line": 1727,
+   "quote": "Crpc/Section 521 BNSS supra, the Central Government has notified",
+   "proposition": "The High Court read s.475 CrPC as now s.521 BNSS and treated the 1978 adjustment rules as notified under that power and still governing.",
+   "provisions": [
+    "CrPC:s.475",
+    "BNSS:s.521",
+    "AdjRules1978"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "J&K HC single judge; continuity of 1978 Rules assumed, not separately reasoned",
+   "commander_relevance": "Post-changeover, the 1978 Rules are being applied through BNSS s.521."
+  },
+  {
+   "pid": "F04-P23",
+   "doc_id": "hc-jkl-2024-crm-m-643-2024-jkhc010054142024-1-2024-11-27",
+   "court": "HC-J&K",
+   "year": 2024,
+   "line": 1837,
+   "quote": "terms of the POSH Act, which cannot be said to be the exercise of discretion",
+   "proposition": "A statement that the accused will be proceeded against under the POSH Act is not an exercise of the s.124 forum discretion.",
+   "provisions": [
+    "AFA:s.124"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "J&K HC single judge",
+   "commander_relevance": "Internal complaint action is not a forum choice."
+  },
+  {
+   "pid": "F04-P24",
+   "doc_id": "hc-ph-2013-cwp-4801-2013-phhc010923312013-1-2013-04-11",
+   "court": "HC-P&H",
+   "year": 2013,
+   "line": 504,
+   "quote": "this behalf. The said provision would, however, not apply in the present case as",
+   "proposition": "The s.70 bar on court-martial for rape does not apply where the facts show no penetration, so the offence (outraging modesty) is triable by court-martial.",
+   "provisions": [
+    "AA:s.70"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "P&H HC Division Bench",
+   "commander_relevance": "Whether s.70 bars court-martial depends on the offence actually disclosed."
+  },
+  {
+   "pid": "F04-P25",
+   "doc_id": "hc-jkl-2022-wp-c-947-2022-jkhc020021262022-1-2022-06-02",
+   "court": "HC-J&K",
+   "year": 2022,
+   "line": 278,
+   "quote": "2012 does not provide for any bar upon the court-martial to try the offences",
+   "proposition": "The POCSO Act does not bar a court-martial from trying POCSO offences as civil offences under s.69, though the court-martial must observe the Act's protections.",
+   "provisions": [
+    "AA:s.69",
+    "POCSO"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "J&K HC single judge",
+   "commander_relevance": "POCSO offences can be tried by court-martial with POCSO safeguards."
+  }
+ ],
+ "treatments": [
+  {
+   "tid": "F04-T01",
+   "from_pid": "F04-P06",
+   "to_pid": "F04-P04",
+   "type": "FOLLOWS",
+   "doc_id": "acq:d4bb609bc01c",
+   "line": 578,
+   "quote": "fo force in India, this Court held that ss. 125, 126 and 127 ex-",
+   "bench_strength_from": 2,
+   "bench_strength_to": null,
+   "note": "Joginder relies on Barsay that ss.125-127 exclude any bar on criminal courts. Barsay bench strength not verified.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Joginder describes Barsay and says its decision lays down that criminal-court jurisdiction is not excluded; the from-proposition (P06) is really Som Datt-derived, so pairing is loose.",
+    "lines_read": "acq:d4bb609bc01c: 540-640, 700-760"
+   }
+  },
+  {
+   "tid": "F04-T02",
+   "from_pid": "F04-P06",
+   "to_case": "Ram Sarup v. Union of India (1964) 5 SCR 931",
+   "type": "FOLLOWS",
+   "doc_id": "acq:d4bb609bc01c",
+   "line": 596,
+   "quote": "with the duty of exercising discretion are to be guided by the cir-",
+   "bench_strength_from": 2,
+   "bench_strength_to": null,
+   "note": "Joginder adopts Ram Sarup's factors guiding the s.125 discretion; Ram Sarup not held.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Joginder states Ram Sarup's factors for the s.125 discretion as the governing law in its own reasoning.",
+    "lines_read": "acq:d4bb609bc01c: 540-640"
+   }
+  },
+  {
+   "tid": "F04-T06",
+   "from_pid": "F04-P18",
+   "to_pid": "F04-P10",
+   "type": "FOLLOWS",
+   "doc_id": "sc-2012-general-officer-commanding-2012insc196",
+   "line": 3228,
+   "quote": "Lt. Col. S.K. Loraiya, AIR 1972 SC 2548, a similar view has",
+   "bench_strength_from": 2,
+   "bench_strength_to": 3,
+   "note": "GOC summarises Loraya as to notice and timing.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "GOC states Loraiya reiterated a similar view on notice and timing and builds its para 62 conclusion on it.",
+    "lines_read": "sc-2012-general-officer-commanding-2012insc196: 3220-3262; sc-1972-delhi-special-police-establish-1972insc187: 255-315"
+   }
+  },
+  {
+   "tid": "F04-T07",
+   "from_pid": "F04-P18",
+   "to_pid": "F04-P14",
+   "type": "FOLLOWS",
+   "doc_id": "sc-2012-general-officer-commanding-2012insc196",
+   "line": 3239,
+   "quote": "61. In Balbir Singh & Anr. v. State of Punjab, (1995) 1",
+   "bench_strength_from": 2,
+   "bench_strength_to": 2,
+   "note": "GOC relies on Balbir and Ram Sarup for the officer's discretion.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "GOC reiterates Balbir and Ram Sarup on the officer's discretion; Balbir is under the parallel Air Force Act ss.124-125.",
+    "lines_read": "sc-2012-general-officer-commanding-2012insc196: 3239-3262; acq:0e73e51899af: 860-1110"
+   }
+  },
+  {
+   "tid": "F04-T08",
+   "from_pid": "F04-P19",
+   "to_pid": "F04-P18",
+   "type": "FOLLOWS",
+   "doc_id": "sc-2016-extra-judicial-execution-victi-2016insc527",
+   "line": 5385,
+   "quote": "Army Act and it was held in paragraph 86 ofthc Report, following Som",
+   "bench_strength_from": 2,
+   "bench_strength_to": 2,
+   "note": "EEVFAM quotes GOC para 86 that the military option is subject to Central Government control.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "EEVFAM reproduces GOC paras 86 and 95 and then says the law is therefore very clear; reliance is by adoption, weak for the from-proposition (no immunity).",
+    "lines_read": "sc-2016-extra-judicial-execution-victi-2016insc527: 5340-5470"
+   }
+  },
+  {
+   "tid": "F04-T09",
+   "from_pid": "F04-P19",
+   "to_case": "Ram Sarup v. Union of India AIR 1965 SC 247",
+   "type": "FOLLOWS",
+   "doc_id": "sc-2016-extra-judicial-execution-victi-2016insc527",
+   "line": 5236,
+   "quote": "that the exercise of discretion by the competent authority under Sections",
+   "bench_strength_from": 2,
+   "bench_strength_to": null,
+   "note": "EEVFAM records Ram Swarup (Constitution Bench) holding the s.125/126 discretion not unguided; not held.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "EEVFAM's own sentence records Ram Swarup (Constitution Bench) holding the discretion not unguided; reliance is implicit in para 163.",
+    "lines_read": "sc-2016-extra-judicial-execution-victi-2016insc527: 5200-5262, 5340-5470"
+   }
+  },
+  {
+   "tid": "F04-T10",
+   "from_pid": "F04-P20",
+   "to_pid": "F04-P14",
+   "type": "APPLIES",
+   "doc_id": "hc-delhi-2009-crl-rev-p-482-2007-dlhc010838732007-1-2009-04-28",
+   "line": 924,
+   "quote": "delivered in Balbir Singh‟s case, it is apparent that a conflict has arisen",
+   "bench_strength_from": 1,
+   "bench_strength_to": 2,
+   "note": "Delhi HC applies Balbir para 18 to direct a reference to the Central Government after committal.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "The Delhi High Court applies Balbir para 18 to refer the jurisdiction conflict to the Central Government; the para relied on is closer to F04-P15 than P14.",
+    "lines_read": "hc-delhi-2009-crl-rev-p-482-2007-dlhc010838732007-1-2009-04-28: 860-973"
+   }
+  },
+  {
+   "tid": "F04-T11",
+   "from_pid": "F04-P21",
+   "to_pid": "F04-P18",
+   "type": "FOLLOWS",
+   "doc_id": "hc-jkl-2024-crm-m-643-2024-jkhc010054142024-1-2024-11-27",
+   "line": 1626,
+   "quote": "of Criminal Procedure (now Section 193 of BNSS), but before taking",
+   "bench_strength_from": 1,
+   "bench_strength_to": 2,
+   "note": "J&K HC adopts the after-charge-sheet, before-cognizance window, citing Jasbir Singh (2022) and SK Jha (2011), neither held.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "The J&K High Court adopts GOC's after-charge-sheet-before-cognizance window in its own reasoning (Air Force Act s.124, parallel to Army Act s.125).",
+    "lines_read": "hc-jkl-2024-crm-m-643-2024-jkhc010054142024-1-2024-11-27: 1590-1670"
+   }
+  },
+  {
+   "tid": "F04-T14",
+   "from_pid": "F04-P24",
+   "to_case": "Madan Lal v. Union of India (2002) 10 SCC 185",
+   "type": "FOLLOWS",
+   "doc_id": "hc-ph-2013-cwp-4801-2013-phhc010923312013-1-2013-04-11",
+   "line": 512,
+   "quote": "the Act. The Hon'ble Supreme Court in Madan Lal versus Union of India, 2002",
+   "bench_strength_from": 2,
+   "bench_strength_to": null,
+   "note": "P&H relies on Madan Lal (attempt to rape not barred by s.70); not held.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "The P&H court states and relies on Madan Lal (attempt to rape not barred by s.70) in its own reasoning.",
+    "lines_read": "hc-ph-2013-cwp-4801-2013-phhc010923312013-1-2013-04-11: 470-560"
+   }
+  },
+  {
+   "tid": "F04-T16",
+   "from_pid": "F04-P15",
+   "to_case": "Ajit Singh (P&H Full Bench) AIR 1970 P&H 351",
+   "type": "FOLLOWS",
+   "doc_id": "acq:0e73e51899af",
+   "line": 910,
+   "quote": "In our opinion, the view of the Full Bench is correct and we agree with",
+   "bench_strength_from": 2,
+   "bench_strength_to": null,
+   "note": "Balbir approves the P&H Full Bench in Ajit Singh; not held.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Balbir says the Full Bench view is correct and it agrees, in its own words.",
+    "lines_read": "acq:0e73e51899af: 860-935"
+   }
+  },
+  {
+   "tid": "F04-T17",
+   "from_pid": "F04-P17",
+   "to_case": "Usha Ranjan Roy Choudhury AIR 1986 SC 1855",
+   "type": "DISTINGUISHES",
+   "doc_id": "acq:0e73e51899af",
+   "line": 1080,
+   "quote": "H distinguishable and has no application whatsoever to the facts of the present",
+   "bench_strength_from": 2,
+   "bench_strength_to": null,
+   "note": "Balbir distinguishes Usha Ranjan Roy Choudhury; not held.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Balbir expressly distinguishes Usha Ranjan Roy Choudhury on its facts and the offence (Army Act s.52, no voluntary delivery).",
+    "lines_read": "acq:0e73e51899af: 1000-1110"
+   }
+  }
+ ],
+ "amendments": [
+  {
+   "provision": "AA:s.127",
+   "change": "Omitted (successive trials by criminal court and court-martial)",
+   "effective": "1992-09-06",
+   "evidence": {
+    "section_file": "act-army-1950/s127.json",
+    "line": null,
+    "quote": "Omitted by the Army (Amendment) Act, 1992 (37 of 1992), s. 11 (w.e.f. 6-9-1992)"
+   },
+   "propositions_affected": [
+    "F04-P04",
+    "F04-P13"
+   ],
+   "effect": "PROPOSITION_RESTS_ON_OLD_TEXT"
+  },
+  {
+   "provision": "CrPC:s.475",
+   "change": "CrPC 1973 repealed by BNSS 2023; delivery-rules power now in BNSS s.521",
+   "effective": "2024-07-01",
+   "evidence": {
+    "doc_id": "hc-jkl-2024-crm-m-643-2024-jkhc010054142024-1-2024-11-27",
+    "line": 1665,
+    "quote": "Section 475 of the Code of Criminal Produce, (now Section 521 of BNSS)"
+   },
+   "propositions_affected": [
+    "F04-P12",
+    "F04-P15",
+    "F04-P16",
+    "F04-P18",
+    "F04-P20",
+    "F04-P22"
+   ],
+   "effect": "UNCLEAR"
+  },
+  {
+   "provision": "BNSS:s.531",
+   "change": "Repeal and savings: rules made under the CrPC are deemed made under corresponding BNSS provisions",
+   "effective": "2024-07-01",
+   "evidence": {
+    "section_file": "act-bnss-2023/s531.json",
+    "line": null,
+    "quote": "(1) The Code of Criminal Procedure, 1973 (2 of 1974) is hereby repealed."
+   },
+   "propositions_affected": [
+    "F04-P22"
+   ],
+   "effect": "UNCLEAR"
+  },
+  {
+   "provision": "CrPC1898:s.549",
+   "change": "1898 Code replaced by CrPC 1973; s.549 corresponds to s.475",
+   "effective": "1974-04-01",
+   "evidence": {
+    "doc_id": "hc-delhi-2009-crl-rev-p-482-2007-dlhc010838732007-1-2009-04-28",
+    "line": 930,
+    "quote": "549 (now Section 475) of Cr.P.C. and the rules framed thereunder, the"
+   },
+   "propositions_affected": [
+    "F04-P03",
+    "F04-P07",
+    "F04-P10",
+    "F04-P11"
+   ],
+   "effect": "UNCLEAR"
+  },
+  {
+   "provision": "AA:s.70",
+   "change": "Explanation omitted",
+   "effective": "1975-01-25",
+   "evidence": {
+    "section_file": "act-army-1950/s70.json",
+    "line": null,
+    "quote": "The Explanation omitted by Act 13 of 1975, s. 3 (w.e.f. 25-1-1975)."
+   },
+   "propositions_affected": [
+    "F04-P09"
+   ],
+   "effect": "UNCLEAR"
+  }
+ ],
+ "missing": [
+  {
+   "name": "Ram Sarup v. Union of India (1964) 5 SCR 931 / AIR 1965 SC 247",
+   "cited_in": [
+    "acq:d4bb609bc01c",
+    "acq:0e73e51899af",
+    "sc-2012-general-officer-commanding-2012insc196",
+    "sc-2016-extra-judicial-execution-victi-2016insc527"
+   ],
+   "why_needed": "Constitution Bench on guidance and validity of the s.125 discretion."
+  },
+  {
+   "name": "State of Assam v. Jasbir Singh (2022) 7 SCC 287",
+   "cited_in": [
+    "hc-jkl-2024-crm-m-643-2024-jkhc010054142024-1-2024-11-27"
+   ],
+   "why_needed": "Latest SC statement quoted on timing of the option; the anchor 'State of Sikkim v. Jasbir Singh' was not found under that name."
+  },
+  {
+   "name": "SK Jha v. State of Kerala (2011) 15 SCC 492",
+   "cited_in": [
+    "hc-jkl-2024-crm-m-643-2024-jkhc010054142024-1-2024-11-27"
+   ],
+   "why_needed": "Navy Act case on the option arising only after charge-sheet."
+  },
+  {
+   "name": "Usha Ranjan Roy Choudhury AIR 1986 SC 1855",
+   "cited_in": [
+    "acq:0e73e51899af",
+    "hc-delhi-2009-crl-rev-p-482-2007-dlhc010838732007-1-2009-04-28"
+   ],
+   "why_needed": "Distinguished in Balbir; needed to check scope."
+  },
+  {
+   "name": "Ajit Singh (P&H Full Bench) AIR 1970 P&H 351",
+   "cited_in": [
+    "acq:0e73e51899af"
+   ],
+   "why_needed": "Approved by Balbir on inherent jurisdiction."
+  },
+  {
+   "name": "Madan Lal v. Union of India (2002) 10 SCC 185",
+   "cited_in": [
+    "hc-ph-2013-cwp-4801-2013-phhc010923312013-1-2013-04-11"
+   ],
+   "why_needed": "SC on s.70 and attempt to rape."
+  },
+  {
+   "name": "State v. Commandant, Air Force Administrative College 2023 SCC OnLine Mad 4769",
+   "cited_in": [
+    "hc-jkl-2024-crm-m-643-2024-jkhc010054142024-1-2024-11-27"
+   ],
+   "why_needed": "Madras HC view distinguished by J&K HC."
+  },
+  {
+   "name": "Criminal Courts and Court-Martial (Adjustment of Jurisdiction) Rules, 1978 (text)",
+   "cited_in": [
+    "hc-jkl-2024-crm-m-643-2024-jkhc010054142024-1-2024-11-27",
+    "sc-2016-extra-judicial-execution-victi-2016insc527"
+   ],
+   "why_needed": "Rule text needed for r.3, r.4, r.7 propositions and post-BNSS continuity."
+  }
+ ],
+ "unresolved": [
+  "Can the s.125 choice validly be made during investigation, as upheld on the facts of Som Datt (Constitution Bench), or only between charge-sheet and cognizance as stated in GOC 2012 and the J&K HC 2024?",
+  "Is a magistrate's non-compliance with the adjustment rules fatal to the trial (Loraya) or curable where the substance of notice was given (Balbir), given Joginder left the point open?",
+  "Do the 1978 Adjustment Rules continue to operate after 1 July 2024 by virtue of BNSS s.531(2)(b), and is that confirmed by any Supreme Court decision rather than only the J&K HC's reading?",
+  "After the 1992 omission of s.127, can an accused once tried or dealt with by court-martial be tried again by a criminal court, as Chadha permitted?",
+  "Does the J&K HC 2024 holding on the Air Force Act s.124 apply identically to Army Act s.125?"
+ ],
+ "withdrawn_after_examination": [
+  {
+   "tid": "F04-T03",
+   "type_as_extracted": "APPLIES",
+   "from_pid": "F04-P11",
+   "to_pid": "F04-P03",
+   "to_case": null,
+   "doc_id": "sc-1972-delhi-special-police-establish-1972insc187",
+   "line": 457,
+   "decision": "NOT_SUPPORTED",
+   "examiner_suggested": null,
+   "explanation": "Loraya never cites Som Datt; line 457 is about 'jurisdiction' in a limitation discussion, not Rule 3 timing; the link is a discovery inference."
+  },
+  {
+   "tid": "F04-T04",
+   "type_as_extracted": "FOLLOWS",
+   "from_pid": "F04-P12",
+   "to_pid": "F04-P10",
+   "to_case": null,
+   "doc_id": "sc-1987-union-of-india-through-major-g-1987insc164",
+   "line": 386,
+   "decision": "PASSAGE_NOT_COURTS_OWN",
+   "examiner_suggested": null,
+   "explanation": "Line 386 recites the Magistrate's order; the Supreme Court does not rely on Loraiya in its own reasoning."
+  },
+  {
+   "tid": "F04-T05",
+   "type_as_extracted": "EXPLAINS",
+   "from_pid": "F04-P18",
+   "to_pid": "F04-P01",
+   "to_case": null,
+   "doc_id": "sc-2012-general-officer-commanding-2012insc196",
+   "line": 3213,
+   "decision": "WRONG_TYPE",
+   "examiner_suggested": "CITES",
+   "explanation": "GOC glosses Som Datt as allowing the option after charge-sheet; Som Datt's text upheld a decision during investigation and applied Rule 3 after charge-sheet, so the gloss does not match and targets P03, not P01."
+  },
+  {
+   "tid": "F04-T12",
+   "type_as_extracted": "DISTINGUISHES",
+   "from_pid": "F04-P21",
+   "to_pid": "F04-P02",
+   "to_case": null,
+   "doc_id": "hc-jkl-2024-crm-m-643-2024-jkhc010054142024-1-2024-11-27",
+   "line": 1810,
+   "decision": "NOT_SUPPORTED",
+   "examiner_suggested": null,
+   "explanation": "The court calls Som Datt distinguishable in one unreasoned clause about counsel's reliance; it does not address P02 (junior officer's FIR direction); the statute is Air Force Act s.124 and a single judge departs from a Constitution Bench."
+  },
+  {
+   "tid": "F04-T13",
+   "type_as_extracted": "FOLLOWS",
+   "from_pid": "F04-P21",
+   "to_pid": null,
+   "to_case": "State of Assam v. Jasbir Singh (2022) 7 SCC 287",
+   "doc_id": "hc-jkl-2024-crm-m-643-2024-jkhc010054142024-1-2024-11-27",
+   "line": 1784,
+   "decision": "PASSAGE_NOT_COURTS_OWN",
+   "examiner_suggested": "FOLLOWS",
+   "explanation": "Line 1784 is inside a quotation of Jasbir Singh para 34 describing SK Jha; the court's own sentence at about line 1754 says the case is germane, so re-anchor there."
+  },
+  {
+   "tid": "F04-T15",
+   "type_as_extracted": "CONTRARY_VIEW_EARLIER_CASE_NOT_NOTICED",
+   "from_pid": "F04-P16",
+   "to_pid": "F04-P10",
+   "to_case": null,
+   "doc_id": "acq:0e73e51899af",
+   "line": 949,
+   "decision": "NOT_SUPPORTED",
+   "examiner_suggested": null,
+   "explanation": "Balbir does not cite Loraya, but it holds notice mandatory for the first option and finds compliance by actual knowledge under the Air Force Act; Loraya was an admitted non-compliance; this is a fact distinction, not a contrary view."
+  }
+ ]
+}

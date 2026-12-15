@@ -1,0 +1,388 @@
+{
+ "note": "Process measurement only. Agreement between two AI extractors is not evidence of legal correctness.",
+ "stage": "Summary powers and punishments",
+ "pairing": "shared evidence item and statement word overlap >= 0.3 (Jaccard), one-to-one",
+ "extractor_A": 157,
+ "extractor_B": 164,
+ "paired": 74,
+ "only_A": 83,
+ "only_B": 90,
+ "share_of_A_also_found_by_B": 0.471,
+ "share_of_B_also_found_by_A": 0.451,
+ "capture_recapture_estimate_of_distinct_statements": 348,
+ "capture_recapture_caveat": "Assumes independent extractors and equal difficulty; both false. Pairing misses reworded duplicates, which inflates the estimate; shared blind spots deflate it. Use as an indication that neither extraction is complete, not as a count.",
+ "within_pairs_agreement": {
+  "kind": 0.541,
+  "modality": 0.865,
+  "modality_basis": 0.905,
+  "verdict": 0.581
+ },
+ "provisions_cited": {
+  "A": 48,
+  "B": 76,
+  "both": 44,
+  "only_A": [
+   "r.180",
+   "s.191",
+   "s.9",
+   "s.98"
+  ],
+  "only_B": [
+   "r.168",
+   "r.30",
+   "r.33",
+   "s.103",
+   "s.123",
+   "s.132",
+   "s.14",
+   "s.166",
+   "s.167",
+   "s.169",
+   "s.169A",
+   "s.174",
+   "s.182",
+   "s.19",
+   "s.20",
+   "s.21",
+   "s.22",
+   "s.28",
+   "s.34",
+   "s.37",
+   "s.38",
+   "s.50",
+   "s.51",
+   "s.57",
+   "s.6",
+   "s.69",
+   "s.72",
+   "s.73",
+   "s.74",
+   "s.75",
+   "s.76",
+   "s.77"
+  ]
+ },
+ "judgments_cited": {
+  "A": 9,
+  "B": 10,
+  "both": 6,
+  "only_A": [
+   "hc-delhi-2026-w-p-c-2542-2026-dlhc010068972026-1-2026-07-27",
+   "hc-jkl-2024-swp-2622-2017-jkhc020086802017-1-2024-05-03",
+   "sc-2015-veerendra-kumar-dubey-2015insc797"
+  ],
+  "only_B": [
+   "hc-delhi-2020-w-p-c-8889-2020-dlhc010304602020-1-2020-11-10",
+   "hc-ph-2026-cwp-33464-2019-phhc011368342019-1-2026-07-09",
+   "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65",
+   "sc-1991-ex-naik-sardar-singh-1991insc128"
+  ]
+ },
+ "merged_candidates": 214,
+ "merged_from_two_extractors": 69,
+ "merged_with_open_disagreement": 30,
+ "held_back_failed_deterministic_checks": [
+  {
+   "origin": [
+    "A-024"
+   ],
+   "checks_failed": [
+    "Q:AR",
+    "Q:AR",
+    "D:BASIS_EVIDENCE_MISSING",
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE"
+   ]
+  },
+  {
+   "origin": [
+    "A-038",
+    "B-048"
+   ],
+   "checks_failed": [
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE",
+    "D:BASIS_EVIDENCE_MISSING",
+    "Q:AR"
+   ]
+  },
+  {
+   "origin": [
+    "A-039"
+   ],
+   "checks_failed": [
+    "Q:AR"
+   ]
+  },
+  {
+   "origin": [
+    "A-055",
+    "B-059"
+   ],
+   "checks_failed": [
+    "M:mml:aa:s83:n2"
+   ]
+  },
+  {
+   "origin": [
+    "A-056"
+   ],
+   "checks_failed": [
+    "Q:AR",
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE"
+   ]
+  },
+  {
+   "origin": [
+    "A-058",
+    "B-060"
+   ],
+   "checks_failed": [
+    "M:mml:aa:s83:n3"
+   ]
+  },
+  {
+   "origin": [
+    "A-073"
+   ],
+   "checks_failed": [
+    "Q:AR",
+    "M:mml:aa:s83:n5",
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE"
+   ]
+  },
+  {
+   "origin": [
+    "A-077"
+   ],
+   "checks_failed": [
+    "M:mml:aa:s83:n5"
+   ]
+  },
+  {
+   "origin": [
+    "A-079"
+   ],
+   "checks_failed": [
+    "M:mml:aa:s83:n4"
+   ]
+  },
+  {
+   "origin": [
+    "A-088"
+   ],
+   "checks_failed": [
+    "M:mml:aa:s88:n1"
+   ]
+  },
+  {
+   "origin": [
+    "A-113"
+   ],
+   "checks_failed": [
+    "Q:AR",
+    "D:BASIS_EVIDENCE_MISSING",
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE",
+    "D:NO_OBLIGATION_WORD_IN_QUOTES"
+   ]
+  },
+  {
+   "origin": [
+    "A-114"
+   ],
+   "checks_failed": [
+    "Q:AR",
+    "Q:AR",
+    "D:BASIS_EVIDENCE_MISSING",
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE",
+    "D:NO_OBLIGATION_WORD_IN_QUOTES"
+   ]
+  },
+  {
+   "origin": [
+    "A-115"
+   ],
+   "checks_failed": [
+    "Q:AR",
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE"
+   ]
+  },
+  {
+   "origin": [
+    "A-116"
+   ],
+   "checks_failed": [
+    "Q:AR"
+   ]
+  },
+  {
+   "origin": [
+    "A-136",
+    "B-106"
+   ],
+   "checks_failed": [
+    "D:VERDICT_MANUAL_INTERPRETATION_STATUTE_SILENT_INCONSISTENT_WITH_BASIS_STATUTE"
+   ]
+  },
+  {
+   "origin": [
+    "A-149"
+   ],
+   "checks_failed": [
+    "Q:AR",
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE"
+   ]
+  },
+  {
+   "origin": [
+    "A-150",
+    "B-121"
+   ],
+   "checks_failed": [
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE",
+    "D:BASIS_EVIDENCE_MISSING",
+    "Q:AR"
+   ]
+  },
+  {
+   "origin": [
+    "A-151"
+   ],
+   "checks_failed": [
+    "Q:AR",
+    "D:BASIS_EVIDENCE_MISSING",
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE"
+   ]
+  },
+  {
+   "origin": [
+    "B-004"
+   ],
+   "checks_failed": [
+    "W:MANUAL_WORDING_RUN_OF_9_WORDS"
+   ]
+  },
+  {
+   "origin": [
+    "B-022"
+   ],
+   "checks_failed": [
+    "W:MANUAL_WORDING_RUN_OF_9_WORDS"
+   ]
+  },
+  {
+   "origin": [
+    "B-027"
+   ],
+   "checks_failed": [
+    "Q:AR",
+    "D:BASIS_EVIDENCE_MISSING",
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE"
+   ]
+  },
+  {
+   "origin": [
+    "B-043"
+   ],
+   "checks_failed": [
+    "Q:AR"
+   ]
+  },
+  {
+   "origin": [
+    "B-049"
+   ],
+   "checks_failed": [
+    "Q:AR"
+   ]
+  },
+  {
+   "origin": [
+    "B-052"
+   ],
+   "checks_failed": [
+    "W:MANUAL_WORDING_RUN_OF_9_WORDS"
+   ]
+  },
+  {
+   "origin": [
+    "B-067"
+   ],
+   "checks_failed": [
+    "S:TOPIC_TOO_LONG"
+   ]
+  },
+  {
+   "origin": [
+    "B-069"
+   ],
+   "checks_failed": [
+    "M:mml:aa:s83:n2"
+   ]
+  },
+  {
+   "origin": [
+    "B-073"
+   ],
+   "checks_failed": [
+    "M:mml:aa:s83:n5",
+    "W:MANUAL_WORDING_RUN_OF_9_WORDS"
+   ]
+  },
+  {
+   "origin": [
+    "B-085"
+   ],
+   "checks_failed": [
+    "M:mml:aa:s88:n1",
+    "D:MANUAL_ANCHOR_MISSING"
+   ]
+  },
+  {
+   "origin": [
+    "B-102"
+   ],
+   "checks_failed": [
+    "S:TOPIC_TOO_LONG",
+    "D:VERDICT_CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED_INCONSISTENT_WITH_BASIS_STATUTE"
+   ]
+  },
+  {
+   "origin": [
+    "B-123"
+   ],
+   "checks_failed": [
+    "Q:AR",
+    "D:BASIS_EVIDENCE_MISSING",
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE",
+    "D:NO_OBLIGATION_WORD_IN_QUOTES"
+   ]
+  },
+  {
+   "origin": [
+    "B-124"
+   ],
+   "checks_failed": [
+    "Q:AR",
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE",
+    "D:VERDICT_CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED_INCONSISTENT_WITH_BASIS_STATUTE"
+   ]
+  },
+  {
+   "origin": [
+    "B-131"
+   ],
+   "checks_failed": [
+    "Q:AR",
+    "D:BASIS_EVIDENCE_MISSING",
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE"
+   ]
+  },
+  {
+   "origin": [
+    "B-144"
+   ],
+   "checks_failed": [
+    "W:MANUAL_WORDING_RUN_OF_9_WORDS"
+   ]
+  }
+ ]
+}

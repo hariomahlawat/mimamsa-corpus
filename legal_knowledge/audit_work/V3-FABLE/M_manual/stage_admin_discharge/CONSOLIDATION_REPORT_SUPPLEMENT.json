@@ -1,0 +1,54 @@
+{
+ "note": "Consolidation result. AI consolidation is not legal validation; every candidate carries legal_validation NONE.",
+ "revision": 3,
+ "resolver": "supplementary-extractor-rules-13A-16C",
+ "examiner": "EXAMINER_Claude Sonnet 5.5 (examiner role, supplement ADD proposals)",
+ "counts": {
+  "proposals": 44,
+  "proposed_ADD": 44,
+  "links_rejected_by_examiner": 26,
+  "added": 44,
+  "examiner_additional_findings": 5
+ },
+ "states": {
+  "AI_REVIEWED_NO_OPEN_FINDING": 124,
+  "RETIRED_DUPLICATE": 13,
+  "AI_REVIEWED_CORRECTED": 35,
+  "HUMAN_REVIEW_QUEUE": 23
+ },
+ "active_candidates": 182,
+ "active_passing_deterministic_checks": 182,
+ "human_review_queue": [
+  {
+   "id": "AD-008",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "AD-033",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "AD-034",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "AD-036",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "AD-037",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  }
+ ],
+ "queue_by_reason": {
+  "EXAMINER_ADDITIONAL_FINDING": 5
+ },
+ "missing_sources": [
+  "Authentic current text of Army Rules 13A, 15A, 16A, 16B and 16C with amendment history (SRO 188 of 1979, SRO 17E of 1993 and later)",
+  "Special Army Instructions and Defence Service Regulations para 79 fixing examination time limits",
+  "Ministry of Defence letters of 26 July 1984 and 26 July 1985 on retirement ages",
+  "Civil rules governing Engineers seconded to Survey of India",
+  "Ministry of Defence letters of 9 May 1985 and 9 September 1986 on Lieutenant General retirement by stream"
+ ],
+ "unresolved_questions_count": 11
+}

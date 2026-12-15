@@ -1,0 +1,690 @@
+{
+ "note": "Research candidates from an AI reading of held judgments. Evidence locators verified by program; legal_validation NONE. Not for production use.",
+ "family": "F03",
+ "title": "Judicial review of court-martial and reasons",
+ "legal_validation": "NONE",
+ "anchors_read": [
+  "sc-1990-s-n-mukherjee-1990insc257",
+  "sc-1987-ranjit-thakur-1987insc285",
+  "sc-1972-captain-harish-uppal-1972insc286",
+  "sc-1994-ex-capt-harish-uppal-1994insc132",
+  "sc-1968-som-datt-datta-1968insc246",
+  "sc-1991-ex-naik-sardar-singh-1991insc128",
+  "sc-2001-union-of-india-and-ors-2001insc492",
+  "sc-2012-chandra-kumar-chopra-2012insc231",
+  "sc-2015-union-of-india-ors-2015insc206",
+  "sc-2023-union-of-india-ors-2023insc265",
+  "sc-2007-ram-sunder-ram-2007insc748",
+  "hc-jkl-2022-wp-c-947-2022-jkhc020021262022-1-2022-06-02"
+ ],
+ "propositions": [
+  {
+   "pid": "F03-P01",
+   "doc_id": "sc-1968-som-datt-datta-1968insc246",
+   "court": "SC",
+   "year": 1968,
+   "line": 1168,
+   "quote": "obligation imposed by s. 164 or by s. 165 of the Army Act on",
+   "proposition": "Neither s.164 nor s.165 obliges the confirming authority or the Central Government to give reasons for confirming a court-martial.",
+   "provisions": [
+    "AA:s.164",
+    "AA:s.165"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Constitution Bench",
+   "commander_relevance": "Confirmation orders need not state reasons."
+  },
+  {
+   "pid": "F03-P02",
+   "doc_id": "sc-1990-s-n-mukherjee-1990insc257",
+   "court": "SC",
+   "year": 1990,
+   "line": 1406,
+   "quote": "necessary implication, an administrative authority exercising judicial",
+   "proposition": "Except where expressly or impliedly dispensed with, an administrative authority exercising judicial or quasi-judicial functions must record reasons.",
+   "provisions": [
+    "COI:Art.14"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Constitution Bench (5 judges)",
+   "commander_relevance": "General duty to give reasons, subject to statutory exclusion."
+  },
+  {
+   "pid": "F03-P03",
+   "doc_id": "sc-1990-s-n-mukherjee-1990insc257",
+   "court": "SC",
+   "year": 1990,
+   "line": 1618,
+   "quote": "at the stage of recording of findings and sentence the court-martial is",
+   "proposition": "A court-martial need not give reasons for its findings or sentence, save for a recommendation to mercy.",
+   "provisions": [
+    "AR:r.62",
+    "AR:r.66"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Constitution Bench (5 judges)",
+   "commander_relevance": "Unreasoned findings are not by themselves a ground of challenge."
+  },
+  {
+   "pid": "F03-P04",
+   "doc_id": "sc-1990-s-n-mukherjee-1990insc257",
+   "court": "SC",
+   "year": 1990,
+   "line": 1701,
+   "quote": "and it must be held ihat the confirming authority is not required to",
+   "proposition": "Confirmation is integral to the court-martial process, and the confirming authority is not required to record reasons.",
+   "provisions": [
+    "AA:s.153",
+    "AA:s.158",
+    "AA:s.162",
+    "AA:s.164"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Constitution Bench (5 judges)",
+   "commander_relevance": "Confirming officers need not write reasons."
+  },
+  {
+   "pid": "F03-P05",
+   "doc_id": "sc-1990-s-n-mukherjee-1990insc257",
+   "court": "SC",
+   "year": 1990,
+   "line": 1769,
+   "quote": "the post-confirmation petition. Since we have arrived at the same con-",
+   "proposition": "Reasons are not required for an order rejecting a post-confirmation petition under s.164(2).",
+   "provisions": [
+    "AA:s.164"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Constitution Bench (5 judges)",
+   "commander_relevance": "Rejection of a post-confirmation petition can be unreasoned."
+  },
+  {
+   "pid": "F03-P06",
+   "doc_id": "sc-1990-s-n-mukherjee-1990insc257",
+   "court": "SC",
+   "year": 1990,
+   "line": 1480,
+   "quote": "Constitution or if the said proceedings suffer from a jurisdictional error",
+   "proposition": "The Supreme Court and High Courts may review court-martial proceedings under Articles 32 and 226 where they deny fundamental rights or suffer from jurisdictional error or error of law apparent on the record.",
+   "provisions": [
+    "COI:Art.32",
+    "COI:Art.226",
+    "COI:Art.136(2)",
+    "COI:Art.227(4)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Constitution Bench (5 judges)",
+   "commander_relevance": "Writ review of courts-martial exists but on limited grounds."
+  },
+  {
+   "pid": "F03-P07",
+   "doc_id": "sc-1990-s-n-mukherjee-1990insc257",
+   "court": "SC",
+   "year": 1990,
+   "line": 1782,
+   "quote": "post-confirmation petition, it is open to the person aggrieved by such",
+   "proposition": "Even after rejection of a post-confirmation petition, the aggrieved person may challenge the proceedings under Article 32 or 226.",
+   "provisions": [
+    "AA:s.164",
+    "COI:Art.32",
+    "COI:Art.226"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Constitution Bench (5 judges)",
+   "commander_relevance": "Writ remedy survives the s.164 process."
+  },
+  {
+   "pid": "F03-P08",
+   "doc_id": "sc-1972-captain-harish-uppal-1972insc286",
+   "court": "SC",
+   "year": 1972,
+   "line": 562,
+   "quote": "this Court can only consider whether any fundamental right of the",
+   "proposition": "Under Article 32 the Court can only consider whether a fundamental right was violated, and Article 21 is satisfied where the Army Act procedure was followed; Article 136(2) excludes special leave.",
+   "provisions": [
+    "COI:Art.32",
+    "COI:Art.21",
+    "COI:Art.136(2)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges); pre-S.N. Mukherjee",
+   "commander_relevance": "Narrow early view of writ review."
+  },
+  {
+   "pid": "F03-P09",
+   "doc_id": "sc-1972-captain-harish-uppal-1972insc286",
+   "court": "SC",
+   "year": 1972,
+   "line": 505,
+   "quote": "provisions of law. Instead of baldly stating so the confirming",
+   "proposition": "A confirming authority may direct upward revision of a sentence under ss.158/160 and may give reasons for doing so without vitiating the revised sentence, the court-martial remaining free to decide.",
+   "provisions": [
+    "AA:s.158",
+    "AA:s.160"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "Revision directions should leave the court free to decide."
+  },
+  {
+   "pid": "F03-P10",
+   "doc_id": "sc-1972-captain-harish-uppal-1972insc286",
+   "court": "SC",
+   "year": 1972,
+   "line": 735,
+   "quote": "sentence by the court martial is not a requirement under the Act.",
+   "proposition": "Neither the Act nor natural justice requires a hearing by the confirming authority before confirming a revised sentence; the s.164 petition is the remedy.",
+   "provisions": [
+    "AA:s.164",
+    "AA:s.158",
+    "AA:s.160"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "Pre-confirmation hearing is not mandatory; use s.164 petitions."
+  },
+  {
+   "pid": "F03-P11",
+   "doc_id": "sc-1987-ranjit-thakur-1987insc285",
+   "court": "SC",
+   "year": 1987,
+   "line": 481,
+   "quote": "is an infirmity which goes to the root of the jurisdiction and without",
+   "proposition": "Failure to ask the accused whether he objects to any member of the court-martial, as s.130 requires, goes to the root of jurisdiction.",
+   "provisions": [
+    "AA:s.130"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "Always record the s.130 objection question at an SCM/court-martial."
+  },
+  {
+   "pid": "F03-P12",
+   "doc_id": "sc-1987-ranjit-thakur-1987insc285",
+   "court": "SC",
+   "year": 1987,
+   "line": 523,
+   "quote": "bias is whether a reasonable person, in possession of relevant informa-",
+   "proposition": "The test of bias is whether a reasonable person with the relevant information would think bias likely; participation of a biased member makes the court-martial coram non judice.",
+   "provisions": [
+    "AA:s.130"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "An officer with a grudge must not sit."
+  },
+  {
+   "pid": "F03-P13",
+   "doc_id": "sc-1987-ranjit-thakur-1987insc285",
+   "court": "SC",
+   "year": 1987,
+   "line": 700,
+   "quote": "evidence of bias. The doctrine of proportionality, as part of the con-",
+   "proposition": "A court-martial sentence may be corrected on judicial review if it is so disproportionate as to shock the conscience or be an outrageous defiance of logic.",
+   "provisions": [
+    "AA:s.71",
+    "AA:s.72"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "Sentences must suit the offence and offender."
+  },
+  {
+   "pid": "F03-P14",
+   "doc_id": "sc-1987-ranjit-thakur-1987insc285",
+   "court": "SC",
+   "year": 1987,
+   "line": 726,
+   "quote": "In Bhagat Ram v. State of Himachal Pradesh, A.LR. 1983 SC 454",
+   "proposition": "Ranjit Thakur cites Bhagat Ram for the rule that a penalty disproportionate to the misconduct violates Article 14.",
+   "provisions": [
+    "COI:Art.14"
+   ],
+   "passage_is": "SUMMARY_OF_EARLIER_CASE",
+   "force_and_statute": "Bhagat Ram not held",
+   "commander_relevance": "Source of the proportionality line in service law."
+  },
+  {
+   "pid": "F03-P15",
+   "doc_id": "sc-1991-ex-naik-sardar-singh-1991insc128",
+   "court": "SC",
+   "year": 1991,
+   "line": 496,
+   "quote": "to say that there is an element of arbitrariness in awarding these severe",
+   "proposition": "An SCM sentence of imprisonment and dismissal for a minor liquor-quantity offence was arbitrary and contrary to s.72, which requires regard to the nature and degree of the offence.",
+   "provisions": [
+    "AA:s.72",
+    "AA:s.63"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "Lesser punishments must be considered for minor offences."
+  },
+  {
+   "pid": "F03-P16",
+   "doc_id": "sc-2001-union-of-india-and-ors-2001insc492",
+   "court": "SC",
+   "year": 2001,
+   "line": 510,
+   "quote": "punishment because it considers the punishment to be disproportionate. It is",
+   "proposition": "Ranjit Thakur does not allow courts to interfere merely because they think a punishment disproportionate; only extreme cases showing perversity or irrationality qualify.",
+   "provisions": [
+    "AA:s.72",
+    "COI:Art.226"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "Courts rarely interfere with court-martial sentences."
+  },
+  {
+   "pid": "F03-P17",
+   "doc_id": "sc-2001-union-of-india-and-ors-2001insc492",
+   "court": "SC",
+   "year": 2001,
+   "line": 520,
+   "quote": "set out that in all cases, a lesser punishment must be awarded. In other words,",
+   "proposition": "Section 72 does not require a lesser punishment in every case; not awarding a lower punishment does not violate it.",
+   "provisions": [
+    "AA:s.72"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "s.72 permits, not compels, lesser sentences."
+  },
+  {
+   "pid": "F03-P18",
+   "doc_id": "sc-2012-chandra-kumar-chopra-2012insc231",
+   "court": "SC",
+   "year": 2012,
+   "line": 1402,
+   "quote": "him, we find that the doctrine of proportionality is uninvocable",
+   "proposition": "For an officer whose proven charges concern fiscal dishonesty, the Ranjit Thakur proportionality doctrine cannot be invoked against cashiering and imprisonment.",
+   "provisions": [
+    "AA:s.71"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "Rank and dishonesty weigh against a proportionality plea."
+  },
+  {
+   "pid": "F03-P19",
+   "doc_id": "sc-1994-ex-capt-harish-uppal-1994insc132",
+   "court": "SC",
+   "year": 1994,
+   "line": 246,
+   "quote": "remedies for an inordinately long time, the court may well choose to",
+   "proposition": "A writ challenge brought more than ten years after a post-confirmation petition was rejected may be refused for laches.",
+   "provisions": [
+    "AA:s.164",
+    "COI:Art.226"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges)",
+   "commander_relevance": "Delay defeats late writ challenges to courts-martial."
+  },
+  {
+   "pid": "F03-P20",
+   "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+   "court": "SC",
+   "year": 2015,
+   "line": 2492,
+   "quote": "bypassing the machinery of statute i.e. Sections 30 and 31",
+   "proposition": "High Courts should not entertain Article 226 petitions against Armed Forces Tribunal orders, bypassing the statutory appeal under ss.30-31 of the AFT Act.",
+   "provisions": [
+    "AFTA:s.30",
+    "AFTA:s.31",
+    "COI:Art.226"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (2 judges); held not correct law in Parashotam Dass (3 judges)",
+   "commander_relevance": "No longer good law."
+  },
+  {
+   "pid": "F03-P21",
+   "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+   "court": "SC",
+   "year": 2023,
+   "line": 1143,
+   "quote": "abundantly clear that there is no per se restriction on the exercise of",
+   "proposition": "There is no per se restriction on High Courts exercising Article 226 jurisdiction against Armed Forces Tribunal orders.",
+   "provisions": [
+    "COI:Art.226",
+    "AFTA:s.14",
+    "AFTA:s.15",
+    "AFTA:s.30",
+    "AFTA:s.31"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (3 judges)",
+   "commander_relevance": "AFT orders can be challenged in the High Court."
+  },
+  {
+   "pid": "F03-P22",
+   "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+   "court": "SC",
+   "year": 2023,
+   "line": 1069,
+   "quote": "two independent judicial scrutinies should not be denied, in our view. A",
+   "proposition": "Since the Tribunal is the first independent judicial scrutiny, High Court review under Article 226 is not a second appeal and should not be denied.",
+   "provisions": [
+    "COI:Art.226",
+    "AFTA:s.31"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (3 judges)",
+   "commander_relevance": "Two levels of judicial scrutiny are expected."
+  },
+  {
+   "pid": "F03-P23",
+   "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+   "court": "SC",
+   "year": 2023,
+   "line": 1124,
+   "quote": "misconception that the High Court would re-appreciate the evidence,",
+   "proposition": "High Court review of AFT decisions remains limited to denial of fundamental rights, jurisdictional error or error apparent on the record, without re-appreciation of evidence.",
+   "provisions": [
+    "COI:Art.226"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "SC (3 judges)",
+   "commander_relevance": "Scope of High Court review is narrow."
+  },
+  {
+   "pid": "F03-P24",
+   "doc_id": "hc-jkl-2022-wp-c-947-2022-jkhc020021262022-1-2022-06-02",
+   "court": "HC-J&K",
+   "year": 2022,
+   "line": 320,
+   "quote": "remedy is available to the petitioner by virtue of section 164 of the Army Act",
+   "proposition": "A writ against a pending court-martial was not entertained because s.164 provides an equally efficacious remedy.",
+   "provisions": [
+    "AA:s.164",
+    "COI:Art.226"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "J&K HC single judge",
+   "commander_relevance": "Use s.164 petitions before going to court."
+  }
+ ],
+ "treatments": [
+  {
+   "tid": "F03-T01",
+   "from_pid": "F03-P05",
+   "to_pid": "F03-P01",
+   "type": "FOLLOWS",
+   "doc_id": "sc-1990-s-n-mukherjee-1990insc257",
+   "line": 1770,
+   "quote": "clusion as in Som Datt Datta case (Supra) the submission of Shri",
+   "bench_strength_from": 5,
+   "bench_strength_to": 5,
+   "note": "S.N. Mukherjee reaches the same conclusion as Som Datt on reasons.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Mukherjee's own reasoning reaches the same no-reasons result for confirmation and post-confirmation petition and rejects the plea to reconsider Som Datt.",
+    "lines_read": "sc-1990-s-n-mukherjee-1990insc257: 1745-1795; sc-1968-som-datt-datta-1968insc246 (target as quoted)"
+   }
+  },
+  {
+   "tid": "F03-T02",
+   "from_pid": "F03-P02",
+   "to_pid": "F03-P01",
+   "type": "QUALIFIES",
+   "doc_id": "sc-1990-s-n-mukherjee-1990insc257",
+   "line": 970,
+   "quote": "In that case the Court was primarily concerned with the interpretation",
+   "bench_strength_from": 5,
+   "bench_strength_to": 5,
+   "note": "S.N. Mukherjee says Som Datt was concerned with interpreting the Army Act and did not consider Harinagar or Bhagat Raja, confining Som Datt's wider general remark on reasons.",
+   "type_as_extracted": "EXPLAINS",
+   "ai_examination": {
+    "decision": "WRONG_TYPE",
+    "explanation": "Line 970 confines Som Datt's general remark on reasons, but Mukherjee follows Som Datt's s.164/165 holding (P01); the edge targets the wrong proposition, and the general rule at 1406 is arguably not necessary to the result.",
+    "lines_read": "sc-1990-s-n-mukherjee-1990insc257: 925-1015, 1380-1490"
+   },
+   "needs_legal_review": true
+  },
+  {
+   "tid": "F03-T03",
+   "from_pid": "F03-P23",
+   "to_pid": "F03-P06",
+   "type": "FOLLOWS",
+   "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+   "line": 1118,
+   "quote": "in S.N. Mukherjee23 case. We would loath to carve out any exceptions,",
+   "bench_strength_from": 3,
+   "bench_strength_to": 5,
+   "note": "Parashotam Dass follows S.N. Mukherjee para 42.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Para 29-30 is the court's own reasoning adopting Mukherjee's art.226 review formula; note the caveat for matters of self-discipline at line 1177.",
+    "lines_read": "sc-2023-union-of-india-ors-2023insc265: 1060-1190, 1-60, 590-660"
+   }
+  },
+  {
+   "tid": "F03-T04",
+   "from_pid": "F03-P21",
+   "to_pid": "F03-P20",
+   "type": "OVERRULES",
+   "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+   "line": 1138,
+   "quote": "Major General Shri Kant Sharma & Anr.24 case does not lay down",
+   "bench_strength_from": 3,
+   "bench_strength_to": 2,
+   "note": "Larger bench holds Shri Kant Sharma not correct law.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "A three-judge bench says in terms that the two-judge Shri Kant Sharma does not lay down correct law; this is an express overruling of the no-per-se-restriction question, with the self-discipline caveat.",
+    "lines_read": "sc-2023-union-of-india-ors-2023insc265: 1-60, 1130-1180; sc-2015-union-of-india-ors-2015insc206: 2385-2590"
+   }
+  },
+  {
+   "tid": "F03-T05",
+   "from_pid": "F03-P20",
+   "to_pid": "F03-P06",
+   "type": "QUALIFIES",
+   "doc_id": "sc-2015-union-of-india-ors-2015insc206",
+   "line": 2423,
+   "quote": "of lndia.(Refer: L. Chandra and S.N. Mukherjee).",
+   "bench_strength_from": 2,
+   "bench_strength_to": 5,
+   "note": "Shri Kant Sharma accepts S.N. Mukherjee but restricts its use by an alternative-remedy rule; later overruled.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Shri Kant Sharma quotes and accepts Mukherjee's art.226 review passage (paras 23, 25, 34(i)) then restricts exercise by the alternative-remedy rule; QUALIFIES is an inference, not the court's wording.",
+    "lines_read": "sc-2015-union-of-india-ors-2015insc206: 1525-1585, 1680-1700, 2385-2450"
+   }
+  },
+  {
+   "tid": "F03-T06",
+   "from_pid": "F03-P15",
+   "to_pid": "F03-P13",
+   "type": "FOLLOWS",
+   "doc_id": "sc-1991-ex-naik-sardar-singh-1991insc128",
+   "line": 455,
+   "quote": "This principle was followed in Ranjit Thakur v. Union of India and",
+   "bench_strength_from": 2,
+   "bench_strength_to": 2,
+   "note": "Sardar Singh applies the Ranjit Thakur proportionality test.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Sardar Singh quotes Ranjit Thakur on proportionality and applies it (lines 495-498) to hold the sentence arbitrary and contrary to s.72.",
+    "lines_read": "sc-1991-ex-naik-sardar-singh-1991insc128: 1-40, 400-530"
+   }
+  },
+  {
+   "tid": "F03-T07",
+   "from_pid": "F03-P16",
+   "to_pid": "F03-P13",
+   "type": "EXPLAINS",
+   "doc_id": "sc-2001-union-of-india-and-ors-2001insc492",
+   "line": 508,
+   "quote": "observations are not to be taken to mean that a Court can, while exercising",
+   "bench_strength_from": 2,
+   "bench_strength_to": 2,
+   "note": "R.K. Sharma says Ranjit Thakur was misunderstood and turned on gross facts showing bias; it limits the test to extreme cases.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "R.K. Sharma's own reasoning says Ranjit Thakur was misunderstood and limits it to extreme cases; QUALIFIES or LIMITED_TO_FACTS would be a stronger label than EXPLAINS.",
+    "lines_read": "sc-2001-union-of-india-and-ors-2001insc492: 440-570; sc-1987-ranjit-thakur-1987insc285: 690-760"
+   }
+  },
+  {
+   "tid": "F03-T09",
+   "from_pid": "F03-P18",
+   "to_pid": "F03-P13",
+   "type": "APPLIES",
+   "doc_id": "sc-2012-chandra-kumar-chopra-2012insc231",
+   "line": 1263,
+   "quote": "authorities in the field. In the case of Ranjit Thakur (supra), it",
+   "bench_strength_from": 2,
+   "bench_strength_to": 2,
+   "note": "Chopra applies Ranjit Thakur and finds proportionality not invocable.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Chopra quotes and applies Ranjit Thakur and holds proportionality not made out on its facts; the proposition as worded (cannot be invoked for fiscal dishonesty) overstates a fact-bound finding.",
+    "lines_read": "sc-2012-chandra-kumar-chopra-2012insc231: 1240-1412"
+   }
+  },
+  {
+   "tid": "F03-T13",
+   "from_pid": "F03-P13",
+   "to_case": "Bhagat Ram v. State of Himachal Pradesh AIR 1983 SC 454",
+   "type": "FOLLOWS",
+   "doc_id": "sc-1987-ranjit-thakur-1987insc285",
+   "line": 726,
+   "quote": "In Bhagat Ram v. State of Himachal Pradesh, A.LR. 1983 SC 454",
+   "bench_strength_from": 2,
+   "bench_strength_to": null,
+   "note": "Ranjit Thakur draws on Bhagat Ram (civil service; not held).",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Ranjit Thakur quotes and relies on Bhagat Ram for the commensurate-penalty principle in its own reasoning.",
+    "lines_read": "sc-1987-ranjit-thakur-1987insc285: 690-760"
+   }
+  }
+ ],
+ "amendments": [
+  {
+   "provision": "AFTA (Armed Forces Tribunal Act 2007)",
+   "change": "Tribunal with appellate jurisdiction over courts-martial (s.15) and service matters (s.14); SC appeal limited by ss.30-31",
+   "effective": "2008-06-15",
+   "evidence": {
+    "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+    "line": 363,
+    "quote": "(hereinafter referred to as the ‘said Act’) came into being with effect"
+   },
+   "propositions_affected": [
+    "F03-P06",
+    "F03-P07",
+    "F03-P08",
+    "F03-P24"
+   ],
+   "effect": "UNCLEAR"
+  }
+ ],
+ "missing": [
+  {
+   "name": "Bhagat Ram v. State of Himachal Pradesh AIR 1983 SC 454 / (1983) 2 SCC 442",
+   "cited_in": [
+    "sc-1987-ranjit-thakur-1987insc285",
+    "sc-1991-ex-naik-sardar-singh-1991insc128",
+    "sc-2001-union-of-india-and-ors-2001insc492",
+    "sc-2012-chandra-kumar-chopra-2012insc231"
+   ],
+   "why_needed": "Named anchor; source of the proportionality rule."
+  },
+  {
+   "name": "Union of India v. Major A. Hussain (1998) 1 SCC 537",
+   "cited_in": [
+    "sc-2001-union-of-india-and-ors-2001insc492"
+   ],
+   "why_needed": "Key statement that High Courts stay their hands where the court-martial was properly convened."
+  },
+  {
+   "name": "L. Chandra Kumar v. Union of India (1997) 3 SCC 261",
+   "cited_in": [
+    "sc-2023-union-of-india-ors-2023insc265",
+    "sc-2015-union-of-india-ors-2015insc206"
+   ],
+   "why_needed": "Basis for Article 226 over tribunals."
+  },
+  {
+   "name": "Rojer Mathew v. South Indian Bank (2020) 6 SCC 1",
+   "cited_in": [
+    "sc-2023-union-of-india-ors-2023insc265"
+   ],
+   "why_needed": "Para 215 on Article 226 against armed forces tribunals."
+  },
+  {
+   "name": "Lt. Col. Prithi Pal Singh Bedi v. Union of India (1982) 3 SCC 140",
+   "cited_in": [
+    "sc-2023-union-of-india-ors-2023insc265",
+    "sc-2007-ram-sunder-ram-2007insc748"
+   ],
+   "why_needed": "Background to AFT Act and reasons debate."
+  },
+  {
+   "name": "Harinagar Sugar Mills; Bhagat Raja",
+   "cited_in": [
+    "sc-1990-s-n-mukherjee-1990insc257"
+   ],
+   "why_needed": "Earlier reasons cases S.N. Mukherjee relies on."
+  }
+ ],
+ "unresolved": [
+  "After the AFT Act 2007 gives an appeal under s.15, is a s.164 petition still a precondition or merely an alternative before approaching the Tribunal or High Court?",
+  "Which governs s.72: Sardar Singh (severe sentence violated s.72) or R.K. Sharma (s.72 never compels a lesser sentence), given neither cites the other?",
+  "Does the S.N. Mukherjee rule that confirming authorities need not give reasons survive the Tribunal's appellate review of courts-martial?",
+  "Is Harish Uppal 1972's narrow Article 32 view (only Article 21 procedure) still good after S.N. Mukherjee and Ranjit Thakur?"
+ ],
+ "withdrawn_after_examination": [
+  {
+   "tid": "F03-T08",
+   "type_as_extracted": "CONTRARY_VIEW_EARLIER_CASE_NOT_NOTICED",
+   "from_pid": "F03-P17",
+   "to_pid": "F03-P15",
+   "to_case": null,
+   "doc_id": "sc-2001-union-of-india-and-ors-2001insc492",
+   "line": 520,
+   "decision": "NOT_SUPPORTED",
+   "examiner_suggested": null,
+   "explanation": "R.K. Sharma does not cite Sardar Singh, but the propositions are not opposite: a lesser sentence is not required in every case versus a trivial liquor offence over-punished."
+  },
+  {
+   "tid": "F03-T10",
+   "type_as_extracted": "EXPLAINS",
+   "from_pid": "F03-P18",
+   "to_pid": "F03-P15",
+   "to_case": null,
+   "doc_id": "sc-2012-chandra-kumar-chopra-2012insc231",
+   "line": 1327,
+   "decision": "WRONG_TYPE",
+   "examiner_suggested": "CITES",
+   "explanation": "Para 30 only narrates the facts and holding of Sardar Singh; it neither explains, applies nor limits it."
+  },
+  {
+   "tid": "F03-T11",
+   "type_as_extracted": "EXPLAINS",
+   "from_pid": "F03-P18",
+   "to_pid": "F03-P12",
+   "to_case": null,
+   "doc_id": "sc-2012-chandra-kumar-chopra-2012insc231",
+   "line": 932,
+   "decision": "WRONG_TYPE",
+   "examiner_suggested": "CITES",
+   "explanation": "Para 18 recites the Ranjit Thakur bias test in a survey of authorities; the stated from-proposition (P18) is about proportionality, not bias."
+  },
+  {
+   "tid": "F03-T14",
+   "type_as_extracted": "DISTINGUISHES",
+   "from_pid": "F03-P16",
+   "to_pid": null,
+   "to_case": "Bhagat Ram v. State of Himachal Pradesh AIR 1983 SC 454",
+   "doc_id": "sc-2001-union-of-india-and-ors-2001insc492",
+   "line": 202,
+   "decision": "WRONG_TYPE",
+   "examiner_suggested": "CITES",
+   "explanation": "Line 202 only notes that Bhagat Ram concerned a civil servant; the court does not depart from it, and the from-proposition concerns Ranjit Thakur."
+  }
+ ]
+}

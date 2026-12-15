@@ -1,0 +1,632 @@
+{
+ "note": "Research candidates from an AI reading of held judgments. Evidence locators verified by program; legal_validation NONE. Not for production use.",
+ "family": "F05",
+ "title": "Limitation for trial by court-martial: Army Act sections 122 and 123",
+ "legal_validation": "NONE",
+ "anchors_read": [
+  "sc-2010-union-of-india-ors-2010insc201",
+  "sc-2010-j-s-sekhon-2010insc492",
+  "sc-2012-rajvir-singh-2012insc91",
+  "sc-2022-ic-56663x-col-anil-kumar-gupta-2022insc1182",
+  "sc-1996-union-of-india-and-ors-1996insc425",
+  "sc-2001-union-of-india-and-ors-2001insc202",
+  "sc-1996-major-radha-krishan-1996insc437",
+  "hc-ph-2025-crwp-5492-2025-phhc010853712025-1-2025-09-12",
+  "hc-delhi-2023-w-p-c-15842-2023-dlhc010509862023-1-2023-12-11",
+  "hc-delhi-2026-w-p-c-12024-2026-dlhc010387012026-1-2026-08-19",
+  "hc-delhi-2008-w-p-c-2003-2006-dlhc010718282006-1-2008-10-16",
+  "sc-2006-romesh-kumar-sharma-2006insc485",
+  "hc-delhi-2022-w-p-c-1364-2022-dlhc010039982022-1-2022-02-03",
+  "sc-2008-union-of-india-anr-2008insc437",
+  "sc-2016-extra-judicial-execution-victi-2016insc527",
+  "hc-jkl-2026-hcp-331-2025-jkhc010063842025-1-2026-02-12"
+ ],
+ "propositions": [
+  {
+   "pid": "F05-P01",
+   "doc_id": "sc-2010-union-of-india-ors-2010insc201",
+   "court": "SC",
+   "year": 2010,
+   "line": 917,
+   "quote": "it is obvious that any trial commenced after the period of",
+   "proposition": "A court-martial trial commenced after the period fixed by section 122 has expired is patently illegal.",
+   "provisions": [
+    "AA:s.122(1)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "Check the section 122 period before any trial is ordered; a late trial is void, not merely irregular."
+  },
+  {
+   "pid": "F05-P02",
+   "doc_id": "sc-2010-union-of-india-ors-2010insc201",
+   "court": "SC",
+   "year": 2010,
+   "line": 920,
+   "quote": "question of law. It is a mixed question of fact and law and",
+   "proposition": "Whether a trial is barred under section 122 is a mixed question of fact and law, so the facts fixing the start date must be established on the record.",
+   "provisions": [
+    "AA:s.122(1)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "Record the exact dates on which the competent authority learnt of the offence and the offender."
+  },
+  {
+   "pid": "F05-P03",
+   "doc_id": "sc-2010-union-of-india-ors-2010insc201",
+   "court": "SC",
+   "year": 2010,
+   "line": 962,
+   "quote": "offence\" would be attracted to natural persons i.e. human",
+   "proposition": "The words 'person aggrieved by the offence' in section 122(1)(b) refer to natural persons who are victims, not to an organisation such as the Government or the Army.",
+   "provisions": [
+    "AA:s.122(1)(b)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F05-P04",
+   "doc_id": "sc-2010-union-of-india-ors-2010insc201",
+   "court": "SC",
+   "year": 2010,
+   "line": 981,
+   "quote": "organisation, it will be the date of knowledge of the authority",
+   "proposition": "Where the offence is against a Government organisation, time under section 122(1)(b) runs from the date the authority competent to initiate action learns of the offence.",
+   "provisions": [
+    "AA:s.122(1)(b)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "Once the commander competent to initiate action knows of the offence and the offender, the three-year clock is running."
+  },
+  {
+   "pid": "F05-P05",
+   "doc_id": "sc-2010-union-of-india-ors-2010insc201",
+   "court": "SC",
+   "year": 2010,
+   "line": 1053,
+   "quote": "December 3, 1994 when direction was given by GOC-in-C",
+   "proposition": "On the facts, the period began on the day the GOC-in-C, having learnt of the offence, directed disciplinary action, not on the earlier submission of a staff report.",
+   "provisions": [
+    "AA:s.122(1)(b)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F05-P06",
+   "doc_id": "sc-2010-j-s-sekhon-2010insc492",
+   "court": "SC",
+   "year": 2010,
+   "line": 642,
+   "quote": "'knowledge of the authority competent to initiate action'. The",
+   "proposition": "Where the offence (defrauding the Army) has no individual victim, the 'person aggrieved' limb is irrelevant and time runs from the knowledge of the authority competent to initiate action.",
+   "provisions": [
+    "AA:s.122(1)(b)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F05-P07",
+   "doc_id": "sc-2010-j-s-sekhon-2010insc492",
+   "court": "SC",
+   "year": 2010,
+   "line": 626,
+   "quote": "to be on 11.10.1996, when the aforesaid Court of Enquiry",
+   "proposition": "On the facts, the competent authority's knowledge was taken at the earliest from a technical board report or the submission of the court of inquiry report, so a GCM convened within three years of either was in time.",
+   "provisions": [
+    "AA:s.122(1)(b)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "Treat the date a court of inquiry or board report reaches the convening authority as a possible start date."
+  },
+  {
+   "pid": "F05-P08",
+   "doc_id": "sc-2010-j-s-sekhon-2010insc492",
+   "court": "SC",
+   "year": 2010,
+   "line": 693,
+   "quote": "competent authority to convene a general court martial against",
+   "proposition": "The 'authority competent to initiate action' is the authority competent to convene the general court martial (there, the GOC), and his date of knowledge governs.",
+   "provisions": [
+    "AA:s.122(1)(b)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F05-P09",
+   "doc_id": "sc-2012-rajvir-singh-2012insc91",
+   "court": "SC",
+   "year": 2012,
+   "line": 964,
+   "quote": "the date of knowledge and date of the direction to initiate action",
+   "proposition": "Time under section 122 runs from the competent authority's knowledge of the offence and offender, not from the later date of its direction to initiate action; the two coincided in V.N. Singh and J.S. Sekhon.",
+   "provisions": [
+    "AA:s.122(1)(b)",
+    "AA:s.122(1)(c)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "Delay between learning of the offence and ordering action does not stop the clock."
+  },
+  {
+   "pid": "F05-P10",
+   "doc_id": "sc-2012-rajvir-singh-2012insc91",
+   "court": "SC",
+   "year": 2012,
+   "line": 1086,
+   "quote": "2010 is clearly beyond the period of three years and hence,",
+   "proposition": "A convening order issued more than three years after the GOC-in-C knew of the offence and the identity of the offender is barred by section 122.",
+   "provisions": [
+    "AA:s.122(1)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "Repeated preliminary hearings or re-investigation do not extend the period; plan to convene well inside three years."
+  },
+  {
+   "pid": "F05-P11",
+   "doc_id": "sc-2022-ic-56663x-col-anil-kumar-gupta-2022insc1182",
+   "court": "SC",
+   "year": 2022,
+   "line": 460,
+   "quote": "122, the two dates will be relevant i.e., the date when the alleged offence",
+   "proposition": "Under section 122(1)(b) both the aggrieved person's knowledge and the competent authority's knowledge are relevant, and time runs from whichever is earlier.",
+   "provisions": [
+    "AA:s.122(1)(b)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "Where an individual victim (e.g. a spouse) knew earlier, time may run from that earlier date."
+  },
+  {
+   "pid": "F05-P12",
+   "doc_id": "sc-2022-ic-56663x-col-anil-kumar-gupta-2022insc1182",
+   "court": "SC",
+   "year": 2022,
+   "line": 510,
+   "quote": "respondents prima facie concluded after the Court of Inquiry that the",
+   "proposition": "The aggrieved person's knowledge cannot be postponed to the date on which the authorities prima facie concluded, after a court of inquiry, that the officer had committed the offence.",
+   "provisions": [
+    "AA:s.122(1)(b)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "Do not assume the clock starts only when the court of inquiry reports."
+  },
+  {
+   "pid": "F05-P13",
+   "doc_id": "sc-2022-ic-56663x-col-anil-kumar-gupta-2022insc1182",
+   "court": "SC",
+   "year": 2022,
+   "line": 520,
+   "quote": "Court Martial directed vide the order dated 22.11.2018 was clearly barred",
+   "proposition": "A GCM directed (by convening order) more than three years after the aggrieved person's knowledge is barred under section 122 and is quashed.",
+   "provisions": [
+    "AA:s.122(1)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F05-P14",
+   "doc_id": "sc-2022-ic-56663x-col-anil-kumar-gupta-2022insc1182",
+   "court": "SC",
+   "year": 2022,
+   "line": 559,
+   "quote": "the decision itself. It is therefore clarified that the disciplinary proceedings",
+   "proposition": "Quashing a time-barred GCM does not end disciplinary proceedings already initiated under a charge-sheet; they continue in accordance with law.",
+   "provisions": [
+    "AA:s.122(1)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "If trial is barred, consider lawful non-trial disciplinary or administrative routes instead."
+  },
+  {
+   "pid": "F05-P15",
+   "doc_id": "sc-1996-union-of-india-and-ors-1996insc425",
+   "court": "SC",
+   "year": 1996,
+   "line": 898,
+   "quote": "In the light of the above discussion, we hold that the trial commences",
+   "proposition": "For the limitation in section 123(2) (as it then stood), a trial commences when the GCM assembles to consider the charge and examines whether to proceed, not when the accused is arraigned.",
+   "provisions": [
+    "AA:s.123(2)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F05-P16",
+   "doc_id": "sc-1996-union-of-india-and-ors-1996insc425",
+   "court": "SC",
+   "year": 1996,
+   "line": 1160,
+   "quote": "trial from being proceeded with in accordance with law, the maxim nullus",
+   "proposition": "An accused who escaped from lawful military custody and so prevented the trial cannot rely on the bar of limitation, because no one may profit from his own wrong.",
+   "provisions": [
+    "AA:s.123(2)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F05-P17",
+   "doc_id": "sc-2001-union-of-india-and-ors-2001insc202",
+   "court": "SC",
+   "year": 2001,
+   "line": 2150,
+   "quote": "Section 122 renders the trial by court-martial 'impracticable' on the wider",
+   "proposition": "Expiry of the section 122 period makes trial by court-martial 'impracticable' within the meaning relevant to section 19 read with Army Rule 14.",
+   "provisions": [
+    "AA:s.122(1)",
+    "AA:s.19",
+    "AR:r.14"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "When trial is time-barred, termination action under section 19 and rule 14 remains legally available, subject to its own conditions."
+  },
+  {
+   "pid": "F05-P18",
+   "doc_id": "sc-2001-union-of-india-and-ors-2001insc202",
+   "court": "SC",
+   "year": 2001,
+   "line": 2171,
+   "quote": "process, read the bar of limitation provided by Section 122 into Section 19",
+   "proposition": "The section 122 bar applies only to trial by court-martial and cannot be read into the administrative power under section 19.",
+   "provisions": [
+    "AA:s.122(1)",
+    "AA:s.19"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F05-P19",
+   "doc_id": "sc-2001-union-of-india-and-ors-2001insc202",
+   "court": "SC",
+   "year": 2001,
+   "line": 2187,
+   "quote": "answer be yes, such belated decision to invoke Section 19 may stand vitiated,",
+   "proposition": "Where the authorities' own inaction caused the limitation bar, a belated resort to section 19 may be vitiated as a colourable exercise of power, though not for want of jurisdiction.",
+   "provisions": [
+    "AA:s.19",
+    "AA:s.122(1)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "Unexplained delay that lets a trial lapse can also taint later administrative action."
+  },
+  {
+   "pid": "F05-P20",
+   "doc_id": "sc-2001-union-of-india-and-ors-2001insc202",
+   "court": "SC",
+   "year": 2001,
+   "line": 2268,
+   "quote": "injunction or order from computing the period of limitation but a similar",
+   "proposition": "Parliament in 1992 added to section 123(2) an exclusion of time during which proceedings were stayed by court order, but no similar exclusion appears in section 122.",
+   "provisions": [
+    "AA:s.122",
+    "AA:s.123(2)"
+   ],
+   "passage_is": "OBITER",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F05-P21",
+   "doc_id": "sc-1996-major-radha-krishan-1996insc437",
+   "court": "SC",
+   "year": 1996,
+   "line": 486,
+   "quote": "the trial had become time barred. When, the trial itself was legally impos-",
+   "proposition": "Once trial by court-martial had become time-barred under section 122 (as it then stood), the authorities could not take administrative action under section 19 read with rule 14 on the same allegations.",
+   "provisions": [
+    "AA:s.122",
+    "AA:s.19",
+    "AR:r.14"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F05-P22",
+   "doc_id": "hc-ph-2025-crwp-5492-2025-phhc010853712025-1-2025-09-12",
+   "court": "HC-Punjab and Haryana",
+   "year": 2025,
+   "line": 1466,
+   "quote": "principle of law that the date of the submission of the Court of Inquiry report",
+   "proposition": "The Division Bench treated it as settled that the date of submission of the court of inquiry report is the date from which section 122 limitation is computed.",
+   "provisions": [
+    "AA:s.122(1)(b)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F05-P23",
+   "doc_id": "hc-delhi-2023-w-p-c-15842-2023-dlhc010509862023-1-2023-12-11",
+   "court": "HC-Delhi",
+   "year": 2023,
+   "line": 228,
+   "quote": "with regard to the trial by Court Martial. It is an admitted case that as",
+   "proposition": "Section 122 prohibits only a time-barred trial by court-martial, so a challenge at the summary-of-evidence stage, before any decision to try, is premature.",
+   "provisions": [
+    "AA:s.122(1)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": "The limitation objection is to be weighed when the competent authority decides whether to try."
+  },
+  {
+   "pid": "F05-P24",
+   "doc_id": "hc-delhi-2023-w-p-c-15842-2023-dlhc010509862023-1-2023-12-11",
+   "court": "HC-Delhi",
+   "year": 2023,
+   "line": 323,
+   "quote": "time-barred, the same would not preclude the respondents from taking",
+   "proposition": "Even if trial by court-martial has become time-barred, appropriate disciplinary action in accordance with law is not precluded.",
+   "provisions": [
+    "AA:s.122(1)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  },
+  {
+   "pid": "F05-P25",
+   "doc_id": "hc-delhi-2026-w-p-c-12024-2026-dlhc010387012026-1-2026-08-19",
+   "court": "HC-Delhi",
+   "year": 2026,
+   "line": 174,
+   "quote": "respondent is reckoned from 28th August, 2023. That being so, it cannot be",
+   "proposition": "At the writ stage the court accepted the authorities' reckoning of knowledge from the charge-sheet date and declined to hold the trial time-barred.",
+   "provisions": [
+    "AA:s.122(1)(b)"
+   ],
+   "passage_is": "HOLDING",
+   "force_and_statute": "Army Act 1950",
+   "commander_relevance": null
+  }
+ ],
+ "treatments": [
+  {
+   "tid": "F05-T01",
+   "from_pid": "F05-P06",
+   "to_pid": "F05-P04",
+   "type": "FOLLOWS",
+   "doc_id": "sc-2010-j-s-sekhon-2010insc492",
+   "line": 650,
+   "quote": "aforesaid conclusion, we are fortified by a recent decision of",
+   "bench_strength_from": 2,
+   "bench_strength_to": 2,
+   "note": "Sekhon adopts V.N. Singh: for offences against the Government, knowledge of the competent authority governs.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Sekhon's own reasoning adopts and quotes V.N. Singh on knowledge of the competent authority.",
+    "lines_read": "sc-2010-j-s-sekhon-2010insc492: 595-690; sc-2010-union-of-india-ors-2010insc201: 965-1085"
+   }
+  },
+  {
+   "tid": "F05-T02",
+   "from_pid": "F05-P09",
+   "to_pid": "F05-P05",
+   "type": "EXPLAINS",
+   "doc_id": "sc-2012-rajvir-singh-2012insc91",
+   "line": 967,
+   "quote": "is the reason for the Tribunal to misinterpret the decision to",
+   "bench_strength_from": 2,
+   "bench_strength_to": 2,
+   "note": "Rajvir Singh explains that in V.N. Singh the date of knowledge and date of direction coincided; the rule is knowledge, not direction.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Rajvir para 21 explains that in V.N. Singh knowledge and direction coincided and the Tribunal misread it.",
+    "lines_read": "sc-2012-rajvir-singh-2012insc91: 750-830, 925-1055; sc-2010-union-of-india-ors-2010insc201: 965-1085"
+   }
+  },
+  {
+   "tid": "F05-T03",
+   "from_pid": "F05-P09",
+   "to_pid": "F05-P07",
+   "type": "EXPLAINS",
+   "doc_id": "sc-2012-rajvir-singh-2012insc91",
+   "line": 797,
+   "quote": "complete misinterpretation of the two decisions of the Court.",
+   "bench_strength_from": 2,
+   "bench_strength_to": 2,
+   "note": "Same explanation applied to J.S. Sekhon; reading either case as fixing the date of direction is a misinterpretation.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Rajvir para 19 calls the Tribunal's reading of both cases a complete misinterpretation; its factual gloss that Sekhon's dates coincided is arguable since Sekhon dated knowledge by report submission.",
+    "lines_read": "sc-2012-rajvir-singh-2012insc91: 750-830; sc-2010-j-s-sekhon-2010insc492: 595-690"
+   }
+  },
+  {
+   "tid": "F05-T05",
+   "from_pid": "F05-P18",
+   "to_pid": "F05-P21",
+   "type": "DISAPPROVES",
+   "doc_id": "sc-2001-union-of-india-and-ors-2001insc202",
+   "line": 2396,
+   "quote": "propositions too broad to be acceptable to the extent it holds that once the",
+   "bench_strength_from": 3,
+   "bench_strength_to": 2,
+   "note": "Three-judge bench rejects Radha Krishan's holding that expiry of limitation bars rule 14 action; headnote's word 'overruled' not relied on.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "A larger bench says Radha Krishan's proposition is too broad to be acceptable to the extent it bars Rule 14(2) action after limitation; it does not use the word overruled.",
+    "lines_read": "sc-2001-union-of-india-and-ors-2001insc202: 2140-2440; sc-1996-major-radha-krishan-1996insc437: 455-515, 600-641"
+   }
+  },
+  {
+   "tid": "F05-T06",
+   "from_pid": "F05-P18",
+   "to_pid": "F05-P21",
+   "type": "LIMITED_TO_FACTS",
+   "doc_id": "sc-2001-union-of-india-and-ors-2001insc202",
+   "line": 2402,
+   "quote": "that case should be treated as confined to the facts and circumstances of that",
+   "bench_strength_from": 3,
+   "bench_strength_to": 2,
+   "note": "Whatever survives of Radha Krishan is confined to its own facts.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "Sandhu states Radha Krishan should be treated as confined to its facts.",
+    "lines_read": "sc-2001-union-of-india-and-ors-2001insc202: 2393-2412"
+   }
+  },
+  {
+   "tid": "F05-T08",
+   "from_pid": "F05-P24",
+   "to_pid": "F05-P14",
+   "type": "FOLLOWS",
+   "doc_id": "hc-delhi-2023-w-p-c-15842-2023-dlhc010509862023-1-2023-12-11",
+   "line": 315,
+   "quote": "Gupta (supra), the Supreme Court has though quashed the Court",
+   "bench_strength_from": 2,
+   "bench_strength_to": 2,
+   "note": "Delhi HC relies on Anil Kumar Gupta's clarification that disciplinary proceedings survive a time-barred GCM.",
+   "ai_examination": {
+    "decision": "HOLDING_LABEL_DOUBTFUL",
+    "explanation": "The Delhi court's ratio is prematurity; the 'even if time-barred' disciplinary-action line is an in-any-event remark that generalises Anil Kumar Gupta, where proceedings were already under a charge-sheet.",
+    "lines_read": "hc-delhi-2023-w-p-c-15842-2023-dlhc010509862023-1-2023-12-11: 215-345; sc-2022-ic-56663x-col-anil-kumar-gupta-2022insc1182: 500-566"
+   },
+   "needs_legal_review": true
+  },
+  {
+   "tid": "F05-T09",
+   "from_pid": "F05-P23",
+   "to_pid": "F05-P13",
+   "type": "DISTINGUISHES",
+   "doc_id": "hc-delhi-2023-w-p-c-15842-2023-dlhc010509862023-1-2023-12-11",
+   "line": 286,
+   "quote": "when a convening order for trial of the appellant therein by Court",
+   "bench_strength_from": 2,
+   "bench_strength_to": 2,
+   "note": "Anil Kumar Gupta distinguished because a convening order had issued there; here the case was still at summary of evidence.",
+   "ai_examination": {
+    "decision": "SUPPORTED",
+    "explanation": "The court's own para 11 distinguishes Anil Kumar Gupta because a convening order had issued there.",
+    "lines_read": "hc-delhi-2023-w-p-c-15842-2023-dlhc010509862023-1-2023-12-11: 215-345; sc-2022-ic-56663x-col-anil-kumar-gupta-2022insc1182: 500-566"
+   }
+  }
+ ],
+ "amendments": [
+  {
+   "provision": "AA:s.122(1)",
+   "change": "Words substituted so that the three-year period runs from the date of the offence or, if unknown, from the earlier knowledge of the person aggrieved or the competent authority of the offence or offender (clauses (a)-(c)). Note: Radha Krishan applied s.122 'as it then stood' (period from date of offence); its holding on the consequence of expiry does not depend on how the period is computed, but it has been disapproved by Sandhu. Commencement date of s.9 not in section file.",
+   "effective": null,
+   "evidence": {
+    "section_file": "act-army-1950/s122.json",
+    "line": null,
+    "quote": "Subs. by Act 37 of 1992, s. 9, for certain words."
+   },
+   "propositions_affected": [
+    "F05-P21"
+   ],
+   "effect": "UNAFFECTED"
+  },
+  {
+   "provision": "AA:s.123(2)",
+   "change": "Period for trial after ceasing to be subject to the Act enlarged (Madan Lal Yadav records six months) to three years, with exclusion of time spent absconding or concealing and of time under a court stay. Note: Madan Lal Yadav line 318 says the amended text was not relevant to it; the escape-from-custody reasoning is now partly covered by the statutory absconding exclusion.",
+   "effective": null,
+   "evidence": {
+    "section_file": "act-army-1950/s123.json",
+    "line": null,
+    "quote": "Subs. by s. 10, ibid., for certain words."
+   },
+   "propositions_affected": [
+    "F05-P15",
+    "F05-P16"
+   ],
+   "effect": "PROPOSITION_RESTS_ON_OLD_TEXT"
+  },
+  {
+   "provision": "AA:s.127",
+   "change": "Section 127 (successive trials by criminal court and court-martial) omitted by Act 37 of 1992, s.11, w.e.f. 6-9-1992. Note: Radha Krishan referred to s.127 as 'since repealed'; Sandhu (lines 1835-1842) relies on the deletion as indicating finality of court-martial verdicts.",
+   "effective": "1992-09-06",
+   "evidence": {
+    "section_file": "act-army-1950/s127.json",
+    "line": null,
+    "quote": "Omitted by the Army (Amendment) Act, 1992 (37 of 1992), s. 11 (w.e.f. 6-9-1992)"
+   },
+   "propositions_affected": [
+    "F05-P21"
+   ],
+   "effect": "UNCLEAR"
+  }
+ ],
+ "missing": [
+  {
+   "name": "Union of India v. Dharam Pal Kukrety (1985) 2 SCC 412 (three-judge bench)",
+   "cited_in": "sc-2001-union-of-india-and-ors-2001insc202",
+   "why_needed": "Sandhu says Radha Krishan should have been placed before a bench in view of this three-judge decision; needed to trace the line on rule 14 after a court-martial."
+  },
+  {
+   "name": "Army Act 1950 section 122 and section 123(2) text before Act 37 of 1992",
+   "cited_in": "sc-1996-major-radha-krishan-1996insc437",
+   "why_needed": "Section files hold only current text; Radha Krishan and Madan Lal Yadav applied the earlier wording."
+  },
+  {
+   "name": "Army (Amendment) Act 1992 (Act 37 of 1992) with its commencement notification for ss.9-10",
+   "cited_in": "sc-2001-union-of-india-and-ors-2001insc202",
+   "why_needed": "Section files give no effective date for the substitutions in ss.122 and 123; needed to apply the right text to older offences."
+  },
+  {
+   "name": "AFT orders under challenge in Rajvir Singh and Anil Kumar Gupta",
+   "cited_in": "sc-2012-rajvir-singh-2012insc91",
+   "why_needed": "No AFT texts are held, so the tribunal's reasoning on the start date cannot be compared."
+  }
+ ],
+ "unresolved": [
+  "Must the section 122 period be satisfied by the convening order (as Rajvir Singh and Anil Kumar Gupta measure it) or by the court's assembly, which Madan Lal Yadav treats as commencement of trial for section 123?",
+  "Where they differ, does the competent authority's knowledge date from submission of the court of inquiry report (P&H 2025, J.S. Sekhon on its facts) or from when the authority actually learns of offence and offender (V.N. Singh, Rajvir Singh)?",
+  "How does Anil Kumar Gupta's earlier-knowledge rule for a natural aggrieved person sit with J.S. Sekhon, which none of the held 2022 or later texts reconciles?",
+  "From what date did the 1992 substitutions in sections 122 and 123 take effect, and do they govern offences committed before that date?",
+  "Is time during which a court has stayed proceedings excluded under section 122, given that Sandhu notes only section 123(2) has an express exclusion?",
+  "Does the Air Force Act 1950 still allow only six months for trial after a person ceases to be subject to it (as quoted by the J&K High Court in 2026), unlike Army Act section 123(2)?"
+ ],
+ "withdrawn_after_examination": [
+  {
+   "tid": "F05-T04",
+   "type_as_extracted": "APPLIES",
+   "from_pid": "F05-P19",
+   "to_pid": "F05-P16",
+   "to_case": null,
+   "doc_id": "sc-2001-union-of-india-and-ors-2001insc202",
+   "line": 2253,
+   "decision": "NOT_SUPPORTED",
+   "examiner_suggested": null,
+   "explanation": "Sandhu cites Madan Lal Yadav in illustration (v) to estop the delinquent who caused the delay, not against authorities; P19's passage is an illustration (self-described illustrative) and does not cite it."
+  },
+  {
+   "tid": "F05-T07",
+   "type_as_extracted": "EXPLAINS",
+   "from_pid": "F05-P22",
+   "to_pid": "F05-P05",
+   "to_case": null,
+   "doc_id": "hc-ph-2025-crwp-5492-2025-phhc010853712025-1-2025-09-12",
+   "line": 1150,
+   "decision": "WRONG_TYPE",
+   "examiner_suggested": "MISREADS",
+   "explanation": "V.N. Singh fixes 3 Dec 1994 as the GOC-in-C's direction date and rejects the report-submission plea; the P&H reads it as the submission date and takes counsel's submission paras of Rajvir as the Court's holding."
+  }
+ ]
+}

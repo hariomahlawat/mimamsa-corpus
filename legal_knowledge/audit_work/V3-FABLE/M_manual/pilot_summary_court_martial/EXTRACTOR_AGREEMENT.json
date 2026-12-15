@@ -1,0 +1,200 @@
+{
+ "note": "Process measurement only. Agreement between two AI extractors is not evidence of legal correctness.",
+ "stage": "SUMMARY_COURT_MARTIAL",
+ "pairing": "shared evidence item and statement word overlap >= 0.3 (Jaccard), one-to-one",
+ "extractor_A": 136,
+ "extractor_B": 160,
+ "paired": 113,
+ "only_A": 23,
+ "only_B": 47,
+ "share_of_A_also_found_by_B": 0.831,
+ "share_of_B_also_found_by_A": 0.706,
+ "capture_recapture_estimate_of_distinct_statements": 193,
+ "capture_recapture_caveat": "Assumes independent extractors and equal difficulty; both false. Pairing misses reworded duplicates, which inflates the estimate; shared blind spots deflate it. Use as an indication that neither extraction is complete, not as a count.",
+ "within_pairs_agreement": {
+  "kind": 0.77,
+  "modality": 0.965,
+  "modality_basis": 0.982,
+  "verdict": 0.823
+ },
+ "provisions_cited": {
+  "A": 44,
+  "B": 44,
+  "both": 42,
+  "only_A": [
+   "s.3",
+   "s.71"
+  ],
+  "only_B": [
+   "s.160",
+   "s.164"
+  ]
+ },
+ "judgments_cited": {
+  "A": 12,
+  "B": 14,
+  "both": 10,
+  "only_A": [
+   "sc-1987-ranjit-thakur-1987insc285",
+   "sc-2009-union-of-india-ors-2009insc1139"
+  ],
+  "only_B": [
+   "hc-allahabad-2025-wria-12446-2024-uphc020867392024-1-2025-01-02",
+   "hc-jkl-2026-wp-c-810-2025-jkhc020017822025-1-2026-03-11",
+   "sc-1988-ranjit-thakur-1987insc285",
+   "sc-1990-s-n-mukherjee-1990insc257"
+  ]
+ },
+ "merged_candidates": 168,
+ "merged_from_two_extractors": 103,
+ "merged_with_open_disagreement": 20,
+ "held_back_failed_deterministic_checks": [
+  {
+   "origin": [
+    "A-24",
+    "B-21"
+   ],
+   "checks_failed": [
+    "D:NO_OBLIGATION_WORD_IN_QUOTES"
+   ]
+  },
+  {
+   "origin": [
+    "A-49",
+    "B-55"
+   ],
+   "checks_failed": [
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE",
+    "D:BASIS_EVIDENCE_MISSING",
+    "D:NO_OBLIGATION_WORD_IN_QUOTES",
+    "Q:AR"
+   ]
+  },
+  {
+   "origin": [
+    "A-54",
+    "B-62"
+   ],
+   "checks_failed": [
+    "M:mml:ar:r111:n5"
+   ]
+  },
+  {
+   "origin": [
+    "A-56",
+    "B-64"
+   ],
+   "checks_failed": [
+    "M:mml:ar:r111:n3"
+   ]
+  },
+  {
+   "origin": [
+    "A-57",
+    "B-65"
+   ],
+   "checks_failed": [
+    "D:MANUAL_ANCHOR_MISSING",
+    "M:mml:ar:r111:n4"
+   ]
+  },
+  {
+   "origin": [
+    "A-63",
+    "B-72"
+   ],
+   "checks_failed": [
+    "M:mml:ar:r111:n5"
+   ]
+  },
+  {
+   "origin": [
+    "A-64",
+    "B-75"
+   ],
+   "checks_failed": [
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE",
+    "D:BASIS_EVIDENCE_MISSING",
+    "D:NO_OBLIGATION_WORD_IN_QUOTES",
+    "Q:AR"
+   ]
+  },
+  {
+   "origin": [
+    "A-65",
+    "B-76"
+   ],
+   "checks_failed": [
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE",
+    "D:BASIS_EVIDENCE_MISSING",
+    "D:NO_OBLIGATION_WORD_IN_QUOTES",
+    "Q:AR"
+   ]
+  },
+  {
+   "origin": [
+    "A-67"
+   ],
+   "checks_failed": [
+    "Q:AR"
+   ]
+  },
+  {
+   "origin": [
+    "A-69",
+    "B-80"
+   ],
+   "checks_failed": [
+    "M:mml:ar:r111:n5",
+    "W:MANUAL_WORDING_RUN_OF_9_WORDS"
+   ]
+  },
+  {
+   "origin": [
+    "A-80",
+    "B-95"
+   ],
+   "checks_failed": [
+    "M:mml:ar:r118:n6"
+   ]
+  },
+  {
+   "origin": [
+    "A-108"
+   ],
+   "checks_failed": [
+    "M:mml:ar:r111:n3"
+   ]
+  },
+  {
+   "origin": [
+    "B-73"
+   ],
+   "checks_failed": [
+    "Q:AR",
+    "D:BASIS_EVIDENCE_MISSING",
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE",
+    "D:NO_OBLIGATION_WORD_IN_QUOTES"
+   ]
+  },
+  {
+   "origin": [
+    "B-74"
+   ],
+   "checks_failed": [
+    "Q:AR",
+    "D:BASIS_EVIDENCE_MISSING",
+    "D:BASIS_EVIDENCE_HAS_FAILED_QUOTE",
+    "D:NO_OBLIGATION_WORD_IN_QUOTES"
+   ]
+  },
+  {
+   "origin": [
+    "B-78"
+   ],
+   "checks_failed": [
+    "Q:AR"
+   ]
+  }
+ ]
+}

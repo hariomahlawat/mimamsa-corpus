@@ -1,0 +1,545 @@
+{
+ "glossary_id": "mimamsa-military-search-glossary",
+ "proposed_addition_to_version": "1",
+ "state": "proposal; research aid for search only: adds search terms to a query. It states no law and is not legally reviewed.",
+ "matching": "same as v1: an entry fires when every word of its key occurs in the query",
+ "entries": [
+  {
+   "id": "S001",
+   "key": "leave air force civil job",
+   "terms": [
+    "discharge",
+    "no objection certificate",
+    "civil employment",
+    "civil post"
+   ],
+   "judgments_containing_term": {
+    "discharge": 2270,
+    "no objection certificate": 59,
+    "civil employment": 47,
+    "civil post": 66
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "S002",
+   "key": "join civil service",
+   "terms": [
+    "no objection certificate",
+    "discharge",
+    "civil employment"
+   ],
+   "judgments_containing_term": {
+    "no objection certificate": 59,
+    "discharge": 2270,
+    "civil employment": 47
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "S003",
+   "key": "noc",
+   "terms": [
+    "no objection certificate",
+    "discharge",
+    "civil employment"
+   ],
+   "judgments_containing_term": {
+    "no objection certificate": 59,
+    "discharge": 2270,
+    "civil employment": 47
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "S004",
+   "key": "pension short service",
+   "terms": [
+    "pro rata pension",
+    "qualifying service",
+    "condonation of shortfall"
+   ],
+   "judgments_containing_term": {
+    "pro rata pension": 38,
+    "qualifying service": 360,
+    "condonation of shortfall": 63
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "S005",
+   "key": "shortfall service",
+   "terms": [
+    "condonation of shortfall",
+    "qualifying service",
+    "service pension"
+   ],
+   "judgments_containing_term": {
+    "condonation of shortfall": 63,
+    "qualifying service": 360,
+    "service pension": 560
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "S006",
+   "key": "second pension",
+   "terms": [
+    "second service pension",
+    "defence security corps",
+    "condonation of shortfall"
+   ],
+   "judgments_containing_term": {
+    "second service pension": 96,
+    "defence security corps": 190,
+    "condonation of shortfall": 63
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "S007",
+   "key": "compassionate posting",
+   "terms": [
+    "compassionate grounds",
+    "posting",
+    "last leg posting"
+   ],
+   "judgments_containing_term": {
+    "compassionate grounds": 93,
+    "posting": 699,
+    "last leg posting": 12
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "S008",
+   "key": "spouse posting",
+   "terms": [
+    "co-location",
+    "spouse",
+    "posting"
+   ],
+   "judgments_containing_term": {
+    "co-location": 5,
+    "spouse": 142,
+    "posting": 699
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "S009",
+   "key": "leave early",
+   "terms": [
+    "premature retirement",
+    "premature release",
+    "discharge on compassionate grounds"
+   ],
+   "judgments_containing_term": {
+    "premature retirement": 113,
+    "premature release": 18,
+    "discharge on compassionate grounds": 10
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "S010",
+   "key": "quit army",
+   "terms": [
+    "premature retirement",
+    "resignation of commission",
+    "discharge at own request"
+   ],
+   "judgments_containing_term": {
+    "premature retirement": 113,
+    "resignation of commission": 1,
+    "discharge at own request": 46
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "S011",
+   "key": "resign commission",
+   "terms": [
+    "resignation of commission",
+    "premature retirement"
+   ],
+   "judgments_containing_term": {
+    "resignation of commission": 1,
+    "premature retirement": 113
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "S012",
+   "key": "passed over",
+   "terms": [
+    "supersession",
+    "selection board",
+    "non-empanelment",
+    "confidential report"
+   ],
+   "judgments_containing_term": {
+    "supersession": 109,
+    "selection board": 125,
+    "non-empanelment": 18,
+    "confidential report": 72
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "S013",
+   "key": "not promoted",
+   "terms": [
+    "selection board",
+    "non-empanelment",
+    "supersession",
+    "confidential report"
+   ],
+   "judgments_containing_term": {
+    "selection board": 125,
+    "non-empanelment": 18,
+    "supersession": 109,
+    "confidential report": 72
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "S014",
+   "key": "bad report",
+   "terms": [
+    "confidential report",
+    "adverse remarks",
+    "statutory complaint"
+   ],
+   "judgments_containing_term": {
+    "confidential report": 72,
+    "adverse remarks": 29,
+    "statutory complaint": 122
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "S015",
+   "key": "complaint superior",
+   "terms": [
+    "statutory complaint",
+    "non-statutory complaint",
+    "redressal of grievance"
+   ],
+   "judgments_containing_term": {
+    "statutory complaint": 122,
+    "non-statutory complaint": 12,
+    "redressal of grievance": 28
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "S016",
+   "key": "medical unfit recruitment",
+   "terms": [
+    "review medical board",
+    "medically unfit",
+    "candidature",
+    "appeal medical board"
+   ],
+   "judgments_containing_term": {
+    "review medical board": 356,
+    "medically unfit": 57,
+    "candidature": 71,
+    "appeal medical board": 26
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "S017",
+   "key": "boarded out",
+   "terms": [
+    "invalided out",
+    "invaliding medical board",
+    "release medical board",
+    "disability pension"
+   ],
+   "judgments_containing_term": {
+    "invalided out": 611,
+    "invaliding medical board": 418,
+    "release medical board": 949,
+    "disability pension": 2010
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "S018",
+   "key": "disability percentage",
+   "terms": [
+    "rounding off",
+    "disability element",
+    "broad banding"
+   ],
+   "judgments_containing_term": {
+    "rounding off": 574,
+    "disability element": 1253,
+    "broad banding": 71
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "S019",
+   "key": "disease after joining",
+   "terms": [
+    "attributable to",
+    "aggravated by",
+    "military service",
+    "entitlement rules"
+   ],
+   "judgments_containing_term": {
+    "attributable to": 1610,
+    "aggravated by": 1502,
+    "military service": 1578,
+    "entitlement rules": 696
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "S020",
+   "key": "widow pension",
+   "terms": [
+    "family pension",
+    "special family pension",
+    "liberalised family pension"
+   ],
+   "judgments_containing_term": {
+    "family pension": 535,
+    "special family pension": 329,
+    "liberalised family pension": 52
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "S021",
+   "key": "un mission",
+   "terms": [
+    "united nations",
+    "mission",
+    "selection",
+    "contingent"
+   ],
+   "judgments_containing_term": {
+    "united nations": 50,
+    "mission": 2478,
+    "selection": 467,
+    "contingent": 311
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "S022",
+   "key": "women officers",
+   "terms": [
+    "permanent commission",
+    "short service commission",
+    "women officers"
+   ],
+   "judgments_containing_term": {
+    "permanent commission": 157,
+    "short service commission": 100,
+    "women officers": 34
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "S023",
+   "key": "hospital bill",
+   "terms": [
+    "ex-servicemen contributory health scheme",
+    "reimbursement",
+    "medical expenses"
+   ],
+   "judgments_containing_term": {
+    "ex-servicemen contributory health scheme": 14,
+    "reimbursement": 56,
+    "medical expenses": 13
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "S024",
+   "key": "high court against tribunal",
+   "terms": [
+    "armed forces tribunal",
+    "writ petition",
+    "judicial review",
+    "alternative remedy",
+    "section 30"
+   ],
+   "judgments_containing_term": {
+    "armed forces tribunal": 3601,
+    "writ petition": 3313,
+    "judicial review": 659,
+    "alternative remedy": 86,
+    "section 30": 142
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "S025",
+   "key": "delay filing tribunal",
+   "terms": [
+    "condonation of delay",
+    "limitation",
+    "section 22",
+    "continuing wrong"
+   ],
+   "judgments_containing_term": {
+    "condonation of delay": 133,
+    "limitation": 760,
+    "section 22": 106,
+    "continuing wrong": 56
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "S026",
+   "key": "show cause dismissal",
+   "terms": [
+    "show cause notice",
+    "administrative action",
+    "dismissal",
+    "section 19",
+    "rule 14"
+   ],
+   "judgments_containing_term": {
+    "show cause notice": 263,
+    "administrative action": 175,
+    "dismissal": 875,
+    "section 19": 124,
+    "rule 14": 463
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  },
+  {
+   "id": "S027",
+   "key": "fake certificate",
+   "terms": [
+    "fraudulent enrolment",
+    "false answer",
+    "relationship certificate",
+    "section 44"
+   ],
+   "judgments_containing_term": {
+    "fraudulent enrolment": 20,
+    "false answer": 6,
+    "relationship certificate": 3,
+    "section 44": 13
+   },
+   "provenance": {
+    "author": "V3-FABLE research agent",
+    "basis": "subjects found in the item review of High Court service-matter orders; each term kept only if it occurs in corpus judgment text (count given). States no law; not legally reviewed.",
+    "date": "2026-12-15"
+   }
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+{
+ "note": "Process measurement only. Agreement between two AI extractors is not evidence of legal correctness.",
+ "stage": "Evidence and procedural safeguards at trial",
+ "pairing": "shared evidence item and statement word overlap >= 0.3 (Jaccard), one-to-one",
+ "extractor_A": 258,
+ "extractor_B": 299,
+ "paired": 187,
+ "only_A": 71,
+ "only_B": 112,
+ "share_of_A_also_found_by_B": 0.725,
+ "share_of_B_also_found_by_A": 0.625,
+ "capture_recapture_estimate_of_distinct_statements": 413,
+ "capture_recapture_caveat": "Assumes independent extractors and equal difficulty; both false. Pairing misses reworded duplicates, which inflates the estimate; shared blind spots deflate it. Use as an indication that neither extraction is complete, not as a count.",
+ "within_pairs_agreement": {
+  "kind": 0.583,
+  "modality": 0.711,
+  "modality_basis": 0.877,
+  "verdict": 0.754
+ },
+ "provisions_cited": {
+  "A": 112,
+  "B": 82,
+  "both": 80,
+  "only_A": [
+   "r.101",
+   "r.102",
+   "r.105",
+   "r.123",
+   "r.129",
+   "r.150",
+   "r.198",
+   "r.23",
+   "r.36",
+   "r.39",
+   "r.44",
+   "r.45",
+   "r.47",
+   "r.56",
+   "r.58",
+   "r.64",
+   "r.77",
+   "s.104",
+   "s.126",
+   "s.146",
+   "s.16",
+   "s.167",
+   "s.169",
+   "s.19",
+   "s.244",
+   "s.285",
+   "s.315",
+   "s.319",
+   "s.353",
+   "s.50",
+   "s.6",
+   "s.8"
+  ],
+  "only_B": [
+   "s.103",
+   "s.53"
+  ]
+ },
+ "judgments_cited": {
+  "A": 14,
+  "B": 12,
+  "both": 8,
+  "only_A": [
+   "hc-jkl-2014-lpaow-137-2001-jkhc020002482001-1-2014-04-09",
+   "sc-1996-major-r-s-budhwar-1996insc648",
+   "sc-2003-union-of-india-and-ors-2003insc274",
+   "sc-2013-union-of-india-and-others-2013insc705",
+   "sc-2015-om-prakash-2015insc491",
+   "sc-2018-jaswant-singh-2018insc1182"
+  ],
+  "only_B": [
+   "hc-ph-2012-crwp-245-2010-phhc010607232010-1-2012-11-19",
+   "sc-2003-union-of-india-and-ors-2003insc254",
+   "sc-2004-union-of-india-and-ors-2004insc205",
+   "sc-2012-chandra-kumar-chopra-2012insc231"
+  ]
+ },
+ "merged_candidates": 357,
+ "merged_from_two_extractors": 183,
+ "merged_with_open_disagreement": 81,
+ "held_back_failed_deterministic_checks": [
+  {
+   "origin": [
+    "A-025",
+    "B-054"
+   ],
+   "checks_failed": [
+    "W:MANUAL_WORDING_RUN_OF_9_WORDS"
+   ]
+  },
+  {
+   "origin": [
+    "A-026",
+    "B-055"
+   ],
+   "checks_failed": [
+    "W:MANUAL_WORDING_RUN_OF_9_WORDS"
+   ]
+  },
+  {
+   "origin": [
+    "A-058",
+    "B-273"
+   ],
+   "checks_failed": [
+    "D:NO_PROHIBITION_WORD_IN_QUOTES"
+   ]
+  },
+  {
+   "origin": [
+    "A-080"
+   ],
+   "checks_failed": [
+    "D:NO_PROHIBITION_WORD_IN_QUOTES"
+   ]
+  },
+  {
+   "origin": [
+    "A-108"
+   ],
+   "checks_failed": [
+    "D:VERDICT_MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE_INCONSISTENT_WITH_BASIS_RULE"
+   ]
+  },
+  {
+   "origin": [
+    "A-202",
+    "B-179"
+   ],
+   "checks_failed": [
+    "W:MANUAL_WORDING_RUN_OF_9_WORDS"
+   ]
+  },
+  {
+   "origin": [
+    "B-065"
+   ],
+   "checks_failed": [
+    "M:mml:aa:s135:n3"
+   ]
+  },
+  {
+   "origin": [
+    "B-136"
+   ],
+   "checks_failed": [
+    "W:MANUAL_WORDING_RUN_OF_9_WORDS"
+   ]
+  },
+  {
+   "origin": [
+    "B-142"
+   ],
+   "checks_failed": [
+    "M:mml:aa:s142:n1",
+    "D:MANUAL_ANCHOR_MISSING"
+   ]
+  },
+  {
+   "origin": [
+    "B-187"
+   ],
+   "checks_failed": [
+    "M:mml:ar:r34:n3"
+   ]
+  },
+  {
+   "origin": [
+    "B-201"
+   ],
+   "checks_failed": [
+    "D:VERDICT_SOURCES_DIFFER_ON_INSTRUMENT_INCONSISTENT_WITH_BASIS_JUDGMENT"
+   ]
+  },
+  {
+   "origin": [
+    "B-202"
+   ],
+   "checks_failed": [
+    "D:MANUAL_ANCHOR_MISSING"
+   ]
+  },
+  {
+   "origin": [
+    "B-298"
+   ],
+   "checks_failed": [
+    "D:VERDICT_MANUAL_INTERPRETATION_STATUTE_SILENT_INCONSISTENT_WITH_BASIS_STATUTE"
+   ]
+  }
+ ]
+}

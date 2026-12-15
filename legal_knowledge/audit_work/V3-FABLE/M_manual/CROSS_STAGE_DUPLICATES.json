@@ -1,0 +1,6010 @@
+{
+ "note": "Program output. A duplicate or conflict signal is a prompt for a reader, not a finding. Statements are in the private store.",
+ "summary": {
+  "candidates_examined": 1684,
+  "pairs_examined": 9114,
+  "duplicate_pairs": 113,
+  "near_pairs": 179,
+  "duplicate_groups": 79,
+  "candidates_in_duplicate_groups": 179,
+  "pairs_with_a_conflict_signal": 101,
+  "signals": {
+   "NEGATION_MISMATCH": 56,
+   "MODALITY_CONFLICT": 34,
+   "BASIS_DIFFERS": 35,
+   "VERDICT_CONFLICT": 20,
+   "TIME_LIMIT_DIFFERS": 3
+  }
+ },
+ "groups": [
+  [
+   "AC-01",
+   "CO-009",
+   "SP-094"
+  ],
+  [
+   "AC-053",
+   "CO-122"
+  ],
+  [
+   "AC-054",
+   "CO-066"
+  ],
+  [
+   "AC-055",
+   "CI-097"
+  ],
+  [
+   "AC-059",
+   "CO-006",
+   "LJ-015"
+  ],
+  [
+   "AC-060",
+   "AD-142"
+  ],
+  [
+   "AC-08",
+   "HC-001"
+  ],
+  [
+   "AC-10",
+   "HC-088"
+  ],
+  [
+   "AC-12",
+   "HC-002"
+  ],
+  [
+   "AC-16",
+   "SP-088"
+  ],
+  [
+   "AC-19",
+   "SP-089"
+  ],
+  [
+   "AC-20",
+   "AC-21",
+   "AC-25"
+  ],
+  [
+   "AC-26",
+   "SP-093"
+  ],
+  [
+   "AC-29",
+   "HC-089"
+  ],
+  [
+   "AC-40",
+   "CO-064"
+  ],
+  [
+   "AC-41",
+   "CO-121"
+  ],
+  [
+   "AC-42",
+   "CO-123"
+  ],
+  [
+   "AD-031",
+   "AD-153"
+  ],
+  [
+   "AD-062",
+   "LJ-010"
+  ],
+  [
+   "AD-086",
+   "AD-089"
+  ],
+  [
+   "AD-143",
+   "PT-202"
+  ],
+  [
+   "AD-158",
+   "AD-159"
+  ],
+  [
+   "AD-177",
+   "AD-179"
+  ],
+  [
+   "AD-178",
+   "AD-180"
+  ],
+  [
+   "CI-015",
+   "EV-103"
+  ],
+  [
+   "CI-047",
+   "EV-058",
+   "SP-220"
+  ],
+  [
+   "CI-052",
+   "HC-008",
+   "SP-028"
+  ],
+  [
+   "CI-055",
+   "HC-003",
+   "SP-026"
+  ],
+  [
+   "CI-057",
+   "SP-029"
+  ],
+  [
+   "CI-059",
+   "HC-015",
+   "HC-017"
+  ],
+  [
+   "CI-060",
+   "SP-033"
+  ],
+  [
+   "CI-063",
+   "HC-040",
+   "SP-036"
+  ],
+  [
+   "CI-094",
+   "SP-101"
+  ],
+  [
+   "CI-103",
+   "EV-173"
+  ],
+  [
+   "CO-005",
+   "LJ-013",
+   "SP-095"
+  ],
+  [
+   "CO-010",
+   "LJ-021"
+  ],
+  [
+   "CO-020",
+   "HC-031",
+   "LJ-036",
+   "SC-020",
+   "SP-035"
+  ],
+  [
+   "CO-030",
+   "LJ-031"
+  ],
+  [
+   "CO-032",
+   "CO-033",
+   "LJ-133"
+  ],
+  [
+   "CO-038",
+   "LJ-192"
+  ],
+  [
+   "CO-063",
+   "HC-115",
+   "LJ-045",
+   "SP-044"
+  ],
+  [
+   "CO-072",
+   "LJ-197"
+  ],
+  [
+   "CO-119",
+   "LJ-193"
+  ],
+  [
+   "CO-124",
+   "SP-190"
+  ],
+  [
+   "EV-098",
+   "HC-012",
+   "SP-037"
+  ],
+  [
+   "EV-148",
+   "SC-075"
+  ],
+  [
+   "EV-168",
+   "EV-169",
+   "LJ-032",
+   "SP-191"
+  ],
+  [
+   "EV-199",
+   "SC-177"
+  ],
+  [
+   "EV-245",
+   "SC-178"
+  ],
+  [
+   "HC-004",
+   "HC-005"
+  ],
+  [
+   "HC-021",
+   "SP-156"
+  ],
+  [
+   "HC-023",
+   "HC-030"
+  ],
+  [
+   "HC-026",
+   "SP-004"
+  ],
+  [
+   "HC-116",
+   "SC-175"
+  ],
+  [
+   "LJ-029",
+   "SC-001"
+  ],
+  [
+   "LJ-035",
+   "SC-018"
+  ],
+  [
+   "LJ-064",
+   "LJ-065"
+  ],
+  [
+   "LJ-097",
+   "SP-193"
+  ],
+  [
+   "LJ-119",
+   "SC-057"
+  ],
+  [
+   "LJ-128",
+   "PT-163"
+  ],
+  [
+   "LJ-136",
+   "LJ-159",
+   "SC-015"
+  ],
+  [
+   "LJ-167",
+   "SC-025"
+  ],
+  [
+   "LJ-198",
+   "PT-192"
+  ],
+  [
+   "LJ-204",
+   "SP-065"
+  ],
+  [
+   "PT-047",
+   "SC-159"
+  ],
+  [
+   "PT-079",
+   "SC-096"
+  ],
+  [
+   "PT-086",
+   "PT-222",
+   "SC-103",
+   "SC-105"
+  ],
+  [
+   "PT-088",
+   "SC-104"
+  ],
+  [
+   "PT-089",
+   "SC-110"
+  ],
+  [
+   "PT-091",
+   "SC-112"
+  ],
+  [
+   "PT-092",
+   "SC-113"
+  ],
+  [
+   "PT-098",
+   "SC-182"
+  ],
+  [
+   "PT-102",
+   "SC-094"
+  ],
+  [
+   "PT-111",
+   "SC-180"
+  ],
+  [
+   "PT-113",
+   "SC-181"
+  ],
+  [
+   "PT-130",
+   "SC-124"
+  ],
+  [
+   "PT-139",
+   "PT-142"
+  ],
+  [
+   "PT-283",
+   "SC-109"
+  ],
+  [
+   "SP-053",
+   "SP-158"
+  ]
+ ],
+ "pairs": [
+  {
+   "a": "AC-01",
+   "b": "CO-009",
+   "class": "DUPLICATE",
+   "jaccard": 1.0,
+   "shared_evidence": [],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "AC-055",
+   "b": "CI-097",
+   "class": "DUPLICATE",
+   "jaccard": 1.0,
+   "shared_evidence": [
+    "AA:s.107(2)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "CO-063",
+   "b": "SP-044",
+   "class": "DUPLICATE",
+   "jaccard": 0.95,
+   "shared_evidence": [
+    "AA:s.121"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "EXEMPTS",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "CI-052",
+   "b": "SP-028",
+   "class": "DUPLICATE",
+   "jaccard": 0.93,
+   "shared_evidence": [
+    "AR:r.22(1)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "LAW_LATER_THAN_MANUAL"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "PT-111",
+   "b": "SC-180",
+   "class": "DUPLICATE",
+   "jaccard": 0.91,
+   "shared_evidence": [
+    "AA:s.163(4)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "LAW_LATER_THAN_MANUAL",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "CONSEQUENCE",
+    "CONSEQUENCE"
+   ]
+  },
+  {
+   "a": "CO-063",
+   "b": "HC-115",
+   "class": "DUPLICATE",
+   "jaccard": 0.9,
+   "shared_evidence": [
+    "AA:s.121"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "EXEMPTS",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "CI-015",
+   "b": "EV-103",
+   "class": "DUPLICATE",
+   "jaccard": 0.9,
+   "shared_evidence": [
+    "AA:s.135(4)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "HC-115",
+   "b": "LJ-045",
+   "class": "DUPLICATE",
+   "jaccard": 0.9,
+   "shared_evidence": [
+    "AA:s.121",
+    "mml:aa:s121:n6"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "AC-054",
+   "b": "CO-066",
+   "class": "DUPLICATE",
+   "jaccard": 0.88,
+   "shared_evidence": [
+    "AA:s.105(2)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "HC-115",
+   "b": "SP-044",
+   "class": "DUPLICATE",
+   "jaccard": 0.86,
+   "shared_evidence": [
+    "AA:s.121"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "AD-031",
+   "b": "AD-153",
+   "class": "DUPLICATE",
+   "jaccard": 0.83,
+   "shared_evidence": [],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "AD-086",
+   "b": "AD-089",
+   "class": "DUPLICATE",
+   "jaccard": 0.83,
+   "shared_evidence": [
+    "AR:r.13(3)",
+    "mml:ar:r13:n2"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "AC-41",
+   "b": "CO-121",
+   "class": "DUPLICATE",
+   "jaccard": 0.82,
+   "shared_evidence": [
+    "AA:s.105(1)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "PT-089",
+   "b": "SC-110",
+   "class": "DUPLICATE",
+   "jaccard": 0.82,
+   "shared_evidence": [
+    "AA:s.162",
+    "J:sc-2015-union-of-india-anr-2015insc2",
+    "mml:aa:s162:n4"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "CO-063",
+   "b": "LJ-045",
+   "class": "DUPLICATE",
+   "jaccard": 0.81,
+   "shared_evidence": [
+    "AA:s.121"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "EXEMPTS",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "CI-047",
+   "b": "EV-058",
+   "class": "DUPLICATE",
+   "jaccard": 0.79,
+   "shared_evidence": [
+    "AR:r.182",
+    "J:sc-1997-the-general-court-martial-and-1997insc816",
+    "mml:ar:r182:n1"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "AD-143",
+   "b": "PT-202",
+   "class": "DUPLICATE",
+   "jaccard": 0.78,
+   "shared_evidence": [
+    "AFTA:s.3(o)"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "LAW_LATER_THAN_MANUAL",
+    "LAW_LATER_THAN_MANUAL"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "LJ-045",
+   "b": "SP-044",
+   "class": "DUPLICATE",
+   "jaccard": 0.77,
+   "shared_evidence": [
+    "AA:s.121"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "AC-08",
+   "b": "HC-001",
+   "class": "DUPLICATE",
+   "jaccard": 0.76,
+   "shared_evidence": [
+    "AA:s.102(1)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "EV-199",
+   "b": "SC-177",
+   "class": "DUPLICATE",
+   "jaccard": 0.76,
+   "shared_evidence": [
+    "AR:r.34(4)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "LJ-036",
+   "b": "SC-020",
+   "class": "DUPLICATE",
+   "jaccard": 0.76,
+   "shared_evidence": [
+    "AA:s.120(2)",
+    "J:sc-2016-union-of-india-ors-2016insc495",
+    "mml:aa:s120:n2"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "AD-178",
+   "b": "AD-180",
+   "class": "DUPLICATE",
+   "jaccard": 0.75,
+   "shared_evidence": [],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "LJ-128",
+   "b": "PT-163",
+   "class": "DUPLICATE",
+   "jaccard": 0.75,
+   "shared_evidence": [
+    "AA:s.190(1)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "CONSEQUENCE",
+    "CONSEQUENCE"
+   ]
+  },
+  {
+   "a": "CO-020",
+   "b": "SC-020",
+   "class": "DUPLICATE",
+   "jaccard": 0.74,
+   "shared_evidence": [
+    "AA:s.120(2)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "LJ-064",
+   "b": "LJ-065",
+   "class": "DUPLICATE",
+   "jaccard": 0.74,
+   "shared_evidence": [
+    "mml:aa:s122:n1"
+   ],
+   "signals": [],
+   "verdicts": [
+    "LAW_LATER_THAN_MANUAL",
+    "LAW_LATER_THAN_MANUAL"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "CI-063",
+   "b": "SP-036",
+   "class": "DUPLICATE",
+   "jaccard": 0.72,
+   "shared_evidence": [
+    "AR:r.22(4)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "HC-015",
+   "b": "HC-017",
+   "class": "DUPLICATE",
+   "jaccard": 0.72,
+   "shared_evidence": [
+    "AR:r.22(2)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MAY",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "HC-116",
+   "b": "SC-175",
+   "class": "DUPLICATE",
+   "jaccard": 0.72,
+   "shared_evidence": [
+    "AR:r.130",
+    "mml:ar:r130:n1"
+   ],
+   "signals": [],
+   "verdicts": [
+    "FOLLOWS_FROM_RULE_TEXT",
+    "FOLLOWS_FROM_RULE_TEXT"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "EV-168",
+   "b": "EV-169",
+   "class": "DUPLICATE",
+   "jaccard": 0.71,
+   "shared_evidence": [],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "LJ-029",
+   "b": "SC-001",
+   "class": "DUPLICATE",
+   "jaccard": 0.71,
+   "shared_evidence": [
+    "AA:s.116(1)",
+    "mml:aa:s116:n1"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "HC-040",
+   "b": "SP-036",
+   "class": "DUPLICATE",
+   "jaccard": 0.7,
+   "shared_evidence": [
+    "AR:r.22(4)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "PT-086",
+   "b": "SC-105",
+   "class": "DUPLICATE",
+   "jaccard": 0.7,
+   "shared_evidence": [
+    "AA:s.161(2)",
+    "AR:r.132",
+    "mml:aa:s161:n2"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "PT-092",
+   "b": "SC-113",
+   "class": "DUPLICATE",
+   "jaccard": 0.7,
+   "shared_evidence": [
+    "AA:s.162",
+    "J:sc-2015-union-of-india-anr-2015insc2",
+    "mml:aa:s162:n4",
+    "mml:ar:r133:n1"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "CO-119",
+   "b": "LJ-193",
+   "class": "DUPLICATE",
+   "jaccard": 0.69,
+   "shared_evidence": [
+    "AA:s.126(1)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "CI-060",
+   "b": "SP-033",
+   "class": "DUPLICATE",
+   "jaccard": 0.69,
+   "shared_evidence": [
+    "AR:r.22(3)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "AD-158",
+   "b": "AD-159",
+   "class": "DUPLICATE",
+   "jaccard": 0.68,
+   "shared_evidence": [
+    "AR:r.15A(2)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MAY"
+   ]
+  },
+  {
+   "a": "AC-053",
+   "b": "CO-122",
+   "class": "DUPLICATE",
+   "jaccard": 0.68,
+   "shared_evidence": [
+    "AA:s.105(1)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "CO-020",
+   "b": "LJ-036",
+   "class": "DUPLICATE",
+   "jaccard": 0.68,
+   "shared_evidence": [
+    "AA:s.120(2)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "EV-245",
+   "b": "SC-178",
+   "class": "DUPLICATE",
+   "jaccard": 0.68,
+   "shared_evidence": [
+    "AR:r.149",
+    "mml:ar:r149:n1"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MAY",
+    "CONSEQUENCE"
+   ]
+  },
+  {
+   "a": "AD-177",
+   "b": "AD-179",
+   "class": "DUPLICATE",
+   "jaccard": 0.67,
+   "shared_evidence": [],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "CO-033",
+   "b": "LJ-133",
+   "class": "DUPLICATE",
+   "jaccard": 0.67,
+   "shared_evidence": [
+    "AA:s.70(c)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "EXEMPTS",
+    "EXEMPTS"
+   ]
+  },
+  {
+   "a": "CI-094",
+   "b": "SP-101",
+   "class": "DUPLICATE",
+   "jaccard": 0.67,
+   "shared_evidence": [
+    "AA:s.89(1)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "HC-008",
+   "b": "SP-028",
+   "class": "DUPLICATE",
+   "jaccard": 0.67,
+   "shared_evidence": [
+    "AR:r.22(1)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "LAW_LATER_THAN_MANUAL"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "LJ-097",
+   "b": "SP-193",
+   "class": "DUPLICATE",
+   "jaccard": 0.67,
+   "shared_evidence": [
+    "AA:s.123(4)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "DEFINES",
+    "CONSEQUENCE"
+   ]
+  },
+  {
+   "a": "LJ-204",
+   "b": "SP-065",
+   "class": "DUPLICATE",
+   "jaccard": 0.67,
+   "shared_evidence": [
+    "AA:s.3(xxiv)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "FOLLOWS_FROM_STATUTE_TEXT"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "AD-062",
+   "b": "LJ-010",
+   "class": "DUPLICATE",
+   "jaccard": 0.65,
+   "shared_evidence": [
+    "AA:s.2(2)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "AC-42",
+   "b": "CO-123",
+   "class": "DUPLICATE",
+   "jaccard": 0.65,
+   "shared_evidence": [
+    "AA:s.105(2)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "SC-020",
+   "b": "SP-035",
+   "class": "DUPLICATE",
+   "jaccard": 0.65,
+   "shared_evidence": [
+    "AA:s.120(2)",
+    "J:sc-2016-union-of-india-ors-2016insc495"
+   ],
+   "signals": [
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "LJ-036",
+   "b": "SP-035",
+   "class": "DUPLICATE",
+   "jaccard": 0.64,
+   "shared_evidence": [
+    "AA:s.120(2)",
+    "J:sc-2016-union-of-india-ors-2016insc495"
+   ],
+   "signals": [
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "PT-086",
+   "b": "SC-103",
+   "class": "DUPLICATE",
+   "jaccard": 0.64,
+   "shared_evidence": [
+    "AA:s.161(2)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "EXEMPTS"
+   ]
+  },
+  {
+   "a": "CI-052",
+   "b": "HC-008",
+   "class": "DUPLICATE",
+   "jaccard": 0.63,
+   "shared_evidence": [
+    "AR:r.22(1)",
+    "J:hc-delhi-2015-w-p-c-350-2010-dlhc010077432010-1-2015-09-14",
+    "J:hc-jkl-2020-lpasw-106-2008-jkhc020026312008-1-2020-05-06"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "CI-063",
+   "b": "HC-040",
+   "class": "DUPLICATE",
+   "jaccard": 0.63,
+   "shared_evidence": [
+    "AR:r.22(4)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "EV-148",
+   "b": "SC-075",
+   "class": "DUPLICATE",
+   "jaccard": 0.63,
+   "shared_evidence": [
+    "AA:s.143(1)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "AD-142",
+   "b": "AC-060",
+   "class": "DUPLICATE",
+   "jaccard": 0.62,
+   "shared_evidence": [
+    "AA:s.3(v)"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "FOLLOWS_FROM_STATUTE_TEXT",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "AC-059",
+   "b": "LJ-015",
+   "class": "DUPLICATE",
+   "jaccard": 0.62,
+   "shared_evidence": [
+    "AA:s.9"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "CO-005",
+   "b": "LJ-013",
+   "class": "DUPLICATE",
+   "jaccard": 0.62,
+   "shared_evidence": [
+    "AA:s.3(i)(a)",
+    "AA:s.3(i)(b)",
+    "AA:s.3(i)(c)",
+    "mml:aa:s3:n2"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "CI-059",
+   "b": "HC-017",
+   "class": "DUPLICATE",
+   "jaccard": 0.62,
+   "shared_evidence": [
+    "AR:r.22(2)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "CI-103",
+   "b": "EV-173",
+   "class": "DUPLICATE",
+   "jaccard": 0.62,
+   "shared_evidence": [
+    "AR:r.140"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "PT-047",
+   "b": "SC-159",
+   "class": "DUPLICATE",
+   "jaccard": 0.62,
+   "shared_evidence": [
+    "AA:s.182(1)"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "CO-009",
+   "b": "SP-094",
+   "class": "DUPLICATE",
+   "jaccard": 0.61,
+   "shared_evidence": [
+    "AA:s.3(xiii)",
+    "mml:aa:s3:n15"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "CO-030",
+   "b": "LJ-031",
+   "class": "DUPLICATE",
+   "jaccard": 0.61,
+   "shared_evidence": [
+    "AA:s.70"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "EXEMPTS"
+   ]
+  },
+  {
+   "a": "AC-21",
+   "b": "AC-25",
+   "class": "DUPLICATE",
+   "jaccard": 0.6,
+   "shared_evidence": [
+    "J:sc-1993-bhuwneshwar-singh-1993insc280"
+   ],
+   "signals": [
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_JUDGMENT"
+   ],
+   "modalities": [
+    "MUST",
+    "CONSEQUENCE"
+   ]
+  },
+  {
+   "a": "HC-004",
+   "b": "HC-005",
+   "class": "DUPLICATE",
+   "jaccard": 0.6,
+   "shared_evidence": [
+    "AR:r.22(1)",
+    "mml:aa:s80:n3",
+    "mml:p1:chIII:para13"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "AC-29",
+   "b": "HC-089",
+   "class": "DUPLICATE",
+   "jaccard": 0.59,
+   "shared_evidence": [
+    "AA:s.50",
+    "AA:s.50(a)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "CONSEQUENCE",
+    "CONSEQUENCE"
+   ]
+  },
+  {
+   "a": "AC-40",
+   "b": "CO-064",
+   "class": "DUPLICATE",
+   "jaccard": 0.59,
+   "shared_evidence": [
+    "AA:s.104"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "CO-020",
+   "b": "SP-035",
+   "class": "DUPLICATE",
+   "jaccard": 0.59,
+   "shared_evidence": [
+    "AA:s.120(2)"
+   ],
+   "signals": [
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "CI-059",
+   "b": "HC-015",
+   "class": "DUPLICATE",
+   "jaccard": 0.59,
+   "shared_evidence": [
+    "AR:r.22(2)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MAY"
+   ]
+  },
+  {
+   "a": "HC-003",
+   "b": "SP-026",
+   "class": "DUPLICATE",
+   "jaccard": 0.59,
+   "shared_evidence": [
+    "AR:r.22(1)",
+    "mml:aa:s80:n3"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "HC-031",
+   "b": "SC-020",
+   "class": "DUPLICATE",
+   "jaccard": 0.59,
+   "shared_evidence": [
+    "AA:s.120(2)",
+    "J:sc-2016-union-of-india-ors-2016insc495"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "PT-079",
+   "b": "SC-096",
+   "class": "DUPLICATE",
+   "jaccard": 0.59,
+   "shared_evidence": [
+    "AA:s.167",
+    "mml:ar:r132:n2"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "CONSEQUENCE",
+    "CONSEQUENCE"
+   ]
+  },
+  {
+   "a": "PT-113",
+   "b": "SC-181",
+   "class": "DUPLICATE",
+   "jaccard": 0.59,
+   "shared_evidence": [
+    "AA:s.164(1)",
+    "mml:aa:s164:n3"
+   ],
+   "signals": [
+    "VERDICT_CONFLICT",
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "PT-130",
+   "b": "SC-124",
+   "class": "DUPLICATE",
+   "jaccard": 0.59,
+   "shared_evidence": [
+    "AA:s.165"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "SP-053",
+   "b": "SP-158",
+   "class": "DUPLICATE",
+   "jaccard": 0.59,
+   "shared_evidence": [
+    "mml:p1:chIII:para21"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "HC-031",
+   "b": "LJ-036",
+   "class": "DUPLICATE",
+   "jaccard": 0.58,
+   "shared_evidence": [
+    "AA:s.120(2)",
+    "J:sc-2016-union-of-india-ors-2016insc495"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "LJ-035",
+   "b": "SC-018",
+   "class": "DUPLICATE",
+   "jaccard": 0.58,
+   "shared_evidence": [
+    "AA:s.120(3)",
+    "mml:aa:s120:n3"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "AC-12",
+   "b": "HC-002",
+   "class": "DUPLICATE",
+   "jaccard": 0.57,
+   "shared_evidence": [
+    "AA:s.102(3)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "CO-072",
+   "b": "LJ-197",
+   "class": "DUPLICATE",
+   "jaccard": 0.57,
+   "shared_evidence": [
+    "BNSS:s.521(1)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "HC-026",
+   "b": "SP-004",
+   "class": "DUPLICATE",
+   "jaccard": 0.57,
+   "shared_evidence": [
+    "AR:r.22(3)",
+    "mml:aa:s80:n3"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "EV-058",
+   "b": "SP-220",
+   "class": "DUPLICATE",
+   "jaccard": 0.56,
+   "shared_evidence": [
+    "AR:r.182"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "SC-103",
+   "b": "SC-105",
+   "class": "DUPLICATE",
+   "jaccard": 0.56,
+   "shared_evidence": [
+    "AA:s.161(2)",
+    "mml:p1:chIV:para112"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "EXEMPTS",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "CO-020",
+   "b": "HC-031",
+   "class": "DUPLICATE",
+   "jaccard": 0.55,
+   "shared_evidence": [
+    "AA:s.120(2)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "LJ-119",
+   "b": "SC-057",
+   "class": "DUPLICATE",
+   "jaccard": 0.55,
+   "shared_evidence": [
+    "AR:r.114",
+    "mml:ar:r114:n1"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "AC-10",
+   "b": "HC-088",
+   "class": "DUPLICATE",
+   "jaccard": 0.54,
+   "shared_evidence": [
+    "AA:s.102(2)",
+    "mml:p1:chIII:para10"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "CI-057",
+   "b": "SP-029",
+   "class": "DUPLICATE",
+   "jaccard": 0.54,
+   "shared_evidence": [
+    "AR:r.22(2)"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "EV-098",
+   "b": "HC-012",
+   "class": "DUPLICATE",
+   "jaccard": 0.54,
+   "shared_evidence": [
+    "AA:s.135(1)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "PT-088",
+   "b": "SC-104",
+   "class": "DUPLICATE",
+   "jaccard": 0.54,
+   "shared_evidence": [
+    "AR:r.131",
+    "mml:ar:r131:n1"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "PT-139",
+   "b": "PT-142",
+   "class": "DUPLICATE",
+   "jaccard": 0.54,
+   "shared_evidence": [
+    "mml:aa:s179:n5"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "PT-222",
+   "b": "SC-103",
+   "class": "DUPLICATE",
+   "jaccard": 0.54,
+   "shared_evidence": [
+    "AA:s.161(1)",
+    "AA:s.161(2)",
+    "J:sc-2015-union-of-india-anr-2015insc2",
+    "mml:aa:s161:n1",
+    "mml:aa:s162:n3"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "EXEMPTS",
+    "EXEMPTS"
+   ]
+  },
+  {
+   "a": "AC-20",
+   "b": "AC-21",
+   "class": "DUPLICATE",
+   "jaccard": 0.53,
+   "shared_evidence": [
+    "J:sc-1993-bhuwneshwar-singh-1993insc280",
+    "mml:ar:r27:n4",
+    "mml:ar:r27:text"
+   ],
+   "signals": [
+    "TIME_LIMIT_DIFFERS"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "AC-26",
+   "b": "SP-093",
+   "class": "DUPLICATE",
+   "jaccard": 0.53,
+   "shared_evidence": [
+    "mml:ar:r27:n6"
+   ],
+   "signals": [],
+   "verdicts": [
+    "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+    "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "CO-010",
+   "b": "LJ-021",
+   "class": "DUPLICATE",
+   "jaccard": 0.53,
+   "shared_evidence": [
+    "AA:s.3(xxv)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "LAW_LATER_THAN_MANUAL"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "PT-102",
+   "b": "SC-094",
+   "class": "DUPLICATE",
+   "jaccard": 0.53,
+   "shared_evidence": [
+    "AA:s.183(1)",
+    "AA:s.183(2)",
+    "mml:aa:s161:n1"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "AC-16",
+   "b": "SP-088",
+   "class": "DUPLICATE",
+   "jaccard": 0.52,
+   "shared_evidence": [
+    "AR:r.27(1)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "AC-19",
+   "b": "SP-089",
+   "class": "DUPLICATE",
+   "jaccard": 0.52,
+   "shared_evidence": [
+    "AR:r.27(2)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "CO-005",
+   "b": "SP-095",
+   "class": "DUPLICATE",
+   "jaccard": 0.52,
+   "shared_evidence": [
+    "mml:aa:s3:n2"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "CO-038",
+   "b": "LJ-192",
+   "class": "DUPLICATE",
+   "jaccard": 0.52,
+   "shared_evidence": [
+    "AA:s.125"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "CO-124",
+   "b": "SP-190",
+   "class": "DUPLICATE",
+   "jaccard": 0.52,
+   "shared_evidence": [
+    "AA:s.73"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "EV-168",
+   "b": "LJ-032",
+   "class": "DUPLICATE",
+   "jaccard": 0.52,
+   "shared_evidence": [
+    "AA:s.132(2)"
+   ],
+   "signals": [
+    "VERDICT_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "MANUAL_DIFFERS_FROM_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "HC-012",
+   "b": "SP-037",
+   "class": "DUPLICATE",
+   "jaccard": 0.52,
+   "shared_evidence": [
+    "AA:s.135(1)",
+    "mml:ar:r22:n1"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "HC-021",
+   "b": "SP-156",
+   "class": "DUPLICATE",
+   "jaccard": 0.52,
+   "shared_evidence": [
+    "AA:s.122(1)",
+    "AA:s.122(3)",
+    "mml:aa:s80:n4"
+   ],
+   "signals": [],
+   "verdicts": [
+    "LAW_LATER_THAN_MANUAL",
+    "LAW_LATER_THAN_MANUAL"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "HC-023",
+   "b": "HC-030",
+   "class": "DUPLICATE",
+   "jaccard": 0.52,
+   "shared_evidence": [
+    "AR:r.22(3)",
+    "AR:r.22(3)(d)",
+    "mml:p1:chIII:para13"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MAY"
+   ]
+  },
+  {
+   "a": "LJ-159",
+   "b": "SC-015",
+   "class": "DUPLICATE",
+   "jaccard": 0.52,
+   "shared_evidence": [
+    "mml:aa:s116:n1"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "MANUAL_INTERPRETATION_STATUTE_SILENT",
+    "MANUAL_WIDER_THAN_CITED_AUTHORITY"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "PT-098",
+   "b": "SC-182",
+   "class": "DUPLICATE",
+   "jaccard": 0.52,
+   "shared_evidence": [
+    "AR:r.200"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "PT-283",
+   "b": "SC-109",
+   "class": "DUPLICATE",
+   "jaccard": 0.52,
+   "shared_evidence": [
+    "AA:s.188(b)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "CONSEQUENCE",
+    "MUST"
+   ]
+  },
+  {
+   "a": "CI-047",
+   "b": "SP-220",
+   "class": "DUPLICATE",
+   "jaccard": 0.51,
+   "shared_evidence": [
+    "AR:r.182"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "AC-059",
+   "b": "CO-006",
+   "class": "DUPLICATE",
+   "jaccard": 0.5,
+   "shared_evidence": [
+    "AA:s.9"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "CO-032",
+   "b": "LJ-133",
+   "class": "DUPLICATE",
+   "jaccard": 0.5,
+   "shared_evidence": [
+    "AA:s.70(b)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "EXEMPTS",
+    "EXEMPTS"
+   ]
+  },
+  {
+   "a": "CI-055",
+   "b": "SP-026",
+   "class": "DUPLICATE",
+   "jaccard": 0.5,
+   "shared_evidence": [
+    "AR:r.22(1)"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "EV-168",
+   "b": "SP-191",
+   "class": "DUPLICATE",
+   "jaccard": 0.5,
+   "shared_evidence": [
+    "AA:s.132(2)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "LJ-136",
+   "b": "LJ-159",
+   "class": "DUPLICATE",
+   "jaccard": 0.5,
+   "shared_evidence": [
+    "AA:s.3(xviii)(f)",
+    "mml:aa:s116:n1"
+   ],
+   "signals": [
+    "VERDICT_CONFLICT",
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "MANUAL_INTERPRETATION_STATUTE_SILENT"
+   ],
+   "modalities": [
+    "DEFINES",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "LJ-167",
+   "b": "SC-025",
+   "class": "DUPLICATE",
+   "jaccard": 0.5,
+   "shared_evidence": [
+    "mml:aa:s120:n2"
+   ],
+   "signals": [],
+   "verdicts": [
+    "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+    "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND"
+   ],
+   "modalities": [
+    "SHOULD",
+    "SHOULD"
+   ]
+  },
+  {
+   "a": "LJ-198",
+   "b": "PT-192",
+   "class": "DUPLICATE",
+   "jaccard": 0.5,
+   "shared_evidence": [
+    "AFTA:s.15(6)(a)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "LAW_LATER_THAN_MANUAL"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "PT-091",
+   "b": "SC-112",
+   "class": "DUPLICATE",
+   "jaccard": 0.5,
+   "shared_evidence": [
+    "AR:r.133",
+    "J:sc-2015-union-of-india-anr-2015insc2"
+   ],
+   "signals": [],
+   "verdicts": [
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "AC-20",
+   "b": "SP-090",
+   "class": "NEAR",
+   "jaccard": 0.49,
+   "shared_evidence": [
+    "AR:r.27(3)(i)",
+    "J:sc-1993-bhuwneshwar-singh-1993insc280",
+    "mml:ar:r27:n4"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "CO-020",
+   "b": "HC-030",
+   "class": "NEAR",
+   "jaccard": 0.49,
+   "shared_evidence": [
+    "AA:s.120(2)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT",
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MAY"
+   ]
+  },
+  {
+   "a": "CI-055",
+   "b": "HC-003",
+   "class": "NEAR",
+   "jaccard": 0.49,
+   "shared_evidence": [
+    "AR:r.22(1)"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "EV-192",
+   "b": "HC-122",
+   "class": "NEAR",
+   "jaccard": 0.49,
+   "shared_evidence": [
+    "AR:r.36"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "AD-018",
+   "b": "CO-053",
+   "class": "NEAR",
+   "jaccard": 0.48,
+   "shared_evidence": [
+    "J:sc-2001-union-of-india-and-ors-2001insc202"
+   ],
+   "signals": [],
+   "verdicts": [
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "CONSEQUENCE"
+   ]
+  },
+  {
+   "a": "AC-21",
+   "b": "SP-090",
+   "class": "NEAR",
+   "jaccard": 0.48,
+   "shared_evidence": [
+    "AR:r.27(3)(ii)",
+    "J:sc-1993-bhuwneshwar-singh-1993insc280",
+    "mml:ar:r27:n4"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "HC-003",
+   "b": "SP-028",
+   "class": "NEAR",
+   "jaccard": 0.48,
+   "shared_evidence": [
+    "AR:r.22(1)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT",
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "LAW_LATER_THAN_MANUAL"
+   ],
+   "modalities": [
+    "MUST",
+    "MAY"
+   ]
+  },
+  {
+   "a": "HC-031",
+   "b": "SP-035",
+   "class": "NEAR",
+   "jaccard": 0.48,
+   "shared_evidence": [
+    "AA:s.120(2)",
+    "J:sc-2016-union-of-india-ors-2016insc495",
+    "mml:ar:r22:n8"
+   ],
+   "signals": [
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "LJ-013",
+   "b": "SP-095",
+   "class": "NEAR",
+   "jaccard": 0.48,
+   "shared_evidence": [
+    "mml:aa:s3:n2"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "PT-090",
+   "b": "SC-111",
+   "class": "NEAR",
+   "jaccard": 0.48,
+   "shared_evidence": [
+    "AR:r.133",
+    "mml:aa:s162:n4",
+    "mml:ar:r133:n1"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "PT-133",
+   "b": "SC-124",
+   "class": "NEAR",
+   "jaccard": 0.48,
+   "shared_evidence": [
+    "AA:s.165",
+    "AR:r.202"
+   ],
+   "signals": [
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "STATUTE_RULE_DIFFERENCE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "MAY"
+   ]
+  },
+  {
+   "a": "SC-021",
+   "b": "SC-031",
+   "class": "NEAR",
+   "jaccard": 0.48,
+   "shared_evidence": [
+    "AA:s.120(2)",
+    "AR:r.22(3)",
+    "J:sc-2016-union-of-india-ors-2016insc495"
+   ],
+   "signals": [
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "STATUTE_RULE_DIFFERENCE",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "AD-150",
+   "b": "PT-216",
+   "class": "NEAR",
+   "jaccard": 0.47,
+   "shared_evidence": [
+    "J:sc-2023-union-of-india-ors-2023insc265"
+   ],
+   "signals": [],
+   "verdicts": [
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "CO-031",
+   "b": "LJ-133",
+   "class": "NEAR",
+   "jaccard": 0.47,
+   "shared_evidence": [
+    "AA:s.70(a)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "EXEMPTS",
+    "EXEMPTS"
+   ]
+  },
+  {
+   "a": "CI-053",
+   "b": "HC-112",
+   "class": "NEAR",
+   "jaccard": 0.47,
+   "shared_evidence": [
+    "AR:r.22(1)",
+    "J:sc-1997-union-of-india-and-others-1997insc793"
+   ],
+   "signals": [
+    "VERDICT_CONFLICT",
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+    "SOURCES_DIFFER_ON_INSTRUMENT"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "SHOULD"
+   ]
+  },
+  {
+   "a": "CI-055",
+   "b": "HC-004",
+   "class": "NEAR",
+   "jaccard": 0.47,
+   "shared_evidence": [
+    "AR:r.22(1)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "EV-195",
+   "b": "SC-139",
+   "class": "NEAR",
+   "jaccard": 0.47,
+   "shared_evidence": [
+    "AR:r.34(1)"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "EV-221",
+   "b": "SC-101",
+   "class": "NEAR",
+   "jaccard": 0.47,
+   "shared_evidence": [
+    "AR:r.129"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "HC-030",
+   "b": "SP-035",
+   "class": "NEAR",
+   "jaccard": 0.47,
+   "shared_evidence": [
+    "AA:s.120(2)",
+    "AR:r.22(3)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MAY",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "HC-114",
+   "b": "LJ-084",
+   "class": "NEAR",
+   "jaccard": 0.47,
+   "shared_evidence": [
+    "AA:s.122(1)",
+    "mml:aa:s122:n2"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "MANUAL_INTERPRETATION_STATUTE_SILENT",
+    "MANUAL_INTERPRETATION_STATUTE_SILENT"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "PT-084",
+   "b": "PT-231",
+   "class": "NEAR",
+   "jaccard": 0.47,
+   "shared_evidence": [
+    "mml:p1:chIV:para122"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "CONSEQUENCE",
+    "CONSEQUENCE"
+   ]
+  },
+  {
+   "a": "CO-019",
+   "b": "LJ-033",
+   "class": "NEAR",
+   "jaccard": 0.46,
+   "shared_evidence": [
+    "AA:s.119"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "CO-031",
+   "b": "CO-032",
+   "class": "NEAR",
+   "jaccard": 0.46,
+   "shared_evidence": [
+    "mml:p1:chVI:para1"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "EXEMPTS",
+    "EXEMPTS"
+   ]
+  },
+  {
+   "a": "CI-052",
+   "b": "HC-003",
+   "class": "NEAR",
+   "jaccard": 0.46,
+   "shared_evidence": [
+    "AR:r.22(1)",
+    "J:hc-delhi-2015-w-p-c-350-2010-dlhc010077432010-1-2015-09-14"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT",
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MAY",
+    "MUST"
+   ]
+  },
+  {
+   "a": "CI-062",
+   "b": "HC-030",
+   "class": "NEAR",
+   "jaccard": 0.46,
+   "shared_evidence": [
+    "AR:r.22(3)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MAY"
+   ]
+  },
+  {
+   "a": "HC-017",
+   "b": "SP-031",
+   "class": "NEAR",
+   "jaccard": 0.46,
+   "shared_evidence": [
+    "AR:r.22(2)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "HC-124",
+   "b": "SP-066",
+   "class": "NEAR",
+   "jaccard": 0.46,
+   "shared_evidence": [
+    "AR:r.26(1)",
+    "mml:ar:r26:n1"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "PT-109",
+   "b": "SC-117",
+   "class": "NEAR",
+   "jaccard": 0.46,
+   "shared_evidence": [
+    "AA:s.163(2)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "PT-110",
+   "b": "SC-167",
+   "class": "NEAR",
+   "jaccard": 0.46,
+   "shared_evidence": [
+    "AA:s.163(3)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "AD-091",
+   "b": "AD-133",
+   "class": "NEAR",
+   "jaccard": 0.45,
+   "shared_evidence": [
+    "AR:r.13(3)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MAY",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "AD-149",
+   "b": "PT-201",
+   "class": "NEAR",
+   "jaccard": 0.45,
+   "shared_evidence": [
+    "AFTA:s.14(1)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "LAW_LATER_THAN_MANUAL",
+    "LAW_LATER_THAN_MANUAL"
+   ],
+   "modalities": [
+    "DEFINES",
+    "MAY"
+   ]
+  },
+  {
+   "a": "CI-062",
+   "b": "SP-035",
+   "class": "NEAR",
+   "jaccard": 0.45,
+   "shared_evidence": [
+    "AR:r.22(3)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "EV-177",
+   "b": "SC-046",
+   "class": "NEAR",
+   "jaccard": 0.45,
+   "shared_evidence": [
+    "AR:r.149"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "EXEMPTS",
+    "CONSEQUENCE"
+   ]
+  },
+  {
+   "a": "EV-194",
+   "b": "SC-037",
+   "class": "NEAR",
+   "jaccard": 0.45,
+   "shared_evidence": [
+    "AR:r.34(1)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "LJ-066",
+   "b": "LJ-180",
+   "class": "NEAR",
+   "jaccard": 0.45,
+   "shared_evidence": [
+    "J:sc-2010-j-s-sekhon-2010insc492",
+    "J:sc-2010-union-of-india-ors-2010insc201"
+   ],
+   "signals": [],
+   "verdicts": [
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "CONSEQUENCE"
+   ]
+  },
+  {
+   "a": "PT-086",
+   "b": "PT-222",
+   "class": "NEAR",
+   "jaccard": 0.45,
+   "shared_evidence": [
+    "AA:s.161(2)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "EXEMPTS"
+   ]
+  },
+  {
+   "a": "PT-094",
+   "b": "SC-115",
+   "class": "NEAR",
+   "jaccard": 0.45,
+   "shared_evidence": [
+    "AA:s.162",
+    "J:sc-2015-union-of-india-anr-2015insc2",
+    "mml:ar:r133:n1"
+   ],
+   "signals": [
+    "VERDICT_CONFLICT"
+   ],
+   "verdicts": [
+    "MANUAL_INTERPRETATION_STATUTE_SILENT",
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "AD-081",
+   "b": "AD-087",
+   "class": "NEAR",
+   "jaccard": 0.44,
+   "shared_evidence": [
+    "AR:r.13(3)"
+   ],
+   "signals": [
+    "VERDICT_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "AC-25",
+   "b": "SP-090",
+   "class": "NEAR",
+   "jaccard": 0.44,
+   "shared_evidence": [
+    "J:sc-1993-bhuwneshwar-singh-1993insc280",
+    "mml:ar:r27:n6"
+   ],
+   "signals": [
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_JUDGMENT",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "CONSEQUENCE",
+    "MUST"
+   ]
+  },
+  {
+   "a": "CO-119",
+   "b": "HC-045",
+   "class": "NEAR",
+   "jaccard": 0.44,
+   "shared_evidence": [
+    "AA:s.126(1)"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "CI-048",
+   "b": "EV-059",
+   "class": "NEAR",
+   "jaccard": 0.44,
+   "shared_evidence": [
+    "AR:r.182"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "LAW_LATER_THAN_MANUAL"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "CI-058",
+   "b": "HC-015",
+   "class": "NEAR",
+   "jaccard": 0.44,
+   "shared_evidence": [
+    "AR:r.22(2)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "CI-058",
+   "b": "SP-030",
+   "class": "NEAR",
+   "jaccard": 0.44,
+   "shared_evidence": [
+    "AR:r.22(2)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "EV-099",
+   "b": "HC-013",
+   "class": "NEAR",
+   "jaccard": 0.44,
+   "shared_evidence": [
+    "AA:s.135(2)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "LJ-032",
+   "b": "SP-191",
+   "class": "NEAR",
+   "jaccard": 0.44,
+   "shared_evidence": [
+    "AA:s.132(2)",
+    "AA:s.132(3)"
+   ],
+   "signals": [
+    "VERDICT_CONFLICT"
+   ],
+   "verdicts": [
+    "MANUAL_DIFFERS_FROM_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "LJ-121",
+   "b": "PT-182",
+   "class": "NEAR",
+   "jaccard": 0.44,
+   "shared_evidence": [
+    "AFTA:s.15(1)",
+    "AFTA:s.15(2)"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "LAW_LATER_THAN_MANUAL",
+    "LAW_LATER_THAN_MANUAL"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "PT-010",
+   "b": "PT-011",
+   "class": "NEAR",
+   "jaccard": 0.44,
+   "shared_evidence": [
+    "AR:r.74"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT",
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST"
+   ]
+  },
+  {
+   "a": "AC-058",
+   "b": "SP-095",
+   "class": "NEAR",
+   "jaccard": 0.43,
+   "shared_evidence": [
+    "AA:s.3(i)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "AC-061",
+   "b": "LJ-120",
+   "class": "NEAR",
+   "jaccard": 0.43,
+   "shared_evidence": [
+    "AR:r.164"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "DEFINES",
+    "MUST"
+   ]
+  },
+  {
+   "a": "CO-006",
+   "b": "LJ-015",
+   "class": "NEAR",
+   "jaccard": 0.43,
+   "shared_evidence": [
+    "AA:s.9",
+    "mml:aa:s3:n3"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "CI-055",
+   "b": "HC-005",
+   "class": "NEAR",
+   "jaccard": 0.43,
+   "shared_evidence": [
+    "AR:r.22(1)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "EV-098",
+   "b": "SP-037",
+   "class": "NEAR",
+   "jaccard": 0.43,
+   "shared_evidence": [
+    "AA:s.135(1)"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "EV-169",
+   "b": "LJ-032",
+   "class": "NEAR",
+   "jaccard": 0.43,
+   "shared_evidence": [
+    "AA:s.132(3)"
+   ],
+   "signals": [
+    "VERDICT_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "MANUAL_DIFFERS_FROM_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "HC-004",
+   "b": "HC-008",
+   "class": "NEAR",
+   "jaccard": 0.43,
+   "shared_evidence": [
+    "AR:r.22(1)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MAY"
+   ]
+  },
+  {
+   "a": "HC-005",
+   "b": "HC-008",
+   "class": "NEAR",
+   "jaccard": 0.43,
+   "shared_evidence": [
+    "AR:r.22(1)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MAY"
+   ]
+  },
+  {
+   "a": "HC-014",
+   "b": "HC-017",
+   "class": "NEAR",
+   "jaccard": 0.43,
+   "shared_evidence": [
+    "AR:r.22(2)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "HC-035",
+   "b": "HC-124",
+   "class": "NEAR",
+   "jaccard": 0.43,
+   "shared_evidence": [
+    "AR:r.26(1)"
+   ],
+   "signals": [
+    "VERDICT_CONFLICT",
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "MUST"
+   ]
+  },
+  {
+   "a": "LJ-035",
+   "b": "SC-017",
+   "class": "NEAR",
+   "jaccard": 0.43,
+   "shared_evidence": [
+    "AA:s.120(1)",
+    "mml:aa:s120:n2"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "PT-083",
+   "b": "SP-202",
+   "class": "NEAR",
+   "jaccard": 0.43,
+   "shared_evidence": [
+    "AR:r.168(1)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "CONSEQUENCE",
+    "MUST"
+   ]
+  },
+  {
+   "a": "PT-097",
+   "b": "SC-122",
+   "class": "NEAR",
+   "jaccard": 0.43,
+   "shared_evidence": [
+    "AR:r.200",
+    "mml:aa:s162:n2"
+   ],
+   "signals": [
+    "VERDICT_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "SC-031",
+   "b": "SP-035",
+   "class": "NEAR",
+   "jaccard": 0.43,
+   "shared_evidence": [
+    "AA:s.120(2)",
+    "AR:r.22(3)",
+    "J:sc-2016-union-of-india-ors-2016insc495"
+   ],
+   "signals": [
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "SP-119",
+   "b": "SP-121",
+   "class": "NEAR",
+   "jaccard": 0.43,
+   "shared_evidence": [
+    "mml:p1:chIII:para25"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "AD-086",
+   "b": "AD-093",
+   "class": "NEAR",
+   "jaccard": 0.42,
+   "shared_evidence": [
+    "AR:r.13(3)",
+    "mml:ar:r13:n2"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "AC-060",
+   "b": "CO-125",
+   "class": "NEAR",
+   "jaccard": 0.42,
+   "shared_evidence": [
+    "AA:s.3(v)"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "CO-013",
+   "b": "EV-255",
+   "class": "NEAR",
+   "jaccard": 0.42,
+   "shared_evidence": [
+    "AA:s.3(xix)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "CO-020",
+   "b": "SC-128",
+   "class": "NEAR",
+   "jaccard": 0.42,
+   "shared_evidence": [
+    "AA:s.120(2)"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "EV-110",
+   "b": "EV-112",
+   "class": "NEAR",
+   "jaccard": 0.42,
+   "shared_evidence": [
+    "mml:ar:r137:n4",
+    "mml:ar:r34:n4"
+   ],
+   "signals": [
+    "VERDICT_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "MANUAL_DIFFERS_FROM_RULE"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "EV-196",
+   "b": "SC-038",
+   "class": "NEAR",
+   "jaccard": 0.42,
+   "shared_evidence": [
+    "J:sc-2009-union-of-india-ors-2009insc1139"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL"
+   ],
+   "modalities": [
+    "CONSEQUENCE",
+    "CONSEQUENCE"
+   ]
+  },
+  {
+   "a": "HC-054",
+   "b": "HC-067",
+   "class": "NEAR",
+   "jaccard": 0.42,
+   "shared_evidence": [
+    "AR:r.23(1)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "MANUAL_WIDER_THAN_CITED_AUTHORITY",
+    "MANUAL_INTERPRETATION_STATUTE_SILENT"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "LJ-016",
+   "b": "LJ-062",
+   "class": "NEAR",
+   "jaccard": 0.42,
+   "shared_evidence": [
+    "AA:s.122(1)"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "FOLLOWS_FROM_STATUTE_TEXT",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "DEFINES",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "LJ-042",
+   "b": "SC-085",
+   "class": "NEAR",
+   "jaccard": 0.42,
+   "shared_evidence": [
+    "AA:s.120(5)",
+    "mml:aa:s120:n6"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "LJ-163",
+   "b": "SC-022",
+   "class": "NEAR",
+   "jaccard": 0.42,
+   "shared_evidence": [
+    "J:sc-1991-ex-havildar-rat-an-singh-1991insc300"
+   ],
+   "signals": [],
+   "verdicts": [
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+    "CONFIRMED_BY_JUDGMENT"
+   ],
+   "modalities": [
+    "CONSEQUENCE",
+    "CONSEQUENCE"
+   ]
+  },
+  {
+   "a": "PT-079",
+   "b": "SP-198",
+   "class": "NEAR",
+   "jaccard": 0.42,
+   "shared_evidence": [
+    "AA:s.167"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "CONSEQUENCE",
+    "MUST"
+   ]
+  },
+  {
+   "a": "PT-093",
+   "b": "SC-114",
+   "class": "NEAR",
+   "jaccard": 0.42,
+   "shared_evidence": [
+    "AA:s.162",
+    "mml:aa:s162:n4"
+   ],
+   "signals": [
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "MANUAL_DIFFERS_FROM_STATUTE",
+    "MANUAL_WIDER_THAN_CITED_AUTHORITY"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "PT-161",
+   "b": "PT-283",
+   "class": "NEAR",
+   "jaccard": 0.42,
+   "shared_evidence": [
+    "mml:p1:chIV:para123"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "CONSEQUENCE",
+    "CONSEQUENCE"
+   ]
+  },
+  {
+   "a": "AD-142",
+   "b": "CO-125",
+   "class": "NEAR",
+   "jaccard": 0.41,
+   "shared_evidence": [
+    "AA:s.3(v)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "FOLLOWS_FROM_STATUTE_TEXT",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "CO-080",
+   "b": "CO-081",
+   "class": "NEAR",
+   "jaccard": 0.41,
+   "shared_evidence": [
+    "J:sc-1987-union-of-india-through-major-g-1987insc164"
+   ],
+   "signals": [],
+   "verdicts": [
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "CO-116",
+   "b": "LJ-016",
+   "class": "NEAR",
+   "jaccard": 0.41,
+   "shared_evidence": [
+    "AA:s.122(1)"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "FOLLOWS_FROM_STATUTE_TEXT"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "CI-059",
+   "b": "SP-031",
+   "class": "NEAR",
+   "jaccard": 0.41,
+   "shared_evidence": [
+    "AR:r.22(2)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "EV-195",
+   "b": "SC-038",
+   "class": "NEAR",
+   "jaccard": 0.41,
+   "shared_evidence": [
+    "AR:r.34(1)",
+    "J:sc-2009-union-of-india-ors-2009insc1139"
+   ],
+   "signals": [
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL"
+   ],
+   "modalities": [
+    "MUST",
+    "CONSEQUENCE"
+   ]
+  },
+  {
+   "a": "HC-004",
+   "b": "SP-026",
+   "class": "NEAR",
+   "jaccard": 0.41,
+   "shared_evidence": [
+    "AR:r.22(1)",
+    "mml:aa:s80:n3"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "HC-004",
+   "b": "SP-028",
+   "class": "NEAR",
+   "jaccard": 0.41,
+   "shared_evidence": [
+    "AR:r.22(1)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "LAW_LATER_THAN_MANUAL"
+   ],
+   "modalities": [
+    "MUST",
+    "MAY"
+   ]
+  },
+  {
+   "a": "HC-005",
+   "b": "SP-028",
+   "class": "NEAR",
+   "jaccard": 0.41,
+   "shared_evidence": [
+    "AR:r.22(1)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "LAW_LATER_THAN_MANUAL"
+   ],
+   "modalities": [
+    "MUST",
+    "MAY"
+   ]
+  },
+  {
+   "a": "HC-030",
+   "b": "SP-153",
+   "class": "NEAR",
+   "jaccard": 0.41,
+   "shared_evidence": [
+    "AA:s.120(3)",
+    "AR:r.22(3)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "HC-033",
+   "b": "SC-032",
+   "class": "NEAR",
+   "jaccard": 0.41,
+   "shared_evidence": [
+    "J:sc-2016-union-of-india-ors-2016insc495"
+   ],
+   "signals": [],
+   "verdicts": [
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "HC-089",
+   "b": "SP-187",
+   "class": "NEAR",
+   "jaccard": 0.41,
+   "shared_evidence": [
+    "AA:s.50"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "CONSEQUENCE",
+    "CONSEQUENCE"
+   ]
+  },
+  {
+   "a": "LJ-038",
+   "b": "SC-175",
+   "class": "NEAR",
+   "jaccard": 0.41,
+   "shared_evidence": [
+    "AR:r.130"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "FOLLOWS_FROM_RULE_TEXT"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "PT-054",
+   "b": "SC-108",
+   "class": "NEAR",
+   "jaccard": 0.41,
+   "shared_evidence": [
+    "AA:s.161(1)",
+    "mml:aa:s162:n3"
+   ],
+   "signals": [
+    "VERDICT_CONFLICT",
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "FOLLOWS_FROM_STATUTE_TEXT",
+    "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "PT-118",
+   "b": "SC-168",
+   "class": "NEAR",
+   "jaccard": 0.41,
+   "shared_evidence": [
+    "AA:s.164(2)",
+    "AR:r.201",
+    "mml:aa:s164:n3"
+   ],
+   "signals": [
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "STATUTE_RULE_DIFFERENCE",
+    "STATUTE_RULE_DIFFERENCE"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "MAY"
+   ]
+  },
+  {
+   "a": "AD-085",
+   "b": "AD-088",
+   "class": "NEAR",
+   "jaccard": 0.4,
+   "shared_evidence": [
+    "AR:r.13(3)",
+    "mml:ar:r13:n2"
+   ],
+   "signals": [
+    "VERDICT_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "PARTLY_CONFIRMED_COMPLETENESS_NOT_CHECKED"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "AD-089",
+   "b": "AD-093",
+   "class": "NEAR",
+   "jaccard": 0.4,
+   "shared_evidence": [
+    "AR:r.13(3)",
+    "mml:ar:r13:n2"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "AC-15",
+   "b": "AC-16",
+   "class": "NEAR",
+   "jaccard": 0.4,
+   "shared_evidence": [
+    "mml:aa:s103:n4"
+   ],
+   "signals": [
+    "TIME_LIMIT_DIFFERS",
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "CO-032",
+   "b": "CO-033",
+   "class": "NEAR",
+   "jaccard": 0.4,
+   "shared_evidence": [
+    "mml:p1:chVI:para1"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "EXEMPTS",
+    "EXEMPTS"
+   ]
+  },
+  {
+   "a": "CI-013",
+   "b": "EV-101",
+   "class": "NEAR",
+   "jaccard": 0.4,
+   "shared_evidence": [
+    "AA:s.135(3)",
+    "mml:aa:s135:n7"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "CI-057",
+   "b": "HC-014",
+   "class": "NEAR",
+   "jaccard": 0.4,
+   "shared_evidence": [
+    "AR:r.22(2)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "CI-085",
+   "b": "EV-140",
+   "class": "NEAR",
+   "jaccard": 0.4,
+   "shared_evidence": [
+    "AA:s.142(3)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "CONSEQUENCE",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "EV-169",
+   "b": "SP-191",
+   "class": "NEAR",
+   "jaccard": 0.4,
+   "shared_evidence": [
+    "AA:s.132(3)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "HC-030",
+   "b": "SC-020",
+   "class": "NEAR",
+   "jaccard": 0.4,
+   "shared_evidence": [
+    "AA:s.120(2)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT",
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "HC-042",
+   "b": "SP-215",
+   "class": "NEAR",
+   "jaccard": 0.4,
+   "shared_evidence": [
+    "AR:r.22(4)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "HC-081",
+   "b": "HC-108",
+   "class": "NEAR",
+   "jaccard": 0.4,
+   "shared_evidence": [
+    "AR:r.24(1)(c)",
+    "mml:p1:chIII:para17"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MAY"
+   ]
+  },
+  {
+   "a": "LJ-055",
+   "b": "SP-047",
+   "class": "NEAR",
+   "jaccard": 0.4,
+   "shared_evidence": [
+    "J:hc-jkl-2023-lpasw-137-2010-jkhc020079912010-1-2023-09-12"
+   ],
+   "signals": [],
+   "verdicts": [
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "PT-015",
+   "b": "PT-016",
+   "class": "NEAR",
+   "jaccard": 0.4,
+   "shared_evidence": [
+    "AR:r.69",
+    "mml:ar:r69:n1"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "SP-026",
+   "b": "SP-028",
+   "class": "NEAR",
+   "jaccard": 0.4,
+   "shared_evidence": [
+    "AR:r.22(1)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT",
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "LAW_LATER_THAN_MANUAL"
+   ],
+   "modalities": [
+    "MUST",
+    "MAY"
+   ]
+  },
+  {
+   "a": "AC-29",
+   "b": "SP-187",
+   "class": "NEAR",
+   "jaccard": 0.39,
+   "shared_evidence": [
+    "AA:s.50",
+    "mml:ar:r27:n8"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "CONSEQUENCE",
+    "CONSEQUENCE"
+   ]
+  },
+  {
+   "a": "AC-47",
+   "b": "SP-081",
+   "class": "NEAR",
+   "jaccard": 0.39,
+   "shared_evidence": [
+    "AA:s.26(1)",
+    "AA:s.26(2)"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "AC-060",
+   "b": "LJ-134",
+   "class": "NEAR",
+   "jaccard": 0.39,
+   "shared_evidence": [
+    "AA:s.3(v)"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "CO-002",
+   "b": "LJ-132",
+   "class": "NEAR",
+   "jaccard": 0.39,
+   "shared_evidence": [
+    "AA:s.3(viii)",
+    "mml:aa:s3:n11",
+    "mml:aa:s3:n4"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "CI-052",
+   "b": "HC-004",
+   "class": "NEAR",
+   "jaccard": 0.39,
+   "shared_evidence": [
+    "AR:r.22(1)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MAY",
+    "MUST"
+   ]
+  },
+  {
+   "a": "CI-052",
+   "b": "HC-005",
+   "class": "NEAR",
+   "jaccard": 0.39,
+   "shared_evidence": [
+    "AR:r.22(1)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MAY",
+    "MUST"
+   ]
+  },
+  {
+   "a": "CI-052",
+   "b": "SP-026",
+   "class": "NEAR",
+   "jaccard": 0.39,
+   "shared_evidence": [
+    "AR:r.22(1)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT",
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MAY",
+    "MUST"
+   ]
+  },
+  {
+   "a": "CI-055",
+   "b": "SP-028",
+   "class": "NEAR",
+   "jaccard": 0.39,
+   "shared_evidence": [
+    "AR:r.22(1)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "LAW_LATER_THAN_MANUAL"
+   ],
+   "modalities": [
+    "MUST",
+    "MAY"
+   ]
+  },
+  {
+   "a": "HC-003",
+   "b": "HC-008",
+   "class": "NEAR",
+   "jaccard": 0.39,
+   "shared_evidence": [
+    "AR:r.22(1)",
+    "J:hc-delhi-2015-w-p-c-350-2010-dlhc010077432010-1-2015-09-14"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT",
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MAY"
+   ]
+  },
+  {
+   "a": "HC-116",
+   "b": "LJ-038",
+   "class": "NEAR",
+   "jaccard": 0.39,
+   "shared_evidence": [
+    "AR:r.130"
+   ],
+   "signals": [],
+   "verdicts": [
+    "FOLLOWS_FROM_RULE_TEXT",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "PT-050",
+   "b": "SC-090",
+   "class": "NEAR",
+   "jaccard": 0.39,
+   "shared_evidence": [
+    "AA:s.169(3)",
+    "mml:aa:s162:n5"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "SC-021",
+   "b": "SP-035",
+   "class": "NEAR",
+   "jaccard": 0.39,
+   "shared_evidence": [
+    "AA:s.120(2)",
+    "AR:r.22(3)",
+    "J:sc-2016-union-of-india-ors-2016insc495"
+   ],
+   "signals": [
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "STATUTE_RULE_DIFFERENCE",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "AD-142",
+   "b": "LJ-134",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "AA:s.3(v)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "FOLLOWS_FROM_STATUTE_TEXT",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "AD-151",
+   "b": "CO-120",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "AA:s.127"
+   ],
+   "signals": [
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "LAW_LATER_THAN_MANUAL",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "CONSEQUENCE"
+   ]
+  },
+  {
+   "a": "CO-008",
+   "b": "LJ-131",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "mml:aa:s3:n3"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH",
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE",
+    "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE"
+   ],
+   "modalities": [
+    "SHOULD",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "CO-031",
+   "b": "CO-033",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "mml:p1:chVI:para1"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "EXEMPTS",
+    "EXEMPTS"
+   ]
+  },
+  {
+   "a": "CO-079",
+   "b": "CO-080",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "J:sc-1987-union-of-india-through-major-g-1987insc164",
+    "mml:aa:s125:n2"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_JUDGMENT",
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "CO-125",
+   "b": "LJ-134",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "AA:s.3(v)",
+    "mml:aa:s3:n8"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "CI-010",
+   "b": "EV-098",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "AA:s.135(1)",
+    "mml:aa:s135:n5"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "CI-013",
+   "b": "EV-099",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "AA:s.135(2)",
+    "mml:aa:s135:n6"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "CI-052",
+   "b": "CI-055",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "AR:r.22(1)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MAY",
+    "MUST"
+   ]
+  },
+  {
+   "a": "CI-059",
+   "b": "HC-014",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "AR:r.22(2)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST"
+   ]
+  },
+  {
+   "a": "CI-061",
+   "b": "SP-034",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "AR:r.22(3)",
+    "mml:ar:r22:n5"
+   ],
+   "signals": [
+    "VERDICT_CONFLICT",
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "MANUAL_ONLY_CONSISTENT_WITH_PERMISSIVE_STATUTE",
+    "LAW_LATER_THAN_MANUAL"
+   ],
+   "modalities": [
+    "SHOULD",
+    "MUST"
+   ]
+  },
+  {
+   "a": "CI-085",
+   "b": "EV-143",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "AA:s.142(4)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "CONSEQUENCE",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "EV-101",
+   "b": "HC-013",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "AA:s.135(3)"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "HC-015",
+   "b": "SP-031",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "AR:r.22(2)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MAY",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "HC-023",
+   "b": "SP-035",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "AR:r.22(3)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "HC-028",
+   "b": "HC-029",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "AR:r.22(3)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "HC-045",
+   "b": "LJ-193",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "AA:s.126(1)"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "HC-105",
+   "b": "HC-122",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "AR:r.36",
+    "mml:ar:r23:n13",
+    "mml:ar:r24:n2"
+   ],
+   "signals": [
+    "VERDICT_CONFLICT",
+    "NEGATION_MISMATCH",
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "MANUAL_DIFFERS_FROM_RULE",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "MAY"
+   ]
+  },
+  {
+   "a": "LJ-004",
+   "b": "LJ-010",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "AA:s.2(2)"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "FOLLOWS_FROM_STATUTE_TEXT",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "LJ-078",
+   "b": "SP-157",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "AA:s.122(4)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "EXEMPTS"
+   ]
+  },
+  {
+   "a": "PT-100",
+   "b": "SC-118",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "AA:s.163(2)",
+    "mml:aa:s162:n4"
+   ],
+   "signals": [],
+   "verdicts": [
+    "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+    "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "PT-130",
+   "b": "PT-133",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "AA:s.165"
+   ],
+   "signals": [
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "STATUTE_RULE_DIFFERENCE"
+   ],
+   "modalities": [
+    "MAY",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "SC-018",
+   "b": "SC-019",
+   "class": "NEAR",
+   "jaccard": 0.38,
+   "shared_evidence": [
+    "AA:s.120(3)",
+    "mml:aa:s120:n3"
+   ],
+   "signals": [
+    "VERDICT_CONFLICT",
+    "NEGATION_MISMATCH",
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "MANUAL_DIFFERS_FROM_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "AD-062",
+   "b": "LJ-004",
+   "class": "NEAR",
+   "jaccard": 0.37,
+   "shared_evidence": [
+    "AA:s.2(2)"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "FOLLOWS_FROM_STATUTE_TEXT"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "CO-038",
+   "b": "HC-045",
+   "class": "NEAR",
+   "jaccard": 0.37,
+   "shared_evidence": [
+    "AA:s.125"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "CO-082",
+   "b": "CO-083",
+   "class": "NEAR",
+   "jaccard": 0.37,
+   "shared_evidence": [
+    "J:sc-1972-delhi-special-police-establish-1972insc187"
+   ],
+   "signals": [],
+   "verdicts": [
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL"
+   ],
+   "modalities": [
+    "CONSEQUENCE",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "CI-059",
+   "b": "LJ-038",
+   "class": "NEAR",
+   "jaccard": 0.37,
+   "shared_evidence": [
+    "AR:r.22(2)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "CI-088",
+   "b": "SP-157",
+   "class": "NEAR",
+   "jaccard": 0.37,
+   "shared_evidence": [
+    "AA:s.122(2)",
+    "AA:s.122(4)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "FOLLOWS_FROM_STATUTE_TEXT",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "EXEMPTS"
+   ]
+  },
+  {
+   "a": "EV-076",
+   "b": "EV-077",
+   "class": "NEAR",
+   "jaccard": 0.37,
+   "shared_evidence": [
+    "mml:ar:r136:n1",
+    "mml:p1:chV:para90"
+   ],
+   "signals": [
+    "VERDICT_CONFLICT",
+    "NEGATION_MISMATCH",
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "MANUAL_INTERPRETATION_STATUTE_SILENT"
+   ],
+   "modalities": [
+    "DEFINES",
+    "SHOULD"
+   ]
+  },
+  {
+   "a": "EV-078",
+   "b": "EV-360",
+   "class": "NEAR",
+   "jaccard": 0.37,
+   "shared_evidence": [
+    "BSA:s.137",
+    "IEA:s.132",
+    "mml:p1:chV:para91"
+   ],
+   "signals": [
+    "VERDICT_CONFLICT",
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "MANUAL_DIFFERS_FROM_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "HC-014",
+   "b": "HC-015",
+   "class": "NEAR",
+   "jaccard": 0.37,
+   "shared_evidence": [
+    "AR:r.22(2)",
+    "J:sc-1987-union-of-india-through-major-g-1987insc164",
+    "mml:aa:s80:n3",
+    "mml:ar:r22:n4",
+    "mml:p1:chIII:para13"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MAY"
+   ]
+  },
+  {
+   "a": "HC-038",
+   "b": "SP-160",
+   "class": "NEAR",
+   "jaccard": 0.37,
+   "shared_evidence": [
+    "mml:ar:r22:n10"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "HC-096",
+   "b": "LJ-038",
+   "class": "NEAR",
+   "jaccard": 0.37,
+   "shared_evidence": [
+    "AR:r.130"
+   ],
+   "signals": [
+    "VERDICT_CONFLICT",
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "LJ-036",
+   "b": "SC-128",
+   "class": "NEAR",
+   "jaccard": 0.37,
+   "shared_evidence": [
+    "AA:s.120(2)",
+    "mml:aa:s120:n2"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "PT-020",
+   "b": "PT-071",
+   "class": "NEAR",
+   "jaccard": 0.37,
+   "shared_evidence": [
+    "J:sc-1972-captain-harish-uppal-1972insc286",
+    "J:sc-1973-captain-harish-uppal-1972insc286"
+   ],
+   "signals": [],
+   "verdicts": [
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "PT-206",
+   "b": "SP-169",
+   "class": "NEAR",
+   "jaccard": 0.37,
+   "shared_evidence": [
+    "AFTA:s.22"
+   ],
+   "signals": [],
+   "verdicts": [
+    "LAW_LATER_THAN_MANUAL",
+    "LAW_LATER_THAN_MANUAL"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "PT-222",
+   "b": "SC-105",
+   "class": "NEAR",
+   "jaccard": 0.37,
+   "shared_evidence": [
+    "AA:s.161(2)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "EXEMPTS",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "SC-021",
+   "b": "SC-129",
+   "class": "NEAR",
+   "jaccard": 0.37,
+   "shared_evidence": [
+    "AA:s.120(2)",
+    "AR:r.22(3)",
+    "mml:p1:chIV:para102"
+   ],
+   "signals": [
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "STATUTE_RULE_DIFFERENCE",
+    "STATUTE_RULE_DIFFERENCE"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "CO-116",
+   "b": "LJ-062",
+   "class": "NEAR",
+   "jaccard": 0.36,
+   "shared_evidence": [
+    "AA:s.122(1)"
+   ],
+   "signals": [
+    "TIME_LIMIT_DIFFERS"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "CI-013",
+   "b": "SP-037",
+   "class": "NEAR",
+   "jaccard": 0.36,
+   "shared_evidence": [
+    "AA:s.135(3)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT",
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST",
+    "MAY"
+   ]
+  },
+  {
+   "a": "CI-027",
+   "b": "SP-115",
+   "class": "NEAR",
+   "jaccard": 0.36,
+   "shared_evidence": [
+    "AA:s.90(h)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "CONSEQUENCE",
+    "MAY"
+   ]
+  },
+  {
+   "a": "CI-109",
+   "b": "HC-051",
+   "class": "NEAR",
+   "jaccard": 0.36,
+   "shared_evidence": [
+    "J:sc-1997-union-of-india-and-others-1997insc793"
+   ],
+   "signals": [],
+   "verdicts": [
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "CI-124",
+   "b": "LJ-058",
+   "class": "NEAR",
+   "jaccard": 0.36,
+   "shared_evidence": [
+    "AR:r.22(1)",
+    "J:sc-1990-major-suresh-chand-mehra-1990insc347"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "EV-101",
+   "b": "SP-037",
+   "class": "NEAR",
+   "jaccard": 0.36,
+   "shared_evidence": [
+    "AA:s.135(3)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST",
+    "MAY"
+   ]
+  },
+  {
+   "a": "EV-193",
+   "b": "HC-123",
+   "class": "NEAR",
+   "jaccard": 0.36,
+   "shared_evidence": [
+    "AR:r.36"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "HC-019",
+   "b": "SP-043",
+   "class": "NEAR",
+   "jaccard": 0.36,
+   "shared_evidence": [
+    "mml:ar:r22:n3"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH",
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE",
+    "MANUAL_INTERPRETATION_CONSISTENT_WITH_STATUTE"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "SHOULD"
+   ]
+  },
+  {
+   "a": "HC-030",
+   "b": "LJ-036",
+   "class": "NEAR",
+   "jaccard": 0.36,
+   "shared_evidence": [
+    "AA:s.120(2)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT",
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "HC-030",
+   "b": "SC-031",
+   "class": "NEAR",
+   "jaccard": 0.36,
+   "shared_evidence": [
+    "AA:s.120(2)",
+    "AR:r.22(3)"
+   ],
+   "signals": [
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_AND_JUDGMENT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MAY",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "HC-048",
+   "b": "SP-039",
+   "class": "NEAR",
+   "jaccard": 0.36,
+   "shared_evidence": [
+    "mml:ar:r22:n6"
+   ],
+   "signals": [],
+   "verdicts": [
+    "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+    "MANUAL_INTERPRETATION_STATUTE_SILENT"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "LJ-042",
+   "b": "SC-084",
+   "class": "NEAR",
+   "jaccard": 0.36,
+   "shared_evidence": [
+    "AA:s.120(4)",
+    "mml:aa:s120:n6"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "LJ-169",
+   "b": "SP-045",
+   "class": "NEAR",
+   "jaccard": 0.36,
+   "shared_evidence": [
+    "AR:r.53(1)(a)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MAY",
+    "MAY"
+   ]
+  },
+  {
+   "a": "PT-049",
+   "b": "SC-089",
+   "class": "NEAR",
+   "jaccard": 0.36,
+   "shared_evidence": [
+    "AA:s.169(1)"
+   ],
+   "signals": [
+    "VERDICT_CONFLICT"
+   ],
+   "verdicts": [
+    "MANUAL_DIFFERS_FROM_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "PT-108",
+   "b": "SC-119",
+   "class": "NEAR",
+   "jaccard": 0.36,
+   "shared_evidence": [
+    "AA:s.163(1)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MAY"
+   ]
+  },
+  {
+   "a": "SP-011",
+   "b": "SP-020",
+   "class": "NEAR",
+   "jaccard": 0.36,
+   "shared_evidence": [
+    "mml:aa:s80:n15"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT",
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MAY",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "AD-162",
+   "b": "AD-163",
+   "class": "NEAR",
+   "jaccard": 0.35,
+   "shared_evidence": [
+    "AR:r.15A(4)"
+   ],
+   "signals": [
+    "MODALITY_CONFLICT"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MAY"
+   ]
+  },
+  {
+   "a": "CO-014",
+   "b": "CO-015",
+   "class": "NEAR",
+   "jaccard": 0.35,
+   "shared_evidence": [
+    "AA:s.69",
+    "J:sc-2025-s-k-jain-2025insc1215",
+    "mml:p1:chVI:para1"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "CONSEQUENCE",
+    "CONSEQUENCE"
+   ]
+  },
+  {
+   "a": "CI-030",
+   "b": "CI-031",
+   "class": "NEAR",
+   "jaccard": 0.35,
+   "shared_evidence": [
+    "AR:r.180",
+    "mml:ar:r180:n1"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "EV-144",
+   "b": "EV-308",
+   "class": "NEAR",
+   "jaccard": 0.35,
+   "shared_evidence": [
+    "AA:s.142(5)",
+    "mml:aa:s142:n12"
+   ],
+   "signals": [
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "FOLLOWS_FROM_STATUTE_TEXT"
+   ],
+   "modalities": [
+    "DEFINES",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "LJ-038",
+   "b": "SP-031",
+   "class": "NEAR",
+   "jaccard": 0.35,
+   "shared_evidence": [
+    "AR:r.22(2)"
+   ],
+   "signals": [],
+   "verdicts": [
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED",
+    "CONFIRMED_BY_RULE_TEXT_VERSION_UNRESOLVED"
+   ],
+   "modalities": [
+    "MUST_NOT",
+    "MUST_NOT"
+   ]
+  },
+  {
+   "a": "LJ-041",
+   "b": "SC-012",
+   "class": "NEAR",
+   "jaccard": 0.35,
+   "shared_evidence": [
+    "AA:s.120(3)",
+    "J:sc-2016-union-of-india-ors-2016insc495"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL",
+    "JUDICIAL_QUALIFICATION_NOT_IN_MANUAL"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "LJ-134",
+   "b": "SP-063",
+   "class": "NEAR",
+   "jaccard": 0.35,
+   "shared_evidence": [
+    "AA:s.3(v)",
+    "mml:aa:s3:n8"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "DEFINES",
+    "DEFINES"
+   ]
+  },
+  {
+   "a": "LJ-161",
+   "b": "SC-019",
+   "class": "NEAR",
+   "jaccard": 0.35,
+   "shared_evidence": [
+    "AA:s.120(3)",
+    "mml:aa:s120:n3"
+   ],
+   "signals": [],
+   "verdicts": [
+    "MANUAL_DIFFERS_FROM_STATUTE",
+    "MANUAL_DIFFERS_FROM_STATUTE"
+   ],
+   "modalities": [
+    "INTERPRETS",
+    "INTERPRETS"
+   ]
+  },
+  {
+   "a": "LJ-202",
+   "b": "SC-004",
+   "class": "NEAR",
+   "jaccard": 0.35,
+   "shared_evidence": [
+    "AA:s.116(2)",
+    "mml:aa:s116:n3"
+   ],
+   "signals": [
+    "NEGATION_MISMATCH"
+   ],
+   "verdicts": [
+    "CONFIRMED_BY_STATUTE",
+    "CONFIRMED_BY_STATUTE"
+   ],
+   "modalities": [
+    "MUST",
+    "MUST"
+   ]
+  },
+  {
+   "a": "PT-087",
+   "b": "SC-106",
+   "class": "NEAR",
+   "jaccard": 0.35,
+   "shared_evidence": [
+    "AA:s.161(2)",
+    "mml:ar:r132:n1"
+   ],
+   "signals": [
+    "BASIS_DIFFERS"
+   ],
+   "verdicts": [
+    "MANUAL_ONLY_NO_HELD_AUTHORITY_FOUND",
+    "MANUAL_INTERPRETATION_STATUTE_SILENT"
+   ],
+   "modalities": [
+    "SHOULD",
+    "INTERPRETS"
+   ]
+  }
+ ]
+}

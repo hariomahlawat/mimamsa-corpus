@@ -1,0 +1,153 @@
+{
+ "note": "Consolidation result. AI consolidation is not legal validation; every candidate carries legal_validation NONE.",
+ "revision": 2,
+ "resolver": "resolver (Claude Opus 5.5)",
+ "examiner": "examiner-AD (Claude, adversarial pass)",
+ "counts": {
+  "proposals": 82,
+  "proposed_RETIRE_DUPLICATE": 17,
+  "retired_duplicate": 13,
+  "proposed_AMEND": 38,
+  "amended": 37,
+  "proposed_KEEP": 14,
+  "kept": 13,
+  "RESOLVER_EXAMINER_DISAGREE": 6,
+  "proposed_ESCALATE": 6,
+  "escalated": 6,
+  "proposed_ADD": 7,
+  "added": 7,
+  "examiner_additional_findings": 12,
+  "links": 8,
+  "links_rejected_by_examiner": 13
+ },
+ "states": {
+  "AI_REVIEWED_NO_OPEN_FINDING": 80,
+  "RETIRED_DUPLICATE": 13,
+  "AI_REVIEWED_CORRECTED": 35,
+  "HUMAN_REVIEW_QUEUE": 23
+ },
+ "active_candidates": 138,
+ "active_passing_deterministic_checks": 138,
+ "human_review_queue": [
+  {
+   "id": "AD-008",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "AD-042",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "AD-044",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "AD-119",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "AD-064",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "AD-072",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "AD-127",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "AD-138",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "AD-124",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "AD-111",
+   "reason": "RESOLVER_EXAMINER_DISAGREE"
+  },
+  {
+   "id": "AD-116",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "AD-118",
+   "reason": "LEGAL_QUESTION_ESCALATED"
+  },
+  {
+   "id": "AD-008",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "AD-033",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "AD-034",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "AD-036",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "AD-037",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "AD-078",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "AD-089",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "AD-103",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "AD-114",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "AD-026",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "AD-032",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  },
+  {
+   "id": "AD-126",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  }
+ ],
+ "queue_by_reason": {
+  "RESOLVER_EXAMINER_DISAGREE": 6,
+  "LEGAL_QUESTION_ESCALATED": 6,
+  "EXAMINER_ADDITIONAL_FINDING": 12
+ },
+ "missing_sources": [
+  "Army Rules 1954, rule 13A (termination for failure to qualify at an examination or course)",
+  "Army Rules 1954, rule 15A (release of officers on medical grounds) and SRO 17(E) of 6 December 1993",
+  "Army Rules 1954, rules 16A, 16B and 16C (retirement ages and retention; retirement at own request; resignation of commission)",
+  "Authentic printed (Gazette) table of rule 13, with SRO 116/65 and later amending SROs",
+  "Amendment of 29 May 2010 inserting item III(iii)(a) in the rule 13 table (Release Board)",
+  "Army Headquarters letter of 28 December 1988 and circular of 10 January 1989 (discharge of undesirable or habitual offenders)",
+  "Regulations for the Army 1987 (paras on tenure and age limits, retention, retirement and resignation, discharge certificates, dismissal of prisoners, ranks)",
+  "Release Regulations for the Army",
+  "Pension Regulations for the Army (1961), regulation 113(a) and current equivalent",
+  "Army Order 46 of 1980 (permanent low medical category personnel)",
+  "Notifications (if any) suspending entitlement to discharge under the r.11(1) proviso",
+  "Any rule or notification naming a \"prescribed officer\" for AA s.20(3)",
+  "Defence Service Regulations para 79 and Special Army Instructions on promotion examinations",
+  "Forms IAFY-1948, IAFY-1949, IAFY 1964",
+  "Union of India v. Deepak Kumar Santra (2009) 7 SCC 370",
+  "Armed Forces Tribunal decisions on administrative discharge and rule 17"
+ ],
+ "unresolved_questions_count": 17
+}

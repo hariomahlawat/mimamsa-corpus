@@ -1,0 +1,62 @@
+{
+ "note": "Stage definitions for the manual-anchored extraction pipeline (run_stage.py). A bundle is deliberately wider than the provisions a reader would pick first: it carries definitions, exceptions, provisos, prescribing rules, related provisions, amendment footnotes, other Acts and judgment leads. 'missing_sources' are instruments the stage needs that are not held; extractors must record what cannot be confirmed without them, never fill the gap.",
+ "version": 1,
+ "stages": {
+  "summary_powers": {
+   "prefix": "SP", "title": "Summary powers and punishments",
+   "part1": ["chIII:19-25"],
+   "rules": ["22", "26", "27", "186", "191", "192", "193", "194"],
+   "sections": ["3", "71", "80", "82", "83", "84", "85", "86", "87", "88", "89", "90", "91", "93", "94"],
+   "other": [],
+   "missing_sources": ["Regulations for the Army (paragraphs on summary disposal and on recording of punishments)", "Army Orders and forms governing summary punishment records", "any S.R.O. amending rules 191 and 192"]
+  },
+  "court_of_inquiry": {
+   "prefix": "CI", "title": "Court of Inquiry",
+   "part1": [],
+   "rules": ["22", "177", "178", "179", "180", "181", "182", "183", "184", "185", "197"],
+   "sections": ["106", "107", "135"],
+   "other": [],
+   "missing_sources": ["Regulations for the Army (paragraphs on courts of inquiry)", "Army Orders on courts of inquiry"]
+  },
+  "admin_discharge": {
+   "prefix": "AD", "title": "Administrative action, termination of service and discharge",
+   "part1": [],
+   "rules": ["11", "12", "13", "13A", "14", "15", "15A", "16", "16A", "16B", "16C", "17", "18"],
+   "sections": ["18", "19", "20", "21", "22", "23", "191"],
+   "other": ["AFTA:3,14"],
+   "missing_sources": ["Regulations for the Army (administrative action, censure, release)", "Army Headquarters policy letters on show-cause notices, censure and discharge of undesirable or inefficient personnel", "Defence Services Regulations forms"]
+  },
+  "limitation_jurisdiction": {
+   "prefix": "LJ", "title": "Limitation and jurisdiction",
+   "part1": ["chIV:10-16"],
+   "rules": ["41", "42", "51", "53", "114", "157"],
+   "sections": ["2", "3", "108", "109", "110", "112", "113", "116", "118", "119", "120", "121", "122", "123", "124"],
+   "other": [],
+   "missing_sources": ["notifications under sections 4 and 9 of the Army Act (active service declarations)"]
+  },
+  "civil_offences_concurrent": {
+   "prefix": "CO", "title": "Civil offences and concurrent jurisdiction of criminal courts and courts-martial",
+   "part1": ["chVI:1-7"],
+   "rules": ["197A"],
+   "sections": ["3", "69", "70", "104", "105", "125", "126", "127"],
+   "other": ["CRPC:475", "BNSS:521"],
+   "missing_sources": ["Criminal Courts and Court-martial (Adjustment of Jurisdiction) Rules 1978 and any successor rules made under BNSS section 521", "Regulations for the Army (paragraphs on trial by civil courts)"]
+  },
+  "evidence_safeguards": {
+   "prefix": "EV", "title": "Evidence and procedural safeguards at trial",
+   "part1": ["chV:1-9", "chV:26-35", "chV:80-98"],
+   "rules": ["33", "34", "95", "96", "97", "99", "134", "135", "136", "137", "138", "139", "140", "141", "142", "143", "149", "182"],
+   "sections": ["130", "131", "132", "133", "134", "135", "136", "137", "138", "139", "140", "141", "142", "143", "144"],
+   "other": ["IEA:24,25,26,27,101,118,132", "BSA:22,23,104,124,137"],
+   "missing_sources": ["none identified in advance; record any found"]
+  },
+  "post_trial": {
+   "prefix": "PT", "title": "Post-trial confirmation, revision, review, petitions and remedies",
+   "part1": ["chIV:88-101", "chIV:118-123"],
+   "rules": ["68", "69", "70", "71", "72", "73", "74", "131", "132", "133", "147", "147A", "201", "202"],
+   "sections": ["153", "154", "157", "158", "160", "161", "162", "163", "164", "165", "179", "182", "183", "184", "185", "186", "187", "188", "190"],
+   "other": ["AFTA:3,14,15,16,17,21,22,30,31"],
+   "missing_sources": ["Regulations for the Army (paragraphs on petitions and post-confirmation review)", "Army Orders on petitions under section 164"]
+  }
+ }
+}

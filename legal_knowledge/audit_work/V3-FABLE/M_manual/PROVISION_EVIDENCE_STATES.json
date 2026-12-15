@@ -1,0 +1,130 @@
+{
+ "note": "Axes are independent. 'NONE_RECORDED' with basis NOT_COMPARABLE_NO_RECORD is not evidence of correctness. Judgment mentions use two conservative patterns and are a lower bound.",
+ "provisions": 410,
+ "judgment_files_searched": 4276,
+ "instrument": {
+  "INSTRUMENT_HELD_UNSPLIT": 212,
+  "INSTRUMENT_HELD_SPLIT": 198
+ },
+ "record": {
+  "RECORD_MISSING": 212,
+  "RECORD_HELD": 191,
+  "PROVISION_OMITTED_OR_REPEALED": 7
+ },
+ "version": {
+  "VERSION_UNRESOLVED": 212,
+  "VERSION_HISTORY_ON_RECORD": 198
+ },
+ "issue": {
+  "NONE_RECORDED": 366,
+  "ISSUE_RECORDED": 28,
+  "P1_CONFLICT_RECORDED": 16
+ },
+ "issue_basis": {
+  "NOT_COMPARABLE_NO_RECORD": 212,
+  "COMPARED_WITH_HELD_RECORD": 198
+ },
+ "manual": {
+  "ANNOTATED_WITH_NOTES": 319,
+  "REPRODUCED_NO_NOTES": 79,
+  "NOT_LOCATED": 12
+ },
+ "part_one": {
+  "CITED_IN_PART_I": 210,
+  "NOT_CITED": 200
+ },
+ "judgments": {
+  "SEARCHED_NONE_FOUND": 253,
+  "MENTIONS_FOUND": 157
+ },
+ "display": {
+  "NOT_VERIFIABLE_RECORD_MISSING": 186,
+  "UNVERIFIED_NO_ISSUE_RECORDED": 174,
+  "QUALIFIED_RECORDED_ISSUE": 28,
+  "BLOCKED_RECORDED_CONFLICT": 15,
+  "HISTORICAL_PROVISION_OMITTED": 7
+ },
+ "old_state_would_have_said_no_recorded_issue_but_record_missing": 186,
+ "most_mentioned_in_judgments": [
+  [
+   "r.13",
+   118
+  ],
+  [
+   "s.20",
+   47
+  ],
+  [
+   "r.180",
+   47
+  ],
+  [
+   "s.164",
+   45
+  ],
+  [
+   "r.22",
+   31
+  ],
+  [
+   "r.14",
+   30
+  ],
+  [
+   "s.69",
+   27
+  ],
+  [
+   "s.18",
+   26
+  ],
+  [
+   "s.63",
+   26
+  ],
+  [
+   "s.19",
+   20
+  ],
+  [
+   "s.39",
+   16
+  ],
+  [
+   "s.122",
+   14
+  ],
+  [
+   "r.17",
+   14
+  ],
+  [
+   "s.21",
+   13
+  ],
+  [
+   "s.71",
+   13
+  ],
+  [
+   "s.160",
+   13
+  ],
+  [
+   "s.125",
+   12
+  ],
+  [
+   "s.26",
+   11
+  ],
+  [
+   "s.3",
+   10
+  ],
+  [
+   "s.27",
+   10
+  ]
+ ]
+}

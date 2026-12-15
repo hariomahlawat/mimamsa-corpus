@@ -1,0 +1,35 @@
+{
+ "note": "Consolidation result. AI consolidation is not legal validation; every candidate carries legal_validation NONE.",
+ "revision": 3,
+ "resolver": "supplementary-extractor-rules-184-185",
+ "examiner": "EXAMINER_Claude Sonnet 5.5 (examiner role, supplement ADD proposals)",
+ "counts": {
+  "proposals": 6,
+  "proposed_ADD": 6,
+  "links_rejected_by_examiner": 4,
+  "added": 6,
+  "examiner_additional_findings": 1
+ },
+ "states": {
+  "AI_REVIEWED_NO_OPEN_FINDING": 88,
+  "AI_REVIEWED_CORRECTED": 27,
+  "RETIRED_DUPLICATE": 9,
+  "HUMAN_REVIEW_QUEUE": 14
+ },
+ "active_candidates": 129,
+ "active_passing_deterministic_checks": 129,
+ "human_review_queue": [
+  {
+   "id": "CI-094",
+   "reason": "EXAMINER_ADDITIONAL_FINDING"
+  }
+ ],
+ "queue_by_reason": {
+  "EXAMINER_ADDITIONAL_FINDING": 1
+ },
+ "missing_sources": [
+  "Reliable held text of rule 186 (boundary unreliable because rule 187 is not located)",
+  "SRO 44 of 24 January 1985 substituting rule 184"
+ ],
+ "unresolved_questions_count": 4
+}

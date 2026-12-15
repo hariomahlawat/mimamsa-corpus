@@ -1,0 +1,93 @@
+{
+ "aft": {
+  "NO_AUTOMATED_EVIDENCE": 469,
+  "OCR_DERIVED_TEXT": 186,
+  "PAGE_LABELS_PRESENT_BUT_NOT_MATCHING": 10,
+  "in_fetch_plan": 682,
+  "qualified": 17,
+  "qualified_SC-1": 17,
+  "records": 682
+ },
+ "hc_allahabad": {
+  "NO_AUTOMATED_EVIDENCE": 261,
+  "SIGNED_WHOLE_FILE_AWAITING_SIGNATURE_VALIDATION": 48,
+  "in_fetch_plan": 320,
+  "qualified": 11,
+  "qualified_SC-1": 11,
+  "records": 320
+ },
+ "hc_delhi": {
+  "COMPLETE_BUT_TEXT_DIVERGENT": 1,
+  "FILE_INTEGRITY_ANOMALY": 35,
+  "NO_AUTOMATED_EVIDENCE": 418,
+  "OCR_DERIVED_TEXT": 28,
+  "PAGE_LABELS_PRESENT_BUT_NOT_MATCHING": 27,
+  "SIGNED_WHOLE_FILE_AWAITING_SIGNATURE_VALIDATION": 43,
+  "in_fetch_plan": 2149,
+  "not_in_fetch_plan": 10,
+  "qualified": 1597,
+  "qualified_SC-1": 1597,
+  "records": 2159
+ },
+ "hc_jkl": {
+  "NO_AUTOMATED_EVIDENCE": 275,
+  "OCR_DERIVED_TEXT": 1,
+  "PAGE_LABELS_PRESENT_BUT_NOT_MATCHING": 77,
+  "SIGNED_WHOLE_FILE_AWAITING_SIGNATURE_VALIDATION": 18,
+  "in_fetch_plan": 413,
+  "qualified": 42,
+  "qualified_SC-1": 42,
+  "records": 413
+ },
+ "hc_punjab_haryana": {
+  "NO_AUTOMATED_EVIDENCE": 821,
+  "OCR_DERIVED_TEXT": 135,
+  "PAGE_LABELS_PRESENT_BUT_NOT_MATCHING": 29,
+  "SIGNED_WHOLE_FILE_AWAITING_SIGNATURE_VALIDATION": 394,
+  "in_fetch_plan": 1381,
+  "not_in_fetch_plan": 14,
+  "qualified": 2,
+  "qualified_SC-1": 2,
+  "records": 1395
+ },
+ "notification": {
+  "NO_AUTOMATED_EVIDENCE": 37,
+  "OCR_DERIVED_TEXT": 1,
+  "SIGNED_WHOLE_FILE_AWAITING_SIGNATURE_VALIDATION": 2,
+  "in_fetch_plan": 40,
+  "records": 40
+ },
+ "other": {
+  "NO_AUTOMATED_EVIDENCE": 40,
+  "PAGE_LABELS_PRESENT_BUT_NOT_MATCHING": 1,
+  "SIGNED_WHOLE_FILE_AWAITING_SIGNATURE_VALIDATION": 11,
+  "in_fetch_plan": 64,
+  "qualified": 12,
+  "qualified_SC-1": 8,
+  "qualified_SC-3": 4,
+  "records": 64
+ },
+ "rules_regulations": {
+  "NO_AUTOMATED_EVIDENCE": 21,
+  "in_fetch_plan": 21,
+  "records": 21
+ },
+ "statute": {
+  "NO_AUTOMATED_EVIDENCE": 19,
+  "OCR_DERIVED_TEXT": 3,
+  "STATUTE_SECTIONS_VERIFIED_END_NOT_ANCHORED": 1,
+  "in_fetch_plan": 31,
+  "qualified": 8,
+  "qualified_SC-2": 8,
+  "records": 31
+ },
+ "supreme_court": {
+  "NO_AUTOMATED_EVIDENCE": 208,
+  "OCR_DERIVED_TEXT": 1,
+  "in_fetch_plan": 370,
+  "not_in_fetch_plan": 6,
+  "qualified": 161,
+  "qualified_SC-3": 161,
+  "records": 376
+ }
+}

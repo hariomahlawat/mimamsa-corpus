@@ -1,0 +1,365 @@
+{
+ "note": "Candidates only. Name collisions are expected for common names. Not findings.",
+ "documents_scanned": 4256,
+ "families": {
+  "F01 High Court writ over Tribunal orders": {
+   "anchors": {
+    "Shri\\s+Kant\\s+Sharma": {
+     "citing_documents": 26,
+     "by_court": {
+      "hc": 21,
+      "sc": 5
+     },
+     "cue_documents": {
+      "FOLLOWED": 9,
+      "REFERRED_LARGER_BENCH": 1,
+      "OVERRULED": 1,
+      "DOUBTED": 1,
+      "NOT_CORRECT_LAW": 1
+     },
+     "negative_candidates": [
+      {
+       "doc_id": "hc-jkl-2017-swp-2612-2000-jkhc020001552000-1-2017-07-31",
+       "cues": [
+        "REFERRED_LARGER_BENCH"
+       ]
+      },
+      {
+       "doc_id": "sc-2020-balkrishna-ram-2020insc26",
+       "cues": [
+        "OVERRULED"
+       ]
+      },
+      {
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "cues": [
+        "DOUBTED",
+        "NOT_CORRECT_LAW"
+       ]
+      }
+     ]
+    },
+    "Parashotam\\s+Dass": {
+     "citing_documents": 14,
+     "by_court": {
+      "hc": 12,
+      "sc": 2
+     },
+     "cue_documents": {
+      "FOLLOWED": 2
+     },
+     "negative_candidates": []
+    },
+    "Balkrishna\\s+Ram": {
+     "citing_documents": 17,
+     "by_court": {
+      "hc": 16,
+      "sc": 1
+     },
+     "cue_documents": {
+      "FOLLOWED": 4
+     },
+     "negative_candidates": []
+    }
+   }
+  },
+  "F02 Disability pension, entitlement rules": {
+   "anchors": {
+    "Dharamvir\\s+Singh": {
+     "citing_documents": 705,
+     "by_court": {
+      "hc": 695,
+      "sc": 10
+     },
+     "cue_documents": {
+      "FOLLOWED": 92,
+      "DISTINGUISHED": 6,
+      "EXPLAINED": 3
+     },
+     "negative_candidates": []
+    },
+    "Rajbir\\s+Singh": {
+     "citing_documents": 309,
+     "by_court": {
+      "hc": 302,
+      "sc": 7
+     },
+     "cue_documents": {
+      "FOLLOWED": 228,
+      "DISTINGUISHED": 4
+     },
+     "negative_candidates": []
+    },
+    "Sukhvinder\\s+Singh": {
+     "citing_documents": 97,
+     "by_court": {
+      "hc": 95,
+      "sc": 2
+     },
+     "cue_documents": {
+      "FOLLOWED": 5,
+      "DISTINGUISHED": 1,
+      "OVERRULED": 1
+     },
+     "negative_candidates": [
+      {
+       "doc_id": "hc-delhi-2020-w-p-c-6093-2020-dlhc010241772020-1-2020-09-08",
+       "cues": [
+        "OVERRULED"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "F03 Judicial review of court-martial": {
+   "anchors": {
+    "S\\.?\\s?N\\.?\\s+Mukherjee": {
+     "citing_documents": 33,
+     "by_court": {
+      "hc": 20,
+      "sc": 13
+     },
+     "cue_documents": {
+      "FOLLOWED": 11,
+      "EXPLAINED": 2,
+      "REFERRED_LARGER_BENCH": 2,
+      "NOT_CORRECT_LAW": 1
+     },
+     "negative_candidates": [
+      {
+       "doc_id": "hc-delhi-2016-lpa-108-2016-dlhc010264272016-1-2016-07-13",
+       "cues": [
+        "REFERRED_LARGER_BENCH"
+       ]
+      },
+      {
+       "doc_id": "hc-delhi-2018-lpa-671-2017-dlhc014261182017-1-2018-11-16",
+       "cues": [
+        "REFERRED_LARGER_BENCH"
+       ]
+      },
+      {
+       "doc_id": "sc-2023-union-of-india-ors-2023insc265",
+       "cues": [
+        "NOT_CORRECT_LAW"
+       ]
+      }
+     ]
+    },
+    "Ranjit\\s+Thakur": {
+     "citing_documents": 52,
+     "by_court": {
+      "hc": 34,
+      "sc": 18
+     },
+     "cue_documents": {
+      "EXPLAINED": 10,
+      "FOLLOWED": 13,
+      "DISTINGUISHED": 2
+     },
+     "negative_candidates": []
+    }
+   }
+  },
+  "F04 Criminal court or court-martial (ss.125-126)": {
+   "anchors": {
+    "Som\\s+Datt\\s+Datta": {
+     "citing_documents": 13,
+     "by_court": {
+      "hc": 6,
+      "sc": 7
+     },
+     "cue_documents": {
+      "FOLLOWED": 5
+     },
+     "negative_candidates": []
+    },
+    "Jasbir\\s+Singh": {
+     "citing_documents": 16,
+     "by_court": {
+      "hc": 14,
+      "sc": 2
+     },
+     "cue_documents": {
+      "FOLLOWED": 2
+     },
+     "negative_candidates": []
+    },
+    "Joginder\\s+Singh": {
+     "citing_documents": 34,
+     "by_court": {
+      "hc": 34
+     },
+     "cue_documents": {
+      "FOLLOWED": 2
+     },
+     "negative_candidates": []
+    }
+   }
+  },
+  "F05 Limitation for trial (s.122)": {
+   "anchors": {
+    "V\\.?\\s?N\\.?\\s+Singh": {
+     "citing_documents": 6,
+     "by_court": {
+      "hc": 2,
+      "sc": 4
+     },
+     "cue_documents": {
+      "FOLLOWED": 3
+     },
+     "negative_candidates": []
+    },
+    "Rajvir\\s+Singh": {
+     "citing_documents": 4,
+     "by_court": {
+      "hc": 2,
+      "sc": 2
+     },
+     "cue_documents": {
+      "FOLLOWED": 2,
+      "EXPLAINED": 1
+     },
+     "negative_candidates": []
+    }
+   }
+  },
+  "F06 Summary court-martial": {
+   "anchors": {
+    "Vishav\\s+Priya\\s+Singh": {
+     "citing_documents": 10,
+     "by_court": {
+      "hc": 8,
+      "sc": 2
+     },
+     "cue_documents": {
+      "FOLLOWED": 3
+     },
+     "negative_candidates": []
+    }
+   }
+  },
+  "F07 Article 33 and fundamental rights": {
+   "anchors": {
+    "Ram\\s+Sarup": {
+     "citing_documents": 13,
+     "by_court": {
+      "hc": 6,
+      "sc": 7
+     },
+     "cue_documents": {
+      "FOLLOWED": 7
+     },
+     "negative_candidates": []
+    },
+    "Prithi\\s+Pal\\s+Singh": {
+     "citing_documents": 30,
+     "by_court": {
+      "hc": 16,
+      "sc": 14
+     },
+     "cue_documents": {
+      "FOLLOWED": 14
+     },
+     "negative_candidates": []
+    }
+   }
+  },
+  "F08 Armed Forces (Special Powers) Act": {
+   "anchors": {
+    "Naga\\s+People": {
+     "citing_documents": 4,
+     "by_court": {
+      "sc": 4
+     },
+     "cue_documents": {
+      "FOLLOWED": 2
+     },
+     "negative_candidates": []
+    },
+    "Extra\\s+Judicial\\s+Execution": {
+     "citing_documents": 1,
+     "by_court": {
+      "sc": 1
+     },
+     "cue_documents": {
+      "FOLLOWED": 1
+     },
+     "negative_candidates": []
+    }
+   }
+  },
+  "F09 Women officers, permanent commission": {
+   "anchors": {
+    "Babita\\s+Puniya": {
+     "citing_documents": 14,
+     "by_court": {
+      "hc": 10,
+      "sc": 4
+     },
+     "cue_documents": {
+      "FOLLOWED": 8,
+      "EXPLAINED": 3
+     },
+     "negative_candidates": []
+    },
+    "Nitisha": {
+     "citing_documents": 13,
+     "by_court": {
+      "hc": 7,
+      "sc": 6
+     },
+     "cue_documents": {
+      "FOLLOWED": 4,
+      "DISTINGUISHED": 2,
+      "EXPLAINED": 1
+     },
+     "negative_candidates": []
+    }
+   }
+  },
+  "F10 Pension parity": {
+   "anchors": {
+    "D\\.?\\s?S\\.?\\s+Nakara": {
+     "citing_documents": 49,
+     "by_court": {
+      "hc": 39,
+      "sc": 10
+     },
+     "cue_documents": {
+      "EXPLAINED": 19,
+      "FOLLOWED": 4,
+      "DISTINGUISHED": 3
+     },
+     "negative_candidates": []
+    },
+    "Ex-?\\s?Servicemen\\s+Movement": {
+     "citing_documents": 0,
+     "by_court": {},
+     "cue_documents": {},
+     "negative_candidates": []
+    },
+    "S\\.?\\s?P\\.?\\s?S\\.?\\s+Vains": {
+     "citing_documents": 5,
+     "by_court": {
+      "hc": 3,
+      "sc": 2
+     },
+     "cue_documents": {
+      "OVERRULED": 1,
+      "FOLLOWED": 1
+     },
+     "negative_candidates": [
+      {
+       "doc_id": "hc-delhi-2010-w-p-c-11160-2009-dlhc011272532009-1-2010-08-16",
+       "cues": [
+        "OVERRULED"
+       ]
+      }
+     ]
+    }
+   }
+  }
+ }
+}

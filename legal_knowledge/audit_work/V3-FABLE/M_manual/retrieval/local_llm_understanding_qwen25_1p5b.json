@@ -1,0 +1,1292 @@
+{
+ "model": "Qwen2.5-1.5B-Instruct",
+ "decoding": "greedy",
+ "prompt_version": 2,
+ "items": {
+  "NQ01": {
+   "stage_raw": "LIMITATION_JURISDICTION",
+   "stage": "LIMITATION_JURISDICTION",
+   "terms": [
+    "Arrest",
+    "Detention",
+    "Suspension",
+    "Restriction",
+    "Confinement",
+    "Detention without trial",
+    "Precedent",
+    "Prohibition"
+   ]
+  },
+  "NQ02": {
+   "stage_raw": "SUMMARY_PUNISHMENT",
+   "stage": "SUMMARY_PUNISHMENT",
+   "terms": [
+    "Arrest",
+    "Detention without charge",
+    "Misconduct",
+    "Offense",
+    "Conduct unbecoming soldier",
+    "Dismissal",
+    "Retribution"
+   ]
+  },
+  "NQ03": {
+   "stage_raw": "COURT_OF_INQUIRY",
+   "stage": "COURT_OF_INQUIRY",
+   "terms": [
+    "\"Arrest\"",
+    "\"Detention\"",
+    "\"Detention without trial\"",
+    "\"Officer's authority\"",
+    "\"Military discipline\"",
+    "\"Command responsibility\"",
+    "\"Dismissal of officer\"",
+    "\"Prohibition on drinking\""
+   ]
+  },
+  "NQ04": {
+   "stage_raw": "ARREST_CUSTODY",
+   "stage": "ARREST_CUSTODY",
+   "terms": [
+    "Arrest",
+    "Detention",
+    "Court-Martial",
+    "Procedural Suspension",
+    "Legal Proceedings",
+    "Commander's Discretion",
+    "Right of Appeal",
+    "Military Law Enforcement"
+   ]
+  },
+  "NQ05": {
+   "stage_raw": "SUMMARY_PUNISHMENT",
+   "stage": "SUMMARY_PUNISHMENT",
+   "terms": [
+    "Detention",
+    "Custody",
+    "Inquiry",
+    "Report",
+    "Discharge",
+    "Appeal",
+    "Transfer",
+    "Prosecution"
+   ]
+  },
+  "NQ06": {
+   "stage_raw": "ABSENCE_DESERTION",
+   "stage": "ABSENCE_DESERTION",
+   "terms": [
+    "Detention without charge",
+    "Custody pending trial",
+    "Arrest warrant",
+    "Procedural fairness",
+    "Judicial review",
+    "Bail conditions",
+    "Military jurisdiction",
+    "Legal representation"
+   ]
+  },
+  "NQ07": {
+   "stage_raw": "LIMITATION_JURISDICTION",
+   "stage": "LIMITATION_JURISDICTION",
+   "terms": [
+    "Detention prior to trial",
+    "Pre-trial confinement",
+    "Custody pending charges",
+    "Sentence reduction",
+    "Imprisonment on remand",
+    "Detention of accused",
+    "Pre-sentence custody",
+    "Custodial period"
+   ]
+  },
+  "NQ08": {
+   "stage_raw": "HEARING_SOE",
+   "stage": "HEARING_SOE",
+   "terms": [
+    "\"Right of Inquiry\"",
+    "\"Witness Examination\"",
+    "\"Commander's Report\"",
+    "\"Trial by Battle\"",
+    "\"Military Law\"",
+    "\"Courage Clause\"",
+    "\"Judicial Review\"",
+    "\"Legal Precedent\""
+   ]
+  },
+  "NQ09": {
+   "stage_raw": "HEARING_SOE",
+   "stage": "HEARING_SOE",
+   "terms": [
+    "Arrest",
+    "Detention",
+    "Charge",
+    "Investigation",
+    "Evidence",
+    "Conviction",
+    "Sentence"
+   ]
+  },
+  "NQ10": {
+   "stage_raw": "HEARING_SOE",
+   "stage": "HEARING_SOE",
+   "terms": [
+    "Section 23(1) of the Army Act 1950",
+    "Rule 6 of Army Rules 1954",
+    "Section 27 of the Army Act 1950",
+    "Rule 10 of Army Rules 1954",
+    "Section 28 of the Army Act"
+   ]
+  },
+  "NQ11": {
+   "stage_raw": "ABSENCE_DESERTION",
+   "stage": "ABSENCE_DESERTION",
+   "terms": [
+    "Section 23 - Duty of witness",
+    "Rule 6 - Obstruction of investigation",
+    "Rule 7 - Failure to attend court-martial",
+    "Rule 8 - Disobedience to lawful order",
+    "Rule 9 - Breach of secrecy during investigation",
+    "Rule 10 - Unlawful absence from duty"
+   ]
+  },
+  "NQ12": {
+   "stage_raw": "HEARING_SOE",
+   "stage": "HEARING_SOE",
+   "terms": [
+    "Prosecution",
+    "Indictment",
+    "Trial",
+    "Sentence",
+    "Appeal",
+    "Plea",
+    "Jurisdiction",
+    "Dismissal"
+   ]
+  },
+  "NQ13": {
+   "stage_raw": "ABSENCE_DESERTION",
+   "stage": "ABSENCE_DESERTION",
+   "terms": [
+    "Arrested",
+    "Detained",
+    "Convicted",
+    "Sentence",
+    "Imprisonment",
+    "Fine",
+    "Discharge",
+    "Dismissal"
+   ]
+  },
+  "NQ14": {
+   "stage_raw": "SUMMARY_PUNISHMENT",
+   "stage": "SUMMARY_PUNISHMENT",
+   "terms": [
+    "Arrest",
+    "Detention",
+    "Suspension of rights",
+    "Procedural fairness",
+    "Operational necessity",
+    "Emergency measures",
+    "Military justice",
+    "Field court-martial"
+   ]
+  },
+  "NQ15": {
+   "stage_raw": "SUMMARY_PUNISHMENT",
+   "stage": "SUMMARY_PUNISHMENT",
+   "terms": [
+    "Article 23",
+    "Rule 67",
+    "Regulation 10",
+    "Order 12",
+    "Provision 15",
+    "Article 24",
+    "Rule 68",
+    "Regulation 11",
+    "Order 13"
+   ]
+  },
+  "NQ16": {
+   "stage_raw": "SUMMARY_PUNISHMENT",
+   "stage": "SUMMARY_PUNISHMENT",
+   "terms": [
+    "Detention",
+    "Arrest",
+    "Sentence",
+    "Imprisonment",
+    "Confinement",
+    "Detained",
+    "Cellar",
+    "Prison"
+   ]
+  },
+  "NQ17": {
+   "stage_raw": "SUMMARY_PUNISHMENT",
+   "stage": "SUMMARY_PUNISHMENT",
+   "terms": [
+    "Detention",
+    "Dismissal",
+    "Suspension",
+    "Restriction of rank",
+    "Reprimand",
+    "Censure",
+    "Fine",
+    "Discharge"
+   ]
+  },
+  "NQ18": {
+   "stage_raw": "SUMMARY_PUNISHMENT",
+   "stage": "SUMMARY_PUNISHMENT",
+   "terms": [
+    "Fine for breaking windscreen",
+    "Vehicle damage compensation",
+    "Pay reduction for misconduct",
+    "Military discipline regulations",
+    "Punishment for negligence",
+    "Pay deduction for infractions",
+    "Windscreen repair costs reimbursement",
+    "Maximum allowable deductions"
+   ]
+  },
+  "NQ19": {
+   "stage_raw": "SUMMARY_PUNISHMENT",
+   "stage": "SUMMARY_PUNISHMENT",
+   "terms": [
+    "Arrest",
+    "Detention",
+    "Conviction",
+    "Sentence",
+    "Punishment",
+    "Court Martial",
+    "Dismissal",
+    "Discharge"
+   ]
+  },
+  "NQ20": {
+   "stage_raw": "SUMMARY_PUNISHMENT",
+   "stage": "SUMMARY_PUNISHMENT",
+   "terms": [
+    "Arrest",
+    "Detention",
+    "Suspension",
+    "Dismissal",
+    "Fine",
+    "Restriction of leave",
+    "Reprimand",
+    "Discharge"
+   ]
+  },
+  "NQ21": {
+   "stage_raw": "SCM",
+   "stage": "SCM",
+   "terms": [
+    "Discharge without cause",
+    "Seniority forfeiture",
+    "Court-martial waiver",
+    "Commanders' discretion",
+    "Appeal process",
+    "Military discipline regulations",
+    "Misconduct assessment",
+    "Probationary status termination"
+   ]
+  },
+  "NQ22": {
+   "stage_raw": "COURT_OF_INQUIRY",
+   "stage": "COURT_OF_INQUIRY",
+   "terms": [
+    "Inquiry initiated.",
+    "Finger pointing.",
+    "Company Havildar Major's responsibility.",
+    "Investigation continuation.",
+    "Commanders' discretion.",
+    "Legal proceedings initiation.",
+    "Military discipline action.",
+    "Appropriate administrative measures."
+   ]
+  },
+  "NQ23": {
+   "stage_raw": "LIMITATION_JURISDICTION",
+   "stage": "LIMITATION_JURISDICTION",
+   "terms": [
+    "Admissions made under oath",
+    "Privilege of self-incrimination",
+    "Exclusionary rule",
+    "Double jeopardy clause",
+    "Right to counsel",
+    "Probable cause",
+    "Inadmissible evidence",
+    "Burden of proof"
+   ]
+  },
+  "NQ24": {
+   "stage_raw": "COURT_OF_INQUIRY",
+   "stage": "COURT_OF_INQUIRY",
+   "terms": [
+    "Inquiry order issued by superior officer.",
+    "Company may be held responsible if investigation reveals negligence.",
+    "Discharge of responsibility requires formal report.",
+    "Investigation must follow Army procedures outlined in rules.",
+    "Commanders have authority over subordinate units' actions.",
+    "Misconduct within a unit may affect individual's career.",
+    "Legal proceedings could result in disciplinary action against"
+   ]
+  },
+  "NQ25": {
+   "stage_raw": "COURT_OF_INQUIRY",
+   "stage": "COURT_OF_INQUIRY",
+   "terms": [
+    "Section 23 of the Army Act 1950",
+    "Rule 6 of Army Rules 1954",
+    "Officer-in-Charge (OIC)",
+    "Non-commissioned Officer (NCO) and Havaldar",
+    "Inquiry Committee",
+    "Oath-taking procedure",
+    "Military Tribunal",
+    "Appointing"
+   ]
+  },
+  "NQ26": {
+   "stage_raw": "COURT_OF_INQUIRY",
+   "stage": "COURT_OF_INQUIRY",
+   "terms": [
+    "Detention of person without warrant",
+    "Arrest for contempt",
+    "Summoning by authority",
+    "Prohibition on refusal to appear",
+    "Duty to comply with orders",
+    "Right to due process",
+    "Legal obligation to testify",
+    "Authority to compel attendance"
+   ]
+  },
+  "NQ27": {
+   "stage_raw": "COURT_OF_INQUIRY",
+   "stage": "COURT_OF_INQUIRY",
+   "terms": [
+    "Right to be informed about proceedings",
+    "Right to copies of documents",
+    "Duty to preserve evidence",
+    "Confidentiality of communications",
+    "Right to appeal against adverse action",
+    "Duty to cooperate with investigation",
+    "Protection of personal information",
+    "Right to access official records"
+   ]
+  },
+  "NQ28": {
+   "stage_raw": "SUMMARY_PUNISHMENT",
+   "stage": "SUMMARY_PUNISHMENT",
+   "terms": [
+    "Arrest",
+    "Detention",
+    "Sentence",
+    "Imprisonment",
+    "Conviction",
+    "Court-martial",
+    "Officer's authority",
+    "Commander's responsibility"
+   ]
+  },
+  "NQ29": {
+   "stage_raw": "SCM",
+   "stage": "SCM",
+   "terms": [
+    "Prosecution's right to call witnesses.",
+    "Defense counsel's presence at trial.",
+    "Cross-examination of witnesses by defense counsel.",
+    "Right to present evidence on behalf of the accused.",
+    "Summary court-martial proceedings.",
+    "Military justice system.",
+    "Legal representation rights.",
+    "Witness testimony restrictions.",
+    "Commanders' discretion regarding legal assistance."
+   ]
+  },
+  "NQ30": {
+   "stage_raw": "SCM",
+   "stage": "SCM",
+   "terms": [
+    "Confession of guilt",
+    "Verdict of guilty",
+    "Sentence pronounced",
+    "Imprisonment",
+    "Fine",
+    "Discharge",
+    "Suspension",
+    "Appeal dismissed"
+   ]
+  },
+  "NQ31": {
+   "stage_raw": "SCM",
+   "stage": "SCM",
+   "terms": [
+    "Misbehaviour before officers",
+    "Insubordination",
+    "Assault with intent to cause bodily harm",
+    "Offence against good order and discipline"
+   ]
+  },
+  "NQ32": {
+   "stage_raw": "SCM",
+   "stage": "SCM",
+   "terms": [
+    "Arrest",
+    "Detention",
+    "Trial",
+    "Sentence",
+    "Conviction",
+    "Discharge",
+    "Dismissal",
+    "Jail"
+   ]
+  },
+  "NQ33": {
+   "stage_raw": "SCM",
+   "stage": "SCM",
+   "terms": [
+    "Army Court of Criminal Appeal",
+    "Appeal against conviction",
+    "Court Martial",
+    "Sentence passed",
+    "Summary Court-Martial",
+    "Trial proceedings",
+    "Warrant Officer Commanding"
+   ]
+  },
+  "NQ34": {
+   "stage_raw": "SCM",
+   "stage": "SCM",
+   "terms": [
+    "Accomplice",
+    "Command responsibility",
+    "Misconduct",
+    "Offense",
+    "Offender",
+    "Punishment",
+    "Responsibility",
+    "Summary court-martial"
+   ]
+  },
+  "NQ35": {
+   "stage_raw": "SCM",
+   "stage": "SCM",
+   "terms": [
+    "Amendment of Charge Sheet",
+    "Correction of Date",
+    "Jurisdictional Error",
+    "Misidentification of Time Period",
+    "Reconsideration of Proceedings",
+    "Corrective Action Required",
+    "Amendment Procedure",
+    "Legal Notice for Correction"
+   ]
+  },
+  "NQ36": {
+   "stage_raw": "SUMMARY_PUNISHMENT",
+   "stage": "SUMMARY_PUNISHMENT",
+   "terms": [
+    "Army Act 1950 - Discharge Order",
+    "Army Act 1950 - Suspension Order",
+    "Army Act 1950 - Probationary Discharge",
+    "Army Act 1950 - Court-Martial Waiver",
+    "Army Rules 1954 - Commanding Officer's Discharge Authority",
+    "Army Rules"
+   ]
+  },
+  "NQ37": {
+   "stage_raw": "SUMMARY_PUNISHMENT",
+   "stage": "SUMMARY_PUNISHMENT",
+   "terms": [
+    "Arrest",
+    "Detention",
+    "Suspension of pay",
+    "Dismissal",
+    "Court-martial proceedings",
+    "Disciplinary inquiry",
+    "Offence",
+    "Conviction"
+   ]
+  },
+  "NQ38": {
+   "stage_raw": "ADMIN_DISCHARGE",
+   "stage": "ADMIN_DISCHARGE",
+   "terms": [
+    "Conviction under Section 237 of the Indian Penal Code (IPC)",
+    "Imprisonment for six months as punishment",
+    "Discharge from service due to conviction",
+    "Service discipline violation",
+    "Military justice system",
+    "Probationary"
+   ]
+  },
+  "NQ39": {
+   "stage_raw": "ADMIN_DISCHARGE",
+   "stage": "ADMIN_DISCHARGE",
+   "terms": [
+    "Article 26",
+    "Articles 37-39",
+    "Rule 10",
+    "Rule 11",
+    "Rule 12",
+    "Rule 13",
+    "Rule 14",
+    "Rule 15"
+   ]
+  },
+  "NQ40": {
+   "stage_raw": "ADMIN_DISCHARGE",
+   "stage": "ADMIN_DISCHARGE",
+   "terms": [
+    "\"Discharge Order\"",
+    "\"Effective Date\"",
+    "\"Backdating\"",
+    "\"Cancelling Discharge\"",
+    "\"Military Law\"",
+    "\"Army Act 1950\"",
+    "\"Army Rules 1954\"",
+    "\"Commander's Decision\""
+   ]
+  },
+  "NQ41": {
+   "stage_raw": "SCM",
+   "stage": "SCM",
+   "terms": [
+    "Discharge",
+    "Resignation",
+    "Suspension",
+    "Retirement",
+    "Probationary status termination",
+    "Medical discharge order",
+    "Court-martial proceedings",
+    "Appeal process"
+   ]
+  },
+  "NQ42": {
+   "stage_raw": "ADMIN_DISCHARGE",
+   "stage": "ADMIN_DISCHARGE",
+   "terms": [
+    "Discharge certificate",
+    "Certificate of dismissal",
+    "Leave release form",
+    "Official letter of discharge",
+    "Summary court-martial report",
+    "Service record amendment",
+    "Probationary period termination",
+    "Military personnel separation document"
+   ]
+  },
+  "NQ43": {
+   "stage_raw": "LIMITATION_JURISDICTION",
+   "stage": "LIMITATION_JURISDICTION",
+   "terms": [
+    "Article 26",
+    "Articles 37-39",
+    "Rule 10",
+    "Rule 11",
+    "Rule 12",
+    "Rule 13",
+    "Rule 14",
+    "Rule 15"
+   ]
+  },
+  "NQ44": {
+   "stage_raw": "SCM",
+   "stage": "SCM",
+   "terms": [
+    "Arrest",
+    "Detention",
+    "Suspension of pay",
+    "Dismissal",
+    "Discharge",
+    "Pension suspension",
+    "Court-martial",
+    "Criminal proceedings"
+   ]
+  },
+  "NQ45": {
+   "stage_raw": "SUMMARY_PUNISHMENT",
+   "stage": "SUMMARY_PUNISHMENT",
+   "terms": [
+    "Offense of murder.",
+    "Military justice jurisdiction.",
+    "Court martial proceedings.",
+    "Discharge from service.",
+    "Punishment commutation.",
+    "Appeal process.",
+    "Military discipline regulations.",
+    "Criminal liability."
+   ]
+  },
+  "NQ46": {
+   "stage_raw": "SUMMARY_PUNISHMENT",
+   "stage": "SUMMARY_PUNISHMENT",
+   "terms": [
+    "Army Act 1950 - Military Justice (Trial of Offenders)",
+    "Army Rules 1954 - Trial of Offenders by Magistrate"
+   ]
+  },
+  "NQ47": {
+   "stage_raw": "ABSENCE_DESERTION",
+   "stage": "ABSENCE_DESERTION",
+   "terms": [
+    "Arrested",
+    "Detained",
+    "Convicted",
+    "Sentence",
+    "Appeal",
+    "Dismissed",
+    "Discharged"
+   ]
+  },
+  "NQ48": {
+   "stage_raw": "LIMITATION_JURISDICTION",
+   "stage": "LIMITATION_JURISDICTION",
+   "terms": [
+    "Arrest",
+    "Detention",
+    "Trial",
+    "Sentence",
+    "Conviction",
+    "Appeal",
+    "Removal",
+    "Discharge"
+   ]
+  },
+  "NQ49": {
+   "stage_raw": "SUMMARY_PUNISHMENT",
+   "stage": "SUMMARY_PUNISHMENT",
+   "terms": [
+    "Article 23",
+    "Rule 67",
+    "Section 10",
+    "Rule 70",
+    "Article 24",
+    "Rule 68",
+    "Article 25",
+    "Rule 71"
+   ]
+  },
+  "NQ50": {
+   "stage_raw": "ABSENCE_DESERTION",
+   "stage": "ABSENCE_DESERTION",
+   "terms": [
+    "Detention pending investigation",
+    "Absence without leave (AWOL)",
+    "Unexplained absence",
+    "Leave of absence expired",
+    "Duty assignment violation",
+    "Unauthorized absence",
+    "Military discipline breach",
+    "Probationary period termination"
+   ]
+  },
+  "NQ51": {
+   "stage_raw": "ADMIN_DISCHARGE",
+   "stage": "ADMIN_DISCHARGE",
+   "terms": [
+    "OverstayLeave",
+    "FatherHospitality",
+    "MilitaryLaw",
+    "LeavesOfAbsence",
+    "PayWavier",
+    "ArmedForcesRegulations",
+    "ArmyAct1950",
+    "ArmyRules1954"
+   ]
+  },
+  "NQ52": {
+   "stage_raw": "ABSENCE_DESERTION",
+   "stage": "ABSENCE_DESERTION",
+   "terms": [
+    "Arrest",
+    "Detention",
+    "Suspension of pay",
+    "Ineligibility for promotion",
+    "Discharge",
+    "Dismissal",
+    "Conviction",
+    "Sentence"
+   ]
+  },
+  "NQ53": {
+   "stage_raw": "ARREST_CUSTODY",
+   "stage": "ARREST_CUSTODY",
+   "terms": [
+    "Detention under Section 23(1) of the Army Act",
+    "Arrest with immediate effect under Section 23(2)",
+    "Warrantless arrest permissible if exigent circumstances exist",
+    "Proof of arrest required includes identification of person arrested",
+    "Evidence sufficient to establish identity and act of desertion",
+    "Trial proceedings must be conducted"
+   ]
+  },
+  "NQ54": {
+   "stage_raw": "ABSENCE_DESERTION",
+   "stage": "ABSENCE_DESERTION",
+   "terms": [
+    "Disperse",
+    "Surrendered",
+    "Absconded",
+    "Detention",
+    "Custody",
+    "Forfeiture",
+    "Disposal",
+    "Restitution"
+   ]
+  },
+  "NQ55": {
+   "stage_raw": "ABSENCE_DESERTION",
+   "stage": "ABSENCE_DESERTION",
+   "terms": [
+    "Conspiracy",
+    "Accomplice",
+    "Misrepresentation",
+    "Negligence",
+    "Desertion preparation",
+    "Unauthorized absence",
+    "Unlawful assembly",
+    "Espionage"
+   ]
+  },
+  "NQ56": {
+   "stage_raw": "SUMMARY_PUNISHMENT",
+   "stage": "SUMMARY_PUNISHMENT",
+   "terms": [
+    "Admitted under Section 2(3) of the Army Act.",
+    "Civil Surgeon's report as evidence.",
+    "Medical records verification required.",
+    "Absentee's testimony corroborated by medical documentation.",
+    "Hospitalization confirmed by official records.",
+    "Court may order further investigation into claims.",
+    "Evidence admissible if substantiated by credible sources."
+   ]
+  },
+  "NQ57": {
+   "stage_raw": "SCM",
+   "stage": "SCM",
+   "terms": [
+    "Complaint of misconduct",
+    "Appeal against demotion",
+    "Grievance procedure",
+    "Command responsibility",
+    "Misconduct charge",
+    "Dismissal proceedings",
+    "Disciplinary action",
+    "Military justice system"
+   ]
+  },
+  "NQ58": {
+   "stage_raw": "LIMITATION_JURISDICTION",
+   "stage": "LIMITATION_JURISDICTION",
+   "terms": [
+    "Army Act 1950 - Salary Attachment",
+    "Army Act 1950 - Civil Court Proceedings",
+    "Army Act 1950 - Unpaid Bank Loan",
+    "Army Act 1950 - Maintenance Payments",
+    "Army Rules 1954 - Pay Disbursement",
+    "Army Rules 1954 - Family Support"
+   ]
+  },
+  "NQ59": {
+   "stage_raw": "HEARING_SOE",
+   "stage": "HEARING_SOE",
+   "terms": [
+    "Article_II(2)(a)"
+   ]
+  },
+  "NQ60": {
+   "stage_raw": "LIMITATION_JURISDICTION",
+   "stage": "LIMITATION_JURISDICTION",
+   "terms": [
+    "Army Act 1950 - Suspension Order",
+    "Army Act 1950 - Pay Stoppage Order",
+    "Army Act 1950 - Court-Martial Detention",
+    "Army Act 1950 - Military Discipline",
+    "Army Rules 1954 - Suspension Procedure",
+    "Army Rules 1954 - Pay Dis"
+   ]
+  },
+  "MQ01": {
+   "stage_raw": "SUMMARY_PUNISHMENT",
+   "stage": "SUMMARY_PUNISHMENT",
+   "terms": [
+    "Grant leave extension beyond original duration.",
+    "Issue formal apology letter to the Sepoy's family.",
+    "Award a commendation plaque for self-initiated return.",
+    "Provide counseling session with a senior officer.",
+    "Conduct a debriefing meeting with other officers.",
+    "Implement stricter leave management policy.",
+    "Review and update leave regulations.",
+    "Ensure proper documentation"
+   ]
+  },
+  "MQ02": {
+   "stage_raw": "ABSENCE_DESERTION",
+   "stage": "ABSENCE_DESERTION",
+   "terms": [
+    "Absence Without Leave (AWOL)",
+    "Detention of Person",
+    "Punishment by Severe Restraint",
+    "Suspension from Service",
+    "Discharge from Service",
+    "Court Martial Proceedings",
+    "Appeal Against Discharge",
+    "Military Discipline Regulations"
+   ]
+  },
+  "MQ03": {
+   "stage_raw": "LIMITATION_JURISDICTION",
+   "stage": "LIMITATION_JURISDICTION",
+   "terms": [
+    "Detention",
+    "Custody",
+    "Arrest",
+    "Hearing",
+    "Charge",
+    "Trial",
+    "Sentence",
+    "Appeal"
+   ]
+  },
+  "MQ04": {
+   "stage_raw": "SUMMARY_PUNISHMENT",
+   "stage": "SUMMARY_PUNISHMENT",
+   "terms": [
+    "Army Act 1950 - Punishment of Offenders (Article 23)",
+    "Army Act 1950 - Summary Discharge (Article 26)",
+    "Army Act 1950 - Court Martial (Article 27)",
+    "Army Rules 1954 - Punishment of Offenders (Rule 10"
+   ]
+  },
+  "MQ05": {
+   "stage_raw": "HEARING_SOE",
+   "stage": "HEARING_SOE",
+   "terms": [
+    "\"Caution\"",
+    "\"Statement\"",
+    "\"Confession\"",
+    "\"Admission\"",
+    "\"Indictment\"",
+    "\"Charge\"",
+    "\"Defence\"",
+    "\"Answer\""
+   ]
+  },
+  "MQ06": {
+   "stage_raw": "SUMMARY_PUNISHMENT",
+   "stage": "SUMMARY_PUNISHMENT",
+   "terms": [
+    "Arrest",
+    "Detention",
+    "Fine",
+    "Dismissal",
+    "Suspension",
+    "Conviction",
+    "Discharge",
+    "Restraint"
+   ]
+  },
+  "MQ07": {
+   "stage_raw": "ARREST_CUSTODY",
+   "stage": "ARREST_CUSTODY",
+   "terms": [
+    "Arrested person is referred to as \"Jawan\"",
+    "The arrest is handled by \"Civil Police\"",
+    "Commanding Officer must authorize the arrest",
+    "The commanding officer then arranges for the Jawan's trial",
+    "Military justice system applies",
+    "Sentence can be"
+   ]
+  },
+  "MQ08": {
+   "stage_raw": "SUMMARY_PUNISHMENT",
+   "stage": "SUMMARY_PUNISHMENT",
+   "terms": [
+    "Field Punishment No. 1",
+    "Field Punishment No. 2",
+    "Field Punishment No. 3",
+    "Field Punishment No. 4",
+    "Field Punishment No. 5",
+    "Field Punishment No. 6",
+    "Field Punishment No. 7",
+    "Field Punishment No. 8"
+   ]
+  },
+  "MQ09": {
+   "stage_raw": "SUMMARY_PUNISHMENT",
+   "stage": "SUMMARY_PUNISHMENT",
+   "terms": [
+    "Article 23 of the Army Act 1950",
+    "Section 6 of Army Rules 1954",
+    "Summary Court-Martial procedure",
+    "Impeachment proceedings",
+    "Punishment by fine",
+    "Discharge from service",
+    "Appeal process"
+   ]
+  },
+  "MQ10": {
+   "stage_raw": "COURT_OF_INQUIRY",
+   "stage": "COURT_OF_INQUIRY",
+   "terms": [
+    "Right to be informed of charges",
+    "Right to defend oneself",
+    "Right against self-incrimination",
+    "Right to present evidence",
+    "Right to appeal",
+    "Right to cross-examine witnesses",
+    "Right to compulsory attendance",
+    "Right to privacy during investigation"
+   ]
+  },
+  "MQ11": {
+   "stage_raw": "ADMIN_DISCHARGE",
+   "stage": "ADMIN_DISCHARGE",
+   "terms": [
+    "Dismissal",
+    "Discharge",
+    "Detention",
+    "Suspension",
+    "Restriction of leave",
+    "Probation",
+    "Retirement",
+    "Termination"
+   ]
+  },
+  "MQ12": {
+   "stage_raw": "LIMITATION_JURISDICTION",
+   "stage": "LIMITATION_JURISDICTION",
+   "terms": [
+    "Arrestable Offence",
+    "Presumption of Criminal Conduct",
+    "Time Limitation Period",
+    "Commander's Knowledge",
+    "Officer's Duty to Report",
+    "Military Law Enforcement",
+    "Prosecution Timeline",
+    "Legal Disposition Inquiry"
+   ]
+  },
+  "MQ13": {
+   "stage_raw": "SUMMARY_PUNISHMENT",
+   "stage": "SUMMARY_PUNISHMENT",
+   "terms": [
+    "Detention under Article 23 of the Army Act",
+    "Commanding Officer's authority to discipline",
+    "Probationary period as per Rule 6(1) of Army Rules",
+    "Suspension pending investigation",
+    "Warning as per Rule 7(1)(a) of Army Rules",
+    "Restriction on duties until sober",
+    "Dis"
+   ]
+  },
+  "MQ14": {
+   "stage_raw": "HEARING_SOE",
+   "stage": "HEARING_SOE",
+   "terms": [
+    "Army Complaints Commission",
+    "Appeal against Dismissal",
+    "Disciplinary Proceedings",
+    "Court Martial",
+    "Arrest of Offender",
+    "Detention without Charge",
+    "Suspension from Service",
+    "Dismissal"
+   ]
+  },
+  "MQ15": {
+   "stage_raw": "SUMMARY_PUNISHMENT",
+   "stage": "SUMMARY_PUNISHMENT",
+   "terms": [
+    "Pay deduction under Article 23 of the Army Act 1950.",
+    "Payment authorized by Commanding Officer (CO) under Rule 6(1)(a).",
+    "Deduction not exceeding one month's pay under Rule 7(1)."
+   ]
+  },
+  "MQ16": {
+   "stage_raw": "SCM",
+   "stage": "SCM",
+   "terms": [
+    "Military Counsel",
+    "Legal Assistance",
+    "Defense Advocates",
+    "Court-Martial Privilege",
+    "Duty of Honor",
+    "Witness Protection",
+    "Confidentiality Clause",
+    "Prohibited Interference"
+   ]
+  },
+  "MQ17": {
+   "stage_raw": "SCM",
+   "stage": "SCM",
+   "terms": [
+    "Commanding Officer (CO)",
+    "Juror(s)",
+    "Witness(es)",
+    "Oath of Office",
+    "Military Judge",
+    "Accused",
+    "Charge(s)"
+   ]
+  },
+  "MQ18": {
+   "stage_raw": "SCM",
+   "stage": "SCM",
+   "terms": [
+    "Adjudication",
+    "Charge",
+    "Conviction",
+    "Sentence",
+    "Appeal",
+    "Jurisdiction",
+    "Dismissal",
+    "Impeachment"
+   ]
+  },
+  "MQ19": {
+   "stage_raw": "SUMMARY_PUNISHMENT",
+   "stage": "SUMMARY_PUNISHMENT",
+   "terms": [
+    "Article 136",
+    "Article 137",
+    "Article 138",
+    "Article 139",
+    "Article 140",
+    "Article 141",
+    "Article 142",
+    "Article 143"
+   ]
+  },
+  "MQ20": {
+   "stage_raw": "SCM",
+   "stage": "SCM",
+   "terms": [
+    "Appeal",
+    "Review",
+    "Sentence revision",
+    "Military review board",
+    "Court of Criminal Appeals",
+    "Judicial inquiry",
+    "Dismissal proceedings",
+    "Amnesty"
+   ]
+  },
+  "MQ21": {
+   "stage_raw": "COURT_OF_INQUIRY",
+   "stage": "COURT_OF_INQUIRY",
+   "terms": [
+    "Oath",
+    "Witness testimony",
+    "Privilege",
+    "Exclusionary rule",
+    "Probable cause",
+    "Admissibility",
+    "Contested case",
+    "Appeal process"
+   ]
+  },
+  "MQ22": {
+   "stage_raw": "COURT_OF_INQUIRY",
+   "stage": "COURT_OF_INQUIRY",
+   "terms": [
+    "Army Act 1950: Section 27(3)",
+    "Army Rules 1954: Rule 65(a)"
+   ]
+  },
+  "MQ23": {
+   "stage_raw": "ABSENCE_DESERTION",
+   "stage": "ABSENCE_DESERTION",
+   "terms": [
+    "Discharge",
+    "Reinstatement",
+    "Commutation of sentence",
+    "Probationary period",
+    "Detention",
+    "Custody",
+    "Sentence reduction",
+    "Parole"
+   ]
+  },
+  "MQ24": {
+   "stage_raw": "LIMITATION_JURISDICTION",
+   "stage": "LIMITATION_JURISDICTION",
+   "terms": [
+    "Detention beyond prescribed limits",
+    "Pre-trial detention exceeding statutory period",
+    "Custody pending trial",
+    "Extended pre-trial confinement",
+    "Overdue custody of accused",
+    "Excessive pre-trial detention",
+    "Unlawful detention of accused",
+    "Overstay of custody for accused"
+   ]
+  },
+  "MQ25": {
+   "stage_raw": "ARREST_CUSTODY",
+   "stage": "ARREST_CUSTODY",
+   "terms": [
+    "\"Arrest\"",
+    "\"Detention\"",
+    "\"Detention without trial\"",
+    "\"Officer's Court\"",
+    "\"Dismissal of Officer\"",
+    "\"Disciplinary Action\"",
+    "\"Rank Insignia Suspension\"",
+    "\"Discharge from Service\""
+   ]
+  },
+  "MQ26": {
+   "stage_raw": "ABSENCE_DESERTION",
+   "stage": "ABSENCE_DESERTION",
+   "terms": [
+    "Misconduct",
+    "Desertion",
+    "Unauthorized absence",
+    "Breach of duty",
+    "Negligence",
+    "Offense against discipline",
+    "Violation of regulations",
+    "Disobedience"
+   ]
+  },
+  "MQ27": {
+   "stage_raw": "HEARING_SOE",
+   "stage": "HEARING_SOE",
+   "terms": [
+    "Dismissal of charges",
+    "Exoneration",
+    "Nullification of complaint",
+    "Withdrawal of case",
+    "Termination of investigation",
+    "Release from prosecution",
+    "Abatement of proceedings",
+    "Suspension of court-martial"
+   ]
+  },
+  "MQ28": {
+   "stage_raw": "HEARING_SOE",
+   "stage": "HEARING_SOE",
+   "terms": [
+    "Examination-in-chief",
+    "Cross-examination",
+    "Admit",
+    "Dismiss",
+    "Objection",
+    "Sustained",
+    "Overruled",
+    "Rebuttal"
+   ]
+  },
+  "MQ29": {
+   "stage_raw": "SUMMARY_PUNISHMENT",
+   "stage": "SUMMARY_PUNISHMENT",
+   "terms": [
+    "\"Accusation\"",
+    "\"Charge Sheet\"",
+    "\"Indictment\"",
+    "\"Proceeding\"",
+    "\"Trial\"",
+    "\"Verdict\"",
+    "\"Sentence\"",
+    "\"Appeal\""
+   ]
+  },
+  "MQ30": {
+   "stage_raw": "ADMIN_DISCHARGE",
+   "stage": "ADMIN_DISCHARGE",
+   "terms": [
+    "Discharge",
+    "Suspension",
+    "Court-martial proceedings",
+    "Appeal process",
+    "Administrative removal",
+    "Probationary status termination",
+    "Military discipline review",
+    "Disciplinary action dismissal"
+   ]
+  },
+  "MQ31": {
+   "stage_raw": "ADMIN_DISCHARGE",
+   "stage": "ADMIN_DISCHARGE",
+   "terms": [
+    "Dismissal",
+    "Suspension",
+    "Detention",
+    "Retractions",
+    "Reprimand",
+    "Censure",
+    "Ineligibility",
+    "Discharge"
+   ]
+  },
+  "MQ32": {
+   "stage_raw": "ADMIN_DISCHARGE",
+   "stage": "ADMIN_DISCHARGE",
+   "terms": [
+    "Army Service Record",
+    "Reason for Leaving Service",
+    "Discharge Order",
+    "Service Termination",
+    "Retirement Certificate",
+    "Probationary Discharge",
+    "Reserve Duty Release",
+    "Separation Document"
+   ]
+  },
+  "MQ33": {
+   "stage_raw": "LIMITATION_JURISDICTION",
+   "stage": "LIMITATION_JURISDICTION",
+   "terms": [
+    "Discharge",
+    "Resignation",
+    "Absence without leave",
+    "Misconduct",
+    "Disciplinary proceedings",
+    "Appeal process",
+    "Court-martial",
+    "Sentence enforcement"
+   ]
+  },
+  "MQ34": {
+   "stage_raw": "SUMMARY_PUNISHMENT",
+   "stage": "SUMMARY_PUNISHMENT",
+   "terms": [
+    "Article 23(1)",
+    "Punitive Discharge",
+    "Appeal against punishment",
+    "Military Discipline Court",
+    "Articles of War",
+    "Misconduct",
+    "Reprimand",
+    "Suspension"
+   ]
+  },
+  "MQ35": {
+   "stage_raw": "SCM",
+   "stage": "SCM",
+   "terms": [
+    "Murder (Section 3)",
+    "Military Offences (Section 2)",
+    "Peacetime (Section 7)",
+    "Cantonment (Section 6)",
+    "Accomplice (if applicable)"
+   ]
+  },
+  "MQ36": {
+   "stage_raw": "LIMITATION_JURISDICTION",
+   "stage": "LIMITATION_JURISDICTION",
+   "terms": [
+    "Detention under Section 23 of the Army Act",
+    "Duty to maintain discipline within the ranks",
+    "Authority to enforce orders issued by superior officers",
+    "Legal jurisdictional requirements for handing over detainees",
+    "Civil courts' authority to hear cases involving soldiers",
+    "Military justice procedures overriding civilian court actions",
+    "Commanders' responsibility to ensure lawful"
+   ]
+  }
+ },
+ "seconds_total": 2206
+}
