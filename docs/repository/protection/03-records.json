@@ -1,0 +1,15 @@
+{
+  "name": "D8-record-branches",
+  "target": "branch",
+  "enforcement": "active",
+  "bypass_actors": [],
+  "conditions": {"ref_name": {"include": [
+    "refs/heads/raw-data",
+    "refs/heads/codex/v3-independent-assurance",
+    "refs/heads/claude/v3-successor",
+    "refs/heads/claude/v3-fable-corpus-qualification"], "exclude": []}},
+  "rules": [
+    {"type": "deletion"},
+    {"type": "non_fast_forward"}
+  ]
+}
