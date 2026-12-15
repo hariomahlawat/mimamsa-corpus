@@ -55,3 +55,18 @@ All entries are in `R1_DEFECT_REGISTER.md`, with evidence.
 
 Unchanged from RC-1, with one exception: the install rehearsal is now **DQ-1**, an outstanding deployment qualification
 by owner decision, because no separate host exists. Production signing remains on HOLD.
+
+## RC-3 (supersedes RC-2 as the current candidate, 15 Dec 2026)
+
+- **What it is:** RC-2 plus the corrections from Fable's RC-2 re-test. The register's "Fable RC-2 re-test and RC-3
+  corrections" section lists them with evidence.
+- **Build:** app `13767a33`, package `pkg-13767a33` (339 files, SHA256SUMS
+  `410dd38d6db66add755608c2703076aa23b5680919cc720e3ca8178b68531178`, verify ok).
+- **Corpus:** unchanged.
+- **Tests:** 239 of 239 focused tests.
+- **Real-corpus checks** (API and browser, on the RC-3 package):
+  - Q08 now leads with the AFT Act and Maj Gen Shri Kant Sharma, with no BNSS;
+  - a question that names a criminal code keeps the code material;
+  - PE-25 no longer overlaps at 1366 px with the search column open.
+
+Later commits change documentation only.
