@@ -53,6 +53,10 @@ $Act = Join-Path $AppDir 'activation\Mimamsa.Activation.exe'
 $WebExe = Join-Path $AppDir 'web\Mimamsa.Web.exe'
 $Py = Join-Path $AppDir 'python\python.exe'
 $DbName = 'mimamsa'; $Owner = 'mimamsa_owner'; $WebSvc = 'MimamsaWeb'
+# UTF-8 WITHOUT a byte-order mark: Windows PowerShell 5.1 writes one with -Encoding UTF8, and the .NET and Python JSON
+# readers of these files reject it
+$Utf8 = New-Object System.Text.UTF8Encoding($false)
+function Write-Text([string]$path, [string]$text) { [IO.File]::WriteAllText($path, $text, $Utf8) }
 
 function Say([string]$m, [string]$c = 'Gray') { Write-Host $m -ForegroundColor $c }
 function Log([string]$step, [string]$result, [hashtable]$extra = @{}) {
@@ -61,7 +65,7 @@ function Log([string]$step, [string]$result, [hashtable]$extra = @{}) {
     New-Item -ItemType Directory -Force $d | Out-Null
     $o = [ordered]@{ at = (Get-Date).ToUniversalTime().ToString('o'); step = $step; result = $result; bundle_id = $script:BundleId; release = $Meta.release }
     foreach ($k in $extra.Keys) { $o[$k] = $extra[$k] }
-    ($o | ConvertTo-Json -Compress -Depth 5) | Add-Content -Encoding UTF8 (Join-Path $d 'setup-runs.jsonl')
+    [IO.File]::AppendAllText((Join-Path $d 'setup-runs.jsonl'), ($o | ConvertTo-Json -Compress -Depth 5) + "`n", $Utf8)
 }
 function Test-Admin { ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) }
 function Assert-Mutating([string]$what) {
@@ -362,10 +366,10 @@ function Step-Install {
                         # the web stores create their tables in public; backups and the backup role's grants cover both
                         # schemas, as in the accepted restore journeys
                         backup = [ordered]@{ db_schemas = @('public', 'site') } }
-    if (-not (Test-Path $InstallJson)) { ($conf | ConvertTo-Json -Depth 6) | Set-Content -Encoding UTF8 $InstallJson }
+    if (-not (Test-Path $InstallJson)) { Write-Text $InstallJson ($conf | ConvertTo-Json -Depth 6) }
     New-Item -ItemType Directory -Force (Split-Path $SettingsFile) | Out-Null
     ([pscustomobject]@{ InstallRoot = $InstallRoot; DataRoot = $DataRoot; Port = $Port; recorded_at = (Get-Date).ToUniversalTime().ToString('o') } |
-        ConvertTo-Json) | Set-Content -Encoding UTF8 $SettingsFile
+        ConvertTo-Json) | ForEach-Object { Write-Text $SettingsFile $_ }
     # 1-5: the package's installer (layout, services under virtual accounts, ACLs, firewall)
     $pkg = Join-Path $Bundle 'app'
     Invoke-Installer $pkg (Join-Path $DataRoot 'logs\install-evidence')
@@ -415,7 +419,7 @@ function Step-Install {
 }
 function Save-Installed($o) {
     $f = Join-Path $Cfg 'INSTALLED_BUNDLE.json'
-    ($o | ConvertTo-Json -Depth 6) | Set-Content -Encoding UTF8 "$f.tmp"
+    Write-Text "$f.tmp" ($o | ConvertTo-Json -Depth 6)
     Move-Item -Force "$f.tmp" $f
 }
 function Set-WebServiceEnvironment {
@@ -582,7 +586,7 @@ function Step-Restore {
             if (-not $head) { throw "the restore result names no journal-head release; nothing was re-imported (the restored data are kept). Result: $($r.Raw)" }
             $tmp = "$ckpt.tmp"
             ([pscustomobject]@{ backup = $BackupPath; head = $head; retained = @($retained); restored_at = (Get-Date).ToUniversalTime().ToString('o') } |
-                ConvertTo-Json) | Set-Content -Encoding UTF8 $tmp
+                ConvertTo-Json) | ForEach-Object { Write-Text $tmp $_ }
             Move-Item -Force $tmp $ckpt
         }
         # media for re-import: this bundle's corpus plus any -CorpusMedia release folders, matched by release id
