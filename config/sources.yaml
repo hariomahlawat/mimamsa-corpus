@@ -22,6 +22,9 @@ defaults:
   # Heavy sources only run in this window (IST = UTC+05:30): 20:00-08:00 IST.
   quiet_hours_ist: { start: "20:00", end: "08:00" }
   max_file_mb: 200
+  # Every fetch URL and every redirect hop must be HTTPS (HK-1, ported from the ACQ-01 branch). A source may
+  # also set require_https: true itself, but cannot switch this global rule off (crawler/config.py).
+  require_https: true
 
 sources:
 
@@ -315,6 +318,46 @@ sources:
       - { identifier: in.ernet.dli.2015.110569, title: "Manual Of Military Law. War Office. 1907.", year: 1907, note: "British manual" }
       - { identifier: in.ernet.dli.2015.279009, title: "Manual Of Military Law War Office 1907", year: null, note: "British manual; possibly a duplicate scan" }
       - { identifier: dli.ernet.237370,         title: "Manual Of Military Law (1929)", year: 1929, note: "British manual" }
+
+  # DESW (Department of Ex-Servicemen Welfare, Ministry of Defence) allow-list, prepared on 2026-11-22 (PR #9) and
+  # ported in HK-1. PREPARED ONLY: downloading is NOT authorised by the owner. download_authorised: false makes
+  # `fetch` refuse this source in code (crawler/fetch.py); enabled: false keeps it out of default runs.
+  # Recorded 2026-11-22: HTTPS with certificate verification passing, no redirects, plain HTTP answers 503
+  # (not used); robots.txt answers 403, which the crawler treats as "no robots.txt" (RFC 9309: 4xx = unavailable).
+  desw:
+    phase: 2
+    enabled: false
+    download_authorised: false
+    priority: 3
+    heavy: false
+    allowed_hosts: [desw.gov.in]
+    require_https: true
+    documents:
+      - doc_id: rules-entitlement-casualty-pensionary-awards-2023
+        url: "https://desw.gov.in/sites/default/files/Entitlement%20Rules%202023.pdf"
+        title: "Entitlement Rules for Casualty Pensionary Awards to the Armed Forces Personnel, 2023"
+        doc_type: rules
+        year: 2023
+        number: "MoD letter dated 21-09-2023"
+        issuing_authority: "Ministry of Defence (Department of Ex-Servicemen Welfare)"
+        note: "Official DESW copy; 49,925,674 bytes; Last-Modified 2026-10-20; ETag 2f9ce2a-65e46bf272800 (HEAD, 2026-11-22)"
+      - doc_id: rules-entitlement-casualty-pensionary-awards-2023-alt
+        url: "https://desw.gov.in/sites/default/files/2026-10/Entitlement%20Rules%202023.pdf"
+        title: "Entitlement Rules 2023 with MoD letter of 21-09-2023 (second official DESW copy)"
+        doc_type: rules
+        year: 2023
+        number: "MoD letter dated 21-09-2023"
+        issuing_authority: "Ministry of Defence (Department of Ex-Servicemen Welfare)"
+        parent_doc_id: rules-entitlement-casualty-pensionary-awards-2023
+        note: "Second official DESW copy; 13,011,188 bytes; Last-Modified 2026-10-20; discovery copy SHA-256 29f6fa2c..."
+      - doc_id: manual-guide-medical-officers-military-pensions-2023
+        url: "https://desw.gov.in/sites/default/files/2026-10/GMO%202023.pdf"
+        title: "Guide to Medical Officers (Military Pensions), 2023"
+        doc_type: manual
+        year: 2023
+        number: null
+        issuing_authority: "Ministry of Defence (Department of Ex-Servicemen Welfare)"
+        note: "Official DESW copy; 36,908,350 bytes; Last-Modified 2026-10-20"
 
 # Explicitly forbidden: never fetch, even if linked. Subdomains of a blocked host are blocked too.
 blocked_hosts:

@@ -29,7 +29,8 @@ from .state import StateDB
 
 log = logging.getLogger("mimamsa.cli")
 
-DISCOVERERS = {"indiacode": indiacode, "aft": aft, "sci": opendata, "hc": opendata, "official_copies": direct, "legislative": direct, "bprd": direct}
+DISCOVERERS = {"indiacode": indiacode, "aft": aft, "sci": opendata, "hc": opendata, "official_copies": direct, "legislative": direct, "bprd": direct,
+               "desw": direct}
 
 
 def _replay(args) -> str | None:
@@ -239,6 +240,10 @@ def cmd_fetch(args, cfg) -> int:
     db_path, log_dir, _ = _paths(args)
     setup_logging(log_dir, verbose=args.verbose)
     cfg.source(args.source)
+    if not cfg.download_authorised(args.source):
+        print(f"{args.source} is marked download_authorised: false (prepared configuration only); nothing is fetched.",
+              file=sys.stderr)
+        return 3
     if not args.yes_download:
         print("fetch downloads documents. Review `dry-run` first, then re-run with --yes-download.", file=sys.stderr)
         return 3
