@@ -51,3 +51,9 @@ Of the six that were poor or mixed for the reasons corrected, four improved clea
 ## 4. Not re-tested
 
 Studio version line and date column; the wording of the Graph and Admin pages; anything Opus queued for R1.1. Tested as Admin only.
+
+## 5. Regression check on the criminal codes (added after Opus's note)
+
+- **Q11 "Can he be tried again?"** re-run on RC-2, 36 seconds, passages chosen by the model: the criminal-procedure double-jeopardy provisions are still shown, and the Army Act section prohibiting a second trial now appears second, with the same Supreme Court judgment as before. Mixed to good; no regression.
+- **Q10** shows one criminal-procedure passage in RC-2 against four in RC-1. Neither build showed the Penal Code, the new Sanhita's commencement or savings provisions, or the Army Act section on civil offences, so this is not a loss of the answering code; it remains the open date-question finding (PE-15).
+- **Rank words:** no rank-related miss was seen in the re-run questions (sepoy, jawan and soldier all resolved to the Army). Corporal, naik and the other ranks Opus listed as missing were not re-tested.
