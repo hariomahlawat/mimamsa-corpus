@@ -1,5 +1,5 @@
 // R1 M2: AI-assisted research page (/assistant), shown only when the session reports capability research_agent.
-// Every passage shown is a verbatim, server-verified quotation with a link to the exact page of the served copy. The
+// Every passage shown is a verbatim quotation, text-matched by the server with a link to the exact page of the served copy. The
 // optional AI reading (synthesis) appears only when the server enables it, always under its fixed label, with each
 // sentence's citations linked to the passages. Nothing is stored client-side (no question text in storage).
 import { api } from "./api.js";
@@ -19,7 +19,7 @@ export function assistantPage(main, nav) {
   const form = h("form.ask-form", ta, h("div.ask-actions", btn, status));
   add(main, h("div.page",
     h("h1", "Research assistant"),
-    h("p.muted", "Runs entirely on this installation. Answers are built from verbatim passages of the published library, each checked against its source page. It is a research aid, not legal advice."),
+    h("p.muted", "Runs entirely on this installation. Answers are verbatim passages from the published library, each matched character for character against its source page. Matching the text is not legal verification: relevance, currency and later treatment are not checked. A research aid, not legal advice."),
     form, out));
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -31,7 +31,7 @@ export function assistantPage(main, nav) {
     try {
       const r = await api("/api/research/ask", { method: "POST", body: { question: q }, signal: inflight.signal });
       render(out, r, nav);
-      status.textContent = r.abstained ? "No verified answer." : `${r.evidence.length} verified passage(s).`;
+      status.textContent = r.abstained ? "No passage could be shown for this question." : `${r.evidence.length} verbatim passage(s), each text-matched to its source page.`;
     } catch (err) {
       if (err.name === "AbortError") return;
       status.textContent = "";
@@ -55,12 +55,17 @@ function render(out, r, nav) {
   }
   if (!r.evidence?.length) return;
   const rel = r.evidence.filter((e) => e.role === "relevant"), con = r.evidence.filter((e) => e.role === "contrary");
+  const badges = (e) => [e.text_quality_flagged ? h("span.chip.chip-gated", { title: "OCR or low-confidence text: check the original page" }, "Text quality: check original") : null,
+    e.starts_mid_sentence || e.ends_mid_sentence ? h("span.chip", { title: "The excerpt begins or ends mid-sentence" }, "Partial sentence") : null].filter(Boolean);
   const block = (title, list) => h("section.ask-evidence", h("h2", title), ...list.map((e) => h("article.ask-passage", { id: "ask-" + e.ref },
     h("header", h("strong", `[${e.ref}] `), h("a", { href: passageLink(e), onclick: (ev) => { ev.preventDefault(); nav.go(passageLink(e)); } }, e.title),
-      h("span.muted", ` · ${typeLabel(e.doc_type) || e.doc_type || ""}${e.issue_date ? " · " + fmtDate(e.issue_date) : ""} · page ${e.page}`)),
-    h("blockquote", e.text))));
-  if (rel.length) add(out, block("Verified passages", rel));
-  if (con.length) add(out, block("Contrary or limiting passages", con));
+      h("span.muted", ` · ${typeLabel(e.doc_type) || e.doc_type || ""}${e.issue_date ? " · " + fmtDate(e.issue_date) : ""} · page ${e.page} `), ...badges(e)),
+    h("blockquote", (e.starts_mid_sentence ? "… " : "") + e.text + (e.ends_mid_sentence ? " …" : "")))));
+  const relTitle = r.selected_by === "model" ? "Verbatim passages (selected by the local model)"
+    : r.selected_by === "search_rank_model_found_none" ? "Search results (the model judged none relevant; read with care)"
+    : "Verbatim passages (in search-rank order)";
+  if (rel.length) add(out, block(relTitle, rel));
+  if (con.length) add(out, block("Possibly contrary or limiting (suggested by the local model; label not verified)", con));
   const fb = h("div.ask-feedback", h("span.muted", "Was this useful? "));
   for (const [kind, label] of [["helpful", "Helpful"], ["not_helpful", "Not helpful"], ["wrong_citation", "Wrong citation"], ["missing_source", "Missing source"]])
     add(fb, h("button.btn", { type: "button", onclick: async (ev) => {

@@ -13,16 +13,20 @@ public sealed class FeedbackStore(string path)
     readonly object _gate = new();
     public string Path { get; } = System.IO.Path.GetFullPath(path);
 
-    public void Append(JsonObject o)
+    public const long MaxBytes = 20L * 1024 * 1024;   // review: bounded store; Admin exports and archives it
+
+    public bool Append(JsonObject o)
     {
         var line = o.ToJsonString() + "\n";
         lock (_gate)
         {
+            if (File.Exists(Path) && new FileInfo(Path).Length + line.Length > MaxBytes) return false;
             Directory.CreateDirectory(System.IO.Path.GetDirectoryName(Path)!);
             using var fs = new FileStream(Path, FileMode.Append, FileAccess.Write, FileShare.Read);
             var b = System.Text.Encoding.UTF8.GetBytes(line);
             fs.Write(b); fs.Flush(flushToDisk: true);
         }
+        return true;
     }
 
     public byte[] ReadAll() { lock (_gate) return File.Exists(Path) ? File.ReadAllBytes(Path) : []; }
@@ -42,11 +46,12 @@ public static partial class Api
             var comment = Str("comment", 2000);
             var rid = Str("response_id", 64); if (rid is not null && !System.Text.RegularExpressions.Regex.IsMatch(rid, "^[A-Za-z0-9-]{1,64}$")) rid = null;
             var page = Str("page", 300); if (page is not null && !page.StartsWith('/')) page = null;
-            store.Append(new JsonObject
+            var stored = store.Append(new JsonObject
             {
                 ["at"] = DateTimeOffset.UtcNow.ToString("O"), ["user_id"] = p!.UserId, ["kind"] = kind,
                 ["response_id"] = rid, ["page"] = page, ["comment"] = string.IsNullOrEmpty(comment) ? null : comment,
             });
+            if (!stored) return Json(new { error = "The feedback store is full; ask an Admin to export and archive it." }, 507);
             await s.Identity.AuditAsync(p.UserId, "feedback", rid ?? "", kind);
             return Json(new { ok = true }, 201);
         });

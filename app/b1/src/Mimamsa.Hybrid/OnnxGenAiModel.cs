@@ -39,6 +39,7 @@ public sealed class OnnxGenAiModel : ILocalModel, IDisposable
             if (!m.Success) throw new InvalidDataException("MODEL_CHECKSUMS_MALFORMED");
             want[m.Groups[2].Value] = m.Groups[1].Value;
         }
+        if (Directory.GetDirectories(dir).Length > 0) throw new InvalidDataException("MODEL_CHECKSUMS_INCOMPLETE: subdirectories are not allowed");
         var files = Directory.GetFiles(dir).Select(Path.GetFileName).Where(f => !string.Equals(f, ChecksumFile, StringComparison.OrdinalIgnoreCase)).ToList();
         if (files.Count != want.Count || files.Any(f => !want.ContainsKey(f!))) throw new InvalidDataException("MODEL_CHECKSUMS_INCOMPLETE");
         foreach (var f in files)
@@ -49,8 +50,9 @@ public sealed class OnnxGenAiModel : ILocalModel, IDisposable
         }
     }
 
+    /// Defence in depth (review M1): control tokens are stripped from the user turn whatever the caller passed.
     public static string ChatPrompt(string system, string user) =>
-        "<|im_start|>system\n" + system + "<|im_end|>\n<|im_start|>user\n" + user + "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n";
+        "<|im_start|>system\n" + system + "<|im_end|>\n<|im_start|>user\n" + System.Text.RegularExpressions.Regex.Replace(user, @"<\|[^|<>]{0,40}\|>|</?think>", " ") + "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n";
 
     public string Generate(string system, string user, int maxNewTokens, CancellationToken ct = default)
     {

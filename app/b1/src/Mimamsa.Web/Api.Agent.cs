@@ -59,7 +59,8 @@ sealed class ServedEvidenceSource(AppServices s, HttpContext ctx) : IClaimEviden
         var d = s.VisibleDocument(docId);
         if (d is null || d.CopySha != copySha256 || !d.Pages.TryGetValue(page, out var pt)) return null;
         bool servable = !s.BoundaryExcludedNow(ctx, d.DocId, d.CopySha);
-        return new SourcePage(d.DocId, d.CopySha, page, pt.Text, servable, d.AccessMarking is null, d.Title ?? d.DocId,
+        // review B1: the app's single quotation gate (OCR derivative, discovery-only, unbound, identity) plus the marking
+        return new SourcePage(d.DocId, d.CopySha, page, pt.Text, servable, d.QuotingPermitted && d.AccessMarking is null, d.Title ?? d.DocId,
                               pt.LowConfidence || pt.Method == "ocr");
     }
 }
@@ -82,6 +83,7 @@ public static partial class Api
             var q = b?["question"] is JsonValue qv && qv.TryGetValue<string>(out var qs) ? qs.Trim() : "";
             if (q.Length is < 3 or > 1000) return Json(new { error = "question must be 3 to 1000 characters" }, 400);
             var ix = s.Search.Index;
+            var notQuotable = new HashSet<string>(StringComparer.Ordinal);
             IReadOnlyList<Mimamsa.Core.Generation.Passage> Retrieve(string query, int k)
             {
                 var res = s.Search.Search(query, new Mimamsa.Core.Search.SearchFilters(), plainAfterConfirmation: true);
@@ -91,34 +93,63 @@ public static partial class Api
                     if (outp.Count >= k) break;
                     var d = ix.Docs[ix.DocOf(h.PassageIndex)];
                     if (s.BoundaryExcluded(ctx, d.DocId, d.CopySha)) continue;
+                    if (!d.QuotingPermitted || d.AccessMarking is not null) { notQuotable.Add(d.DocId); continue; }   // review B1
                     outp.Add(ix.Passages[h.PassageIndex]);
                 }
                 return outp;
             }
-            AgentDoc? Doc(string id) => s.VisibleDocument(id) is { } d && !s.BoundaryExcluded(ctx, d.DocId, d.CopySha)
+            AgentDoc? Doc(string id) => s.VisibleDocument(id) is { } d && d.QuotingPermitted && d.AccessMarking is null && !s.BoundaryExcluded(ctx, d.DocId, d.CopySha)
                 ? new AgentDoc(d.DocId, d.CopySha, d.Title, d.DocType, d.IssueDate) : null;
             var verifier = new ClaimVerifier(new ServedEvidenceSource(s, ctx), host.Registry);
             var agent = new ResearchAgent(Retrieve, Doc, verifier, host.Model, new AgentOptions { SynthesisEnabled = host.SynthesisEnabled });
             var rc = new RequestContext("r-" + Guid.NewGuid().ToString("N")[..20], p!.UserId, p.SessionId, OutputClass.ORIGINAL_SOURCE_RESEARCH);
             ResearchAnswer? ans;
-            try { ans = await host.RunExclusive(() => agent.Ask(rc, q, ctx.RequestAborted), TimeSpan.FromSeconds(30), ctx.RequestAborted); }
+            try { ans = await host.RunExclusive(() => agent.Ask(rc, q, ctx.RequestAborted), TimeSpan.FromSeconds(90), ctx.RequestAborted); }
             catch (OperationCanceledException) { return Json(new { error = "cancelled" }, 499); }
             if (ans is null) return Json(new { error = "busy", notice = "Another research request is running. Try again shortly." }, 429);
-            await s.Identity.AuditAsync(p.UserId, "research_ask", rc.ResponseId, $"evidence {ans.Evidence.Count} synthesis {ans.SynthesisState}");
+            // review M6: delivery barrier. Re-verify every quotation against the CURRENT sources (withdrawal, exclusion,
+            // text or metadata change since verification); any failure withholds all evidence and any reading.
+            var disclosures = ans.Disclosures.ToList();
+            var evidence = ans.Evidence.ToList(); var synthesis = ans.Synthesis; var abstained = ans.Abstained; var synthState = ans.SynthesisState;
+            var flags = new Dictionary<string, (bool q, bool sm, bool em)>(StringComparer.Ordinal);
+            if (ans.PackReference is not null)
+            {
+                var dd = verifier.Deliver(ans.PackReference, p.UserId, p.SessionId, ans.PackSha256 ?? "");
+                if (!dd.Allowed)
+                {
+                    evidence.Clear(); synthesis = []; abstained = true; synthState = "WITHHELD";
+                    disclosures.Insert(0, "The sources changed while this answer was being prepared (for example a document was withdrawn), so nothing is shown. Ask again.");
+                }
+                else
+                {
+                    // review B2: carry the verifier's per-excerpt text-quality and partial-sentence flags to each item
+                    foreach (var e in evidence)
+                    {
+                        var qb = dd.Pack!.Blocks.FirstOrDefault(x => x.Kind == "QUOTATION" && x.DocId == e.DocId && x.CopySha256 == e.CopySha256 && x.Page == e.Page && x.Start <= e.Start && e.End <= x.End);
+                        flags[e.Ref] = qb is null ? (false, false, false) : (qb.TextQualityFlagged, qb.StartsMidSentence && qb.Start == e.Start, qb.EndsMidSentence && qb.End == e.End);
+                    }
+                    foreach (var sb in dd.Pack!.Blocks.Where(x => x.Kind == "STATUS" && (x.Text == ClaimVerifier.Vocabulary["STATUS_TEXT_QUALITY"] || x.Text == ClaimVerifier.Vocabulary["STATUS_PARTIAL_SENTENCE"])))
+                        disclosures.Add(sb.Text);
+                }
+            }
+            if (notQuotable.Count > 0)
+                disclosures.Add($"{notQuotable.Count} matching document(s) cannot be quoted here (for example OCR-derived or marked text); open them from search to read the source.");
+            await s.Identity.AuditAsync(p.UserId, "research_ask", rc.ResponseId, $"evidence {evidence.Count} synthesis {synthState}");
             return Json(new
             {
                 response_id = rc.ResponseId, question = ans.Question, queries = ans.Queries, planned_by = ans.PlannedBy,
-                abstained = ans.Abstained, model = ans.ModelId, synthesis_state = ans.SynthesisState,
-                synthesis = ans.Synthesis.Select(x => new { text = x.Text, cites = x.Cites }), synthesis_dropped = ans.SynthesisDropped,
-                evidence = ans.Evidence.Select(e => new
+                abstained, model = ans.ModelId, synthesis_state = synthState, selected_by = ans.SelectedBy,
+                synthesis = synthesis.Select(x => new { text = x.Text, cites = x.Cites }), synthesis_dropped = ans.SynthesisDropped,
+                evidence = evidence.Select(e => new
                 {
                     @ref = e.Ref, doc_id = e.DocId, copy_sha256 = e.CopySha256, title = e.Title, page = e.Page, start = e.Start, end = e.End,
                     text = e.Text, role = e.Role.ToString().ToLowerInvariant(), doc_type = e.DocType, issue_date = e.IssueDate,
-                    link = $"/#/doc/{Uri.EscapeDataString(e.DocId)}?page={e.Page}",
+                    link = $"/d/{Uri.EscapeDataString(e.DocId)}?p={e.Page}&copy={e.CopySha256[..12]}",
+                    text_quality_flagged = flags.TryGetValue(e.Ref, out var f) && f.q, starts_mid_sentence = f.sm, ends_mid_sentence = f.em,
                 }),
                 pack = ans.PackReference is null ? null : new { reference = ans.PackReference, sha256 = ans.PackSha256, policy = verifier.PolicyVersion },
                 counts = new { candidates = ans.CandidatesConsidered, proposed = ans.QuotationsProposed, rejected = ans.QuotationsRejected },
-                disclosures = ans.Disclosures, timings_ms = ans.TimingsMs,
+                disclosures, timings_ms = ans.TimingsMs,
             });
         });
     }
