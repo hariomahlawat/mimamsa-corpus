@@ -26,7 +26,7 @@ public interface ILocalModel
     string Generate(string system, string user, int maxNewTokens, CancellationToken ct = default);
     /// As Generate, with the start of the reply fixed to replyPrefix (returned included), to hold a small model to a format.
     string GenerateWithPrefix(string system, string user, string replyPrefix, int maxNewTokens, CancellationToken ct = default)
-        => replyPrefix + Generate(system, user, maxNewTokens, ct);
+        => Generate(system, user, maxNewTokens, ct) is var g && g.Contains('{') ? g : replyPrefix + g;
 }
 
 public sealed record AgentOptions
@@ -414,7 +414,7 @@ public sealed partial class ResearchAgent
             if (!m.Success) return null;
             var items = m.Groups[1].Value.Split(',');
             if (m.Groups[2].Value != "]" && items.Length > 0) items = items[..^1];   // the last item of a cut-off list may be partial
-            return items.Select(t => Regex.Match(t, @"\d+")).Where(x => x.Success).Select(x => int.Parse(x.Value, System.Globalization.CultureInfo.InvariantCulture))
+            return items.Select(t => Regex.Match(t, @"^\s*""?\s*(?:passage\s*)?(\d+)\s*""?\s*$", RegexOptions.IgnoreCase)).Where(x => x.Success).Select(x => x.Groups[1]).Select(x => int.Parse(x.Value, System.Globalization.CultureInfo.InvariantCulture))
                 .Where(x => x >= 1 && x <= count).Distinct().ToList();
         }
         var r = Read("R"); var c = Read("C");
