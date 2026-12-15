@@ -81,6 +81,14 @@ public sealed class SearchService
     /// R1 research agent only: a provision index used for the agent's statute lane when the UI provision list is off
     /// (Provisions null). Setting it does not change any search response.
     public ProvisionIndex? AgentProvisions { get; init; }
+    /// R1.1 statute lane shape for the research agent (AgentCandidates). LaneDivisor: the lane takes max(LaneMin, k /
+    /// LaneDivisor) of the k candidates. PassagesPerProvision: opening passages taken from each provision. The R1 shape
+    /// was (3, 2, 2): at the agent's k = 8 the lane held 2 passages, usually both from ONE provision. Measured on the
+    /// development sets (legal_knowledge/audit_work/R11-RETRIEVAL), one passage from each of more provisions recovers
+    /// most of the gap to the provision ranking without lowering the judgment queries.
+    public int AgentLaneDivisor { get; init; } = 3;
+    public int AgentLaneMin { get; init; } = 2;
+    public int AgentLanePassagesPerProvision { get; init; } = 1;
 
     /// R1 research agent candidates for one planned query: up to a third of `k` (at least 2) from the statute lane (the
     /// opening passages of the best-matching, not omitted provisions of Acts and Rules, via the provision index), then
@@ -99,7 +107,7 @@ public sealed class SearchService
         var pix = Provisions ?? AgentProvisions;
         if (pix is not null && !string.IsNullOrWhiteSpace(query))
         {
-            int lane = Math.Max(2, k / 3);
+            int lane = Math.Min(k, Math.Max(AgentLaneMin, k / Math.Max(1, AgentLaneDivisor)));
             try
             {
                 var hits = pix.Lookup(query, _ix.Resolver, _docHidden, 30).Hits;
@@ -115,13 +123,7 @@ public sealed class SearchService
                 // Fable caution: a criminal code mentioned by any name ("IPC", "BNS", "Sanhita") keeps the codes in
                 if (serviceCue && !explicitName) hits = hits.Where(h => !GeneralCode(h.Unit.Doc)).ToList();
                 namedQuery = explicitName;
-                foreach (var h in hits.Take(6))
-                {
-                    if (h.Unit.Omitted) continue;
-                    foreach (var pi in h.Unit.Passages.Take(2))
-                        if (outp.Count < lane && seen.Add(pi) && admit(pi)) outp.Add(pi);
-                    if (outp.Count >= lane) break;
-                }
+                outp.AddRange(LanePassages(hits, lane, AgentLanePassagesPerProvision, admit, seen));
             }
             catch (Exception) { /* the statute lane is an aid: a lookup failure leaves plain ranking */ }
         }
@@ -144,6 +146,21 @@ public sealed class SearchService
             if (i < lanePart.Count) merged.Add(lanePart[i]);
         }
         return merged;
+    }
+
+    /// The statute lane's passages: the opening `perProvision` passage(s) of each not-omitted provision, in hit order,
+    /// until `lane` are taken. Scans at most max(6, 2 x lane) provisions. `seen` collects every passage taken.
+    public static List<int> LanePassages(IEnumerable<ProvisionHit> hits, int lane, int perProvision, Func<int, bool> admit, HashSet<int> seen)
+    {
+        var outp = new List<int>(lane);
+        foreach (var h in hits.Take(Math.Max(6, lane * 2)))
+        {
+            if (h.Unit.Omitted) continue;
+            foreach (var pi in h.Unit.Passages.Take(Math.Max(1, perProvision)))
+                if (outp.Count < lane && seen.Add(pi) && admit(pi)) outp.Add(pi);
+            if (outp.Count >= lane) break;
+        }
+        return outp;
     }
 
     static readonly System.Text.RegularExpressions.Regex CodeMention = new(

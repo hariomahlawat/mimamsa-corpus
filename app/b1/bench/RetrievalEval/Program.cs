@@ -100,6 +100,7 @@ SearchResult Timed(string q, SearchFilters f, List<double> lat)
 
 // ---------------------------------------------------------------- judgment queries (A2_retrieval)
 var jq = JsonNode.Parse(File.ReadAllText(jqPath))!;
+int AgentKJ = int.Parse(Arg("--agent-k") ?? "8");
 var jRows = new JsonArray();
 var jLat = new List<double>();
 var byClass = new Dictionary<string, List<JsonObject>>();
@@ -115,8 +116,22 @@ foreach (var q in jq["queries"]!.AsArray())
     var rs = new List<int>();
     foreach (var d in rel) { var k = RankOf(order, d); ranks[d] = k; if (k is { } v) rs.Add(v); }
     int? first = rs.Count == 0 ? null : rs.Min();
+    // R1.1: the same judgments among the research agent's candidates for the question (statute lane plus plain ranking)
+    var agentDocs = new List<string>();
+    int? agentPassageRank = null; int pr = 0;
+    foreach (var pi in svc.AgentCandidates(text, AgentKJ, _ => true, text))
+    {
+        pr++;
+        var id = ix.Docs[ix.DocOf(pi)].DocId;
+        if (agentPassageRank is null && rel.Contains(id)) agentPassageRank = pr;   // evidence slots are passages, not documents
+        if (!agentDocs.Contains(id)) agentDocs.Add(id);
+    }
+    var agentRanks = rel.Select(d => agentDocs.IndexOf(d)).Where(i => i >= 0).Select(i => i + 1).ToList();
     var row = new JsonObject
     {
+        ["agent_first_relevant_rank"] = agentRanks.Count == 0 ? null : agentRanks.Min(),
+        ["agent_first_relevant_passage_rank"] = agentPassageRank,
+        ["agent_relevant_found"] = agentRanks.Count,
         ["id"] = q["id"]!.GetValue<string>(), ["class"] = q["class"]!.GetValue<string>(), ["ranks"] = ranks, ["first_relevant_rank"] = first,
         ["recall_at_10"] = Math.Round(rs.Count(x => x <= 10) / (double)rel.Count, 3), ["recall_at_20"] = Math.Round(rs.Count(x => x <= 20) / (double)rel.Count, 3),
         ["relevant_not_in_generation"] = new JsonArray(rel.Where(x => !gen.Documents.ContainsKey(x)).Select(x => (JsonNode)x!).ToArray()),
@@ -145,20 +160,29 @@ foreach (var (c, rows) in byClass)
         ["mean_recall_at_10"] = Math.Round(rows.Average(o => o["recall_at_10"]!.GetValue<double>()), 3),
         ["mean_recall_at_20"] = Math.Round(rows.Average(o => o["recall_at_20"]!.GetValue<double>()), 3),
         ["mrr"] = Math.Round(rows.Average(o => F(o) is { } f ? 1.0 / f : 0), 3),
+        ["agent_any_relevant"] = rows.Count(o => o["agent_first_relevant_rank"] is not null),
+        ["agent_relevant_passage_in_top_6"] = rows.Count(o => o["agent_first_relevant_passage_rank"]?.GetValue<int>() is <= 6),
+        ["agent_relevant_found"] = rows.Sum(o => o["agent_relevant_found"]!.GetValue<int>()),
+        ["agent_mrr_docs"] = Math.Round(rows.Average(o => o["agent_first_relevant_rank"]?.GetValue<int>() is { } f ? 1.0 / f : 0), 3),
     };
 }
 
 // ---------------------------------------------------------------- provision questions (M_manual/retrieval)
 var pq = JsonNode.Parse(File.ReadAllText(pqPath))!;
+int AgentK = int.Parse(Arg("--agent-k") ?? "8");   // ResearchAgentOptions.HitsPerQuery: candidates per planned query
 var pRows = new JsonArray();
 var pLat = new List<double>();
 var methods = new List<string> { "passages_type_filter" };
 if (Configure.HasProvisions(svc)) { methods.Add("provision_index"); methods.Add("provision_index_army_only"); }
+// R1.1: the Ask evidence candidates as the research agent requests them (SearchService.AgentCandidates: statute lane plus
+// plain ranking, the question itself as the planned query); each Army Act / Army Rules passage attributed to its provisions
+methods.Add("agent_candidates");
 var agg = methods.ToDictionary(m => m, _ => new double[5]);   // r5, r10, r20, mrr, count
 foreach (var q in pq["questions"]!.AsArray())
 {
     var text = q!["question"]!.GetValue<string>();
-    var gold = q["gold_author"]!.AsArray().Select(x => x!.GetValue<string>()).Distinct().ToList();
+    // SET1 carries gold_author; SET2 carries primary (scored here) and consequential gold
+    var gold = (q["gold_author"] ?? q["primary"])!.AsArray().Select(x => x!.GetValue<string>()).Distinct().ToList();
     var lat = new List<double>();
     var r = Timed(text, statuteFilter, lat);
     pLat.AddRange(lat);
@@ -168,12 +192,16 @@ foreach (var q in pq["questions"]!.AsArray())
         foreach (var k in ProvisionsOfPassage(r.Hits[i].PassageIndex)) if (!viaPassages.Contains(k)) viaPassages.Add(k);
     lists["passages_type_filter"] = viaPassages;
     if (Configure.ProvisionKeys(svc, r, ArmyAct, ArmyRules) is { } pk) { lists["provision_index"] = pk.All; lists["provision_index_army_only"] = pk.ArmyOnly; }
+    var viaAgent = new List<string>();
+    foreach (var pi in svc.AgentCandidates(text, AgentK, _ => true, text))
+        foreach (var k in ProvisionsOfPassage(pi)) if (!viaAgent.Contains(k)) viaAgent.Add(k);
+    lists["agent_candidates"] = viaAgent;
     // unfiltered: where does the first gold provision passage appear in the default (all documents) result?
     var ru = svc.Search(text, none);
     int? firstGoldPassage = null;
     for (int i = 0; i < ru.Hits.Count && i < 500; i++)
         if (ProvisionsOfPassage(ru.Hits[i].PassageIndex).Any(gold.Contains)) { firstGoldPassage = i + 1; break; }
-    var row = new JsonObject { ["id"] = q["id"]!.GetValue<string>(), ["area"] = q["area"]?.GetValue<string>(), ["gold"] = new JsonArray(gold.Select(g => (JsonNode)g!).ToArray()),
+    var row = new JsonObject { ["id"] = q["id"]!.GetValue<string>(), ["area"] = (q["area"] ?? q["stage"])?.GetValue<string>(), ["gold"] = new JsonArray(gold.Select(g => (JsonNode)g!).ToArray()),
                                ["median_ms"] = Math.Round(Median(lat), 2), ["unfiltered_first_gold_passage_rank"] = firstGoldPassage };
     foreach (var m in methods)
     {
@@ -221,7 +249,7 @@ foreach (var q in jq["queries"]!.AsArray().Where(x => x!["class"]!.GetValue<stri
     }
 // Provision lookup: "Army Act section N" / "Army Rules rule N" for every distinct gold element of the provision questions.
 var lRows = new JsonArray();
-var goldKeys = pq["questions"]!.AsArray().SelectMany(q => q!["gold_author"]!.AsArray().Select(x => x!.GetValue<string>())).Distinct().OrderBy(x => x, StringComparer.Ordinal).ToList();
+var goldKeys = pq["questions"]!.AsArray().SelectMany(q => (q!["gold_author"] ?? q["primary"])!.AsArray().Select(x => x!.GetValue<string>())).Distinct().OrderBy(x => x, StringComparer.Ordinal).ToList();
 foreach (var g in goldKeys)
 {
     var n = g[2..];
