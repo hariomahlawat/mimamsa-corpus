@@ -15,6 +15,7 @@
   <ItemGroup>
     <InternalsVisibleTo Include="Mimamsa.Tests" />
     <InternalsVisibleTo Include="C16Calibration" />
+    <InternalsVisibleTo Include="Mimamsa.Activation.TestHost" />
   </ItemGroup>
   <ItemGroup>
     <!-- V3 S7: versioned search glossary (per-entry provenance); see Search/LegalGlossary.cs -->

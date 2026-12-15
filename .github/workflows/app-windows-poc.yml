@@ -423,3 +423,44 @@ jobs:
             ${{ runner.temp }}/cp1/journey.log
             ${{ runner.temp }}/cp1/oracle.log
             ${{ runner.temp }}/cp1/slice-evidence.json
+
+  # ---------------- R1.1 5.6: the activation pipe admits the configured maintenance identity ----------------
+  # Two real identities: the pipe server (WindowsPipe.Create, as the web creates it) runs as SYSTEM through a scheduled
+  # task; the probe connects as the elevated runner user. Without AllowedSids the runner must be DENIED; with
+  # S-1-5-32-544 (BUILTIN\Administrators, which Setup configures) it must CONNECT.
+  pipe-identity-windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Build the activation test host
+        run: |
+          dotnet publish -c Release app/b1/tests/Mimamsa.Activation.TestHost -o "$env:RUNNER_TEMP\th"
+          if ($LASTEXITCODE) { throw "publish failed" }
+      - name: Cross-identity pipe access (server as SYSTEM, client as the runner)
+        run: |
+          $exe = Get-ChildItem "$env:RUNNER_TEMP\th" -Filter 'Mimamsa.Activation.TestHost.exe' | Select-Object -First 1
+          if (-not $exe) { throw "test host exe not found" }
+          function Probe([string]$pipe, [string]$sids, [string]$want) {
+            $a = "pipe-serve --pipe $pipe --seconds 60"; if ($sids) { $a += " --allowed-sids $sids" }
+            schtasks /Create /F /TN $pipe /RU SYSTEM /SC ONCE /ST 23:59 /TR "`"$($exe.FullName)`" $a" | Out-Null
+            schtasks /Run /TN $pipe | Out-Null
+            $deadline = (Get-Date).AddSeconds(30)
+            while (-not (Test-Path "\\.\pipe\$pipe") -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 200 }
+            if (-not (Test-Path "\\.\pipe\$pipe")) { throw "server pipe $pipe did not appear" }
+            $out = & $exe.FullName pipe-probe --pipe $pipe
+            schtasks /End /TN $pipe | Out-Null; schtasks /Delete /F /TN $pipe | Out-Null
+            Write-Host "$pipe (allowed: '$sids'): $out"
+            if ($out -ne $want) { throw "$pipe expected $want, got $out" }
+          }
+          Probe "mimamsa-probe-default" "" "DENIED"
+          Probe "mimamsa-probe-admins" "S-1-5-32-544" "CONNECTED"
