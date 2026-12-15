@@ -61,6 +61,12 @@ function render(out, r, nav) {
     h("blockquote", e.text))));
   if (rel.length) add(out, block("Verified passages", rel));
   if (con.length) add(out, block("Contrary or limiting passages", con));
+  const fb = h("div.ask-feedback", h("span.muted", "Was this useful? "));
+  for (const [kind, label] of [["helpful", "Helpful"], ["not_helpful", "Not helpful"], ["wrong_citation", "Wrong citation"], ["missing_source", "Missing source"]])
+    add(fb, h("button.btn", { type: "button", onclick: async (ev) => {
+      try { await api("/api/feedback", { method: "POST", body: { kind, response_id: r.response_id, page: "/assistant" } }); toast("Thank you. Feedback recorded."); fb.querySelectorAll("button").forEach((b) => { b.disabled = true; }); }
+      catch { toast("Feedback could not be recorded."); } } }, label), " ");
+  add(out, fb);
   add(out, h("details.ask-trace", h("summary", "How this answer was built"),
     h("p", `Searches: ${r.queries.join(" · ")} (planned: ${r.planned_by}).`),
     h("p", `Candidates ${r.counts.candidates}; quotations proposed ${r.counts.proposed}; rejected by verification ${r.counts.rejected}.`),
