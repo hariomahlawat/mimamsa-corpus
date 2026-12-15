@@ -299,3 +299,28 @@ def test_committed_register():
     assert all(e["doc_id"] in selection for e in reg.entries)    # every entry can be reached by the mkr2e plan
     held = json.loads((REPO / "app" / "kbuild" / "config" / "held_copies.json").read_text(encoding="utf-8"))
     assert not {e["doc_id"] for e in reg.entries} & {e["doc_id"] for e in held["entries"]}
+
+
+def test_mkr2f_spec_differs_from_mkr2e_only_as_listed():
+    new = json.loads((SPECS / "mkr2f-0be2b74d.spec.json").read_text(encoding="utf-8"))
+    old = json.loads((SPECS / "mkr2e-0be2b74d.spec.json").read_text(encoding="utf-8"))
+    assert cr.load_pinned(new, REPO).sha256 == REGISTER_SHA
+    assert cr.load_pinned(old, REPO) is None                     # the earlier spec establishes nothing
+    assert new["build_id"] == "B-20261215-mkr2f-0be2b74d" and new["output_dir"] == "build/" + new["build_id"]
+    assert new["pinned_build_time"] == "2026-12-15T00:00:00Z"
+    assert new["release"]["release_id"] == "R16-mkr2f-0be2b74d-20261215-" + REGISTER_SHA[:8]
+    assert new["release"]["release_sequence"] == old["release"]["release_sequence"] + 1 == 5
+    assert new["release"]["signing_mode"] == "DEVELOPMENT" and new["release"]["base_mode"] == "FULL"
+    (tool,) = [t for t in new["inputs"]["tools"] if t["name"] == cr.TOOL]
+    assert tool == {"commit": None, "config_sha256": REGISTER_SHA, "name": cr.TOOL, "version": "1"}
+    assert new["inputs"]["git"][:-1] == old["inputs"]["git"]       # git[0] (the release's tools_commit) is unchanged
+    assert set(new["inputs"]["git"][-1]) == {"commit", "purpose"}
+    a, b = copy.deepcopy(new), copy.deepcopy(old)
+    for s in (a, b):
+        for k in ("build_id", "output_dir", "pinned_build_time"):
+            s.pop(k)
+        for k in ("release_id", "release_sequence"):
+            s["release"].pop(k)
+        s["inputs"]["git"] = s["inputs"]["git"][:len(old["inputs"]["git"])]
+    a["inputs"]["tools"] = [t for t in a["inputs"]["tools"] if t["name"] != cr.TOOL]
+    assert a == b                                                # same plan pin, held pin, generations, resources
