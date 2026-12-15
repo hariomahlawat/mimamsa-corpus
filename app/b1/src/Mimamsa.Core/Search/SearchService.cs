@@ -90,7 +90,7 @@ public sealed class SearchService
     {
         var outp = new List<int>(k);
         var seen = new HashSet<int>();
-        bool namedQuery = false;
+        bool namedQuery = false, serviceCue = false;
         var pix = Provisions ?? AgentProvisions;
         if (pix is not null && !string.IsNullOrWhiteSpace(query))
         {
@@ -107,8 +107,11 @@ public sealed class SearchService
                 else hits = hits.OrderBy(h => GeneralCode(h.Unit.Doc) ? 1 : 0).ToList();
                 // R1 RC-2 re-test (Q08): a service or tribunal cue with no code named keeps the general criminal codes out of
                 // the statute lane; they remain reachable through plain ranking, and an explicit name ("BNS") brings them back
-                if (named.Count > 0 && !explicitName) hits = hits.Where(h => !GeneralCode(h.Unit.Doc)).ToList();
+                // Fable caution: a criminal code mentioned by any name ("IPC", "BNS", "Sanhita") keeps the codes in
+                bool codeMentioned = CodeMention.IsMatch(query);
+                if (named.Count > 0 && !explicitName && !codeMentioned) hits = hits.Where(h => !GeneralCode(h.Unit.Doc)).ToList();
                 namedQuery = explicitName;
+                serviceCue = named.Count > 0 && !explicitName && !codeMentioned;
                 foreach (var h in hits.Take(6))
                 {
                     if (h.Unit.Omitted) continue;
@@ -128,6 +131,8 @@ public sealed class SearchService
             if (lanePart.Count + plain.Count >= k) break;
             if (seen.Add(h.PassageIndex) && admit(h.PassageIndex)) plain.Add(h.PassageIndex);
         }
+        // a service or tribunal cue with no code named: general criminal-code passages from plain ranking go last (Q08)
+        if (serviceCue) plain = plain.OrderBy(pi => GeneralCode(_ix.DocOf(pi)) ? 1 : 0).ToList();
         if (namedQuery || lanePart.Count == 0) return lanePart.Concat(plain).ToList();
         var merged = new List<int>(k);
         for (int i = 0; i < Math.Max(lanePart.Count, plain.Count); i++)
@@ -137,6 +142,10 @@ public sealed class SearchService
         }
         return merged;
     }
+
+    static readonly System.Text.RegularExpressions.Regex CodeMention = new(
+        @"\b(IPC|CrPC|Cr\.P\.C|BNS|BNSS|BSA|IEA|Penal Code|Sanhita|Adhiniyam|Evidence Act|Criminal Procedure)\b",
+        System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.Compiled);
 
     bool GeneralCode(int doc)
     {
