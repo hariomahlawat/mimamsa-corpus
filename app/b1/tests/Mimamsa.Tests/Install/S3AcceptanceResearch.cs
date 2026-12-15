@@ -276,6 +276,8 @@ internal static partial class S3Acc
                 ["Mimamsa__Miml__Locators__Enabled"] = "true",
                 ["Mimamsa__Miml__Locators__RecordsPath"] = locators,
                 ["Mimamsa__Miml__PrivateStorePath"] = store,
+                // R1: the AI research agent ON in the same phase (deterministic research: no model path, synthesis off)
+                ["Mimamsa__Research__Agent__Enabled"] = "true",
             },
         };
     }
