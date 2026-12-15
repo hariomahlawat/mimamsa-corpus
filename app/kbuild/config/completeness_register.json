@@ -875,15 +875,6 @@
    "sha256": "800ccaf905c540e21b0a6d02723cbe692a56fd9c6a22f7edf0ed474101b4bad8"
   },
   {
-   "bytes": 90396,
-   "doc_id": "hc-delhi-2011-w-p-c-7301-2011-dlhc011461962011-1-2011-10-05",
-   "evidence_row_sha256": "c78a7ba6f1e11ddb4c2b8f6305ec75467e2b2f406320f0572df53374959a56fb",
-   "f2_class_required": "COMPLETE_TAIL",
-   "page_count": 2,
-   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
-   "sha256": "54889f2e1c36684594fb1dd35e4b93ba259cc86a6f1618850e067ad08dd65b82"
-  },
-  {
    "bytes": 102638,
    "doc_id": "hc-delhi-2011-w-p-c-7532-2010-dlhc011653082010-1-2016-04-29",
    "evidence_row_sha256": "daa58b457476a7f30217ce9a1bbc03cc59816f662336fc38ae85fc9d0c865182",
@@ -15167,11 +15158,11 @@
    "sha256": "6b442ac6cf5784a2bddb4cf847b19f4f1ead2dd3e0b4b785cd1ea1a819a7e78f"
   }
  ],
- "evidence_file": "app/kbuild/config/completeness_evidence.jsonl (68 CQ-1 rows from <SCRATCH>/corpus-qual/subset_v1/qualification_evidence_v1.jsonl ff666594; 1,617 Fable SC-1 rows verbatim from claude/v3-fable-corpus-qualification 074ea86c records/QUALIFIED_SUBSET.jsonl 25cb4613)",
- "evidence_file_sha256": "85df58c69db6d09a25ba8dc9258bb93fa156925227c25f00d76f8fa19be5875d",
+ "evidence_file": "app/kbuild/config/completeness_evidence.jsonl (68 CQ-1 rows from <SCRATCH>/corpus-qual/subset_v1/qualification_evidence_v1.jsonl ff666594; 1,616 Fable SC-1 rows verbatim from claude/v3-fable-corpus-qualification 074ea86c records/QUALIFIED_SUBSET.jsonl 25cb4613); less the copy withdrawn by Fable correction1 (18500866, OCR text layer under a pdf_text label)",
+ "evidence_file_sha256": "b560052ee022c7877862421188edb83bfb381dadcd1ccc86a254f549b960eb27",
  "format": "mimamsa-kbuild-completeness-register/1",
  "method": "CQ-1 + FQ SC-1",
- "method_version": "2.0.0",
+ "method_version": "2.1.0",
  "owner_decision": "2026-12-15 owner directive: progressive completeness qualification; never mark documents COMPLETE indiscriminately; 2026-12-15 owner: extend the register for the SC-1 copies (printed Page i of N; served text checked identical to the qualified text in the mkr2e generation)",
  "record_kind": "kbuild_completeness_register",
  "source_generation": "R16-mkr2e-0be2b74d-20261210-21a0f1bb"

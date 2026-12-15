@@ -84,7 +84,7 @@
    },
    {
     "commit": null,
-    "config_sha256": "9ed2e36c91ec2396f0ab5cea58cb8e838906e24ca07e6b70f28cf5d818ea0ef4",
+    "config_sha256": "f2aedb409212bad4907ebcc7bbd09a8458b4a3bc03ac81835a43e5fdfc738987",
     "name": "mimamsa_kbuild.completeness_register",
     "version": "1"
    },
@@ -114,7 +114,7 @@
  "release": {
   "base_mode": "FULL",
   "base_release_id": null,
-  "release_id": "R16-mkr2g-0be2b74d-20261215-9ed2e36c",
+  "release_id": "R16-mkr2g-0be2b74d-20261215-f2aedb40",
   "release_sequence": 6,
   "signing_mode": "DEVELOPMENT"
  },

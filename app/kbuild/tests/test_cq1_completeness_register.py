@@ -28,7 +28,7 @@ from test_f2_truncation import _canonical, _replace_original, _sha, _signed_upda
 
 SPECS = REPO / "app" / "kbuild" / "specs"
 REGISTER = REPO / cr.CONFIG[1]
-REGISTER_SHA = "9ed2e36c91ec2396f0ab5cea58cb8e838906e24ca07e6b70f28cf5d818ea0ef4"   # v2: 68 dual-qualified + 1,617 Fable SC-1
+REGISTER_SHA = "f2aedb409212bad4907ebcc7bbd09a8458b4a3bc03ac81835a43e5fdfc738987"   # v2.1: 68 dual-qualified + 1,616 Fable SC-1 (less 1 OCR-layer copy, correction1)
 REGISTER_V1_SHA = "2fb7143b795b39484f20a244f6fa8e38e703ff534196615ff23a25557a03c214"  # v1 (68), pinned by mkr2f; built at befeddee
 EVIDENCE = REPO / "app" / "kbuild" / "config" / "completeness_evidence.jsonl"
 CLASS = "J_JUDGMENT_PAGE_I_OF_N"
@@ -293,9 +293,10 @@ def test_committed_register():
     assert hashlib.sha256(data).hexdigest() == REGISTER_SHA
     assert b"\r\n" not in data                                    # hash-pinned bytes: LF on every checkout (-text)
     reg = cr.parse(data)
-    assert len(reg.entries) == 1685 and reg.register["method"] == "CQ-1 + FQ SC-1"
+    assert "hc-delhi-2011-w-p-c-7301-2011-dlhc011461962011-1-2011-10-05" not in {e["doc_id"] for e in reg.entries}   # OCR layer (correction1)
+    assert len(reg.entries) == 1684 and reg.register["method"] == "CQ-1 + FQ SC-1"
     classes = [e["qualification_class"] for e in reg.entries]
-    assert classes.count("S_COMPILED_ACT_WITH_ARRANGEMENT") == 8 and classes.count("J_JUDGMENT_PAGE_I_OF_N") == 1677
+    assert classes.count("S_COMPILED_ACT_WITH_ARRANGEMENT") == 8 and classes.count("J_JUDGMENT_PAGE_I_OF_N") == 1676
     ev = EVIDENCE.read_bytes()
     assert b"\r\n" not in ev and hashlib.sha256(ev).hexdigest() == reg.register["evidence_file_sha256"]
     rows = [l for l in ev.split(b"\n") if l]
