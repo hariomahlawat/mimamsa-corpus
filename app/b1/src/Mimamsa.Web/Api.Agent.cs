@@ -122,7 +122,7 @@ public static partial class Api
                     if (!(d.QuotingPermitted && d.AccessMarking is null) && !AgentDiscoveryAllowed(d)) { notQuotable.Add(d.DocId); return false; }
                     return true;
                 }
-                return s.Search.AgentCandidates(query, k, Admit).Select(pi => ix.Passages[pi]).ToList();
+                return s.Search.AgentCandidates(query, k, Admit, q).Select(pi => ix.Passages[pi]).ToList();
             }
             AgentDoc? Doc(string id) => s.VisibleDocument(id) is { } d && ((d.QuotingPermitted && d.AccessMarking is null) || AgentDiscoveryAllowed(d)) && !s.BoundaryExcluded(ctx, d.DocId, d.CopySha)
                 ? new AgentDoc(d.DocId, d.CopySha, d.Title, d.DocType, d.IssueDate, d.QuotingPermitted && d.AccessMarking is null, AgentDiscoveryAllowed(d)) : null;

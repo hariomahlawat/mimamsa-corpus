@@ -86,11 +86,16 @@ public sealed class SearchService
     /// opening passages of the best-matching, not omitted provisions of Acts and Rules, via the provision index), then
     /// plain passage ranking. `admit` applies the caller's eligibility rules to every candidate (both lanes); the order
     /// is statute lane first. Without a provision index this is exactly the plain passage ranking.
-    public List<int> AgentCandidates(string query, int k, Func<int, bool> admit)
+    public List<int> AgentCandidates(string query, int k, Func<int, bool> admit, string? question = null)
     {
         var outp = new List<int>(k);
         var seen = new HashSet<int>();
-        bool namedQuery = false, serviceCue = false;
+        bool namedQuery = false;
+        // the service/tribunal cue and any criminal-code mention are read from the user's question when given: a planned
+        // sub-query ("writ petition High Court") may have lost the words that made the question a service-law one
+        var cueText = question ?? query;
+        bool codeMentioned = CodeMention.IsMatch(cueText) || CodeMention.IsMatch(query);
+        bool serviceCue = !codeMentioned && NamedInstrument(cueText, out var cueExplicit).Count > 0 && !cueExplicit;
         var pix = Provisions ?? AgentProvisions;
         if (pix is not null && !string.IsNullOrWhiteSpace(query))
         {
@@ -108,10 +113,8 @@ public sealed class SearchService
                 // R1 RC-2 re-test (Q08): a service or tribunal cue with no code named keeps the general criminal codes out of
                 // the statute lane; they remain reachable through plain ranking, and an explicit name ("BNS") brings them back
                 // Fable caution: a criminal code mentioned by any name ("IPC", "BNS", "Sanhita") keeps the codes in
-                bool codeMentioned = CodeMention.IsMatch(query);
-                if (named.Count > 0 && !explicitName && !codeMentioned) hits = hits.Where(h => !GeneralCode(h.Unit.Doc)).ToList();
+                if (serviceCue && !explicitName) hits = hits.Where(h => !GeneralCode(h.Unit.Doc)).ToList();
                 namedQuery = explicitName;
-                serviceCue = named.Count > 0 && !explicitName && !codeMentioned;
                 foreach (var h in hits.Take(6))
                 {
                     if (h.Unit.Omitted) continue;
