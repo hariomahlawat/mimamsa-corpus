@@ -19,10 +19,13 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 # §6 of the standard: never in a bundle
 BAD_NAME = re.compile(r"(?i)(^|[\\/])(secrets?|private[-_ ]?miml[-_ ]?store|mimamsa-protected-eval|protected[-_ ]?eval)([\\/]|$)"
                       r"|\.(pw|key|pfx|p12|env|pem|kdbx|snk|dump|pgdump|sql|bak|backup|mbk)$|(^|[\\/])\.env|id_(rsa|ed25519)|private[-_]?key")
-BAD_CONTENT = [re.compile(rb"-----BEGIN [A-Z ]*PRIVATE KEY-----"), re.compile(rb"\bhf_[A-Za-z0-9]{30,}"),
+# a PEM private key is the header FOLLOWED BY key material (optionally after RFC 1421 headers such as Proc-Type);
+# a header string alone (library code that parses keys) is not a key
+BAD_CONTENT = [re.compile(rb"-----BEGIN [A-Z ]*PRIVATE KEY-----\r?\n(?:[A-Za-z-]+:[^\r\n]*\r?\n)*(?:\r?\n)?[A-Za-z0-9+/=]{40,}"), re.compile(rb"\bhf_[A-Za-z0-9]{30,}"),
                re.compile(rb"\bgh[pousr]_[A-Za-z0-9]{30,}"), re.compile(rb"(?i)Mimamsa-Protected-Eval"),
-               # a literal connection-string password (a variable or placeholder after "Password=" is not a value)
-               re.compile(rb"(?i)\bPassword=[^$;\"'\s<{%]{6,}")]
+               # a literal password inside a connection string (";Password=value"); a variable, placeholder or keyword
+               # argument ("password=args.password") is not a value
+               re.compile(rb"(?i);\s*(?:Password|Pwd)\s*=\s*[^$;\"'\s<{%]{6,}")]
 SCAN_CHUNK = 16 << 20
 SCAN_OVERLAP = 4096
 ARCHIVE_EXT = {".zip", ".whl"}

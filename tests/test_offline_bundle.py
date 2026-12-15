@@ -38,6 +38,7 @@ def wheel(members):
 
 
 WHEEL = wheel({"pkg/__init__.py": b"x = 1\n"})
+KEY = b"-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZWQyNTUxOQ"
 
 
 def run(*args):
@@ -113,11 +114,11 @@ def test_refuses_input_changed_against_own_manifest(inputs):
     assert code == 2 and "text/a.txt" in o["refused"]
 
 
-@pytest.mark.parametrize("rel,data", [("text/k.txt", b"-----BEGIN OPENSSH PRIVATE KEY-----\nx"), ("secrets/x.json", b"{}"), ("text/db.pw", b"x"),
+@pytest.mark.parametrize("rel,data", [("text/k.txt", b"-----BEGIN OPENSSH PRIVATE KEY-----\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZWQyNTUxOQ"), ("secrets/x.json", b"{}"), ("text/db.pw", b"x"),
                                       ("text/t.txt", b"token hf_" + b"a" * 34), ("text/site.sql", b"select 1"), ("text/k.pem", b"x"),
                                       ("text/c.json", b'{"Db": "Host=h;Username=u;Password=s3cr3t-value"}'),
                                       # beyond the first scan chunk (16 MiB): no file is too large to scan
-                                      ("text/big.txt", b"a" * (17 << 20) + b"-----BEGIN RSA PRIVATE KEY-----")])
+                                      ("text/big.txt", b"a" * (17 << 20) + KEY)])
 def test_exclusion_scan_refuses(inputs, rel, data):
     tmp, app_id, corp_id = inputs
     files = {"RELEASE.json": b"{}", "text/a.txt": b"a judgment", rel: data}
@@ -158,13 +159,17 @@ def test_unresolved_placeholder_refused(inputs):
 
 def test_connection_string_placeholders_are_not_secrets(inputs):
     tmp, app_id, corp_id = inputs
-    files = {"RELEASE.json": b"{}", "text/a.txt": b"a judgment", "text/doc.md": b"Password=<pw> or Password=$pw or Password=%PW%"}
+    files = {"RELEASE.json": b"{}", "text/a.txt": b"a judgment", "text/doc.md": b"Password=<pw> or Password=$pw or Password=%PW%",
+             # library code seen in the RC-3 inputs: a PEM header constant and password keyword arguments
+             "text/ssh.py": b'_SK_START = b"-----BEGIN OPENSSH PRIVATE KEY-----"\n_SK_END = b"-----END OPENSSH PRIVATE KEY-----"\n',
+             "text/cli.py": b"pdfium.PdfDocument(args.input, password=args.password, autoclose=True)",
+             "text/w.mjs": b"(s.fieldFlags=0);s.password=this.hasFieldFlag(x)"}
     corp_id = tree(tmp / "rel", files)
     code, o = run("assemble", "--spec", spec(tmp, app_id, corp_id), "--out", tmp / "b", "--root", f"T={tmp}")
     assert code == 0, o
 
 
-@pytest.mark.parametrize("data", [wheel({"pkg/k.py": b"-----BEGIN EC PRIVATE KEY-----"}), wheel({"secrets/x.json": b"{}"}), b"not a zip"])
+@pytest.mark.parametrize("data", [wheel({"pkg/k.py": KEY}), wheel({"secrets/x.json": b"{}"}), b"not a zip"])
 def test_exclusion_scan_inspects_archives(inputs, data):
     tmp, app_id, corp_id = inputs
     pre = tmp / "pre"
