@@ -21,7 +21,7 @@
    },
    {
     "commit": "befeddeebf33a34047f804315c4f1f37e8e00ea0",
-    "purpose": "R1 CQ-1 completeness register narrowed to 68 entries (config/completeness_register.json, pin 2fb7143b); demonstration generation of only those 68 documents (INTEGRATION.md section 7), not an R1 candidate"
+    "purpose": "R1 CQ-1 completeness register narrowed to 68 entries (pin 2fb7143b); demonstration generation only"
    }
   ],
   "hf": [
