@@ -26,7 +26,9 @@ Army Rules 1954 (PARTIAL_EXTRACT, pending decision PD-R1-EXTRACT-QUOTING), anyth
 
 - R1/R3 for all 2,247: same original sha, bytes, page_count; not truncated, held, restricted or staged.
 - R2: the served `text_sha256` equals the qualified `derived_text_sha256` for every entry; text method `pdf_text`.
-- R11 on the real originals, every page: 2,247 NATIVE_TEXT; the copy Fable withdrew is detected as OCR_LAYER (pages 1-2).
+- R11 on the real originals, every page (after Fable review 3c5c82bf: zero-opacity and white text count as hidden; untraced
+  extracted text is UNDETERMINED): 2,245 NATIVE_TEXT; 2 J&K copies (hc-jkl-2026-wp-c-1082 and -1087, zero-opacity text on
+  page 1) are OCR_LAYER and will stay discovery-only; the copy Fable withdrew is detected as OCR_LAYER (pages 1-2).
 - Focused tests: `test_r11_text_layer` + `test_cq1_completeness_register`, 47 passed; mkr2g dry run `spec_issues []`.
 
 ## Sequence
@@ -40,7 +42,7 @@ Army Rules 1954 (PARTIAL_EXTRACT, pending decision PD-R1-EXTRACT-QUOTING), anyth
 3. Build: `c16_mkr1_run.py --name mkr2g --spec ...mkr2g... --fetch-plan ...mkr2e... --out-root C:\Mimamsa-Build\v3r2_mkr2g
    --hf-cache C:\Mimamsa-Build\v3mkr2\cache --dev-key <dev key> --evidence <SCRATCH>\mkr2g\evidence`. About 95 min.
 4. Post-build acceptance (from the build's own reports, no new test programme):
-   - S2 `completeness_register.applied` + `not_applied` = 2,247; every `not_applied` has a reason; expected R11 refusals 0;
+   - S2 `completeness_register.applied` + `not_applied` = 2,247; every `not_applied` has a reason; expected R11 refusals exactly the 2 J&K copies above;
    - `completeness_register_text_layer` lists exactly the R11 refusals;
    - documents.jsonl: `COMPLETE` count = applied; every other record byte-identical to mkr2e;
    - S9 PASS.

@@ -17,10 +17,14 @@ def _pdf(pages: list[str]) -> bytes:
     pix.clear_with(200)
     for kind in pages:
         p = doc.new_page()
-        if kind in ("ocr", "image"):
+        if kind in ("ocr", "image", "white"):
             p.insert_image(p.rect, pixmap=pix)
         if kind == "native":
             p.insert_text((72, 72), "Section 69. Civil offences. Native text on this page.", fontsize=11)
+        if kind == "white":
+            p.insert_text((72, 72), "Hidden white text over the page image.", fontsize=11, color=(1, 1, 1))
+        if kind == "clear":
+            p.insert_text((72, 72), "Hidden text with zero fill opacity.", fontsize=11, fill_opacity=0)
         if kind == "ocr":
             p.insert_text((72, 72), "Section 69. Civil offences. OCR text on this page.", fontsize=11, render_mode=3)
     data = doc.tobytes()
@@ -35,6 +39,8 @@ def _pdf(pages: list[str]) -> bytes:
     (["native"] * 9 + ["ocr"], tl.OCR_LAYER, [10]),            # every page is read: only the last page is an overlay
     (["native", "image", "native"], tl.IMAGE_WITHOUT_TEXT, [2]),
     (["blank"], tl.NO_TEXT, []),
+    (["native", "white"], tl.OCR_LAYER, [2]),                     # white fill counts as hidden (Fable review)
+    (["clear", "native"], tl.OCR_LAYER, [1]),                     # zero fill opacity counts as hidden
 ])
 def test_every_page_is_classified_from_render_modes(pages, cls, flagged):
     r = tl.inspect(_pdf(pages))
@@ -74,3 +80,13 @@ def test_native_listed_copy_is_still_established(corpus):  # noqa: F811
     out, rep = _convert(corpus["files"], corpus["ids"], _est([_entry(did, sha, n, pages)]))
     assert _docs(out)[did]["source_copy"]["completeness"] == "COMPLETE"
     assert rep["completeness_register_text_layer"] == []
+
+
+def test_clip_only_text_beside_visible_text_is_undetermined():
+    """Mode 7 (clip) text is not in the drawing trace but reaches get_text, and so the derived text (Fable review)."""
+    doc = pymupdf.open()
+    p = doc.new_page()
+    p.insert_text((72, 72), "Visible native text on the page.", fontsize=11)
+    p.insert_text((72, 100), "Clip-only text that the trace does not report but extraction does.", fontsize=11, render_mode=7)
+    r = tl.inspect(doc.tobytes())
+    assert r["class"] == tl.UNDETERMINED and r["untraced_text_pages"] == [1]
