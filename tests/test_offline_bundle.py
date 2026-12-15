@@ -311,3 +311,15 @@ def test_committed_files_refuse_a_destination_already_written(tmp_path):
     ob.copy_files_component(c, str(tmp_path), {})
     with pytest.raises(FileExistsError):
         ob.copy_files_component(dict(c, name="other"), str(tmp_path), {})
+
+
+def test_web_pool_fits_the_web_role_connection_limit():
+    # R1.1 5.5: the service connects as the restricted web role; its pool must stay below the role's CONNECTION LIMIT
+    import re
+    repo = TOOL.parents[2]
+    setup = (repo / "tools/release/offline_bundle/setup/Mimamsa-Setup.ps1").read_text(encoding="utf-8")
+    roles = (repo / "app/b1/src/Mimamsa.Core/Install/SiteDatabaseSetup.cs").read_text(encoding="utf-8")
+    pool = int(re.search(r"^\$WebMaxPool = (\d+)", setup, re.M).group(1))
+    limit = int(re.search(r"CONNECTION LIMIT (\d+)", roles).group(1))
+    assert "Dsn $WebRole (Role-Pw $WebRole) $DbName $WebMaxPool" in setup
+    assert 0 < pool < limit

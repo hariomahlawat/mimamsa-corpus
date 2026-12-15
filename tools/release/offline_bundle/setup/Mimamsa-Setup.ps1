@@ -82,10 +82,11 @@ function Read-Secret([string]$prompt) {
     try { [Runtime.InteropServices.Marshal]::PtrToStringBSTR($b) } finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($b) }
 }
 function New-Password { $b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); ([Convert]::ToBase64String($b) -replace '[+/=]', 'x') }
-function Dsn([string]$user, [string]$pw, [string]$db = $DbName) {
+function Dsn([string]$user, [string]$pw, [string]$db = $DbName, [int]$maxPool = 0) {
     # quoted by the framework's connection-string builder (a ';' or quote in a password cannot break the string)
     $b = New-Object System.Data.Common.DbConnectionStringBuilder
     $b['Host'] = '127.0.0.1'; $b['Port'] = '5432'; $b['Database'] = $db; $b['Username'] = $user; $b['Password'] = $pw
+    if ($maxPool -gt 0) { $b['Maximum Pool Size'] = "$maxPool" }
     $b.ConnectionString
 }
 function Scram-Verifier([string]$pw) {
@@ -132,6 +133,10 @@ function Protect-ServiceKey {
 }
 function Role-Pw([string]$role) { (Get-Content -Raw (Join-Path $Secrets "$role.pw")).Trim() }
 $WebRole = 'mimamsa_web'   # db-setup's restricted web role (role_prefix + 'web'): DML only, no CREATE (R1.1 5.5)
+# db-setup gives each role CONNECTION LIMIT 16 (SiteDatabaseSetup.EnsureRoleAsync). The web's pool (Npgsql default 100),
+# including the connection held for the serving-instance lock, must stay below it so callers queue in the pool instead
+# of being refused by PostgreSQL; the remainder leaves room for an operator session or an overlapping restart.
+$WebMaxPool = 12
 # R1.1 5.5: the web's tables are created by the OWNER (`Mimamsa.Web --ensure-schema`), which also grants the web role
 # MAINTAIN on the graph tables; the service then runs as the web role and runs no DDL. Re-run whenever the web changes.
 function Ensure-WebSchema {
@@ -492,7 +497,7 @@ function Save-Installed($o) {
 function Set-WebServiceEnvironment {
     $kv = [ordered]@{
         # R1.1 5.5: the restricted web role; the owner created the schema (Ensure-WebSchema)
-        'Mimamsa__Site' = $Site; 'Mimamsa__Db' = (Dsn $WebRole (Role-Pw $WebRole)); 'Mimamsa__DbSchema' = 'setup'
+        'Mimamsa__Site' = $Site; 'Mimamsa__Db' = (Dsn $WebRole (Role-Pw $WebRole) $DbName $WebMaxPool); 'Mimamsa__DbSchema' = 'setup'
         'Mimamsa__RestrictedRegister' = (Join-Path $Cfg 'restricted_material.json')
         'Mimamsa__Text__Store' = 'disk'; 'Mimamsa__Text__Dir' = (Join-Path $DataRoot 'text_store\web'); 'Mimamsa__Search__Engine' = 'disk'
         'Mimamsa__Search__IndexDir' = (Join-Path $DataRoot 'search_index\web'); 'Mimamsa__Research__Agent__Enabled' = 'true'
