@@ -61,8 +61,9 @@ public class C16Cp1BoundaryTests
         // 44 mapped routes and the SPA fallback; CP-1 refused 29 of them (its report said 45 routes, Studio 13 and 30 refused;
         // the inventory itself has 44 mapped routes, 12 of them Studio). V3 item 7 adds the 4 research-layer routes (mapped
         // only when its switch is ON): evidence states behind the boundary, the held feed and MIML locators content-free.
-        // R1 adds 4: the AI research ask (document text: behind the boundary), its status, and user feedback (content-free).
-        Assert.Equal(53, ActivationRouteInventory.Routes.Count);
+        // R1 adds 5: the AI research ask (document text: behind the boundary), its status and progress, and user feedback (content-free).
+        Assert.Equal(54, ActivationRouteInventory.Routes.Count);
+        Assert.Equal(RouteClass.ContentFree, ActivationRouteInventory.Routes["GET /api/research/ask/progress"]);
         Assert.Equal(RouteClass.Boundary, ActivationRouteInventory.Routes["POST /api/research/ask"]);
         Assert.Equal(RouteClass.ContentFree, ActivationRouteInventory.Routes["GET /api/research/agent/status"]);
         Assert.Equal(RouteClass.ContentFree, ActivationRouteInventory.Routes["POST /api/feedback"]);
@@ -72,9 +73,9 @@ public class C16Cp1BoundaryTests
         Assert.Equal(RouteClass.ContentFree, ActivationRouteInventory.Routes["GET /api/research/treatments"]);
         Assert.Equal(RouteClass.ContentFree, ActivationRouteInventory.Routes["GET /api/research/miml/locators"]);
         // the V3 research layer keeps exactly its 4 routes; the R1 agent adds exactly 2 under the same prefix (ask, agent/status)
-        static bool IsAgent(string k) => k is "POST /api/research/ask" || k.StartsWith("GET /api/research/agent/", StringComparison.Ordinal);
+        static bool IsAgent(string k) => k is "POST /api/research/ask" or "GET /api/research/ask/progress" || k.StartsWith("GET /api/research/agent/", StringComparison.Ordinal);
         Assert.Equal(4, ActivationRouteInventory.Routes.Keys.Count(k => k.Contains(" /api/research/", StringComparison.Ordinal) && !IsAgent(k)));
-        Assert.Equal(2, ActivationRouteInventory.Routes.Keys.Count(IsAgent));
+        Assert.Equal(3, ActivationRouteInventory.Routes.Keys.Count(IsAgent));
         Assert.Equal(RouteClass.ProtectiveAction, ActivationRouteInventory.Routes["POST /api/admin/withdraw"]);
     }
 

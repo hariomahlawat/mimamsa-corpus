@@ -67,6 +67,10 @@ sealed class ServedEvidenceSource(AppServices s, HttpContext ctx) : IClaimEviden
 
 public static partial class Api
 {
+    /// Content-free stage progress for the requester's own in-flight question (stage name, a count, elapsed time); no
+    /// question, query or document text. Keyed by user and a client nonce; entries end with the request.
+    static readonly System.Collections.Concurrent.ConcurrentDictionary<string, (string Stage, int Count, DateTimeOffset Started)> AskProgress = new();
+
     /// Not quotable ONLY because completeness is not established (no derivative, identity, binding, source-incompleteness
     /// or marking refusal): search shows such text as discovery only, and the agent may show it the same way.
     internal static bool AgentDiscoveryAllowed(Mimamsa.Core.Generation.DocumentRecord d) =>
@@ -82,10 +86,26 @@ public static partial class Api
                               synthesis = host.SynthesisEnabled ? "on" : "off", label = ResearchAgent.SynthesisLabel });
         });
 
+        app.MapGet("/api/research/ask/progress", async (HttpContext ctx, AppServices s) =>
+        {
+            var p = await User(ctx, s); if (p is null) return Json(new { error = "auth" }, 401);
+            var nonce = ctx.Request.Query["nonce"].ToString();
+            if (!System.Text.RegularExpressions.Regex.IsMatch(nonce, "^[A-Za-z0-9-]{8,64}$")) return Json(new { error = "nonce" }, 400);
+            return AskProgress.TryGetValue(p.UserId + ":" + nonce, out var st)
+                ? Json(new { stage = st.Stage, count = st.Count, elapsed_ms = (long)(DateTimeOffset.UtcNow - st.Started).TotalMilliseconds })
+                : Json(new { stage = "none" });
+        });
+
         app.MapPost("/api/research/ask", async (HttpContext ctx, AppServices s) =>
         {
             var (p, err) = await Writer(ctx, s); if (err is not null) return err;
             var b = await Body(ctx);
+            var nonceIn = b?["nonce"] is JsonValue nv && nv.TryGetValue<string>(out var ns) && System.Text.RegularExpressions.Regex.IsMatch(ns, "^[A-Za-z0-9-]{8,64}$") ? ns : null;
+            var progKey = nonceIn is null ? null : p!.UserId + ":" + nonceIn;
+            var started = DateTimeOffset.UtcNow;
+            void Stage(string st, int n) { if (progKey is not null) AskProgress[progKey] = (st, n, started); }
+            Stage("queued", 0);
+            try {
             var q = b?["question"] is JsonValue qv && qv.TryGetValue<string>(out var qs) ? qs.Trim() : "";
             if (q.Length is < 3 or > 1000) return Json(new { error = "question must be 3 to 1000 characters" }, 400);
             var ix = s.Search.Index;
@@ -108,12 +128,13 @@ public static partial class Api
                 ? new AgentDoc(d.DocId, d.CopySha, d.Title, d.DocType, d.IssueDate, d.QuotingPermitted && d.AccessMarking is null, AgentDiscoveryAllowed(d)) : null;
             var served = new ServedEvidenceSource(s, ctx);
             var verifier = new ClaimVerifier(served, host.Registry);
-            var agent = new ResearchAgent(Retrieve, Doc, verifier, host.Model, new AgentOptions { SynthesisEnabled = host.SynthesisEnabled }, served);
+            var agent = new ResearchAgent(Retrieve, Doc, verifier, host.Model, new AgentOptions { SynthesisEnabled = host.SynthesisEnabled }, served) { Progress = Stage };
             var rc = new RequestContext("r-" + Guid.NewGuid().ToString("N")[..20], p!.UserId, p.SessionId, OutputClass.ORIGINAL_SOURCE_RESEARCH);
             ResearchAnswer? ans;
             try { ans = await host.RunExclusive(() => agent.Ask(rc, q, ctx.RequestAborted), TimeSpan.FromSeconds(90), ctx.RequestAborted); }
             catch (OperationCanceledException) { return Json(new { error = "cancelled" }, 499); }
             if (ans is null) return Json(new { error = "busy", notice = "Another research request is running. Try again shortly." }, 429);
+            Stage("deliver", ans.Evidence.Count);
             // review M6: delivery barrier. Re-verify every quotation against the CURRENT sources (withdrawal, exclusion,
             // text or metadata change since verification); any failure withholds all evidence and any reading.
             var disclosures = ans.Disclosures.ToList();
@@ -171,6 +192,7 @@ public static partial class Api
                 counts = new { candidates = ans.CandidatesConsidered, proposed = ans.QuotationsProposed, rejected = ans.QuotationsRejected },
                 disclosures, timings_ms = ans.TimingsMs,
             });
+            } finally { if (progKey is not null) AskProgress.TryRemove(progKey, out _); }
         });
     }
 }

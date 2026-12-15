@@ -2,6 +2,7 @@
 // excerpts, facets, document tabs with the protected original and the Text view, and the context pane
 // (Evidence, Provenance, Related, Cited/Citing, Notes). Everything shown is a record, a verified-text excerpt, or a
 // labelled automated candidate. No generated text.
+import { renderAsk, resetAsk } from "./assistant.js";
 import { api, ApiError, state as apiState } from "./api.js";
 import { h, append, clear, $, $$, chip, candidateChip, axisChip, fmtDate, short, host, typeLabel, toast, announce, copyText, marked, session, icon, openDialog } from "./ui.js";
 import { ProtectedViewer } from "./viewer.js";
@@ -14,6 +15,7 @@ const add = (el, ...k) => append(el, k);
 export const R = {
   query: "", filters: emptyFilters(), result: null, flat: false, sort: "relevance", page: 1, service: "", selected: -1, plainConfirmed: false,
   tabs: [], active: -1, ctxTab: "evidence", ctxOpen: false, railOpen: false, resultsOpen: false, el: null, reqSeq: 0, abort: null,
+  mode: "search", askEnabled: false,   // R1: "ask" = the local research assistant in the same workspace
 };
 
 function emptyFilters() { return { type: new Set(), court: new Set(), status: new Set(), year_from: "", year_to: "" }; }
@@ -29,6 +31,7 @@ export function paramsFromUrl(url) {
   R.page = Math.max(1, parseInt(sp.get("page") || "1", 10) || 1);
   R.sort = ["new", "old"].includes(sp.get("sort")) ? sp.get("sort") : "relevance";
   R.service = ["army", "navy", "airforce"].includes(sp.get("service")) ? sp.get("service") : "";
+  R.mode = R.askEnabled && sp.get("mode") === "ask" ? "ask" : "search";
 }
 function searchParams() {
   const sp = new URLSearchParams();
@@ -40,6 +43,7 @@ function searchParams() {
   if (R.service) sp.set("service", R.service);
   if (R.sort !== "relevance") sp.set("sort", R.sort);
   if (R.page > 1) sp.set("page", String(R.page));
+  if (R.mode === "ask") sp.set("mode", "ask");
   return sp;
 }
 export function researchUrl() { const s = searchParams().toString(); return "/r" + (s ? "?" + s : ""); }
@@ -58,6 +62,7 @@ export function mountResearch(main, nav) {
       h("button.icon-btn.rail-toggle", { type: "button", "aria-label": "Show filters (B)", title: "Filters (B)", onclick: () => toggleRail() }, icon("filter")),
       h("h2", "Filters"), h("div#facets")),
     h("section.pane.results#results", { "aria-label": "Search results" },
+      h("div.mode-switch#mode-switch", { role: "tablist", "aria-label": "Research mode" }),
       h("div.results-head#results-head"), h("div.results-list#results-list", { role: "listbox", "aria-label": "Results", tabindex: "0" })),
     divider("d1", "results"),
     h("section.pane.docpane#docpane", { "aria-label": "Document" }),
@@ -67,9 +72,44 @@ export function mountResearch(main, nav) {
   add(main, el);
   R.el = el;
   $("#results-list").addEventListener("keydown", resultsKeys);
+  renderModeSwitch();
   renderDocPane();
   return el;
 }
+
+// R1: Search | Ask share this workspace. Layout states: no document open → the list spans the workspace (home when the
+// search is empty); a document open → list beside the reader.
+function renderModeSwitch() {
+  const sw = $("#mode-switch");
+  if (!sw) return;
+  clear(sw);
+  sw.hidden = !R.askEnabled;
+  if (!R.askEnabled) return;
+  const b = (m, label, hint) => h("button", { type: "button", role: "tab", "aria-selected": String(R.mode === m), title: hint,
+    onclick: () => setMode(m) }, label);
+  add(sw, b("search", "Search", "Search the library: words, phrases, identifiers"), b("ask", "Ask", "Ask a research question: the local assistant finds passages"));
+}
+export function setMode(m) {
+  if (!R.askEnabled) m = "search";
+  if (R.mode === m) return;
+  R.mode = m;
+  R.nav?.replace(R.tabs.length ? docUrl(R.tabs[R.active]) : researchUrl());
+  renderModeSwitch();
+  if (m === "ask") renderResults(); else runSearch({ push: false, keepPage: true });
+  layoutState();
+}
+function layoutState() {
+  if (!R.el) return;
+  const docOpen = R.tabs.length > 0, home = !docOpen && R.mode === "search" && !R.query.trim();
+  R.el.classList.toggle("is-home", home);
+  R.el.classList.toggle("is-list", !docOpen && !home);
+  R.el.classList.toggle("mode-ask", R.mode === "ask");
+}
+const askCtx = {
+  openPassage: (e) => openDocument({ docId: e.doc_id, page: e.page, copy: null }, { newTab: false }),
+  searchFor: (q) => { R.query = q; const qi = $("#q"); if (qi) qi.value = q; R.plainConfirmed = false; setMode("search"); if (R.mode === "search") runSearch(); },
+  rerender: () => { if (R.mode === "ask" && $("#results-head")) renderResults(); },
+};
 
 function divider(cls, which) {
   const d = h(`button.divider.${cls}`, { type: "button", "aria-label": which === "results" ? "Resize results pane" : "Resize context pane", title: "Drag, or use arrow keys (Shift for 64 px), Home/End, Enter resets" });
@@ -114,6 +154,8 @@ export async function runSearch({ push = true, keepPage } = {}) {
   if (!head) return;
   if (!(keepPage ?? !push)) R.page = 1;       // a new query, filter, sort or service starts at page 1 (C14 F10)
   if (push) R.nav.replace(researchUrl());
+  renderModeSwitch();
+  if (R.mode === "ask") { renderResults(); return; }
   if (!R.query.trim()) { R.result = null; renderResults(); renderFacets(); return; }
   const seq = ++R.reqSeq;
   if (R.abort) R.abort.abort();
@@ -150,6 +192,9 @@ function filterChips() {
 
 function renderResults() {
   const head = clear($("#results-head")), list = clear($("#results-list"));
+  layoutState();
+  if (R.mode === "ask") { list.removeAttribute("role"); renderAsk(head, list, askCtx); return; }
+  list.setAttribute("role", "listbox");
   const r = R.result;
   if (!r) {
     add(head, h("strong", "Search the published library"));
@@ -231,7 +276,7 @@ function renderResults() {
         d.neutral_citation ? h("span.mono", d.neutral_citation) : null, (d.case_numbers || []).slice(0, 2).map((c) => h("span.mono", c)), d.number && !d.neutral_citation ? h("span", d.number) : null,
         d.candidate_outcomes ? h("span", candidateChip("Candidate outcomes are automated and not verified"), " outcomes") : null,
         incompleteSource(d) ? h("span.chip.chip-warning", { title: d.source_completeness.notice, "data-source-completeness": "INCOMPLETE_AT_SOURCE" }, "Incomplete at source: discovery only")
-          : notEstablishedSource(d) ? h("span.chip.chip-warning", { title: d.source_completeness.notice, "data-source-completeness": "NOT_ESTABLISHED" }, "Completeness not established: discovery only") : null),
+          : notEstablishedSource(d) ? h("span.chip.chip-warning", { title: "Completeness not established: discovery only. " + (d.source_completeness.notice || ""), "data-source-completeness": "NOT_ESTABLISHED" }, "Discovery only") : null),
       h("details.rgroup-prov", h("summary", { "aria-label": "Provenance" }, `${host(d.source_url)} · copy ${short(d.copy_sha256)} · ${statusLabel(d.corpus_status)}`),
         h("div", h("span", `Source ${host(d.source_url)}`), h("span.mono", `copy ${short(d.copy_sha256)}`),
           h("span", `retrieved ${fmtDate(d.retrieved_at) || "not recorded"}`), h("span", `corpus status: ${d.corpus_status} (display only)`))),
@@ -431,6 +476,7 @@ async function renderDocPane() {
       onauxclick: (e) => { if (e.button === 1) closeTab(i); } },
       h("span.tab-title", `${t.preview ? "Preview · " : ""}${(t.doc?.title || t.docId).slice(0, 40)}`),
       h("button.tab-close", { type: "button", "aria-label": `Close ${t.doc?.title || t.docId} (X)`, onclick: () => closeTab(i) }, "×")))));
+  layoutState();
   const tab = R.tabs[R.active];
   if (tab?.unavailable) { renderUnavailable(pane, ctx); return; }
   if (!tab) {
@@ -481,34 +527,40 @@ function docHeader(d, tab) {
   }
   const j = d.judicial;
   const f = (label, value, field, mono) => value ? h("span.field", h("span.label", label), mono ? h("span.mono", value) : h("span", value), origin(d, field)) : null;
-  const head = h("header.dochead",
-    h("h1", { lang: d.language === "hi" ? "hi" : null }, d.title || "Title not printed", origin(d, "title")),
-    h("div.meta",
-      f("Type", typeLabel(d.doc_type)), j ? f("Court", j.court, "court") : f("Issuer", d.issuing_authority, "issuing_authority"),
-      d.language_name ? h("span.field", { "data-language": d.language || d.language_detected || "" }, h("span.label", "Language"), h("span", d.language_name)) : null,
+  const v = (value, field, mono, title) => value ? h("span.field", { title: title || null }, mono ? h("span.mono", value) : h("span", value), origin(d, field)) : null;
+  // UI review R1: one title line, one line of identifying facts, everything else under Details; the notices collapse into
+  // one provenance strip (open on first view in a session, and always open for incomplete-at-source copies).
+  const head = h("header.dochead.compact",
+    h("h1", { lang: d.language === "hi" ? "hi" : null, title: d.title || "" }, d.title || "Title not printed", origin(d, "title")),
+    h("div.meta.meta-primary",
+      v(typeLabel(d.doc_type)), j ? v(j.court, "court") : v(d.issuing_authority, "issuing_authority"), v(fmtDate(d.issue_date), "issue_date", false, "Date"),
+      j?.neutral_citation ? v(j.neutral_citation, "neutral_citation", true, "Neutral citation") : v(d.number, "number", true, "Number"),
+      (j?.case_numbers || []).length ? v(j.case_numbers.slice(0, 2).join(", ") + (j.case_numbers.length > 2 ? ` +${j.case_numbers.length - 2}` : ""), "case_numbers", true, j.case_numbers.join(", ")) : null,
+      h("span.field", h("span", `${d.copy.page_count} pp.`)),
       d.text_reliability?.label ? h("span.field", h("span.chip.chip-warning", { title: d.text_reliability.basis || "", "data-text-reliability": d.text_reliability.state }, d.text_reliability.label)) : null,
-      j?.bench ? f("Bench", j.bench, "bench") : null, f("Date", fmtDate(d.issue_date), "issue_date"),
-      d.effective_date ? f("Commencement (as recorded)", fmtDate(d.effective_date), "effective_date") : null,
-      f("Number", d.number, "number", true), j?.neutral_citation ? f("Neutral citation", j.neutral_citation, "neutral_citation", true) : null,
-      (j?.case_numbers || []).length ? f("Case numbers", j.case_numbers.join(", "), "case_numbers", true) : null,
-      (j?.reported_citations || []).length ? f("Reported", j.reported_citations.join("; "), "reported_citations", true) : null,
-      j?.judges?.length ? h("span.field", { title: j.judges_note || "" }, h("span.label", "Judges (crawler; may be incomplete)"), h("span", j.judges.join(", ")), origin(d, "judges")) : null,
-      j && !(j.case_numbers || []).length && (j.cover_case_numbers || []).length
-        ? h("span.field", { title: j.cover_case_numbers_note }, h("span.label", "Case numbers on p.1"), h("span.mono", j.cover_case_numbers.join(", ")), candidateChip(j.cover_case_numbers_note)) : null),
-    h("div.meta",
-      tab.copy && tab.copy !== d.copy.sha256
-        ? h("span.field", h("span.label", "Cited copy"), h("span.mono", short(tab.copy)), h("span.muted", "(earlier edition held in this installation; the metadata above is the current edition's record)"))
-        : h("span.field", h("span.label", "Copy"), h("span.mono", short(d.copy.sha256)), h("span.muted", `${d.copy.page_count} pages · ${(d.copy.bytes / 1048576).toFixed(1)} MB`)),
-      h("span.field", h("span.label", "Source"), h("span", host(d.provenance.source_url))),
-      h("span.field", h("span.label", "Retrieved"), h("span", fmtDate(d.provenance.retrieved_at) || "not recorded")),
-      h("span.field", h("span.label", "Corpus status"), h("span", d.corpus_status), h("span.muted", "(display only)")),
-      h("span.field", candidateChip("Extracted text and metadata are automated and not verified"))));
+      h("details.doc-details", h("summary", "Details"),
+        h("div.meta",
+          d.language_name ? h("span.field", { "data-language": d.language || d.language_detected || "" }, h("span.label", "Language"), h("span", d.language_name)) : null,
+          j?.bench ? f("Bench", j.bench, "bench") : null,
+          d.effective_date ? f("Commencement (as recorded)", fmtDate(d.effective_date), "effective_date") : null,
+          j?.neutral_citation ? f("Number", d.number, "number", true) : null,
+          (j?.case_numbers || []).length > 2 ? f("Case numbers", j.case_numbers.join(", "), "case_numbers", true) : null,
+          (j?.reported_citations || []).length ? f("Reported", j.reported_citations.join("; "), "reported_citations", true) : null,
+          j?.judges?.length ? h("span.field", { title: j.judges_note || "" }, h("span.label", "Judges (crawler; may be incomplete)"), h("span", j.judges.join(", ")), origin(d, "judges")) : null,
+          j && !(j.case_numbers || []).length && (j.cover_case_numbers || []).length
+            ? h("span.field", { title: j.cover_case_numbers_note }, h("span.label", "Case numbers on p.1"), h("span.mono", j.cover_case_numbers.join(", ")), candidateChip(j.cover_case_numbers_note)) : null,
+          h("span.field", h("span.label", "Copy"), h("span.mono", short(d.copy.sha256)), h("span.muted", `${d.copy.page_count} pages · ${(d.copy.bytes / 1048576).toFixed(1)} MB`)),
+          h("span.field", h("span.label", "Source"), h("span", host(d.provenance.source_url))),
+          h("span.field", h("span.label", "Retrieved"), h("span", fmtDate(d.provenance.retrieved_at) || "not recorded")),
+          h("span.field", h("span.label", "Corpus status"), h("span", d.corpus_status), h("span.muted", "(display only)"))))));
   if (tab.notice) add(head, h("div.notice", { role: "status" }, h("span", tab.notice),
     tab.currentCopy ? h("button.btn.btn-small", { type: "button", onclick: () => openDocument({ docId: d.doc_id, page: 1, copy: null }, { newTab: true }) }, "Open current edition") : null));
   if (d.access_marking) add(head, h("div.notice", `Printed access marking: ${d.access_marking}`));
+  const marks = [], body = [];
   if (incompleteSource(d)) {
     const sc = d.source_completeness || {};
-    add(head, h("div.notice", { role: "note", "data-source-completeness": "INCOMPLETE_AT_SOURCE" }, chip("warning", "Incomplete at source: discovery only"),
+    marks.push(h("span.prov-k.prov-warn", "Incomplete at source: discovery only"));
+    body.push(h("div.notice", { role: "note", "data-source-completeness": "INCOMPLETE_AT_SOURCE" }, chip("warning", "Incomplete at source: discovery only"),
       " ", sc.notice || "This copy is incomplete as received from its source. Do not quote it or infer from it what the whole document decides.",
       (sc.complete_copies || []).map((c) => h("div.copy-link", { "data-copy-link": c.link_id },
         h("span", "A complete copy of the same work is held: "), h("strong", c.title || c.doc_id), " ", h("span.mono", `copy ${c.copy}`), " ",
@@ -516,10 +568,21 @@ function docHeader(d, tab) {
         h("div.muted", c.label)))));
   } else if (notEstablishedSource(d)) {
     // R2-B1 (B8): completeness not established: discovery only, with the server's notice
-    add(head, h("div.notice", { role: "note", "data-source-completeness": "NOT_ESTABLISHED" }, chip("warning", "Completeness not established: discovery only"),
+    marks.push(h("span.prov-k.prov-discovery", "Discovery only: completeness not established"));
+    body.push(h("div.notice", { role: "note", "data-source-completeness": "NOT_ESTABLISHED" }, chip("warning", "Completeness not established: discovery only"),
       " ", d.source_completeness.notice || "The completeness of this copy has not been established. Do not quote it or infer from it what the whole document decides."));
   }
-  if (d.outcomes_withheld && !(tab.copy && tab.copy !== d.copy.sha256)) add(head, h("div.notice", { role: "note" }, chip("warning", "Outcomes withheld"), " ", d.outcomes_withheld_notice));
+  if (d.outcomes_withheld && !(tab.copy && tab.copy !== d.copy.sha256)) {
+    marks.push(h("span.prov-k", "Outcomes withheld"));
+    body.push(h("div.notice", { role: "note" }, chip("warning", "Outcomes withheld"), " ", d.outcomes_withheld_notice));
+  }
+  marks.push(h("span.prov-k", { title: "Extracted text and metadata are automated and not verified" }, "Candidate metadata, not verified"));
+  body.push(h("div.notice.info", { role: "note" }, candidateChip("Extracted text and metadata are automated and not verified"), " Extracted text and metadata are automated and not verified."));
+  const seen = session.get("prov_seen") === "1";
+  const strip = h("details.prov-strip.doc-prov", { open: !seen || incompleteSource(d) ? "" : null },
+    h("summary", ...marks.flatMap((m, i) => i ? [h("span.sep", { "aria-hidden": "true" }, "·"), m] : [m]), h("span.prov-why", "Why")), ...body);
+  strip.addEventListener("toggle", () => { if (!strip.open) session.set("prov_seen", "1"); });
+  add(head, strip);
   if (d.outcomes?.length && !(tab.copy && tab.copy !== d.copy.sha256)) {
     const strip = h("div.proceedings", { "aria-label": "Proceedings and candidate outcomes" }, h("span.label.muted", "Candidate outcomes (A2 extractor V4):"));
     for (const o of d.outcomes.slice(0, 6)) {
@@ -583,13 +646,13 @@ function renderToolbar() {
       h("button.icon-btn", { type: "button", "aria-label": "Zoom out", onclick: () => zoom(-1) }, icon("minus")),
       h("button.icon-btn", { type: "button", "aria-label": "Zoom in", onclick: () => zoom(1) }, icon("plus")),
       h("button.btn.btn-small", { type: "button", onclick: () => zoom(0) }, "Fit width"),
-      h("button.btn.btn-small", { type: "button", onclick: () => zoom("page") }, "Fit page")] : null,
+      h("button.btn.btn-small.tb-fitpage", { type: "button", onclick: () => zoom("page") }, "Fit page")] : null,
     h("span", { style: "flex:1" }),
-    h("button.btn.btn-small", { type: "button", onclick: () => copyCitation(false), title: "Copy legal citation (C)" }, icon("cite"), "Copy citation"),
-    h("button.btn.btn-small", { type: "button", onclick: () => copyCitation(true), title: "Copy internal reference and permalink (Shift+C)" }, icon("copy"), "Internal ref"),
-    h("button.btn.btn-small#add-to-studio", { type: "button", onclick: () => addCurrentToStudio(), title: "Add a copy-pinned citation of this page to a private Studio document" }, icon("page"), "Studio"),
-    h("button.btn.btn-small.drawer-toggle", { type: "button", onclick: () => toggleCtx(), title: "Evidence and provenance (Shift+B)" }, icon("panel"), "Evidence"),
-    h("button.btn.btn-small.drawer-toggle", { type: "button", onclick: () => R.el.classList.toggle("results-open"), title: "Results" }, icon("list"), "Results"));
+    h("button.btn.btn-small", { type: "button", onclick: () => copyCitation(false), title: "Copy legal citation (C)", "aria-label": "Copy citation" }, icon("cite"), h("span.tb-label", "Copy citation")),
+    h("button.btn.btn-small", { type: "button", onclick: () => copyCitation(true), title: "Copy internal reference and permalink (Shift+C)", "aria-label": "Internal reference" }, icon("copy"), h("span.tb-label", "Internal ref")),
+    h("button.btn.btn-small#add-to-studio", { type: "button", onclick: () => addCurrentToStudio(), title: "Add a copy-pinned citation of this page to a private Studio document", "aria-label": "Add to Studio" }, icon("page"), h("span.tb-label", "Studio")),
+    h("button.btn.btn-small.drawer-toggle", { type: "button", onclick: () => toggleCtx(), title: "Evidence and provenance (Shift+B)", "aria-label": "Evidence" }, icon("panel"), h("span.tb-label", "Evidence")),
+    h("button.btn.btn-small.drawer-toggle", { type: "button", onclick: () => R.el.classList.toggle("results-open"), title: "Results", "aria-label": "Results" }, icon("list"), h("span.tb-label", "Results")));
 }
 
 export function setView(v) {
@@ -911,7 +974,8 @@ export function resetResearch() {
   if (R.abort) { try { R.abort.abort(); } catch { /* ignore */ } }
   R.reqSeq++;
   Object.assign(R, { query: "", filters: emptyFilters(), result: null, flat: false, sort: "relevance", page: 1, service: "", selected: -1, plainConfirmed: false,
-                     tabs: [], active: -1, ctxTab: "evidence", ctxOpen: false, railOpen: false, resultsOpen: false, el: null, abort: null });
+                     tabs: [], active: -1, ctxTab: "evidence", ctxOpen: false, railOpen: false, resultsOpen: false, el: null, abort: null, mode: "search" });
+  resetAsk();   // no question or answer survives a sign-out
   window.__mimamsaViewer = null; window.__mimamsaLastCopy = null;
   resetRecent();   // a new user never sees the previous user's recent items (PR #57 P2)
 }

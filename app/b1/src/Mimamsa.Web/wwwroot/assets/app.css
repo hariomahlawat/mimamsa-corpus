@@ -486,11 +486,134 @@ dialog .actions { display: flex; justify-content: flex-end; gap: var(--space-4);
 .research-layer h3 { display: flex; gap: var(--space-3); align-items: center; }
 .rl-quals { margin: 0; padding-left: var(--space-4); }
 
-/* R1 M2: research assistant */
-.ask-form textarea { width: 100%; font: inherit; padding: 8px; box-sizing: border-box; }
-.ask-actions { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
-.ask-disclosures { font-size: .9em; border-left: 3px solid var(--border, #999); padding-left: 1.4em; margin: 16px 0; }
-.ask-synthesis { border: 1px dashed var(--border, #999); padding: 8px 12px; margin: 12px 0; }
-.ask-passage { margin: 12px 0; }
-.ask-passage blockquote { margin: 6px 0 0; padding-left: 12px; border-left: 3px solid var(--border, #999); white-space: pre-wrap; }
+/* ================================================================ R1 UI review: "Ledger and Margin"
+   Sans for chrome, serif for source text, mono for identifiers. Hairlines, not cards. Every excerpt carries a 3 px margin
+   rule that encodes its kind: solid = verifier-issued quotation, dashed = discovery only, contrary = burnt orange.
+   Green is reserved for legal approval and is used nowhere in this release. */
+:root {
+  --prov-quotation-fg: #1F3A5F; --prov-quotation-bg: #E8EEF6; --prov-quotation-rule: #1F3A5F;
+  --prov-discovery-fg: #6A4700; --prov-discovery-bg: #FBF1D3; --prov-discovery-rule: #B88A1E;
+  --prov-contrary-fg: #7A3B00;  --prov-contrary-bg: #FDEBD8;  --prov-contrary-rule: #C2571A;
+  --rule-w: 3px;
+}
+.small { font-size: var(--size-xs); }
+.linklike { background: none; border: 0; padding: 0; color: var(--accent-interactive); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; font: inherit; text-align: left; }
+.linklike:hover { color: var(--accent-interactive-hover); }
+
+/* the Commander and Studio pages are documents, not the Statutes two-pane grid */
+.page.ws-page { display: block; }
+.page.ws-page > * { max-width: 1120px; }
+
+/* banner: the release identity lives in the footer; on laptop widths the banner keeps only the statement */
+@media (max-width: 1599px) { .banner-meta { display: none; } }
+.banner-dev { flex: 1 1 auto; }
+
+/* ---- research workspace: Search | Ask */
+.mode-switch { flex: none; display: flex; gap: 0; padding: var(--space-3) var(--space-5) 0; }
+.mode-switch[hidden] { display: none; }
+.mode-switch button { font: inherit; font-size: var(--size-sm); font-weight: 600; padding: 4px 14px; border: 1px solid var(--border-control); background: var(--bg-surface); color: var(--fg-secondary); cursor: pointer; }
+.mode-switch button:first-child { border-radius: var(--radius-control) 0 0 var(--radius-control); }
+.mode-switch button:last-child { border-radius: 0 var(--radius-control) var(--radius-control) 0; border-left: 0; }
+.mode-switch button[aria-selected="true"] { background: var(--accent-interactive); border-color: var(--accent-interactive); color: var(--fg-on-accent); }
+.mode-switch button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+
+/* layout states (research.js layoutState): list spans the workspace while no document is open */
+.research.is-list { grid-template-columns: var(--rail-w, 220px) minmax(0, 1fr) 0 0 0 0; }
+.research.is-list .docpane, .research.is-list .d1, .research.is-list .d2, .research.is-list .ctx { display: none; }
+.research.is-list .results > * { width: 100%; max-width: 980px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
+.research.is-list .results { background: var(--bg-surface); }
+.research.mode-ask .rail { display: none; }
+.research.mode-ask { --rail-w: 0px; }
+.research.mode-ask.is-list { grid-template-columns: 0 minmax(0, 1fr) 0 0 0 0; }
+@media (max-width: 1599px) {
+  .research.is-list { grid-template-columns: 48px minmax(0, 1fr) 0 0 0 0; }
+  .research.mode-ask.is-list { grid-template-columns: 0 minmax(0, 1fr) 0 0 0 0; }
+  .research.mode-ask:not(.is-list) { grid-template-columns: 0 var(--results-w, 440px) 6px minmax(var(--pane-min-document), 1fr) 0 0; }
+}
+@media (min-width: 1600px) { .research.mode-ask:not(.is-list) { grid-template-columns: 0 var(--results-w, 480px) 6px minmax(var(--pane-min-document), 1fr) 6px var(--ctx-w, 320px); } }
+
+/* ---- Ask */
+.ask-form { display: flex; flex-direction: column; gap: var(--space-3); }
+.ask-input { width: 100%; box-sizing: border-box; font: inherit; font-size: var(--size-md); line-height: 1.45; padding: 8px 10px; border: 1px solid var(--border-control); border-radius: var(--radius-control); background: var(--bg-surface); color: var(--fg-primary); resize: vertical; min-height: 3.4em; }
+.ask-input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 0; }
+.ask-actions { display: flex; gap: var(--space-4); align-items: center; flex-wrap: wrap; }
+.ask-scope { margin-left: auto; }
+.results-list .ask-intro, .results-list .ask-progress, .results-list .ask-answer, .results-list .ask-note, .results-list .error-state { padding: var(--space-5); }
+.ask-intro p { max-width: 70ch; line-height: 1.55; margin: 0 0 var(--space-4); }
+.ask-intro h3 { font-size: var(--size-xs); text-transform: uppercase; letter-spacing: .05em; color: var(--fg-muted); margin: var(--space-5) 0 var(--space-2); }
+.ask-examples { list-style: none; margin: 0 0 var(--space-5); padding: 0; }
+.ask-examples li { padding: 6px 0; border-bottom: 1px solid var(--border-subtle); font-family: var(--font-reading); font-size: var(--size-reading); }
+.ask-progress-head { display: flex; gap: var(--space-4); align-items: baseline; }
+.ask-progress-head .mono { font-size: var(--size-md); }
+.ask-cancel { margin-left: auto; }
+.ask-bar { height: 3px; background: var(--bg-sunken); overflow: hidden; margin: var(--space-4) 0; border-radius: 2px; }
+.ask-bar span { display: block; height: 100%; width: 30%; background: var(--accent-interactive); animation: ask-slide 1.6s ease-in-out infinite; }
+@keyframes ask-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(340%); } }
+@media (prefers-reduced-motion: reduce) { .ask-bar span { animation: none; width: 100%; opacity: .35; } }
+.ask-steps { list-style: none; margin: 0 0 var(--space-4); padding: 0; }
+.ask-steps li { display: flex; gap: var(--space-3); align-items: baseline; padding: 5px 0; color: var(--fg-muted); }
+.ask-steps .step-mark { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--border-control); transform: translateY(1px); }
+.ask-steps .step-done { color: var(--fg-secondary); }
+.ask-steps .step-done .step-mark { background: var(--fg-secondary); border-color: var(--fg-secondary); }
+.ask-steps .step-active { color: var(--fg-primary); font-weight: 600; }
+.ask-steps .step-active .step-mark { border-color: var(--accent-interactive); box-shadow: inset 0 0 0 2px var(--bg-surface); background: var(--accent-interactive); }
+.ask-steps .muted { font-weight: 400; }
+
+.prov-strip { display: flex; flex-wrap: wrap; gap: 2px var(--space-3); align-items: center; font-size: var(--size-xs); color: var(--fg-secondary); padding: 4px var(--space-4); background: var(--bg-sunken); border-left: var(--rule-w) solid var(--border-control); margin-bottom: var(--space-4); }
+.prov-strip .sep { color: var(--fg-muted); }
+.prov-k { font-weight: 600; color: var(--fg-primary); }
+.prov-k.prov-discovery { color: var(--prov-discovery-fg); }
+.prov-k.prov-quotation { color: var(--prov-quotation-fg); }
+.prov-k.prov-warn { color: var(--status-warning-fg); }
+.ask-summary { margin: 0 0 var(--space-4); font-size: var(--size-sm); }
+.ask-group { margin: 0 0 var(--space-5); }
+.ask-group > h3 { font-size: var(--size-xs); text-transform: uppercase; letter-spacing: .05em; color: var(--fg-muted); margin: 0 0 var(--space-2); font-weight: 600; }
+.ask-group.contrary > h3 { color: var(--prov-contrary-fg); }
+.ask-items { list-style: none; margin: 0; padding: 0; }
+.ask-item { position: relative; padding: var(--space-3) var(--space-4) var(--space-3) calc(var(--space-4) + var(--rule-w)); border-bottom: 1px solid var(--border-subtle); cursor: pointer; }
+.ask-item::before { content: ""; position: absolute; left: 0; top: var(--space-3); bottom: var(--space-3); border-left: var(--rule-w) solid var(--prov-quotation-rule); }
+.ask-item.kind-discovery::before { border-left-style: dashed; border-left-color: var(--prov-discovery-rule); }
+.ask-group.contrary .ask-item::before { border-left-color: var(--prov-contrary-rule); }
+.ask-item:hover { background: var(--bg-canvas); }
+.ask-item.is-open { background: var(--bg-selected); }
+.ask-item:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.ask-item-head { display: flex; gap: var(--space-3); align-items: baseline; min-width: 0; }
+.ask-item-head .ref { color: var(--fg-muted); font-size: var(--size-xs); flex: none; }
+.ask-title { font-weight: 600; color: var(--accent-interactive); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ask-meta { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; font-size: var(--size-xs); color: var(--fg-secondary); margin: 2px 0 var(--space-2); }
+.ask-text { margin: 0; font-family: var(--font-reading); font-size: var(--size-reading); line-height: 1.55; color: var(--fg-primary); white-space: pre-line; max-width: 72ch; }
+.chip-quotation { background: var(--prov-quotation-bg); color: var(--prov-quotation-fg); border-color: var(--prov-quotation-rule); }
+.ask-nocontrary { margin: 0 0 var(--space-4); }
+.ask-notes, .ask-trace { font-size: var(--size-sm); border-top: 1px solid var(--border-subtle); padding: var(--space-3) 0; }
+.ask-notes summary, .ask-trace summary { cursor: pointer; color: var(--fg-secondary); }
+.ask-notes ul { margin: var(--space-3) 0 0; padding-left: 1.2em; line-height: 1.5; }
+.ask-trace p { margin: var(--space-2) 0; }
+.ask-feedback { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; border-top: 1px solid var(--border-subtle); padding-top: var(--space-3); }
+.ask-synthesis { border: 1px dashed var(--border-control); padding: var(--space-3) var(--space-4); margin: 0 0 var(--space-4); }
+.ask-note h2 { font-size: var(--size-md); }
 .cite-ref { font-size: .85em; }
+
+/* ---- reader header: compact */
+.dochead.compact { padding: var(--space-3) var(--space-6) var(--space-2); }
+.dochead.compact h1 { font-size: var(--size-lg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
+.dochead.compact .meta-primary { margin-top: var(--space-1); gap: var(--space-1) var(--space-4); align-items: center; }
+.dochead.compact .meta-primary > .field + .field::before { content: "·"; color: var(--fg-muted); margin-right: var(--space-4); margin-left: calc(-1 * var(--space-2)); }
+.doc-details > summary { cursor: pointer; color: var(--accent-interactive); font-size: var(--size-xs); }
+.doc-details[open] { flex-basis: 100%; }
+.doc-details[open] > summary { margin-bottom: var(--space-2); }
+.doc-details .meta { margin-top: 0; }
+.prov-strip.doc-prov { display: block; margin: var(--space-2) 0 0; padding: 3px var(--space-4); border-left-style: dashed; border-left-color: var(--prov-discovery-rule); }
+.doc-prov > summary { cursor: pointer; display: flex; flex-wrap: wrap; gap: 2px var(--space-3); align-items: center; list-style: none; }
+.doc-prov > summary::-webkit-details-marker { display: none; }
+.doc-prov .prov-why { margin-left: auto; color: var(--accent-interactive); text-decoration: underline; }
+.doc-prov[open] .prov-why { visibility: hidden; }
+.doc-prov .notice { margin-top: var(--space-2); }
+
+/* reader toolbar: one row on laptop widths (secondary actions become icon buttons with labels for assistive tech) */
+.docpane { container-type: inline-size; container-name: docpane; }
+@container docpane (max-width: 1100px) {
+  .toolbar { flex-wrap: nowrap; gap: var(--space-2); padding: var(--space-2) var(--space-4); }
+  .toolbar .tb-label, .toolbar .tb-fitpage { display: none; }
+  .toolbar .sep { margin: 0 2px; }
+  .toolbar .hitcount { min-width: 56px; }
+}

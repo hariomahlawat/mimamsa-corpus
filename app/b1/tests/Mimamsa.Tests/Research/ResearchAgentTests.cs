@@ -239,4 +239,16 @@ public class ResearchAgentTests
         Assert.Empty(j["C"]!.AsArray());
         Assert.DoesNotContain("[...]", ResearchAgent.SelectSystem);
     }
+
+    [Fact]
+    public void Selection_parsing_accepts_labelled_strings_and_a_reply_cut_off_by_the_token_limit()
+    {
+        var a = ResearchAgent.ParseSelection("{\n  \"R\": [\n    \"PASSAGE 1\",\n    \"PASSAGE 4\"\n  ],\n  \"C\": [\"PASSAGE 2\"], \"X\": []}", 12);
+        Assert.Equal([1, 4], a!.Value.R); Assert.Equal([2], a.Value.C);
+        var b = ResearchAgent.ParseSelection("{\"R\":[1,3,5,1", 12);              // cut off: the partial last item is dropped
+        Assert.Equal([1, 3, 5], b!.Value.R); Assert.Empty(b.Value.C);
+        var c = ResearchAgent.ParseSelection("{\"R\":[2,99],\"C\":[2,7]}", 12);   // out of range dropped; C never repeats R
+        Assert.Equal([2], c!.Value.R); Assert.Equal([7], c.Value.C);
+        Assert.Null(ResearchAgent.ParseSelection("I cannot help with that.", 12));
+    }
 }

@@ -9,7 +9,6 @@ import { noteRecentSearch, invalidateLibrary } from "./home.js";
 import { commanderPage, studioPage, refreshWorkspace, workspaceShown, workspaceRefreshPending } from "./workspace.js";
 import { refreshRelations, liveRelationViews, relationsRefreshPending } from "./relations.js";
 import { researchLayerPage, refreshResearchLayer, researchLayerShown } from "./researchlayer.js";
-import { assistantPage } from "./assistant.js";
 const add = (el, ...k) => append(el, k);
 
 const main = $("#main");
@@ -88,11 +87,9 @@ function renderShell() {
   const link = (href, label, current, extra) => h("a", { href, "aria-current": current ? "page" : null, onclick: (e) => { e.preventDefault(); nav.go(href); } }, extra, h("span.wlabel", label));
   if (S) {
     add(ws, link("/r", "Research", path === "/r" || path.startsWith("/d/") || path.startsWith("/cite/")),
+      S.capabilities?.research_agent === true ? null : link("/assistant", "Assistant", path.startsWith("/assistant"), h("span.chip.chip-gated", { style: "height:16px", title: "Closed" }, "")),
       link("/s", "Statutes", path === "/s" || path.startsWith("/s/")), link("/g", "Graph", path.startsWith("/g")),
-      link("/c", "Commander", path === "/c" || path.startsWith("/c/")), link("/studio", "Studio", path.startsWith("/studio")),
-      S.capabilities?.research_agent === true
-        ? link("/assistant", "Assistant", path.startsWith("/assistant"))
-        : link("/assistant", "Assistant", path.startsWith("/assistant"), h("span.chip.chip-gated", { style: "height:16px", title: "Closed" }, "")));
+      link("/c", "Commander", path === "/c" || path.startsWith("/c/")), link("/studio", "Studio", path.startsWith("/studio")));
     // V3 item 7: only when the server's research-layer switch is ON (the session then carries the capability)
     if (S.capabilities?.research_layer === true) add(ws, link("/research-layer", "Research layer", path.startsWith("/research-layer")));
     if (S.role === "Admin") add(ws, link("/admin", "Administration", path.startsWith("/admin")));
@@ -142,6 +139,8 @@ async function route() {
   const p = u.pathname;
   renderShell();
   if (p === "/" || p === "/login") { nav.replace("/r"); return route(); }
+  research.R.askEnabled = S.capabilities?.research_agent === true;
+  if (p.startsWith("/assistant") && research.R.askEnabled) { nav.replace("/r?mode=ask"); return route(); }   // R1: Ask lives in Research
   if (p === "/r" || p.startsWith("/d/")) {
     research.paramsFromUrl(u);
     $("#q").value = research.R.query;
@@ -178,7 +177,7 @@ async function route() {
   if (p.startsWith("/admin")) return S.role === "Admin" ? adminPage(main, nav) : forbidden();
   if ((p === "/research-layer" || p.startsWith("/research-layer/")) && S.capabilities?.research_layer === true)
     return researchLayerPage(main, nav, p.length > 16 ? decodeURIComponent(p.slice(16)) : null);
-  if (p.startsWith("/assistant")) return S.capabilities?.research_agent === true ? assistantPage(main, nav) : gatePage(main, "assistant");
+  if (p.startsWith("/assistant")) return gatePage(main, "assistant");
   if (p.startsWith("/g")) return graphPage(main, nav);   // C15 WP3/WP4: graph inspection list view (graph.js)
   if (p === "/c" || p.startsWith("/c/")) return commanderPage(main, nav, p.length > 3 ? decodeURIComponent(p.slice(3)) : null);
   if (p === "/studio" || p.startsWith("/studio/")) return studioPage(main, nav, p.length > 8 ? decodeURIComponent(p.slice(8)) : null);
@@ -191,6 +190,7 @@ $("#searchform").addEventListener("submit", (e) => {
   e.preventDefault();
   const q = $("#q").value;
   research.R.query = q; research.R.plainConfirmed = false; noteRecentSearch(q);
+  if (research.R.mode === "ask") { research.R.mode = "search"; }
   if (!location.pathname.startsWith("/r") && !location.pathname.startsWith("/d/")) { history.pushState({}, "", "/r?q=" + encodeURIComponent(q)); return route(); }
   research.mountResearch(main, nav);
   research.runSearch();
@@ -213,7 +213,7 @@ function help() {
     h("table", h("tbody", rows.map(([k, v]) => h("tr", h("td", h("kbd", k)), h("td", v)))))));
 }
 function palette() {
-  const actions = [["Go to Research", () => nav.go("/r")], ["Go to Statutes", () => nav.go("/s")], ["Open Commander assistant (closed)", () => nav.go("/assistant")],
+  const actions = [["Go to Research", () => nav.go("/r")], ["Go to Statutes", () => nav.go("/s")], [S?.capabilities?.research_agent === true ? "Ask a research question" : "Research assistant (closed)", () => nav.go(S?.capabilities?.research_agent === true ? "/r?mode=ask" : "/assistant")],
     ["Toggle filters", () => research.R.el && research.toggleRail()], ["Toggle context pane", () => research.R.el && research.toggleCtx()],
     ["Copy legal citation", () => research.copyCitation(false)], ["Copy internal reference", () => research.copyCitation(true)], ["Toggle Original / Text", () => research.setView("toggle")],
     ["Keyboard shortcuts", help], ["Switch to Commander view", () => $("#view-commander").click()], ["Switch to Practitioner view", () => $("#view-practitioner").click()]];

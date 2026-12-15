@@ -80,6 +80,7 @@ public static class ActivationRouteInventory
         // records it as touched), and the buffered commit check also scans the body for excluded ids.
         ["POST /api/research/ask"] = RouteClass.Boundary,
         ["GET /api/research/agent/status"] = RouteClass.ContentFree,
+        ["GET /api/research/ask/progress"] = RouteClass.ContentFree,   // stage name, a count and elapsed time only
         // R1 user feedback (Api.Feedback.cs): user-authored ratings and comments only, never corpus content
         ["POST /api/feedback"] = RouteClass.ContentFree,
         ["GET /api/admin/feedback"] = RouteClass.ContentFree,

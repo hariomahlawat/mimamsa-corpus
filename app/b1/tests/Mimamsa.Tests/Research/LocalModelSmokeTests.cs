@@ -30,4 +30,27 @@ public class LocalModelSmokeTests(ITestOutputHelper log)
         Assert.True(j!["queries"] is System.Text.Json.Nodes.JsonArray arr && arr.Count >= 1);
         Assert.DoesNotContain("<think>", a);
     }
+
+    [Fact]
+    public void Diagnostic_the_local_model_selection_output_parses()
+    {
+        var dir = Environment.GetEnvironmentVariable("MIMAMSA_TEST_LLM_DIR");
+        if (string.IsNullOrEmpty(dir)) return;
+        using var m = new OnnxGenAiModel(dir);
+        var sb = new System.Text.StringBuilder("Question: Can a soldier be dismissed by a summary court martial for overstaying leave?\n\n");
+        string[] texts = [
+            "was his mistake that he had overstayed his leave. 25. During the Summary Court Martial, petitioner had not produced any evidence that he tried to contact his unit for extension of leave.",
+            "The petitioner was tried by Summary Court Martial for the offence of absence without leave under Section 39(b) of the Army Act and sentenced to be dismissed from service.",
+            "The pension regulations provide that disability pension is payable where the disability is attributable to or aggravated by military service.",
+            "However, the punishment of dismissal for a short period of overstayal of leave was held to be disproportionate and the matter was remitted for reconsideration of sentence.",
+            "The Tribunal was constituted under the Armed Forces Tribunal Act, 2007 to adjudicate disputes regarding service matters.",
+            "Section 39 of the Army Act provides that any person subject to this Act who absents himself without leave, or overstays leave granted to him, shall on conviction by court-martial be liable to suffer imprisonment."];
+        for (int i = 0; i < texts.Length; i++)
+            sb.Append("<<<PASSAGE ").Append(i + 1).Append(">>>\n").Append(texts[i % texts.Length]).Append("\n<<<END ").Append(i + 1).Append(">>>\n");
+        var sw = Stopwatch.StartNew();
+        var raw = m.Generate(ResearchAgent.SelectSystem, sb.ToString(), 200);
+        log.WriteLine($"select {sw.ElapsedMilliseconds} ms");
+        log.WriteLine("RAW<<" + raw + ">>");
+        Assert.NotNull(ResearchAgent.ParseSelection(raw, texts.Length));
+    }
 }

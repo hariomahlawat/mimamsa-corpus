@@ -116,4 +116,4 @@ export function marked(text, ranges) {
 }
 
 export const session = { get(k) { try { return sessionStorage.getItem(k); } catch { return null; } },
-  set(k, v) { if (!["pane_widths", "rail_collapsed", "view_mode", "theme"].includes(k)) return; try { sessionStorage.setItem(k, v); } catch { /* ignore */ } } };
+  set(k, v) { if (!["pane_widths", "rail_collapsed", "view_mode", "theme", "prov_seen"].includes(k)) return; try { sessionStorage.setItem(k, v); } catch { /* ignore */ } } };

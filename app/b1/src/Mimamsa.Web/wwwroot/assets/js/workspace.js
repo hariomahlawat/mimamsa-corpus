@@ -24,7 +24,7 @@ export const workspaceRefreshPending = () => !!(current?.pending && workspaceSho
 export async function commanderPage(main, nav, id) {
   current = { kind: "commander", render: () => commanderPage(main, nav, id) };
   clear(main);
-  const page = h("div.page.workspace", { "data-workspace": "commander" }, h("span.skeleton.w60"));
+  const page = h("div.page.ws-page", { "data-workspace": "commander" }, h("span.skeleton.w60"));
   add(main, page);
   let list, d = null;
   try { list = await api("/api/commander/domains"); if (id) d = await api(`/api/commander/domains/${encodeURIComponent(id)}`); }
@@ -103,7 +103,7 @@ export async function openAddToStudio(spec) {
 export async function studioPage(main, nav, id) {
   current = { kind: "studio", render: () => studioPage(main, nav, id) };
   clear(main);
-  const page = h("div.page.workspace", { "data-workspace": "studio" }, h("span.skeleton.w60"));
+  const page = h("div.page.ws-page", { "data-workspace": "studio" }, h("span.skeleton.w60"));
   add(main, page);
   return id ? studioEditor(page, nav, id) : studioHome(page, nav);
 }
