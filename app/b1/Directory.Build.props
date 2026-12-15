@@ -6,11 +6,14 @@
        - PathMap does the same for local builds.
        - Release builds embed the PDB in the assembly, so the output does not record the build output folder either.
        - NuGet lock files (packages.lock.json) record the exact resolved dependency graph and are committed. Locked mode
-         is not enforced: `dotnet publish -r win-x64` restores runtime packs that the RID-less lock files do not list. -->
+         is not enforced: `dotnet publish -r win-x64` restores runtime packs that the RID-less lock files do not list.
+       Test projects (under tests/) keep their real source paths: tests find repository files from their own source
+       location ([CallerFilePath]), and test assemblies are not shipped. -->
   <PropertyGroup>
+    <MimamsaPathNormalised Condition="!$(MSBuildProjectFullPath.Replace('\','/').Contains('/tests/'))">true</MimamsaPathNormalised>
     <Deterministic>true</Deterministic>
-    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true' or '$(MIMAMSA_RELEASE_BUILD)' == 'true'">true</ContinuousIntegrationBuild>
-    <PathMap>$(MSBuildThisFileDirectory)=/_/app/b1/</PathMap>
+    <ContinuousIntegrationBuild Condition="'$(MimamsaPathNormalised)' == 'true' and ('$(GITHUB_ACTIONS)' == 'true' or '$(MIMAMSA_RELEASE_BUILD)' == 'true')">true</ContinuousIntegrationBuild>
+    <PathMap Condition="'$(MimamsaPathNormalised)' == 'true'">$(MSBuildThisFileDirectory)=/_/app/b1/</PathMap>
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">

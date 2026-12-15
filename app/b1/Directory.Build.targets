@@ -1,7 +1,7 @@
 <Project>
   <!-- HK-2 (R1.1): also normalise the intermediate folder, where the SDK writes generated sources (global usings,
        assembly attributes). It is known only after the SDK props, hence a .targets file. -->
-  <PropertyGroup>
+  <PropertyGroup Condition="'$(MimamsaPathNormalised)' == 'true'">
     <PathMap>$(PathMap),$([System.IO.Path]::GetFullPath('$(IntermediateOutputPath)'))=/_/obj/</PathMap>
   </PropertyGroup>
 </Project>
