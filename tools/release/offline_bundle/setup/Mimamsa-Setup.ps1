@@ -454,7 +454,8 @@ function Step-Install {
         $r = Invoke-Json $Act @('db-setup', '--config', $InstallJson, '--admin-env', 'MIMAMSA_PG_ADMIN', '--owner-env', 'MIMAMSA_PG_OWNER', '--secrets', $Secrets)
         if ($r.Code -ne 0) { throw "db-setup refused: $($r.Out.code) $($r.Out.message)" }
     } finally { Remove-Item Env:PGPASSWORD, Env:MIMAMSA_PG_ADMIN, Env:MIMAMSA_PG_OWNER -ErrorAction SilentlyContinue }
-    Ensure-WebSchema
+    # the web's tables are NOT created here: a fresh Install must stay an empty restore target (SiteRestore
+    # TARGET_NOT_CLEAN). Step-StartService creates them, after LoadCorpus/CreateAdmin or after Restore.
     Grant-BackupSequences
     # control-channel key (random; never printed)
     $ck = Join-Path $Site 'control\channel.key'
@@ -585,7 +586,9 @@ function Step-CreateAdmin {
 }
 function Step-StartService {
     Assert-Mutating 'Starting the service'
-    if ($PSCmdlet.ShouldProcess($WebSvc, 'start')) { Start-Service $WebSvc; Say "Started. Open http://127.0.0.1:$Port/ on this computer (allow 35-70 s for start-up)." Green; Log 'StartService' 'STARTED' }
+    if ($PSCmdlet.ShouldProcess($WebSvc, 'start')) {
+        Ensure-WebSchema; Grant-BackupSequences   # the web role runs no DDL: the owner creates its tables first (5.5; idempotent)
+        Start-Service $WebSvc; Say "Started. Open http://127.0.0.1:$Port/ on this computer (allow 35-70 s for start-up)." Green; Log 'StartService' 'STARTED' }
 }
 
 # ------------------------------------------------------------------------------------------------ Backup, restore, rollback

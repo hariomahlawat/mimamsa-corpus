@@ -64,7 +64,7 @@ public class WebRestrictedRoleTests
             await policy.SyncCopiesAsync([("doc-1", new string('a', 64), 10L)]);
             var (_, epoch, _) = await policy.LoadAsync();
             Assert.True(epoch >= 1);
-            Assert.True(await new IdentityStore(ws).CreateUserAsync("admin-" + r, "admin", "correct horse battery staple " + r, 1000));
+            Assert.True(await new IdentityStore(ws).CreateUserAsync("admin-" + r, "Admin", "correct horse battery staple " + r, 1000));
             Assert.NotNull(new StudioStore(ws));
             if (pg17)
             {
