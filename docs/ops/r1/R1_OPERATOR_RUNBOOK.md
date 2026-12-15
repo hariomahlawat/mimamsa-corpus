@@ -124,11 +124,18 @@ Mimamsa.Activation accept-exclusion --site <site> --update <media>\u.json --sign
   - every constraint of the v1 `exclusion_update` schema: lower-case doc ids and hashes, `authority_ref` on
     readmissions, `RM-NNN` restriction ids, no unknown fields, contract version 1.x;
   - the restricted-material register inside the update;
-  - that the sequence increases by at most 1000;
+  - that the sequence increases;
   - that no pending pair lies between the accepted sequence and the new one.
 - **A dry run comes next.** The store is copied to a private temporary folder and the update is appended there. A fresh
-  reader must read the copy as healthy before the append and at the new sequence after it. So the command never
-  appends to an unhealthy store, and never accepts an update the web service could not read.
+  reader must read the copy as healthy before the append and at the new sequence after it. The copy is kept under
+  `activation-state\exclusion-dryrun\` and removed afterwards; copies left by an interrupted run are swept at the
+  next run.
+- So the command never appends to a damaged store, and never accepts an update the web service could not read.
+- **Two damaged starting states are allowed, because appending is their only repair:**
+  - a store whose latest update was signed by a key since expired or revoked (BAD_SIGNATURE);
+  - an interrupted first acceptance.
+
+  In both cases the result must still read back healthy.
 - Only then does it append to the live store and re-read it independently.
 - It prints `OK` with `exclusion_sequence`.
 - Retrying the same update is idempotent and prints `retried: true`.
@@ -137,26 +144,44 @@ Mimamsa.Activation accept-exclusion --site <site> --update <media>\u.json --sign
 **Refusal codes.** All of these leave the store unchanged:
 - `EXCLUSION_NOT_SIGNED`, `EXCLUSION_SEQUENCE`, `EXCLUSION_INVALID` (the detail names the failed check);
 - `EXCLUSION_INPUT_UNREADABLE`: the media files could not be read;
-- `EXCLUSIONS_UNAVAILABLE`: the live store is not healthy. Halt and investigate (§5); do not retry;
+- `EXCLUSION_STORE_UNHEALTHY`: the live store is damaged. Halt and investigate (§5); do not retry;
+- `EXCLUSION_DRYRUN_IO`: the trial copy could not be made (for example, the disk is full). Free space and retry;
 - `EXCLUSION_PENDING_LOWER_PAIR`: an earlier update was interrupted. Re-run the command with that earlier update
   first;
 - `EXCLUSION_STORE_LOCKED`: see the stale-lock procedure below;
 - `EXCLUSION_PAIR_CONFLICT`, `EXCLUSION_OPERATION_REUSED`, `EXCLUSION_DEV_ON_PRODUCTION_SITE`;
 - `LOCK_CONTENDED`: a transition is in progress; retry after it completes.
 
-**Codes raised after the write.** `EXCLUSION_NOT_EFFECTIVE`, and `EXCLUSION_STORE_IO` or `EXCLUSION_CAS_FAILED`
-during the final step, mean the store may have changed. **Investigate before serving.** Run `status` and check the
+**Codes raised after the write, or of uncertain timing.** These mean the store may have changed:
+- `EXCLUSION_NOT_EFFECTIVE`;
+- `EXCLUSIONS_UNAVAILABLE`, raised by the activation engine's re-read;
+- `EXCLUSION_STORE_IO`, `EXCLUSION_CAS_FAILED`, `EXCLUSION_INTERNAL`. **Investigate before serving.** Run `status` and check the
 web service's exclusion health.
 
-**Stale lock.** `exclusions\LOCK` records the pid, host and time of its writer.
-1. Confirm that the process is gone (`Get-Process -Id <pid>` on that host).
-2. Confirm that no Python writer is running.
+**Stale lock.** A `LOCK` written by this command records the pid, host and time of its writer. A `LOCK` written by
+the Python tools, or left empty by a crash, has no holder line.
+1. If there is a pid, confirm that the process is gone (`Get-Process -Id <pid>` on that host).
+2. In every case, confirm that no `accept-exclusion` and no Python exclusion tool is running on any host that shares
+   the site.
 3. Then delete `LOCK` and re-run the command.
 
 Never delete a lock whose process is still alive.
 
 **Interrupted first acceptance.** A crash during a site's very first acceptance can leave the latch written while
-`ACCEPTED.json` is not. The site then reports REGRESSED. Re-running the same command completes it.
+`ACCEPTED.json` is not. The web service then reports the exclusion store as MISSING and refuses to serve (fail
+closed). Re-running the same command, with the same update, completes it. The command allows this only when the
+store holds no high-water mark and no update other than the first. A site that has accepted updates before and has
+lost `ACCEPTED.json` is **not** an interrupted first acceptance: it is refused (`EXCLUSION_STORE_UNHEALTHY`). Restore
+it from backup (§6).
+
+**Expired or revoked signing key.** If the latest accepted update was signed by a key that is now expired or revoked,
+the service reports BAD_SIGNATURE and refuses to serve. Install the new trust list, then accept a new update signed
+by a current register key. The command allows this repair only when the old head carries a genuine register
+signature that has merely expired or been revoked. A head that fails for any other reason (tampering, unknown key) is
+refused: restore from backup (§6).
+
+**Operation id.** `--operation-id` must match `[A-Za-z0-9._:-]{1,120}`. The literal value `true` is refused, because
+that is what a valueless flag produces.
 
 **Verify** that every surface leaves out the excluded copies: the search, reading and export responses for the
 affected doc ids or copy hashes.
