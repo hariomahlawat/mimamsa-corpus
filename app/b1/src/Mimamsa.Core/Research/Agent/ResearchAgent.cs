@@ -154,7 +154,7 @@ public sealed partial class ResearchAgent
 
     // ---------------------------------------------------------------- planning
 
-    const string PlanSystem = "You turn a legal research question about Indian military law into search queries for a keyword and semantic search engine over judgments, Acts and Rules. Reply with JSON only: {\"queries\":[\"...\",\"...\"]}. At most 3 short queries. Use statutory names and section numbers when the question implies them (for example Army Act 1950 section 52, Army Rules 1954 rule 22, Pension Regulations, Entitlement Rules). No explanation.";
+    public const string PlanSystem = "You turn a legal research question about Indian military law into search queries for a keyword search engine over judgments, Acts and Rules. Each query is 2 to 6 keywords, NOT the question itself: name the statute and section where the question implies them (Army Act 1950, Army Rules 1954, Air Force Act 1950, Navy Act 1957, Armed Forces Tribunal Act 2007, Pension Regulations, Entitlement Rules), and use the legal terms judges use. Reply with JSON only.\n\nExample question: Is an officer entitled to disability pension if his diabetes started during peace posting?\nExample reply: {\"queries\":[\"disability pension diabetes peace station\",\"attributable aggravated military service\",\"Entitlement Rules onus of proof\"]}";
 
     (IReadOnlyList<string>, string) Plan(string question, CancellationToken ct, List<string> disc)
     {

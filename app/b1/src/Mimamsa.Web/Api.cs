@@ -36,6 +36,13 @@ public static partial class Api
         MapWorkspace(app);  // C15 WP5/WP6: /api/commander/*, /api/studio/* (Api.Workspace.cs)
         MapStatutes(app);   // C14 S3: /api/statutes, /api/documents/{id}/relations, /api/library (Api.Statutes.cs)
         if (research is not null) MapResearch(app, research);   // V3 item 7: /api/research/* (Api.Research.cs); OFF by default
+        // R1 M2: AI research agent (Api.Agent.cs); OFF unless Mimamsa:Research:Agent:Enabled is "true"
+        if (ResearchAgentHost.SwitchOn(k => app.Configuration[k]))
+        {
+            var host = new ResearchAgentHost(k => app.Configuration[k], dir => new Mimamsa.Hybrid.OnnxGenAiModel(dir));
+            app.Lifetime.ApplicationStopping.Register(host.Dispose);
+            MapAgent(app, host);
+        }
 
         app.MapPost("/api/login", async (HttpContext ctx, AppServices s) =>
         {
