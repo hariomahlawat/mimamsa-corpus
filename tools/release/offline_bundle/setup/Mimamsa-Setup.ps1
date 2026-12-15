@@ -357,17 +357,17 @@ function Step-InstallPrerequisites([switch]$Upgrade) {
 }
 
 # ------------------------------------------------------------------------------------------------ Install
-# Bytes the payloads Setup copies besides the installer's own publish folders: the model, importer source, setup tools
+# Bytes everything Install copies to the application volume: the installer's web and activation publish folders, the model, importer source, setup tools
 # and the unpacked Python runtime and libraries (exact uncompressed sizes from the archives). The unpack is staged under
-# the data root first. Checked per destination volume with the install headroom, before anything is written; the
-# installer's own preflight covers the web and activation publish folders.
+# the data root first. Checked per destination volume, combined, with the install headroom, before anything is written.
 function Assert-PayloadSpace {
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     function DirBytes([string]$d) { [int64](Get-ChildItem -LiteralPath $d -Recurse -File -Force | Measure-Object Length -Sum).Sum }
     function ZipBytes([string]$z) { $a = [IO.Compression.ZipFile]::OpenRead($z); try { [int64]($a.Entries | Measure-Object Length -Sum).Sum } finally { $a.Dispose() } }
     $unpack = [int64]0
     foreach ($z in @(Get-ChildItem (Join-Path $Bundle 'prerequisites') -Filter 'python-*-embed-amd64.zip') + @(Get-ChildItem (Join-Path $Bundle 'prerequisites\wheels') -Filter '*.whl' -ErrorAction SilentlyContinue)) { $unpack += ZipBytes $z.FullName }
-    $app = (DirBytes (Join-Path $Bundle 'app\model')) + (DirBytes (Join-Path $Bundle 'importer')) + (DirBytes (Join-Path $Bundle 'setup')) + $unpack
+    # the installer's web and activation publish folders are included so the volume holds everything together
+    $app = (DirBytes (Join-Path $Bundle 'app\bin\web')) + (DirBytes (Join-Path $Bundle 'app\bin\activation')) + (DirBytes (Join-Path $Bundle 'app\model')) + (DirBytes (Join-Path $Bundle 'importer')) + (DirBytes (Join-Path $Bundle 'setup')) + $unpack
     $need = @{}
     foreach ($e in @(@($AppDir, $app), @($DataRoot, $unpack))) {
         $v = [IO.Path]::GetPathRoot([IO.Path]::GetFullPath($e[0])); $need[$v] = [int64]$need[$v] + $e[1]
@@ -375,7 +375,7 @@ function Assert-PayloadSpace {
     foreach ($v in $need.Keys) {
         $want = [int64]([double]$need[$v] * 1.1)
         $free = [int64](New-Object IO.DriveInfo $v).AvailableFreeSpace
-        if ($free -lt $want) { throw ("not enough space on {0}: the model, importer, setup and Python runtime need {1:N1} GB with headroom, {2:N1} GB is free. Nothing was installed." -f $v, ($want / 1GB), ($free / 1GB)) }
+        if ($free -lt $want) { throw ("not enough space on {0}: the application, model, importer, setup and Python runtime need {1:N1} GB with headroom, {2:N1} GB is free. Nothing was installed." -f $v, ($want / 1GB), ($free / 1GB)) }
         Say ("  payload space on {0}: {1:N1} GB needed, {2:N1} GB free" -f $v, ($want / 1GB), ($free / 1GB))
     }
 }
