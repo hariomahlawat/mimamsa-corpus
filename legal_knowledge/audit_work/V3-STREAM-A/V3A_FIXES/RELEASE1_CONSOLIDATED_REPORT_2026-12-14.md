@@ -203,3 +203,40 @@ if authorised.
 6. **Exception register.** Its format, location (public or private), and who decides; then adoption.
 7. **Isolated-target host.** A host and window for the offline install, backup and restore run.
 8. **AI work.** Approval of any model download and licence before an LLM proof of concept behind the verifier.
+
+## 9. Status update, 2026-12-15 (after the owner's redirect)
+
+The sections above are kept as written. This section records changes since.
+
+**Owner decisions made.**
+- §8.1: Path B is approved.
+- §8.2: the P1 limit is 2 MiB/h (`OWNER_DECISION_R1_P1_GROWTH_LIMIT_2026-12-15.md`).
+- §8.6: the exception-register format was delegated to and decided by the engineering lead under the standing
+  authority. It is a hash-chained, append-only JSONL file on the records branch, with private identities referenced
+  only by hash (`R1_EXCEPTION_REGISTER_2026-12-14.md` … `_2026-12-15.md`, 098ecd39). Adoption as a release control is
+  still the owner's.
+
+**P1: INCOMPLETE.** This is not a pass or a fail (`R1_P1_SOAK_TERMINATION_2026-12-15.md`, fba810dc).
+- Declaration r3 was reviewed twice by Fable.
+- Soak 1 was ended by the harness free-RAM floor at sample 203 of 480.
+- The owner then terminated the campaign and cancelled soaks 2–4. No soak, calibration or stress campaign will run
+  without explicit owner authorisation.
+- The R1 memory requirement is therefore **unqualified**. The P1a pilot, with its adverse outside-GC signal, is the
+  only evidence. This is an open item for R1 acceptance, which is reserved to the owner.
+
+**Blocker 8 (exclusion command): implemented, reviewed and hardened; second review pending.**
+- `accept-exclusion` was implemented at c6180f0c; full suite 983/983.
+- The Fable review returned NOT READY (B1, M1–M6).
+- r2 is on `claude/r1-exclusion-hardening` (d0df3d6b). Before any write it now applies:
+  - a port of the v1 schema and the register check;
+  - a dry run on a temporary copy of the store that must read back healthy;
+  - a health gate and a pending-lower-pair refusal;
+  - refusal codes for IO errors;
+  - refusal of development signing on production sites.
+- Runbook §4 is corrected. 32/32 exclusion tests pass.
+- Still open: the Fable differential review, the full suite, an end-to-end rehearsal (withdraw → every surface
+  excludes → readmit), and a Python cross-read (the `jsonschema` package is not installed here).
+
+**Blocker 6 (runbook and release notes):** r3 at 40bbdda5; §4 updated on the hardening branch.
+
+**Signing HOLD:** unchanged. No merge to main, no activation, no HF change.
