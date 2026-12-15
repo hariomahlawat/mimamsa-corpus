@@ -572,6 +572,10 @@ function docHeader(d, tab) {
     body.push(h("div.notice", { role: "note", "data-source-completeness": "NOT_ESTABLISHED" }, chip("warning", "Completeness not established: discovery only"),
       " ", d.source_completeness.notice || "The completeness of this copy has not been established. Do not quote it or infer from it what the whole document decides."));
   }
+  else if (d.source_completeness?.completeness_established && d.source_completeness?.quotation_permitted) {
+    marks.push(h("span.prov-k.prov-quotation", { title: d.source_completeness.label || "" }, "Quotable: all pages present"));
+    body.push(h("div.notice.info", { role: "note", "data-source-completeness": "ESTABLISHED" }, d.source_completeness.label || "All pages of this copy are present, checked against its own printed page numbering."));
+  }
   if (d.outcomes_withheld && !(tab.copy && tab.copy !== d.copy.sha256)) {
     marks.push(h("span.prov-k", "Outcomes withheld"));
     body.push(h("div.notice", { role: "note" }, chip("warning", "Outcomes withheld"), " ", d.outcomes_withheld_notice));
@@ -579,7 +583,8 @@ function docHeader(d, tab) {
   marks.push(h("span.prov-k", { title: "Extracted text and metadata are automated and not verified" }, "Candidate metadata, not verified"));
   body.push(h("div.notice.info", { role: "note" }, candidateChip("Extracted text and metadata are automated and not verified"), " Extracted text and metadata are automated and not verified."));
   const seen = session.get("prov_seen") === "1";
-  const strip = h("details.prov-strip.doc-prov", { open: !seen || incompleteSource(d) ? "" : null },
+  const quotable = !!(d.source_completeness?.completeness_established && d.source_completeness?.quotation_permitted);
+  const strip = h(`details.prov-strip.doc-prov${quotable ? ".is-quotable" : ""}`, { open: !seen || incompleteSource(d) ? "" : null },
     h("summary", ...marks.flatMap((m, i) => i ? [h("span.sep", { "aria-hidden": "true" }, "·"), m] : [m]), h("span.prov-why", "Why")), ...body);
   strip.addEventListener("toggle", () => { if (!strip.open) session.set("prov_seen", "1"); });
   add(head, strip);

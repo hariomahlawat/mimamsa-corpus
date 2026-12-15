@@ -11,6 +11,10 @@ namespace Mimamsa.Web;
 public static partial class Api
 {
     public const string CompletenessLabel = "Byte-level completeness of the held copy as received. Not a determination that the legal text is complete or correct.";
+    /// For a copy whose completeness was established by a qualification record (CQ-1 / Fable SC rules): the claim is that
+    /// every page of the print is present, judged by the print's own numbering, and nothing more.
+    public const string QualifiedCompleteLabel = "All pages of this copy are present, checked against its own printed page numbering. " +
+        "Not a determination that the legal text is current, authentic or correct.";
     public const string CopyLinkLabel = "A complete copy of the same work is held in this library. Linked, not merged: quote and cite that copy. " +
         "The link rests on automated byte and identity checks, not legal review; this copy stays discovery-only.";
 
@@ -43,7 +47,7 @@ public static partial class Api
         whole_work_inference_permitted = d.WholeWorkInferencePermitted,
         notice = SourceCompleteness.DiscoveryNotice(d),
         complete_copies = d.SourceIncomplete ? CompleteCopiesDto(d, s, ctx).ToList() : new List<object>(),
-        label = CompletenessLabel,
+        label = d.CompletenessEstablished && d.Completeness == "COMPLETE" ? QualifiedCompleteLabel : CompletenessLabel,
     };
 
     /// Legal citation for a page, qualified when the held copy is incomplete at source (API, Studio, notes, export).
