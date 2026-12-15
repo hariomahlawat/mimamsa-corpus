@@ -3,12 +3,12 @@
 | Item | Value |
 | --- | --- |
 | Bundle | `Mimamsa-R1-RC3-win-x64-full` (kind `full`, format `mimamsa-offline-bundle/1`) |
-| Bundle id (sha256 of `SHA256SUMS`) | `f87423c7bb55b04ea71bd90fe6484e8295b153a4e1577d9021b83694cbc9c613` |
-| Status | **COMPLETE**. Assembly history: `8bb8fb1d…` lacked the prerequisites (superseded, removed); `c5eaaaf5…` carried the setup tools before review (superseded; kept in controlled storage as `….superseded-c5eaaaf5`). The two COMPLETE assemblies differ only in `setup/` and `docs/install guide`; every accepted component identity is identical |
+| Bundle id (sha256 of `SHA256SUMS`) | `610504dc69d3d009f2110be315e684e1fdb659fb543c57a4215843d6feb96746` |
+| Status | **COMPLETE**. Assembly history: `8bb8fb1d…` lacked the prerequisites (superseded, removed); `c5eaaaf5…` carried the setup tools before review, and `f87423c7…` carried the install guide before the web-role note. Each was superseded and removed once its replacement was verified. All three COMPLETE assemblies carry identical accepted component identities; only `setup/` and `docs/` differ |
 | Signing class | **DEVELOPMENT**. The corpus is signed with development key `dev-7e6941db…`, which production sites refuse. The application has no Authenticode signature. Production signing is on HOLD |
 | Qualification | DQ-1 is OPEN: the isolated-host service installation rehearsal is deferred. RC-3 acceptance conditions 2–4 are open |
 | Storage | Controlled local storage, `<DIST>\bundles\` (outside every Git tree and outside Hugging Face). Public upload needs owner authorisation |
-| Assembled | 15 Dec 2026 from `docs/release/bundles/r1-rc3.json` with the tools at `07165788`. 22,781 files, 4.0 GB. Nothing was rebuilt |
+| Assembled | 15 Dec 2026 from `docs/release/bundles/r1-rc3.json` with the tools at `07165788` and the docs at `44934815`. 22,781 files, 4.0 GB. Nothing was rebuilt |
 
 ## Components (each verified against its pinned identity before and after copying)
 
@@ -41,10 +41,10 @@ size and every member of the Python runtime and wheel archives.
 | Prerequisite provenance | .NET and ASP.NET Core: sha512 equals Microsoft's release metadata, and Authenticode is valid (CN=.NET). VC++: Authenticode valid (Microsoft Corporation), and the sha256 equals the hash in Microsoft's download path. PostgreSQL: Authenticode valid (EnterpriseDB Corporation). Python: sha256 equals python.org's published checksum. Every wheel: sha256 equals its PyPI digest |
 | Bundled-Python corpus import | `setup/import_corpus.py` ran with the bundle's own Python 3.13.17 and wheels into a scratch site: `ok`, release `R16-mkr2g-…`, 5,138 documents, 5,138 derived texts and 30,964 candidates verified, 0 refusals, 409 s. This matches the accepted candidate site. The scratch site was then removed |
 | Bundled-Python import after review | `import_corpus.py` changed only in its new-site test (it ignores the importer's own `.tmp-*` entries); the importer, Python and wheels are unchanged, so the result above stands |
-| `offline_bundle.py verify` (`f87423c7…`) | `ok: true`, 0 mismatches, 0 unlisted files, 0 component failures |
-| `Setup.cmd -Step Verify` (`f87423c7…`, the bundled PowerShell verifier) | PASS, same bundle id |
+| `offline_bundle.py verify` (`610504dc…`) | `ok: true`, 0 mismatches, 0 unlisted files, 0 component failures |
+| `Setup.cmd -Step Verify` (`610504dc…`, the bundled PowerShell verifier) | PASS, same bundle id |
 | `Setup.cmd -Step Prerequisites` and `Status` (`c5eaaaf5…`) | Ran read-only on the assembly host. All six bundled prerequisites are reported PRESENT |
-| `Setup.cmd -Step Install` without elevation (`c5eaaaf5…`) | Refused, and nothing was created. Not repeated for `f87423c7…` (the elevation check runs before any other action and is unchanged) |
+| `Setup.cmd -Step Install` without elevation (`c5eaaaf5…`) | Refused, and nothing was created. Not repeated for the later assemblies (the elevation check runs before any other action and is unchanged) |
 | Setup parse and units | Parses under PowerShell 7 and 5.1; `Replace-Dir` and the SCRAM verifier were exercised in isolation (the verifier against an independent Python implementation) |
 | `tests/test_offline_bundle.py` | 21 passed |
 
