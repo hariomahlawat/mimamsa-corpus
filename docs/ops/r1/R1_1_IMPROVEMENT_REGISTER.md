@@ -75,6 +75,7 @@ Q16, plus Q08's provisions.
 | 5.2 | Restore on the owner's offline host (FG-REAL-RESTORE-TEST); RC-1 passed the fixture-level journey, 133 of 133 | OG-8 |
 | 5.3 | Memory under repeated in-process generation switching (V3A-16); R1 allows one change per service start | V3A-16 |
 | 5.4 | Production signing **(owner: on HOLD)** | |
+| 5.5 | **Web service database role.** In R1 the web service connects as the database owner, as in every accepted journey (S3-C, Mkr1 scale operations, S3 acceptance, V3r2 lifecycle), because it runs `EnsureSchemaAsync` (identity, policy, Studio, graph) at start and `<prefix>web` has no CREATE. For R1.1: move schema creation to setup or activation, run the web as `<prefix>web`, and extend the probe matrix to a started web service. Raised by the Codex review of PR #105. R1 mitigations: loopback-only listener; the service registry key is readable by SYSTEM and Administrators only | PR #105 |
 
 ## Not planned for R1.1 unless the owner decides otherwise
 

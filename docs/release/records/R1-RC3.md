@@ -32,7 +32,7 @@ size and every member of the Python runtime and wheel archives.
 | --- | --- | --- |
 | Focused review (Claude) | Orchestration, prerequisite verification, update binding, recovery, rollback | Fixed in `bbe8da16`: re-runs no longer nest or leave stale copies; updates record pending state and resume; a failed application update reverts its binaries; LoadCorpus resumes; rollback and activation wait for the web service and follow the runbook's single restart-and-repeat |
 | Independent differential review (fresh reviewer, diff only; accepted RC-3 components out of scope) | Same, plus the exclusion scan and identities | 12 findings, fixed in `64d7489a`, `fc44829e` and `07165788`: Restore follows the SiteRestore contract (clean reinstall, `-BackupKey`, re-import, stage, recover to OPEN); installation binding and COMPLETE-only; persisted settings; web Modify on `text_store\web` and `search_index\web`; service registry key restricted; SCRAM verifier, so no password in SQL or server logs; streaming and archive scan with tightened patterns; `extra_files` in update identity; read-only staging cleanup |
-| Codex (PR #105) | Diff | Requested on the PR |
+| Codex (PR #105, at `bbe8da16`) | Diff | 3 × P1. Restore recovery and web cache folders: fixed in `64d7489a`. Web service on the owner role: kept for RC-3. It is the configuration every accepted journey qualifies, and the frozen application creates its tables at start, so it cannot run under the restricted role. Tracked as R1.1 register item 5.5 |
 
 ## Verification performed
 
@@ -62,3 +62,4 @@ of them has not been executed.
    Not yet run anywhere: InstallPrerequisites, Install, CreateAdmin, StartService, Backup, Restore, Rollback,
    ApplyUpdate, and the `stage` and `init` part of LoadCorpus.
 2. Owner gates: production signing, Authenticode, operational commissioning and any public upload.
+3. R1.1 register 5.5: the web service on its restricted database role.
