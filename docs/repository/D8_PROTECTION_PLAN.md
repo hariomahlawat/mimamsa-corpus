@@ -1,8 +1,6 @@
 # D8: branch and tag protection plan (15 Dec 2026)
 
-**Status: PREPARED, NOT APPLIED.** This needs the owner's authorisation as one operation. It changes repository
-settings, so it is not part of the branch-retirement authorisation. The repository currently has no rulesets and no
-branch protection; this was confirmed by reading the GitHub API.
+**Status: APPLIED 15 Dec 2026 (owner-authorised, together with D8-X).** See §6.
 
 **Plan digest:** `8217ce9440a8c501cef517763b68f0530d9aeb003011cf5b3c7ccdabbbc6a052`. This is the SHA-256 of the four
 files in `protection/`, in name order with LF line endings. The script applies nothing else.
@@ -77,3 +75,34 @@ This leaves 13 branches, and HK-1 then covers only #8, #9, #17 and #23.
 **Also noted for R1.1:** pushing the 20 archive tags started several workflow runs, because those workflows have
 untagged `push` triggers. A `tags-ignore: ['**']` line, or branch filters, would stop that. It is an engineering
 change to the workflows, not a protection setting.
+
+## 6. Execution record (15 Dec 2026)
+
+**D8-X, completed first:**
+- annotated tag `archive/claude/crawler-security-aftjabalpur` created at `feec0103`, and confirmed on the remote;
+- PR #7 closed with a reference to the baseline;
+- branch deleted.
+
+**13 remote branches** remain.
+
+**D8:** `apply_protection.py --execute` ran with digest `8217ce94…`; the log is `inventory/d8_apply.log.jsonl`. The
+four rulesets were created, and each one read back exactly as defined:
+
+| Ruleset | ID |
+| --- | --- |
+| `D8-main` | 29587583 |
+| `D8-release-branches` | 29587584 |
+| `D8-record-branches` | 29587586 |
+| `D8-immutable-tags` | 29587587 |
+
+No ruleset has a bypass actor. Effective rules, read back from the API:
+
+| Branch | Rules |
+| --- | --- |
+| `main`, `release/r1`, `release/r1.1` | deletion, non_fast_forward, pull_request |
+| `raw-data` and the three record branches | deletion, non_fast_forward |
+| Safeguard and proposal branches | none |
+| RC, release and archive tags | deletion, update, non_fast_forward |
+
+**Live check:** this record was committed on `release/r1` and pushed there directly. GitHub **refused** the push,
+because the ruleset requires a pull request. It was then merged through a pull request.
