@@ -237,8 +237,8 @@ def test_committed_register_and_specs():
     reg = hc.parse(data)
     assert b"\r\n" not in data                                    # hash-pinned bytes: LF on every checkout (-text)
     iso = [e for e in reg.entries if e["reason"] == "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED"]
-    # owner 2026-12-15 "Isolate them" (106, Fable increment6 3cc4c36b) and "Isolate the 94 too" (Fable increment7 5fa0874b)
-    assert len(iso) == 200 and {e["disposition"] for e in iso} == {"ISOLATED_BY_OWNER_DECISION"}
+    # owner 2026-12-15 "Isolate them" (106, Fable increment6 3cc4c36b) and "Isolate the 94 too" (Fable increment7 5fa0874b), "Isolate the 24" (increment8 66ee734b)
+    assert len(iso) == 224 and {e["disposition"] for e in iso} == {"ISOLATED_BY_OWNER_DECISION"}
     assert all(e["complete_copy"] is None and e["doc_id"].startswith(("hc-", "sc-")) for e in iso)
     reg.entries = [e for e in reg.entries if e not in iso]
     assert len(reg.entries) == 23 and {e["reason"] for e in reg.entries} == {REASON}

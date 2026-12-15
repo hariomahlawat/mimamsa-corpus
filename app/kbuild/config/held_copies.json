@@ -1,9 +1,9 @@
 {
  "record_kind": "kbuild_held_copies_register",
  "format": "mimamsa-kbuild-held-copies/1",
- "owner_decision": "2026-12-10 'Recover, hold the rest': the release originals MuPDF must repair are replaced where a verified complete copy of the same judgment already exists in the corpus, and otherwise held out of this release until recovered. No blanket exemption, no gate change, nothing deleted. | 2026-12-15 'Isolate them': 106 item-reviewed general-law judgments (no military-law content; Fable increment6) are isolated from the Release 1 served corpus (reason HELD_NOT_MILITARY_LAW_ITEM_REVIEWED); nothing deleted. | 2026-12-15 'Isolate the 94 too in mkr2g': 94 further item-reviewed general-law judgments (Fable increment7) isolated on the same terms.",
+ "owner_decision": "2026-12-10 'Recover, hold the rest': the release originals MuPDF must repair are replaced where a verified complete copy of the same judgment already exists in the corpus, and otherwise held out of this release until recovered. No blanket exemption, no gate change, nothing deleted. | 2026-12-15 'Isolate them': 106 item-reviewed general-law judgments (no military-law content; Fable increment6) are isolated from the Release 1 served corpus (reason HELD_NOT_MILITARY_LAW_ITEM_REVIEWED); nothing deleted. | 2026-12-15 'Isolate the 94 too in mkr2g': 94 further item-reviewed general-law judgments (Fable increment7) isolated on the same terms. | 2026-12-15 'Isolate the 24': 24 further item-reviewed general-law judgments (Fable increment8) isolated on the same terms.",
  "matching": "exact (doc_id, sha256) of the fetched, hash-verified source bytes; a different sha256 of the same doc_id is not held",
- "scope": "the 23 REPAIRED_XREF originals of the mkr2c release census (22 F-2 TRUNCATED_AT_SOURCE + 1 NOT_CHECKED) + 106 item-reviewed general-law judgments (ISOLATION_LIST_GENERAL_LAW_106, 3cc4c36b) + 94 item-reviewed general-law judgments (CANDIDATE_ISOLATION_GENERAL_LAW_94, 5fa0874b)",
+ "scope": "the 23 REPAIRED_XREF originals of the mkr2c release census (22 F-2 TRUNCATED_AT_SOURCE + 1 NOT_CHECKED) + 106 item-reviewed general-law judgments (ISOLATION_LIST_GENERAL_LAW_106, 3cc4c36b) + 94 item-reviewed general-law judgments (CANDIDATE_ISOLATION_GENERAL_LAW_94, 5fa0874b) + 24 item-reviewed general-law judgments (ISOLATION_LIST_GENERAL_LAW_24, 66ee734b)",
  "entries": [
   {
    "doc_id": "hc-allahabad-2018-wria-48896-2011-uphc011815782011-1-2018-08-28",
@@ -226,6 +226,363 @@
    ],
    "complete_copy": null,
    "recovery": "Owner manual download of the signed order of W.P.(C)/274/2009 (CNR DLHC010077842009, order 2010-09-13) from the Delhi High Court's own judgment search (delhihighcourt.nic.in, or the eCourts services by CNR; CAPTCHA-gated, never automated). This doc_id is re-admitted only through a different sha256: a new copy that passes F-2 (pdf_completeness.classify COMPLETE_TAIL) and opens in MuPDF without repair, preserved as a new original through the governed HF route with documented provenance (official URL, retrieval date; this sha256 kept as an alias, never overwritten)."
+  },
+  {
+   "doc_id": "hc-delhi-2011-la-app-1049-2010-dlhc011879382010-1-2011-07-08",
+   "sha256": "10a310bca5444ed09cee8a99449c67fe996fa491ab9eecd6e137b1f4ee777e05",
+   "bytes": 1879174,
+   "page_count_claimed": 20,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2011/court=7_26/bench=dhcdb/DLHC011879382010_1_2011-07-08.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 66ee734b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment8/records/ISOLATION_LIST_GENERAL_LAW_24.jsonl (sha256 3cdaeb52…): Appeal on market value and compensation for agricultural land acquired in Mundka and Bakkarwala villages, Delhi",
+    "matched no relevance-filter keyword (Fable increment8 INCREMENT8.md)",
+    "owner decision 2026-12-15 'Isolate the 24' (restart mkr2g with them), given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2011-la-app-1056-2010-dlhc011879482010-1-2011-07-08",
+   "sha256": "828ce65f1566375c15523dbe5dbc0f41a2811163870f8d0f21d8438d37252d6f",
+   "bytes": 1714460,
+   "page_count_claimed": 20,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2011/court=7_26/bench=dhcdb/DLHC011879482010_1_2011-07-08.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 66ee734b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment8/records/ISOLATION_LIST_GENERAL_LAW_24.jsonl (sha256 3cdaeb52…): Appeal on market value and compensation for agricultural land acquired in Mundka and Bakkarwala villages, Delhi",
+    "matched no relevance-filter keyword (Fable increment8 INCREMENT8.md)",
+    "owner decision 2026-12-15 'Isolate the 24' (restart mkr2g with them), given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2011-la-app-126-2011-dlhc011915372010-1-2011-07-08",
+   "sha256": "b5dae7099ecfbc22cb765a7e15c41145643933fade27865541c23f02167e27b9",
+   "bytes": 1744573,
+   "page_count_claimed": 20,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2011/court=7_26/bench=dhcdb/DLHC011915372010_1_2011-07-08.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 66ee734b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment8/records/ISOLATION_LIST_GENERAL_LAW_24.jsonl (sha256 3cdaeb52…): Appeal on market value and compensation for agricultural land acquired in Mundka and Bakkarwala villages, Delhi",
+    "matched no relevance-filter keyword (Fable increment8 INCREMENT8.md)",
+    "owner decision 2026-12-15 'Isolate the 24' (restart mkr2g with them), given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2011-la-app-186-2010-dlhc010012472010-1-2011-07-08",
+   "sha256": "31c314078e525f58c96fee532d234295f96229e8fc8997e4f926399d1e50d301",
+   "bytes": 2710113,
+   "page_count_claimed": 20,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2011/court=7_26/bench=dhcdb/DLHC010012472010_1_2011-07-08.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 66ee734b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment8/records/ISOLATION_LIST_GENERAL_LAW_24.jsonl (sha256 3cdaeb52…): Appeal on market value and compensation for agricultural land acquired in Mundka and Bakkarwala villages, Delhi",
+    "matched no relevance-filter keyword (Fable increment8 INCREMENT8.md)",
+    "owner decision 2026-12-15 'Isolate the 24' (restart mkr2g with them), given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2011-la-app-252-2010-dlhc010172142010-1-2011-07-08",
+   "sha256": "3aaf310984a074146ae1cfadf94d7f8b3c057ec8cfbeccde0ab6232167fee389",
+   "bytes": 1606658,
+   "page_count_claimed": 20,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2011/court=7_26/bench=dhcdb/DLHC010172142010_1_2011-07-08.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 66ee734b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment8/records/ISOLATION_LIST_GENERAL_LAW_24.jsonl (sha256 3cdaeb52…): Appeal on market value and compensation for agricultural land acquired in Mundka and Bakkarwala villages, Delhi",
+    "matched no relevance-filter keyword (Fable increment8 INCREMENT8.md)",
+    "owner decision 2026-12-15 'Isolate the 24' (restart mkr2g with them), given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2011-la-app-267-2010-dlhc010396632010-1-2011-07-08",
+   "sha256": "ab2f0f267f52f915c87445e39daeb66deb0590852516270fb27480891c4e6f5f",
+   "bytes": 1674813,
+   "page_count_claimed": 20,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2011/court=7_26/bench=dhcdb/DLHC010396632010_1_2011-07-08.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 66ee734b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment8/records/ISOLATION_LIST_GENERAL_LAW_24.jsonl (sha256 3cdaeb52…): Appeal on market value and compensation for agricultural land acquired in Mundka and Bakkarwala villages, Delhi",
+    "matched no relevance-filter keyword (Fable increment8 INCREMENT8.md)",
+    "owner decision 2026-12-15 'Isolate the 24' (restart mkr2g with them), given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2011-la-app-275-2010-dlhc010402612010-1-2011-07-08",
+   "sha256": "bbffe803baeefe9f0abcd6e55de3091371bbb3ed6d05695c2b2bbbfd8efb3e7f",
+   "bytes": 2664777,
+   "page_count_claimed": 20,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2011/court=7_26/bench=dhcdb/DLHC010402612010_1_2011-07-08.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 66ee734b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment8/records/ISOLATION_LIST_GENERAL_LAW_24.jsonl (sha256 3cdaeb52…): Appeal on market value and compensation for agricultural land acquired in Mundka and Bakkarwala villages, Delhi",
+    "matched no relevance-filter keyword (Fable increment8 INCREMENT8.md)",
+    "owner decision 2026-12-15 'Isolate the 24' (restart mkr2g with them), given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2011-la-app-325-2010-dlhc010506002010-1-2011-07-08",
+   "sha256": "027897262ef96cd87340f7607486fe7f50152477fd048f37379e8f32b0c560a1",
+   "bytes": 1549644,
+   "page_count_claimed": 20,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2011/court=7_26/bench=dhcdb/DLHC010506002010_1_2011-07-08.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 66ee734b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment8/records/ISOLATION_LIST_GENERAL_LAW_24.jsonl (sha256 3cdaeb52…): Appeal on market value and compensation for agricultural land acquired in Mundka and Bakkarwala villages, Delhi",
+    "matched no relevance-filter keyword (Fable increment8 INCREMENT8.md)",
+    "owner decision 2026-12-15 'Isolate the 24' (restart mkr2g with them), given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2011-la-app-326-2010-dlhc010506172010-1-2011-07-08",
+   "sha256": "567218a51d53615da69305a7faff180bcfe58636badd155219a5fa97dd0891b6",
+   "bytes": 1935096,
+   "page_count_claimed": 20,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2011/court=7_26/bench=dhcdb/DLHC010506172010_1_2011-07-08.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 66ee734b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment8/records/ISOLATION_LIST_GENERAL_LAW_24.jsonl (sha256 3cdaeb52…): Appeal on market value and compensation for agricultural land acquired in Mundka and Bakkarwala villages, Delhi",
+    "matched no relevance-filter keyword (Fable increment8 INCREMENT8.md)",
+    "owner decision 2026-12-15 'Isolate the 24' (restart mkr2g with them), given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2011-la-app-385-2010-dlhc010576332010-1-2011-07-08",
+   "sha256": "ffd58f9db266168b390ce0da9435123cf33c58e8303f33cab1b834a2f97315b8",
+   "bytes": 1613690,
+   "page_count_claimed": 20,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2011/court=7_26/bench=dhcdb/DLHC010576332010_1_2011-07-08.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 66ee734b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment8/records/ISOLATION_LIST_GENERAL_LAW_24.jsonl (sha256 3cdaeb52…): Appeal on market value and compensation for agricultural land acquired in Mundka and Bakkarwala villages, Delhi",
+    "matched no relevance-filter keyword (Fable increment8 INCREMENT8.md)",
+    "owner decision 2026-12-15 'Isolate the 24' (restart mkr2g with them), given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2011-la-app-472-2010-dlhc010513412010-1-2011-07-08",
+   "sha256": "1274964be7e7b2de8c19553390b76c63e2cc84eaf25f33839050f6b000bfa3a0",
+   "bytes": 2885453,
+   "page_count_claimed": 20,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2011/court=7_26/bench=dhcdb/DLHC010513412010_1_2011-07-08.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 66ee734b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment8/records/ISOLATION_LIST_GENERAL_LAW_24.jsonl (sha256 3cdaeb52…): Appeal on market value and compensation for agricultural land acquired in Mundka and Bakkarwala villages, Delhi",
+    "matched no relevance-filter keyword (Fable increment8 INCREMENT8.md)",
+    "owner decision 2026-12-15 'Isolate the 24' (restart mkr2g with them), given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2011-la-app-509-2011-dlhc011015372011-1-2011-08-03",
+   "sha256": "699863507b87648ca22de979bcc85efd094c9f650020847d8e82689c8a928007",
+   "bytes": 1769027,
+   "page_count_claimed": 23,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2011/court=7_26/bench=dhcdb/DLHC011015372011_1_2011-08-03.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 66ee734b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment8/records/ISOLATION_LIST_GENERAL_LAW_24.jsonl (sha256 3cdaeb52…): Delayed land acquisition appeal by landowner, condoned on terms; compensation for acquired village land in Delhi",
+    "matched no relevance-filter keyword (Fable increment8 INCREMENT8.md)",
+    "owner decision 2026-12-15 'Isolate the 24' (restart mkr2g with them), given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2011-la-app-610-2009-dlhc011701332009-1-2011-07-08",
+   "sha256": "1b1fb716461ea7a7093c551f9f86b0b86b6cb3a671262ba24b3def06528e59e4",
+   "bytes": 1748985,
+   "page_count_claimed": 20,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2011/court=7_26/bench=dhcdb/DLHC011701332009_1_2011-07-08.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 66ee734b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment8/records/ISOLATION_LIST_GENERAL_LAW_24.jsonl (sha256 3cdaeb52…): Appeal on market value and compensation for agricultural land acquired in Mundka and Bakkarwala villages, Delhi",
+    "matched no relevance-filter keyword (Fable increment8 INCREMENT8.md)",
+    "owner decision 2026-12-15 'Isolate the 24' (restart mkr2g with them), given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2011-la-app-615-2009-dlhc011556352009-1-2011-07-08",
+   "sha256": "be8941be35619bd8a40031dc1dc2986b7230879a3abff94fd81aaf3c1955792b",
+   "bytes": 1731066,
+   "page_count_claimed": 20,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2011/court=7_26/bench=dhcdb/DLHC011556352009_1_2011-07-08.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 66ee734b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment8/records/ISOLATION_LIST_GENERAL_LAW_24.jsonl (sha256 3cdaeb52…): Appeal on market value and compensation for agricultural land acquired in Mundka and Bakkarwala villages, Delhi",
+    "matched no relevance-filter keyword (Fable increment8 INCREMENT8.md)",
+    "owner decision 2026-12-15 'Isolate the 24' (restart mkr2g with them), given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2011-la-app-692-2010-dlhc011047752010-1-2011-07-08",
+   "sha256": "d930161cd81bb4fb7bc525113a50258ea3bec0ed69b92e6f9afc7af0a4360440",
+   "bytes": 1738213,
+   "page_count_claimed": 20,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2011/court=7_26/bench=dhcdb/DLHC011047752010_1_2011-07-08.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 66ee734b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment8/records/ISOLATION_LIST_GENERAL_LAW_24.jsonl (sha256 3cdaeb52…): Appeal on market value and compensation for agricultural land acquired in Mundka and Bakkarwala villages, Delhi",
+    "matched no relevance-filter keyword (Fable increment8 INCREMENT8.md)",
+    "owner decision 2026-12-15 'Isolate the 24' (restart mkr2g with them), given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2011-la-app-698-2010-dlhc011044932010-1-2011-07-08",
+   "sha256": "94e11858096d2efdb882de8c154f701f4689dccce49020d98112f26e75c7c9a3",
+   "bytes": 1692124,
+   "page_count_claimed": 20,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2011/court=7_26/bench=dhcdb/DLHC011044932010_1_2011-07-08.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 66ee734b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment8/records/ISOLATION_LIST_GENERAL_LAW_24.jsonl (sha256 3cdaeb52…): Appeal on market value and compensation for agricultural land acquired in Mundka and Bakkarwala villages, Delhi",
+    "matched no relevance-filter keyword (Fable increment8 INCREMENT8.md)",
+    "owner decision 2026-12-15 'Isolate the 24' (restart mkr2g with them), given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2011-la-app-709-2010-dlhc011079072010-1-2011-07-08",
+   "sha256": "1ad88e33efa40b86c1ea41856c8b23176ee365d46b2a0e8b52de772711e10426",
+   "bytes": 1573090,
+   "page_count_claimed": 20,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2011/court=7_26/bench=dhcdb/DLHC011079072010_1_2011-07-08.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 66ee734b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment8/records/ISOLATION_LIST_GENERAL_LAW_24.jsonl (sha256 3cdaeb52…): Appeal on market value and compensation for agricultural land acquired in Mundka and Bakkarwala villages, Delhi",
+    "matched no relevance-filter keyword (Fable increment8 INCREMENT8.md)",
+    "owner decision 2026-12-15 'Isolate the 24' (restart mkr2g with them), given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2011-la-app-74-2010-dlhc012029352009-1-2011-07-08",
+   "sha256": "807aa0a251b105c5f2a3b04a657645e5934896947704dc43ef4853204da4e906",
+   "bytes": 2937160,
+   "page_count_claimed": 20,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2011/court=7_26/bench=dhcdb/DLHC012029352009_1_2011-07-08.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 66ee734b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment8/records/ISOLATION_LIST_GENERAL_LAW_24.jsonl (sha256 3cdaeb52…): Appeal on market value and compensation for agricultural land acquired in Mundka and Bakkarwala villages, Delhi",
+    "matched no relevance-filter keyword (Fable increment8 INCREMENT8.md)",
+    "owner decision 2026-12-15 'Isolate the 24' (restart mkr2g with them), given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2011-la-app-78-2010-dlhc012029392009-1-2011-07-08",
+   "sha256": "b43240e40da563520c5d50841017bea57deadec04b3b6508459f922b1ae00965",
+   "bytes": 2788077,
+   "page_count_claimed": 20,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2011/court=7_26/bench=dhcdb/DLHC012029392009_1_2011-07-08.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 66ee734b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment8/records/ISOLATION_LIST_GENERAL_LAW_24.jsonl (sha256 3cdaeb52…): Appeal on market value and compensation for agricultural land acquired in Mundka and Bakkarwala villages, Delhi",
+    "matched no relevance-filter keyword (Fable increment8 INCREMENT8.md)",
+    "owner decision 2026-12-15 'Isolate the 24' (restart mkr2g with them), given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2011-la-app-872-2010-dlhc010965262010-1-2011-07-08",
+   "sha256": "4b665b5a31e5db818bfd9a54afa3d4392e2cfbd03ea2b80a259bfe2756edeea8",
+   "bytes": 1644359,
+   "page_count_claimed": 20,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2011/court=7_26/bench=dhcdb/DLHC010965262010_1_2011-07-08.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 66ee734b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment8/records/ISOLATION_LIST_GENERAL_LAW_24.jsonl (sha256 3cdaeb52…): Land acquisition appeals fixing market value of acquired agricultural land in Delhi villages Mundka and Bakkarwala",
+    "matched no relevance-filter keyword (Fable increment8 INCREMENT8.md)",
+    "owner decision 2026-12-15 'Isolate the 24' (restart mkr2g with them), given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2011-la-app-907-2010-dlhc011505702010-1-2011-07-08",
+   "sha256": "246a32c6422e346ec2310c75711ee92e85e2088d8da0b57cd33430bd6c27b237",
+   "bytes": 1890415,
+   "page_count_claimed": 20,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2011/court=7_26/bench=dhcdb/DLHC011505702010_1_2011-07-08.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 66ee734b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment8/records/ISOLATION_LIST_GENERAL_LAW_24.jsonl (sha256 3cdaeb52…): Land acquisition appeals fixing market value of acquired agricultural land in Delhi villages Mundka and Bakkarwala",
+    "matched no relevance-filter keyword (Fable increment8 INCREMENT8.md)",
+    "owner decision 2026-12-15 'Isolate the 24' (restart mkr2g with them), given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
   },
   {
    "doc_id": "hc-delhi-2011-w-p-c-5035-2011-dlhc011010602011-1-2011-09-23",
@@ -2782,6 +3139,40 @@
    "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
   },
   {
+   "doc_id": "hc-ph-2024-cocp-2423-2024-phhc010934072024-1-2024-10-24",
+   "sha256": "d9305a71ba6a5888be24e3edd2b6e7bc3b3c40cfe56bad41bc32c28d9ec804b5",
+   "bytes": 99491,
+   "page_count_claimed": 1,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2024/court=3_22/bench=phhc/PHHC010934072024_1_2024-10-24.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 66ee734b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment8/records/ISOLATION_LIST_GENERAL_LAW_24.jsonl (sha256 3cdaeb52…): Contempt petition against a district Deputy Commissioner closed after compliance by revenue authorities",
+    "matched no relevance-filter keyword (Fable increment8 INCREMENT8.md)",
+    "owner decision 2026-12-15 'Isolate the 24' (restart mkr2g with them), given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-ph-2024-crwp-6842-2024-phhc010880982024-1-2024-07-22",
+   "sha256": "839ffee50904d63cb6a896ce912442b09f0dac9474dede5e986d013837b30a55",
+   "bytes": 130141,
+   "page_count_claimed": 2,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2024/court=3_22/bench=phhc/PHHC010880982024_1_2024-07-22.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 66ee734b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment8/records/ISOLATION_LIST_GENERAL_LAW_24.jsonl (sha256 3cdaeb52…): Protection of life petition; police commissioner directed to decide petitioner's representation",
+    "matched no relevance-filter keyword (Fable increment8 INCREMENT8.md)",
+    "owner decision 2026-12-15 'Isolate the 24' (restart mkr2g with them), given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
    "doc_id": "hc-ph-2024-rsa-383-2021-phhc010547112021-1-2024-04-26",
    "sha256": "64eae58a2d94083a9760047a5d23088120b03df03d13258b25e8bac1002df04a",
    "bytes": 104692,
@@ -2794,6 +3185,23 @@
     "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 80 (confidence low): Union's second appeal against decree granting a central employee invalid pension under civil pension rules",
     "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
     "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-ph-2025-cr-5444-2024-phhc011260632024-1-2025-10-27",
+   "sha256": "5c3e75ad51fc84bec565c92b88c1ae50507eadf20e0d9e504d128668187e3c6a",
+   "bytes": 127754,
+   "page_count_claimed": 2,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2025/court=3_22/bench=phhc/PHHC011260632024_1_2025-10-27.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 66ee734b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment8/records/ISOLATION_LIST_GENERAL_LAW_24.jsonl (sha256 3cdaeb52…): Civil revision over additional evidence application wrongly decided on criminal procedure principles; remanded",
+    "matched no relevance-filter keyword (Fable increment8 INCREMENT8.md)",
+    "owner decision 2026-12-15 'Isolate the 24' (restart mkr2g with them), given directly to the producer session"
    ],
    "complete_copy": null,
    "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
