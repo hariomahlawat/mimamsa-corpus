@@ -114,7 +114,7 @@ when their release media are supplied. Start the service with `-Step StartServic
 An **update bundle** names the installed bundle it applies to; setup refuses it on any other installation. To apply
 one:
 1. Take a backup and keep its key.
-2. Run `Setup.cmd -Step ApplyUpdate -AcceptDevelopmentBuild`. If the update's corpus is a DELTA, add `-BaseCorpusMedia <folder of the FULL release it is based on>`. Setup refuses, before importing anything, without it.
+2. Run `Setup.cmd -Step ApplyUpdate -AcceptDevelopmentBuild`. If the update's corpus is a DELTA, add `-BaseCorpusMedia <folder of the FULL release it is based on>`. Setup refuses, before importing anything, without it. ApplyUpdate installs changed system runtimes before the application, upgrading .NET, ASP.NET Core and VC++ in place; PostgreSQL is never re-run over an existing cluster. Restricted-material registers are archived by hash in `config\registers`. The web always starts with the register pinned by the active generation, and an activation or rollback puts the target's register in place.
 
 Setup records the update as pending in `INSTALLED_BUNDLE.json` with each component it completes. If the update stops
 part-way, `-Step Status` reports it, and running `-Step ApplyUpdate` again with the same bundle resumes it; a different

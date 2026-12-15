@@ -155,15 +155,43 @@ function Wait-Web([int]$seconds = 240) {
     throw "the web service did not start within $seconds s"
 }
 function Restart-Web { Restart-Service $WebSvc; Wait-Web }
+# Restricted-material register: the web refuses to start unless the register file matches the ACTIVE generation's pin,
+# and loads it again for the target of an activation or rollback. Every register is archived by hash
+# (config\registers\<sha256>.json), and the file the web reads is switched to the generation it is about to use.
+function Register-File { Join-Path $Cfg 'restricted_material.json' }
+function Save-Register([string]$file) {
+    $d = Join-Path $Cfg 'registers'; New-Item -ItemType Directory -Force $d | Out-Null
+    $h = (Get-FileHash -Algorithm SHA256 $file).Hash.ToLower()
+    $t = Join-Path $d "$h.json"; if (-not (Test-Path $t)) { Copy-Item $file $t }
+    $h
+}
+function Set-RegisterFor([string]$gen) {
+    $rel = Get-Content -Raw (Join-Path $Site "generations\$gen\release\RELEASE.json") | ConvertFrom-Json
+    $want = $rel.restricted_material.config_sha256
+    if (-not $want) { return }
+    $cur = Register-File
+    if ((Test-Path $cur) -and (Get-FileHash -Algorithm SHA256 $cur).Hash.ToLower() -eq $want) { return }
+    $a = Join-Path $Cfg "registers\$want.json"
+    if (-not (Test-Path $a)) { throw "the restricted-material register $want pinned by generation $gen is not held (config\registers); supply the bundle that carries it" }
+    $tmp = "$cur.tmp"; Copy-Item -Force $a $tmp; Move-Item -Force $tmp $cur
+}
 function Invoke-Change([string]$cmd, [string]$to) {
-    # runbook section 2/3: restart, change; on RESTART_REQUIRED or PARTICIPANT_NOT_PREPARED restart once and repeat once
-    Restart-Web
-    $r = Invoke-Json $Act (@($cmd) + (Activation-Args $to))
+    # runbook section 2/3: restart, change; on RESTART_REQUIRED or PARTICIPANT_NOT_PREPARED restart once and repeat once.
+    # The web restarts on the ACTIVE generation's register; the target's register is put in place for the change.
+    $from = (Get-ActivationStatus).knowledge
+    function Attempt {
+        if ($from) { Set-RegisterFor $from }
+        Restart-Web
+        Set-RegisterFor $to
+        Invoke-Json $Act (@($cmd) + (Activation-Args $to))
+    }
+    $r = Attempt
     if ($r.Code -ne 0 -and $r.Out.code -in @('RESTART_REQUIRED', 'PARTICIPANT_NOT_PREPARED')) {
         Say "  $cmd refused with $($r.Out.code): restarting the web service and repeating once (runbook)" Yellow
-        Restart-Web
-        $r = Invoke-Json $Act (@($cmd) + (Activation-Args $to))
+        $r = Attempt
     }
+    # not changed: the web keeps (and restarts on) the generation that is still active
+    if ($r.Code -ne 0 -and $from) { Set-RegisterFor $from }
     $r
 }
 function Trust-List {
@@ -258,7 +286,10 @@ function Step-Prerequisites {
     Log 'Prerequisites' 'REPORTED' @{ state = $s }
     $s
 }
-function Step-InstallPrerequisites {
+function Step-InstallPrerequisites([switch]$Upgrade) {
+    # -Upgrade (ApplyUpdate): the bundled runtime installers (.NET, ASP.NET Core, VC++) also run when a runtime of the same
+    # major version is present, so a newer patch the updated application needs is installed in place. PostgreSQL is never
+    # re-run over an existing cluster.
     Assert-Mutating 'Installing prerequisites'
     $pj = Join-Path $Bundle 'prerequisites\PREREQUISITES.json'
     $items = (Get-Content -Raw $pj | ConvertFrom-Json).items
@@ -266,7 +297,7 @@ function Step-InstallPrerequisites {
     foreach ($i in $items) {
         if ($i.status -ne 'PRESENT') { throw "the bundle lacks $($i.name): this bundle is incomplete" }
         if ($i.kind -in @('bundled-runtime', 'bundled-wheels')) { Say "  $($i.name): unpacked privately by the Install step" Gray; continue }
-        if ($i.check -and $state[$i.check]) { Say "  $($i.name): already present" Green; continue }
+        if ($i.check -and $state[$i.check] -and -not ($Upgrade -and $i.check -match 'runtime')) { Say "  $($i.name): already present" Green; continue }
         $f = Join-Path $Bundle "prerequisites\$($i.file)"
         if ((Get-FileHash -Algorithm SHA256 $f).Hash.ToLower() -ne $i.sha256) { throw "$($i.file) does not match its recorded hash" }
         if ($PSCmdlet.ShouldProcess($i.name, "run $($i.file) $($i.silent_args)")) {
@@ -323,7 +354,8 @@ function Step-Install {
     Replace-Dir (Join-Path $Bundle 'setup') (Join-Path $AppDir 'setup')
     Copy-Item -Force (Join-Path $Bundle 'BUNDLE.json') (Join-Path $AppDir 'BUNDLE.json')
     Expand-Python
-    Copy-Item -Force (Join-Path $Bundle 'importer\config\restricted_material.json') (Join-Path $Cfg 'restricted_material.json')
+    Copy-Item -Force (Join-Path $Bundle 'importer\config\restricted_material.json') (Register-File)
+    [void](Save-Register (Register-File))
     Copy-Item -Force (Join-Path $Bundle 'corpus\trust\trust_list.json') (Join-Path $Cfg 'trust_list.json')
     # database: a dedicated non-superuser owner role; db-setup then creates the web, backup and loader roles
     New-Item -ItemType Directory -Force $Secrets | Out-Null
@@ -402,7 +434,7 @@ function Base-Media([string]$release, [hashtable]$media) {
 function Import-Corpus([switch]$StageOnly, [string]$Release = (Corpus-Dir), [hashtable]$Media = $null, [string]$DeltaBase = 'active') {
     $argv = @('-I', (Join-Path $AppDir 'setup\import_corpus.py'), '--src', (Join-Path $AppDir 'importer-src'), '--libs', (Join-Path $AppDir 'python-libs'),
               '--site', $Site, '--release', $Release, '--trust', (Trust-List),
-              '--register', (Join-Path $Cfg 'restricted_material.json'), '--work', (Join-Path $DataRoot 'scratch\import-work'), '--mode', 'development')
+              '--register', $(if (Test-Path ($br = Join-Path $Bundle 'importer\config\restricted_material.json')) { $br } else { Register-File }), '--work', (Join-Path $DataRoot 'scratch\import-work'), '--mode', 'development')
     if ($StageOnly) { $argv += '--stage-only' }
     $bm = Base-Media $Release $Media
     if ($bm) { $argv += @('--base', $bm, '--delta-base', $DeltaBase) }
@@ -597,6 +629,8 @@ function Step-ApplyUpdate {
     function Done([string]$n) { $inst.pending_update.done = @($inst.pending_update.done) + $n; Save-Installed $inst }
     function IsDone([string]$n) { @($inst.pending_update.done) -contains $n }
 
+    # system runtimes first: the updated application may need them (installers run only for what is missing)
+    if ($changed -contains 'prerequisites' -and -not (IsDone 'prerequisites')) { Step-InstallPrerequisites -Upgrade; Expand-Python; Done 'prerequisites' }
     if ($changed -contains 'application' -and -not (IsDone 'application')) {
         # keep the running binaries; on any failure they are put back and the service restarted on them
         $prev = Join-Path $AppDir "previous-$($inst.bundle_id.Substring(0,12))"
@@ -617,10 +651,10 @@ function Step-ApplyUpdate {
         }
         Done 'application'
     }
-    if ($changed -contains 'prerequisites' -and -not (IsDone 'prerequisites')) { Expand-Python; Done 'prerequisites' }
     if ($changed -contains 'importer' -and -not (IsDone 'importer')) {
         Replace-Dir (Join-Path $Bundle 'importer') (Join-Path $AppDir 'importer-src')
-        Copy-Item -Force (Join-Path $Bundle 'importer\config\restricted_material.json') (Join-Path $Cfg 'restricted_material.json')
+        # the new register is archived, not put in place: the active generation keeps its own until a change switches
+        [void](Save-Register (Join-Path $Bundle 'importer\config\restricted_material.json'))
         Done 'importer'
     }
     if ($changed -contains 'corpus-trust' -and -not (IsDone 'corpus-trust')) { Copy-Item -Force (Join-Path $Bundle 'corpus\trust\trust_list.json') (Join-Path $Cfg 'trust_list.json'); Done 'corpus-trust' }
@@ -632,6 +666,7 @@ function Step-ApplyUpdate {
         try {
           if ((Get-ActivationStatus).knowledge -eq $rid) {
             Say "  generation $rid is already active (an earlier run activated it): not activating again" Yellow
+            Set-RegisterFor $rid
           } else {
             Stage-Generation $rid
             $env:MIMAMSA_PG_OWNER = Dsn $Owner (Role-Pw $Owner)
