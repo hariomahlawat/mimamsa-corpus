@@ -514,8 +514,13 @@ public class V3ResearchSurfaceTests
     [Fact] public void WebHostReachesTheResearchLayerOnlyThroughTheSurfaceAndHasNoManualTextPath()
     {
         var src = WebSources().ToList();
-        Assert.Equal(new[] { "Api.Research.cs", "ResearchSurface.cs" },
+        // R1: Api.Agent.cs uses the claim verifier and agent (Mimamsa.Core.Research[.Agent]) but must never reach the
+        // research layer itself: no surface, layer, MIML or private-store type, and no AppServices.Research.
+        Assert.Equal(new[] { "Api.Agent.cs", "Api.Research.cs", "ResearchSurface.cs" },
             src.Where(s => s.src.Contains("Mimamsa.Core.Research", StringComparison.Ordinal)).Select(s => s.name).Order(StringComparer.Ordinal));
+        var agent = src.Single(s => s.name == "Api.Agent.cs").src;
+        foreach (var banned in new[] { "ResearchSurface", "ResearchLayer", "Miml", "PrivateStore", "s.Research." , "s.Research)" })
+            Assert.DoesNotContain(banned, agent);
         foreach (var (name, s) in src)
         {
             foreach (var banned in new[] { "read_text", "PrivateTextStore", "miml_store", "MimlTextGate.Decide(" })

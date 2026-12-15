@@ -75,6 +75,14 @@ public static class ActivationRouteInventory
         ["GET /api/research/status"] = RouteClass.Boundary,
         ["GET /api/research/evidence/{docId}"] = RouteClass.Boundary,
         ["GET /api/research/treatments"] = RouteClass.ContentFree,
+        // R1 AI research agent (Api.Agent.cs; mapped only when Mimamsa:Research:Agent:Enabled). The answer quotes
+        // document text: behind the response boundary. Every copy it quotes was admitted through Eligibility (which
+        // records it as touched), and the buffered commit check also scans the body for excluded ids.
+        ["POST /api/research/ask"] = RouteClass.Boundary,
+        ["GET /api/research/agent/status"] = RouteClass.ContentFree,
+        // R1 user feedback (Api.Feedback.cs): user-authored ratings and comments only, never corpus content
+        ["POST /api/feedback"] = RouteClass.ContentFree,
+        ["GET /api/admin/feedback"] = RouteClass.ContentFree,
         ["GET /api/research/miml/locators"] = RouteClass.ContentFree,
         // no document-derived content
         ["GET /health"] = RouteClass.ContentFree,
