@@ -56,7 +56,7 @@ export function axisChip(axis, value) {
   if (["DOCUMENTARY_CHECKED", "FIDELITY_VERIFIED"].includes(value)) return chip("checked", "Checked against source");
   if (axis === "source_integrity" && value === "BYTE_VERIFIED") return chip("neutral", "Bytes re-hashed (SHA-256)");
   if (["MISMATCH", "INCORRECT", "REJECTED", "FAILED", "WITHDRAWN"].includes(value)) return chip("error", label);
-  if (["T0_RESEARCH_ONLY", "NOT_ESTABLISHED"].includes(value)) return chip("gated", value === "T0_RESEARCH_ONLY" ? "T0 Research only" : "Not established");
+  if (["T0_RESEARCH_ONLY", "NOT_ESTABLISHED"].includes(value)) return chip("gated", value === "T0_RESEARCH_ONLY" ? "Research only: not legally reviewed" : "Not established");
   if (["UNKNOWN", "NOT_EVALUATED", "NOT_CHECKED", "TRUNCATED_AT_SOURCE"].includes(value)) return chip("warning", label);
   return chip("neutral", label);
 }

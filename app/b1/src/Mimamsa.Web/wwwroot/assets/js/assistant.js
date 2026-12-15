@@ -23,7 +23,7 @@ export function cancelAsk(silent) {
   if (!A.running) return;
   A.ctrl?.abort();
   stopTimers(); A.running = false;
-  if (!silent) { A.error = { cancelled: true }; ctx?.rerender(); }
+  if (!silent) { A.error = { cancelled: true }; ctx?.rerender(); setTimeout(() => document.getElementById("ask-q")?.focus(), 0); }
 }
 function stopTimers() { clearInterval(A.timer); clearInterval(A.poll); A.timer = A.poll = null; }
 

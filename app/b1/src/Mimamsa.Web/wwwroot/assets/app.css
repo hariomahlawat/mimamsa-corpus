@@ -635,3 +635,11 @@ dialog .actions { display: flex; justify-content: flex-end; gap: var(--space-4);
   .research.rail-open.is-list { grid-template-columns: 260px minmax(0, 1fr) 0 0 0 0; }
   .research.rail-open .rail { position: static; width: auto; box-shadow: none; overflow: auto; }
 }
+
+/* PE-25: from 1280 to 1599 px the opened Evidence/context panel takes its own column instead of covering the toolbar */
+@media (min-width: 1280px) and (max-width: 1599px) {
+  .research.ctx-open { grid-template-columns: 48px var(--results-w, 360px) 6px minmax(0, 1fr) 0 320px; }
+  .research.ctx-open.rail-open { grid-template-columns: 260px var(--results-w, 360px) 6px minmax(0, 1fr) 0 320px; }
+  .research.ctx-open.is-list { grid-template-columns: 48px minmax(0, 1fr) 0 0 0 320px; }
+  .research.ctx-open .ctx { position: static; width: auto; box-shadow: none; }
+}

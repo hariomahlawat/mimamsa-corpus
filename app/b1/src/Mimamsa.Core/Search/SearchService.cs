@@ -105,6 +105,9 @@ public sealed class SearchService
                 // R1-D009/D010: with no instrument named, service-law instruments (Army, Navy, Air Force, AFT) come before
                 // the general criminal codes, which otherwise take the lane for words like "High Court" or "discharge"
                 else hits = hits.OrderBy(h => GeneralCode(h.Unit.Doc) ? 1 : 0).ToList();
+                // R1 RC-2 re-test (Q08): a service or tribunal cue with no code named keeps the general criminal codes out of
+                // the statute lane; they remain reachable through plain ranking, and an explicit name ("BNS") brings them back
+                if (named.Count > 0 && !explicitName) hits = hits.Where(h => !GeneralCode(h.Unit.Doc)).ToList();
                 namedQuery = explicitName;
                 foreach (var h in hits.Take(6))
                 {
@@ -213,8 +216,11 @@ public sealed class SearchService
         ("summary of evidence", "Army Rules 1954"), ("abstract of evidence", "Army Rules 1954"),
         ("armed forces tribunal", "Armed Forces Tribunal Act 2007"), (" aft ", "Armed Forces Tribunal Act 2007"),
         (" soldier", "Army Act 1950"), (" sepoy", "Army Act 1950"), (" jawan", "Army Act 1950"), (" havildar", "Army Act 1950"),
-        (" airman", "Air Force Act 1950"), (" airmen", "Air Force Act 1950"),
-        (" sailor", "Navy Act 1957"), (" seaman", "Navy Act 1957"),
+        (" naik", "Army Act 1950"), (" lance naik", "Army Act 1950"), (" subedar", "Army Act 1950"), (" rifleman", "Army Act 1950"),
+        (" gunner", "Army Act 1950"), (" sapper", "Army Act 1950"), (" signalman", "Army Act 1950"),
+        (" airman", "Air Force Act 1950"), (" airmen", "Air Force Act 1950"), (" corporal", "Air Force Act 1950"),
+        (" sergeant", "Air Force Act 1950"), (" warrant officer", "Air Force Act 1950"),
+        (" sailor", "Navy Act 1957"), (" seaman", "Navy Act 1957"), (" petty officer", "Navy Act 1957"),
     };
 
     public SearchResult Search(string raw, SearchFilters filters, bool plainAfterConfirmation = false, string? service = null)
