@@ -24,6 +24,7 @@ param(
     [string] $BackupKey = '',
     [string[]] $CorpusMedia = @(),
     [string] $BaseCorpusMedia = '',
+    [string] $ExclusionMedia = '',
     [int] $Port = 8080,
     [switch] $AcceptDevelopmentBuild
 )
@@ -155,6 +156,16 @@ function Wait-Web([int]$seconds = 240) {
     throw "the web service did not start within $seconds s"
 }
 function Restart-Web { Restart-Service $WebSvc; Wait-Web }
+# The backup role reads every sequence: db-setup grants on those that exist, and the web creates its own later (as the
+# owner), so the owner grants on existing sequences and sets default privileges for future ones (no administrator needed)
+function Grant-BackupSequences {
+    $sql = 'DO $g$DECLARE s text; BEGIN FOREACH s IN ARRAY ARRAY[''public'',''site''] LOOP IF EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = s) THEN EXECUTE format(''GRANT SELECT ON ALL SEQUENCES IN SCHEMA %I TO mimamsa_backup'', s); EXECUTE format(''ALTER DEFAULT PRIVILEGES IN SCHEMA %I GRANT SELECT ON SEQUENCES TO mimamsa_backup'', s); END IF; END LOOP; END$g$;'
+    $pgb = Get-PgBin; if (-not $pgb) { throw "PostgreSQL 18 is not installed" }
+    $env:PGPASSWORD = Role-Pw $Owner
+    try { $sql | & (Join-Path $pgb 'psql.exe') -h 127.0.0.1 -U $Owner -d $DbName -v ON_ERROR_STOP=1 -q -f - 2>$null | Out-Null; $code = $LASTEXITCODE }
+    finally { Remove-Item Env:PGPASSWORD -ErrorAction SilentlyContinue }
+    if ($code -ne 0) { throw "granting the backup role read access to sequences failed" }
+}
 # Restricted-material register: the web refuses to start unless the register file matches the ACTIVE generation's pin,
 # and loads it again for the target of an activation or rollback. Every register is archived by hash
 # (config\registers\<sha256>.json), and the file the web reads is switched to the generation it is about to use.
@@ -375,6 +386,7 @@ function Step-Install {
         $env:MIMAMSA_PG_OWNER = Dsn $Owner $ownerPw
         $r = Invoke-Json $Act @('db-setup', '--config', $InstallJson, '--admin-env', 'MIMAMSA_PG_ADMIN', '--owner-env', 'MIMAMSA_PG_OWNER', '--secrets', $Secrets)
         if ($r.Code -ne 0) { throw "db-setup refused: $($r.Out.code) $($r.Out.message)" }
+        Grant-BackupSequences
     } finally { Remove-Item Env:PGPASSWORD, Env:MIMAMSA_PG_ADMIN, Env:MIMAMSA_PG_OWNER -ErrorAction SilentlyContinue }
     # control-channel key (random; never printed)
     $ck = Join-Path $Site 'control\channel.key'
@@ -436,6 +448,11 @@ function Import-Corpus([switch]$StageOnly, [string]$Release = (Corpus-Dir), [has
               '--site', $Site, '--release', $Release, '--trust', (Trust-List),
               '--register', $(if (Test-Path ($br = Join-Path $Bundle 'importer\config\restricted_material.json')) { $br } else { Register-File }), '--work', (Join-Path $DataRoot 'scratch\import-work'), '--mode', 'development')
     if ($StageOnly) { $argv += '--stage-only' }
+    else {
+        # first corpus on a new site: the register authority's initial exclusion media (signed exclusion channel)
+        if (-not $ExclusionMedia) { throw "LoadCorpus needs -ExclusionMedia <folder>: the register authority's initial exclusion media (TRUST_LIST.json, u.json, u.sig). Nothing was imported." }
+        $argv += @('--exclusion-media', $ExclusionMedia)
+    }
     $bm = Base-Media $Release $Media
     if ($bm) { $argv += @('--base', $bm, '--delta-base', $DeltaBase) }
     $r = Invoke-Json $Py $argv
@@ -506,6 +523,7 @@ function Step-Backup {
     Assert-Mutating 'Backup'
     $dest = if ($BackupPath) { $BackupPath } else { Join-Path $DataRoot "backup\$(Get-Date -Format yyyyMMdd-HHmmss)" }
     if (-not $PSCmdlet.ShouldProcess($dest, 'encrypted site and database backup')) { return }
+    Grant-BackupSequences
     $env:MIMAMSA_PG_BACKUP = Dsn 'mimamsa_backup' (Role-Pw 'mimamsa_backup')
     try { $r = Invoke-Json $Act @('backup', '--config', $InstallJson, '--key', (Join-Path $Secrets 'backup.key'), '--db-env', 'MIMAMSA_PG_BACKUP', '--dest', $dest) }
     finally { Remove-Item Env:MIMAMSA_PG_BACKUP -ErrorAction SilentlyContinue }

@@ -69,7 +69,10 @@ The guided run:
      which is readable by Administrators and the activation service only;
    - writes a site backup key.
 5. Runs **LoadCorpus**: imports the signed corpus release, checking its signature, every file hash and the pinned
-   restricted-material register; then records it in the activation journal.
+   restricted-material register; then records it in the activation journal. The site uses the signed exclusion channel.
+   LoadCorpus therefore needs `-ExclusionMedia <folder>`: the register authority's initial exclusion media. These are a
+   `TRUST_LIST.json` holding the authority's public `register` key, and the signed initial update `u.json` with `u.sig`.
+   **This bundle does not carry them.** They come from the register authority (operator runbook §4).
 6. Runs **CreateAdmin**: asks for the first Admin user name and password. The password is entered at a hidden prompt
    and is never stored by setup or written to a log.
 7. Runs **StartService** and **Status**.

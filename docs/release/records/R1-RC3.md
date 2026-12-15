@@ -64,3 +64,6 @@ of them has not been executed.
    ApplyUpdate, and the `stage` and `init` part of LoadCorpus.
 2. Owner gates: production signing, Authenticode, operational commissioning and any public upload.
 3. R1.1 register 5.5: the web service on its restricted database role.
+4. Initial exclusion media. A new site needs the register authority's signed initial exclusion update and trust list
+   (`-ExclusionMedia`). This bundle does not carry them, and none has been issued for RC-3. Issuing them is a register
+   authority action, so it is an owner decision.
