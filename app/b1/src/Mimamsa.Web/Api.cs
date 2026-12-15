@@ -41,6 +41,7 @@ public static partial class Api
         {
             var host = new ResearchAgentHost(k => app.Configuration[k], dir => new Mimamsa.Hybrid.OnnxGenAiModel(dir));
             app.Lifetime.ApplicationStopping.Register(host.Dispose);
+            AgentHost = host;
             MapAgent(app, host);
         }
 
@@ -381,11 +382,20 @@ public static partial class Api
             new { code = "NOT_PRODUCTION", text = "Not a production installation. The library release is signed with a development key." },
         },
         // V3 item 7: the research-layer capability is present only when the switch is ON (OFF: the session is unchanged)
-        capabilities = s.Research is null
-            ? new { semantic_search = s.Search.ActiveSemantic is not null, generative_ai = false, legal_reasoning = false, notes = false }
-            : (object)new { semantic_search = s.Search.ActiveSemantic is not null, generative_ai = false, legal_reasoning = false, notes = false, research_layer = true },
+        capabilities = Capabilities(s),
         gate = GateText,
     };
+
+    /// Session capabilities. research_layer only when the V3 research switch is ON; research_agent only when the R1 AI
+    /// research agent is mapped (Mimamsa:Research:Agent:Enabled). OFF switches leave the session unchanged.
+    static Dictionary<string, object> Capabilities(AppServices s)
+    {
+        var c = new Dictionary<string, object> { ["semantic_search"] = s.Search.ActiveSemantic is not null, ["generative_ai"] = false, ["legal_reasoning"] = false, ["notes"] = false };
+        if (s.Research is not null) c["research_layer"] = true;
+        if (AgentHost is { } ah) { c["research_agent"] = true; c["research_agent_synthesis"] = ah.SynthesisEnabled; }
+        return c;
+    }
+    internal static ResearchAgentHost? AgentHost;
 
     /// C16 Stage 3 (activation only; false otherwise): an id an admin view would show (a doc id, or a copy hash) that
     /// the signed exclusion state excludes for this request. Such rows are shown without the id.

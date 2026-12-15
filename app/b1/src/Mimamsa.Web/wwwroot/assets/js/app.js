@@ -9,6 +9,7 @@ import { noteRecentSearch, invalidateLibrary } from "./home.js";
 import { commanderPage, studioPage, refreshWorkspace, workspaceShown, workspaceRefreshPending } from "./workspace.js";
 import { refreshRelations, liveRelationViews, relationsRefreshPending } from "./relations.js";
 import { researchLayerPage, refreshResearchLayer, researchLayerShown } from "./researchlayer.js";
+import { assistantPage } from "./assistant.js";
 const add = (el, ...k) => append(el, k);
 
 const main = $("#main");
@@ -89,7 +90,9 @@ function renderShell() {
     add(ws, link("/r", "Research", path === "/r" || path.startsWith("/d/") || path.startsWith("/cite/")),
       link("/s", "Statutes", path.startsWith("/s")), link("/g", "Graph", path.startsWith("/g")),
       link("/c", "Commander", path === "/c" || path.startsWith("/c/")), link("/studio", "Studio", path.startsWith("/studio")),
-      link("/assistant", "Assistant", path.startsWith("/assistant"), h("span.chip.chip-gated", { style: "height:16px", title: "Closed" }, "")));
+      S.capabilities?.research_agent === true
+        ? link("/assistant", "Assistant", path.startsWith("/assistant"))
+        : link("/assistant", "Assistant", path.startsWith("/assistant"), h("span.chip.chip-gated", { style: "height:16px", title: "Closed" }, "")));
     // V3 item 7: only when the server's research-layer switch is ON (the session then carries the capability)
     if (S.capabilities?.research_layer === true) add(ws, link("/research-layer", "Research layer", path.startsWith("/research-layer")));
     if (S.role === "Admin") add(ws, link("/admin", "Administration", path.startsWith("/admin")));
@@ -173,7 +176,7 @@ async function route() {
   if (p.startsWith("/admin")) return S.role === "Admin" ? adminPage(main, nav) : forbidden();
   if ((p === "/research-layer" || p.startsWith("/research-layer/")) && S.capabilities?.research_layer === true)
     return researchLayerPage(main, nav, p.length > 16 ? decodeURIComponent(p.slice(16)) : null);
-  if (p.startsWith("/assistant")) return gatePage(main, "assistant");
+  if (p.startsWith("/assistant")) return S.capabilities?.research_agent === true ? assistantPage(main, nav) : gatePage(main, "assistant");
   if (p.startsWith("/g")) return graphPage(main, nav);   // C15 WP3/WP4: graph inspection list view (graph.js)
   if (p === "/c" || p.startsWith("/c/")) return commanderPage(main, nav, p.length > 3 ? decodeURIComponent(p.slice(3)) : null);
   if (p === "/studio" || p.startsWith("/studio/")) return studioPage(main, nav, p.length > 8 ? decodeURIComponent(p.slice(8)) : null);

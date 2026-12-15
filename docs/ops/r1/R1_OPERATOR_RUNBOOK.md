@@ -241,3 +241,35 @@ B1, B2, M1–M4 and M6 resolved; no BLOCKING remains.
 | N6 `PARTICIPANT_NOT_PREPARED` can be a genuine load failure | MINOR | Stated |
 
 Still required before use: the OG-1 rehearsal and the open items in §8.
+
+## 9. AI research assistant (R1, offline)
+
+**What it is.** The Assistant workspace answers plain-English research questions from the published library:
+1. It plans searches.
+2. It retrieves passages with the app's own search, so eligibility, withdrawals and exclusions all apply.
+3. It selects relevant and contrary passages.
+4. It shows only verbatim quotations that the claim verifier has checked against the served page, at exact offsets.
+
+When nothing can be verified, it abstains. It runs entirely on the host, with no network or cloud service.
+
+**Model.** Qwen3-1.7B, instruction-tuned, int4 ONNX, CPU (Apache-2.0; the LICENSE is shipped beside the weights).
+- Files: about 1.42 GB.
+- Pinned hashes: `models\qwen3-1.7b.SHA256SUMS`. Verify them before installing.
+- Resources: about 2.5–3.5 GB of extra RAM while loaded; one question takes roughly 20–60 s on a 6-core laptop CPU.
+  Questions run one at a time; a second user receives "busy" (HTTP 429) after 30 s.
+
+**Configuration** (appsettings or environment):
+
+| Key | Value |
+|---|---|
+| `Mimamsa:Research:Agent:Enabled` | `true` to show the Assistant (default off) |
+| `Mimamsa:Research:Agent:ModelPath` | folder holding `genai_config.json` and `model.onnx`. If absent or unloadable, the assistant still works deterministically, without query planning or passage assessment, and `/api/research/agent/status` says so |
+| `Mimamsa:Research:Agent:Synthesis` | `true` shows the labelled "AI reading (unverified)". **Keep it `false` until the owner decides PD-AI-02** |
+
+**Checks after enabling:**
+1. `GET /api/research/agent/status` (signed in) reports `model: loaded: …`.
+2. Ask one known question. Each passage's link must open the cited page of the served copy.
+3. Withdraw a test document with `accept-exclusion` (§4), ask again, and confirm that it is no longer quoted.
+
+**Audit.** Each question writes an audit row `research_ask` with the response id and counts. The question text is not
+written to the audit log.

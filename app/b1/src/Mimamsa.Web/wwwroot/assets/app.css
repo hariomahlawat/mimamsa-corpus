@@ -485,3 +485,12 @@ dialog .actions { display: flex; justify-content: flex-end; gap: var(--space-4);
 .research-layer section { margin-top: var(--space-5); }
 .research-layer h3 { display: flex; gap: var(--space-3); align-items: center; }
 .rl-quals { margin: 0; padding-left: var(--space-4); }
+
+/* R1 M2: research assistant */
+.ask-form textarea { width: 100%; font: inherit; padding: 8px; box-sizing: border-box; }
+.ask-actions { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
+.ask-disclosures { font-size: .9em; border-left: 3px solid var(--border, #999); padding-left: 1.4em; margin: 16px 0; }
+.ask-synthesis { border: 1px dashed var(--border, #999); padding: 8px 12px; margin: 12px 0; }
+.ask-passage { margin: 12px 0; }
+.ask-passage blockquote { margin: 6px 0 0; padding-left: 12px; border-left: 3px solid var(--border, #999); white-space: pre-wrap; }
+.cite-ref { font-size: .85em; }
