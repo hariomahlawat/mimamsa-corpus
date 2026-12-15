@@ -28,8 +28,8 @@
     "purpose": "R1 CQ-1 completeness register (config/completeness_register.json, method CQ-1 subset v1, 70 entries) and its S0-S2 wiring (mimamsa_kbuild.completeness_register)"
    },
    {
-    "commit": "cf4ba262f0e031f28276ad7c237b8c1ae6fca516",
-    "purpose": "R11 every-page text-layer check (mimamsa_kbuild.text_layer) gating completeness establishment; register v3"
+    "commit": "f0c8b2df72ff65fa386ac0e988019147c2154a29",
+    "purpose": "R11 every-page text-layer check (mimamsa_kbuild.text_layer, hardened per Fable review) gating completeness establishment; register v3"
    }
   ],
   "hf": [
