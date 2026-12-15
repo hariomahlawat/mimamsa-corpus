@@ -1,0 +1,19 @@
+<Project>
+  <!-- HK-2 (R1.1): reproducible builds for every project under app/b1.
+       - Deterministic compiler output (the SDK default, made explicit).
+       - ContinuousIntegrationBuild on CI or for a release build (MIMAMSA_RELEASE_BUILD=true): source paths in PDBs and
+         embedded strings are normalised, so the build output does not depend on the checkout folder.
+       - PathMap does the same for local builds.
+       - Release builds embed the PDB in the assembly, so the output does not record the build output folder either.
+       - NuGet lock files (packages.lock.json) record the exact resolved dependency graph and are committed. Locked mode
+         is not enforced: `dotnet publish -r win-x64` restores runtime packs that the RID-less lock files do not list. -->
+  <PropertyGroup>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true' or '$(MIMAMSA_RELEASE_BUILD)' == 'true'">true</ContinuousIntegrationBuild>
+    <PathMap>$(MSBuildThisFileDirectory)=/_/app/b1/</PathMap>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+</Project>
