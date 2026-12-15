@@ -118,7 +118,9 @@ def test_refuses_input_changed_against_own_manifest(inputs):
                                       ("text/t.txt", b"token hf_" + b"a" * 34), ("text/site.sql", b"select 1"), ("text/k.pem", b"x"),
                                       ("text/c.json", b'{"Db": "Host=h;Username=u;Password=s3cr3t-value"}'),
                                       # beyond the first scan chunk (16 MiB): no file is too large to scan
-                                      ("text/big.txt", b"a" * (17 << 20) + KEY)])
+                                      ("text/big.txt", b"a" * (17 << 20) + KEY)],
+                         # short ids: a 17 MiB id would reach PYTEST_CURRENT_TEST and break spawning the assembler
+                         ids=["ssh-key", "secrets-dir", "pw-file", "hf-token", "sql", "pem", "conn-password", "key-after-16MiB"])
 def test_exclusion_scan_refuses(inputs, rel, data):
     tmp, app_id, corp_id = inputs
     files = {"RELEASE.json": b"{}", "text/a.txt": b"a judgment", rel: data}

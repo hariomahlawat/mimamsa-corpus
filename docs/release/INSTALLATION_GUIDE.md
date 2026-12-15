@@ -107,14 +107,14 @@ Restore rebuilds a damaged or lost installation. It needs a **clean** installati
 Restore verifies the backup and restores the site data and database. It then re-imports and stages the corpus
 generation that was serving, from this bundle (or from the release folders given with `-CorpusMedia`), and recovers the
 activation journal until it is OPEN (operator runbook §6). Other retained generations become rollback targets only
-when their release media are supplied. Start the service with `-Step StartService` and check `-Step Status`.
+when their release media are supplied. Start the service with `-Step StartService` and check `-Step Status`. A DELTA generation is re-imported after its FULL base, so the base's release folder must be supplied too (`-CorpusMedia` or `-BaseCorpusMedia`).
 
 ## 6. Updates and rollback
 
 An **update bundle** names the installed bundle it applies to; setup refuses it on any other installation. To apply
 one:
 1. Take a backup and keep its key.
-2. Run `Setup.cmd -Step ApplyUpdate -AcceptDevelopmentBuild`.
+2. Run `Setup.cmd -Step ApplyUpdate -AcceptDevelopmentBuild`. If the update's corpus is a DELTA, add `-BaseCorpusMedia <folder of the FULL release it is based on>`. Setup refuses, before importing anything, without it.
 
 Setup records the update as pending in `INSTALLED_BUNDLE.json` with each component it completes. If the update stops
 part-way, `-Step Status` reports it, and running `-Step ApplyUpdate` again with the same bundle resumes it; a different

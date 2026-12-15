@@ -23,6 +23,7 @@ param(
     [string] $ToGeneration = '',
     [string] $BackupKey = '',
     [string[]] $CorpusMedia = @(),
+    [string] $BaseCorpusMedia = '',
     [int] $Port = 8080,
     [switch] $AcceptDevelopmentBuild
 )
@@ -305,7 +306,10 @@ function Step-Install {
     foreach ($k in 'site', 'text_store', 'search_index', 'vectors', 'uploads', 'config', 'backup', 'logs', 'import', 'scratch') { $roots[$k] = Join-Path $DataRoot $k }
     New-Item -ItemType Directory -Force $Cfg | Out-Null
     $conf = [ordered]@{ format = 'mimamsa-dev-install/1'; mode = 'development'; roots = $roots; headroom_fraction = 0.1; retention = @{ keep_previous = 2 }
-                        database = [ordered]@{ name = $DbName; role_prefix = 'mimamsa_'; pg_bin = $pg } }
+                        database = [ordered]@{ name = $DbName; role_prefix = 'mimamsa_'; pg_bin = $pg }
+                        # the web stores create their tables in public; backups and the backup role's grants cover both
+                        # schemas, as in the accepted restore journeys
+                        backup = [ordered]@{ db_schemas = @('public', 'site') } }
     if (-not (Test-Path $InstallJson)) { ($conf | ConvertTo-Json -Depth 6) | Set-Content -Encoding UTF8 $InstallJson }
     New-Item -ItemType Directory -Force (Split-Path $SettingsFile) | Out-Null
     ([pscustomobject]@{ InstallRoot = $InstallRoot; DataRoot = $DataRoot; Port = $Port; recorded_at = (Get-Date).ToUniversalTime().ToString('o') } |
@@ -382,11 +386,26 @@ function Activation-Args([string]$to) {
     @('--site', $Site, '--to', $to, '--pg-env', 'MIMAMSA_PG_OWNER', '--knowledge-rows', '--development', '--pipe', 'mimamsa-activation',
       '--key', (Join-Path $Site 'control\channel.key'), '--keep-previous', '2', '--headroom', '0.1') | Where-Object { $IsDev -or $_ -ne '--development' }
 }
-function Import-Corpus([switch]$StageOnly) {
+# release id and, for a DELTA, the FULL base it applies to (KNOWLEDGE_RELEASE.json base.base_release_id)
+function Release-Info([string]$dir) {
+    $k = Get-Content -Raw (Join-Path $dir 'KNOWLEDGE_RELEASE.json') | ConvertFrom-Json
+    [pscustomobject]@{ Id = $k.release_id; Base = $(if ($k.base) { $k.base.base_release_id } else { $null }) }
+}
+# the FULL base media a DELTA needs (the importer verifies them against the bound manifest)
+function Base-Media([string]$release, [hashtable]$media) {
+    $base = (Release-Info $release).Base
+    if (-not $base) { return $null }
+    if ($media -and $media.ContainsKey($base)) { return $media[$base] }
+    if ($BaseCorpusMedia -and (Release-Info $BaseCorpusMedia).Id -eq $base) { return $BaseCorpusMedia }
+    throw "this corpus release is a DELTA on ${base}: supply that FULL release folder with -BaseCorpusMedia and re-run (nothing was imported)"
+}
+function Import-Corpus([switch]$StageOnly, [string]$Release = (Corpus-Dir), [hashtable]$Media = $null, [string]$DeltaBase = 'active') {
     $argv = @('-I', (Join-Path $AppDir 'setup\import_corpus.py'), '--src', (Join-Path $AppDir 'importer-src'), '--libs', (Join-Path $AppDir 'python-libs'),
-              '--site', $Site, '--release', (Corpus-Dir), '--trust', (Trust-List),
+              '--site', $Site, '--release', $Release, '--trust', (Trust-List),
               '--register', (Join-Path $Cfg 'restricted_material.json'), '--work', (Join-Path $DataRoot 'scratch\import-work'), '--mode', 'development')
     if ($StageOnly) { $argv += '--stage-only' }
+    $bm = Base-Media $Release $Media
+    if ($bm) { $argv += @('--base', $bm, '--delta-base', $DeltaBase) }
     $r = Invoke-Json $Py $argv
     if ($r.Code -ne 0) { throw "corpus import refused: $($r.Raw)" }
     $r.Out
@@ -493,20 +512,25 @@ function Step-Restore {
         if (-not $head) { throw "the restore result names no journal-head release; nothing was re-imported (the restored data are kept). Result: $($r.Raw)" }
         # media for re-import: this bundle's corpus plus any -CorpusMedia release folders, matched by release id
         $media = @{}
-        foreach ($d in @((Corpus-Dir)) + $CorpusMedia) {
+        foreach ($d in @((Corpus-Dir)) + $CorpusMedia + @($BaseCorpusMedia | Where-Object { $_ })) {
             $id = (Get-Content -Raw (Join-Path $d 'KNOWLEDGE_RELEASE.json') | ConvertFrom-Json).release_id
             $media[$id] = $d
         }
         if (-not $media.ContainsKey($head)) { throw "the journal-head release $head is needed to serve; supply its release folder with -CorpusMedia and re-run (the restored data are kept)" }
+        # a DELTA generation needs its FULL base imported first (base policy "retained": nothing is active yet)
+        $order = [System.Collections.Generic.List[string]]::new()
+        function Add-WithBase([string]$g) {
+            if ($order.Contains($g) -or -not $media.ContainsKey($g)) { return }
+            $b = (Release-Info $media[$g]).Base
+            if ($b) { if (-not $media.ContainsKey($b)) { throw "retained release $g is a DELTA on $b; supply $b with -CorpusMedia or -BaseCorpusMedia" }; Add-WithBase $b }
+            $order.Add($g)
+        }
         foreach ($g in @($head) + @($retained | Where-Object { $_ -ne $head })) {
             if (-not $media.ContainsKey($g)) { Say "  retained release ${g}: no media supplied, so it is not a rollback target until re-imported" Yellow; continue }
-            if (-not (Test-Path (Join-Path $Site "generations\$g"))) {
-                $argv = @('-I', (Join-Path $AppDir 'setup\import_corpus.py'), '--src', (Join-Path $AppDir 'importer-src'), '--libs', (Join-Path $AppDir 'python-libs'),
-                          '--site', $Site, '--release', $media[$g], '--trust', (Trust-List), '--register', (Join-Path $Cfg 'restricted_material.json'),
-                          '--work', (Join-Path $DataRoot 'scratch\import-work'), '--mode', 'development', '--stage-only')
-                $ri = Invoke-Json $Py $argv
-                if ($ri.Code -ne 0) { throw "re-import of $g refused: $($ri.Raw)" }
-            }
+            Add-WithBase $g
+        }
+        foreach ($g in $order) {
+            if (-not (Test-Path (Join-Path $Site "generations\$g"))) { [void](Import-Corpus -StageOnly -Release $media[$g] -Media $media -DeltaBase 'retained') }
             Stage-Generation $g
             $env:MIMAMSA_PG_OWNER = Dsn $Owner (Role-Pw $Owner)
         }

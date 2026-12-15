@@ -22,6 +22,9 @@ def main():
         ap.add_argument("--" + k, required=True)
     ap.add_argument("--mode", required=True, choices=["development"])  # production media are not issued yet
     ap.add_argument("--stage-only", action="store_true", help="update: write the generation, leave activation to the journal")
+    ap.add_argument("--base", help="DELTA release: folder of its FULL base release media")
+    ap.add_argument("--delta-base", choices=["active", "retained"], default="active",
+                    help="DELTA base policy: the ACTIVE release (updates) or any retained generation (restore)")
     a = ap.parse_args()
     sys.path[:0] = [os.path.join(a.src, "app", "importer"), os.path.join(a.src, "app", "contract"), a.libs]
     from mimamsa_contract.restricted import load_register
@@ -42,7 +45,8 @@ def main():
     with open(a.trust, encoding="utf-8") as f:
         trust = parse_trust_list(json.load(f))
     r = import_release(Path(a.release), Path(a.site), trust_list=trust, mode=a.mode, register=load_register(a.register),
-                       stage_only=a.stage_only, work_dir=Path(a.work))
+                       stage_only=a.stage_only, work_dir=Path(a.work),
+                       base_bundle=Path(a.base) if a.base else None, delta_base=a.delta_base)
     ok = bool(r.staged if a.stage_only else r.activated) and not r.refused_reasons
     print(json.dumps({"ok": ok, "staged": r.staged, "activated": r.activated, "release_id": r.release_id, "refused": r.refused_reasons[:5],
                       "verified": {k: len(v) for k, v in r.verified.items()}, "seconds": round(time.perf_counter() - t, 1)}))
