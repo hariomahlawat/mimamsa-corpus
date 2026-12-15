@@ -618,3 +618,4 @@ dialog .actions { display: flex; justify-content: flex-end; gap: var(--space-4);
   .toolbar .hitcount { min-width: 56px; }
 }
 .prov-strip.doc-prov.is-quotable { border-left-style: solid; border-left-color: var(--prov-quotation-rule); }
+.psg.quote-span { background: color-mix(in srgb, var(--prov-quotation-rule) 9%, transparent); border-left: 3px solid var(--prov-quotation-rule); padding-left: 6px; }

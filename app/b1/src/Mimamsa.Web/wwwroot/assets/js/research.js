@@ -106,7 +106,8 @@ function layoutState() {
   R.el.classList.toggle("mode-ask", R.mode === "ask");
 }
 const askCtx = {
-  openPassage: (e) => openDocument({ docId: e.doc_id, page: e.page, copy: null }, { newTab: false }),
+  // the exact quoted span (page offsets verified by the server) is marked in the reader, not only the page
+  openPassage: (e) => openDocument({ docId: e.doc_id, page: e.page, copy: null, span: Number.isInteger(e.start) && e.end > e.start ? { start: e.start, end: e.end } : null }, { newTab: false }),
   searchFor: (q) => { R.query = q; const qi = $("#q"); if (qi) qi.value = q; R.plainConfirmed = false; setMode("search"); if (R.mode === "search") runSearch(); },
   rerender: () => { if (R.mode === "ask" && $("#results-head")) renderResults(); },
 };
@@ -428,16 +429,16 @@ export function openFromHit(p, newTab, preview) {
   openDocument({ docId: p.doc_id, page: p.page, passage: p.passage_id, copy: null }, { newTab, preview });
 }
 
-export async function openDocument({ docId, page, passage, copy, notice, citeState, currentCopy, copyPages, firstRelease }, { newTab = false, preview = false, push = true } = {}) {
+export async function openDocument({ docId, page, passage, copy, notice, citeState, currentCopy, copyPages, firstRelease, span }, { newTab = false, preview = false, push = true } = {}) {
   let t = R.tabs.findIndex((x) => x.docId === docId && (x.copy || null) === (copy || null));
   if (t < 0) {
-    const tab = { docId, copy: copy || null, page: page || 1, passage: passage || null, view: "original", doc: null, viewer: null, hits: hitsFor(docId), hitIndex: -1, notice, citeState, currentCopy, preview, copyPages, firstRelease };
+    const tab = { docId, copy: copy || null, page: page || 1, passage: passage || null, span: span || null, view: "original", doc: null, viewer: null, hits: hitsFor(docId), hitIndex: -1, notice, citeState, currentCopy, preview, copyPages, firstRelease };
     if (!newTab && R.active >= 0 && (R.tabs[R.active].preview || R.tabs.length >= 12)) { disposeTab(R.tabs[R.active]); R.tabs[R.active] = tab; t = R.active; }
     else if (!newTab && R.active >= 0 && !preview) { disposeTab(R.tabs[R.active]); R.tabs[R.active] = tab; t = R.active; }
     else { if (R.tabs.length >= 12) { disposeTab(R.tabs.shift()); } R.tabs.push(tab); t = R.tabs.length - 1; }
   } else {
     const tab = R.tabs[t];
-    tab.page = page || tab.page; tab.passage = passage || null; tab.notice = notice ?? tab.notice; tab.hits = hitsFor(docId);
+    tab.page = page || tab.page; tab.passage = passage || null; tab.span = span || null; tab.notice = notice ?? tab.notice; tab.hits = hitsFor(docId);
     tab.unavailable = false;   // an explicit re-open asks the server again (C14: the document may have been reinstated)
   }
   R.active = t;
@@ -696,15 +697,15 @@ async function showView(tab) {
 // C14 S3 (F12): the text of the cited passage on the current page, used by the viewer to scroll it into view. Read from
 // the verified derivative of the current edition only (never for an earlier cited copy).
 async function anchorText(tab) {
-  if (!tab.passage || tab.copy) return null;
-  const key = `${tab.page}|${tab.passage}`;
+  if ((!tab.passage && !tab.span) || tab.copy) return null;
+  const key = tab.span ? `${tab.page}|span|${tab.span.start}-${tab.span.end}` : `${tab.page}|${tab.passage}`;
   if (tab.anchorKey === key) return tab.anchorValue;
   let value = null;
   try {
     const t = await api(`/api/documents/${encodeURIComponent(tab.docId)}/text?from=${tab.page}&to=${tab.page}`);
     const pg = t.pages.find((p) => p.page === tab.page);
-    const ps = pg?.passages.find((p) => p.id === tab.passage);
-    if (pg && ps) value = pg.text.slice(ps.start, Math.min(ps.end, ps.start + 160));
+    const ps = tab.span ? { start: tab.span.start, end: Math.min(tab.span.end, pg?.text.length ?? 0) } : pg?.passages.find((p) => p.id === tab.passage);
+    if (pg && ps && ps.end > ps.start) value = pg.text.slice(ps.start, Math.min(ps.end, ps.start + 160));
   } catch { value = null; }
   tab.anchorKey = key; tab.anchorValue = value;
   return value;
@@ -771,12 +772,16 @@ async function showText(tab, vw) {
     add(box, h("div.pg-divider", { id: `tp-${pg.page}` }, `Page ${pg.page}`, pg.ocr ? h("span.chip.chip-warning.ocr-note", "OCR text: for search only. Quote from the original page.") : null,
       pg.low_confidence ? h("span.chip.chip-warning.ocr-note", "Low OCR confidence") : null));
     let cursor = 0;
-    const parts = pg.passages.length ? pg.passages : [{ id: null, start: 0, end: pg.text.length }];
+    const sp = !tab.copy && tab.span && pg.page === tab.page && tab.span.end <= pg.text.length ? tab.span : null;
+    const parts = sp ? [{ id: null, start: 0, end: sp.start }, { id: null, start: sp.start, end: sp.end, quote: true }, { id: null, start: sp.end, end: pg.text.length }]
+      : pg.passages.length ? pg.passages : [{ id: null, start: 0, end: pg.text.length }];
+    if (sp) parts.splice(0, parts.length, ...parts.filter((x) => x.end > x.start));
     for (const ps of parts) {
       if (ps.start > cursor) add(box, h("div.psg", pg.text.slice(cursor, ps.start)));
       const txt = pg.text.slice(ps.start, ps.end);
       const el = h("div.psg", { id: ps.id ? `psg-${ps.id}` : null, "data-page": pg.page }, rx ? highlightText(txt, rx) : txt);
-      if (ps.id && ps.id === tab.passage) { el.classList.add("target"); target = el; }
+      if (ps.quote) { el.classList.add("quote-span", "target"); el.setAttribute("aria-label", "Quoted passage"); target = el; }
+      else if (ps.id && ps.id === tab.passage) { el.classList.add("target"); target = el; }
       add(box, el); cursor = ps.end;
     }
     if (cursor < pg.text.length) add(box, h("div.psg", pg.text.slice(cursor)));
@@ -798,7 +803,7 @@ export function goPage(n) {
   const tab = R.tabs[R.active];
   if (!tab || !Number.isFinite(n)) return;
   n = Math.max(1, Math.min(tab.copy ? (tab.pageCount || tab.doc.copy.page_count) : tab.doc.copy.page_count, n));
-  tab.page = n; tab.passage = null;
+  tab.page = n; tab.passage = null; tab.span = null;
   tab.hitIndex = (tab.hits || []).findIndex((x) => x.page === n);
   R.nav.replace(docUrl(tab));
   renderToolbar(); showView(tab);
@@ -809,7 +814,7 @@ export function nextHit(d) {
   if (!tab || !tab.hits?.length) { toast("No search hits in this document"); return; }
   tab.hitIndex = (tab.hitIndex + d + tab.hits.length) % tab.hits.length;
   const hit = tab.hits[tab.hitIndex];
-  tab.page = hit.page; tab.passage = hit.passage_id;
+  tab.page = hit.page; tab.passage = hit.passage_id; tab.span = null;
   R.nav.replace(docUrl(tab));
   renderToolbar(); showView(tab);
 }
