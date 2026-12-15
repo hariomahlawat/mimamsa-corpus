@@ -126,8 +126,8 @@ export async function statutesPage(main, nav, docId, section) {
     try {
       const doc = await api(`/api/documents/${encodeURIComponent(docId)}`);
       const vs = doc.provision_versions.filter((v) => provs.includes(v.provision));
-      $("#a4strip").replaceChildren(vs.length ? h("div", h("p", candidateChip(), " Temporal version candidates (A4). Temporal chain not established."),
-        vs.map((v) => h("div.cand", h("div.cand-head", h("strong", v.version_kind.replaceAll("_", " ")), h("span.mono.muted", v.version_id), h("span.muted", `linked by ${v.linked_by}`)),
+      $("#a4strip").replaceChildren(vs.length ? h("div", h("p", candidateChip(), " Possible earlier and later versions of this provision, found automatically. The chain of amendments has not been established."),
+        vs.map((v) => h("div.cand", h("div.cand-head", h("strong", { title: v.version_id }, v.version_kind.replaceAll("_", " ")), h("span.muted", `linked by ${v.linked_by}`)),
           h("div.cand-body", v.change_summary || "", h("div", `Effective from: ${v.effective_from.status?.replaceAll("_", " ") || "not recorded"}${v.effective_from.date ? " " + v.effective_from.date : ""}${v.effective_from.reported_date ? ` (reported in compilation: ${v.effective_from.reported_date})` : ""}`),
             h("div", `Effective to: ${v.effective_to_status?.replaceAll("_", " ") || "not recorded"} · currency ${v.currency || "not recorded"}`),
             v.evidence.map((e) => h("div.muted", `${e.role.replaceAll("_", " ")}: ${e.resolution.replaceAll("_", " ").toLowerCase()}${e.page ? ` (p.${e.page})` : ""}`))))))
@@ -178,10 +178,10 @@ export async function adminPage(main, nav) {
   const body = clear($("#admin-body"));
   add(body, h("p.muted", "Release import and staging screens arrive with B2. B1 shows the verified active generation and lets an Admin withdraw a published document."),
     h("h2", { style: "margin:16px 0 8px" }, "Active release"),
-    h("dl.cards", [["Release", o.release.release_id], ["Generation", o.generation], ["HF revision", o.release.hf_revision_short], ["Created", fmtDate(o.release.created_at)],
+    h("dl.cards", [["Release", o.release.release_id], ["Generation", o.generation], ["Corpus revision", o.release.hf_revision_short], ["Created", fmtDate(o.release.created_at)],
       ["Documents verified", o.verified.documents], ["Derivatives verified", o.verified.derivatives], ["Candidates verified", o.verified.candidates],
       ["Originals re-hashed at start", o.verified.originals_rehashed_ok], ["Quarantined at import", o.quarantine.length], ["Exclusion channel", o.release.exclusion_channel],
-      ["Serving policy epoch", o.policy.epoch], ["AUTH-LEDGER version", o.release.auth_ledger_version]].map(([k, v]) => h("div", h("dt", k), h("dd.mono", String(v))))),
+      ["Access rules version", o.policy.epoch], ["Legal approval register (AUTH-LEDGER) version", o.release.auth_ledger_version]].map(([k, v]) => h("div", h("dt", k), h("dd.mono", String(v))))),
     Object.keys(o.load_issues || {}).length ? h("div.notice", `Load issues: ${Object.entries(o.load_issues).map(([k, v]) => `${k}=${v}`).join(", ")}`) : h("p.muted", "No load issues: every served item passed the service's start-up re-checks."),
     h("h2", { style: "margin:24px 0 8px" }, "Withdraw a published document"),
     h("form#withdraw-form", { style: "max-width:640px" },

@@ -46,7 +46,7 @@ export function icon(name) {
 }
 
 export function chip(kind, text, title) { return h(`span.chip.chip-${kind}`, { title: title || null }, text); }
-export const candidateChip = (title) => chip("candidate", "Candidate", title || "Candidate (automated, not verified). AUTOMATED_CANDIDATE_NOT_VERIFIED");
+export const candidateChip = (title) => chip("candidate", "Candidate", title || "Candidate: produced automatically and not checked by a person");
 
 /** Status chip for a status-axis value: glyph + text + colour, never colour alone; no "verified" wording. */
 export function axisChip(axis, value) {

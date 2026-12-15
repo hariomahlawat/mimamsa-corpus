@@ -171,9 +171,12 @@ public sealed class DocumentRecord
 
     /// R1-D013: internal acquisition labels in recorded titles ("(C5-ACQ-01)", "(C5C-007)", "PR #23 archive_acq03: ") are
     /// project bookkeeping, not part of the document's title; they are removed for display and search. The record is unchanged.
-    public static string? CleanTitle(string? t)
+    public static string? CleanTitle(string? t, string? number = null)
     {
         if (string.IsNullOrWhiteSpace(t)) return t;
+        // PE-09: a placeholder recorded for a missing title is not a title; the document's number stands in for it
+        if (t.Trim().StartsWith("(untitled", StringComparison.OrdinalIgnoreCase))
+            return string.IsNullOrWhiteSpace(number) ? "Untitled document" : number.Trim() + " (title not recorded)";
         var c = System.Text.RegularExpressions.Regex.Replace(t, @"^\s*PR\s*#\d+\s+archive_acq\d+\s*:\s*", "");
         c = System.Text.RegularExpressions.Regex.Replace(c, @"\s*\((?:C5-ACQ-\d+|C5C-\d+)\)\s*$", "");
         return c.Length > 0 ? c : t;

@@ -16,6 +16,9 @@ let ctx = null;   // { openPassage(e), searchFor(q), rerender() }
 export function resetAsk() { cancelAsk(true); Object.assign(A, { question: "", answer: null, error: null, openRef: null }); }
 export function askRunning() { return A.running; }
 
+// PE-18: Esc cancels a running question wherever the focus is (the question box is re-rendered while the run is active).
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && A.running) { e.preventDefault(); cancelAsk(); } });
+
 export function cancelAsk(silent) {
   if (!A.running) return;
   A.ctrl?.abort();
@@ -129,8 +132,15 @@ function provenance(r) {
   return h("div.prov-strip", { role: "note" }, ...parts.flatMap((p, i) => i ? [h("span.sep", { "aria-hidden": "true" }, "·"), p] : [p]));
 }
 
+function notHeldNotice(r) {
+  if (!r.not_held?.length) return null;
+  return h("div.notice.ask-notheld", { role: "status" }, h("strong", "Not in this library: "), r.not_held.join("; "), ". ",
+    "No passage below comes from it, so none of them answers for it. Absence here does not mean the instrument does not exist.");
+}
+
 function answerView(r) {
   const out = h("div.ask-answer");
+  add(out, notHeldNotice(r));
   if (r.abstained || !r.evidence?.length) {
     add(out, h("div.ask-note", { role: "status" }, h("h2", "No passage could be shown"), h("p", r.disclosures?.[0] || "Nothing matched closely enough."),
       r.queries?.length ? h("p", "Search the library instead: ", ...r.queries.flatMap((q, i) => [i ? " · " : "", h("button.linklike", { type: "button", onclick: () => ctx.searchFor(q) }, q)])) : null));
@@ -145,7 +155,11 @@ function answerView(r) {
     add(out, h("section.ask-synthesis", h("h3", "AI reading (unverified)"),
       ...r.synthesis.map((s) => h("p", s.text, " ", ...s.cites.map((c) => h("a.cite-ref", { href: "#ask-" + c, onclick: (ev) => { ev.preventDefault(); openRef(r, c); } }, `[${c}]`))))));
   const rel = r.evidence.filter((e) => e.role !== "contrary"), con = r.evidence.filter((e) => e.role === "contrary");
-  if (rel.length) add(out, group(r.selected_by === "model" ? "Bearing on the question (local model's choice)" : "Passages", rel, ""));
+  // PE-11: when the model did not tell the passages apart, say so where the passages are, not only in the notes
+  if (rel.length && r.selected_by !== "model")
+    add(out, h("div.notice.ask-unranked", { role: "note" }, h("strong", "Not sorted by relevance. "),
+      "The local model did not tell these passages apart, so they are in search order. Some may share words with the question without answering it: read each one."));
+  if (rel.length) add(out, group(r.selected_by === "model" ? "Bearing on the question (local model's choice)" : "Retrieved passages (search order)", rel, ""));
   if (con.length) add(out, group("Possibly contrary or limiting (local model's suggestion, unverified)", con, "contrary"));
   if (r.selected_by !== "model" || !con.length) add(out, h("p.muted.small.ask-nocontrary", r.selected_by === "model"
     ? "The local model marked no passage as contrary. Contrary or limiting authority may still exist."

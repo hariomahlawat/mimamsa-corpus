@@ -191,6 +191,7 @@ public static partial class Api
                 pack = ans.PackReference is null ? null : new { reference = ans.PackReference, sha256 = ans.PackSha256, policy = verifier.PolicyVersion },
                 counts = new { candidates = ans.CandidatesConsidered, proposed = ans.QuotationsProposed, rejected = ans.QuotationsRejected },
                 disclosures, timings_ms = ans.TimingsMs,
+                not_held = s.Search.NotHeldInstruments(ans.Question),
             });
             } finally { if (progKey is not null) AskProgress.TryRemove(progKey, out _); }
         });

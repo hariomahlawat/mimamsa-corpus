@@ -169,7 +169,7 @@ public sealed partial class GenerationStore
             var j = d["judicial"] as JsonObject;
             var rec = new DocumentRecord
             {
-                DocId = id, DocType = S(d["doc_type"]) ?? "other", Title = DocumentRecord.CleanTitle(S(d["title"])), Number = S(d["number"]),
+                DocId = id, DocType = S(d["doc_type"]) ?? "other", Title = DocumentRecord.CleanTitle(S(d["title"]), S(d["number"])), Number = S(d["number"]),
                 IssuingAuthority = S(d["issuing_authority"]), IssueDate = S(d["issue_date"]), EffectiveDate = S(d["effective_date"]),
                 Language = S(d["language"]), CorpusStatus = S(d["corpus_status"]) ?? "unknown", CorpusStatusNote = S(d["corpus_status_note"]),
                 CorpusStatusAsOf = S(d["corpus_status_as_of"]), TextMethod = S(d["text_method"]),

@@ -618,7 +618,7 @@ function incompleteSource(d) {
 function candidatePopover(c) {
   const ev = c.evaluation;
   openDialog("Candidate (automated, not verified)", h("div",
-    h("p", "This value was produced by a program and has not been checked by a person. It is a research aid, not a finding. ", h("code", "AUTOMATED_CANDIDATE_NOT_VERIFIED")),
+    h("p", "This value was produced by a program and has not been checked by a person. It is a research aid, not a finding."),
     h("dl.kv",
       h("dt", "Extractor"), h("dd.mono", `${c.extractor.name} ${c.extractor.version} @ ${c.extractor.commit}`),
       h("dt", "Capability restriction"), h("dd", c.capability_restriction.replaceAll("_", " ")),
@@ -925,7 +925,7 @@ function renderCtx() {
     if (d.provision_versions.length) {
       const s = h("div.sect", h("h3", `Temporal version candidates (A4, ${d.provision_versions.length})`),
         h("p.muted", "Temporal chain not established. Dates are shown only as the record states them; a publication date is never treated as commencement."));
-      for (const v of d.provision_versions.slice(0, 80)) add(s, h("div.cand", h("div.cand-head", candidateChip(v.label), h("strong", `${v.provision}`), h("span.mono.muted", v.version_id)),
+      for (const v of d.provision_versions.slice(0, 80)) add(s, h("div.cand", h("div.cand-head", candidateChip(v.label), h("strong", { title: v.version_id }, `${v.provision}`)),
         h("div.cand-body", h("div", v.change_summary || ""), h("div", `Effective from: ${v.effective_from.status?.replaceAll("_", " ") || "not recorded"}${v.effective_from.reported_date ? ` (reported ${v.effective_from.reported_date})` : ""} · currency: ${v.currency || "not recorded"}`),
           v.evidence.filter((e) => e.page).map((e) => h("div", h("a", { href: "#", onclick: (ev) => { ev.preventDefault(); openDocument({ docId: e.doc_id, page: e.page }); } }, `Evidence: ${e.role.replaceAll("_", " ")} p.${e.page}`))))));
       add(body, s);

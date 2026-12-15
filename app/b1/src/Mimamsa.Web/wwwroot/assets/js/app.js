@@ -114,7 +114,7 @@ function renderShell() {
     add(um, btn, panel);
   }
   const ft = clear($("#footer"));
-  if (rel) add(ft, h("span", `Release ${rel.release_id}`), h("span", `created ${fmtDate(rel.created_at)}`), h("span", `HF ${rel.hf_revision_short}`),
+  if (rel) add(ft, h("span", `Release ${rel.release_id}`), h("span", `created ${fmtDate(rel.created_at)}`), h("span", `corpus ${rel.hf_revision_short}`),
     h("span", `generation ${rel.generation}`), h("span.conn" + (apiState.online ? "" : ".lost"), apiState.online ? "connected" : "connection lost"),
     h("span", S.capabilities?.research_agent === true
       ? `Lexical search · local AI assistant (selects passages; ${S.capabilities?.research_agent_synthesis === true ? "labelled AI reading on" : "writes no answer text"})`

@@ -21,6 +21,13 @@ public class R1EvaluationFixTests
     public sealed record Proto { public string DocId { get; init; } = ""; public string DocType { get; init; } = ""; public string? IssuingAuthority { get; init; } }
 
     [Fact]
+    public void UntitledPlaceholderIsReplacedByTheNumber()
+    {
+        Assert.Equal("CA 4949/2013 (title not recorded)", DocumentRecord.CleanTitle("(untitled; see curation_note)", "CA 4949/2013"));
+        Assert.Equal("Untitled document", DocumentRecord.CleanTitle("(untitled; see curation_note)", null));
+    }
+
+    [Fact]
     public void TribunalOrdersAreNotStatutes()
     {
         Assert.False(D(new() { DocId = "aft-guw-52", DocType = "order", IssuingAuthority = "AFT Regional Bench Guwahati" }).IsStatute);

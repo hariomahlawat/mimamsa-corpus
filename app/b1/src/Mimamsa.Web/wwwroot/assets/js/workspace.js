@@ -51,7 +51,10 @@ export async function commanderPage(main, nav, id) {
           h("a.ws-graph", { href: `/g?doc=${encodeURIComponent(it.doc_id)}&section=${encodeURIComponent(it.number)}`,
             title: "Open this provision's relationships and research assessment in the shared legal knowledge graph",
             onclick: go(nav, `/g?doc=${encodeURIComponent(it.doc_id)}&section=${encodeURIComponent(it.number)}`) }, "Relationships in the graph")),
-        it.excerpt ? h("blockquote.ws-excerpt", it.excerpt) : it.excerpt_notice ? h("p.muted.ws-na", it.excerpt_notice) : null)
+        it.excerpt ? h("blockquote.ws-excerpt", it.excerpt)
+          : it.discovery_excerpt ? h("div", h("p.muted.small", chip("warning", "Discovery only"), " Exact text from a copy whose completeness is not established: not a quotation. Check the original page."),
+              h("blockquote.ws-excerpt.discovery", it.discovery_excerpt))
+          : it.excerpt_notice ? h("p.muted.ws-na", it.excerpt_notice) : null)
     : h("li.ws-prov.unavailable", { "data-provision": `${it.kind} ${it.number}` }, h("span.num", `${it.kind} ${it.number}`), h("span.muted", " not available in this library"));
   add(page,
     h("header.ws-head", h("h1", d.title), label, h("p", d.purpose), h("p.muted", d.disclaimer)), nav2,
@@ -141,7 +144,9 @@ async function studioHome(page, nav) {
       h("p.muted", "Private working documents and research notes. They are never added to the library, search or graph, and no one else can open them. " +
         "Review states are your own workflow labels, not legal approval. " + tpls.note)),
     h("section.ws-sect", { "data-sect": "new" }, h("h2", "New document"),
-      h("form.ws-inline", { onsubmit: async (e) => { e.preventDefault();
+      h("form.ws-inline", { novalidate: true, onsubmit: async (e) => { e.preventDefault();
+        // PE-34: say why nothing was created
+        if (!title.value.trim()) { toast("Enter a title for the new document."); title.focus(); return; }
         try { const d = await api("/api/studio/documents", { method: "POST", body: { title: title.value, template: tpl.value } }); nav.go(`/studio/${d.id}`); }
         catch (err) { toast(err.body?.error || err.message); } } }, title, tpl, h("button.btn.btn-primary", { type: "submit" }, "Create"))),
     docsSect,
@@ -156,7 +161,7 @@ async function studioHome(page, nav) {
     add(docsSect, h("h2", `Your documents (${docs.documents.length})`),
       docs.documents.length ? h("table.data#studio-docs", h("thead", h("tr", ["Title", "State", "Version", "Updated", "Size"].map((x) => h("th", { scope: "col" }, x)))),
         h("tbody", docs.documents.map((x) => h("tr", { "data-doc": x.id }, h("td", h("a", { href: `/studio/${x.id}`, onclick: go(nav, `/studio/${x.id}`) }, x.title)),
-          h("td", STATE[x.state] || x.state), h("td", `v${x.version}`), h("td", fmtDate(x.updated_at)), h("td", `${(x.bytes / 1000).toFixed(1)} kB`)))))
+          h("td", STATE[x.state] || x.state), h("td", `v${x.version}`), h("td", fmtDate(x.updated_at ?? x.updatedAt)), h("td", `${(x.bytes / 1000).toFixed(1)} kB`)))))
         : h("p.muted", "No documents yet."));
   }
   function drawNotes(notes) {
@@ -257,7 +262,7 @@ async function studioEditor(page, nav, id, version, preloaded = null) {
     h("section.ws-sect", { "data-sect": "versions" }, h("h2", "Version history"),
       h("ul.ws-list#studio-versions", vers.versions.map((v) => h("li", { "data-version": v.version },
         h("a", { href: "#", onclick: (e) => { e.preventDefault(); studioEditor(page, nav, id, v.version); } }, `Version ${v.version}`),
-        ` · ${STATE[v.state] || v.state} · ${fmtDate(v.created_at)} · ${(v.bytes / 1000).toFixed(1)} kB`, v.version === d.version ? " (shown)" : null)))));
+        ` · ${STATE[v.state] || v.state} · ${fmtDate(v.created_at ?? v.createdAt)} · ${(v.bytes / 1000).toFixed(1)} kB`, v.version === d.version ? " (shown)" : null)))));
   draw();
   // On a withdrawal or reinstatement: without unsaved edits, reload the document; with unsaved edits, refresh only the
   // library blocks in place (the server re-renders them from the current eligible copy), keeping the author's text.

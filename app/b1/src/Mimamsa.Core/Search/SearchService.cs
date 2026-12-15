@@ -170,6 +170,38 @@ public sealed class SearchService
         return new HashSet<int>();
     }
 
+    /// R1 PE-14: instruments a question names that this library does not hold ("Coast Guard Act", "Army Order 12 of 2019").
+    /// Capitalised phrase before Act/Rules/Regulations/Code (with an optional year), or an Army/Navy/Air Force Order or
+    /// Instruction by number. Reported only when no held, visible statute resolves for the phrase; absence in the library
+    /// is not evidence that the instrument does not exist.
+    public List<string> NotHeldInstruments(string question)
+    {
+        var outp = new List<string>();
+        if (string.IsNullOrWhiteSpace(question)) return outp;
+        Func<int, bool> hidden = d => _docHidden(_ix.Docs[d].DocId);
+        foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(question,
+                     @"\b((?:[A-Z][A-Za-z()&'-]*\s+){1,5})(Act|Rules|Regulations|Code)\b(?:,?\s+(\d{4}))?"))
+        {
+            var words = m.Groups[1].Value.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                .SkipWhile(x => x is "The" or "Under" or "What" or "Is" or "Does" or "Can" or "In" or "Of" or "A" or "An").ToList();
+            if (words.Count == 0) continue;
+            words.Add(m.Groups[2].Value);
+            if (m.Groups[3].Success) words.Add(m.Groups[3].Value);
+            var sc = _ix.Resolver.ResolveInstrument(words, hidden);
+            if (sc.Kind == Mimamsa.Core.Legal.ScopeKind.NotHeld) outp.Add(string.Join(' ', words));
+        }
+        foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(question,
+                     @"\b(Army|Navy|Air Force|Special Army)\s+(Order|Instruction)s?\s+(?:No\.?\s*)?(\d+)\s+of\s+(\d{4})\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+        {
+            var phrase = m.Value.Trim();
+            var key = m.Groups[3].Value + " of " + m.Groups[4].Value;
+            bool held = _ix.Docs.Any(d => !_docHidden(d.DocId) && ((d.Title ?? "").Contains(phrase, StringComparison.OrdinalIgnoreCase)
+                || ((d.Title ?? "").Contains(m.Groups[1].Value + " " + m.Groups[2].Value, StringComparison.OrdinalIgnoreCase) && (d.Number ?? d.Title ?? "").Contains(key))));
+            if (!held) outp.Add(phrase);
+        }
+        return outp.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+    }
+
     static bool InstrumentKindWord(string w) =>
         w.Trim(',', '.', ';', ':', '(', ')').ToLowerInvariant() is "act" or "acts" or "rule" or "rules" or "regulation" or "regulations" or "order" or "orders" or "manual" or "code";
 
@@ -209,7 +241,7 @@ public sealed class SearchService
             return hidMemo[d] == 1;
         }
         ctx.Hidden = HiddenDoc;
-        var notes = new List<string> { "Lexical search (BM25 word and phrase matching). Semantic search is not part of B1." };
+        var notes = new List<string> { "Word and phrase search (BM25). Meaning-based search is not included in this release." };
         // C16 WP05: hits are held as entries (passage, score, explicit hit or -1) until a hit is read. Explicit hits are
         // the pinned, mention, case-name, title, heading-first, fused and reranked ones, created as before; a ranked
         // lexical hit (-1) is created on read as new Hit(p, "lexical", score, Reasons(p, ctx)), as it was eagerly.
