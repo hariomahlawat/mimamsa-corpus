@@ -26,11 +26,13 @@ It is the branch proposed for merging into `main` once Codex accepts RC-3 and th
 | [R1_DEFECT_REGISTER.md](../ops/r1/R1_DEFECT_REGISTER.md) | Every defect and evaluation finding, with its disposition and evidence |
 | [R1_1_IMPROVEMENT_REGISTER.md](../ops/r1/R1_1_IMPROVEMENT_REGISTER.md) | Prioritised improvements queued for R1.1 |
 | [R1_CANDIDATE_BUILD_PLAN.md](../ops/r1/R1_CANDIDATE_BUILD_PLAN.md) | How the candidate was assembled |
+| [R1_RELEASE_MEDIA_ACCEPTANCE.md](../ops/r1/R1_RELEASE_MEDIA_ACCEPTANCE.md) | Codex condition 1: package inventory, third-party notices and host prerequisites (companion files beside the unchanged package) |
 
 ## Outstanding before operational use
 
 - **DQ-1:** an isolated Windows service-installation rehearsal. It needs a separate host and must not run on a
   development machine.
+- **Host prerequisites, checked in DQ-1:** the .NET and ASP.NET Core x64 runtimes, and the **Microsoft Visual C++ v14 x64 Redistributable** that ONNX Runtime needs. Neither is shipped; see `MEDIA_INVENTORY.json` `host_prerequisites`.
 - **FG-REAL-RESTORE-TEST:** a restore on the offline host.
 - **Production signing:** on HOLD.
 - **V3A-16:** one generation change per service start.
