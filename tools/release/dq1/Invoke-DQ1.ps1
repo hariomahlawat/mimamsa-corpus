@@ -54,6 +54,7 @@ if ($gw.Count -gt 0) { throw "refused: this host has a default route ($($gw.Coun
 if (-not (Test-Path $setup)) { throw "not a bundle folder: $Bundle" }
 if ((Test-Path $Evidence) -and @(Get-ChildItem -Force $Evidence).Count -gt 0) { throw "the evidence folder must be empty: $Evidence" }
 New-Item -ItemType Directory -Force $Evidence | Out-Null
+$Evidence = (Resolve-Path -LiteralPath $Evidence).ProviderPath.TrimEnd('\')   # absolute: SHA256SUMS names are relative to it
 Start-Transcript -Path (Join-Path $Evidence 'transcript.txt') | Out-Null
 
 function Record([string]$id, [string]$name, [string]$state, [string]$detail = '') {
