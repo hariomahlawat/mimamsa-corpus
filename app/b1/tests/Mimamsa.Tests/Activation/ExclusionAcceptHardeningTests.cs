@@ -35,8 +35,9 @@ public class ExclusionAcceptHardeningTests
         return (code, JsonNode.Parse(sw.ToString().Trim().Split('\n')[^1])!.AsObject());
     }
 
-    static string Fingerprint(FixtureSite site) => string.Join("|", Directory.EnumerateFiles(site.Root, "*", SearchOption.AllDirectories)
-        .Where(f => !Path.GetRelativePath(site.Root, f).StartsWith("media", StringComparison.Ordinal))
+    // The exclusion store, its latch and high-water mark, and the trust list: everything the command may write or relies on.
+    static string Fingerprint(FixtureSite site) => string.Join("|", Directory.EnumerateFiles(site.Layout.ExclusionsDir, "*", SearchOption.AllDirectories)
+        .Concat(new[] { Path.Combine(site.Root, "EXCLUSION_LATCH"), site.Layout.HighWaterPath, site.Layout.TrustListPath }.Where(File.Exists))
         .Order(StringComparer.Ordinal).Select(f => Path.GetRelativePath(site.Root, f) + ":" + CanonicalJson.Sha256Hex(File.ReadAllBytes(f))));
 
     static JsonObject Readm(JsonObject extra) { var r = new JsonObject { ["doc_id"] = "doc-x", ["reason"] = "readmit test", ["authority_ref"] = "OWNER-DECISION-0001" }; foreach (var kv in extra) r[kv.Key] = kv.Value?.DeepClone(); return r; }
