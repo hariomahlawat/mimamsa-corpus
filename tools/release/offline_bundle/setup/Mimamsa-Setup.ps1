@@ -486,8 +486,11 @@ function Step-Restore {
             $hint = if ($r.Out.code -eq 'TARGET_NOT_CLEAN') { ' Restore needs a clean installation: uninstall, delete the data folders and database, run -Step Install, then -Step Restore.' } else { '' }
             throw "restore refused: $($r.Out.code) $($r.Out.message).$hint"
         }
-        $retained = @($r.Out.retained_set) + @($r.Out.report.retained_set) | Where-Object { $_ } | Select-Object -Unique
-        $head = (Get-ActivationStatus).knowledge
+        # the restore result names what must be re-imported: on a clean reinstall no generation exists yet and the ACTIVE
+        # pointer stays absent until recovery, so the activation status cannot supply the head
+        $retained = @($r.Out.retained_set) | Where-Object { $_ } | Select-Object -Unique
+        $head = $r.Out.journal_head.knowledge
+        if (-not $head) { throw "the restore result names no journal-head release; nothing was re-imported (the restored data are kept). Result: $($r.Raw)" }
         # media for re-import: this bundle's corpus plus any -CorpusMedia release folders, matched by release id
         $media = @{}
         foreach ($d in @((Corpus-Dir)) + $CorpusMedia) {

@@ -19,6 +19,7 @@ This request asks for Codex's review of the final diff.
 | Diff | `origin/release/r1` (`a5196e84`) ... `9fa71236` (code and shipped docs; later commits change only this request and `docs/release/records/R1-RC3.md`) |
 | Bundle spec | `docs/release/bundles/r1-rc3.json` |
 | Bundle | `Mimamsa-R1-RC3-win-x64-full`, id `90181063ae5c8f15fc142dd025a823728206b154f4889062d0db7fd9c35f545f` (sha256 of its `SHA256SUMS`), 22,781 files, kept in controlled local storage (not uploaded) |
+| Note | That bundle carries the setup at `9fa71236`. Later setup fixes from this review are reassembled into a final bundle once the review is clear, and only `setup/` changes. Each assembly re-verifies every accepted component identity. |
 
 ## Out of scope (accepted RC-3 components; please do not reopen)
 
