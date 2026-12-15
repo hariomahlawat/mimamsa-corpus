@@ -1,10 +1,129 @@
 {
  "record_kind": "kbuild_held_copies_register",
  "format": "mimamsa-kbuild-held-copies/1",
- "owner_decision": "2026-12-10 'Recover, hold the rest': the release originals MuPDF must repair are replaced where a verified complete copy of the same judgment already exists in the corpus, and otherwise held out of this release until recovered. No blanket exemption, no gate change, nothing deleted. | 2026-12-15 'Isolate them': 106 item-reviewed general-law judgments (no military-law content; Fable increment6) are isolated from the Release 1 served corpus (reason HELD_NOT_MILITARY_LAW_ITEM_REVIEWED); nothing deleted.",
+ "owner_decision": "2026-12-10 'Recover, hold the rest': the release originals MuPDF must repair are replaced where a verified complete copy of the same judgment already exists in the corpus, and otherwise held out of this release until recovered. No blanket exemption, no gate change, nothing deleted. | 2026-12-15 'Isolate them': 106 item-reviewed general-law judgments (no military-law content; Fable increment6) are isolated from the Release 1 served corpus (reason HELD_NOT_MILITARY_LAW_ITEM_REVIEWED); nothing deleted. | 2026-12-15 'Isolate the 94 too in mkr2g': 94 further item-reviewed general-law judgments (Fable increment7) isolated on the same terms.",
  "matching": "exact (doc_id, sha256) of the fetched, hash-verified source bytes; a different sha256 of the same doc_id is not held",
- "scope": "the 23 REPAIRED_XREF originals of the mkr2c release census (22 F-2 TRUNCATED_AT_SOURCE + 1 NOT_CHECKED) + 106 item-reviewed general-law judgments (ISOLATION_LIST_GENERAL_LAW_106, 3cc4c36b)",
+ "scope": "the 23 REPAIRED_XREF originals of the mkr2c release census (22 F-2 TRUNCATED_AT_SOURCE + 1 NOT_CHECKED) + 106 item-reviewed general-law judgments (ISOLATION_LIST_GENERAL_LAW_106, 3cc4c36b) + 94 item-reviewed general-law judgments (CANDIDATE_ISOLATION_GENERAL_LAW_94, 5fa0874b)",
  "entries": [
+  {
+   "doc_id": "hc-allahabad-2018-wria-48896-2011-uphc011815782011-1-2018-08-28",
+   "sha256": "95d4cf63e40da5098b439c2da9cbf77f897976c6cd3118bdde953a892c6b0009",
+   "bytes": 54146,
+   "page_count_claimed": 3,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2018/court=9_13/bench=cisdb_16012018/UPHC011815782011_1_2018-08-28.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 1 (confidence high): Railway employee removed for false scheduled caste certificate; tribunal order set aside",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-allahabad-2019-wria-15941-2019-uphc011866442019-1-2019-11-01",
+   "sha256": "c260201e72682e9b637c94b3fe5da2ec3eeaf217c00c652e58115103c3381af0",
+   "bytes": 110464,
+   "page_count_claimed": 12,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2019/court=9_13/bench=cisdb_16012018/UPHC011866442019_1_2019-11-01.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 2 (confidence high): Compassionate appointment claim against a regional rural bank after employee's death",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-allahabad-2019-wria-2719-2019-uphc010336472019-1-2019-03-06",
+   "sha256": "d099f0ba16dc03febe25b653962baa3a12f7e3ad889e51a2b8a2b4117c0bb484",
+   "bytes": 72550,
+   "page_count_claimed": 7,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2019/court=9_13/bench=cisdb_16012018/UPHC010336472019_1_2019-03-06.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 3 (confidence high): Judicial service candidate's application reached state commission late through postal delay",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-allahabad-2019-wria-54270-2017-uphc012052622017-1-2019-11-15",
+   "sha256": "3cf090fb6616d049e6d5a7d4145503c579b1f6cfa9432579dd2273712de18efa",
+   "bytes": 178073,
+   "page_count_claimed": 16,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2019/court=9_13/bench=cisdb_16012018/UPHC012052622017_1_2019-11-15.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 4 (confidence high): IIT Kanpur bus conductor dismissed for false scheduled caste certificate",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-allahabad-2021-wria-574-2021-uphc010047432021-1-2021-09-07",
+   "sha256": "eeb958850eef35b1c096c0045025e406213216bba7b5635871c623ab7f994d44",
+   "bytes": 162345,
+   "page_count_claimed": 15,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2021/court=9_13/bench=cisdb_16012018/UPHC010047432021_1_2021-09-07.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 7 (confidence high): Cancellation of Food Corporation of India watchman recruitment for irregularities upheld",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-allahabad-2022-untitled-uphc020620602022-1-2022-11-11",
+   "sha256": "1f6b8c25e88a31e350fa6d18a85118c12a33596cd0436e7bdea06a867dce041a",
+   "bytes": 34574,
+   "page_count_claimed": 2,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2022/court=9_13/bench=cishclko/UPHC020620602022_1_2022-11-11.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 8 (confidence medium): Railway Protection Force constable seeks disability retirement under civil pension rules; representation to be decided",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-allahabad-2022-wria-17228-2006-uphc011607052006-1-2022-10-19",
+   "sha256": "659d74bf5e5a8f628153cd09e7b50f6469340cf313f13a12ce0fe06e4ea51d08",
+   "bytes": 101328,
+   "page_count_claimed": 5,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2022/court=9_13/bench=cisdb_16012018/UPHC011607052006_1_2022-10-19.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 9 (confidence high): Postal sub-postmaster's recovery order; tribunal disregarded High Court direction, matter restored",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
   {
    "doc_id": "hc-allahabad-2022-wtax-569-2022-uphc010551312022-1-2022-04-25",
    "sha256": "6ccbadc2e073b52185f46e837de4dd734a44925b5f34578ddb8b3e95091c98d1",
@@ -35,6 +154,57 @@
     "Fable item review, claude/v3-fable-corpus-qualification 3cc4c36b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment6/records/ISOLATION_LIST_GENERAL_LAW_106.jsonl (sha256 7a819468…) review_item 2: Constitutional challenge to GST levy on sale of goods and to a state GST assessment order; dismissed.",
     "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment6 INCREMENT6.md)",
     "owner decision 2026-12-15 'Isolate them', confirmed by the owner directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-allahabad-2025-wria-3230-2025-uphc011063812025-1-2025-04-23",
+   "sha256": "2e5ff8c8b040c06dc9995853fd89e6453dcc54ecfcef274ce58f631881a2b03d",
+   "bytes": 78960,
+   "page_count_claimed": 6,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2025/court=9_13/bench=cisdb_16012018/UPHC011063812025_1_2025-04-23.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 14 (confidence high): Compassionate appointment refused to daughter-in-law of deceased postal Gramin Dak Sevak",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2008-w-p-c-3864-2007-dlhc010345692007-1-2008-10-20",
+   "sha256": "9f87105746a095e9e4e9342d5469a1c7ae23f31841eaf365bba9cb24254d22f2",
+   "bytes": 1616321,
+   "page_count_claimed": 30,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2008/court=7_26/bench=dhcdb/DLHC010345692007_1_2008-10-20.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 15 (confidence high): Court fee payable on land acquisition appeal; challenge to Court Fees Act rejected",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2009-w-p-c-8123-2008-dlhc011682122008-1-2009-07-01",
+   "sha256": "6f90ca726f705e86c396f7b0f0a28ec342b875563b6a5b73283c835365272933",
+   "bytes": 333478,
+   "page_count_claimed": 27,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2009/court=7_26/bench=dhcdb/DLHC011682122008_1_2009-07-01.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 16 (confidence high): Insecticides Act registration dispute between pesticide companies over data reliance",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
    ],
    "complete_copy": null,
    "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
@@ -121,6 +291,57 @@
     "Fable item review, claude/v3-fable-corpus-qualification 3cc4c36b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment6/records/ISOLATION_LIST_GENERAL_LAW_106.jsonl (sha256 7a819468…) review_item 6: Tobacco wholesalers' challenge to the ban on tobacco sales near educational institutions; dismissed.",
     "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment6 INCREMENT6.md)",
     "owner decision 2026-12-15 'Isolate them', confirmed by the owner directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2012-w-p-c-7724-2012-dlhc011699812012-1-2012-12-12",
+   "sha256": "cf9db011c64e8e8d1930ae974ed49ed2e3192e8249a2f160ac6a5d452718ee59",
+   "bytes": 97546,
+   "page_count_claimed": 5,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2012/court=7_26/bench=dhcdb/DLHC011699812012_1_2012-12-12.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 19 (confidence high): Constitutional challenge to cheque dishonour provisions of Negotiable Instruments Act rejected",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2014-w-p-c-4918-2014-dlhc011225472014-1-2014-08-08",
+   "sha256": "6fd6ad79573e5401b586476f6f5b5440199b76bc13b711d3973942573c7fa248",
+   "bytes": 120835,
+   "page_count_claimed": 18,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2014/court=7_26/bench=dhcdb/DLHC011225472014_1_2014-08-08.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 20 (confidence high): Railways cannot adjust unassessed quarter rent and damages against retired employee's gratuity",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2015-w-p-c-6827-2015-dlhc013290332015-1-2015-07-20",
+   "sha256": "5803568bf7987a06e1d4ae5cc5d4f4e75cfcb9fdec68bdf599162d86e3cb3f21",
+   "bytes": 119439,
+   "page_count_claimed": 5,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2015/court=7_26/bench=dhcdb/DLHC013290332015_1_2015-07-20.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 21 (confidence high): Second compassionate appointment refused where both parents were railway employees",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
    ],
    "complete_copy": null,
    "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
@@ -398,6 +619,23 @@
    "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
   },
   {
+   "doc_id": "hc-delhi-2016-w-p-c-7882-2015-dlhc013283992015-1-2016-02-08",
+   "sha256": "efed60a22dec993dce8ace2a056135bc0382efce0a77417b8a09c68133904af2",
+   "bytes": 72174,
+   "page_count_claimed": 4,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2016/court=7_26/bench=dhcdb/DLHC013283992015_1_2016-02-08.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 24 (confidence high): Railway recruitment candidate rejected for naming wrong zonal railway on form; rejection held arbitrary",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
    "doc_id": "hc-delhi-2016-w-p-c-8196-2013-dlhc011941022013-1-2016-05-03",
    "sha256": "5383a2a9c85b67966e00b4c5eed58b793e379587cacc819a4c67dca7a096bfb5",
    "bytes": 466255,
@@ -427,6 +665,23 @@
     "Fable item review, claude/v3-fable-corpus-qualification 3cc4c36b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment6/records/ISOLATION_LIST_GENERAL_LAW_106.jsonl (sha256 7a819468…) review_item 24: Customs Act: whether DRI officers are proper officers to issue duty show-cause notices. Identical text across items 007 to 024.",
     "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment6 INCREMENT6.md)",
     "owner decision 2026-12-15 'Isolate them', confirmed by the owner directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2017-lpa-724-2017-dlhc014253352017-1-2017-11-14",
+   "sha256": "536cdba59dd823b6ec7e37039e7cfb53bc6e10fa3f2dbff2035736a6d5fff61e",
+   "bytes": 35266,
+   "page_count_claimed": 4,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2017/court=7_26/bench=dhcdb/DLHC014253352017_1_2017-11-14.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 25 (confidence high): Central Council of Indian Medicine meeting procedure; agenda papers must be circulated in advance",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
    ],
    "complete_copy": null,
    "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
@@ -551,6 +806,23 @@
    "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
   },
   {
+   "doc_id": "hc-delhi-2019-w-p-c-109-2019-dlhc010066682019-1-2019-05-03",
+   "sha256": "f5d9df6f41fa346aa1b61f121fbbaff689fd9e0a7baf79a381e4702ac2d8a4dc",
+   "bytes": 455368,
+   "page_count_claimed": 62,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2019/court=7_26/bench=dhcdb/DLHC010066682019_1_2019-05-03.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 28 (confidence high): Civil services cadre allocation for IAS and IPS candidates who left zone preferences blank",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
    "doc_id": "hc-delhi-2019-w-p-c-3198-2018-dlhc010976772018-1-2019-05-23",
    "sha256": "a3e2d6cfd1da5994dd4b8762d475602956bdbe640a9e840b1a1564a9146681ee",
    "bytes": 141063,
@@ -563,6 +835,57 @@
     "Fable item review, claude/v3-fable-corpus-qualification 3cc4c36b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment6/records/ISOLATION_LIST_GENERAL_LAW_106.jsonl (sha256 7a819468…) review_item 32: Pharmaceutical exporter denied extension of export obligation period under an advance authorisation; petition dismissed",
     "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment6 INCREMENT6.md)",
     "owner decision 2026-12-15 'Isolate them', confirmed by the owner directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2019-w-p-c-3763-2018-dlhc010973282018-1-2019-02-26",
+   "sha256": "5c1506fd7026adb93027aff365b66f03cdfab0e11df922791c6b9b378994424d",
+   "bytes": 53706,
+   "page_count_claimed": 3,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2019/court=7_26/bench=dhcdb/DLHC010973282018_1_2019-02-26.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 29 (confidence high): Refund of terminal excise duty under Foreign Trade Policy for supplies to export unit",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2019-w-p-c-4952-2019-dlhc010219782019-1-2019-05-15",
+   "sha256": "97d5df30a8f24ebcd0f8d136d72192d74955b161db6c344566c7ea4e67ad2b5b",
+   "bytes": 95552,
+   "page_count_claimed": 5,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2019/court=7_26/bench=dhcdb/DLHC010219782019_1_2019-05-15.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 31 (confidence high): Delhi plot holders in unauthorised colony seek lapse of land acquisition; refused",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2019-w-p-c-4956-2019-dlhc010219792019-1-2019-05-15",
+   "sha256": "879e553f33d2a1e1d40ba1c84264f512b219aeace74a3f7c5ca18ab676408c01",
+   "bytes": 100084,
+   "page_count_claimed": 5,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2019/court=7_26/bench=dhcdb/DLHC010219792019_1_2019-05-15.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 32 (confidence high): Delhi plot holder in unauthorised colony seeks lapse of land acquisition; refused",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
    ],
    "complete_copy": null,
    "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
@@ -585,6 +908,40 @@
    "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
   },
   {
+   "doc_id": "hc-delhi-2019-w-p-c-869-2019-dlhc010086902019-1-2019-05-03",
+   "sha256": "1259100eff1b2dbb02f67a5e7a305262e9323119ba80a4fb006b354cab69d122",
+   "bytes": 455368,
+   "page_count_claimed": 62,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2019/court=7_26/bench=dhcdb/DLHC010086902019_1_2019-05-03.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 28 (confidence high): Civil services cadre allocation for IAS and IPS candidates who left zone preferences blank",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2019-w-p-c-9406-2017-dlhc014423352017-1-2019-07-25",
+   "sha256": "d4186b311ed7fe688495bb1f99ec06fdbdffd4de5b658bddb301128b999ce150",
+   "bytes": 111310,
+   "page_count_claimed": 7,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2019/court=7_26/bench=dhcdb/DLHC014423352017_1_2019-07-25.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 34 (confidence high): Delhi landowner in unauthorised colony challenges land acquisition; dismissed",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
    "doc_id": "hc-delhi-2020-w-p-c-10512-2019-dlhc010023482019-1-2020-03-12",
    "sha256": "4b4bca9cc5d68f36ddc3923fb6843776997c46e67994362593b7875e5ee60adf",
    "bytes": 188353,
@@ -597,6 +954,74 @@
     "Fable item review, claude/v3-fable-corpus-qualification 3cc4c36b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment6/records/ISOLATION_LIST_GENERAL_LAW_106.jsonl (sha256 7a819468…) review_item 34: Terminal excise duty refund for equipment supplied as sub-contractor to power projects under Foreign Trade Policy",
     "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment6 INCREMENT6.md)",
     "owner decision 2026-12-15 'Isolate them', confirmed by the owner directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2020-w-p-c-1195-2020-dlhc010104902020-1-2020-09-11",
+   "sha256": "32225ff191606a05dd11675967e691ed51cac7fe43a4367bd2601802c2eed178",
+   "bytes": 3573163,
+   "page_count_claimed": 81,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2020/court=7_26/bench=dhcdb/DLHC010104902020_1_2020-09-11.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 35 (confidence high): Civil Services Examination 2019 candidates in the economically weaker sections category; certificate cut-off date dispute",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2020-w-p-c-1365-2020-dlhc010112262020-1-2020-09-11",
+   "sha256": "c8256d19a4bc98735dc0823a3ef80a1e31f88fffa8c36fe21be7c0b058247970",
+   "bytes": 3573163,
+   "page_count_claimed": 81,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2020/court=7_26/bench=dhcdb/DLHC010112262020_1_2020-09-11.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 35 (confidence high): Civil Services Examination 2019 candidates in the economically weaker sections category; certificate cut-off date dispute",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2020-w-p-c-4623-2020-dlhc010206672020-1-2020-09-11",
+   "sha256": "3f44fb521af45ccda5147f2a72cb2b0eaab1df87767e9f1221588691eb7aae96",
+   "bytes": 3573163,
+   "page_count_claimed": 81,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2020/court=7_26/bench=dhcdb/DLHC010206672020_1_2020-09-11.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 35 (confidence high): Civil Services Examination 2019 candidates in the economically weaker sections category; certificate cut-off date dispute",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2020-w-p-c-701-2020-dlhc010091322020-1-2020-09-11",
+   "sha256": "749eb1d0dc8b9dada4a0a86422956d8f7209723025214ab4d2a212e1e5584165",
+   "bytes": 3573163,
+   "page_count_claimed": 81,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2020/court=7_26/bench=dhcdb/DLHC010091322020_1_2020-09-11.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 35 (confidence high): Civil Services Examination 2019 candidates in the economically weaker sections category; certificate cut-off date dispute",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
    ],
    "complete_copy": null,
    "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
@@ -772,6 +1197,23 @@
    "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
   },
   {
+   "doc_id": "hc-delhi-2022-w-p-c-284-2015-dlhc010043422015-1-2022-05-11",
+   "sha256": "b64df349c9f5158baca80734718844d35b7b98bc8d3741ee9b98b0808ce1c984",
+   "bytes": 2811536,
+   "page_count_claimed": 393,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2022/court=7_26/bench=dhcdb/DLHC010043422015_1_2022-05-11.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 38 (confidence high): Constitutional challenge to the marital rape exception in the Penal Code; split verdict",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
    "doc_id": "hc-delhi-2022-w-p-c-3271-2022-dlhc010080772022-1-2022-04-01",
    "sha256": "d1d02bf11d7f18008a23417555c12567e4f3367d8278852981b0017be21edd35",
    "bytes": 445025,
@@ -784,6 +1226,40 @@
     "Fable item review, claude/v3-fable-corpus-qualification 3cc4c36b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment6/records/ISOLATION_LIST_GENERAL_LAW_106.jsonl (sha256 7a819468…) review_item 45: Private medical college's challenge to National Medical Commission refusal of postgraduate seats; allowed",
     "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment6 INCREMENT6.md)",
     "owner decision 2026-12-15 'Isolate them', confirmed by the owner directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2022-w-p-c-5858-2017-dlhc013083062017-1-2022-05-11",
+   "sha256": "b64df349c9f5158baca80734718844d35b7b98bc8d3741ee9b98b0808ce1c984",
+   "bytes": 2811536,
+   "page_count_claimed": 393,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2022/court=7_26/bench=dhcdb/DLHC013083062017_1_2022-05-11.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 38 (confidence high): Constitutional challenge to the marital rape exception in the Penal Code; split verdict",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2022-w-p-c-6024-2017-dlhc013212662017-1-2022-05-11",
+   "sha256": "b64df349c9f5158baca80734718844d35b7b98bc8d3741ee9b98b0808ce1c984",
+   "bytes": 2811536,
+   "page_count_claimed": 393,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2022/court=7_26/bench=dhcdb/DLHC013212662017_1_2022-05-11.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 38 (confidence high): Constitutional challenge to the marital rape exception in the Penal Code; split verdict",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
    ],
    "complete_copy": null,
    "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
@@ -908,6 +1384,23 @@
    "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
   },
   {
+   "doc_id": "hc-delhi-2024-w-p-c-2116-2022-dlhc010055982022-1-2024-04-22",
+   "sha256": "53d362dacfe2d84c3ee6c5c5e07c3e48b095488bee9f3818ec83d1d16de6ce7f",
+   "bytes": 559112,
+   "page_count_claimed": 61,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2024/court=7_26/bench=dhcdb/DLHC010055982022_1_2024-04-22.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 47 (confidence high): Premature retirement of two Central Warehousing Corporation managers under staff regulations; orders set aside for reconsideration",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
    "doc_id": "hc-delhi-2024-w-p-c-6548-2024-dlhc010262582024-1-2024-12-10",
    "sha256": "b5cef1571163212e03731e459800d3aa50479ff05ae12eda3d2bb9ec36a0cd0b",
    "bytes": 1065638,
@@ -920,6 +1413,40 @@
     "Fable item review, claude/v3-fable-corpus-qualification 3cc4c36b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment6/records/ISOLATION_LIST_GENERAL_LAW_106.jsonl (sha256 7a819468…) review_item 53: Delayed adjudication of customs and tax show cause notices; identical text to items 050, 051, 052",
     "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment6 INCREMENT6.md)",
     "owner decision 2026-12-15 'Isolate them', confirmed by the owner directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2024-w-p-c-8148-2010-dlhc011754222010-1-2024-10-29",
+   "sha256": "f2a4c0d56a5bc3bc66adb6b744ccc1e7f0f6c8a3ce999ea53b8678f9958f71f0",
+   "bytes": 243429,
+   "page_count_claimed": 43,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2024/court=7_26/bench=dhcdb/DLHC011754222010_1_2024-10-29.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 48 (confidence high): Company challenges ex post facto foreign investment approval granted to a competitor by the investment board",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-delhi-2024-w-p-c-8826-2020-dlhc010302842020-1-2024-07-05",
+   "sha256": "badb628a2c6d138556ce088197674b99a86300e1418c7bfff45d5ee700488be3",
+   "bytes": 251821,
+   "page_count_claimed": 40,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2024/court=7_26/bench=dhcdb/DLHC010302842020_1_2024-07-05.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 49 (confidence high): Commercial airline pilot challenges three-year licence suspension after failing a pre-flight breath alcohol test",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
    ],
    "complete_copy": null,
    "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
@@ -2068,6 +2595,23 @@
    "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
   },
   {
+   "doc_id": "hc-delhi-2026-w-p-c-8336-2025-dlhc010371652025-1-2026-05-08",
+   "sha256": "2e5c5c18507ab4d276082351c09e5cbd724c5a4d3621463414b5ab9434617d67",
+   "bytes": 195995,
+   "page_count_claimed": 19,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=7_26/bench=dhcdb/DLHC010371652025_1_2026-05-08.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 60 (confidence high): Exporter disputes export obligation fulfilment under an advance authorisation in the foreign trade policy",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
    "doc_id": "hc-delhi-2026-w-p-c-8859-2025-dlhc010392102025-1-2026-04-17",
    "sha256": "977af057f503a73abed0a9b6cf732d7e7895291e6ccc67c53f149496c0521cb9",
    "bytes": 459545,
@@ -2102,6 +2646,159 @@
    "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
   },
   {
+   "doc_id": "hc-ph-2009-cr-4982-2008-phhc010069812008-1-2009-01-27",
+   "sha256": "429b41ee05041922a6ecf046762f8300e64c24276b9104e193f16be77755eefc",
+   "bytes": 64474,
+   "page_count_claimed": 4,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2009/court=3_22/bench=phhc/PHHC010069812008_1_2009-01-27.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 67 (confidence high): Interim maintenance for a widowed daughter-in-law under Hindu maintenance law pending pauper suit application",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-ph-2009-lpa-645-2009-phhc010859562009-1-2009-07-24",
+   "sha256": "4e8bcb648d92e809a865d9117330d9c0d5c2d787d4df626cfa9dbe31d5d15ef1",
+   "bytes": 85322,
+   "page_count_claimed": 6,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2009/court=3_22/bench=phhc/PHHC010859562009_1_2009-07-24.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 70 (confidence high): Auction purchasers dispute extra penalty for surrendering a Chandigarh plot under sale-of-sites rules",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-ph-2010-cr-965-2010-phhc010113972010-1-2010-03-17",
+   "sha256": "7d1b997837ebcf1c1f929b9c625344cd59de16f56416c499191c05bc71430c7a",
+   "bytes": 64179,
+   "page_count_claimed": 3,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2010/court=3_22/bench=phhc/PHHC010113972010_1_2010-03-17.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 71 (confidence high): Sugar mill challenges executing court keeping attachment alive after closing execution as partly satisfied",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-ph-2016-cwp-12647-2016-phhc010769902016-1-2016-07-01",
+   "sha256": "3b539947b12ca605ec53fcb1cbcd473218db9059b11ec238b5b97ead17d62596",
+   "bytes": 196778,
+   "page_count_claimed": 23,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2016/court=3_22/bench=phhc/PHHC010769902016_1_2016-07-01.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 75 (confidence high): Importer challenges foreign trade policy notifications restricting duty-free import authorisation benefits for soda ash",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-ph-2016-cwp-17523-2016-phhc010823892016-1-2016-10-03",
+   "sha256": "239bd2430736a6d19e692d47d65c5876ce62cd316c6575834f6203e73f083ea5",
+   "bytes": 67496,
+   "page_count_claimed": 5,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2016/court=3_22/bench=phhc/PHHC010823892016_1_2016-10-03.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 76 (confidence high): Public interest challenge to constitutional reservation provisions and Haryana backward classes law; dismissed",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-ph-2017-cwp-15186-2015-phhc010787372015-1-2017-07-05",
+   "sha256": "089d21b3cf574f670901a40b46db37bd12c5011c7cbed320bd8eccb2768bdd79",
+   "bytes": 313646,
+   "page_count_claimed": 60,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2017/court=3_22/bench=phhc/PHHC010787372015_1_2017-07-05.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 77 (confidence high): Quo warranto against appointment of Chief Parliamentary Secretaries in Haryana; appointments set aside",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-ph-2018-cwp-13366-2018-phhc010836382018-1-2018-08-07",
+   "sha256": "d8c1827d5fb6c9828894bbb1be0a3e34c0d2214542872c56910fab7315076e9a",
+   "bytes": 326024,
+   "page_count_claimed": 51,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2018/court=3_22/bench=phhc/PHHC010836382018_1_2018-08-07.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 78 (confidence high): Medical college challenges debarment from MBBS admissions and bank guarantee encashment by regulator",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-ph-2022-cwp-11552-2019-phhc010559092019-1-2022-05-27",
+   "sha256": "832f96afdd7d1546976229a330ad51aff658cd376d02afb11fc65932412edb48",
+   "bytes": 231786,
+   "page_count_claimed": 13,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2022/court=3_22/bench=phhc/PHHC010559092019_1_2022-05-27.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 79 (confidence high): Farmer claims horticulture board subsidy for rose cultivation project wrongly denied; release directed",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "hc-ph-2024-rsa-383-2021-phhc010547112021-1-2024-04-26",
+   "sha256": "64eae58a2d94083a9760047a5d23088120b03df03d13258b25e8bac1002df04a",
+   "bytes": 104692,
+   "page_count_claimed": 6,
+   "source_url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2024/court=3_22/bench=phhc/PHHC010547112021_1_2024-04-26.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 80 (confidence low): Union's second appeal against decree granting a central employee invalid pension under civil pension rules",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
    "doc_id": "hc-ph-2026-cwp-15791-2024-phhc010883522024-1-2026-09-10",
    "sha256": "7b24f36ba89e9005aecc3c8586d95be368477da4f83b1ecb437194ae3c30a376",
    "bytes": 1039910,
@@ -2114,6 +2811,771 @@
     "Fable item review, claude/v3-fable-corpus-qualification 3cc4c36b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment6/records/ISOLATION_LIST_GENERAL_LAW_106.jsonl (sha256 7a819468…) review_item 90: Income-tax reassessment notices and validity of a validating provision; notices set aside for not being faceless",
     "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment6 INCREMENT6.md)",
     "owner decision 2026-12-15 'Isolate them', confirmed by the owner directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-1957-bhatnagars-and-co-ltd-1957insc21",
+   "sha256": "959a1796542264952040cec195cf6ec9ec6a533c68563fdf5931560919329ba6",
+   "bytes": 628762,
+   "page_count_claimed": 20,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1957/english/1957_1_701_720_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 83 (confidence high): Soda ash importer challenges import control law, licensing policy and customs confiscation of consignments",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-1961-raghubar-dayal-jai-prakash-1961insc260",
+   "sha256": "6ec8ec22d7734bfe6a791a85e1d23e93d0cc4afb82f1f0df166ab2233b264bc2",
+   "bytes": 1119821,
+   "page_count_claimed": 34,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1961/english/1962_3_547_580_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 84 (confidence high): Gur traders challenge constitutional validity of forward contracts regulation law and notification",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-1962-raghubar-dayal-jai-prakash-1961insc260",
+   "sha256": "6ec8ec22d7734bfe6a791a85e1d23e93d0cc4afb82f1f0df166ab2233b264bc2",
+   "bytes": 1119821,
+   "page_count_claimed": 34,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1962/english/1962_3_547_580_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 84 (confidence high): Gur traders challenge constitutional validity of forward contracts regulation law and notification",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-1977-union-of-india-1977insc177",
+   "sha256": "7bb52d0dc43c71240d4c75955b508b73e8b067f1631f632e2604637249191145",
+   "bytes": 3925063,
+   "page_count_claimed": 93,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1977/english/1978_1_423_515_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 85 (confidence high): Whether a High Court judge can be transferred without consent under Article 222",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-1978-union-of-india-1977insc177",
+   "sha256": "7bb52d0dc43c71240d4c75955b508b73e8b067f1631f632e2604637249191145",
+   "bytes": 3925063,
+   "page_count_claimed": 93,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1978/english/1978_1_423_515_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 85 (confidence high): Whether a High Court judge can be transferred without consent under Article 222",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-1980-maharao-sahib-sri-bhim-singhji-1980insc219",
+   "sha256": "7b73bce866bd67167049a3c6b5ff26fdf92f4f2f1022fd19467686c567b03013",
+   "bytes": 2712673,
+   "page_count_claimed": 85,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1980/english/S_1985_1_862_946_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 86 (confidence high): Constitutional validity of urban land ceiling legislation and several of its provisions",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-1980-minerva-mills-ltd-ors-1980insc142",
+   "sha256": "2bc5e56a74eee80611d69c9bc2b3ed33f7a09cd299ff2b6accafe2d6f1f2cfeb",
+   "bytes": 6407600,
+   "page_count_claimed": 137,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1980/english/1981_1_206_342_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 87 (confidence high): Validity of Forty-second Amendment provisions on amending power and primacy of directive principles",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-1980-n-c-shinghal-1980insc47",
+   "sha256": "1421c0ffd4304412213d334b7c7df9808346e902e8cbbed12a12089d57beae53",
+   "bytes": 1042396,
+   "page_count_claimed": 27,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1980/english/1980_3_44_70_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 88 (confidence high): Central Health Service doctor disputes promotion to supertime grade and transfers between posts",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-1981-minerva-mills-ltd-ors-1980insc142",
+   "sha256": "2bc5e56a74eee80611d69c9bc2b3ed33f7a09cd299ff2b6accafe2d6f1f2cfeb",
+   "bytes": 6407600,
+   "page_count_claimed": 137,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1981/english/1981_1_206_342_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 87 (confidence high): Validity of Forty-second Amendment provisions on amending power and primacy of directive principles",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-1981-s-p-gupta-ors-etc-etc-1981insc209",
+   "sha256": "ddf835f63effb126e3dd13c9eecebadd2cfdc1fbbfa500ac33d8fe481437b389",
+   "bytes": 45874645,
+   "page_count_claimed": 1093,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1981/english/1982_2_365_1455_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 89 (confidence high): Judges' transfer and appointment case: judicial independence, standing, privilege over government correspondence",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-1982-s-p-gupta-ors-etc-etc-1981insc209",
+   "sha256": "ddf835f63effb126e3dd13c9eecebadd2cfdc1fbbfa500ac33d8fe481437b389",
+   "bytes": 45874645,
+   "page_count_claimed": 1093,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1982/english/1982_2_365_1455_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 89 (confidence high): Judges' transfer and appointment case: judicial independence, standing, privilege over government correspondence",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-1985-m-s-lohia-machines-limited-and-1985insc14",
+   "sha256": "626c0a31e6087a76ff12d129261b679b9512351b46d85505f657181178adb1c5",
+   "bytes": 3373040,
+   "page_count_claimed": 98,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1985/english/1985_2_686_783_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 90 (confidence high): Income tax relief for new industrial undertakings; validity of capital computation rule and retrospective amendment",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-1985-maharao-sahib-sri-bhim-singhji-1980insc219",
+   "sha256": "7b73bce866bd67167049a3c6b5ff26fdf92f4f2f1022fd19467686c567b03013",
+   "bytes": 2712673,
+   "page_count_claimed": 85,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1985/english/S_1985_1_862_946_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 86 (confidence high): Constitutional validity of urban land ceiling legislation and several of its provisions",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-1986-s-p-sampath-kumar-etc-1986insc259",
+   "sha256": "b1890fb8e107da63accbd20a861c4f7a4a022e1966c502a595a060e1871b7acd",
+   "bytes": 749717,
+   "page_count_claimed": 23,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1986/english/1987_1_435_457_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 91 (confidence high): Constitutional validity of Administrative Tribunals Act excluding High Court jurisdiction in service matters",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-1987-s-p-sampath-kumar-etc-1986insc259",
+   "sha256": "b1890fb8e107da63accbd20a861c4f7a4a022e1966c502a595a060e1871b7acd",
+   "bytes": 749717,
+   "page_count_claimed": 23,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1987/english/1987_1_435_457_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 91 (confidence high): Constitutional validity of Administrative Tribunals Act excluding High Court jurisdiction in service matters",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-1989-aslam-ahmed-zahire-ahmed-shaik-1989insc122",
+   "sha256": "5ccf7aad991edf5f21f04a589a42cf7fa4ee5df6336523028f215eac4f2a238d",
+   "bytes": 211814,
+   "page_count_claimed": 7,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1989/english/1989_2_415_421_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 92 (confidence high): Preventive detention under foreign exchange smuggling law quashed for delay in forwarding detenu's representation",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-1991-union-carbide-corporation-etc-1991insc250",
+   "sha256": "76a1a41c4624e842b3054401d9ff238d03de212b26a1a6b28a066b8c3fa99cea",
+   "bytes": 5806173,
+   "page_count_claimed": 130,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1991/english/S_1991_1_251_380_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 93 (confidence high): Review of the Bhopal gas disaster settlement and related constitutional and tort questions",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-1993-raghunathrao-ganpatrao-etc-etc-1993insc38",
+   "sha256": "c277b8eab69f26fb091cfef358af8174d84eb3fb7e6d725f4d390aaecf9796c8",
+   "bytes": 2496331,
+   "page_count_claimed": 89,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1993/english/1993_1_480_568_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 94 (confidence high): Former rulers challenge constitutional amendment abolishing privy purses; petitions dismissed",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-1994-s-r-bommai-1994insc111",
+   "sha256": "b20b4db0d2e9468f21a256fb790ece7a53610abe5de54cf912f9656f7dd7ef50",
+   "bytes": 11453861,
+   "page_count_claimed": 357,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1994/english/1994_2_644_1000_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 95 (confidence high): Scope and judicial review of President's rule proclamations dismissing State governments under Article 356",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-1995-sarwan-singh-lamba-and-ors-etc-1995insc370",
+   "sha256": "8967fb444f838b5a4707cdd5ecc3b400b4b198dc72494b405fb880d89ee1ba44",
+   "bytes": 570025,
+   "page_count_claimed": 20,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1995/english/S_1995_1_427_446_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 96 (confidence high): Validity of appointments of vice-chairman and members of Madhya Pradesh State Administrative Tribunal",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-1996-mafatlal-industries-ltd-etc-et-1996insc1514",
+   "sha256": "d6ae2d509c6ea28df3d4280198bf9452921842a193ae92ca1e181d955b3f343d",
+   "bytes": 10321130,
+   "page_count_claimed": 278,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1996/english/S_1996_10_585_862_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 97 (confidence high): Refund of excise and customs duty paid under mistake or unconstitutional levy; unjust enrichment",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-1999-j-jayalalitha-etc-etc-1999insc256",
+   "sha256": "1c1d91b14fabb756784338d0877df076ec0ea12db08c8b5e2a89f8487f1070ab",
+   "bytes": 1022286,
+   "page_count_claimed": 24,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=1999/english/1999_3_653_676_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 98 (confidence high): Challenge to special courts and judges appointed to try corruption cases against former Chief Minister",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2004-express-publications-madurai-l-2004insc162",
+   "sha256": "c42967f19988c596a78c0f78b83ef40ff88c98d327f5bc14060ca1065cd75e9c",
+   "bytes": 1024262,
+   "page_count_claimed": 24,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2004/english/2004_2_1098_1121_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 99 (confidence high): Newspaper employers challenge provident fund scheme provision covering all newspaper employees regardless of pay",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2004-mr-pramod-malhotra-and-ors-2004insc137",
+   "sha256": "7b949acda4a368cf5bec388237095fda38b5f46b48c2fd9d848f97cf9eea1dca",
+   "bytes": 688380,
+   "page_count_claimed": 17,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2004/english/2004_2_688_704_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 100 (confidence high): Depositors of failed Sikkim bank seek repayment from Reserve Bank for regulatory lapses; dismissed",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2007-b-ramakichenin-balagandhi-2007insc1158",
+   "sha256": "da6a7a4fbc3fca1d59117be41e5e8ae8e39254df7c3d9204612123daaf782135",
+   "bytes": 304267,
+   "page_count_claimed": 9,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2007/english/2007_12_120_128_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 101 (confidence high): UPSC short-listing of candidates for a Pondicherry agriculture department post",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2008-union-of-india-2008insc196",
+   "sha256": "8aa94557a64e72520077f782016609d040b057be63ede89dcb800a7020bd773d",
+   "bytes": 209936,
+   "page_count_claimed": 5,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2008/english/2008_2_1096_1100_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 102 (confidence high): Removal of a hospital doctor appointed on a false Scheduled Tribe certificate",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2010-dr-k-krishna-murthy-ors-2010insc307",
+   "sha256": "256fcb675dc11dfb7ccae4bf4a3d206e0ba76a4f81738ea6e0f2b5ac2390b56c",
+   "bytes": 1777904,
+   "page_count_claimed": 56,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2010/english/2010_6_972_1027_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 103 (confidence high): Constitutional validity of reservations in panchayats and municipalities",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2010-union-of-india-2010insc305",
+   "sha256": "4ad059aafda5f54ae19b58ce1a296552af933a5fd49521848e75e3a2a977c2d5",
+   "bytes": 3024980,
+   "page_count_claimed": 100,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2010/english/2010_6_857_956_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 104 (confidence high): Constitutional validity of National Company Law Tribunal and its appellate tribunal",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2011-bhawani-prasad-sonkar-2011insc200",
+   "sha256": "0132a979b5449ffc502498bd8a658fbfa0fa2d5f7623ce3e30c97137d72b0f68",
+   "bytes": 474819,
+   "page_count_claimed": 16,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2011/english/2011_4_630_645_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 105 (confidence high): Compassionate appointment for son of a medically decategorised railway guard",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2012-centre-for-public-interest-lit-2012insc68",
+   "sha256": "045090755b11ccd3b477a7eb14b25254b85f5cb35c7f60ba05669e665adf2c33",
+   "bytes": 3326701,
+   "page_count_claimed": 111,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2012/english/2012_3_147_257_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 107 (confidence high): Quashing of 2G telecom licences and spectrum allocation",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2014-abp-pvt-ltd-anr-2014insc82",
+   "sha256": "cd27b24da6e99dbce06bfa691be176f3e9151daf16936160b7fd71716048587d",
+   "bytes": 1976353,
+   "page_count_claimed": 66,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2014/english/2014_2_393_458_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 108 (confidence high): Validity of the working journalists wage law and Majithia Wage Board recommendations",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2014-madras-bar-association-2014insc685",
+   "sha256": "83dd7117f2058cd31f372413585a54c1634355618ea1e356e827f23524b54973",
+   "bytes": 11182314,
+   "page_count_claimed": 354,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2014/english/2014_10_1_354_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 109 (confidence high): Constitutional validity of the National Tax Tribunal Act",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2015-shreya-singhal-2015insc257",
+   "sha256": "f75d497f2e03cb1e8c6d1a6f0501a1bafc7d07b9a59375edd35f3fb99e1a3484",
+   "bytes": 3319270,
+   "page_count_claimed": 112,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2015/english/2015_5_963_1074_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 110 (confidence high): Free speech challenge to section 66A and related Information Technology Act provisions",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2015-supreme-court-advocates-on-rec-2015insc285",
+   "sha256": "09c67ba85addf43380795090eafd7fb86e503b89812ecec0f52d95752ae4d711",
+   "bytes": 32483552,
+   "page_count_claimed": 1056,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2015/english/2015_13_1_1056_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 111 (confidence high): Validity of the constitutional amendment creating the National Judicial Appointments Commission",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2016-union-of-india-ors-2016insc111",
+   "sha256": "93a3c70f7462eb946326076dd64964cb994c89c299d34e7f720e684614642ea5",
+   "bytes": 944694,
+   "page_count_claimed": 32,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2016/english/2016_1_373_404_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 113 (confidence high): Preventive detention under the anti-smuggling law and handling of the detenu's representation",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2017-binoy-viswam-2017insc478",
+   "sha256": "2ba10fb8b22d32fd713aca6a3e59d8f132e595cf900bd400ca9067fb5424b060",
+   "bytes": 4323608,
+   "page_count_claimed": 122,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2017/english/2017_7_1_122_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 114 (confidence high): Validity of mandatory Aadhaar linking with PAN under the Income Tax Act",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2017-independent-thought-2017insc1030",
+   "sha256": "9c6901bd6c5792a46e19e4986ee7e0d0547b9d9791050171368d90d6491666be",
+   "bytes": 2950017,
+   "page_count_claimed": 100,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2017/english/2017_13_821_920_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 115 (confidence high): Whether intercourse with a wife aged fifteen to eighteen is rape",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2017-justice-k-s-puttaswamy-retd-an-2017insc801",
+   "sha256": "447d3350639402c748025dfe665ac56a90139500c21f373c78c34df5f1500e9a",
+   "bytes": 16410426,
+   "page_count_claimed": 433,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2017/english/2017_10_569_999_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 116 (confidence high): Whether privacy is a fundamental right under the Constitution",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2017-kanachur-islamic-education-tru-2017insc824",
+   "sha256": "468aa28e9de212a77fad56bb7c4bb2941b68e50b6e8dc41c71ebe1969771c2a9",
+   "bytes": 703443,
+   "page_count_claimed": 19,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2017/english/2017_11_1042_1060_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 117 (confidence high): Bar on a private medical college admitting MBBS students",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2017-krishna-mohan-medical-college-2017insc845",
+   "sha256": "27e556d78e03d02e14d65c707411e3dd3649bd88f80676d5f5fab82338d5e6ca",
+   "bytes": 677459,
+   "page_count_claimed": 19,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2017/english/2017_8_877_895_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 118 (confidence high): Bar on a private medical college admitting MBBS students and bank guarantee encashment",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2017-rupajan-begum-2017insc1179",
+   "sha256": "81a996f5fc5a3566d2ab3f0c3d959dedee37f3f318c7babb27924ca463b9d72a",
+   "bytes": 286779,
+   "page_count_claimed": 9,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2017/english/2017_12_58_66_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 119 (confidence high): Use of village panchayat residence certificates as link documents for Assam citizenship register",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2017-shayara-bano-2017insc785",
+   "sha256": "a7d9b65eb146a414524d36f9c248cd7bf2dded74b9cb7d21f3bdc6b18c98275a",
+   "bytes": 14407797,
+   "page_count_claimed": 362,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2017/english/2017_9_797_1158_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 120 (confidence high): Constitutional validity of instant triple talaq",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2018-joseph-shine-2018insc898",
+   "sha256": "3130322b6f533e0db960f15b8013a9244f6e8414980fad4d16b8b225d895d1b2",
+   "bytes": 2101062,
+   "page_count_claimed": 186,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2018/english/2018_11_765_950_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 121 (confidence high): Constitutional validity of the adultery offence in the Penal Code",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2018-justice-k-s-puttaswamy-retd-2018insc880",
+   "sha256": "a7adc9ef913589cb0bb48472bea4fc76c2339cd7e3b8a3a2fa8014c7ec300230",
+   "bytes": 12741324,
+   "page_count_claimed": 1076,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2018/english/2018_8_1_1076_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 122 (confidence high): Constitutional validity of the Aadhaar Act and scheme",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2018-kalpana-mehta-and-others-2017insc314",
+   "sha256": "4fc7f93167cb029690c210c4ee222b096979781c283547548d23f83f46115839",
+   "bytes": 4249941,
+   "page_count_claimed": 254,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2018/english/2018_4_1_254_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 123 (confidence high): Whether courts may rely on parliamentary standing committee reports",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
    ],
    "complete_copy": null,
    "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
@@ -2238,6 +3700,57 @@
    "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
   },
   {
+   "doc_id": "sc-2021-m-s-sai-baba-sales-pvt-ltd-2021insc795",
+   "sha256": "d0d29879e54bbd23f5ab5ba300e7a5be7f5886cd67484f6e6012e958e1ca5901",
+   "bytes": 261288,
+   "page_count_claimed": 13,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2021/english/2021_11_284_296_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 124 (confidence high): Environmental clearance for a building project after change in clearance regime",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2021-manish-kumar-2021insc28",
+   "sha256": "c219dc9e50c145f9c3fa21d03a7dca2ded32600aa2da0de6a9df86f55782f650",
+   "bytes": 3226303,
+   "page_count_claimed": 266,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2021/english/2021_14_895_1160_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 125 (confidence high): Validity of 2020 amendments to the Insolvency and Bankruptcy Code",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2021-union-of-india-2021insc340",
+   "sha256": "ab345f7b321bd68501b8db17d502e506195105c9e26a30849191f24347c4d2cb",
+   "bytes": 964564,
+   "page_count_claimed": 101,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2021/english/2021_5_458_558_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 127 (confidence high): Validity of the constitutional amendment on co-operative societies for want of State ratification",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
    "doc_id": "sc-2021-union-of-india-ors-2021insc469",
    "sha256": "16a81463714e03542e4a40d556a57cad24a2da2ba0fe8409704bfacf7f183a00",
    "bytes": 1430820,
@@ -2289,6 +3802,23 @@
    "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
   },
   {
+   "doc_id": "sc-2022-vijay-madanlal-choudhary-ors-2022insc757",
+   "sha256": "9b160103a1ee0092df343ff8de006996c62aec4e9d4f1d4389226d29a596c589",
+   "bytes": 7744105,
+   "page_count_claimed": 345,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2022/english/2022_6_382_726_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 128 (confidence high): Validity and interpretation of Prevention of Money Laundering Act provisions",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
    "doc_id": "sc-2023-anoop-baranwal-2023insc190",
    "sha256": "46155cc20adbc191c3aa47dfedcf7aebd1ca3d6e3c115a8c280174946ea431ed",
    "bytes": 5652501,
@@ -2323,6 +3853,23 @@
    "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
   },
   {
+   "doc_id": "sc-2023-ashwini-kumar-upadhyay-2023insc94",
+   "sha256": "3ac4639805b2407f82c017a762ab170358beb834d14d6a9f4c24a654ddcc2420",
+   "bytes": 181569,
+   "page_count_claimed": 5,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2023/english/2023_5_701_705_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 129 (confidence high): Challenge to candidates contesting elections from two constituencies",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
    "doc_id": "sc-2023-dr-jaya-thakur-2023insc616",
    "sha256": "665683422d9c8e0052b34b3fae7b98bf0797132ec77b02c5bd04efe894e9d2ae",
    "bytes": 760707,
@@ -2352,6 +3899,23 @@
     "Fable item review, claude/v3-fable-corpus-qualification 3cc4c36b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment6/records/ISOLATION_LIST_GENERAL_LAW_106.jsonl (sha256 7a819468…) review_item 105: Challenge to designation of Senior Advocates under the Advocates Act; petition dismissed",
     "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment6 INCREMENT6.md)",
     "owner decision 2026-12-15 'Isolate them', confirmed by the owner directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2023-supriyo-supriya-chakraborty-an-2023insc920",
+   "sha256": "b69d2f6ca5e71571fea1d13e1d2ecebb77d2c2e6c42c184e7462618487753b7e",
+   "bytes": 2278712,
+   "page_count_claimed": 316,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2023/english/2023_16_1209_1524_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 130 (confidence high): Whether same-sex couples have a right to marry or to legal recognition",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
    ],
    "complete_copy": null,
    "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
@@ -2408,6 +3972,23 @@
    "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
   },
   {
+   "doc_id": "sc-2024-kirloskar-ferrous-industries-l-2024insc848",
+   "sha256": "0c576a126f5d58982ee5f6ce3c99e789334b181d8964baee823057393b62984e",
+   "bytes": 300361,
+   "page_count_claimed": 40,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2024/english/2024_12_68_107_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 132 (confidence high): Validity of rules on computing mining royalty from average sale price",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
    "doc_id": "sc-2024-society-for-enlightenment-and-2024insc790",
    "sha256": "e15623181186096bca29c2a7d268950b713870394791ec83e86e6aaad6664a2c",
    "bytes": 622696,
@@ -2420,6 +4001,23 @@
     "Fable item review, claude/v3-fable-corpus-qualification 3cc4c36b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment6/records/ISOLATION_LIST_GENERAL_LAW_106.jsonl (sha256 7a819468…) review_item 109: Public-interest petition on child marriage; guidelines for enforcing the Prohibition of Child Marriage Act",
     "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment6 INCREMENT6.md)",
     "owner decision 2026-12-15 'Isolate them', confirmed by the owner directly to the producer session"
+   ],
+   "complete_copy": null,
+   "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."
+  },
+  {
+   "doc_id": "sc-2024-union-of-india-ors-2024insc754",
+   "sha256": "439111f46d4619d226ca3fc33f0e1e4776b37c86e36c75d13736e1a1653c2901",
+   "bytes": 673813,
+   "page_count_claimed": 76,
+   "source_url": "https://indian-supreme-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2024/english/2024_10_1633_1708_EN.pdf",
+   "completeness_recorded": "NOT_CHECKED",
+   "reason": "HELD_NOT_MILITARY_LAW_ITEM_REVIEWED",
+   "disposition": "ISOLATED_BY_OWNER_DECISION",
+   "evidence": [
+    "Fable item review, claude/v3-fable-corpus-qualification 5fa0874b legal_knowledge/audit_work/V3-FABLE/Q_qualification/2026-12-15/increment7/records/CANDIDATE_ISOLATION_GENERAL_LAW_94.jsonl (sha256 d4403471…) item 133 (confidence high): Validity of income tax reassessment notices after the 2021 regime change",
+    "admitted by the keyword filter only through 'invalidation' (pipeline/judgments.py:37 fault; Fable increment7 INCREMENT7.md)",
+    "owner decision 2026-12-15 'Isolate the 94 too in mkr2g', given directly to the producer session"
    ],
    "complete_copy": null,
    "recovery": "Not a damaged copy: isolated from the Release 1 served corpus by owner decision (NOT_MILITARY_LAW_ITEM_REVIEWED). The original, metadata and provenance stay in the corpus repository; re-admission needs an owner decision reversing the isolation."

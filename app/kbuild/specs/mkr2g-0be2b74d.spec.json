@@ -88,7 +88,7 @@
    },
    {
     "commit": null,
-    "config_sha256": "f12a1bf5576c699534fd52f17b805a3b1076c33cebe48601446fe5379d8199ba",
+    "config_sha256": "21b41146fff1c30d2a4f546668f3fb65e35230e3f8c845f021d3525307d1a697",
     "name": "mimamsa_kbuild.completeness_register",
     "version": "1"
    },
@@ -100,7 +100,7 @@
    },
    {
     "commit": null,
-    "config_sha256": "815f487ee082a0a46475c0a5412bf71d9bacd8d4ddce43206b4096a8df159da6",
+    "config_sha256": "92a936e5f1e38e64c5c544c6215a18e0c19b76538bd323e96805d2036cc53720",
     "name": "mimamsa_kbuild.held_copies",
     "version": "1"
    },
@@ -118,7 +118,7 @@
  "release": {
   "base_mode": "FULL",
   "base_release_id": null,
-  "release_id": "R16-mkr2g-0be2b74d-20261215-f12a1bf5",
+  "release_id": "R16-mkr2g-0be2b74d-20261215-21b41146",
   "release_sequence": 6,
   "signing_mode": "DEVELOPMENT"
  },
