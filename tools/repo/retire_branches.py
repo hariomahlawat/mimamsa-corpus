@@ -40,7 +40,7 @@ def git(*a, check=True):
 def plan_sha256():
     h = hashlib.sha256()
     for p in (BRANCHES, PRS):
-        h.update(open(p, "rb").read())
+        h.update(open(p, "rb").read().replace(b"\r\n", b"\n"))  # line-ending independent (core.autocrlf)
     return h.hexdigest()
 
 

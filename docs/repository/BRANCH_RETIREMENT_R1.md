@@ -3,8 +3,8 @@
 **Status: PREPARED, NOT EXECUTED.** The owner authorises this as **one consolidated operation**. It runs only after
 PR #102 has been merged into `main` with a merge commit. Nothing has been tagged, closed or deleted yet.
 
-**Plan digest:** `a78546b96d333272fefd6a94d42388ab8ae61fdecff8ae76cbd860f1b3a7eddd`. This is the SHA-256 of `inventory/branch_retirement_r1.csv` followed by
-`inventory/pr_closure_r1.csv`. The script will not execute any other list.
+**Plan digest:** `822eb3abfa5022090bdb3bc64fd8c064d821b35119b07acd402af8d21e9d52d0`. This is the SHA-256 of `inventory/branch_retirement_r1.csv` followed by
+`inventory/pr_closure_r1.csv`, with LF line endings. The script will not execute any other list.
 
 ## 1. What is preserved, whatever happens
 
@@ -92,7 +92,7 @@ At run time, each tip must still equal the planned tip **and** be an ancestor of
 
 ```
 python -I tools/repo/retire_branches.py --consolidation-head <#102 head>                 # dry run against the live main
-python -I tools/repo/retire_branches.py --consolidation-head <#102 head> --execute --plan-sha256 a78546b96d333272fefd6a94d42388ab8ae61fdecff8ae76cbd860f1b3a7eddd
+python -I tools/repo/retire_branches.py --consolidation-head <#102 head> --execute --plan-sha256 822eb3abfa5022090bdb3bc64fd8c064d821b35119b07acd402af8d21e9d52d0
 ```
 
 The script runs in this order:

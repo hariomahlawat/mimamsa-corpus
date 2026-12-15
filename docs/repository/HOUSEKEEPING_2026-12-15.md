@@ -270,7 +270,7 @@ scratch or user paths, or protected evaluation content. The current position is 
 ### 10.3 Final pull-request and branch-retirement plan
 
 This is superseded by the exact, executable plan in [`BRANCH_RETIREMENT_R1.md`](BRANCH_RETIREMENT_R1.md), with plan
-digest `a78546b9…`. The plan keeps 12 branches, archives and then deletes 20, deletes 144 that are fully contained,
+digest `822eb3ab…`. The plan keeps 12 branches, archives and then deletes 20, deletes 144 that are fully contained,
 creates `release/r1` and `release/r1.1`, closes 29 pull requests and keeps 5 open. `inventory/retirement_plan.csv`
 is kept as the earlier working version.
 
