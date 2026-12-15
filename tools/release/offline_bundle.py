@@ -318,7 +318,9 @@ def assemble(o):
                     raise Refused(f"could not remove the unchanged {c['name']} copy from staging")
                 for k in [k for k in file_hashes if k.startswith(c["path"] + "/")]:
                     del file_hashes[k]
-                r = {"name": c["name"], "path": None, "identity": r["identity"], "unchanged_from_base": True}
+                # the extra-file pins (e.g. SHA256SUMS.sig) stay in the record: a later update compares against them
+                r = {"name": c["name"], "path": None, "identity": r["identity"], "extra_files": r.get("extra_files", {}),
+                     "unchanged_from_base": True}
             comps.append(r)
         bad = exclusion_scan(stage)
         if bad:

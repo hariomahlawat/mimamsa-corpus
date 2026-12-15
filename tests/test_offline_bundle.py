@@ -202,6 +202,25 @@ def test_exclusion_scan_inspects_archives(inputs, data):
     assert code == 2 and "exclusion scan" in o["refused"], o
 
 
+def test_chained_updates_keep_unchanged_extra_file_pins(inputs):
+    # full bundle, then two updates with identical inputs: the second must still see the corpus (and its .sig pin) as
+    # unchanged, comparing against the first update's record of it
+    tmp, app_id, corp_id = inputs
+    run("assemble", "--spec", spec(tmp, app_id, corp_id), "--out", tmp / "b1", "--root", f"T={tmp}")
+    code, o = run("assemble", "--spec", spec(tmp, app_id, corp_id, kind="update", base=tmp / "b1" / "BUNDLE.json"), "--out", tmp / "u1", "--root", f"T={tmp}")
+    assert code == 0, o
+    u1 = {c["name"]: c for c in json.loads((tmp / "u1" / "BUNDLE.json").read_text())["components"]}
+    assert u1["corpus"]["unchanged_from_base"] and u1["corpus"]["extra_files"]
+    p = tmp / "spec-u2.json"
+    p.write_text(spec(tmp, app_id, corp_id, kind="update", base=tmp / "u1" / "BUNDLE.json").read_text())
+    code, o = run("assemble", "--spec", p, "--out", tmp / "u2", "--root", f"T={tmp}")
+    assert code == 0, o
+    u2 = {c["name"]: c for c in json.loads((tmp / "u2" / "BUNDLE.json").read_text())["components"]}
+    assert u2["corpus"].get("unchanged_from_base") and not (tmp / "u2" / "corpus" / "release").exists()
+    assert {n for n, c in u2.items() if not c.get("unchanged_from_base")} == {n for n, c in u1.items() if not c.get("unchanged_from_base")}
+    assert run("verify", "--bundle", tmp / "u2")[1]["ok"]
+
+
 def test_update_carries_resigned_corpus(inputs):
     # same SHA256SUMS, new signature: the corpus is NOT unchanged and must be carried
     tmp, app_id, corp_id = inputs
