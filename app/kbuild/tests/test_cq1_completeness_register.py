@@ -28,7 +28,7 @@ from test_f2_truncation import _canonical, _replace_original, _sha, _signed_upda
 
 SPECS = REPO / "app" / "kbuild" / "specs"
 REGISTER = REPO / cr.CONFIG[1]
-REGISTER_SHA = "ca1ee9e1eaccbd2a07cc49a05c054088faf91c67976a0f182b352148f7485ee9"
+REGISTER_SHA = "2fb7143b795b39484f20a244f6fa8e38e703ff534196615ff23a25557a03c214"   # CQ-1 entries also qualified by Fable SC-1/SC-2 (68 of 70)
 CLASS = "J_JUDGMENT_PAGE_I_OF_N"
 
 
@@ -291,9 +291,9 @@ def test_committed_register():
     assert hashlib.sha256(data).hexdigest() == REGISTER_SHA
     assert b"\r\n" not in data                                    # hash-pinned bytes: LF on every checkout (-text)
     reg = cr.parse(data)
-    assert len(reg.entries) == 70 and reg.register["method"] == "CQ-1"
+    assert len(reg.entries) == 68 and reg.register["method"] == "CQ-1"
     classes = [e["qualification_class"] for e in reg.entries]
-    assert classes.count("S_COMPILED_ACT_WITH_ARRANGEMENT") == 10 and classes.count("J_JUDGMENT_PAGE_I_OF_N") == 60
+    assert classes.count("S_COMPILED_ACT_WITH_ARRANGEMENT") == 8 and classes.count("J_JUDGMENT_PAGE_I_OF_N") == 60
     plan = json.loads((SPECS / "mkr2e-0be2b74d.fetch.json").read_text(encoding="utf-8"))
     selection = set(plan["canonical"]["doc_ids"])
     assert all(e["doc_id"] in selection for e in reg.entries)    # every entry can be reached by the mkr2e plan

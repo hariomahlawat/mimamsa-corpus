@@ -65,24 +65,6 @@
    "sha256": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5"
   },
   {
-   "bytes": 1646231,
-   "doc_id": "act-crpc-1973-consolidated",
-   "evidence_row_sha256": "86bd14e8fd9a936d315e18f986dbdf2a0d4bfdd692219cf3ef2605d528d82d3f",
-   "f2_class_required": "COMPLETE_TAIL",
-   "page_count": 226,
-   "qualification_class": "S_COMPILED_ACT_WITH_ARRANGEMENT",
-   "sha256": "982059ca1f87197210a112b9120438dc79ae5bcccb80c94a39522586578214a3"
-  },
-  {
-   "bytes": 822186,
-   "doc_id": "act-evidence-1872",
-   "evidence_row_sha256": "83d08db3d71bee28f0ac2ee2c58421919593d7f305a4bcd3d8784e3ff1eb9975",
-   "f2_class_required": "COMPLETE_TAIL",
-   "page_count": 61,
-   "qualification_class": "S_COMPILED_ACT_WITH_ARRANGEMENT",
-   "sha256": "06729a1f84e186ae953798766696a736c344dcbd94da2b0cc2a474e7859378ce"
-  },
-  {
    "bytes": 651714,
    "doc_id": "act-navy-1957",
    "evidence_row_sha256": "e5121047b5a6ccf9ed84d284a97341f1b162b97df785dc64c1b1529b8a19078b",
@@ -636,7 +618,7 @@
  "evidence_file_sha256": "ff666594f85c8e4986514ec407d81c5aaaa1da29bbcfe93dae577d6d8d5cb429",
  "format": "mimamsa-kbuild-completeness-register/1",
  "method": "CQ-1",
- "method_version": "1.0.0",
+ "method_version": "1.0.0-dual68",
  "owner_decision": "2026-12-15 owner directive: progressive completeness qualification; never mark documents COMPLETE indiscriminately",
  "record_kind": "kbuild_completeness_register",
  "source_generation": "R16-mkr2e-0be2b74d-20261210-21a0f1bb"
