@@ -74,6 +74,7 @@ Q16, plus Q08's provisions.
 | 5.1 | **DQ-1:** isolated Windows service-installation rehearsal (virtual service accounts, ACL probe matrix, database probes, firewall, reinstall and uninstall keeping data, filled-volume VHDX preflight) **(owner: host)** | PD-R1-B5-HOST |
 | 5.2 | Restore on the owner's offline host (FG-REAL-RESTORE-TEST); RC-1 passed the fixture-level journey, 133 of 133 | OG-8 |
 | 5.3 | Memory under repeated in-process generation switching (V3A-16); R1 allows one change per service start | V3A-16 |
+| 5.3a | CI evidence for 5.3 (15 Dec 2026). PR #104 at `cf09ddc5`, run 49562280133 (`pull_request`): `V3aActivationLifecycleTests.RepeatedSwitchesInTheRealWebHostReleaseEverySlotAndPlateau` failed. `private_mb_external` first window 321.9 MB, last window 346.8 MB, tolerance 24 MB, slope 2.098 MB per switch. The `push` run 49562272312 of the same commit passed. Owner decision: track under V3A-16 and merge #104. The threshold is unchanged, and the test still runs on every b1 job, so further failures remain visible until V3A-16 closes | V3A-16 |
 | 5.4 | Production signing **(owner: on HOLD)** | |
 
 ## Not planned for R1.1 unless the owner decides otherwise
