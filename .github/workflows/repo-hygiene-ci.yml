@@ -1,0 +1,24 @@
+name: repo-hygiene-ci
+# HK-2: refuse private keys, credential files, tokens and literal passwords in the index. Runs on every pull request
+# and push to the protected lines (no path filter: a secret can be added anywhere).
+on:
+  pull_request:
+  push:
+    branches: [main, "release/**"]
+permissions:
+  contents: read
+jobs:
+  sensitive-files:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sensitive-file check (whole index)
+        run: python -I tools/repo/check_sensitive_files.py
+      - name: Checker tests
+        run: |
+          pip install pytest==9.2.0
+          python -m pytest -q tests/test_check_sensitive_files.py

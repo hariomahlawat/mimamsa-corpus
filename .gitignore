@@ -27,3 +27,30 @@ reports/relevance.csv
 reports/phase2_report.md
 state/rejected_text/
 state/excluded_before_recheck.jsonl
+
+# Sensitive material must never be committed (HK-2; enforced in CI by tools/repo/check_sensitive_files.py)
+**/secrets/
+*.pw
+*.key
+*.pfx
+*.p12
+*.kdbx
+*.snk
+*.pgdump
+*.dump
+*.bak
+.env
+.env.*
+id_rsa*
+id_ed25519*
+.pgpass
+.netrc
+.claude/settings.local.json
+# Build and tool outputs
+bin/
+obj/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/

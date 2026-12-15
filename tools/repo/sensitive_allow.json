@@ -1,0 +1,19 @@
+{
+ "allow": [
+  {
+   "path": ".github/workflows/app-ci.yml",
+   "rule": "connection-string password",
+   "reason": "CI-only disposable PostgreSQL service container on 127.0.0.1 inside the runner; not a credential for any real database"
+  },
+  {
+   "path": ".github/workflows/app-windows-poc.yml",
+   "rule": "connection-string password",
+   "reason": "CI-only disposable PostgreSQL service container on 127.0.0.1 inside the runner; not a credential for any real database"
+  },
+  {
+   "path": ".github/workflows/c16-s3c-install.yml",
+   "rule": "connection-string password",
+   "reason": "CI-only disposable PostgreSQL service container on 127.0.0.1 inside the runner; not a credential for any real database"
+  }
+ ]
+}
