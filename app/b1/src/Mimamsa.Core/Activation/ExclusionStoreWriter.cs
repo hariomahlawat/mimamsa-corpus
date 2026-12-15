@@ -24,21 +24,23 @@ public sealed record ExclusionAck(string OperationId, long Sequence, string Dige
 
 public static partial class ExclusionStoreWriter
 {
-    public const int MaxUpdateBytes = 2 * 1024 * 1024, MaxSignatureBytes = 1024, MaxSequenceStep = 1000;
+    public const int MaxUpdateBytes = 2 * 1024 * 1024, MaxSignatureBytes = 1024;   // r3 (review M3): no sequence-step bound (not in the schema or the Python writer)
 
     [GeneratedRegex(@"^[a-z0-9][a-z0-9._-]{0,159}(#[a-z0-9._()-]{1,64})?$")] private static partial Regex DocIdRx();
     [GeneratedRegex(@"^[0-9a-f]{64}$")] private static partial Regex ShaRx();
     [GeneratedRegex(@"^1\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$")] private static partial Regex VersionRx();
-    [GeneratedRegex(@"\S.*\S", RegexOptions.Singleline)] private static partial Regex ReasonRx();
+    [GeneratedRegex(@"\S.*\S")] private static partial Regex ReasonRx();   // r3 N4: as Python re.search without DOTALL
     [GeneratedRegex(@"^[A-Z][A-Z0-9]*(-[A-Za-z0-9._]+)+$")] private static partial Regex AuthorityRx();
     [GeneratedRegex(@"^RM-[0-9]{3}$")] private static partial Regex RestrictionRx();
     [GeneratedRegex(@"^[A-Za-z0-9._:-]{1,120}$")] private static partial Regex OperationRx();
+    [GeneratedRegex(@"^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(\.\d+)?([Zz]|[+-]\d{2}:\d{2})$")] private static partial Regex Rfc3339Rx();
 
-    /// Development-signed updates are accepted only on a site whose trust list holds development keys alone.
-    public static bool DevelopmentAllowed(SiteLayout site)
+    /// Development-signed updates are accepted only on a site whose trust list holds development keys alone. Null when
+    /// the trust list is unreadable (Verify then refuses with TRUST_LIST_INVALID).
+    public static bool? DevelopmentAllowed(SiteLayout site)
     {
         try { return TrustList.Parse(File.ReadAllBytes(site.TrustListPath)).Keys.All(k => k.IsDev); }
-        catch (Exception) { return false; }
+        catch (Exception) { return null; }
     }
 
     public static ExclusionAck Append(SiteLayout site, byte[] update, byte[] signature, bool production, DateOnly today, string? operationId = null)
@@ -48,7 +50,7 @@ public static partial class ExclusionStoreWriter
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         { throw new ActivationRefused("EXCLUSION_STORE_IO", "exclusion store I/O failure: " + e.GetType().Name); }
         catch (Exception e) when (e is InvalidOperationException or FormatException or System.Text.Json.JsonException or NullReferenceException or ArgumentException)
-        { throw new ActivationRefused("EXCLUSIONS_UNAVAILABLE", "exclusion store unreadable: " + e.GetType().Name); }
+        { throw new ActivationRefused("EXCLUSION_INTERNAL", "unexpected " + e.GetType().Name + "; the store may have changed: investigate"); }
     }
 
     static ExclusionAck AppendCore(SiteLayout site, byte[] update, byte[] signature, bool production, DateOnly today, string? operationId)
@@ -59,17 +61,15 @@ public static partial class ExclusionStoreWriter
         var dir = site.ExclusionsDir;
         Directory.CreateDirectory(dir);
         var lockPath = Path.Combine(dir, "LOCK");
-        try
-        {
-            using var lk = new FileStream(lockPath, FileMode.CreateNew, FileAccess.Write, FileShare.None);
-            lk.Write(Encoding.UTF8.GetBytes($"pid={Environment.ProcessId} host={Environment.MachineName} at={DateTime.UtcNow:O} writer=accept-exclusion\n"));
-        }
+        FileStream lk;
+        try { lk = new FileStream(lockPath, FileMode.CreateNew, FileAccess.Write, FileShare.None); }
         catch (IOException) when (File.Exists(lockPath))
         { throw new ActivationRefused("EXCLUSION_STORE_LOCKED", "the exclusion store is locked by another writer, or a stale LOCK needs recovery (runbook §4)"); }
         try
         {
+            using (lk) lk.Write(Encoding.UTF8.GetBytes($"pid={Environment.ProcessId} host={Environment.MachineName} at={DateTime.UtcNow:O} writer=accept-exclusion\n"));   // r3 N1: inside the finally
             var acc = ReadAccepted(dir);
-            long current = acc is null ? 0 : (long?)acc["sequence"] ?? throw new ActivationRefused("EXCLUSIONS_UNAVAILABLE", "ACCEPTED record has no sequence: halt and recover");
+            long current = acc is null ? 0 : (long?)acc["sequence"] ?? throw new ActivationRefused("EXCLUSION_STORE_UNHEALTHY", "ACCEPTED record has no sequence: halt and recover; nothing written");
             var digest = CanonicalJson.Sha256Hex(update);
             if (operationId is not null && acc?["history"] is JsonArray h)
                 foreach (var e in h)
@@ -89,7 +89,9 @@ public static partial class ExclusionStoreWriter
                 foreach (var f in Directory.EnumerateFiles(pairs))
                     if (long.TryParse(Path.GetFileNameWithoutExtension(f), NumberStyles.None, CultureInfo.InvariantCulture, out var n) && n > current && n < seq)
                         throw new ActivationRefused("EXCLUSION_PENDING_LOWER_PAIR", $"a pending pair {n:D8} lies between the accepted sequence {current} and {seq}; investigate");
-            DryRun(site, update, signature, operationId, seq, production, today);
+            try { DryRun(site, update, signature, operationId, seq, production, today); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)          // r3 N3: the live store is untouched
+            { throw new ActivationRefused("EXCLUSION_DRYRUN_IO", "dry run failed (" + e.GetType().Name + "); nothing written"); }
             return WriteAndAccept(dir, acc, seq, update, signature, operationId);
         }
         finally { try { File.Delete(lockPath); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { } }
@@ -100,18 +102,27 @@ public static partial class ExclusionStoreWriter
         var p = Path.Combine(dir, "ACCEPTED.json");
         if (!File.Exists(p)) return null;
         try { return CanonicalJson.ParseStrict(File.ReadAllBytes(p)).AsObject(); }
-        catch (Exception e) when (e is not ActivationRefused) { throw new ActivationRefused("EXCLUSIONS_UNAVAILABLE", "ACCEPTED record unreadable: halt and recover"); }
+        catch (Exception e) when (e is not ActivationRefused) { throw new ActivationRefused("EXCLUSION_STORE_UNHEALTHY", "ACCEPTED record unreadable: halt and recover; nothing written"); }
     }
 
     /// The live store is copied to a private shadow, the candidate appended there, and a fresh reader must read the
     /// shadow HEALTHY before and HEALTHY at `seq` after. Nothing in the live store is touched.
     static void DryRun(SiteLayout site, byte[] update, byte[] signature, string? operationId, long seq, bool production, DateOnly today)
     {
-        var shadow = Path.Combine(Path.GetTempPath(), "mimamsa-excl-dryrun-" + Guid.NewGuid().ToString("N"));
+        // r3 M4: the shadow lives under the site state directory (same custody as the store, never %TEMP%); stale
+        // shadows from killed runs are swept first; only ACCEPTED.json and pairs\ are copied.
+        var root = Directory.CreateDirectory(Path.Combine(site.StateDir, "exclusion-dryrun")).FullName;
+        foreach (var stale in Directory.EnumerateDirectories(root)) TryDelete(stale);
+        var shadow = Path.Combine(root, Guid.NewGuid().ToString("N"));
         try
         {
             var sStore = Path.Combine(shadow, "exclusions");
-            CopyTree(site.ExclusionsDir, sStore, skip: "LOCK");
+            Directory.CreateDirectory(Path.Combine(sStore, "pairs"));
+            var acc = Path.Combine(site.ExclusionsDir, "ACCEPTED.json");
+            if (File.Exists(acc)) File.Copy(acc, Path.Combine(sStore, "ACCEPTED.json"));
+            var livePairs = Path.Combine(site.ExclusionsDir, "pairs");
+            if (Directory.Exists(livePairs))
+                foreach (var f in Directory.EnumerateFiles(livePairs)) File.Copy(f, Path.Combine(sStore, "pairs", Path.GetFileName(f)));
             var latch = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(site.ExclusionsDir))!, "EXCLUSION_LATCH");
             if (File.Exists(latch)) File.Copy(latch, Path.Combine(shadow, "EXCLUSION_LATCH"));
             var hw = Path.Combine(shadow, "HIGHWATER.json");
@@ -121,29 +132,37 @@ public static partial class ExclusionStoreWriter
                 StoreDir = sStore, TrustListPath = site.TrustListPath, HighWaterPath = hw, Production = production, Today = () => today,
             });
             var before = reader.Read();
+            // Allowed starting points (r3 B1, M1):
+            //  HEALTHY;
+            //  BAD_SIGNATURE: the head was signed by a key since expired or revoked; appending a newly signed update is
+            //    the only repair, and `after` must still read HEALTHY;
+            //  a pristine store (MISSING, no latch, no high-water mark), or an interrupted first acceptance (MISSING,
+            //    latch first_sequence == seq, high-water mark absent or not above seq).
+            bool firstAcceptResume = before.Health == ExclusionHealth.MISSING && LatchFirst(latch) == seq && HighWater(site.HighWaterPath) <= seq;
             bool pristine = before.Health == ExclusionHealth.MISSING && !File.Exists(latch) && !File.Exists(site.HighWaterPath);
-            if (!before.Healthy && !pristine)
-                throw new ActivationRefused("EXCLUSIONS_UNAVAILABLE", "the live exclusion store is " + before.Health + " (" + before.Detail + "); nothing written");
+            if (!(before.Healthy || before.Health == ExclusionHealth.BAD_SIGNATURE || pristine || firstAcceptResume))
+                throw new ActivationRefused("EXCLUSION_STORE_UNHEALTHY", "the live exclusion store is " + before.Health + " (" + before.Detail + "); nothing written");
             WriteAndAccept(sStore, ReadAccepted(sStore), seq, update, signature, operationId);
             var after = reader.Read();
             if (!after.Healthy || after.Sequence != seq)
                 throw new ActivationRefused("EXCLUSION_INVALID", "dry run: the reader would read the store as " + after.Health + " (" + after.Detail + "); nothing written");
         }
-        finally { try { Directory.Delete(shadow, recursive: true); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { } }
+        finally { TryDelete(shadow); }
     }
 
-    static void CopyTree(string src, string dst, string skip)
+    static long? LatchFirst(string latch)
     {
-        Directory.CreateDirectory(dst);
-        if (!Directory.Exists(src)) return;
-        foreach (var f in Directory.EnumerateFiles(src, "*", SearchOption.AllDirectories))
-        {
-            var rel = Path.GetRelativePath(src, f);
-            if (rel == skip) continue;
-            var t = Path.Combine(dst, rel);
-            Directory.CreateDirectory(Path.GetDirectoryName(t)!);
-            File.Copy(f, t);
-        }
+        try { return File.Exists(latch) ? (long?)CanonicalJson.ParseStrict(File.ReadAllBytes(latch))["first_sequence"] : null; } catch (Exception) { return null; }
+    }
+    static long HighWater(string p)
+    {
+        try { return File.Exists(p) ? (long?)CanonicalJson.ParseStrict(File.ReadAllBytes(p))["sequence"] ?? long.MaxValue : 0; } catch (Exception) { return long.MaxValue; }
+    }
+    static void TryDelete(string dir)
+    {
+        try { if (Directory.Exists(dir)) Directory.Delete(dir, recursive: true); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        { Console.Error.WriteLine("warning: exclusion dry-run copy not removed (" + e.GetType().Name + "): " + dir); }
     }
 
     /// Python accept_exclusion_update plus a hand port of the v1 schema. Returns the update's sequence.
@@ -164,8 +183,7 @@ public static partial class ExclusionStoreWriter
         Need(d["sequence"] is JsonValue sv && sv.TryGetValue<long>(out _) && (long)sv >= 1, "sequence must be an integer >= 1");
         long seq = (long)d["sequence"]!;
         if (seq <= current) throw new ActivationRefused("EXCLUSION_SEQUENCE", "exclusion update sequence must increase (replay/downgrade refused)");
-        Need(seq - current <= MaxSequenceStep, $"sequence step above {MaxSequenceStep}");
-        Need(Str(d, "issued_at") is { } ia && DateTimeOffset.TryParse(ia, CultureInfo.InvariantCulture, DateTimeStyles.None, out _) && ia.Contains('T'), "issued_at must be a date-time");
+        Need(Str(d, "issued_at") is { } ia && Rfc3339Rx().IsMatch(ia) && DateTimeOffset.TryParse(ia, CultureInfo.InvariantCulture, DateTimeStyles.None, out _), "issued_at must be an RFC 3339 date-time with offset");
         Need(Str(d, "register_sha256") is { } rs && ShaRx().IsMatch(rs), "register_sha256 must be lower-case hex sha256");
         Need(Str(d, "register_json") is { Length: >= 10 and <= 1_000_000 }, "register_json must be a string of 10..1000000 characters");
         var reg = Str(d, "register_json")!;
@@ -190,7 +208,7 @@ public static partial class ExclusionStoreWriter
         Need(o["doc_id"] is null || (o["doc_id"] is JsonValue dv && dv.TryGetValue<string>(out var di) && DocIdRx().IsMatch(di)), "doc_id must match the corpus doc_id pattern (lower case)");
         Need(o["source_copy_sha256"] is null || (o["source_copy_sha256"] is JsonValue sv && sv.TryGetValue<string>(out var sh) && ShaRx().IsMatch(sh)), "source_copy_sha256 must be lower-case hex sha256");
         Need(Str(o, "doc_id") is not null || Str(o, "source_copy_sha256") is not null, "withdrawal/readmission row names neither a doc_id nor a source copy hash");
-        Need(Str(o, "reason") is { Length: >= 3 and <= 1000 } rr && ReasonRx().IsMatch(rr), "reason must be 3..1000 characters with non-space ends");
+        Need(Str(o, "reason") is { Length: >= 3 and <= 1000 } rr && ReasonRx().IsMatch(rr), "reason must be 3..1000 characters containing two non-space characters on one line");
         if (readmission)
         {
             Need(Str(o, "authority_ref") is { Length: <= 120 } ar && AuthorityRx().IsMatch(ar), "readmission authority_ref missing or malformed");

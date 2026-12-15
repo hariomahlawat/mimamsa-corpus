@@ -46,7 +46,7 @@ public class ExclusionAcceptHardeningTests
     {
         "register-empty-object", "register-no-items", "register-bad-sha", "readmissions-not-array", "row-sha-not-string",
         "doc-id-upper", "sha-upper", "readmission-no-authority", "restriction-id-empty", "extra-top-level", "extra-row-field",
-        "contract-v2", "reason-short", "issued-at-date-only", "sequence-jump",
+        "contract-v2", "reason-short", "issued-at-date-only", "issued-at-no-offset", "reason-newline",
     };
 
     [Theory]
@@ -72,7 +72,8 @@ public class ExclusionAcceptHardeningTests
             "contract-v2" => Make(site, next, o => o["contract_version"] = "2.0.0"),
             "reason-short" => Make(site, next, o => o["withdrawals"] = new JsonArray { new JsonObject { ["doc_id"] = "doc-x", ["reason"] = "x" } }),
             "issued-at-date-only" => Make(site, next, o => o["issued_at"] = "2026-12-15"),
-            _ => Make(site, next + ExclusionStoreWriter.MaxSequenceStep, o => { }),
+            "issued-at-no-offset" => Make(site, next, o => o["issued_at"] = "2026-12-15T00:00:00"),
+            _ => Make(site, next, o => o["withdrawals"] = new JsonArray { new JsonObject { ["doc_id"] = "doc-x", ["reason"] = "a\nb" } }),
         };
         var (code, o) = Run(site, u, s);
         Assert.NotEqual(0, code);
@@ -115,7 +116,7 @@ public class ExclusionAcceptHardeningTests
         var (u, s) = Make(site, next, o => { });
         var (code, o) = Run(site, u, s);
         Assert.NotEqual(0, code);
-        Assert.Equal("EXCLUSIONS_UNAVAILABLE", (string?)o["code"]);
+        Assert.Equal("EXCLUSION_STORE_UNHEALTHY", (string?)o["code"]);
         Assert.Equal(fp, Fingerprint(site));
     }
 
@@ -164,5 +165,60 @@ public class ExclusionAcceptHardeningTests
         var before = Fingerprint(site);
         Assert.Equal("EXCLUSION_DEV_ON_PRODUCTION_SITE", (string?)Run(site, u, s).o["code"]);
         Assert.Equal(before, Fingerprint(site));
+    }
+
+    [Fact]
+    public void A_large_sequence_step_is_accepted_as_in_the_python_writer()
+    {
+        using var site = FixtureSite.Simple("xh-step", "R1");
+        var (u, s) = Make(site, site.Store.Sequence + 5000, o => { });
+        Assert.Equal(0, Run(site, u, s).code);
+    }
+
+    [Fact]
+    public void After_the_head_key_expires_a_newly_signed_update_repairs_the_store()
+    {
+        using var site = FixtureSite.Simple("xh-expired", "R1");
+        var k2 = new DevRegisterKey();
+        var trust = JsonNode.Parse(File.ReadAllText(site.Layout.TrustListPath))!.AsObject();
+        trust["keys"]![0]!["valid_until"] = "2020-01-01";
+        trust["keys"]!.AsArray().Add(new JsonObject { ["key_id"] = k2.KeyId, ["public_key_hex"] = Convert.ToHexString(k2.Public).ToLowerInvariant(), ["holder"] = "DEVELOPMENT", ["purposes"] = new JsonArray("register"), ["revoked"] = false });
+        trust["sequence"] = 2;
+        File.WriteAllBytes(site.Layout.TrustListPath, CanonicalJson.Bytes(trust));
+        Assert.Equal(ExclusionHealth.BAD_SIGNATURE, site.NewReader().Read().Health);
+        var (u, _) = Make(site, site.Store.Sequence + 1, o => { });
+        var s = Path.ChangeExtension(u, ".k2.sig");
+        File.WriteAllBytes(s, k2.Sign(File.ReadAllBytes(u)));
+        var (code, o) = Run(site, u, s);
+        Assert.Equal(0, code);
+        Assert.True(site.NewReader().Read().Healthy);
+    }
+
+    [Fact]
+    public void An_interrupted_first_acceptance_completes_when_re_run()
+    {
+        using var site = FixtureSite.Simple("xh-first", "R1");
+        foreach (var f in Directory.GetFiles(site.Layout.ExclusionsDir, "*", SearchOption.AllDirectories)) File.Delete(f);
+        foreach (var f in new[] { Path.Combine(site.Root, "EXCLUSION_LATCH"), site.Layout.HighWaterPath }) if (File.Exists(f)) File.Delete(f);
+        var (u, s) = Make(site, 1, o => { });
+        var pairs = Directory.CreateDirectory(Path.Combine(site.Layout.ExclusionsDir, "pairs")).FullName;
+        File.Copy(u, Path.Combine(pairs, "00000001.json")); File.Copy(s, Path.Combine(pairs, "00000001.sig"));
+        File.WriteAllBytes(Path.Combine(site.Root, "EXCLUSION_LATCH"), CanonicalJson.Bytes(new JsonObject { ["latched"] = true, ["first_sequence"] = 1 }));
+        Assert.Equal(ExclusionHealth.MISSING, site.NewReader().Read().Health);
+        Assert.Equal(0, Run(site, u, s).code);
+        var snap = site.NewReader().Read();
+        Assert.True(snap.Healthy);
+        Assert.Equal(1, snap.Sequence);
+    }
+
+    [Fact]
+    public void Stale_dry_run_copies_are_swept_and_none_is_left_behind()
+    {
+        using var site = FixtureSite.Simple("xh-sweep", "R1");
+        var root = Directory.CreateDirectory(Path.Combine(site.Layout.StateDir, "exclusion-dryrun")).FullName;
+        Directory.CreateDirectory(Path.Combine(root, "stale-from-a-killed-run"));
+        var (u, s) = Make(site, site.Store.Sequence + 1, o => { });
+        Assert.Equal(0, Run(site, u, s).code);
+        Assert.Empty(Directory.EnumerateFileSystemEntries(root));
     }
 }

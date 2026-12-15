@@ -84,7 +84,7 @@ public static class ActivationCli
         {
             // R1 runbook §4: accept one signed exclusion update (withdrawal/readmission) delivered on media. Under the
             // journal guard (never concurrent with a transition); no generation change, no restart, no budget use.
-            if (!production && !ExclusionStoreWriter.DevelopmentAllowed(site))       // review M6: a dev-signed update on a
+            if (!production && ExclusionStoreWriter.DevelopmentAllowed(site) == false)       // review M6: a dev-signed update on a
                 throw new ActivationRefused("EXCLUSION_DEV_ON_PRODUCTION_SITE",        // production site would read BAD_SIGNATURE
                     "--development is refused: this site's trust list holds non-development keys");
             byte[] upd, sig;
