@@ -111,7 +111,7 @@ public class V3aActivationLifecycleTests
                 ["Mimamsa__Site"] = i.Site, ["Mimamsa__Db"] = V3aLifePg.OwnerDsn(i.WebDb), ["Mimamsa__Test__Enabled"] = "true",
                 ["Mimamsa__Test__Users__0"] = "reader:User:reader-password-1", ["Mimamsa__Test__Users__1"] = "admin:Admin:admin-password-1",
                 ["Mimamsa__RestrictedRegister"] = ServiceFixture.RegisterPath, ["Mimamsa__Login__ThrottlePerSource"] = "1000",
-                ["Mimamsa__Activation__Enabled"] = "true", ["Mimamsa__Activation__DevelopmentTrust"] = "true",
+                ["Mimamsa__Activation__Enabled"] = "true", ["Mimamsa__Activation__RepeatedLiveSwitching"] = "UNQUALIFIED_ENABLED", ["Mimamsa__Activation__DevelopmentTrust"] = "true",
                 ["Mimamsa__Activation__Pipe"] = i.Pipe, ["Mimamsa__Activation__KeyFile"] = layout.ChannelKeyPath,
                 ["Mimamsa__Text__Store"] = "disk", ["Mimamsa__Text__Dir"] = i.TextDir,
                 ["Mimamsa__Search__Engine"] = "disk", ["Mimamsa__Search__IndexDir"] = i.IndexDir,
@@ -229,6 +229,60 @@ public class V3aActivationLifecycleTests
     }
 
     static string Config => new DirectoryInfo(AppContext.BaseDirectory).Parent!.Name;   // bin/<Config>/net10.0
+
+    // ======================================================================= R1 restricted profile at the web host
+    // Fable review of the R1 enforcement, finding 5: the DEFAULT wiring (no RepeatedLiveSwitching key) through the real
+    // Program, control pipe, GenerationHost and production tool.
+    [Fact]
+    public async Task R1DefaultProfileAllowsOneInProcessChangeAndRefusesTheNextUntilRestart()
+    {
+        await using var inst = await Install.CreateAsync("r1-default");
+        inst.WebEnv.Remove("Mimamsa__Activation__RepeatedLiveSwitching");   // default = RESTRICTED (one change)
+        var web = await inst.StartWebAsync();
+        Assert.True(web.Logged("live switches per process: 1"), string.Join("\n", web.LogSnapshot()));
+        var (rc, _) = await Login(web, "reader");
+        var s0 = await ServesAsync(rc, G1, 30);
+        Assert.True(s0.ok, s0.last);
+
+        var (c1, j1) = inst.Tool("activate", "r1-writer-1", "--to", G2);
+        Assert.True(c1 == 0 && (bool)j1["ok"]!, j1.ToJsonString());
+        var s1 = await ServesAsync(rc, G2);
+        Assert.True(s1.ok, s1.last);
+
+        var st = inst.Status();
+        int steps = st["journal_steps"]!.AsArray().Count;
+        var (c2, j2) = inst.Tool("rollback", "r1-writer-1", "--to", G1);
+        Assert.True(c2 != 0 && !(bool)j2["ok"]!, j2.ToJsonString());
+        Assert.Equal("RESTART_REQUIRED", (string?)j2["code"]);
+        var st2 = inst.Status();
+        Assert.Equal(steps, st2["journal_steps"]!.AsArray().Count);         // nothing journaled
+        Assert.True((string?)st2["state"] == "OPEN" && (string?)st2["knowledge"] == G2 && st2["in_flight"] is null, st2.ToJsonString());
+        var still = await ServesAsync(rc, G2, 5);                            // the activated generation keeps serving
+        Assert.True(still.ok, still.last);
+
+        // controlled restart: the new process starts on the journal head and may change generation once again
+        await inst.KillWebAsync();
+        web = await inst.StartWebAsync();
+        (rc, _) = await Login(web, "reader");
+        var s3 = await ServesAsync(rc, G2, 30);
+        Assert.True(s3.ok, s3.last);
+        var (c4, j4) = inst.Tool("rollback", "r1-writer-1", "--to", G1);
+        Assert.True(c4 == 0 && (bool)j4["ok"]!, j4.ToJsonString());
+        var s4 = await ServesAsync(rc, G1);
+        Assert.True(s4.ok, s4.last);
+    }
+
+    [Theory]
+    [InlineData("UNQUALIFIED_ENABLED", "false", "is refused under the production trust list")]
+    [InlineData("unlimited", "true", "must be RESTRICTED or UNQUALIFIED_ENABLED")]
+    public async Task R1TheHostRefusesToStartWithTheUnqualifiedOptInUnderProductionTrustOrAnUnknownValue(string value, string devTrust, string expected)
+    {
+        await using var inst = await Install.CreateAsync("r1-refuse");
+        inst.WebEnv["Mimamsa__Activation__RepeatedLiveSwitching"] = value;
+        inst.WebEnv["Mimamsa__Activation__DevelopmentTrust"] = devTrust;
+        var ex = await Assert.ThrowsAsync<InvalidOperationException>(() => inst.StartWebAsync());
+        Assert.Contains(expected, ex.Message);
+    }
 
     // =================================================================================================== (b) journeys
     [Fact]

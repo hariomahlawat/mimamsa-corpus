@@ -747,7 +747,7 @@ public partial class S3cRestoreJourneyTests
             {
                 ["Mimamsa__Site"] = site.Root, ["Mimamsa__Db"] = new NpgsqlConnectionStringBuilder(S3cPg.OwnerDsn(db)) { MaxPoolSize = 8 }.ConnectionString,
                 ["Mimamsa__Test__Enabled"] = "true", ["Mimamsa__Test__Users__0"] = "reader:User:reader-password-1", ["Mimamsa__RestrictedRegister"] = S("register"),
-                ["Mimamsa__Activation__Enabled"] = "true", ["Mimamsa__Activation__DevelopmentTrust"] = "true", ["Mimamsa__Activation__Pipe"] = "mimamsa-s3acc-real-" + r,
+                ["Mimamsa__Activation__Enabled"] = "true", ["Mimamsa__Activation__RepeatedLiveSwitching"] = "UNQUALIFIED_ENABLED", ["Mimamsa__Activation__DevelopmentTrust"] = "true", ["Mimamsa__Activation__Pipe"] = "mimamsa-s3acc-real-" + r,
                 ["Mimamsa__Activation__KeyFile"] = site.ChannelKeyPath, ["Mimamsa__Text__Store"] = "disk", ["Mimamsa__Text__Dir"] = Path.Combine(cfg.Root("text_store"), "web"),
                 ["Mimamsa__Search__Engine"] = "disk", ["Mimamsa__Search__IndexDir"] = Path.Combine(cfg.Root("search_index"), "web"),
             };

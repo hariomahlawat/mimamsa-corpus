@@ -60,7 +60,25 @@ public sealed class GenerationHost
     public int MaxResident { get; init; } = 2;
     public TimeSpan BudgetWait { get; init; } = TimeSpan.FromSeconds(30);
     public Action<string>? Log { get; init; }
-    long _loads, _releases, _refusals, _loadFailures;
+    long _loads, _releases, _refusals, _loadFailures, _loadAttempts;
+    /// R1 restricted profile (Fable review 1): an independent residency-level cap on load ATTEMPTS (successful or not)
+    /// after the start-up slot. null = unlimited. Program sets it to the participant's live-switch limit, so even a path
+    /// the participant does not count cannot make more generations resident in one process.
+    public int? MaxLoadAttempts { get; init; }
+    public long LoadAttempts => Interlocked.Read(ref _loadAttempts);
+    string? _startupLoadKey;
+    /// R1 (Fable re-review N1): when the start-up generation was loaded but could not be installed (for example its
+    /// model is not servable), the participant's start-up load of that same key is the process's first generation, not a
+    /// change: it is exempt from MaxLoadAttempts exactly once, so the one permitted change (the recovery activation)
+    /// remains available. Call once, before the first load.
+    public void ExemptStartupLoad(string key)
+    {
+        lock (_gate)
+        {
+            if (_startupLoadKey is not null || _loadAttempts != 0) throw new InvalidOperationException("the start-up load exemption is set once, before any load");
+            _startupLoadKey = key;
+        }
+    }
 
     public GenerationHost(Func<string, GenerationSlot> load) { _load = load; }
 
@@ -108,8 +126,16 @@ public sealed class GenerationHost
                 if (_resident.ContainsKey(id)) { _prepared = id; return true; }
                 if (!_loading.Contains(id))
                 {
+                    bool exempt = _startupLoadKey is not null && _startupLoadKey == id;
+                    if (exempt) _startupLoadKey = null;   // used once, whatever the outcome
+                    if (!exempt && MaxLoadAttempts is int cap && _loadAttempts >= cap)
+                    {
+                        Interlocked.Increment(ref _refusals);
+                        Log?.Invoke($"generation swap: per-process load limit ({cap}) reached; restart the web service (R1 profile); target refused");
+                        return false;
+                    }
                     TrimLocked();
-                    if (_resident.Count + _loading.Count < MaxResident) { _loading.Add(id); break; }
+                    if (_resident.Count + _loading.Count < MaxResident) { _loading.Add(id); if (!exempt) Interlocked.Increment(ref _loadAttempts); break; }
                 }
             }
             if (sw.Elapsed > BudgetWait)

@@ -80,6 +80,37 @@ public static class ActivationCli
             return 0;
         }
 
+        if (a.Command == "accept-exclusion")
+        {
+            // R1 runbook §4: accept one signed exclusion update (withdrawal/readmission) delivered on media. Under the
+            // journal guard (never concurrent with a transition); no generation change, no restart, no budget use.
+            if (!production && !ExclusionStoreWriter.DevelopmentAllowed(site))       // review M6: a dev-signed update on a
+                throw new ActivationRefused("EXCLUSION_DEV_ON_PRODUCTION_SITE",        // production site would read BAD_SIGNATURE
+                    "--development is refused: this site's trust list holds non-development keys");
+            byte[] upd, sig;
+            string updPath = a.Req("update"), sigPath = a.Req("signature");
+            try
+            {
+                foreach (var f in new[] { updPath, sigPath })
+                    if (new FileInfo(f).Length > ExclusionStoreWriter.MaxUpdateBytes) throw new ActivationRefused("EXCLUSION_INVALID", "input file exceeds the size bound");
+                upd = File.ReadAllBytes(updPath);
+                sig = File.ReadAllBytes(sigPath);
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException or NotSupportedException)
+            { throw new ActivationRefused("EXCLUSION_INPUT_UNREADABLE", "--update/--signature unreadable: " + e.GetType().Name); }
+            ExclusionAck? ack = null;
+            ActivationEngine.AcceptExclusion(site, insp, () => ack = ExclusionStoreWriter.Append(site, upd, sig, production,
+                DateOnly.FromDateTime(DateTime.UtcNow), a["operation-id"]));
+            var after = Reader(site, production).Read();                       // independent re-read: fail closed
+            if (!after.Healthy || after.Sequence < ack!.Sequence)            // >=: a later concurrent accept is not a failure
+                throw new ActivationRefused("EXCLUSION_NOT_EFFECTIVE", "store after acceptance: " + after.Health + " sequence " + after.Sequence + " (expected " + ack.Sequence + "); investigate before serving");
+            var st = Status(insp);
+            st["exclusion_sequence"] = ack.Sequence; st["exclusion_digest"] = ack.Digest; st["exclusion_epoch"] = ack.Epoch;
+            st["operation_id"] = ack.OperationId; st["retried"] = ack.Retried;
+            stdout.WriteLine(Result(true, "OK", ack.Retried ? "already accepted (idempotent retry)" : "accepted", st));
+            return 0;
+        }
+
         PgAdvisoryLock? pg = null;
         IActivationDatabase db;
         if (a["pg-env"] is { } envName)

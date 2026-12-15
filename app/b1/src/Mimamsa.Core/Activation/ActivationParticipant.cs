@@ -42,6 +42,59 @@ public sealed class ActivationParticipant
     /// old generation keeps serving. Null (the default and the conformance harness) means nothing to load: true.
     public Func<string, string?, bool>? OnPrepare { get; set; }
 
+    /// R1 restricted lifecycle profile (V3A-16 is open for repeated live switching). The number of in-process generation
+    /// changes (activation, rollback, or a roll-forward picked up on reconnect) this process may make after its first
+    /// load. 1 = Release 1: one change, then the service must be restarted before the next; a further PREPARE is
+    /// refused before anything is journaled, and a head this process may not load is not served (fail closed, 503)
+    /// until restart. null = unlimited (the protocol mechanism's default, used by the conformance tests): the separately
+    /// qualified "repeated live switching" capability. The web host sets the policy (RepeatedLiveSwitchingPolicy): 1
+    /// unless explicitly opted in under development trust.
+    public int? MaxLiveSwitches { get; init; }
+    /// In-process generation changes made so far by this process (never reset; a restart starts a new process).
+    public int LiveSwitches { get { lock (_gate) return _liveSwitches; } }
+    int _liveSwitches;
+    (string K, string? M)? _lastLoaded;   // never cleared by a failed load: a failure cannot reset the count
+    // R1 (Fable review 1): the budget bounds generation LOADS, not only swaps. Every attempt to make a generation other
+    // than the current one resident (PREPARE, OPEN of a roll-forward, start-up reconnect) consumes one change attempt,
+    // whether it succeeds, fails, or is abandoned before OPEN. Only re-using the one successfully prepared target is free.
+    int _changeAttempts;
+    (string K, string? M)? _attempt;
+    bool _attemptLoaded;
+    /// Change attempts (load attempts of a generation other than the current one) made so far by this process.
+    public int ChangeAttempts { get { lock (_gate) return _changeAttempts; } }
+    /// True when this process may not change to any further generation without a restart.
+    public bool RestartRequired { get { lock (_gate) return LimitReached() || (MaxLiveSwitches is int max && _changeAttempts >= max); } }
+    bool LimitReached() => MaxLiveSwitches is int max && _liveSwitches >= max;
+    /// Loading (k, m) needs no new change attempt: unlimited mode, the first generation of the process, the current one,
+    /// or the one target already loaded successfully by the current attempt.
+    bool Free(string k, string? m) => MaxLiveSwitches is null || _lastLoaded is null
+        || (_lastLoaded is { } l && l.K == k && l.M == m) || (_attemptLoaded && _attempt is { } a && a.K == k && a.M == m);
+    /// Loading (k, m) would exceed the per-process change budget (R1: restart first).
+    bool WouldExceed(string k, string? m) => !Free(k, m) && (LimitReached() || _changeAttempts >= MaxLiveSwitches!.Value);
+    /// Under the lock, before any load of (k, m): consume a change attempt unless the load is free. False = refused.
+    bool Reserve(string k, string? m)
+    {
+        if (Free(k, m)) return true;
+        if (WouldExceed(k, m)) return false;
+        _changeAttempts++; _attempt = (k, m); _attemptLoaded = false;
+        return true;
+    }
+    void Settle(string k, string? m, bool loaded)
+    {
+        lock (_gate) if (_attempt is { } a && a.K == k && a.M == m) _attemptLoaded = loaded;
+    }
+
+    /// R1 (Fable review 2): the generation the host loaded at start-up is this process's first generation, even when the
+    /// participant's own LoadHead later fails (site not OPEN, verification failure). Call once, before LoadHead.
+    public void SeedStartupGeneration(string knowledge, string? models)
+    {
+        lock (_gate)
+        {
+            if (_lastLoaded is not null || _changeAttempts != 0) throw new InvalidOperationException("the start-up generation is seeded once, before any load");
+            _lastLoaded = (knowledge, models);
+        }
+    }
+
     public ActivationParticipant(SiteInspector site) { _site = site; }
     public SiteInspector Site => _site;
 
@@ -55,8 +108,11 @@ public sealed class ActivationParticipant
             if (_site.State() != SiteState.OPEN) { LoadedKnowledge = null; LoadedModels = null; return false; }
             k = _site.Site.ReadPointer("KNOWLEDGE"); m = _site.Site.ReadPointer("MODELS");
             if (k is null) return false;
+            if (!Reserve(k, m)) { LoadedKnowledge = null; LoadedModels = null; return false; }   // R1: restart first
         }
-        if (!EnsurePrepared(k, m)) { lock (_gate) { LoadedKnowledge = null; LoadedModels = null; } return false; }
+        var okHead = EnsurePrepared(k, m);
+        Settle(k, m, okHead);
+        if (!okHead) { lock (_gate) { LoadedKnowledge = null; LoadedModels = null; } return false; }
         lock (_gate)
         {
             if (_switching || _site.State() != SiteState.OPEN || _site.Site.ReadPointer("KNOWLEDGE") != k || _site.Site.ReadPointer("MODELS") != m) return false;
@@ -88,13 +144,17 @@ public sealed class ActivationParticipant
             CheckEpoch(epoch);
             _prepared = null;   // a new PREPARE supersedes any earlier one, whatever its outcome
             gen = ++_prepareGen;
+            if (LimitReached()) return new PrepareAck(txn, false, "RESTART_REQUIRED");   // R1: nothing journaled
             if (target is not ("KNOWLEDGE" or "MODELS")) return new PrepareAck(txn, false, "INVALID_TARGET");
             k = target == "KNOWLEDGE" ? to : (LoadedKnowledge ?? _site.Site.ReadPointer("KNOWLEDGE") ?? "");
             m = target == "MODELS" ? to : (LoadedKnowledge is not null ? LoadedModels : _site.Site.ReadPointer("MODELS"));
             if (k.Length == 0) return new PrepareAck(txn, false, "NO_KNOWLEDGE");
+            if (!Reserve(k, m)) return new PrepareAck(txn, false, "RESTART_REQUIRED");   // R1: before any load
             headK = LoadedKnowledge; headM = LoadedModels;
         }
-        if (!EnsurePrepared(k, m)) return new PrepareAck(txn, false, "PREPARE_FAILED");
+        var okPrep = EnsurePrepared(k, m);
+        Settle(k, m, okPrep);
+        if (!okPrep) return new PrepareAck(txn, false, "PREPARE_FAILED");
         lock (_gate)
         {
             // C16-RR-05: loading took time OUTSIDE the lock. If the lock epoch advanced meanwhile (a takeover) this
@@ -121,12 +181,16 @@ public sealed class ActivationParticipant
     /// Pins currently held on one generation (the host releases a generation's services only at zero).
     public int PinsOf(string generation) { lock (_gate) return _pins.GetValueOrDefault(generation); }
 
-    bool LoadFromDisk()
+    bool LoadFromDisk(bool reserved = false)
     {
         var k = _site.Site.ReadPointer("KNOWLEDGE");
         var m = _site.Site.ReadPointer("MODELS");
         if (k is null) return false;   // MODELS may be null (2.1: no model installed)
+        if (!reserved && !Reserve(k, m)) { LoadedKnowledge = null; LoadedModels = null; return false; }   // R1: fail closed
         if (OnSwap is not null && !OnSwap(k, m)) { LoadedKnowledge = null; LoadedModels = null; return false; }
+        if (_attempt is { } at && at.K == k && at.M == m) _attemptLoaded = true;
+        if (_lastLoaded is { } last && (last.K != k || last.M != m)) _liveSwitches++;
+        _lastLoaded = (k, m);
         var old = LoadedKnowledge;
         LoadedKnowledge = k; LoadedModels = m;
         if (old is not null && old != k && _pins.GetValueOrDefault(old) == 0) OnGenerationReleased?.Invoke(old);
@@ -155,6 +219,8 @@ public sealed class ActivationParticipant
             if (pr is null || pr.Txn != txn || pr.Epoch != epoch || pr.Session != session)   // another request does not consume it
                 throw new ActivationRefused("PARTICIPANT_NOT_PREPARED", "ENTER_SWITCHING for a transaction this participant has not prepared under this lock epoch (B06 protocol 2 requires PREPARE first)");
             _prepared = null;   // consumed: single use
+            if (LimitReached())
+                throw new ActivationRefused("RESTART_REQUIRED", "this process has made its permitted in-process generation change; restart the web service before the next activation or rollback (R1 profile)");
             if (LoadedKnowledge != pr.HeadKnowledge || LoadedModels != pr.HeadModels)
                 throw new ActivationRefused("PARTICIPANT_NOT_PREPARED", "the serving head changed after PREPARE; prepare again");
             _switching = true; _switchTxn = txn;
@@ -171,12 +237,16 @@ public sealed class ActivationParticipant
             _switching = false; _switchTxn = null; _prepared = null;
             if (_site.State() != SiteState.OPEN) return false;
             if (_site.Site.ReadPointer("KNOWLEDGE") != knowledge || _site.Site.ReadPointer("MODELS") != models) return false;
+            if (!Reserve(knowledge, models)) { LoadedKnowledge = null; LoadedModels = null; return false; }   // R1
             // Already prepared (the normal path, or no OnPrepare): switch now, atomically under the lock.
-            if (OnPrepare is null) return LoadFromDisk();
+            // (R1 re-review N2: the change was reserved just above for exactly this head; do not reserve it twice)
+            if (OnPrepare is null) return LoadFromDisk(reserved: true);
         }
         // Not necessarily resident (restart, recovery roll-forward, rollback to a released generation): load OUTSIDE
         // the lock. Meanwhile LoadedKnowledge differs from the head, so nothing is admitted (fail closed, 503).
-        if (!EnsurePrepared(knowledge, models)) { lock (_gate) { LoadedKnowledge = null; LoadedModels = null; } return false; }
+        var okOpen = EnsurePrepared(knowledge, models);
+        Settle(knowledge, models, okOpen);
+        if (!okOpen) { lock (_gate) { LoadedKnowledge = null; LoadedModels = null; } return false; }
         lock (_gate)
         {
             if (_switching || _site.State() != SiteState.OPEN) return false;
@@ -222,7 +292,7 @@ public sealed class ActivationParticipant
             var ex = _site.ReadExclusions();
             if (!ex.Healthy) { reason = "EXCLUSIONS_" + ex.Health; return false; }
             if (LoadedKnowledge is null || LoadedKnowledge != _site.Site.ReadPointer("KNOWLEDGE") || LoadedModels != _site.Site.ReadPointer("MODELS"))
-            { reason = "NOT_ON_JOURNAL_HEAD"; return false; }
+            { reason = _site.Site.ReadPointer("KNOWLEDGE") is { } hk && WouldExceed(hk, _site.Site.ReadPointer("MODELS")) ? "RESTART_REQUIRED" : "NOT_ON_JOURNAL_HEAD"; return false; }
             reason = "OK";
             return true;
         }
