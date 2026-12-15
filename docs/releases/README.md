@@ -37,3 +37,8 @@ It is the branch proposed for merging into `main` once Codex accepts RC-3 and th
 - **FG-REAL-RESTORE-TEST:** a restore on the offline host.
 - **Production signing:** on HOLD.
 - **V3A-16:** one generation change per service start.
+
+## Governance
+
+- [Disclosure and evaluation-integrity register](../governance/DISCLOSURE_AND_EVALUATION_REGISTER.md): the open concerns, and the classification of evaluation sets.
+- [Disclosure assurance record](../governance/DISCLOSURE_ASSURANCE_RECORD.md): historical findings and why they were closed.

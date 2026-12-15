@@ -11,7 +11,7 @@ and nothing here authorises a merge, a deletion or a change to a tag.
 | `release/<version>` (e.g. `release/r1-integration`, then `release/r1.1`) | Integration and stabilisation of one release. Candidate builds are cut from here | Pull requests from topic branches; fixes found in acceptance | Until the release is merged to `main` and tagged; then kept read-only (or archive-tagged and deleted, with approval) |
 | `dev/<topic>` or `<agent>/<topic>` (e.g. `claude/r11-search-ranking`, `codex/r11-review`) | One change or one evaluation | One author | Short; merged into the release branch, then retired |
 | `evidence/<cycle>/<topic>` | Records that must be preserved but will not be merged (independent reviews, run records) | The reviewer | Kept, or converted to an `archive/…` tag |
-| `raw-data` | Secondary raw-file copy (see the disclosure note in the housekeeping record) | Checkpoint scripts | Under review |
+| `raw-data` | Secondary raw-file copy of official public sources | Checkpoint scripts | Keep or retire (D7) |
 
 **Rules:**
 - No direct pushes to `main` or to a frozen release branch.

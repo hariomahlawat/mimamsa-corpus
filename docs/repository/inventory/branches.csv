@@ -1,7 +1,7 @@
 branch,tip,last_commit,class,contained_in_integration,ahead_of_main,pull_requests,note,subject
 claude/v3-fable-corpus-qualification,249fafa4,2026-12-15,active,True,886,,Fable evaluation records (merged into integration); keep while Fable work continues,"V3 Fable: RC-3 confirmation (Evidence panel, Q08, criminal-code regression check)"
 claude/v3-successor,bf1c2ef4,2026-12-15,active,False,1339,,Producer ledger/records; also carries a test and CI change not in RC-3 — review for R1.1,R1.0 directive: outstanding-task classification (blocker / enhancement / post-release)
-raw-data,ad77758d,2026-11-22,data branch,False,94,,Keep; secondary raw-file copy (see disclosure note),"Checkpoint: raw files, part 3 (82 files, 23 MB) — re-check of removed judgments"
+raw-data,ad77758d,2026-11-22,data branch,False,94,,Keep or retire (D7); secondary raw-file copy of official public sources,"Checkpoint: raw files, part 3 (82 files, 23 MB) — re-check of removed judgments"
 main,21de3531,2026-11-22,default branch,True,0,,Keep; receives release/r1-integration only after Codex acceptance and owner authorisation,"Log the filter fix, the re-check results and the open keyword question"
 claude/c11-integration-candidate,0fbd3400,2026-11-24,historical evidence,False,485,#45 CLOSED,"Unique commits not in integration (corpus/cycle work, records); preserve",TXN-DEMO: regenerate expected values on the integrated tree (#40+#41+#42+#43)
 claude/c14-walkthrough-audit,571cf140,2026-11-26,historical evidence,False,764,#64 OPEN,Unique review/evidence records not in integration; preserve,C14 audit: C3 applied to USER_JOURNEYS J13

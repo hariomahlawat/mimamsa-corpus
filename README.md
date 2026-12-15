@@ -40,7 +40,7 @@ The project brief is [`CLAUDE.md`](CLAUDE.md). The running work log is [`PROGRES
 | --- | --- |
 | Code, schemas, configuration, tests, documentation and review records | This GitHub repository (**public**) |
 | **Corpus data (central copy)**: raw files, metadata, text, relations and manifests | Hugging Face dataset `hariomahlawat/mimamsa-corpus` (**private**), governed by [ADR-0004](docs/governance/CORPUS_REPOSITORY_GOVERNANCE.md) |
-| Secondary raw-file copy | Branch `raw-data` of this repository. This repository is public, so that branch is public too (see the housekeeping record) |
+| Secondary raw-file copy | Branch `raw-data` of this repository (official public sources) |
 | Restricted or protected evaluation material | **Never** in this repository. It is held offline under local custody |
 
 ## Building and testing

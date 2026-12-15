@@ -186,16 +186,12 @@ spot-checked. No file was changed.
 - Two `app/b1/evidence/c14_safety` screenshots are identical, which may be a wrong capture.
 - Both are added to R1.1 as **HK-3**.
 
-**Disclosure risks.** The repository is public, which the owner accepted on 11 Dec 2026:
-
-| # | Finding | Risk | Proposal |
-| --- | --- | --- | --- |
-| P1 | **Evaluation ground truth and holdout sets are tracked:** C11 `holdout/ground_truth_{A,B}.csv`, C12 `holdout_v3/GROUND_TRUTH_V3.csv`, C13 `coding/truth/H-*-C13.csv`, OCR `ground_truth/GT01–GT06`, contract `golden.json` fixtures (68 paths match holdout or ground truth). The protected R1 holdout and the 50-question golden set are **not** tracked | Any of these sets still used as a *blind* holdout is no longer blind | **Owner/Codex:** confirm the sets are retired as blind holdouts and record that; future holdouts stay outside git. Removing them from history would be destructive and is not proposed |
-| P2 | Manual of Military Law–derived paraphrase remains in git history (`V3-FABLE/M_manual/DISCLOSURE_FINDINGS.md` §6, already open for the owner). The current files are consistent with the remediation | Copyright and source-control risk in history | Owner decision; a history rewrite is destructive and owner-reserved |
-| P3 | The owner's personal Gmail is the crawler `contact_email` (`config/sources.yaml`, and two snapshot copies). An advocate's contact details appear inside a public judgment's text in a C10 batch file | Personal data in a public repository | Owner: consider a project alias for the crawler contact (editing current files is non-destructive). The judgment text is public-source content; leave it |
-| P4 | Absolute local paths: `E:\Mimamsa-Data` (258 lines, 131 files) and `E:\Dot Net Web Development` (85 lines, 9 files); `E:\Mimamsa-Protected-Eval` is *named* in 4 files. No user-profile path (these are already redacted to `<user>`) and no scratch paths | Reveals machine layout and secret file names (`secrets\pg_*.pw`, by name only) | Use variables in new scripts and records; leave hash-pinned evidence unchanged |
-| P5 | Credentials: **none live**. Only throwaway CI, PoC and test passwords appear (`app-ci.yml`, `app-windows-poc.yml`, PoC install scripts, test literals). No `.env`, key or credential files. The `.der`/`.pem` files are public certificates | Low | None, beyond the `.gitignore` hardening (HK-2) |
-| P6 | The `raw-data` branch holds raw source files in a public repository. Its README text called it private | These are official public documents, but the branch is public, not private as described | D7: owner decision |
+**Disclosure.** The disclosure findings first raised here as P1–P6 were rationalised on 15 Dec 2026 under the
+owner's policy that public visibility and the use of public legal sources are intentional.
+- Closed findings and the basis for each: [`docs/governance/DISCLOSURE_ASSURANCE_RECORD.md`](../governance/DISCLOSURE_ASSURANCE_RECORD.md).
+  P1 → H-6, P3 (the judgment text) → H-3, P4 → H-4, P5 → H-5, P6 → H-2.
+- Open concerns: [`docs/governance/DISCLOSURE_AND_EVALUATION_REGISTER.md`](../governance/DISCLOSURE_AND_EVALUATION_REGISTER.md).
+  P2 → R-1, P3 (the crawler contact) → R-2.
 
 **Line endings and ignore rules (HK-2, R1.1):**
 - There is no repository-wide line-ending rule. The index is mixed: 217 CRLF files and 6 mixed files, in addition
@@ -213,7 +209,7 @@ spot-checked. No file was changed.
   #8/#17/#23.
 - **HK-2:** line-ending policy, reproducible .NET build, `.gitignore` hardening.
 - **HK-3:** the duplicate OCR text and the duplicate screenshot.
-- **HK-4:** holdout retirement record (P1).
+- **HK-4:** holdout retirement record (P1). **Complete**: tracked sets reclassified as development benchmarks.
 
 ## 9. Proposed destructive or outward actions (each needs approval; none done)
 
@@ -225,13 +221,13 @@ spot-checked. No file was changed.
 | D4 | Create annotated `archive/<branch>` tags for the 19 historical-evidence branches, the 6 superseded or partly superseded branches, and the 2 proposal branches | none (creating tags is additive, but it is an outward change, so it is listed) | Each tip stays reachable forever |
 | D5 | Delete the remote branches that are fully contained in `main` after D1 (the 142 merged or superseded-contained branches) | After D1. Every tip is verified to be an ancestor of `main` by script just before deletion | Contained in `main`; also archive-tag any branch still named in a record |
 | D6 | Close #58, #59, #62, #63, #64, #65, #76, #81 without merging, as historical | After D4, and once owner/Codex confirm that the unadopted C14 code is not needed | Archive tags |
-| D7 | Decide the future of `raw-data`: keep it, make it private by moving it to a private repository, or retire it (see §8) | Owner decision. Changing visibility or deleting is owner-reserved | The Hugging Face dataset holds the central copy |
+| D7 | Decide whether to keep or retire the `raw-data` branch. This is housekeeping only: its public visibility is intentional (record H-2) | Owner decision. Deleting it is owner-reserved |
 | D8 | Apply the repository settings in DEVELOPMENT_WORKFLOW §5 (branch and tag protection) | Owner | n/a |
 | D9 | Remove obsolete tracked files listed in §8 (if any) | Owner; never evidence or originals | Git history |
 
 **Branches kept indefinitely:**
 - `main`;
-- `raw-data` (pending D7);
+- `raw-data` (D7: keep or retire);
 - the release lines until R1 is released;
 - every historical-evidence branch until its archive tag exists. Their content is never deleted, only the branch
   ref, and only after D4.
@@ -267,20 +263,9 @@ rebuild was run for this check.
 
 ### 10.2 Disclosure review of the consolidated tree
 
-- **The full tracked tree** was reviewed in §8. Its open owner decisions are unchanged:
-  - P1: ground-truth and holdout sets that are tracked;
-  - P2: manual-derived text in history;
-  - P3: the personal contact address;
-  - P4: absolute local paths;
-  - P6: the public `raw-data` branch.
-- **The 25 files added or changed since that review** were scanned for credentials, passwords, user-profile and local
-  scratch paths, protected-evaluation references, e-mail addresses and security markings:
-  - credentials, passwords, user-profile paths, scratch or data paths: **none**;
-  - "restricted": refers to the *restricted operating profile*;
-  - "SECRET" and 381 e-mail addresses: appear only inside verbatim upstream licence and notice texts in
-    `THIRD_PARTY_NOTICES.md`. Licences require these attributions to be kept;
-  - "holdout": appears once, in the handover statement that protected holdouts were **not** accessed.
-- **No new disclosure risk.** The repository is public, which the owner accepted.
+The 25 files added since §8 hold no credentials, personal data beyond verbatim upstream licence attributions, local
+scratch or user paths, or protected evaluation content. The current position is in
+[`DISCLOSURE_AND_EVALUATION_REGISTER.md`](../governance/DISCLOSURE_AND_EVALUATION_REGISTER.md).
 
 ### 10.3 Final pull-request and branch-retirement plan
 
@@ -289,7 +274,7 @@ integration head at consolidation. Remote branches total 176, including `release
 
 | Proposed action | Branches |
 | --- | --- |
-| KEEP: `main`, `raw-data` (pending D7), `release/r1-integration`, `claude/r1-ai-research`, `claude/r1-corpus-sc1` | 5 |
+| KEEP: `main`, `raw-data` (D7: keep or retire), `release/r1-integration`, `claude/r1-ai-research`, `claude/r1-corpus-sc1` | 5 |
 | KEEP for R1.1 review: `claude/v3-successor`, `claude/v3-fable-corpus-qualification`, `claude/v3-successor-inputs-digest-proposal`, `claude/v3-r2-b7-lifecycle-harness` | 4 |
 | Fully contained in the integration branch: create an `archive/<branch>` tag, delete the branch **only after** the merge to `main` and owner approval | 142 |
 | Unique commits (historical evidence, or partly superseded): create an `archive/<branch>` tag and **keep the branch** until the owner decides | 25 |
@@ -310,7 +295,7 @@ integration head at consolidation. Remote branches total 176, including `release
 3. Close the superseded pull requests (D2, D3, D6).
 4. Delete the contained branches (D5). A script re-checks that each tip is an ancestor of `main` immediately before
    deleting it.
-5. Decide `raw-data` (D7).
+5. Decide whether to keep `raw-data` (D7).
 6. Apply branch and tag protection (D8).
 
 **Not affected:** the RC-3 tags, the frozen package and its companions, the Hugging Face dataset, repository
@@ -318,6 +303,6 @@ visibility.
 
 ### 10.4 Preserved
 
-- `docs/ops/r1/R1_1_IMPROVEMENT_REGISTER.md`, including HK-1 to HK-4, is unchanged and carried on the integration
+- `docs/ops/r1/R1_1_IMPROVEMENT_REGISTER.md`, including HK-1 to HK-4 (HK-4 now complete), is carried on the integration
   branch.
 - R1.1 starts from `main` after consolidation, on `release/r1.1`, per DEVELOPMENT_WORKFLOW.md.
