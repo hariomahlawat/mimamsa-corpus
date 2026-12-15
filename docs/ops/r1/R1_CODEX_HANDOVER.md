@@ -62,3 +62,30 @@ promotion and HF modifications stay reserved to the owner.
 - Protected evaluation and holdouts: not accessed.
 - No soak or extended model experimentation.
 - No further full corpus rebuild.
+
+## 6. RC-2 addendum: focused acceptance scope (15 Dec 2026)
+
+RC-2 is RC-1 plus a corrective cycle that followed Fable's browser evaluation. The corpus is unchanged. Diff to review:
+`git diff r1-rc1-app..<RC-2 commit> -- app/b1`. Please review only the following.
+
+1. **`SearchService.AgentCandidates`.**
+   - Interleaving: when no instrument is named, statute-lane and plain candidates alternate, plain first.
+   - `GeneralCode` ordering puts the general criminal codes after service law.
+   - `ServiceCues` maps service nouns and procedure names to an instrument.
+   - `NamedInstrument(out explicitName)`: only an explicit name puts the lane first.
+   - Check: these are ordering aids only. Every candidate still passes the caller's `Admit`, and the claim verifier is
+     unchanged.
+2. **Search identifier scoping.** In `SearchService`, a Rule or Regulation provision word adds that kind word to
+   `ResolveInstrument` when the typed words name no kind. It falls back to the old resolution when the result is NotHeld.
+3. **`DocumentRecord.IsStatute`.** Tribunal and court orders are excluded; this removes 604 AFT orders from the statute
+   paths: search scoping, the statute lists and the provision index.
+4. **`DocumentRecord.CleanTitle`.** Applied at load: it strips internal acquisition labels and replaces the untitled
+   placeholder. The records and hashes are unchanged.
+5. **`SearchService.NotHeldInstruments`.** A new `not_held` field in the Ask response, for display only.
+6. **Commander `discovery_excerpt` (`Api.Workspace.ProvisionDto`).** Shown only when `!QuotingPermitted &&
+   AgentDiscoveryAllowed(d)`, which is the existing Ask rule. Please confirm this matches the owner-approved discovery
+   policy.
+7. **UI only:** `assistant.js`, `pages.js`, `workspace.js`, `research.js`, `ui.js`, `app.js` and `app.css`.
+
+Tests: 239 of 239 focused tests, including the new `R1EvaluationFixTests`. Fable's re-test results are in the register.
+The package and its hash are in `<SCRATCH>\r1-rc\RC2_PACKAGE.json`.
