@@ -125,3 +125,10 @@ RC-3 corrections (app `13767a33`, package `pkg-13767a33`, SHA256SUMS 410dd38d…
 | PE-18 remainder | after a cancel, focus returns to the question box | code |
 | PE-09 remainder | the storage host shown as source is the actual official fetch URL | QUEUED-R1.1 (wording) |
 | PE-13 remainder | Army Act s.39 absent for Q16; two judgments concern other uniformed forces | QUEUED-R1.1 (ranking quality) |
+
+**Fable regression addendum** (RC2_RETEST.md §5, on RC-2):
+- **Q11, second trial:** mixed → good. BNSS double-jeopardy provisions are kept, Army Act s.121 is now E2, and Purushottam and CrPC s.300 are retained. **No regression** from ordering the codes after service law.
+- **Q10:** not a regression; this is still PE-15.
+- **Ranks:** sepoy, jawan and soldier all routed to the Army Act; no rank-related miss.
+
+Fable's only remaining pre-release item, PE-25, is fixed in RC-3 (evidence above). RC-3's code-mention rule keeps Q11's behaviour.
