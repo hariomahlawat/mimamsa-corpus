@@ -16,9 +16,9 @@ This request asks for Codex's review of the final diff.
 | Item | Value |
 | --- | --- |
 | PR | #105, `claude/r1-offline-distribution` → `release/r1` |
-| Diff | `origin/release/r1` (`a5196e84`) ... `44934815` (code and shipped docs; later commits on the branch change only this request and `docs/release/records/R1-RC3.md`) |
+| Diff | `origin/release/r1` (`a5196e84`) ... `9fa71236` (code and shipped docs; later commits change only this request and `docs/release/records/R1-RC3.md`) |
 | Bundle spec | `docs/release/bundles/r1-rc3.json` |
-| Bundle | `Mimamsa-R1-RC3-win-x64-full`, id `610504dc69d3d009f2110be315e684e1fdb659fb543c57a4215843d6feb96746` (sha256 of its `SHA256SUMS`), 22,781 files, kept in controlled local storage (not uploaded) |
+| Bundle | `Mimamsa-R1-RC3-win-x64-full`, id `90181063ae5c8f15fc142dd025a823728206b154f4889062d0db7fd9c35f545f` (sha256 of its `SHA256SUMS`), 22,781 files, kept in controlled local storage (not uploaded) |
 
 ## Out of scope (accepted RC-3 components; please do not reopen)
 

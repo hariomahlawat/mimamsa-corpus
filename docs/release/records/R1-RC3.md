@@ -3,12 +3,12 @@
 | Item | Value |
 | --- | --- |
 | Bundle | `Mimamsa-R1-RC3-win-x64-full` (kind `full`, format `mimamsa-offline-bundle/1`) |
-| Bundle id (sha256 of `SHA256SUMS`) | `610504dc69d3d009f2110be315e684e1fdb659fb543c57a4215843d6feb96746` |
-| Status | **COMPLETE**. Assembly history: `8bb8fb1d…` lacked the prerequisites (superseded, removed); `c5eaaaf5…` carried the setup tools before review, and `f87423c7…` carried the install guide before the web-role note. Each was superseded and removed once its replacement was verified. All three COMPLETE assemblies carry identical accepted component identities; only `setup/` and `docs/` differ |
+| Bundle id (sha256 of `SHA256SUMS`) | `90181063ae5c8f15fc142dd025a823728206b154f4889062d0db7fd9c35f545f` |
+| Status | **COMPLETE**. Assembly history: `8bb8fb1d…` lacked the prerequisites (superseded, removed); `c5eaaaf5…` carried the setup tools before review, `f87423c7…` the install guide before the web-role note, and `610504dc…` the setup before the Codex re-review fixes (`9fa71236`). Each was superseded and removed once its replacement was verified. All three COMPLETE assemblies carry identical accepted component identities; only `setup/` and `docs/` differ |
 | Signing class | **DEVELOPMENT**. The corpus is signed with development key `dev-7e6941db…`, which production sites refuse. The application has no Authenticode signature. Production signing is on HOLD |
 | Qualification | DQ-1 is OPEN: the isolated-host service installation rehearsal is deferred. RC-3 acceptance conditions 2–4 are open |
 | Storage | Controlled local storage, `<DIST>\bundles\` (outside every Git tree and outside Hugging Face). Public upload needs owner authorisation |
-| Assembled | 15 Dec 2026 from `docs/release/bundles/r1-rc3.json` with the tools at `07165788` and the docs at `44934815`. 22,781 files, 4.0 GB. Nothing was rebuilt |
+| Assembled | 15 Dec 2026 from `docs/release/bundles/r1-rc3.json` with the tools at `9fa71236` and the docs at `44934815`. 22,781 files, 4.0 GB. Nothing was rebuilt |
 
 ## Components (each verified against its pinned identity before and after copying)
 
@@ -33,6 +33,7 @@ size and every member of the Python runtime and wheel archives.
 | Focused review (Claude) | Orchestration, prerequisite verification, update binding, recovery, rollback | Fixed in `bbe8da16`: re-runs no longer nest or leave stale copies; updates record pending state and resume; a failed application update reverts its binaries; LoadCorpus resumes; rollback and activation wait for the web service and follow the runbook's single restart-and-repeat |
 | Independent differential review (fresh reviewer, diff only; accepted RC-3 components out of scope) | Same, plus the exclusion scan and identities | 12 findings, fixed in `64d7489a`, `fc44829e` and `07165788`: Restore follows the SiteRestore contract (clean reinstall, `-BackupKey`, re-import, stage, recover to OPEN); installation binding and COMPLETE-only; persisted settings; web Modify on `text_store\web` and `search_index\web`; service registry key restricted; SCRAM verifier, so no password in SQL or server logs; streaming and archive scan with tightened patterns; `extra_files` in update identity; read-only staging cleanup |
 | Codex (PR #105, at `bbe8da16`) | Diff | 3 × P1. Restore recovery and web cache folders: fixed in `64d7489a`. Web service on the owner role: kept for RC-3. It is the configuration every accepted journey qualifies, and the frozen application creates its tables at start, so it cannot run under the restricted role. Tracked as R1.1 register item 5.5 |
+| Codex re-review (PR #105, at `44934815`) | Diff | 1 × P1: a reinstall left an existing owner role on its old password. Fixed in `9fa71236`, where an existing role takes the new password, as `db-setup` does for its roles. 1 × P2: an update assembled from read-only inputs could not drop unchanged components. Fixed in `9fa71236` with a regression test. The bundle was reassembled as `90181063…`; only `setup/` changed. |
 
 ## Verification performed
 
@@ -41,8 +42,8 @@ size and every member of the Python runtime and wheel archives.
 | Prerequisite provenance | .NET and ASP.NET Core: sha512 equals Microsoft's release metadata, and Authenticode is valid (CN=.NET). VC++: Authenticode valid (Microsoft Corporation), and the sha256 equals the hash in Microsoft's download path. PostgreSQL: Authenticode valid (EnterpriseDB Corporation). Python: sha256 equals python.org's published checksum. Every wheel: sha256 equals its PyPI digest |
 | Bundled-Python corpus import | `setup/import_corpus.py` ran with the bundle's own Python 3.13.17 and wheels into a scratch site: `ok`, release `R16-mkr2g-…`, 5,138 documents, 5,138 derived texts and 30,964 candidates verified, 0 refusals, 409 s. This matches the accepted candidate site. The scratch site was then removed |
 | Bundled-Python import after review | `import_corpus.py` changed only in its new-site test (it ignores the importer's own `.tmp-*` entries); the importer, Python and wheels are unchanged, so the result above stands |
-| `offline_bundle.py verify` (`610504dc…`) | `ok: true`, 0 mismatches, 0 unlisted files, 0 component failures |
-| `Setup.cmd -Step Verify` (`610504dc…`, the bundled PowerShell verifier) | PASS, same bundle id |
+| `offline_bundle.py verify` (`90181063…`) | `ok: true`, 0 mismatches, 0 unlisted files, 0 component failures |
+| `Setup.cmd -Step Verify` (`90181063…`, the bundled PowerShell verifier) | PASS, same bundle id |
 | `Setup.cmd -Step Prerequisites` and `Status` (`c5eaaaf5…`) | Ran read-only on the assembly host. All six bundled prerequisites are reported PRESENT |
 | `Setup.cmd -Step Install` without elevation (`c5eaaaf5…`) | Refused, and nothing was created. Not repeated for the later assemblies (the elevation check runs before any other action and is unchanged) |
 | Setup parse and units | Parses under PowerShell 7 and 5.1; `Replace-Dir` and the SCRAM verifier were exercised in isolation (the verifier against an independent Python implementation) |
