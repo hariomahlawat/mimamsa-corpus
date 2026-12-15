@@ -186,6 +186,16 @@ function Set-RegisterFor([string]$gen) {
     if (-not (Test-Path $a)) { throw "the restricted-material register $want pinned by generation $gen is not held (config\registers); supply the bundle that carries it" }
     $tmp = "$cur.tmp"; Copy-Item -Force $a $tmp; Move-Item -Force $tmp $cur
 }
+# the register a release pins (RELEASE.json restricted_material.config_sha256): from the archive, the bundle or the file
+# in place, whichever has that hash (a restored backup brings the archive of the registers its generations used)
+function Register-ForRelease([string]$release) {
+    $want = (Get-Content -Raw (Join-Path $release 'RELEASE.json') | ConvertFrom-Json).restricted_material.config_sha256
+    $cands = @((Join-Path $Cfg "registers\$want.json"), (Join-Path $Bundle 'importer\config\restricted_material.json'), (Register-File))
+    foreach ($c in $cands) {
+        if ((Test-Path $c) -and (Get-FileHash -Algorithm SHA256 $c).Hash.ToLower() -eq $want) { [void](Save-Register $c); return $c }
+    }
+    throw "the restricted-material register $want pinned by release $release is not held (config\registers, this bundle); supply the bundle that carries it. Nothing was imported."
+}
 function Invoke-Change([string]$cmd, [string]$to) {
     # runbook section 2/3: restart, change; on RESTART_REQUIRED or PARTICIPANT_NOT_PREPARED restart once and repeat once.
     # The web restarts on the ACTIVE generation's register; the target's register is put in place for the change.
@@ -446,7 +456,7 @@ function Base-Media([string]$release, [hashtable]$media) {
 function Import-Corpus([switch]$StageOnly, [string]$Release = (Corpus-Dir), [hashtable]$Media = $null, [string]$DeltaBase = 'active') {
     $argv = @('-I', (Join-Path $AppDir 'setup\import_corpus.py'), '--src', (Join-Path $AppDir 'importer-src'), '--libs', (Join-Path $AppDir 'python-libs'),
               '--site', $Site, '--release', $Release, '--trust', (Trust-List),
-              '--register', $(if (Test-Path ($br = Join-Path $Bundle 'importer\config\restricted_material.json')) { $br } else { Register-File }), '--work', (Join-Path $DataRoot 'scratch\import-work'), '--mode', 'development')
+              '--register', (Register-ForRelease $Release), '--work', (Join-Path $DataRoot 'scratch\import-work'), '--mode', 'development')
     if ($StageOnly) { $argv += '--stage-only' }
     else {
         # first corpus on a new site: the register authority's initial exclusion media (signed exclusion channel)
@@ -602,6 +612,7 @@ function Step-Restore {
         $argv = @('recover', '--site', $Site, '--pg-env', 'MIMAMSA_PG_OWNER', '--knowledge-rows'); if ($IsDev) { $argv += '--development' }
         $rc = Invoke-Json $Act $argv
         if ($rc.Code -ne 0 -or $rc.Out.state -ne 'OPEN') { throw "recover did not reach OPEN: $($rc.Raw). Fix the cause and re-run -Step Restore with the same -BackupPath: it resumes" }
+        Set-RegisterFor $head           # the web starts on the head generation, with the register it pins
         Remove-Item -Force $ckpt
     } finally { Remove-Item Env:MIMAMSA_PG_OWNER, Env:MIMAMSA_PG_LOADER -ErrorAction SilentlyContinue }
     Copy-Item -Force $BackupKey (Join-Path $Secrets 'backup.key')
