@@ -1,0 +1,157 @@
+{
+ "build_id": "B-20261215-cq1-demo-68",
+ "contract": "mimamsa-corpus-contract/2.1",
+ "inputs": {
+  "contracts": {
+   "corpus": "mimamsa-corpus-contract/2.1",
+   "v1": "1.0.0"
+  },
+  "git": [
+   {
+    "commit": "2541aec304b9504542d0c6f5626cc596932b84f3",
+    "purpose": "CP-1 integrated stack (PR #87 on the 2.1 interfaces of PR #82) that the S3-A real-corpus build extends"
+   },
+   {
+    "commit": "ba1f4c16c3a2acae8d68b0ddc0859294e5091ec8",
+    "purpose": "Cycle 15 candidate v7 HF receipt (legal_knowledge/audit_work/C15-CORPUS-ENGINEERING/candidate-v7-hf-receipt.json)"
+   },
+   {
+    "commit": "e81bf85e738bef65bf6bd6d122bb35afb4343dd4",
+    "purpose": "R1 CQ-1 completeness register S0-S2 wiring (mimamsa_kbuild.completeness_register)"
+   },
+   {
+    "commit": "befeddeebf33a34047f804315c4f1f37e8e00ea0",
+    "purpose": "R1 CQ-1 completeness register narrowed to 68 entries (config/completeness_register.json, pin 2fb7143b); demonstration generation of only those 68 documents (INTEGRATION.md section 7), not an R1 candidate"
+   }
+  ],
+  "hf": [
+   {
+    "purpose": "branch stream-a-mkr2, owner-pinned 2026-12-07: canonical corpus, additions v3a_2026-12-07, producer generation e4732b81 and its receipts transport",
+    "repo": "hariomahlawat/mimamsa-corpus",
+    "revision": "2a9eeef413b85f845af8b34748a2db59d4754906"
+   },
+   {
+    "purpose": "Cycle 15 candidate package v7 (branch cycle15-candidates at the receipt revision): V7_REFERENCE candidate sets only, never served",
+    "repo": "hariomahlawat/mimamsa-corpus",
+    "revision": "217020dbd969e14c2373697f4094fa00557962a6"
+   }
+  ],
+  "models": [],
+  "producer_generations": [],
+  "restricted_register_sha256": "fc7ea07e62e7e41f348639973f19187540593e7b3237933758f64e865b95b2b6",
+  "tools": [
+   {
+    "commit": null,
+    "config_sha256": null,
+    "name": "mimamsa_kbuild",
+    "version": "0.2.0"
+   },
+   {
+    "commit": null,
+    "config_sha256": "2fb7143b795b39484f20a244f6fa8e38e703ff534196615ff23a25557a03c214",
+    "name": "mimamsa_kbuild.completeness_register",
+    "version": "1"
+   },
+   {
+    "commit": null,
+    "config_sha256": "85170844ff76c497b1193f2c83ac00ad3515739dd69faf473136ffda8b693eea",
+    "name": "mimamsa_kbuild.fetch_plan",
+    "version": "1"
+   },
+   {
+    "commit": null,
+    "config_sha256": "fcf582af7ca52bccf49fe7001f6c4d45834843d6410a5bea2ba9441652b01573",
+    "name": "mimamsa_kbuild.held_copies",
+    "version": "1"
+   },
+   {
+    "commit": null,
+    "config_sha256": "b596db980e70fcfd45d063da323a54798bde07e18babeae40b5bb1a932baf209",
+    "name": "mimamsa_kbuild.page_rederive",
+    "version": "1"
+   }
+  ]
+ },
+ "output_dir": "build/B-20261215-cq1-demo-68",
+ "pinned_build_time": "2026-12-15T00:00:00Z",
+ "record_kind": "mkr_build_spec",
+ "release": {
+  "base_mode": "FULL",
+  "base_release_id": null,
+  "release_id": "R16-cq1-demo-68-20261215-85170844",
+  "release_sequence": 1,
+  "signing_mode": "DEVELOPMENT"
+ },
+ "resources": {
+  "cpu_priority": "BELOW_NORMAL",
+  "io_priority": "LOW",
+  "max_disk_bytes": 34359738368,
+  "max_memory_bytes": 4294967296,
+  "max_workers": 2,
+  "measured_logical_cpus": 12,
+  "measured_memory_bytes": 16929980416,
+  "shared_host": true
+ },
+ "stages": [
+  {
+   "max_workers": 1,
+   "name": "spec",
+   "network": false,
+   "stage_id": "S0"
+  },
+  {
+   "max_workers": 2,
+   "name": "fetch",
+   "network": true,
+   "stage_id": "S1"
+  },
+  {
+   "max_workers": 1,
+   "name": "validate",
+   "network": false,
+   "stage_id": "S2"
+  },
+  {
+   "max_workers": 1,
+   "name": "text",
+   "network": false,
+   "stage_id": "S3"
+  },
+  {
+   "max_workers": 1,
+   "name": "bundle",
+   "network": false,
+   "stage_id": "S4"
+  },
+  {
+   "max_workers": 1,
+   "name": "ref-import",
+   "network": false,
+   "stage_id": "S5"
+  },
+  {
+   "max_workers": 2,
+   "name": "accelerate",
+   "network": false,
+   "stage_id": "S6"
+  },
+  {
+   "max_workers": 1,
+   "name": "assemble",
+   "network": false,
+   "stage_id": "S7"
+  },
+  {
+   "max_workers": 1,
+   "name": "sign",
+   "network": false,
+   "stage_id": "S8"
+  },
+  {
+   "max_workers": 1,
+   "name": "verify",
+   "network": false,
+   "stage_id": "S9"
+  }
+ ]
+}
