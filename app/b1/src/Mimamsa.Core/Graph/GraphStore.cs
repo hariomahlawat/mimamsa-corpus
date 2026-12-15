@@ -105,8 +105,8 @@ public sealed class GraphStore(NpgsqlDataSource db)
     /// copied generation_id is estimated at one row and the statistics and lookup queries pick nested-loop plans that
     /// ran past the command timeout at MKR-1 scale (C16 RR re-run). Also run when the identical graph is already
     /// published, in case an earlier publisher stopped between commit and this step. ANALYZE samples; it is quick.
-    /// Operational constraint: the publishing role must own the graph tables (today the application connects as the
-    /// database owner and creates them). PostgreSQL silently skips ANALYZE for a non-owner, so that case is refused
+    /// Operational constraint: the publishing role must own the graph tables, or (R1.1 5.5, PostgreSQL 17+) hold MAINTAIN
+    /// on them, which Setup grants the restricted web role (WebSchema.EnsureAsync). PostgreSQL silently skips ANALYZE for a non-owner, so that case is refused
     /// here (GRAPH_STATISTICS_NOT_REFRESHABLE) instead of serving a generation whose queries can run past the timeout.
     /// Test seam only (C16 round 3, MKR1-GRAPH-01 condition): runs before the statistics refresh. Null in production.
     internal Func<Task>? BeforeAnalyzeHook;
@@ -115,7 +115,10 @@ public sealed class GraphStore(NpgsqlDataSource db)
     {
         if (BeforeAnalyzeHook is not null) await BeforeAnalyzeHook();
         await using (var own = new NpgsqlCommand("""
-            SELECT bool_and(pg_has_role(current_user, k.relowner, 'USAGE')) FROM pg_class k
+            SELECT bool_and(pg_has_role(current_user, k.relowner, 'USAGE')
+                            -- R1.1 5.5: PostgreSQL 17+ MAINTAIN lets the restricted web role refresh statistics
+                            OR CASE WHEN current_setting('server_version_num')::int >= 170000
+                                    THEN has_table_privilege(current_user, k.oid, 'MAINTAIN') ELSE false END) FROM pg_class k
             WHERE k.oid IN ('graph_generation'::regclass, 'graph_nodes'::regclass, 'graph_edges'::regclass)
             """, c))
             if (await own.ExecuteScalarAsync() is not true)

@@ -15,6 +15,18 @@ var builder = WebApplication.CreateBuilder(args);
 var conf = builder.Configuration;
 var cs = conf["Mimamsa:Db"] is { Length: > 0 } dsn ? dsn : throw new InvalidOperationException("Mimamsa:Db (PostgreSQL connection string) is required");
 
+// ---- CLI (R1.1 5.5): `--ensure-schema [--web-role <role>]`: create or update the web's tables as the database OWNER
+// (granting the web role MAINTAIN on the graph tables), then exit. Setup runs this so that the
+// service itself can run as the restricted <prefix>web role with Mimamsa:DbSchema = setup.
+if (args.Length >= 1 && args[0] == "--ensure-schema")
+{
+    await using var ds1 = new NpgsqlDataSourceBuilder(cs).Build();
+    await Mimamsa.Core.Install.WebSchema.EnsureAsync(ds1, args.Length >= 3 && args[1] == "--web-role" ? args[2] : null);
+    Console.WriteLine("schema ensured");
+    return 0;
+}
+var schemaBySetup = Mimamsa.Core.Install.WebSchema.ManagedBySetup(conf["Mimamsa:DbSchema"]);
+
 // ---- CLI: create a local account (password from MIMAMSA_NEW_PASSWORD or stdin; never from the command line)
 if (args.Length >= 3 && args[0] == "--add-user")
 {
@@ -317,9 +329,12 @@ var app = builder.Build();
 var log = app.Services.GetRequiredService<ILoggerFactory>().CreateLogger("mimamsa");
 
 // ---- start-up: schemas, single serving instance, policy mirror, bootstrap accounts (test mode only)
-await identity.EnsureSchemaAsync();
-await policy.EnsureSchemaAsync();
-await app0.Studio.EnsureSchemaAsync();
+if (!schemaBySetup)   // R1.1 5.5: otherwise Setup created them as the owner (--ensure-schema)
+{
+    await identity.EnsureSchemaAsync();
+    await policy.EnsureSchemaAsync();
+    await app0.Studio.EnsureSchemaAsync();
+}
 var instanceLockConn = await dataSource.OpenConnectionAsync();
 await using (var lk = new NpgsqlCommand("SELECT pg_try_advisory_lock(hashtext('mimamsa-b1-serving-instance'))", instanceLockConn))
 {
@@ -334,7 +349,7 @@ if (testMode && conf.GetValue("Mimamsa:Test:ResetState", false))
     await using var cmd = new NpgsqlCommand("TRUNCATE app_sessions, app_users, audit_log, withdrawals, vault_copies, studio_versions, studio_documents, studio_notes; UPDATE serving_policy SET epoch = 1, digest = 'state-1'", c);
     await cmd.ExecuteNonQueryAsync();
 }
-await ledger.InitAsync(resetForTest: testMode && conf.GetValue("Mimamsa:Test:ResetLedger", false));
+await ledger.InitAsync(resetForTest: testMode && conf.GetValue("Mimamsa:Test:ResetLedger", false), createSchema: !schemaBySetup);
 await policy.SyncCopiesAsync(generation.Documents.Values.Select(d => (d.DocId, d.CopySha, d.CopyBytes))
     .Concat(generation.HeldCopies.Values.Where(h => !generation.Documents.ContainsKey(h.DocId) || generation.Documents[h.DocId].CopySha != h.Sha)
                                         .Select(h => (h.DocId, h.Sha, h.Bytes))));
@@ -348,7 +363,7 @@ try
     phase.Restart();
     var graph = Mimamsa.Core.Graph.GraphBuilder.Build(generation);
     var graphDb = new Mimamsa.Core.Graph.GraphStore(dataSource);
-    await graphDb.EnsureSchemaAsync();
+    if (!schemaBySetup) await graphDb.EnsureSchemaAsync();
     var published = await graphDb.PublishAsync(graph);
     var (ok, detail) = await graphDb.VerifyAsync(graph);
     if (ok) { app0.Graph = graph; app0.GraphDb = graphDb; }
@@ -547,7 +562,7 @@ if (activationConf)
             // the graph is part of the verified services: a target whose graph does not publish and verify is refused
             var graph = Mimamsa.Core.Graph.GraphBuilder.Build(g);
             var graphDb = new Mimamsa.Core.Graph.GraphStore(dataSource);
-            graphDb.EnsureSchemaAsync().GetAwaiter().GetResult();
+            if (!schemaBySetup) graphDb.EnsureSchemaAsync().GetAwaiter().GetResult();
             graphDb.PublishAsync(graph).GetAwaiter().GetResult();
             var (ok, _) = graphDb.VerifyAsync(graph).GetAwaiter().GetResult();
             if (!ok) throw new InvalidOperationException("graph failed verification");

@@ -145,9 +145,11 @@ generation keeps serving.
 If activation is refused with `RESTART_REQUIRED` or `PARTICIPANT_NOT_PREPARED`, setup restarts the web service and
 repeats the change once (runbook §2 and §3). A damaged installation is rebuilt from the backup as in section 5.
 
-**Database role of the web service (development configuration).** The web service connects as the database owner,
-as in every accepted test journey, because it creates its own tables when it starts. Release 1.1 moves that to setup and
-runs the web service under its restricted role (improvement register 5.5).
+**Database role of the web service.** Setup creates the web's tables as the database owner (`Mimamsa.Web
+--ensure-schema`) at Install and at every application update. The web service itself connects as the restricted
+`mimamsa_web` role, which has data access but cannot create or alter tables. It refreshes graph statistics through the
+PostgreSQL 17+ `MAINTAIN` privilege on the graph tables. (The R1-RC3 application connected as the owner; improvement
+register 5.5.)
 
 ## 7. Where things are
 
