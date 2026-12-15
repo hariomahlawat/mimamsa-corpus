@@ -16,10 +16,10 @@ This request asks for Codex's review of the final diff.
 | Item | Value |
 | --- | --- |
 | PR | #105, `claude/r1-offline-distribution` → `release/r1` |
-| Diff | `origin/release/r1` (`a5196e84`) ... `9fa71236` (code and shipped docs; later commits change only this request and `docs/release/records/R1-RC3.md`) |
+| Diff | `origin/release/r1` (`a5196e84`) ... `28f4f3b5` (cleared by Codex: no major issues) |
 | Bundle spec | `docs/release/bundles/r1-rc3.json` |
-| Bundle | `Mimamsa-R1-RC3-win-x64-full`, id `90181063ae5c8f15fc142dd025a823728206b154f4889062d0db7fd9c35f545f` (sha256 of its `SHA256SUMS`), 22,781 files, kept in controlled local storage (not uploaded) |
-| Note | That bundle carries the setup at `9fa71236`. Later setup fixes from this review are reassembled into a final bundle once the review is clear, and only `setup/` changes. Each assembly re-verifies every accepted component identity. |
+| Bundle | `Mimamsa-R1-RC3-win-x64-full`, id `6e0ed89596b2f54748f2831bb321e368294673f96589d5d64f16c3537ab21f48` (sha256 of its `SHA256SUMS`), 22,781 files, kept in controlled local storage (not uploaded) |
+| Note | Reassembled from `28f4f3b5` after the review cleared. Only `setup/` and `docs/` differ from earlier assemblies; every accepted component identity was re-verified. |
 
 ## Out of scope (accepted RC-3 components; please do not reopen)
 
