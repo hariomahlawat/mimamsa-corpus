@@ -213,7 +213,7 @@ The sections above are kept as written. This section records changes since.
 - §8.2: the P1 limit is 2 MiB/h (`OWNER_DECISION_R1_P1_GROWTH_LIMIT_2026-12-15.md`).
 - §8.6: the exception-register format was delegated to and decided by the engineering lead under the standing
   authority. It is a hash-chained, append-only JSONL file on the records branch, with private identities referenced
-  only by hash (`R1_EXCEPTION_REGISTER_2026-12-14.md` … `_2026-12-15.md`, 098ecd39). Adoption as a release control is
+  only by hash (`R1_EXCEPTION_REGISTER_2026-12-15.md`, 098ecd39). Adoption as a release control is
   still the owner's.
 
 **P1: INCOMPLETE.** This is not a pass or a fail (`R1_P1_SOAK_TERMINATION_2026-12-15.md`, fba810dc).
