@@ -28,12 +28,12 @@ Source:
 | R1-D002 | S2 | Layout | At 800–1024 px Ask kept the passage list at 440 px plus the document minimum, pushing the reader off screen | OPUS (browser) | FIXED | de8a1e6f: one-pane rule at ≤1279 px, passage list via the Results drawer. Browser: `shots/after/21_*` (before), `23_*`, `24_*` (after) |
 | R1-D003 | S3 | Reader | A direct `/d/` load after a server restart threw "Cannot read properties of undefined (reading 'preview')" | OPUS (browser console) | FIXED | 2d29140b: stale active-tab guard. Browser: no new console error |
 | R1-D004 | S2 | AI research | When a query named an Act ("Army Act 1950"), the statute lane ranked IPC/BNS sections first; for desertion it quoted the Disposal Act and Air Force Act | OPUS (M1 run) | FIXED | 2dd06f31: named-instrument preference. M1: Q3 now quotes Army Act s.38 |
-| R1-D005 | S2 | AI research | When a question names no Act, the statute lane can choose another service Act: "soldier … overstaying leave" quoted the Air Force Act | OPUS (browser) | OPEN | candidate: map service nouns (soldier/sepoy → Army Act; airman → Air Force Act; sailor → Navy Act) in the agent's instrument resolution |
-| R1-D006 | S2 | AI research | "Court of inquiry, cross-examination" shows BNSS/BSA provisions ahead of Army Rule 180 | OPUS (M1 run) | FIXED (pending corpus check) | procedure cues (court of inquiry, summary/abstract of evidence → Army Rules 1954); general criminal codes ordered after service instruments (R1-D010) |
-| R1-D008 | S1 | Search | "Army Rule 180" (also "Army Rule 22", "rule 180 army", "Army Rules 180") returned zero results with a non-clickable "which instrument?" chip naming the Army Act and the Army Rules. This is the commonest way an officer cites a rule | FABLE-EVAL | FIXED (pending browser check) | a Rule or Regulation provision word now implies that kind of instrument when the typed words name none ("Army" + Rule → Army Rules); falls back to the old resolution if nothing is held |
-| R1-D009 | S1 | AI research | Ask "Can a High Court hear a writ petition against an order of the AFT?": top quotations were BNSS appeal provisions and AFT Act s.1; no s.30/31, no judgment. Search "Rojer Mathew" finds 63 documents | FABLE-EVAL | FIXED (pending corpus check) | without an explicitly named instrument, statute-lane and plain-ranking candidates now alternate, plain first, so on-point judgments are not pushed below word-sharing provisions; AFT cue added |
-| R1-D010 | S1 | AI research | Ask "A jawan has four red ink entries. Can he be discharged…?": E1 BNSS s.187 badged Quotation; E2 AFT Practice Rules r.33. Search finds Veerendra Kumar Dubey (2015) etc. | FABLE-EVAL | FIXED (pending corpus check) | general criminal codes (BNS/BNSS/BSA, IPC/CrPC/IEA) ordered after service-law instruments unless named; jawan cue → Army Act; interleaving as R1-D009 |
-| R1-D011 | S2 | Statutes | Army Rules, any rule at 1366x768: banners and headers left about 40 px of the document; the header said "Section 10" for a Rule | FABLE-EVAL | FIXED (pending browser check) | the header says Rule/Regulation by instrument type; the notes, as-of control, version candidates and relationships fold into one collapsed "Amendment notes…" disclosure |
+| R1-D005 | S2 | AI research | When a question names no Act, the statute lane can choose another service Act: "soldier … overstaying leave" quoted the Air Force Act (also PE-13) | OPUS (browser) | FIXED | service-noun cues (soldier/sepoy/jawan/havildar → Army Act; airman → Air Force Act; sailor/seaman → Navy Act) order that Act's provisions first; ordering aid only. API: red-ink (jawan) question → Army Act first |
+| R1-D006 | S2 | AI research | "Court of inquiry, cross-examination" shows BNSS/BSA provisions ahead of Army Rule 180 | OPUS (M1 run) | FIXED | procedure cues (court of inquiry, summary/abstract of evidence → Army Rules 1954); general criminal codes ordered after service instruments (R1-D010) |
+| R1-D008 | S1 | Search | "Army Rule 180" (also "Army Rule 22", "rule 180 army", "Army Rules 180") returned zero results with a non-clickable "which instrument?" chip naming the Army Act and the Army Rules. This is the commonest way an officer cites a rule | FABLE-EVAL | FIXED | a Rule or Regulation provision word now implies that kind of instrument when the typed words name none ("Army" + Rule → Army Rules); falls back to the old resolution if nothing is held |
+| R1-D009 | S1 | AI research | Ask "Can a High Court hear a writ petition against an order of the AFT?": top quotations were BNSS appeal provisions and AFT Act s.1; no s.30/31, no judgment. Search "Rojer Mathew" finds 63 documents | FABLE-EVAL | FIXED | without an explicitly named instrument, statute-lane and plain-ranking candidates now alternate, plain first, so on-point judgments are not pushed below word-sharing provisions; AFT cue added |
+| R1-D010 | S1 | AI research | Ask "A jawan has four red ink entries. Can he be discharged…?": E1 BNSS s.187 badged Quotation; E2 AFT Practice Rules r.33. Search finds Veerendra Kumar Dubey (2015) etc. | FABLE-EVAL | FIXED | general criminal codes (BNS/BNSS/BSA, IPC/CrPC/IEA) ordered after service-law instruments unless named; jawan cue → Army Act; interleaving as R1-D009 |
+| R1-D011 | S2 | Statutes | Army Rules, any rule at 1366x768: banners and headers left about 40 px of the document; the header said "Section 10" for a Rule | FABLE-EVAL | FIXED | the header says Rule/Regulation by instrument type; the notes, as-of control, version candidates and relationships fold into one collapsed "Amendment notes…" disclosure |
 | R1-D012 | S2 | Statutes / search | The Statutes "Army (32)" list contained AFT orders (OA 10/2025, OA 7/2023): all 604 AFT orders (doc_type "order") were treated as statutory instruments | FABLE-EVAL | FIXED | `IsStatute` excludes tribunal and court orders; the one MoD executive order stays. Unit test R1EvaluationFixTests |
 | R1-D013 | S3 | Display | Internal acquisition codes in titles ("C5-ACQ-19", "PR #23 archive_acq03:", "C5C-007") | FABLE-EVAL | FIXED | labels removed at load for display and search; corpus records unchanged. Unit test R1EvaluationFixTests |
 | R1-D014 | S3 | Search | The placeholder example "OA 411/2021" returned no results (not in the corpus; it came from the dev fixture) | FABLE-EVAL | FIXED | example changed to "OA 10/2019", which is held (aft-guw-576) |
@@ -43,3 +43,53 @@ Source:
 | R1-C003 | E | Corpus | Relevance-filter correction ('invalidation' needs a service term); topic tags for service subjects | FABLE-RES inc. 6–8 | QUEUED-R1.1 | |
 | R1-C004 | E | AI research | Fable increment-9 aids: authority signal, ranked second hop, glossary subjects, adjacent/unclear labels | FABLE-RES inc. 9 | QUEUED-R1.1 | unverified data inputs; need review before integration |
 | R1-Q001 | — | Deployment | Isolated Windows service-installation rehearsal and restore on the target host | owner | DQ-1 (outstanding) | no separate host; no system-wide changes on the owner's machine |
+
+## Fable RC-1 product evaluation (15 Dec 2026)
+
+Source: `claude/v3-fable-corpus-qualification` 1324ac2c, `legal_knowledge/audit_work/V3-FABLE/P_product_eval/2026-12-15/`.
+- 38 findings, none Critical.
+- Fable's Ask verdicts on RC-1: good 5 of 16, mixed 4, poor 7.
+
+The verification below ran on the head build, serving a copy of the candidate site on port 5197, signed in as evaluser
+and evaladmin.
+
+| PE | Sev | Disposition | Resolution / evidence |
+| --- | --- | --- | --- |
+| PE-01 | S1 | FIXED (R1-D008) | API: "Army Rule 180/22/13", "rule 180 army", "Army Rules 180" and "AR 180" give the chip "Rule N · Army Rules, 1954" and 43–151 documents |
+| PE-02 | S2 | FIXED (R1-D014) | placeholder OA 10/2019 → 2 documents |
+| PE-03 | S2 | QUEUED-R1.1 | a bare "rule 180" still searches all instruments; this is by design, since no instrument is named. Ranking Rules first for a "rule" word is an enhancement |
+| PE-04 | S2 | QUEUED-R1.1 | any-word matching and result counts: a search design change |
+| PE-05 | S2 | QUEUED-R1.1 | lookup by reported citation where only the neutral citation is recorded |
+| PE-06 | E | QUEUED-R1.1 | synonym and concept suggestions |
+| PE-07 | S2 | QUEUED-R1.1 | ordering by court level (overlaps Fable increment 9's authority signal) |
+| PE-08 | S2 | QUEUED-R1.1 | the discovery-only share is the frozen corpus state (R1-C001, R1-C002) and cannot change without a rebuild |
+| PE-09 | S3 | FIXED (part) | "(untitled; see curation_note)" is replaced by the document number. The amazonaws host is the official SCI storage URL actually fetched, so it is shown as is; better wording is queued for R1.1 |
+| PE-10 | S2 | FIXED | at 1100–1599 px the opened filter panel takes a column and the results move right (browser, 1366x768) |
+| PE-11 | S1 | FIXED | lane interleaving (R1-D009, R1-D010). An undiscriminating selection is now headed "Retrieved passages (search order)" with a visible "Not sorted by relevance" notice. API: the red-ink question returns the Army Act, Amarendra Kumar Pandey and Narain Singh |
+| PE-12 | S1 | FIXED (R1-D009) | API: the AFT writ question returns S Jayakumar Nair, the AFT Act, Balwant Singh v AFT, Maj Gen Shri Kant Sharma (two passages) and Gursewak Singh |
+| PE-13 | S2 | FIXED (R1-D005) | service-noun cues |
+| PE-14 | S2 | FIXED | Ask states "Not in this library: Coast Guard Act …" (API field `not_held`). The same applies to Army, Navy and Air Force Orders cited by number |
+| PE-15 | S2 | QUEUED-R1.1 | omitted-provision awareness in Ask; the Statutes page already shows the omission |
+| PE-16 | E | WONT-FIX-R1 | synthesis is off by design in R1 |
+| PE-17 | E | WONT-FIX-R1 | latency of the local CPU model; no model experimentation in R1 |
+| PE-18 | S3 | FIXED | Esc cancels a running question wherever the focus is |
+| PE-19 | E | QUEUED-R1.1 | prompting for incomplete questions |
+| PE-20 | S3 | QUEUED-R1.1 | duplicate passages from two held copies of one instrument |
+| PE-21 | E | QUEUED-R1.1 | contrary authority |
+| PE-22 | S2 | QUEUED-R1.1 | feedback free text and the admin view of it |
+| PE-23 | S3 | QUEUED-R1.1 | an on-screen explanation of the "Partial" badge (a tooltip exists) |
+| PE-24 | S2 | FIXED (R1-D011) | browser: the text of rule 180 is on the first screen at 1366x768 and 1024x768; the contents stay beside the text down to 900 px |
+| PE-25 | S2 | NOT REPRODUCED | head build at 1366x768: the Evidence panel sits beside the document and the toolbar is visible |
+| PE-26 | E | QUEUED-R1.1 | the section number in citations |
+| PE-27 | S3 | QUEUED-R1.1 | a notice on the last page; "no hits" shown while a passage is marked |
+| PE-28 | S2 | FIXED (R1-D012, R1-D013) | API: 108 statutes, no tribunal orders, no internal codes. The two Army Rules entries (compilation and Gazette copy) remain: they are separate held copies, queued for R1.1 |
+| PE-29 | S3 | FIXED (part) | the label now reads "Rule 180". Headings running on into the text come from extraction: R1.1 |
+| PE-30 | S2 | FIXED (part) | internal codes are gone from candidate labels and version ids. New wording: "Corpus revision", "Access rules version", "Meaning-based search is not included in this release". The AUTH-LEDGER disclosure stays (governance) |
+| PE-31 | E | FIXED | the as-of control now sits inside the folded provision notes |
+| PE-32 | E | QUEUED-R1.1 | Graph usability |
+| PE-33 | S2 | FIXED (part) | Commander shows the same labelled discovery excerpt as Ask, under the same rule (`AgentDiscoveryAllowed`) (browser, /c/court-of-inquiry). Linking judgments is queued for R1.1 |
+| PE-34 | S3 | FIXED | an empty title now gives a message. The version line and the Updated column read the API's camelCase dates (browser verified) |
+| PE-35 | E | QUEUED-R1.1 | Word and PDF export |
+| PE-36 | E | QUEUED-R1.1 | admin conveniences |
+| PE-37 | S3 | QUEUED-R1.1 | edition grouping by shared notification number |
+| PE-38 | E | QUEUED-R1.1 | layout density |
