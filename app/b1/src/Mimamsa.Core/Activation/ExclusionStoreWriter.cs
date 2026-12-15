@@ -33,7 +33,7 @@ public static partial class ExclusionStoreWriter
     [GeneratedRegex(@"^[A-Z][A-Z0-9]*(-[A-Za-z0-9._]+)+$")] private static partial Regex AuthorityRx();
     [GeneratedRegex(@"^RM-[0-9]{3}$")] private static partial Regex RestrictionRx();
     [GeneratedRegex(@"^[A-Za-z0-9._:-]{1,120}$")] private static partial Regex OperationRx();
-    [GeneratedRegex(@"^\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(\.\d+)?([Zz]|[+-]\d{2}:\d{2})$")] private static partial Regex Rfc3339Rx();
+    [GeneratedRegex(@"^[0-9]{4}-[0-9]{2}-[0-9]{2}[Tt][0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]+)?([Zz]|[+-][0-9]{2}:[0-9]{2})$")] private static partial Regex Rfc3339Rx();
 
     /// Development-signed updates are accepted only on a site whose trust list holds development keys alone. Null when
     /// the trust list is unreadable (Verify then refuses with TRUST_LIST_INVALID).
@@ -138,7 +138,15 @@ public static partial class ExclusionStoreWriter
             //    the only repair, and `after` must still read HEALTHY;
             //  a pristine store (MISSING, no latch, no high-water mark), or an interrupted first acceptance (MISSING,
             //    latch first_sequence == seq, high-water mark absent or not above seq).
-            bool firstAcceptResume = before.Health == ExclusionHealth.MISSING && LatchFirst(latch) == seq && HighWater(site.HighWaterPath) <= seq;
+            // r4 (F2): a resumed first acceptance needs NO high-water mark and no pair other than this sequence's, so a
+            // populated store whose ACCEPTED/high-water files were deleted cannot be re-seeded by replaying update 1.
+            bool firstAcceptResume = before.Health == ExclusionHealth.MISSING && LatchFirst(latch) == seq && !File.Exists(site.HighWaterPath)
+                && OnlyPairsOf(Path.Combine(site.ExclusionsDir, "pairs"), seq);
+            // r4 (F1): BAD_SIGNATURE is repairable only when the old head is a GENUINE register signature whose key has
+            // since expired or been revoked (validity ignored, purpose and production rules kept) and its signature
+            // matches the accepted record. A tampered head stays fail-closed.
+            if (before.Health == ExclusionHealth.BAD_SIGNATURE && !GenuineExpiredHead(site, production))
+                throw new ActivationRefused("EXCLUSION_STORE_UNHEALTHY", "the accepted head signature is not a genuine register signature (tampered or unknown key); nothing written");
             bool pristine = before.Health == ExclusionHealth.MISSING && !File.Exists(latch) && !File.Exists(site.HighWaterPath);
             if (!(before.Healthy || before.Health == ExclusionHealth.BAD_SIGNATURE || pristine || firstAcceptResume))
                 throw new ActivationRefused("EXCLUSION_STORE_UNHEALTHY", "the live exclusion store is " + before.Health + " (" + before.Detail + "); nothing written");
@@ -148,6 +156,30 @@ public static partial class ExclusionStoreWriter
                 throw new ActivationRefused("EXCLUSION_INVALID", "dry run: the reader would read the store as " + after.Health + " (" + after.Detail + "); nothing written");
         }
         finally { TryDelete(shadow); }
+    }
+
+    static bool OnlyPairsOf(string pairs, long seq)
+    {
+        if (!Directory.Exists(pairs)) return true;
+        var mine = new[] { seq.ToString("D8") + ".json", seq.ToString("D8") + ".sig" };
+        return Directory.EnumerateFiles(pairs).All(f => mine.Contains(Path.GetFileName(f), StringComparer.OrdinalIgnoreCase));
+    }
+
+    static bool GenuineExpiredHead(SiteLayout site, bool production)
+    {
+        try
+        {
+            var acc = CanonicalJson.ParseStrict(File.ReadAllBytes(Path.Combine(site.ExclusionsDir, "ACCEPTED.json"))).AsObject();
+            long seq = (long)acc["sequence"]!; var digest = (string)acc["digest"]!;
+            var dir = Path.Combine(site.ExclusionsDir, "pairs");
+            var data = File.ReadAllBytes(Path.Combine(dir, seq.ToString("D8") + ".json"));
+            var sig = File.ReadAllBytes(Path.Combine(dir, seq.ToString("D8") + ".sig"));
+            if (CanonicalJson.Sha256Hex(data) != digest) return false;
+            if (acc["signature_sha256"] is JsonValue sv && sv.TryGetValue<string>(out var ss) && ss != CanonicalJson.Sha256Hex(sig)) return false;
+            var trust = TrustList.Parse(File.ReadAllBytes(site.TrustListPath));
+            return trust.Keys.Any(k => k.Purposes.Contains("register") && !(production && k.IsDev) && Ed25519.Verify(k.Raw, data, sig));
+        }
+        catch (Exception) { return false; }
     }
 
     static long? LatchFirst(string latch)

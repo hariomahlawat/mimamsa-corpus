@@ -169,11 +169,16 @@ Never delete a lock whose process is still alive.
 
 **Interrupted first acceptance.** A crash during a site's very first acceptance can leave the latch written while
 `ACCEPTED.json` is not. The web service then reports the exclusion store as MISSING and refuses to serve (fail
-closed). Re-running the same command, with the same update, completes it.
+closed). Re-running the same command, with the same update, completes it. The command allows this only when the
+store holds no high-water mark and no update other than the first. A site that has accepted updates before and has
+lost `ACCEPTED.json` is **not** an interrupted first acceptance: it is refused (`EXCLUSION_STORE_UNHEALTHY`). Restore
+it from backup (§6).
 
 **Expired or revoked signing key.** If the latest accepted update was signed by a key that is now expired or revoked,
 the service reports BAD_SIGNATURE and refuses to serve. Install the new trust list, then accept a new update signed
-by a current register key; the command allows this repair.
+by a current register key. The command allows this repair only when the old head carries a genuine register
+signature that has merely expired or been revoked. A head that fails for any other reason (tampering, unknown key) is
+refused: restore from backup (§6).
 
 **Operation id.** `--operation-id` must match `[A-Za-z0-9._:-]{1,120}`. The literal value `true` is refused, because
 that is what a valueless flag produces.

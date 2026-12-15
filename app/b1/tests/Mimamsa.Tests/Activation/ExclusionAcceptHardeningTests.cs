@@ -221,4 +221,40 @@ public class ExclusionAcceptHardeningTests
         Assert.Equal(0, Run(site, u, s).code);
         Assert.Empty(Directory.EnumerateFileSystemEntries(root));
     }
+
+    [Fact]
+    public void A_tampered_head_signature_is_not_repairable()
+    {
+        using var site = FixtureSite.Simple("xh-tamper", "R1");
+        long cur = site.Store.Sequence;
+        var sig = Path.Combine(site.Layout.ExclusionsDir, "pairs", cur.ToString("D8") + ".sig");
+        var b = File.ReadAllBytes(sig); b[0] ^= 1; File.WriteAllBytes(sig, b);
+        var acc = Path.Combine(site.Layout.ExclusionsDir, "ACCEPTED.json");       // keep the ACCEPTED record consistent with the swap
+        var j = JsonNode.Parse(File.ReadAllText(acc))!.AsObject();
+        if (j.ContainsKey("signature_sha256")) { j["signature_sha256"] = CanonicalJson.Sha256Hex(b); File.WriteAllBytes(acc, CanonicalJson.Bytes(j)); }
+        Assert.Equal(ExclusionHealth.BAD_SIGNATURE, site.NewReader().Read().Health);
+        var fp = Fingerprint(site);
+        var (u, s) = Make(site, cur + 1, o => { });
+        Assert.Equal("EXCLUSION_STORE_UNHEALTHY", (string?)Run(site, u, s).o["code"]);
+        Assert.Equal(fp, Fingerprint(site));
+    }
+
+    [Theory]
+    [InlineData("higher-pair")]
+    [InlineData("high-water")]
+    public void A_populated_store_cannot_be_re_seeded_by_replaying_its_first_update(string kind)
+    {
+        using var site = FixtureSite.Simple("xh-reseed-" + kind, "R1");
+        foreach (var f in Directory.GetFiles(site.Layout.ExclusionsDir, "*", SearchOption.AllDirectories)) File.Delete(f);
+        foreach (var f in new[] { Path.Combine(site.Root, "EXCLUSION_LATCH"), site.Layout.HighWaterPath }) if (File.Exists(f)) File.Delete(f);
+        var (u, s) = Make(site, 1, o => { });
+        var pairs = Directory.CreateDirectory(Path.Combine(site.Layout.ExclusionsDir, "pairs")).FullName;
+        File.Copy(u, Path.Combine(pairs, "00000001.json")); File.Copy(s, Path.Combine(pairs, "00000001.sig"));
+        File.WriteAllBytes(Path.Combine(site.Root, "EXCLUSION_LATCH"), CanonicalJson.Bytes(new JsonObject { ["latched"] = true, ["first_sequence"] = 1 }));
+        if (kind == "higher-pair") { var (u2, s2) = Make(site, 2, o => { }); File.Copy(u2, Path.Combine(pairs, "00000002.json")); File.Copy(s2, Path.Combine(pairs, "00000002.sig")); }
+        else { Directory.CreateDirectory(Path.GetDirectoryName(site.Layout.HighWaterPath)!); File.WriteAllBytes(site.Layout.HighWaterPath, CanonicalJson.Bytes(new JsonObject { ["sequence"] = 1 })); }
+        var fp = Fingerprint(site);
+        Assert.Equal("EXCLUSION_STORE_UNHEALTHY", (string?)Run(site, u, s).o["code"]);
+        Assert.Equal(fp, Fingerprint(site));
+    }
 }
