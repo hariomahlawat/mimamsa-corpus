@@ -144,8 +144,8 @@ Review `git diff r1-rc1-app..r1-rc3-app -- app/b1` (commits bb045559, 0f38bbdc, 
 ## 5. Points that need Codex specifically
 
 1. The six logic items in §3.1, especially the eligibility neutrality of items 1 and 6.
-2. **SC-4 signed whole-file copies (517 in register v3.2):** the signature chain, revocation and signing time are not
-   validated.
+2. **SC-4 signed whole-file copies (516 in the frozen register v3.2, of which 495 meet the final quotation policy; corrected from 517 after Codex acceptance d484e3f4, recount of `app/kbuild/config/completeness_register.json` at `r1-rc3-corpus`. The build plan's 524 is the pre-isolation register v3):** the signature chain, revocation and signing time are not
+   validated. SC-4 is evidence about the file carrier, not legal authentication. It must not be used to resolve legal applicability.
 3. **C16 identity completeness:** 128 register-complete governed copies are not quotable because their identity
    completeness is `NOT_CHECKED`. This needs a governed change (R1.1 item 2.1).
 4. **74 High Court judgments withheld at import** (`C16_SERVED_TEXT_NOT_G06_BOUND`), 14 of them register-complete. They
