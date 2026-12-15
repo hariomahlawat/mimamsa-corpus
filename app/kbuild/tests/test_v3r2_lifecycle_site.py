@@ -79,6 +79,7 @@ def test_full_b_is_accepted(tmp_path, capsys):
     assert json.loads(capsys.readouterr().out)["b_is_delta_on_a"] is False
 
 
+@pytest.mark.skipif(sys.platform != "win32", reason="drive-letter floors are Windows-only (the harness runs on the Windows build host)")
 def test_disk_floor(tmp_path, monkeypatch):
     class U:
         free = 6 << 30

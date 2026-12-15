@@ -1,0 +1,9 @@
+{"plan_sha256": "8217ce9440a8c501cef517763b68f0530d9aeb003011cf5b3c7ccdabbbc6a052", "definitions": ["01-main.json", "02-release.json", "03-records.json", "04-tags.json"], "mode": "EXECUTE"}
+{"existing_rulesets": {}}
+{"ruleset": "D8-main", "result": "created", "id": 29587583, "read_back_matches": true}
+{"ruleset": "D8-release-branches", "result": "created", "id": 29587584, "read_back_matches": true}
+{"ruleset": "D8-record-branches", "result": "created", "id": 29587586, "read_back_matches": true}
+{"ruleset": "D8-immutable-tags", "result": "created", "id": 29587587, "read_back_matches": true}
+{"effective_rules": "branches/main", "types": ["deletion", "non_fast_forward", "pull_request"]}
+{"effective_rules": "branches/release%2Fr1", "types": ["deletion", "non_fast_forward", "pull_request"]}
+{"effective_rules": "branches/release%2Fr1.1", "types": ["deletion", "non_fast_forward", "pull_request"]}

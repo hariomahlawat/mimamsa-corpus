@@ -1,0 +1,15 @@
+{
+  "name": "D8-immutable-tags",
+  "target": "tag",
+  "enforcement": "active",
+  "bypass_actors": [],
+  "conditions": {"ref_name": {"include": [
+    "refs/tags/r*-rc*",
+    "refs/tags/r[0-9]*.[0-9]*",
+    "refs/tags/archive/**"], "exclude": []}},
+  "rules": [
+    {"type": "deletion"},
+    {"type": "update"},
+    {"type": "non_fast_forward"}
+  ]
+}

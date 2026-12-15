@@ -86,7 +86,9 @@ sealed class Cp1Web : IAsyncDisposable
         using var h = new HttpClient();
         for (int i = 0; i < attempts; i++)
         {
-            if (w._p.HasExited) throw new InvalidOperationException("service exited: " + string.Join("\n", w.LogSnapshot()));
+            // the process may exit before its redirected output is read: WaitForExit() (no timeout) drains both streams,
+            // so the refusal text the caller asserts on is in the log
+            if (w._p.HasExited) { w._p.WaitForExit(); throw new InvalidOperationException("service exited: " + string.Join("\n", w.LogSnapshot())); }
             try { if ((await h.GetAsync(w.Base + "/health")).IsSuccessStatusCode) return w; } catch (HttpRequestException) { }
             await Task.Delay(250);
         }

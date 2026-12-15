@@ -13,7 +13,9 @@ test("UX-01 W-01 situation words: filter by type, open operative passage, same a
   await login(page);
   await search(page, RET07);
   await expect(page.locator("[data-testid=runline]")).toContainText("Lexical");
-  await expect(page.locator("[data-testid=runline]")).toContainText("semantic search not part of B1");
+  // R1 PE-30 wording: the run line still discloses that meaning-based (semantic) search is not active
+  await expect(page.locator("[data-testid=runline]")).toContainText("word search only");
+  await expect(page.locator("[data-testid=runline]")).not.toContainText("meaning-based search");
   await page.getByLabel(/^Judgment/).check();
   await page.waitForFunction(() => !document.querySelector("#results-list.dim"));
   const types = await page.locator(".rgroup-meta > span:first-child").allTextContents();
@@ -119,7 +121,12 @@ test("UX-05 W-05 candidate outcomes per proceeding, labelled, 'not evaluated' wh
   await expect(strip.locator(".chip-candidate").first()).toHaveText("Candidate");
   await expect(strip).toContainText("not evaluated");
   await strip.getByRole("button", { name: "Details" }).first().click();
-  await expect(page.locator("dialog")).toContainText("AUTOMATED_CANDIDATE_NOT_VERIFIED");
+  // R1 PE-30 wording: the dialog still labels the value as an automated, unverified candidate and not a finding;
+  // the internal code is no longer shown to the reader
+  await expect(page.locator("dialog")).toContainText("Candidate (automated, not verified)");
+  await expect(page.locator("dialog")).toContainText("has not been checked by a person");
+  await expect(page.locator("dialog")).toContainText("not a finding");
+  await expect(page.locator("dialog")).not.toContainText("AUTOMATED_CANDIDATE_NOT_VERIFIED");
   await expect(page.locator("dialog")).toContainText("not evaluated");
   await shot(page, "syn-05-candidate-outcome.png");
   await page.keyboard.press("Escape");

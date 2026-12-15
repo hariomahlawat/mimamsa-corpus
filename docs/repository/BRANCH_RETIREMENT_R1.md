@@ -1,7 +1,6 @@
 # R1 branch retirement: exact plan for one owner authorisation (15 Dec 2026)
 
-**Status: PREPARED, NOT EXECUTED.** The owner authorises this as **one consolidated operation**. It runs only after
-PR #102 has been merged into `main` with a merge commit. Nothing has been tagged, closed or deleted yet.
+**Status: EXECUTED 15 Dec 2026 (owner-authorised).** See [`BRANCH_RETIREMENT_R1_EXECUTION.md`](BRANCH_RETIREMENT_R1_EXECUTION.md). The plan below is unchanged.
 
 **Plan digest:** `822eb3abfa5022090bdb3bc64fd8c064d821b35119b07acd402af8d21e9d52d0`. This is the SHA-256 of `inventory/branch_retirement_r1.csv` followed by
 `inventory/pr_closure_r1.csv`, with LF line endings. The script will not execute any other list.
