@@ -119,12 +119,39 @@ def copy_tree_component(c, stage, file_hashes):
             "files": len(present), "bytes": nbytes, **({k: c[k] for k in ("release_id", "commit", "tag", "note") if k in c})}
 
 
+def committed_bytes(commit, path):
+    """A repository file's committed bytes with that commit's .gitattributes applied (e.g. *.cmd eol=crlf) and no user
+    or platform conversion (core.autocrlf/core.eol pinned), so the same commit always yields the same bytes (R1.1 5.7)."""
+    import subprocess
+    return subprocess.run(["git", "-C", REPO, "-c", "core.autocrlf=false", "-c", "core.eol=lf", f"--attr-source={commit}",
+                           "cat-file", "--filters", f"{commit}:{path}"], capture_output=True, check=True,
+                          env=dict(os.environ, MSYS_NO_PATHCONV="1")).stdout
+
+
 def copy_files_component(c, stage, file_hashes):
-    """Individually pinned files {dest_rel: {source, sha256}}: identity = sha256 of the sorted 'sha  rel' lines."""
+    """Individually pinned files {dest_rel: {source, sha256}}: identity = sha256 of the sorted 'sha  rel' lines.
+    With "commit" (R1.1 5.7), repository-relative sources are read from that commit, not the working tree."""
+    import subprocess
     lines, nbytes = [], 0
+    commit = None
+    if c.get("commit"):
+        commit = subprocess.run(["git", "-C", REPO, "rev-parse", "--verify", c["commit"] + "^{commit}"], capture_output=True, text=True, check=True).stdout.strip()
     for rel, f in sorted(c["files"].items()):
         src = f["source"] if os.path.isabs(f["source"]) else os.path.join(REPO, f["source"])
-        got = copy_hash(src, os.path.join(stage, c["path"], rel))
+        dst = os.path.join(stage, c["path"], rel)
+        if commit and not os.path.isabs(f["source"]):
+            b = committed_bytes(commit, f["source"].replace("\\", "/"))
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            with open(dst, "wb") as o:
+                o.write(b)
+            got = hashlib.sha256(b).hexdigest()
+            if f.get("sha256") and got != f["sha256"]:
+                raise Refused(f"{c['name']}: {rel} sha256 {got} != pinned {f['sha256']}")
+            file_hashes[rel if c["path"] in ("", ".") else f"{c['path']}/{rel}"] = got
+            lines.append(f"{got}  {rel}\n")
+            nbytes += len(b)
+            continue
+        got = copy_hash(src, dst)
         if f.get("sha256") and got != f["sha256"]:
             raise Refused(f"{c['name']}: {rel} sha256 {got} != pinned {f['sha256']}")
         file_hashes[rel if c["path"] in ("", ".") else f"{c['path']}/{rel}"] = got
@@ -132,7 +159,7 @@ def copy_files_component(c, stage, file_hashes):
         nbytes += os.path.getsize(src)
     ident = hashlib.sha256("".join(lines).encode()).hexdigest()
     return {"name": c["name"], "path": c["path"], "kind": "files", "identity": ident, "identity_basis": "sha256(sorted file list)",
-            "files": len(lines), "bytes": nbytes}
+            "files": len(lines), "bytes": nbytes, **({"commit": commit} if commit else {})}
 
 
 def git_component(c, stage, file_hashes):

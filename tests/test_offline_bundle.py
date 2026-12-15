@@ -251,3 +251,22 @@ def test_refusal_removes_staging_with_read_only_inputs(inputs):
     finally:
         for p in ro:
             p.chmod(stat.S_IWRITE | stat.S_IREAD)
+
+
+def test_files_from_a_commit_are_checkout_independent(tmp_path):
+    # R1.1 5.7: with "commit", files components ship the committed bytes with that commit's attributes applied
+    # (*.cmd eol=crlf, everything else as stored), whatever core.autocrlf the assembling checkout uses
+    import importlib.util
+    REPO = str(TOOL.parents[2])
+    spec_ = importlib.util.spec_from_file_location("ob", os.path.join(REPO, "tools", "release", "offline_bundle.py"))
+    ob = importlib.util.module_from_spec(spec_); spec_.loader.exec_module(ob)
+    c = {"name": "root", "path": ".", "commit": "HEAD",
+         "files": {"Setup.cmd": {"source": "tools/release/offline_bundle/Setup.cmd"},
+                   "README-FIRST.txt": {"source": "tools/release/offline_bundle/README-FIRST.txt"}}}
+    a = ob.copy_files_component(c, str(tmp_path / "a"), {})
+    b = ob.copy_files_component(c, str(tmp_path / "b"), {})
+    assert a["identity"] == b["identity"] and a["commit"] == subprocess.run(["git", "-C", REPO, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    cmd = (tmp_path / "a" / "Setup.cmd").read_bytes(); txt = (tmp_path / "a" / "README-FIRST.txt").read_bytes()
+    assert b"\r\n" in cmd and b"\n" not in cmd.replace(b"\r\n", b"")            # cmd.exe gets CRLF
+    stored = subprocess.run(["git", "-C", REPO, "cat-file", "blob", "HEAD:tools/release/offline_bundle/README-FIRST.txt"], capture_output=True).stdout
+    assert txt == stored                                                         # everything else: the stored bytes
