@@ -1,0 +1,643 @@
+{
+ "effect": "S2 sets v1 source_copy.completeness COMPLETE only for an exact (doc_id, sha256) listed here whose bytes, re-classified at build time, are F-2 COMPLETE_TAIL with the listed bytes and page_count; anything else keeps NOT_CHECKED",
+ "entries": [
+  {
+   "bytes": 590779,
+   "doc_id": "act-air-force-1950",
+   "evidence_row_sha256": "5d5764de506740f45f4109e3302c9b91c1d7b6644f300a05ab6a19303624eda7",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 55,
+   "qualification_class": "S_COMPILED_ACT_WITH_ARRANGEMENT",
+   "sha256": "ef50375ea0550ddc1e6414c45bd9403d3842aa395a297e71e2e627403632ebd0"
+  },
+  {
+   "bytes": 334417,
+   "doc_id": "act-armed-forces-tribunal-2007",
+   "evidence_row_sha256": "299097b8375c0b7ac8f64b1cad4336cd4c5cf175bd830c7e08c25c025da16a80",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 16,
+   "qualification_class": "S_COMPILED_ACT_WITH_ARRANGEMENT",
+   "sha256": "665863d1abb802f7488eb75f776946e30e72ccec16962da8e2b3ee8f2e023e3b"
+  },
+  {
+   "bytes": 733498,
+   "doc_id": "act-army-1950",
+   "evidence_row_sha256": "78b97c125c8c043dc0286f293a82922640e6070ad2fd29c57dc8cd1eb0239324",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 51,
+   "qualification_class": "S_COMPILED_ACT_WITH_ARRANGEMENT",
+   "sha256": "e47a4265813e95b491a24926428ed306cfeaae9013e7edb928cefef6e69a7c08"
+  },
+  {
+   "bytes": 286451,
+   "doc_id": "act-army-af-disposal-private-property-1950",
+   "evidence_row_sha256": "fb15704f09d0b9790d1ce2426a065bb8dde61fce6c228d243a7b626f34b63c1e",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 10,
+   "qualification_class": "S_COMPILED_ACT_WITH_ARRANGEMENT",
+   "sha256": "0884f3b50114c71f98f9aa0dfea43aaa0d1b0eee3da276591f6d6e2051ecdfca"
+  },
+  {
+   "bytes": 1115210,
+   "doc_id": "act-bns-2023",
+   "evidence_row_sha256": "f2be5eca4b54d1d2b3822517f81b6ae0b65869b647626f3e485cc8e23d42c523",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 112,
+   "qualification_class": "S_COMPILED_ACT_WITH_ARRANGEMENT",
+   "sha256": "d4449e9995b21fd52627811d08f9d21feda6a3678b7e5355b651242d152167f5"
+  },
+  {
+   "bytes": 2872470,
+   "doc_id": "act-bnss-2023",
+   "evidence_row_sha256": "cb5ec2754f08f895b33e47737005e5701cb3507820b9d2f03cb849685986bed5",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 282,
+   "qualification_class": "S_COMPILED_ACT_WITH_ARRANGEMENT",
+   "sha256": "572c79880b9f8effc8fa6e39b864101835a0fb5d85b194b90a99d170121a0562"
+  },
+  {
+   "bytes": 642831,
+   "doc_id": "act-bsa-2023",
+   "evidence_row_sha256": "b3afc86fe0061e42e1184ba4f489432af760db19f443bc073f60bd971a464815",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 54,
+   "qualification_class": "S_COMPILED_ACT_WITH_ARRANGEMENT",
+   "sha256": "554b2b4ae3d9f09bf31e6e1ba2b2cb8a4e7f4f5ffd6f3156736752cbbce116d5"
+  },
+  {
+   "bytes": 1646231,
+   "doc_id": "act-crpc-1973-consolidated",
+   "evidence_row_sha256": "86bd14e8fd9a936d315e18f986dbdf2a0d4bfdd692219cf3ef2605d528d82d3f",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 226,
+   "qualification_class": "S_COMPILED_ACT_WITH_ARRANGEMENT",
+   "sha256": "982059ca1f87197210a112b9120438dc79ae5bcccb80c94a39522586578214a3"
+  },
+  {
+   "bytes": 822186,
+   "doc_id": "act-evidence-1872",
+   "evidence_row_sha256": "83d08db3d71bee28f0ac2ee2c58421919593d7f305a4bcd3d8784e3ff1eb9975",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 61,
+   "qualification_class": "S_COMPILED_ACT_WITH_ARRANGEMENT",
+   "sha256": "06729a1f84e186ae953798766696a736c344dcbd94da2b0cc2a474e7859378ce"
+  },
+  {
+   "bytes": 651714,
+   "doc_id": "act-navy-1957",
+   "evidence_row_sha256": "e5121047b5a6ccf9ed84d284a97341f1b162b97df785dc64c1b1529b8a19078b",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 63,
+   "qualification_class": "S_COMPILED_ACT_WITH_ARRANGEMENT",
+   "sha256": "db6d2b3ef1e60d95f4d8127730430a01a3aab39637d88a39901aa20142399083"
+  },
+  {
+   "bytes": 240865,
+   "doc_id": "hc-allahabad-2023-wria-7699-2023-uphc020695412023-1-2023-10-09",
+   "evidence_row_sha256": "29555d27737dbd6c805dbe2bebe134a99dc44b32493d8e6096e99e84076002ff",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 17,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "6b957ca82c7ff150fe9be02ba682416b16fa61402958170067b07e84187d2614"
+  },
+  {
+   "bytes": 144299,
+   "doc_id": "hc-allahabad-2023-wria-8297-2023-uphc020753262023-1-2023-10-19",
+   "evidence_row_sha256": "d13b1f9bf36ced0edcb3b0911bd5bcf14099c677eb1427f10b0205d8014874b6",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 8,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "6f596f1445c94f82125b2f729c45f80449c89d7d4da4be8266610e59bc98a4a7"
+  },
+  {
+   "bytes": 311736,
+   "doc_id": "hc-allahabad-2023-wria-8782-2022-uphc020784192022-1-2023-11-30",
+   "evidence_row_sha256": "32a1904d86f1b551549f8c9dc088444364c9529ddc0c60ed656f5db06a065845",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 33,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "a7a85a795e301efa1dac80473fc94819d79c92dc83b6eeaeadf5e57686eca9bc"
+  },
+  {
+   "bytes": 33972,
+   "doc_id": "hc-delhi-2007-w-p-c-11366-2006-dlhc010672192006-1-2007-12-12",
+   "evidence_row_sha256": "005edf6c7ff2ecec94572990eb213a5e61411b504e850c651bb852da73c88c34",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 7,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "06b7d6f0aee3673afd00cf255912097b4424c2370fc9a883f21fa31ddfa98252"
+  },
+  {
+   "bytes": 100963,
+   "doc_id": "hc-delhi-2008-lpa-254-2001-dlhc010168232001-1-2008-01-17",
+   "evidence_row_sha256": "d5941dd93f9cae87525e9eaca7cf994f93de0e30017203db16275dc0b0846cd6",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 15,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "6f54898bc90f31ce3e80cb526239cc8979de293953b72ffe0128e7e003457d63"
+  },
+  {
+   "bytes": 92279,
+   "doc_id": "hc-delhi-2008-w-p-c-17349-2006-dlhc010706402006-1-2008-02-08",
+   "evidence_row_sha256": "14abbec92c20bcb4fb10e5f3aa0868b469b6909d8a35571e198f191b1ead3d83",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 13,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "3ee00205bee32fb65f71b063b3b69315bd280545a04e751474c9c34827953173"
+  },
+  {
+   "bytes": 284745,
+   "doc_id": "hc-delhi-2008-w-p-c-2003-2006-dlhc010718282006-1-2008-10-16",
+   "evidence_row_sha256": "bd979dd27205c1e4320fee619af0a542dcfc4767682e9eff4fa671f4546458e3",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 27,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "b6029d1b257beda2039081e15c4d5aef8d50a78366bfbfbdb13befc7af7ac0cf"
+  },
+  {
+   "bytes": 132966,
+   "doc_id": "hc-delhi-2008-w-p-c-3068-2003-dlhc010229572003-1-2008-07-04",
+   "evidence_row_sha256": "89c1f7671c1584a4a1a4054c7f8cf3910f13a9d1958e5c13cdab8912c2ef34be",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 27,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "d4a4eeeacbf164103bcfe50b184fd28888e20a0cf9ee94a0c55fe433d428be16"
+  },
+  {
+   "bytes": 215100,
+   "doc_id": "hc-delhi-2008-w-p-c-3831-2007-dlhc010345332007-1-2008-06-02",
+   "evidence_row_sha256": "36e2750edd209b8fe35f13524ee594080bb01d0adb41936564eebbe3c9097dcd",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 35,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "314cbe039ddfacd8b028141326bc7ed45ee82c6b2d71735bada76e81c0abe033"
+  },
+  {
+   "bytes": 233708,
+   "doc_id": "hc-delhi-2008-w-p-c-6614-2007-dlhc011188712007-1-2008-09-05",
+   "evidence_row_sha256": "30764c96f38a3331862b7302983603aab2755976b672a4f40613817b742d7d99",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 23,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "9e0d2d0a189b6d96534ff621758f357082be9d5f6a98b5a16a04e0a54ad443e5"
+  },
+  {
+   "bytes": 210793,
+   "doc_id": "hc-delhi-2008-w-p-c-6959-2004-dlhc010288742004-1-2008-08-22",
+   "evidence_row_sha256": "13fa08feef4868eda62b689e0af983211ac2c2adaab292bdc49b68eb9c9536b8",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 38,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "028a4316b8b98428d300c97a345953c305073c72534296df9cce156e313c7f6b"
+  },
+  {
+   "bytes": 161215,
+   "doc_id": "hc-delhi-2009-crl-rev-p-482-2007-dlhc010838732007-1-2009-04-28",
+   "evidence_row_sha256": "648ec59c1e786eb476d49fa52d4ab5f630be00524460d6c0fc2b7ca6676c35cd",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 15,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "5d788aa032155e8f08a81122b4e63e90fb62a06762b3a44ce2b99bc95e3d0024"
+  },
+  {
+   "bytes": 206825,
+   "doc_id": "hc-delhi-2011-lpa-603-2002-dlhc010169132002-1-2011-02-17",
+   "evidence_row_sha256": "c3ebdadb8bf7bf132c1e46761ec8cfa96b0bedc5f6b154155b629457d4ca1fda",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 23,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "3e60f1d192a455d6744350c0614742996d73adb116c673f144b4a072f88a4e1c"
+  },
+  {
+   "bytes": 102733,
+   "doc_id": "hc-delhi-2011-w-p-c-815-2010-dlhc010199772010-1-2011-08-30",
+   "evidence_row_sha256": "ba6fc48f781e9cf03c701b7a4d41e5c29e807c4335c66ac2d32792914364dee5",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 11,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "dc0a79422764be990894b7a393c55a8f80dffa341d9a80ced139b5f38f991f14"
+  },
+  {
+   "bytes": 267069,
+   "doc_id": "hc-delhi-2012-w-p-c-13367-2009-dlhc011805942009-1-2012-07-09",
+   "evidence_row_sha256": "e36a85022a9a93b6da4e0da73e627951949160cbe9732f9eeec3574960bfea6b",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 63,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "08d44db5c31158e4f2a6598b9d92892f5dcb0775f2da69590be2aa17b3164714"
+  },
+  {
+   "bytes": 98542,
+   "doc_id": "hc-delhi-2012-w-p-c-2313-2012-dlhc010660772012-1-2012-04-24",
+   "evidence_row_sha256": "02afb508afcad1075d8b8ee861c47f2f84b9daa95b7f18fef209f409bed57c3c",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 13,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "724fe02abff4400696f6fa88a28c072f331570da9b461329a12e64e1b22d407b"
+  },
+  {
+   "bytes": 170066,
+   "doc_id": "hc-delhi-2012-w-p-c-3357-2012-dlhc010801082012-1-2012-05-29",
+   "evidence_row_sha256": "816f9b1a686a7c8bb5de3f54745dfcff4fa993faf091dab0d0216a61b00bd2f3",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 26,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "4b8493bfa7bccb457651a8a74d56c7358be02bb878847c12a01df9a27d045cbf"
+  },
+  {
+   "bytes": 72373,
+   "doc_id": "hc-delhi-2012-w-p-c-5529-2012-dlhc011430052012-1-2012-12-07",
+   "evidence_row_sha256": "2245c7635be75fae3c345787abb4c247987f45881ab99e035564252f3b3225bc",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 6,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "eba2187e24d2b049be808faf7c04d5d5b8ffc09121380097662f8ce0d1a53dcb"
+  },
+  {
+   "bytes": 194670,
+   "doc_id": "hc-delhi-2013-w-p-c-5749-2011-dlhc011121412011-1-2013-12-12",
+   "evidence_row_sha256": "33a37560855f264d0ce7027724ce1dd5278105a3d024ee8ec3d65b9071a92719",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 17,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "58aa3fa75e111bea23dcf0be5311c97c0c9fc1ad2a5f9c44058502146093f54f"
+  },
+  {
+   "bytes": 661263,
+   "doc_id": "hc-delhi-2013-w-p-c-7208-2011-dlhc011436702011-1-2013-01-11",
+   "evidence_row_sha256": "5f70dbc3b58c9100d98448969bea181798efd0ce0e900ef52ed5478eee75edf0",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 100,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "7b198edc7afe64e303dd65e60164c7038baf528d09e7e18279eb1049778f0590"
+  },
+  {
+   "bytes": 94243,
+   "doc_id": "hc-delhi-2013-w-p-c-8763-2011-dlhc011783572011-1-2013-02-19",
+   "evidence_row_sha256": "dc57aa0406515ba3bf52ee4c587d2c0ad4b10659d0a39bc54f0a6853627e4e71",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 8,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "bfcbd2296f070bc0928efce81692def0cec81082980cbb7f011a7a4bbc44701e"
+  },
+  {
+   "bytes": 103162,
+   "doc_id": "hc-delhi-2014-w-p-c-3849-2013-dlhc010870672013-1-2014-09-09",
+   "evidence_row_sha256": "d50271ea11c35bd5eb877e305dfe35554e40f02261dead60f22b58f555ee2e58",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 8,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "4db259512052c17baf4d1fa3ea8492e639084adea90f1081ce4f089bc6443ba8"
+  },
+  {
+   "bytes": 120187,
+   "doc_id": "hc-delhi-2015-w-p-c-5373-2012-dlhc011393862012-1-2015-01-21",
+   "evidence_row_sha256": "4de0610ab823d04cdffc6f998af228122bb98189a079ad9dece47b96b8ba99fc",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 11,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "da13304f10607f9715785f7fd7541b93d1a6bf1700fb90b6e13657f80a7c03e8"
+  },
+  {
+   "bytes": 120187,
+   "doc_id": "hc-delhi-2015-w-p-c-5374-2012-dlhc011361602012-1-2015-01-21",
+   "evidence_row_sha256": "8c5cb998107c506b05220636d9ace8190faeeec702165ea30407255431b48655",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 11,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "ddb72f93f5dc335fffdc64ee53efa7a3791714e668d280bb99ce0371ab94429d"
+  },
+  {
+   "bytes": 116053,
+   "doc_id": "hc-delhi-2015-w-p-c-6178-2011-dlhc011228352011-1-2015-03-20",
+   "evidence_row_sha256": "3732f3c1f80d07bdd45ebca11d5da7863a820c44cb168d9108a1ef47b8754af7",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 8,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "3ab362195fd0c7651188aea7aa84fbc9c81df2a010aa455e3121935aeeba80d7"
+  },
+  {
+   "bytes": 218633,
+   "doc_id": "hc-delhi-2016-w-p-c-7123-2016-dlhc011956282016-1-2016-11-04",
+   "evidence_row_sha256": "bcabee12e4bbfe794cb2882dcfae38ac761b0d2bb0f9ae921a7427fcb71d36a0",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 23,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "ac28d90c311fbfedfae3838edcb59151121ebfb38ff74075a3d1c5b106955840"
+  },
+  {
+   "bytes": 175942,
+   "doc_id": "hc-delhi-2017-w-p-c-7219-2016-dlhc011763562016-1-2017-05-26",
+   "evidence_row_sha256": "03e281d5352c77d8a01ae7eaa702cdc42ec47cb275e5ed7fe9555de79009d176",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 13,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "b58ba3a746bf5ee877e35fab45b7d0b969c6b4a3f4471e8d3dbe7f94e6de80b4"
+  },
+  {
+   "bytes": 31757,
+   "doc_id": "hc-delhi-2018-w-p-c-9141-2018-dlhc012339042018-1-2018-08-30",
+   "evidence_row_sha256": "c6703d7e963f193476b923e513c67c1b2cf10511d889a864a4072f1d40125679",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 5,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "6dee1973b8e81f4350c94c629e9c7c5418b3936bb5321f58469da6804b589f29"
+  },
+  {
+   "bytes": 92127,
+   "doc_id": "hc-delhi-2019-w-p-c-11005-2019-dlhc010413702019-1-2019-10-21",
+   "evidence_row_sha256": "9a1a684f90060d4dc265284967c2edffc31d021d6ebf9c34eb8c9b2ebe3df578",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 5,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "5fe63922acc05170f11cb5435aade783d40c461a1d383bc51aa3ed49fad0923b"
+  },
+  {
+   "bytes": 299807,
+   "doc_id": "hc-delhi-2019-w-p-c-1488-2017-dlhc010581842017-1-2019-01-31",
+   "evidence_row_sha256": "226d2687c7a338128ab0b2c2120e6d1cd90f5f64a75c8e9421d51ebbb80434f6",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 25,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "d4d61549278bedee2bc7c74c88052489229e0fa2b4cbe8e8eb14b9b6f5ab7e6e"
+  },
+  {
+   "bytes": 301763,
+   "doc_id": "hc-delhi-2019-w-p-c-3010-2010-dlhc010695042010-1-2019-04-12",
+   "evidence_row_sha256": "a633de65295f710fdec5e2bfd5929169d16bc59e83ef056f174b0fdeda3c1ee4",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 45,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "602b232638fca6df303a51819de3f237a2a5567837426f99734b790743fecd2d"
+  },
+  {
+   "bytes": 153427,
+   "doc_id": "hc-delhi-2020-w-p-c-4181-2020-dlhc010196372020-1-2020-08-05",
+   "evidence_row_sha256": "cea3fe0aa289e9acc029a5f12ce65c480044861cf951278efcf92d3ce89c4c77",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 19,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "040b7b1c77ee84cfe34129c01eacdcba916cc9e18d42c549b879d2448239bcf9"
+  },
+  {
+   "bytes": 271058,
+   "doc_id": "hc-delhi-2020-w-p-c-4781-2012-dlhc011245922012-1-2020-01-28",
+   "evidence_row_sha256": "d91fb60bc119ea6a17a1f01d9e841e8ced7562d0616f73fd91b57ae0e24156f0",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 16,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "4453a0439c072a97bc3ce3a54c93158ff72ab9d5f4509b610721a68e1cecfb0a"
+  },
+  {
+   "bytes": 78505,
+   "doc_id": "hc-delhi-2020-w-p-c-664-2020-dlhc010088632020-1-2020-01-17",
+   "evidence_row_sha256": "c7690a48c95014d58ed503a1be359ee30513fa79be352311c93246298777a5ad",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 6,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "ffccbfa350c5f4310682004632dba66a17c52361766b0e169194fd84327870ba"
+  },
+  {
+   "bytes": 163057,
+   "doc_id": "hc-delhi-2020-w-p-c-8889-2020-dlhc010304602020-1-2020-11-10",
+   "evidence_row_sha256": "39473cda715e089a01ae5a67ff4dbb8e508427133a029f90e4e3262a4bf471b3",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 20,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "e3c4b40215ea36ae39f0e66327736e027b1388d57906bb1b94d2dda86e0db6b5"
+  },
+  {
+   "bytes": 172060,
+   "doc_id": "hc-delhi-2021-w-p-c-5495-2021-dlhc010180182021-1-2021-05-27",
+   "evidence_row_sha256": "62f62d1c3e3815f0201ce643b0fe88756503c5f6e4828437b52c16b6ce39d572",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 12,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "2f4bdd69e11de5ec52ae2dc47ae40a05046a90e2fbe4054b3eaa6d0c2d21e848"
+  },
+  {
+   "bytes": 139281,
+   "doc_id": "hc-delhi-2022-w-p-c-1364-2022-dlhc010039982022-1-2022-02-03",
+   "evidence_row_sha256": "2f48a56f9e7a6e505801800f50f633e2f078f886aa2d9e1fd039b6f1a0906860",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 6,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "44c916a49b6c68c8d54968c03d17a174d7d7c94dd19b7422dc121484c03e721a"
+  },
+  {
+   "bytes": 275836,
+   "doc_id": "hc-delhi-2023-w-p-c-5173-2022-dlhc010122412022-1-2023-09-11",
+   "evidence_row_sha256": "19a9921dea2fcfc27916471deed58d8c72990a8151bbfbc6fd11a079052194df",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 30,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "abc996f930218d2136fd8c14dc35817ed604c4c9275deff01c0f26ebddd3406b"
+  },
+  {
+   "bytes": 409863,
+   "doc_id": "hc-delhi-2024-w-p-c-12202-2023-dlhc010366402023-1-2024-03-18",
+   "evidence_row_sha256": "32af80f30167ac687ee41af0b07769236b7c4cbc28178aec31d394b509b4aa83",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 49,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "0c269aa48bacef39e55eb5badb66e79ef75af56f60e19208d5efe9a3d437fa89"
+  },
+  {
+   "bytes": 1015961,
+   "doc_id": "hc-delhi-2025-w-p-c-10080-2024-dlhc010429342024-1-2025-07-01",
+   "evidence_row_sha256": "6ee4c0419068df7fdcb5386535b9e5784aea89fc7b9759400478119b535542e5",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 85,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "1c2efe7131a7b7b10fe708a6150efd81b6cad6cec85a7d2978bfb03dc6000c68"
+  },
+  {
+   "bytes": 515932,
+   "doc_id": "hc-delhi-2025-w-p-c-1018-2025-dlhc011031182024-1-2025-07-01",
+   "evidence_row_sha256": "ed79192f0dd7231b124a14cb92fab5c8eeacd98a2af96f6a2bb77b0bdf4f234c",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 85,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "10f8041059b9cd3c019100ff7fa2ebdbd6e739e5491f691debf2ab3f000bc73f"
+  },
+  {
+   "bytes": 412168,
+   "doc_id": "hc-delhi-2025-w-p-c-12380-2024-dlhc010576382024-1-2025-07-01",
+   "evidence_row_sha256": "9a3ec7180bb326b52f790ed01666f1db0be2353231cf554cafa2664fb051d2cd",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 10,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "9eb26f27de89f2ed1941ee7269b03f166f32ebb5c828b867a6d12b0a80fbbc56"
+  },
+  {
+   "bytes": 565038,
+   "doc_id": "hc-delhi-2025-w-p-c-13109-2025-dlhc010620612025-1-2025-09-02",
+   "evidence_row_sha256": "00463f139246368e52188694c4b72430d7b4670e04f0128b69653cdf2074cd37",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 5,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "77de6fd9f881bab4a6815fc8f9fff8f8d3ade07a7eeb583d277e36e8c0674289"
+  },
+  {
+   "bytes": 275482,
+   "doc_id": "hc-delhi-2025-w-p-c-13248-2022-dlhc010346542022-1-2025-01-15",
+   "evidence_row_sha256": "689df694c24f635b088718d0c4a5eed6a9c8220911a83f03329e7bf52f3f9b7a",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 39,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "3edeb20aac2ca4dbeb45c56ee13e6217c701787cb33308cc76a9020856a3275f"
+  },
+  {
+   "bytes": 126023,
+   "doc_id": "hc-delhi-2025-w-p-c-14516-2024-dlhc010707222024-1-2025-11-19",
+   "evidence_row_sha256": "c11ae16816421c75a1f9098e2776de263177f6537d44c2e85af190579f0be978",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 13,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "78dc6072a4608094568fdf7fd7737af6adde82f65c5123dcb05d537271055d72"
+  },
+  {
+   "bytes": 357596,
+   "doc_id": "hc-delhi-2025-w-p-c-1864-2025-dlhc010071302025-1-2025-12-06",
+   "evidence_row_sha256": "7f1c18a7a63850e167eed9b9fa067d4698fca4cf99605d5e223baf0053303b21",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 23,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "c65f64e25dd199e96a10eca4f10c4c7caeb42d8090aefef165cf0f57d2092228"
+  },
+  {
+   "bytes": 357596,
+   "doc_id": "hc-delhi-2025-w-p-c-1865-2025-dlhc010071312025-1-2025-12-06",
+   "evidence_row_sha256": "72389a25206c2b890c06db09e200cab01fd715f328d8163645e9a9761b41e68b",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 23,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "85a954175ab4c0b20b3ca8553180f8d2f472b8322cc14fd5c95b315c8a35142e"
+  },
+  {
+   "bytes": 299823,
+   "doc_id": "hc-delhi-2025-w-p-c-2098-2019-dlhc010128372019-1-2025-08-25",
+   "evidence_row_sha256": "7c8b86800e42b9ee2b7264014f967b61a30ed6989156af90497c9610a8237250",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 15,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "7d436cabc0fcacb09c16c6da5c5688c1ae7ca6a65ce915df3ccbb30b0b64d78e"
+  },
+  {
+   "bytes": 529866,
+   "doc_id": "hc-delhi-2025-w-p-c-3545-2025-dlhc010148412025-1-2025-03-27",
+   "evidence_row_sha256": "4f37d5486726d8123903abe1e080f499ad14aae8567087d42365f009ac86d33a",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 77,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "e8bbbabce215df9d7632a27e16ce6ff1dd08895d5d4d563074ebd5c0798119aa"
+  },
+  {
+   "bytes": 529866,
+   "doc_id": "hc-delhi-2025-w-p-c-3667-2025-dlhc011121642024-1-2025-03-27",
+   "evidence_row_sha256": "b68764fa169d0de063b28132ba0024bdeca2597c638d4d0ecdc1c881e40dc65f",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 77,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "7138f7fe9b771f62bcc9309a0dd4b4a2a1709e9149cd373f3d773080e217c8c4"
+  },
+  {
+   "bytes": 211863,
+   "doc_id": "hc-delhi-2025-w-p-c-5765-2023-dlhc010165592023-1-2025-03-19",
+   "evidence_row_sha256": "b042a203f9e50cbbdb0f1c9b459b018c2c4e8cb7aa2a46574760a454e7a69a14",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 19,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "d999ac162cecd6126d691430f4ae8f12e380aaac8d040f5a453abfba1820a1ca"
+  },
+  {
+   "bytes": 1317625,
+   "doc_id": "hc-delhi-2025-w-p-c-7564-2021-dlhc010230902021-1-2025-05-30",
+   "evidence_row_sha256": "fd57cf2a3982ed8d67b9674f4fa65e7fbf13869698fe784f445009d3c6eb6056",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 47,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "edc99dade1544af5b625b521ecdbb4c38bb3e902606aad8181e9a3e0aab6f393"
+  },
+  {
+   "bytes": 299953,
+   "doc_id": "hc-delhi-2025-w-p-c-8006-2019-dlhc010307362019-1-2025-08-25",
+   "evidence_row_sha256": "6b465883185466d266e3c57b3b7f30abc081e1bb1d49e18a573f0ebd6abb2132",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 15,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "f2d1f3a00d52abea85b4e44226299f43abb686f606902c8f19449fe65c44d8d6"
+  },
+  {
+   "bytes": 292775,
+   "doc_id": "hc-delhi-2025-w-p-c-840-2017-dlhc013422562016-1-2025-10-10",
+   "evidence_row_sha256": "cada6143159dbb70e77cca2cbe0a0726f42b0a2c2c15365d35f740c4e812d56a",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 15,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "8c737595074b4184508c704e35d0f69e1a1983efb1374316e3be54f922c9ee57"
+  },
+  {
+   "bytes": 417555,
+   "doc_id": "hc-delhi-2026-w-p-c-12769-2024-dlhc010601992024-1-2026-02-23",
+   "evidence_row_sha256": "90b2c6b3e03bb091c6d08c24e8d421bd34ee6f73022ba2b7e195c92679d0c31f",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 39,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "7bdd0fa3731f5a1d8c0be379bf7c9ce5aec4226449290367f35438ed45924e57"
+  },
+  {
+   "bytes": 504512,
+   "doc_id": "hc-delhi-2026-w-p-c-16100-2024-dlhc010818942024-1-2026-01-08",
+   "evidence_row_sha256": "59d8ac64b52354e6ff56b0e022e9a0295507a0eb5281d66ec50eb08f42a48bd6",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 18,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "8b73c343d520e99b3f234e0f5189a01bd612d15fd244864476c386a7c4941de9"
+  },
+  {
+   "bytes": 250772,
+   "doc_id": "hc-delhi-2026-w-p-c-254-2026-dlhc011083512025-1-2026-01-09",
+   "evidence_row_sha256": "402d239616370891498c27dd87223c6a16257c6ce9b837c5f99ea516d752c650",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 13,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "e5289f18221060cfe5a8ab24cab26e6dfe78d431c4551b62e972d8f451fd528d"
+  },
+  {
+   "bytes": 263415,
+   "doc_id": "hc-delhi-2026-w-p-c-384-2026-dlhc010005002026-1-2026-01-13",
+   "evidence_row_sha256": "25b38cdbc5448e7e123741c8f125be7c650986891e27f7d8c334100d4ab33e66",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 9,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "5ba2df449f4495dc67d9a56654947afbbfdf4fa062e8be296bdbe1f623aacb5d"
+  },
+  {
+   "bytes": 42372,
+   "doc_id": "hc-delhi-2026-w-p-c-4005-2026-dlhc010121892026-1-2026-04-27",
+   "evidence_row_sha256": "ef99b36c67f1524a46b9ed1ac2c90bbe4edda5c2ccc9a9d95f32b45ce4a783d6",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 6,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "1c5a77f1a3a4f18eb506d9bd49094e615578c6f53cc3a829fea12af1649dd8c8"
+  },
+  {
+   "bytes": 99025,
+   "doc_id": "hc-delhi-2026-w-p-c-5992-2026-dlhc010190732026-1-2026-05-05",
+   "evidence_row_sha256": "3bdc5b5cfe0cdf844b525eaff01e9ede464c61a7d63c19e5b63aee90baa9dfb8",
+   "f2_class_required": "COMPLETE_TAIL",
+   "page_count": 12,
+   "qualification_class": "J_JUDGMENT_PAGE_I_OF_N",
+   "sha256": "5cc204202cdb8273c19bad4e05c62ff23ec0078bb90179eb39783a32194a0fce"
+  }
+ ],
+ "evidence_file": "qualification_evidence_v1.jsonl",
+ "evidence_file_sha256": "ff666594f85c8e4986514ec407d81c5aaaa1da29bbcfe93dae577d6d8d5cb429",
+ "format": "mimamsa-kbuild-completeness-register/1",
+ "method": "CQ-1",
+ "method_version": "1.0.0",
+ "owner_decision": "2026-12-15 owner directive: progressive completeness qualification; never mark documents COMPLETE indiscriminately",
+ "record_kind": "kbuild_completeness_register",
+ "source_generation": "R16-mkr2e-0be2b74d-20261210-21a0f1bb"
+}

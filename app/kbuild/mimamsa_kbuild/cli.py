@@ -206,7 +206,7 @@ def dry_run(spec: dict, out_root: Path, *, mirror=None, dev_key=None, accel=None
     build, uses no network (counts come from the pinned plan)."""
     from mimamsa_contract.c16 import build_spec as bs
 
-    from . import engine, held_copies, real_corpus, stages
+    from . import completeness_register, engine, held_copies, real_corpus, stages
     ctx = make_context(spec, out_root, mirror, dev_key, accel, apply=False, fetch_plan=fetch_plan, hf_cache=hf_cache, base_bundle=base_bundle)
     issues = [{"code": i.code, "message": i.message} for i in bs.spec_issues(spec)] + stages.spec_support_issues(spec)
     out = {"build_id": spec["build_id"], "spec_sha256": bs.spec_sha256(spec), "spec_issues": issues, "writes": "nothing (dry run)"}
@@ -226,6 +226,17 @@ def dry_run(spec: dict, out_root: Path, *, mirror=None, dev_key=None, accel=None
                                   "entries_in_selection": sum(1 for e in held.entries if e["doc_id"] in ids),
                                   "by_reason": count("reason"), "by_disposition": count("disposition"),
                                   "note": "held at S2 only when the fetched bytes hash to the listed sha256 (exact doc_id + sha256)"}
+        est = completeness_register.load_pinned(spec, stages.INPUT_REPO)   # refuses a pin mismatch or a malformed register
+        if est is not None:
+            ids = set(plan["canonical"]["doc_ids"])
+            out["completeness_register"] = {
+                "tool": completeness_register.TOOL, "sha256": est.sha256, "method": est.register["method"],
+                "method_version": est.register["method_version"], "entries": len(est.entries),
+                "entries_in_selection": sum(1 for e in est.entries if e["doc_id"] in ids),
+                "by_qualification_class": {v: sum(1 for e in est.entries if e["qualification_class"] == v)
+                                           for v in sorted({e["qualification_class"] for e in est.entries})},
+                "note": "COMPLETE at S2 only for the listed (doc_id, sha256) with the listed bytes and page count and "
+                        "this build's own F-2 class COMPLETE_TAIL"}
         manifests = engine.load_manifests(ctx) if ctx.build_root.exists() else {}
         out["stages_to_run"] = engine.plan(ctx, manifests, stages.FRESH, set())
         out["budget"] = ctx.budget.as_dict()
