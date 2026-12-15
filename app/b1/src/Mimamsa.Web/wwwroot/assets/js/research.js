@@ -432,13 +432,13 @@ export function openFromHit(p, newTab, preview) {
 export async function openDocument({ docId, page, passage, copy, notice, citeState, currentCopy, copyPages, firstRelease, span }, { newTab = false, preview = false, push = true } = {}) {
   let t = R.tabs.findIndex((x) => x.docId === docId && (x.copy || null) === (copy || null));
   if (t < 0) {
-    const tab = { docId, copy: copy || null, page: page || 1, passage: passage || null, span: span || null, view: "original", doc: null, viewer: null, hits: hitsFor(docId), hitIndex: -1, notice, citeState, currentCopy, preview, copyPages, firstRelease };
+    const tab = { docId, copy: copy || null, page: page || 1, passage: passage || null, span: span || null, view: span && !copy ? "text" : "original", doc: null, viewer: null, hits: hitsFor(docId), hitIndex: -1, notice, citeState, currentCopy, preview, copyPages, firstRelease };
     if (!newTab && R.active >= 0 && (R.tabs[R.active].preview || R.tabs.length >= 12)) { disposeTab(R.tabs[R.active]); R.tabs[R.active] = tab; t = R.active; }
     else if (!newTab && R.active >= 0 && !preview) { disposeTab(R.tabs[R.active]); R.tabs[R.active] = tab; t = R.active; }
     else { if (R.tabs.length >= 12) { disposeTab(R.tabs.shift()); } R.tabs.push(tab); t = R.tabs.length - 1; }
   } else {
     const tab = R.tabs[t];
-    tab.page = page || tab.page; tab.passage = passage || null; tab.span = span || null; tab.notice = notice ?? tab.notice; tab.hits = hitsFor(docId);
+    tab.page = page || tab.page; tab.passage = passage || null; tab.span = span || null; if (span && !tab.copy) tab.view = "text"; tab.notice = notice ?? tab.notice; tab.hits = hitsFor(docId);
     tab.unavailable = false;   // an explicit re-open asks the server again (C14: the document may have been reinstated)
   }
   R.active = t;

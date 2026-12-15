@@ -530,6 +530,13 @@ dialog .actions { display: flex; justify-content: flex-end; gap: var(--space-4);
   .research.mode-ask.is-list { grid-template-columns: 0 minmax(0, 1fr) 0 0 0 0; }
   .research.mode-ask:not(.is-list) { grid-template-columns: 0 var(--results-w, 440px) 6px minmax(var(--pane-min-document), 1fr) 0 0; }
 }
+/* narrow (<= 1279px): Ask follows the one-pane rule of the research layout; an opened document takes the full width and
+   the passage list is reached through the results drawer (the Ask rule above would otherwise push the reader off screen) */
+@media (max-width: 1279px) {
+  .research.mode-ask:not(.is-list) { grid-template-columns: 0 minmax(0, 1fr) 0 0 0 0; }
+  .research.mode-ask.doc-open { grid-template-columns: 0 0 0 minmax(0, 1fr) 0 0; }
+  .research.mode-ask.doc-open.results-open .results { left: 0; }
+}
 @media (min-width: 1600px) { .research.mode-ask:not(.is-list) { grid-template-columns: 0 var(--results-w, 480px) 6px minmax(var(--pane-min-document), 1fr) 6px var(--ctx-w, 320px); } }
 
 /* ---- Ask */
