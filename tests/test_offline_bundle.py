@@ -221,6 +221,18 @@ def test_chained_updates_keep_unchanged_extra_file_pins(inputs):
     assert run("verify", "--bundle", tmp / "u2")[1]["ok"]
 
 
+def test_capabilities_only_when_the_spec_names_them(inputs):
+    # R1.1 5.6: a spec may declare what its application supports; specs without it (R1-RC3) assemble unchanged
+    tmp, app_id, corp_id = inputs
+    run("assemble", "--spec", spec(tmp, app_id, corp_id), "--out", tmp / "b0", "--root", f"T={tmp}")
+    assert "capabilities" not in json.loads((tmp / "b0" / "BUNDLE.json").read_text())
+    sp = json.loads(spec(tmp, app_id, corp_id).read_text()); sp["capabilities"] = ["activation-pipe-maintenance-identity"]
+    p = tmp / "spec-caps.json"; p.write_text(json.dumps(sp))
+    code, o = run("assemble", "--spec", p, "--out", tmp / "b1", "--root", f"T={tmp}")
+    assert code == 0, o
+    assert json.loads((tmp / "b1" / "BUNDLE.json").read_text())["capabilities"] == ["activation-pipe-maintenance-identity"]
+
+
 def test_update_carries_resigned_corpus(inputs):
     # same SHA256SUMS, new signature: the corpus is NOT unchanged and must be carried
     tmp, app_id, corp_id = inputs
@@ -251,3 +263,51 @@ def test_refusal_removes_staging_with_read_only_inputs(inputs):
     finally:
         for p in ro:
             p.chmod(stat.S_IWRITE | stat.S_IREAD)
+
+
+def test_files_from_a_commit_are_checkout_independent(tmp_path):
+    # R1.1 5.7: with "commit", files components ship the committed bytes with that commit's attributes applied
+    # (*.cmd eol=crlf, everything else as stored), whatever core.autocrlf the assembling checkout uses
+    import importlib.util
+    REPO = str(TOOL.parents[2])
+    spec_ = importlib.util.spec_from_file_location("ob", os.path.join(REPO, "tools", "release", "offline_bundle.py"))
+    ob = importlib.util.module_from_spec(spec_); spec_.loader.exec_module(ob)
+    c = {"name": "root", "path": ".", "commit": "HEAD",
+         "files": {"Setup.cmd": {"source": "tools/release/offline_bundle/Setup.cmd"},
+                   "README-FIRST.txt": {"source": "tools/release/offline_bundle/README-FIRST.txt"}}}
+    a = ob.copy_files_component(c, str(tmp_path / "a"), {})
+    b = ob.copy_files_component(c, str(tmp_path / "b"), {})
+    assert a["identity"] == b["identity"] and a["commit"] == subprocess.run(["git", "-C", REPO, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    cmd = (tmp_path / "a" / "Setup.cmd").read_bytes(); txt = (tmp_path / "a" / "README-FIRST.txt").read_bytes()
+    assert b"\r\n" in cmd and b"\n" not in cmd.replace(b"\r\n", b"")            # cmd.exe gets CRLF
+    stored = subprocess.run(["git", "-C", REPO, "cat-file", "blob", "HEAD:tools/release/offline_bundle/README-FIRST.txt"], capture_output=True).stdout
+    assert txt == stored                                                         # everything else: the stored bytes
+
+
+def _ob():
+    import importlib.util
+    s = importlib.util.spec_from_file_location("ob", str(TOOL))
+    m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
+    return m
+
+
+def test_committed_files_ignore_user_attributes_and_filters(tmp_path, monkeypatch):
+    # a machine-wide attributes file asking for CRLF on .txt must not change the shipped bytes (identity stays put)
+    ob = _ob()
+    c = {"name": "root", "path": ".", "commit": "HEAD", "files": {"README-FIRST.txt": {"source": "tools/release/offline_bundle/README-FIRST.txt"}}}
+    before = ob.copy_files_component(c, str(tmp_path / "a"), {})
+    attrs = tmp_path / "user-attributes"; attrs.write_text("*.txt text eol=crlf\n* filter=nope\n")
+    monkeypatch.setenv("GIT_CONFIG_COUNT", "2")
+    monkeypatch.setenv("GIT_CONFIG_KEY_0", "core.attributesFile"); monkeypatch.setenv("GIT_CONFIG_VALUE_0", str(attrs))
+    monkeypatch.setenv("GIT_CONFIG_KEY_1", "core.autocrlf"); monkeypatch.setenv("GIT_CONFIG_VALUE_1", "true")
+    after = ob.copy_files_component(c, str(tmp_path / "b"), {})
+    assert before["identity"] == after["identity"]
+    assert b"\r\n" not in (tmp_path / "b" / "README-FIRST.txt").read_bytes()
+
+
+def test_committed_files_refuse_a_destination_already_written(tmp_path):
+    ob = _ob()
+    c = {"name": "root", "path": ".", "commit": "HEAD", "files": {"Setup.cmd": {"source": "tools/release/offline_bundle/Setup.cmd"}}}
+    ob.copy_files_component(c, str(tmp_path), {})
+    with pytest.raises(FileExistsError):
+        ob.copy_files_component(dict(c, name="other"), str(tmp_path), {})

@@ -605,6 +605,7 @@ if (activationConf)
     {
         PipeName = conf["Mimamsa:Activation:Pipe"] is { Length: > 0 } pn ? pn : "mimamsa-activation",
         Secret = Mimamsa.Core.Activation.ControlChannelOptions.LoadSecret(conf["Mimamsa:Activation:KeyFile"] is { Length: > 0 } kf ? kf : actSite.ChannelKeyPath),
+        AllowedSids = Mimamsa.Core.Activation.ControlChannelOptions.ParseSids(conf["Mimamsa:Activation:AllowedSids"]),   // R1.1 5.6
     }, participant) { Log = m => log.LogWarning("{Message}", m) };
     channel.Start();
     app.Lifetime.ApplicationStopping.Register(() => channel.DisposeAsync().AsTask().Wait(2000));

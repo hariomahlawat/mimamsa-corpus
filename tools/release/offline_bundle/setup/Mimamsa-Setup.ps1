@@ -208,12 +208,22 @@ function Register-ForRelease([string]$release) {
     }
     throw "the restricted-material register $want pinned by release $release is not held (config\registers, this bundle); supply the bundle that carries it. Nothing was imported."
 }
+# Capabilities of the application that is (or, in this run, will be) installed: the bundle's when this run installs its
+# application (Install; an update that changes it), otherwise the installed record's. Never the bundle's alone: an
+# update that leaves an older application in place must not assume what only a newer one does.
+$script:AppFromBundle = $false
+function App-Capabilities {
+    if ($script:AppFromBundle) { return @($Meta.capabilities) }
+    $i = Get-Installed
+    if ($i -and $i.capabilities) { return @($i.capabilities) }
+    @()
+}
 function Assert-GenerationChange([string]$what) {
     # A generation change goes through the web service's activation pipe. The R1-RC3 web admits only its own service
-    # identity on that pipe (ControlChannelOptions.AllowedSids is not configurable), so an operator-run activation client
-    # is refused. Admitting the maintenance identity is an application change (R1.1 register 5.6); until a bundle carries
-    # it, generation changes on a service installation are refused here, before anything changes.
-    if (-not $Meta.capabilities -or $Meta.capabilities -notcontains 'activation-pipe-maintenance-identity') {
+    # identity on that pipe, so an operator-run activation client is refused. From R1.1 (register 5.6) the web admits
+    # the SIDs in Mimamsa__Activation__AllowedSids, which Setup sets to BUILTIN\Administrators; such an application's
+    # bundle declares the capability below. Without it, generation changes are refused here, before anything changes.
+    if ((App-Capabilities) -notcontains 'activation-pipe-maintenance-identity') {
         throw "GENERATION_CHANGE_UNAVAILABLE: this application does not admit the maintenance identity on its activation pipe (R1.1 item 5.6), so $what cannot run on a service installation. Nothing was changed; the current generation keeps serving."
     }
 }
@@ -409,6 +419,7 @@ function Step-Install {
         throw "an installation from bundle $($prev.release) $($prev.bundle_id) exists under $DataRoot. Apply an update bundle built on it, or uninstall it first. Nothing was changed."
     }
     Assert-PayloadSpace
+    $script:AppFromBundle = $true
     if (-not $PSCmdlet.ShouldProcess("$InstallRoot and $DataRoot", 'install Mimamsa (services, ACLs, firewall rule, database)')) { return }
     $roots = [ordered]@{ application = $AppDir }
     foreach ($k in 'site', 'text_store', 'search_index', 'vectors', 'uploads', 'config', 'backup', 'logs', 'import', 'scratch') { $roots[$k] = Join-Path $DataRoot $k }
@@ -467,6 +478,7 @@ function Step-Install {
     # re-assert ACLs over everything written above (the installer is idempotent)
     Invoke-Installer $pkg
     Save-Installed ([pscustomobject]@{ bundle_id = $script:BundleId; release = $Meta.release; signing = $Meta.signing.class
+        capabilities = @($Meta.capabilities | Where-Object { $_ })
         components = @($Meta.components | ForEach-Object { [pscustomobject]@{ name = $_.name; identity = $_.identity } })
         installed_at = (Get-Date).ToUniversalTime().ToString('o'); pending_update = $null })
     Log 'Install' 'DONE'
@@ -487,6 +499,9 @@ function Set-WebServiceEnvironment {
         'Mimamsa__Research__Agent__ModelPath' = (Join-Path $AppDir 'model\cpu-int4-kld-block-128'); 'Mimamsa__Research__Agent__Synthesis' = 'false'
         'Mimamsa__Feedback__Path' = (Join-Path $DataRoot 'uploads\feedback\feedback.jsonl'); 'Mimamsa__Activation__Enabled' = 'true'
         'Mimamsa__Activation__Pipe' = 'mimamsa-activation'; 'Mimamsa__Activation__KeyFile' = (Join-Path $Site 'control\channel.key')
+        # R1.1 5.6: the elevated operator's activation tool (BUILTIN\Administrators) may reach the web's pipe; an older
+        # web ignores the setting. The channel key and the lock-holder check still apply.
+        'Mimamsa__Activation__AllowedSids' = 'S-1-5-32-544'
         'Urls' = "http://127.0.0.1:$Port"
     }
     if ($IsDev) { $kv['Mimamsa__Activation__DevelopmentTrust'] = 'true' }   # development-signed corpus only (runbook section 7)
@@ -717,6 +732,7 @@ function Step-ApplyUpdate {
     if (-not $resuming -and $inst.pending_update) { throw "another update ($($inst.pending_update.bundle_id)) is part-applied: finish it with its own bundle, or -Step Restore" }
     $changed = @($Meta.components | Where-Object { -not $_.unchanged_from_base } | ForEach-Object name)
     # a corpus change activates a generation: refused before any component is touched if this application cannot
+    if ($changed -contains 'application') { $script:AppFromBundle = $true }   # applied before the corpus below
     if ($changed -contains 'corpus') { Assert-GenerationChange 'a corpus update' }
     if (-not $PSCmdlet.ShouldProcess(($changed -join ', '), 'apply update')) { return }
     Say "Back up first (-Step Backup) and keep the backup key: an application failure is reverted automatically, a corpus change can be rolled back (-Step Rollback), and a damaged installation is rebuilt by a clean reinstall plus -Step Restore." Yellow
@@ -740,7 +756,7 @@ function Step-ApplyUpdate {
             Invoke-Installer (Join-Path $Bundle 'app')
             Replace-Dir (Join-Path $Bundle 'app\model') (Join-Path $AppDir 'model')
             Ensure-WebSchema; Grant-BackupSequences   # the new web's tables, as the owner (5.5)
-            Set-WebServiceEnvironment                  # the web role and the settings a newer application reads
+            Set-WebServiceEnvironment                  # the web role (5.5) and settings a newer application reads (5.6 AllowedSids)
             Start-Service $WebSvc; Wait-Web
         } catch {
             Say "Application update failed ($($_.Exception.Message)): restoring the previous binaries" Red
@@ -783,7 +799,9 @@ function Step-ApplyUpdate {
     # committed: the installed record now names this bundle and every component identity it carries
     $ids = @{}; foreach ($c in $inst.components) { $ids[$c.name] = $c.identity }
     foreach ($c in $Meta.components) { $ids[$c.name] = $c.identity }
+    $caps = if ($changed -contains 'application') { @($Meta.capabilities | Where-Object { $_ }) } else { @($inst.capabilities | Where-Object { $_ }) }
     Save-Installed ([pscustomobject]@{ bundle_id = $script:BundleId; release = $Meta.release; signing = $Meta.signing.class
+        capabilities = $caps
         components = @($ids.Keys | Sort-Object | ForEach-Object { [pscustomobject]@{ name = $_; identity = $ids[$_] } })
         installed_at = $inst.installed_at; updated_at = (Get-Date).ToUniversalTime().ToString('o'); previous_bundle_id = $inst.bundle_id; pending_update = $null })
     Log 'ApplyUpdate' 'DONE' @{ changed = $changed }

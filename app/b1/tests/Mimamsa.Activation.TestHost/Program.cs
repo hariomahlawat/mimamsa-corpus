@@ -11,6 +11,37 @@
 //       killed. The test kills the process (no thread is ever aborted) and recovers the site from another writer.
 using Mimamsa.Core.Activation;
 
+// R1.1 5.6 (Windows CI, two identities):
+//   pipe-serve --pipe <name> [--allowed-sids <sid;sid>] --seconds <n>
+//       create the activation pipe exactly as the web does (WindowsPipe.Create) and accept connections for n seconds
+//   pipe-probe --pipe <name>
+//       connect as the current identity: prints CONNECTED (exit 0) or DENIED (exit 5)
+if (args.Length > 0 && args[0] == "pipe-serve" && OperatingSystem.IsWindows())
+{
+    var a = new ActivationCli.Args(args);
+    var sids = ControlChannelOptions.ParseSids(a["allowed-sids"]);
+    var until = DateTime.UtcNow.AddSeconds(int.Parse(a.Req("seconds")));
+    while (DateTime.UtcNow < until)
+    {
+        using var s = WindowsPipe.Create(a.Req("pipe"), sids);
+        using var cts = new CancellationTokenSource(until - DateTime.UtcNow);
+        try { await s.WaitForConnectionAsync(cts.Token); s.WriteByte(1); s.Flush(); } catch (OperationCanceledException) { break; } catch (IOException) { }
+    }
+    return 0;
+}
+if (args.Length > 0 && args[0] == "pipe-probe")
+{
+    var a = new ActivationCli.Args(args);
+    try
+    {
+        using var c = new System.IO.Pipes.NamedPipeClientStream(".", a.Req("pipe"), System.IO.Pipes.PipeDirection.InOut);
+        c.Connect(10000);
+        Console.WriteLine(c.ReadByte() == 1 ? "CONNECTED" : "NO-DATA");
+        return 0;
+    }
+    catch (UnauthorizedAccessException) { Console.WriteLine("DENIED"); return 5; }
+}
+
 if (args.Length > 0 && args[0] == "stuck-heartbeat")
 {
     var a = new ActivationCli.Args(args);
