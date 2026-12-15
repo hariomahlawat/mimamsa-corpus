@@ -1,0 +1,217 @@
+{"step": 0, "plan_sha256": "822eb3abfa5022090bdb3bc64fd8c064d821b35119b07acd402af8d21e9d52d0", "main": "bbfaf52b37900ba3ebd9b1342a231cdee571eb32", "mode": "EXECUTE", "consolidation_merged": true, "rc_tags_present": ["r1-rc1-app", "r1-rc1-corpus", "r1-rc3-app", "r1-rc3-corpus"], "at": "2026-12-15T13:39:53.878098+00:00"}
+{"step": 1, "branch": "release/r1", "result": "created", "tip": "bbfaf52b37900ba3ebd9b1342a231cdee571eb32", "at": "2026-12-15T13:39:56.332685+00:00"}
+{"step": 1, "branch": "release/r1.1", "result": "created", "tip": "bbfaf52b37900ba3ebd9b1342a231cdee571eb32", "at": "2026-12-15T13:39:58.724090+00:00"}
+{"step": 2, "branch": "claude/c11-integration-candidate", "tag": "archive/claude/c11-integration-candidate", "result": "tagged", "peeled": "0fbd3400e031e3a05b8d17ef0406de4587dc9a3f", "at": "2026-12-15T13:40:02.017162+00:00"}
+{"step": 2, "branch": "claude/c14-walkthrough-audit", "tag": "archive/claude/c14-walkthrough-audit", "result": "tagged", "peeled": "571cf14045eada24e0c7f5c7115881494bde929f", "at": "2026-12-15T13:40:05.578029+00:00"}
+{"step": 2, "branch": "claude/c16-b01-importer", "tag": "archive/claude/c16-b01-importer", "result": "tagged", "peeled": "33df109ac4adf6af5f4276769fcceba966963ac4", "at": "2026-12-15T13:40:08.847285+00:00"}
+{"step": 2, "branch": "claude/c16-tranche-b-plan", "tag": "archive/claude/c16-tranche-b-plan", "result": "tagged", "peeled": "65bae509cd3281cd0f6f3a74b27a35098f1ca842", "at": "2026-12-15T13:40:11.918467+00:00"}
+{"step": 2, "branch": "claude/c8-evidence-verification", "tag": "archive/claude/c8-evidence-verification", "result": "tagged", "peeled": "152045bd5ae851692ee349ff9e78b42ed477e05f", "at": "2026-12-15T13:40:15.111665+00:00"}
+{"step": 2, "branch": "claude/gifted-bardeen-byeim6", "tag": "archive/claude/gifted-bardeen-byeim6", "result": "tagged", "peeled": "b20843d6f3638fa637084ac49ea49c14ad2d3100", "at": "2026-12-15T13:40:18.184501+00:00"}
+{"step": 2, "branch": "claude/v3-r2-acq2-gazettes", "tag": "archive/claude/v3-r2-acq2-gazettes", "result": "tagged", "peeled": "05620f45e2bd54a0b4ef9005fa6b3ac18044b047", "at": "2026-12-15T13:40:21.276024+00:00"}
+{"step": 2, "branch": "claude/v3-r2-acq3-a2-documented", "tag": "archive/claude/v3-r2-acq3-a2-documented", "result": "tagged", "peeled": "29148aa35f668ae531f6e02a1b6134e2956ae234", "at": "2026-12-15T13:40:24.330441+00:00"}
+{"step": 2, "branch": "codex/c13-n01-poc", "tag": "archive/codex/c13-n01-poc", "result": "tagged", "peeled": "fbeda3745b21047278b3477a7db3d701d69994bf", "at": "2026-12-15T13:40:27.394004+00:00"}
+{"step": 2, "branch": "codex/c16-final-independent-verification", "tag": "archive/codex/c16-final-independent-verification", "result": "tagged", "peeled": "ada5927463b49209bbc348ef78d5fbf387fda002", "at": "2026-12-15T13:40:30.377101+00:00"}
+{"step": 2, "branch": "codex/c16-local-corpus-reconciliation", "tag": "archive/codex/c16-local-corpus-reconciliation", "result": "tagged", "peeled": "21e711712b4d4f6720bbb2b8708c9f25c2764f31", "at": "2026-12-15T13:40:33.426842+00:00"}
+{"step": 2, "branch": "corpus/c14-ca01-reconciliation-20261126", "tag": "archive/corpus/c14-ca01-reconciliation-20261126", "result": "tagged", "peeled": "f1bbd15dc9a57531b0b061578fdceba94ff35753", "at": "2026-12-15T13:40:36.480054+00:00"}
+{"step": 2, "branch": "corpus/c14-ca03-adoption-gate", "tag": "archive/corpus/c14-ca03-adoption-gate", "result": "tagged", "peeled": "8ed353a882feaac54d4b3d4d1613501a3851977f", "at": "2026-12-15T13:40:39.624099+00:00"}
+{"step": 2, "branch": "corpus/c14-collection-discovery-20261126", "tag": "archive/corpus/c14-collection-discovery-20261126", "result": "tagged", "peeled": "9837bb3827c091d823ea0bfa28448b9343b69a2d", "at": "2026-12-15T13:40:42.692077+00:00"}
+{"step": 2, "branch": "corpus/cloud-first-transition-20261126", "tag": "archive/corpus/cloud-first-transition-20261126", "result": "tagged", "peeled": "1b9846843287a8888e1c35a19d8e7f8f2a970e97", "at": "2026-12-15T13:40:45.744321+00:00"}
+{"step": 2, "branch": "corpus/cloud-wp1-20261126", "tag": "archive/corpus/cloud-wp1-20261126", "result": "tagged", "peeled": "276b3acdc1e03025f59ff7ca5178014a5ff3d272", "at": "2026-12-15T13:40:48.919695+00:00"}
+{"step": 2, "branch": "corpus/cloud-wp1-dispatch-registration", "tag": "archive/corpus/cloud-wp1-dispatch-registration", "result": "tagged", "peeled": "645c88279883d9b934982a6422279369a19d7b6f", "at": "2026-12-15T13:40:52.276441+00:00"}
+{"step": 2, "branch": "review/intelligence-architecture-pr53-f1682c66", "tag": "archive/review/intelligence-architecture-pr53-f1682c66", "result": "tagged", "peeled": "47b102883aff297a6bbcbd884ddf9335fba19bcc", "at": "2026-12-15T13:40:55.446901+00:00"}
+{"step": 2, "branch": "review/intelligence-architecture-pr53-r2-0c05d5a", "tag": "archive/review/intelligence-architecture-pr53-r2-0c05d5a", "result": "tagged", "peeled": "ef2b5f2c6a4d94b63c4eeacba567fa9871feacc8", "at": "2026-12-15T13:40:58.556651+00:00"}
+{"step": 2, "branch": "review/intelligence-architecture-pr53-r3-05cd3bf", "tag": "archive/review/intelligence-architecture-pr53-r3-05cd3bf", "result": "tagged", "peeled": "e97b3de2656000712bb1cd061d88a78dd86cb8b0", "at": "2026-12-15T13:41:01.663762+00:00"}
+{"step": 3, "pr": "1", "result": "already MERGED", "at": "2026-12-15T13:41:02.225416+00:00"}
+{"step": 3, "pr": "58", "result": "closed", "at": "2026-12-15T13:41:05.108781+00:00"}
+{"step": 3, "pr": "59", "result": "closed", "at": "2026-12-15T13:41:07.836549+00:00"}
+{"step": 3, "pr": "62", "result": "closed", "at": "2026-12-15T13:41:10.642174+00:00"}
+{"step": 3, "pr": "63", "result": "closed", "at": "2026-12-15T13:41:13.752205+00:00"}
+{"step": 3, "pr": "64", "result": "closed", "at": "2026-12-15T13:41:16.538298+00:00"}
+{"step": 3, "pr": "65", "result": "closed", "at": "2026-12-15T13:41:19.826602+00:00"}
+{"step": 3, "pr": "76", "result": "closed", "at": "2026-12-15T13:41:22.795716+00:00"}
+{"step": 3, "pr": "81", "result": "closed", "at": "2026-12-15T13:41:25.684133+00:00"}
+{"step": 3, "pr": "82", "result": "closed", "at": "2026-12-15T13:41:29.020674+00:00"}
+{"step": 3, "pr": "83", "result": "closed", "at": "2026-12-15T13:41:32.066684+00:00"}
+{"step": 3, "pr": "84", "result": "closed", "at": "2026-12-15T13:41:35.358769+00:00"}
+{"step": 3, "pr": "85", "result": "closed", "at": "2026-12-15T13:41:38.386084+00:00"}
+{"step": 3, "pr": "86", "result": "closed", "at": "2026-12-15T13:41:42.195378+00:00"}
+{"step": 3, "pr": "87", "result": "closed", "at": "2026-12-15T13:41:45.234044+00:00"}
+{"step": 3, "pr": "88", "result": "closed", "at": "2026-12-15T13:41:48.152242+00:00"}
+{"step": 3, "pr": "89", "result": "closed", "at": "2026-12-15T13:41:50.918343+00:00"}
+{"step": 3, "pr": "90", "result": "closed", "at": "2026-12-15T13:41:54.166714+00:00"}
+{"step": 3, "pr": "91", "result": "closed", "at": "2026-12-15T13:41:57.080182+00:00"}
+{"step": 3, "pr": "92", "result": "closed", "at": "2026-12-15T13:41:59.852118+00:00"}
+{"step": 3, "pr": "93", "result": "closed", "at": "2026-12-15T13:42:02.952534+00:00"}
+{"step": 3, "pr": "94", "result": "closed", "at": "2026-12-15T13:42:05.780900+00:00"}
+{"step": 3, "pr": "95", "result": "closed", "at": "2026-12-15T13:42:08.588973+00:00"}
+{"step": 3, "pr": "96", "result": "closed", "at": "2026-12-15T13:42:12.080616+00:00"}
+{"step": 3, "pr": "97", "result": "closed", "at": "2026-12-15T13:42:15.545810+00:00"}
+{"step": 3, "pr": "98", "result": "closed", "at": "2026-12-15T13:42:18.751847+00:00"}
+{"step": 3, "pr": "99", "result": "closed", "at": "2026-12-15T13:42:21.779982+00:00"}
+{"step": 3, "pr": "100", "result": "closed", "at": "2026-12-15T13:42:25.011812+00:00"}
+{"step": 3, "pr": "101", "result": "closed", "at": "2026-12-15T13:42:28.078707+00:00"}
+{"step": 4, "branch": "claude/c11-integration-candidate", "result": "deleted", "tip": "0fbd3400e031e3a05b8d17ef0406de4587dc9a3f", "at": "2026-12-15T13:42:30.366598+00:00"}
+{"step": 4, "branch": "claude/c14-walkthrough-audit", "result": "deleted", "tip": "571cf14045eada24e0c7f5c7115881494bde929f", "at": "2026-12-15T13:42:32.612778+00:00"}
+{"step": 4, "branch": "claude/c16-b01-importer", "result": "deleted", "tip": "33df109ac4adf6af5f4276769fcceba966963ac4", "at": "2026-12-15T13:42:34.952846+00:00"}
+{"step": 4, "branch": "claude/c16-tranche-b-plan", "result": "deleted", "tip": "65bae509cd3281cd0f6f3a74b27a35098f1ca842", "at": "2026-12-15T13:42:37.319355+00:00"}
+{"step": 4, "branch": "claude/c8-evidence-verification", "result": "deleted", "tip": "152045bd5ae851692ee349ff9e78b42ed477e05f", "at": "2026-12-15T13:42:39.599862+00:00"}
+{"step": 4, "branch": "claude/gifted-bardeen-byeim6", "result": "deleted", "tip": "b20843d6f3638fa637084ac49ea49c14ad2d3100", "at": "2026-12-15T13:42:41.923132+00:00"}
+{"step": 4, "branch": "claude/v3-r2-acq2-gazettes", "result": "deleted", "tip": "05620f45e2bd54a0b4ef9005fa6b3ac18044b047", "at": "2026-12-15T13:42:44.285952+00:00"}
+{"step": 4, "branch": "claude/v3-r2-acq3-a2-documented", "result": "deleted", "tip": "29148aa35f668ae531f6e02a1b6134e2956ae234", "at": "2026-12-15T13:42:46.682287+00:00"}
+{"step": 4, "branch": "codex/c13-n01-poc", "result": "deleted", "tip": "fbeda3745b21047278b3477a7db3d701d69994bf", "at": "2026-12-15T13:42:48.975015+00:00"}
+{"step": 4, "branch": "codex/c16-final-independent-verification", "result": "deleted", "tip": "ada5927463b49209bbc348ef78d5fbf387fda002", "at": "2026-12-15T13:42:51.390238+00:00"}
+{"step": 4, "branch": "codex/c16-local-corpus-reconciliation", "result": "deleted", "tip": "21e711712b4d4f6720bbb2b8708c9f25c2764f31", "at": "2026-12-15T13:42:53.819478+00:00"}
+{"step": 4, "branch": "corpus/c14-ca01-reconciliation-20261126", "result": "deleted", "tip": "f1bbd15dc9a57531b0b061578fdceba94ff35753", "at": "2026-12-15T13:42:56.190611+00:00"}
+{"step": 4, "branch": "corpus/c14-ca03-adoption-gate", "result": "deleted", "tip": "8ed353a882feaac54d4b3d4d1613501a3851977f", "at": "2026-12-15T13:42:58.669663+00:00"}
+{"step": 4, "branch": "corpus/c14-collection-discovery-20261126", "result": "deleted", "tip": "9837bb3827c091d823ea0bfa28448b9343b69a2d", "at": "2026-12-15T13:43:01.113938+00:00"}
+{"step": 4, "branch": "corpus/cloud-first-transition-20261126", "result": "deleted", "tip": "1b9846843287a8888e1c35a19d8e7f8f2a970e97", "at": "2026-12-15T13:43:03.682174+00:00"}
+{"step": 4, "branch": "corpus/cloud-wp1-20261126", "result": "deleted", "tip": "276b3acdc1e03025f59ff7ca5178014a5ff3d272", "at": "2026-12-15T13:43:06.065361+00:00"}
+{"step": 4, "branch": "corpus/cloud-wp1-dispatch-registration", "result": "deleted", "tip": "645c88279883d9b934982a6422279369a19d7b6f", "at": "2026-12-15T13:43:08.520310+00:00"}
+{"step": 4, "branch": "review/intelligence-architecture-pr53-f1682c66", "result": "deleted", "tip": "47b102883aff297a6bbcbd884ddf9335fba19bcc", "at": "2026-12-15T13:43:11.071059+00:00"}
+{"step": 4, "branch": "review/intelligence-architecture-pr53-r2-0c05d5a", "result": "deleted", "tip": "ef2b5f2c6a4d94b63c4eeacba567fa9871feacc8", "at": "2026-12-15T13:43:13.593182+00:00"}
+{"step": 4, "branch": "review/intelligence-architecture-pr53-r3-05cd3bf", "result": "deleted", "tip": "e97b3de2656000712bb1cd061d88a78dd86cb8b0", "at": "2026-12-15T13:43:17.064726+00:00"}
+{"step": 4, "branch": "assurance/c13-technical-acceptance", "result": "deleted", "tip": "703d98cb1d34cc4b2a92bf54dd3ee5fef083476c", "at": "2026-12-15T13:43:19.555105+00:00"}
+{"step": 4, "branch": "claude/ai-claim-verifier", "result": "deleted", "tip": "8cbc4760eae0d3c2cb9b1feff803422103ed7ab7", "at": "2026-12-15T13:43:22.093547+00:00"}
+{"step": 4, "branch": "claude/audit-pilot-01", "result": "deleted", "tip": "71bc88208039f042098e350d952b31b69a638875", "at": "2026-12-15T13:43:24.530434+00:00"}
+{"step": 4, "branch": "claude/baseline-register-fix", "result": "deleted", "tip": "c166dac33887cefb6f5d1cb49ee47069e33bd0db", "at": "2026-12-15T13:43:27.009008+00:00"}
+{"step": 4, "branch": "claude/c10-auth-ledger-integrity", "result": "deleted", "tip": "2ba7b0a4e1f04676141b3149cf7217f3c2badd7a", "at": "2026-12-15T13:43:29.548866+00:00"}
+{"step": 4, "branch": "claude/c10-unified-reconciliation", "result": "deleted", "tip": "554c46cc87b01a74062ef953edab96ad9043c169", "at": "2026-12-15T13:43:32.071797+00:00"}
+{"step": 4, "branch": "claude/c11-judicial-quality", "result": "deleted", "tip": "3980a183c348b57745f3e1ce6ad5b9d68dd552e7", "at": "2026-12-15T13:43:34.704403+00:00"}
+{"step": 4, "branch": "claude/c11-ledger-fifo-hardening", "result": "deleted", "tip": "bdc23f114e01a24c4f98f3403f3024d9835e0721", "at": "2026-12-15T13:43:37.157940+00:00"}
+{"step": 4, "branch": "claude/c12-blueprint-fixes", "result": "deleted", "tip": "47855e838ca9d29e14ecd788b8d927bb7195aa7d", "at": "2026-12-15T13:43:39.664931+00:00"}
+{"step": 4, "branch": "claude/c12-consolidation", "result": "deleted", "tip": "44c462f0b73b9ff487a25c7bcc3cf3b196d9f627", "at": "2026-12-15T13:43:42.181526+00:00"}
+{"step": 4, "branch": "claude/c12-integration", "result": "deleted", "tip": "24a77a3f034a5ec1a4d63adf70d8c5445bc016b9", "at": "2026-12-15T13:43:44.898087+00:00"}
+{"step": 4, "branch": "claude/c13-a0-eval", "result": "deleted", "tip": "06340486d5f0c1e55aabcd26884f2fa98c4b663d", "at": "2026-12-15T13:43:47.420004+00:00"}
+{"step": 4, "branch": "claude/c13-a2-outcome", "result": "deleted", "tip": "976ae79b6a001e4d0921b83035c6430561ad6a46", "at": "2026-12-15T13:43:50.082538+00:00"}
+{"step": 4, "branch": "claude/c13-a3-holdings", "result": "deleted", "tip": "05c7c82ae933da66ba4254ede92b6b15b9be1c7a", "at": "2026-12-15T13:43:53.148236+00:00"}
+{"step": 4, "branch": "claude/c13-a4-statutory", "result": "deleted", "tip": "c7a93ab6a38eee9d980f5729a09977356924fc8c", "at": "2026-12-15T13:43:56.730803+00:00"}
+{"step": 4, "branch": "claude/c13-a5-graph", "result": "deleted", "tip": "f915ac11494208a8ebad09f7910ea6cab6f21266", "at": "2026-12-15T13:43:59.796780+00:00"}
+{"step": 4, "branch": "claude/c13-a6-forms", "result": "deleted", "tip": "e4333086513b9d6a45d5d4617eb6cb24292c1313", "at": "2026-12-15T13:44:03.000046+00:00"}
+{"step": 4, "branch": "claude/c13-a7-acquisition", "result": "deleted", "tip": "84e10767c3be7a8bc00e34c98531adf816fb3b84", "at": "2026-12-15T13:44:05.494190+00:00"}
+{"step": 4, "branch": "claude/c13-b-app", "result": "deleted", "tip": "9eeb04a457b532563d80610777d873ab24b52da5", "at": "2026-12-15T13:44:08.079864+00:00"}
+{"step": 4, "branch": "claude/c13-b-poc", "result": "deleted", "tip": "8636237b788996a7fe9d4a3ec01105407aa9d573", "at": "2026-12-15T13:44:10.618780+00:00"}
+{"step": 4, "branch": "claude/c13-b1", "result": "deleted", "tip": "b408834483216d8a0fc77b945a2802b205f20bd0", "at": "2026-12-15T13:44:13.198945+00:00"}
+{"step": 4, "branch": "claude/c13-eval", "result": "deleted", "tip": "6ea94ec923f59c697482c5e472ec1d2ddc03a47a", "at": "2026-12-15T13:44:15.673686+00:00"}
+{"step": 4, "branch": "claude/c13-gov", "result": "deleted", "tip": "72fe7a75750be9ba90bae80ffbabb80dc8cc1dbd", "at": "2026-12-15T13:44:18.142388+00:00"}
+{"step": 4, "branch": "claude/c13-integration", "result": "deleted", "tip": "99c7a68fb755f7d83d4bfe831f87f2906e1dd927", "at": "2026-12-15T13:44:20.638701+00:00"}
+{"step": 4, "branch": "claude/c13-security-aft", "result": "deleted", "tip": "4aa8edf4125e8185d6d411a04cc1be512a2f43c8", "at": "2026-12-15T13:44:23.378533+00:00"}
+{"step": 4, "branch": "claude/c14-integration", "result": "deleted", "tip": "63c4b37133835360ac44c4a847d0de0c97efc831", "at": "2026-12-15T13:44:25.872675+00:00"}
+{"step": 4, "branch": "claude/c14-reader", "result": "deleted", "tip": "1ce1a1cdddf30a1cdd7027e59e890111133d04ce", "at": "2026-12-15T13:44:28.430977+00:00"}
+{"step": 4, "branch": "claude/c14-safety", "result": "deleted", "tip": "94e210ef0557615497b65484596f8e4283ff23c3", "at": "2026-12-15T13:44:30.904199+00:00"}
+{"step": 4, "branch": "claude/c14-scale-hybrid", "result": "deleted", "tip": "bf57002b321f73ffc09bd79186ce0ed404d34d91", "at": "2026-12-15T13:44:33.401322+00:00"}
+{"step": 4, "branch": "claude/c14-search", "result": "deleted", "tip": "e1585e14c44b6dc74513f0866bc7e13eb226b1f7", "at": "2026-12-15T13:44:35.845217+00:00"}
+{"step": 4, "branch": "claude/c15-graph-reasoning", "result": "deleted", "tip": "64d98aec6f1b3948a8b81f0bf3f05c9d6b9632f2", "at": "2026-12-15T13:44:38.338261+00:00"}
+{"step": 4, "branch": "claude/c15-hybrid", "result": "deleted", "tip": "46d4681df4ecb402ee6d7c2957d3b9ee16f3679c", "at": "2026-12-15T13:44:40.837910+00:00"}
+{"step": 4, "branch": "claude/c15-integration", "result": "deleted", "tip": "3b2d88d482b1617ee067c630ba5b98882770facc", "at": "2026-12-15T13:44:43.325807+00:00"}
+{"step": 4, "branch": "claude/c15-search-index", "result": "deleted", "tip": "fb606c320591b53037eb5cf445b39c8260d0a55f", "at": "2026-12-15T13:44:45.827899+00:00"}
+{"step": 4, "branch": "claude/c15-workspace-studio", "result": "deleted", "tip": "12cd7b7d791cd95cdff645152a9bae9fdd8396c8", "at": "2026-12-15T13:44:48.384034+00:00"}
+{"step": 4, "branch": "claude/c16-b-interfaces", "result": "deleted", "tip": "1e3060def474d8486d853b62bd5a25d9bc04372b", "at": "2026-12-15T13:44:50.799838+00:00"}
+{"step": 4, "branch": "claude/c16-b01-classification", "result": "deleted", "tip": "7af86eacae3f753da544c6b9067aa5525f8c05e6", "at": "2026-12-15T13:44:53.327803+00:00"}
+{"step": 4, "branch": "claude/c16-b02-build", "result": "deleted", "tip": "9b082d1381634f262da2518c9ad71e7908f32b9f", "at": "2026-12-15T13:44:55.759846+00:00"}
+{"step": 4, "branch": "claude/c16-b03-rows", "result": "deleted", "tip": "423e47541cf1f9457fca9a213d876a1cb141aba7", "at": "2026-12-15T13:44:58.211220+00:00"}
+{"step": 4, "branch": "claude/c16-b06-journal", "result": "deleted", "tip": "81b9253fbae3e5e6a69cd293b97325d560cb01dc", "at": "2026-12-15T13:45:00.740961+00:00"}
+{"step": 4, "branch": "claude/c16-contract", "result": "deleted", "tip": "8052792186b822881508e0e4b95f586df6772a25", "at": "2026-12-15T13:45:03.221140+00:00"}
+{"step": 4, "branch": "claude/c16-cp1", "result": "deleted", "tip": "4ba059fa136edf478c8dd7bd12bfe0221988145c", "at": "2026-12-15T13:45:05.795780+00:00"}
+{"step": 4, "branch": "claude/c16-evaluator", "result": "deleted", "tip": "dc2e85397e081da35c7a57dce8b84095dbedd765", "at": "2026-12-15T13:45:08.301640+00:00"}
+{"step": 4, "branch": "claude/c16-integration", "result": "deleted", "tip": "a719da2dd6527f12eb1b488c2f428dbaf9c20649", "at": "2026-12-15T13:45:10.943355+00:00"}
+{"step": 4, "branch": "claude/c16-s3-acceptance", "result": "deleted", "tip": "f6b2609df973e279608366523dc6388afc5c7891", "at": "2026-12-15T13:45:13.369633+00:00"}
+{"step": 4, "branch": "claude/c16-s3-integration", "result": "deleted", "tip": "8d263a0c0746e40ae7481efe9641e9e1eda6d060", "at": "2026-12-15T13:45:15.860745+00:00"}
+{"step": 4, "branch": "claude/c16-s3-review", "result": "deleted", "tip": "fa69e18bcc8cbd03745e1ae173e6cf5f3cc73bdd", "at": "2026-12-15T13:45:18.540431+00:00"}
+{"step": 4, "branch": "claude/c16-s3a-build", "result": "deleted", "tip": "548c205d7fb675a95d42a0a705ee478da107ca5f", "at": "2026-12-15T13:45:20.971477+00:00"}
+{"step": 4, "branch": "claude/c16-s3b-verify", "result": "deleted", "tip": "0626ea723677250a592e64f3d3b4d0b0337d3d29", "at": "2026-12-15T13:45:23.463848+00:00"}
+{"step": 4, "branch": "claude/c16-s3c-install", "result": "deleted", "tip": "55f0636a2b93a1667a4ce418f698a7ad40687e0c", "at": "2026-12-15T13:45:25.972964+00:00"}
+{"step": 4, "branch": "claude/c16-s3d-runtime", "result": "deleted", "tip": "6e59eb2b9ed0e17fd32ec1d6280a8f3614baf594", "at": "2026-12-15T13:45:28.477813+00:00"}
+{"step": 4, "branch": "claude/c16-s3e-hybrid", "result": "deleted", "tip": "bf22a76ece9e478daa10170b5c68b97948a884be", "at": "2026-12-15T13:45:30.877279+00:00"}
+{"step": 4, "branch": "claude/c16-s4-core", "result": "deleted", "tip": "33b035c5dc8c597b72914a3ad09151287a4ef5ae", "at": "2026-12-15T13:45:33.343768+00:00"}
+{"step": 4, "branch": "claude/c16-s4-corpus", "result": "deleted", "tip": "72156611da4607282215afbc278b8e66dd336257", "at": "2026-12-15T13:45:35.834458+00:00"}
+{"step": 4, "branch": "claude/c16-s4-integration", "result": "deleted", "tip": "88dfcc5d53c0a6d362fd71461b31f247dd3d9e75", "at": "2026-12-15T13:45:38.278281+00:00"}
+{"step": 4, "branch": "claude/c16-s4-site", "result": "deleted", "tip": "ed23f96be83387f86a14789f9a1dec20891d9a0e", "at": "2026-12-15T13:45:40.766206+00:00"}
+{"step": 4, "branch": "claude/c16-stage4", "result": "deleted", "tip": "fa69e18bcc8cbd03745e1ae173e6cf5f3cc73bdd", "at": "2026-12-15T13:45:43.282475+00:00"}
+{"step": 4, "branch": "claude/c16-stage4-plan", "result": "deleted", "tip": "fe9e6cd2888472f6723400e1577a5f8e46acce00", "at": "2026-12-15T13:45:45.948652+00:00"}
+{"step": 4, "branch": "claude/c16-text-store", "result": "deleted", "tip": "3c6af61c3f3cd60f76628f2d598188b2a1f83f85", "at": "2026-12-15T13:45:48.349967+00:00"}
+{"step": 4, "branch": "claude/c4-rev-a", "result": "deleted", "tip": "22808e7f17e45d1f40d98ec5e9d68118e4cf4a42", "at": "2026-12-15T13:45:50.888252+00:00"}
+{"step": 4, "branch": "claude/c4-rev-b", "result": "deleted", "tip": "fee2fb0b13ae823bd7d118c1f56d50eacac4f10b", "at": "2026-12-15T13:45:53.764620+00:00"}
+{"step": 4, "branch": "claude/c4-rev-c", "result": "deleted", "tip": "2c47a3d11f825c71256e460c4aa408a590623b5d", "at": "2026-12-15T13:45:56.444130+00:00"}
+{"step": 4, "branch": "claude/c4-rev-d", "result": "deleted", "tip": "1802c455bb90a80cd39269639a990748aff433a9", "at": "2026-12-15T13:45:58.977895+00:00"}
+{"step": 4, "branch": "claude/c4-rev-e", "result": "deleted", "tip": "edd848c3502447062de275527ad1a084fc1cf7ef", "at": "2026-12-15T13:46:01.716754+00:00"}
+{"step": 4, "branch": "claude/c7-authentication-overlay", "result": "deleted", "tip": "339c420d80a09c0a65eddda69f11fe94597cd4b2", "at": "2026-12-15T13:46:04.281210+00:00"}
+{"step": 4, "branch": "claude/c7-ledger-hardening", "result": "deleted", "tip": "bb1f09718f713b0f49d54cc88217d807e952fe8e", "at": "2026-12-15T13:46:06.777911+00:00"}
+{"step": 4, "branch": "claude/c8-ci-full-history", "result": "deleted", "tip": "30f6015fa772331279968a791a8ee3c53099c7bf", "at": "2026-12-15T13:46:09.259500+00:00"}
+{"step": 4, "branch": "claude/c8-primary-sources-quality", "result": "deleted", "tip": "2d7c02cf02505730e5e1619dd4f151e48f3fd380", "at": "2026-12-15T13:46:11.739874+00:00"}
+{"step": 4, "branch": "claude/c8-security-closeout", "result": "deleted", "tip": "562a55efc16b12824700ed0d02d630ec247722b3", "at": "2026-12-15T13:46:14.405504+00:00"}
+{"step": 4, "branch": "claude/c9-evidence-clean", "result": "deleted", "tip": "e4d591960e0c6dac1a50bce4fe8e1e696c374781", "at": "2026-12-15T13:46:16.965645+00:00"}
+{"step": 4, "branch": "claude/c9-legal-evidence", "result": "deleted", "tip": "a61c0e572c395022d606213fdfbf5dc6cbb7b359", "at": "2026-12-15T13:46:19.454998+00:00"}
+{"step": 4, "branch": "claude/cycle3-planning", "result": "deleted", "tip": "28e3092cc7ac718eed9d8fab72e65b7e37495b82", "at": "2026-12-15T13:46:22.018716+00:00"}
+{"step": 4, "branch": "claude/dev-password-min-6", "result": "deleted", "tip": "b5b7d7adb99e65c6cb51f8239a82ab7d1f20a864", "at": "2026-12-15T13:46:24.507240+00:00"}
+{"step": 4, "branch": "claude/hf-sync-guard-staging", "result": "deleted", "tip": "4ebbeb893caea60de72332210bd29f7a552eb286", "at": "2026-12-15T13:46:27.270549+00:00"}
+{"step": 4, "branch": "claude/integration-cycle2", "result": "deleted", "tip": "6b27abd457fe494f917a49c675a63c1d0900dab5", "at": "2026-12-15T13:46:29.708252+00:00"}
+{"step": 4, "branch": "claude/integration-cycle3", "result": "deleted", "tip": "5dd2cb9f59f7ecc3c04a6bf88f0f712382741c27", "at": "2026-12-15T13:46:32.248495+00:00"}
+{"step": 4, "branch": "claude/local-commission-c13", "result": "deleted", "tip": "20f8bb1a8126f8c9c4d0db57a478f13cc83612bf", "at": "2026-12-15T13:46:34.681770+00:00"}
+{"step": 4, "branch": "claude/mimamsa-v3-legal-reasoning-395718", "result": "deleted", "tip": "0851a18a10a5fbbf771113ccd874dd26042ad0e8", "at": "2026-12-15T13:46:37.099798+00:00"}
+{"step": 4, "branch": "claude/next-stage-proposal", "result": "deleted", "tip": "3c9fd63ba7bbb635fca563d2accd8fa45be2d575", "at": "2026-12-15T13:46:39.591265+00:00"}
+{"step": 4, "branch": "claude/r1-ai-research", "result": "deleted", "tip": "fef3a3c67cdca683638cb2dd9fd125955625ff1d", "at": "2026-12-15T13:46:42.139133+00:00"}
+{"step": 4, "branch": "claude/r1-corpus-cq1", "result": "deleted", "tip": "80437ed94300bb3558fb54d49de6609457e2e2b8", "at": "2026-12-15T13:46:44.691677+00:00"}
+{"step": 4, "branch": "claude/r1-corpus-sc1", "result": "deleted", "tip": "31f964922727050ca81df5862079c9e328eff1b5", "at": "2026-12-15T13:46:47.121864+00:00"}
+{"step": 4, "branch": "claude/r1-exclusion-hardening", "result": "deleted", "tip": "a9bb8b94617d8e47c562faca63cc3610965c62c6", "at": "2026-12-15T13:46:49.579936+00:00"}
+{"step": 4, "branch": "claude/r1-restricted-profile", "result": "deleted", "tip": "f5b3d3d78ca94f7389f0f86ba58843652619706f", "at": "2026-12-15T13:46:52.088496+00:00"}
+{"step": 4, "branch": "claude/v3-activation-lifecycle", "result": "deleted", "tip": "e130c1122a3efc31848ab0336ef08290f21737b3", "at": "2026-12-15T13:46:54.565373+00:00"}
+{"step": 4, "branch": "claude/v3-app-integration-prep", "result": "deleted", "tip": "ceaf56f675ac7746f1fa20fbe94ed9cae2946310", "at": "2026-12-15T13:46:57.065923+00:00"}
+{"step": 4, "branch": "claude/v3-build-input-inventory", "result": "deleted", "tip": "3c23d17769a67387aeb0b4ecf9180bd42c34ad46", "at": "2026-12-15T13:46:59.529248+00:00"}
+{"step": 4, "branch": "claude/v3-c1-army-rules-2de9e7", "result": "deleted", "tip": "0f492fd0573f9abfd6221e88b04f6b87a363ab6d", "at": "2026-12-15T13:47:02.027198+00:00"}
+{"step": 4, "branch": "claude/v3-c2-evidence-state-128f01", "result": "deleted", "tip": "f3e61bbee5a6cae32d310051b09b2f04f679c672", "at": "2026-12-15T13:47:04.551824+00:00"}
+{"step": 4, "branch": "claude/v3-c3-golden-coverage-cd1bb5", "result": "deleted", "tip": "f26802109ee805dce95bbcfdec6395aa541efb02", "at": "2026-12-15T13:47:07.237137+00:00"}
+{"step": 4, "branch": "claude/v3-c4-miml-remediation", "result": "deleted", "tip": "e935648f42093d1a4acf3cb11fa3ff61dbd5dbc5", "at": "2026-12-15T13:47:09.773344+00:00"}
+{"step": 4, "branch": "claude/v3-c4-miml-store-1bf3aa", "result": "deleted", "tip": "4546814b0023a18b3f5d6ce7908cb4c2c323f4bf", "at": "2026-12-15T13:47:12.229923+00:00"}
+{"step": 4, "branch": "claude/v3-c4-r3-reclassify", "result": "deleted", "tip": "a52369fc15585ae3d30c3f264e5bc5a495c7e9f6", "at": "2026-12-15T13:47:14.706950+00:00"}
+{"step": 4, "branch": "claude/v3-integration", "result": "deleted", "tip": "eb33cf5b10b182f45d416bd882dd459c75c228a4", "at": "2026-12-15T13:47:17.109386+00:00"}
+{"step": 4, "branch": "claude/v3-item7-app-integration", "result": "deleted", "tip": "d96bb4be19979a35f9139907f3e613509a858782", "at": "2026-12-15T13:47:19.633730+00:00"}
+{"step": 4, "branch": "claude/v3-kbuild-streaming", "result": "deleted", "tip": "158f4163f24daede644160a99eaab1e4e1d1d067", "at": "2026-12-15T13:47:22.112878+00:00"}
+{"step": 4, "branch": "claude/v3-r2-acq", "result": "deleted", "tip": "a68a73686e06c555ec30f85d49f37ed45927e31d", "at": "2026-12-15T13:47:24.567361+00:00"}
+{"step": 4, "branch": "claude/v3-r2-b1-quote-gate", "result": "deleted", "tip": "71be4b34dcb17fed152eb6a1644976b0a0246494", "at": "2026-12-15T13:47:27.049123+00:00"}
+{"step": 4, "branch": "claude/v3-r2-b10-committedpin", "result": "deleted", "tip": "aa7a0f2d1841a76658c80156a616a451f42159d2", "at": "2026-12-15T13:47:29.453134+00:00"}
+{"step": 4, "branch": "claude/v3-r2-b2-softmask", "result": "deleted", "tip": "aaaa52b4fd1fedec7136ee262013099477c12562", "at": "2026-12-15T13:47:31.898141+00:00"}
+{"step": 4, "branch": "claude/v3-r2-b3-miml-index", "result": "deleted", "tip": "379793564575125479fbddf4d4b390683470574f", "at": "2026-12-15T13:47:34.283737+00:00"}
+{"step": 4, "branch": "claude/v3-r2-b6-app-fingerprint", "result": "deleted", "tip": "cfa448db980f5da5eab18d68a554ea6295a61242", "at": "2026-12-15T13:47:37.082271+00:00"}
+{"step": 4, "branch": "claude/v3-r2-gate-integration", "result": "deleted", "tip": "16a16764d41a6f6f001175e888fa8d1ac24ac01a", "at": "2026-12-15T13:47:39.559278+00:00"}
+{"step": 4, "branch": "claude/v3-r2-gate4", "result": "deleted", "tip": "d7277a5ddfa8534af308a10451f616c7fe4d8714", "at": "2026-12-15T13:47:42.025638+00:00"}
+{"step": 4, "branch": "claude/v3-r2-gate5", "result": "deleted", "tip": "773a689f7b8efe51a430b5c744646ba296e99ea2", "at": "2026-12-15T13:47:44.511636+00:00"}
+{"step": 4, "branch": "claude/v3-r2-held-damaged-pdfs", "result": "deleted", "tip": "def19061e1e9e31f59fd434d33c0753dea85c1ae", "at": "2026-12-15T13:47:46.960221+00:00"}
+{"step": 4, "branch": "claude/v3-r2-p4-gate-pdf-scan", "result": "deleted", "tip": "422c2febeaf8931336324aa582b59dc274bd3d3d", "at": "2026-12-15T13:47:49.405036+00:00"}
+{"step": 4, "branch": "claude/v3-reference-resolution", "result": "deleted", "tip": "ab2bdefc805f6d2d2dacc793dcda57810090ab56", "at": "2026-12-15T13:47:51.907816+00:00"}
+{"step": 4, "branch": "claude/v3-replacement-r1", "result": "deleted", "tip": "305d045b2d6aeaccb3ed439bb43614dc03ccfec1", "at": "2026-12-15T13:47:54.309250+00:00"}
+{"step": 4, "branch": "claude/v3-replacement-r2", "result": "deleted", "tip": "32703e75bf0a7de171e6067b64a1f1f988dd4ee0", "at": "2026-12-15T13:47:56.764706+00:00"}
+{"step": 4, "branch": "claude/v3-s1-retrieval-7beecd", "result": "deleted", "tip": "611ddfc163865a81bbb9f08ed2358fb0c76eb29a", "at": "2026-12-15T13:47:59.226516+00:00"}
+{"step": 4, "branch": "claude/v3-stage1-mkr2d", "result": "deleted", "tip": "cec3d57c0a7d46bbe69316838771106967114013", "at": "2026-12-15T13:48:01.740443+00:00"}
+{"step": 4, "branch": "claude/v3-stage1-mkr2e", "result": "deleted", "tip": "d7277a5ddfa8534af308a10451f616c7fe4d8714", "at": "2026-12-15T13:48:04.197610+00:00"}
+{"step": 4, "branch": "claude/v3-streamA-copy-links", "result": "deleted", "tip": "684ca4cbb68539c03a1105ba38137267308e1499", "at": "2026-12-15T13:48:06.631302+00:00"}
+{"step": 4, "branch": "claude/v3-streamA-d3-successor", "result": "deleted", "tip": "019c769cc2ee187e8d64388da17fe24d7337c8d2", "at": "2026-12-15T13:48:09.072156+00:00"}
+{"step": 4, "branch": "claude/v3-streamA-d3-successor-r2", "result": "deleted", "tip": "fbcf3fa661d894c8d2ad3d80e846f57a8f710c15", "at": "2026-12-15T13:48:11.743772+00:00"}
+{"step": 4, "branch": "claude/v3-streamA-exec", "result": "deleted", "tip": "2889066d4671e328f587e0f77787725dead2d2e8", "at": "2026-12-15T13:48:14.218236+00:00"}
+{"step": 4, "branch": "claude/v3-streamA-prep", "result": "deleted", "tip": "1c60ff4a91afe5a9d7c5a0fb91b5d286999a83e4", "at": "2026-12-15T13:48:16.700229+00:00"}
+{"step": 4, "branch": "claude/v3-successor-lifecycle-diag", "result": "deleted", "tip": "c9f163a95c951414ba2043c7e98154c5868d0e7d", "at": "2026-12-15T13:48:19.159770+00:00"}
+{"step": 4, "branch": "claude/v3a-01-wp1-occurrence", "result": "deleted", "tip": "a04b2a01e9e4f2f9791d62df7e367e1bb2630401", "at": "2026-12-15T13:48:21.697479+00:00"}
+{"step": 4, "branch": "claude/v3a-02-g06-binding", "result": "deleted", "tip": "1ef2fd9a9d5f889d349c91ca5a041821a1ba1d24", "at": "2026-12-15T13:48:24.150659+00:00"}
+{"step": 4, "branch": "claude/v3a-03-incomplete-source", "result": "deleted", "tip": "0c634406f8d155753eb82d55900679e84bd7db50", "at": "2026-12-15T13:48:26.589681+00:00"}
+{"step": 4, "branch": "claude/v3a-04-c2-export-gate", "result": "deleted", "tip": "ef5df98a3ba9d454c128f2884d8776f3472324bf", "at": "2026-12-15T13:48:29.038193+00:00"}
+{"step": 4, "branch": "claude/v3a-05-c4-strict-coverage", "result": "deleted", "tip": "be419748161e926f8515e4e9e5b367dd2a9e5174", "at": "2026-12-15T13:48:31.478643+00:00"}
+{"step": 4, "branch": "claude/v3a-09-c3-reconcile", "result": "deleted", "tip": "81837328aecc218be8f87b14af433c0972a9a088", "at": "2026-12-15T13:48:33.919784+00:00"}
+{"step": 4, "branch": "claude/v3a-11-hg1-inventory", "result": "deleted", "tip": "63095a1e65cbf0ce20cc3faea16d8c01da09c6c1", "at": "2026-12-15T13:48:36.565361+00:00"}
+{"step": 4, "branch": "claude/v3a-15-tar-envelope", "result": "deleted", "tip": "2e6813581dbb4109441c03cd626a3d3f4f6f2d71", "at": "2026-12-15T13:48:38.991814+00:00"}
+{"step": 4, "branch": "claude/ws-a-cycle3", "result": "deleted", "tip": "2a09a14a9dd0ec20beed2d0b5bf3666d6d4f79bc", "at": "2026-12-15T13:48:41.469822+00:00"}
+{"step": 4, "branch": "claude/ws-a-cycle3-reconcile", "result": "deleted", "tip": "18ae107866dd3cf388fbd247b373b23661f8124c", "at": "2026-12-15T13:48:44.164335+00:00"}
+{"step": 4, "branch": "claude/ws-a-statutory", "result": "deleted", "tip": "2fc75160251fc9aa2b13592c3e5af5be7670b5d4", "at": "2026-12-15T13:48:46.686328+00:00"}
+{"step": 4, "branch": "claude/ws-b-cycle3", "result": "deleted", "tip": "6bdd9eb26c98250b199fec3e6bb1de918f7dc748", "at": "2026-12-15T13:48:49.160169+00:00"}
+{"step": 4, "branch": "claude/ws-b-cycle3-reconcile", "result": "deleted", "tip": "e41911141245ba7c4727d3106a3257c73d97e456", "at": "2026-12-15T13:48:51.525928+00:00"}
+{"step": 4, "branch": "claude/ws-b-judgments", "result": "deleted", "tip": "97de40b3d17c8ed722539c6cc4a2aea9068867bf", "at": "2026-12-15T13:48:53.983033+00:00"}
+{"step": 4, "branch": "claude/ws-c-cycle3", "result": "deleted", "tip": "e9729c66d49002c01fddafea1f2cfd8931ca1752", "at": "2026-12-15T13:48:56.440374+00:00"}
+{"step": 4, "branch": "claude/ws-c-cycle3-reconcile", "result": "deleted", "tip": "ac351546eed1053e3bd1c14e0ab76c4a22af3003", "at": "2026-12-15T13:48:58.861093+00:00"}
+{"step": 4, "branch": "claude/ws-c-mml", "result": "deleted", "tip": "ba3d370eb3b86ded2f34194fa8530ed944a5a950", "at": "2026-12-15T13:49:01.700917+00:00"}
+{"step": 4, "branch": "claude/ws-d-cycle3", "result": "deleted", "tip": "1f47b7be353d909d67829ac91e080384711eeb51", "at": "2026-12-15T13:49:04.083491+00:00"}
+{"step": 4, "branch": "claude/ws-d-cycle3-reconcile", "result": "deleted", "tip": "a824686b3de00ccba9f7d0e2e8e82b598e81fb34", "at": "2026-12-15T13:49:06.622075+00:00"}
+{"step": 4, "branch": "claude/ws-d-quality", "result": "deleted", "tip": "dcd877b493ee226a445082382c3c3c247b4114f7", "at": "2026-12-15T13:49:09.140125+00:00"}
+{"step": 4, "branch": "docs/mimamsa-intelligence-architecture-2026-11-25", "result": "deleted", "tip": "6a0ae735e4ea0b5e616a25db3019bd212d6604b1", "at": "2026-12-15T13:49:11.739693+00:00"}
+{"step": 4, "branch": "docs/mimamsa-product-blueprint-2026-11-24", "result": "deleted", "tip": "c69eee41fc872797949de82a2b51a337dfd69d2e", "at": "2026-12-15T13:49:14.204206+00:00"}
+{"step": 4, "branch": "legal-knowledge/claude-audit-agents-v1", "result": "deleted", "tip": "c729f53e1abdfa909a8e6f7db65f61136c000629", "at": "2026-12-15T13:49:16.658417+00:00"}
+{"step": 4, "branch": "legal-knowledge/v2.5-staging", "result": "deleted", "tip": "5bdc8e68abf564f7a1c1765f0319d4f4e90738ab", "at": "2026-12-15T13:49:19.228171+00:00"}
+{"step": 4, "branch": "release/r1-integration", "result": "deleted", "tip": "40704ad7f2d5e61e9259a70363e5f92b32c7130f", "at": "2026-12-15T13:49:21.680371+00:00"}
+{"step": "done", "remote_branches_after": 14, "at": "2026-12-15T13:49:22.349931+00:00"}
