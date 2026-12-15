@@ -28,7 +28,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from . import REPO, completeness_register, held_copies, pdf_completeness
+from . import REPO, completeness_register, held_copies, pdf_completeness, text_layer
 from .errors import BuildRefused
 from .fsutil import sha256_bytes
 
@@ -340,7 +340,7 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
     out: dict[str, bytes] = {}
     docs, derived, sample, dropped, staged_v7, flagged, trailing, undetermined = [], [], [], [], [], [], [], []
     held_out, held_keys = [], set()
-    est_out, est_keys, est_refused = [], set(), []
+    est_out, est_keys, est_refused, est_text_layer = [], set(), [], []
     derived_by_doc = {}
     for did in c["doc_ids"]:
         r = rows.get(did)
@@ -401,6 +401,13 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
             # CQ-1: COMPLETE only for an exact listed copy that this build's own F-2 pass classifies COMPLETE_TAIL
             e, why_not = established.decide(did, h, len(data), phys, tail["class"])
             if e is not None and why_not is None:
+                # R11: COMPLETE (and so quotation) only when every page's text is native, judged from the original's
+                # own render modes, not from the text_method label; an OCR layer or unclear provenance stays discovery only
+                tl = text_layer.inspect(data)
+                if tl["class"] != text_layer.NATIVE_TEXT:
+                    why_not = f"TEXT_LAYER_{tl['class']}"
+                    est_text_layer.append({"doc_id": did, "sha256": h, **tl})
+            if e is not None and why_not is None:
                 doc["source_copy"]["completeness"] = "COMPLETE"
                 est_out.append(completeness_register.record(e))
                 est_keys.add((did, h))
@@ -455,6 +462,7 @@ def convert_canonical(plan: dict, read, local_path, *, register, v7_shas: set[st
                "held_register": held.summary(held_keys)} if held is not None else {}),
            **({"completeness_established": sorted(est_out, key=lambda x: x["doc_id"]),
                "completeness_register_not_applied": sorted(est_refused, key=lambda x: x["doc_id"]),
+               "completeness_register_text_layer": sorted(est_text_layer, key=lambda x: x["doc_id"]),
                "completeness_register": established.summary(est_keys, est_refused)} if established is not None else {}),
            "candidates": {"total": len(cands), "a2_outcomes": sum(x["candidate_type"] == "outcome" for x in cands),
                           "a5_graph_edges": sum(x["candidate_type"] == "graph_edge" for x in cands)},
