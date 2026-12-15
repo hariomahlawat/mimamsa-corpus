@@ -86,6 +86,9 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
                 foreach (var pq in probe.Split('|'))
                     foreach (var h in pix.Lookup(pq, ix.Resolver, d => elig.Visible(d) is null, 6).Hits)
                         log.WriteLine($"  probe [{pq}] -> {h.Unit.DocId} {h.Unit.Kind} {h.Unit.Number} '{h.Unit.Heading}' tier={h.Tier} score={h.Score:0.00} omitted={h.Unit.Omitted}");
+            if (Environment.GetEnvironmentVariable("MIMAMSA_M1_PROBE") is { Length: > 0 } probe2)
+                foreach (var pq in probe2.Split('|'))
+                    log.WriteLine($"  agent [{pq}] -> " + string.Join(" | ", search.AgentCandidates(pq, 6, _ => true).Take(6).Select(pi => $"{ix.Docs[ix.DocOf(pi)].DocId} p{ix.Passages[pi].Page}")));
             if (Environment.GetEnvironmentVariable("MIMAMSA_M1_COUNTS_ONLY") == "1") return;
         }
         using var model = string.IsNullOrEmpty(llm) ? null : new OnnxGenAiModel(llm);

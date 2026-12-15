@@ -162,7 +162,22 @@ public sealed class DocumentRecord
     /// Unreliable extracted text is not indexed for search (the document stays openable and labelled).
     public bool TextExcludedFromSearch => TextAssessment?.Reliability == Generation.TextQuality.Unreliable;
     public int? Year => IssueDate is { Length: >= 4 } d && int.TryParse(d[..4], out var y) ? y : null;
-    public bool IsStatute => DocType is "act" or "rules" or "regulations" or "notification" or "order";
+    /// R1-D012: a tribunal's or court's order is a judicial order, not a statutory instrument (AFT orders are recorded with
+    /// doc_type "order"); only an executive order (e.g. Ministry of Defence) counts as a statute.
+    public bool IsStatute => DocType is "act" or "rules" or "regulations" or "notification"
+                             || (DocType == "order" && Judicial is null && !DocId.StartsWith("aft-", StringComparison.Ordinal)
+                                 && (IssuingAuthority ?? "").IndexOf("Tribunal", StringComparison.OrdinalIgnoreCase) < 0
+                                 && (IssuingAuthority ?? "").IndexOf("Court", StringComparison.OrdinalIgnoreCase) < 0);
+
+    /// R1-D013: internal acquisition labels in recorded titles ("(C5-ACQ-01)", "(C5C-007)", "PR #23 archive_acq03: ") are
+    /// project bookkeeping, not part of the document's title; they are removed for display and search. The record is unchanged.
+    public static string? CleanTitle(string? t)
+    {
+        if (string.IsNullOrWhiteSpace(t)) return t;
+        var c = System.Text.RegularExpressions.Regex.Replace(t, @"^\s*PR\s*#\d+\s+archive_acq\d+\s*:\s*", "");
+        c = System.Text.RegularExpressions.Regex.Replace(c, @"\s*\((?:C5-ACQ-\d+|C5C-\d+)\)\s*$", "");
+        return c.Length > 0 ? c : t;
+    }
     public string CourtOrIssuer => Judicial?.Court ?? IssuingAuthority ?? "Not recorded";
 }
 

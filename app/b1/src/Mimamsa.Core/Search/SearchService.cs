@@ -90,6 +90,7 @@ public sealed class SearchService
     {
         var outp = new List<int>(k);
         var seen = new HashSet<int>();
+        bool namedQuery = false;
         var pix = Provisions ?? AgentProvisions;
         if (pix is not null && !string.IsNullOrWhiteSpace(query))
         {
@@ -99,8 +100,12 @@ public sealed class SearchService
                 var hits = pix.Lookup(query, _ix.Resolver, _docHidden, 30).Hits;
                 // a named instrument ("Army Act 1950") puts its own provisions first: the ranked lookup scores the
                 // instrument words like topic words, so a same-named heading in another Act could outrank it
-                var named = NamedInstrument(query);
+                var named = NamedInstrument(query, out var explicitName);
                 if (named.Count > 0) hits = hits.Where(h => named.Contains(h.Unit.Doc)).Concat(hits.Where(h => !named.Contains(h.Unit.Doc))).ToList();
+                // R1-D009/D010: with no instrument named, service-law instruments (Army, Navy, Air Force, AFT) come before
+                // the general criminal codes, which otherwise take the lane for words like "High Court" or "discharge"
+                else hits = hits.OrderBy(h => GeneralCode(h.Unit.Doc) ? 1 : 0).ToList();
+                namedQuery = explicitName;
                 foreach (var h in hits.Take(6))
                 {
                     if (h.Unit.Omitted) continue;
@@ -111,18 +116,37 @@ public sealed class SearchService
             }
             catch (Exception) { /* the statute lane is an aid: a lookup failure leaves plain ranking */ }
         }
+        // named instrument: statute lane first. Otherwise lane and plain ranking alternate, plain first, so judgments
+        // bearing on the question are not pushed below provisions that only share its words (R1-D009).
+        var lanePart = outp.ToList();
+        var plain = new List<int>();
         foreach (var h in Search(query, new SearchFilters(), plainAfterConfirmation: true).Hits)
         {
-            if (outp.Count >= k) break;
-            if (seen.Add(h.PassageIndex) && admit(h.PassageIndex)) outp.Add(h.PassageIndex);
+            if (lanePart.Count + plain.Count >= k) break;
+            if (seen.Add(h.PassageIndex) && admit(h.PassageIndex)) plain.Add(h.PassageIndex);
         }
-        return outp;
+        if (namedQuery || lanePart.Count == 0) return lanePart.Concat(plain).ToList();
+        var merged = new List<int>(k);
+        for (int i = 0; i < Math.Max(lanePart.Count, plain.Count); i++)
+        {
+            if (i < plain.Count) merged.Add(plain[i]);
+            if (i < lanePart.Count) merged.Add(lanePart[i]);
+        }
+        return merged;
+    }
+
+    bool GeneralCode(int doc)
+    {
+        var d = _ix.Docs[doc];
+        var c = Mimamsa.Core.Statutes.InstrumentCatalog.Category(d.Title ?? "", d.Number, d.DocId);
+        return c == Mimamsa.Core.Statutes.InstrumentCatalog.CategoryOrder[4] || c == Mimamsa.Core.Statutes.InstrumentCatalog.CategoryOrder[5];
     }
 
     /// The held, visible statute(s) a query names by an instrument phrase ending in Act/Rules/Regulations (optionally
     /// followed by a year): the longest phrase of up to four words before the keyword that resolves to one scope.
-    HashSet<int> NamedInstrument(string query)
+    HashSet<int> NamedInstrument(string query, out bool explicitName)
     {
+        explicitName = false;
         var w = query.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Select(x => x.Trim(',', '.', '?', ';', ':', '(', ')')).ToList();
         for (int i = 0; i < w.Count; i++)
         {
@@ -131,11 +155,35 @@ public sealed class SearchService
             for (int start = Math.Max(0, i - 4); start < i; start++)
             {
                 var sc = _ix.Resolver.ResolveInstrument(w.GetRange(start, end - start + 1), d => _docHidden(_ix.Docs[d].DocId));
-                if (sc.Kind == Mimamsa.Core.Legal.ScopeKind.Scoped && sc.Docs.Count > 0) return sc.Docs.ToHashSet();
+                if (sc.Kind == Mimamsa.Core.Legal.ScopeKind.Scoped && sc.Docs.Count > 0) { explicitName = true; return sc.Docs.ToHashSet(); }
             }
         }
+        // no instrument phrase: a service noun or a procedure that one instrument governs names it (R1-D005, R1-D006).
+        // Ordering aid only: other instruments' provisions still follow, and nothing is filtered out.
+        var lower = " " + string.Join(' ', w).ToLowerInvariant() + " ";
+        foreach (var (cue, instrument) in ServiceCues)
+            if (lower.Contains(cue))
+            {
+                var sc = _ix.Resolver.ResolveInstrument(instrument.Split(' '), d => _docHidden(_ix.Docs[d].DocId));
+                if (sc.Kind == Mimamsa.Core.Legal.ScopeKind.Scoped && sc.Docs.Count > 0) return sc.Docs.ToHashSet();
+            }
         return new HashSet<int>();
     }
+
+    static bool InstrumentKindWord(string w) =>
+        w.Trim(',', '.', ';', ':', '(', ')').ToLowerInvariant() is "act" or "acts" or "rule" or "rules" or "regulation" or "regulations" or "order" or "orders" or "manual" or "code";
+
+    /// Cue (lower case, space-padded where a whole word is meant) -> the instrument phrase it implies. Procedures first:
+    /// a court of inquiry or a summary of evidence is governed by the Army Rules even when a soldier is mentioned.
+    static readonly (string Cue, string Instrument)[] ServiceCues =
+    {
+        ("court of inquiry", "Army Rules 1954"), ("courts of inquiry", "Army Rules 1954"),
+        ("summary of evidence", "Army Rules 1954"), ("abstract of evidence", "Army Rules 1954"),
+        ("armed forces tribunal", "Armed Forces Tribunal Act 2007"), (" aft ", "Armed Forces Tribunal Act 2007"),
+        (" soldier", "Army Act 1950"), (" sepoy", "Army Act 1950"), (" jawan", "Army Act 1950"), (" havildar", "Army Act 1950"),
+        (" airman", "Air Force Act 1950"), (" airmen", "Air Force Act 1950"),
+        (" sailor", "Navy Act 1957"), (" seaman", "Navy Act 1957"),
+    };
 
     public SearchResult Search(string raw, SearchFilters filters, bool plainAfterConfirmation = false, string? service = null)
     {
@@ -486,7 +534,14 @@ public sealed class SearchService
         foreach (var id in ids.Where(i => i.Kind == IdKind.Section))
         {
             // Instrument scoping (review F05, F14) and short names/abbreviations (C14 F01): Legal.LegalIdentifierResolver.
-            var scope = _ix.Resolver.ResolveInstrument(restWords, ctx.Hidden);
+            // R1-D008: "Army Rule 180" names the Army Rules, not the Army Act. A Rule or Regulation provision word implies
+            // that kind of instrument when the typed words name no kind themselves.
+            var instrWords = restWords;
+            if (id.ProvisionWord is "Rule" or "Regulation" && restWords.Count > 0 && !restWords.Any(w => InstrumentKindWord(w)))
+                instrWords = restWords.Append(id.ProvisionWord + "s").ToList();
+            var scope = _ix.Resolver.ResolveInstrument(instrWords, ctx.Hidden);
+            if (scope.Kind is Legal.ScopeKind.NotHeld && !ReferenceEquals(instrWords, restWords))
+                scope = _ix.Resolver.ResolveInstrument(restWords, ctx.Hidden);
             var actWords = scope.Terms.ToList();
             void AliasChips()
             {

@@ -105,14 +105,18 @@ export async function statutesPage(main, nav, docId, section) {
   const asof = h("div.notice.info", { style: "margin:0;border-left-color:var(--status-gated-fg)" },
     h("label", { for: "asof" }, "As of date "), h("input#asof", { type: "date", disabled: true, "aria-describedby": "asof-why" }),
     h("span#asof-why", chip("gated", "Closed"), " Temporal chain not established. Closed: needs a Legal Reviewer appointment and recorded approvals. No legal reasoning is available in this version."));
-  add(sm, asof);
+  if (!entry) add(sm, asof);
   if (entry) {
     const provs = section ? [`s.${section}`, `r.${section}`, `reg.${section}`, `Section ${section}`, `Rule ${section}`] : [];
-    const strip = h("section.dochead.statute-section-head", { "aria-label": "Amendment strip" }, h("h2", `Section ${entry.number}. ${entry.heading}`),
-      h("p.muted", "Heading and any amendment note are compilation text as printed in the held copy. They are not a verified amendment history."),
+    // R1-D011: a Rule is labelled as a Rule; the notes fold away so the provision text keeps the screen at 1366x768.
+    const word = s?.type === "rules" ? "Rule" : s?.type === "regulations" ? "Regulation" : "Section";
+    const strip = h("section.dochead.statute-section-head", { "aria-label": "Amendment strip" }, h("h2", `${word} ${entry.number}. ${entry.heading}`),
       entry.omitted_as_printed ? h("div.notice", "The held compilation prints this provision as omitted. Commencement and chain are not established here.") : null,
-      h("div#a4strip", h("span.skeleton.w60")),
-      h("div#relstrip", { "aria-label": "Statutory relationships" }, h("span.skeleton.w40")));
+      h("details.statute-notes", h("summary", "Amendment notes, version candidates and statutory relationships"),
+        h("p.muted", "Heading and any amendment note are compilation text as printed in the held copy. They are not a verified amendment history."),
+        asof,
+        h("div#a4strip", h("span.skeleton.w60")),
+        h("div#relstrip", { "aria-label": "Statutory relationships" }, h("span.skeleton.w40"))));
     add(sm, strip);
     bindRelations($("#relstrip"), `/api/documents/${encodeURIComponent(docId)}/relations?section=${encodeURIComponent(entry.number)}`,
       { nav, noticesCollapsed: true, onOpen: (d, page) => openDocument({ docId: d, page }, { newTab: d !== docId }) });

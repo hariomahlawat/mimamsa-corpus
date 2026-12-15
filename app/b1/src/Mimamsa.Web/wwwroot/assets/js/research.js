@@ -199,7 +199,7 @@ function renderResults() {
   const r = R.result;
   if (!r) {
     add(head, h("strong", "Search the published library"));
-    add(list, h("div.empty", h("p", "Type words, a phrase in quotes, or an identifier such as ", h("code", "s.69 Army Act"), ", ", h("code", "OA 411/2021"), " or ", h("code", "2013 INSC 408"), ". Identifiers are matched exactly and listed first."),
+    add(list, h("div.empty", h("p", "Type words, a phrase in quotes, or an identifier such as ", h("code", "s.69 Army Act"), ", ", h("code", "OA 10/2019"), " or ", h("code", "2013 INSC 408"), ". Identifiers are matched exactly and listed first."),
       h("p.muted", "Search is lexical (word and phrase matching). It does not answer questions and draws no legal conclusions."),
       h("p.muted", "Press ", h("kbd", "/"), " to focus the search field, ", h("kbd", "?"), " for all shortcuts.")));
     return;
