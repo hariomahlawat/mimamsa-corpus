@@ -3,3 +3,4 @@ config/page_rederive.json -text
 specs/*.fetch.json -text
 config/held_copies.json -text
 config/completeness_register.json -text
+config/completeness_evidence.jsonl -text

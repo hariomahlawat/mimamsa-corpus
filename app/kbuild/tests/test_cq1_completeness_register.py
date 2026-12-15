@@ -28,7 +28,9 @@ from test_f2_truncation import _canonical, _replace_original, _sha, _signed_upda
 
 SPECS = REPO / "app" / "kbuild" / "specs"
 REGISTER = REPO / cr.CONFIG[1]
-REGISTER_SHA = "2fb7143b795b39484f20a244f6fa8e38e703ff534196615ff23a25557a03c214"   # CQ-1 entries also qualified by Fable SC-1/SC-2 (68 of 70)
+REGISTER_SHA = "9ed2e36c91ec2396f0ab5cea58cb8e838906e24ca07e6b70f28cf5d818ea0ef4"   # v2: 68 dual-qualified + 1,617 Fable SC-1
+REGISTER_V1_SHA = "2fb7143b795b39484f20a244f6fa8e38e703ff534196615ff23a25557a03c214"  # v1 (68), pinned by mkr2f; built at befeddee
+EVIDENCE = REPO / "app" / "kbuild" / "config" / "completeness_evidence.jsonl"
 CLASS = "J_JUDGMENT_PAGE_I_OF_N"
 
 
@@ -291,9 +293,18 @@ def test_committed_register():
     assert hashlib.sha256(data).hexdigest() == REGISTER_SHA
     assert b"\r\n" not in data                                    # hash-pinned bytes: LF on every checkout (-text)
     reg = cr.parse(data)
-    assert len(reg.entries) == 68 and reg.register["method"] == "CQ-1"
+    assert len(reg.entries) == 1685 and reg.register["method"] == "CQ-1 + FQ SC-1"
     classes = [e["qualification_class"] for e in reg.entries]
-    assert classes.count("S_COMPILED_ACT_WITH_ARRANGEMENT") == 8 and classes.count("J_JUDGMENT_PAGE_I_OF_N") == 60
+    assert classes.count("S_COMPILED_ACT_WITH_ARRANGEMENT") == 8 and classes.count("J_JUDGMENT_PAGE_I_OF_N") == 1677
+    ev = EVIDENCE.read_bytes()
+    assert b"\r\n" not in ev and hashlib.sha256(ev).hexdigest() == reg.register["evidence_file_sha256"]
+    rows = [l for l in ev.split(b"\n") if l]
+    row_shas = [hashlib.sha256(l).hexdigest() for l in rows]
+    assert sorted(row_shas) == sorted(e["evidence_row_sha256"] for e in reg.entries)   # one evidence row per entry, no extras
+    by_sha = dict(zip(row_shas, rows))
+    for e in reg.entries:                                        # each row names the same copy as its entry
+        r = json.loads(by_sha[e["evidence_row_sha256"]])
+        assert r["doc_id"] == e["doc_id"] and e["sha256"] in (r.get("original_sha256"), r.get("copy_sha256"))   # Fable rows; CQ-1 rows
     plan = json.loads((SPECS / "mkr2e-0be2b74d.fetch.json").read_text(encoding="utf-8"))
     selection = set(plan["canonical"]["doc_ids"])
     assert all(e["doc_id"] in selection for e in reg.entries)    # every entry can be reached by the mkr2e plan
@@ -304,7 +315,11 @@ def test_committed_register():
 def test_mkr2f_spec_differs_from_mkr2e_only_as_listed():
     new = json.loads((SPECS / "mkr2f-0be2b74d.spec.json").read_text(encoding="utf-8"))
     old = json.loads((SPECS / "mkr2e-0be2b74d.spec.json").read_text(encoding="utf-8"))
-    assert cr.load_pinned(new, REPO).sha256 == REGISTER_SHA
+    REGISTER_SHA = REGISTER_V1_SHA                               # mkr2f pins register v1 (buildable at befeddee, not here)
+    assert cr.pin(new) == REGISTER_SHA
+    with pytest.raises(BuildRefused) as ex:
+        cr.load_pinned(new, REPO)
+    assert ex.value.code == "BUILD_PIN_MISMATCH"
     assert cr.load_pinned(old, REPO) is None                     # the earlier spec establishes nothing
     assert new["build_id"] == "B-20261215-mkr2f-0be2b74d" and new["output_dir"] == "build/" + new["build_id"]
     assert new["pinned_build_time"] == "2026-12-15T00:00:00Z"
@@ -324,3 +339,21 @@ def test_mkr2f_spec_differs_from_mkr2e_only_as_listed():
         s["inputs"]["git"] = s["inputs"]["git"][:len(old["inputs"]["git"])]
     a["inputs"]["tools"] = [t for t in a["inputs"]["tools"] if t["name"] != cr.TOOL]
     assert a == b                                                # same plan pin, held pin, generations, resources
+
+
+def test_mkr2g_spec_differs_from_mkr2f_only_by_the_register_and_ids():
+    new = json.loads((SPECS / "mkr2g-0be2b74d.spec.json").read_text(encoding="utf-8"))
+    old = json.loads((SPECS / "mkr2f-0be2b74d.spec.json").read_text(encoding="utf-8"))
+    assert cr.load_pinned(new, REPO).sha256 == REGISTER_SHA
+    assert new["build_id"] == "B-20261215-mkr2g-0be2b74d" and new["output_dir"] == "build/" + new["build_id"]
+    assert new["release"]["release_id"] == "R16-mkr2g-0be2b74d-20261215-" + REGISTER_SHA[:8]
+    assert new["release"]["release_sequence"] == old["release"]["release_sequence"] + 1 == 6
+    assert new["release"]["signing_mode"] == "DEVELOPMENT"
+    a, b = copy.deepcopy(new), copy.deepcopy(old)
+    for s in (a, b):
+        for k in ("build_id", "output_dir"):
+            s.pop(k)
+        for k in ("release_id", "release_sequence"):
+            s["release"].pop(k)
+        s["inputs"]["tools"] = [t for t in s["inputs"]["tools"] if t["name"] != cr.TOOL]
+    assert a == b
