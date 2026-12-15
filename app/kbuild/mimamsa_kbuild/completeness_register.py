@@ -35,7 +35,9 @@ TOOL = "mimamsa_kbuild.completeness_register"
 CONFIG = ("completeness_register", "app/kbuild/config/completeness_register.json")
 RECORD_KIND = "kbuild_completeness_register"
 FORMAT = "mimamsa-kbuild-completeness-register/1"
-CLASSES = frozenset({"S_COMPILED_ACT_WITH_ARRANGEMENT", "J_JUDGMENT_PAGE_I_OF_N"})
+CLASSES = frozenset({"S_COMPILED_ACT_WITH_ARRANGEMENT", "J_JUDGMENT_PAGE_I_OF_N",
+                     "J_JUDGMENT_PAGE_I_OF_N_UNLABELLED_COVER",     # Fable SC-1b: every page but an unlabelled cover
+                     "W_SIGNED_WHOLE_FILE"})                        # Fable SC-4: issuing-body signature over the whole file
 _SHA = re.compile(r"[0-9a-f]{64}")
 _ENTRY_KEYS = {"doc_id", "sha256", "bytes", "page_count", "qualification_class", "f2_class_required", "evidence_row_sha256"}
 _TOP_KEYS = {"record_kind", "format", "method", "method_version", "owner_decision", "source_generation", "evidence_file",

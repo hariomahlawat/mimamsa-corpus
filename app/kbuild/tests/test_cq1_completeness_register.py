@@ -28,7 +28,7 @@ from test_f2_truncation import _canonical, _replace_original, _sha, _signed_upda
 
 SPECS = REPO / "app" / "kbuild" / "specs"
 REGISTER = REPO / cr.CONFIG[1]
-REGISTER_SHA = "f2aedb409212bad4907ebcc7bbd09a8458b4a3bc03ac81835a43e5fdfc738987"   # v2.1: 68 dual-qualified + 1,616 Fable SC-1 (less 1 OCR-layer copy, correction1)
+REGISTER_SHA = "fd8e06b29a1e11020f8d162a6793b79d5c6601c5c60775b1b8f1976a5859b260"   # v3: v2.1 (1,684) + Fable SC-1b 39 + SC-4 524 (correction1 pool)
 REGISTER_V1_SHA = "2fb7143b795b39484f20a244f6fa8e38e703ff534196615ff23a25557a03c214"  # v1 (68), pinned by mkr2f; built at befeddee
 EVIDENCE = REPO / "app" / "kbuild" / "config" / "completeness_evidence.jsonl"
 CLASS = "J_JUDGMENT_PAGE_I_OF_N"
@@ -294,9 +294,10 @@ def test_committed_register():
     assert b"\r\n" not in data                                    # hash-pinned bytes: LF on every checkout (-text)
     reg = cr.parse(data)
     assert "hc-delhi-2011-w-p-c-7301-2011-dlhc011461962011-1-2011-10-05" not in {e["doc_id"] for e in reg.entries}   # OCR layer (correction1)
-    assert len(reg.entries) == 1684 and reg.register["method"] == "CQ-1 + FQ SC-1"
+    assert len(reg.entries) == 2247 and reg.register["method"] == "CQ-1 + FQ SC-1/SC-1b/SC-4"
     classes = [e["qualification_class"] for e in reg.entries]
     assert classes.count("S_COMPILED_ACT_WITH_ARRANGEMENT") == 8 and classes.count("J_JUDGMENT_PAGE_I_OF_N") == 1676
+    assert classes.count("J_JUDGMENT_PAGE_I_OF_N_UNLABELLED_COVER") == 39 and classes.count("W_SIGNED_WHOLE_FILE") == 524
     ev = EVIDENCE.read_bytes()
     assert b"\r\n" not in ev and hashlib.sha256(ev).hexdigest() == reg.register["evidence_file_sha256"]
     rows = [l for l in ev.split(b"\n") if l]
@@ -357,4 +358,6 @@ def test_mkr2g_spec_differs_from_mkr2f_only_by_the_register_and_ids():
         for k in ("release_id", "release_sequence"):
             s["release"].pop(k)
         s["inputs"]["tools"] = [t for t in s["inputs"]["tools"] if t["name"] != cr.TOOL]
+    assert a["inputs"]["git"][:-1] == b["inputs"]["git"] and set(a["inputs"]["git"][-1]) == {"commit", "purpose"}   # + the R11 commit
+    a["inputs"]["git"] = b["inputs"]["git"]
     assert a == b

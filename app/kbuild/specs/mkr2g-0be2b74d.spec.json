@@ -26,6 +26,10 @@
    {
     "commit": "e81bf85e738bef65bf6bd6d122bb35afb4343dd4",
     "purpose": "R1 CQ-1 completeness register (config/completeness_register.json, method CQ-1 subset v1, 70 entries) and its S0-S2 wiring (mimamsa_kbuild.completeness_register)"
+   },
+   {
+    "commit": "cf4ba262f0e031f28276ad7c237b8c1ae6fca516",
+    "purpose": "R11 every-page text-layer check (mimamsa_kbuild.text_layer) gating completeness establishment; register v3"
    }
   ],
   "hf": [
@@ -84,7 +88,7 @@
    },
    {
     "commit": null,
-    "config_sha256": "f2aedb409212bad4907ebcc7bbd09a8458b4a3bc03ac81835a43e5fdfc738987",
+    "config_sha256": "fd8e06b29a1e11020f8d162a6793b79d5c6601c5c60775b1b8f1976a5859b260",
     "name": "mimamsa_kbuild.completeness_register",
     "version": "1"
    },
@@ -114,7 +118,7 @@
  "release": {
   "base_mode": "FULL",
   "base_release_id": null,
-  "release_id": "R16-mkr2g-0be2b74d-20261215-f2aedb40",
+  "release_id": "R16-mkr2g-0be2b74d-20261215-fd8e06b2",
   "release_sequence": 6,
   "signing_mode": "DEVELOPMENT"
  },
