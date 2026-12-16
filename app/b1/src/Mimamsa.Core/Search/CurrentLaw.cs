@@ -1,0 +1,68 @@
+// R1.1 current-law handling for the research agent (Fable staleness set, 2026-12-16). Each rule only changes which held
+// passages are looked up or ordered; none states what law applies, which depends on the date of the conduct and on the
+// savings provisions. A repealed code is never removed: it still governs earlier offences.
+using System.Text.RegularExpressions;
+
+namespace Mimamsa.Core.Search;
+
+public static partial class CurrentLaw
+{
+    /// The general criminal codes replaced on 1 July 2024: names in a question, held id, successor id and name.
+    static readonly (Regex Name, string OldDoc, string NewDoc, string NewName)[] Codes =
+    {
+        (Ipc(), "act-ipc-1860", "act-bns-2023", "Bharatiya Nyaya Sanhita"),
+        (Crpc(), "act-crpc-1973", "act-bnss-2023", "Bharatiya Nagarik Suraksha Sanhita"),
+        (Iea(), "act-evidence-1872", "act-bsa-2023", "Bharatiya Sakshya Adhiniyam"),
+    };
+
+    [GeneratedRegex(@"\b(?:Indian\s+Penal\s+Code|Penal\s+Code|IPC|I\.P\.C\.?)(?:,?\s+1860)?", RegexOptions.IgnoreCase)] private static partial Regex Ipc();
+    [GeneratedRegex(@"\b(?:Code\s+of\s+Criminal\s+Procedure|Criminal\s+Procedure\s+Code|CrPC|Cr\.\s?P\.\s?C\.?)(?:,?\s+(?:1898|1973))?", RegexOptions.IgnoreCase)] private static partial Regex Crpc();
+    [GeneratedRegex(@"\b(?:Indian\s+)?Evidence\s+Act(?:,?\s+1872)?|\bIEA\b", RegexOptions.IgnoreCase)] private static partial Regex Iea();
+    [GeneratedRegex(@"\b(?:today|now|currently|at present|this (?:year|month|week)|nowadays)\b", RegexOptions.IgnoreCase)] private static partial Regex Present();
+    [GeneratedRegex(@"\b(January|February|March|April|May|June|July|August|September|October|November|December)\s*,?\s+(20\d\d)\b", RegexOptions.IgnoreCase)] private static partial Regex MonthYear();
+    [GeneratedRegex(@"(?<!\b(?:act|rules|regulations|code|sanhita|adhiniyam|of|no\.?),?\s+)\b(20\d\d)\b", RegexOptions.IgnoreCase)] private static partial Regex Year();
+    [GeneratedRegex(@"\b(?:sections?|sec\.?|ss?\.)\s*\d+[A-Z]?(?:\s*\(\w+\))*\s*(?:of\s+the\s*)?", RegexOptions.IgnoreCase)] private static partial Regex OldSection();
+
+    /// True when the question places the matter on or after 1 July 2024: a present-tense cue, a month from July 2024, or
+    /// a year from 2025. Any earlier date, or 2024 without a month, is not enough.
+    public static bool AfterCommencement(string question)
+    {
+        var my = MonthYear().Matches(question);
+        if (my.Count > 0)
+            return my.All(m => int.Parse(m.Groups[2].Value) is var y && (y > 2024 || y == 2024 &&
+                "january february march april may june".IndexOf(m.Groups[1].Value.ToLowerInvariant(), StringComparison.Ordinal) < 0));
+        var ys = Year().Matches(question).Select(m => int.Parse(m.Groups[1].Value)).ToList();
+        return ys.Count > 0 ? ys.All(y => y >= 2025) : Present().IsMatch(question);
+    }
+
+    /// For a question about the present position that names a replaced code: the successor's id and the query restated in
+    /// its name. The old section number is dropped: numbering differs between the codes.
+    public static List<(string NewDoc, string Query)> Successors(string query, string question)
+    {
+        var outp = new List<(string, string)>();
+        if (!AfterCommencement(question)) return outp;
+        foreach (var (name, _, newDoc, newName) in Codes)
+            if (name.IsMatch(question))
+                outp.Add((newDoc, name.Replace(OldSection().Replace(query, " "), newName)));
+        return outp;
+    }
+
+    [GeneratedRegex(@"\b(Rules|Regulations)\s+for\s+the\s+(Army|Navy|Air\s+Force)\b(?:,?\s+(\d{4}))?", RegexOptions.IgnoreCase)] private static partial Regex ForTheService();
+
+    /// "Regulations for the Army" style names, which put the service after the keyword.
+    public static List<string> ServiceRegulationsNamed(string question) =>
+        ForTheService().Matches(question).Select(m => $"{Cap(m.Groups[1].Value)} for the {Regex.Replace(m.Groups[2].Value, @"\s+", " ")}").Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+
+    static string Cap(string s) => char.ToUpperInvariant(s[0]) + s[1..].ToLowerInvariant();
+
+    /// An omitted provision whose whole printed subject is in the question ("field punishment"): its omission line is an
+    /// answer to the question even when it is asked in the present tense. At least two subject words are required.
+    public static bool AsksAboutOmitted(string heading, string question)
+    {
+        static HashSet<string> T(string s) => Text.Tokenize(s).Select(t => t.Term).Where(t => t.Length > 2 && !Text.Stopwords.Contains(t) && !t.All(char.IsDigit))
+                                                  .Select(Text.Stem).ToHashSet(StringComparer.Ordinal);
+        var h = T(heading);
+        h.ExceptWith(T("omitted repealed"));
+        return h.Count >= 2 && h.IsSubsetOf(T(question));
+    }
+}

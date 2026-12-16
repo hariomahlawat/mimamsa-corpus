@@ -32,6 +32,7 @@ static class Configure
             AgentLaneMin = Lane(flags, 1) ?? 2,
             AgentLanePassagesPerProvision = Lane(flags, 2) ?? (flags.Contains("r1lane") ? 2 : 1),
             AgentServicePreference = !flags.Contains("nosvc"),
+            AgentCodeSuccessors = !flags.Contains("nosucc"), AgentOmittedSubject = !flags.Contains("noomit"),
             AgentContentsLast = !flags.Contains("nocontentslast"),
             AgentGlossary = flags.Contains("aglos") ? LegalGlossary.LoadBuiltIn() : null,
             // miml / mimlN: MIML configuration 3 with N guided provisions (paragraph index from MIMAMSA_BENCH_MIML_INDEX)
@@ -61,7 +62,7 @@ static class Configure
     public static JsonObject Describe(SearchService s) => new()
     {
         ["provision_headings"] = s.Headings is not null, ["semantic"] = s.Semantic is not null, ["reranker"] = s.Reranker is not null,
-        ["service_preference"] = null, ["agent_service_preference"] = s.AgentServicePreference, ["agent_glossary"] = s.AgentGlossary?.Version, ["agent_miml_paragraphs"] = s.AgentMiml?.Paragraphs.Count, ["agent_miml_provisions"] = s.AgentMimlProvisions, ["agent_miml_after"] = s.AgentMimlAfter, ["agent_miml_weight"] = s.AgentMimlWeight, ["agent_miml_additive"] = s.AgentMimlAdditive, ["agent_lane_first"] = s.AgentLaneFirst, ["agent_graph_provisions_with_citing_judgments"] = s.AgentGraphCiting?.Count, ["case_name_exact_order"] = s.CaseNameExactOrder,
+        ["service_preference"] = null, ["agent_service_preference"] = s.AgentServicePreference, ["agent_glossary"] = s.AgentGlossary?.Version, ["agent_miml_paragraphs"] = s.AgentMiml?.Paragraphs.Count, ["agent_miml_provisions"] = s.AgentMimlProvisions, ["agent_miml_after"] = s.AgentMimlAfter, ["agent_miml_weight"] = s.AgentMimlWeight, ["agent_miml_additive"] = s.AgentMimlAdditive, ["agent_lane_first"] = s.AgentLaneFirst, ["agent_contents_last"] = s.AgentContentsLast, ["agent_code_successors"] = s.AgentCodeSuccessors, ["agent_omitted_subject"] = s.AgentOmittedSubject, ["agent_graph_provisions_with_citing_judgments"] = s.AgentGraphCiting?.Count, ["case_name_exact_order"] = s.CaseNameExactOrder,
         ["provision_index"] = s.Provisions is not null, ["provision_index_notes"] = s.Provisions?.IncludeNotes,
     };
 

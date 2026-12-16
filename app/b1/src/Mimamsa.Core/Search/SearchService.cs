@@ -114,6 +114,10 @@ public sealed partial class SearchService
     /// citing the first AgentGraphLeadProvisions provisions of the statute lane lead the plain-ranking passages. Null = off.
     public IReadOnlyDictionary<string, HashSet<string>>? AgentGraphCiting { get; init; }
     public int AgentGraphLeadProvisions { get; init; } = 2;
+    /// R1.1 current law: a question about the present position that names a replaced criminal code also looks up its successor.
+    public bool AgentCodeSuccessors { get; init; } = true;
+    /// R1.1 current law: an omitted provision whose subject the question names is shown with its omission line.
+    public bool AgentOmittedSubject { get; init; } = true;
     /// Statute lane before plain ranking for every question (default: only when an instrument is named).
     public bool AgentLaneFirst { get; init; }
     /// Bench/diagnostic: when set, AgentCandidates records how each returned passage entered (lookup, miml, graph, plain).
@@ -134,6 +138,7 @@ public sealed partial class SearchService
     {
         var outp = new List<int>(k);
         List<ProvisionHit>? laneLead = null;
+        var omittedAsked = new HashSet<string>(StringComparer.Ordinal);
         var seen = new HashSet<int>();
         bool namedQuery = false;
         // the service/tribunal cue and any criminal-code mention are read from the user's question when given: a planned
@@ -175,6 +180,22 @@ public sealed partial class SearchService
                 // PE-13: another service's provisions (Air Force Act s.39 for a sepoy's overstayed leave) go last
                 hits = OtherServiceLast(hits, h => _ix.Service[h.Unit.Doc], agentService);
                 namedQuery = explicitName;
+                if (AgentCodeSuccessors && CurrentLaw.Successors(query, cueText) is { Count: > 0 } succ)
+                {   // the successor code's best provision leads, then the named (repealed) code's: both stay visible
+                    var lead = succ.SelectMany(s => pix.Lookup(s.Query, _ix.Resolver, _docHidden, NamedLookupDepth, expand).Hits
+                                                       .Where(h => h.Unit.DocId == s.NewDoc && !h.Unit.Omitted).Take(2)).ToList();
+                    hits = lead.Concat(hits.Where(h => lead.All(x => x.Unit.Id != h.Unit.Id))).ToList();
+                    namedQuery |= lead.Count > 0;
+                }
+                if (AgentOmittedSubject)
+                {
+                    var om = pix.Units.Where(u => u.Omitted && u.DocId is MimlArmyAct or MimlArmyRules).Where(u => u.Omitted && !_docHidden(u.DocId)
+                                              && CurrentLaw.AsksAboutOmitted(u.Heading, cueText)).Take(2).ToList();
+                    omittedAsked = om.Select(u => u.Id).ToHashSet(StringComparer.Ordinal);
+                    if (om.Count > 0)
+                        hits = om.Select(u => new ProvisionHit(u, "omitted", 0, new[] { "Omitted provision on the subject asked about" }))
+                                 .Concat(hits.Where(h => !omittedAsked.Contains(h.Unit.Id))).ToList();
+                }
                 List<ProvisionHit>? additive = null;
                 laneLead = hits;
                 if (AgentMiml is { } miml && !explicitName && !CitedProvision().IsMatch(cueText))
@@ -209,7 +230,9 @@ public sealed partial class SearchService
                     }
                 }
                 laneLead = hits;
-                var lanePs = LanePassages(hits, lane, AgentLanePassagesPerProvision, admit, seen, includeOmitted: HistoricalCue(cueText));
+                bool hist = HistoricalCue(cueText);
+                var lanePs = LanePassages(hits.Where(h => hist || !h.Unit.Omitted || omittedAsked.Contains(h.Unit.Id)), lane, AgentLanePassagesPerProvision,
+                                          admit, seen, includeOmitted: true);
                 if (additive is { Count: > 0 })
                 {   // guided provisions not already in the lane: their opening passage(s), inserted after AgentMimlAfter lane passages
                     var laneUnits = hits.Take(Math.Max(6, lane * 2)).Select(h => h.Unit.Id).ToHashSet(StringComparer.Ordinal);
@@ -409,6 +432,8 @@ public sealed partial class SearchService
                 || ((d.Title ?? "").Contains(m.Groups[1].Value + " " + m.Groups[2].Value, StringComparison.OrdinalIgnoreCase) && (d.Number ?? d.Title ?? "").Contains(key))));
             if (!held) outp.Add(phrase);
         }
+        foreach (var name in CurrentLaw.ServiceRegulationsNamed(question))
+            if (!_ix.Docs.Any(d => !_docHidden(d.DocId) && (d.Title ?? "").Contains(name, StringComparison.OrdinalIgnoreCase))) outp.Add(name);
         return outp.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
     }
 

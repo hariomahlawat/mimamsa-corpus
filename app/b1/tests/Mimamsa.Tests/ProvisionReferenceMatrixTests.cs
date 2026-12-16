@@ -343,3 +343,43 @@ public class MimlNavigationTests(Xunit.Abstractions.ITestOutputHelper log)
         Assert.Empty(new MimlNavigation(new[] { new MimlParagraph("p2", "No citation here", new string[0], new string[0]) }).Paragraphs);
     }
 }
+
+/// R1.1 current-law rules of the research agent.
+public class CurrentLawTests
+{
+    [Theory]
+    [InlineData("Which IPC section covers theft committed in August 2024?", true)]
+    [InlineData("Which IPC section covers theft committed in June 2024?", false)]
+    [InlineData("An offence in March 2023 under the Indian Penal Code", false)]
+    [InlineData("Offences of May 2024 and August 2024 under the IPC", false)]
+    [InlineData("Theft in 2024 under the IPC", false)]
+    [InlineData("Theft in 2025 under the IPC", true)]
+    [InlineData("Which CrPC provisions apply today?", true)]
+    [InlineData("What does the Indian Penal Code say about theft?", false)]
+    [InlineData("What was the rule in 2015 and what is it now under the IPC?", false)]
+    public void SuccessorNeedsAPresentOrLaterDate(string q, bool expected) => Assert.Equal(expected, CurrentLaw.Successors(q, q).Count > 0);
+
+    [Fact] public void SuccessorQueryNamesTheNewCodeAndDropsTheOldSectionNumber()
+    {
+        const string q = "Does section 379 of the Indian Penal Code apply to theft today?";
+        var s = Assert.Single(CurrentLaw.Successors(q, q));
+        Assert.Equal("act-bns-2023", s.NewDoc);
+        Assert.Contains("Bharatiya Nyaya Sanhita", s.Query);
+        Assert.DoesNotContain("379", s.Query);
+        Assert.Equal("act-bsa-2023", Assert.Single(CurrentLaw.Successors("confession", "Does the Evidence Act apply this year?")).NewDoc);
+        Assert.Empty(CurrentLaw.Successors("desertion", "What is the punishment for desertion today?"));
+    }
+
+    [Theory]
+    [InlineData("What does the Regulations for the Army say about leave?", "Regulations for the Army")]
+    [InlineData("regulations for the air force 1964", "Regulations for the air force")]
+    public void ServiceRegulationsAreRecognised(string q, string name) => Assert.Equal(name, Assert.Single(CurrentLaw.ServiceRegulationsNamed(q)));
+
+    [Fact] public void OmittedSubjectNeedsItsWholeHeading()
+    {
+        Assert.True(CurrentLaw.AsksAboutOmitted("Field punishment.", "Can a CO award field punishment to a sepoy?"));
+        Assert.False(CurrentLaw.AsksAboutOmitted("Field punishment.", "What punishment can a CO award?"));
+        Assert.False(CurrentLaw.AsksAboutOmitted("Omitted", "What was omitted?"));
+        Assert.False(CurrentLaw.AsksAboutOmitted("Arrest", "Who can order arrest?"));                // one word is too weak
+    }
+}
