@@ -9,7 +9,7 @@ Library R16-mkr3c-89fe0f3d-20261216-df58eee5 as reported by engineering (5,145 d
 | Block | Result on ranked passages |
 | --- | --- |
 | Ordinary questions (250 answers) | Good 148, Mixed 18, Poor 84. Eleven questions are Poor in every answer. Two of them (absence without leave; striking a superior) show nothing relevant now and had the right section on the earlier library. |
-| Current-law questions (12) | At best 7 of 12. No answer passes on the abstract of evidence, delivery to a magistrate, the Regulations on courts of inquiry, the Manual-against-rule question, or the Agniveer question. Engineering's own check found all 12 held on the earlier library; mine does not agree on five. |
+| Current-law questions (12) | At best 8 of 12 after a re-check with the screen labels, which engineering had left out of the packet (7 before). No answer passes on delivery to a magistrate, the Regulations on courts of inquiry, the Manual-against-rule question, or the Agniveer question. Engineering's own check found all 12 held on the earlier library; mine does not agree on four. |
 | Entitlement-rule editions (30 answers) | Mixed 12, Poor 18. No answer shows any text of the 2008 or 2023 rules. |
 | Change of codes (25 answers) | Poor 25. No answer shows any text of the three 2023 codes. |
 
@@ -18,9 +18,14 @@ Notices, judged apart from the passages:
 - **Editions.** Both held editions with dates, 1982 marked not held, none marked as governing. Meets what was required of a notice. The question on the Guide to Medical Officers gets no notice and no page of the 2023 guide.
 - **Weak match.** Shown on 44 of 84 Poor ordinary answers and 6 of 148 Good ones. Never shown on six questions that are Poor in every answer. The threshold was set on my earlier grades, so this is not independent proof.
 
-Would mislead a commander: the wrong headings above; an Army desertion question answered with five Navy regulation passages of six; the 2015 Supreme Court decision on High Court jurisdiction shown with no later decision; a police arrest section on a question about arresting an officer.
+Would mislead a commander: the wrong headings above; an Army desertion question answered with five Navy regulation passages of six; a police arrest section on a question about arresting an officer. (An earlier remark about the 2015 Supreme Court decision on High Court jurisdiction is withdrawn: on screen it carries a label naming the 2023 decision.)
 
-Not done: the written-answer run failed at question 28 (engineering's report), so no answer has yet been graded for legal correctness. The R1.1 site did not accept the test account, so the provision view and Manual browser are not evaluated. Whether the screen labels old text is not visible in the packet; engineering has been asked.
+Provision view and Manual browser (read through the data the pages load, on a newer build than the packet):
+- Works: amendment history with the amending instrument and its date for Army Rules 22; omitted status for Army Act sections 75 and 127 and Army Rules 25; repealed-code status with the savings caution for the Penal Code; draft-amendment caution on Regulations paragraph 364; Manual pages link to the current provision and to the Regulations paragraphs they cite. Manual search finds the right section first for the two ordinary questions where the ranked passages now show nothing.
+- The Regulations paragraph on courts of inquiry is in the library, so the failure on that question is a search miss, not a corpus gap.
+- Defects: "Rule 5" of the 2008 entitlement rules opens an address list from the covering letter; the last section of the 2023 procedure code swallows the schedules; the page for the one penal section with an excepted sub-section does not say so; the Manual page for rule 22 does not show the 1993 substitution that the provision page records; a printed-blank Regulations paragraph returns "not found". Ten items sent to engineering.
+
+Not done: the written-answer run failed at question 28 (engineering's report), so no answer has yet been graded for legal correctness. Unblinding waits on one open point: the labels file I read has a different checksum from the one engineering announced.
 
 ## Verified findings
 
