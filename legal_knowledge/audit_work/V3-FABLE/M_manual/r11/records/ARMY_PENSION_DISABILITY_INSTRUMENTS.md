@@ -118,7 +118,7 @@ These match disability, casualty, family pension or ex-gratia subjects. They are
 
 ## Not covered
 
-- Letters dated from 30 June 2017 to 27 September 2020 (see the section on letters from 2018 onward).
+- Letters dated from 23 December 2017 to 27 September 2020 (see the section on letters from 2018 onward).
 - Pension disbursing office circulars, medical services regulations, and the Guide to Medical Officers before 2023.
 - Air Force and Navy pension regulations on the same page (deferred or already held).
 
@@ -142,4 +142,4 @@ Six recommended, two optional, one not recommended. The assessments are research
 
 ### Gap that remains
 
-Neither list covers 30-06-2017 to 27-09-2020: the archive's latest entry is dated 29-06-2017 and the current list starts on 28-09-2020. Letters of that period, which would include any on casualty awards after the seventh pay commission, were not found on the department's site. No other official location was found in this search; unofficial copies were not used.
+Neither list covers 23-12-2017 to 27-09-2020: the archive's latest entry is dated 22-12-2017 and the current list starts on 28-09-2020. Letters of that period were not found on the department's site. The archive does hold three seventh pay commission letters of 4 and 5 September 2017 (entries 5 and 6 and one more) on pension and gratuity; they were not fetched or read, so whether they cover casualty awards is not established. No other official location was found in this search; unofficial copies were not used.
