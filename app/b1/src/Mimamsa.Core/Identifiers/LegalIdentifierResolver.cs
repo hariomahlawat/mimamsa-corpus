@@ -70,7 +70,8 @@ public sealed partial class LegalIdentifierResolver
 
     public LegalIdentifierResolver(IReadOnlyList<DocumentRecord> docs, IReadOnlyList<HashSet<string>> titleTerms)
     {
-        _docs = docs; _titleTerms = titleTerms;
+        _docs = docs;
+        _titleTerms = docs.Select((d, i) => ServiceRegulations.Is(d) ? Text.Tokenize(InstrumentTitle(d)!).Select(t => t.Term).ToHashSet() : titleTerms[i]).ToList();
         for (int d = 0; d < docs.Count; d++)
         {
             if (docs[d].Judicial is not { } j) continue;
@@ -178,12 +179,15 @@ public sealed partial class LegalIdentifierResolver
             return new InstrumentScope(ScopeKind.NotHeld, Array.Empty<int>(), string.Join(" ", rawWords), aliases, expanded);
         int best = cands.Min(c => c.extra);
         var top = cands.Where(c => c.extra == best).Select(c => c.d).ToList();
-        var titles = top.Select(d => NormTitle(_docs[d].Title)).Distinct().ToList();
+        var titles = top.Select(d => NormTitle(InstrumentTitle(_docs[d]))).Distinct().ToList();
         if (titles.Count == 1)
             return new InstrumentScope(ScopeKind.Scoped, top, _docs[top.OrderBy(d => PrimaryRank(_docs[d])).First()].Title ?? string.Join(" ", rawWords), aliases, expanded);
         return new InstrumentScope(ScopeKind.Ambiguous, Array.Empty<int>(), string.Join("; ", top.Select(d => _docs[d].Title).Distinct().Take(6)), aliases, expanded)
         { CandidateDocs = cands.OrderBy(c => c.extra).ThenBy(c => _docs[c.d].Title, StringComparer.OrdinalIgnoreCase).Select(c => c.d).ToList() };
     }
+
+    /// The volumes of one set of service Regulations are one instrument: volume and copy words are not part of its name.
+    static string? InstrumentTitle(DocumentRecord d) => ServiceRegulations.Is(d) ? ServiceRegulations.SetTitle(d.Title) : d.Title;
 
     static bool IsYear(string t) => t.Length == 4 && t.All(char.IsDigit) && int.Parse(t) is >= 1800 and <= 2099;
 
@@ -195,6 +199,8 @@ public sealed partial class LegalIdentifierResolver
         if (_titleTerms[d].Contains(year)) return true;
         if (_titleTerms[d].Any(IsYear)) return false;
         var doc = _docs[d];
+        // the typed Regulations print no edition year; the inferred edition is recorded in the document id
+        if (ServiceRegulations.Is(doc) && doc.DocId.Contains($"-{year}-", StringComparison.Ordinal)) return true;
         return doc.Year?.ToString() == year || (doc.Number is { } n && Regex.IsMatch(n, @"\b" + year + @"\b"));
     }
 

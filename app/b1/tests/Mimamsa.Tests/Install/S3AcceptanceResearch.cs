@@ -293,7 +293,7 @@ internal static partial class S3Acc
         Cp1Web? web = null;
         try
         {
-            foreach (var (k, v) in R.Settings) env[k] = v;
+            foreach (var (k, v) in R.Settings.Concat(ReadingSettings(R.Dir))) env[k] = v;
             web = await start(env);
             check($"acc_research_on_layer_started {label}", web.Logged("V3 research layer ON"), null);
             s.Research = R;

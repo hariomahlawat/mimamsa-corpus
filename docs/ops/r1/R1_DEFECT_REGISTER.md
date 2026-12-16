@@ -145,3 +145,41 @@ New R1.1 items from this confirmation:
 | --- | --- | --- | --- | --- | --- |
 | R1-D016 | S3 | Reader | With the Evidence panel open at 1366 px, the Original/Text switch is squeezed ("Ori") and the page needs a sideways scroll at fit-width | FABLE-EVAL (RC-3) | QUEUED-R1.1 |
 | R1-D017 | S2 | AI research | Q08: AFT Act ss.30/31 (the appeal provisions) are not retrieved themselves; s.1 is shown instead | FABLE-EVAL (RC-3) | QUEUED-R1.1 |
+
+Corpus metadata item (2026-12-16; raised by Fable from the T12 review, extended by a check of all titles carrying a research reference):
+
+| ID | Sev | Area | Finding | Source | Status |
+| --- | --- | --- | --- | --- | --- |
+| R1-D018 | S2 | Corpus metadata | Six notifications still carry a research working title ending in an internal reference (C5C-nnn), with number and issue date null although the text prints both. Three titles are also misleading: they say "possible Army Rules amendment", and none is one | FABLE-EVAL; text of the held copies | OPEN: correct through the metadata correction route, next corpus revision |
+
+Printed in the held text, for the correction (values to be re-read from the original before they are recorded):
+
+| doc_id | Printed number | Printed date | What the text is |
+| --- | --- | --- | --- |
+| c13-g1-ar-post2022-246457 | S.R.O. 19(E) | 12 June 2023 | Air Force Act 1950, s.12: women eligible for enrolment as Agniveervayu. Title misleading |
+| c13-g1-ar-post2022-254308 | S.R.O. 15(E) | 17 May 2024 (title says 22 May) | Navy Act 1957, s.184: Naval Ceremonial, Conditions of Service and Miscellaneous (Amendment) Regulations, 2024. Title misleading |
+| c13-g1-ar-post2022-273809 | S.R.O. 10(E) | 24 June 2026 | Jan Vishwas (Amendment of Provisions) Act 2026, s.1(2): commencement of serial number 16. Title misleading |
+| c13-g1-bns-comm-252353 | S.O. 850(E) | 23 February 2024 (title says 24 February) | BNS 2023 commencement |
+| c13-g1-bnss-comm-252354 | S.O. 848(E) | 23 February 2024 (title says 24 February) | BNSS 2023 commencement |
+| c13-g1-bsa-comm-252352 | S.O. 849(E) | 23 February 2024 (title says 24 February) | BSA 2023 commencement |
+
+The dates in the titles may be the Gazette publication dates; the notification date is the printed one above. Until the
+correction, the answer screen derives the service of a listed document from the Act its passage names (derived, not recorded).
+
+| ID | Sev | Area | Finding | Source | Status |
+| --- | --- | --- | --- | --- | --- |
+| R1-D019 | S2 | Corpus metadata | `ca01-cda-army-pension-part-i` is the Pension Regulations for the Army, Part I (2008), but is recorded as a judgment with the title "(untitled; see curation_note)" and no date. It is therefore not treated as regulations anywhere (provision lookup, labels, editions notice) | Held copy, p. 3 and pp. 126 to 135; Fable | OPEN: correct with the next corpus revision |
+
+| ID | Sev | Area | Finding | Source | Status |
+| --- | --- | --- | --- | --- | --- |
+| R1-D020 | S1 | Statute notices | For the BNS, BNSS and BSA the app states "No commencement notification for this code is identified in this library" and the reasoning view says the date is not established. Untrue: S.O. 850(E), 848(E) and 849(E) of 23 February 2024 are held (R1-D018). The sentence was fixed text; the library was never searched. Affects RC-3 | Found while answering Fable's question on T03 to T05 | FIXED on the R1.1 branch (read from the notification's text, exceptions included, source of the date stated). RC-3 is frozen and unchanged |
+
+Sweep of the 5,027 documents recorded as judgment or order, for other misfiled documents (asked for by Fable, 2026-12-16). Test: no court, no parties and no date; or an unusual id; or a placeholder title; or an opening page that reads as a gazette, cause list or memorandum.
+
+| ID | Sev | Area | Finding | Status |
+| --- | --- | --- | --- | --- |
+| R1-D019 (extended) | S2 | Corpus metadata | Only `ca01-cda-army-pension-part-i` lacks court, parties and date together, and only it is a regulation filed as a judgment. It was not shown in any recorded answer run | OPEN |
+| R1-D021 | S3 | Corpus metadata | `aft-guw-1032` is a tribunal cause list, not a decision | OPEN |
+| R1-D022 | S3 | Corpus metadata | `xorder-armed-forces-tribunal-act-removal-of-difficulties-order-2008` is a statutory order of the Government. The type `order` is also used for court orders, so code that tests for "judgment or order" treats it as case law | OPEN |
+
+Limit: the opening-page test is a word pattern, not a reading of every document.

@@ -1,0 +1,15 @@
+{
+ "fingerprints": 246097,
+ "n": 12,
+ "pin_entry": {
+  "fingerprints": {
+   "manifest_sha256": "924702efe7a9c8aa702e4bcfb6c637fbd5db2aa8cc3a5b1e63d53943028cae15",
+   "artifact_sha256": "b4e30414cff1dfbbea83a4f19f6e43a538bab6f3c01ac4e7fbd03c7f681ed806",
+   "key_commitment": "8db5411a79513a4dde0dafc7b4634245c71db2991251c8f39dae7b4abe0009c8",
+   "source_inventory_sha256": "6a4a754753ebe5adb676d3eaa7dcb07c8b4b443dfe54bd4560227dd21661f651",
+   "coverage_entries": 246097,
+   "coverage_renditions": 8,
+   "attestation": "BUILT_BY_TOOL"
+  }
+ }
+}

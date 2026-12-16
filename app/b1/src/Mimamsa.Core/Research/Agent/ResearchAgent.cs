@@ -39,6 +39,16 @@ public sealed record AgentOptions
     public int HitsPerQuery { get; init; } = 8;
     public int MaxCandidates { get; init; } = 12;
     public int MaxEvidence { get; init; } = 6;
+    /// R1.1 experiment: at least this many judgments among the shown passages when the candidates hold them (0 = off).
+    public int ReserveJudgments { get; init; }
+    /// R1.1: the best-ranked candidate, when it is a provision of an Act, Rules or Regulations, is always shown: a small
+    /// model's "not relevant" may move it to second place but not remove it. Off by default.
+    public bool KeepLeadProvision { get; init; }
+    /// With KeepLeadProvision: true when the question names the leading provision by its printed heading. It is then shown first,
+    /// whatever the model chose.
+    public Func<string, bool>? NamesProvision { get; init; }
+    /// R1.1 experiment: false shows passages by search rank and leaves the model only the planning step.
+    public bool ModelSelects { get; init; } = true;
     public int MaxQuoteChars { get; init; } = 700;
     public int ModelPassageChars { get; init; } = 360;
     /// PD-AI-02: generated synthesis is shown only when this is true (owner decision pending; default OFF).
@@ -141,7 +151,15 @@ public sealed partial class ResearchAgent
 
         // 4. select evidence, including contrary material
         Progress?.Invoke("select", cand.Count);
-        var selected = Select(question, cand, ct, disclosures);
+        var chosen = Select(question, cand, ct, disclosures);
+        if (_o.KeepLeadProvision && WithLead(chosen, cand[0], _o.MaxEvidence, p => _doc(p.DocId)?.DocType is "act" or "rules" or "regulations", _o.NamesProvision?.Invoke(question) == true) is { } kept)
+        {
+            if (!chosen.Take(_o.MaxEvidence).Any(x => x.Item1.DocId == cand[0].DocId && x.Item1.PassageId == cand[0].PassageId))
+                disclosures.Add("The best-matching provision is shown although the local model did not choose it.");
+            chosen = kept;
+        }
+        var selected = WithJudgments(chosen, cand, _o.MaxEvidence, _o.ReserveJudgments,
+                                     p => _doc(p.DocId)?.DocType is "judgment" or "order");
         t["select"] = sw.ElapsedMilliseconds; sw.Restart();
         Progress?.Invoke("match", Math.Min(selected.Count, _o.MaxEvidence));
 
@@ -272,7 +290,7 @@ public sealed partial class ResearchAgent
     {
         var rankOrder = cand.Select(p => (p, EvidenceRole.RELEVANT)).ToList();
         _selectedBy = "search_rank";
-        if (_model is null) return rankOrder;
+        if (_model is null || !_o.ModelSelects) return rankOrder;
         _selectedBy = "search_rank_model_unusable";
         var sb = new StringBuilder("Question: ").Append(Neutralise(question)).Append("\n\n");
         for (int i = 0; i < cand.Count; i++)
@@ -295,6 +313,41 @@ public sealed partial class ResearchAgent
         { _selectedBy = "search_rank_model_timed_out"; disc.Add(BudgetNote("assess the passages") + " They are shown by search rank and may not all answer the question."); return rankOrder; }
         catch (Exception e) when (e is not OperationCanceledException)
         { disc.Add("Evidence was selected by search rank (model error)."); return rankOrder; }
+    }
+
+    /// `selected` with `lead` in second place when it is a provision and not among the first `max`, or in first place when
+    /// `first`; null when nothing changes.
+    public static List<(Passage, EvidenceRole)>? WithLead(List<(Passage P, EvidenceRole Role)> selected, Passage lead, int max, Func<Passage, bool> isProvision, bool first = false)
+    {
+        int at = selected.FindIndex(x => x.P.DocId == lead.DocId && x.P.PassageId == lead.PassageId);
+        if (!isProvision(lead) || (first ? at == 0 : at >= 0 && at < max)) return null;
+        var outp = selected.Where((_, i) => i != at).ToList();
+        outp.Insert(first ? 0 : Math.Min(1, outp.Count), (lead, EvidenceRole.RELEVANT));
+        if (outp.Count > max && outp.FindLastIndex(x => x.Role != EvidenceRole.CONTRARY) is > 1 and var i2) outp.RemoveAt(i2);   // a contrary passage keeps its place
+        return outp;
+    }
+
+    /// The first `max` selected passages with at least `n` judgments when the candidates hold that many: missing ones replace
+    /// the last passages that are neither judgments nor contrary. The first passage always stays. Nothing else is reordered.
+    public static List<(Passage, EvidenceRole)> WithJudgments(List<(Passage P, EvidenceRole Role)> selected, List<Passage> cand, int max, int n, Func<Passage, bool> isJudgment)
+    {
+        if (n <= 0) return selected;
+        var shown = selected.Take(max).ToList();
+        static string Key(Passage p) => p.DocId + "#" + p.PassageId;
+        var have = shown.Select(x => Key(x.P)).ToHashSet(StringComparer.Ordinal);
+        var extra = new Queue<Passage>(cand.Where(p => isJudgment(p) && !have.Contains(Key(p))));
+        int missing = n - shown.Count(x => isJudgment(x.P));
+        while (missing-- > 0 && extra.Count > 0)
+        {
+            if (shown.Count >= max)
+            {
+                int i = shown.FindLastIndex(x => x.Role != EvidenceRole.CONTRARY && !isJudgment(x.P));
+                if (i <= 0) break;
+                shown.RemoveAt(i);
+            }
+            shown.Add((extra.Dequeue(), EvidenceRole.RELEVANT));
+        }
+        return shown;
     }
 
     // ---------------------------------------------------------------- synthesis (PD-AI-02, default OFF)

@@ -22,7 +22,11 @@ using Mimamsa.Core.Generation;
 
 namespace Mimamsa.Core.Search;
 
-public sealed record ProvisionSpan(string Number, string Heading, bool Omitted, int Start, int End, int NotesStart, int StartPage);
+public sealed record ProvisionSpan(string Number, string Heading, bool Omitted, int Start, int End, int NotesStart, int StartPage)
+{
+    /// What must be said beside this text (held copy of unknown completeness, draft wording); null when nothing is known.
+    public string? Caution { get; init; }
+}
 
 /// V3A: what the splitter saw, so that a document it could not split (or split only in part) is reported, never
 /// silently treated as having no such provision. Candidates: numbered headings after the style filter. FirstNumber:
@@ -100,7 +104,7 @@ public static partial class ProvisionSegmenter
     sealed record Cand(int Pos, int Num, string Sfx, int? To, string Head, int HeadPos, bool Paragraph, bool NoDot);
 
     /// Kind letter for a statute document: s (Act), r (Rules), reg (Regulations); null when not split.
-    public static string? KindOf(DocumentRecord d) => d.DocType switch { "act" => "s", "rules" => "r", "regulations" => "reg", _ => null };
+    public static string? KindOf(DocumentRecord d) => ServiceRegulations.Is(d) ? ServiceRegulations.Kind : d.DocType switch { "act" => "s", "rules" => "r", "regulations" => "reg", _ => null };
 
     public static SegmentedDocument Segment(DocumentRecord d)
     {
@@ -113,6 +117,15 @@ public static partial class ProvisionSegmenter
             if (sb.Length == 0 || sb[^1] != '\n') sb.Append('\n');
         }
         var text = sb.ToString();
+        if (ServiceRegulations.Is(d))
+        {
+            var (paras, _) = ServiceRegulations.Split(text, at => numbers[Math.Max(0, offsets.FindLastIndex(o => o <= at))]);
+            return new SegmentedDocument(text, offsets, numbers, paras)
+            {
+                Diagnostics = new(paras.Count, paras.Count > 0 ? int.Parse(Regex.Match(paras[0].Number, @"^\d+").Value) : null, paras.Count, 0,
+                                  paras.Count > 0 ? paras[^1].Number : null, paras.Count > 0 ? null : "no_numbered_headings"),
+            };
+        }
         var cands = new List<Cand>();
         foreach (Match m in Candidate().Matches(text))
         {

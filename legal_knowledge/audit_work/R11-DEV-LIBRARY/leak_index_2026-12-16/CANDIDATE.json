@@ -1,0 +1,43 @@
+{
+ "revision": "89fe0f3d87ee905699a652b9703b5541405feb81",
+ "base_rows": 8488,
+ "added": [
+  [
+   "HELD_CORPUS_TEXT_REFRESHED",
+   "<PUBLIC_REFRESH_B>/text/act-inter-services-organisations-2023.txt",
+   "e0d5a3d43549d129fcb0f09a7d8349ffd603f955792d1aff980ba13a0dd24a8e"
+  ],
+  [
+   "HELD_CORPUS_TEXT_REFRESHED",
+   "<PUBLIC_REFRESH_B>/text/notification-iso-act-2023-commencement-sro-13e-2024.txt",
+   "ef4a198bc9bcd935e838e20a9c2d6c4371b9867a3cc93d03b992372a33341235"
+  ],
+  [
+   "HELD_CORPUS_TEXT_REFRESHED",
+   "<PUBLIC_REFRESH_B>/text/rules-entitlement-casualty-pension-disability-2023.txt",
+   "8298416a147b185b3bc8e17adffdbb4280e40515783e18c2ed4935bb8ee5c579"
+  ],
+  [
+   "HELD_CORPUS_TEXT_REFRESHED",
+   "<PUBLIC_REFRESH_B>/text/rules-entitlement-casualty-pensionary-awards-2008.txt",
+   "e6a5a3e1d0f9836a7c154ec9588d5a4aee8d8d0fb346fc4fbae1282a75ddaf20"
+  ],
+  [
+   "HELD_CORPUS_TEXT_REFRESHED",
+   "<PUBLIC_REFRESH_B>/text/rules-inter-services-organisations-2025.txt",
+   "b3f429b8d8cc69390a1a328448bc60baa60721a327afd600edac9125a9765380"
+  ],
+  [
+   "OWNER_EXCEPTION_REGULATIONS_ARMY_TEXT",
+   "<PUBLIC_REFRESH_B>/owner_exception_text/regulations-army-1987-vol-1.txt",
+   "f8d9c47a6842b8691fe79daf0cf6feaac41b052a8b80476e6fe4f200ae2cb13e"
+  ],
+  [
+   "OWNER_EXCEPTION_REGULATIONS_ARMY_TEXT",
+   "<PUBLIC_REFRESH_B>/owner_exception_text/regulations-army-1987-vol-2.txt",
+   "9add725b174164624d01b79ae4645c0d0fb42eb578fb246582b14fb2f5319cbb"
+  ]
+ ],
+ "total_rows": 8495,
+ "tsv_sha256": "d7c4b751fec6fc128f561059d7eef760acbb6aa2d2fc26237c46e8797a20fe03"
+}

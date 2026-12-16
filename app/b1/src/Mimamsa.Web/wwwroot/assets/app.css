@@ -643,3 +643,16 @@ dialog .actions { display: flex; justify-content: flex-end; gap: var(--space-4);
   .research.ctx-open.is-list { grid-template-columns: 48px minmax(0, 1fr) 0 0 0 320px; }
   .research.ctx-open .ctx { position: static; width: auto; box-shadow: none; }
 }
+.ask-law-status { margin: 4px 0 6px; padding-left: 8px; border-left: 3px solid currentColor; font-size: 0.9em; }
+/* R1.1 Manual reader */
+.manual-search { display: flex; gap: 8px; margin: 12px 0; } .manual-search input { flex: 1; min-width: 0; }
+.manual-grid { display: grid; grid-template-columns: minmax(240px, 340px) minmax(0, 1fr); gap: 24px; align-items: start; }
+.manual-toc { max-height: 72vh; overflow: auto; } .manual-toc summary { cursor: pointer; padding: 6px 0; }
+.manual-toc ul { list-style: none; margin: 0; padding: 0 0 8px 12px; } .manual-toc li { padding: 3px 0; } .manual-toc a[aria-current=page] { font-weight: 600; }
+.manual-text { max-width: 75ch; line-height: 1.6; } .manual-results li { margin-bottom: 14px; } .manual-steps { display: flex; gap: 16px; margin-top: 20px; }
+@media (max-width: 800px) { .manual-grid { grid-template-columns: 1fr; } .manual-toc { max-height: 40vh; } }
+/* R1.1: annotated provision view */
+.provision { max-width: 900px; } .prov-card { border-top: 1px solid var(--border-subtle); padding: 14px 0 6px; margin-top: 14px; } .prov-card h3 { margin: 0 0 8px; } .prov-card h4 { margin: 14px 0 4px; }
+.prov-status { padding: 10px 12px; border-left: 4px solid var(--border-control); } .prov-status.warn, .prov-flag { border-left: 4px solid var(--status-gated-fg); } .prov-flag { padding: 4px 10px; }
+.prov-list { list-style: none; margin: 0; padding: 0; } .prov-list li { padding: 5px 0; overflow-wrap: anywhere; } .prov-history { padding-left: 20px; } .prov-history li { margin-bottom: 12px; }
+.provision summary { cursor: pointer; padding: 8px 0; font-weight: 600; } .provision blockquote { margin: 4px 0 4px 12px; max-width: 75ch; }

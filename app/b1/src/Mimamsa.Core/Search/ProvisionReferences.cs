@@ -87,7 +87,7 @@ public static class ProvisionReferences
     }
 
     static string WantKind(string? word) => word switch { "Section" => "s", "Rule" => "r", _ => "reg" };
-    static string KindWord(string kind) => kind switch { "s" => "section", "r" => "rule", _ => "regulation" };
+    static string KindWord(string kind) => kind switch { "s" => "section", "r" => "rule", ServiceRegulations.Kind => "paragraph", _ => "regulation" };
 
     /// Resolve the explicit references of a query. `hidden` (document id -> hidden now) removes documents everywhere.
     public static ProvisionLookup Resolve(string raw, LegalIdentifierResolver resolver, ProvisionCatalog cat, Func<string, bool> hidden)
@@ -295,7 +295,8 @@ public static class ProvisionReferences
     {
         var id = r.Id;
         string want = WantKind(id.ProvisionWord);
-        bool KindOk(ProvisionUnit u) => u.Kind == want;
+        // service Regulations are split into paragraphs; "paragraph 348" and "regulation 348" both mean one
+        bool KindOk(ProvisionUnit u) => u.Kind == want || (want == "reg" && u.Kind == ServiceRegulations.Kind);
         bool Visible(ProvisionUnit u) => !hidden(u.DocId);
         var label = $"{id.ProvisionWord} {number}{id.Sub}";
         List<ProvisionUnit> Sorted(IEnumerable<ProvisionUnit> us) =>
@@ -363,7 +364,7 @@ public static class ProvisionReferences
             return Make(instState, title, scope.Aliases, "ambiguous", "several_copies",
                 $"{fit.Count} held copies of “{title}” each have a split {label}; they are listed, none is pinned.", Array.Empty<ProvisionUnit>(), fit);
         var splitKinds = split.SelectMany(d => cat.Units.Where(u => u.Doc == d).Select(u => u.Kind).Take(1)).Distinct().ToList();
-        if (matches.Count > 0 || (splitKinds.Count > 0 && !splitKinds.Contains(want)))
+        if (matches.Count > 0 || (splitKinds.Count > 0 && !splitKinds.Contains(want) && !(want == "reg" && splitKinds.Contains(ServiceRegulations.Kind))))
         {
             // "Did you mean": the same number in this instrument (other kind) and, for the requested kind, in held
             // instruments whose title shares a specific word with the one named ("Army Act" -> "Army Rules"). Offered,
