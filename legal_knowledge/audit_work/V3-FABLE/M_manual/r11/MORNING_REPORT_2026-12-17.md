@@ -2,7 +2,7 @@
 
 State as of the early hours of 17 December. The overnight round on the new library is graded and is in the first section below; the sections after it were written before that round.
 
-## Overnight round on the new library (graded blind, not yet unblinded)
+## Overnight round on the new library (graded blind, then unblinded)
 
 Library R16-mkr3c-89fe0f3d-20261216-df58eee5 as reported by engineering (5,145 documents; Regulations for the Army 1,087 paragraphs); not verified by me. Packet of 73 development questions, five lettered answers each, letters redrawn per question; 175 new question-passage pairs coded before the answers were opened. These grades cannot be set beside the table further down: the library and the code both changed.
 
@@ -20,12 +20,28 @@ Notices, judged apart from the passages:
 
 Would mislead a commander: the wrong headings above; an Army desertion question answered with five Navy regulation passages of six; a police arrest section on a question about arresting an officer. (An earlier remark about the 2015 Supreme Court decision on High Court jurisdiction is withdrawn: on screen it carries a label naming the 2023 decision.)
 
+Unblinded after my grades were final; I recomputed every figure from my own grades and the key, and they match engineering's.
+
+| Setting (50 ordinary questions) | Good / Mixed / Poor | Current-law passes (of 12) | Questions with a relevant judgment (of 73) | Wrong-service passages |
+| --- | --- | --- | --- | --- |
+| Manual search on, search order picks, 2 judgment places | 36 / 2 / 12 | 7 | 42 | 32 |
+| Manual search on, model picks, 2 judgment places | 33 / 2 / 15 | 8 | 42 | 32 |
+| Manual search on, model picks, no judgment places | 33 / 1 / 16 | 7 | 29 | 30 |
+| Manual search off, model picks, 2 judgment places | 23 / 7 / 20 | 6 | 40 | 56 |
+| Manual search off, model picks, no judgment places | 23 / 6 / 21 | 6 | 28 | 57 |
+
+- Searching the Manual helps: 11 ordinary questions better, 2 worse, and wrong-service passages nearly halve.
+- The on-device model's choice of passages does not beat plain search order: 4 questions worse, none better. The one current-law question it gains (abstract of evidence) is the only point in its favour. Four to none is a small sample.
+- Reserving two places for judgments costs nothing on the ordinary questions and shows a relevant judgment on 42 questions against 29.
+- No setting reaches 12 of 12. This round had no run of the old baseline, so there is no before-and-after figure on the new library.
+- Process note: engineering opened the key after my re-check file existed but before the checksum question was settled. The file was the same (the two checksums differ only by line endings, which I confirmed), and no grade changed.
+
 Provision view and Manual browser (read through the data the pages load, on a newer build than the packet):
 - Works: amendment history with the amending instrument and its date for Army Rules 22; omitted status for Army Act sections 75 and 127 and Army Rules 25; repealed-code status with the savings caution for the Penal Code; draft-amendment caution on Regulations paragraph 364; Manual pages link to the current provision and to the Regulations paragraphs they cite. Manual search finds the right section first for the two ordinary questions where the ranked passages now show nothing.
 - The Regulations paragraph on courts of inquiry is in the library, so the failure on that question is a search miss, not a corpus gap.
 - Defects: "Rule 5" of the 2008 entitlement rules opens an address list from the covering letter; the last section of the 2023 procedure code swallows the schedules; the page for the one penal section with an excepted sub-section does not say so; the Manual page for rule 22 does not show the 1993 substitution that the provision page records; a printed-blank Regulations paragraph returns "not found". Ten items sent to engineering.
 
-Not done: the written-answer run failed at question 28 (engineering's report), so no answer has yet been graded for legal correctness. Unblinding waits on one open point: the labels file I read has a different checksum from the one engineering announced.
+Not done: the written-answer run failed at question 28 (engineering's report), so no answer has yet been graded for legal correctness.
 
 ## Verified findings
 
