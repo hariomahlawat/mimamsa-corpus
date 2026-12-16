@@ -36,6 +36,7 @@ public static partial class Api
         MapWorkspace(app);  // C15 WP5/WP6: /api/commander/*, /api/studio/* (Api.Workspace.cs)
         MapStatutes(app);   // C14 S3: /api/statutes, /api/documents/{id}/relations, /api/library (Api.Statutes.cs)
         if (research is not null) MapResearch(app, research);   // V3 item 7: /api/research/* (Api.Research.cs); OFF by default
+        if (Manual is { } manual) MapManual(app, manual);      // R1.1: /api/manual/* (Api.Manual.cs); OFF by default
         // R1: user feedback (Api.Feedback.cs), always on
         MapFeedback(app, new FeedbackStore(app.Configuration["Mimamsa:Feedback:Path"] is { Length: > 0 } fp ? fp
             : Path.Combine(app.Configuration["Mimamsa:Site"] ?? AppContext.BaseDirectory, "feedback", "feedback.jsonl")));
@@ -395,6 +396,7 @@ public static partial class Api
     {
         var c = new Dictionary<string, object> { ["semantic_search"] = s.Search.ActiveSemantic is not null, ["generative_ai"] = false, ["legal_reasoning"] = false, ["notes"] = false };
         if (s.Research is not null) c["research_layer"] = true;
+        if (Manual is not null) c["manual_reader"] = true;
         if (AgentHost is { } ah) { c["research_agent"] = true; c["research_agent_synthesis"] = ah.SynthesisEnabled; }
         return c;
     }

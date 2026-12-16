@@ -47,6 +47,9 @@ public static partial class CurrentLaw
         return outp;
     }
 
+    /// Held ids of the replaced criminal codes a text names.
+    public static List<string> ReplacedCodesNamed(string text) => Codes.Where(c => c.Name.IsMatch(text)).Select(c => c.OldDoc).ToList();
+
     [GeneratedRegex(@"\b(Rules|Regulations)\s+for\s+the\s+(Army|Navy|Air\s+Force)\b(?:,?\s+(\d{4}))?", RegexOptions.IgnoreCase)] private static partial Regex ForTheService();
 
     /// "Regulations for the Army" style names, which put the service after the keyword.

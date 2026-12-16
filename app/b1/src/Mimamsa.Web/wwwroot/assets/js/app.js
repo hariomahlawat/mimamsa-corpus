@@ -8,6 +8,7 @@ import { graphPage, refreshGraph, graphShown } from "./graph.js";
 import { noteRecentSearch, invalidateLibrary } from "./home.js";
 import { commanderPage, studioPage, refreshWorkspace, workspaceShown, workspaceRefreshPending } from "./workspace.js";
 import { refreshRelations, liveRelationViews, relationsRefreshPending } from "./relations.js";
+import { manualPage } from "./manual.js";
 import { researchLayerPage, refreshResearchLayer, researchLayerShown } from "./researchlayer.js";
 const add = (el, ...k) => append(el, k);
 
@@ -92,6 +93,7 @@ function renderShell() {
       link("/c", "Commander", path === "/c" || path.startsWith("/c/")), link("/studio", "Studio", path.startsWith("/studio")));
     // V3 item 7: only when the server's research-layer switch is ON (the session then carries the capability)
     if (S.capabilities?.research_layer === true) add(ws, link("/research-layer", "Research layer", path.startsWith("/research-layer")));
+    if (S.capabilities?.manual_reader === true) add(ws, link("/manual", "Manual", path === "/manual"));
     if (S.role === "Admin") add(ws, link("/admin", "Administration", path.startsWith("/admin")));
   }
   const um = clear($("#usermenu"));
@@ -177,6 +179,7 @@ async function route() {
   if (p.startsWith("/admin")) return S.role === "Admin" ? adminPage(main, nav) : forbidden();
   if ((p === "/research-layer" || p.startsWith("/research-layer/")) && S.capabilities?.research_layer === true)
     return researchLayerPage(main, nav, p.length > 16 ? decodeURIComponent(p.slice(16)) : null);
+  if (p === "/manual" && S.capabilities?.manual_reader === true) return manualPage(main, nav, new URLSearchParams(location.search));
   if (p.startsWith("/assistant")) return gatePage(main, "assistant");
   if (p.startsWith("/g")) return graphPage(main, nav);   // C15 WP3/WP4: graph inspection list view (graph.js)
   if (p === "/c" || p.startsWith("/c/")) return commanderPage(main, nav, p.length > 3 ? decodeURIComponent(p.slice(3)) : null);

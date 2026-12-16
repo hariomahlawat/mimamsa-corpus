@@ -1,0 +1,93 @@
+// R1.1: the Manual of Military Law reader (owner decision, 16 December 2026: every signed-in user may read and search it).
+// Mapped only when Mimamsa:Manual:Reader:Enabled is "true".
+//   GET /api/manual/contents      chapters, sections and rules (headings only)
+//   GET /api/manual/unit?id=      one paragraph, or the Manual's page on one section or rule
+//   GET /api/manual/search?q=     ranked units with a short extract
+// Every response says the Manual is guidance, not law. Cited provisions link to the held Act or Rules the caller may see,
+// with their recorded status. Text and queries are never logged (requests are logged by route template only).
+using Mimamsa.Core.Manual;
+using Mimamsa.Core.Search;
+using Mimamsa.Core.Statutes;
+
+namespace Mimamsa.Web;
+
+public static partial class Api
+{
+    public const string ManualNotice = "The Manual explains military law; it is not a source of law and may describe provisions that have since changed. " +
+        "Check the current Act, Rules and judgments before relying on it.";
+    internal static ManualReader? Manual;
+
+    static void MapManual(WebApplication app, ManualReader reader)
+    {
+        app.MapGet("/api/manual/contents", async (HttpContext ctx, AppServices s) =>
+        {
+            if (await ManualDenied(ctx, s, reader) is { } no) return no;
+            return Json(new
+            {
+                notice = ManualNotice,
+                groups = reader.Units.GroupBy(u => (u.Kind, u.Group, u.GroupTitle)).Select(g => new
+                {
+                    kind = g.Key.Kind, group = g.Key.Group, title = g.Key.GroupTitle,
+                    units = g.Select(u => new { id = u.Id, number = u.Number, heading = u.Heading, status = ManualStatus(u) }),
+                }),
+            });
+        });
+
+        app.MapGet("/api/manual/unit", async (HttpContext ctx, AppServices s) =>
+        {
+            if (await ManualDenied(ctx, s, reader) is { } no) return no;
+            if (reader.Find(ctx.Request.Query["id"].ToString()) is not { } u) return Json(new { error = "not found" }, 404);
+            int i = reader.Units.ToList().IndexOf(u);
+            string? Near(int j) => j >= 0 && j < reader.Units.Count && reader.Units[j].Group == u.Group ? reader.Units[j].Id : null;
+            return Json(new
+            {
+                notice = ManualNotice, id = u.Id, kind = u.Kind, group = u.Group, title = u.GroupTitle, number = u.Number, heading = u.Heading,
+                text = u.Text, notes = u.Notes, status = ManualStatus(u), previous = Near(i - 1), next = Near(i + 1),
+                provisions = u.Refs.Select(k => ManualProvision(s, reader, k)).ToList(),
+                cited_by = u.Kind != ManualUnit.Provision ? null
+                    : reader.Units.Where(x => x.Kind == ManualUnit.Paragraph && x.Refs.Contains(u.Id)).Select(x => new { id = x.Id, label = $"{x.Group}, para {x.Number}", heading = x.Heading }).ToList(),
+                // a code the text names that held law records as repealed: said beside the text, from the printed repeal section
+                replaced_codes = CurrentLaw.ReplacedCodesNamed(u.Text + " " + u.Notes).Where(d => s.VisibleDocument(d) is not null)
+                    .Select(d => LawStatus.For(d, s.Generation.Relations, s.Generation.Documents) is { } l
+                        ? new { title = s.Generation.Documents[d].Title, text = l.Text } : null).Where(x => x is not null).ToList(),
+            });
+        });
+
+        app.MapGet("/api/manual/search", async (HttpContext ctx, AppServices s) =>
+        {
+            if (await ManualDenied(ctx, s, reader) is { } no) return no;
+            var q = ctx.Request.Query["q"].ToString().Trim();
+            if (q.Length is < 2 or > 300) return Json(new { error = "Enter 2 to 300 characters." }, 400);
+            return Json(new
+            {
+                notice = ManualNotice, query = q,
+                results = reader.Search(q).Select(h => new
+                { id = h.Unit.Id, kind = h.Unit.Kind, group = h.Unit.Group, title = h.Unit.GroupTitle, number = h.Unit.Number, heading = h.Unit.Heading, status = ManualStatus(h.Unit), snippet = h.Snippet }),
+            });
+        });
+    }
+
+    static async Task<IResult?> ManualDenied(HttpContext ctx, AppServices s, ManualReader reader)
+    {
+        var p = await User(ctx, s);
+        return p is null ? Json(new { error = "auth" }, 401) : reader.MayRead(p.Role) ? null : Json(new { error = "role" }, 403);
+    }
+
+    /// Only a status that warns: "in force" is not repeated from the Manual's records as if it were verified.
+    static string? ManualStatus(ManualUnit u) => u.StatuteStatus is "omitted" or "repealed" or "amended" ? u.StatuteStatus : null;
+
+    static object ManualProvision(AppServices s, ManualReader reader, string key)
+    {
+        var rule = key.StartsWith("r.", StringComparison.Ordinal);
+        var docId = rule ? "rules-army-rules-1954" : "act-army-1950"; var number = key[2..];
+        var pix = s.Search.Provisions ?? s.Search.AgentProvisions;
+        var held = s.VisibleDocument(docId) is null ? null : pix?.Units.FirstOrDefault(x => x.DocId == docId && x.Number.Equals(number, StringComparison.OrdinalIgnoreCase));
+        var page = reader.Find(key);
+        return new
+        {
+            key, label = (rule ? "Army Rules 1954, rule " : "Army Act 1950, section ") + number, heading = held?.Heading ?? page?.Heading,
+            status = held?.Omitted == true ? "omitted" : page is null ? null : ManualStatus(page),
+            manual = page?.Id, link = held is null ? null : $"/d/{Uri.EscapeDataString(docId)}?p={held.StartPage}",
+        };
+    }
+}

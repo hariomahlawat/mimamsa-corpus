@@ -108,15 +108,24 @@ var eligibility = new Eligibility(generation, state, register, vault);
 // refusal stops start-up (fail closed, no partial overlay) with a code-only message. The private MIML store location,
 // if configured, is only checked to lie outside every served or written folder; it is never opened or logged.
 ResearchSurface? research;
+var servedRoots = new[]
+{
+    builder.Environment.WebRootPath, builder.Environment.ContentRootPath, AppContext.BaseDirectory, site, textOptions.Dir,
+    conf["Mimamsa:Search:IndexDir"], conf["Mimamsa:Hybrid:CacheDir"], conf["Mimamsa:Trace:Path"] is { Length: > 0 } tp ? Path.GetDirectoryName(Path.GetFullPath(tp)) : null,
+};
 try
 {
-    research = ResearchSurface.FromConfiguration(k => conf[k], new[]
+    research = ResearchSurface.FromConfiguration(k => conf[k], servedRoots);
+    // R1.1 Manual reader (owner decision 16 December 2026; OFF unless Mimamsa:Manual:Reader:Enabled=true): the folder must
+    // lie outside every served or written folder and any Git tree; hashes and the access decision are checked at start-up
+    if (Mimamsa.Core.Manual.ManualReader.SwitchOn(k => conf[k]))
     {
-        builder.Environment.WebRootPath, builder.Environment.ContentRootPath, AppContext.BaseDirectory, site, textOptions.Dir,
-        conf["Mimamsa:Search:IndexDir"], conf["Mimamsa:Hybrid:CacheDir"], conf["Mimamsa:Trace:Path"] is { Length: > 0 } tp ? Path.GetDirectoryName(Path.GetFullPath(tp)) : null,
-    });
+        ResearchSurface.CheckPrivateStorePlacement(conf[Mimamsa.Core.Manual.ManualReader.StoreKey], servedRoots);
+        Api.Manual = Mimamsa.Core.Manual.ManualReader.Load(conf[Mimamsa.Core.Manual.ManualReader.StoreKey], conf[Mimamsa.Core.Manual.ManualReader.ManifestKey]);
+    }
 }
 catch (ResearchSurfaceRefused e) { Console.Error.WriteLine(e.Message); return 4; }
+catch (Mimamsa.Core.Manual.ManualRefused e) { Console.Error.WriteLine(e.Message); return 4; }
 var phase = System.Diagnostics.Stopwatch.StartNew();
 // C15 WP1 (ADR-0007): Mimamsa:Search:Engine = memory (B1 in-process index) | disk (persistent SQLite index under
 // Mimamsa:Search:IndexDir, default <site>/search-index: built, verified and published atomically on first start of a
