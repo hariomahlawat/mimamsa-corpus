@@ -29,8 +29,8 @@ public static partial class Api
             int at = pix is null || !Seen(doc) ? -1 : pix.Units.ToList().FindIndex(x => x.DocId == doc && x.Number.Equals(number, StringComparison.OrdinalIgnoreCase));
             if (at < 0) return Json(new { state = "unavailable", notice = NotAvailable }, 404);
             var g = s.Generation; var u = pix!.Units[at]; var d = g.Documents[doc];
-            var history = ProvisionDossier.History(g, u);
-            var status = ProvisionDossier.Status(u.Omitted, history, LawStatus.For(doc, g.Relations, g.Documents), u.Caution);
+            var history = ProvisionDossier.History(g, u, Seen);
+            var status = ProvisionDossier.Status(u.Omitted, history, LawStatus.For(doc, g.Relations, g.Documents, Seen), u.Caution);
             var text = ProvisionDossier.Paragraphs(d, u);
             object Near(int i) => i >= 0 && i < pix.Units.Count && pix.Units[i].DocId == doc ? ProvisionLink(pix.Units[i]) : null!;
             object Page(string id, int? page) => new { doc_id = id, page, title = g.Documents[id].Title };

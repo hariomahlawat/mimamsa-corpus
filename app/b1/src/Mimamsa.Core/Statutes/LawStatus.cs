@@ -12,12 +12,17 @@ public sealed record LawStatusLabel(string Code, string Label, string Text, Rela
 
 public static class LawStatus
 {
-    public static LawStatusLabel? For(string docId, StatuteRelations rel, IReadOnlyDictionary<string, DocumentRecord> docs)
+    /// `seen`: whether the caller may see a document (null: every document). A document the caller may not see is never named,
+    /// quoted or dated: the warning stays, in general words, so a repealed code never looks current because of a withdrawal.
+    public static LawStatusLabel? For(string docId, StatuteRelations rel, IReadOnlyDictionary<string, DocumentRecord> docs, Func<string, bool>? seen = null)
     {
+        bool Ok(RelationEvidence? e) => e is null || seen is null || seen(e.DocId);
         if (rel.FamilyOfDoc.TryGetValue(docId, out var fam) && rel.Notices.TryGetValue(fam, out var ns)
             && ns.FirstOrDefault(n => n.Kind == "repealed_by") is { } rep)
         {
-            var sav = ns.FirstOrDefault(n => n.Kind == "savings_transitional");
+            if (!Ok(rep.Evidence))
+                return new LawStatusLabel("repealed", "Repealed code", "This code is recorded here as repealed. It can still matter for events before the repeal took effect: check the date of the act and the current law.", null, null);
+            var sav = ns.FirstOrDefault(n => n.Kind == "savings_transitional" && Ok(n.Evidence));
             return new LawStatusLabel("repealed", "Repealed code", rep.Title + ". " + (sav is null
                 ? "It can still matter for events before the repeal took effect: check the date of the act."
                 : "It can still apply to earlier acts and pending proceedings under the savings provisions: check the date of the act."),
@@ -37,11 +42,12 @@ public static class LawStatus
     /// `provisions`: the numbers of the provisions the passage belongs to, when known.
     public static LawStatusLabel? ForPassage(string docId, string text, StatuteRelations rel, IReadOnlyDictionary<string, DocumentRecord> docs,
                                              IReadOnlyDictionary<string, LaterDecision> later, Func<string, IEnumerable<OmittedMention>> omitted,
-                                             IReadOnlyCollection<string>? provisions = null)
+                                             IReadOnlyCollection<string>? provisions = null, Func<string, bool>? seen = null)
     {
+        bool Seen(string id) => seen is null || seen(id);
         // the notification is read for the code itself and for the code it replaced; the source of the date is always stated
-        StatuteNotice? Commencement(string family) => rel.Notices.TryGetValue(family, out var l0) ? l0.FirstOrDefault(n => n.Kind == "commencement_notification") : null;
-        if (For(docId, rel, docs) is { } own)
+        StatuteNotice? Commencement(string family) => rel.Notices.TryGetValue(family, out var l0) ? l0.FirstOrDefault(n => n.Kind == "commencement_notification" && (n.Evidence is null || Seen(n.Evidence.DocId))) : null;
+        if (For(docId, rel, docs, seen) is { } own)
             return own is { Code: "repealed", Repeal: { } by } && rel.FamilyOfDoc.TryGetValue(by.DocId, out var nf) && Commencement(nf) is { } cn
                 ? own with { Text = own.Text + " " + cn.Text + " " + DateSource } : own;
         if (rel.FamilyOfDoc.TryGetValue(docId, out var fam) && Commencement(fam) is { } own2)
@@ -58,6 +64,8 @@ public static class LawStatus
         }
         if (docs.TryGetValue(docId, out var rec) && rec.DocType is not ("judgment" or "order") && rec.CorpusStatus == "unknown" && rec.CorpusStatusNote is { Length: > 0 } note)
             return new LawStatusLabel("status_unsettled", "Status not settled", note, null, null);
+        if (later.TryGetValue(docId, out var hid) && !Seen(hid.LaterDocId))
+            return new LawStatusLabel("later_decision", "Later decision to check", "A later decision is recorded as departing from this one. It cannot be shown here: check the current position before relying on this passage.", null, null);
         if (later.TryGetValue(docId, out var l))
             return new LawStatusLabel("later_decision", "Later decision to read", $"A later Supreme Court decision held here, {l.LaterTitle}" +
                 (l.LaterDate is { Length: >= 4 } ld ? $" ({ld[..4]})" : "") + $", is printed as recording this one: “{l.Printed}”. Read it before relying on this passage.",
@@ -65,13 +73,13 @@ public static class LawStatus
         var type = docs.TryGetValue(docId, out var d) ? d.DocType : null;
         // only Army instruments: the same words in another force's rules are about that force's own provision
         if (docId is OmittedSubjects.Act or OmittedSubjects.Rules || type == "regulations" && (docs[docId].Title ?? "").Contains("for the Army", StringComparison.OrdinalIgnoreCase))
-            if (omitted(text).FirstOrDefault() is { } m)
+            if (omitted(text).FirstOrDefault(x => Seen(x.Provision.DocId)) is { } m)
                 return new LawStatusLabel("mentions_omitted", $"Mentions “{m.Subject}”", m.Text, new RelationEvidence(m.Provision.DocId, m.Provision.Page, m.Provision.Heading), null);
         // the successor codes name the code they repeal; that is not a use of it
         if (docId is not ("act-bns-2023" or "act-bnss-2023" or "act-bsa-2023"))
             foreach (var code in Search.CurrentLaw.ReplacedCodesNamed(text))
-                if (For(code, rel, docs) is { Code: "repealed" } r)
-                    return new LawStatusLabel("names_replaced_code", "Names a replaced code", $"This passage refers to {docs[code].Title}. " + r.Text, r.Repeal, r.Savings);
+                if (For(code, rel, docs, seen) is { Code: "repealed" } r)
+                    return new LawStatusLabel("names_replaced_code", "Names a replaced code", (Seen(code) ? $"This passage refers to {docs[code].Title}. " : "This passage refers to a code that has been replaced. ") + r.Text, r.Repeal, r.Savings);
         return null;
     }
 

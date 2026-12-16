@@ -57,7 +57,7 @@ public static partial class Api
                 removed = ManualRemoved(s, u),
                 // a code the text names that held law records as repealed: said beside the text, from the printed repeal section
                 replaced_codes = CurrentLaw.ReplacedCodesNamed(u.Text + " " + u.Notes).Where(d => s.VisibleDocument(d) is not null)
-                    .Select(d => LawStatus.For(d, s.Generation.Relations, s.Generation.Documents) is { } l
+                    .Select(d => LawStatus.For(d, s.Generation.Relations, s.Generation.Documents, x => s.VisibleDocument(x) is not null) is { } l
                         ? new { title = s.Generation.Documents[d].Title, text = l.Text } : null).Where(x => x is not null).ToList(),
             });
         });

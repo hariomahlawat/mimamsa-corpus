@@ -23,13 +23,33 @@ public static partial class ProvisionDossier
 {
     static readonly string[] Changing = ["amendment_words", "substitution", "insertion", "omission", "repeal", "repeal_with_savings"];
 
-    public static List<ProvisionChange> History(GenerationStore g, ProvisionUnit u) => History(g.ProvisionVersions, GraphIds.InstrumentCode(u.DocId), u.Kind, u.Number);
+    /// Shown in place of an instrument the caller may not see.
+    public const string Withheld = "an instrument that cannot be shown here";
 
-    public static List<ProvisionChange> History(IEnumerable<ProvisionVersion> versions, string code, string kind, string number) =>
+    /// The history as one caller may see it. A change made by an instrument the caller may not see keeps its place and kind,
+    /// without the instrument's name, date, words or savings.
+    public static List<ProvisionChange> History(GenerationStore g, ProvisionUnit u, Func<string, bool> seen)
+    {
+        var hidden = g.Documents.Values.Where(d => d.DocType is not ("judgment" or "order") && !seen(d.DocId)).ToList();
+        return History(g.ProvisionVersions, GraphIds.InstrumentCode(u.DocId), u.Kind, u.Number, v => NamesHidden(v, hidden, seen));
+    }
+
+    /// True when the record comes from, or names, an instrument in `hidden`: by its own evidence, else by title or number.
+    public static bool NamesHidden(ProvisionVersion v, IReadOnlyList<DocumentRecord> hidden, Func<string, bool> seen)
+    {
+        if (v.Evidence.Any(e => e.DocId is not null && e.Role != "government_compilation" && !seen(e.DocId))) return true;
+        if (hidden.Count == 0) return false;
+        static string N(string? s) => " " + Regex.Replace((s ?? "").ToLowerInvariant(), "[^a-z0-9]+", " ").Trim() + " ";
+        var said = N(v.Raw["created_by"]?["instrument"]?.ToString() + " " + v.ChangeSummary + " " + v.Raw["savings_transitional"]?.ToJsonString());
+        return hidden.Any(d => N(d.Title) is { Length: > 14 } t && said.Contains(t.StartsWith(" the ") ? t[4..] : t)
+                            || Regex.IsMatch(d.Number ?? "", @"^\s*\d+\s+of\s+\d{4}\s*$") && said.Contains(N(d.Number)));
+    }
+
+    public static List<ProvisionChange> History(IEnumerable<ProvisionVersion> versions, string code, string kind, string number, Func<ProvisionVersion, bool>? withheld = null) =>
         versions.Where(v => GraphIds.CodeFromA4Family(v.Family) == code && v.Provision.Trim().Equals($"{kind}.{number}", StringComparison.OrdinalIgnoreCase))
-                .Select((v, i) => (v, i)).OrderBy(x => x.v.VersionId, StringComparer.Ordinal).ThenBy(x => x.i).Select(x => Change(x.v)).ToList();
+                .Select((v, i) => (v, i)).OrderBy(x => x.v.VersionId, StringComparer.Ordinal).ThenBy(x => x.i).Select(x => Change(x.v, withheld?.Invoke(x.v) == true)).ToList();
 
-    static ProvisionChange Change(ProvisionVersion v)
+    static ProvisionChange Change(ProvisionVersion v, bool withheld)
     {
         var c = v.Raw["created_by"]; string? Str(JsonNode? n) => n is JsonValue x && x.TryGetValue<string>(out var s) && s.Length > 0 ? s : null;
         var what = v.VersionKind switch
@@ -38,6 +58,7 @@ public static partial class ProvisionDossier
             "insertion" => "Inserted", "omission" => "Omitted", "repeal" => "Repealed", "repeal_with_savings" => "Repealed, with savings",
             "commencement" => "Brought into force", _ => "Recorded edition",
         };
+        if (withheld) return new(v.VersionKind, what, Withheld, null, "The date it took effect cannot be shown here.", false, true, [], [], false);
         // the record's own wording, without its notes to checkers ("wording as printed in ..., not reproduced here")
         var detail = Changing.Contains(v.VersionKind) ? Regex.Replace(v.ChangeSummary ?? "", @"\s+-\s+wording as printed.*$|:\s*not seen\s*$", "", RegexOptions.Singleline).Trim() : "";
         var retro = Str(v.Raw["retrospective_deemed_effect_from"]);

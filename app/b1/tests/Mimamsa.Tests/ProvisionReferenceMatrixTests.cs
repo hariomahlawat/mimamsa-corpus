@@ -646,6 +646,25 @@ public class PassageNamingTests
         Assert.Empty(Mimamsa.Core.Statutes.CodeChange.For(q, new[] { shown }, rel, _ => null));
     }
 
+    [Fact] public void AStatusLabelNeverNamesADocumentTheCallerMayNotSee()
+    {
+        var by = new Mimamsa.Core.Statutes.RelationEvidence("newcode", 2, "q"); var note = new Mimamsa.Core.Statutes.RelationEvidence("notif", 1, "q");
+        var rel = new Mimamsa.Core.Statutes.StatuteRelations { Instruments = [], FamilyOfDoc = new Dictionary<string, string> { ["old"] = "f1", ["newcode"] = "f2" }, Edges = [],
+            Notices = new Dictionary<string, List<Mimamsa.Core.Statutes.StatuteNotice>> { ["f1"] = [new("repealed_by", "Repealed by the Secret Code", "x", by, "b")],
+                ["f2"] = [new("commencement_notification", "t", "Secret notification appoints a day.", note, "b")] }, CommanderTasks = [], TableStatus = new Dictionary<string, string>() };
+        var later = new Dictionary<string, Mimamsa.Core.Statutes.LaterDecision> { ["sc-1"] = new("sc-2", "Secret v State", "2020-01-01", 3, "overruled", "Secret quote") };
+        Mimamsa.Core.Statutes.LawStatusLabel? L(string id, params string[] hidden) =>
+            Mimamsa.Core.Statutes.LawStatus.ForPassage(id, "text", rel, new Dictionary<string, DocumentRecord>(), later, _ => [], null, x => !hidden.Contains(x));
+        Assert.Contains("Secret Code", L("old")!.Text); Assert.Contains("Secret notification", L("old")!.Text); Assert.Contains("Secret v State", L("sc-1")!.Text);
+        foreach (var (l, code) in new[] { (L("old", "newcode"), "repealed"), (L("sc-1", "sc-2"), "later_decision") })
+        {
+            Assert.Equal(code, l!.Code);                                        // the warning stays
+            Assert.DoesNotContain("Secret", l.Label + l.Text); Assert.Null(l.Repeal); Assert.DoesNotContain("2020", l.Text);
+        }
+        Assert.DoesNotContain("Secret notification", L("old", "notif")!.Text);
+        Assert.Null(L("newcode", "notif"));
+    }
+
     [Theory]
     [InlineData("bns", "106. Causing death by negligence.", "106", "commencement_excepted")]
     [InlineData("bns", "Whoever causes death by driving", "106", "commencement_excepted")]        // a later passage of the section

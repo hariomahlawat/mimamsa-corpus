@@ -16,6 +16,27 @@ public class ProvisionDossierTests
             (JsonObject)JsonNode.Parse($$"""{"created_by":{"instrument":"{{instrument}}","instrument_date":"1992-09-06"},"retrospective_deemed_effect_from":{{(retro is null ? "null" : $"\"{retro}\"")}},"savings_transitional":[],"conflicts":[]}""")!);
     static ResolvedEvidence Ev(string role, string? doc) => new(role, "x", doc, doc is null ? null : 2, null, doc is null ? "COPY_NOT_HELD_IN_THIS_INSTALLATION" : "RESOLVED_TO_VERIFIED_COPY");
 
+    [Theory]
+    [InlineData("amending_instrument", "hid", "Act 37 of 1992", true)]        // the record's own evidence is hidden
+    [InlineData("amending_instrument", null, "Synthetic Amending Act, 1992", true)]   // only the name matches a hidden document
+    [InlineData("amending_instrument", null, "Act No. 37 of 1992", true)]     // or its number
+    [InlineData("government_compilation", "hid", "Another Act 2001", false)]  // a hidden compilation is not the amending instrument
+    [InlineData("amending_instrument", "open", "Another Act 2001", false)]
+    public void AHiddenAmendingInstrumentIsNotNamedAnywhere(string role, string? doc, string instrument, bool redacted)
+    {
+        var hidden = new DocumentRecord { DocId = "hid", DocType = "act", Title = "The Synthetic Amending Act", Number = "37 of 1992", CopySha = new string('0', 64),
+            Provenance = new(), StatusAxes = new(), Restriction = new(), FieldOrigin = new() };
+        var v = V("AA1950/s.75/v02", "s.75", "omission", "STATED_IN_INSTRUMENT", "1992-09-06", summary: "s.2: omitted by words", instrument: instrument, ev: Ev(role, doc));
+        bool Seen(string id) => id != "hid";
+        var h = ProvisionDossier.History([v], "AA-1950", "s", "75", x => ProvisionDossier.NamesHidden(x, [hidden], Seen));
+        var said = System.Text.Json.JsonSerializer.Serialize(new { h = h.Select(x => new { x.Change, x.Instrument, x.InstrumentDate, x.When, x.Savings }), st = ProvisionDossier.Status(true, h, null) });
+        Assert.Equal(!redacted, said.Contains(instrument));
+        Assert.Equal(!redacted, said.Contains("1992-09-06"));
+        Assert.Equal(!redacted, said.Contains("omitted by words"));
+        Assert.Equal("omission", Assert.Single(h).Kind);                      // the change itself stays visible
+        Assert.Contains("Omitted", said);
+    }
+
     [Fact] public void HistoryIsTheProvisionsOwnInOrderAndPlainlyWorded()
     {
         var h = ProvisionDossier.History([V("AA1950/s.75/v02", "s.75", "omission", "NOT_STATED_PENDING_ADVICE", summary: "s.2: omitted", ev: Ev("amending_instrument", "act-x")),

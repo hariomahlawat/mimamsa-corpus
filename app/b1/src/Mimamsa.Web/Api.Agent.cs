@@ -18,6 +18,8 @@ public sealed class ResearchAgentHost : IDisposable
     /// Statute lane for the agent's retrieval (provision index used by the agent only; default on when the agent is on).
     public const string ProvisionLaneKey = "Mimamsa:Research:Agent:ProvisionLane";
 
+    /// R1.1 notices beside an answer and law-status labels on its passages.
+    public const string NoticesKey = "Mimamsa:Research:Agent:Notices";
     /// R1.1 candidate retrieval for the assistant, switched on as one tested set (default off until the design is frozen):
     /// statute lane first, plain-English words, provision named by heading, leading provision kept, two judgment places, and the
     /// Manual of Military Law at half weight when the Manual reader is on.
@@ -29,6 +31,8 @@ public sealed class ResearchAgentHost : IDisposable
         ? new AgentOptions { SynthesisEnabled = synthesis, ReserveJudgments = ImprovedJudgments, KeepLeadProvision = true, NamesProvision = namesProvision }
         : new AgentOptions { SynthesisEnabled = synthesis };
 
+    /// R1.1 notices beside an answer and law-status labels on its passages. Off by default until the design is accepted.
+    public bool NoticesEnabled { get; }
     public bool SynthesisEnabled { get; }
     public string? ModelPath { get; }
     public string ModelState { get; private set; } = "none";
@@ -40,6 +44,7 @@ public sealed class ResearchAgentHost : IDisposable
     public ResearchAgentHost(Func<string, string?> conf, Func<string, ILocalModel>? modelFactory)
     {
         SynthesisEnabled = string.Equals(conf(SynthesisKey)?.Trim(), "true", StringComparison.OrdinalIgnoreCase);
+        NoticesEnabled = string.Equals(conf(NoticesKey)?.Trim(), "true", StringComparison.OrdinalIgnoreCase);
         ModelPath = conf(ModelPathKey) is { Length: > 0 } mp ? mp : null;
         _factory = modelFactory;
         _model = new(() =>
@@ -198,20 +203,20 @@ public static partial class Api
                     text = e.Text, role = e.Role.ToString().ToLowerInvariant(), kind = e.Kind.ToString().ToLowerInvariant(), doc_type = e.DocType, issue_date = e.IssueDate,
                     link = $"/d/{Uri.EscapeDataString(e.DocId)}?p={e.Page}&copy={e.CopySha256[..12]}",
                     text_quality_flagged = flags.TryGetValue(e.Ref, out var f) && f.q, starts_mid_sentence = f.sm, ends_mid_sentence = f.em,
-                    law_status = LawStatusJson(s, e.DocId, e.Text, e.Page, e.Start, e.End),
+                    law_status = !host.NoticesEnabled ? null : LawStatusJson(s, e.DocId, e.Text, e.Page, e.Start, e.End),
                 }),
                 pack = ans.PackReference is null ? null : new { reference = ans.PackReference, sha256 = ans.PackSha256, policy = verifier.PolicyVersion },
                 counts = new { candidates = ans.CandidatesConsidered, proposed = ans.QuotationsProposed, rejected = ans.QuotationsRejected },
                 disclosures, timings_ms = ans.TimingsMs,
                 not_held = s.Search.NotHeldInstruments(ans.Question),
-                editions = Mimamsa.Core.Statutes.Editions.For(ans.Question, evidence.Select(e => e.DocId), s.Generation.Documents.Values.Where(d => s.VisibleDocument(d.DocId) is not null)),
-                editions_note = Mimamsa.Core.Statutes.EditionSet.Text,
-                code_change = Mimamsa.Core.Statutes.CodeChange.For(ans.Question, evidence.Select(e => e.DocId), s.Generation.Relations, s.VisibleDocument, d => s.Search.ClosestIn(d, ans.Question)),
-                weak_match = s.Search.WeakArmyMatch(ans.Question, evidence.Select(e => (e.DocId, e.Text))) ? Mimamsa.Core.Search.SearchService.WeakMatchText : null,
-                code_change_note = Mimamsa.Core.Statutes.CodeChange.Text,
-                unread_pages = Mimamsa.Core.Statutes.Editions.Unread(evidence.Select(e => e.DocId).Distinct().Select(s.VisibleDocument).OfType<Mimamsa.Core.Generation.DocumentRecord>()),
-                named_elsewhere = s.Search.NamesOutsideStatutes(ans.Question),
-                manual_compare = ManualCompare(s.Search, s.VisibleDocument, Manual, ans.Question),
+                editions = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.Editions.For(ans.Question, evidence.Select(e => e.DocId), s.Generation.Documents.Values.Where(d => s.VisibleDocument(d.DocId) is not null)),
+                editions_note = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.EditionSet.Text,
+                code_change = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.CodeChange.For(ans.Question, evidence.Select(e => e.DocId), s.Generation.Relations, s.VisibleDocument, d => s.Search.ClosestIn(d, ans.Question)),
+                weak_match = host.NoticesEnabled && s.Search.WeakArmyMatch(ans.Question, evidence.Select(e => (e.DocId, e.Text))) ? Mimamsa.Core.Search.SearchService.WeakMatchText : null,
+                code_change_note = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.CodeChange.Text,
+                unread_pages = !host.NoticesEnabled ? null : Mimamsa.Core.Statutes.Editions.Unread(evidence.Select(e => e.DocId).Distinct().Select(s.VisibleDocument).OfType<Mimamsa.Core.Generation.DocumentRecord>()),
+                named_elsewhere = !host.NoticesEnabled ? null : s.Search.NamesOutsideStatutes(ans.Question),
+                manual_compare = !host.NoticesEnabled ? null : ManualCompare(s.Search, s.VisibleDocument, Manual, ans.Question),
             });
             } finally { if (progKey is not null) AskProgress.TryRemove(progKey, out _); }
         });
@@ -221,7 +226,7 @@ public static partial class Api
     /// may see that document; the label itself stays, so a repealed code never looks current because a document was withdrawn.
     static object? LawStatusJson(AppServices s, string docId, string text, int page, int start, int end)
     {
-        if (Mimamsa.Core.Statutes.LawStatus.ForPassage(docId, text, s.Generation.Relations, s.Generation.Documents, s.Generation.LaterDecisions, t => s.Search.OmittedIn(t), s.Search.ProvisionsAt(docId, page, start, end)) is not { } l) return null;
+        if (Mimamsa.Core.Statutes.LawStatus.ForPassage(docId, text, s.Generation.Relations, s.Generation.Documents, s.Generation.LaterDecisions, t => s.Search.OmittedIn(t), s.Search.ProvisionsAt(docId, page, start, end), x => s.VisibleDocument(x) is not null) is not { } l) return null;
         object? Ev(Mimamsa.Core.Statutes.RelationEvidence? e) => e is null || s.VisibleDocument(e.DocId) is null ? null : new { doc_id = e.DocId, page = e.Page };
         return new { code = l.Code, label = l.Label, text = l.Text, repeal = Ev(l.Repeal), savings = Ev(l.Savings) };
     }
