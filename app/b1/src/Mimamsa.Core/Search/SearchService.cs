@@ -247,7 +247,10 @@ public sealed partial class SearchService
                     var units = phrases.Count == 0 ? [] : pix.Units.Where(u => !_docHidden(u.DocId)).ToList();
                     var said = !codeMentioned ? PlainHeadings(units, phrases, hits).Concat(PlainHeadings(units, phrases, hits, TribunalAct).Take(1)).ToList()
                         : CurrentLaw.CodePairNamed(cueText).SelectMany(code => PlainHeadings(units, phrases, hits, code).Take(1)).ToList();
-                    if (codeMentioned && said.Count > 0) said.AddRange(PlainHeadings(units, phrases, hits).Take(1));
+                    if (codeMentioned && said.Count == 0)
+                        said = CurrentLaw.CodePairNamed(cueText).Select(code => ClosestUnit(code, cueText)).OfType<ProvisionUnit>()
+                                         .Select(u => new ProvisionHit(u, "heading", 0, new[] { "The question names this provision's heading" })).ToList();
+                    else if (codeMentioned) said.AddRange(PlainHeadings(units, phrases, hits).Take(1));
                     hits = said.Concat(hits.Where(h => said.All(x => x.Unit.Id != h.Unit.Id))).ToList();
                 }
                 // the instrument the question names comes before the Army Act and Rules: "Regulations for the Army ... court of inquiry"
@@ -333,13 +336,12 @@ public sealed partial class SearchService
 
     /// The provision of one code whose whole heading is in the question's words (fullest heading first); null when none is.
     /// One shared word is not enough: it named "Theft after preparation made for causing death" for a plain theft.
-    public Statutes.NamedProvision? ClosestIn(string docId, string question)
-    {
-        if ((Provisions ?? AgentProvisions) is not { } pix) return null;
-        return pix.Units.Where(u => u.DocId == docId && !_docHidden(docId) && NamesSubject(u, question))
-                  .OrderByDescending(u => Stems(u.Heading).Count).ThenBy(u => u.FirstPassage).FirstOrDefault() is { } u
-            ? new Statutes.NamedProvision(u.Number, u.Heading, u.StartPage) : null;
-    }
+    public Statutes.NamedProvision? ClosestIn(string docId, string question) =>
+        ClosestUnit(docId, question) is { } u ? new Statutes.NamedProvision(u.Number, u.Heading, u.StartPage) : null;
+
+    ProvisionUnit? ClosestUnit(string docId, string question) => (Provisions ?? AgentProvisions)?.Units
+        .Where(u => u.DocId == docId && !_docHidden(docId) && NamesSubject(u, question))
+        .OrderByDescending(u => Stems(u.Heading).Count).ThenBy(u => u.FirstPassage).FirstOrDefault();
 
     /// Subject words of a question about the codes: code names and procedural words left out.
     public static HashSet<string> SubjectStems(string question) { var w = Stems(question); w.ExceptWith(CodeWords); return w; }
