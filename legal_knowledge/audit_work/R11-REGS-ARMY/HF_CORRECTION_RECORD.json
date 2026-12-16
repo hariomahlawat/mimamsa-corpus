@@ -1,0 +1,31 @@
+{
+  "record_kind": "hf_write_record",
+  "repo": "hariomahlawat/mimamsa-corpus",
+  "repo_type": "dataset",
+  "branch": "stream-a-mkr2",
+  "batch_id": "r11_2026-12-16r1",
+  "parent_revision": "481e952a6d1e2a8e47a25a388b50b5f6e4c79b76",
+  "commit": "a55fe511cbcb01cb274ce6b6eff222826d262a9d",
+  "files": 106,
+  "added": 3,
+  "replaced": 103,
+  "manifest_sha256": "87b0cb7dac19b95ab9e4f340eae0a0f7f6e16140f6d35249f707d7784e133ed0",
+  "at": "2026-12-16T14:16:08+00:00",
+  "verification": {
+    "at": "2026-12-16T14:20:32+00:00",
+    "revision": "a55fe511cbcb01cb274ce6b6eff222826d262a9d",
+    "method": "fresh download of both batches at the pinned commit compared with the manifests held in git; full tree compared with the parent",
+    "files": 1097,
+    "mismatched_or_missing": 0,
+    "originals": {
+      "data/raw/manual_upload/0000/49b207c08f26e88373fe4f8e9b54de939381977c806179bcc0c0caeee4318c89.pdf": "49b207c08f26e88373fe4f8e9b54de939381977c806179bcc0c0caeee4318c89",
+      "data/raw/manual_upload/0000/78e58832ce6be898a37b57346500b0da2f750b6e5d8a3d73980cc44ea3a81b81.pdf": "78e58832ce6be898a37b57346500b0da2f750b6e5d8a3d73980cc44ea3a81b81"
+    },
+    "parent_paths": 56430,
+    "replaced_equals_manifest": true,
+    "added_equals_manifest": true,
+    "main_unchanged": true,
+    "private": true,
+    "all_ok": true
+  }
+}
