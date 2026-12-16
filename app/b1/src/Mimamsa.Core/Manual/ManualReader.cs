@@ -145,6 +145,17 @@ public sealed partial class ManualReader
         return hits.OrderByDescending(h => h.Score).ThenBy(h => h.Unit.Id, StringComparer.Ordinal).Take(take).ToList();
     }
 
+    /// Army Act sections and Army Rules a note names in its own short form ("AA s. 69", "AR 22 to 24"), in printed order.
+    public static List<string> ProvisionsNamed(string notes) =>
+        ProvisionIndex.ParseReferences(notes).Where(r => r.Word is "AA" or "AR").SelectMany(r => r.Numbers.Select(n => (r.Word == "AA" ? "s." : "r.") + n)).Distinct().ToList();
+
+    [GeneratedRegex(@"\bRegs?\.?\s+(?:for\s+the\s+)?Army,?\s+paras?\.?\s*(?<l>\d{1,4}[A-Z]?(?:\s*\(\w{1,3}\))*(?:\s*(?:,|and|to|&|-)\s*\d{1,4}[A-Z]?(?:\s*\(\w{1,3}\))*)*)", RegexOptions.IgnoreCase)]
+    private static partial Regex RegsParas();
+
+    /// Paragraph numbers of the Regulations for the Army a text cites, as printed.
+    public static List<string> RegulationsParas(string text) =>
+        RegsParas().Matches(text).Select(m => Regex.Replace(m.Groups["l"].Value, @"\s+", " ").Trim()).Distinct().ToList();
+
     static string Snippet(ManualUnit u, List<string> q)
     {
         var body = Regex.Replace(u.Text + (u.Notes.Length > 0 ? " " + u.Notes : ""), @"\s+", " ").Trim();

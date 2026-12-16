@@ -9,6 +9,7 @@ import { noteRecentSearch, invalidateLibrary } from "./home.js";
 import { commanderPage, studioPage, refreshWorkspace, workspaceShown, workspaceRefreshPending } from "./workspace.js";
 import { refreshRelations, liveRelationViews, relationsRefreshPending } from "./relations.js";
 import { manualPage } from "./manual.js";
+import { provisionPage } from "./provision.js";
 import { researchLayerPage, refreshResearchLayer, researchLayerShown } from "./researchlayer.js";
 const add = (el, ...k) => append(el, k);
 
@@ -175,10 +176,14 @@ async function route() {
   }
   research.R.el = null;
   if (p.startsWith("/cite/")) return citePage(main, nav, p.slice(6).split("/").map(decodeURIComponent));
-  if (p === "/s" || p.startsWith("/s/")) { const [docId, sec] = p.slice(3).split("/").map(decodeURIComponent); return statutesPage(main, nav, docId || null, sec || null); }
+  if (p === "/s" || p.startsWith("/s/")) { const [docId, sec] = p.slice(3).split("/").map(decodeURIComponent); return statutesPage(main, nav, docId || null, sec || null, S.capabilities?.provision_view === true); }
   if (p.startsWith("/admin")) return S.role === "Admin" ? adminPage(main, nav) : forbidden();
   if ((p === "/research-layer" || p.startsWith("/research-layer/")) && S.capabilities?.research_layer === true)
     return researchLayerPage(main, nav, p.length > 16 ? decodeURIComponent(p.slice(16)) : null);
+  if (p.startsWith("/provision/") && S.capabilities?.provision_view === true) {
+    const [docId, number] = p.slice(11).split("/").map(decodeURIComponent);
+    return provisionPage(main, nav, docId, number || "", S.capabilities?.manual_reader === true);
+  }
   if (p === "/manual" && S.capabilities?.manual_reader === true) return manualPage(main, nav, new URLSearchParams(location.search));
   if (p.startsWith("/assistant")) return gatePage(main, "assistant");
   if (p.startsWith("/g")) return graphPage(main, nav);   // C15 WP3/WP4: graph inspection list view (graph.js)

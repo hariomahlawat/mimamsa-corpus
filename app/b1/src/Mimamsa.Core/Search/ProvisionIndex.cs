@@ -64,6 +64,8 @@ public sealed partial class ProvisionIndex
     /// decision on serving the India Code notes, roadmap M3).
     public bool IncludeNotes { get; private set; }
     public IReadOnlyList<ProvisionCrossRef> References => _refs;
+    /// Printed references from and to one unit.
+    public (IReadOnlyList<ProvisionCrossRef> From, IReadOnlyList<ProvisionCrossRef> To) ReferencesOf(int u) => u < _out.Length ? (_out[u], _in[u]) : ([], []);
     /// Printed references that named an instrument not held as an English Act/Rules/Regulations, or were ambiguous.
     public int UnresolvedReferences { get; private set; }
     /// Heading and provision text of a unit (whitespace collapsed); the input an embedding model sees.

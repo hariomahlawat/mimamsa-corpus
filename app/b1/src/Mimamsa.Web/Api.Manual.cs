@@ -50,6 +50,9 @@ public static partial class Api
                 provisions = u.Refs.Select(k => ManualProvision(s, reader, k, omitted)).ToList(),
                 cited_by = u.Kind != ManualUnit.Provision ? null
                     : reader.Units.Where(x => x.Kind == ManualUnit.Paragraph && x.Refs.Contains(u.Id)).Select(x => new { id = x.Id, label = $"{x.Group}, para {x.Number}", heading = x.Heading }).ToList(),
+                // provisions and Regulations paragraphs the notes point to (a provision page's own number is left out)
+                points_to = u.Kind != ManualUnit.Provision ? [] : ManualReader.ProvisionsNamed(u.Notes).Where(k => k != u.Id).Select(k => ManualProvision(s, reader, k, omitted)).ToList(),
+                regulations_paras = ManualReader.RegulationsParas(u.Text + "\n" + u.Notes),
                 removed = ManualRemoved(u, omitted),
                 // a code the text names that held law records as repealed: said beside the text, from the printed repeal section
                 replaced_codes = CurrentLaw.ReplacedCodesNamed(u.Text + " " + u.Notes).Where(d => s.VisibleDocument(d) is not null)
@@ -82,7 +85,7 @@ public static partial class Api
     /// Keys of provisions printed as omitted in the held Act and Rules the caller may see. The Manual's own records carry no
     /// status for any rule, so without this an omitted rule's page would show no warning.
     static HashSet<string> HeldOmitted(AppServices s) =>
-        (s.Search.Provisions ?? s.Search.AgentProvisions)?.Units.Where(x => x.Omitted && x.DocId is "act-army-1950" or "rules-army-rules-1954")
+        ProvisionsOf(s)?.Units.Where(x => x.Omitted && x.DocId is "act-army-1950" or "rules-army-rules-1954")
             .Where(x => s.VisibleDocument(x.DocId) is not null)
             .Select(x => (x.DocId == "act-army-1950" ? "s." : "r.") + x.Number).ToHashSet(StringComparer.OrdinalIgnoreCase) ?? [];
 
@@ -117,14 +120,14 @@ public static partial class Api
     {
         var rule = key.StartsWith("r.", StringComparison.Ordinal);
         var docId = rule ? "rules-army-rules-1954" : "act-army-1950"; var number = key[2..];
-        var pix = s.Search.Provisions ?? s.Search.AgentProvisions;
+        var pix = ProvisionsOf(s);
         var held = s.VisibleDocument(docId) is null ? null : pix?.Units.FirstOrDefault(x => x.DocId == docId && x.Number.Equals(number, StringComparison.OrdinalIgnoreCase));
         var page = reader.Find(key);
         return new
         {
             key, label = (rule ? "Army Rules 1954, rule " : "Army Act 1950, section ") + number, heading = held?.Heading ?? page?.Heading,
             status = held?.Omitted == true ? "omitted" : page is null ? null : ManualStatus(page, omitted),
-            manual = page?.Id, link = held is null ? null : $"/d/{Uri.EscapeDataString(docId)}?p={held.StartPage}",
+            manual = page?.Id, view = held is null || !ProvisionViewOn ? null : $"/provision/{Uri.EscapeDataString(docId)}/{Uri.EscapeDataString(held.Number)}", link = held is null ? null : $"/d/{Uri.EscapeDataString(docId)}?p={held.StartPage}",
         };
     }
 }

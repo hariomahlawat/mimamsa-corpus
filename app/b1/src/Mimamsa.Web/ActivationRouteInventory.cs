@@ -83,6 +83,8 @@ public static class ActivationRouteInventory
         ["GET /api/research/ask/progress"] = RouteClass.ContentFree,   // stage name, a count and elapsed time only
         // R1.1 Manual reader (Api.Manual.cs; mapped only when Mimamsa:Manual:Reader:Enabled): its own private text, plus
         // links and status of held provisions taken through Eligibility, so it stays behind the response boundary
+        // R1.1 annotated provision view (Api.Provision.cs): held text and the documents that amend or cite it
+        ["GET /api/provision"] = RouteClass.Boundary,
         ["GET /api/manual/contents"] = RouteClass.Boundary,
         ["GET /api/manual/unit"] = RouteClass.Boundary,
         ["GET /api/manual/search"] = RouteClass.Boundary,

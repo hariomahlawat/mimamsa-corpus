@@ -253,6 +253,8 @@ if (provisionIndex is not null && conf.GetValue("Mimamsa:Search:ProvisionHybrid:
     provisionSemantic = Mimamsa.Hybrid.ProvisionDenseIndex.Build(provisionIndex, pemb, conf["Mimamsa:Search:ProvisionHybrid:CacheDir"],
         conf["Mimamsa:Search:ProvisionHybrid:ModelLabel"] ?? "embedding model", log: Console.WriteLine);
 }
+bool browsePages = conf.GetValue(Api.ProvisionViewKey, false) || Mimamsa.Core.Manual.ManualReader.SwitchOn(k => conf[k]);
+bool agentLane = conf.GetValue(Mimamsa.Web.ResearchAgentHost.EnabledKey, false) && conf.GetValue(Mimamsa.Web.ResearchAgentHost.ProvisionLaneKey, true);
 var search = new SearchService(index, HiddenVia(appBox))
 {
     Semantic = semantic,
@@ -265,7 +267,10 @@ var search = new SearchService(index, HiddenVia(appBox))
     // V3-S1 package); ProvisionIndexNotes (printed NOTES field searchable, NOTES cross-references used) off pending M3.
     Provisions = provisionIndex,
     // R1 research agent statute lane: its own provision index when the UI provision list is off (agent only).
-    AgentProvisions = provisionIndex is null && conf.GetValue(Mimamsa.Web.ResearchAgentHost.EnabledKey, false) && conf.GetValue(Mimamsa.Web.ResearchAgentHost.ProvisionLaneKey, true)
+    AgentProvisions = provisionIndex is null && agentLane ? ProvisionIndex.Build(index, false) : null,
+    // R1.1 provision view and Manual reader: the same records for display when no other index is built. Never read by
+    // search or the agent, so switching a page on cannot change results or answers.
+    BrowseProvisions = provisionIndex is null && !agentLane && browsePages
         ? ProvisionIndex.Build(index, false) : null,
     // V3 S7: glossary expansion of the provision-list query (off by default).
     Glossary = GlossaryFor(provisionIndex),
@@ -556,6 +561,9 @@ if (activationConf)
                 // generation's index. No provision hybrid here: it is refused under activation (see ProvisionsFor above).
                 CaseNameExactOrder = conf.GetValue("Mimamsa:Search:CaseNameExactOrder", true),
                 Provisions = pix,
+                // as at start-up: without these a swapped-in generation lost the agent's statute lane and the display records
+                AgentProvisions = pix is null && agentLane ? ProvisionIndex.Build(ix, false) : null,
+                BrowseProvisions = pix is null && !agentLane && browsePages ? ProvisionIndex.Build(ix, false) : null,
                 Glossary = GlossaryFor(pix),
                 RelatedProvisions = conf.GetValue("Mimamsa:Search:RelatedProvisions", false),
             };
@@ -703,6 +711,7 @@ var types = new Microsoft.AspNetCore.StaticFiles.FileExtensionContentTypeProvide
 types.Mappings[".mjs"] = "text/javascript"; types.Mappings[".bcmap"] = "application/octet-stream";
 types.Mappings[".pfb"] = "application/octet-stream"; types.Mappings[".icc"] = "application/vnd.iccprofile"; types.Mappings[".wasm"] = "application/wasm";
 app.UseStaticFiles(new StaticFileOptions { ServeUnknownFileTypes = false, ContentTypeProvider = types });
+Api.ProvisionViewOn = conf.GetValue(Api.ProvisionViewKey, false);      // R1.1 annotated provision view: off by default
 Api.Map(app, research);
 ProtectedDelivery.Map(app);
 app.MapFallback(async ctx =>
