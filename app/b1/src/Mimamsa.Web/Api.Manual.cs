@@ -53,11 +53,24 @@ public static partial class Api
                 // provisions and Regulations paragraphs the notes point to (a provision page's own number is left out)
                 points_to = u.Kind != ManualUnit.Provision ? [] : ManualReader.ProvisionsNamed(u.Notes).Where(k => k != u.Id).Select(k => ManualProvision(s, reader, k, omitted)).ToList(),
                 regulations_paras = ManualReader.RegulationsParas(u.Text + "\n" + u.Notes),
+                regulations = RegulationsLinks(s, ManualReader.RegulationsParas(u.Text + "\n" + u.Notes)),
                 removed = ManualRemoved(u, omitted),
                 // a code the text names that held law records as repealed: said beside the text, from the printed repeal section
                 replaced_codes = CurrentLaw.ReplacedCodesNamed(u.Text + " " + u.Notes).Where(d => s.VisibleDocument(d) is not null)
                     .Select(d => LawStatus.For(d, s.Generation.Relations, s.Generation.Documents) is { } l
                         ? new { title = s.Generation.Documents[d].Title, text = l.Text } : null).Where(x => x is not null).ToList(),
+            });
+        });
+
+        // Manual entries that cite one paragraph of the Regulations for the Army (names and places only, no Manual text)
+        app.MapGet("/api/manual/regulations", async (HttpContext ctx, AppServices s) =>
+        {
+            if (await ManualDenied(ctx, s, reader) is { } no) return no;
+            return Json(new
+            {
+                notice = ManualNotice,
+                cited_by = reader.CitingRegulations(ctx.Request.Query["para"].ToString().Trim()).Select(x => new
+                { id = x.Id, label = x.Kind == ManualUnit.Provision ? (x.Id.StartsWith("r.", StringComparison.Ordinal) ? "Notes on rule " : "Notes on section ") + x.Number : $"{x.Group}, para {x.Number}", heading = x.Heading }),
             });
         });
 
@@ -112,6 +125,16 @@ public static partial class Api
 
     [System.Text.RegularExpressions.GeneratedRegex(@"\b(?:Regs?\.?|Regulations?)\s+(?:for\s+the\s+)?Army\b|\bArmy\s+Reg", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
     private static partial System.Text.RegularExpressions.Regex ArmyRegulations();
+
+    /// The cited paragraphs, each with a link where a held volume prints its text. Empty when no volume is held.
+    static List<object> RegulationsLinks(AppServices s, List<string> cited)
+    {
+        var held = (ProvisionsOf(s)?.Units ?? []).Where(x => x.Kind == Mimamsa.Core.Search.ServiceRegulations.Kind && x.DocTitle.Contains("for the Army", StringComparison.OrdinalIgnoreCase)
+            && s.VisibleDocument(x.DocId) is not null).GroupBy(x => x.Number, StringComparer.OrdinalIgnoreCase).ToDictionary(x => x.Key, x => x.First(), StringComparer.OrdinalIgnoreCase);
+        return held.Count == 0 ? [] : cited.SelectMany(Mimamsa.Core.Search.ServiceRegulations.NumbersIn).Distinct().Select(n => held.GetValueOrDefault(n) is { } u
+            ? new { number = n, heading = (string?)u.Heading, view = ProvisionViewOn ? $"/provision/{Uri.EscapeDataString(u.DocId)}/{Uri.EscapeDataString(u.Number)}" : $"/d/{Uri.EscapeDataString(u.DocId)}?p={u.StartPage}" }
+            : (object)new { number = n, heading = (string?)null, view = (string?)null }).ToList();
+    }
 
     /// Only a status that warns: "in force" is not repeated from the Manual's records as if it were verified.
     static string? ManualStatus(ManualUnit u, HashSet<string> omitted) => u.Kind == ManualUnit.Provision && omitted.Contains(u.Id) ? "omitted" : u.StatuteStatus is "omitted" or "repealed" or "amended" ? u.StatuteStatus : null;

@@ -30,7 +30,7 @@ public static partial class Api
             if (at < 0) return Json(new { state = "unavailable", notice = NotAvailable }, 404);
             var g = s.Generation; var u = pix!.Units[at]; var d = g.Documents[doc];
             var history = ProvisionDossier.History(g, u);
-            var status = ProvisionDossier.Status(u.Omitted, history, LawStatus.For(doc, g.Relations, g.Documents));
+            var status = ProvisionDossier.Status(u.Omitted, history, LawStatus.For(doc, g.Relations, g.Documents), u.Caution);
             var text = ProvisionDossier.Paragraphs(d, u);
             object Near(int i) => i >= 0 && i < pix.Units.Count && pix.Units[i].DocId == doc ? ProvisionLink(pix.Units[i]) : null!;
             object Page(string id, int? page) => new { doc_id = id, page, title = g.Documents[id].Title };
@@ -52,7 +52,7 @@ public static partial class Api
                 provision = ProvisionLink(u), title = d.Title, doc_id = doc, page = u.StartPage, previous = Near(at - 1), next = Near(at + 1),
                 status = new { code = status.Code, label = status.Label, text = status.Text },
                 text, ocr = d.Pages.TryGetValue(u.StartPage, out var pg) && pg.Method == "ocr", quotable = d.QuotingPermitted && d.AccessMarking is null,
-                prints_notes = u.HasNotes,
+                prints_notes = u.HasNotes, regulations = u.Kind == ServiceRegulations.Kind,
                 history = history.Select(h => new
                 {
                     kind = h.Kind, change = h.Change, instrument = h.Instrument, instrument_date = h.InstrumentDate, when = h.When, date_stated = h.DateStated,
@@ -75,7 +75,7 @@ public static partial class Api
 
     static object ProvisionLink(ProvisionUnit u) => new
     {
-        doc_id = u.DocId, number = u.Number, label = (u.Kind switch { "r" => "Rule ", "reg" => "Regulation ", _ => "Section " }) + u.Number,
+        doc_id = u.DocId, number = u.Number, label = (u.Kind switch { "r" => "Rule ", "reg" => "Regulation ", ServiceRegulations.Kind => "Paragraph ", _ => "Section " }) + u.Number,
         heading = u.Heading, instrument = u.DocTitle, omitted = u.Omitted, href = $"/provision/{Uri.EscapeDataString(u.DocId)}/{Uri.EscapeDataString(u.Number)}",
     };
 }

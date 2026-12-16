@@ -62,7 +62,7 @@ public class C16Cp1BoundaryTests
         // the inventory itself has 44 mapped routes, 12 of them Studio). V3 item 7 adds the 4 research-layer routes (mapped
         // only when its switch is ON): evidence states behind the boundary, the held feed and MIML locators content-free.
         // R1 adds 5: the AI research ask (document text: behind the boundary), its status and progress, and user feedback (content-free).
-        Assert.Equal(58, ActivationRouteInventory.Routes.Count);   // 54 + three Manual reader routes + the annotated provision view (R1.1)
+        Assert.Equal(59, ActivationRouteInventory.Routes.Count);   // 54 + four Manual reader routes + the annotated provision view (R1.1)
         Assert.Equal(RouteClass.ContentFree, ActivationRouteInventory.Routes["GET /api/research/ask/progress"]);
         Assert.Equal(RouteClass.Boundary, ActivationRouteInventory.Routes["POST /api/research/ask"]);
         Assert.Equal(RouteClass.ContentFree, ActivationRouteInventory.Routes["GET /api/research/agent/status"]);

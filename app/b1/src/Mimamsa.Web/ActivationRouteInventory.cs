@@ -87,6 +87,7 @@ public static class ActivationRouteInventory
         ["GET /api/provision"] = RouteClass.Boundary,
         ["GET /api/manual/contents"] = RouteClass.Boundary,
         ["GET /api/manual/unit"] = RouteClass.Boundary,
+        ["GET /api/manual/regulations"] = RouteClass.Boundary,
         ["GET /api/manual/search"] = RouteClass.Boundary,
         // R1 user feedback (Api.Feedback.cs): user-authored ratings and comments only, never corpus content
         ["POST /api/feedback"] = RouteClass.ContentFree,

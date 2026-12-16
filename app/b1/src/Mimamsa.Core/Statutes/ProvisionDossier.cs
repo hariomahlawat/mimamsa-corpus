@@ -62,8 +62,9 @@ public static partial class ProvisionDossier
     }
 
     /// What the top line says. Never "in force": absence of a recorded change is stated as exactly that.
-    public static ProvisionStatus Status(bool printedOmitted, IReadOnlyList<ProvisionChange> history, LawStatusLabel? code)
+    public static ProvisionStatus Status(bool printedOmitted, IReadOnlyList<ProvisionChange> history, LawStatusLabel? code, string? caution = null)
     {
+        if (caution is not null) return new("unverified", "Amendments not verified", caution);
         if (code is { Code: "repealed" }) return new("repealed", "Repealed code", code.Text);
         var omission = history.LastOrDefault(h => h.Kind is "omission" or "repeal" or "repeal_with_savings");
         if (printedOmitted)

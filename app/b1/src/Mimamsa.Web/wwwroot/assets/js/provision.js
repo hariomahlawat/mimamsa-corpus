@@ -81,6 +81,13 @@ export async function provisionPage(main, nav, docId, number, manualOn) {
     if (relBox.isConnected && x.correspondence?.length) renderRelations(relBox, x, { nav, showNotices: false, onOpen: (d, pg) => nav.go(`/d/${encodeURIComponent(d)}?p=${pg}`) });
   }).catch(() => {});
 
+  if (manualOn && r.regulations) {
+    const href = (id) => `/manual?u=${encodeURIComponent(id)}`;
+    api("/api/manual/regulations?para=" + encodeURIComponent(p.number)).then((m) => {
+      if (manualBox.isConnected && m.cited_by.length) add(manualBox, card("prov-manual", "Manual of Military Law", h("p.muted", m.notice),
+        h("h4", "The Manual cites this paragraph in"), more(m.cited_by, (c) => h("li", to(href(c.id), c.label), c.heading ? ` ${c.heading}` : ""), "places")));
+    }).catch((e) => { if (manualBox.isConnected && e?.status !== 403) add(manualBox, card("prov-manual", "Manual of Military Law", h("p", { role: "alert" }, "The Manual’s references could not be loaded. Try again."))); });
+  }
   const key = { "act-army-1950": "s.", "rules-army-rules-1954": "r." }[r.doc_id];
   if (!manualOn || !key) return;
   let m;
@@ -96,6 +103,8 @@ export async function provisionPage(main, nav, docId, number, manualOn) {
     m.notes.trim() ? h("details", h("summary", "Read the Manual’s notes on this provision"), h("div.manual-text", ...cut(m.notes))) : h("p", "The Manual has no notes on this provision in the text held here."),
     m.text.trim() ? h("details", h("summary", "The provision as the Manual printed it (older wording)"), h("div.manual-text", ...cut(m.text))) : null,
     m.points_to.length ? [h("h4", "The notes also point to"), more(m.points_to, (x) => h("li", x.view ? to(x.view, x.label) : x.label, x.heading ? ` ${x.heading}` : "", x.status === "omitted" ? [" ", h("span.chip.chip-warning", "Omitted")] : null), "provisions")] : null,
+    m.regulations.length ? [h("h4", "Regulations for the Army: paragraphs the notes cite"), more(m.regulations, (x) => h("li", x.view ? to(x.view, `Paragraph ${x.number}`) : `Paragraph ${x.number}`,
+      x.view ? (x.heading ? ` ${x.heading}` : "") : h("span.muted", " No text in the copy held here: check the original.")), "paragraphs")] : null,
     m.cited_by?.length ? [h("h4", "Explained in the Manual"), more(m.cited_by, (c) => h("li", to(manual(c.id), c.label), c.heading ? ` ${c.heading}` : ""), "paragraphs")] : null,
     h("p", to(manual(m.id), "Open in the Manual"))));
   const regs = m.regulations_paras || [];

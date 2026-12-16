@@ -59,6 +59,9 @@ export async function manualPage(main, nav, params) {
         p.link ? h("a", { href: p.link, onclick: (e) => { e.preventDefault(); nav.go(p.link); } }, p.label) : h("span", p.label),
         p.heading ? ` ${p.heading}` : "", " ", badge(p.status), p.manual ? [" · ", link({ u: p.manual }, "Manual’s notes")] : null))));
     }
+    if (u.regulations.length) add(body, h("h3", "Regulations for the Army: paragraphs cited"), h("ul.manual-refs", ...u.regulations.map((p) => h("li",
+      p.view ? h("a", { href: p.view, onclick: (e) => { e.preventDefault(); nav.go(p.view); } }, `Paragraph ${p.number}`) : `Paragraph ${p.number}`,
+      p.view ? (p.heading ? ` ${p.heading}` : "") : h("span.muted", " No text in the copy held here: check the original.")))));
     add(body, h("p.manual-steps", u.previous ? link({ u: u.previous }, "← Previous") : null, " ", u.next ? link({ u: u.next }, "Next →") : null));
   } else if (q) {
     let r; try { r = await api("/api/manual/search?q=" + encodeURIComponent(q)); } catch (e) { return fail(body, e); }

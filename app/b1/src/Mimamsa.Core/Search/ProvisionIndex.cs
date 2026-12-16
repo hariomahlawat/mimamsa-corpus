@@ -22,7 +22,10 @@ using Mimamsa.Core.Generation;
 namespace Mimamsa.Core.Search;
 
 public sealed record ProvisionUnit(string Id, int Doc, string DocId, string DocTitle, string Kind, string Number, string Heading,
-                                   bool Omitted, int StartPage, int FirstPassage, IReadOnlyList<int> Passages, bool HasNotes);
+                                   bool Omitted, int StartPage, int FirstPassage, IReadOnlyList<int> Passages, bool HasNotes)
+{
+    public string? Caution { get; init; }
+}
 
 public sealed record ProvisionHit(ProvisionUnit Unit, string Tier, double Score, IReadOnlyList<string> Reasons);
 
@@ -104,7 +107,7 @@ public sealed partial class ProvisionIndex
                 var sp = seg.Provisions[i];
                 if (passages[i].Count == 0) continue;   // nothing servable to open the unit at
                 var unit = new ProvisionUnit($"{doc.DocId}#{kind}{sp.Number}", d, doc.DocId, doc.Title ?? doc.DocId, kind, sp.Number, sp.Heading,
-                    sp.Omitted, sp.StartPage, passages[i][0], passages[i], sp.NotesStart < sp.End);
+                    sp.Omitted, sp.StartPage, passages[i][0], passages[i], sp.NotesStart < sp.End) { Caution = sp.Caution };
                 var tf = new Dictionary<string, int>(StringComparer.Ordinal);
                 void Add(string s, int w) { foreach (var t in Terms(s)) tf[t] = tf.GetValueOrDefault(t) + w; }
                 var body = seg.ProvisionText(sp);
