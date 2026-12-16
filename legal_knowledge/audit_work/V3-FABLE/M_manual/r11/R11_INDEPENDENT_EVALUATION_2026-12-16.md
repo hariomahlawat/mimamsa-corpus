@@ -211,3 +211,7 @@ If an Army instrument mentioning the scheme is later added, condition 1 changes 
 ### Phrase mappings checked (16 December 2026)
 
 Opus's two plain-English mappings add search words and name no provision. Checked against the held Army Act text by term: the delivery wording occurs in several sections and the mapping does not narrow them. The pay mapping adds only the deductions wording (ss.90, 91, 94, 97 use it) although the user's words also fit two other printed terms: stoppages of pay (ss.71, 83, 84, 85) and forfeiture of pay (ss.71, 80). Reported to Opus as a collapse to one of three; all three should be added.
+
+### Edition cases: development and acceptance kept apart (16 December 2026)
+
+Opus disclosed that it read the six edition cases E01 to E06 and then changed the code, so E results are development results. Five further edition questions were therefore written and kept private, unrun, as an addition to the acceptance material. Engineering holds only the file's SHA-256: `f87e6299368341e7c21d7ff91adebbf16656ae78843ae4e6733bd4b41d5d1433`. They are run only after the design is stated frozen, together with the 25 acceptance questions and the six staleness questions.
