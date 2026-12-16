@@ -184,6 +184,8 @@ def document_record(meta, data: bytes, pages: int, hf_path: str, revision: str):
     src = meta.get("source") or ""
     if src in ("indiacode", "mod", "official_copies", "aft"):
         carrier, authority = "GOVERNMENT_HOSTED_COPY", "GOVERNMENT_COMPILATION"
+    elif src == "manual_upload":   # supplied by the owner, not downloaded: never described as crawled or as a facsimile
+        carrier, authority = "USER_SUPPLIED", "UNKNOWN"
     else:
         carrier, authority = "THIRD_PARTY_ARCHIVAL_FACSIMILE", "UNKNOWN"
     h = sha(data)
@@ -203,7 +205,8 @@ def document_record(meta, data: bytes, pages: int, hf_path: str, revision: str):
         "corpus_status_note": meta.get("status_note"), "corpus_status_as_of": meta.get("status_as_of"),
         "text_method": tm, "ocr_confidence": meta.get("ocr_confidence"),
         "provenance": {
-            "acquisition_channel": "CRAWLER", "source_url": meta.get("source_url"), "retrieved_at": meta.get("retrieved_at"),
+            "acquisition_channel": "MANUAL_OWNER" if src == "manual_upload" else "CRAWLER",
+            "source_url": meta.get("source_url"), "retrieved_at": meta.get("retrieved_at"),
             "source_system": (meta.get("source_record") or {}).get("system") or src or None,
             "source_record_id": (meta.get("source_record") or {}).get("record_id"),
             "original_filename": meta.get("original_filename"),

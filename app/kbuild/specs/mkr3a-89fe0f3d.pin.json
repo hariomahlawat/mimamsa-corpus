@@ -1,0 +1,12 @@
+{
+ "branch": "stream-a-mkr2",
+ "decided_by": "owner",
+ "decided_on": "2026-12-16",
+ "decision_text": "Owner approved ingestion of the two Regulations for the Army volumes and of six official files into the local development library (2026-12-16)",
+ "not": "not a release candidate, production approval, legal authority promotion or publication; RC-3 is unchanged",
+ "record_kind": "owner_revision_pin",
+ "repo": "hariomahlawat/mimamsa-corpus",
+ "revision": "89fe0f3d87ee905699a652b9703b5541405feb81",
+ "revision_status": "pinned_for_local_development",
+ "scope": "the MKR-2 selection (5,471 documents; base manifests and v3a additions unchanged) plus 8 documents: regulations-army-1987 volumes 1 and 2, and the six files of r11_2026-12-16_official_a and _b"
+}
