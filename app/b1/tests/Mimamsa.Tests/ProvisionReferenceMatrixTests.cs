@@ -469,8 +469,8 @@ public class PassageNamingTests
 
     [Theory]
     [InlineData("govern handing a soldier over to a magistrate", "delivery,delivery of offender")]
-    [InlineData("Can pay be cut for absence?", "deductions from pay and allowances")]
-    [InlineData("Can the CO stop his pay?", "deductions from pay and allowances")]
+    [InlineData("Can pay be cut for absence?", "deductions from pay and allowances,stoppages of pay and allowances,forfeiture of pay and allowances")]
+    [InlineData("Can the CO stop his pay?", "deductions from pay and allowances,stoppages of pay and allowances,forfeiture of pay and allowances")]
     [InlineData("What pay does a sepoy draw?", "")]
     [InlineData("Who takes over command?", "")]
     public void PlainPhrasesReachTheStatutesWords(string q, string words) => Assert.Equal(words, string.Join(",", PlainWords.For(q)));
@@ -511,6 +511,13 @@ public class PassageNamingTests
         Assert.Equal(listed, r.Count == 1);
         if (listed) { Assert.Equal("2023,2008", string.Join(",", r[0].Held.Select(h => h.Year))); Assert.Equal("1982", Assert.Single(r[0].NotHeld)); }
     }
+
+    [Theory]
+    [InlineData("conferred by section 184 of the Navy Act, 1957, Agniveers shall", "Navy")]
+    [InlineData("conferred by section 12 of the Air Force Act, 1950", "Air Force")]
+    [InlineData("the Army Act and the Navy Act", null)]
+    [InlineData("Agniveers shall form a rank", null)]
+    public void ServiceIsTakenFromThePassage(string text, string? service) => Assert.Equal(service, SearchService.ServiceNamed(text));
 
     [Fact] public void PageListsAreShortened() => Assert.Equal("1, 20–22, 62", Mimamsa.Core.Statutes.Editions.Ranges(new[] { 1, 20, 21, 22, 62 }));
 

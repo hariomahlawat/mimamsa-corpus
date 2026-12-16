@@ -17,8 +17,10 @@ public sealed record OmittedProvision(string DocId, string Number, string Headin
 /// How: heading | term | citation. Subject: the words matched, for display.
 public sealed record OmittedMention(OmittedProvision Provision, string How, string Subject)
 {
-    public string Text => (How == "term" ? $"The notes to the held Army Rules point to {char.ToLowerInvariant(Provision.Label[0]) + Provision.Label[1..]} for this, and it" : Provision.Label) +
-        " is printed as omitted in the text held here. Check the current provisions before relying on this passage.";
+    // a term is tied to the provision only by a note that cites it: the label speaks of the provision, not of the practice
+    public string Text => (How == "term"
+        ? $"A note in the text held here cites {char.ToLowerInvariant(Provision.Label[0]) + Provision.Label[1..]} for this term. That provision is printed as omitted in the text held here; whether the practice continues under another provision is not shown."
+        : $"{Provision.Label} is printed as omitted in the text held here.") + " Check the current provisions before relying on this passage.";
 }
 
 public sealed partial class OmittedSubjects

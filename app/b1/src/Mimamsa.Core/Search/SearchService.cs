@@ -463,22 +463,32 @@ public sealed partial class SearchService
         return outp.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
     }
 
+    internal static string? ServiceNamed(string text)
+    {
+        var s = System.Text.RegularExpressions.Regex.Matches(text, @"\b(Army|Navy|Air\s+Force)\s+Act\b").Select(m => m.Groups[1].Value[0] switch { 'N' => "Navy", _ => m.Groups[1].Value == "Army" ? "Army" : "Air Force" }).Distinct().ToList();
+        return s.Count == 1 ? s[0] : null;
+    }
+
     /// A named scheme, rank or body in a question ("Agniveer") that no held Act, Rules or Regulations print, with the held
     /// documents that do (notifications and orders first, then the latest); none: nothing held mentions it.
     public List<NamedElsewhere> NamesOutsideStatutes(string question)
     {
         var outp = new List<NamedElsewhere>();
         var instruments = string.Join(" ", NotHeldInstruments(question));
+        // the Acts, Rules and Regulations the statement rests on, the Army's first
+        var searched = Enumerable.Range(0, _ix.Docs.Count).Where(d => _ix.Docs[d].DocType is "act" or "rules" or "regulations" && !_docHidden(_ix.Docs[d].DocId))
+            .OrderBy(d => _ix.Service[d] == "army" ? 0 : 1).ThenBy(d => _ix.Docs[d].Title, StringComparer.Ordinal).Select(d => _ix.Docs[d].Title ?? _ix.Docs[d].DocId).ToList();
         foreach (var w in CurrentLaw.NamedWords(question).Where(w => !instruments.Contains(w, StringComparison.OrdinalIgnoreCase)))
         {
             var t = w.ToLowerInvariant();
             var forms = _ix.StemGroups.TryGetValue(Text.Stem(t), out var g) ? g.Append(t).Distinct() : new[] { t };
-            var docs = new HashSet<int>();
-            foreach (var f in forms) if (_ix.Postings.TryGetValue(f, out var post)) foreach (var p in post) docs.Add(_ix.DocOf(p.P));
-            var seen = docs.Where(d => !_docHidden(_ix.Docs[d].DocId)).Select(d => _ix.Docs[d]).ToList();
+            var docs = new Dictionary<int, int>();   // document -> first passage printing the word
+            foreach (var f in forms) if (_ix.Postings.TryGetValue(f, out var post)) foreach (var p in post) docs.TryAdd(_ix.DocOf(p.P), p.P);
+            var seen = docs.Keys.Where(d => !_docHidden(_ix.Docs[d].DocId)).Select(d => _ix.Docs[d]).ToList();
+            var at = docs.ToDictionary(x => _ix.Docs[x.Key].DocId, x => x.Value, StringComparer.Ordinal);
             if (seen.Any(d => d.DocType is "act" or "rules" or "regulations")) continue;
             outp.Add(new NamedElsewhere(w, seen.Count, seen.OrderBy(d => d.DocType is "judgment" or "order" ? 1 : 0).ThenByDescending(d => d.IssueDate, StringComparer.Ordinal)
-                .Take(5).Select(d => new NamedIn(d.DocId, d.Title ?? d.DocId, d.DocType, d.IssueDate)).ToList()));
+                .Take(5).Select(d => new NamedIn(d.DocId, d.Title ?? d.DocId, d.DocType, d.IssueDate, ServiceNamed(_ix.Passages[at[d.DocId]].Text))).ToList(), searched.Take(6).ToList(), searched.Count));
         }
         return outp;
     }
@@ -1664,6 +1674,8 @@ internal sealed class KWay
     }
 }
 
-public sealed record NamedIn(string DocId, string Title, string DocType, string? IssueDate);
-/// Count: how many held documents print the word; Docs: the first five.
-public sealed record NamedElsewhere(string Word, int Count, IReadOnlyList<NamedIn> Docs);
+/// Service: the one service whose Act the passage printing the word names (its title can mislead); null when none or several.
+public sealed record NamedIn(string DocId, string Title, string DocType, string? IssueDate, string? Service);
+/// Count: how many held documents print the word; Docs: the first five. Searched: the first Acts, Rules and Regulations
+/// searched (of SearchedCount), none of which prints it.
+public sealed record NamedElsewhere(string Word, int Count, IReadOnlyList<NamedIn> Docs, IReadOnlyList<string> Searched, int SearchedCount);

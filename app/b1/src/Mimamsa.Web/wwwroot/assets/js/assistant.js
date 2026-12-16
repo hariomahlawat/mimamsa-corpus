@@ -158,7 +158,9 @@ function namedElsewhere(r) {
   if (!r.named_elsewhere?.length) return null;
   return h("div.notice.ask-notheld", { role: "status" }, ...r.named_elsewhere.map((n) => h("div", h("strong", `No Act, Rules or Regulations held here mention “${n.word}”. `),
     n.count ? `${n.count} other held document${n.count === 1 ? " does" : "s do"}:` : "No other held document does either.",
-    n.count ? h("ul", ...n.docs.map((d) => h("li", h("a", { href: `/d/${encodeURIComponent(d.docId)}` }, d.title), d.issueDate ? ` (${fmtDate(d.issueDate)})` : ""))) : null)));
+    n.count ? h("ul", ...n.docs.map((d) => h("li", h("a", { href: `/d/${encodeURIComponent(d.docId)}` }, d.title),
+      ` (${[d.service ? `${d.service}` : "service not stated", typeLabel(d.docType) || d.docType, d.issueDate ? fmtDate(d.issueDate) : "date not recorded"].join(", ")})`))) : null,
+    h("p", `Searched: ${n.searched.join("; ")}${n.searchedCount > n.searched.length ? ` and ${n.searchedCount - n.searched.length} more` : ""}. These passages do not settle how the Army Act or Rules apply.`))));
 }
 
 function manualCompare(c) {
