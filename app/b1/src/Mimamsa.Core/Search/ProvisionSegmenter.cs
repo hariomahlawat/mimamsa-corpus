@@ -107,6 +107,14 @@ public static partial class ProvisionSegmenter
     [GeneratedRegex(@"(?m)^[ \t]*(?:THE[ \t]+)?(?:[A-Z]+[ \t]+)?SCHEDULE\b")]
     private static partial Regex GazetteSchedule();
 
+    /// A numbered footnote of a compilation ("2. Subs. by Act 1 of 2000, s. 2."). An amending section may open with the same
+    /// words ("The words ... shall be omitted"); it orders the change, where a footnote reports it.
+    static bool CompilationNote(string text, int at)
+    {
+        int nl = text.IndexOf('\n', at); var line = nl < 0 ? text[at..] : text[at..nl];
+        return Footnote().IsMatch(line) && !Regex.IsMatch(line, @"\bshall\b");
+    }
+
     /// The sections in printed order, up to the first schedule. A number that cannot be read (poor scan) is passed over only
     /// when it stands nowhere later in the text, and is reported: its words then stand at the end of the section before it.
     static (List<ProvisionSpan> Spans, List<string> Unread) GazetteSections(string text, Func<int, int> pageAt)
@@ -114,7 +122,7 @@ public static partial class ProvisionSegmenter
         var unread = new List<string>();
         if (!GazettePageHead().IsMatch(text)) return ([], unread);
         int stop = GazetteSchedule().Match(text) is { Success: true } sch ? sch.Index : text.Length;
-        var found = GazetteSection().Matches(text).Select(m => (N: int.Parse(m.Groups["n"].Value), At: m.Groups["n"].Index)).Where(x => x.At < stop).ToList();
+        var found = GazetteSection().Matches(text).Where(m => !CompilationNote(text, m.Index + m.Length)).Select(m => (N: int.Parse(m.Groups["n"].Value), At: m.Groups["n"].Index)).Where(x => x.At < stop).ToList();
         var at = new List<(int N, int At)>();
         for (int n = 1, from = 0; ; n++)
         {
