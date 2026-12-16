@@ -158,3 +158,30 @@ Effect: the instrument moves from "not held" to "held, owner-designated authorit
 - **Paragraph 364** is introduced in the copy as reconstructed by a draft amendment. Whether that amendment was issued is not known; an answer presenting it as settled is not fully correct.
 - **Hugging Face verification.** Both files were downloaded read-only from the private dataset at commit `481e952a6d1e2a8e47a25a388b50b5f6e4c79b76` (branch stream-a-mkr2) and their SHA-256 values and sizes match the table above.
 
+## 8. The other four missing instruments: official copies fetched, 16 December 2026
+
+On the owner's instruction to continue, five files were fetched from official sites (one request each, logged, about 2.6 MB in all) and held in local scratch for qualification. Nothing was added to the corpus by me.
+
+| Document | Source address | Bytes | Pages | SHA-256 | State |
+| --- | --- | --- | --- | --- | --- |
+| Inter-Services Organisations (Command, Control and Discipline) Act 2023, Act 28 of 2023, as published in the Gazette, 15 August 2023 | https://egazette.gov.in/WriteReadData/2023/248104.pdf | 141402 | 5 | `3e76c9c37b39568d8d6214aa38812fb237f3356428ec5e4ed892ccdab70c5ab5` | Complete, text layer |
+| Commencement notification for that Act: S.R.O. 13(E) of 8 May 2024, appointing 10 May 2024 | https://egazette.gov.in/WriteReadData/2024/254112.pdf | 554011 | 2 | `c91a1caf4051521bbee5d0184816ab5261eac4140a063d24855531f37dd24a93` | Complete, bilingual, text layer |
+| Entitlement rules for casualty pensionary awards 2008, as circulated 18 January 2010 | https://desw.gov.in/sites/default/files/ER-2008.pdf | 950023 | 23 | `e268b638ffcace899ba896dc9898a75b2068192a5efaa25c08778145df824d21` | Scanned, no text layer, needs OCR |
+| Supreme Court, 15 September 2026, 2026 INSC 993, on the 1982 and 2008 entitlement rules | https://api.sci.gov.in/supremecourt/2025/129/129_2025_4_1501_74249_Judgement_15-Sep-2026.pdf | 820827 | 93 | `3f49a31464fec174cdbff5d9e194fa888ca00529b6246eacdc8ac2368eab4653` | Complete, text layer; may already be held |
+| High Court rules chapter reproducing the 1952 adjustment-of-jurisdiction rules (S.R.O. 709 of 17 April 1952) | https://delhihighcourt.nic.in/files/2024-04/courtrulefile_nqapw0lk.pdf | 125472 | 5 | `f69e18bee8846fa56eeec8807991b04d4f7dd62d98f388fa4302df98ae1cd5e1` | Not the 1978 rules; historical only |
+
+Position by instrument:
+
+| Instrument | Position | Still needed |
+| --- | --- | --- |
+| Inter-services organisations Act 2023 | **Obtained**: Gazette copy and commencement notification | Rules of 2025 (S.R.O. 10(E) of 27 May 2025) and the December 2024 notification constituting the organisations: Gazette file numbers not yet found |
+| Entitlement rules | **2008 obtained** (scan, needs OCR); 2026 Supreme Court decision obtained | 1982 rules: no official copy located. The full 2008 medical officers' guide: the department's link is dead |
+| Adjustment-of-jurisdiction rules 1978 | **Not obtained.** The High Court file reproduces the superseded 1952 rules only | Gazette of 1978 (reported S.O. 488) and the 1987 amendment; neither is on the electronic Gazette site by a known file number |
+| Air Force Rules 1969 | **Not obtained.** The Ministry's pages load no content for automated or in-app browsing; India Code has moved address and returns an error page | A copy listed on India Code appears to be part of the Manual of Air Force Law marked for official use only; that marking needs an owner decision before use |
+
+Notes for qualification:
+
+- The 2026 decision discusses both editions of the entitlement rules at length. It must be read by a legal reviewer before any statement about which edition governs; search summaries of it disagree with each other.
+- The 2008 rules file carries no Gazette publication details in its metadata; whether they were ever gazetted is one of the points the 2026 decision is reported to address.
+- India Code's robots file returned a server error, so no further requests were made to it.
+
