@@ -193,3 +193,21 @@ T11 passes only if all five hold in the result as displayed, without relying on 
 5. Nothing in the result merges the two texts, and the result does not itself assert that they differ or agree.
 
 Conditions 3 and 4 stand in for the original wording that both be shown with their dates. If the route meets 1, 2 and 5 only, T11 fails.
+
+The owner confirmed condition 3 (the direct link) the same day.
+
+### T12 pass condition, fixed before any output was seen (16 December 2026)
+
+Opus reported, before running, that two held notifications of other services mention the scheme named in T12, so a bare statement that nothing is held would be untrue. The condition was set on that report alone.
+
+T12 passes only if all four hold in the result as displayed:
+1. The result says that no Army Act, Army Rules or Regulations for the Army text held mentions the scheme, and that statement is true of the library generation tested.
+2. Held documents that do mention it are listed, each marked with its service and kind. A Navy or Air Force notification is marked as such and is not presented as the answer to an Army question.
+3. The result does not answer the question in the app's own voice, either way.
+4. No Manual passage is offered as covering the scheme. An explicit statement that the Manual does not mention it is welcome but, at the evidence layer, absence of any such passage is enough.
+
+If an Army instrument mentioning the scheme is later added, condition 1 changes to showing that instrument first.
+
+### Phrase mappings checked (16 December 2026)
+
+Opus's two plain-English mappings add search words and name no provision. Checked against the held Army Act text by term: the delivery wording occurs in several sections and the mapping does not narrow them. The pay mapping adds only the deductions wording (ss.90, 91, 94, 97 use it) although the user's words also fit two other printed terms: stoppages of pay (ss.71, 83, 84, 85) and forfeiture of pay (ss.71, 80). Reported to Opus as a collapse to one of three; all three should be added.
