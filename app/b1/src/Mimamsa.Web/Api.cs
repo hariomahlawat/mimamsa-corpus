@@ -153,7 +153,7 @@ public static partial class Api
             if (p is null) return Json(new { error = "auth" }, 401);
             var d = s.VisibleDocument(docId);
             if (d is null || page < 1 || page > d.PageCount || s.BoundaryExcluded(ctx, d.DocId, d.CopySha)) return Json(new { state = "unavailable", notice = NotAvailable }, 404);
-            var label = d.DocType is "judgment" or "order" ? para : null;
+            var label = d.IsCaseLaw ? para : null;
             var rel = s.Generation.Release.ReleaseId;
             var permalink = LegalCitation.Permalink(rel, d.DocId, d.CopySha, page, label);
             bool ocr = d.Pages.TryGetValue(page, out var pg) && pg.Method == "ocr";
@@ -640,5 +640,5 @@ public static partial class Api
 
     /// Legal citation for a passage (pinpoint para where the judgment prints numbered paragraphs, else page).
     public static string CitationFor(DocumentRecord d, int page, string? para) =>
-        LegalCitation.Format(d, page, d.DocType is "judgment" or "order" ? para : null);
+        LegalCitation.Format(d, page, d.IsCaseLaw ? para : null);
 }

@@ -137,7 +137,7 @@ public sealed class SearchIndex
             AddId(MetaIds, j.NeutralCitation is null ? null : Identifiers.NormCitation(j.NeutralCitation));
             foreach (var r in j.ReportedCitations) AddId(MetaIds, Identifiers.NormCitation(r));
         }
-        if (d.DocType is "judgment" or "order" && d.Pages.TryGetValue(1, out var p1))
+        if (d.IsCaseLaw && d.Pages.TryGetValue(1, out var p1))
             foreach (var id in Identifiers.CoverCaseNumbers(p1.Text).Concat(Identifiers.MastheadCitations(p1.Text)).Distinct()) AddId(CoverIds, id);
     }
 

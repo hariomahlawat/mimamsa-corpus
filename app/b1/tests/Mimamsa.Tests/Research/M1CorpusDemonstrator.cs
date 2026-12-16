@@ -124,7 +124,7 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
                          .Select(pi => ix.Passages[pi]).ToList();   // as the web layer (review B1)
         }
         AgentDoc? Doc(string id) => elig.Visible(id) is { } d && ((d.QuotingPermitted && d.AccessMarking is null) || Mimamsa.Web.Api.AgentDiscoveryAllowed(d))
-            ? new AgentDoc(d.DocId, d.CopySha, d.Title, d.DocType, d.IssueDate, d.QuotingPermitted && d.AccessMarking is null, Mimamsa.Web.Api.AgentDiscoveryAllowed(d)) : null;
+            ? new AgentDoc(d.DocId, d.CopySha, d.Title, d.DocType, d.IssueDate, d.QuotingPermitted && d.AccessMarking is null, Mimamsa.Web.Api.AgentDiscoveryAllowed(d), d.IsCaseLaw) : null;
         var registry = new IssuedPackRegistry();
         var src = new Src(g, elig);
         var manual = Environment.GetEnvironmentVariable("MIMAMSA_M1_MANUAL_STORE") is { Length: > 0 } mstore ? Mimamsa.Core.Manual.ManualReader.Load(mstore, Environment.GetEnvironmentVariable("MIMAMSA_M1_MANUAL_MANIFEST")) : null;

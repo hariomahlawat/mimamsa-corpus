@@ -540,7 +540,7 @@ public sealed partial class SearchService
             var seen = docs.Keys.Where(d => !_docHidden(_ix.Docs[d].DocId)).Select(d => _ix.Docs[d]).ToList();
             var at = docs.ToDictionary(x => _ix.Docs[x.Key].DocId, x => x.Value, StringComparer.Ordinal);
             if (seen.Any(d => d.DocType is "act" or "rules" or "regulations")) continue;
-            outp.Add(new NamedElsewhere(w, seen.Count, seen.OrderBy(d => d.DocType is "judgment" or "order" ? 1 : 0).ThenByDescending(d => d.IssueDate, StringComparer.Ordinal)
+            outp.Add(new NamedElsewhere(w, seen.Count, seen.OrderBy(d => d.IsCaseLaw ? 1 : 0).ThenByDescending(d => d.IssueDate, StringComparer.Ordinal)
                 .Take(5).Select(d => new NamedIn(d.DocId, d.Title ?? d.DocId, d.DocType, d.IssueDate, ServiceNamed(_ix.Passages[at[d.DocId]].Text))).ToList(), searched.Take(6).ToList(), searched.Count));
         }
         return outp;

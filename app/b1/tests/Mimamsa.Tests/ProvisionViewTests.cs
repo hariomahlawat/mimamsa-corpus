@@ -17,6 +17,21 @@ public class ProvisionDossierTests
     static ResolvedEvidence Ev(string role, string? doc) => new(role, "x", doc, doc is null ? null : 2, null, doc is null ? "COPY_NOT_HELD_IN_THIS_INSTALLATION" : "RESOLVED_TO_VERIFIED_COPY");
 
     [Theory]
+    [InlineData("order", "", "Ministry of Defence", false)]                    // a Removal of Difficulties Order: empty court record
+    [InlineData("order", null, "Ministry of Defence", false)]
+    [InlineData("order", "", null, true)]                                      // nothing says who issued it: not presented as legislation
+    [InlineData("order", "Armed Forces Tribunal", "AFT Regional Bench", true)]
+    [InlineData("judgment", "", null, true)]
+    [InlineData("rules", null, "Ministry of Defence", false)]
+    public void AStatutoryOrderIsNotCaseLaw(string type, string? court, string? authority, bool caseLaw)
+    {
+        var d = new DocumentRecord { DocId = "x", DocType = type, IssuingAuthority = authority, CopySha = new string('0', 64), Provenance = new(), StatusAxes = new(), Restriction = new(),
+            FieldOrigin = new(), Judicial = court is null ? null : new(court.Length == 0 ? null : court, null, [], null, [], null, null, []) };
+        Assert.Equal(caseLaw, d.IsCaseLaw);
+        Assert.Equal(!caseLaw, d.IsStatute);
+    }
+
+    [Theory]
     [InlineData("amending_instrument", "hid", "Act 37 of 1992", true)]        // the record's own evidence is hidden
     [InlineData("amending_instrument", null, "Synthetic Amending Act, 1992", true)]   // only the name matches a hidden document
     [InlineData("amending_instrument", null, "Act No. 37 of 1992", true)]     // or its number

@@ -62,7 +62,7 @@ public static class LawStatus
                     " " + DateSource + " This library's reading of that notification does not show when the excepted part comes into force: check for a later notification.", own2.Evidence, null);
             return new LawStatusLabel("commencement", "Commencement", own2.Text + " " + DateSource + " Which code governs a matter depends on its dates and the savings provisions.", own2.Evidence, null);
         }
-        if (docs.TryGetValue(docId, out var rec) && rec.DocType is not ("judgment" or "order") && rec.CorpusStatus == "unknown" && rec.CorpusStatusNote is { Length: > 0 } note)
+        if (docs.TryGetValue(docId, out var rec) && !rec.IsCaseLaw && rec.CorpusStatus == "unknown" && rec.CorpusStatusNote is { Length: > 0 } note)
             return new LawStatusLabel("status_unsettled", "Status not settled", note, null, null);
         if (later.TryGetValue(docId, out var hid) && !Seen(hid.LaterDocId))
             return new LawStatusLabel("later_decision", "Later decision to check", "A later decision is recorded as departing from this one. It cannot be shown here: check the current position before relying on this passage.", null, null);

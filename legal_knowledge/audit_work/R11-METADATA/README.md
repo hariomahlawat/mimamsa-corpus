@@ -7,4 +7,4 @@
 - **R1-D018:** six notifications get a descriptive title, number, issue date and issuing authority. None of the three titled "possible Army Rules amendment" is one: they concern Air Force enrolment, the naval ceremonial regulations, and the Reserve and Auxiliary Air Forces Act 1952.
 - **R1-D019:** the Pension Regulations for the Army, Part I (2008), are recorded as regulations, not as an untitled judgment.
 - **R1-D021, no correction proposed:** `aft-guw-1032` is headed "Cause list", but it also carries a signed order of 1 October 2024 adjourning a case. `order` is right; it decides nothing.
-- **R1-D022, not a metadata fault alone:** a statutory order shares the type `order` with court orders. It needs a rule in the application or a new type in the schema.
+- **R1-D022, no correction needed:** a statutory order shares the type `order` with court orders. The application now tells them apart by the issuing authority (`IsCaseLaw`).
