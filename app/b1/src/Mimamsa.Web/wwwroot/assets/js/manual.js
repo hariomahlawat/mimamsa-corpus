@@ -48,7 +48,8 @@ export async function manualPage(main, nav, params) {
       ...u.replaced_codes.map((c) => h("p.ask-law-status", { role: "note" }, h("strong", `This text refers to ${c.title}. `), c.text)));
     if (u.kind === "provision") {
       const p = u.provisions[0];
-      if (p?.link) add(body, h("p", h("a.btn", { href: p.link, onclick: (e) => { e.preventDefault(); nav.go(p.link); } }, "Read the held text of this provision")));
+      if (p?.link) add(body, h("p", h("a.btn", { href: p.link, onclick: (e) => { e.preventDefault(); nav.go(p.link); } }, "Read the held text of this provision"), " ",
+        p.view ? h("a.btn", { href: p.view, onclick: (e) => { e.preventDefault(); nav.go(p.view); } }, "Amendments, judgments and related provisions") : null));
       if (u.text.trim()) add(body, h("h3", "As printed in the Manual"), h("div.manual-text", ...paras(u.text)));
       add(body, h("h3", "Notes"), u.notes.trim() ? h("div.manual-text", ...paras(u.notes)) : h("p.muted", "The Manual has no notes on this provision in the text held here."));
       if (u.cited_by?.length) add(body, h("h3", "Explained in"), h("ul", ...u.cited_by.map((c) => h("li", link({ u: c.id }, c.label), c.heading ? " " + c.heading : ""))));
@@ -58,6 +59,9 @@ export async function manualPage(main, nav, params) {
         p.link ? h("a", { href: p.link, onclick: (e) => { e.preventDefault(); nav.go(p.link); } }, p.label) : h("span", p.label),
         p.heading ? ` ${p.heading}` : "", " ", badge(p.status), p.manual ? [" · ", link({ u: p.manual }, "Manual’s notes")] : null))));
     }
+    if (u.regulations.length) add(body, h("h3", "Regulations for the Army: paragraphs cited"), h("p.muted", "Numbers as the Manual prints them. The Manual may have used another edition, so check that the paragraph is on the same subject."), h("ul.manual-refs", ...u.regulations.map((p) => h("li",
+      p.view ? h("a", { href: p.view, onclick: (e) => { e.preventDefault(); nav.go(p.view); } }, `Paragraph ${p.number}`) : `Paragraph ${p.number}`,
+      p.view ? (p.heading ? ` ${p.heading}` : "") : h("span.muted", " No text in the copy held here: check the original.")))));
     add(body, h("p.manual-steps", u.previous ? link({ u: u.previous }, "← Previous") : null, " ", u.next ? link({ u: u.next }, "Next →") : null));
   } else if (q) {
     let r; try { r = await api("/api/manual/search?q=" + encodeURIComponent(q)); } catch (e) { return fail(body, e); }

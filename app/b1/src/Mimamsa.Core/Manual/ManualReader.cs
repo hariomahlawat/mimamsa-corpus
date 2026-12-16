@@ -39,6 +39,7 @@ public sealed partial class ManualReader
     public string Publication { get; }
     readonly Dictionary<string, ManualUnit> _byId;
     readonly List<Dictionary<string, int>> _tf; readonly List<int> _len; readonly Dictionary<string, int> _df = new(StringComparer.Ordinal); readonly double _avg;
+    readonly Dictionary<string, List<ManualUnit>> _regs = new(StringComparer.Ordinal);
 
     public static bool SwitchOn(Func<string, string?> get) => string.Equals(get(EnabledKey)?.Trim(), "true", StringComparison.OrdinalIgnoreCase);
 
@@ -54,6 +55,9 @@ public sealed partial class ManualReader
             foreach (var t in Terms(u.Text).Concat(Terms(u.Notes))) d[t] = d.GetValueOrDefault(t) + 1;
             return d;
         }).ToList();
+        foreach (var u in Units)
+            foreach (var n in RegulationsParas(u.Text + "\n" + u.Notes).SelectMany(ServiceRegulations.NumbersIn).Distinct())
+                (_regs.TryGetValue(n, out var l) ? l : _regs[n] = []).Add(u);
         _len = _tf.Select(d => d.Values.Sum()).ToList();
         _avg = Math.Max(1, _len.DefaultIfEmpty(1).Average());
         foreach (var t in _tf.SelectMany(d => d.Keys)) _df[t] = _df.GetValueOrDefault(t) + 1;
@@ -144,6 +148,20 @@ public sealed partial class ManualReader
         }
         return hits.OrderByDescending(h => h.Score).ThenBy(h => h.Unit.Id, StringComparer.Ordinal).Take(take).ToList();
     }
+
+    /// Army Act sections and Army Rules a note names in its own short form ("AA s. 69", "AR 22 to 24"), in printed order.
+    public static List<string> ProvisionsNamed(string notes) =>
+        ProvisionIndex.ParseReferences(notes).Where(r => r.Word is "AA" or "AR").SelectMany(r => r.Numbers.Select(n => (r.Word == "AA" ? "s." : "r.") + n)).Distinct().ToList();
+
+    [GeneratedRegex(@"\bRegs?\.?\s+(?:for\s+the\s+)?Army,?\s+paras?\.?\s*(?<l>\d{1,4}[A-Z]?(?:\s*\(\w{1,3}\))*(?:\s*(?:,|and|to|&|-)\s*\d{1,4}[A-Z]?(?:\s*\(\w{1,3}\))*)*)", RegexOptions.IgnoreCase)]
+    private static partial Regex RegsParas();
+
+    /// Paragraph numbers of the Regulations for the Army a text cites, as printed.
+    public static List<string> RegulationsParas(string text) =>
+        RegsParas().Matches(text).Select(m => Regex.Replace(m.Groups["l"].Value, @"\s+", " ").Trim()).Distinct().ToList();
+
+    /// Manual entries whose text or notes cite a paragraph of the Regulations for the Army.
+    public IReadOnlyList<ManualUnit> CitingRegulations(string para) => _regs.GetValueOrDefault(para.ToUpperInvariant()) ?? [];
 
     static string Snippet(ManualUnit u, List<string> q)
     {

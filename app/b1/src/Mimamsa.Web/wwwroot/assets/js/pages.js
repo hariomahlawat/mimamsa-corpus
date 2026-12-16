@@ -52,7 +52,7 @@ export function laterPage(main, title, text) {
 }
 
 // ------------------------------------------------------------------ statutes
-export async function statutesPage(main, nav, docId, section) {
+export async function statutesPage(main, nav, docId, section, provisionView = false) {
   clear(main);
   const ws = h("div.workspace", h("nav.pane.rail#statute-rail", { "aria-label": "Acts, Rules and Regulations" }, h("span.skeleton.w80"), h("span.skeleton.w60")),
     h("div.pane#statute-main", { style: "display:flex;flex-direction:column;min-height:0" }));
@@ -112,6 +112,7 @@ export async function statutesPage(main, nav, docId, section) {
     const word = s?.type === "rules" ? "Rule" : s?.type === "regulations" ? "Regulation" : "Section";
     const strip = h("section.dochead.statute-section-head", { "aria-label": "Amendment strip" }, h("h2", `${word} ${entry.number}. ${entry.heading}`),
       entry.omitted_as_printed ? h("div.notice", "The held compilation prints this provision as omitted. Commencement and chain are not established here.") : null,
+      provisionView ? h("p", link(`/provision/${encodeURIComponent(docId)}/${encodeURIComponent(entry.number)}`, "Amendments, Manual notes, judgments and related provisions")) : null,
       h("details.statute-notes", h("summary", "Amendment notes, version candidates and statutory relationships"),
         h("p.muted", "Heading and any amendment note are compilation text as printed in the held copy. They are not a verified amendment history."),
         asof,

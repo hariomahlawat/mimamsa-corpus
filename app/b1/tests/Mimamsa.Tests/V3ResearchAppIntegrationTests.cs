@@ -145,6 +145,7 @@ public sealed class ResearchLayerServiceFixture : IAsyncLifetime
         };
         foreach (var (k, v) in ResearchLayerFixtureFiles.OnSettings(Files)) env[k] = v;
         var (manualStore, manualManifest) = ManualFixture.Write(Files.Dir);      // R1.1 Manual reader (ManualReaderHttpTests)
+        env["Mimamsa__ProvisionView__Enabled"] = "true";      // R1.1 (ProvisionViewHttpTests)
         env["Mimamsa__Manual__Reader__Enabled"] = "true"; env["Mimamsa__Manual__Reader__StorePath"] = manualStore; env["Mimamsa__Manual__Reader__ManifestPath"] = manualManifest;
         foreach (var (k, v) in env) psi.Environment[k] = v;
         _p = Process.Start(psi)!;

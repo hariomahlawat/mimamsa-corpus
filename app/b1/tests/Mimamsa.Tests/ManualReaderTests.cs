@@ -110,7 +110,7 @@ public class ManualReaderTests
 [Collection("research-layer")]
 public class ManualReaderHttpTests(ResearchLayerServiceFixture f)
 {
-    static readonly string[] Routes = ["/api/manual/contents", "/api/manual/unit?id=syn:ch1:para1", "/api/manual/search?q=overstayed+leave"];
+    static readonly string[] Routes = ["/api/manual/contents", "/api/manual/unit?id=syn:ch1:para1", "/api/manual/search?q=overstayed+leave", "/api/manual/regulations?para=364"];
 
     [Fact] public async Task EverySignedInUserReadsAndSearchesTheManualAndNobodyElse()
     {

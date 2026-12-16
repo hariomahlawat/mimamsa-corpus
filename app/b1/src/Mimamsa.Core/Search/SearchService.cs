@@ -81,6 +81,8 @@ public sealed partial class SearchService
     /// R1 research agent only: a provision index used for the agent's statute lane when the UI provision list is off
     /// (Provisions null). Setting it does not change any search response.
     public ProvisionIndex? AgentProvisions { get; init; }
+    /// Provision records for display pages only (provision view, Manual reader); no search or agent path reads it.
+    public ProvisionIndex? BrowseProvisions { get; init; }
     /// R1.1 statute lane shape for the research agent (AgentCandidates). LaneDivisor: the lane takes max(LaneMin, k /
     /// LaneDivisor) of the k candidates. PassagesPerProvision: opening passages taken from each provision. The R1 shape
     /// was (3, 2, 2): at the agent's k = 8 the lane held 2 passages, usually both from ONE provision. Measured on the

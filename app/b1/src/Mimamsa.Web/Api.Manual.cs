@@ -50,11 +50,27 @@ public static partial class Api
                 provisions = u.Refs.Select(k => ManualProvision(s, reader, k, omitted)).ToList(),
                 cited_by = u.Kind != ManualUnit.Provision ? null
                     : reader.Units.Where(x => x.Kind == ManualUnit.Paragraph && x.Refs.Contains(u.Id)).Select(x => new { id = x.Id, label = $"{x.Group}, para {x.Number}", heading = x.Heading }).ToList(),
+                // provisions and Regulations paragraphs the notes point to (a provision page's own number is left out)
+                points_to = u.Kind != ManualUnit.Provision ? [] : ManualReader.ProvisionsNamed(u.Notes).Where(k => k != u.Id).Select(k => ManualProvision(s, reader, k, omitted)).ToList(),
+                regulations_paras = ManualReader.RegulationsParas(u.Text + "\n" + u.Notes),
+                regulations = RegulationsLinks(s, ManualReader.RegulationsParas(u.Text + "\n" + u.Notes)),
                 removed = ManualRemoved(s, u),
                 // a code the text names that held law records as repealed: said beside the text, from the printed repeal section
                 replaced_codes = CurrentLaw.ReplacedCodesNamed(u.Text + " " + u.Notes).Where(d => s.VisibleDocument(d) is not null)
                     .Select(d => LawStatus.For(d, s.Generation.Relations, s.Generation.Documents) is { } l
                         ? new { title = s.Generation.Documents[d].Title, text = l.Text } : null).Where(x => x is not null).ToList(),
+            });
+        });
+
+        // Manual entries that cite one paragraph of the Regulations for the Army (names and places only, no Manual text)
+        app.MapGet("/api/manual/regulations", async (HttpContext ctx, AppServices s) =>
+        {
+            if (await ManualDenied(ctx, s, reader) is { } no) return no;
+            return Json(new
+            {
+                notice = ManualNotice,
+                cited_by = reader.CitingRegulations(ctx.Request.Query["para"].ToString().Trim()).Select(x => new
+                { id = x.Id, label = x.Kind == ManualUnit.Provision ? (x.Id.StartsWith("r.", StringComparison.Ordinal) ? "Notes on rule " : "Notes on section ") + x.Number : $"{x.Group}, para {x.Number}", heading = x.Heading }),
             });
         });
 
@@ -82,7 +98,7 @@ public static partial class Api
     /// Keys of provisions printed as omitted in the held Act and Rules the caller may see. The Manual's own records carry no
     /// status for any rule, so without this an omitted rule's page would show no warning.
     static HashSet<string> HeldOmitted(AppServices s) =>
-        (s.Search.Provisions ?? s.Search.AgentProvisions)?.Units.Where(x => x.Omitted && x.DocId is "act-army-1950" or "rules-army-rules-1954")
+        ProvisionsOf(s)?.Units.Where(x => x.Omitted && x.DocId is "act-army-1950" or "rules-army-rules-1954")
             .Where(x => s.VisibleDocument(x.DocId) is not null)
             .Select(x => (x.DocId == "act-army-1950" ? "s." : "r.") + x.Number).ToHashSet(StringComparer.OrdinalIgnoreCase) ?? [];
 
@@ -125,6 +141,16 @@ public static partial class Api
     [System.Text.RegularExpressions.GeneratedRegex(@"\b(?:Regs?\.?|Regulations?)\s+(?:for\s+the\s+)?Army\b|\bArmy\s+Reg", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
     private static partial System.Text.RegularExpressions.Regex ArmyRegulations();
 
+    /// The cited paragraphs, each with a link where a held volume prints its text. Empty when no volume is held.
+    static List<object> RegulationsLinks(AppServices s, List<string> cited)
+    {
+        var held = (ProvisionsOf(s)?.Units ?? []).Where(x => x.Kind == Mimamsa.Core.Search.ServiceRegulations.Kind && x.DocTitle.Contains("for the Army", StringComparison.OrdinalIgnoreCase)
+            && s.VisibleDocument(x.DocId) is not null).GroupBy(x => x.Number, StringComparer.OrdinalIgnoreCase).ToDictionary(x => x.Key, x => x.First(), StringComparer.OrdinalIgnoreCase);
+        return held.Count == 0 ? [] : cited.SelectMany(Mimamsa.Core.Search.ServiceRegulations.NumbersIn).Distinct().Select(n => held.GetValueOrDefault(n) is { } u
+            ? new { number = n, heading = (string?)u.Heading, view = ProvisionViewOn ? $"/provision/{Uri.EscapeDataString(u.DocId)}/{Uri.EscapeDataString(u.Number)}" : $"/d/{Uri.EscapeDataString(u.DocId)}?p={u.StartPage}" }
+            : (object)new { number = n, heading = (string?)null, view = (string?)null }).ToList();
+    }
+
     /// Only a status that warns: "in force" is not repeated from the Manual's records as if it were verified.
     static string? ManualStatus(ManualUnit u, HashSet<string> omitted) => u.Kind == ManualUnit.Provision && omitted.Contains(u.Id) ? "omitted" : u.StatuteStatus is "omitted" or "repealed" or "amended" ? u.StatuteStatus : null;
 
@@ -132,14 +158,14 @@ public static partial class Api
     {
         var rule = key.StartsWith("r.", StringComparison.Ordinal);
         var docId = rule ? "rules-army-rules-1954" : "act-army-1950"; var number = key[2..];
-        var pix = s.Search.Provisions ?? s.Search.AgentProvisions;
+        var pix = ProvisionsOf(s);
         var held = s.VisibleDocument(docId) is null ? null : pix?.Units.FirstOrDefault(x => x.DocId == docId && x.Number.Equals(number, StringComparison.OrdinalIgnoreCase));
         var page = reader.Find(key);
         return new
         {
             key, label = (rule ? "Army Rules 1954, rule " : "Army Act 1950, section ") + number, heading = held?.Heading ?? page?.Heading,
             status = held?.Omitted == true ? "omitted" : page is null ? null : ManualStatus(page, omitted),
-            manual = page?.Id, link = held is null ? null : $"/d/{Uri.EscapeDataString(docId)}?p={held.StartPage}",
+            manual = page?.Id, view = held is null || !ProvisionViewOn ? null : $"/provision/{Uri.EscapeDataString(docId)}/{Uri.EscapeDataString(held.Number)}", link = held is null ? null : $"/d/{Uri.EscapeDataString(docId)}?p={held.StartPage}",
         };
     }
 }

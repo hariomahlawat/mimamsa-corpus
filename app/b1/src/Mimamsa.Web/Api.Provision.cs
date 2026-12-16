@@ -1,0 +1,81 @@
+// R1.1 annotated provision view: one section, rule or regulation per screen (design: Fable e593c995, section 5B).
+// Mapped only when Mimamsa:ProvisionView:Enabled is true.
+//   GET /api/provision?doc=&number=   status, held text, recorded changes, related provisions, citing judgments, and the
+//                                     instruments referred to that are not in the library
+// Read-only and the same for Admin and User. Every document named is checked for visibility on each request. The
+// Manual's note is NOT part of this response: the page reads it from /api/manual/unit, so the Manual's text keeps one route
+// with its own access decision. Nothing here is a legal finding; records are automated candidates unless read from text.
+using Mimamsa.Core.Generation;
+using Mimamsa.Core.Search;
+using Mimamsa.Core.Statutes;
+
+namespace Mimamsa.Web;
+
+public static partial class Api
+{
+    public const string ProvisionViewKey = "Mimamsa:ProvisionView:Enabled";
+    internal static bool ProvisionViewOn;
+
+    static ProvisionIndex? ProvisionsOf(AppServices s) => s.Search.Provisions ?? s.Search.AgentProvisions ?? s.Search.BrowseProvisions;
+
+    static void MapProvision(WebApplication app)
+    {
+        app.MapGet("/api/provision", async (HttpContext ctx, AppServices s) =>
+        {
+            if (await User(ctx, s) is null) return Json(new { error = "auth" }, 401);
+            string doc = ctx.Request.Query["doc"].ToString(), number = ctx.Request.Query["number"].ToString().Trim();
+            bool Seen(string id) => s.VisibleDocument(id) is { } v && !s.BoundaryExcluded(ctx, v.DocId, v.CopySha);
+            var pix = ProvisionsOf(s);
+            int at = pix is null || !Seen(doc) ? -1 : pix.Units.ToList().FindIndex(x => x.DocId == doc && x.Number.Equals(number, StringComparison.OrdinalIgnoreCase));
+            if (at < 0) return Json(new { state = "unavailable", notice = NotAvailable }, 404);
+            var g = s.Generation; var u = pix!.Units[at]; var d = g.Documents[doc];
+            var history = ProvisionDossier.History(g, u);
+            var status = ProvisionDossier.Status(u.Omitted, history, LawStatus.For(doc, g.Relations, g.Documents), u.Caution);
+            var text = ProvisionDossier.Paragraphs(d, u);
+            object Near(int i) => i >= 0 && i < pix.Units.Count && pix.Units[i].DocId == doc ? ProvisionLink(pix.Units[i]) : null!;
+            object Page(string id, int? page) => new { doc_id = id, page, title = g.Documents[id].Title };
+
+            var (from, to) = pix.ReferencesOf(at);
+            List<object> Linked(IEnumerable<(int Unit, string Printed)> refs) => refs.GroupBy(r => r.Unit).Select(x => x.First())
+                .Where(r => Seen(pix.Units[r.Unit].DocId)).OrderBy(r => pix.Units[r.Unit].DocId != doc).ThenBy(r => r.Unit)
+                .Select(r => (object)new { provision = ProvisionLink(pix.Units[r.Unit]), same_document = pix.Units[r.Unit].DocId == doc, printed = r.Printed }).ToList();
+
+            var cited = ProvisionDossier.CitedBy(g, u).Where(c => Seen(c.DocId)).Select(c => (c, d: g.Documents[c.DocId]))
+                .OrderByDescending(x => x.d.IssueDate, StringComparer.Ordinal).ThenBy(x => x.d.DocId, StringComparer.Ordinal).ToList();
+
+            var notHeld = s.Search.NotHeldInstruments(string.Join("\n", text)).Select(n => new { name = n, why = "Named in the text of this provision." })
+                .Concat(history.Where(h => !h.InstrumentHeld && h.Kind is not ("edition" or "commencement"))
+                    .Select(h => h.Instrument).Distinct().Select(n => new { name = n, why = "Recorded in the amendment history; no copy of it is in the library." })).ToList();
+
+            return Json(new
+            {
+                provision = ProvisionLink(u), title = d.Title, doc_id = doc, page = u.StartPage, previous = Near(at - 1), next = Near(at + 1),
+                status = new { code = status.Code, label = status.Label, text = status.Text },
+                text, ocr = d.Pages.TryGetValue(u.StartPage, out var pg) && pg.Method == "ocr", quotable = d.QuotingPermitted && d.AccessMarking is null,
+                prints_notes = u.HasNotes, regulations = u.Kind == ServiceRegulations.Kind,
+                history = history.Select(h => new
+                {
+                    kind = h.Kind, change = h.Change, instrument = h.Instrument, instrument_date = h.InstrumentDate, when = h.When, date_stated = h.DateStated,
+                    instrument_held = h.InstrumentHeld, conflicting = h.Conflicting, savings = h.Savings,
+                    pages = h.HeldPages.Where(e => e.DocId is not null && Seen(e.DocId)).GroupBy(e => (e.DocId, e.Page)).Select(e => Page(e.Key.DocId!, e.Key.Page)),
+                }),
+                history_note = "Found automatically from the instruments held here. It has not been checked by a legal officer and may be incomplete.",
+                refers_to = Linked(from.Where(r => r.Relation == "refers_to").Select(r => (r.To, r.Printed))),
+                referred_to_by = Linked(to.Where(r => r.Relation == "refers_to").Select(r => (r.From, r.Printed))),
+                judgments = cited.Select(x => new
+                {
+                    doc_id = x.d.DocId, title = x.d.Title, court = x.d.Judicial?.Court, date = x.d.IssueDate, page = x.c.Page, mentions = x.c.Mentions,
+                    quote = x.d.QuotableText && x.d.AccessMarking is null ? x.c.Quote : null,
+                }),
+                judgments_note = "Found automatically. A citation does not show how the court treated the provision, and other judgments may cite it.",
+                not_held = notHeld,
+            });
+        });
+    }
+
+    static object ProvisionLink(ProvisionUnit u) => new
+    {
+        doc_id = u.DocId, number = u.Number, label = (u.Kind switch { "r" => "Rule ", "reg" => "Regulation ", ServiceRegulations.Kind => "Paragraph ", _ => "Section " }) + u.Number,
+        heading = u.Heading, instrument = u.DocTitle, omitted = u.Omitted, href = $"/provision/{Uri.EscapeDataString(u.DocId)}/{Uri.EscapeDataString(u.Number)}",
+    };
+}
