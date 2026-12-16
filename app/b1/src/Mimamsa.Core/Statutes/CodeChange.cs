@@ -7,7 +7,10 @@ using Mimamsa.Core.Generation;
 namespace Mimamsa.Core.Statutes;
 
 public sealed record CodePair(string OldDocId, string OldTitle, string NewDocId, string NewTitle, string? Commencement, RelationEvidence? CommencementEvidence,
-                              RelationEvidence? Repeal, RelationEvidence? Savings);
+                              RelationEvidence? Repeal, RelationEvidence? Savings, NamedProvision? OldProvision = null, NamedProvision? NewProvision = null);
+
+/// A provision of one code whose printed heading shares a word with the question. Found by words, not by a correspondence table.
+public sealed record NamedProvision(string Number, string Heading, int Page);
 
 public static class CodeChange
 {
@@ -22,7 +25,8 @@ public static class CodeChange
     static Regex R(string p) => new(p, RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
     /// Pairs the question names, or one of whose codes is among the `shown` documents. `visible`: documents the caller may see.
-    public static List<CodePair> For(string question, IEnumerable<string> shown, StatuteRelations rel, Func<string, DocumentRecord?> visible)
+    public static List<CodePair> For(string question, IEnumerable<string> shown, StatuteRelations rel, Func<string, DocumentRecord?> visible,
+                                     Func<string, NamedProvision?>? closest = null)
     {
         var ids = shown.ToHashSet(StringComparer.Ordinal);
         var outp = new List<CodePair>();
@@ -32,7 +36,7 @@ public static class CodeChange
             StatuteNotice? N(string doc, string kind) => rel.FamilyOfDoc.TryGetValue(doc, out var f) && rel.Notices.TryGetValue(f, out var l)
                 ? l.FirstOrDefault(x => x.Kind == kind && (x.Evidence is null || visible(x.Evidence.DocId) is not null)) : null;
             var c = N(n, "commencement_notification");
-            outp.Add(new CodePair(o, od.Title ?? o, n, nd.Title ?? n, c?.Text, c?.Evidence, N(o, "repealed_by")?.Evidence, N(o, "savings_transitional")?.Evidence));
+            outp.Add(new CodePair(o, od.Title ?? o, n, nd.Title ?? n, c?.Text, c?.Evidence, N(o, "repealed_by")?.Evidence, N(o, "savings_transitional")?.Evidence, closest?.Invoke(o), closest?.Invoke(n)));
         }
         return outp;
     }

@@ -184,6 +184,45 @@ public class ProvisionReferenceServingTests
     }
 }
 
+/// R1.1: the notices that say what the shown passages lack, and each code's closest heading (synthetic SYN site).
+public class PassageNamingNoticeTests
+{
+    static readonly Lazy<SearchService> Svc = new(() => { var ix = SearchIndex.Build(Syn.Gen); return new SearchService(ix, _ => false) { Provisions = ProvisionIndex.Build(ix) }; });
+
+    [Fact] public void AnswersWithoutAnArmyProvisionOnTheQuestionsWordsAreFlagged()
+    {
+        var w = new Dictionary<string, double> { [Text.Stem("theft")] = 5, [Text.Stem("comrade")] = 5, [Text.Stem("soldier")] = 1 };
+        Assert.False(SearchService.WeakArmyMatch(w, new[] { ("act-army-1950", "52. Theft from a comrade") }));
+        Assert.True(SearchService.WeakArmyMatch(w, new[] { ("act-army-1950", "Any soldier may be relieved") }));
+        Assert.True(SearchService.WeakArmyMatch(w, new[] { ("sc-1990-x", "theft from a comrade by a soldier") }));   // a judgment is not a provision
+        Assert.True(SearchService.WeakArmyMatch(w, Array.Empty<(string, string)>()));
+    }
+
+    [Theory]
+    [InlineData("May a sailor be tried under the Navy Act for theft?")]
+    [InlineData("Does the Air Force Act allow stoppages?")]
+    [InlineData("Is theft under the IPC triable by court-martial?")]
+    public void QuestionsAboutOtherLawAreNotFlagged(string q) => Assert.False(Svc.Value.WeakArmyMatch(q, new[] { ("act-navy-1957", "text") }));
+
+    [Fact] public void AClosestHeadingMustShareASubjectWord()
+    {
+        static ProvisionUnit U(string h, bool omitted = false) => new("x#s1", 0, "x", "X", "section", "1", h, omitted, 1, 0, [0], false);
+        var theft = SearchService.SubjectStems("Under which penal provision is a soldier charged for theft?");
+        Assert.Equal(new[] { Text.Stem("theft") }, theft);
+        Assert.True(SearchService.NamesSubject(U("Theft."), theft));
+        Assert.False(SearchService.NamesSubject(U("Punishment for murder."), theft));
+        Assert.False(SearchService.NamesSubject(U("Theft.", omitted: true), theft));
+        Assert.Empty(SearchService.SubjectStems("Which penal law applies to a soldier?"));   // names no subject: nothing is guessed
+        Assert.Null(Svc.Value.ClosestIn("act-not-held", "theft"));
+    }
+
+    [Theory]
+    [InlineData("a soldier is handed to a magistrate", true)]
+    [InlineData("handed over to the civil police", true)]
+    [InlineData("the document was handed to him", false)]
+    public void HandingToACivilAuthorityMeansDelivery(string q, bool expected) => Assert.Equal(expected, PlainWords.For(q).Contains("delivery"));
+}
+
 /// R1.1: shape of the research agent's statute lane (SearchService.LanePassages, used by AgentCandidates): one opening
 /// passage from each of several provisions, not two passages of one. Measured on the development sets in
 /// legal_knowledge/audit_work/R11-RETRIEVAL. Constructed provision hits (no site needed).

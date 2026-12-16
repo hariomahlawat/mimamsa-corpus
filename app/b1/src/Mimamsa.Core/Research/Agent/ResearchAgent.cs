@@ -47,6 +47,8 @@ public sealed record AgentOptions
     /// With KeepLeadProvision: true when the question names the leading provision by its printed heading. It is then shown first,
     /// whatever the model chose.
     public Func<string, bool>? NamesProvision { get; init; }
+    /// R1.1 experiment: false shows passages by search rank and leaves the model only the planning step.
+    public bool ModelSelects { get; init; } = true;
     public int MaxQuoteChars { get; init; } = 700;
     public int ModelPassageChars { get; init; } = 360;
     /// PD-AI-02: generated synthesis is shown only when this is true (owner decision pending; default OFF).
@@ -288,7 +290,7 @@ public sealed partial class ResearchAgent
     {
         var rankOrder = cand.Select(p => (p, EvidenceRole.RELEVANT)).ToList();
         _selectedBy = "search_rank";
-        if (_model is null) return rankOrder;
+        if (_model is null || !_o.ModelSelects) return rankOrder;
         _selectedBy = "search_rank_model_unusable";
         var sb = new StringBuilder("Question: ").Append(Neutralise(question)).Append("\n\n");
         for (int i = 0; i < cand.Count; i++)

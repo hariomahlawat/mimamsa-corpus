@@ -135,7 +135,7 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
         foreach (var reserve in reserves)
         {
         var agent = new ResearchAgent(Retrieve, Doc, new ClaimVerifier(src, registry), model,
-                                      new AgentOptions { SynthesisEnabled = Environment.GetEnvironmentVariable("MIMAMSA_M1_SYNTHESIS") == "1", ReserveJudgments = reserve, NamesProvision = search.AgentHeadingNamed ? x => search.NamedByHeading(x) is not null : null, KeepLeadProvision = Environment.GetEnvironmentVariable("MIMAMSA_M1_KEEP_LEAD") == "1" }, src);
+                                      new AgentOptions { ModelSelects = Environment.GetEnvironmentVariable("MIMAMSA_M1_MODEL_SELECT") != "0", SynthesisEnabled = Environment.GetEnvironmentVariable("MIMAMSA_M1_SYNTHESIS") == "1", ReserveJudgments = reserve, NamesProvision = search.AgentHeadingNamed ? x => search.NamedByHeading(x) is not null : null, KeepLeadProvision = Environment.GetEnvironmentVariable("MIMAMSA_M1_KEEP_LEAD") == "1" }, src);
         var results = new List<object>();
         int i = 0;
         // MIMAMSA_M1_QUESTIONS: a file with one question per line, replacing the built-in list (answer-level evaluation)
@@ -155,7 +155,7 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
             if (a.Abstained) Assert.Empty(a.Evidence);
             var notHeld = search.NotHeldInstruments(q);   // as the web layer's not_held (Api.Agent)
             results.Add(new { q, ms, not_held = notHeld, editions = Mimamsa.Core.Statutes.Editions.For(q, a.Evidence.Select(e => e.DocId), g.Documents.Values.Where(d => elig.Visible(d.DocId) is not null)), editions_note = Mimamsa.Core.Statutes.EditionSet.Text,
-                              code_change = Mimamsa.Core.Statutes.CodeChange.For(q, a.Evidence.Select(e => e.DocId), g.Relations, elig.Visible), code_change_note = Mimamsa.Core.Statutes.CodeChange.Text,
+                              code_change = Mimamsa.Core.Statutes.CodeChange.For(q, a.Evidence.Select(e => e.DocId), g.Relations, elig.Visible, d => search.ClosestIn(d, q)), weak_match = search.WeakArmyMatch(q, a.Evidence.Select(e => (e.DocId, e.Text))) ? SearchService.WeakMatchText : null, code_change_note = Mimamsa.Core.Statutes.CodeChange.Text,
                               unread_pages = Mimamsa.Core.Statutes.Editions.Unread(a.Evidence.Select(e => e.DocId).Distinct().Select(elig.Visible).OfType<DocumentRecord>()), named_elsewhere = search.NamesOutsideStatutes(q), manual_compare = Mimamsa.Web.Api.ManualCompare(search, elig.Visible, manual, q), a.Queries, a.PlannedBy, a.SelectedBy, a.Abstained, a.SynthesisState, a.Synthesis, a.SynthesisDropped,
                               evidence = a.Evidence.Select(e => new { e.Ref, e.Kind, e.DocId, e.Title, e.Page, e.Role, e.DocType, e.IssueDate, e.Text,
                                   law_status = Mimamsa.Core.Statutes.LawStatus.ForPassage(e.DocId, e.Text, g.Relations, g.Documents, g.LaterDecisions, t => search.OmittedIn(t), search.ProvisionsAt(e.DocId, e.Page, e.Start, e.End)) }),

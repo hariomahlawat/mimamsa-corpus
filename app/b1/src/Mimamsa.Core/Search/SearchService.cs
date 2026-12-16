@@ -298,6 +298,51 @@ public sealed partial class SearchService
         .Where(u => u.DocId is MimlArmyAct or MimlArmyRules && !u.Omitted && !_docHidden(u.DocId) && CurrentLaw.AsksAboutOmitted(u.Heading, question))
         .OrderByDescending(u => u.Heading.Length).FirstOrDefault();
 
+    static HashSet<string> Stems(string s) => Text.Tokenize(s).Select(t => t.Term).Where(t => t.Length > 2 && !Text.Stopwords.Contains(t) && !t.All(char.IsDigit)).Select(Text.Stem).ToHashSet(StringComparer.Ordinal);
+    // words of a question about the codes that name no subject
+    static readonly HashSet<string> CodeWords = Stems("soldier officer charge charged charges offence offences law laws code codes act penal criminal procedure evidence section sections provision provisions apply applies applied force same date indian new old case trial proceeding proceedings bharatiya nyaya nagarik suraksha sakshya sanhita adhiniyam court courts person persons");
+
+    /// The provision of one code whose heading shares a subject word with the question, best-ranked first; null when none does.
+    public Statutes.NamedProvision? ClosestIn(string docId, string question)
+    {
+        if ((Provisions ?? AgentProvisions) is not { } pix) return null;
+        var plain = PlainWords.For(question);
+        var want = SubjectStems(question + " " + string.Join(" ", plain));
+        if (want.Count == 0) return null;
+        var u = pix.Lookup(string.Join(" ", Text.Tokenize(question + " " + string.Join(" ", plain)).Select(t => t.Term).Where(t => want.Contains(Text.Stem(t))).Distinct()), _ix.Resolver, d => d != docId || _docHidden(d), 20, plain.Count > 0 ? new ProvisionQuery(Expansion: plain) : null).Hits
+                   .Select(h => h.Unit).FirstOrDefault(x => x.DocId == docId && NamesSubject(x, want));
+        return u is null ? null : new Statutes.NamedProvision(u.Number, u.Heading, u.StartPage);
+    }
+
+    /// Subject words of a question about the codes: code names and procedural words left out.
+    public static HashSet<string> SubjectStems(string question) { var w = Stems(question); w.ExceptWith(CodeWords); return w; }
+    public static bool NamesSubject(ProvisionUnit u, HashSet<string> subject) => !u.Omitted && Stems(u.Heading).Overlaps(subject);
+
+    /// R1.1: below this share of the question's words (weighted by rarity), no Army provision shown is taken to be about it.
+    /// Set on Fable's blind grades of 248 development answers: 61 of 105 Poor flagged, 28 of 143 others.
+    public const double ArmyMatchFloor = 0.3;
+    public const string WeakMatchText = "No Army Act, Army Rules or Armed Forces Tribunal Act passage shown here shares the main words of your question. These passages may not answer it.";
+
+    /// True when a question that names no other service, code or instrument is answered without an Army provision on its words.
+    public bool WeakArmyMatch(string question, IEnumerable<(string DocId, string Text)> shown)
+    {
+        if (CodeMention.IsMatch(question) || new[] { ServiceNamed(question), AgentServiceOf(question, PhraseServices) }.Any(v => v is not null && !v.Equals("Army", StringComparison.OrdinalIgnoreCase))) return false;
+        if (NamedInstrument(question, out var named) is { } docs && named && !docs.Any(d => IsArmyStatute(_ix.Docs[d].DocId))) return false;
+        var weight = new Dictionary<string, double>(StringComparer.Ordinal);
+        foreach (var t in Text.Tokenize(question).Select(t => t.Term).Where(t => t.Length > 2 && !Text.Stopwords.Contains(t) && !t.All(char.IsDigit)).Distinct())
+            weight[Text.Stem(t)] = _ix.Idf(_ix.Postings.Df(t));
+        return WeakArmyMatch(weight, shown);
+    }
+
+    public static bool WeakArmyMatch(IReadOnlyDictionary<string, double> weight, IEnumerable<(string DocId, string Text)> shown)
+    {
+        var total = weight.Values.Sum();
+        if (total <= 0) return false;
+        double best = shown.Where(x => IsArmyStatute(x.DocId)).Select(x => Stems(x.Text).Where(weight.ContainsKey).Sum(t => weight[t]) / total).DefaultIfEmpty(0).Max();
+        return best < ArmyMatchFloor;
+    }
+    static bool IsArmyStatute(string id) => id is MimlArmyAct or MimlArmyRules || id.StartsWith("act-armed-forces-tribunal", StringComparison.Ordinal);
+
     /// Numbers of the provisions whose passages overlap a span of a page ("106"); empty when not known.
     public IReadOnlyCollection<string> ProvisionsAt(string docId, int page, int start, int end) =>
         (Provisions ?? AgentProvisions)?.Units.Where(u => u.DocId == docId && u.Passages.Any(p => _ix.Passages[p] is var x && x.Page == page && x.CharStart < end && start < x.CharEnd)).Select(u => u.Number).ToList() ?? [];

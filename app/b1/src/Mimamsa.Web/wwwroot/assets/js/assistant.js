@@ -146,6 +146,9 @@ function codeChangeNotice(r) {
     h("ul", ...r.code_change.map((c) => h("li", h("a", { href: `/d/${encodeURIComponent(c.oldDocId)}` }, c.oldTitle), " was replaced by ", h("a", { href: `/d/${encodeURIComponent(c.newDocId)}` }, c.newTitle), ". ",
       c.commencement ? `${c.commencement} (Date read from the text of the held notification, not from its record.) ` : "The commencement date is not established from a document you can open here. ",
       ...[at(c.commencementEvidence, "Notification"), at(c.repeal, "Repeal"), at(c.savings, "Savings")].filter(Boolean).flatMap((a, i) => i ? [" · ", a] : [a]),
+      (c.oldProvision || c.newProvision) ? h("p", "Closest headings by the words of your question: ",
+        ...[[c.oldDocId, c.oldTitle, c.oldProvision], [c.newDocId, c.newTitle, c.newProvision]].filter((x) => x[2]).flatMap(([d, title, p], i) => [i ? "; " : "",
+          h("a", { href: `/d/${encodeURIComponent(d)}?p=${p.page}` }, `${title}, section ${p.number}`), ` (${p.heading.replace(/[.\s]+$/, "")})`]), ". They are matched by words, not by a correspondence table.") : null,
       c.savings ? h("details", h("summary", "Savings text as printed"), h("blockquote.ask-text", c.savings.quote)) : null))));
 }
 
@@ -184,6 +187,7 @@ function manualCompare(c) {
 function answerView(r) {
   const out = h("div.ask-answer");
   add(out, notHeldNotice(r));
+  if (r.weak_match) add(out, h("div.notice.ask-weak", { role: "status" }, h("strong", "Check these passages. "), r.weak_match));
   add(out, codeChangeNotice(r), editionsNotice(r), unreadNotice(r), namedElsewhere(r), manualCompare(r.manual_compare));
   if (r.abstained || !r.evidence?.length) {
     add(out, h("div.ask-note", { role: "status" }, h("h2", "No passage could be shown"), h("p", r.disclosures?.[0] || "Nothing matched closely enough."),
