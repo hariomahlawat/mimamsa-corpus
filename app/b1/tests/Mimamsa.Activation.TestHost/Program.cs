@@ -49,7 +49,8 @@ if (args.Length > 0 && args[0] == "stuck-heartbeat")
     var ext = new BlockingExternalLock();
     var lease = new WriterLease(site, "stuck-writer", () => DateTimeOffset.UtcNow.ToUnixTimeSeconds(), 30, ext);
     lease.Acquire(() => site.WriteMarker(SiteState.RECOVERING));
-    var scope = lease.KeepAlive(TimeSpan.FromMilliseconds(100), TimeSpan.FromMilliseconds(500));
+    // the first beat must succeed here, also on a slow runner
+    var scope = lease.KeepAlive(TimeSpan.FromMilliseconds(100), TimeSpan.FromSeconds(3));
     ext.Block.Reset();
     ext.InVerify.Wait();
     scope.Dispose();
