@@ -1,0 +1,64 @@
+# Morning report, 17 December 2026 (independent evaluation)
+
+State as of late evening on 16 December. It will be updated if results arrive overnight.
+
+## Verified findings
+
+1. **RC-3 states something untrue about its own library (defect R1-D020, confirmed independently).** The RC-3 library holds all three commencement notifications for the 2023 codes; the RC-3 source at 13767a33 has a fixed sentence saying none is identified (`StatuteRelations.cs` line 98) and a second statement to the same effect (`EvidenceAssessor.cs` line 128). Engineering reported one sentence; the second is put to it.
+2. **The app never abstains.** In the baseline and in the leading configuration, the abstention flag is false on all 62 development questions, including the 18 graded Poor in the leading configuration. "Not held" is flagged once.
+3. **The on-device model's choice of passages shows no benefit.** In the leading configuration the model chose on 22 questions (10 Good, 45 per cent); search order was used on 39 (30 Good, 77 per cent). Not a controlled comparison; a control run is requested.
+4. **The Regulations for the Army copy fits the Manual's citations.** The Manual cites 68 distinct Regulations paragraphs by number. None is among the 279 printed blank or the 40 missing from the copy. For 67 the cited paragraph is on the subject the Manual gives; one (paragraph 348, cited from the note to section 34) is doubtful and paragraph 364 is draft wording.
+5. **The leak check overlap is Regulations text.** The 46-word run shared by the Regulations and the Manual sits at paragraph 396, which the Manual paragraph cites three times.
+6. **Six instruments verified on the corpus repository** at 89fe0f3d by re-download and checksum.
+
+## Measurable improvements (development questions; passages shown, not written answers)
+
+| Measure, 50 ordinary questions | Baseline | Leading configuration |
+| --- | --- | --- |
+| Good / Mixed / Poor | 17 / 7 / 26 | 36 / 1 / 13 |
+| Right provision shown | 23 | 36 |
+| Right provision shown first | 2 | 23 |
+| Questions with a relevant judgment | 25 | 30 |
+| Wrong-service passages | 69 | 30 |
+| Current-law questions passed (of 12) | 4 | 7 |
+
+Fixes for the five failing current-law questions are written and unit-tested by engineering but not run. The rerun is blocked: the library build was refused by the Manual leak check and needs the owner's approval to rebuild the private indexes.
+
+## Not done, and why
+
+- **Written answers have never been graded.** Every run so far has synthesis off. Answer correctness, citation accuracy in prose and procedural usefulness of a written answer are untested. A synthesis run is requested from engineering; it may need the open owner decision on synthesis.
+- **Expanded corpus through the app:** not possible until the build is unblocked. Evaluated from the source side instead (items 4 to 6).
+- **Provision view and Manual browsing:** no development instance was running; only the RC-3 instance was up.
+- **Acceptance sets:** four private files (25 general, six staleness, five edition, four code-change), all unrun.
+
+## Unresolved legal issues (for a competent reader, not settled here)
+
+- Which edition of the entitlement rules governs a case: 1982 (not held), 2008 or 2023. All held editions carry status unknown; the links are proposals.
+- The Pension Regulations for the Army 2008 save the 1961 edition for a stated class of personnel. The 1961 edition is not held.
+- Paragraph 364 of the Regulations is draft-amendment wording in the copy.
+- Relations among the pension letters: 27 candidate amending references found by machine, none verified (`records/PENSION_LETTER_RELATION_CANDIDATES.md`).
+- Whether the RC-3 acceptance of 15 December is affected by R1-D020 is with Codex.
+
+## Remaining corpus gaps, ranked by how many held documents name them
+
+Counts are exact-phrase searches on the RC-3 library (5,138 documents).
+
+| Instrument | Held documents naming it | Position |
+| --- | --- | --- |
+| Entitlement rules, 1982 edition | 282 | Not obtained; no official copy found |
+| Regulations for the Medical Services of the Armed Forces | 246 | Not held; not yet searched for |
+| Pension Regulations for the Army, 1961 edition | 210 | Not held; not on the department's site |
+| Guide to Medical Officers, editions before 2023 | part of 365 naming the Guide | Only 2023 held |
+| Army Orders and Army Instructions | 75 and 22 | Internal; outside public acquisition |
+| Leave rules | 27 | Not held |
+
+Also waiting: 24 pension and disability files approved for ingestion, pending the owner's answer in the engineering session.
+
+## Recommendations
+
+1. Approve or refuse the private index rebuild, and decide whether the owner-supplied Regulations may count as a comparison source for the leak check. Everything else waits on this.
+2. Have engineering add a plain signal when none of the shown passages is on the point; at present poor results look the same as good ones.
+3. Run one control with the model's passage selection switched off before freezing the design.
+4. Authorise one written-answer run on the development questions so the answer layer can be graded at all.
+5. Search for the Regulations for the Medical Services; if any reader has a printed 1982 entitlement rules or 1961 pension regulations, an Admin upload is the practical route.
+6. Four further pension letters would close most cross-references in the approved set: 29 September 2009, 14 August 2001, 11 and 12 November 2008.
