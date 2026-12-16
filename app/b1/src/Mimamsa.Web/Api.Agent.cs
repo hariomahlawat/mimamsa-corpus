@@ -195,6 +195,8 @@ public static partial class Api
                 not_held = s.Search.NotHeldInstruments(ans.Question),
                 editions = Mimamsa.Core.Statutes.Editions.For(ans.Question, evidence.Select(e => e.DocId), s.Generation.Documents.Values.Where(d => s.VisibleDocument(d.DocId) is not null)),
                 editions_note = Mimamsa.Core.Statutes.EditionSet.Text,
+                code_change = Mimamsa.Core.Statutes.CodeChange.For(ans.Question, evidence.Select(e => e.DocId), s.Generation.Relations, s.VisibleDocument),
+                code_change_note = Mimamsa.Core.Statutes.CodeChange.Text,
                 unread_pages = Mimamsa.Core.Statutes.Editions.Unread(evidence.Select(e => e.DocId).Distinct().Select(s.VisibleDocument).OfType<Mimamsa.Core.Generation.DocumentRecord>()),
                 named_elsewhere = s.Search.NamesOutsideStatutes(ans.Question),
                 manual_compare = ManualCompare(s.Search, s.VisibleDocument, Manual, ans.Question),

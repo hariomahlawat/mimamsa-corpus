@@ -138,6 +138,17 @@ function notHeldNotice(r) {
     "No passage below comes from it, so none of them answers for it. Absence here does not mean the instrument does not exist.");
 }
 
+// the 2023 criminal codes and the ones they replaced: commencement, repeal and savings as printed, no view on which applies
+function codeChangeNotice(r) {
+  if (!r.code_change?.length) return null;
+  const at = (e, label) => e ? h("a", { href: `/d/${encodeURIComponent(e.docId)}?p=${e.page}` }, label) : null;
+  return h("div.notice.ask-code-change", { role: "note" }, h("strong", "The criminal codes changed. "), r.code_change_note,
+    h("ul", ...r.code_change.map((c) => h("li", h("a", { href: `/d/${encodeURIComponent(c.oldDocId)}` }, c.oldTitle), " was replaced by ", h("a", { href: `/d/${encodeURIComponent(c.newDocId)}` }, c.newTitle), ". ",
+      c.commencement ? `${c.commencement} (Date read from the text of the held notification, not from its record.) ` : "The commencement date is not established from a document you can open here. ",
+      ...[at(c.commencementEvidence, "Notification"), at(c.repeal, "Repeal"), at(c.savings, "Savings")].filter(Boolean).flatMap((a, i) => i ? [" · ", a] : [a]),
+      c.savings ? h("details", h("summary", "Savings text as printed"), h("blockquote.ask-text", c.savings.quote)) : null))));
+}
+
 // rules known in several editions: each held one with its dates, each known one that is not held, none marked as governing
 function editionsNotice(r) {
   if (!r.editions?.length) return null;
@@ -173,7 +184,7 @@ function manualCompare(c) {
 function answerView(r) {
   const out = h("div.ask-answer");
   add(out, notHeldNotice(r));
-  add(out, editionsNotice(r), unreadNotice(r), namedElsewhere(r), manualCompare(r.manual_compare));
+  add(out, codeChangeNotice(r), editionsNotice(r), unreadNotice(r), namedElsewhere(r), manualCompare(r.manual_compare));
   if (r.abstained || !r.evidence?.length) {
     add(out, h("div.ask-note", { role: "status" }, h("h2", "No passage could be shown"), h("p", r.disclosures?.[0] || "Nothing matched closely enough."),
       r.queries?.length ? h("p", "Search the library instead: ", ...r.queries.flatMap((q, i) => [i ? " · " : "", h("button.linklike", { type: "button", onclick: () => ctx.searchFor(q) }, q)])) : null));

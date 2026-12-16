@@ -562,6 +562,22 @@ public class PassageNamingTests
     [InlineData("Conduct in 2024 under the IPC")]                                             // month not given
     public void EarlierOrUndatedQuestionsAreNotReordered(string q) => Assert.Empty(CurrentLaw.Successors(q, q));
 
+    [Theory]
+    [InlineData("Is the charge framed under the Indian Penal Code or the new law?", "", "act-bns-2023")]
+    [InlineData("Which evidence law applies to it?", "", "act-bsa-2023")]
+    [InlineData("Which criminal procedure code applies?", "", "act-bnss-2023")]
+    [InlineData("May the CO hear this charge?", "act-ipc-1860", "act-bns-2023")]      // an old code is among the passages shown
+    [InlineData("How is a summary of evidence recorded?", "", "")]
+    public void ChangedCodesAreShownAsPairs(string q, string shown, string expected)
+    {
+        var rel = new Mimamsa.Core.Statutes.StatuteRelations { Instruments = [], FamilyOfDoc = new Dictionary<string, string>(), Edges = [],
+            Notices = new Dictionary<string, List<Mimamsa.Core.Statutes.StatuteNotice>>(), CommanderTasks = [], TableStatus = new Dictionary<string, string>() };
+        var r = Mimamsa.Core.Statutes.CodeChange.For(q, new[] { shown }, rel, id => Doc(id, id, null));
+        Assert.Equal(expected, string.Join(",", r.Select(x => x.NewDocId)));
+        Assert.All(r, x => Assert.Null(x.Commencement));                                  // nothing is said without a held notice
+        Assert.Empty(Mimamsa.Core.Statutes.CodeChange.For(q, new[] { shown }, rel, _ => null));
+    }
+
     [Fact] public void PageListsAreShortened() => Assert.Equal("1, 20–22, 62", Mimamsa.Core.Statutes.Editions.Ranges(new[] { 1, 20, 21, 22, 62 }));
 
     [Fact] public void NothingIsSaidWhenTheOmittingTextIsHidden() => Assert.Empty(Omitted.In("field punishment", _ => false));
