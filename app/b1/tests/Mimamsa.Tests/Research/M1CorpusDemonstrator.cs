@@ -109,7 +109,14 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
         ILocalModel? model = onnx is null ? null : reserves.Length > 1 ? new Remembering(onnx) : onnx;
         log.WriteLine($"model {(model is null ? "none" : model.ModelId)} in {sw.ElapsedMilliseconds} ms");
 
+        var retrieved = new List<object>();   // per planned query, in order: tells "not retrieved" from "retrieved but not selected"
         IReadOnlyList<Passage> Retrieve(string q, int k)
+        {
+            var r = Ranked(q, k);
+            retrieved.Add(new { query = q, passages = r.Select(p => new { p.DocId, p.PassageId, p.Page, p.CharStart, p.CharEnd }) });
+            return r;
+        }
+        List<Passage> Ranked(string q, int k)
         {
             return search.AgentCandidates(q, k, pi => ix.Docs[ix.DocOf(pi)] is var d && ((d.QuotingPermitted && d.AccessMarking is null) || Mimamsa.Web.Api.AgentDiscoveryAllowed(d)))
                          .Select(pi => ix.Passages[pi]).ToList();   // as the web layer (review B1)
@@ -129,7 +136,7 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
             ? File.ReadAllLines(qf).Where(l => l.Trim().Length > 0).ToArray() : Questions;
         foreach (var q in questions)
         {
-            sw.Restart();
+            sw.Restart(); retrieved.Clear();
             var a = agent.Ask(new RequestContext("m1-" + i, "m1-demo", "m1-session", OutputClass.ORIGINAL_SOURCE_RESEARCH), q);
             var ms = sw.ElapsedMilliseconds;
             log.WriteLine($"Q{i}: {ms} ms; evidence {a.Evidence.Count}; synthesis {a.SynthesisState}; abstained {a.Abstained}");
@@ -143,7 +150,7 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
             results.Add(new { q, ms, not_held = notHeld, a.Queries, a.PlannedBy, a.SelectedBy, a.Abstained, a.SynthesisState, a.Synthesis, a.SynthesisDropped,
                               evidence = a.Evidence.Select(e => new { e.Ref, e.Kind, e.DocId, e.Title, e.Page, e.Role, e.DocType, e.IssueDate, e.Text,
                                   law_status = Mimamsa.Core.Statutes.LawStatus.For(e.DocId, g.Relations, g.Documents) }),
-                              a.CandidatesConsidered, a.QuotationsRejected, a.Disclosures, a.TimingsMs });
+                              a.CandidatesConsidered, a.QuotationsRejected, retrieved = retrieved.ToList(), a.Disclosures, a.TimingsMs });
             i++;
         }
         File.WriteAllText(reserves.Length == 1 ? outPath : outPath.Replace(".json", $"-j{reserve}.json"), JsonSerializer.Serialize(results, new JsonSerializerOptions { WriteIndented = true }));
