@@ -209,3 +209,7 @@ Position after this search:
 
 Recommended source for the 1978 rules if the Gazette cannot be had: the Rajasthan High Court compilation (carries the notification number), with the Uttarakhand compilation as the cross-check, labelled "as reproduced in High Court rules; Gazette text not held; 1987 amendment not verified".
 
+### Further correction to section 7 (Regulations for the Army), same day
+
+Opus corrected its paragraph splitter and re-pinned the dataset at commit `a55fe511cbcb01cb274ce6b6eff222826d262a9d` (branch stream-a-mkr2); the two original files are unchanged. Current counts: 1,086 of 1,405 paragraph numbers have text, 279 are printed blank, 40 are not in the copy. Paragraph 473 does have text, so every paragraph the Manual cites has text in this copy. Both files were downloaded again read-only at the new commit and their SHA-256 values and sizes match. These counts supersede the earlier ones in this document.
+
