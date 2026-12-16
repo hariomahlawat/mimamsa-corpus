@@ -117,7 +117,7 @@ public sealed class EvidenceAssessor(GenerationStore g, LegalGraph graph, Func<s
         }
         bool secondaryDateSeen = false, primaryDateSeen = false;
         foreach (var fam in families)
-            foreach (var n in g.Relations.Notices.GetValueOrDefault(fam) ?? new())
+            foreach (var n in (g.Relations.Notices.GetValueOrDefault(fam) ?? new()).Select(x => x.For(visible)))
             {
                 if (n.Evidence is { } ev && !visible(ev.DocId)) continue;
                 var link = n.Evidence is { } e2 ? new[] { new EvidenceLink(e2.DocId, e2.Page, e2.Quote, null, Verification.Candidate, "C14_NOTICE") } : Array.Empty<EvidenceLink>();

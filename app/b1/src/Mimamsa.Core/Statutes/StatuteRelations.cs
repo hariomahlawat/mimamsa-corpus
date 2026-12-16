@@ -11,7 +11,16 @@ namespace Mimamsa.Core.Statutes;
 public sealed record RelationEvidence(string DocId, int Page, string Quote);
 
 /// kind: commencement_delegated | commencement_notification | commencement_secondary_source | commencement_notification_not_held | repeal | savings_transitional | repealed_by
-public sealed record StatuteNotice(string Kind, string Title, string Text, RelationEvidence? Evidence, string Basis);
+public sealed record StatuteNotice(string Kind, string Title, string Text, RelationEvidence? Evidence, string Basis)
+{
+    /// Documents the notice's own words name (an exception about another code), and the notice without those words.
+    public IReadOnlyList<string> Names { get; init; } = [];
+    public string? Without { get; init; }
+
+    /// The notice as one caller may see it: a document the caller may not see is not named in it, and the exception is still said to exist.
+    public StatuteNotice For(Func<string, bool>? seen) => seen is null || Without is null || Names.All(seen) ? this
+        : this with { Text = Without, Evidence = Evidence is null ? null : Evidence with { Quote = "" } };
+}
 
 public sealed record CommanderTask(string Task, string Purpose, IReadOnlyList<CommanderItem> Items);
 public sealed record CommanderItem(string Family, string Kind, string Number, string? DocId, string? Heading, int? Page, bool Omitted, bool Found);
@@ -125,9 +134,12 @@ public sealed partial class StatuteRelations
                     break;
                 }
             if (appointed.FirstOrDefault(x => "no:" + x.A!.Value.Act == t.NewFamily) is { A: { } ap } held)
-                Add(t.NewFamily, new StatuteNotice("commencement_notification", "Commencement notification",
-                    $"Notification {ap.Number}{(ap.Dated is null ? "" : $" dated {ap.Dated}")} appoints {ap.Date} as the date the {t.NewName} comes into force{(ap.Except is null ? "" : $", {ap.Except}")}.",
-                    new RelationEvidence(held.DocId, held.Page, ap.Quote), "Number and dates read from the text of the held notification; they are not yet in its record."));
+            {
+                var head = $"Notification {ap.Number}{(ap.Dated is null ? "" : $" dated {ap.Dated}")} appoints {ap.Date} as the date the {t.NewName} comes into force";
+                Add(t.NewFamily, new StatuteNotice("commencement_notification", "Commencement notification", $"{head}{(ap.Except is null ? "" : $", {ap.Except}")}.",
+                    new RelationEvidence(held.DocId, held.Page, ap.Quote), "Number and dates read from the text of the held notification; they are not yet in its record.")
+                    { Names = NamedIn(ap.Except, statutes), Without = ap.Except is null ? null : head + ", with an exception that cannot be shown here." });
+            }
             else Add(t.NewFamily, new StatuteNotice("commencement_notification_not_held", "Commencement notification",
                 "No commencement notification for this code is identified in this library. The date is therefore not established from primary text here.",
                 null, "No held document is linked as the commencement notification."));
@@ -174,6 +186,15 @@ public sealed partial class StatuteRelations
             Instruments = instruments, FamilyOfDoc = familyOfDoc, Edges = edges, Notices = notices, Commencements = commencements, TableStatus = tableStatus,
             CommanderTasks = BuildTasks(instruments, g),
         };
+    }
+
+    /// Ids of the documents whose printed title or Act number a text gives.
+    public static List<string> NamedIn(string? text, IEnumerable<DocumentRecord> docs)
+    {
+        static string N(string? s) => " " + Regex.Replace(Regex.Replace((s ?? "").ToLowerInvariant(), "[^a-z0-9]+", " ").Trim(), "^the ", "") + " ";
+        var said = N(text);
+        return docs.Where(d => N(d.Title) is { Length: > 14 } t && said.Contains(t) || Regex.IsMatch(d.Number ?? "", @"^\s*\d+\s+of\s+\d{4}\s*$") && said.Contains(N(d.Number)))
+                   .Select(d => d.DocId).ToList();
     }
 
     static string Trunc(string s, int n) => s.Length > n ? s[..n] + "…" : s;

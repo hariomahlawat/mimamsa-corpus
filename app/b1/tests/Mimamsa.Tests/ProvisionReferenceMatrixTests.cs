@@ -665,6 +665,26 @@ public class PassageNamingTests
         Assert.Null(L("newcode", "notif"));
     }
 
+    [Fact] public void ANoticeDoesNotNameAnotherCodeTheCallerMayNotSee()
+    {
+        var ap = Mimamsa.Core.Statutes.StatuteRelations.Appointment(Notifications[1])!.Value;                 // S.O. 848(E) excepts an entry about another code
+        var docs = new[] { Doc("act-bns-2023", "The Bharatiya Nyaya Sanhita, 2023", null), Doc("act-bnss-2023", "The Bharatiya Nagarik Suraksha Sanhita, 2023", null) };
+        var names = Mimamsa.Core.Statutes.StatuteRelations.NamedIn(ap.Except, docs);
+        Assert.Equal("act-bns-2023", Assert.Single(names));
+        var n = new Mimamsa.Core.Statutes.StatuteNotice("commencement_notification", "t", $"It commences on {ap.Date}, {ap.Except}.", new("notif", 1, ap.Quote), "b")
+            { Names = names, Without = $"It commences on {ap.Date}, with an exception that cannot be shown here." };
+        var rel = new Mimamsa.Core.Statutes.StatuteRelations { Instruments = [], FamilyOfDoc = new Dictionary<string, string> { ["act-bnss-2023"] = "f2" }, Edges = [],
+            Notices = new Dictionary<string, List<Mimamsa.Core.Statutes.StatuteNotice>> { ["f2"] = [n] }, CommanderTasks = [], TableStatus = new Dictionary<string, string>() };
+        string? Change(string hidden) => Assert.Single(Mimamsa.Core.Statutes.CodeChange.For("Which criminal procedure code applies?", [], rel, id => id == hidden ? null : Doc(id, id, null))).Commencement;
+        string Passage(string hidden) => Mimamsa.Core.Statutes.LawStatus.ForPassage("act-bnss-2023", "303. Text.", rel, new Dictionary<string, DocumentRecord>(),
+            new Dictionary<string, Mimamsa.Core.Statutes.LaterDecision>(), _ => [], ["303"], x => x != hidden) is { } l ? l.Text + l.Repeal?.Quote : "";
+        foreach (var f in new Func<string, string?>[] { Change, Passage })
+        {
+            Assert.Contains("Nyaya Sanhita", f("-"));
+            Assert.DoesNotContain("Nyaya", f("act-bns-2023")); Assert.Contains("an exception that cannot be shown here", f("act-bns-2023")); Assert.Contains("1 July 2024", f("act-bns-2023"));
+        }
+    }
+
     [Theory]
     [InlineData("bns", "106. Causing death by negligence.", "106", "commencement_excepted")]
     [InlineData("bns", "Whoever causes death by driving", "106", "commencement_excepted")]        // a later passage of the section

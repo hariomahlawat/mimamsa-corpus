@@ -46,7 +46,7 @@ public static class LawStatus
     {
         bool Seen(string id) => seen is null || seen(id);
         // the notification is read for the code itself and for the code it replaced; the source of the date is always stated
-        StatuteNotice? Commencement(string family) => rel.Notices.TryGetValue(family, out var l0) ? l0.FirstOrDefault(n => n.Kind == "commencement_notification" && (n.Evidence is null || Seen(n.Evidence.DocId))) : null;
+        StatuteNotice? Commencement(string family) => rel.Notices.TryGetValue(family, out var l0) ? l0.FirstOrDefault(n => n.Kind == "commencement_notification" && (n.Evidence is null || Seen(n.Evidence.DocId)))?.For(seen) : null;
         if (For(docId, rel, docs, seen) is { } own)
             return own is { Code: "repealed", Repeal: { } by } && rel.FamilyOfDoc.TryGetValue(by.DocId, out var nf) && Commencement(nf) is { } cn
                 ? own with { Text = own.Text + " " + cn.Text + " " + DateSource } : own;

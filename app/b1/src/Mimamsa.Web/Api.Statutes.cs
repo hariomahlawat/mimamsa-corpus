@@ -100,7 +100,7 @@ public static partial class Api
                         label = CandidateText, determination = CandidateLabel,
                     }))
                 .ToList();
-            var notices = (rel.Notices.GetValueOrDefault(inst.Key) ?? new()).Select(n => new { kind = n.Kind, title = n.Title, text = n.Text, basis = n.Basis, evidence = EvidenceDto(n.Evidence, s) });
+            var notices = (rel.Notices.GetValueOrDefault(inst.Key) ?? new()).Select(n => n.For(x => s.VisibleDocument(x) is not null)).Select(n => new { kind = n.Kind, title = n.Title, text = n.Text, basis = n.Basis, evidence = EvidenceDto(n.Evidence, s) });
             return Json(new
             {
                 doc_id = d.DocId,
