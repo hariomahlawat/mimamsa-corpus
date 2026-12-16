@@ -213,3 +213,18 @@ Recommended source for the 1978 rules if the Gazette cannot be had: the Rajastha
 
 Opus corrected its paragraph splitter and re-pinned the dataset at commit `a55fe511cbcb01cb274ce6b6eff222826d262a9d` (branch stream-a-mkr2); the two original files are unchanged. Current counts: 1,086 of 1,405 paragraph numbers have text, 279 are printed blank, 40 are not in the copy. Paragraph 473 does have text, so every paragraph the Manual cites has text in this copy. Both files were downloaded again read-only at the new commit and their SHA-256 values and sizes match. These counts supersede the earlier ones in this document.
 
+## 10. Third search: 1982 entitlement rules and Air Force Rules, 16 December 2026
+
+Neither was obtained. The search found something more important: a **third edition of the entitlement rules, dated 2023**, which no earlier part of this document knew about.
+
+| Document | Source address | Bytes | Pages | SHA-256 | State |
+| --- | --- | --- | --- | --- | --- |
+| Entitlement rules for casualty pensionary awards 2023 with the Guide to Medical Officers 2023, under a Department of Ex-Servicemen Welfare letter of 21 September 2023 | https://desw.gov.in/sites/default/files/Entitlement%20Rules%202023.pdf | 49925674 | 187 | `68bd4f3b1b8a648ffa91c68e770a290598795ab1cae1b145070451a7fd3a13e6` | Scanned, no text layer, needs OCR. The covering letter says they apply with effect from 21 September 2023 in supersession of all previous orders and rules on the subject |
+| Pension Regulations for the Army, Part I (2008), department copy | https://desw.gov.in/sites/default/files/PRA-Pt-I(2008).pdf | 750383 | 145 | `82717d4e0f5137efdb6a3ff6ddea82a2afdbb14ca0fb61b9c3bd64f2a7a1cf76` | Text layer. Appears to be the same work as the held Army pension document; fetched to read its entitlement appendix |
+
+Findings:
+
+- **Three editions now known: 1982, 2008 and 2023.** Which applies to a case depends on dates (discharge, invaliding, death). The temporal method in section 4 must treat this as a three-way case. The September 2026 Supreme Court decision fetched earlier does not mention the 2023 edition in its text (searched), so it should not be read as settling anything about it.
+- **1982 rules: not obtained, and not in the held pension document.** The entitlement appendix of the Pension Regulations Part I (2008) states that the 1982 rules were under revision and therefore not published there. The department's circulars archive lists the 1982 rules as item 304, dated 22 November 1983, with no file attached. The 2002 medical officers' guide that reproduced them is a dead link. Remaining routes: the printed Pension Regulations for the Army 1961, Part I (Appendix II); a custodian copy; or the department on request.
+- **Air Force Rules 1969: not obtained.** The Ministry's site returns an empty page and its content interface returns no results; the India Code file host cannot be reached from this machine. Remaining routes: a custodian copy, or a retry from another network. The India Code copy appears to be inside a manual marked for official use only.
+
