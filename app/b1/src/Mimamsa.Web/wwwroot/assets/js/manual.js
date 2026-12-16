@@ -3,7 +3,7 @@
 // time on the right. Every view says the Manual is guidance, not law; cited provisions open the held Act or Rules.
 // All text is inserted as text nodes and nothing is kept in browser storage.
 import { api } from "./api.js";
-import { h, append, clear } from "./ui.js";
+import { h, append, clear, readingPage } from "./ui.js";
 const add = (el, ...k) => append(el, k);
 
 const url = (p) => { const u = new URLSearchParams(Object.entries(p).filter(([, v]) => v)); return "/manual" + (u.size ? "?" + u : ""); };
@@ -26,7 +26,8 @@ export async function manualPage(main, nav, params) {
     h("h1", "Manual of Military Law"), note,
     h("form.manual-search", { role: "search", onsubmit: (e) => { e.preventDefault(); const v = box.value.trim(); if (v.length > 1) nav.go(url({ q: v })); } }, box, h("button.btn", { type: "submit" }, "Search")),
     h("div.manual-grid", side, body))));
-  const fail = (el, e) => { clear(el); add(el, h("p.notice", { role: "alert" }, e?.status === 404 ? "This part of the Manual was not found." : "The Manual could not be loaded. Try again.")); };
+  const live = readingPage(body, () => manualPage(main, nav, params));
+  const fail = (el, e) => { live.pending = e?.status !== 404; clear(el); add(el, h("p.notice", { role: "alert" }, e?.status === 404 ? "This part of the Manual was not found." : "The Manual could not be loaded. Try again.")); };
 
   try { toc = await api("/api/manual/contents"); } catch (e) { return fail(body, e); }
   if (!side.isConnected) return;

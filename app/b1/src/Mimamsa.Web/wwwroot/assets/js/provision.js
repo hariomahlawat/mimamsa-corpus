@@ -3,7 +3,7 @@
 // not in this library. Read-only and the same for Admin and User. The Manual's note comes from the Manual's own route
 // and appears only when the session may read it. All text is inserted as text nodes; nothing is kept in browser storage.
 import { api } from "./api.js";
-import { h, append, clear, fmtDate } from "./ui.js";
+import { h, append, clear, fmtDate, readingPage } from "./ui.js";
 import { renderRelations } from "./relations.js";
 const add = (el, ...k) => append(el, k);
 const FIRST = 8;
@@ -12,6 +12,7 @@ export async function provisionPage(main, nav, docId, number, manualOn) {
   clear(main);
   const body = h("div.page-inner.provision", { "aria-live": "polite" }, h("p.muted", "Loading…"));
   add(main, h("section.page", { "aria-label": "Provision" }, body));
+  const live = readingPage(body, () => provisionPage(main, nav, docId, number, manualOn));
   const to = (href, ...k) => h("a", { href, onclick: (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); nav.go(href); } }, ...k);
   const page = (p) => to(`/d/${encodeURIComponent(p.doc_id)}${p.page ? "?p=" + p.page : ""}`, p.title, p.page ? `, page ${p.page}` : "");
   const prov = (p) => [to(p.href, p.label), p.heading ? ` ${p.heading}` : "", p.omitted ? [" ", h("span.chip.chip-warning", "Omitted")] : null];
@@ -27,6 +28,7 @@ export async function provisionPage(main, nav, docId, number, manualOn) {
   try { r = await api(`/api/provision?doc=${encodeURIComponent(docId)}&number=${encodeURIComponent(number)}`); }
   catch (e) {
     if (!body.isConnected) return;
+    live.pending = e?.status !== 404;
     clear(body); add(body, h("h2", "Not available"), h("p", { role: "alert" }, e?.status === 404 ? "This provision was not found in the text held here." : "The provision could not be loaded. Try again."),
       h("p", to("/s", "Acts, Rules and Regulations")));
     return;

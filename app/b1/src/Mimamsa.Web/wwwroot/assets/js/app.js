@@ -1,7 +1,7 @@
 // Shell, router and keymap (app/design/02 §2-4, 05 §2, keymap.json). Client policy: no localStorage/IndexedDB/
 // service worker; sessionStorage only for pane_widths, rail_collapsed, view_mode, theme; no query text stored.
 import { api, probe, noteEpoch, state as apiState } from "./api.js";
-import { h, append, clear, $, toast, announce, openDialog, session, fmtDate } from "./ui.js";
+import { h, append, clear, $, toast, announce, openDialog, session, fmtDate, refreshReading, readingShown, readingPending } from "./ui.js";
 import * as research from "./research.js";
 import { loginPage, gatePage, laterPage, statutesPage, citePage, adminPage } from "./pages.js";
 import { graphPage, refreshGraph, graphShown } from "./graph.js";
@@ -46,16 +46,17 @@ window.addEventListener("mimamsa:unauthenticated", () => {
 // home is displayed (Codex review of PR #70).
 // C15: the Commander workspace and Studio pages re-render too (library-derived content follows withdrawals), and so does
 // an open graph view, with the poll running while it is shown (Codex review of PR #75).
-window.addEventListener("mimamsa:policy-changed", () => { if (S) { research.revalidateOpenDocuments(); refreshRelations(); invalidateLibrary(); research.refreshHome(); refreshWorkspace(); refreshGraph(); refreshResearchLayer(); } });
+window.addEventListener("mimamsa:policy-changed", () => { if (S) { research.revalidateOpenDocuments(); refreshRelations(); invalidateLibrary(); research.refreshHome(); refreshWorkspace(); refreshGraph(); refreshResearchLayer(); refreshReading(); } });
 const POLICY_POLL_MS = 10_000;
 setInterval(async () => {
-  if (!S || document.hidden || !(research.openDocumentCount() || liveRelationViews() || document.querySelector("section.home") || workspaceShown() || graphShown() || researchLayerShown())) return;
+  if (!S || document.hidden || !(research.openDocumentCount() || liveRelationViews() || document.querySelector("section.home") || workspaceShown() || graphShown() || researchLayerShown() || readingShown())) return;
   // plain fetch: the poll only reads the epoch; it never changes the connection or session state shown to the user
   try { noteEpoch(await fetch("/api/policy", { credentials: "same-origin", cache: "no-store" })); } catch { /* next tick */ }
   // a re-check that could not decide after an earlier epoch change is retried on every tick until it resolves
   if (research.hasPendingRecheck()) research.revalidateOpenDocuments();
   if (relationsRefreshPending()) refreshRelations();
   if (workspaceRefreshPending()) refreshWorkspace();
+  if (readingPending()) refreshReading();
 }, POLICY_POLL_MS);
 
 // ------------------------------------------------------------------ shell
