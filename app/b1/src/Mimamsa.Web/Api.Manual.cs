@@ -22,13 +22,14 @@ public static partial class Api
         app.MapGet("/api/manual/contents", async (HttpContext ctx, AppServices s) =>
         {
             if (await ManualDenied(ctx, s, reader) is { } no) return no;
+            var omitted = HeldOmitted(s);
             return Json(new
             {
                 notice = ManualNotice,
                 groups = reader.Units.GroupBy(u => (u.Kind, u.Group, u.GroupTitle)).Select(g => new
                 {
                     kind = g.Key.Kind, group = g.Key.Group, title = g.Key.GroupTitle,
-                    units = g.Select(u => new { id = u.Id, number = u.Number, heading = u.Heading, status = ManualStatus(u) }),
+                    units = g.Select(u => new { id = u.Id, number = u.Number, heading = u.Heading, status = ManualStatus(u, omitted) }),
                 }),
             });
         });
@@ -37,13 +38,16 @@ public static partial class Api
         {
             if (await ManualDenied(ctx, s, reader) is { } no) return no;
             if (reader.Find(ctx.Request.Query["id"].ToString()) is not { } u) return Json(new { error = "not found" }, 404);
+            var omitted = HeldOmitted(s);
             int i = reader.Units.ToList().IndexOf(u);
             string? Near(int j) => j >= 0 && j < reader.Units.Count && reader.Units[j].Group == u.Group ? reader.Units[j].Id : null;
             return Json(new
             {
                 notice = ManualNotice, id = u.Id, kind = u.Kind, group = u.Group, title = u.GroupTitle, number = u.Number, heading = u.Heading,
-                text = u.Text, notes = u.Notes, status = ManualStatus(u), previous = Near(i - 1), next = Near(i + 1),
-                provisions = u.Refs.Select(k => ManualProvision(s, reader, k)).ToList(),
+                text = u.Text, notes = u.Notes, status = ManualStatus(u, omitted), edition = ManualEdition(u),
+                status_recorded = u.Kind != ManualUnit.Provision || u.StatuteStatus is not null || omitted.Contains(u.Id),
+                not_held = ArmyRegulations().IsMatch(u.Text + " " + u.Notes) ? s.Search.NotHeldInstruments("Regulations for the Army") : [], previous = Near(i - 1), next = Near(i + 1),
+                provisions = u.Refs.Select(k => ManualProvision(s, reader, k, omitted)).ToList(),
                 cited_by = u.Kind != ManualUnit.Provision ? null
                     : reader.Units.Where(x => x.Kind == ManualUnit.Paragraph && x.Refs.Contains(u.Id)).Select(x => new { id = x.Id, label = $"{x.Group}, para {x.Number}", heading = x.Heading }).ToList(),
                 // a code the text names that held law records as repealed: said beside the text, from the printed repeal section
@@ -56,13 +60,14 @@ public static partial class Api
         app.MapGet("/api/manual/search", async (HttpContext ctx, AppServices s) =>
         {
             if (await ManualDenied(ctx, s, reader) is { } no) return no;
+            var omitted = HeldOmitted(s);
             var q = ctx.Request.Query["q"].ToString().Trim();
             if (q.Length is < 2 or > 300) return Json(new { error = "Enter 2 to 300 characters." }, 400);
             return Json(new
             {
                 notice = ManualNotice, query = q,
                 results = reader.Search(q).Select(h => new
-                { id = h.Unit.Id, kind = h.Unit.Kind, group = h.Unit.Group, title = h.Unit.GroupTitle, number = h.Unit.Number, heading = h.Unit.Heading, status = ManualStatus(h.Unit), snippet = h.Snippet }),
+                { id = h.Unit.Id, kind = h.Unit.Kind, group = h.Unit.Group, title = h.Unit.GroupTitle, number = h.Unit.Number, heading = h.Unit.Heading, status = ManualStatus(h.Unit, omitted), snippet = h.Snippet }),
             });
         });
     }
@@ -73,10 +78,25 @@ public static partial class Api
         return p is null ? Json(new { error = "auth" }, 401) : reader.MayRead(p.Role) ? null : Json(new { error = "role" }, 403);
     }
 
-    /// Only a status that warns: "in force" is not repeated from the Manual's records as if it were verified.
-    static string? ManualStatus(ManualUnit u) => u.StatuteStatus is "omitted" or "repealed" or "amended" ? u.StatuteStatus : null;
+    /// Keys of provisions printed as omitted in the held Act and Rules the caller may see. The Manual's own records carry no
+    /// status for any rule, so without this an omitted rule's page would show no warning.
+    static HashSet<string> HeldOmitted(AppServices s) =>
+        (s.Search.Provisions ?? s.Search.AgentProvisions)?.Units.Where(x => x.Omitted && x.DocId is "act-army-1950" or "rules-army-rules-1954")
+            .Where(x => s.VisibleDocument(x.DocId) is not null)
+            .Select(x => (x.DocId == "act-army-1950" ? "s." : "r.") + x.Number).ToHashSet(StringComparer.OrdinalIgnoreCase) ?? [];
 
-    static object ManualProvision(AppServices s, ManualReader reader, string key)
+    /// The period the text reflects, from the latest instruments its notes cite (Fable e593c995: counts over the held text).
+    static string ManualEdition(ManualUnit u) => u.Kind == ManualUnit.Provision
+        ? "Notes as at the 1990s. Later amendments and judgments are not covered."
+        : "This commentary is older than the notes on the Act and Rules, and treats some provisions since omitted as current.";
+
+    [System.Text.RegularExpressions.GeneratedRegex(@"\b(?:Regs?\.?|Regulations?)\s+(?:for\s+the\s+)?Army\b|\bArmy\s+Reg", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
+    private static partial System.Text.RegularExpressions.Regex ArmyRegulations();
+
+    /// Only a status that warns: "in force" is not repeated from the Manual's records as if it were verified.
+    static string? ManualStatus(ManualUnit u, HashSet<string> omitted) => u.Kind == ManualUnit.Provision && omitted.Contains(u.Id) ? "omitted" : u.StatuteStatus is "omitted" or "repealed" or "amended" ? u.StatuteStatus : null;
+
+    static object ManualProvision(AppServices s, ManualReader reader, string key, HashSet<string> omitted)
     {
         var rule = key.StartsWith("r.", StringComparison.Ordinal);
         var docId = rule ? "rules-army-rules-1954" : "act-army-1950"; var number = key[2..];
@@ -86,7 +106,7 @@ public static partial class Api
         return new
         {
             key, label = (rule ? "Army Rules 1954, rule " : "Army Act 1950, section ") + number, heading = held?.Heading ?? page?.Heading,
-            status = held?.Omitted == true ? "omitted" : page is null ? null : ManualStatus(page),
+            status = held?.Omitted == true ? "omitted" : page is null ? null : ManualStatus(page, omitted),
             manual = page?.Id, link = held is null ? null : $"/d/{Uri.EscapeDataString(docId)}?p={held.StartPage}",
         };
     }

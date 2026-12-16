@@ -22,7 +22,7 @@ public static class ManualFixture
     {
         ["s.39"] = new { instrument = "Army Act 1950", heading = "Absence without leave", manual_reproduced_text = "Synthetic printed text.", manual_notes = "Zelkovan note on absence.", statute_status = "in_force" },
         ["s.76"] = new { instrument = "Army Act 1950", heading = "Old power", manual_reproduced_text = "", manual_notes = "", statute_status = "omitted" },
-        ["r.22"] = new { instrument = "Army Rules 1954", heading = "Hearing of charge", manual_reproduced_text = "Synthetic rule.", manual_notes = "", statute_status = (string?)null },
+        ["r.22"] = new { instrument = "Army Rules 1954", heading = "Hearing of charge", manual_reproduced_text = "Synthetic rule.", manual_notes = "See Regs for the Army para 1.", statute_status = (string?)null },
     });
 
     public static ManualReader Reader(string publication = "TEXT_ALL_USERS") => ManualReader.Parse(Paras, Refs, Provisions, publication);
@@ -128,6 +128,10 @@ public class ManualReaderHttpTests(ResearchLayerServiceFixture f)
             Assert.Equal("s.39", u["provisions"]![0]!["manual"]!.GetValue<string>());
             Assert.Equal("omitted", JsonNode.Parse(await c.GetStringAsync("/api/manual/unit?id=s.76"))!["status"]!.GetValue<string>());
             Assert.Null(JsonNode.Parse(await c.GetStringAsync("/api/manual/unit?id=s.39"))!["status"]);      // "in force" is never asserted
+            var rule = JsonNode.Parse(await c.GetStringAsync("/api/manual/unit?id=r.22"))!;
+            Assert.False(rule["status_recorded"]!.GetValue<bool>());                       // said on the page, never silent
+            Assert.Equal("Regulations for the Army", rule["not_held"]![0]!.GetValue<string>());
+            Assert.Contains("1990s", rule["edition"]!.GetValue<string>());
             Assert.Equal(HttpStatusCode.NotFound, (await c.GetAsync("/api/manual/unit?id=nope")).StatusCode);
             Assert.Equal(HttpStatusCode.BadRequest, (await c.GetAsync("/api/manual/search?q=x")).StatusCode);
         }
