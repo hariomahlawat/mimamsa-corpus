@@ -56,7 +56,9 @@ DOCS = {
  "rules-entitlement-casualty-pension-disability-2023": dict(batch="b", file="er2023_desw.pdf", ocr="er2023", sha="68bd4f3b1b8a648ffa91c68e770a290598795ab1cae1b145070451a7fd3a13e6",
    url="https://desw.gov.in/sites/default/files/Entitlement%20Rules%202023.pdf", at="2026-12-16T14:24:29Z", raw="official_copies/2023", type="rules", number=None, authority="Ministry of Defence",
    title="Entitlement Rules for Casualty Pension and Disability Compensation Awards to Armed Forces Personnel, 2023, with the Guide to Medical Officers, 2023", issued="2023-09-21", effective="2023-09-21",
-   note=EDITIONS + "Issued by departmental letter of 21 September 2023, stated to apply from that date; Gazette publication not established.", curation=None,
+   note=EDITIONS + "Issued by departmental letter of 21 September 2023, stated to apply from that date; Gazette publication not established.",
+   curation="Scan. Page 1: covering letter; 2 to 19: the rules; 36 to 187: Guide to Medical Officers, 2023. Annexed older papers, kept out of the served text until reviewed: pages 20 to 27, General Headquarters memorandum to medical officers; "
+            "28, 30 and 31, classification of diseases; 29, entitlement rules for periods of emergency; 32 to 35, Ministry of Defence letter on ex-gratia awards to cadets. Some form and table pages of the Guide are also held back for weak recognition.",
    relations=[("supersedes", "rules-entitlement-casualty-pensionary-awards-2008", "Entitlement Rules for Casualty Pensionary Awards to Armed Force Personnel, 2008", "2023-09-21", "in supersession of all previous orders/rules on the subject", 1, "llm_proposed",
                "Proposed from the covering letter and rule 1. Which cases the 2023 rules govern is not settled here. Awaiting legal review.")]),
 }
