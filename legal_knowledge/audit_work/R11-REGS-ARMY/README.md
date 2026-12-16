@@ -19,7 +19,8 @@ they are unclassified. No text of the Regulations is held in this repository.
 
 - **Source:** owner-supplied typed copies. No title page, publisher or date is printed.
 - **Edition:** 1987 is inferred. A draft amendment typed into Volume I at paragraph 364 names the "Revised Edition, 1987".
-- **Amendments:** completeness is not verified. Every record has status `unknown`.
+- **Amendments:** completeness is not verified. Every record has status `unknown`. The latest year that reads as a real date
+  is August 2003 (Volume I); later-looking numbers (2006, 2016, 2018) are form numbers.
 - **Access marking:** none is printed in either volume.
 - **Paragraph 364 (complaints):** the copy itself marks this wording as a *draft* amendment. Whether it was issued is not
   known, so it must not be shown as settled text.
