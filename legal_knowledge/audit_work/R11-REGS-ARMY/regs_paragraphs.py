@@ -23,7 +23,7 @@ VOLUMES = {
 }
 NAV = re.compile(r"<<\s*Previous|Next\s*>>")                                   # navigation words left by the original viewer
 ONLY_NUMBERS = re.compile(r"^[\s\d.,\-–]+$")
-START = re.compile(r"^\s*\[?\s*(\d{1,4})\s*([A-Z])?\s*(\.?)\s*(?=\S)(.*)$")
+START = re.compile(r"^\s*\[?\s*(\d{1,4})\s*([A-Z](?![A-Za-z]))?\s*(\.?)\s*(?=\S)(.*)$")
 TITLE = re.compile(r"^\s*(?:CHAPTER|SECTION|APPENDIX|PART)\b|^[^a-z]{6,}$")          # printed in capitals: a chapter or section title
 ABOVE = re.compile(r"\(?The following Para", re.I)                             # "(The following Para N has been reconstructed by ...)"
 DRAFT = re.compile(r"\bdraft\s+amendments?\b|\bproposed\s+amendments?\b", re.I)
@@ -61,7 +61,7 @@ def _split(pages: list[str], first: int, last: int) -> tuple[list[dict], list[in
             # a number alone on its line with words below it is that paragraph; with nothing, another number or a
             # chapter or section title below it, the number is blank
             below = next((t for _, t in lines[i + 1:i + 4] if t.strip()), "")
-            if len(nums) == 1 and first <= int(nums[0]) <= last and not ONLY_NUMBERS.match(below) and re.match(r"\s*[\[(]?[A-Za-z(]", below) \
+            if len(nums) == 1 and first <= int(nums[0]) <= last and not ONLY_NUMBERS.match(below) and re.match(r"\s*\.?\s*[\[(]?[A-Za-z(]", below) \
                     and not TITLE.match(below) and not START.match(below):
                 cand.append((float(nums[0]), i, int(nums[0]), ""))
             else:
@@ -99,6 +99,7 @@ def _split(pages: list[str], first: int, last: int) -> tuple[list[dict], list[in
         return lo <= i <= hi
     blank = sorted({n for n, i in numeric if first <= n <= last and n not in have and between(n, i)})
     recs = []
+    prev_end = 0
     for o, (key, i, n, suf) in enumerate(run, 1):
         end = run[o][1] if o < len(run) else len(lines)
         if o < len(run) and (cut := next((k for k in range(max(i + 1, end - 8), end) if ABOVE.search(lines[k][1])), None)):
@@ -107,8 +108,9 @@ def _split(pages: list[str], first: int, last: int) -> tuple[list[dict], list[in
         while body and (not body[-1][1].strip() or ONLY_NUMBERS.match(body[-1][1])): body.pop()
         text = re.sub(r"\n{3,}", "\n\n", "\n".join(t.rstrip() for _, t in body)).strip()
         flat = re.sub(r"\s+", " ", text)
-        h = re.match(r"^\[?\s*\d{1,4}\s*[A-Z]?\s*\.?\s*(.{3,200}?)\s*(?:\.\s*[\u2014\u2013\-\ufffd]|[\u2014\u2013\ufffd]|\.(?=\s*\(a\)|\s+[A-Z])|-\s*(?=\(?[A-Z]))", flat)
-        before = "\n".join(t for _, t in lines[max(0, i - 8):i])                # the copy prints such notes just above the paragraph
+        h = re.match(r"^\[?\s*\d{1,4}\s*(?:[A-Z](?![A-Za-z]))?\s*\.?\s*(.{3,200}?)\s*(?:\.\s*[\u2014\u2013\-\ufffd]|[\u2014\u2013\ufffd]|\.(?=\s*\(a\)|\s+[A-Z])|-\s*(?=\(?[A-Z]))", flat)
+        before = "\n".join(t for _, t in lines[max(prev_end, i - 8):i])                # the copy prints such notes just above the paragraph
+        prev_end = end
         if len(re.sub(r"[\W\d]+", "", text)) < 3:
             blank.append(n); continue
         recs.append(dict(number=f"{n}{suf}", order=len(recs) + 1, heading=h[1].strip() if h else None, text=text,
