@@ -187,6 +187,7 @@ public static partial class Api
                     text = e.Text, role = e.Role.ToString().ToLowerInvariant(), kind = e.Kind.ToString().ToLowerInvariant(), doc_type = e.DocType, issue_date = e.IssueDate,
                     link = $"/d/{Uri.EscapeDataString(e.DocId)}?p={e.Page}&copy={e.CopySha256[..12]}",
                     text_quality_flagged = flags.TryGetValue(e.Ref, out var f) && f.q, starts_mid_sentence = f.sm, ends_mid_sentence = f.em,
+                    law_status = LawStatusJson(s, e.DocId),
                 }),
                 pack = ans.PackReference is null ? null : new { reference = ans.PackReference, sha256 = ans.PackSha256, policy = verifier.PolicyVersion },
                 counts = new { candidates = ans.CandidatesConsidered, proposed = ans.QuotationsProposed, rejected = ans.QuotationsRejected },
@@ -195,5 +196,14 @@ public static partial class Api
             });
             } finally { if (progKey is not null) AskProgress.TryRemove(progKey, out _); }
         });
+    }
+
+    /// R1.1: repealed-code and original-wording labels beside a passage. The repealing text is linked only while the caller
+    /// may see that document; the label itself stays, so a repealed code never looks current because a document was withdrawn.
+    static object? LawStatusJson(AppServices s, string docId)
+    {
+        if (Mimamsa.Core.Statutes.LawStatus.For(docId, s.Generation.Relations, s.Generation.Documents) is not { } l) return null;
+        object? Ev(Mimamsa.Core.Statutes.RelationEvidence? e) => e is null || s.VisibleDocument(e.DocId) is null ? null : new { doc_id = e.DocId, page = e.Page };
+        return new { code = l.Code, label = l.Label, text = l.Text, repeal = Ev(l.Repeal), savings = Ev(l.Savings) };
     }
 }

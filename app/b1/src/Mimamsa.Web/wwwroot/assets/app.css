@@ -643,3 +643,4 @@ dialog .actions { display: flex; justify-content: flex-end; gap: var(--space-4);
   .research.ctx-open.is-list { grid-template-columns: 48px minmax(0, 1fr) 0 0 0 320px; }
   .research.ctx-open .ctx { position: static; width: auto; box-shadow: none; }
 }
+.ask-law-status { margin: 4px 0 6px; padding-left: 8px; border-left: 3px solid currentColor; font-size: 0.9em; }

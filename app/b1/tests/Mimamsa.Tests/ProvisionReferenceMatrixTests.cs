@@ -383,3 +383,19 @@ public class CurrentLawTests
         Assert.False(CurrentLaw.AsksAboutOmitted("Arrest", "Who can order arrest?"));                // one word is too weak
     }
 }
+
+/// R1.1 labels telling original and repealed law from current law.
+public class LawStatusTests
+{
+    static readonly string?[] Held = { "The Army Act, 1950", "Army Rules,1954", null };
+
+    [Theory]
+    [InlineData("notification", "Army Act 1950 as enacted, Gazette Extraordinary No.306 of 1950", true)]
+    [InlineData("notification", "Army Rules, 1954", true)]
+    [InlineData("rules", "Army Rules,1954", false)]             // the consolidated text itself
+    [InlineData("notification", "Corrigendum", false)]
+    [InlineData("notification", null, false)]
+    [InlineData("judgment", "The Army Act, 1950", false)]
+    public void OriginalTextIsRecognised(string type, string? title, bool expected) =>
+        Assert.Equal(expected, Mimamsa.Core.Statutes.LawStatus.IsOriginalText(type, title, Held));
+}
