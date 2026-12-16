@@ -135,7 +135,10 @@ public static partial class ProvisionSegmenter
         var unread = new List<string>();
         if (!GazettePageHead().IsMatch(text)) return ([], unread);
         int stop = GazetteSchedule().Match(text) is { Success: true } sch ? sch.Index : text.Length;
-        var found = GazetteSection().Matches(text).Where(m => !CompilationNote(text, m.Index + m.Length)).Select(m => (N: int.Parse(m.Groups["n"].Value), At: m.Groups["n"].Index)).Where(x => x.At < stop).ToList();
+        var found = GazetteSection().Matches(text).Where(m => !CompilationNote(text, m.Index + m.Length)).Select(m => (N: int.Parse(m.Groups["n"].Value), At: m.Groups["n"].Index))
+            // a section the ordinary split read counts too, however its number and heading are laid out
+            .Concat(ordinary.Where(p => int.TryParse(p.Number, out _)).Select(p => (N: int.Parse(p.Number), At: p.Start)))
+            .Where(x => x.At < stop).Distinct().OrderBy(x => x.At).ToList();
         // a table or list entry can carry the next section's number: where the ordinary split established that section's start, it stands
         var known = ordinary.GroupBy(p => p.Number).ToDictionary(g => g.Key, g => g.First().Start);
         (int N, int At) Next(int n, int from) => known.TryGetValue(n.ToString(), out var k) && found.Any(x => x.N == n && x.At == k && k >= from)

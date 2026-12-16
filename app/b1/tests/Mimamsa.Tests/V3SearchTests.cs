@@ -90,6 +90,10 @@ public class V3SearchTests
         Assert.Contains("A table entry", listed.ProvisionText(listed.Provisions[1]));
         Assert.StartsWith("3. Definitions", listed.ProvisionText(listed.Provisions[2]));
         // a footnote carrying a section's number, printed before that section, is not taken for it
+        // a section whose number and heading stand on separate lines is kept when the Gazette reading is chosen
+        var apart = ProvisionSegmenter.Segment(Doc("act-gazette", "act", null, "THE GAZETTE OF INDIA\n1. (1) This Act may be called the Test Act.\n\n2.\nDefinitions.—In this Act, words have their meaning.\n3. The first.\n4. The second.\n5. The third.\n6. The fourth.\n"));
+        Assert.Equal(new[] { "1", "2", "3", "4", "5", "6" }, apart.Provisions.Select(p => p.Number)); Assert.Empty(apart.Unread);
+        Assert.DoesNotContain("Definitions", apart.ProvisionText(apart.Provisions[0]));
         var noted = ProvisionSegmenter.Segment(Doc("act-gazette", "act", null, GazettePages[0] + "\n2. Subs. by Act 1 of 2000, s. 2.\n3. The words \"and others\" omitted by Act 1 of 2000.\n", GazettePages[1], GazettePages[2]));
         Assert.Equal(s.Provisions.Select(p => (p.Number, p.StartPage)), noted.Provisions.Select(p => (p.Number, p.StartPage)));
         Assert.DoesNotContain("Subs. by", noted.ProvisionText(noted.Provisions[1]));
