@@ -48,3 +48,7 @@ legal_knowledge/audit_work/V3-STREAM-A/V3A_FIXES/closure/** -text
 # R1.1 5.7: Windows batch files are parsed by cmd.exe, which mishandles LF-only labels; bundles read committed bytes
 # with these attributes applied (offline_bundle.py files components with "commit"), so the result is checkout-independent.
 *.cmd text eol=crlf
+
+# Official-files upload: manifest hashes are recorded, so these bytes must not change on checkout.
+legal_knowledge/audit_work/R11-OFFICIAL-SIX/*.tsv -text
+legal_knowledge/audit_work/R11-OFFICIAL-SIX/*.json -text

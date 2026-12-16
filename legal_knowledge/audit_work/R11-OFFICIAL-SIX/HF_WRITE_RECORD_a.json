@@ -1,0 +1,33 @@
+{
+  "record_kind": "hf_write_record",
+  "repo": "hariomahlawat/mimamsa-corpus",
+  "repo_type": "dataset",
+  "branch": "stream-a-mkr2",
+  "batch_id": "r11_2026-12-16_official_a",
+  "parent_revision": "a55fe511cbcb01cb274ce6b6eff222826d262a9d",
+  "commit": "67c1dd4786e1b6f8fa017a24bdbdbe7b180140ef",
+  "files": 19,
+  "manifest_sha256": "76b592205a91ce78f26f90f15ee8788dfe73bab7f6ce48ad7eac0d9a84df2194",
+  "at": "2026-12-16T14:33:10+00:00",
+  "verification": {
+    "at": "2026-12-16T14:34:43+00:00",
+    "revision": "67c1dd4786e1b6f8fa017a24bdbdbe7b180140ef",
+    "method": "fresh download at the pinned commit compared with the manifest held in git; full tree compared with the parent",
+    "files": 19,
+    "mismatched_or_missing": 0,
+    "originals": {
+      "data/raw/egazette/2023/3e76c9c37b39568d8d6214aa38812fb237f3356428ec5e4ed892ccdab70c5ab5.pdf": "3e76c9c37b39568d8d6214aa38812fb237f3356428ec5e4ed892ccdab70c5ab5",
+      "data/raw/egazette/2024/c91a1caf4051521bbee5d0184816ab5261eac4140a063d24855531f37dd24a93.pdf": "c91a1caf4051521bbee5d0184816ab5261eac4140a063d24855531f37dd24a93",
+      "data/raw/egazette/2025/599dde4ac603cbcf94d76f73a3908c16acdbf4a3fb27bb2233e8c48b0c6a5623.pdf": "599dde4ac603cbcf94d76f73a3908c16acdbf4a3fb27bb2233e8c48b0c6a5623",
+      "data/raw/hc/2020/a723ded8dabe145a313d9cc153409b037a093f25261442c97e85b57221a84529.pdf": "a723ded8dabe145a313d9cc153409b037a093f25261442c97e85b57221a84529",
+      "data/raw/official_copies/2010/e268b638ffcace899ba896dc9898a75b2068192a5efaa25c08778145df824d21.pdf": "e268b638ffcace899ba896dc9898a75b2068192a5efaa25c08778145df824d21"
+    },
+    "parent_paths": 56433,
+    "parent_paths_changed_or_missing": 0,
+    "attributes_file_change": "appended storage rules for the originals only",
+    "added_equals_manifest": true,
+    "main_unchanged": true,
+    "private": true,
+    "all_ok": true
+  }
+}
