@@ -155,3 +155,13 @@ Fetched from the archive, one logged request each, to settle whether they cover 
 | 7 | 4 September 2017 | not read | 85695 | 2 | scanned | `0e49234a3ee07a0085883b3a9a36efe5881ea752538b1ad8a74162b00567157a` | Not read; same listed title as no. 5. Not assessed. |
 
 Source addresses are in the archive index. None is ingested.
+
+### Editions of the Pension Regulations for the Army: sourced record, 16 December 2026
+
+For the editions note on these regulations. Source is the text of the department's own files, read from the text layer, not inference.
+
+- Part I (2008), page 3 of the file (SHA-256 beginning 82717d4e): the preface says the regulations supersede the 1961 edition of Parts I and II. Pages 126 to 135 carry tables matching 2008 regulations and appendices to those of 1961.
+- Part II (2008), page 3 of the file fetched from the same site: the same statement. Pages 172 to 179 carry the matching tables.
+- The department's pension regulations page offers only the 2008 edition for the Army. The 1961 edition is not held and was not found on the site.
+
+So two editions are known (1961, 2008); 2008 is held; 1961 is not. Whether and how the 1961 edition still governs older cases is not established here.
