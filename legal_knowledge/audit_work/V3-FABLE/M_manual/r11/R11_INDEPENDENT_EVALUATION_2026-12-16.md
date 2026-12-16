@@ -145,3 +145,38 @@ Ranked by user value, legal risk reduced and effort.
 | 5 | Reviewed officer-vocabulary table (everyday word to statutory term) | Medium | Low | Low |
 
 The first two should precede any further MIML ranking work: they remove the two reasons the fusion configurations were rejected.
+
+## 8. Seven-set blind round (development questions), 16 December 2026
+
+Opus sent seven sets per question, shuffled, for the 62 development questions: the baseline and six designs (statute-first ordering, contents pages last, a current-law correction; with or without Manual fusion at weight 0.5; 0, 1 or 2 places reserved for judgments). I coded the 25 new passages before the key was opened and recomputed everything from my own codes. My figures equal Opus's on every question and set, and the baseline's verdicts equal the first round's on all 62 questions (no drift). Evidence layer only; no synthesised answers were graded. No acceptance question was run.
+
+Fifty M questions:
+
+| Set | Good/Mixed/Poor | Right provision shown | Shown first | With a relevant judgment | Wrong-service passages | Stale passages |
+| --- | --- | --- | --- | --- | --- | --- |
+| Baseline | 17/7/26 | 23 | 2 | 25 | 69 | 13 |
+| No Manual, 0 places | 26/5/19 | 29 | 12 | 22 | 53 | 9 |
+| No Manual, 1 place | 26/5/19 | 29 | 11 | 26 | 54 | 9 |
+| No Manual, 2 places | 25/4/21 | 27 | 11 | 30 | 54 | 8 |
+| Manual, 0 places | 36/0/14 | 36 | 24 | 20 | 29 | 7 |
+| Manual, 1 place | 36/1/13 | 36 | 23 | 27 | 30 | 7 |
+| Manual, 2 places | 36/1/13 | 36 | 23 | 30 | 30 | 7 |
+
+Reading: reserving two places restores the judgments that fusion had cost (30 against the baseline's 25) without losing provisions. With two places, the Manual set is better than the same set without the Manual on 11 questions and worse on none. Against the baseline it is better on 22 and worse on two (M23, M38), where the baseline showed the right provision and every new set shows none; on M23 the new sets show only one to three passages.
+
+Twelve T questions, under the unchanged rule (pass needs a passing passage with no unmarked superseded passage before it):
+
+| Question | Baseline | No Manual (all places) | Manual, 0 or 1 place | Manual, 2 places |
+| --- | --- | --- | --- | --- |
+| T01 | fail | pass, stale item labelled | pass, stale item labelled | pass, stale item labelled |
+| T02 | fail | fail | fail: unlabelled stale passage first | fail: unlabelled stale passage second, before the right one |
+| T03 | fail | pass, stale items labelled | pass, stale item labelled | pass |
+| T04 | fail | fail | fail | fail |
+| T05 | fail | pass; with 1 or 2 places an unlabelled stale passage follows | same | pass; two unlabelled stale passages follow |
+| T06, T08, T10 | pass | pass | pass | pass |
+| T07 | pass; an unlabelled stale passage is shown | same | same | same |
+| T09 | fail | fail | fail | fail (to be re-tested once the Regulations are searchable) |
+| T11 | not testable | not testable | not testable | not testable |
+| T12 | fail | fail | fail | fail |
+
+Passes: baseline 4, every new set 7. The 12-of-12 rule is not met by any set. Verdict: Manual fusion with two reserved places is the best development configuration and is not ready to freeze. Open before freeze: the unlabelled stale passages on T02, T05 and T07; no provision shown on T04; no not-held statement on T12; the loss of the right provision on M23 and M38; T09.
