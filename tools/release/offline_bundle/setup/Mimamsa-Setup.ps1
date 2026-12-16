@@ -82,10 +82,11 @@ function Read-Secret([string]$prompt) {
     try { [Runtime.InteropServices.Marshal]::PtrToStringBSTR($b) } finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($b) }
 }
 function New-Password { $b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); ([Convert]::ToBase64String($b) -replace '[+/=]', 'x') }
-function Dsn([string]$user, [string]$pw, [string]$db = $DbName) {
+function Dsn([string]$user, [string]$pw, [string]$db = $DbName, [int]$maxPool = 0) {
     # quoted by the framework's connection-string builder (a ';' or quote in a password cannot break the string)
     $b = New-Object System.Data.Common.DbConnectionStringBuilder
     $b['Host'] = '127.0.0.1'; $b['Port'] = '5432'; $b['Database'] = $db; $b['Username'] = $user; $b['Password'] = $pw
+    if ($maxPool -gt 0) { $b['Maximum Pool Size'] = "$maxPool" }
     $b.ConnectionString
 }
 function Scram-Verifier([string]$pw) {
@@ -131,6 +132,18 @@ function Protect-ServiceKey {
     Set-Acl $k $acl
 }
 function Role-Pw([string]$role) { (Get-Content -Raw (Join-Path $Secrets "$role.pw")).Trim() }
+$WebRole = 'mimamsa_web'   # db-setup's restricted web role (role_prefix + 'web'): DML only, no CREATE (R1.1 5.5)
+# db-setup gives each role CONNECTION LIMIT 16 (SiteDatabaseSetup.EnsureRoleAsync). The web's pool (Npgsql default 100),
+# including the connection held for the serving-instance lock, must stay below it so callers queue in the pool instead
+# of being refused by PostgreSQL; the remainder leaves room for an operator session or an overlapping restart.
+$WebMaxPool = 12
+# R1.1 5.5: the web's tables are created by the OWNER (`Mimamsa.Web --ensure-schema`), which also grants the web role
+# MAINTAIN on the graph tables; the service then runs as the web role and runs no DDL. Re-run whenever the web changes.
+function Ensure-WebSchema {
+    $env:Mimamsa__Db = Dsn $Owner (Role-Pw $Owner)
+    try { $out = & $WebExe --ensure-schema --web-role $WebRole 2>&1; if ($LASTEXITCODE -ne 0) { throw "web schema setup failed: $out" } }
+    finally { Remove-Item Env:Mimamsa__Db -ErrorAction SilentlyContinue }
+}
 function Invoke-Json([string]$exe, [string[]]$argv) {
     $ErrorActionPreference = 'Continue'   # native stderr (log lines) must not become terminating errors mid-change
     $out = & $exe @argv
@@ -456,8 +469,10 @@ function Step-Install {
         $env:MIMAMSA_PG_OWNER = Dsn $Owner $ownerPw
         $r = Invoke-Json $Act @('db-setup', '--config', $InstallJson, '--admin-env', 'MIMAMSA_PG_ADMIN', '--owner-env', 'MIMAMSA_PG_OWNER', '--secrets', $Secrets)
         if ($r.Code -ne 0) { throw "db-setup refused: $($r.Out.code) $($r.Out.message)" }
-        Grant-BackupSequences
     } finally { Remove-Item Env:PGPASSWORD, Env:MIMAMSA_PG_ADMIN, Env:MIMAMSA_PG_OWNER -ErrorAction SilentlyContinue }
+    # the web's tables are NOT created here: a fresh Install must stay an empty restore target (SiteRestore
+    # TARGET_NOT_CLEAN). Step-StartService creates them, after LoadCorpus/CreateAdmin or after Restore.
+    Grant-BackupSequences
     # control-channel key (random; never printed)
     $ck = Join-Path $Site 'control\channel.key'
     if (-not (Test-Path $ck)) { New-Item -ItemType Directory -Force (Split-Path $ck) | Out-Null; $b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); [IO.File]::WriteAllBytes($ck, $b) }
@@ -481,7 +496,9 @@ function Save-Installed($o) {
 }
 function Set-WebServiceEnvironment {
     $kv = [ordered]@{
-        'Mimamsa__Site' = $Site; 'Mimamsa__Db' = (Dsn $Owner (Role-Pw $Owner)); 'Mimamsa__RestrictedRegister' = (Join-Path $Cfg 'restricted_material.json')
+        # R1.1 5.5: the restricted web role; the owner created the schema (Ensure-WebSchema)
+        'Mimamsa__Site' = $Site; 'Mimamsa__Db' = (Dsn $WebRole (Role-Pw $WebRole) $DbName $WebMaxPool); 'Mimamsa__DbSchema' = 'setup'
+        'Mimamsa__RestrictedRegister' = (Join-Path $Cfg 'restricted_material.json')
         'Mimamsa__Text__Store' = 'disk'; 'Mimamsa__Text__Dir' = (Join-Path $DataRoot 'text_store\web'); 'Mimamsa__Search__Engine' = 'disk'
         'Mimamsa__Search__IndexDir' = (Join-Path $DataRoot 'search_index\web'); 'Mimamsa__Research__Agent__Enabled' = 'true'
         'Mimamsa__Research__Agent__ModelPath' = (Join-Path $AppDir 'model\cpu-int4-kld-block-128'); 'Mimamsa__Research__Agent__Synthesis' = 'false'
@@ -589,7 +606,9 @@ function Step-CreateAdmin {
 }
 function Step-StartService {
     Assert-Mutating 'Starting the service'
-    if ($PSCmdlet.ShouldProcess($WebSvc, 'start')) { Start-Service $WebSvc; Say "Started. Open http://127.0.0.1:$Port/ on this computer (allow 35-70 s for start-up)." Green; Log 'StartService' 'STARTED' }
+    if ($PSCmdlet.ShouldProcess($WebSvc, 'start')) {
+        Ensure-WebSchema; Grant-BackupSequences   # the web role runs no DDL: the owner creates its tables first (5.5; idempotent)
+        Start-Service $WebSvc; Say "Started. Open http://127.0.0.1:$Port/ on this computer (allow 35-70 s for start-up)." Green; Log 'StartService' 'STARTED' }
 }
 
 # ------------------------------------------------------------------------------------------------ Backup, restore, rollback
@@ -735,15 +754,20 @@ function Step-ApplyUpdate {
         New-Item -ItemType Directory -Force $prev | Out-Null
         foreach ($d in 'web', 'activation', 'model') { if (Test-Path (Join-Path $AppDir $d)) { Copy-Item -Recurse (Join-Path $AppDir $d) (Join-Path $prev $d) } }
         Stop-Service $WebSvc -ErrorAction SilentlyContinue
+        # the previous application's service environment (its database role and settings), put back with its binaries
+        $svcKey = "HKLM:\SYSTEM\CurrentControlSet\Services\$WebSvc"
+        $prevEnv = (Get-ItemProperty $svcKey -Name Environment -ErrorAction SilentlyContinue).Environment
         try {
             Invoke-Installer (Join-Path $Bundle 'app')
             Replace-Dir (Join-Path $Bundle 'app\model') (Join-Path $AppDir 'model')
-            Set-WebServiceEnvironment   # settings a newer application reads (e.g. 5.6 AllowedSids)
+            Ensure-WebSchema; Grant-BackupSequences   # the new web's tables, as the owner (5.5)
+            Set-WebServiceEnvironment                  # the web role (5.5) and settings a newer application reads (5.6 AllowedSids)
             Start-Service $WebSvc; Wait-Web
         } catch {
             Say "Application update failed ($($_.Exception.Message)): restoring the previous binaries" Red
             Stop-Service $WebSvc -ErrorAction SilentlyContinue
             foreach ($d in 'web', 'activation', 'model') { if (Test-Path (Join-Path $prev $d)) { Replace-Dir (Join-Path $prev $d) (Join-Path $AppDir $d) } }
+            if ($prevEnv) { Set-ItemProperty $svcKey -Name Environment -Type MultiString -Value $prevEnv }
             Start-Service $WebSvc
             throw "application update failed and was reverted; the installation is unchanged apart from the pending-update record ($($_.Exception.Message))"
         }

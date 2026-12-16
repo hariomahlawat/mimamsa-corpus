@@ -48,10 +48,11 @@ public sealed class CreditLedger
           heartbeat_at timestamptz DEFAULT clock_timestamp());
         """;
 
-    public async Task InitAsync(bool resetForTest)
+    /// createSchema false (R1.1 5.5): Setup created the tables as the owner; the restricted web role runs no DDL.
+    public async Task InitAsync(bool resetForTest, bool createSchema = true)
     {
         await using var c = await _db.OpenConnectionAsync();
-        await using (var cmd = new NpgsqlCommand(Schema, c)) await cmd.ExecuteNonQueryAsync();
+        if (createSchema) { await using var cmd = new NpgsqlCommand(Schema, c); await cmd.ExecuteNonQueryAsync(); }
         if (resetForTest)
         {
             await using var r = new NpgsqlCommand("TRUNCATE credit_reservations, credit_pools, credit_instances", c);
