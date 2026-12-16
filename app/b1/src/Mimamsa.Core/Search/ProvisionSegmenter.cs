@@ -15,6 +15,10 @@
 //  4. Notes: after a line reading "NOTE" or "NOTES", a candidate numbered one more than the last note number is a
 //     note, not a provision. (Known limit: for very low rule numbers a rule may be read as a note; the segmentation
 //     report lists every number not found.)
+//  5. Gazette style: an Act as first printed in the Gazette opens each section with its words ("4. (1) The Central ...")
+//     and prints the heading in the margin, which the text layer places elsewhere. When the text carries Gazette page
+//     heads and reading it this way finds more sections than steps 1 to 3, sections are taken in strict sequence from 1
+//     and the heading is left empty: which marginal heading belongs to which section is not guessed.
 // A unit's span runs to the next accepted provision. Units are display and retrieval aids, not legal records.
 using System.Text;
 using System.Text.RegularExpressions;
@@ -48,6 +52,10 @@ public sealed record SegmentationDiagnostics(int Candidates, int? FirstNumber, i
 public sealed record SegmentedDocument(string Text, IReadOnlyList<int> PageOffsets, IReadOnlyList<int> PageNumbers, IReadOnlyList<ProvisionSpan> Provisions)
 {
     public SegmentationDiagnostics Diagnostics { get; init; } = new(0, null, 0, 0, null, null);
+    /// The section headings are printed in the margin and are not attached to their sections here.
+    public bool MarginHeadings { get; init; }
+    /// Section numbers that could not be read in such a print.
+    public IReadOnlyList<string> Unread { get; init; } = [];
 
     /// Global character offset of a page-relative offset.
     public int Global(int page, int charOffset)
@@ -91,6 +99,50 @@ public static partial class ProvisionSegmenter
     private static partial Regex Annex();
     [GeneratedRegex(@"\[\[page \d+\]\]")]
     private static partial Regex PageMarker();
+
+    [GeneratedRegex(@"(?m)^[ \t]*(?<n>\d{1,3})\.[ \t]*(?:\(1\)[ \t]*)?(?=[A-Z])")]
+    private static partial Regex GazetteSection();
+    [GeneratedRegex(@"(?m)^[ \t]*THE GAZETTE OF INDIA\b")]
+    private static partial Regex GazettePageHead();
+    [GeneratedRegex(@"(?m)^[ \t]*(?:THE[ \t]+)?(?:[A-Z]+[ \t]+)?SCHEDULE\b")]
+    private static partial Regex GazetteSchedule();
+
+    /// A numbered footnote of a compilation ("2. Subs. by Act 1 of 2000, s. 2."). An amending section may open with the same
+    /// words ("The words ... shall be omitted"); it orders the change, where a footnote reports it.
+    static bool CompilationNote(string text, int at)
+    {
+        int nl = text.IndexOf('\n', at); var line = nl < 0 ? text[at..] : text[at..nl];
+        return Footnote().IsMatch(line) && !Regex.IsMatch(line, @"\bshall\b");
+    }
+
+    /// The sections in printed order, up to the first schedule. A number that cannot be read (poor scan) is passed over only
+    /// when it stands nowhere later in the text, and is reported: its words then stand at the end of the section before it.
+    static (List<ProvisionSpan> Spans, List<string> Unread) GazetteSections(string text, Func<int, int> pageAt, IReadOnlyList<ProvisionSpan> ordinary)
+    {
+        var unread = new List<string>();
+        if (!GazettePageHead().IsMatch(text)) return ([], unread);
+        int stop = GazetteSchedule().Match(text) is { Success: true } sch ? sch.Index : text.Length;
+        var found = GazetteSection().Matches(text).Where(m => !CompilationNote(text, m.Index + m.Length)).Select(m => (N: int.Parse(m.Groups["n"].Value), At: m.Groups["n"].Index))
+            // a section the ordinary split read counts too, however its number and heading are laid out
+            .Concat(ordinary.Where(p => int.TryParse(p.Number, out _)).Select(p => (N: int.Parse(p.Number), At: p.Start)))
+            .Where(x => x.At < stop).Distinct().OrderBy(x => x.At).ToList();
+        // a table or list entry can carry the next section's number: where the ordinary split established that section's start, it stands
+        var known = ordinary.GroupBy(p => p.Number).ToDictionary(g => g.Key, g => g.First().Start);
+        (int N, int At) Next(int n, int from) => known.TryGetValue(n.ToString(), out var k) && found.Any(x => x.N == n && x.At == k && k >= from)
+            ? (n, k) : found.FirstOrDefault(x => x.N == n && x.At >= from);
+        var at = new List<(int N, int At)>();
+        for (int n = 1, from = 0; ; n++)
+        {
+            var next = Next(n, from);
+            if (next.N == 0)
+            {
+                if (at.Count == 0 || (next = Next(n + 1, from)).N == 0) break;
+                unread.Add(n.ToString()); n++;
+            }
+            at.Add(next); from = next.At + 1;
+        }
+        return (at.Select((x, i) => { int to = i + 1 < at.Count ? at[i + 1].At : stop; return new ProvisionSpan(x.N.ToString(), "", false, x.At, to, to, pageAt(x.At)); }).ToList(), unread);
+    }
 
     /// A provision begins a paragraph: the previous line is blank, or it is the first line of a page.
     static bool ParagraphStart(string text, int at, List<int> pageOffsets)
@@ -201,6 +253,9 @@ public static partial class ProvisionSegmenter
                 for (int n = c.Num; n <= to; n++) spans.Add(new ProvisionSpan(n.ToString(), heading, omitted, c.Pos, end, notes, page));
             else spans.Add(new ProvisionSpan(c.Num + c.Sfx, heading, omitted, c.Pos, end, notes, page));
         }
+        // an inserted (1A) or omitted section shows a compilation, not the Gazette's first print: the Gazette pass would lose both
+        if (d.DocType == "act" && !spans.Any(x => x.Omitted || char.IsLetter(x.Number[^1])) && GazetteSections(text, at => numbers[Math.Max(0, offsets.FindLastIndex(o => o <= at))], spans) is var (gz, unread) && gz.Count > spans.Count)
+            return new SegmentedDocument(text, offsets, numbers, gz) { MarginHeadings = true, Unread = unread, Diagnostics = new(gz.Count, 1, gz.Count, 0, gz[^1].Number, null) };
         string? failure = spans.Count > 0 ? null : cands.Count == 0 ? "no_numbered_headings"
             : cands.All(c => c.Num > 3) ? "first_number_not_1_to_3" : "no_provision_accepted";
         return new SegmentedDocument(text, offsets, numbers, spans)

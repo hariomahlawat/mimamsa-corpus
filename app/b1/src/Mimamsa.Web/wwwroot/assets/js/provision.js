@@ -44,7 +44,7 @@ export async function provisionPage(main, nav, docId, number, manualOn) {
 
   add(body,
     h("p.muted", to(`/s/${encodeURIComponent(r.doc_id)}/${encodeURIComponent(p.number)}`, r.title)),
-    h("h2", `${p.label}. ${p.heading}`),
+    h("h2", p.heading ? `${p.label}. ${p.heading}` : p.label),
     h(`p.prov-status${warn ? ".warn" : ""}`, { role: "note" }, h("strong", r.status.label + ". "), r.status.text),
 
     card("prov-text", p.omitted ? "As printed now" : "Text held here",
