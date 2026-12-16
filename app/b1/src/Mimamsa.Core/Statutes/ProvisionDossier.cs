@@ -39,7 +39,7 @@ public static partial class ProvisionDossier
     /// without the instrument's name, date, words or savings.
     public static List<ProvisionChange> History(GenerationStore g, ProvisionUnit u, Func<string, bool> seen)
     {
-        var hidden = g.Documents.Values.Where(d => d.DocType is not ("judgment" or "order") && !seen(d.DocId)).ToList();
+        var hidden = g.Documents.Values.Where(d => !d.IsCaseLaw && !seen(d.DocId)).ToList();
         return History(g.ProvisionVersions, GraphIds.InstrumentCode(u.DocId), u.Kind, u.Number, v => NamesHidden(v, hidden, seen));
     }
 
@@ -158,7 +158,7 @@ public static partial class ProvisionDossier
     public static Dictionary<string, List<ProvisionCitation>> Index(IEnumerable<DocumentRecord> docs)
     {
         var found = new Dictionary<string, List<ProvisionCitation>>(StringComparer.OrdinalIgnoreCase);
-        foreach (var d in docs.Where(d => d.DocType is "judgment" or "order"))
+        foreach (var d in docs.Where(d => d.IsCaseLaw))
             foreach (var grp in d.Candidates.Where(c => c.Type == "graph_edge" && c.Payload["relation"]?.GetValue<string>() is EdgeType.CitesProvision or EdgeType.QuotesProvision)
                                  .Select(c => (Node: c.Payload["target"]?["node_id"]?.GetValue<string>(), Anchor: c.Anchors.FirstOrDefault()))
                                  .Where(x => x.Node?.StartsWith("PROV:", StringComparison.Ordinal) == true).GroupBy(x => x.Node!))

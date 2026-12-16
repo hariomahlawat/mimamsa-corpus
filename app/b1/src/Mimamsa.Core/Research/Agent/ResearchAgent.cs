@@ -69,7 +69,7 @@ public sealed record EvidenceItem(string Ref, string DocId, string CopySha256, s
 /// The document facts the agent needs (the web layer maps them from the served DocumentRecord).
 /// Quotable: the app's single quotation gate. DiscoveryAllowed: not quotable only because completeness is not established
 /// (no other refusal), so search shows it as discovery text and the agent may show labelled discovery excerpts.
-public sealed record AgentDoc(string DocId, string CopySha, string? Title, string? DocType, string? IssueDate, bool Quotable = true, bool DiscoveryAllowed = false);
+public sealed record AgentDoc(string DocId, string CopySha, string? Title, string? DocType, string? IssueDate, bool Quotable = true, bool DiscoveryAllowed = false, bool IsCaseLaw = false);
 
 public sealed record SynthesisSentence(string Text, IReadOnlyList<string> Cites);
 
@@ -159,7 +159,7 @@ public sealed partial class ResearchAgent
             chosen = kept;
         }
         var selected = WithJudgments(chosen, cand, _o.MaxEvidence, _o.ReserveJudgments,
-                                     p => _doc(p.DocId)?.DocType is "judgment" or "order");
+                                     p => _doc(p.DocId)?.IsCaseLaw == true);
         t["select"] = sw.ElapsedMilliseconds; sw.Restart();
         Progress?.Invoke("match", Math.Min(selected.Count, _o.MaxEvidence));
 
