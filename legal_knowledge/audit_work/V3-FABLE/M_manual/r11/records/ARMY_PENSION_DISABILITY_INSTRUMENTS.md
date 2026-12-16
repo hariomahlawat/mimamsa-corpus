@@ -143,3 +143,15 @@ Six recommended, two optional, one not recommended. The assessments are research
 ### Gap that remains
 
 Neither list covers 23-12-2017 to 27-09-2020: the archive's latest entry is dated 22-12-2017 and the current list starts on 28-09-2020. Letters of that period were not found on the department's site. The archive does hold three seventh pay commission letters of 4 and 5 September 2017 (entries 5 and 6 and one more) on pension and gratuity; they were not fetched or read, so whether they cover casualty awards is not established. No other official location was found in this search; unofficial copies were not used.
+
+### Three September 2017 letters read, 16 December 2026
+
+Fetched from the archive, one logged request each, to settle whether they cover casualty awards.
+
+| Archive no. | Date printed | File number | Bytes | Pages | Text | SHA-256 | Finding |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 6 | 4 September 2017 | 17(02)/2016-D(Pen/Pol) | 304240 | 7 | scanned | `59196b02aa8d6e4a9a01f5128c739cc6a1181af3decda5a85e6ccd1b6a793779` | Yes. Its subject line includes casualty pensionary awards for those retiring or dying on or after 1.1.2016; pages 1 and 5 were read, and page 5 deals with invalidment compensation, broad-banding on discharge and cadet awards. Recommended. |
+| 5 | 5 September 2017 | 17(01)/2017/(02)/D(Pension/Policy) | 7482981 | 10 | text | `9814135ce2845ffe3867b0a14a685a8cf74285a92e0621934de4605676bc4355` | Pension revision for those who retired before 1.1.2016; the text layer mentions disability 19 times and war injury 8 times. Optional. |
+| 7 | 4 September 2017 | not read | 85695 | 2 | scanned | `0e49234a3ee07a0085883b3a9a36efe5881ea752538b1ad8a74162b00567157a` | Not read; same listed title as no. 5. Not assessed. |
+
+Source addresses are in the archive index. None is ingested.
