@@ -37,6 +37,20 @@ public class ProvisionDossierTests
         Assert.Contains("Omitted", said);
     }
 
+    [Theory]
+    [InlineData("COMPLETE", true, 0)]
+    [InlineData("TRUNCATED_AT_SOURCE", true, 1)]
+    [InlineData(null, true, 1)]                          // completeness never checked
+    [InlineData("COMPLETE", false, 1)]                   // complete, but its text may not be quoted
+    [InlineData(null, false, 2)]
+    public void LimitsOfTheHeldCopyAreStatedBesideTheText(string? completeness, bool derivativeQuotable, int notices)
+    {
+        var d = new DocumentRecord { DocId = "x", DocType = "act", Title = "x", CopySha = new string('0', 64), Completeness = completeness, DerivativeQuotingPermitted = derivativeQuotable,
+            Provenance = new(), StatusAxes = new(), Restriction = new(), FieldOrigin = new() };
+        Assert.Equal(notices, ProvisionDossier.SourceNotices(d).Count);
+        Assert.Equal(notices == 0, d.QuotingPermitted);
+    }
+
     [Fact] public void HistoryIsTheProvisionsOwnInOrderAndPlainlyWorded()
     {
         var h = ProvisionDossier.History([V("AA1950/s.75/v02", "s.75", "omission", "NOT_STATED_PENDING_ADVICE", summary: "s.2: omitted", ev: Ev("amending_instrument", "act-x")),

@@ -23,6 +23,13 @@ public static partial class ProvisionDossier
 {
     static readonly string[] Changing = ["amendment_words", "substitution", "insertion", "omission", "repeal", "repeal_with_savings"];
 
+    /// What the reader must know about the held copy before relying on its wording: incomplete or unchecked completeness,
+    /// and any other reason it may not be quoted. The same statements as in the document reader. Empty for a quotable copy.
+    public static List<string> SourceNotices(DocumentRecord d) =>
+        new[] { SourceCompleteness.DiscoveryNotice(d),
+                d.QuoteRefusal is SourceCompleteness.RefusalIncomplete or SourceCompleteness.RefusalNotEstablished ? null : SourceCompleteness.QuoteRefusalNotice(d) }
+            .OfType<string>().Distinct().ToList();
+
     /// Shown in place of an instrument the caller may not see.
     public const string Withheld = "an instrument that cannot be shown here";
 

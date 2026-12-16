@@ -48,6 +48,7 @@ export async function provisionPage(main, nav, docId, number, manualOn) {
     h(`p.prov-status${warn ? ".warn" : ""}`, { role: "note" }, h("strong", r.status.label + ". "), r.status.text),
 
     card("prov-text", p.omitted ? "As printed now" : "Text held here",
+      ...r.source_notices.map((x) => h("p.prov-flag", { role: "note" }, x)),
       r.text.length ? h("div.manual-text", ...r.text.map((x) => h("p", x))) : h("p.muted", "The text could not be separated from the page. Open the original."),
       r.ocr ? h("p.muted", "Read from a scan, so it may contain errors. Quote from the original page.") : null,
       h("p", to(`/d/${encodeURIComponent(r.doc_id)}?p=${r.page}`, `Open the original, page ${r.page}`), r.prints_notes ? h("span.muted", " The held copy also prints notes below this provision.") : null)),
