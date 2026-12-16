@@ -441,6 +441,8 @@ internal static partial class S3Acc
         await ResearchRoutes(web, s, rc, rcsrf, ac, Rec);
         // ---- R1 routes: the AI research agent (OFF contract on the journeys' webs, ON under ResearchOnPhase) and user feedback
         await AgentAndFeedbackRoutes(web, s, rc, rcsrf, ac, acsrf, Rec);
+        // ---- R1.1 reading pages: provision view and Manual reader (OFF on the journeys' webs, ON under ResearchOnPhase)
+        await ReadingRoutes(web, s, rc, ac, Rec);
         // ---- coverage proof: every route of the S3-D inventory was exercised in this sweep
         var missing = ActivationRouteInventory.Routes.Keys.Where(k => !swept.Contains(k) && !(row[k] is JsonObject)).Order(StringComparer.Ordinal).ToList();
         row["_coverage"] = new JsonObject { ["inventory_routes"] = ActivationRouteInventory.Routes.Count, ["exercised"] = swept.Count, ["missing"] = new JsonArray(missing.Select(m => (JsonNode)m).ToArray()) };

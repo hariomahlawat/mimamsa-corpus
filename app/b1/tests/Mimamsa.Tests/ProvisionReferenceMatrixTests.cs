@@ -72,6 +72,26 @@ public class ProvisionReferenceMatrixTests
         Assert.Contains(Rows.Value.Values, r => (string?)r["source"] == "codex-differential-2026-12-09");
     }
 
+    [Theory]
+    [InlineData("para 348 of the Regulations for the Army", "348", "regulations-army-1987-vol-1")]
+    [InlineData("Regulations for the Army paragraph 700", "700", "regulations-army-1987-vol-2")]
+    [InlineData("regulation 348 of the Regulations for the Army 1987", "348", "regulations-army-1987-vol-1")]
+    [InlineData("para 999 of the Regulations for the Army", null, null)]
+    public void AParagraphOfTheRegulationsIsFoundInTheVolumeThatHasIt(string query, string? number, string? doc)
+    {
+        static DocumentRecord D(string id, string type, string title) => new()
+        { DocId = id, DocType = type, Title = title, CopySha = new string('0', 64), Provenance = new(), StatusAxes = new(), Restriction = new(), FieldOrigin = new() };
+        var docs = new List<DocumentRecord> { D("regulations-army-1987-vol-1", "regulations", "Regulations for the Army, Volume I (paragraphs 1 to 550), typed copy"),
+            D("regulations-army-1987-vol-2", "regulations", "Regulations for the Army, Volume II (paragraphs 551 to 1500), typed copy"), D("a", "act", "The Army Act, 1950"), D("r", "rules", "The Army Rules, 1954") };
+        ProvisionUnit U(int i, string k, string n) => new($"{docs[i].DocId}#{k}{n}", i, docs[i].DocId, docs[i].Title!, k, n, "", false, 1, 0, new[] { 0 }, false);
+        var units = new List<ProvisionUnit> { U(0, "para", "348"), U(1, "para", "700"), U(2, "s", "48"), U(3, "r", "22") };
+        var structure = Enumerable.Range(0, 4).ToDictionary(i => i, i => new ProvisionStructure(i, docs[i].DocId, "split", 1, new SegmentationDiagnostics(1, 1, 1, 0, "1", null)));
+        var resolver = new LegalIdentifierResolver(docs, docs.Select(x => Text.Tokenize(x.Title ?? "").Select(t => t.Term).ToHashSet()).ToList());
+        var got = ProvisionReferences.Resolve(query, resolver, new ProvisionCatalog(units, structure), _ => false).References.Single();
+        Assert.True((number is null ? "unresolved" : "resolved") == got.State, got.Reason + ": " + got.Message);
+        Assert.Equal(doc is null ? [] : new[] { doc }, got.Units.Select(u => u.DocId));
+    }
+
     [Fact] public void AHiddenInstrumentIsNeitherResolvedNorNamed()
     {
         var h = Inventory.Value;

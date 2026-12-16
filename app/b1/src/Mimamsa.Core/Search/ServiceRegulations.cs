@@ -28,6 +28,10 @@ public static partial class ServiceRegulations
     [GeneratedRegex(@"^\[?\s*\d{1,4}\s*(?:[A-Z](?![A-Za-z]))?\s*\.?\s*(?<h>.{3,200}?)\s*(?:\.\s*[—–\-\ufffd]|[—–\ufffd]|\.(?=\s*\(a\)|\s+[A-Z])|-\s*(?=\(?[A-Z]))")] private static partial Regex HeadingOf();
     [GeneratedRegex(@"^[A-Z(\[].{2,160}?(?:\.|—|–|-)")] private static partial Regex HeadingLike();
 
+    /// The title without its volume, so the volumes of one set compare equal. Titles naming no volume keep their full text.
+    public static string SetTitle(string? title) => VolumeOn().Replace(title ?? "", "").Trim().ToLowerInvariant();
+    [GeneratedRegex(@"[,\s]*\bvol(?:ume|\.)?\s*(?:[IVX]+|\d+)\b.*$", RegexOptions.IgnoreCase | RegexOptions.Singleline)] private static partial Regex VolumeOn();
+
     public static bool Is(DocumentRecord d) => d.DocType == "regulations" && Named().IsMatch(d.Title ?? "");
 
     readonly record struct Line(int Start, int End, string Text);
