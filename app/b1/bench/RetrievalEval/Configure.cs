@@ -5,6 +5,7 @@
 //   s3      + provision index (SearchService.Provisions), notes field off.
 //   notes   + the printed NOTES field searchable in the provision index (pending roadmap M3; measured only).
 //   r1lane  the research agent's statute lane in its R1 shape (before/after comparison of AgentCandidates).
+//   nosvc   the research agent without its service preference (R1.1 PE-13 before/after comparison).
 using System.Text.Json.Nodes;
 using Mimamsa.Core.Search;
 
@@ -20,6 +21,7 @@ static class Configure
             AgentLaneDivisor = Lane(flags, 0) ?? 3,
             AgentLaneMin = Lane(flags, 1) ?? 2,
             AgentLanePassagesPerProvision = Lane(flags, 2) ?? (flags.Contains("r1lane") ? 2 : 1),
+            AgentServicePreference = !flags.Contains("nosvc"),
         };
 
     // "laneD-M-P": explicit lane shape (divisor, minimum, passages per provision) for a parameter scan
@@ -29,7 +31,7 @@ static class Configure
     public static JsonObject Describe(SearchService s) => new()
     {
         ["provision_headings"] = s.Headings is not null, ["semantic"] = s.Semantic is not null, ["reranker"] = s.Reranker is not null,
-        ["service_preference"] = null, ["case_name_exact_order"] = s.CaseNameExactOrder,
+        ["service_preference"] = null, ["agent_service_preference"] = s.AgentServicePreference, ["case_name_exact_order"] = s.CaseNameExactOrder,
         ["provision_index"] = s.Provisions is not null, ["provision_index_notes"] = s.Provisions?.IncludeNotes,
     };
 

@@ -47,3 +47,22 @@ dotnet run -c Release --project app/b1/bench/RetrievalEval -- --site <SITE> --ju
 ```
 
 For "before", add `r1lane` to `--flags`. For a scan, add `laneD-M-P`. Runs: `runs/`.
+
+## Ask candidates: service preference and omitted/commencement awareness (R1.1 PE-13, item 1.1)
+
+Measured on the RC-3 site (generation R16-mkr2g-0be2b74d-20261215-21b41146), flags `s2,s3`, `agent_candidates` (12 passages). "Before" is release/r1.1 at 112338c4 with only the new bench metric added. "After" is this change. The Fable set is the Army Act / Army Rules part of Fable's RC-1 research questions (`queries/fable_rc1_questions.json`). It is a development benchmark, not an oracle.
+
+| Set | Gold found (before → after) | MRR | Questions with no gold | Other-service statute passages |
+| --- | --- | --- | --- | --- |
+| Fable (11 q, 16 gold) | 6 → 10 | 0.258 → 0.412 | 5 → 2 | 9 → 5 |
+| SET1 (36 q, 122 gold) | 31 → 32 | 0.401 → 0.429 | 16 → 15 | 42 → 21 |
+| SET2 (60 q, 112 gold) | 21 → 22 | 0.198 → 0.203 | 39 → 38 | 64 → 39 |
+
+Judgment queries are unchanged or better: 15 → 16 situation queries with a relevant judgment among the candidates, and all 8 name queries stay at rank 1. Latency is within run-to-run noise.
+
+The changes:
+- **Service preference.** The question's service cue (a rank word, an Army-only word, or a named service instrument) sets a service. The statute lane puts other services' provisions last, and plain ranking applies the search page's service preference. Nothing is filtered out.
+- **Omitted provisions.** A historical cue (a year that is not part of an instrument's name, or words such as "omitted", "repealed", "today", "still in force") lets the lane include omitted provisions. Their held text is the printed "Omitted by …" line. This brings Q09 to s.75/s.76.
+- **Deeper lookup for a named instrument.** When an instrument is named, or a criminal code is mentioned with a service cue, and the first 30 lookup hits hold too few of that instrument's provisions, its own provisions are taken from a deeper lookup. This brings Q10 to s.69. It does not apply to a rank word alone, because on SET2 that cost Army Rules answers.
+
+Still not reached: Q03 r.23–25, Q04 r.13, Q13 s.122 (item 1.2, operative provision).

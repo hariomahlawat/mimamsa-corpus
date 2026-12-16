@@ -193,8 +193,16 @@ foreach (var q in pq["questions"]!.AsArray())
     lists["passages_type_filter"] = viaPassages;
     if (Configure.ProvisionKeys(svc, r, ArmyAct, ArmyRules) is { } pk) { lists["provision_index"] = pk.All; lists["provision_index_army_only"] = pk.ArmyOnly; }
     var viaAgent = new List<string>();
+    var agentDocIds = new List<string>();
     foreach (var pi in svc.AgentCandidates(text, AgentK, _ => true, text))
+    {
+        agentDocIds.Add(ix.Docs[ix.DocOf(pi)].DocId);
         foreach (var k in ProvisionsOfPassage(pi)) if (!viaAgent.Contains(k)) viaAgent.Add(k);
+    }
+    // R1.1 PE-13: every provision question in these sets concerns the Army; a candidate passage from another service's
+    // statutory instrument (Air Force / Navy Acts, Rules, Regulations) is wrong-service evidence
+    static bool OtherService(string id) => (id.StartsWith("act-") || id.StartsWith("rules-") || id.StartsWith("regs-") || id.StartsWith("regulations-"))
+                                           && (id.Contains("air-force") || id.Contains("navy") || id.Contains("naval"));
     lists["agent_candidates"] = viaAgent;
     // unfiltered: where does the first gold provision passage appear in the default (all documents) result?
     var ru = svc.Search(text, none);
@@ -202,7 +210,9 @@ foreach (var q in pq["questions"]!.AsArray())
     for (int i = 0; i < ru.Hits.Count && i < 500; i++)
         if (ProvisionsOfPassage(ru.Hits[i].PassageIndex).Any(gold.Contains)) { firstGoldPassage = i + 1; break; }
     var row = new JsonObject { ["id"] = q["id"]!.GetValue<string>(), ["area"] = (q["area"] ?? q["stage"])?.GetValue<string>(), ["gold"] = new JsonArray(gold.Select(g => (JsonNode)g!).ToArray()),
-                               ["median_ms"] = Math.Round(Median(lat), 2), ["unfiltered_first_gold_passage_rank"] = firstGoldPassage };
+                               ["median_ms"] = Math.Round(Median(lat), 2), ["unfiltered_first_gold_passage_rank"] = firstGoldPassage,
+                               ["agent_candidate_docs"] = new JsonArray(agentDocIds.Select(x => (JsonNode)x!).ToArray()),
+                               ["agent_other_service_passages"] = agentDocIds.Count(OtherService) };
     foreach (var m in methods)
     {
         var l = lists[m];
@@ -217,6 +227,12 @@ foreach (var q in pq["questions"]!.AsArray())
     pRows.Add(row);
 }
 var pSummary = new JsonObject();
+pSummary["agent_other_service"] = new JsonObject
+{
+    ["passages"] = pRows.Sum(x => x!["agent_other_service_passages"]!.GetValue<int>()),
+    ["questions_with_any"] = pRows.Count(x => x!["agent_other_service_passages"]!.GetValue<int>() > 0),
+    ["of_candidates"] = pRows.Sum(x => x!["agent_candidate_docs"]!.AsArray().Count),
+};
 foreach (var m in methods)
 {
     var a = agg[m];
