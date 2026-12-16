@@ -232,3 +232,11 @@ Findings:
 ### Update to section 9 (1978 adjustment rules), same day
 
 Opus compared rules 3 to 9 word by word between the Rajasthan and Uttarakhand reproductions, after removing Uttarakhand's footnotes and page headers. Rule 8 is identical; rules 3 to 7 differ only in typing slips and one article ("such Magistrate" against "the Magistrate" in rule 5); rule 9 shows no difference. Rules 1 and 2 were not compared word by word by Opus; my automated comparison put them at 0.99 to 1.00 similarity. The misalignment I reported for rules 4, 5 and 8 was my segmentation, not a difference in the text. Uttarakhand's footnotes giving matching sections of the 2023 procedure law are that court's annotation, not part of the rules.
+
+## 11. Six instruments on the corpus repository: independent verification, 16 December 2026
+
+The owner approved the uploads in Opus's session. All six original files were downloaded read-only from the private dataset at commit `89fe0f3d87ee905699a652b9703b5541405feb81` (branch stream-a-mkr2) and each SHA-256 and size matches the copy fetched from the official site: the 2023 Act, its commencement notification, the 2025 Rules, the 2008 entitlement rules, the 2023 entitlement rules with the medical officers' guide, and the Rajasthan compilation carrying the 1978 adjustment rules. Only the originals were checked, not the derived text or metadata.
+
+Limits recorded by Opus that bind evaluation: all six carry status unknown; supersession entries are proposals awaiting legal review; scan pages with low recognition confidence are not in the served text (in the 2023 file pages 20 to 35 and fourteen others; in the 2008 file pages 9 to 23); served scan text is not proofread. None is searchable until the library is rebuilt.
+
+Position against the original five missing instruments: Regulations for the Army held (typed copy, owner-designated); inter-services Act, commencement and Rules held; entitlement rules held for 2008 and 2023, not 1982; adjustment rules held as reproduced in High Court rules; Air Force Rules deferred by the owner.
