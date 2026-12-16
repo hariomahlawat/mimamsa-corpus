@@ -110,7 +110,11 @@ public sealed partial class SearchService
         var cueDocs = NamedInstrument(cueText, out var cueExplicit);
         bool serviceCue = !codeMentioned && cueDocs.Count > 0 && !cueExplicit;
         // the one service the cue's instrument(s) belong to (Army Act or Army Rules -> army); none for a general instrument
-        string? agentService = AgentServicePreference ? SingleService(cueDocs.Select(d => _ix.Service[d])) : null;
+        // the service comes from a named instrument, or else from service and rank words only: a procedure cue ("summary of
+        // evidence" -> Army Rules) orders the statute lane but does not say which service the question concerns (Codex, #124)
+        string? agentService = !AgentServicePreference ? null
+            : cueExplicit ? SingleService(cueDocs.Select(d => _ix.Service[d]))
+            : SingleService(ServiceWordInstruments(cueText).SelectMany(d => d).Select(d => _ix.Service[d]));
         var pix = Provisions ?? AgentProvisions;
         if (pix is not null && !string.IsNullOrWhiteSpace(query))
         {
@@ -245,6 +249,29 @@ public sealed partial class SearchService
             }
         return new HashSet<int>();
     }
+
+    /// The instruments implied by each service or rank word in the question (procedure cues excluded), for the service
+    /// preference. Words of two services give two services, and so no preference.
+    IEnumerable<HashSet<int>> ServiceWordInstruments(string question)
+    {
+        foreach (var instrument in ServiceWordCues(question).Distinct())
+        {
+            var sc = _ix.Resolver.ResolveInstrument(instrument.Split(' '), d => _docHidden(_ix.Docs[d].DocId));
+            if (sc.Kind == Mimamsa.Core.Legal.ScopeKind.Scoped && sc.Docs.Count > 0) yield return sc.Docs.ToHashSet();
+        }
+    }
+
+    /// The instrument phrases implied by the service and rank words of a question, in cue order; procedure cues excluded.
+    internal static IEnumerable<string> ServiceWordCues(string question)
+    {
+        var w = question.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Select(x => x.Trim(',', '.', '?', ';', ':', '(', ')'));
+        var lower = " " + string.Join(' ', w).ToLowerInvariant() + " ";
+        foreach (var (cue, instrument) in ServiceCues)
+            if (!ProcedureCues.Contains(cue) && lower.Contains(cue)) yield return instrument;
+    }
+
+    static readonly HashSet<string> ProcedureCues = new(StringComparer.Ordinal)
+        { "court of inquiry", "courts of inquiry", "summary of evidence", "abstract of evidence", "armed forces tribunal", " aft " };
 
     /// R1 PE-14: instruments a question names that this library does not hold ("Coast Guard Act", "Army Order 12 of 2019").
     /// Capitalised phrase before Act/Rules/Regulations/Code (with an optional year), or an Army/Navy/Air Force Order or

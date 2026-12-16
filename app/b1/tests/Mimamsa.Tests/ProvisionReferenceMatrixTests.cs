@@ -268,3 +268,16 @@ public class HistoricalCueTests
         Assert.Equal(new[] { 1, 2, 3 }, SearchService.LanePassages(hits, 3, 1, _ => true, new(), includeOmitted: true));
     }
 }
+
+/// Codex review on #124: the agent's service comes from service and rank words, not from procedure cues.
+public class AgentServiceWordTests
+{
+    [Fact] public void AProcedureCueDoesNotSetTheService()
+    {
+        Assert.Equal(new[] { "Air Force Act 1950" }, SearchService.ServiceWordCues("What is the summary of evidence procedure for an airman?").Distinct());
+        Assert.Empty(SearchService.ServiceWordCues("What rights does an officer have at a court of inquiry?"));
+        Assert.Equal(new[] { "Army Act 1950" }, SearchService.ServiceWordCues("A sepoy overstayed leave by 45 days.").Distinct());
+        // words of two services: two instruments, so SingleService gives no preference
+        Assert.Equal(2, SearchService.ServiceWordCues("Can a sailor be tried with a sepoy?").Distinct().Count());
+    }
+}

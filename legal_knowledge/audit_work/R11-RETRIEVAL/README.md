@@ -55,13 +55,13 @@ Measured on the RC-3 site (generation R16-mkr2g-0be2b74d-20261215-21b41146), fla
 | Set | Gold found (before → after) | MRR | Questions with no gold | Other-service statute passages |
 | --- | --- | --- | --- | --- |
 | Fable (11 q, 16 gold) | 6 → 10 | 0.258 → 0.412 | 5 → 2 | 9 → 5 |
-| SET1 (36 q, 122 gold) | 31 → 32 | 0.401 → 0.429 | 16 → 15 | 42 → 21 |
+| SET1 (36 q, 122 gold) | 31 → 32 | 0.401 → 0.429 | 16 → 15 | 42 → 25 |
 | SET2 (60 q, 112 gold) | 21 → 22 | 0.198 → 0.203 | 39 → 38 | 64 → 39 |
 
-Judgment queries are unchanged or better: 15 → 16 situation queries with a relevant judgment among the candidates, and all 8 name queries stay at rank 1. Latency is within run-to-run noise.
+Judgment candidates are unchanged: 15 situation queries with a relevant judgment among the candidates, and all 8 name queries stay at rank 1. Latency is within run-to-run noise.
 
 The changes:
-- **Service preference.** The question's service cue (a rank word, an Army-only word, or a named service instrument) sets a service. The statute lane puts other services' provisions last, and plain ranking applies the search page's service preference. Nothing is filtered out.
+- **Service preference.** A named service instrument, or else the question's service and rank words (not procedure cues such as "summary of evidence"), set a service; words of two services set none. The statute lane puts other services' provisions last, and plain ranking applies the search page's service preference. Nothing is filtered out.
 - **Omitted provisions.** A historical cue (a year that is not part of an instrument's name, or words such as "omitted", "repealed", "today", "still in force") lets the lane include omitted provisions. Their held text is the printed "Omitted by …" line. This brings Q09 to s.75/s.76.
 - **Deeper lookup for a named instrument.** When an instrument is named, or a criminal code is mentioned with a service cue, and the first 30 lookup hits hold too few of that instrument's provisions, its own provisions are taken from a deeper lookup. This brings Q10 to s.69. It does not apply to a rank word alone, because on SET2 that cost Army Rules answers.
 
