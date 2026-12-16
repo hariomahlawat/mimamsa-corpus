@@ -165,3 +165,7 @@ Printed in the held text, for the correction (values to be re-read from the orig
 
 The dates in the titles may be the Gazette publication dates; the notification date is the printed one above. Until the
 correction, the answer screen derives the service of a listed document from the Act its passage names (derived, not recorded).
+
+| ID | Sev | Area | Finding | Source | Status |
+| --- | --- | --- | --- | --- | --- |
+| R1-D019 | S2 | Corpus metadata | `ca01-cda-army-pension-part-i` is the Pension Regulations for the Army, Part I (2008), but is recorded as a judgment with the title "(untitled; see curation_note)" and no date. It is therefore not treated as regulations anywhere (provision lookup, labels, editions notice) | Held copy, p. 3 and pp. 126 to 135; Fable | OPEN: correct with the next corpus revision |
