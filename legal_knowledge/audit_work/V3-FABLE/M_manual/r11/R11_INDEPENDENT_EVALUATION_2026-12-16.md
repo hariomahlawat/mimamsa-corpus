@@ -215,3 +215,5 @@ Opus's two plain-English mappings add search words and name no provision. Checke
 ### Edition cases: development and acceptance kept apart (16 December 2026)
 
 Opus disclosed that it read the six edition cases E01 to E06 and then changed the code, so E results are development results. Five further edition questions were therefore written and kept private, unrun, as an addition to the acceptance material. Engineering holds only the file's SHA-256: `f87e6299368341e7c21d7ff91adebbf16656ae78843ae4e6733bd4b41d5d1433`. They are run only after the design is stated frozen, together with the 25 acceptance questions and the six staleness questions.
+
+Opus likewise read the five code-change cases C01 to C05 before changing code. Four further code-change questions are kept private and unrun; engineering holds only the SHA-256: `f9923f6b95a8681ad449eaa5f387b3a12a56166d4e4aa1341d506a6dba75b1cc`. Acceptance material is now four private files: 25 general, six staleness, five edition and four code-change questions.
