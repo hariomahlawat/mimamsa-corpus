@@ -16,7 +16,7 @@ import rules_v1 as R  # noqa: E402
 import strength  # noqa: E402
 import auth_ledger as CLI  # noqa: E402
 
-EXPECTED_HEAD = "0 443c4bdf348b2a1bcd603d2701f097aa90a8155efd43c10760f5fd86c76c6b6b"  # a ledger change must change this too
+EXPECTED_HEAD = "0 09ea92bc76cff12f0914c95fedbe5872d9b18e28a6739dac76ae798d6176a401"  # a ledger change must change this too
 ISAAC = "3f49a31464fec174cdbff5d9e194fa888ca00529b6246eacdc8ac2368eab4653"
 DRAFT = {r["sha256"]: r for r in common.read_csv(AW / "C6-01-PROVENANCE/addendum/authentication_addendum_v1_draft.csv")}
 PROPS = {r["sha256"]: r for r in common.read_csv(AW / "C6-01-PROVENANCE/registers/source_authentication_proposals.csv")}
