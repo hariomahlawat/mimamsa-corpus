@@ -60,6 +60,10 @@ public class V3SearchTests
         Assert.Null(Mimamsa.Core.Statutes.ProvisionDossier.CommencementNotice(d));
         var later = Doc("act-gazette", "act", null, GazettePages[0].Replace("on such date as may be appointed", "on such date as the Central\nGovernment may, by notification, appoint"), GazettePages[1], GazettePages[2]);
         Assert.Contains("starting date", Mimamsa.Core.Statutes.ProvisionDossier.CommencementNotice(later));
+        // an inserted section the ordinary splitter reads is never given up for the Gazette split
+        var inserted = ProvisionSegmenter.Segment(Doc("act-gazette", "act", null, "THE GAZETTE OF INDIA\n\n1. Short title.—This Act may be called the Example Act.\n\n2[1A. Inserted provision.—The words of it.\n2. The second section.\n3. The third section.\n4. The fourth section.\n5. The fifth section.\n"));
+        Assert.Contains("1A", inserted.Provisions.Select(p => p.Number));
+        Assert.False(inserted.MarginHeadings);
         // a footnote carrying a section's number, printed before that section, is not taken for it
         var noted = ProvisionSegmenter.Segment(Doc("act-gazette", "act", null, GazettePages[0] + "\n2. Subs. by Act 1 of 2000, s. 2.\n3. The words \"and others\" omitted by Act 1 of 2000.\n", GazettePages[1], GazettePages[2]));
         Assert.Equal(s.Provisions.Select(p => (p.Number, p.StartPage)), noted.Provisions.Select(p => (p.Number, p.StartPage)));

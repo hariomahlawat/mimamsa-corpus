@@ -56,6 +56,37 @@ public class ResearchAgentTests
     const string Q = "When is a disability pension payable for a service-aggravated disability?";
 
     [Fact]
+    public void The_words_an_act_prints_count_as_the_questions_own()
+    {
+        const string plain = "Sprocket giraffe umbrella?";                                  // shares no word with any passage
+        Assert.True(Agent(null).Ask(Ctx, plain).Abstained);
+        var a = Agent(null, new AgentOptions { PrintedWords = q => q == plain ? ["disability pension"] : [] }).Ask(Ctx, plain);
+        Assert.False(a.Abstained);
+        Assert.All(a.Evidence, e => Assert.Contains("disability", e.Text, StringComparison.OrdinalIgnoreCase));
+    }
+
+    [Fact]
+    public void A_quote_starts_at_the_section_whose_heading_prints_the_words()
+    {
+        const string page = "the end of an earlier section.\n\n121. Prohibition of second trial.—No person shall be tried twice.\n\n122. Period of limitation for trial.—(1) No trial after three years.\n\n123. Liability of offender.—Text.";
+        string? Shown(string phrase, int max = 700) => ResearchAgent.HeadingSpan(page, [phrase], max) is { } s ? page[s.start..s.end] : null;
+        Assert.Equal("122. Period of limitation for trial.—(1) No trial after three years.", Shown("period of limitation for trial"));
+        Assert.Equal("121. Prohibition of second trial.—No person shall be tried twice.", Shown("second trial"));
+        Assert.Null(Shown("field punishment"));
+        Assert.Null(ResearchAgent.HeadingSpan(page, [], 700));
+        Assert.True(Shown("period of limitation for trial", 45)!.Length <= 45);
+    }
+
+    [Fact]
+    public void Discovery_passages_keep_their_place_in_the_order()
+    {
+        var a = Agent(null, discoveryA: true).Ask(Ctx, Q);
+        Assert.Equal("syn-a", a.Evidence[0].DocId);                                          // first by search, although its copy is discovery only
+        Assert.Equal(EvidenceKind.DISCOVERY, a.Evidence[0].Kind);
+        Assert.Equal(Enumerable.Range(1, a.Evidence.Count).Select(i => "E" + i), a.Evidence.Select(e => e.Ref));
+    }
+
+    [Fact]
     public void Without_a_model_the_agent_returns_verified_verbatim_passages_and_an_issued_pack()
     {
         var a = Agent(null).Ask(Ctx, Q);

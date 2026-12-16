@@ -167,12 +167,14 @@ public sealed partial class ResearchAgent
         Progress?.Invoke("match", Math.Min(selected.Count, _o.MaxEvidence));
 
         // 5. propose verbatim quotations (deterministic sentence choice) and verify them (v0, unchanged)
-        var terms = Terms(question + " " + string.Join(" ", queries.Concat(_o.PrintedWords?.Invoke(question) ?? [])));
+        var printed = _o.PrintedWords?.Invoke(question) ?? [];
+        var terms = Terms(question + " " + string.Join(" ", queries.Concat(printed)));
         var units = new List<ProposedUnit>(); var proposals = new List<(string id, Passage p, EvidenceRole role, int s, int e)>();
         var discovery = new List<(Passage p, EvidenceRole role, int s, int e, AgentDoc d)>();
         foreach (var (p, role) in selected.Take(_o.MaxEvidence))
         {
             var (s, e, hits) = BestSpanScored(p.Text, terms, _o.MaxQuoteChars);
+            if (HeadingSpan(p.Text, printed, _o.MaxQuoteChars) is { } named && s != named.start) (s, e, hits) = (named.start, named.end, 1);
             if (e - s < 20 || hits < 1) continue;   // review M4: a quotation must share at least one term with the question
             var d = _doc(p.DocId); if (d is null) continue;
             if (!d.Quotable)
@@ -200,6 +202,9 @@ public sealed partial class ResearchAgent
             if (!DiscoveryTextMatches(_discovery!, d.DocId, d.CopySha, p.Page, s0, e0, text)) { discoveryRejected++; continue; }
             evidence.Add(new EvidenceItem("E" + (evidence.Count + 1), d.DocId, d.CopySha, d.Title ?? d.DocId, p.Page, s0, e0, text, role, d.DocType, d.IssueDate, EvidenceKind.DISCOVERY));
         }
+        // the order is the order of selection: what kind of copy a passage comes from does not move it
+        int At(EvidenceItem x) => selected.FindIndex(y => y.Item1.DocId == x.DocId && y.Item1.Page == x.Page && y.Item1.CharStart <= x.Start && x.End <= y.Item1.CharEnd);
+        evidence = evidence.OrderBy(At).Select((x, i) => x with { Ref = "E" + (i + 1) }).ToList();
         if (evidence.Any(x => x.Kind == EvidenceKind.DISCOVERY))
             disclosures.Add("Passages marked \"discovery only\" come from documents whose completeness has not been established. They are the exact text of the held copy, but they are not quotations: check the original document before relying on or citing them.");
         t["verify"] = sw.ElapsedMilliseconds; sw.Restart();
@@ -438,6 +443,23 @@ public sealed partial class ResearchAgent
         if (best.e - best.s > maxChars) best = Trim(text, (best.s, best.s + maxChars));
         return (best.s, best.e, Terms(text[best.s..best.e]).Count(terms.Contains));
     }
+
+    /// The printed section whose heading holds every word of one of `phrases`: from its number to the next section or the last
+    /// sentence that fits. Null when the passage prints no such heading. One passage can hold the end of one section and the
+    /// whole of the next, and the next is then the one to show.
+    public static (int start, int end)? HeadingSpan(string text, IReadOnlyList<string> phrases, int maxChars)
+    {
+        if (phrases.Count == 0) return null;
+        var want = phrases.Select(Stemmed).Where(w => w.Count > 0).ToList();
+        var heads = Regex.Matches(text, @"(?m)^[ \t]*(?:\d{1,2}\[)?(?<n>\d{1,3}[A-Z]{0,2}\.[ \t]*(?<h>[A-Z][^—]{2,200}?)\.?—)").ToList();
+        var m = heads.FirstOrDefault(x => Stemmed(x.Groups["h"].Value) is var h && want.Any(w => w.IsSubsetOf(h)));
+        if (m is null) return null;
+        int s = m.Groups["n"].Index, next = heads.FirstOrDefault(x => x.Index > m.Index)?.Index ?? text.Length;
+        if (next - s <= maxChars) return Trim(text, (s, next));
+        int cut = s + maxChars, stop = text.LastIndexOfAny(['.', ';', '?'], cut - 1, maxChars - m.Length);
+        return Trim(text, (s, stop > s ? stop + 1 : cut));
+    }
+    static HashSet<string> Stemmed(string s) => Terms(s).Select(Mimamsa.Core.Search.Text.Stem).ToHashSet(StringComparer.Ordinal);
 
     static (int s, int e) Trim(string t, (int s, int e) x)
     {

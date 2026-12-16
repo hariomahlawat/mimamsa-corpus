@@ -135,7 +135,7 @@ public sealed partial class SearchService
     /// R1.1 (Fable RC-1 grading, Q02/Q13): contents-list passages from plain ranking (an Act's arrangement of sections)
     /// go after the other plain passages; they name a provision but do not state it. Stable; nothing is removed.
     public bool AgentContentsLast { get; init; } = true;
-    const string MimlArmyAct = "act-army-1950", MimlArmyRules = "rules-army-rules-1954";
+    const string MimlArmyAct = "act-army-1950", MimlArmyRules = "rules-army-rules-1954", TribunalAct = "act-armed-forces-tribunal-2007";
 
     /// R1 research agent candidates for one planned query: up to a third of `k` (at least 2) from the statute lane (the
     /// opening passages of the best-matching, not omitted provisions of Acts and Rules, via the provision index), then
@@ -240,12 +240,18 @@ public sealed partial class SearchService
                 }
                 // the Manual predates the successor codes, so fusing it in must not move their provisions back
                 if (successorLead.Count > 0) hits = successorLead.Concat(hits.Where(h => successorLead.All(x => x.Unit.Id != h.Unit.Id))).ToList();
-                if (AgentPlainWords && omittedAsked.Count == 0 && !explicitName && !codeMentioned && !CitedProvision().IsMatch(cueText) && (agentService is null || agentService.Equals("Army", StringComparison.OrdinalIgnoreCase)))
-                {   // a plain phrase stands for words a heading prints: the provisions printing them lead, in their ranked order
-                    var said = PlainHeadings(pix, PlainWords.For(cueText), hits);
+                if (AgentPlainWords && omittedAsked.Count == 0 && !explicitName && !CitedProvision().IsMatch(cueText) && (agentService is null || agentService.Equals("Army", StringComparison.OrdinalIgnoreCase)))
+                {   // a plain phrase stands for words a heading prints: the provisions printing them lead, in their ranked order.
+                    // A question about a criminal code looks in that code first, and in the Army Act only beside a find there
+                    var phrases = PlainWords.For(cueText);
+                    var units = phrases.Count == 0 ? [] : pix.Units.Where(u => !_docHidden(u.DocId)).ToList();
+                    var said = !codeMentioned ? PlainHeadings(units, phrases, hits).Concat(PlainHeadings(units, phrases, hits, TribunalAct).Take(1)).ToList()
+                        : CurrentLaw.CodePairNamed(cueText).SelectMany(code => PlainHeadings(units, phrases, hits, code).Take(1)).ToList();
+                    if (codeMentioned && said.Count > 0) said.AddRange(PlainHeadings(units, phrases, hits).Take(1));
                     hits = said.Concat(hits.Where(h => said.All(x => x.Unit.Id != h.Unit.Id))).ToList();
                 }
-                if (AgentHeadingNamed && NamedByHeading(cueText) is { } byName)
+                // the instrument the question names comes before the Army Act and Rules: "Regulations for the Army ... court of inquiry"
+                if (AgentHeadingNamed && ((explicitName ? NamedByHeading(cueText, pix.Units.Where(u => named.Contains(u.Doc))) : null) ?? NamedByHeading(cueText)) is { } byName)
                     hits = hits.Where(h => h.Unit.Id == byName.Id).DefaultIfEmpty(new ProvisionHit(byName, "heading", 0, new[] { "The question names this provision's heading" }))
                                .Concat(hits.Where(h => h.Unit.Id != byName.Id)).ToList();
                 laneLead = hits;
@@ -301,21 +307,24 @@ public sealed partial class SearchService
     }
 
     public const int PlainHeadingsShown = 3;
-    /// Army Act sections whose printed heading holds every word of one of the `phrases` (PlainWords), at most three: those
+    /// Sections of `doc` (the Army Act unless given) whose printed heading holds every word of one of the `phrases` (PlainWords), at most three: those
     /// already in `hits` in that order, then the shortest heading first. The question's own words decide between them.
-    public static List<ProvisionHit> PlainHeadings(ProvisionIndex pix, IReadOnlyList<string> phrases, IReadOnlyList<ProvisionHit> hits)
+    public static List<ProvisionHit> PlainHeadings(IEnumerable<ProvisionUnit> units, IReadOnlyList<string> phrases, IReadOnlyList<ProvisionHit> hits, string doc = MimlArmyAct)
     {
         if (phrases.Count == 0) return [];
         var rank = new Dictionary<string, int>(StringComparer.Ordinal); for (int i = 0; i < hits.Count; i++) rank.TryAdd(hits[i].Unit.Id, i);
         var want = phrases.Select(Stems).Where(w => w.Count > 0).ToList();
-        return pix.Units.Where(u => u.DocId == MimlArmyAct && !u.Omitted && Stems(u.Heading) is var h && want.Any(w => w.IsSubsetOf(h)))
+        return units.Where(u => u.DocId == doc && !u.Omitted && Stems(u.Heading) is var h && want.Any(w => w.IsSubsetOf(h)))
                   .OrderBy(u => rank.GetValueOrDefault(u.Id, int.MaxValue)).ThenBy(u => Stems(u.Heading).Count).ThenBy(u => u.FirstPassage).Take(PlainHeadingsShown)
                   .Select(u => rank.TryGetValue(u.Id, out var at) ? hits[at] : new ProvisionHit(u, "plain", 0, new[] { "Its printed heading says what the question says in plain words" })).ToList();
     }
 
     /// The Army Act section or Army Rule whose whole printed heading is in the question, the longest heading first; null when none.
-    public ProvisionUnit? NamedByHeading(string question) => (Provisions ?? AgentProvisions)?.Units
-        .Where(u => u.DocId is MimlArmyAct or MimlArmyRules && !u.Omitted && !_docHidden(u.DocId) && CurrentLaw.AsksAboutOmitted(u.Heading, question))
+    public ProvisionUnit? NamedByHeading(string question) =>
+        NamedByHeading(question, (Provisions ?? AgentProvisions)?.Units.Where(u => u.DocId is MimlArmyAct or MimlArmyRules) ?? []);
+
+    ProvisionUnit? NamedByHeading(string question, IEnumerable<ProvisionUnit> units) => units
+        .Where(u => !u.Omitted && !_docHidden(u.DocId) && CurrentLaw.AsksAboutOmitted(u.Heading, question))
         .OrderByDescending(u => u.Heading.Length).FirstOrDefault();
 
     static HashSet<string> Stems(string s) => Text.Tokenize(s).Select(t => t.Term).Where(t => t.Length > 2 && !Text.Stopwords.Contains(t) && !t.All(char.IsDigit)).Select(Text.Stem).ToHashSet(StringComparer.Ordinal);
@@ -469,6 +478,9 @@ public sealed partial class SearchService
         for (int i = 0; i < w.Count; i++)
         {
             if (w[i].ToLowerInvariant() is not ("act" or "rules" or "regulations")) continue;
+            if (CurrentLaw.ServiceRegulationsNamed(string.Join(' ', w.Skip(i).Take(5))) is [var forService, ..] &&
+                Enumerable.Range(0, _ix.Docs.Count).Where(x => (_ix.Docs[x].Title ?? "").StartsWith(forService, StringComparison.OrdinalIgnoreCase) && !_docHidden(_ix.Docs[x].DocId)).ToHashSet() is { Count: > 0 } volumes)
+            { explicitName = true; return volumes; }     // "Regulations for the Army": the service follows the keyword, and the set may be several volumes
             int end = i + 1 < w.Count && w[i + 1].Length == 4 && w[i + 1].All(char.IsDigit) ? i + 1 : i;
             for (int start = Math.Max(0, i - 4); start < i; start++)
             {

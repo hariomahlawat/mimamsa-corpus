@@ -10,9 +10,9 @@ public static class PlainWords
     public static readonly (Regex Pattern, string[] Words)[] All =
     {
         // "handing a soldier over to a magistrate": BNSS s.521 and Army Act s.126 print "delivery"
-        (new(@"\bhand(?:ed|ing|s)?\b[^.?!]{0,40}\bover\b", RegexOptions.IgnoreCase), new[] { "delivery", "delivery of offender" }),
+        (new(@"\bhand(?:ed|ing|s)?\b[^.?!]{0,40}\bover\b", RegexOptions.IgnoreCase), new[] { "delivery", "delivery of offender", "delivery to commanding officers" }),
         // "handed to a magistrate", "handed to the civil police"
-        (new(@"\bhand(?:ed|ing)\s+(?:\w+\s+){0,2}to\s+(?:a|the)\s+(?:\w+\s+)?(?:magistrate|police|court|authorit)", RegexOptions.IgnoreCase), new[] { "delivery", "delivery of offender" }),
+        (new(@"\bhand(?:ed|ing)\s+(?:\w+\s+){0,2}to\s+(?:a|the)\s+(?:\w+\s+)?(?:magistrate|police|court|authorit)", RegexOptions.IgnoreCase), new[] { "delivery", "delivery of offender", "delivery to commanding officers" }),
         // "can pay be cut": the Army Act prints three different things, and the phrase does not say which is meant: deductions
         // (ss.90, 91, 94, 97), stoppages (ss.71, 83-85) and forfeiture of pay (ss.71, 80). All three are searched.
         (new(@"\bpay\b[^.?!]{0,15}\b(?:cut|docked|stopped|withheld)\b|\b(?:cut|dock|stop|withhold)(?:ting|ping|ing)?\s+(?:\w+\s+){0,2}pay\b", RegexOptions.IgnoreCase), new[] { "deductions from pay and allowances", "stoppages of pay and allowances", "forfeiture of pay and allowances" }),
@@ -37,9 +37,13 @@ public static class PlainWords
         (new(@"\b(?:retired|left\s+(?:the\s+)?(?:army|service)|released|discharged|ex-?servicem[ae]n|no\s+longer\s+(?:serving|in\s+(?:the\s+)?(?:army|service)))\b[^.?!]{0,50}\b(?:tried|try|trial|prosecuted|court[- ]martial(?:l?ed)?)\b", RegexOptions.IgnoreCase), new[] { "liability of offender who ceases to be subject to act" }),
         (new(@"\bhow\s+many\b[^.?!]{0,30}\b(?:officers?|members?)\b[^.?!]{0,50}\b(?:court|court[- ]martial)\b|\bwho\s+(?:can\s+|may\s+|must\s+)?sits?\b[^.?!]{0,30}\bcourt[- ]martial\b", RegexOptions.IgnoreCase), new[] { "composition of court-martial" }),
         (new(@"\b(?:punish\w*)\b[^.?!]{0,60}\bwithout\s+(?:a\s+|any\s+)?(?:court[- ]martial|trial)\b|\bsummar(?:y|ily)\s+(?:punish\w*|award\w*|trial|dispos\w*)\b|\b(?:CO|commanding\s+officer)\b[^.?!]{0,20}\bpunish\w*\b", RegexOptions.IgnoreCase), new[] { "punishments otherwise than by court-martial", "punishment of persons other than officers, junior commissioned officers and warrant officers" }),
-        (new(@"\b(?:appeal|petition|challenge|complain)\w*\b[^.?!]{0,50}\b(?:court[- ]martial|sentence|finding|conviction)\b", RegexOptions.IgnoreCase), new[] { "remedy against order, finding or sentence of court-martial" }),
+        (new(@"\b(?:appeal|petition|challenge|complain)\w*\b[^.?!]{0,50}\b(?:court[- ]martial|sentence|finding|conviction)\b", RegexOptions.IgnoreCase), new[] { "remedy against order, finding or sentence of court-martial", "matters of appeal against court-martial" }),
         (new(@"\b(?:insan\w+|mad|mentally\s+ill|mental\s+illness|unsound\s+mind|psychiatric)\b[^.?!]{0,60}\b(?:(?:tried|try|trial|prosecuted|court[- ]martial(?:l?ed)?)|accused)\b|\baccused\b[^.?!]{0,60}\b(?:insan\w+|mentally\s+ill|unsound\s+mind)\b", RegexOptions.IgnoreCase), new[] { "lunacy of accused" }),
         (new(@"\bhow\s+long\b[^.?!]{0,50}\b(?:arrest|custody|detained|locked\s+up|confine\w*)\b|\b(?:held|kept|detained|locked\s+up)\b[^.?!]{0,30}\b(?:without\s+(?:a\s+)?(?:charge|trial)|in\s+custody|under\s+arrest)\b", RegexOptions.IgnoreCase), new[] { "duty of commanding officer in regard to detention", "custody of offenders" }),
+        // what each kind of court-martial may award (Army Act ss.118-120)
+        (new(@"\bsummary\s+court[- ]martial\b[^.?!]{0,40}\b(?:award|sentence|impose|give|pass)\w*\b", RegexOptions.IgnoreCase), new[] { "powers of summary courts-martial" }),
+        (new(@"\bdistrict\s+court[- ]martial\b[^.?!]{0,40}\b(?:award|sentence|impose|give|pass)\w*\b", RegexOptions.IgnoreCase), new[] { "powers of district courts-martial" }),
+        (new(@"\bgeneral\s+court[- ]martial\b[^.?!]{0,40}\b(?:award|sentence|impose|give|pass)\w*\b", RegexOptions.IgnoreCase), new[] { "powers of general and summary general courts-martial" }),
     };
 
     public static List<string> For(string question) => All.Where(p => p.Pattern.IsMatch(question)).SelectMany(p => p.Words).ToList();
