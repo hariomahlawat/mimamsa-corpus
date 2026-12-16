@@ -112,9 +112,7 @@ public sealed partial class SearchService
         // the one service the cue's instrument(s) belong to (Army Act or Army Rules -> army); none for a general instrument
         // the service comes from a named instrument, or else from service and rank words only: a procedure cue ("summary of
         // evidence" -> Army Rules) orders the statute lane but does not say which service the question concerns (Codex, #124)
-        string? agentService = !AgentServicePreference ? null
-            : cueExplicit ? SingleService(cueDocs.Select(d => _ix.Service[d]))
-            : SingleService(ServiceWordInstruments(cueText).SelectMany(d => d).Select(d => _ix.Service[d]));
+        string? agentService = !AgentServicePreference ? null : AgentServiceOf(cueText, PhraseServices);
         var pix = Provisions ?? AgentProvisions;
         if (pix is not null && !string.IsNullOrWhiteSpace(query))
         {
@@ -224,6 +222,33 @@ public sealed partial class SearchService
 
     /// The held, visible statute(s) a query names by an instrument phrase ending in Act/Rules/Regulations (optionally
     /// followed by a year): the longest phrase of up to four words before the keyword that resolves to one scope.
+    /// The services of the held, visible statute(s) an instrument phrase resolves to; null when it resolves to none.
+    IReadOnlyCollection<string?>? PhraseServices(IReadOnlyList<string> phrase)
+    {
+        var sc = _ix.Resolver.ResolveInstrument(phrase, d => _docHidden(_ix.Docs[d].DocId));
+        return sc.Kind == Mimamsa.Core.Legal.ScopeKind.Scoped && sc.Docs.Count > 0 ? sc.Docs.Select(d => _ix.Service[d]).Distinct().ToList() : null;
+    }
+
+    /// The service the research agent prefers for a question (R1.1 PE-13), or none. Every instrument the question names by
+    /// an instrument phrase counts, not only the first: "the Army Act and the Air Force Act" names two services and so sets
+    /// none (Codex, #124). With no instrument named, the service and rank words decide ("airman", "sepoy"); procedure cues
+    /// ("summary of evidence") do not. A general instrument (AFT Act, criminal codes) has no service and sets none.
+    internal static string? AgentServiceOf(string question, Func<IReadOnlyList<string>, IReadOnlyCollection<string?>?> phraseServices)
+    {
+        var w = question.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Select(x => x.Trim(',', '.', '?', ';', ':', '(', ')')).ToList();
+        var named = new List<string?>();
+        bool any = false;
+        for (int i = 0; i < w.Count; i++)
+        {
+            if (w[i].ToLowerInvariant() is not ("act" or "rules" or "regulations")) continue;
+            int end = i + 1 < w.Count && w[i + 1].Length == 4 && w[i + 1].All(char.IsDigit) ? i + 1 : i;
+            for (int start = Math.Max(0, i - 4); start < i; start++)   // longest phrase first, as NamedInstrument
+                if (phraseServices(w.GetRange(start, end - start + 1)) is { } s) { named.AddRange(s); any = true; break; }
+        }
+        if (any) return SingleService(named);
+        return SingleService(ServiceWordCues(question).Distinct().Select(p => phraseServices(p.Split(' '))).Where(s => s is not null).SelectMany(s => s!));
+    }
+
     HashSet<int> NamedInstrument(string query, out bool explicitName)
     {
         explicitName = false;
@@ -248,17 +273,6 @@ public sealed partial class SearchService
                 if (sc.Kind == Mimamsa.Core.Legal.ScopeKind.Scoped && sc.Docs.Count > 0) return sc.Docs.ToHashSet();
             }
         return new HashSet<int>();
-    }
-
-    /// The instruments implied by each service or rank word in the question (procedure cues excluded), for the service
-    /// preference. Words of two services give two services, and so no preference.
-    IEnumerable<HashSet<int>> ServiceWordInstruments(string question)
-    {
-        foreach (var instrument in ServiceWordCues(question).Distinct())
-        {
-            var sc = _ix.Resolver.ResolveInstrument(instrument.Split(' '), d => _docHidden(_ix.Docs[d].DocId));
-            if (sc.Kind == Mimamsa.Core.Legal.ScopeKind.Scoped && sc.Docs.Count > 0) yield return sc.Docs.ToHashSet();
-        }
     }
 
     /// The instrument phrases implied by the service and rank words of a question, in cue order; procedure cues excluded.

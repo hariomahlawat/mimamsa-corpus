@@ -281,3 +281,32 @@ public class AgentServiceWordTests
         Assert.Equal(2, SearchService.ServiceWordCues("Can a sailor be tried with a sepoy?").Distinct().Count());
     }
 }
+
+/// Codex review on #124: every explicitly named instrument counts toward the agent's service; a cross-service comparison
+/// sets no preference. A stand-in resolver maps instrument phrases to services as the RC-3 catalogue does.
+public class AgentServiceOfTests
+{
+    static IReadOnlyCollection<string?>? Fake(IReadOnlyList<string> phrase) => string.Join(' ', phrase).ToLowerInvariant() switch
+    {
+        "army act" or "army act 1950" or "the army act" => new[] { "army" },
+        "army rules" or "army rules 1954" or "the army rules" => new[] { "army" },
+        "air force act" or "air force act 1950" or "the air force act" => new[] { "airforce" },
+        "navy act" or "navy act 1957" or "the navy act" => new[] { "navy" },
+        "armed forces tribunal act" or "armed forces tribunal act 2007" => new string?[] { null },
+        _ => null,
+    };
+
+    [Theory]
+    [InlineData("How do the Army Act and Air Force Act differ on desertion?", null)]
+    [InlineData("Compare the Navy Act 1957 with the Army Act 1950 on summary trials", null)]
+    [InlineData("Is the Air Force Act wording the same as the Army Act for absence without leave?", null)]
+    [InlineData("What does the Army Act say about desertion, and do the Army Rules add anything?", "army")]
+    [InlineData("Under the Air Force Act, can an airman be tried twice?", "airforce")]
+    [InlineData("Under the Army Act, what happens when an airman is attached to an Army unit?", "army")]   // a named instrument wins over rank words
+    [InlineData("Does the Armed Forces Tribunal Act allow a sailor to appeal?", null)]                      // a general instrument sets none
+    [InlineData("What is the summary of evidence procedure for an airman?", "airforce")]
+    [InlineData("Can a sailor be tried with a sepoy?", null)]
+    [InlineData("A sepoy overstayed leave by 45 days.", "army")]
+    [InlineData("What rights does an officer have at a court of inquiry?", null)]
+    public void ServiceOfQuestion(string q, string? expected) => Assert.Equal(expected, SearchService.AgentServiceOf(q, Fake));
+}

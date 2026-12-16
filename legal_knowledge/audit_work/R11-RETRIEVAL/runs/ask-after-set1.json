@@ -1,5 +1,5 @@
 {
-  "label": "fix1",
+  "label": "fix2",
   "record_kind": "v3_s1_retrieval_measurement",
   "note": "Development query files only (not protected). Small sets written by one author; figures are counts on these queries, not accuracy rates. Relevance lists are known items only.",
   "code_commit": null,
@@ -25,9 +25,9 @@
     "documents_indexed": 5133,
     "passages": 222083,
     "vocabulary": 104605,
-    "load_ms": 17410,
-    "index_build_ms": 14639,
-    "extras_build_ms": 2586,
+    "load_ms": 18525,
+    "index_build_ms": 15605,
+    "extras_build_ms": 1655,
     "provision_units": 3141
   },
   "query_files": {
@@ -67,9 +67,9 @@
       }
     },
     "latency_ms": {
-      "p50": 30.81,
-      "p95": 93.64,
-      "max": 1056.77
+      "p50": 31.91,
+      "p95": 81.12,
+      "max": 1319.19
     },
     "rows": [
       {
@@ -90,7 +90,7 @@
         "mode": "lexical",
         "top1": "sc-2015-union-of-india-ors-2015insc206",
         "tier_of_first_hit": "lexical",
-        "median_ms": 109.27,
+        "median_ms": 94.16,
         "superseded_ranked_above_current": true
       },
       {
@@ -109,7 +109,7 @@
         "mode": "lexical",
         "top1": "aft-guw-467",
         "tier_of_first_hit": "lexical",
-        "median_ms": 85.26
+        "median_ms": 81.12
       },
       {
         "agent_first_relevant_rank": 4,
@@ -128,7 +128,7 @@
         "mode": "lexical",
         "top1": "act-army-1950",
         "tier_of_first_hit": "lexical",
-        "median_ms": 63.01
+        "median_ms": 62.69
       },
       {
         "agent_first_relevant_rank": 6,
@@ -147,7 +147,7 @@
         "mode": "lexical",
         "top1": "sc-2003-union-of-india-and-ors-2003insc254",
         "tier_of_first_hit": "lexical",
-        "median_ms": 51.48
+        "median_ms": 48.21
       },
       {
         "agent_first_relevant_rank": null,
@@ -166,7 +166,7 @@
         "mode": "lexical",
         "top1": "sc-2004-union-of-india-and-ors-2004insc205",
         "tier_of_first_hit": "lexical",
-        "median_ms": 37.8
+        "median_ms": 38.09
       },
       {
         "agent_first_relevant_rank": 4,
@@ -184,7 +184,7 @@
         "mode": "lexical",
         "top1": "rules-army-rules-1954",
         "tier_of_first_hit": "lexical",
-        "median_ms": 29.34
+        "median_ms": 30.24
       },
       {
         "agent_first_relevant_rank": null,
@@ -202,7 +202,7 @@
         "mode": "lexical",
         "top1": "act-bnss-2023|act-bnss-2023-alt-60d145",
         "tier_of_first_hit": "lexical",
-        "median_ms": 36
+        "median_ms": 34.71
       },
       {
         "agent_first_relevant_rank": null,
@@ -222,7 +222,7 @@
         "mode": "lexical",
         "top1": "hc-delhi-2009-crl-rev-p-482-2007-dlhc010838732007-1-2009-04-28",
         "tier_of_first_hit": "lexical",
-        "median_ms": 43.8
+        "median_ms": 45.85
       },
       {
         "agent_first_relevant_rank": null,
@@ -242,7 +242,7 @@
         "mode": "lexical",
         "top1": "sc-2018-ex-sig-man-kanhaiya-kumar-2018insc13",
         "tier_of_first_hit": "lexical",
-        "median_ms": 36.49
+        "median_ms": 37.22
       },
       {
         "agent_first_relevant_rank": 3,
@@ -261,7 +261,7 @@
         "mode": "lexical",
         "top1": "sc-2010-j-s-sekhon-2010insc492",
         "tier_of_first_hit": "lexical",
-        "median_ms": 34.62
+        "median_ms": 35.66
       },
       {
         "agent_first_relevant_rank": null,
@@ -279,7 +279,7 @@
         "mode": "lexical",
         "top1": "sc-2003-union-of-india-and-ors-2003insc254",
         "tier_of_first_hit": "lexical",
-        "median_ms": 29.07
+        "median_ms": 29.36
       },
       {
         "agent_first_relevant_rank": 5,
@@ -297,7 +297,7 @@
         "mode": "lexical",
         "top1": "sc-2012-union-of-india-ors-2012insc497",
         "tier_of_first_hit": "lexical",
-        "median_ms": 31.32
+        "median_ms": 47.75
       },
       {
         "agent_first_relevant_rank": null,
@@ -315,7 +315,7 @@
         "mode": "lexical",
         "top1": "act-army-1950",
         "tier_of_first_hit": "lexical",
-        "median_ms": 36.47
+        "median_ms": 34.93
       },
       {
         "agent_first_relevant_rank": 3,
@@ -333,7 +333,7 @@
         "mode": "lexical",
         "top1": "sc-2019-narain-singh-2019insc1064",
         "tier_of_first_hit": "lexical",
-        "median_ms": 19.93
+        "median_ms": 18.06
       },
       {
         "agent_first_relevant_rank": 4,
@@ -352,7 +352,7 @@
         "mode": "lexical",
         "top1": "sc-2017-union-of-india-and-ors-2017insc732",
         "tier_of_first_hit": "lexical",
-        "median_ms": 11.25
+        "median_ms": 11.54
       },
       {
         "agent_first_relevant_rank": null,
@@ -370,7 +370,7 @@
         "mode": "lexical",
         "top1": "notification-army-amendment-rules-1979-s-r-o-188-1979",
         "tier_of_first_hit": "lexical",
-        "median_ms": 36.1
+        "median_ms": 31.97
       },
       {
         "agent_first_relevant_rank": 7,
@@ -390,7 +390,7 @@
         "mode": "lexical",
         "top1": "hc-ph-2024-cwp-17048-2018-phhc010877112018-1-2024-03-13",
         "tier_of_first_hit": "lexical",
-        "median_ms": 20.65
+        "median_ms": 20.44
       },
       {
         "agent_first_relevant_rank": 1,
@@ -410,7 +410,7 @@
         "mode": "lexical",
         "top1": "sc-2016-extra-judicial-execution-victi-2016insc527",
         "tier_of_first_hit": "lexical",
-        "median_ms": 24.59
+        "median_ms": 23.88
       },
       {
         "agent_first_relevant_rank": null,
@@ -430,7 +430,7 @@
         "mode": "lexical",
         "top1": "hc-ph-2025-cwp-25953-2025-phhc011227432025-1-2025-09-02",
         "tier_of_first_hit": "lexical",
-        "median_ms": 68.2
+        "median_ms": 70.24
       },
       {
         "agent_first_relevant_rank": null,
@@ -450,7 +450,7 @@
         "mode": "lexical",
         "top1": "hc-ph-2011-lpa-57-2011-phhc010977242011-1-2011-02-03",
         "tier_of_first_hit": "lexical",
-        "median_ms": 93.64
+        "median_ms": 63.92
       },
       {
         "agent_first_relevant_rank": null,
@@ -468,7 +468,7 @@
         "mode": "lexical",
         "top1": "regs-the-navy-pension-regulations-1964",
         "tier_of_first_hit": "lexical",
-        "median_ms": 45.15
+        "median_ms": 50.69
       },
       {
         "agent_first_relevant_rank": null,
@@ -486,7 +486,7 @@
         "mode": "lexical",
         "top1": "aft-guw-517",
         "tier_of_first_hit": "lexical",
-        "median_ms": 22.75
+        "median_ms": 30.62
       },
       {
         "agent_first_relevant_rank": 4,
@@ -505,7 +505,7 @@
         "mode": "lexical",
         "top1": "hc-ph-2013-cwp-6014-2012-phhc010876722012-1-2013-01-25",
         "tier_of_first_hit": "lexical",
-        "median_ms": 31.68
+        "median_ms": 33.45
       },
       {
         "agent_first_relevant_rank": null,
@@ -523,7 +523,7 @@
         "mode": "lexical",
         "top1": "hc-delhi-2025-w-p-c-6466-2019-dlhc010261742019-1-2025-05-19",
         "tier_of_first_hit": "lexical",
-        "median_ms": 34.46
+        "median_ms": 34.81
       },
       {
         "agent_first_relevant_rank": 4,
@@ -541,7 +541,7 @@
         "mode": "lexical",
         "top1": "sc-2011-union-of-india-ors-2011insc672",
         "tier_of_first_hit": "lexical",
-        "median_ms": 38.84
+        "median_ms": 32.09
       },
       {
         "agent_first_relevant_rank": 5,
@@ -561,7 +561,7 @@
         "mode": "lexical",
         "top1": "hc-delhi-2018-w-p-c-10498-2015-dlhc015368942015-1-2018-01-05",
         "tier_of_first_hit": "lexical",
-        "median_ms": 29.84
+        "median_ms": 30.07
       },
       {
         "agent_first_relevant_rank": 1,
@@ -579,7 +579,7 @@
         "mode": "lexical",
         "top1": "sc-2021-lt-col-nitisha-ors-2021insc210",
         "tier_of_first_hit": "lexical",
-        "median_ms": 24.64
+        "median_ms": 26.12
       },
       {
         "agent_first_relevant_rank": null,
@@ -598,7 +598,7 @@
         "mode": "lexical",
         "top1": "hc-delhi-2023-w-p-c-11613-2023-dlhc010345032023-1-2023-09-22",
         "tier_of_first_hit": "lexical",
-        "median_ms": 14.87
+        "median_ms": 16.43
       },
       {
         "agent_first_relevant_rank": 1,
@@ -616,7 +616,7 @@
         "mode": "lexical",
         "top1": "sc-2002-union-of-india-and-ors-2002insc224",
         "tier_of_first_hit": "lexical",
-        "median_ms": 22.87
+        "median_ms": 24.36
       },
       {
         "agent_first_relevant_rank": null,
@@ -634,7 +634,7 @@
         "mode": "lexical",
         "top1": "sc-2007-p-k-kapur-2007insc89",
         "tier_of_first_hit": "lexical",
-        "median_ms": 30.85
+        "median_ms": 31.84
       },
       {
         "agent_first_relevant_rank": 1,
@@ -652,7 +652,7 @@
         "mode": "identifier",
         "top1": "sc-2023-union-of-india-ors-2023insc265",
         "tier_of_first_hit": "case_name",
-        "median_ms": 1.56
+        "median_ms": 2.32
       },
       {
         "agent_first_relevant_rank": 1,
@@ -670,7 +670,7 @@
         "mode": "identifier",
         "top1": "sc-2015-union-of-india-ors-2015insc206",
         "tier_of_first_hit": "case_name",
-        "median_ms": 8.77
+        "median_ms": 8.72
       },
       {
         "agent_first_relevant_rank": 1,
@@ -688,7 +688,7 @@
         "mode": "identifier",
         "top1": "sc-2013-dharamvir-singh-2013insc408",
         "tier_of_first_hit": "case_name",
-        "median_ms": 22.12
+        "median_ms": 47.98
       },
       {
         "agent_first_relevant_rank": 1,
@@ -706,7 +706,7 @@
         "mode": "identifier",
         "top1": "sc-1987-ranjit-thakur-1987insc285",
         "tier_of_first_hit": "case_name",
-        "median_ms": 1.66
+        "median_ms": 16.62
       },
       {
         "agent_first_relevant_rank": 1,
@@ -724,7 +724,7 @@
         "mode": "identifier",
         "top1": "sc-2016-union-of-india-ors-2016insc495",
         "tier_of_first_hit": "case_name",
-        "median_ms": 8.68
+        "median_ms": 17.96
       },
       {
         "agent_first_relevant_rank": 1,
@@ -742,7 +742,7 @@
         "mode": "identifier",
         "top1": "sc-2015-veerendra-kumar-dubey-2015insc797",
         "tier_of_first_hit": "case_name",
-        "median_ms": 8.31
+        "median_ms": 20.51
       },
       {
         "agent_first_relevant_rank": 1,
@@ -760,7 +760,7 @@
         "mode": "identifier",
         "top1": "sc-2020-the-secretary-ministry-of-defe-2020insc198",
         "tier_of_first_hit": "case_name",
-        "median_ms": 0.99
+        "median_ms": 13.72
       },
       {
         "agent_first_relevant_rank": 1,
@@ -778,7 +778,7 @@
         "mode": "identifier",
         "top1": "sc-1996-union-of-india-and-ors-1996insc425",
         "tier_of_first_hit": "case_name",
-        "median_ms": 2.1
+        "median_ms": 15.66
       }
     ]
   },
@@ -844,9 +844,9 @@
       }
     },
     "latency_ms": {
-      "p50": 17.14,
-      "p95": 43.1,
-      "max": 125.8
+      "p50": 17.12,
+      "p95": 45.36,
+      "max": 142.41
     },
     "rows": [
       {
@@ -862,7 +862,7 @@
           "s.97",
           "r.195"
         ],
-        "median_ms": 15.66,
+        "median_ms": 15.42,
         "unfiltered_first_gold_passage_rank": 32,
         "agent_candidate_docs": [
           "hc-delhi-2008-w-p-c-1392-2004-dlhc010230102004-1-2008-05-30",
@@ -978,7 +978,7 @@
           "s.105",
           "s.142"
         ],
-        "median_ms": 10.66,
+        "median_ms": 7.18,
         "unfiltered_first_gold_passage_rank": 12,
         "agent_candidate_docs": [
           "hc-delhi-2008-w-p-c-1392-2004-dlhc010230102004-1-2008-05-30",
@@ -1089,7 +1089,7 @@
           "s.103",
           "r.27"
         ],
-        "median_ms": 14.5,
+        "median_ms": 10.26,
         "unfiltered_first_gold_passage_rank": 206,
         "agent_candidate_docs": [
           "hc-delhi-2020-w-p-c-9332-2020-dlhc010051892020-1-2020-11-24",
@@ -1190,7 +1190,7 @@
           "s.87",
           "s.88"
         ],
-        "median_ms": 7.52,
+        "median_ms": 5.48,
         "unfiltered_first_gold_passage_rank": 1,
         "agent_candidate_docs": [
           "rules-army-rules-1954",
@@ -1295,7 +1295,7 @@
           "r.24",
           "r.22"
         ],
-        "median_ms": 26.28,
+        "median_ms": 19.36,
         "unfiltered_first_gold_passage_rank": 1,
         "agent_candidate_docs": [
           "rules-army-rules-1954",
@@ -1389,7 +1389,7 @@
           "s.54",
           "s.106"
         ],
-        "median_ms": 4.66,
+        "median_ms": 3.46,
         "unfiltered_first_gold_passage_rank": 4,
         "agent_candidate_docs": [
           "aft-guw-475",
@@ -1490,7 +1490,7 @@
           "s.104",
           "s.105"
         ],
-        "median_ms": 15,
+        "median_ms": 11.22,
         "unfiltered_first_gold_passage_rank": 4,
         "agent_candidate_docs": [
           "sc-1991-ex-naik-sardar-singh-1991insc128",
@@ -1596,7 +1596,7 @@
           "s.80",
           "r.172"
         ],
-        "median_ms": 34.87,
+        "median_ms": 28.66,
         "unfiltered_first_gold_passage_rank": 15,
         "agent_candidate_docs": [
           "regs-regulations-for-the-navy-part-ii",
@@ -1699,7 +1699,7 @@
           "r.106",
           "r.130"
         ],
-        "median_ms": 17.89,
+        "median_ms": 17.6,
         "unfiltered_first_gold_passage_rank": 4,
         "agent_candidate_docs": [
           "hc-ph-2010-cwp-8039-2010-phhc010829742010-1-2010-08-10",
@@ -1807,7 +1807,7 @@
           "r.182",
           "r.184"
         ],
-        "median_ms": 25.38,
+        "median_ms": 25.69,
         "unfiltered_first_gold_passage_rank": 158,
         "agent_candidate_docs": [
           "sc-1989-union-of-india-and-ors-1989insc332",
@@ -1910,7 +1910,7 @@
           "s.22",
           "s.23"
         ],
-        "median_ms": 19.25,
+        "median_ms": 21,
         "unfiltered_first_gold_passage_rank": 302,
         "agent_candidate_docs": [
           "aft-guw-799",
@@ -2009,7 +2009,7 @@
           "s.122",
           "s.123"
         ],
-        "median_ms": 22.79,
+        "median_ms": 24.76,
         "unfiltered_first_gold_passage_rank": null,
         "agent_candidate_docs": [
           "sc-2012-rajvir-singh-2012insc91",
@@ -2097,7 +2097,7 @@
           "s.81",
           "r.22"
         ],
-        "median_ms": 16.15,
+        "median_ms": 16.42,
         "unfiltered_first_gold_passage_rank": 63,
         "agent_candidate_docs": [
           "hc-delhi-2008-w-p-c-6614-2007-dlhc011188712007-1-2008-09-05",
@@ -2193,7 +2193,7 @@
           "s.26",
           "s.47"
         ],
-        "median_ms": 10.65,
+        "median_ms": 11.84,
         "unfiltered_first_gold_passage_rank": null,
         "agent_candidate_docs": [
           "hc-delhi-2011-w-p-c-8480-2011-dlhc011742252011-1-2011-12-02",
@@ -2282,7 +2282,7 @@
           "s.25",
           "r.205"
         ],
-        "median_ms": 18.03,
+        "median_ms": 19.48,
         "unfiltered_first_gold_passage_rank": 2,
         "agent_candidate_docs": [
           "act-army-1950",
@@ -2380,7 +2380,7 @@
         "gold": [
           "r.129"
         ],
-        "median_ms": 13.08,
+        "median_ms": 15.06,
         "unfiltered_first_gold_passage_rank": 1,
         "agent_candidate_docs": [
           "rules-army-rules-1954",
@@ -2465,7 +2465,7 @@
           "s.116",
           "r.109"
         ],
-        "median_ms": 18.12,
+        "median_ms": 18.39,
         "unfiltered_first_gold_passage_rank": 7,
         "agent_candidate_docs": [
           "aft-guw-1066",
@@ -2550,7 +2550,7 @@
           "r.115",
           "r.116"
         ],
-        "median_ms": 25.43,
+        "median_ms": 26.62,
         "unfiltered_first_gold_passage_rank": null,
         "agent_candidate_docs": [
           "aft-guw-1066",
@@ -2640,7 +2640,7 @@
           "s.162",
           "r.133"
         ],
-        "median_ms": 13.38,
+        "median_ms": 13.86,
         "unfiltered_first_gold_passage_rank": 1,
         "agent_candidate_docs": [
           "act-air-force-1950",
@@ -2737,7 +2737,7 @@
           "s.162",
           "s.163"
         ],
-        "median_ms": 28.05,
+        "median_ms": 11.71,
         "unfiltered_first_gold_passage_rank": 1,
         "agent_candidate_docs": [
           "act-army-1950",
@@ -2830,7 +2830,7 @@
           "r.181",
           "r.182"
         ],
-        "median_ms": 45.36,
+        "median_ms": 25.05,
         "unfiltered_first_gold_passage_rank": 1,
         "agent_candidate_docs": [
           "c13-g1-aa-enacted-1950",
@@ -2917,7 +2917,7 @@
           "r.177",
           "r.178"
         ],
-        "median_ms": 56.66,
+        "median_ms": 34.03,
         "unfiltered_first_gold_passage_rank": 3,
         "agent_candidate_docs": [
           "regs-regulations-for-the-navy-part-ii",
@@ -3008,7 +3008,7 @@
           "s.122",
           "s.106"
         ],
-        "median_ms": 11.01,
+        "median_ms": 11.74,
         "unfiltered_first_gold_passage_rank": null,
         "agent_candidate_docs": [
           "aft-guw-475",
@@ -3096,7 +3096,7 @@
           "r.27",
           "s.102"
         ],
-        "median_ms": 12.58,
+        "median_ms": 14.13,
         "unfiltered_first_gold_passage_rank": 6,
         "agent_candidate_docs": [
           "act-crpc-1973-consolidated",
@@ -3188,7 +3188,7 @@
         "gold": [
           "s.101"
         ],
-        "median_ms": 15.1,
+        "median_ms": 17.19,
         "unfiltered_first_gold_passage_rank": null,
         "agent_candidate_docs": [
           "regs-regulations-for-the-navy-part-i",
@@ -3267,7 +3267,7 @@
           "s.49",
           "s.51"
         ],
-        "median_ms": 7.8,
+        "median_ms": 8.5,
         "unfiltered_first_gold_passage_rank": 97,
         "agent_candidate_docs": [
           "sc-2006-union-of-india-and-ors-2006insc18",
@@ -3354,7 +3354,7 @@
         "gold": [
           "r.22"
         ],
-        "median_ms": 12.64,
+        "median_ms": 12.94,
         "unfiltered_first_gold_passage_rank": 20,
         "agent_candidate_docs": [
           "hc-delhi-2011-w-p-c-8480-2011-dlhc011742252011-1-2011-12-02",
@@ -3438,7 +3438,7 @@
           "r.23",
           "r.22"
         ],
-        "median_ms": 22.82,
+        "median_ms": 24.41,
         "unfiltered_first_gold_passage_rank": 4,
         "agent_candidate_docs": [
           "sc-1991-laxmi-shankar-pandey-1991insc79",
@@ -3531,7 +3531,7 @@
           "r.30",
           "r.31"
         ],
-        "median_ms": 13.03,
+        "median_ms": 13.86,
         "unfiltered_first_gold_passage_rank": 7,
         "agent_candidate_docs": [
           "act-bns-2023",
@@ -3625,7 +3625,7 @@
           "s.20",
           "r.17"
         ],
-        "median_ms": 23.92,
+        "median_ms": 25.79,
         "unfiltered_first_gold_passage_rank": 22,
         "agent_candidate_docs": [
           "sc-1968-som-datt-datta-1968insc246",
@@ -3713,7 +3713,7 @@
           "s.43",
           "s.44"
         ],
-        "median_ms": 8.36,
+        "median_ms": 8.57,
         "unfiltered_first_gold_passage_rank": null,
         "agent_candidate_docs": [
           "hc-delhi-2015-w-p-c-1091-2014-dlhc010231472014-1-2015-02-27",
@@ -3802,7 +3802,7 @@
           "r.12",
           "r.11"
         ],
-        "median_ms": 43.1,
+        "median_ms": 45.36,
         "unfiltered_first_gold_passage_rank": null,
         "agent_candidate_docs": [
           "hc-delhi-2020-w-p-c-520-2020-dlhc010087362020-1-2020-12-01",
@@ -3892,7 +3892,7 @@
           "s.123",
           "s.122"
         ],
-        "median_ms": 19.5,
+        "median_ms": 19.93,
         "unfiltered_first_gold_passage_rank": null,
         "agent_candidate_docs": [
           "sc-2012-chandra-kumar-chopra-2012insc231",
@@ -3980,7 +3980,7 @@
           "s.121",
           "r.53"
         ],
-        "median_ms": 18.77,
+        "median_ms": 35.9,
         "unfiltered_first_gold_passage_rank": null,
         "agent_candidate_docs": [
           "hc-delhi-2012-w-p-c-5529-2012-dlhc011430052012-1-2012-12-07",
@@ -4069,7 +4069,7 @@
           "s.69",
           "s.125"
         ],
-        "median_ms": 5.03,
+        "median_ms": 16.28,
         "unfiltered_first_gold_passage_rank": 161,
         "agent_candidate_docs": [
           "aft-guw-570",
@@ -4161,7 +4161,7 @@
           "s.125",
           "s.126"
         ],
-        "median_ms": 28.72,
+        "median_ms": 61.13,
         "unfiltered_first_gold_passage_rank": null,
         "agent_candidate_docs": [
           "aft-guw-783",
