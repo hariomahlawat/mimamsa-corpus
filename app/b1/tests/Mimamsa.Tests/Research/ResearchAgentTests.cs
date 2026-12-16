@@ -191,6 +191,8 @@ public class ResearchAgentTests
         Assert.NotNull(ResearchAgent.ParseJson("<think>{\"x\":1}</think>```json\n{\"queries\":[\"a\"]}\n```"));
         Assert.Equal("a", (string?)ResearchAgent.ParseJson("<think>{\"x\":1}</think>{\"queries\":[\"a\"]}")!["queries"]![0]);
         Assert.Null(ResearchAgent.ParseJson("{\"unterminated\":"));
+        Assert.Null(ResearchAgent.ParseJson("{\"sentences\":[{\"text\":\"a\",\"text\":\"b\"}]}"));     // seen in a real model reply
+        Assert.Null(ResearchAgent.ParseJson("{\"queries\":[\"a\"],\"queries\":[\"b\"]}"));
     }
 
     [Fact]

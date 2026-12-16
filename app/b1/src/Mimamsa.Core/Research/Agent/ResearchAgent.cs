@@ -514,7 +514,8 @@ public sealed partial class ResearchAgent
             else if (c == '{') depth++;
             else if (c == '}' && --depth == 0)
             {
-                try { return JsonNode.Parse(raw[a..(i + 1)]) as JsonObject; } catch (JsonException) { return null; }
+                // a name given twice is malformed output (which value was meant?); read lazily it would throw at first use
+                try { return JsonNode.Parse(raw[a..(i + 1)], null, new JsonDocumentOptions { AllowDuplicateProperties = false }) as JsonObject; } catch (JsonException) { return null; }
             }
         }
         return null;
