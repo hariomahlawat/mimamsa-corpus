@@ -165,9 +165,11 @@ public sealed class DocumentRecord
     /// R1-D012: a tribunal's or court's order is a judicial order, not a statutory instrument (AFT orders are recorded with
     /// doc_type "order"); only an executive order (e.g. Ministry of Defence) counts as a statute.
     public bool IsStatute => DocType is "act" or "rules" or "regulations" or "notification"
-                             || (DocType == "order" && Judicial is null && !DocId.StartsWith("aft-", StringComparison.Ordinal)
+                             || (DocType == "order" && (Judicial is null || (Judicial.Court is null && IssuingAuthority is { Length: > 0 })) && !DocId.StartsWith("aft-", StringComparison.Ordinal)
                                  && (IssuingAuthority ?? "").IndexOf("Tribunal", StringComparison.OrdinalIgnoreCase) < 0
                                  && (IssuingAuthority ?? "").IndexOf("Court", StringComparison.OrdinalIgnoreCase) < 0);
+    /// A judgment or an order of a court or tribunal. A statutory order of the Government is not case law.
+    public bool IsCaseLaw => DocType is "judgment" || (DocType is "order" && !IsStatute);
 
     /// R1-D013: internal acquisition labels in recorded titles ("(C5-ACQ-01)", "(C5C-007)", "PR #23 archive_acq03: ") are
     /// project bookkeeping, not part of the document's title; they are removed for display and search. The record is unchanged.
