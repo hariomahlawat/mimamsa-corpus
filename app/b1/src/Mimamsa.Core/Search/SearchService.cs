@@ -304,21 +304,21 @@ public sealed partial class SearchService
     // words of a question about the codes that name no subject
     static readonly HashSet<string> CodeWords = Stems("soldier officer charge charged charges offence offences law laws code codes act penal criminal procedure evidence section sections provision provisions apply applies applied force same date indian new old case trial proceeding proceedings bharatiya nyaya nagarik suraksha sakshya sanhita adhiniyam court courts person persons");
 
-    /// The provision of one code whose heading shares a subject word with the question, best-ranked first; null when none does.
+    /// The provision of one code whose whole heading is in the question's words (fullest heading first); null when none is.
+    /// One shared word is not enough: it named "Theft after preparation made for causing death" for a plain theft.
     public Statutes.NamedProvision? ClosestIn(string docId, string question)
     {
         if ((Provisions ?? AgentProvisions) is not { } pix) return null;
-        var plain = PlainWords.For(question);
-        var want = SubjectStems(question + " " + string.Join(" ", plain));
-        if (want.Count == 0) return null;
-        var u = pix.Lookup(string.Join(" ", Text.Tokenize(question + " " + string.Join(" ", plain)).Select(t => t.Term).Where(t => want.Contains(Text.Stem(t))).Distinct()), _ix.Resolver, d => d != docId || _docHidden(d), 20, plain.Count > 0 ? new ProvisionQuery(Expansion: plain) : null).Hits
-                   .Select(h => h.Unit).FirstOrDefault(x => x.DocId == docId && NamesSubject(x, want));
-        return u is null ? null : new Statutes.NamedProvision(u.Number, u.Heading, u.StartPage);
+        return pix.Units.Where(u => u.DocId == docId && !_docHidden(docId) && NamesSubject(u, question))
+                  .OrderByDescending(u => Stems(u.Heading).Count).ThenBy(u => u.FirstPassage).FirstOrDefault() is { } u
+            ? new Statutes.NamedProvision(u.Number, u.Heading, u.StartPage) : null;
     }
 
     /// Subject words of a question about the codes: code names and procedural words left out.
     public static HashSet<string> SubjectStems(string question) { var w = Stems(question); w.ExceptWith(CodeWords); return w; }
-    public static bool NamesSubject(ProvisionUnit u, HashSet<string> subject) => !u.Omitted && Stems(u.Heading).Overlaps(subject);
+    /// Every word of the heading is in the question, and at least one of them is a subject word.
+    public static bool NamesSubject(ProvisionUnit u, string question) =>
+        !u.Omitted && Stems(u.Heading) is { Count: > 0 } h && h.IsSubsetOf(Stems(question)) && h.Overlaps(SubjectStems(question));
 
     /// R1.1: below this share of the question's words (weighted by rarity), no Army provision shown is taken to be about it.
     /// Set on Fable's blind grades of 248 development answers: 61 of 105 Poor flagged, 28 of 143 others.

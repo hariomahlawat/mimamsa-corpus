@@ -234,16 +234,32 @@ public class PassageNamingNoticeTests
         Assert.False(Svc.Value.AgentLaneFirst || Svc.Value.AgentPlainWords || Svc.Value.AgentHeadingNamed || Svc.Value.AgentMiml is not null);
     }
 
-    [Fact] public void AClosestHeadingMustShareASubjectWord()
+    [Theory]
+    [InlineData("Under which penal provision is a soldier charged for theft?", "Theft.", true)]
+    [InlineData("Under which penal provision is a soldier charged for theft?", "Theft after preparation made for causing death, hurt or restraint", false)]
+    [InlineData("Which code applies when a soldier is handed to a magistrate for an offence?", "Order for notifying address of previously convicted offender", false)]
+    [InlineData("Is every section of the new penal law in force from the same date?", "Every member of unlawful assembly guilty of offence", false)]
+    [InlineData("Which penal law applies to a soldier?", "Offence.", false)]                 // names no subject: nothing is guessed
+    public void AClosestHeadingMustBeWhollyInTheQuestion(string question, string heading, bool named)
     {
-        static ProvisionUnit U(string h, bool omitted = false) => new("x#s1", 0, "x", "X", "section", "1", h, omitted, 1, 0, [0], false);
-        var theft = SearchService.SubjectStems("Under which penal provision is a soldier charged for theft?");
-        Assert.Equal(new[] { Text.Stem("theft") }, theft);
-        Assert.True(SearchService.NamesSubject(U("Theft."), theft));
-        Assert.False(SearchService.NamesSubject(U("Punishment for murder."), theft));
-        Assert.False(SearchService.NamesSubject(U("Theft.", omitted: true), theft));
-        Assert.Empty(SearchService.SubjectStems("Which penal law applies to a soldier?"));   // names no subject: nothing is guessed
+        ProvisionUnit U(bool omitted) => new("x#s1", 0, "x", "X", "section", "1", heading, omitted, 1, 0, [0], false);
+        Assert.Equal(named, SearchService.NamesSubject(U(false), question));
+        Assert.False(SearchService.NamesSubject(U(true), question));
         Assert.Null(Svc.Value.ClosestIn("act-not-held", "theft"));
+    }
+
+    [Theory]
+    [InlineData("Is theft under the Indian Penal Code?", "Theft.", "Theft", true)]
+    [InlineData("Is theft under the Indian Penal Code?", "Theft", "Snatching", false)]          // the codes do not print the same heading
+    [InlineData("Is theft under the Indian Penal Code?", "Theft", null, false)]                 // found on one side only
+    [InlineData("Who can order the arrest of an officer?", "Arrest", "Arrest", false)]          // the question is not about the code
+    public void ACodePairIsNamedOnlyWhenBothSidesAgree(string q, string was, string? now, bool named)
+    {
+        var rel = new Mimamsa.Core.Statutes.StatuteRelations { Instruments = [], FamilyOfDoc = new Dictionary<string, string>(), Edges = [], CommanderTasks = [],
+            Notices = new Dictionary<string, List<Mimamsa.Core.Statutes.StatuteNotice>>(), TableStatus = new Dictionary<string, string>() };
+        var pair = Assert.Single(Mimamsa.Core.Statutes.CodeChange.For(q, ["act-ipc-1860"], rel, id => new DocumentRecord { DocId = id, DocType = "act", CopySha = new string('0', 64),
+            Provenance = new(), StatusAxes = new(), Restriction = new(), FieldOrigin = new() }, d => (d == "act-ipc-1860" ? was : now) is { } h ? new("1", h, 1) : null));
+        Assert.Equal((named, named), (pair.OldProvision is not null, pair.NewProvision is not null));
     }
 
     [Theory]
