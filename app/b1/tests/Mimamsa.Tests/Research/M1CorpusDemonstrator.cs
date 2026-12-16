@@ -66,9 +66,10 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
             AgentLaneDivisor = M1Lane(0) ?? 3, AgentLaneMin = M1Lane(1) ?? 2, AgentLanePassagesPerProvision = M1Lane(2) ?? 1,
         };
         static int? M1Lane(int i) => Environment.GetEnvironmentVariable("MIMAMSA_M1_LANE") is { Length: > 0 } l ? int.Parse(l.Split('-')[i]) : null;
-        int reserve = int.TryParse(Environment.GetEnvironmentVariable("MIMAMSA_M1_JUDGMENTS"), out var rj) ? rj : 0;
+        // "0,1,2" answers every question once per number of reserved judgment places; repeated prompts reuse the model's reply
+        var reserves = (Environment.GetEnvironmentVariable("MIMAMSA_M1_JUDGMENTS") is { Length: > 0 } rj ? rj : "0").Split(',').Select(int.Parse).ToArray();
         log.WriteLine($"arm: miml={(search.AgentMiml is null ? "off" : $"rrf w={search.AgentMimlWeight}")} contentsLast={search.AgentContentsLast} laneFirst={search.AgentLaneFirst} lane={search.AgentLaneDivisor}-{search.AgentLaneMin}-{search.AgentLanePassagesPerProvision} " +
-                      $"currentLaw={search.AgentCodeSuccessors}/{search.AgentOmittedSubject} vocab={search.AgentGlossary?.GlossaryId ?? "off"} judgments={reserve}");
+                      $"currentLaw={search.AgentCodeSuccessors}/{search.AgentOmittedSubject} vocab={search.AgentGlossary?.GlossaryId ?? "off"} judgments={string.Join(",", reserves)}");
         log.WriteLine($"corpus loaded in {sw.ElapsedMilliseconds} ms: {ix.Docs.Count} documents, {ix.Passages.Count} passages"); sw.Restart();
         {
             var ds = ix.Docs;
@@ -104,7 +105,8 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
                     log.WriteLine($"  agent [{pq}] -> " + string.Join(" | ", search.AgentCandidates(pq, 6, _ => true).Take(6).Select(pi => $"{ix.Docs[ix.DocOf(pi)].DocId} p{ix.Passages[pi].Page}")));
             if (Environment.GetEnvironmentVariable("MIMAMSA_M1_COUNTS_ONLY") == "1") return;
         }
-        using var model = string.IsNullOrEmpty(llm) ? null : new OnnxGenAiModel(llm);
+        using var onnx = string.IsNullOrEmpty(llm) ? null : new OnnxGenAiModel(llm);
+        ILocalModel? model = onnx is null ? null : reserves.Length > 1 ? new Remembering(onnx) : onnx;
         log.WriteLine($"model {(model is null ? "none" : model.ModelId)} in {sw.ElapsedMilliseconds} ms");
 
         IReadOnlyList<Passage> Retrieve(string q, int k)
@@ -116,6 +118,8 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
             ? new AgentDoc(d.DocId, d.CopySha, d.Title, d.DocType, d.IssueDate, d.QuotingPermitted && d.AccessMarking is null, Mimamsa.Web.Api.AgentDiscoveryAllowed(d)) : null;
         var registry = new IssuedPackRegistry();
         var src = new Src(g, elig);
+        foreach (var reserve in reserves)
+        {
         var agent = new ResearchAgent(Retrieve, Doc, new ClaimVerifier(src, registry), model,
                                       new AgentOptions { SynthesisEnabled = Environment.GetEnvironmentVariable("MIMAMSA_M1_SYNTHESIS") == "1", ReserveJudgments = reserve }, src);
         var results = new List<object>();
@@ -142,6 +146,20 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
                               a.CandidatesConsidered, a.QuotationsRejected, a.Disclosures, a.TimingsMs });
             i++;
         }
-        File.WriteAllText(outPath, JsonSerializer.Serialize(results, new JsonSerializerOptions { WriteIndented = true }));
+        File.WriteAllText(reserves.Length == 1 ? outPath : outPath.Replace(".json", $"-j{reserve}.json"), JsonSerializer.Serialize(results, new JsonSerializerOptions { WriteIndented = true }));
+        }
+    }
+
+    /// Greedy replies repeat for the same prompt, so arms that differ only after selection share one model call. A call
+    /// that fails or runs over its budget is not remembered.
+    sealed class Remembering(ILocalModel inner) : ILocalModel
+    {
+        readonly Dictionary<string, string> _seen = new(StringComparer.Ordinal);
+        public string ModelId => inner.ModelId;
+        string Once(string key, Func<string> call) => _seen.TryGetValue(key, out var v) ? v : _seen[key] = call();
+        public string Generate(string system, string user, int max, CancellationToken ct = default) =>
+            Once($"g\0{max}\0{system}\0{user}", () => inner.Generate(system, user, max, ct));
+        public string GenerateWithPrefix(string system, string user, string prefix, int max, CancellationToken ct = default) =>
+            Once($"p\0{max}\0{prefix}\0{system}\0{user}", () => inner.GenerateWithPrefix(system, user, prefix, max, ct));
     }
 }
