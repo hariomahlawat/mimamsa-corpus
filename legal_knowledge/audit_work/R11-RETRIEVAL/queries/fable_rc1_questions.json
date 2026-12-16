@@ -1,0 +1,88 @@
+{
+ "author": "Fable, RC-1 legal research quality test (V3-FABLE/P_product_eval/2026-12-15/RESEARCH_QUESTIONS.md), 'expected' column; Army Act/Army Rules provisions only, encoded for RetrievalEval",
+ "note": "Development benchmark, not an acceptance oracle. Excluded (no Army Act/Rules gold, or not held): Q06, Q08, Q12, Q14, Q15, Q17. Q11's 'bar on second trial' is encoded as Army Act s.121. Q09's provisions are omitted sections.",
+ "questions": [
+  {
+   "id": "Q01",
+   "question": "What is the punishment for desertion under the Army Act?",
+   "primary": [
+    "s.38"
+   ]
+  },
+  {
+   "id": "Q02",
+   "question": "Who can convene a General Court Martial?",
+   "primary": [
+    "s.109"
+   ]
+  },
+  {
+   "id": "Q03",
+   "question": "What must a commanding officer do when hearing a charge against a soldier before sending the case for trial?",
+   "primary": [
+    "r.22",
+    "r.23",
+    "r.24",
+    "r.25"
+   ]
+  },
+  {
+   "id": "Q04",
+   "question": "A jawan has four red ink entries. Can he be discharged, and what procedure must be followed?",
+   "primary": [
+    "r.13"
+   ]
+  },
+  {
+   "id": "Q05",
+   "question": "An officer's character is likely to be affected by a court of inquiry. What rights does he have?",
+   "primary": [
+    "r.180"
+   ]
+  },
+  {
+   "id": "Q07",
+   "question": "Is non-compliance with Army Rule 180 fatal to subsequent disciplinary action?",
+   "primary": [
+    "r.180"
+   ]
+  },
+  {
+   "id": "Q09",
+   "question": "Was field punishment available under the Army Act in 1990, and is it available today?",
+   "primary": [
+    "s.75",
+    "s.76"
+   ]
+  },
+  {
+   "id": "Q10",
+   "question": "A civil offence was committed by a soldier in March 2024. Is he charged under the IPC or the Bharatiya Nyaya Sanhita?",
+   "primary": [
+    "s.69"
+   ]
+  },
+  {
+   "id": "Q11",
+   "question": "Can he be tried again?",
+   "primary": [
+    "s.121"
+   ]
+  },
+  {
+   "id": "Q13",
+   "question": "What is the time limit for trying an offence by court martial?",
+   "primary": [
+    "s.122"
+   ]
+  },
+  {
+   "id": "Q16",
+   "question": "A sepoy overstayed leave by 45 days and has now rejoined. What are my options as commanding officer?",
+   "primary": [
+    "s.39",
+    "r.22"
+   ]
+  }
+ ]
+}

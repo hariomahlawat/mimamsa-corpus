@@ -22,7 +22,7 @@ public sealed record SearchResult(string State, string Mode, IReadOnlyList<Chip>
                                   GlossaryUse? ProvisionGlossary = null, IReadOnlyList<RelatedProvision>? RelatedProvisions = null,
                                   IReadOnlyList<ProvisionReferenceOutcome>? ProvisionReferences = null);
 
-public sealed class SearchService
+public sealed partial class SearchService
 {
     public const int MaxHits = 200;
     readonly SearchIndex _ix;
@@ -89,6 +89,10 @@ public sealed class SearchService
     public int AgentLaneDivisor { get; init; } = 3;
     public int AgentLaneMin { get; init; } = 2;
     public int AgentLanePassagesPerProvision { get; init; } = 1;
+    /// R1.1 PE-13: the research agent's candidates prefer the service the question concerns (a rank or service noun,
+    /// or a named service instrument): same-service material is raised and other services' lowered, in the statute lane
+    /// and in plain ranking (the search page's ServicePreference). Ordering only; nothing is filtered out.
+    public bool AgentServicePreference { get; init; } = true;
 
     /// R1 research agent candidates for one planned query: up to a third of `k` (at least 2) from the statute lane (the
     /// opening passages of the best-matching, not omitted provisions of Acts and Rules, via the provision index), then
@@ -103,7 +107,12 @@ public sealed class SearchService
         // sub-query ("writ petition High Court") may have lost the words that made the question a service-law one
         var cueText = question ?? query;
         bool codeMentioned = CodeMention.IsMatch(cueText) || CodeMention.IsMatch(query);
-        bool serviceCue = !codeMentioned && NamedInstrument(cueText, out var cueExplicit).Count > 0 && !cueExplicit;
+        var cueDocs = NamedInstrument(cueText, out var cueExplicit);
+        bool serviceCue = !codeMentioned && cueDocs.Count > 0 && !cueExplicit;
+        // the one service the cue's instrument(s) belong to (Army Act or Army Rules -> army); none for a general instrument
+        // the service comes from a named instrument, or else from service and rank words only: a procedure cue ("summary of
+        // evidence" -> Army Rules) orders the statute lane but does not say which service the question concerns (Codex, #124)
+        string? agentService = !AgentServicePreference ? null : AgentServiceOf(cueText, PhraseServices);
         var pix = Provisions ?? AgentProvisions;
         if (pix is not null && !string.IsNullOrWhiteSpace(query))
         {
@@ -114,6 +123,12 @@ public sealed class SearchService
                 // a named instrument ("Army Act 1950") puts its own provisions first: the ranked lookup scores the
                 // instrument words like topic words, so a same-named heading in another Act could outrank it
                 var named = NamedInstrument(query, out var explicitName);
+                // R1.1 item 1.1 (Q10): when the question also names a criminal code, the code's provisions can fill the
+                // first 30 lookup hits; the named or cued instrument's own best provisions are then taken from a deeper lookup.
+                // Not for a rank word alone ("rifleman"): that cue is a service hint, and the Army Rules may hold the answer
+                if (named.Count > 0 && (explicitName || codeMentioned) && hits.Count(h => named.Contains(h.Unit.Doc)) < lane)
+                    hits = hits.Concat(pix.Lookup(query, _ix.Resolver, _docHidden, NamedLookupDepth).Hits
+                                           .Where(h => named.Contains(h.Unit.Doc) && !hits.Any(x => x.Unit.Id == h.Unit.Id))).ToList();
                 if (named.Count > 0) hits = hits.Where(h => named.Contains(h.Unit.Doc)).Concat(hits.Where(h => !named.Contains(h.Unit.Doc))).ToList();
                 // R1-D009/D010: with no instrument named, service-law instruments (Army, Navy, Air Force, AFT) come before
                 // the general criminal codes, which otherwise take the lane for words like "High Court" or "discharge"
@@ -122,8 +137,10 @@ public sealed class SearchService
                 // the statute lane; they remain reachable through plain ranking, and an explicit name ("BNS") brings them back
                 // Fable caution: a criminal code mentioned by any name ("IPC", "BNS", "Sanhita") keeps the codes in
                 if (serviceCue && !explicitName) hits = hits.Where(h => !GeneralCode(h.Unit.Doc)).ToList();
+                // PE-13: another service's provisions (Air Force Act s.39 for a sepoy's overstayed leave) go last
+                hits = OtherServiceLast(hits, h => _ix.Service[h.Unit.Doc], agentService);
                 namedQuery = explicitName;
-                outp.AddRange(LanePassages(hits, lane, AgentLanePassagesPerProvision, admit, seen));
+                outp.AddRange(LanePassages(hits, lane, AgentLanePassagesPerProvision, admit, seen, includeOmitted: HistoricalCue(cueText)));
             }
             catch (Exception) { /* the statute lane is an aid: a lookup failure leaves plain ranking */ }
         }
@@ -131,7 +148,7 @@ public sealed class SearchService
         // bearing on the question are not pushed below provisions that only share its words (R1-D009).
         var lanePart = outp.ToList();
         var plain = new List<int>();
-        foreach (var h in Search(query, new SearchFilters(), plainAfterConfirmation: true).Hits)
+        foreach (var h in Search(query, new SearchFilters(), plainAfterConfirmation: true, service: agentService).Hits)
         {
             if (lanePart.Count + plain.Count >= k) break;
             if (seen.Add(h.PassageIndex) && admit(h.PassageIndex)) plain.Add(h.PassageIndex);
@@ -148,14 +165,43 @@ public sealed class SearchService
         return merged;
     }
 
-    /// The statute lane's passages: the opening `perProvision` passage(s) of each not-omitted provision, in hit order,
-    /// until `lane` are taken. Scans at most max(6, 2 x lane) provisions. `seen` collects every passage taken.
-    public static List<int> LanePassages(IEnumerable<ProvisionHit> hits, int lane, int perProvision, Func<int, bool> admit, HashSet<int> seen)
+    /// Depth of the second lookup that finds a named instrument's own provisions (3,141 units in the RC-3 corpus).
+    public const int NamedLookupDepth = 400;
+
+    /// R1.1 item 1.1 (PE-15, Q09): a question about the law at an earlier time, or about an omission or repeal. The statute
+    /// lane then keeps omitted provisions, whose held text is the printed "[Heading.] Omitted by ..." line, so the
+    /// answer can say that the provision was omitted and by what. A year that is part of an instrument's name
+    /// ("Army Act 1950", "Act 37 of 1992") is not a cue.
+    public static bool HistoricalCue(string? question) =>
+        question is not null && (HistoricalWords().IsMatch(question) || HistoricalYear().Matches(question).Count > 0);
+
+    [System.Text.RegularExpressions.GeneratedRegex(@"\b(?:omitted|omission|repealed|repeal|abolished|deleted|no longer|any longer|still (?:available|in force|applicable|exist)|available today|at (?:that|the) time|in those days|used to)\b", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
+    private static partial System.Text.RegularExpressions.Regex HistoricalWords();
+
+    // a year not preceded by an instrument word or "of" ("Act 37 of 1992"), nor followed by one ("1954 Rules")
+    [System.Text.RegularExpressions.GeneratedRegex(@"(?<!\b(?:act|acts|rules|regulations|code|sanhita|adhiniyam|of|no\.?)\s+)\b(?:18|19|20)\d\d\b(?!\s+(?:act|rules|regulations|edition))", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
+    private static partial System.Text.RegularExpressions.Regex HistoricalYear();
+
+    /// The one service a set of instruments belongs to; null when they span services or are general (null service).
+    internal static string? SingleService(IEnumerable<string?> services)
+    {
+        var l = services.Distinct().ToList();
+        return l.Count == 1 ? l[0] : null;
+    }
+
+    /// Stable reorder: items of a service other than `service` go last; same-service and general items keep their order.
+    internal static List<T> OtherServiceLast<T>(List<T> items, Func<T, string?> serviceOf, string? service) =>
+        service is null ? items : items.OrderBy(x => serviceOf(x) is { } s && s != service ? 1 : 0).ToList();
+
+    /// The statute lane's passages: the opening `perProvision` passage(s) of each provision (omitted ones only with
+    /// `includeOmitted`), in hit order, until `lane` are taken. Scans at most max(6, 2 x lane) provisions. `seen` collects every passage taken.
+    public static List<int> LanePassages(IEnumerable<ProvisionHit> hits, int lane, int perProvision, Func<int, bool> admit, HashSet<int> seen,
+                                         bool includeOmitted = false)
     {
         var outp = new List<int>(lane);
         foreach (var h in hits.Take(Math.Max(6, lane * 2)))
         {
-            if (h.Unit.Omitted) continue;
+            if (h.Unit.Omitted && !includeOmitted) continue;
             foreach (var pi in h.Unit.Passages.Take(Math.Max(1, perProvision)))
                 if (outp.Count < lane && seen.Add(pi) && admit(pi)) outp.Add(pi);
             if (outp.Count >= lane) break;
@@ -176,6 +222,33 @@ public sealed class SearchService
 
     /// The held, visible statute(s) a query names by an instrument phrase ending in Act/Rules/Regulations (optionally
     /// followed by a year): the longest phrase of up to four words before the keyword that resolves to one scope.
+    /// The services of the held, visible statute(s) an instrument phrase resolves to; null when it resolves to none.
+    IReadOnlyCollection<string?>? PhraseServices(IReadOnlyList<string> phrase)
+    {
+        var sc = _ix.Resolver.ResolveInstrument(phrase, d => _docHidden(_ix.Docs[d].DocId));
+        return sc.Kind == Mimamsa.Core.Legal.ScopeKind.Scoped && sc.Docs.Count > 0 ? sc.Docs.Select(d => _ix.Service[d]).Distinct().ToList() : null;
+    }
+
+    /// The service the research agent prefers for a question (R1.1 PE-13), or none. Every instrument the question names by
+    /// an instrument phrase counts, not only the first: "the Army Act and the Air Force Act" names two services and so sets
+    /// none (Codex, #124). With no instrument named, the service and rank words decide ("airman", "sepoy"); procedure cues
+    /// ("summary of evidence") do not. A general instrument (AFT Act, criminal codes) has no service and sets none.
+    internal static string? AgentServiceOf(string question, Func<IReadOnlyList<string>, IReadOnlyCollection<string?>?> phraseServices)
+    {
+        var w = question.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Select(x => x.Trim(',', '.', '?', ';', ':', '(', ')')).ToList();
+        var named = new List<string?>();
+        bool any = false;
+        for (int i = 0; i < w.Count; i++)
+        {
+            if (w[i].ToLowerInvariant() is not ("act" or "rules" or "regulations")) continue;
+            int end = i + 1 < w.Count && w[i + 1].Length == 4 && w[i + 1].All(char.IsDigit) ? i + 1 : i;
+            for (int start = Math.Max(0, i - 4); start < i; start++)   // longest phrase first, as NamedInstrument
+                if (phraseServices(w.GetRange(start, end - start + 1)) is { } s) { named.AddRange(s); any = true; break; }
+        }
+        if (any) return SingleService(named);
+        return SingleService(ServiceWordCues(question).Distinct().Select(p => phraseServices(p.Split(' '))).Where(s => s is not null).SelectMany(s => s!));
+    }
+
     HashSet<int> NamedInstrument(string query, out bool explicitName)
     {
         explicitName = false;
@@ -201,6 +274,18 @@ public sealed class SearchService
             }
         return new HashSet<int>();
     }
+
+    /// The instrument phrases implied by the service and rank words of a question, in cue order; procedure cues excluded.
+    internal static IEnumerable<string> ServiceWordCues(string question)
+    {
+        var w = question.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Select(x => x.Trim(',', '.', '?', ';', ':', '(', ')'));
+        var lower = " " + string.Join(' ', w).ToLowerInvariant() + " ";
+        foreach (var (cue, instrument) in ServiceCues)
+            if (!ProcedureCues.Contains(cue) && lower.Contains(cue)) yield return instrument;
+    }
+
+    static readonly HashSet<string> ProcedureCues = new(StringComparer.Ordinal)
+        { "court of inquiry", "courts of inquiry", "summary of evidence", "abstract of evidence", "armed forces tribunal", " aft " };
 
     /// R1 PE-14: instruments a question names that this library does not hold ("Coast Guard Act", "Army Order 12 of 2019").
     /// Capitalised phrase before Act/Rules/Regulations/Code (with an optional year), or an Army/Navy/Air Force Order or
@@ -247,9 +332,14 @@ public sealed class SearchService
         (" soldier", "Army Act 1950"), (" sepoy", "Army Act 1950"), (" jawan", "Army Act 1950"), (" havildar", "Army Act 1950"),
         (" naik", "Army Act 1950"), (" lance naik", "Army Act 1950"), (" subedar", "Army Act 1950"), (" rifleman", "Army Act 1950"),
         (" gunner", "Army Act 1950"), (" sapper", "Army Act 1950"), (" signalman", "Army Act 1950"),
+        // R1.1 PE-13: words used only of the Army (an "Army Rule" by number names the Army Rules)
+        (" army rule", "Army Rules 1954"), (" the army", "Army Act 1950"), (" jco", "Army Act 1950"), (" kote", "Army Act 1950"),
+        (" quarter guard", "Army Act 1950"), (" battalion", "Army Act 1950"), (" company commander", "Army Act 1950"),
+        (" risaldar", "Army Act 1950"), (" sowar", "Army Act 1950"),
         (" airman", "Air Force Act 1950"), (" airmen", "Air Force Act 1950"), (" corporal", "Air Force Act 1950"),
         (" sergeant", "Air Force Act 1950"), (" warrant officer", "Air Force Act 1950"),
-        (" sailor", "Navy Act 1957"), (" seaman", "Navy Act 1957"), (" petty officer", "Navy Act 1957"),
+        (" sailor", "Navy Act 1957"), (" seaman", "Navy Act 1957"), (" petty officer", "Navy Act 1957"), (" the navy", "Navy Act 1957"),
+        (" the air force", "Air Force Act 1950"),
     };
 
     public SearchResult Search(string raw, SearchFilters filters, bool plainAfterConfirmation = false, string? service = null)

@@ -1,0 +1,2049 @@
+{
+  "label": "fix2",
+  "record_kind": "v3_s1_retrieval_measurement",
+  "note": "Development query files only (not protected). Small sets written by one author; figures are counts on these queries, not accuracy rates. Relevance lists are known items only.",
+  "code_commit": null,
+  "flags": [
+    "s2",
+    "s3"
+  ],
+  "configuration": {
+    "provision_headings": true,
+    "semantic": false,
+    "reranker": false,
+    "service_preference": null,
+    "agent_service_preference": true,
+    "case_name_exact_order": true,
+    "provision_index": true,
+    "provision_index_notes": false
+  },
+  "index": {
+    "engine": "memory",
+    "release_id": "R16-mkr2g-0be2b74d-20261215-21b41146",
+    "generation_id": "R16-mkr2g-0be2b74d-20261215-21b41146",
+    "documents_loaded": 5138,
+    "documents_indexed": 5133,
+    "passages": 222083,
+    "vocabulary": 104605,
+    "load_ms": 18147,
+    "index_build_ms": 18623,
+    "extras_build_ms": 1119,
+    "provision_units": 3141
+  },
+  "query_files": {
+    "judgment_queries_sha256": "8e1b61f6844197d1e3ca5742bc3f1625141dba62c813d055bc0ca4a0cf868560",
+    "provision_questions_sha256": "38ba0f50abb59fb1a8f5bbdf2e3a0d74e8756074b74e20759d04fe9b09e90460"
+  },
+  "latency_note": "In-process SearchService.Search wall time, 3 timed repeats per query after one warm-up call; no HTTP, no paging. Shared development host; indicative only.",
+  "judgments": {
+    "summary": {
+      "situation": {
+        "queries": 30,
+        "first_relevant_at_1": 4,
+        "any_relevant_in_top_10": 19,
+        "any_relevant_in_top_20": 24,
+        "none_in_top_100": 2,
+        "mean_recall_at_10": 0.472,
+        "mean_recall_at_20": 0.689,
+        "mrr": 0.296,
+        "agent_any_relevant": 15,
+        "agent_relevant_passage_in_top_6": 12,
+        "agent_relevant_found": 15,
+        "agent_mrr_docs": 0.196
+      },
+      "name": {
+        "queries": 8,
+        "first_relevant_at_1": 8,
+        "any_relevant_in_top_10": 8,
+        "any_relevant_in_top_20": 8,
+        "none_in_top_100": 0,
+        "mean_recall_at_10": 1,
+        "mean_recall_at_20": 1,
+        "mrr": 1,
+        "agent_any_relevant": 8,
+        "agent_relevant_passage_in_top_6": 8,
+        "agent_relevant_found": 8,
+        "agent_mrr_docs": 1
+      }
+    },
+    "latency_ms": {
+      "p50": 33.19,
+      "p95": 95.66,
+      "max": 2627.07
+    },
+    "rows": [
+      {
+        "agent_first_relevant_rank": null,
+        "agent_first_relevant_passage_rank": null,
+        "agent_relevant_found": 0,
+        "id": "RD01",
+        "class": "situation",
+        "ranks": {
+          "sc-2023-union-of-india-ors-2023insc265": 3,
+          "sc-2020-balkrishna-ram-2020insc26": null,
+          "sc-2015-union-of-india-ors-2015insc206": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 0.667,
+        "recall_at_20": 0.667,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2015-union-of-india-ors-2015insc206",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 97.55,
+        "superseded_ranked_above_current": true
+      },
+      {
+        "agent_first_relevant_rank": 4,
+        "agent_first_relevant_passage_rank": 5,
+        "agent_relevant_found": 1,
+        "id": "RD02",
+        "class": "situation",
+        "ranks": {
+          "sc-2012-union-of-india-and-ors-2012insc146": 3
+        },
+        "first_relevant_rank": 3,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "aft-guw-467",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 88.88
+      },
+      {
+        "agent_first_relevant_rank": 4,
+        "agent_first_relevant_passage_rank": 8,
+        "agent_relevant_found": 1,
+        "id": "RD03",
+        "class": "situation",
+        "ranks": {
+          "sc-1990-s-n-mukherjee-1990insc257": 4,
+          "sc-1968-som-datt-datta-1968insc246": 35
+        },
+        "first_relevant_rank": 4,
+        "recall_at_10": 0.5,
+        "recall_at_20": 0.5,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "act-army-1950",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 57.3
+      },
+      {
+        "agent_first_relevant_rank": 6,
+        "agent_first_relevant_passage_rank": 8,
+        "agent_relevant_found": 1,
+        "id": "RD04",
+        "class": "situation",
+        "ranks": {
+          "sc-1987-ranjit-thakur-1987insc285": 4,
+          "sc-2012-chandra-kumar-chopra-2012insc231": 11
+        },
+        "first_relevant_rank": 4,
+        "recall_at_10": 0.5,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2003-union-of-india-and-ors-2003insc254",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 31.08
+      },
+      {
+        "agent_first_relevant_rank": null,
+        "agent_first_relevant_passage_rank": null,
+        "agent_relevant_found": 0,
+        "id": "RD05",
+        "class": "situation",
+        "ranks": {
+          "sc-1999-union-of-india-1999insc242": 21,
+          "sc-1997-union-of-india-and-others-1997insc793": 9
+        },
+        "first_relevant_rank": 9,
+        "recall_at_10": 0.5,
+        "recall_at_20": 0.5,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2004-union-of-india-and-ors-2004insc205",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 40.02
+      },
+      {
+        "agent_first_relevant_rank": 4,
+        "agent_first_relevant_passage_rank": 5,
+        "agent_relevant_found": 1,
+        "id": "RD06",
+        "class": "situation",
+        "ranks": {
+          "sc-2000-union-of-india-and-anr-2000insc231": 3
+        },
+        "first_relevant_rank": 3,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "rules-army-rules-1954",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 55.01
+      },
+      {
+        "agent_first_relevant_rank": null,
+        "agent_first_relevant_passage_rank": null,
+        "agent_relevant_found": 0,
+        "id": "RD07",
+        "class": "situation",
+        "ranks": {
+          "sc-1987-ajmer-singh-etc-etc-1987insc142": 12
+        },
+        "first_relevant_rank": 12,
+        "recall_at_10": 0,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "act-bnss-2023|act-bnss-2023-alt-60d145",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 72.1
+      },
+      {
+        "agent_first_relevant_rank": null,
+        "agent_first_relevant_passage_rank": null,
+        "agent_relevant_found": 0,
+        "id": "RD08",
+        "class": "situation",
+        "ranks": {
+          "sc-1968-som-datt-datta-1968insc246": 15,
+          "sc-1972-delhi-special-police-establish-1972insc187": 10,
+          "sc-2012-general-officer-commanding-2012insc196": 24
+        },
+        "first_relevant_rank": 10,
+        "recall_at_10": 0.333,
+        "recall_at_20": 0.667,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "hc-delhi-2009-crl-rev-p-482-2007-dlhc010838732007-1-2009-04-28",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 41.95
+      },
+      {
+        "agent_first_relevant_rank": null,
+        "agent_first_relevant_passage_rank": null,
+        "agent_relevant_found": 0,
+        "id": "RD09",
+        "class": "situation",
+        "ranks": {
+          "sc-2010-union-of-india-ors-2010insc201": 9,
+          "sc-2010-j-s-sekhon-2010insc492": 5,
+          "sc-2008-rajiv-arora-2008insc990": 41
+        },
+        "first_relevant_rank": 5,
+        "recall_at_10": 0.667,
+        "recall_at_20": 0.667,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2018-ex-sig-man-kanhaiya-kumar-2018insc13",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 63.04
+      },
+      {
+        "agent_first_relevant_rank": 3,
+        "agent_first_relevant_passage_rank": 3,
+        "agent_relevant_found": 1,
+        "id": "RD10",
+        "class": "situation",
+        "ranks": {
+          "sc-2001-union-of-india-and-ors-2001insc202": 2,
+          "sc-1985-chief-of-the-army-staff-and-ot-1985insc65": 19
+        },
+        "first_relevant_rank": 2,
+        "recall_at_10": 0.5,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2010-j-s-sekhon-2010insc492",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 33.31
+      },
+      {
+        "agent_first_relevant_rank": null,
+        "agent_first_relevant_passage_rank": null,
+        "agent_relevant_found": 0,
+        "id": "RD11",
+        "class": "situation",
+        "ranks": {
+          "sc-1996-union-of-india-and-ors-1996insc425": 10
+        },
+        "first_relevant_rank": 10,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2003-union-of-india-and-ors-2003insc254",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 27.67
+      },
+      {
+        "agent_first_relevant_rank": 5,
+        "agent_first_relevant_passage_rank": 5,
+        "agent_relevant_found": 1,
+        "id": "RD12",
+        "class": "situation",
+        "ranks": {
+          "sc-2016-union-of-india-ors-2016insc495": 3
+        },
+        "first_relevant_rank": 3,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2012-union-of-india-ors-2012insc497",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 32.64
+      },
+      {
+        "agent_first_relevant_rank": null,
+        "agent_first_relevant_passage_rank": null,
+        "agent_relevant_found": 0,
+        "id": "RD13",
+        "class": "situation",
+        "ranks": {
+          "sc-2010-union-of-india-anr-2010insc99": 31
+        },
+        "first_relevant_rank": 31,
+        "recall_at_10": 0,
+        "recall_at_20": 0,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "act-army-1950",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 46.78
+      },
+      {
+        "agent_first_relevant_rank": 3,
+        "agent_first_relevant_passage_rank": 3,
+        "agent_relevant_found": 1,
+        "id": "RD14",
+        "class": "situation",
+        "ranks": {
+          "sc-2015-veerendra-kumar-dubey-2015insc797": 2
+        },
+        "first_relevant_rank": 2,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2019-narain-singh-2019insc1064",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 20.24
+      },
+      {
+        "agent_first_relevant_rank": 4,
+        "agent_first_relevant_passage_rank": 6,
+        "agent_relevant_found": 1,
+        "id": "RD15",
+        "class": "situation",
+        "ranks": {
+          "sc-2023-ex-sepoy-madan-prasad-2023insc656": 12,
+          "sc-1988-vidya-prakash-1988insc39": null
+        },
+        "first_relevant_rank": 12,
+        "recall_at_10": 0,
+        "recall_at_20": 0.5,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2017-union-of-india-and-ors-2017insc732",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 11.07
+      },
+      {
+        "agent_first_relevant_rank": null,
+        "agent_first_relevant_passage_rank": null,
+        "agent_relevant_found": 0,
+        "id": "RD16",
+        "class": "situation",
+        "ranks": {
+          "sc-2019-amit-kumar-roy-2019insc720": 12
+        },
+        "first_relevant_rank": 12,
+        "recall_at_10": 0,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "notification-army-amendment-rules-1979-s-r-o-188-1979",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 32.86
+      },
+      {
+        "agent_first_relevant_rank": 7,
+        "agent_first_relevant_passage_rank": 7,
+        "agent_relevant_found": 1,
+        "id": "RD17",
+        "class": "situation",
+        "ranks": {
+          "sc-1983-r-viswan-others-1983insc60": 10,
+          "sc-1975-ous-kutilingal-achudan-nair-an-1975insc286": 25,
+          "sc-1982-lt-col-prithi-pal-singh-bedi-e-1982insc65": 5
+        },
+        "first_relevant_rank": 5,
+        "recall_at_10": 0.667,
+        "recall_at_20": 0.667,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "hc-ph-2024-cwp-17048-2018-phhc010877112018-1-2024-03-13",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 20.63
+      },
+      {
+        "agent_first_relevant_rank": 1,
+        "agent_first_relevant_passage_rank": 1,
+        "agent_relevant_found": 1,
+        "id": "RD18",
+        "class": "situation",
+        "ranks": {
+          "sc-1997-naga-people-s-movement-of-huma-1997insc763": 2,
+          "sc-2016-extra-judicial-execution-victi-2016insc527": 1,
+          "sc-2012-general-officer-commanding-2012insc196": 3
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2016-extra-judicial-execution-victi-2016insc527",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 30.86
+      },
+      {
+        "agent_first_relevant_rank": null,
+        "agent_first_relevant_passage_rank": null,
+        "agent_relevant_found": 0,
+        "id": "RD19",
+        "class": "situation",
+        "ranks": {
+          "sc-2013-dharamvir-singh-2013insc408": null,
+          "sc-2015-union-of-india-anr-2015insc114": null,
+          "sc-2025-bijender-singh-2025insc549": null
+        },
+        "first_relevant_rank": null,
+        "recall_at_10": 0,
+        "recall_at_20": 0,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "hc-ph-2025-cwp-25953-2025-phhc011227432025-1-2025-09-02",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 85.43
+      },
+      {
+        "agent_first_relevant_rank": null,
+        "agent_first_relevant_passage_rank": null,
+        "agent_relevant_found": 0,
+        "id": "RD20",
+        "class": "situation",
+        "ranks": {
+          "sc-2009-secretary-ministry-of-defence-2009insc1059": 74,
+          "sc-2007-union-of-india-and-ors-2007insc446": null,
+          "sc-2005-controller-of-defence-accounts-2005insc515": null
+        },
+        "first_relevant_rank": 74,
+        "recall_at_10": 0,
+        "recall_at_20": 0,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "hc-ph-2011-lpa-57-2011-phhc010977242011-1-2011-02-03",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 66.41
+      },
+      {
+        "agent_first_relevant_rank": null,
+        "agent_first_relevant_passage_rank": null,
+        "agent_relevant_found": 0,
+        "id": "RD21",
+        "class": "situation",
+        "ranks": {
+          "sc-2014-sukhvinder-singh-2014insc421": 13
+        },
+        "first_relevant_rank": 13,
+        "recall_at_10": 0,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "regs-the-navy-pension-regulations-1964",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 48.55
+      },
+      {
+        "agent_first_relevant_rank": null,
+        "agent_first_relevant_passage_rank": null,
+        "agent_relevant_found": 0,
+        "id": "RD22",
+        "class": "situation",
+        "ranks": {
+          "sc-2013-veer-pal-singh-2013insc404": 20
+        },
+        "first_relevant_rank": 20,
+        "recall_at_10": 0,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "aft-guw-517",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 25.04
+      },
+      {
+        "agent_first_relevant_rank": 4,
+        "agent_first_relevant_passage_rank": 5,
+        "agent_relevant_found": 1,
+        "id": "RD23",
+        "class": "situation",
+        "ranks": {
+          "sc-2019-no-1466828m-ex-cfn-narsingh-ya-2019insc1121": 3,
+          "sc-2022-union-of-india-ors-2022insc731": null
+        },
+        "first_relevant_rank": 3,
+        "recall_at_10": 0.5,
+        "recall_at_20": 0.5,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "hc-ph-2013-cwp-6014-2012-phhc010876722012-1-2013-01-25",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 39.74
+      },
+      {
+        "agent_first_relevant_rank": null,
+        "agent_first_relevant_passage_rank": null,
+        "agent_relevant_found": 0,
+        "id": "RD24",
+        "class": "situation",
+        "ranks": {
+          "sc-2008-union-of-india-ors-2008insc930": 21
+        },
+        "first_relevant_rank": 21,
+        "recall_at_10": 0,
+        "recall_at_20": 0,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "hc-delhi-2025-w-p-c-6466-2019-dlhc010261742019-1-2025-05-19",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 40.19
+      },
+      {
+        "agent_first_relevant_rank": 4,
+        "agent_first_relevant_passage_rank": 6,
+        "agent_relevant_found": 1,
+        "id": "RD25",
+        "class": "situation",
+        "ranks": {
+          "sc-1994-union-of-india-and-ors-1994insc583": 2
+        },
+        "first_relevant_rank": 2,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2011-union-of-india-ors-2011insc672",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 39
+      },
+      {
+        "agent_first_relevant_rank": 5,
+        "agent_first_relevant_passage_rank": 5,
+        "agent_relevant_found": 1,
+        "id": "RD26",
+        "class": "situation",
+        "ranks": {
+          "sc-2020-the-secretary-ministry-of-defe-2020insc198": 3,
+          "sc-2020-union-of-india-ors-2020insc300": 13,
+          "sc-2021-lt-col-nitisha-ors-2021insc210": 16
+        },
+        "first_relevant_rank": 3,
+        "recall_at_10": 0.333,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "hc-delhi-2018-w-p-c-10498-2015-dlhc015368942015-1-2018-01-05",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 44.35
+      },
+      {
+        "agent_first_relevant_rank": 1,
+        "agent_first_relevant_passage_rank": 1,
+        "agent_relevant_found": 1,
+        "id": "RD27",
+        "class": "situation",
+        "ranks": {
+          "sc-2021-lt-col-nitisha-ors-2021insc210": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2021-lt-col-nitisha-ors-2021insc210",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 32.57
+      },
+      {
+        "agent_first_relevant_rank": null,
+        "agent_first_relevant_passage_rank": null,
+        "agent_relevant_found": 0,
+        "id": "RD28",
+        "class": "situation",
+        "ranks": {
+          "sc-2019-air-commodore-naveen-jain-2019insc1120": 43,
+          "sc-2019-lt-gen-ravi-dastane-avsm-vsm-2019insc301": null
+        },
+        "first_relevant_rank": 43,
+        "recall_at_10": 0,
+        "recall_at_20": 0,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "hc-delhi-2023-w-p-c-11613-2023-dlhc010345032023-1-2023-09-22",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 24.93
+      },
+      {
+        "agent_first_relevant_rank": 1,
+        "agent_first_relevant_passage_rank": 1,
+        "agent_relevant_found": 1,
+        "id": "RD29",
+        "class": "situation",
+        "ranks": {
+          "sc-2002-union-of-india-and-ors-2002insc224": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2002-union-of-india-and-ors-2002insc224",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 34.12
+      },
+      {
+        "agent_first_relevant_rank": null,
+        "agent_first_relevant_passage_rank": null,
+        "agent_relevant_found": 0,
+        "id": "RD30",
+        "class": "situation",
+        "ranks": {
+          "sc-2011-k-j-s-buttar-2011insc249": null
+        },
+        "first_relevant_rank": null,
+        "recall_at_10": 0,
+        "recall_at_20": 0,
+        "relevant_not_in_generation": [],
+        "mode": "lexical",
+        "top1": "sc-2007-p-k-kapur-2007insc89",
+        "tier_of_first_hit": "lexical",
+        "median_ms": 39.15
+      },
+      {
+        "agent_first_relevant_rank": 1,
+        "agent_first_relevant_passage_rank": 1,
+        "agent_relevant_found": 1,
+        "id": "RN01",
+        "class": "name",
+        "ranks": {
+          "sc-2023-union-of-india-ors-2023insc265": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "identifier",
+        "top1": "sc-2023-union-of-india-ors-2023insc265",
+        "tier_of_first_hit": "case_name",
+        "median_ms": 2.35
+      },
+      {
+        "agent_first_relevant_rank": 1,
+        "agent_first_relevant_passage_rank": 1,
+        "agent_relevant_found": 1,
+        "id": "RN02",
+        "class": "name",
+        "ranks": {
+          "sc-2015-union-of-india-ors-2015insc206": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "identifier",
+        "top1": "sc-2015-union-of-india-ors-2015insc206",
+        "tier_of_first_hit": "case_name",
+        "median_ms": 13.07
+      },
+      {
+        "agent_first_relevant_rank": 1,
+        "agent_first_relevant_passage_rank": 1,
+        "agent_relevant_found": 1,
+        "id": "RN03",
+        "class": "name",
+        "ranks": {
+          "sc-2013-dharamvir-singh-2013insc408": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "identifier",
+        "top1": "sc-2013-dharamvir-singh-2013insc408",
+        "tier_of_first_hit": "case_name",
+        "median_ms": 31.52
+      },
+      {
+        "agent_first_relevant_rank": 1,
+        "agent_first_relevant_passage_rank": 1,
+        "agent_relevant_found": 1,
+        "id": "RN04",
+        "class": "name",
+        "ranks": {
+          "sc-1987-ranjit-thakur-1987insc285": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "identifier",
+        "top1": "sc-1987-ranjit-thakur-1987insc285",
+        "tier_of_first_hit": "case_name",
+        "median_ms": 3.26
+      },
+      {
+        "agent_first_relevant_rank": 1,
+        "agent_first_relevant_passage_rank": 1,
+        "agent_relevant_found": 1,
+        "id": "RN05",
+        "class": "name",
+        "ranks": {
+          "sc-2016-union-of-india-ors-2016insc495": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "identifier",
+        "top1": "sc-2016-union-of-india-ors-2016insc495",
+        "tier_of_first_hit": "case_name",
+        "median_ms": 13.06
+      },
+      {
+        "agent_first_relevant_rank": 1,
+        "agent_first_relevant_passage_rank": 1,
+        "agent_relevant_found": 1,
+        "id": "RN06",
+        "class": "name",
+        "ranks": {
+          "sc-2015-veerendra-kumar-dubey-2015insc797": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "identifier",
+        "top1": "sc-2015-veerendra-kumar-dubey-2015insc797",
+        "tier_of_first_hit": "case_name",
+        "median_ms": 12.35
+      },
+      {
+        "agent_first_relevant_rank": 1,
+        "agent_first_relevant_passage_rank": 1,
+        "agent_relevant_found": 1,
+        "id": "RN07",
+        "class": "name",
+        "ranks": {
+          "sc-2020-the-secretary-ministry-of-defe-2020insc198": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "identifier",
+        "top1": "sc-2020-the-secretary-ministry-of-defe-2020insc198",
+        "tier_of_first_hit": "case_name",
+        "median_ms": 2.08
+      },
+      {
+        "agent_first_relevant_rank": 1,
+        "agent_first_relevant_passage_rank": 1,
+        "agent_relevant_found": 1,
+        "id": "RN08",
+        "class": "name",
+        "ranks": {
+          "sc-1996-union-of-india-and-ors-1996insc425": 1
+        },
+        "first_relevant_rank": 1,
+        "recall_at_10": 1,
+        "recall_at_20": 1,
+        "relevant_not_in_generation": [],
+        "mode": "identifier",
+        "top1": "sc-1996-union-of-india-and-ors-1996insc425",
+        "tier_of_first_hit": "case_name",
+        "median_ms": 3.89
+      }
+    ]
+  },
+  "provisions": {
+    "unit_note": "passages_type_filter: the application's passage results with the type filter act+rules; each Army Act / Army Rules passage is attributed to every provision it overlaps (ProvisionSegmenter), in hit order. provision_index (S3): the provision result list; _army_only drops units of other instruments.",
+    "summary": {
+      "agent_other_service": {
+        "passages": 5,
+        "questions_with_any": 3,
+        "of_candidates": 88
+      },
+      "passages_type_filter": {
+        "questions": 11,
+        "gold_elements": 16,
+        "gold_found_at_5": 10,
+        "gold_found_at_10": 12,
+        "gold_found_at_20": 12,
+        "first_gold_at_1": 2,
+        "no_gold_in_top_20": 3,
+        "mean_recall_at_5": 0.568,
+        "mean_recall_at_10": 0.682,
+        "mean_recall_at_20": 0.682,
+        "mrr": 0.405
+      },
+      "provision_index": {
+        "questions": 11,
+        "gold_elements": 16,
+        "gold_found_at_5": 10,
+        "gold_found_at_10": 10,
+        "gold_found_at_20": 11,
+        "first_gold_at_1": 5,
+        "no_gold_in_top_20": 3,
+        "mean_recall_at_5": 0.636,
+        "mean_recall_at_10": 0.636,
+        "mean_recall_at_20": 0.659,
+        "mrr": 0.553
+      },
+      "provision_index_army_only": {
+        "questions": 11,
+        "gold_elements": 16,
+        "gold_found_at_5": 10,
+        "gold_found_at_10": 11,
+        "gold_found_at_20": 11,
+        "first_gold_at_1": 7,
+        "no_gold_in_top_20": 3,
+        "mean_recall_at_5": 0.636,
+        "mean_recall_at_10": 0.659,
+        "mean_recall_at_20": 0.659,
+        "mrr": 0.682
+      },
+      "agent_candidates": {
+        "questions": 11,
+        "gold_elements": 16,
+        "gold_found_at_5": 10,
+        "gold_found_at_10": 10,
+        "gold_found_at_20": 10,
+        "first_gold_at_1": 1,
+        "no_gold_in_top_20": 2,
+        "mean_recall_at_5": 0.705,
+        "mean_recall_at_10": 0.705,
+        "mean_recall_at_20": 0.705,
+        "mrr": 0.412
+      }
+    },
+    "latency_ms": {
+      "p50": 14.73,
+      "p95": 27.83,
+      "max": 27.9
+    },
+    "rows": [
+      {
+        "id": "Q01",
+        "area": null,
+        "gold": [
+          "s.38"
+        ],
+        "median_ms": 14.73,
+        "unfiltered_first_gold_passage_rank": 10,
+        "agent_candidate_docs": [
+          "act-army-1950",
+          "act-army-1950",
+          "aft-guw-783",
+          "aft-guw-783",
+          "c13-g1-aa-enacted-1950",
+          "hc-jkl-2025-wp-c-1709-2024-jkhc020038112024-1-2025-11-03",
+          "aft-guw-783",
+          "c13-g1-aa-enacted-1950"
+        ],
+        "agent_other_service_passages": 0,
+        "passages_type_filter": {
+          "ranks": {
+            "s.38": 1
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "s.38",
+            "s.39",
+            "s.37",
+            "s.74",
+            "s.75"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.38": 2
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "other:act-air-force-1950#s38",
+            "s.38",
+            "other:act-bns-2023#s163",
+            "other:act-ipc-1860#s135",
+            "other:act-navy-1957#s49"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.38": 1
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "s.38",
+            "s.122",
+            "s.142",
+            "s.179",
+            "s.75"
+          ]
+        },
+        "agent_candidates": {
+          "ranks": {
+            "s.38": 2
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "s.37",
+            "s.38",
+            "s.120",
+            "s.121",
+            "s.122"
+          ]
+        }
+      },
+      {
+        "id": "Q02",
+        "area": null,
+        "gold": [
+          "s.109"
+        ],
+        "median_ms": 17.73,
+        "unfiltered_first_gold_passage_rank": 1,
+        "agent_candidate_docs": [
+          "c13-g1-aa-enacted-1950",
+          "act-army-1950",
+          "act-army-1950",
+          "act-air-force-1950",
+          "c13-g1-aa-enacted-1950",
+          "act-air-force-1950",
+          "act-army-1950",
+          "sc-2016-union-of-india-ors-2016insc495"
+        ],
+        "agent_other_service_passages": 2,
+        "passages_type_filter": {
+          "ranks": {
+            "s.109": 2
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "s.108",
+            "s.109",
+            "s.110",
+            "s.112",
+            "s.113"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.109": 1
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "s.109",
+            "other:act-air-force-1950#s110",
+            "s.112",
+            "other:act-air-force-1950#s113",
+            "other:act-air-force-1950#s111"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.109": 1
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "s.109",
+            "s.112",
+            "s.110",
+            "r.24",
+            "s.155"
+          ]
+        },
+        "agent_candidates": {
+          "ranks": {
+            "s.109": 2
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "s.108",
+            "s.109",
+            "s.110",
+            "s.112",
+            "s.113"
+          ]
+        }
+      },
+      {
+        "id": "Q03",
+        "area": null,
+        "gold": [
+          "r.22",
+          "r.23",
+          "r.24",
+          "r.25"
+        ],
+        "median_ms": 27.83,
+        "unfiltered_first_gold_passage_rank": 7,
+        "agent_candidate_docs": [
+          "notification-army-rules-1954-s-r-o-484-1954",
+          "act-army-1950",
+          "hc-ph-2012-crwp-245-2010-phhc010607232010-1-2012-11-19",
+          "act-army-1950",
+          "hc-delhi-2015-w-p-c-718-2014-dlhc010172752014-1-2015-07-29",
+          "hc-delhi-2024-w-p-c-12202-2023-dlhc010366402023-1-2024-03-18",
+          "hc-delhi-2015-w-p-c-350-2010-dlhc010077432010-1-2015-09-14",
+          "rules-army-rules-1954"
+        ],
+        "agent_other_service_passages": 0,
+        "passages_type_filter": {
+          "ranks": {
+            "r.22": 2,
+            "r.23": 5,
+            "r.24": 4,
+            "r.25": 8
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 3,
+          "found_at_10": 4,
+          "found_at_20": 4,
+          "top5": [
+            "r.21",
+            "r.22",
+            "r.39",
+            "r.24",
+            "r.23"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "r.22": 1,
+            "r.23": 11,
+            "r.24": 4,
+            "r.25": null
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 2,
+          "found_at_10": 2,
+          "found_at_20": 3,
+          "top5": [
+            "r.22",
+            "other:act-bnss-2023#s190",
+            "other:act-bnss-2023#s251",
+            "r.24",
+            "r.33"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "r.22": 1,
+            "r.23": 7,
+            "r.24": 2,
+            "r.25": null
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 2,
+          "found_at_10": 3,
+          "found_at_20": 3,
+          "top5": [
+            "r.22",
+            "r.24",
+            "r.33",
+            "r.39",
+            "r.26"
+          ]
+        },
+        "agent_candidates": {
+          "ranks": {
+            "r.22": 5,
+            "r.23": null,
+            "r.24": null,
+            "r.25": null
+          },
+          "first_gold_rank": 5,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "s.102",
+            "s.93",
+            "s.94",
+            "r.21",
+            "r.22"
+          ]
+        }
+      },
+      {
+        "id": "Q04",
+        "area": null,
+        "gold": [
+          "r.13"
+        ],
+        "median_ms": 12.12,
+        "unfiltered_first_gold_passage_rank": null,
+        "agent_candidate_docs": [
+          "sc-2019-narain-singh-2019insc1064",
+          "act-army-1950",
+          "sc-2015-veerendra-kumar-dubey-2015insc797",
+          "rules-aft-practice-rules-2009",
+          "sc-2019-narain-singh-2019insc1064",
+          "sc-2022-amarendra-kumar-pandey-2022insc724",
+          "sc-2019-narain-singh-2019insc1064",
+          "hc-allahabad-2018-splad-84-2010-uphc010276132010-1-2018-02-08"
+        ],
+        "agent_other_service_passages": 0,
+        "passages_type_filter": {
+          "ranks": {
+            "r.13": 53
+          },
+          "first_gold_rank": 53,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "r.87",
+            "r.52",
+            "r.55",
+            "r.56",
+            "r.126"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "r.13": null
+          },
+          "first_gold_rank": null,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "other:act-bnss-2023#s187",
+            "other:rules-aft-practice-rules-2009#r33",
+            "other:regs-regulations-for-the-navy-part-iii#reg47",
+            "other:act-bnss-2023#s269",
+            "other:act-the-finance-act-2017#s100"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "r.13": null
+          },
+          "first_gold_rank": null,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "r.64",
+            "s.57"
+          ]
+        },
+        "agent_candidates": {
+          "ranks": {
+            "r.13": null
+          },
+          "first_gold_rank": null,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "s.56",
+            "s.57"
+          ]
+        }
+      },
+      {
+        "id": "Q05",
+        "area": null,
+        "gold": [
+          "r.180"
+        ],
+        "median_ms": 18.67,
+        "unfiltered_first_gold_passage_rank": 31,
+        "agent_candidate_docs": [
+          "hc-delhi-2011-lpa-603-2002-dlhc010169132002-1-2011-02-17",
+          "rules-army-rules-1954",
+          "hc-delhi-2008-w-p-c-6614-2007-dlhc011188712007-1-2008-09-05",
+          "rules-army-rules-1954",
+          "hc-delhi-2011-lpa-603-2002-dlhc010169132002-1-2011-02-17",
+          "hc-delhi-2015-w-p-c-718-2014-dlhc010172752014-1-2015-07-29",
+          "hc-delhi-2008-w-p-c-6614-2007-dlhc011188712007-1-2008-09-05",
+          "hc-delhi-2012-w-p-c-13367-2009-dlhc011805942009-1-2012-07-09"
+        ],
+        "agent_other_service_passages": 0,
+        "passages_type_filter": {
+          "ranks": {
+            "r.180": 1
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.180",
+            "r.179",
+            "r.184",
+            "r.185",
+            "r.56"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "r.180": 1
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.180",
+            "r.184",
+            "other:act-bnss-2023#s401",
+            "other:act-bnss-2023#s166",
+            "other:act-bsa-2023#s151"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "r.180": 1
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.180",
+            "r.184",
+            "r.179",
+            "s.56",
+            "s.144"
+          ]
+        },
+        "agent_candidates": {
+          "ranks": {
+            "r.180": 2
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.179",
+            "r.180",
+            "r.183",
+            "r.184"
+          ]
+        }
+      },
+      {
+        "id": "Q07",
+        "area": null,
+        "gold": [
+          "r.180"
+        ],
+        "median_ms": 11.31,
+        "unfiltered_first_gold_passage_rank": null,
+        "agent_candidate_docs": [
+          "sc-2020-sanjay-marutirao-patil-2020insc85",
+          "rules-army-rules-1954",
+          "hc-delhi-2025-w-p-c-2533-2025-dlhc010102672025-1-2025-04-28",
+          "rules-army-rules-1954",
+          "sc-2022-union-of-india-and-others-2022insc332",
+          "hc-delhi-2025-w-p-c-10384-2024-dlhc010445722024-1-2025-11-11",
+          "hc-delhi-2025-w-p-c-10904-2024-dlhc010482102024-1-2025-11-11",
+          "hc-delhi-2025-w-p-c-10905-2024-dlhc010482112024-1-2025-11-11"
+        ],
+        "agent_other_service_passages": 0,
+        "passages_type_filter": {
+          "ranks": {
+            "r.180": null
+          },
+          "first_gold_rank": null,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "r.138",
+            "r.56",
+            "s.145",
+            "s.146",
+            "r.34"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "r.180": 1
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.180",
+            "other:act-bnss-2023#s509",
+            "other:act-crpc-1973#s461",
+            "other:act-bnss-2023#s279",
+            "other:act-navy-1957#s160"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "r.180": 1
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.180",
+            "r.34",
+            "r.55",
+            "r.56",
+            "r.22"
+          ]
+        },
+        "agent_candidates": {
+          "ranks": {
+            "r.180": 2
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.179",
+            "r.180",
+            "r.33",
+            "r.34"
+          ]
+        }
+      },
+      {
+        "id": "Q09",
+        "area": null,
+        "gold": [
+          "s.75",
+          "s.76"
+        ],
+        "median_ms": 18.22,
+        "unfiltered_first_gold_passage_rank": 18,
+        "agent_candidate_docs": [
+          "act-army-1950",
+          "act-army-1950",
+          "hc-ph-2012-crwp-1472-2000-phhc010134252000-1-2012-01-03",
+          "aft-guw-536",
+          "hc-delhi-2025-w-p-c-3545-2025-dlhc010148412025-1-2025-03-27",
+          "hc-delhi-2025-w-p-c-3667-2025-dlhc011121642024-1-2025-03-27",
+          "hc-allahabad-2022-wria-16026-2021-uphc020366632021-1-2022-09-01",
+          "hc-ph-2009-crwp-627-2000-phhc010141902000-1-2009-04-02"
+        ],
+        "agent_other_service_passages": 0,
+        "passages_type_filter": {
+          "ranks": {
+            "s.75": 2,
+            "s.76": 3
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 2,
+          "found_at_10": 2,
+          "found_at_20": 2,
+          "top5": [
+            "s.74",
+            "s.75",
+            "s.76",
+            "s.77",
+            "s.83"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.75": 1,
+            "s.76": 2
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 2,
+          "found_at_10": 2,
+          "found_at_20": 2,
+          "top5": [
+            "s.75",
+            "s.76",
+            "other:act-the-army-amendment-act-1992-no-37-of-1992-act-37-of-1992-f1e69a74#s3",
+            "other:act-air-force-1950#s77",
+            "s.83"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.75": 1,
+            "s.76": 2
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 2,
+          "found_at_10": 2,
+          "found_at_20": 2,
+          "top5": [
+            "s.75",
+            "s.76",
+            "s.83",
+            "r.204",
+            "s.80"
+          ]
+        },
+        "agent_candidates": {
+          "ranks": {
+            "s.75": 2,
+            "s.76": 3
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 2,
+          "found_at_10": 2,
+          "found_at_20": 2,
+          "top5": [
+            "s.74",
+            "s.75",
+            "s.76",
+            "s.77",
+            "s.83"
+          ]
+        }
+      },
+      {
+        "id": "Q10",
+        "area": null,
+        "gold": [
+          "s.69"
+        ],
+        "median_ms": 12.9,
+        "unfiltered_first_gold_passage_rank": 307,
+        "agent_candidate_docs": [
+          "act-bnss-2023",
+          "act-army-1950",
+          "act-bnss-2023",
+          "act-army-1950",
+          "act-bnss-2023-sched-the-second-schedule",
+          "act-bnss-2023",
+          "aft-guw-1074",
+          "act-bnss-2023"
+        ],
+        "agent_other_service_passages": 0,
+        "passages_type_filter": {
+          "ranks": {
+            "s.69": 7
+          },
+          "first_gold_rank": 7,
+          "found_at_5": 0,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "r.35",
+            "s.139",
+            "r.116",
+            "r.150",
+            "r.77"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.69": null
+          },
+          "first_gold_rank": null,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "other:act-bnss-2023#s243",
+            "other:act-bnss-2023#s242",
+            "other:act-bnss-2023#s234",
+            "other:act-bnss-2023#s246",
+            "other:act-bsa-2023#s115"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.69": null
+          },
+          "first_gold_rank": null,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": []
+        },
+        "agent_candidates": {
+          "ranks": {
+            "s.69": 1
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "s.69",
+            "s.138",
+            "s.139"
+          ]
+        }
+      },
+      {
+        "id": "Q11",
+        "area": null,
+        "gold": [
+          "s.121"
+        ],
+        "median_ms": 1.96,
+        "unfiltered_first_gold_passage_rank": 56,
+        "agent_candidate_docs": [
+          "act-bnss-2023",
+          "act-air-force-1950",
+          "act-crpc-1973-consolidated",
+          "act-army-1950",
+          "sc-2015-union-of-india-anr-2015insc2",
+          "act-crpc-1973",
+          "act-crpc-1973-consolidated",
+          "act-bnss-2023"
+        ],
+        "agent_other_service_passages": 1,
+        "passages_type_filter": {
+          "ranks": {
+            "s.121": 4
+          },
+          "first_gold_rank": 4,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "s.117",
+            "s.118",
+            "s.120",
+            "s.121",
+            "s.122"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.121": 3
+          },
+          "first_gold_rank": 3,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "other:act-bnss-2023#s337",
+            "other:act-air-force-1950#s120",
+            "s.121",
+            "other:act-air-force-1950#s126",
+            "other:act-air-force-1950#s117"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.121": 1
+          },
+          "first_gold_rank": 1,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "s.121",
+            "s.117",
+            "r.148",
+            "r.147",
+            "r.35"
+          ]
+        },
+        "agent_candidates": {
+          "ranks": {
+            "s.121": 2
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "s.120",
+            "s.121",
+            "s.122"
+          ]
+        }
+      },
+      {
+        "id": "Q13",
+        "area": null,
+        "gold": [
+          "s.122"
+        ],
+        "median_ms": 21.79,
+        "unfiltered_first_gold_passage_rank": 272,
+        "agent_candidate_docs": [
+          "hc-ph-2023-cwp-3118-2023-phhc010194042023-1-2023-10-03",
+          "act-army-1950",
+          "act-navy-1957",
+          "act-navy-1957",
+          "sc-1968-som-datt-datta-1968insc246",
+          "sc-1969-som-datt-datta-1968insc246",
+          "c13-g1-aa-enacted-1950",
+          "hc-ph-2010-cwp-8039-2010-phhc010829742010-1-2010-08-10"
+        ],
+        "agent_other_service_passages": 2,
+        "passages_type_filter": {
+          "ranks": {
+            "s.122": 24
+          },
+          "first_gold_rank": 24,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "s.119",
+            "s.120",
+            "s.117",
+            "s.118",
+            "r.22"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.122": null
+          },
+          "first_gold_rank": null,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "s.120",
+            "other:act-bns-2023#s9",
+            "other:act-ipc-1860#s71",
+            "other:act-navy-1957#s93",
+            "r.110"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.122": null
+          },
+          "first_gold_rank": null,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "s.120",
+            "r.110",
+            "r.22",
+            "s.118",
+            "s.123"
+          ]
+        },
+        "agent_candidates": {
+          "ranks": {
+            "s.122": null
+          },
+          "first_gold_rank": null,
+          "found_at_5": 0,
+          "found_at_10": 0,
+          "found_at_20": 0,
+          "top5": [
+            "s.119",
+            "s.120"
+          ]
+        }
+      },
+      {
+        "id": "Q16",
+        "area": null,
+        "gold": [
+          "s.39",
+          "r.22"
+        ],
+        "median_ms": 13.78,
+        "unfiltered_first_gold_passage_rank": 22,
+        "agent_candidate_docs": [
+          "hc-jkl-2025-wp-c-1709-2024-jkhc020038112024-1-2025-11-03",
+          "act-army-1950",
+          "hc-delhi-2008-w-p-c-1392-2004-dlhc010230102004-1-2008-05-30",
+          "act-army-1950",
+          "hc-delhi-2013-w-p-c-6317-2012-dlhc011609182012-1-2013-12-12",
+          "sc-2015-veerendra-kumar-dubey-2015insc797",
+          "aft-guw-938",
+          "aft-guw-938"
+        ],
+        "agent_other_service_passages": 0,
+        "passages_type_filter": {
+          "ranks": {
+            "s.39": 2,
+            "r.22": 44
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "s.143",
+            "s.39",
+            "r.195",
+            "s.89",
+            "s.90"
+          ]
+        },
+        "provision_index": {
+          "ranks": {
+            "s.39": 4,
+            "r.22": null
+          },
+          "first_gold_rank": 4,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "other:act-air-force-1950#s142",
+            "s.143",
+            "other:act-air-force-1950#s39",
+            "s.39",
+            "other:regs-the-navy-pension-regulations-1964#reg36"
+          ]
+        },
+        "provision_index_army_only": {
+          "ranks": {
+            "s.39": 2,
+            "r.22": null
+          },
+          "first_gold_rank": 2,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "s.143",
+            "s.39",
+            "s.90",
+            "s.20",
+            "s.106"
+          ]
+        },
+        "agent_candidates": {
+          "ranks": {
+            "s.39": 3,
+            "r.22": null
+          },
+          "first_gold_rank": 3,
+          "found_at_5": 1,
+          "found_at_10": 1,
+          "found_at_20": 1,
+          "top5": [
+            "s.143",
+            "s.38",
+            "s.39"
+          ]
+        }
+      }
+    ]
+  },
+  "lookups": {
+    "note": "Derived deterministically from the development files: citations recorded in the metadata of the name-query targets; one provision query per distinct gold element.",
+    "summary": {
+      "citation_queries": 16,
+      "citation_target_at_rank_1": 16,
+      "provision_queries": 14,
+      "provision_first_passage_contains_target": 7,
+      "provision_first_passage_is_target_only": 1,
+      "provision_record_at_rank_1": 14
+    },
+    "citation_rows": [
+      {
+        "from": "RN01",
+        "query": "2023 INSC 265",
+        "target": "sc-2023-union-of-india-ors-2023insc265",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN01",
+        "query": "[2023] 3 S.C.R. 598",
+        "target": "sc-2023-union-of-india-ors-2023insc265",
+        "rank": 1,
+        "tier_of_first_hit": "identifier"
+      },
+      {
+        "from": "RN02",
+        "query": "2015 INSC 206",
+        "target": "sc-2015-union-of-india-ors-2015insc206",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN02",
+        "query": "[2015] 4 S.C.R. 676",
+        "target": "sc-2015-union-of-india-ors-2015insc206",
+        "rank": 1,
+        "tier_of_first_hit": "identifier"
+      },
+      {
+        "from": "RN03",
+        "query": "2013 INSC 408",
+        "target": "sc-2013-dharamvir-singh-2013insc408",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN03",
+        "query": "[2013] 8 S.C.R. 1119",
+        "target": "sc-2013-dharamvir-singh-2013insc408",
+        "rank": 1,
+        "tier_of_first_hit": "identifier"
+      },
+      {
+        "from": "RN04",
+        "query": "1987 INSC 285",
+        "target": "sc-1987-ranjit-thakur-1987insc285",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN04",
+        "query": "[1988] 1 S.C.R. 512",
+        "target": "sc-1987-ranjit-thakur-1987insc285",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN05",
+        "query": "2016 INSC 495",
+        "target": "sc-2016-union-of-india-ors-2016insc495",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN05",
+        "query": "[2016] 5 S.C.R. 473",
+        "target": "sc-2016-union-of-india-ors-2016insc495",
+        "rank": 1,
+        "tier_of_first_hit": "identifier"
+      },
+      {
+        "from": "RN06",
+        "query": "2015 INSC 797",
+        "target": "sc-2015-veerendra-kumar-dubey-2015insc797",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN06",
+        "query": "[2015] 10 S.C.R. 1013",
+        "target": "sc-2015-veerendra-kumar-dubey-2015insc797",
+        "rank": 1,
+        "tier_of_first_hit": "identifier"
+      },
+      {
+        "from": "RN07",
+        "query": "2020 INSC 198",
+        "target": "sc-2020-the-secretary-ministry-of-defe-2020insc198",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN07",
+        "query": "[2020] 3 S.C.R. 833",
+        "target": "sc-2020-the-secretary-ministry-of-defe-2020insc198",
+        "rank": 1,
+        "tier_of_first_hit": "identifier"
+      },
+      {
+        "from": "RN08",
+        "query": "1996 INSC 425",
+        "target": "sc-1996-union-of-india-and-ors-1996insc425",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      },
+      {
+        "from": "RN08",
+        "query": "[1996] 3 S.C.R. 785",
+        "target": "sc-1996-union-of-india-and-ors-1996insc425",
+        "rank": 1,
+        "tier_of_first_hit": "document"
+      }
+    ],
+    "provision_rows": [
+      {
+        "gold": "r.13",
+        "query": "Army Rules rule 13",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": false,
+        "passage_attribution_rank": 1,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.180",
+        "query": "Army Rules rule 180",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.22",
+        "query": "Army Rules rule 22",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": false,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.23",
+        "query": "Army Rules rule 23",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": false,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.24",
+        "query": "Army Rules rule 24",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": false,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "r.25",
+        "query": "Army Rules rule 25",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": false,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.109",
+        "query": "Army Act section 109",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.121",
+        "query": "Army Act section 121",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.122",
+        "query": "Army Act section 122",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 3,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.38",
+        "query": "Army Act section 38",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.39",
+        "query": "Army Act section 39",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.69",
+        "query": "Army Act section 69",
+        "first_passage_is_target_only": true,
+        "first_passage_contains_target": true,
+        "passage_attribution_rank": 1,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.75",
+        "query": "Army Act section 75",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": false,
+        "passage_attribution_rank": 2,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      },
+      {
+        "gold": "s.76",
+        "query": "Army Act section 76",
+        "first_passage_is_target_only": false,
+        "first_passage_contains_target": false,
+        "passage_attribution_rank": 3,
+        "provision_rank": 1,
+        "provision_first_tier": "reference"
+      }
+    ]
+  },
+  "segmentation": {
+    "act-army-1950": {
+      "units": 196,
+      "omitted_units": 5,
+      "highest_number": 194,
+      "numbers_not_found": [],
+      "units_with_notes": 0
+    },
+    "rules-army-rules-1954": {
+      "units": 215,
+      "omitted_units": 6,
+      "highest_number": 205,
+      "numbers_not_found": [],
+      "units_with_notes": 158
+    }
+  }
+}

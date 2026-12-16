@@ -218,3 +218,95 @@ public class AgentStatuteLaneTests
         Assert.Equal((3, 2, 1), (svc.AgentLaneDivisor, svc.AgentLaneMin, svc.AgentLanePassagesPerProvision));
     }
 }
+
+/// R1.1 PE-13: the research agent prefers the service its question concerns. Derivation of that service from the cue's
+/// instruments, and the stable "other service last" order of statute-lane provisions (plain ranking uses the search
+/// page's ServicePreference, covered by C14SearchTests). Measured on the RC-3 corpus with bench/RetrievalEval.
+public class AgentServicePreferenceTests
+{
+    [Fact] public void TheCueGivesAServiceOnlyWhenItsInstrumentsShareOne()
+    {
+        Assert.Equal("army", SearchService.SingleService(new string?[] { "army", "army" }));
+        Assert.Null(SearchService.SingleService(new string?[] { "army", "navy" }));
+        Assert.Null(SearchService.SingleService(new string?[] { null }));       // a general instrument (AFT Act)
+        Assert.Null(SearchService.SingleService(Array.Empty<string?>()));       // no cue
+    }
+
+    [Fact] public void OtherServicesGoLastAndNothingIsDropped()
+    {
+        var items = new List<(string Id, string? Svc)> { ("af39", "airforce"), ("aa39", "army"), ("aft14", null), ("na49", "navy"), ("ar22", "army") };
+        var o = SearchService.OtherServiceLast(items, x => x.Svc, "army").Select(x => x.Id).ToList();
+        Assert.Equal(new[] { "aa39", "aft14", "ar22", "af39", "na49" }, o);
+        Assert.Same(items, SearchService.OtherServiceLast(items, x => x.Svc, null));   // no service: unchanged
+    }
+}
+
+/// R1.1 item 1.1 (PE-15): a question about an earlier time or an omission keeps omitted provisions in the statute lane.
+public class HistoricalCueTests
+{
+    [Theory]
+    [InlineData("Was field punishment available under the Army Act in 1990, and is it available today?")]
+    [InlineData("A civil offence was committed by a soldier in March 2024. Is he charged under the IPC?")]
+    [InlineData("Is section 127 still in force?")]
+    [InlineData("Which sections of the Army Act were omitted?")]
+    public void HistoricalQuestionsAreCued(string q) => Assert.True(SearchService.HistoricalCue(q));
+
+    [Theory]
+    [InlineData("What is the punishment for desertion under the Army Act 1950?")]
+    [InlineData("Who can convene a General Court Martial under the Army Rules 1954?")]
+    [InlineData("What did Act 37 of 1992 change?")]
+    [InlineData("What is the 1954 Rules procedure for a summary of evidence?")]
+    [InlineData("A sepoy overstayed leave by 45 days. What are my options?")]
+    public void InstrumentYearsAndPresentTenseAreNot(string q) => Assert.False(SearchService.HistoricalCue(q));
+
+    [Fact] public void OmittedProvisionsAreTakenOnlyWhenAsked()
+    {
+        static ProvisionHit Hit(string n, bool omitted, int p) =>
+            new(new ProvisionUnit("act-x#s" + n, 0, "act-x", "X Act", "section", n, "heading " + n, omitted, 1, p, new[] { p }, false), "ranked", 1, []);
+        var hits = new[] { Hit("75", true, 1), Hit("76", true, 2), Hit("80", false, 3) };
+        Assert.Equal(new[] { 3 }, SearchService.LanePassages(hits, 3, 1, _ => true, new()));
+        Assert.Equal(new[] { 1, 2, 3 }, SearchService.LanePassages(hits, 3, 1, _ => true, new(), includeOmitted: true));
+    }
+}
+
+/// Codex review on #124: the agent's service comes from service and rank words, not from procedure cues.
+public class AgentServiceWordTests
+{
+    [Fact] public void AProcedureCueDoesNotSetTheService()
+    {
+        Assert.Equal(new[] { "Air Force Act 1950" }, SearchService.ServiceWordCues("What is the summary of evidence procedure for an airman?").Distinct());
+        Assert.Empty(SearchService.ServiceWordCues("What rights does an officer have at a court of inquiry?"));
+        Assert.Equal(new[] { "Army Act 1950" }, SearchService.ServiceWordCues("A sepoy overstayed leave by 45 days.").Distinct());
+        // words of two services: two instruments, so SingleService gives no preference
+        Assert.Equal(2, SearchService.ServiceWordCues("Can a sailor be tried with a sepoy?").Distinct().Count());
+    }
+}
+
+/// Codex review on #124: every explicitly named instrument counts toward the agent's service; a cross-service comparison
+/// sets no preference. A stand-in resolver maps instrument phrases to services as the RC-3 catalogue does.
+public class AgentServiceOfTests
+{
+    static IReadOnlyCollection<string?>? Fake(IReadOnlyList<string> phrase) => string.Join(' ', phrase).ToLowerInvariant() switch
+    {
+        "army act" or "army act 1950" or "the army act" => new[] { "army" },
+        "army rules" or "army rules 1954" or "the army rules" => new[] { "army" },
+        "air force act" or "air force act 1950" or "the air force act" => new[] { "airforce" },
+        "navy act" or "navy act 1957" or "the navy act" => new[] { "navy" },
+        "armed forces tribunal act" or "armed forces tribunal act 2007" => new string?[] { null },
+        _ => null,
+    };
+
+    [Theory]
+    [InlineData("How do the Army Act and Air Force Act differ on desertion?", null)]
+    [InlineData("Compare the Navy Act 1957 with the Army Act 1950 on summary trials", null)]
+    [InlineData("Is the Air Force Act wording the same as the Army Act for absence without leave?", null)]
+    [InlineData("What does the Army Act say about desertion, and do the Army Rules add anything?", "army")]
+    [InlineData("Under the Air Force Act, can an airman be tried twice?", "airforce")]
+    [InlineData("Under the Army Act, what happens when an airman is attached to an Army unit?", "army")]   // a named instrument wins over rank words
+    [InlineData("Does the Armed Forces Tribunal Act allow a sailor to appeal?", null)]                      // a general instrument sets none
+    [InlineData("What is the summary of evidence procedure for an airman?", "airforce")]
+    [InlineData("Can a sailor be tried with a sepoy?", null)]
+    [InlineData("A sepoy overstayed leave by 45 days.", "army")]
+    [InlineData("What rights does an officer have at a court of inquiry?", null)]
+    public void ServiceOfQuestion(string q, string? expected) => Assert.Equal(expected, SearchService.AgentServiceOf(q, Fake));
+}
