@@ -298,6 +298,10 @@ public sealed partial class SearchService
         .Where(u => u.DocId is MimlArmyAct or MimlArmyRules && !u.Omitted && !_docHidden(u.DocId) && CurrentLaw.AsksAboutOmitted(u.Heading, question))
         .OrderByDescending(u => u.Heading.Length).FirstOrDefault();
 
+    /// Numbers of the provisions whose passages overlap a span of a page ("106"); empty when not known.
+    public IReadOnlyCollection<string> ProvisionsAt(string docId, int page, int start, int end) =>
+        (Provisions ?? AgentProvisions)?.Units.Where(u => u.DocId == docId && u.Passages.Any(p => _ix.Passages[p] is var x && x.Page == page && x.CharStart < end && start < x.CharEnd)).Select(u => u.Number).ToList() ?? [];
+
     Statutes.OmittedSubjects? _omitted;
     /// Omitted Army provisions a text mentions, from the held Act and Rules (built once; what the caller may see is checked each time).
     public IEnumerable<Statutes.OmittedMention> OmittedIn(string text, bool citations = true) =>

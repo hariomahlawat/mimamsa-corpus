@@ -28,6 +28,8 @@ public sealed partial class StatuteRelations
     public required IReadOnlyDictionary<string, List<StatuteNotice>> Notices { get; init; }
     public required IReadOnlyList<CommanderTask> CommanderTasks { get; init; }
     public required IReadOnlyDictionary<string, string> TableStatus { get; init; }
+    /// Family -> the date its held commencement notification appoints, and the section numbers it excepts.
+    public IReadOnlyDictionary<string, (DateOnly Date, IReadOnlyList<string> Excepted)> Commencements { get; init; } = new Dictionary<string, (DateOnly, IReadOnlyList<string>)>();
 
     public Instrument? InstrumentOf(string docId) =>
         FamilyOfDoc.TryGetValue(docId, out var f) ? Instruments.FirstOrDefault(i => i.Key == f) : null;
@@ -55,6 +57,10 @@ public sealed partial class StatuteRelations
             on is null ? null : $"{on.Groups["d"].Value} {on.Groups["m"].Value} {on.Groups["y"].Value}",
             m.Groups["ex"].Success ? Squash(m.Groups["ex"].Value.TrimStart(',', ' ')) : null, Squash(m.Value));
     }
+
+    [GeneratedRegex(@"\bsection\s+(?<n>\d{1,3}[A-Z]?)")] private static partial Regex SectionNo();
+    public static IReadOnlyList<string> ExceptedSections(string? except) =>
+        except is null ? [] : SectionNo().Matches(except).Select(m => m.Groups["n"].Value).Distinct().ToList();
 
     static readonly Dictionary<string, string> OldNames = new()
     {
@@ -91,6 +97,11 @@ public sealed partial class StatuteRelations
 
         var appointed = g.Documents.Values.Where(d => d.DocType == "notification" && d.OriginalVerified && d.PageCount <= 12).OrderBy(d => d.DocId, StringComparer.Ordinal)
             .SelectMany(d => d.Pages.Values.OrderBy(p => p.Page).Select(p => (d.DocId, p.Page, A: Appointment(p.Text)))).Where(x => x.A is not null).ToList();
+
+        var commencements = new Dictionary<string, (DateOnly, IReadOnlyList<string>)>(StringComparer.Ordinal);
+        foreach (var x in appointed)
+            if (DateOnly.TryParseExact(x.A!.Value.Date, "d MMMM yyyy", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var on))
+                commencements.TryAdd("no:" + x.A.Value.Act, (on, ExceptedSections(x.A.Value.Except)));
 
         foreach (var t in Correspondence.KnownTables)
         {
@@ -158,7 +169,7 @@ public sealed partial class StatuteRelations
 
         return new StatuteRelations
         {
-            Instruments = instruments, FamilyOfDoc = familyOfDoc, Edges = edges, Notices = notices, TableStatus = tableStatus,
+            Instruments = instruments, FamilyOfDoc = familyOfDoc, Edges = edges, Notices = notices, Commencements = commencements, TableStatus = tableStatus,
             CommanderTasks = BuildTasks(instruments, g),
         };
     }

@@ -187,7 +187,7 @@ public static partial class Api
                     text = e.Text, role = e.Role.ToString().ToLowerInvariant(), kind = e.Kind.ToString().ToLowerInvariant(), doc_type = e.DocType, issue_date = e.IssueDate,
                     link = $"/d/{Uri.EscapeDataString(e.DocId)}?p={e.Page}&copy={e.CopySha256[..12]}",
                     text_quality_flagged = flags.TryGetValue(e.Ref, out var f) && f.q, starts_mid_sentence = f.sm, ends_mid_sentence = f.em,
-                    law_status = LawStatusJson(s, e.DocId, e.Text),
+                    law_status = LawStatusJson(s, e.DocId, e.Text, e.Page, e.Start, e.End),
                 }),
                 pack = ans.PackReference is null ? null : new { reference = ans.PackReference, sha256 = ans.PackSha256, policy = verifier.PolicyVersion },
                 counts = new { candidates = ans.CandidatesConsidered, proposed = ans.QuotationsProposed, rejected = ans.QuotationsRejected },
@@ -205,9 +205,9 @@ public static partial class Api
 
     /// R1.1: repealed-code and original-wording labels beside a passage. The repealing text is linked only while the caller
     /// may see that document; the label itself stays, so a repealed code never looks current because a document was withdrawn.
-    static object? LawStatusJson(AppServices s, string docId, string text)
+    static object? LawStatusJson(AppServices s, string docId, string text, int page, int start, int end)
     {
-        if (Mimamsa.Core.Statutes.LawStatus.ForPassage(docId, text, s.Generation.Relations, s.Generation.Documents, s.Generation.LaterDecisions, t => s.Search.OmittedIn(t)) is not { } l) return null;
+        if (Mimamsa.Core.Statutes.LawStatus.ForPassage(docId, text, s.Generation.Relations, s.Generation.Documents, s.Generation.LaterDecisions, t => s.Search.OmittedIn(t), s.Search.ProvisionsAt(docId, page, start, end)) is not { } l) return null;
         object? Ev(Mimamsa.Core.Statutes.RelationEvidence? e) => e is null || s.VisibleDocument(e.DocId) is null ? null : new { doc_id = e.DocId, page = e.Page };
         return new { code = l.Code, label = l.Label, text = l.Text, repeal = Ev(l.Repeal), savings = Ev(l.Savings) };
     }

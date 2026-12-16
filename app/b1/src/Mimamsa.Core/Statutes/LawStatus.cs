@@ -7,7 +7,7 @@ using Mimamsa.Core.Generation;
 
 namespace Mimamsa.Core.Statutes;
 
-/// code: repealed | original_text | commencement | status_unsettled | later_decision | names_replaced_code | mentions_omitted
+/// code: repealed | original_text | commencement | commencement_excepted | status_unsettled | later_decision | names_replaced_code | mentions_omitted
 public sealed record LawStatusLabel(string Code, string Label, string Text, RelationEvidence? Repeal, RelationEvidence? Savings);
 
 public static class LawStatus
@@ -34,8 +34,10 @@ public static class LawStatus
 
     /// The label for one shown passage: the document's own label, or else what held text says about the decision or about the
     /// law the passage names. `omitted`: the omitted provisions an Army text mentions (OmittedSubjects).
+    /// `provisions`: the numbers of the provisions the passage belongs to, when known.
     public static LawStatusLabel? ForPassage(string docId, string text, StatuteRelations rel, IReadOnlyDictionary<string, DocumentRecord> docs,
-                                             IReadOnlyDictionary<string, LaterDecision> later, Func<string, IEnumerable<OmittedMention>> omitted)
+                                             IReadOnlyDictionary<string, LaterDecision> later, Func<string, IEnumerable<OmittedMention>> omitted,
+                                             IReadOnlyCollection<string>? provisions = null)
     {
         // the notification is read for the code itself and for the code it replaced; the source of the date is always stated
         StatuteNotice? Commencement(string family) => rel.Notices.TryGetValue(family, out var l0) ? l0.FirstOrDefault(n => n.Kind == "commencement_notification") : null;
@@ -43,7 +45,15 @@ public static class LawStatus
             return own is { Code: "repealed", Repeal: { } by } && rel.FamilyOfDoc.TryGetValue(by.DocId, out var nf) && Commencement(nf) is { } cn
                 ? own with { Text = own.Text + " " + cn.Text + " " + DateSource } : own;
         if (rel.FamilyOfDoc.TryGetValue(docId, out var fam) && Commencement(fam) is { } own2)
+        {
+            // a passage of, or citing, a section the notification excepts is never labelled as in force from its date
+            var ex = rel.Commencements.TryGetValue(fam, out var c0) ? c0.Excepted.FirstOrDefault(n => provisions?.Contains(n) == true
+                || Regex.IsMatch(text, @"(?<![\d.])" + n + @"(?:\.\s|\s*\(\d)")) : null;
+            if (ex is not null)
+                return new LawStatusLabel("commencement_excepted", "Not covered by the commencement date", $"This passage is from or refers to section {ex}, which the commencement notification excepts in part. " + own2.Text +
+                    " " + DateSource + " This library's reading of that notification does not show when the excepted part comes into force: check for a later notification.", own2.Evidence, null);
             return new LawStatusLabel("commencement", "Commencement", own2.Text + " " + DateSource + " Which code governs a matter depends on its dates and the savings provisions.", own2.Evidence, null);
+        }
         if (docs.TryGetValue(docId, out var rec) && rec.DocType is not ("judgment" or "order") && rec.CorpusStatus == "unknown" && rec.CorpusStatusNote is { Length: > 0 } note)
             return new LawStatusLabel("status_unsettled", "Status not settled", note, null, null);
         if (later.TryGetValue(docId, out var l))

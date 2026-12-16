@@ -536,6 +536,32 @@ public class PassageNamingTests
         Assert.Null(Mimamsa.Core.Statutes.StatuteRelations.Appointment("S.R.O. 19(E).—In exercise of the powers conferred by section 12 of the Air Force Act, 1950 (45 of 1950), the Central Government hereby notifies"));
     }
 
+    // the operative text of the three held notifications, S.O. 850(E), 848(E) and 849(E), copied from the served text
+    static readonly string[] Notifications =
+    {
+        "New Delhi, the 23rd February, 2024\n\nS.O. 850(E).—In exercise of the powers conferred by sub-section (2) of section 1 of the Bharatiya\nNyaya Sanhita, 2023 (45 of 2023), the Central Government hereby appoints the 1st day of July, 2024 as the\ndate on which the provisions of the said Sanhita, except the provision of sub-section (2) of section 106,\nshall come into force.",
+        "New Delhi, the 23rd February, 2024\n\nS.O. 848(E).—In exercise of the powers conferred by sub-section (3) of section 1 of the Bharatiya\nNagarik Suraksha Sanhita, 2023 (46 of 2023), the Central Government hereby appoints the 1st day of July,\n2024 as the date on which the provisions of the said Sanhita, except the provisions of the entry relating to\nsection 106(2) of the Bharatiya Nyaya Sanhita, 2023, in the First Schedule, shall come into force.",
+        "New Delhi, the 23rd February, 2024\n\nS.O. 849(E).— In exercise of the powers conferred by sub-section (3) of section 1 of the Bharatiya\nSakshya Adhiniyam, 2023 (47 of 2023), the Central Government hereby appoints the 1st day of July, 2024\nas the date on which the provisions of the said Adhiniyam, shall come into force.",
+    };
+
+    [Fact] public void TheFixedOrderingDateIsTheOneEveryNotificationAppoints()
+    {
+        var a = Notifications.Select(t => Mimamsa.Core.Statutes.StatuteRelations.Appointment(t)!.Value).ToList();
+        Assert.Equal(new[] { "45 of 2023", "46 of 2023", "47 of 2023" }, a.Select(x => x.Act));
+        Assert.All(a, x => Assert.Equal(CurrentLaw.Commencement, DateOnly.ParseExact(x.Date, "d MMMM yyyy", System.Globalization.CultureInfo.InvariantCulture)));
+        Assert.Equal("106|106|", string.Join("|", a.Select(x => string.Join(",", Mimamsa.Core.Statutes.StatuteRelations.ExceptedSections(x.Except)))));
+        Assert.True(CurrentLaw.AfterCommencement("in July 2024"));        // the month rule uses the same date
+        Assert.False(CurrentLaw.AfterCommencement("in June 2024"));
+    }
+
+    [Theory]
+    [InlineData("Theft in March 2023: does the Indian Penal Code apply?")]
+    [InlineData("Conduct in May 2024, trial in August 2025: does the IPC apply?")]        // one earlier date is enough
+    [InlineData("A trial pending in 2023 under the CrPC continues today. Which code?")]
+    [InlineData("Does the Evidence Act apply to a court-martial?")]                          // no date
+    [InlineData("Conduct in 2024 under the IPC")]                                             // month not given
+    public void EarlierOrUndatedQuestionsAreNotReordered(string q) => Assert.Empty(CurrentLaw.Successors(q, q));
+
     [Fact] public void PageListsAreShortened() => Assert.Equal("1, 20–22, 62", Mimamsa.Core.Statutes.Editions.Ranges(new[] { 1, 20, 21, 22, 62 }));
 
     [Fact] public void NothingIsSaidWhenTheOmittingTextIsHidden() => Assert.Empty(Omitted.In("field punishment", _ => false));

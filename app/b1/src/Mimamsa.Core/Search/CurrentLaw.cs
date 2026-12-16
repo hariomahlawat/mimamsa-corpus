@@ -23,6 +23,11 @@ public static partial class CurrentLaw
     [GeneratedRegex(@"(?<!\b(?:act|rules|regulations|code|sanhita|adhiniyam|of|no\.?),?\s+)\b(20\d\d)\b", RegexOptions.IgnoreCase)] private static partial Regex Year();
     [GeneratedRegex(@"\b(?:sections?|sec\.?|ss?\.)\s*\d+[A-Z]?(?:\s*\(\w+\))*\s*(?:of\s+the\s*)?", RegexOptions.IgnoreCase)] private static partial Regex OldSection();
 
+    /// A cached copy of the date the three held commencement notifications appoint (S.O. 848, 849 and 850(E)); tests and the
+    /// corpus run fail when it differs from their text. It only decides whether a successor code is ALSO put forward: it never
+    /// decides which code governs, and a question with an earlier date, or none, is left in its ordinary order.
+    public static readonly DateOnly Commencement = new(2024, 7, 1);
+
     /// True when the question places the matter on or after 1 July 2024: a present-tense cue, a month from July 2024, or
     /// a year from 2025. Any earlier date, or 2024 without a month, is not enough.
     public static bool AfterCommencement(string question)

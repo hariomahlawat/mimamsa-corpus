@@ -130,6 +130,8 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
         var manual = Environment.GetEnvironmentVariable("MIMAMSA_M1_MANUAL_STORE") is { Length: > 0 } mstore ? Mimamsa.Core.Manual.ManualReader.Load(mstore, Environment.GetEnvironmentVariable("MIMAMSA_M1_MANUAL_MANIFEST")) : null;
         log.WriteLine("omitted: " + string.Join("; ", search.OmittedItems.Select(x => $"{x.How} {x.Subject} ({x.Number})")));
         log.WriteLine($"later decisions: " + string.Join("; ", g.LaterDecisions.Select(x => $"{x.Key} <- {x.Value.LaterDocId} p{x.Value.Page} '{x.Value.Printed}'")));
+        // the fixed date used for ordering must be the one each held notification appoints
+        foreach (var (f, c) in g.Relations.Commencements.Where(x => x.Key is "no:45 of 2023" or "no:46 of 2023" or "no:47 of 2023")) { log.WriteLine($"commencement {f}: {c.Date:yyyy-MM-dd}, excepts {string.Join(",", c.Excepted)}"); Assert.Equal(CurrentLaw.Commencement, c.Date); }
         foreach (var reserve in reserves)
         {
         var agent = new ResearchAgent(Retrieve, Doc, new ClaimVerifier(src, registry), model,
@@ -155,7 +157,7 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
             results.Add(new { q, ms, not_held = notHeld, editions = Mimamsa.Core.Statutes.Editions.For(q, a.Evidence.Select(e => e.DocId), g.Documents.Values.Where(d => elig.Visible(d.DocId) is not null)), editions_note = Mimamsa.Core.Statutes.EditionSet.Text,
                               unread_pages = Mimamsa.Core.Statutes.Editions.Unread(a.Evidence.Select(e => e.DocId).Distinct().Select(elig.Visible).OfType<DocumentRecord>()), named_elsewhere = search.NamesOutsideStatutes(q), manual_compare = Mimamsa.Web.Api.ManualCompare(search, elig.Visible, manual, q), a.Queries, a.PlannedBy, a.SelectedBy, a.Abstained, a.SynthesisState, a.Synthesis, a.SynthesisDropped,
                               evidence = a.Evidence.Select(e => new { e.Ref, e.Kind, e.DocId, e.Title, e.Page, e.Role, e.DocType, e.IssueDate, e.Text,
-                                  law_status = Mimamsa.Core.Statutes.LawStatus.ForPassage(e.DocId, e.Text, g.Relations, g.Documents, g.LaterDecisions, t => search.OmittedIn(t)) }),
+                                  law_status = Mimamsa.Core.Statutes.LawStatus.ForPassage(e.DocId, e.Text, g.Relations, g.Documents, g.LaterDecisions, t => search.OmittedIn(t), search.ProvisionsAt(e.DocId, e.Page, e.Start, e.End)) }),
                               a.CandidatesConsidered, a.QuotationsRejected, retrieved = retrieved.ToList(), a.Disclosures, a.TimingsMs });
             i++;
         }
