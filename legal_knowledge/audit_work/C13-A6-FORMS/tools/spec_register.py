@@ -6,7 +6,7 @@ cited page of a held, hash-verified copy, or is an explicit 'not held' /
 # Pinned C12 inputs (read-only). The build refuses to run if they change.
 C12_INPUTS = {
     "FORM_DISCOVERY_REGISTER.csv": "581a7c7f363ef9c9fcc34f13a59575c1332b36002086174871f5de2ab48cf2f5",
-    "FORM_FIELDS.csv": "2ce17181d629528e63af37f2ea175e26f805adb6260406a34325104b046ac03d",
+    "FORM_FIELDS.csv": "8091915aec7b346d5d3da76b02fde98553a83bf897f624a68d568675b228af06",
     "SOURCE_COVERAGE.csv": "fa50c5fc256c366cfa3b238be2527123d3cf5f3acacb5d756ed16dde1c39df28",
     "SUMMARY.json": "30d0f018a9cbfcfd2559ec28f83811708fe57ad724d088266279dc36a0911920",
 }

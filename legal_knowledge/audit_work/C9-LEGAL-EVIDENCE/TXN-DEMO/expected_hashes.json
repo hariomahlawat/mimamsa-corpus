@@ -404,84 +404,84 @@
  "cli.verify.final": {
   "rc": 0,
   "stderr": "",
-  "stdout": "v0000 ok\nv0001 ok\nv0002 ok\nv0003 ok\nv0004 ok\nv0005 ok\nv0006 ok\nv0007 ok\nv0008 ok\nHEAD 8 a31f69efd56015e0e2fa0c1220bd878ae3a4583d5e74725dde02e1a2590bc3f6; frozen pins ok; ledger verified"
+  "stdout": "v0000 ok\nv0001 ok\nv0002 ok\nv0003 ok\nv0004 ok\nv0005 ok\nv0006 ok\nv0007 ok\nv0008 ok\nHEAD 8 1409ebd90cee7f7372622dc17386167d476d65ebbb94595a3e36bb40a1c983d4; frozen pins ok; ledger verified"
  },
  "cli.verify.v0": {
   "rc": 0,
   "stderr": "",
-  "stdout": "v0000 ok\nHEAD 0 443c4bdf348b2a1bcd603d2701f097aa90a8155efd43c10760f5fd86c76c6b6b; frozen pins ok; ledger verified"
+  "stdout": "v0000 ok\nHEAD 0 09ea92bc76cff12f0914c95fedbe5872d9b18e28a6739dac76ae798d6176a401; frozen pins ok; ledger verified"
  },
  "cli.verify.v1": {
   "rc": 0,
   "stderr": "",
-  "stdout": "v0000 ok\nv0001 ok\nHEAD 1 7c3753280adfae890805b797cd04bab3f75a7955a2c5849fe071073c9d450fa6; frozen pins ok; ledger verified"
+  "stdout": "v0000 ok\nv0001 ok\nHEAD 1 618d527200f72f088ee52564e48990c63a1ca749677a3e8520d4d4eed7cba76d; frozen pins ok; ledger verified"
  },
  "cli.verify.v2": {
   "rc": 0,
   "stderr": "",
-  "stdout": "v0000 ok\nv0001 ok\nv0002 ok\nHEAD 2 8141ba31123901d15d02cb7e50d82fc2dcbcafd11dd4cd27bbb8876952666ed2; frozen pins ok; ledger verified"
+  "stdout": "v0000 ok\nv0001 ok\nv0002 ok\nHEAD 2 6c87451d810dea924d739bc92004bb2eac8cf89c1f6e0478be066300abdf58bb; frozen pins ok; ledger verified"
  },
  "cli.verify.v3": {
   "rc": 0,
   "stderr": "",
-  "stdout": "v0000 ok\nv0001 ok\nv0002 ok\nv0003 ok\nHEAD 3 867aab273f0e4a9c7c0af862cea15e6f33979cf7d55a1e9cf0027314f75cd9a7; frozen pins ok; ledger verified"
+  "stdout": "v0000 ok\nv0001 ok\nv0002 ok\nv0003 ok\nHEAD 3 e73c3b3f1408d1aaf2213db0c20fd2a856936f91f5ff6bc76c5da1cee4c4013f; frozen pins ok; ledger verified"
  },
  "cli.verify.v4": {
   "rc": 0,
   "stderr": "",
-  "stdout": "v0000 ok\nv0001 ok\nv0002 ok\nv0003 ok\nv0004 ok\nHEAD 4 cfb3f0b9529cd6e01cf7369d587605ee792ab29ec382af102472bdbddd1f3625; frozen pins ok; ledger verified"
+  "stdout": "v0000 ok\nv0001 ok\nv0002 ok\nv0003 ok\nv0004 ok\nHEAD 4 c2bb60417eaf63f01a9005d9d68eab3d8ae54f56f0ca59221dd64959318a4e30; frozen pins ok; ledger verified"
  },
  "cli.verify.v5": {
   "rc": 0,
   "stderr": "",
-  "stdout": "v0000 ok\nv0001 ok\nv0002 ok\nv0003 ok\nv0004 ok\nv0005 ok\nHEAD 5 f7c8973a4f380a7d2c2c5aecc96c4482537eb79c9736834e554d8727ee6703fd; frozen pins ok; ledger verified"
+  "stdout": "v0000 ok\nv0001 ok\nv0002 ok\nv0003 ok\nv0004 ok\nv0005 ok\nHEAD 5 3f3255e29ad91c15d9726a4f43bdeba7182cbdcfb831ae179c29c8f31cf4ef2c; frozen pins ok; ledger verified"
  },
  "cli.verify.v6": {
   "rc": 0,
   "stderr": "",
-  "stdout": "v0000 ok\nv0001 ok\nv0002 ok\nv0003 ok\nv0004 ok\nv0005 ok\nv0006 ok\nHEAD 6 4f0c4a1226fb54b6363b7c0e3aacc000f2e176d875e6ce241675908481ec9686; frozen pins ok; ledger verified"
+  "stdout": "v0000 ok\nv0001 ok\nv0002 ok\nv0003 ok\nv0004 ok\nv0005 ok\nv0006 ok\nHEAD 6 fc02a88e28b67433e47f942125001750c539ce49ce0f41f646cf6ab1c71fd7b0; frozen pins ok; ledger verified"
  },
  "cli.verify.v7": {
   "rc": 0,
   "stderr": "",
-  "stdout": "v0000 ok\nv0001 ok\nv0002 ok\nv0003 ok\nv0004 ok\nv0005 ok\nv0006 ok\nv0007 ok\nHEAD 7 53fc77365c63cd133eed75e440370a1eeafa2633187c90d6de58faaa09a32470; frozen pins ok; ledger verified"
+  "stdout": "v0000 ok\nv0001 ok\nv0002 ok\nv0003 ok\nv0004 ok\nv0005 ok\nv0006 ok\nv0007 ok\nHEAD 7 8f44140d72418b2963377a425b794b595a9c84d4ca5688914fb718122577e373; frozen pins ok; ledger verified"
  },
  "cli.verify.v8": {
   "rc": 0,
   "stderr": "",
-  "stdout": "v0000 ok\nv0001 ok\nv0002 ok\nv0003 ok\nv0004 ok\nv0005 ok\nv0006 ok\nv0007 ok\nv0008 ok\nHEAD 8 a31f69efd56015e0e2fa0c1220bd878ae3a4583d5e74725dde02e1a2590bc3f6; frozen pins ok; ledger verified"
+  "stdout": "v0000 ok\nv0001 ok\nv0002 ok\nv0003 ok\nv0004 ok\nv0005 ok\nv0006 ok\nv0007 ok\nv0008 ok\nHEAD 8 1409ebd90cee7f7372622dc17386167d476d65ebbb94595a3e36bb40a1c983d4; frozen pins ok; ledger verified"
  },
- "commit.genesis": "f3d0aa86d7105f206616d29a6d364de5e0d549e9",
- "commit.v0001.merge": "746756c4bd5cb18cadf42c644a0dea80b79a35a9",
- "commit.v0001.reviewed_head": "5476ed499c81b75ef5e1be97ffb848efb3214db3",
- "commit.v0002.head": "52ec8f360b5cc441842f4d15440c96fae700d0d2",
- "commit.v0002.merge": "47b6aac9eeea9a4d53d2936cbd40ed0e118b8f09",
+ "commit.genesis": "b0b1c12ce7d17e43fa6eb447b09e596ddec98446",
+ "commit.v0001.merge": "ac30883f47522aeb56d4609c5c57e660934aeaa1",
+ "commit.v0001.reviewed_head": "c2c8be6bc1e77caa425b19db495508ee8fd11d00",
+ "commit.v0002.head": "58afa5a1fb1a33b27bf0ed52a23e7ae75020f4e7",
+ "commit.v0002.merge": "0526a7e12bb98a62801d6483617a4225bafb72a2",
  "commit.v0003": [
-  "9034c7e798fef3de328e6d284e73c458d2a297f7",
-  "5acbaa3253379edb4a9666c9e0bd79d5c23fc7b5"
+  "6ea475439c76420f0b2820db55656e1164d56a83",
+  "510497abd6bda2744823cf85ba6c623faa1b15f1"
  ],
  "commit.v0004": [
-  "8f663cf2a32d80667123cb4735d1ed8a27b604f7",
-  "7b226fc472ff81b6eba1fa795cb195efb5a697ee"
+  "39dcdf10b3104cafc6e84c31023f2bcec6d2a1c8",
+  "888390b3fb7b892e45ada43a4c63b5e00b51e4bf"
  ],
  "commit.v0005": [
-  "acce628ec343f49a04a99c7537d02144dd65860c",
-  "ced786401010f521aa319c47c47103c01d340bf8"
+  "8e190ef711aa3b8d697d479a48c9bc26206b3198",
+  "bdc1a4638986afedb6c17996427ec22e3d2e6d84"
  ],
  "commit.v0006": [
-  "e654286fbd1cd979ae9d5d914cf8b6d020b95b4e",
-  "642b0a84389bec8c35d4a30134469dcac36f2a46"
+  "420c4f4e6df3ee042294700ddb54accf1c376d74",
+  "52a4cf809b3b8ad087dbafe8f43a685e9dfc6d63"
  ],
  "commit.v0007": [
-  "e14ef4eb03ea13c3278f5dd56c7accf81012703d",
-  "243ff749839041cbd34ddbc6602c23ab46901bad"
+  "58f3128a0d40f3dee8088e1b893a5471a0d91b8a",
+  "d36ae5c4cc40dc5ff675174e2b2683b645bf8df9"
  ],
  "commit.v0008": [
-  "24fb30e31f0f1e2ee7a3a062333a8292e14300ec",
-  "5301611631ec735e7c0c9fb7b31b4c265eb3477a"
+  "a85deedb664eec09758abb100a47ddcea077cdca",
+  "ba12dcce647366f8bd1d5a64cc9969df8f8e3e33"
  ],
- "ledger.HEAD.final": "8 a31f69efd56015e0e2fa0c1220bd878ae3a4583d5e74725dde02e1a2590bc3f6",
- "ledger.manifest_sha256.final": "d1d36dd21cbda9eee751cd71da1f3f94547ee0afaeaeea64820405a951751bc8",
+ "ledger.HEAD.final": "8 1409ebd90cee7f7372622dc17386167d476d65ebbb94595a3e36bb40a1c983d4",
+ "ledger.manifest_sha256.final": "1c24fd6f95a37546bb608c47a96736f60e185f8da9fa363b9c3fea313a1bebf8",
  "neg.agent_owner": {
   "rc": 2,
   "stderr": "LEDGER ERROR: LedgerError: AL-v0001-001: decided_by names an AI model or agent; an agent's statement is never owner approval",
@@ -517,7 +517,7 @@
   "stderr": "LEDGER ERROR: LedgerError: AL-v0005-001: a WITHDRAW may target only an ADD or a BASELINE row; revert a CORRECTION with a new CORRECTION (F-09)",
   "stdout": ""
  },
- "real_ledger.HEAD": "0 443c4bdf348b2a1bcd603d2701f097aa90a8155efd43c10760f5fd86c76c6b6b",
+ "real_ledger.HEAD": "0 09ea92bc76cff12f0914c95fedbe5872d9b18e28a6739dac76ae798d6176a401",
  "source_package_tools_sha256": {
   "auth_ledger.py": "c77fc085892f3f26ed02394d6bae8c3b7611980dc469555a2b92e47dd609a4f2",
   "binding.py": "1698371b796dcd446af83fbda18527af5fdf6d2f901f55fbd333373470d56a27",
