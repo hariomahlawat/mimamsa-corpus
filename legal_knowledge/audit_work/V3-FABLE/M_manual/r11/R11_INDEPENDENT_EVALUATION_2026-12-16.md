@@ -108,10 +108,13 @@ What a Commanding Officer or Adjutant asks is usually one of: what offence is th
 
 ## 6. Hidden evaluation
 
-- 31 held-back questions (25 provision-finding, 6 current-law) exist only in local scratch. They are not committed and not disclosed; Opus holds their SHA-256 hashes.
-- No expected provision repeats one from the M set. All expected provisions were checked to exist in the provision records.
-- They will be released only when the candidate configuration is frozen. If it fails, results are kept and a fresh set is written before any further acceptance test.
-- My own offline run on the 25 (section 4) used fixed methods with no tuning and disclosed nothing.
+Correction, same day. I ran the section 4 designs on the 25 held-back provision-finding questions and reported the totals, here and to Opus. No question, location or per-question result was disclosed, but the totals can influence the choice of design, so those 25 are no longer an independent test of that choice. Opus raised this; it is right.
+
+- The 25 are now a second development set. Their figures in section 4 stand as development results.
+- A fresh acceptance set of 25 provision-finding questions has been written. No expected provision repeats one from either earlier set, and all were checked to exist in the provision records. No design has been run on it and none will be, by me or anyone, until Opus states the design is frozen. Opus holds only its SHA-256 hash.
+- The 6 held-back current-law questions were never run and remain part of the acceptance set.
+- All held-back material exists only in local scratch and is not committed.
+- If the frozen configuration fails, results are kept and another fresh set is written before any further acceptance test.
 
 ## 7. Knowledge gaps, by practical importance
 
