@@ -597,6 +597,18 @@ public class PassageNamingTests
         Assert.Equal(code, l!.Code);
     }
 
+    [Theory]
+    [InlineData("rules-army-rules-1954", "s.25", 1)]     // Rule 25 omitted, page on Act section 25: the notice shows
+    [InlineData("rules-army-rules-1954", "r.25", 0)]     // the rule's own page
+    [InlineData("act-army-1950", "r.25", 1)]             // Act section 25 omitted, page on Rule 25
+    [InlineData("act-army-1950", "s.25", 0)]
+    public void AManualPageHidesOnlyItsOwnOmittedProvision(string omittedIn, string pageId, int shown)
+    {
+        var o = new Mimamsa.Core.Statutes.OmittedSubjects(new[] { new Mimamsa.Core.Statutes.OmittedProvision(omittedIn, "25", "Delayed custody report.", 3) }, []);
+        var u = new Mimamsa.Core.Manual.ManualUnit(pageId, Mimamsa.Core.Manual.ManualUnit.Provision, "g", "t", "25", "h", "", "As to the delayed custody report, see above.", [], null);
+        Assert.Equal(shown, Mimamsa.Web.Api.ManualRemoved(u, (t, c) => o.In(t, _ => true, c)).Count);
+    }
+
     [Fact] public void PageListsAreShortened() => Assert.Equal("1, 20–22, 62", Mimamsa.Core.Statutes.Editions.Ranges(new[] { 1, 20, 21, 22, 62 }));
 
     [Fact] public void NothingIsSaidWhenTheOmittingTextIsHidden() => Assert.Empty(Omitted.In("field punishment", _ => false));

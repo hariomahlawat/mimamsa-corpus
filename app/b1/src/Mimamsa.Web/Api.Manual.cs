@@ -88,9 +88,13 @@ public static partial class Api
 
     /// Subjects the commentary or notes describe whose provision is printed as omitted in the held Act or Rules (from that
     /// text: OmittedSubjects). It reports a mention, not a legal effect. Cited provisions already show their own status.
-    static List<object> ManualRemoved(AppServices s, ManualUnit u) =>
-        s.Search.OmittedIn(u.Kind == ManualUnit.Provision ? u.Notes : u.Heading + " " + u.Text, citations: false).Where(m => u.Kind != ManualUnit.Provision || u.Id != (m.Provision.Rule ? "r." : "s.") + m.Provision.Number)
-            .Select(m => (object)new { subject = $"“{m.Subject}”", text = m.Text }).ToList();
+    static List<object> ManualRemoved(AppServices s, ManualUnit u) => ManualRemoved(u, (t, c) => s.Search.OmittedIn(t, c))
+        .Select(m => (object)new { subject = $"“{m.Subject}”", text = m.Text }).ToList();
+
+    /// The mentions shown on a Manual page: not the page's own provision, whose status heads the page. Act section 25 and
+    /// Rule 25 are different provisions.
+    public static List<OmittedMention> ManualRemoved(ManualUnit u, Func<string, bool, IEnumerable<OmittedMention>> omittedIn) =>
+        omittedIn(u.Kind == ManualUnit.Provision ? u.Notes : u.Heading + " " + u.Text, false).Where(m => u.Kind != ManualUnit.Provision || u.Id != (m.Provision.Rule ? "r." : "s.") + m.Provision.Number).ToList();
 
     /// For a question that sets the Manual against the Act or Rules: which governs, where each can be read, and the date each
     /// carries. The two texts are not compared here, and no Manual wording is returned. Null for any other question.
