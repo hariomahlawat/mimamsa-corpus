@@ -55,7 +55,15 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
         var search = new SearchService(ix, d => elig.Visible(d) is null)
         {   // as the web host: the agent's statute lane (off with MIMAMSA_M1_PROVISION_LANE=0)
             AgentProvisions = Environment.GetEnvironmentVariable("MIMAMSA_M1_PROVISION_LANE") == "0" ? null : ProvisionIndex.Build(ix, false),
+            // R1.1 MIML experiment arms (all default to the current shape)
+            AgentMiml = Environment.GetEnvironmentVariable("MIMAMSA_M1_MIML_UNITS") is { Length: > 0 } mu ? MimlNavigation.FromPrivateUnits(mu) : null,
+            AgentMimlWeight = double.TryParse(Environment.GetEnvironmentVariable("MIMAMSA_M1_MIML_WEIGHT"), System.Globalization.CultureInfo.InvariantCulture, out var mw) ? mw : 1.0,
+            AgentContentsLast = Environment.GetEnvironmentVariable("MIMAMSA_M1_CONTENTS_LAST") != "0",
+            AgentLaneFirst = Environment.GetEnvironmentVariable("MIMAMSA_M1_LANE_FIRST") == "1",
+            AgentLaneDivisor = M1Lane(0) ?? 3, AgentLaneMin = M1Lane(1) ?? 2, AgentLanePassagesPerProvision = M1Lane(2) ?? 1,
         };
+        static int? M1Lane(int i) => Environment.GetEnvironmentVariable("MIMAMSA_M1_LANE") is { Length: > 0 } l ? int.Parse(l.Split('-')[i]) : null;
+        log.WriteLine($"arm: miml={(search.AgentMiml is null ? "off" : $"rrf w={search.AgentMimlWeight}")} contentsLast={search.AgentContentsLast} laneFirst={search.AgentLaneFirst} lane={search.AgentLaneDivisor}-{search.AgentLaneMin}-{search.AgentLanePassagesPerProvision}");
         log.WriteLine($"corpus loaded in {sw.ElapsedMilliseconds} ms: {ix.Docs.Count} documents, {ix.Passages.Count} passages"); sw.Restart();
         {
             var ds = ix.Docs;
@@ -107,7 +115,10 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
                                       new AgentOptions { SynthesisEnabled = Environment.GetEnvironmentVariable("MIMAMSA_M1_SYNTHESIS") == "1" }, src);
         var results = new List<object>();
         int i = 0;
-        foreach (var q in Questions)
+        // MIMAMSA_M1_QUESTIONS: a file with one question per line, replacing the built-in list (answer-level evaluation)
+        var questions = Environment.GetEnvironmentVariable("MIMAMSA_M1_QUESTIONS") is { Length: > 0 } qf
+            ? File.ReadAllLines(qf).Where(l => l.Trim().Length > 0).ToArray() : Questions;
+        foreach (var q in questions)
         {
             sw.Restart();
             var a = agent.Ask(new RequestContext("m1-" + i, "m1-demo", "m1-session", OutputClass.ORIGINAL_SOURCE_RESEARCH), q);
@@ -119,7 +130,8 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
                 Assert.Equal(e.Text, d.Pages[e.Page].Text[e.Start..e.End]);              // verbatim at the stated offsets
             }
             if (a.Abstained) Assert.Empty(a.Evidence);
-            results.Add(new { q, ms, a.Queries, a.PlannedBy, a.SelectedBy, a.Abstained, a.SynthesisState, a.Synthesis, a.SynthesisDropped,
+            var notHeld = search.NotHeldInstruments(q);   // as the web layer's not_held (Api.Agent)
+            results.Add(new { q, ms, not_held = notHeld, a.Queries, a.PlannedBy, a.SelectedBy, a.Abstained, a.SynthesisState, a.Synthesis, a.SynthesisDropped,
                               evidence = a.Evidence.Select(e => new { e.Ref, e.Kind, e.DocId, e.Title, e.Page, e.Role, e.DocType, e.IssueDate, e.Text }),
                               a.CandidatesConsidered, a.QuotationsRejected, a.Disclosures, a.TimingsMs });
             i++;

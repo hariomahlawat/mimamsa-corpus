@@ -310,3 +310,36 @@ public class AgentServiceOfTests
     [InlineData("What rights does an officer have at a court of inquiry?", null)]
     public void ServiceOfQuestion(string q, string? expected) => Assert.Equal(expected, SearchService.AgentServiceOf(q, Fake));
 }
+
+/// R1.1 MIML configuration 3: the Manual paragraph map (locator level, committed WS-C-MML index) parses and guides.
+public class MimlNavigationTests(Xunit.Abstractions.ITestOutputHelper log)
+{
+    static string IndexPath()
+    {
+        var d = new DirectoryInfo(AppContext.BaseDirectory);
+        while (d is not null && !File.Exists(Path.Combine(d.FullName, "legal_knowledge/audit_work/WS-C-MML/mml1_para_index.csv"))) d = d.Parent;
+        return Path.Combine(d!.FullName, "legal_knowledge/audit_work/WS-C-MML/mml1_para_index.csv");
+    }
+
+    [Fact] public void ParagraphIndexParsesAndCitingParagraphsAreKept()
+    {
+        var nav = MimlNavigation.FromParagraphIndexCsv(File.ReadAllText(IndexPath()));
+        Assert.InRange(nav.Paragraphs.Count, 100, 352);                         // only paragraphs that cite a provision
+        Assert.All(nav.Paragraphs, p => Assert.DoesNotContain("wording withheld", p.Headings));
+        Assert.All(nav.Paragraphs.SelectMany(p => p.Sections), s => Assert.Matches(@"^s\.\d+[A-Z]?$", s));
+        Assert.All(nav.Paragraphs.SelectMany(p => p.Rules), r => Assert.Matches(@"^r\.\d+[A-Z]?$", r));
+        foreach (var q in new[] { "What rights does an officer have at a court of inquiry?", "A sepoy overstayed his leave by 45 days.",
+                                  "What must the CO do when hearing a charge?", "Can a jawan with red ink entries be discharged?",
+                                  "What is the time limit for trial by court martial?" })
+            foreach (var m in nav.Match(q))
+                log.WriteLine($"{q} -> {m.Paragraph.Locator} [{string.Join(",", m.Matched)}] {string.Join(";", m.Paragraph.Sections.Concat(m.Paragraph.Rules))}");
+    }
+
+    [Fact] public void FewerThanTwoSharedWordsDoNotMatch()
+    {
+        var nav = new MimlNavigation(new[] { new MimlParagraph("p1", "Court of inquiry procedure", new string[0], new[] { "r.177" }) });
+        Assert.Single(nav.Match("court of inquiry"));
+        Assert.Empty(nav.Match("inquiry"));
+        Assert.Empty(new MimlNavigation(new[] { new MimlParagraph("p2", "No citation here", new string[0], new string[0]) }).Paragraphs);
+    }
+}
