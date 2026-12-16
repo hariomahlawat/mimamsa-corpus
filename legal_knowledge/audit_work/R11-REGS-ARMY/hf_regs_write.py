@@ -140,15 +140,25 @@ def main() -> None:
         print("HF commit", c.oid); return
     rec = json.loads(RECORD.read_text(encoding="utf-8")); rev = rec["commit"]
     if a.download_root.exists() and any(a.download_root.iterdir()): sys.exit("the download folder must be fresh")
-    from huggingface_hub import snapshot_download
+    from huggingface_hub import hf_hub_download, snapshot_download
     got = Path(snapshot_download(REPO_ID, repo_type="dataset", revision=rev, local_dir=a.download_root, allow_patterns=list(m), max_workers=4))
     bad = [p for p, (h, n) in m.items() if not (got / p).is_file() or (got / p).stat().st_size != n or sha((got / p).read_bytes()) != h]
     before, after = tree(PARENT), tree(rev)
     changed = [p for p, b in before.items() if after.get(p) != b]; added = set(after) - set(before)
+    # huggingface_hub appends one storage rule per uploaded binary to the attributes file. Only that exact append is accepted.
+    attr, attr_ok = ".gitattributes", True
+    if attr in changed:
+        old, new = (Path(hf_hub_download(REPO_ID, attr, repo_type="dataset", revision=v, local_dir=a.download_root / f"_attr_{v[:8]}")).read_bytes() for v in (PARENT, rev))
+        want = {f"{p} filter=lfs diff=lfs merge=lfs -text" for p in m if p.endswith(".pdf")}
+        tail = new[len(old):].decode("utf-8").split("\n")
+        attr_ok = new.startswith(old) and {t for t in tail if t} == want and len([t for t in tail if t]) == len(want)
+    other = [p for p in changed if p != attr]
+    ok = not bad and not other and attr_ok and added == set(m) and head("main") == MAIN
     rec["verification"] = dict(at=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), revision=rev, method="fresh download at the pinned commit compared with the manifest held in git; full tree compared with the parent",
-        files=len(m), mismatched_or_missing=len(bad), originals={p: m[p][0] for p in m if p.startswith("data/raw/")}, parent_paths=len(before), parent_paths_changed_or_missing=len(changed),
+        files=len(m), mismatched_or_missing=len(bad), originals={p: m[p][0] for p in m if p.startswith("data/raw/")}, parent_paths=len(before), parent_paths_changed_or_missing=len(other),
+        attributes_file_change="two appended storage rules for the uploaded originals, nothing else" if attr in changed and attr_ok else "none" if attr not in changed else "UNEXPECTED",
         paths_added=len(added), added_equals_manifest=added == set(m), main_unchanged=head("main") == MAIN, private=True,
-        all_ok=not bad and not changed and added == set(m) and head("main") == MAIN)
+        all_ok=ok)
     RECORD.write_bytes(dump(rec)); print(json.dumps(rec["verification"], indent=1)); sys.exit(not rec["verification"]["all_ok"])
 
 
