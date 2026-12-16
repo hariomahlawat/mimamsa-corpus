@@ -145,3 +145,23 @@ New R1.1 items from this confirmation:
 | --- | --- | --- | --- | --- | --- |
 | R1-D016 | S3 | Reader | With the Evidence panel open at 1366 px, the Original/Text switch is squeezed ("Ori") and the page needs a sideways scroll at fit-width | FABLE-EVAL (RC-3) | QUEUED-R1.1 |
 | R1-D017 | S2 | AI research | Q08: AFT Act ss.30/31 (the appeal provisions) are not retrieved themselves; s.1 is shown instead | FABLE-EVAL (RC-3) | QUEUED-R1.1 |
+
+Corpus metadata item (2026-12-16; raised by Fable from the T12 review, extended by a check of all titles carrying a research reference):
+
+| ID | Sev | Area | Finding | Source | Status |
+| --- | --- | --- | --- | --- | --- |
+| R1-D018 | S2 | Corpus metadata | Six notifications still carry a research working title ending in an internal reference (C5C-nnn), with number and issue date null although the text prints both. Three titles are also misleading: they say "possible Army Rules amendment", and none is one | FABLE-EVAL; text of the held copies | OPEN: correct through the metadata correction route, next corpus revision |
+
+Printed in the held text, for the correction (values to be re-read from the original before they are recorded):
+
+| doc_id | Printed number | Printed date | What the text is |
+| --- | --- | --- | --- |
+| c13-g1-ar-post2022-246457 | S.R.O. 19(E) | 12 June 2023 | Air Force Act 1950, s.12: women eligible for enrolment as Agniveervayu. Title misleading |
+| c13-g1-ar-post2022-254308 | S.R.O. 15(E) | 17 May 2024 (title says 22 May) | Navy Act 1957, s.184: Naval Ceremonial, Conditions of Service and Miscellaneous (Amendment) Regulations, 2024. Title misleading |
+| c13-g1-ar-post2022-273809 | S.R.O. 10(E) | 24 June 2026 | Jan Vishwas (Amendment of Provisions) Act 2026, s.1(2): commencement of serial number 16. Title misleading |
+| c13-g1-bns-comm-252353 | S.O. 850(E) | 23 February 2024 (title says 24 February) | BNS 2023 commencement |
+| c13-g1-bnss-comm-252354 | S.O. 848(E) | 23 February 2024 (title says 24 February) | BNSS 2023 commencement |
+| c13-g1-bsa-comm-252352 | S.O. 849(E) | 23 February 2024 (title says 24 February) | BSA 2023 commencement |
+
+The dates in the titles may be the Gazette publication dates; the notification date is the printed one above. Until the
+correction, the answer screen derives the service of a listed document from the Act its passage names (derived, not recorded).
