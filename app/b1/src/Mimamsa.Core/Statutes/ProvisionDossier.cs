@@ -121,6 +121,11 @@ public static partial class ProvisionDossier
         return sp is null ? [] : Paragraphs(seg.ProvisionText(sp));
     }
 
+    /// A copy whose section headings are printed in the margin: what that does to the text shown. Null otherwise.
+    public static string? LayoutNotice(DocumentRecord d) => Split.GetValue(d, ProvisionSegmenter.Segment) is { MarginHeadings: true } seg
+        ? (seg.Unread.Count == 0 ? "" : $"The number of section {string.Join(", ", seg.Unread)} could not be read, so its words stand at the end of the section before it. ") + "This copy is the Gazette print, which puts section headings in the margin. Headings and page lines may appear out of place in the text below, and a heading there may belong to another section. Check the original page."
+        : null;
+
     public static List<string> Paragraphs(string text)
     {
         var outp = new List<string>();

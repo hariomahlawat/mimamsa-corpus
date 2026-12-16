@@ -38,6 +38,31 @@ public class V3SearchTests
         Assert.All(s.Provisions, p => Assert.Equal(p.End, p.NotesStart)); // Acts carry no NOTES field
     }
 
+    // Gazette print: the section opens with its words and the heading stands in the margin, read at the foot of the page.
+    static readonly string[] GazettePages =
+    [
+        "THE EXAMPLE ACT, 2023\n1. (1) This Act may be called the Example Act, 2023.\n(2) It shall come into force on such date as may be appointed.\nShort title and\ncommencement.\n",
+        "2\nTHE GAZETTE OF INDIA EXTRAORDINARY\n2. The provisions of this Act shall apply to all persons.\n3.  (1) In this Act, words have their meaning.\n45 of 1950.\nApplication.\nDefinitions.\n",
+        "SEC. 1]\nTHE GAZETTE OF INDIA EXTRAORDINARY\n4. The Authority may make rules.\n7. Of the table is not a section here.\n5. No suit shall lie.\nTHE FIRST SCHEDULE\n6. Forms.\n",
+    ];
+
+    [Fact] public void AGazettePrintIsSplitInStrictSequenceAndItsMarginalHeadingsAreNotAssigned()
+    {
+        var d = Doc("act-gazette", "act", null, GazettePages);
+        var s = ProvisionSegmenter.Segment(d);
+        Assert.Equal(new[] { "1", "2", "3", "4", "5" }, s.Provisions.Take(5).Select(p => p.Number));
+        Assert.True(s.MarginHeadings);
+        Assert.All(s.Provisions, p => Assert.Equal("", p.Heading));
+        Assert.Equal(new[] { 1, 2, 2, 3, 3 }, s.Provisions.Take(5).Select(p => p.StartPage));
+        Assert.DoesNotContain("SCHEDULE", s.ProvisionText(s.Provisions[4]));
+        Assert.Equal(5, s.Provisions.Count);                                     // a numbered entry in the schedule is not a section
+        Assert.Contains("in the margin", Mimamsa.Core.Statutes.ProvisionDossier.LayoutNotice(d));
+        var poor = Doc("act-gazette", "act", null, GazettePages[0], GazettePages[1], GazettePages[2].Replace("4. The", "J4. The"));
+        Assert.Equal(new[] { "1", "2", "3", "5" }, ProvisionSegmenter.Segment(poor).Provisions.Select(p => p.Number));
+        Assert.Contains("The number of section 4 could not be read", Mimamsa.Core.Statutes.ProvisionDossier.LayoutNotice(poor));
+        Assert.Null(Mimamsa.Core.Statutes.ProvisionDossier.LayoutNotice(Doc("act-example", "act", null, ActText)));
+    }
+
     const string RulesText =
         "THE EXAMPLE RULES\n\n1.\nShort title.  These rules may be called the Example Rules.\n\n" +
         "2.\nHearing.  The charge shall be heard in the presence of the accused.\n\nNOTES\n\n1.\nSee the Act and a note thereto.\n\n" +

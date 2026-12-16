@@ -116,7 +116,7 @@ public sealed partial class ProvisionIndex
                 if (includeNotes) Add(seg.NotesText(sp), 1);
                 int u = pi._units.Count;
                 pi._units.Add(unit); pi._tf.Add(tf); pi._len.Add(tf.Values.Sum());
-                pi._text.Add(Regex.Replace(sp.Heading + ". " + body, @"\s+", " ").Trim());
+                pi._text.Add(Regex.Replace((sp.Heading.Length > 0 ? sp.Heading + ". " : "") + body, @"\s+", " ").Trim());
                 foreach (var t in tf.Keys) (pi._post.TryGetValue(t, out var l) ? l : pi._post[t] = new()).Add(u);
                 raw.Add((u, body, false));
                 if (sp.NotesStart < sp.End) raw.Add((u, seg.NotesText(sp), true));
