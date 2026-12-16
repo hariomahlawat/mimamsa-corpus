@@ -123,7 +123,7 @@
  "release": {
   "base_mode": "FULL",
   "base_release_id": null,
-  "release_id": "R16-mkr3a-89fe0f3d-20261216-dev",
+  "release_id": "R16-mkr3a-89fe0f3d-20261216-135091c1",
   "release_sequence": 7,
   "signing_mode": "DEVELOPMENT"
  },
