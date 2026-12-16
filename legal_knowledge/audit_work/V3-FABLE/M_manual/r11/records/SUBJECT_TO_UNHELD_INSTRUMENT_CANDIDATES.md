@@ -18,3 +18,5 @@ Status: candidate data for legal review. Purpose: let the product say "the gover
 | Leave entitlement and its regularisation | Held judgments only | Leave rules for the services | General knowledge; unverified |
 
 Use: when a question falls under a row, the answer should name the instrument as not held, show what is held with its label, and not present the held part as the whole position.
+
+Qualified 16 December 2026. Absence of the five named instruments rests on the manifest check (titles, numbers, ids). Held judgments returned by search name the adjustment-of-jurisdiction rules (6 documents), the entitlement rules of both editions, the Pension Regulations for the Army, the medical officers' guide and the Air Force Rules (23 or more each); these counts are floors. Rows on red-ink procedure, leave rules and the inter-services Act found no held support and stay unverified. For entitlement rules, two editions exist and which applies depends on dates; the row must not name one as governing.

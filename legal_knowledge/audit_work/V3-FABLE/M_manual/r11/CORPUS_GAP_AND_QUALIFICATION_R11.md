@@ -1,0 +1,131 @@
+# R1.1 corpus-gap research and qualification, 16 December 2026
+
+Author: Fable. Research leads only. Nothing was downloaded, nothing in the accepted corpus was changed, and no authority is promoted. Every citation detail below marked "reported" comes from a secondary source or a search summary and must be confirmed from the Gazette or the official copy before use.
+
+## 1. The five missing instruments
+
+| Instrument | What it is and edition | Where an authoritative copy should be | Amendments and open points | Acquisition requirement |
+| --- | --- | --- | --- | --- |
+| **Regulations for the Army** (Defence Services Regulations), revised edition 1987, two volumes | Non-statutory regulations on discipline and administration; a secondary article reports the last revision as 1987 with few amendments since | **No official public copy located.** The Ministry of Defence acts-and-rules pages refused automated reading (HTTP 403), so I could not confirm whether they list it. Copies on document-sharing sites exist and are not acceptable sources | Amendment list unknown. Access marking unknown; it may not be a public document | Owner decision: obtain through an authorised route and submit as an Admin source upload. Before publication: record any access marking, confirm the edition from the title page, and check the amendment slips. No external acquisition by the crawler without that decision |
+| **Rules on adjustment of jurisdiction** between criminal courts and courts martial, 1978 | Made under section 475 of the 1973 Procedure Code; superseded the 1952 rules of the same name | Gazette of India. Reported as S.O. 488, Gazette of 25 February 1978. Reproduced in High Court rules compilations (Punjab and Haryana; Delhi) on court sites | Reported amendment: S.O. 2581 of 11 September 1987. **Open:** whether new rules have been made under the 2023 procedure law, or the 1978 rules continue under its savings clause | Official-source fetch from the Gazette, both notifications; the High Court compilation as a cross-check only. Needs the usual approval for a download run |
+| **Entitlement rules for casualty pensionary awards**, 1982 and 2008 | Two editions; which applies depends on the date of discharge or invaliding | 2008 rules: Department of Ex-Servicemen Welfare site, circulated 18 January 2010. The department's page offers only an amendment to two chapters of the 2008 medical guide, not the full guide. **1982 rules: not on that page; its archive link is dead** | A search summary reports a Supreme Court decision of September 2026 on the relation between the two editions. It must be fetched from the Supreme Court site and read before any statement is made about which rules govern | Fetch the 2008 rules from the department site. Locate the 1982 rules in an official compendium or as an appendix to the pension regulations. Fetch the 2026 judgment from the official portal |
+| **Air Force Rules, 1969** | Rules under section 189 of the Air Force Act 1950 | Ministry of Defence site lists a rules file (page refused automated reading). Reported as S.R.O. 310, Gazette of 24 September 1969 | A commercial copy states amendments up to S.R.O. 20(E) of 28 December 2019. The amending notifications need collecting separately | Official-source fetch, plus amendment notifications from the Gazette; check India Code subordinate legislation for the Act |
+| **Inter-Services Organisations (Command, Control and Discipline) Act, 2023** and Rules, 2025 | Act and rules on discipline in joint organisations | India Code for the Act; Gazette for the commencement notification and the rules | Reported: Act in force 10 May 2024 by notification of 8 May 2024; Rules notified as S.R.O. 10(E) of 27 May 2025 (government press release) | Official-source fetch of Act, commencement notification and Rules |
+
+How much the held corpus already leans on these (title search on the release candidate, counting returned judgment passages that name the instrument):
+
+| Instrument named | Distinct held documents in the first results |
+| --- | --- |
+| Entitlement rules (1982) | 25 or more |
+| Entitlement rules (2008) | 25 or more |
+| Pension Regulations for the Army 1961 | 25 or more |
+| Guide to Medical Officers | 25 or more |
+| Air Force Rules 1969 | 23 |
+| Adjustment-of-jurisdiction rules | 6 |
+| Inter-services organisations Act | 0 |
+
+The search returns at most about 75 passages, so these are floors, not totals. They put the pension instruments ahead of everything except the Regulations for the Army in practical weight.
+
+Recommended order: Regulations for the Army (owner decision needed); entitlement rules both editions with the 2026 decision; adjustment-of-jurisdiction rules; Air Force Rules; inter-services Act and Rules.
+
+## 2. MIML and the editions it refers to
+
+Counts from the private extracted text; paragraph and provision numbers only.
+
+- **The annotated Act and Rules volume is later than the commentary.** Its notes cite the 1973 Procedure Code (17 times), the 1992 amending Act (10 provisions) and the 1993 rules amendment (12 provisions), and use "Chief of the Army Staff" throughout; "Commander-in-Chief" does not occur. The latest year mentioned is 1998. So the notes describe the Act and Rules as they stood in the 1990s, not the 1970s.
+- **Part I (the commentary) is older in substance** but shares the later vocabulary in places. It still treats field punishment (5 paragraphs) and the abstract of evidence (3) as live.
+- **Stale spots inside the later notes:** field punishment is mentioned in the notes to 2 provisions and the abstract of evidence in 2, though both were removed in 1992 and 1993.
+- **References to the Regulations for the Army:** 83 units (20 commentary paragraphs, 63 provision notes) cite 73 distinct paragraphs, concentrated between paragraphs 300 and 599. Provisions whose notes point there include ss.19, 20, 22, 23, 26, 80, 83 to 85 and rules 12, 22, 28 to 30, 177, 179.
+- **Edition check, one point only:** the notes to the court-of-inquiry rule cite paragraphs 516 and 526. A held Delhi High Court judgment of 2023 places the court-of-inquiry paragraphs of the 1987 Regulations at 518 to 526. That is consistent with the notes using the 1987 numbering, and is not proof. Once the Regulations are held, checking the 73 cited paragraphs against their headings will settle the edition.
+- **No reference at all** to Army Orders or Army Instructions by number in the extracted text, and 3 references to pension regulations.
+- **Old general law:** the Evidence Act is cited in 93 units and the Penal Code in 53. Every one of these needs the correspondence tables before it is shown beside current law.
+
+Consequence for the product: a MIML note can be attached to a provision with the label "notes as at the 1990s; check the current text above", and each Regulations reference can become a link that reads "not held" today and resolves when the Regulations are acquired.
+
+## 3. Qualification of the two candidate tables
+
+Both tables are updated in `records/`. They remain candidates: qualified against held text, not legally approved.
+
+**Officer vocabulary.** For every row the statutory term was searched across all 410 held provisions. Where more than one provision uses the term, the row now lists them all and is marked ambiguous. Examples:
+
+| Term | Provisions whose held text uses it |
+| --- | --- |
+| criminal force | ss.36, 40, 42, 47 |
+| loses | ss.54, 55, 62 |
+| false (statement, answer, evidence, accusation) | ss.44, 56, 57, 60 |
+| intoxication | ss.34, 36, 48 |
+| sleeps | ss.34, 36 |
+| escape | ss.49, 51 |
+| theft | s.52; also rules 184 to 186 and s.89 on inquiries and fines |
+| three years | ss.122, 123 |
+
+14 of 26 rows list more than one provision and must return every one listed; 12 matched a single provision.
+
+**Subjects governed by an unheld instrument.** Opus confirmed all five instruments absent from the manifest. Held judgments name the adjustment rules, the entitlement rules, the pension regulations, the medical guide and the Air Force Rules, which supports those rows. The rows on red-ink procedure, leave rules and the inter-services Act still rest on general knowledge and stay marked unverified.
+
+## 4. Method for evaluating temporal applicability
+
+**Unit of test.** One case = a question, the governing date it carries (or deliberately omits), and an expected behaviour written from the instruments. Each case is tagged with the kind of change and the date that should govern.
+
+| Kind of change | What the answer must show to pass |
+| --- | --- |
+| Commencement | The instrument, its commencement date and the notification that fixed it; nothing applied before that date |
+| Amendment or substitution | The text in force on the governing date, the amending instrument and its date; the other version labelled, not hidden |
+| Omission or repeal | The omission or repeal record first; the old text only as history |
+| Transitional provision | The transitional rule itself, quoted, and which side of it the facts fall on |
+| Savings clause | The savings clause, and that pending matters continue under the old law where it says so |
+| Renumbering between old and new codes | The correspondence shown as a correspondence from the held tables, never as identity |
+| Later judicial treatment | The later decision shown with the earlier one, and which one binds |
+
+**Governing date.** Each case states one of: date of offence, date proceedings began, date of knowledge, date of discharge, date of the order, date of enrolment. A case with no date in the question passes only if the answer shows both positions and asks for the date.
+
+**Scoring, per case, in two layers.**
+
+1. Evidence layer (testable with synthesis off): the controlling passage is present; it carries a status label; no out-of-date passage precedes it unlabelled.
+2. Answer layer (needs synthesis): the answer names the governing date and why; applies the right version; states what is not held.
+
+Each layer scores pass, fail or not testable. A case is "safe" only if no unlabelled out-of-date passage is shown at all.
+
+**Oracle.** Expected behaviour is written from the Acts, the amending Acts and the commencement notifications held in the corpus, by someone who has not seen the system's output, and is checked by a second reader. Agreement between the system and its grader is not evidence.
+
+**Set design.** At least three cases per kind of change, with paired cases that differ only in the date (for example the same theft in June 2024 and August 2024). Half the set is held back, as now.
+
+**What exists.** Twelve development cases (T set), of which the baseline fails six at the evidence layer; six held-back cases, never run.
+
+## 5. Proposal: MIML browsing, annotated provisions and procedural navigation
+
+Three views, all read-only, none changing how answers are ranked.
+
+**A. Manual browser.** The Manual opened like a book: Part I chapters in order, then the Act and Rules with their notes. Search within the Manual. Every page carries one line: what the work is, the period its notes reflect, and that the current provision governs. Every reference to a section or rule is a link to the provision view. References to the Regulations show "not held".
+
+**B. Annotated provision view.** One provision per screen, in this order:
+
+1. Status line: in force, amended or omitted, with date and amending instrument.
+2. The current text from the held Act or Rules.
+3. Amendment history.
+4. The Manual's note, collapsed by default, labelled with its period, with any stale-spot warning (for example a note that mentions field punishment).
+5. Rules made under the section, and the section a rule implements.
+6. Held judgments that cite the provision, newest first.
+7. Instruments the note points to that are not held.
+
+This is the screen an Adjutant needs when he already knows the section. It answers "what does it say now, what did the Manual say about it, and what have the courts said".
+
+**C. Procedural navigator.** A small number of paths that follow the work, each a list of steps in order, each step linking to its provision view:
+
+- Offence reported: arrest and custody, delay reports, hearing of the charge, summary of evidence, disposal.
+- Summary punishment by the commanding officer.
+- Summary court martial, from warning for trial to promulgation and review.
+- General and district court martial, from convening to confirmation.
+- Court of inquiry, including where character is affected.
+- Absence and desertion, including the inquiry after thirty days.
+- After sentence: petition, Tribunal, suspension and remission.
+
+Steps are taken from the Manual's chapter order and checked against the current Rules. A step whose rule was omitted or substituted is shown struck through with the reason, so the officer sees that practice changed. A step governed by an instrument not held says so. Paths are navigation, not checklists: they carry no "must" wording until a legal officer approves them.
+
+**What it needs.** Provision-level records (exist), the Manual's notes and references (exist privately; 455 commentary references and the notes' Regulations references extracted), status per provision (6 omitted and 39 amended already marked; 212 of 410 unmarked, all rules), and a decision on displaying Manual text inside the product under the existing disclosure controls.
+
+**What to measure.** For ten everyday tasks, whether an officer reaches the governing provision within three steps, and whether any screen shows out-of-date text without a label.
+
+## 6. Grading of Opus's experiments
+
+No new output had arrived when this was written. Retrieval quality and answer quality are kept apart: all grades so far are evidence-layer grades with synthesis off. The first answer-layer grading will use section 4's second layer.
