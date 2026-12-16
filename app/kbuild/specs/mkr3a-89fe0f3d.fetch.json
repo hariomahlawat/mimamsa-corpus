@@ -5483,20 +5483,18 @@
   ],
   "layout": "HF_CANONICAL_V1",
   "manifest_additions": {
-   "data/manifest_additions/r11_2026-12-16_manifest.csv\r": "80b9e1d261b1a29f9b3aa73a3505b022503b29015cdef0d2a0ffd229dd64eaab",
-   "data/manifest_additions/r11_2026-12-16_official_a_manifest.csv\r": "f9841b37b985754badcfd3d339d4917f0a4bb94a2e496dad388a84bad6bd3445",
-   "data/manifest_additions/r11_2026-12-16_official_a_raw_manifest.csv\r": "99bbe125911330390c1545c5c80037a852316d72df219b47b017bd716c507cec",
-   "data/manifest_additions/r11_2026-12-16_official_b_manifest.csv\r": "8d38ecb28d4a16fea204050dbe41efa115c5b0b8ff52a91919d1aa0866984ebd",
-   "data/manifest_additions/r11_2026-12-16_official_b_raw_manifest.csv\r": "eb15062b681db90509919f0265938d3c2df0c007f9ad2ec4f136627d6d0071c6",
-   "data/manifest_additions/r11_2026-12-16_raw_manifest.csv\r": "b4fa554e68289ba1a9b6da62344e6630ad1a27c1cc3f748f00e22143d24840e4",
-   "data/manifest_additions/v3a_2026-12-07_manifest.csv\r": "1f6a27993aa24c0bbe06f08a12ae3beeab29c8e4072e1aad5bf71a8ff17b21b6",
-   "data/manifest_additions/v3a_2026-12-07_raw_manifest.csv\r": "98b8c1e61660c702dd97fa31a31b84dae86b2c7c6142b46b1dc0d3f747cd7140"
+   "data/manifest_additions/r11_2026-12-16_manifest.csv": "80b9e1d261b1a29f9b3aa73a3505b022503b29015cdef0d2a0ffd229dd64eaab",
+   "data/manifest_additions/r11_2026-12-16_official_a_manifest.csv": "f9841b37b985754badcfd3d339d4917f0a4bb94a2e496dad388a84bad6bd3445",
+   "data/manifest_additions/r11_2026-12-16_official_a_raw_manifest.csv": "99bbe125911330390c1545c5c80037a852316d72df219b47b017bd716c507cec",
+   "data/manifest_additions/r11_2026-12-16_official_b_manifest.csv": "8d38ecb28d4a16fea204050dbe41efa115c5b0b8ff52a91919d1aa0866984ebd",
+   "data/manifest_additions/r11_2026-12-16_official_b_raw_manifest.csv": "eb15062b681db90509919f0265938d3c2df0c007f9ad2ec4f136627d6d0071c6",
+   "data/manifest_additions/r11_2026-12-16_raw_manifest.csv": "b4fa554e68289ba1a9b6da62344e6630ad1a27c1cc3f748f00e22143d24840e4",
+   "data/manifest_additions/v3a_2026-12-07_manifest.csv": "1f6a27993aa24c0bbe06f08a12ae3beeab29c8e4072e1aad5bf71a8ff17b21b6",
+   "data/manifest_additions/v3a_2026-12-07_raw_manifest.csv": "98b8c1e61660c702dd97fa31a31b84dae86b2c7c6142b46b1dc0d3f747cd7140"
   },
   "manifests": {
-   "data/manifest.csv": null,
-   "data/manifest.csv\r": "59e38ab2ba314f2297d8646a54f283e78c1394ca8c10226031ac789f153620da",
-   "data/raw_manifest.csv": null,
-   "data/raw_manifest.csv\r": "6a76e7a3b13b48b4b6963248983138aa62522389c6e70d6026ddad5a0eb3f270"
+   "data/manifest.csv": "59e38ab2ba314f2297d8646a54f283e78c1394ca8c10226031ac789f153620da",
+   "data/raw_manifest.csv": "6a76e7a3b13b48b4b6963248983138aa62522389c6e70d6026ddad5a0eb3f270"
   },
   "pin_record": {
    "branch": "stream-a-mkr2",
