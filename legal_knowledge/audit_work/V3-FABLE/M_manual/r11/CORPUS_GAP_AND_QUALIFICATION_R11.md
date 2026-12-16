@@ -185,3 +185,27 @@ Notes for qualification:
 - The 2008 rules file carries no Gazette publication details in its metadata; whether they were ever gazetted is one of the points the 2026 decision is reported to address.
 - India Code's robots file returned a server error, so no further requests were made to it.
 
+## 9. Second search for the remaining instruments, 16 December 2026
+
+Six more files fetched from official sites (one logged request each, about 17 MB). Held in local scratch; nothing added to the corpus by me.
+
+| Document | Source address | Bytes | Pages | SHA-256 | State |
+| --- | --- | --- | --- | --- | --- |
+| Rules of 2025 under the inter-services organisations Act: S.R.O. 10(E) of 27 May 2025, Gazette Extraordinary | https://egazette.gov.in/WriteReadData/2025/263405.pdf | 657241 | 4 | `599dde4ac603cbcf94d76f73a3908c16acdbf4a3fb27bb2233e8c48b0c6a5623` | Official Gazette copy; 4 pages, bilingual, text layer. **Qualifies** |
+| The same notification as hosted by the government press office | https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/may/doc2025528559401.pdf | 840178 | 4 | `01eba32817b1d38dfb4039f9b6e6b6d52e9e4d3c171d72f29f6cd3e8fe6137f4` | Same content, different file; cross-check only |
+| Rajasthan High Court General Rules (as amended to 2 September 2020); reproduces the 1978 adjustment rules at page 408 with the S.O. 488 reference | https://hcraj.nic.in/hcraj/Allfiles/GeneralRules_CivilCriminal_02092020.pdf | 6069074 | 438 | `a723ded8dabe145a313d9cc153409b037a093f25261442c97e85b57221a84529` | Official court compilation, not the Gazette |
+| Uttarakhand High Court General Rules (Criminal) 1977; reproduces the 1978 rules at page 203 | https://cdnbbsr.s3waas.gov.in/s37a68443f5c80d181c42967cd71612af1/uploads/2025/12/20251211217833908.pdf | 4503903 | 224 | `a880bcfd227ba8e141d41c8e898e2cdd4b7d4822ad47cf5ed460c031f9a21634` | Official court compilation, not the Gazette |
+| Telangana Government order of 29 August 2024 amending the criminal rules of practice after the 2023 procedure law; reproduces the 1978 rules at page 5 | https://tshc.gov.in/documents/2024_11_22T16_05_59_Amendment_to_Criminal_Rules_of_Practice_and_Circular_Orders_1990.pdf | 3407878 | 10 | `bac307bd0205db51ed1b05932cfcb163f22e3a878155ffa636eaabe7daed4682` | Official State order, not the Gazette of India |
+| Andhra Pradesh criminal rules of practice 1990 | https://aphc.gov.in/docs/crlrulescircularorders1990.pdf | 1758992 | 132 | `b05569c437e3a12d4980ea5c5a426f1c757e3f5cf80db69b75905fa3e245cfce` | Refers to the 1952 rules only; not useful |
+
+Position after this search:
+
+| Instrument | Position |
+| --- | --- |
+| Rules of 2025 under the inter-services organisations Act | **Obtained** from the Gazette. With the Act and the commencement notification this instrument is complete, except the December 2024 notification constituting the organisations (reported as S.R.O. 72), not yet located |
+| Adjustment-of-jurisdiction rules 1978 | **Text obtained in three official reproductions; the Gazette notification itself not obtained.** Rule-by-rule comparison of the Rajasthan and Uttarakhand reproductions: rules 1, 2, 3, 6, 7 and 9 agree at 0.99 to 1.00 similarity; rules 4, 5 and 8 did not align cleanly in my comparison and need reading side by side. None of the three shows the reported 1987 amendment. The Telangana order of 2024 reproduces the 1978 rules in rules of practice revised for the 2023 procedure law, which is some evidence that they are treated as continuing; it is not a ruling on the point |
+| Entitlement rules 1982 | **Not obtained.** The department's link to the 2002 medical officers' guide, which reproduces them, is dead. A Supreme Court judgment identifies them as Appendix II to the Pension Regulations for the Army 1961, Part I, issued by a Ministry letter of 22 November 1983 and corrected 21 August 1984. The held Army pension document should be checked for that appendix |
+| Air Force Rules 1969 | **Not obtained.** The Ministry page and the India Code file host could not be reached or returned no content. Custodian copy needed, or a retry from another network |
+
+Recommended source for the 1978 rules if the Gazette cannot be had: the Rajasthan High Court compilation (carries the notification number), with the Uttarakhand compilation as the cross-check, labelled "as reproduced in High Court rules; Gazette text not held; 1987 amendment not verified".
+
