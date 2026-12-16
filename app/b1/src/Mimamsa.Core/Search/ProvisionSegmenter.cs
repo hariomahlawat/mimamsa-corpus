@@ -117,19 +117,23 @@ public static partial class ProvisionSegmenter
 
     /// The sections in printed order, up to the first schedule. A number that cannot be read (poor scan) is passed over only
     /// when it stands nowhere later in the text, and is reported: its words then stand at the end of the section before it.
-    static (List<ProvisionSpan> Spans, List<string> Unread) GazetteSections(string text, Func<int, int> pageAt)
+    static (List<ProvisionSpan> Spans, List<string> Unread) GazetteSections(string text, Func<int, int> pageAt, IReadOnlyList<ProvisionSpan> ordinary)
     {
         var unread = new List<string>();
         if (!GazettePageHead().IsMatch(text)) return ([], unread);
         int stop = GazetteSchedule().Match(text) is { Success: true } sch ? sch.Index : text.Length;
         var found = GazetteSection().Matches(text).Where(m => !CompilationNote(text, m.Index + m.Length)).Select(m => (N: int.Parse(m.Groups["n"].Value), At: m.Groups["n"].Index)).Where(x => x.At < stop).ToList();
+        // a table or list entry can carry the next section's number: where the ordinary split established that section's start, it stands
+        var known = ordinary.GroupBy(p => p.Number).ToDictionary(g => g.Key, g => g.First().Start);
+        (int N, int At) Next(int n, int from) => known.TryGetValue(n.ToString(), out var k) && found.Any(x => x.N == n && x.At == k && k >= from)
+            ? (n, k) : found.FirstOrDefault(x => x.N == n && x.At >= from);
         var at = new List<(int N, int At)>();
         for (int n = 1, from = 0; ; n++)
         {
-            var next = found.FirstOrDefault(x => x.N == n && x.At >= from);
+            var next = Next(n, from);
             if (next.N == 0)
             {
-                if (at.Count == 0 || (next = found.FirstOrDefault(x => x.N == n + 1 && x.At >= from)).N == 0) break;
+                if (at.Count == 0 || (next = Next(n + 1, from)).N == 0) break;
                 unread.Add(n.ToString()); n++;
             }
             at.Add(next); from = next.At + 1;
@@ -247,7 +251,7 @@ public static partial class ProvisionSegmenter
             else spans.Add(new ProvisionSpan(c.Num + c.Sfx, heading, omitted, c.Pos, end, notes, page));
         }
         // a section inserted later (1A) shows a compilation, not the Gazette's first print, and the Gazette pass cannot read it
-        if (d.DocType == "act" && !spans.Any(x => char.IsLetter(x.Number[^1])) && GazetteSections(text, at => numbers[Math.Max(0, offsets.FindLastIndex(o => o <= at))]) is var (gz, unread) && gz.Count > spans.Count)
+        if (d.DocType == "act" && !spans.Any(x => char.IsLetter(x.Number[^1])) && GazetteSections(text, at => numbers[Math.Max(0, offsets.FindLastIndex(o => o <= at))], spans) is var (gz, unread) && gz.Count > spans.Count)
             return new SegmentedDocument(text, offsets, numbers, gz) { MarginHeadings = true, Unread = unread, Diagnostics = new(gz.Count, 1, gz.Count, 0, gz[^1].Number, null) };
         string? failure = spans.Count > 0 ? null : cands.Count == 0 ? "no_numbered_headings"
             : cands.All(c => c.Num > 3) ? "first_number_not_1_to_3" : "no_provision_accepted";

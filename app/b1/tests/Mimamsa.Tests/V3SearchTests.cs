@@ -61,6 +61,11 @@ public class V3SearchTests
         var inserted = ProvisionSegmenter.Segment(Doc("act-gazette", "act", null, "THE GAZETTE OF INDIA\n\n1. Short title.—This Act may be called the Example Act.\n\n2[1A. Inserted provision.—The words of it.\n2. The second section.\n3. The third section.\n4. The fourth section.\n5. The fifth section.\n"));
         Assert.Contains("1A", inserted.Provisions.Select(p => p.Number));
         Assert.False(inserted.MarginHeadings);
+        // a numbered entry inside a section is not the next section when that section's own start is established
+        var listed = ProvisionSegmenter.Segment(Doc("act-gazette", "act", null, "THE GAZETTE OF INDIA\n\n1. Short title.—This Act may be called the Example Act.\n\n2. Table.—The entries are:\n3. A table entry.\n\n3. Definitions.—In this Act words have their meaning.\n4. The fourth section.\n5. The fifth section.\n6. The sixth section.\n"));
+        Assert.Equal(new[] { "1", "2", "3", "4", "5", "6" }, listed.Provisions.Select(p => p.Number));
+        Assert.Contains("A table entry", listed.ProvisionText(listed.Provisions[1]));
+        Assert.StartsWith("3. Definitions", listed.ProvisionText(listed.Provisions[2]));
         // a footnote carrying a section's number, printed before that section, is not taken for it
         var noted = ProvisionSegmenter.Segment(Doc("act-gazette", "act", null, GazettePages[0] + "\n2. Subs. by Act 1 of 2000, s. 2.\n3. The words \"and others\" omitted by Act 1 of 2000.\n", GazettePages[1], GazettePages[2]));
         Assert.Equal(s.Provisions.Select(p => (p.Number, p.StartPage)), noted.Provisions.Select(p => (p.Number, p.StartPage)));
