@@ -61,6 +61,9 @@ public class V3SearchTests
         var inserted = ProvisionSegmenter.Segment(Doc("act-gazette", "act", null, "THE GAZETTE OF INDIA\n\n1. Short title.—This Act may be called the Example Act.\n\n2[1A. Inserted provision.—The words of it.\n2. The second section.\n3. The third section.\n4. The fourth section.\n5. The fifth section.\n"));
         Assert.Contains("1A", inserted.Provisions.Select(p => p.Number));
         Assert.False(inserted.MarginHeadings);
+        var omitted = ProvisionSegmenter.Segment(Doc("act-gazette", "act", null, "THE GAZETTE OF INDIA\n\n1. Short title.—This Act may be called the Example Act.\n\n2. Omitted.\n\n3. The third section.\n4. The fourth section.\n5. The fifth section.\n"));
+        Assert.True(omitted.Provisions.Single(p => p.Number == "2").Omitted);
+        Assert.False(omitted.MarginHeadings);
         // a numbered entry inside a section is not the next section when that section's own start is established
         var listed = ProvisionSegmenter.Segment(Doc("act-gazette", "act", null, "THE GAZETTE OF INDIA\n\n1. Short title.—This Act may be called the Example Act.\n\n2. Table.—The entries are:\n3. A table entry.\n\n3. Definitions.—In this Act words have their meaning.\n4. The fourth section.\n5. The fifth section.\n6. The sixth section.\n"));
         Assert.Equal(new[] { "1", "2", "3", "4", "5", "6" }, listed.Provisions.Select(p => p.Number));
