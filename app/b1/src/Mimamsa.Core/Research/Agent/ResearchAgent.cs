@@ -39,6 +39,8 @@ public sealed record AgentOptions
     public int HitsPerQuery { get; init; } = 8;
     public int MaxCandidates { get; init; } = 12;
     public int MaxEvidence { get; init; } = 6;
+    /// R1.1 experiment: at least this many judgments among the shown passages when the candidates hold them (0 = off).
+    public int ReserveJudgments { get; init; }
     public int MaxQuoteChars { get; init; } = 700;
     public int ModelPassageChars { get; init; } = 360;
     /// PD-AI-02: generated synthesis is shown only when this is true (owner decision pending; default OFF).
@@ -141,7 +143,8 @@ public sealed partial class ResearchAgent
 
         // 4. select evidence, including contrary material
         Progress?.Invoke("select", cand.Count);
-        var selected = Select(question, cand, ct, disclosures);
+        var selected = WithJudgments(Select(question, cand, ct, disclosures), cand, _o.MaxEvidence, _o.ReserveJudgments,
+                                     p => _doc(p.DocId)?.DocType is "judgment" or "order");
         t["select"] = sw.ElapsedMilliseconds; sw.Restart();
         Progress?.Invoke("match", Math.Min(selected.Count, _o.MaxEvidence));
 
@@ -295,6 +298,29 @@ public sealed partial class ResearchAgent
         { _selectedBy = "search_rank_model_timed_out"; disc.Add(BudgetNote("assess the passages") + " They are shown by search rank and may not all answer the question."); return rankOrder; }
         catch (Exception e) when (e is not OperationCanceledException)
         { disc.Add("Evidence was selected by search rank (model error)."); return rankOrder; }
+    }
+
+    /// The first `max` selected passages with at least `n` judgments when the candidates hold that many: missing ones replace
+    /// the last passages that are neither judgments nor contrary. The first passage always stays. Nothing else is reordered.
+    public static List<(Passage, EvidenceRole)> WithJudgments(List<(Passage P, EvidenceRole Role)> selected, List<Passage> cand, int max, int n, Func<Passage, bool> isJudgment)
+    {
+        if (n <= 0) return selected;
+        var shown = selected.Take(max).ToList();
+        static string Key(Passage p) => p.DocId + "#" + p.PassageId;
+        var have = shown.Select(x => Key(x.P)).ToHashSet(StringComparer.Ordinal);
+        var extra = new Queue<Passage>(cand.Where(p => isJudgment(p) && !have.Contains(Key(p))));
+        int missing = n - shown.Count(x => isJudgment(x.P));
+        while (missing-- > 0 && extra.Count > 0)
+        {
+            if (shown.Count >= max)
+            {
+                int i = shown.FindLastIndex(x => x.Role != EvidenceRole.CONTRARY && !isJudgment(x.P));
+                if (i <= 0) break;
+                shown.RemoveAt(i);
+            }
+            shown.Add((extra.Dequeue(), EvidenceRole.RELEVANT));
+        }
+        return shown;
     }
 
     // ---------------------------------------------------------------- synthesis (PD-AI-02, default OFF)

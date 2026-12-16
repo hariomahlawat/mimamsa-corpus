@@ -60,10 +60,15 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
             AgentMimlWeight = double.TryParse(Environment.GetEnvironmentVariable("MIMAMSA_M1_MIML_WEIGHT"), System.Globalization.CultureInfo.InvariantCulture, out var mw) ? mw : 1.0,
             AgentContentsLast = Environment.GetEnvironmentVariable("MIMAMSA_M1_CONTENTS_LAST") != "0",
             AgentLaneFirst = Environment.GetEnvironmentVariable("MIMAMSA_M1_LANE_FIRST") == "1",
+            AgentCodeSuccessors = Environment.GetEnvironmentVariable("MIMAMSA_M1_CURRENT_LAW") != "0",
+            AgentOmittedSubject = Environment.GetEnvironmentVariable("MIMAMSA_M1_CURRENT_LAW") != "0",
+            AgentGlossary = Environment.GetEnvironmentVariable("MIMAMSA_M1_VOCAB") is { Length: > 0 } vf ? LegalGlossary.Parse(File.ReadAllText(vf)) : null,
             AgentLaneDivisor = M1Lane(0) ?? 3, AgentLaneMin = M1Lane(1) ?? 2, AgentLanePassagesPerProvision = M1Lane(2) ?? 1,
         };
         static int? M1Lane(int i) => Environment.GetEnvironmentVariable("MIMAMSA_M1_LANE") is { Length: > 0 } l ? int.Parse(l.Split('-')[i]) : null;
-        log.WriteLine($"arm: miml={(search.AgentMiml is null ? "off" : $"rrf w={search.AgentMimlWeight}")} contentsLast={search.AgentContentsLast} laneFirst={search.AgentLaneFirst} lane={search.AgentLaneDivisor}-{search.AgentLaneMin}-{search.AgentLanePassagesPerProvision}");
+        int reserve = int.TryParse(Environment.GetEnvironmentVariable("MIMAMSA_M1_JUDGMENTS"), out var rj) ? rj : 0;
+        log.WriteLine($"arm: miml={(search.AgentMiml is null ? "off" : $"rrf w={search.AgentMimlWeight}")} contentsLast={search.AgentContentsLast} laneFirst={search.AgentLaneFirst} lane={search.AgentLaneDivisor}-{search.AgentLaneMin}-{search.AgentLanePassagesPerProvision} " +
+                      $"currentLaw={search.AgentCodeSuccessors}/{search.AgentOmittedSubject} vocab={search.AgentGlossary?.GlossaryId ?? "off"} judgments={reserve}");
         log.WriteLine($"corpus loaded in {sw.ElapsedMilliseconds} ms: {ix.Docs.Count} documents, {ix.Passages.Count} passages"); sw.Restart();
         {
             var ds = ix.Docs;
@@ -112,7 +117,7 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
         var registry = new IssuedPackRegistry();
         var src = new Src(g, elig);
         var agent = new ResearchAgent(Retrieve, Doc, new ClaimVerifier(src, registry), model,
-                                      new AgentOptions { SynthesisEnabled = Environment.GetEnvironmentVariable("MIMAMSA_M1_SYNTHESIS") == "1" }, src);
+                                      new AgentOptions { SynthesisEnabled = Environment.GetEnvironmentVariable("MIMAMSA_M1_SYNTHESIS") == "1", ReserveJudgments = reserve }, src);
         var results = new List<object>();
         int i = 0;
         // MIMAMSA_M1_QUESTIONS: a file with one question per line, replacing the built-in list (answer-level evaluation)
@@ -132,7 +137,8 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
             if (a.Abstained) Assert.Empty(a.Evidence);
             var notHeld = search.NotHeldInstruments(q);   // as the web layer's not_held (Api.Agent)
             results.Add(new { q, ms, not_held = notHeld, a.Queries, a.PlannedBy, a.SelectedBy, a.Abstained, a.SynthesisState, a.Synthesis, a.SynthesisDropped,
-                              evidence = a.Evidence.Select(e => new { e.Ref, e.Kind, e.DocId, e.Title, e.Page, e.Role, e.DocType, e.IssueDate, e.Text }),
+                              evidence = a.Evidence.Select(e => new { e.Ref, e.Kind, e.DocId, e.Title, e.Page, e.Role, e.DocType, e.IssueDate, e.Text,
+                                  law_status = Mimamsa.Core.Statutes.LawStatus.For(e.DocId, g.Relations, g.Documents) }),
                               a.CandidatesConsidered, a.QuotationsRejected, a.Disclosures, a.TimingsMs });
             i++;
         }

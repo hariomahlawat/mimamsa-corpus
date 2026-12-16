@@ -1,3 +1,4 @@
+using Mimamsa.Core.Research.Agent;
 using System.Text.Json.Nodes;
 using Mimamsa.Core.Generation;
 using Mimamsa.Core.Legal;
@@ -398,4 +399,25 @@ public class LawStatusTests
     [InlineData("judgment", "The Army Act, 1950", false)]
     public void OriginalTextIsRecognised(string type, string? title, bool expected) =>
         Assert.Equal(expected, Mimamsa.Core.Statutes.LawStatus.IsOriginalText(type, title, Held));
+}
+
+/// R1.1 experiment: reserved judgment places in an answer.
+public class ReservedJudgmentTests
+{
+    static Passage P(string doc) => new(doc, "p1", 1, 0, 1, null, "x");
+    static bool J(Passage p) => p.DocId[0] == 'j';
+    static string Run(string selected, string cand, int n, int max = 6) => string.Join(" ", ResearchAgent.WithJudgments(
+        selected.Split(' ').Select(x => (P(x.TrimEnd('!')), x.EndsWith('!') ? EvidenceRole.CONTRARY : EvidenceRole.RELEVANT)).ToList(),
+        cand.Split(' ').Select(P).ToList(), max, n, J).Select(x => x.Item1.DocId));
+
+    [Theory]
+    [InlineData("s1 s2 s3 s4 s5 s6 j1 j2", "s1 s2 s3 s4 s5 s6 j1 j2", 0, "s1 s2 s3 s4 s5 s6 j1 j2")]    // off: untouched
+    [InlineData("s1 s2 s3 s4 s5 s6 j1 j2", "s1 s2 s3 s4 s5 s6 j1 j2", 2, "s1 s2 s3 s4 j1 j2")]
+    [InlineData("s1 j1 s3 s4 s5 s6", "s1 j1 s3 s4 s5 s6 j2", 1, "s1 j1 s3 s4 s5 s6")]                       // already met
+    [InlineData("s1 s2 s3 s4 s5 s6", "s1 s2 s3 s4 s5 s6", 2, "s1 s2 s3 s4 s5 s6")]                          // none available
+    [InlineData("s1 s2 s3 s4 s5 s6!", "s1 s2 s3 s4 s5 s6 j1", 1, "s1 s2 s3 s4 s6 j1")]                      // contrary stays
+    [InlineData("s1 s2", "s1 s2 j1", 1, "s1 s2 j1")]                                                         // room left: nothing removed
+    public void MissingJudgmentsReplaceTheLastStatutePassages(string sel, string cand, int n, string expected) => Assert.Equal(expected, Run(sel, cand, n));
+
+    [Fact] public void TheFirstPassageAlwaysStays() => Assert.Equal("s1", Run("s1 s2", "s1 s2 j1", 1, max: 1));
 }

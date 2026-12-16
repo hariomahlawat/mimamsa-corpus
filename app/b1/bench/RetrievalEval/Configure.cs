@@ -7,6 +7,7 @@
 //   r1lane  the research agent's statute lane in its R1 shape (before/after comparison of AgentCandidates).
 //   nosvc   the research agent without its service preference (R1.1 PE-13 before/after comparison).
 //   aglos   the research agent's statute lane expanded by the V3 S7 glossary (R1.1 item 1.2).
+//   avocab  the same expansion from a candidate table at MIMAMSA_BENCH_VOCAB (not reviewed; measurement only).
 //   miml[N] MIML configuration 3: N (default 2) provisions cited by the best-matching Manual paragraphs lead the lane.
 using System.Text.Json.Nodes;
 using Mimamsa.Core.Search;
@@ -34,7 +35,8 @@ static class Configure
             AgentServicePreference = !flags.Contains("nosvc"),
             AgentCodeSuccessors = !flags.Contains("nosucc"), AgentOmittedSubject = !flags.Contains("noomit"),
             AgentContentsLast = !flags.Contains("nocontentslast"),
-            AgentGlossary = flags.Contains("aglos") ? LegalGlossary.LoadBuiltIn() : null,
+            AgentGlossary = flags.Contains("aglos") ? LegalGlossary.LoadBuiltIn()
+                : flags.Contains("avocab") ? LegalGlossary.Parse(File.ReadAllText(Environment.GetEnvironmentVariable("MIMAMSA_BENCH_VOCAB")!)) : null,
             // miml / mimlN: MIML configuration 3 with N guided provisions (paragraph index from MIMAMSA_BENCH_MIML_INDEX)
             // mimlsrc-index = committed locator-level paragraph index; mimlsrc-units[-notes|-part1] = private derived units
             AgentMiml = !flags.Any(f => f.StartsWith("miml", StringComparison.Ordinal) && !f.StartsWith("mimlsrc", StringComparison.Ordinal)) ? null
