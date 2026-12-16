@@ -58,9 +58,11 @@ public sealed partial class StatuteRelations
             m.Groups["ex"].Success ? Squash(m.Groups["ex"].Value.TrimStart(',', ' ')) : null, Squash(m.Value));
     }
 
-    [GeneratedRegex(@"\bsection\s+(?<n>\d{1,3}[A-Z]?)")] private static partial Regex SectionNo();
+    [GeneratedRegex(@"\bsection\s+(?<n>\d{1,3}[A-Z]?)(?<sub>\(\d+\))?(?<other>\s+of\s+the\s+(?!said\b))?")] private static partial Regex SectionNo();
+    /// Sections a notification excepts. A section of another Act ("entry relating to section 106(2) of the Bharatiya Nyaya
+    /// Sanhita") is given with its sub-section, "106(2)": only a passage citing it that way is meant, not this Act's own section.
     public static IReadOnlyList<string> ExceptedSections(string? except) =>
-        except is null ? [] : SectionNo().Matches(except).Select(m => m.Groups["n"].Value).Distinct().ToList();
+        except is null ? [] : SectionNo().Matches(except).Select(m => m.Groups["other"].Success ? m.Groups["n"].Value + m.Groups["sub"].Value : m.Groups["n"].Value).Distinct().ToList();
 
     static readonly Dictionary<string, string> OldNames = new()
     {

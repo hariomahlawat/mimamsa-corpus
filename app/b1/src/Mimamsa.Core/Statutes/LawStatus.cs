@@ -47,8 +47,9 @@ public static class LawStatus
         if (rel.FamilyOfDoc.TryGetValue(docId, out var fam) && Commencement(fam) is { } own2)
         {
             // a passage of, or citing, a section the notification excepts is never labelled as in force from its date
-            var ex = rel.Commencements.TryGetValue(fam, out var c0) ? c0.Excepted.FirstOrDefault(n => provisions?.Contains(n) == true
-                || Regex.IsMatch(text, @"(?<![\d.])" + n + @"(?:\.\s|\s*\(\d)")) : null;
+            var ex = rel.Commencements.TryGetValue(fam, out var c0) ? c0.Excepted.FirstOrDefault(n => n.Contains('(')
+                ? Regex.IsMatch(text, @"(?<![\d.])" + Regex.Escape(n).Replace(@"\(", @"\s*\("))
+                : provisions?.Contains(n) == true || Regex.IsMatch(text, @"(?<![\d.])" + n + @"(?:\.\s|\s*\(\d)")) : null;
             if (ex is not null)
                 return new LawStatusLabel("commencement_excepted", "Not covered by the commencement date", $"This passage is from or refers to section {ex}, which the commencement notification excepts in part. " + own2.Text +
                     " " + DateSource + " This library's reading of that notification does not show when the excepted part comes into force: check for a later notification.", own2.Evidence, null);

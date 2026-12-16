@@ -549,7 +549,7 @@ public class PassageNamingTests
         var a = Notifications.Select(t => Mimamsa.Core.Statutes.StatuteRelations.Appointment(t)!.Value).ToList();
         Assert.Equal(new[] { "45 of 2023", "46 of 2023", "47 of 2023" }, a.Select(x => x.Act));
         Assert.All(a, x => Assert.Equal(CurrentLaw.Commencement, DateOnly.ParseExact(x.Date, "d MMMM yyyy", System.Globalization.CultureInfo.InvariantCulture)));
-        Assert.Equal("106|106|", string.Join("|", a.Select(x => string.Join(",", Mimamsa.Core.Statutes.StatuteRelations.ExceptedSections(x.Except)))));
+        Assert.Equal("106|106(2)|", string.Join("|", a.Select(x => string.Join(",", Mimamsa.Core.Statutes.StatuteRelations.ExceptedSections(x.Except)))));
         Assert.True(CurrentLaw.AfterCommencement("in July 2024"));        // the month rule uses the same date
         Assert.False(CurrentLaw.AfterCommencement("in June 2024"));
     }
@@ -576,6 +576,23 @@ public class PassageNamingTests
         Assert.Equal(expected, string.Join(",", r.Select(x => x.NewDocId)));
         Assert.All(r, x => Assert.Null(x.Commencement));                                  // nothing is said without a held notice
         Assert.Empty(Mimamsa.Core.Statutes.CodeChange.For(q, new[] { shown }, rel, _ => null));
+    }
+
+    [Theory]
+    [InlineData("bns", "106. Causing death by negligence.", "106", "commencement_excepted")]
+    [InlineData("bns", "Whoever causes death by driving", "106", "commencement_excepted")]        // a later passage of the section
+    [InlineData("bns", "303. Theft.", "303", "commencement")]
+    [InlineData("bnss", "106(2) Causing death by rash driving: cognizable", "", "commencement_excepted")]
+    [InlineData("bnss", "106. Power of police officer to seize certain property.", "106", "commencement")]   // another Act's section 106
+    public void ExceptedProvisionsAreNotLabelledInForce(string id, string text, string number, string code)
+    {
+        var e = new Mimamsa.Core.Statutes.RelationEvidence("n", 2, "q");
+        List<Mimamsa.Core.Statutes.StatuteNotice> N() => [new("commencement_notification", "t", "Notification appoints 1 July 2024.", e, "b")];
+        var rel = new Mimamsa.Core.Statutes.StatuteRelations { Instruments = [], FamilyOfDoc = new Dictionary<string, string> { ["bns"] = "f1", ["bnss"] = "f2" }, Edges = [],
+            Notices = new Dictionary<string, List<Mimamsa.Core.Statutes.StatuteNotice>> { ["f1"] = N(), ["f2"] = N() }, CommanderTasks = [], TableStatus = new Dictionary<string, string>(),
+            Commencements = new Dictionary<string, (DateOnly, IReadOnlyList<string>)> { ["f1"] = (CurrentLaw.Commencement, ["106"]), ["f2"] = (CurrentLaw.Commencement, ["106(2)"]) } };
+        var l = Mimamsa.Core.Statutes.LawStatus.ForPassage(id, text, rel, new Dictionary<string, DocumentRecord>(), new Dictionary<string, Mimamsa.Core.Statutes.LaterDecision>(), _ => [], new[] { number });
+        Assert.Equal(code, l!.Code);
     }
 
     [Fact] public void PageListsAreShortened() => Assert.Equal("1, 20–22, 62", Mimamsa.Core.Statutes.Editions.Ranges(new[] { 1, 20, 21, 22, 62 }));
