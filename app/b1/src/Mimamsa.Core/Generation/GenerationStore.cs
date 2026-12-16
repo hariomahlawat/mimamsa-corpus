@@ -57,6 +57,10 @@ public sealed partial class GenerationStore
     /// Statutory relationships derived from verified held text (C14 F03), built once on first use.
     public Statutes.StatuteRelations Relations => LazyInitializer.EnsureInitialized(ref _relations, () => Statutes.StatuteRelations.Build(this));
 
+    Dictionary<string, Statutes.LaterDecision>? _later;
+    /// Held Supreme Court judgments that a later held report prints as overruled or not correct law, built once on first use.
+    public IReadOnlyDictionary<string, Statutes.LaterDecision> LaterDecisions => LazyInitializer.EnsureInitialized(ref _later, () => Statutes.LaterTreatment.Build(this));
+
     [GeneratedRegex(@"^\[\[page (\d+)\]\]\n", RegexOptions.Multiline)] private static partial Regex Marker();
     [GeneratedRegex(@"^corpus-v2/admissions(\.[0-9]{4})?\.jsonl$")] private static partial Regex AdmissionsFile();
     [GeneratedRegex(@"^corpus-v2/identities(\.[0-9]{4})?\.jsonl$")] private static partial Regex IdentitiesFile();

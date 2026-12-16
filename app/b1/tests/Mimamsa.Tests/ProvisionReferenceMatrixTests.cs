@@ -421,3 +421,77 @@ public class ReservedJudgmentTests
 
     [Fact] public void TheFirstPassageAlwaysStays() => Assert.Equal("s1", Run("s1 s2", "s1 s2 j1", 1, max: 1));
 }
+
+/// R1.1: labels and statements drawn from what a passage or a question names.
+public class PassageNamingTests
+{
+    static (string, string, string?, string, Func<IEnumerable<(int, string)>>) J(string id, string? date, string head, string text = "") =>
+        (id, id, date, head, () => new[] { (1, head), (2, text) });
+
+    [Theory]
+    [InlineData("Case X v. Y (2015) 6 SCC 773 : [2015] 4 SCR 676 – held not correct law.", "2023-03-21", true)]
+    [InlineData("[2015] 4 S.C.R. 676 overruled", "2023-03-21", true)]
+    [InlineData("[2015] 4 SCR 676 – referred to.", "2023-03-21", false)]
+    [InlineData("[2015] 5 SCR 676 – overruled", "2023-03-21", false)]          // another report
+    [InlineData("[2015] 4 SCR 676 – overruled", "2014-01-01", false)]          // not a later decision
+    [InlineData("[2015] 4 SCR 676 – overruled", null, false)]                  // date unknown: nothing said
+    public void LaterTreatmentIsTakenOnlyFromAPrintedEntry(string text, string? date, bool labelled)
+    {
+        var r = Mimamsa.Core.Statutes.LaterTreatment.Build(new[] { J("old", "2015-03-11", "[2015] 4 S.C.R. 676 A v. B"), J("new", date, "[2023] 3 S.C.R. 601 C v. D", text) });
+        Assert.Equal(labelled, r.ContainsKey("old"));
+        if (labelled) Assert.Equal(("new", 2), (r["old"].LaterDocId, r["old"].Page));
+    }
+
+    [Fact] public void ACitationSharedByTwoHeldJudgmentsLabelsNeither() =>
+        Assert.Empty(Mimamsa.Core.Statutes.LaterTreatment.Build(new[] { J("a", "2015-03-11", "[2015] 4 SCR 676"), J("b", "2015-03-11", "[2015] 4 SCR 676"),
+            J("new", "2023-03-21", "[2023] 3 SCR 601", "[2015] 4 SCR 676 overruled") }));
+
+    [Theory]
+    [InlineData("tried under the Code of Criminal Procedure, 1973", 1)]
+    [InlineData("tried under the Code of Criminal Procedure, 1898", 0)]
+    [InlineData("an offence under section 302 IPC", 1)]
+    [InlineData("the Ranbir Penal Code", 0)]
+    [InlineData("the Bankers' Books Evidence Act, 1891", 0)]
+    [InlineData("the Bharatiya Nyaya Sanhita", 0)]
+    public void ReplacedCodesAreNamedOnlyWhenMeant(string text, int n) => Assert.Equal(n, CurrentLaw.ReplacedCodesNamed(text).Count);
+
+    [Theory]
+    [InlineData("Does the Army Act apply to an Agniveer in the same way?", "Agniveer")]
+    [InlineData("Agniveer discipline rules", "")]                                // opens the sentence: capital says nothing
+    [InlineData("what does the CO do?", "")]
+    public void NamedWordsAreCapitalisedInsideASentence(string q, string expected) => Assert.Equal(expected, string.Join(",", CurrentLaw.NamedWords(q)));
+
+    [Theory]
+    [InlineData("The MIML note and the current rule differ. Which do I follow?", true)]
+    [InlineData("What does the MIML say about arrest?", false)]
+    [InlineData("What does the rule say about arrest?", false)]
+    public void ManualComparedWithTheRule(string q, bool expected) => Assert.Equal(expected, CurrentLaw.ComparesManual(q));
+
+    [Theory]
+    [InlineData("govern handing a soldier over to a magistrate", "delivery,delivery of offender")]
+    [InlineData("Can pay be cut for absence?", "deductions from pay and allowances")]
+    [InlineData("Can the CO stop his pay?", "deductions from pay and allowances")]
+    [InlineData("What pay does a sepoy draw?", "")]
+    [InlineData("Who takes over command?", "")]
+    public void PlainPhrasesReachTheStatutesWords(string q, string words) => Assert.Equal(words, string.Join(",", CurrentLaw.StatuteWords(q)));
+
+    [Fact] public void OmittedSubjectsAreReportedOnlyWhenTheHeldTextOmitsThem()
+    {
+        Assert.Single(Mimamsa.Core.Statutes.LawStatus.OmittedMentions("the abstract of evidence shall", k => k == "r.25"));
+        Assert.Empty(Mimamsa.Core.Statutes.LawStatus.OmittedMentions("the abstract of evidence shall", _ => false));
+        Assert.Empty(Mimamsa.Core.Statutes.LawStatus.OmittedMentions("the summary of evidence shall", _ => true));
+    }
+
+    static Passage P(string id) => new(id, "p1", 1, 0, 1, null, "x");
+    static string Lead(string selected, string lead, int max) => ResearchAgent.WithLead(
+        selected.Split(' ').Select(x => (P(x.TrimEnd('!')), x.EndsWith('!') ? EvidenceRole.CONTRARY : EvidenceRole.RELEVANT)).ToList(),
+        P(lead), max, p => p.DocId[0] == 's') is { } r ? string.Join(" ", r.Select(x => x.Item1.DocId)) : "-";
+
+    [Theory]
+    [InlineData("s1 s2", "s1", 6, "-")]                 // already shown
+    [InlineData("j1 s2", "j9", 6, "-")]                 // a judgment is not kept this way
+    [InlineData("s2 s3", "s1", 6, "s2 s1 s3")]
+    [InlineData("s2 s3 s4", "s1", 3, "s2 s1 s3")]
+    [InlineData("s2 s3 j4!", "s1", 3, "s2 s1 j4")]      // the contrary passage keeps its place
+    public void TheLeadingProvisionIsNotDiscarded(string sel, string lead, int max, string expected) => Assert.Equal(expected, Lead(sel, lead, max));
+}

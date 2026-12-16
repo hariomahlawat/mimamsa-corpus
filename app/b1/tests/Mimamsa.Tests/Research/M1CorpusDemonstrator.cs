@@ -62,6 +62,8 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
             AgentLaneFirst = Environment.GetEnvironmentVariable("MIMAMSA_M1_LANE_FIRST") == "1",
             AgentCodeSuccessors = Environment.GetEnvironmentVariable("MIMAMSA_M1_CURRENT_LAW") != "0",
             AgentOmittedSubject = Environment.GetEnvironmentVariable("MIMAMSA_M1_CURRENT_LAW") != "0",
+            AgentPlainWords = Environment.GetEnvironmentVariable("MIMAMSA_M1_PLAIN") == "1",
+            AgentHeadingNamed = Environment.GetEnvironmentVariable("MIMAMSA_M1_HEADING") == "1",
             AgentGlossary = Environment.GetEnvironmentVariable("MIMAMSA_M1_VOCAB") is { Length: > 0 } vf ? LegalGlossary.Parse(File.ReadAllText(vf)) : null,
             AgentLaneDivisor = M1Lane(0) ?? 3, AgentLaneMin = M1Lane(1) ?? 2, AgentLanePassagesPerProvision = M1Lane(2) ?? 1,
         };
@@ -125,10 +127,13 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
             ? new AgentDoc(d.DocId, d.CopySha, d.Title, d.DocType, d.IssueDate, d.QuotingPermitted && d.AccessMarking is null, Mimamsa.Web.Api.AgentDiscoveryAllowed(d)) : null;
         var registry = new IssuedPackRegistry();
         var src = new Src(g, elig);
+        var omittedKeys = (search.Provisions ?? search.AgentProvisions)?.Units.Where(x => x.Omitted && x.DocId is "act-army-1950" or "rules-army-rules-1954" && x.Omitted)
+            .Select(x => (x.DocId == "act-army-1950" ? "s." : "r.") + x.Number).ToHashSet(StringComparer.OrdinalIgnoreCase) ?? [];   // as the web layer
+        log.WriteLine($"omitted provisions {omittedKeys.Count}; later decisions: " + string.Join("; ", g.LaterDecisions.Select(x => $"{x.Key} <- {x.Value.LaterDocId} p{x.Value.Page} '{x.Value.Printed}'")));
         foreach (var reserve in reserves)
         {
         var agent = new ResearchAgent(Retrieve, Doc, new ClaimVerifier(src, registry), model,
-                                      new AgentOptions { SynthesisEnabled = Environment.GetEnvironmentVariable("MIMAMSA_M1_SYNTHESIS") == "1", ReserveJudgments = reserve }, src);
+                                      new AgentOptions { SynthesisEnabled = Environment.GetEnvironmentVariable("MIMAMSA_M1_SYNTHESIS") == "1", ReserveJudgments = reserve, KeepLeadProvision = Environment.GetEnvironmentVariable("MIMAMSA_M1_KEEP_LEAD") == "1" }, src);
         var results = new List<object>();
         int i = 0;
         // MIMAMSA_M1_QUESTIONS: a file with one question per line, replacing the built-in list (answer-level evaluation)
@@ -147,9 +152,9 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
             }
             if (a.Abstained) Assert.Empty(a.Evidence);
             var notHeld = search.NotHeldInstruments(q);   // as the web layer's not_held (Api.Agent)
-            results.Add(new { q, ms, not_held = notHeld, a.Queries, a.PlannedBy, a.SelectedBy, a.Abstained, a.SynthesisState, a.Synthesis, a.SynthesisDropped,
+            results.Add(new { q, ms, not_held = notHeld, source_note = CurrentLaw.ComparesManual(q) ? Mimamsa.Web.Api.ManualNotice : null, a.Queries, a.PlannedBy, a.SelectedBy, a.Abstained, a.SynthesisState, a.Synthesis, a.SynthesisDropped,
                               evidence = a.Evidence.Select(e => new { e.Ref, e.Kind, e.DocId, e.Title, e.Page, e.Role, e.DocType, e.IssueDate, e.Text,
-                                  law_status = Mimamsa.Core.Statutes.LawStatus.For(e.DocId, g.Relations, g.Documents) }),
+                                  law_status = Mimamsa.Core.Statutes.LawStatus.ForPassage(e.DocId, e.Text, g.Relations, g.Documents, g.LaterDecisions, omittedKeys.Contains) }),
                               a.CandidatesConsidered, a.QuotationsRejected, retrieved = retrieved.ToList(), a.Disclosures, a.TimingsMs });
             i++;
         }

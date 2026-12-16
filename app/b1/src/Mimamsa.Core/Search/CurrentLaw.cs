@@ -15,9 +15,9 @@ public static partial class CurrentLaw
         (Iea(), "act-evidence-1872", "act-bsa-2023", "Bharatiya Sakshya Adhiniyam"),
     };
 
-    [GeneratedRegex(@"\b(?:Indian\s+Penal\s+Code|Penal\s+Code|IPC|I\.P\.C\.?)(?:,?\s+1860)?", RegexOptions.IgnoreCase)] private static partial Regex Ipc();
+    [GeneratedRegex(@"\b(?:Indian\s+Penal\s+Code|(?<!\bRanbir\s+)Penal\s+Code|IPC|I\.P\.C\.?)(?:,?\s+1860)?", RegexOptions.IgnoreCase)] private static partial Regex Ipc();
     [GeneratedRegex(@"\b(?:Code\s+of\s+Criminal\s+Procedure|Criminal\s+Procedure\s+Code|CrPC|Cr\.\s?P\.\s?C\.?)(?:,?\s+(?:1898|1973))?", RegexOptions.IgnoreCase)] private static partial Regex Crpc();
-    [GeneratedRegex(@"\b(?:Indian\s+)?Evidence\s+Act(?:,?\s+1872)?|\bIEA\b", RegexOptions.IgnoreCase)] private static partial Regex Iea();
+    [GeneratedRegex(@"\b(?<!Books?\s+)(?:Indian\s+)?Evidence\s+Act(?:,?\s+1872)?|\bIEA\b", RegexOptions.IgnoreCase)] private static partial Regex Iea();
     [GeneratedRegex(@"\b(?:today|now|currently|at present|this (?:year|month|week)|nowadays)\b", RegexOptions.IgnoreCase)] private static partial Regex Present();
     [GeneratedRegex(@"\b(January|February|March|April|May|June|July|August|September|October|November|December)\s*,?\s+(20\d\d)\b", RegexOptions.IgnoreCase)] private static partial Regex MonthYear();
     [GeneratedRegex(@"(?<!\b(?:act|rules|regulations|code|sanhita|adhiniyam|of|no\.?),?\s+)\b(20\d\d)\b", RegexOptions.IgnoreCase)] private static partial Regex Year();
@@ -48,7 +48,11 @@ public static partial class CurrentLaw
     }
 
     /// Held ids of the replaced criminal codes a text names.
-    public static List<string> ReplacedCodesNamed(string text) => Codes.Where(c => c.Name.IsMatch(text)).Select(c => c.OldDoc).ToList();
+    /// A Code of Criminal Procedure named with the year 1898 is the earlier code, which the 1973 code replaced: not reported.
+    public static List<string> ReplacedCodesNamed(string text) =>
+        Codes.Where(c => c.Name.Matches(text).Any(m => !Of1898().IsMatch(text[m.Index..Math.Min(text.Length, m.Index + m.Length + 14)]))).Select(c => c.OldDoc).ToList();
+
+    [GeneratedRegex(@"\b1898\b")] private static partial Regex Of1898();
 
     [GeneratedRegex(@"\b(Rules|Regulations)\s+for\s+the\s+(Army|Navy|Air\s+Force)\b(?:,?\s+(\d{4}))?", RegexOptions.IgnoreCase)] private static partial Regex ForTheService();
 
@@ -57,6 +61,29 @@ public static partial class CurrentLaw
         ForTheService().Matches(question).Select(m => $"{Cap(m.Groups[1].Value)} for the {Regex.Replace(m.Groups[2].Value, @"\s+", " ")}").Distinct(StringComparer.OrdinalIgnoreCase).ToList();
 
     static string Cap(string s) => char.ToUpperInvariant(s[0]) + s[1..].ToLowerInvariant();
+
+    /// The words the Acts use for a few everyday phrases. Deliberately short: each entry is ordinary English for a printed
+    /// heading, and fires only on its own phrase (the wider officer vocabulary lost provisions elsewhere and is not used).
+    public static List<string> StatuteWords(string question) => Plain.Where(p => p.Pattern.IsMatch(question)).SelectMany(p => p.Words).ToList();
+    static readonly (Regex Pattern, string[] Words)[] Plain =
+    {
+        (new(@"\bhand(?:ed|ing|s)?\b[^.?!]{0,40}\bover\b", RegexOptions.IgnoreCase), new[] { "delivery", "delivery of offender" }),
+        (new(@"\bpay\b[^.?!]{0,15}\b(?:cut|docked|stopped|withheld)\b|\b(?:cut|dock|stop|withhold)(?:ting|ping|ing)?\s+(?:\w+\s+){0,2}pay\b", RegexOptions.IgnoreCase), new[] { "deductions from pay and allowances" }),
+    };
+
+    /// Words of a question that look like the name of a scheme, rank or body: capitalised, not opening the sentence, with lower
+    /// case after ("Agniveer"). Used only to say that no held Act, Rules or Regulations print the word.
+    public static List<string> NamedWords(string question) =>
+        CapitalisedWord().Matches(question).Where(m => m.Index > 0 && !SentenceStart().IsMatch(question[..m.Index])).Select(m => m.Value)
+            .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+
+    [GeneratedRegex(@"\b[A-Z][a-z]{4,}\b")] private static partial Regex CapitalisedWord();
+    [GeneratedRegex(@"(?:^|[.?!:]\s+)[""'“(]*$")] private static partial Regex SentenceStart();
+
+    /// True when the question sets the Manual of Military Law against the rule or Act itself.
+    public static bool ComparesManual(string question) => ManualName().IsMatch(question) && LawWord().IsMatch(question);
+    [GeneratedRegex(@"\b(?:MIML|MML|Manual\s+of\s+(?:Indian\s+)?Military\s+Law)\b", RegexOptions.IgnoreCase)] private static partial Regex ManualName();
+    [GeneratedRegex(@"\b(?:rules?|act|section|law|provision)\b(?!\s*of\s+evidence)", RegexOptions.IgnoreCase)] private static partial Regex LawWord();
 
     /// An omitted provision whose whole printed subject is in the question ("field punishment"): its omission line is an
     /// answer to the question even when it is asked in the present tense. At least two subject words are required.

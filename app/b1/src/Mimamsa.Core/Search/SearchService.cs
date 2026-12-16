@@ -118,6 +118,11 @@ public sealed partial class SearchService
     public bool AgentCodeSuccessors { get; init; } = true;
     /// R1.1 current law: an omitted provision whose subject the question names is shown with its omission line.
     public bool AgentOmittedSubject { get; init; } = true;
+    /// R1.1: a few plain-English phrases also search by the statute's own words (CurrentLaw.StatuteWords). Off by default.
+    public bool AgentPlainWords { get; init; }
+    /// R1.1: a provision whose whole printed heading (two or more subject words) is in the question leads the lane: a question
+    /// about "the hearing of a charge" names Army Rule 22 by its heading. Army Act and Army Rules only. Off by default.
+    public bool AgentHeadingNamed { get; init; }
     /// Statute lane before plain ranking for every question (default: only when an instrument is named).
     public bool AgentLaneFirst { get; init; }
     /// Bench/diagnostic: when set, AgentCandidates records how each returned passage entered (lookup, miml, graph, plain).
@@ -157,8 +162,9 @@ public sealed partial class SearchService
             int lane = Math.Min(k, Math.Max(AgentLaneMin, k / Math.Max(1, AgentLaneDivisor)));
             try
             {
-                var expand = AgentGlossary is { } gl && gl.Match(query + " " + cueText).Terms is { Count: > 0 } terms
-                    ? new ProvisionQuery(Expansion: terms.Distinct().ToList()) : null;
+                var terms = (AgentGlossary?.Match(query + " " + cueText).Terms ?? []).Concat(AgentPlainWords ? CurrentLaw.StatuteWords(cueText) : []).Distinct().ToList();
+                var expand = terms.Count > 0 ? new ProvisionQuery(Expansion: terms) : null;
+                var successorLead = new List<ProvisionHit>();
                 var hits = pix.Lookup(query, _ix.Resolver, _docHidden, 30, expand).Hits;
                 // a named instrument ("Army Act 1950") puts its own provisions first: the ranked lookup scores the
                 // instrument words like topic words, so a same-named heading in another Act could outrank it
@@ -186,6 +192,7 @@ public sealed partial class SearchService
                                                        .Where(h => h.Unit.DocId == s.NewDoc && !h.Unit.Omitted).Take(2)).ToList();
                     hits = lead.Concat(hits.Where(h => lead.All(x => x.Unit.Id != h.Unit.Id))).ToList();
                     namedQuery |= lead.Count > 0;
+                    successorLead = lead;
                 }
                 if (AgentOmittedSubject)
                 {
@@ -229,6 +236,12 @@ public sealed partial class SearchService
                         hits = rest.Take(AgentMimlAfter).Concat(guided).Concat(rest.Skip(AgentMimlAfter)).ToList();
                     }
                 }
+                // the Manual predates the successor codes, so fusing it in must not move their provisions back
+                if (successorLead.Count > 0) hits = successorLead.Concat(hits.Where(h => successorLead.All(x => x.Unit.Id != h.Unit.Id))).ToList();
+                if (AgentHeadingNamed && pix.Units.Where(u => u.DocId is MimlArmyAct or MimlArmyRules && !u.Omitted && !_docHidden(u.DocId) && CurrentLaw.AsksAboutOmitted(u.Heading, cueText))
+                                                  .OrderByDescending(u => u.Heading.Length).FirstOrDefault() is { } byName)
+                    hits = hits.Where(h => h.Unit.Id == byName.Id).DefaultIfEmpty(new ProvisionHit(byName, "heading", 0, new[] { "The question names this provision's heading" }))
+                               .Concat(hits.Where(h => h.Unit.Id != byName.Id)).ToList();
                 laneLead = hits;
                 bool hist = HistoricalCue(cueText);
                 var lanePs = LanePassages(hits.Where(h => hist || !h.Unit.Omitted || omittedAsked.Contains(h.Unit.Id)), lane, AgentLanePassagesPerProvision,
@@ -434,7 +447,23 @@ public sealed partial class SearchService
         }
         foreach (var name in CurrentLaw.ServiceRegulationsNamed(question))
             if (!_ix.Docs.Any(d => !_docHidden(d.DocId) && (d.Title ?? "").Contains(name, StringComparison.OrdinalIgnoreCase))) outp.Add(name);
+        // a named scheme, rank or body that no held Act, Rules or Regulations print ("Agniveer"): the text cannot answer for it
+        var named = CurrentLaw.NamedWords(question).Where(w => !outp.Any(o => o.Contains(w, StringComparison.OrdinalIgnoreCase))).ToList();
+        foreach (var w in named)
+            if (!StatutesPrint(w)) outp.Add($"any Act, Rules or Regulations that mention “{w}”");
         return outp.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+    }
+
+    readonly System.Collections.Concurrent.ConcurrentDictionary<string, int[]> _statuteDocsWith = new(StringComparer.OrdinalIgnoreCase);
+
+    /// True when a held Act, Rules or Regulations the caller may see prints the word (or a longer form of it). Which documents
+    /// print it is remembered; who may see them is checked each time.
+    bool StatutesPrint(string word)
+    {
+        if (_statuteDocsWith.Count > 2000) _statuteDocsWith.Clear();   // bounded: words come from users' questions
+        return _statuteDocsWith.GetOrAdd(word, w => Enumerable.Range(0, _ix.Docs.Count).Where(d => _ix.Docs[d].DocType is "act" or "rules" or "regulations"
+                   && ((_ix.Docs[d].Title ?? "").Contains(w, StringComparison.OrdinalIgnoreCase) || _ix.Docs[d].Pages.Values.Any(p => p.Text.Contains(w, StringComparison.OrdinalIgnoreCase)))).ToArray())
+               .Any(d => !_docHidden(_ix.Docs[d].DocId));
     }
 
     static bool InstrumentKindWord(string w) =>

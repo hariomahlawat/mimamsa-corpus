@@ -141,6 +141,7 @@ function notHeldNotice(r) {
 function answerView(r) {
   const out = h("div.ask-answer");
   add(out, notHeldNotice(r));
+  if (r.source_note) add(out, h("div.notice.ask-source-note", { role: "note" }, h("strong", "The Act and Rules govern. "), r.source_note));
   if (r.abstained || !r.evidence?.length) {
     add(out, h("div.ask-note", { role: "status" }, h("h2", "No passage could be shown"), h("p", r.disclosures?.[0] || "Nothing matched closely enough."),
       r.queries?.length ? h("p", "Search the library instead: ", ...r.queries.flatMap((q, i) => [i ? " · " : "", h("button.linklike", { type: "button", onclick: () => ctx.searchFor(q) }, q)])) : null));
