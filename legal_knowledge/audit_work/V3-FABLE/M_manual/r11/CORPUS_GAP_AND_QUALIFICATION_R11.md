@@ -129,3 +129,24 @@ Steps are taken from the Manual's chapter order and checked against the current 
 ## 6. Grading of Opus's experiments
 
 No new output had arrived when this was written. Retrieval quality and answer quality are kept apart: all grades so far are evidence-layer grades with synthesis off. The first answer-layer grading will use section 4's second layer.
+
+## 7. Regulations for the Army: owner-supplied copy and owner decision, 16 December 2026
+
+The owner supplied two files and directed that they be treated as authoritative documents. A third supplied file (Travel Regulations, 2014) is to be ignored as not a legal document; it was not processed.
+
+| File | SHA-256 | Bytes | Pages | Paragraphs |
+| --- | --- | --- | --- | --- |
+| DSR vol 1.pdf | `78e58832ce6be898a37b57346500b0da2f750b6e5d8a3d73980cc44ea3a81b81` | 1126863 | 154 | 1 to 550 |
+| DSR vol 2-1.pdf | `49b207c08f26e88373fe4f8e9b54de939381977c806179bcc0c0caeee4318c89` | 1192398 | 178 | 551 to 1405 |
+
+Facts recorded with the decision, so that the label shown to users stays truthful:
+
+- Both are typed transcriptions produced from a word processor in January 2013, with no title page, printer's line or edition statement. Edition "Revised Edition 1987" rests on one internal amendment note and on the paragraph numbering.
+- Later amendments have been typed in (years to 2018 appear); no amendment slips are held to check them.
+- 308 of the paragraph numbers 1 to 1405 were not found by the parser, mostly in about 25 blocks. Some may be blank numbers or parser misses.
+- No access marking is printed in the text. The November source register had marked third-party copies of the same name "restricted marking suspected, do not acquire"; the owner's decision supersedes that entry for these two files.
+- Of 73 paragraphs cited by the Manual, 69 were found; 364, 456, 473 and 494 were not. Court-of-inquiry paragraphs sit at 516 to 526, consistent with the Manual and a held 2023 judgment.
+- Not done: comparison with the held official extract of paragraphs 201 to 220.
+
+Effect: the instrument moves from "not held" to "held, owner-designated authoritative, typed copy". This record is not an authentication-ledger transaction and the ledger stays at v0. The text is not committed to the code repository. Ingestion into the corpus is an engineering step.
+
