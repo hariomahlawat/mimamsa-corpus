@@ -1,6 +1,26 @@
 # Morning report, 17 December 2026 (independent evaluation)
 
-State as of late evening on 16 December. It will be updated if results arrive overnight.
+State as of the early hours of 17 December. The overnight round on the new library is graded and is in the first section below; the sections after it were written before that round.
+
+## Overnight round on the new library (graded blind, not yet unblinded)
+
+Library R16-mkr3c-89fe0f3d-20261216-df58eee5 as reported by engineering (5,145 documents; Regulations for the Army 1,087 paragraphs); not verified by me. Packet of 73 development questions, five lettered answers each, letters redrawn per question; 175 new question-passage pairs coded before the answers were opened. These grades cannot be set beside the table further down: the library and the code both changed.
+
+| Block | Result on ranked passages |
+| --- | --- |
+| Ordinary questions (250 answers) | Good 148, Mixed 18, Poor 84. Eleven questions are Poor in every answer. Two of them (absence without leave; striking a superior) show nothing relevant now and had the right section on the earlier library. |
+| Current-law questions (12) | At best 7 of 12. No answer passes on the abstract of evidence, delivery to a magistrate, the Regulations on courts of inquiry, the Manual-against-rule question, or the Agniveer question. Engineering's own check found all 12 held on the earlier library; mine does not agree on five. |
+| Entitlement-rule editions (30 answers) | Mixed 12, Poor 18. No answer shows any text of the 2008 or 2023 rules. |
+| Change of codes (25 answers) | Poor 25. No answer shows any text of the three 2023 codes. |
+
+Notices, judged apart from the passages:
+- **Change of codes.** The fixed part (commencement notification quoted, repeal, savings, the one excepted sub-section) is right wherever shown. The added "closest headings" are often wrong: plain theft is pointed to the aggravated theft sections on two questions and to the right ones on a third; handing a soldier to a magistrate is pointed to a heading on persons of unsound mind; one heading is unreadable scan text.
+- **Editions.** Both held editions with dates, 1982 marked not held, none marked as governing. Meets what was required of a notice. The question on the Guide to Medical Officers gets no notice and no page of the 2023 guide.
+- **Weak match.** Shown on 44 of 84 Poor ordinary answers and 6 of 148 Good ones. Never shown on six questions that are Poor in every answer. The threshold was set on my earlier grades, so this is not independent proof.
+
+Would mislead a commander: the wrong headings above; an Army desertion question answered with five Navy regulation passages of six; the 2015 Supreme Court decision on High Court jurisdiction shown with no later decision; a police arrest section on a question about arresting an officer.
+
+Not done: the written-answer run failed at question 28 (engineering's report), so no answer has yet been graded for legal correctness. The R1.1 site did not accept the test account, so the provision view and Manual browser are not evaluated. Whether the screen labels old text is not visible in the packet; engineering has been asked.
 
 ## Verified findings
 
