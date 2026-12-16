@@ -57,6 +57,12 @@ public class V3SearchTests
         Assert.DoesNotContain("SCHEDULE", s.ProvisionText(s.Provisions[4]));
         Assert.Equal(5, s.Provisions.Count);                                     // a numbered entry in the schedule is not a section
         Assert.Contains("in the margin", Mimamsa.Core.Statutes.ProvisionDossier.LayoutNotice(d));
+        // a footnote carrying a section's number, printed before that section, is not taken for it
+        var noted = ProvisionSegmenter.Segment(Doc("act-gazette", "act", null, GazettePages[0] + "\n2. Subs. by Act 1 of 2000, s. 2.\n3. The words \"and others\" omitted by Act 1 of 2000.\n", GazettePages[1], GazettePages[2]));
+        Assert.Equal(s.Provisions.Select(p => (p.Number, p.StartPage)), noted.Provisions.Select(p => (p.Number, p.StartPage)));
+        Assert.DoesNotContain("Subs. by", noted.ProvisionText(noted.Provisions[1]));
+        var orders = ProvisionSegmenter.Segment(Doc("act-gazette", "act", null, GazettePages[0], GazettePages[1], GazettePages[2].Replace("4. The", "4. The words shall be omitted. The")));
+        Assert.Equal(new[] { "1", "2", "3", "4", "5" }, orders.Provisions.Select(p => p.Number));
         var poor = Doc("act-gazette", "act", null, GazettePages[0], GazettePages[1], GazettePages[2].Replace("4. The", "J4. The"));
         Assert.Equal(new[] { "1", "2", "3", "5" }, ProvisionSegmenter.Segment(poor).Provisions.Select(p => p.Number));
         Assert.Contains("The number of section 4 could not be read", Mimamsa.Core.Statutes.ProvisionDossier.LayoutNotice(poor));
