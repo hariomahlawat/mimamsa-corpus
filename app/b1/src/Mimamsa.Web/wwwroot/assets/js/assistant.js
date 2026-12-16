@@ -144,7 +144,7 @@ function editionsNotice(r) {
   return h("div.notice.ask-editions", { role: "note" }, ...r.editions.map((s) => h("div", h("strong", `${s.name}: more than one edition. `), r.editions_note,
     h("ul", ...s.held.map((e) => h("li", h("a", { href: `/d/${encodeURIComponent(e.docId)}` }, `${e.year} edition`), ": ",
       [e.issueDate ? `issued ${fmtDate(e.issueDate)}` : "issue date not recorded", e.effectiveDate ? `stated to apply from ${fmtDate(e.effectiveDate)}` : null].filter(Boolean).join(", "))),
-      ...s.notHeld.map((y) => h("li", `${y} edition: not held in this library`))))));
+      ...s.notHeld.map((y) => h("li", `${y} edition: not held in this library`))), h("p", s.source))));
 }
 
 function unreadNotice(r) {

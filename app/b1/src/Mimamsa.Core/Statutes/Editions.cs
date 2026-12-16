@@ -8,7 +8,8 @@ using Mimamsa.Core.Generation;
 namespace Mimamsa.Core.Statutes;
 
 public sealed record HeldEdition(string DocId, string Title, string Year, string? IssueDate, string? EffectiveDate, string? Note);
-public sealed record EditionSet(string Name, IReadOnlyList<HeldEdition> Held, IReadOnlyList<string> NotHeld)
+/// Source: whose recorded status note names the editions; nothing is inferred from titles or citations.
+public sealed record EditionSet(string Name, IReadOnlyList<HeldEdition> Held, IReadOnlyList<string> NotHeld, string Source)
 {
     public const string Text = "Which edition applies turns on the dates of the case. Links between the editions are recorded here only as proposals awaiting legal review, and no edition is marked as governing.";
 }
@@ -31,7 +32,8 @@ public static partial class Editions
                 var years = g.Key.Years.Split(',');
                 var held = g.Select(x => new HeldEdition(x.d.DocId, x.d.Title!, years.LastOrDefault(y => x.d.Title!.Contains(y)) ?? "", x.d.IssueDate, x.d.EffectiveDate, x.d.CorpusStatusNote))
                             .OrderByDescending(h => h.Year, StringComparer.Ordinal).ToList();
-                return new EditionSet(g.Key.Name, held, years.Where(y => held.All(h => h.Year != y)).ToList());
+                return new EditionSet(g.Key.Name, held, years.Where(y => held.All(h => h.Year != y)).ToList(),
+                    "The list of editions comes from this library's recorded status note on " + string.Join(" and ", held.Select(h => $"the {h.Year} edition")) + ".");
             }).ToList();
     }
 

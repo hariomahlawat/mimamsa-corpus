@@ -519,6 +519,14 @@ public class PassageNamingTests
     [InlineData("Agniveers shall form a rank", null)]
     public void ServiceIsTakenFromThePassage(string text, string? service) => Assert.Equal(service, SearchService.ServiceNamed(text));
 
+    [Fact] public void EditionsWorkForAnyInstrumentWhoseRecordNamesThem()
+    {
+        var d = new[] { Doc("p", "Pension Regulations for the Army, Part I, 2008", "Two editions are known (1961, 2008); check the date."), Doc("q", "Adjustment Rules, 1978", "Gazette text not held.") };
+        var r = Assert.Single(Mimamsa.Core.Statutes.Editions.For("What do the Pension Regulations and Adjustment Rules say?", Array.Empty<string>(), d));
+        Assert.Equal(("Pension Regulations", "1961"), (r.Name, Assert.Single(r.NotHeld)));
+        Assert.Contains("the 2008 edition", r.Source);                              // the statement names its record
+    }
+
     [Fact] public void PageListsAreShortened() => Assert.Equal("1, 20–22, 62", Mimamsa.Core.Statutes.Editions.Ranges(new[] { 1, 20, 21, 22, 62 }));
 
     [Fact] public void NothingIsSaidWhenTheOmittingTextIsHidden() => Assert.Empty(Omitted.In("field punishment", _ => false));
