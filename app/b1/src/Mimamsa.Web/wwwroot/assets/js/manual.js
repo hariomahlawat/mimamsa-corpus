@@ -44,6 +44,7 @@ export async function manualPage(main, nav, params) {
       h("h2", short(u), u.heading ? ": " + u.heading : "", " ", badge(u.status)),
       h("p.muted", u.edition, u.status_recorded ? "" : " Whether this provision has been amended is not recorded here: read the held text."),
       u.not_held.length ? h("p.ask-law-status", { role: "note" }, h("strong", "Not in this library: "), u.not_held.join("; "), ". This text refers to it, so check the original.") : null,
+      ...u.removed.map((c) => h("p.ask-law-status", { role: "note" }, h("strong", `This text mentions ${c.subject}. `), c.text)),
       ...u.replaced_codes.map((c) => h("p.ask-law-status", { role: "note" }, h("strong", `This text refers to ${c.title}. `), c.text)));
     if (u.kind === "provision") {
       const p = u.provisions[0];

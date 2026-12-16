@@ -50,6 +50,7 @@ public static partial class Api
                 provisions = u.Refs.Select(k => ManualProvision(s, reader, k, omitted)).ToList(),
                 cited_by = u.Kind != ManualUnit.Provision ? null
                     : reader.Units.Where(x => x.Kind == ManualUnit.Paragraph && x.Refs.Contains(u.Id)).Select(x => new { id = x.Id, label = $"{x.Group}, para {x.Number}", heading = x.Heading }).ToList(),
+                removed = ManualRemoved(u, omitted),
                 // a code the text names that held law records as repealed: said beside the text, from the printed repeal section
                 replaced_codes = CurrentLaw.ReplacedCodesNamed(u.Text + " " + u.Notes).Where(d => s.VisibleDocument(d) is not null)
                     .Select(d => LawStatus.For(d, s.Generation.Relations, s.Generation.Documents) is { } l
@@ -84,6 +85,22 @@ public static partial class Api
         (s.Search.Provisions ?? s.Search.AgentProvisions)?.Units.Where(x => x.Omitted && x.DocId is "act-army-1950" or "rules-army-rules-1954")
             .Where(x => s.VisibleDocument(x.DocId) is not null)
             .Select(x => (x.DocId == "act-army-1950" ? "s." : "r.") + x.Number).ToHashSet(StringComparer.OrdinalIgnoreCase) ?? [];
+
+    /// Subjects the commentary or notes describe whose provision is printed as omitted in the held Act or Rules (checked
+    /// against that text on every request, so nothing is said when it is not held). It reports a mention, not a legal effect.
+    static List<object> ManualRemoved(ManualUnit u, HashSet<string> omitted)
+    {
+        var text = System.Text.RegularExpressions.Regex.Replace(u.Kind == ManualUnit.Provision ? u.Notes : u.Heading + " " + u.Text, @"\s+", " ");
+        var o = new List<object>();
+        void Add(string subject, string pattern, string key, string where)
+        {
+            if (omitted.Contains(key) && System.Text.RegularExpressions.Regex.IsMatch(text, pattern, System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+                o.Add(new { subject, text = $"{where} in the text held here. Check the current provisions before relying on this passage." });
+        }
+        Add("field punishment", @"\bfield punishments?\b", "s.75", "Sections 75 and 76 of the Army Act are printed as omitted");
+        Add("the abstract of evidence", @"\babstracts? of (?:the )?evidence\b", "r.25", "Rule 25 of the Army Rules, which provided for an abstract in cases against officers, is printed as omitted");
+        return o;
+    }
 
     /// The period the text reflects, from the latest instruments its notes cite (Fable e593c995: counts over the held text).
     static string ManualEdition(ManualUnit u) => u.Kind == ManualUnit.Provision
