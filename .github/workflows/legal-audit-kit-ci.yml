@@ -74,7 +74,8 @@ jobs:
           rc=$?
           set -e
           cat "$RUNNER_TEMP/leak_guard.out"
-          if [ "$rc" -ne 3 ]; then exit "$rc"; fi
+          # only exit 3 can pass, and only after the summary check below; 0 is never expected in structural-only mode
+          if [ "$rc" -ne 3 ]; then echo "structural leak guard exited $rc (only a verified exit 3 is accepted): failing closed"; exit 1; fi
           python - "$RUNNER_TEMP/leak_guard.out" <<'PY'
           import json, sys
           last = [l for l in open(sys.argv[1], encoding="utf-8").read().splitlines() if l.strip()][-1]
