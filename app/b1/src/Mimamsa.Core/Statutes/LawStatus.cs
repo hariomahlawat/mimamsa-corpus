@@ -68,7 +68,7 @@ public static class LawStatus
             return new LawStatusLabel("later_decision", "Later decision to check", "A later decision is recorded as departing from this one. It cannot be shown here: check the current position before relying on this passage.", null, null);
         if (later.TryGetValue(docId, out var l))
             return new LawStatusLabel("later_decision", "Later decision to read", $"A later Supreme Court decision held here, {l.LaterTitle}" +
-                (l.LaterDate is { Length: >= 4 } ld ? $" ({ld[..4]})" : "") + $", is printed as recording this one: “{l.Printed}”. Read it before relying on this passage.",
+                (l.LaterDate is { Length: >= 4 } ld ? $" ({ld[..4]})" : "") + (RelationEvidence.MayQuote(docs.GetValueOrDefault(l.LaterDocId)) ? $", is printed as recording this one: “{l.Printed}”." : ", is recorded as departing from this one.") + " Read it before relying on this passage.",
                 new RelationEvidence(l.LaterDocId, l.Page, l.Quote), null);
         var type = docs.TryGetValue(docId, out var d) ? d.DocType : null;
         // only Army instruments: the same words in another force's rules are about that force's own provision

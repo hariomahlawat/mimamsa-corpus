@@ -149,7 +149,7 @@ function codeChangeNotice(r) {
       (c.oldProvision || c.newProvision) ? h("p", "Closest headings by the words of your question: ",
         ...[[c.oldDocId, c.oldTitle, c.oldProvision], [c.newDocId, c.newTitle, c.newProvision]].filter((x) => x[2]).flatMap(([d, title, p], i) => [i ? "; " : "",
           h("a", { href: `/d/${encodeURIComponent(d)}?p=${p.page}` }, `${title}, section ${p.number}`), ` (${p.heading.replace(/[.\s]+$/, "")})`]), ". They are matched by words, not by a correspondence table.") : null,
-      c.savings ? h("details", h("summary", "Savings text as printed"), h("blockquote.ask-text", c.savings.quote)) : null))));
+      c.savings?.quote ? h("details", h("summary", "Savings text as printed"), h("blockquote.ask-text", c.savings.quote)) : null))));
 }
 
 // rules known in several editions: each held one with its dates, each known one that is not held, none marked as governing

@@ -35,8 +35,9 @@ public static class CodeChange
             if (!(name.IsMatch(question) || ids.Contains(o) || ids.Contains(n)) || visible(o) is not { } od || visible(n) is not { } nd) continue;
             StatuteNotice? N(string doc, string kind) => rel.FamilyOfDoc.TryGetValue(doc, out var f) && rel.Notices.TryGetValue(f, out var l)
                 ? l.FirstOrDefault(x => x.Kind == kind && (x.Evidence is null || visible(x.Evidence.DocId) is not null))?.For(id => visible(id) is not null) : null;
+            RelationEvidence? E(StatuteNotice? x) => x?.Evidence is { } e ? e.Shown(visible(e.DocId)) : null;
             var c = N(n, "commencement_notification");
-            outp.Add(new CodePair(o, od.Title ?? o, n, nd.Title ?? n, c?.Text, c?.Evidence, N(o, "repealed_by")?.Evidence, N(o, "savings_transitional")?.Evidence, closest?.Invoke(o), closest?.Invoke(n)));
+            outp.Add(new CodePair(o, od.Title ?? o, n, nd.Title ?? n, c?.Text, E(c), E(N(o, "repealed_by")), E(N(o, "savings_transitional")), closest?.Invoke(o), closest?.Invoke(n)));
         }
         return outp;
     }

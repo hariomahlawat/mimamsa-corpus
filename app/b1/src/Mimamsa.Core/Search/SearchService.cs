@@ -349,11 +349,13 @@ public sealed partial class SearchService
     public IReadOnlyCollection<string> ProvisionsAt(string docId, int page, int start, int end) =>
         (Provisions ?? AgentProvisions)?.Units.Where(u => u.DocId == docId && u.Passages.Any(p => _ix.Passages[p] is var x && x.Page == page && x.CharStart < end && start < x.CharEnd)).Select(u => u.Number).ToList() ?? [];
 
+    /// Provision records for display: whichever index this installation built.
+    public ProvisionIndex? DisplayProvisions => Provisions ?? AgentProvisions ?? BrowseProvisions;
     Statutes.OmittedSubjects? _omitted;
     /// Omitted Army provisions a text mentions, from the held Act and Rules (built once; what the caller may see is checked each time).
     public IEnumerable<Statutes.OmittedMention> OmittedIn(string text, bool citations = true) =>
         LazyInitializer.EnsureInitialized(ref _omitted, () => new Statutes.OmittedSubjects(
-            ((Provisions ?? AgentProvisions ?? BrowseProvisions)?.Units ?? []).Where(u => u.Omitted && (u.DocId is MimlArmyAct or MimlArmyRules)).Select(u => new Statutes.OmittedProvision(u.DocId, u.Number, u.Heading, u.StartPage)),
+            (DisplayProvisions?.Units ?? []).Where(u => u.Omitted && (u.DocId is MimlArmyAct or MimlArmyRules)).Select(u => new Statutes.OmittedProvision(u.DocId, u.Number, u.Heading, u.StartPage)),
             _ix.Docs.Where(d => d.DocId is MimlArmyAct or MimlArmyRules).SelectMany(d => d.Pages.Values.Select(p => p.Text))))
         .In(text, d => !_docHidden(d), citations);
     public IReadOnlyList<(string How, string Subject, string Number)> OmittedItems { get { _ = OmittedIn("").Any(); return _omitted!.Items; } }

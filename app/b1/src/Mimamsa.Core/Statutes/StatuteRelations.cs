@@ -8,7 +8,12 @@ using Mimamsa.Core.Generation;
 
 namespace Mimamsa.Core.Statutes;
 
-public sealed record RelationEvidence(string DocId, int Page, string Quote);
+public sealed record RelationEvidence(string DocId, int Page, string Quote)
+{
+    /// The evidence with its words only where the source copy may be quoted; otherwise the document and page alone.
+    public RelationEvidence Shown(DocumentRecord? source) => MayQuote(source) ? this : this with { Quote = "" };
+    public static bool MayQuote(DocumentRecord? source) => source is { QuotingPermitted: true, AccessMarking: null };
+}
 
 /// kind: commencement_delegated | commencement_notification | commencement_secondary_source | commencement_notification_not_held | repeal | savings_transitional | repealed_by
 public sealed record StatuteNotice(string Kind, string Title, string Text, RelationEvidence? Evidence, string Basis)

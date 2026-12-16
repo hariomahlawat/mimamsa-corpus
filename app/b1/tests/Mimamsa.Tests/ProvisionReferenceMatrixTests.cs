@@ -565,7 +565,7 @@ public class PassageNamingTests
 
     static DocumentRecord Doc(string id, string title, string? note) => new()
     {
-        DocId = id, DocType = "rules", Title = title, CorpusStatusNote = note, CopySha = "x", Provenance = new(), StatusAxes = new(), Restriction = new(), FieldOrigin = new(),
+        DocId = id, DocType = "rules", Title = title, CorpusStatusNote = note, CopySha = "x", Completeness = "COMPLETE", Provenance = new(), StatusAxes = new(), Restriction = new(), FieldOrigin = new(),
     };
 
     [Theory]
@@ -665,6 +665,19 @@ public class PassageNamingTests
         Assert.Null(L("newcode", "notif"));
     }
 
+    [Theory] [InlineData(true)] [InlineData(false)]
+    public void SavingsWordsAreShownOnlyFromACopyThatMayBeQuoted(bool quotable)
+    {
+        var rel = new Mimamsa.Core.Statutes.StatuteRelations { Instruments = [], FamilyOfDoc = new Dictionary<string, string> { ["act-ipc-1860"] = "f1" }, Edges = [],
+            Notices = new Dictionary<string, List<Mimamsa.Core.Statutes.StatuteNotice>> { ["f1"] = [new("savings_transitional", "t", "x", new("act-bns-2023", 9, "printed words"), "b")] },
+            CommanderTasks = [], TableStatus = new Dictionary<string, string>() };
+        var bns = Doc("act-bns-2023", "The Bharatiya Nyaya Sanhita, 2023", null); bns.DerivativeQuotingPermitted = quotable;
+        var s = Assert.Single(Mimamsa.Core.Statutes.CodeChange.For("Is it under the Indian Penal Code?", [], rel, id => id == bns.DocId ? bns : Doc(id, id, null))).Savings!;
+        Assert.Equal(bns.QuotingPermitted ? "printed words" : "", s.Quote);
+        Assert.Equal(quotable, bns.QuotingPermitted);
+        Assert.Equal((bns.DocId, 9), (s.DocId, s.Page));                          // the link stays
+    }
+
     [Fact] public void ANoticeDoesNotNameAnotherCodeTheCallerMayNotSee()
     {
         var ap = Mimamsa.Core.Statutes.StatuteRelations.Appointment(Notifications[1])!.Value;                 // S.O. 848(E) excepts an entry about another code
@@ -721,10 +734,10 @@ public class PassageNamingTests
     [Fact] public void TheManualsOmissionWarningsDoNotNeedTheAgentOrTheSearchIndex()
     {
         var ix = SearchIndex.Build(Syn.Gen);
-        IReadOnlyList<(string, string, string)> Items(SearchService s) => s.OmittedItems;
-        var shared = Items(new SearchService(ix, _ => false) { Provisions = ProvisionIndex.Build(ix) });
-        Assert.NotEmpty(shared);
-        Assert.Equal(shared, Items(new SearchService(ix, _ => false) { BrowseProvisions = ProvisionIndex.Build(ix, false) }));
+        var browse = ProvisionIndex.Build(ix, false);
+        var only = new SearchService(ix, _ => false) { BrowseProvisions = browse };
+        Assert.Same(browse, only.DisplayProvisions);
+        Assert.Equal(new SearchService(ix, _ => false) { Provisions = ProvisionIndex.Build(ix) }.OmittedItems, only.OmittedItems);
     }
 
     [Fact] public void NothingIsSaidWhenTheOmittingTextIsHidden() => Assert.Empty(Omitted.In("field punishment", _ => false));
