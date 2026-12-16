@@ -96,6 +96,7 @@ public static partial class ProvisionDossier
     {
         if (caution is not null) return new("unverified", "Amendments not verified", caution);
         if (code is { Code: "repealed" }) return new("repealed", "Repealed code", code.Text);
+        if (code is { Code: "repeal_enacted" }) return new("repeal_enacted", code.Label, code.Text);
         var omission = history.LastOrDefault(h => h.Kind is "omission" or "repeal" or "repeal_with_savings");
         if (printedOmitted)
             return new("omitted", "Omitted", omission is null
@@ -120,6 +121,13 @@ public static partial class ProvisionDossier
                  ?? seg.Provisions.FirstOrDefault(p => p.Number.Equals(u.Number, StringComparison.OrdinalIgnoreCase));
         return sp is null ? [] : Paragraphs(seg.ProvisionText(sp));
     }
+
+    /// A Gazette print of an Act that starts on a date still to be notified when it was printed. Null otherwise.
+    public static string? CommencementNotice(DocumentRecord d) => Split.GetValue(d, ProvisionSegmenter.Segment) is { MarginHeadings: true } seg
+        && seg.Provisions.FirstOrDefault(p => p.Number == "1") is { } one && NotifiedStart().IsMatch(seg.ProvisionText(one))
+        ? "Section 1 leaves the starting date of this Act to a Government notification, and this first print cannot show it. Check that the Act and this provision are in force, and from what date."
+        : null;
+    [GeneratedRegex(@"\bcome\s+into\s+force\s+on\s+such\s+dates?\s+as\s+the\s+Central\s+Government\s+may\b", RegexOptions.IgnoreCase)] private static partial Regex NotifiedStart();
 
     /// A copy whose section headings are printed in the margin: what that does to the text shown. Null otherwise.
     public static string? LayoutNotice(DocumentRecord d) => Split.GetValue(d, ProvisionSegmenter.Segment) is { MarginHeadings: true } seg

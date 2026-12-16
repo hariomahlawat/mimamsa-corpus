@@ -16,6 +16,35 @@ public class ProvisionDossierTests
             (JsonObject)JsonNode.Parse($$"""{"created_by":{"instrument":"{{instrument}}","instrument_date":"1992-09-06"},"retrospective_deemed_effect_from":{{(retro is null ? "null" : $"\"{retro}\"")}},"savings_transitional":[],"conflicts":[]}""")!);
     static ResolvedEvidence Ev(string role, string? doc) => new(role, "x", doc, doc is null ? null : 2, null, doc is null ? "COPY_NOT_HELD_IN_THIS_INSTALLATION" : "RESOLVED_TO_VERIFIED_COPY");
 
+    static DocumentRecord Act(string id, string title, params string[] pages)
+    {
+        var d = new DocumentRecord { DocId = id, DocType = "act", Title = title, Language = "en", CopySha = new string('0', 64), Provenance = new(), StatusAxes = new(), Restriction = new(), FieldOrigin = new() };
+        for (int i = 0; i < pages.Length; i++) d.Pages[i + 1] = new PageText(i + 1, pages[i], "pdf_text", false, null);
+        return d;
+    }
+
+    [Fact] public void AnActThatALaterHeldActRepealsIsNotShownAsUnchanged()
+    {
+        var old = Act("act-old", "The Synthetic Tribunals Act, 2021", "1. Text.\n35. (1) The Synthetic Tribunals Ordinance, 2021 is hereby repealed.");
+        var other = Act("act-other", "The Synthetic Pensions Act, 2020", "The Synthetic Tribunals Act, 2021 is amended. Words of the Synthetic Pensions Act, 2020 are omitted.");
+        var by = Act("act-new", "The Synthetic Tribunals Act, 2026", "1. Text.", "24. (1) The Synthetic Tribunals\nAct, 2021 (33 of 2021) is hereby repealed.\n(2) Savings.");
+        var found = StatuteRelations.RepealsIn([old, other, by]);
+        Assert.Equal(["act-old"], found.Keys);
+        Assert.Equal(("act-new", 2), (found["act-old"].DocId, found["act-old"].Page));
+        var docs = new[] { old, other, by }.ToDictionary(d => d.DocId);
+        var rel = new StatuteRelations { Instruments = [], FamilyOfDoc = new Dictionary<string, string>(), Edges = [], Notices = new Dictionary<string, List<StatuteNotice>>(),
+            CommanderTasks = [], TableStatus = new Dictionary<string, string>(), EnactedRepeals = found };
+        var label = LawStatus.For("act-old", rel, docs)!;
+        Assert.Contains("The Synthetic Tribunals Act, 2026, says this Act is repealed (page 2)", label.Text);
+        Assert.Contains("does not record the date", label.Text);                // never said to be repealed outright
+        Assert.Equal("Repeal to check", ProvisionDossier.Status(false, [], label).Label);
+        var hidden = LawStatus.For("act-old", rel, docs, id => id != "act-new")!;
+        Assert.Equal("repeal_enacted", hidden.Code);
+        Assert.DoesNotContain("2026", hidden.Text);
+        Assert.Null(hidden.Repeal);
+        Assert.Null(LawStatus.For("act-new", rel, docs));
+    }
+
     [Theory]
     [InlineData("order", "", "Ministry of Defence", false)]                    // a Removal of Difficulties Order: empty court record
     [InlineData("order", null, "Ministry of Defence", false)]

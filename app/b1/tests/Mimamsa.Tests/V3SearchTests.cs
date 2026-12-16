@@ -57,6 +57,9 @@ public class V3SearchTests
         Assert.DoesNotContain("SCHEDULE", s.ProvisionText(s.Provisions[4]));
         Assert.Equal(5, s.Provisions.Count);                                     // a numbered entry in the schedule is not a section
         Assert.Contains("in the margin", Mimamsa.Core.Statutes.ProvisionDossier.LayoutNotice(d));
+        Assert.Null(Mimamsa.Core.Statutes.ProvisionDossier.CommencementNotice(d));
+        var later = Doc("act-gazette", "act", null, GazettePages[0].Replace("on such date as may be appointed", "on such date as the Central\nGovernment may, by notification, appoint"), GazettePages[1], GazettePages[2]);
+        Assert.Contains("starting date", Mimamsa.Core.Statutes.ProvisionDossier.CommencementNotice(later));
         var poor = Doc("act-gazette", "act", null, GazettePages[0], GazettePages[1], GazettePages[2].Replace("4. The", "J4. The"));
         Assert.Equal(new[] { "1", "2", "3", "5" }, ProvisionSegmenter.Segment(poor).Provisions.Select(p => p.Number));
         Assert.Contains("The number of section 4 could not be read", Mimamsa.Core.Statutes.ProvisionDossier.LayoutNotice(poor));

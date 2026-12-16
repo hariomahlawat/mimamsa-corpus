@@ -52,7 +52,7 @@ public static partial class Api
                 provision = ProvisionLink(u), title = d.Title, doc_id = doc, page = u.StartPage, previous = Near(at - 1), next = Near(at + 1),
                 status = new { code = status.Code, label = status.Label, text = status.Text },
                 text, ocr = d.Pages.TryGetValue(u.StartPage, out var pg) && pg.Method == "ocr", quotable = d.QuotingPermitted && d.AccessMarking is null,
-                source_notices = ProvisionDossier.SourceNotices(d).Append(ProvisionDossier.LayoutNotice(d)).OfType<string>(),
+                source_notices = ProvisionDossier.SourceNotices(d).Prepend(ProvisionDossier.CommencementNotice(d)).Append(ProvisionDossier.LayoutNotice(d)).OfType<string>(),
                 prints_notes = u.HasNotes, regulations = u.Kind == ServiceRegulations.Kind,
                 history = history.Select(h => new
                 {
