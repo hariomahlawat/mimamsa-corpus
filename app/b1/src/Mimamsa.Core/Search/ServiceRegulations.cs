@@ -29,7 +29,9 @@ public static partial class ServiceRegulations
     [GeneratedRegex(@"^[A-Z(\[].{2,160}?(?:\.|—|–|-)")] private static partial Regex HeadingLike();
 
     /// The title without its volume, so the volumes of one set compare equal. Titles naming no volume keep their full text.
-    public static string SetTitle(string? title) => VolumeOn().Replace(title ?? "", "").Trim().ToLowerInvariant();
+    public static string SetTitle(string? title) => SetName(title).ToLowerInvariant();
+    /// The same, as printed ("Regulations for the Army").
+    public static string SetName(string? title) => VolumeOn().Replace(title ?? "", "").Trim();
     [GeneratedRegex(@"[,\s]*\bvol(?:ume|\.)?\s*(?:[IVX]+|\d+)\b.*$", RegexOptions.IgnoreCase | RegexOptions.Singleline)] private static partial Regex VolumeOn();
 
     public static bool Is(DocumentRecord d) => d.DocType == "regulations" && Named().IsMatch(d.Title ?? "");

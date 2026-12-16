@@ -43,6 +43,16 @@ public class ServiceRegulationsTests
         Assert.DoesNotContain("Previous", Text[s[^1].Start..s[^1].End]);
     }
 
+    [Theory]
+    [InlineData("552", true)] [InlineData("557", true)] [InlineData("562a", true)]   // a number alone on its line, without a full stop, lettered
+    [InlineData("553", false)] [InlineData("700", false)]                             // printed blank; not in the copy
+    public void ASearchedNumberIsJudgedByTheSplitParagraphs(string number, bool held)
+    {
+        var units = Split().Spans.Select((x, i) => new ProvisionUnit("v2#" + x.Number, 0, "v2", "t", ServiceRegulations.Kind, x.Number, x.Heading, false, 1, i, new[] { i }, false)).ToList();
+        Assert.Equal(held, SearchService.HeldParagraphs(units, ["v1", "v2"], number).Any());
+        Assert.Empty(SearchService.HeldParagraphs(units, ["v1"], number));
+    }
+
     [Fact] public void DraftWordingAndUnverifiedAmendmentsAreSaid()
     {
         var (s, _) = Split();

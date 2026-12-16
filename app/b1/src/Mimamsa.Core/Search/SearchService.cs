@@ -960,6 +960,14 @@ public sealed partial class SearchService
                     int st = Identifiers.ProvisionStrength(_ix.Passages[p].Text, id.Base!, id.Sub, true);
                     if (st > 0) found.Add((p, st));
                 }
+            // Regulations: the split paragraphs decide, because their printed layouts differ from Acts ("557" alone on its line)
+            if (scoped.Count > 0 && DisplayProvisions is { } held && scoped.All(d => ServiceRegulations.Is(_ix.Docs[d])))
+            {
+                var own = HeldParagraphs(held.Units, scoped.Select(d => _ix.Docs[d].DocId), id.Base!).Select(u => u.FirstPassage).ToList();
+                found.RemoveAll(x => own.Contains(x.p));
+                found.AddRange(own.Select(p => (p, 3)));
+                if (own.Count == 0) ctx.Chips.Add(new Chip("not_held", $"{label}: no text in the copy held here", "The number may be printed blank, be missing from this copy, or not exist. Check the issued Regulations."));
+            }
             foreach (var (p, st) in found.OrderByDescending(x => x.strength).ThenBy(x => x.p))
                 pinned.Add(new Hit(p, "identifier", 1e9 + st, new[] { st switch
                 {
@@ -978,6 +986,13 @@ public sealed partial class SearchService
             ctx.Phrases.Add(Text.Tokenize(id.Raw).Select(t => t.Term).ToList());
         }
         return (pinned, mentions, restWords);
+    }
+
+    /// The paragraphs with this number in a set of Regulations volumes; empty when the held copy prints no text for it.
+    public static IEnumerable<ProvisionUnit> HeldParagraphs(IEnumerable<ProvisionUnit> units, IEnumerable<string> volumes, string number)
+    {
+        var v = volumes.ToHashSet(StringComparer.Ordinal);
+        return units.Where(u => u.Kind == ServiceRegulations.Kind && v.Contains(u.DocId) && u.Number.Equals(number, StringComparison.OrdinalIgnoreCase));
     }
 
     static string NormTitle(string? t) => Legal.LegalIdentifierResolver.NormTitle(t);
