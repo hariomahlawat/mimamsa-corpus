@@ -150,3 +150,11 @@ Facts recorded with the decision, so that the label shown to users stays truthfu
 
 Effect: the instrument moves from "not held" to "held, owner-designated authoritative, typed copy". This record is not an authentication-ledger transaction and the ledger stays at v0. The text is not committed to the code repository. Ingestion into the corpus is an engineering step.
 
+### Corrections to this section, same day (after Opus's ingestion and my recheck)
+
+- **"Years to 2018" was wrong.** Every year from 2001 onward that I counted, except one, is part of a form number (for example a form numbered 2018, 2016 or 2006), not a date. The latest year that reads as a real date is August 2003, on one page of volume I. The statement that amendments to 2018 are typed in is withdrawn; the amendment state remains unverified.
+- **Paragraph coverage.** Opus's splitter gives 1,085 paragraph records (one lettered), so 1,084 of 1,405 numbers have text; 280 numbers are printed blank in the copy and 41 are not in the copy. My figure of 308 "not found" was a parser upper limit and is superseded by this count.
+- **Manual cross-check.** Paragraphs 364, 456 and 494 do have text; my parser missed them. Paragraph 473 is printed blank. So of the paragraphs the Manual cites, one has no text in this copy.
+- **Paragraph 364** is introduced in the copy as reconstructed by a draft amendment. Whether that amendment was issued is not known; an answer presenting it as settled is not fully correct.
+- **Hugging Face verification.** Both files were downloaded read-only from the private dataset at commit `481e952a6d1e2a8e47a25a388b50b5f6e4c79b76` (branch stream-a-mkr2) and their SHA-256 values and sizes match the table above.
+
