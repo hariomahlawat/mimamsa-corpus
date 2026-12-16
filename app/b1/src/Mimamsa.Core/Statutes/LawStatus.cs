@@ -7,7 +7,7 @@ using Mimamsa.Core.Generation;
 
 namespace Mimamsa.Core.Statutes;
 
-/// code: repealed | original_text | status_unsettled | later_decision | names_replaced_code | mentions_omitted
+/// code: repealed | original_text | commencement | status_unsettled | later_decision | names_replaced_code | mentions_omitted
 public sealed record LawStatusLabel(string Code, string Label, string Text, RelationEvidence? Repeal, RelationEvidence? Savings);
 
 public static class LawStatus
@@ -30,12 +30,20 @@ public static class LawStatus
             : null;
     }
 
+    const string DateSource = "(Date read from the text of the held notification, not from its record.)";
+
     /// The label for one shown passage: the document's own label, or else what held text says about the decision or about the
     /// law the passage names. `omitted`: the omitted provisions an Army text mentions (OmittedSubjects).
     public static LawStatusLabel? ForPassage(string docId, string text, StatuteRelations rel, IReadOnlyDictionary<string, DocumentRecord> docs,
                                              IReadOnlyDictionary<string, LaterDecision> later, Func<string, IEnumerable<OmittedMention>> omitted)
     {
-        if (For(docId, rel, docs) is { } own) return own;
+        // the notification is read for the code itself and for the code it replaced; the source of the date is always stated
+        StatuteNotice? Commencement(string family) => rel.Notices.TryGetValue(family, out var l0) ? l0.FirstOrDefault(n => n.Kind == "commencement_notification") : null;
+        if (For(docId, rel, docs) is { } own)
+            return own is { Code: "repealed", Repeal: { } by } && rel.FamilyOfDoc.TryGetValue(by.DocId, out var nf) && Commencement(nf) is { } cn
+                ? own with { Text = own.Text + " " + cn.Text + " " + DateSource } : own;
+        if (rel.FamilyOfDoc.TryGetValue(docId, out var fam) && Commencement(fam) is { } own2)
+            return new LawStatusLabel("commencement", "Commencement", own2.Text + " " + DateSource + " Which code governs a matter depends on its dates and the savings provisions.", own2.Evidence, null);
         if (docs.TryGetValue(docId, out var rec) && rec.DocType is not ("judgment" or "order") && rec.CorpusStatus == "unknown" && rec.CorpusStatusNote is { Length: > 0 } note)
             return new LawStatusLabel("status_unsettled", "Status not settled", note, null, null);
         if (later.TryGetValue(docId, out var l))

@@ -255,7 +255,7 @@ public class StatuteRelationsTests
             Assert.Contains(r.Notices[fam], n => n.Kind == "repeal" && n.Evidence is not null);
             Assert.Contains(r.Notices[fam], n => n.Kind == "savings_transitional" && n.Evidence is not null);
             Assert.Contains(r.Notices[fam], n => n.Kind == "commencement_delegated" && n.Evidence is not null);
-            Assert.Contains(r.Notices[fam], n => n.Kind == "commencement_notification_not_held" && n.Evidence is null);
+            Assert.Contains(r.Notices[fam], n => n.Kind == "commencement_notification" ? n.Evidence is not null : n.Kind == "commencement_notification_not_held" && n.Evidence is null);
         }
         foreach (var fam in new[] { "no:45 of 1860", "no:2 of 1974", "no:1 of 1872" })
             Assert.Contains(r.Notices[fam], n => n.Kind == "repealed_by" && n.Evidence is not null);

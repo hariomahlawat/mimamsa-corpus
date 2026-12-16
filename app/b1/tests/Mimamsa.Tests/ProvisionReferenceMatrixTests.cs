@@ -527,6 +527,15 @@ public class PassageNamingTests
         Assert.Contains("the 2008 edition", r.Source);                              // the statement names its record
     }
 
+    [Fact] public void CommencementIsReadFromTheNotification()
+    {
+        var a = Mimamsa.Core.Statutes.StatuteRelations.Appointment("NOTIFICATION\nNew Delhi, the 23rd February, 2024\nS.O. 850(E).—In exercise of the powers conferred by sub-section (2) of section 1 of the Bharatiya\nNyaya Sanhita, 2023 (45 of 2023), the Central Government hereby appoints the 1st day of July, 2024 as the\ndate on which the provisions of the said Sanhita, except the provision of sub-section (2) of section 106,\nshall come into force.")!.Value;
+        Assert.Equal(("45 of 2023", "S.O. 850(E)", "1 July 2024", "23 February 2024", "except the provision of sub-section (2) of section 106"), (a.Act, a.Number, a.Date, a.Dated, a.Except));
+        // part of an Act only, or a different power: not read as the Act's commencement
+        Assert.Null(Mimamsa.Core.Statutes.StatuteRelations.Appointment("S.R.O. 10(E)— In exercise of the powers conferred by sub-section(2) of section 1 of the Jan Vishwas (Amendment of Provisions) Act, 2026 (8 of 2026), the Central Government hereby appoints the 24th day of June, 2026 as the date on which the provisions of the said Act, in so far as it relates to serial number 16, shall come into force."));
+        Assert.Null(Mimamsa.Core.Statutes.StatuteRelations.Appointment("S.R.O. 19(E).—In exercise of the powers conferred by section 12 of the Air Force Act, 1950 (45 of 1950), the Central Government hereby notifies"));
+    }
+
     [Fact] public void PageListsAreShortened() => Assert.Equal("1, 20–22, 62", Mimamsa.Core.Statutes.Editions.Ranges(new[] { 1, 20, 21, 22, 62 }));
 
     [Fact] public void NothingIsSaidWhenTheOmittingTextIsHidden() => Assert.Empty(Omitted.In("field punishment", _ => false));

@@ -169,3 +169,7 @@ correction, the answer screen derives the service of a listed document from the 
 | ID | Sev | Area | Finding | Source | Status |
 | --- | --- | --- | --- | --- | --- |
 | R1-D019 | S2 | Corpus metadata | `ca01-cda-army-pension-part-i` is the Pension Regulations for the Army, Part I (2008), but is recorded as a judgment with the title "(untitled; see curation_note)" and no date. It is therefore not treated as regulations anywhere (provision lookup, labels, editions notice) | Held copy, p. 3 and pp. 126 to 135; Fable | OPEN: correct with the next corpus revision |
+
+| ID | Sev | Area | Finding | Source | Status |
+| --- | --- | --- | --- | --- | --- |
+| R1-D020 | S1 | Statute notices | For the BNS, BNSS and BSA the app states "No commencement notification for this code is identified in this library" and the reasoning view says the date is not established. Untrue: S.O. 850(E), 848(E) and 849(E) of 23 February 2024 are held (R1-D018). The sentence was fixed text; the library was never searched. Affects RC-3 | Found while answering Fable's question on T03 to T05 | FIXED on the R1.1 branch (read from the notification's text, exceptions included, source of the date stated). RC-3 is frozen and unchanged |

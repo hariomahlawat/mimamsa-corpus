@@ -10,7 +10,7 @@ namespace Mimamsa.Core.Statutes;
 
 public sealed record RelationEvidence(string DocId, int Page, string Quote);
 
-/// kind: commencement_delegated | commencement_secondary_source | commencement_notification_not_held | repeal | savings_transitional | repealed_by
+/// kind: commencement_delegated | commencement_notification | commencement_secondary_source | commencement_notification_not_held | repeal | savings_transitional | repealed_by
 public sealed record StatuteNotice(string Kind, string Title, string Text, RelationEvidence? Evidence, string Basis);
 
 public sealed record CommanderTask(string Task, string Purpose, IReadOnlyList<CommanderItem> Items);
@@ -41,6 +41,20 @@ public sealed partial class StatuteRelations
     [GeneratedRegex(@"^Repeal and savings", RegexOptions.IgnoreCase)] private static partial Regex RepealHeading();
     [GeneratedRegex(@"come\s+into\s+force\s+on\s+such\s+date\d{0,2}\s+as\s+the\s+Central\s+Government\s+may,?\s+by\s+notification[^.]{0,200}\.", RegexOptions.IgnoreCase)] private static partial Regex Delegated();
     [GeneratedRegex(@"[^.\n]{0,160}\b(?:1st|1)\s+July,?\s+2024\b[^.\n]{0,160}", RegexOptions.IgnoreCase)] private static partial Regex July2024();
+
+    [GeneratedRegex(@"(?<no>S\.\s?[OR]\.?\s?(?:O\.?)?\s*\d+\s?\(E\))[^A-Za-z]{0,6}In\s+exercise\s+of\s+the\s+powers\s+conferred\s+by\s+sub-?\s?section\s*\(\d+\)\s+of\s+section\s+1\s+of\s+the\s+[^;]{3,120}?\((?<act>\d+\s+of\s+\d{4})\),\s+the\s+Central\s+Government\s+hereby\s+appoints\s+the\s+(?<d>\d{1,2})(?:st|nd|rd|th)\s+day\s+of\s+(?<m>[A-Z][a-z]+),?\s+(?<y>\d{4})\s+as\s+the\s+date\s+on\s+which\s+the\s+provisions\s+of\s+the\s+said\s+\w+(?<ex>,\s+except\s+.{5,220}?)?,?\s+shall\s+come\s+into\s+force\.", RegexOptions.Singleline)]
+    private static partial Regex Appointed();
+    [GeneratedRegex(@"New\s+Delhi,\s+the\s+(?<d>\d{1,2})(?:st|nd|rd|th)\s+(?<m>[A-Z][a-z]+),?\s+(?<y>\d{4})")] private static partial Regex Dated();
+
+    /// A Gazette notification's appointment of the day a whole Act comes into force, read from its text; null when it is not one.
+    public static (string Act, string Number, string Date, string? Dated, string? Except, string Quote)? Appointment(string text)
+    {
+        if (Appointed().Match(text) is not { Success: true } m) return null;
+        var on = Dated().Matches(text[..m.Index]).LastOrDefault();
+        return (Squash(m.Groups["act"].Value), Squash(m.Groups["no"].Value), $"{m.Groups["d"].Value} {m.Groups["m"].Value} {m.Groups["y"].Value}",
+            on is null ? null : $"{on.Groups["d"].Value} {on.Groups["m"].Value} {on.Groups["y"].Value}",
+            m.Groups["ex"].Success ? Squash(m.Groups["ex"].Value.TrimStart(',', ' ')) : null, Squash(m.Value));
+    }
 
     static readonly Dictionary<string, string> OldNames = new()
     {
@@ -75,6 +89,9 @@ public sealed partial class StatuteRelations
         var notices = new Dictionary<string, List<StatuteNotice>>();
         void Add(string fam, StatuteNotice n) => (notices.TryGetValue(fam, out var l) ? l : notices[fam] = new()).Add(n);
 
+        var appointed = g.Documents.Values.Where(d => d.DocType == "notification" && d.OriginalVerified && d.PageCount <= 12).OrderBy(d => d.DocId, StringComparer.Ordinal)
+            .SelectMany(d => d.Pages.Values.OrderBy(p => p.Page).Select(p => (d.DocId, p.Page, A: Appointment(p.Text)))).Where(x => x.A is not null).ToList();
+
         foreach (var t in Correspondence.KnownTables)
         {
             if (!g.Documents.TryGetValue(t.DocId, out var td) || !td.OriginalVerified || td.DerivativeId is null) { tableStatus[t.DocId] = "not held"; continue; }
@@ -94,7 +111,11 @@ public sealed partial class StatuteRelations
                         new RelationEvidence(newDoc.DocId, pg.Page, Squash(dm.Value)), "Quoted from the held text of the Act."));
                     break;
                 }
-            Add(t.NewFamily, new StatuteNotice("commencement_notification_not_held", "Commencement notification",
+            if (appointed.FirstOrDefault(x => "no:" + x.A!.Value.Act == t.NewFamily) is { A: { } ap } held)
+                Add(t.NewFamily, new StatuteNotice("commencement_notification", "Commencement notification",
+                    $"Notification {ap.Number}{(ap.Dated is null ? "" : $" dated {ap.Dated}")} appoints {ap.Date} as the date the {t.NewName} comes into force{(ap.Except is null ? "" : $", {ap.Except}")}.",
+                    new RelationEvidence(held.DocId, held.Page, ap.Quote), "Number and dates read from the text of the held notification; they are not yet in its record."));
+            else Add(t.NewFamily, new StatuteNotice("commencement_notification_not_held", "Commencement notification",
                 "No commencement notification for this code is identified in this library. The date is therefore not established from primary text here.",
                 null, "No held document is linked as the commencement notification."));
             // a secondary source stating the date (the comparison table itself)
