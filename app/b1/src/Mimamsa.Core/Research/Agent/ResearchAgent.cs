@@ -49,6 +49,9 @@ public sealed record AgentOptions
     public Func<string, bool>? NamesProvision { get; init; }
     /// R1.1 experiment: false shows passages by search rank and leaves the model only the planning step.
     public bool ModelSelects { get; init; } = true;
+    /// R1.1: the words an Act prints for the question's plain-English phrases (PlainWords). They count as the question's own when
+    /// a passage must share a word with it: "hit his commander" shares none with "Striking or threatening superior officers".
+    public Func<string, IReadOnlyList<string>>? PrintedWords { get; init; }
     public int MaxQuoteChars { get; init; } = 700;
     public int ModelPassageChars { get; init; } = 360;
     /// PD-AI-02: generated synthesis is shown only when this is true (owner decision pending; default OFF).
@@ -164,7 +167,7 @@ public sealed partial class ResearchAgent
         Progress?.Invoke("match", Math.Min(selected.Count, _o.MaxEvidence));
 
         // 5. propose verbatim quotations (deterministic sentence choice) and verify them (v0, unchanged)
-        var terms = Terms(question + " " + string.Join(" ", queries));
+        var terms = Terms(question + " " + string.Join(" ", queries.Concat(_o.PrintedWords?.Invoke(question) ?? [])));
         var units = new List<ProposedUnit>(); var proposals = new List<(string id, Passage p, EvidenceRole role, int s, int e)>();
         var discovery = new List<(Passage p, EvidenceRole role, int s, int e, AgentDoc d)>();
         foreach (var (p, role) in selected.Take(_o.MaxEvidence))

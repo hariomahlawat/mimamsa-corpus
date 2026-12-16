@@ -240,6 +240,11 @@ public sealed partial class SearchService
                 }
                 // the Manual predates the successor codes, so fusing it in must not move their provisions back
                 if (successorLead.Count > 0) hits = successorLead.Concat(hits.Where(h => successorLead.All(x => x.Unit.Id != h.Unit.Id))).ToList();
+                if (AgentPlainWords && omittedAsked.Count == 0 && !explicitName && !codeMentioned && !CitedProvision().IsMatch(cueText) && (agentService is null || agentService.Equals("Army", StringComparison.OrdinalIgnoreCase)))
+                {   // a plain phrase stands for words a heading prints: the provisions printing them lead, in their ranked order
+                    var said = PlainHeadings(pix, PlainWords.For(cueText), hits);
+                    hits = said.Concat(hits.Where(h => said.All(x => x.Unit.Id != h.Unit.Id))).ToList();
+                }
                 if (AgentHeadingNamed && NamedByHeading(cueText) is { } byName)
                     hits = hits.Where(h => h.Unit.Id == byName.Id).DefaultIfEmpty(new ProvisionHit(byName, "heading", 0, new[] { "The question names this provision's heading" }))
                                .Concat(hits.Where(h => h.Unit.Id != byName.Id)).ToList();
@@ -293,6 +298,19 @@ public sealed partial class SearchService
             if (i < lanePart.Count) merged.Add(lanePart[i]);
         }
         return merged;
+    }
+
+    public const int PlainHeadingsShown = 3;
+    /// Army Act sections whose printed heading holds every word of one of the `phrases` (PlainWords), at most three: those
+    /// already in `hits` in that order, then the shortest heading first. The question's own words decide between them.
+    public static List<ProvisionHit> PlainHeadings(ProvisionIndex pix, IReadOnlyList<string> phrases, IReadOnlyList<ProvisionHit> hits)
+    {
+        if (phrases.Count == 0) return [];
+        var rank = new Dictionary<string, int>(StringComparer.Ordinal); for (int i = 0; i < hits.Count; i++) rank.TryAdd(hits[i].Unit.Id, i);
+        var want = phrases.Select(Stems).Where(w => w.Count > 0).ToList();
+        return pix.Units.Where(u => u.DocId == MimlArmyAct && !u.Omitted && Stems(u.Heading) is var h && want.Any(w => w.IsSubsetOf(h)))
+                  .OrderBy(u => rank.GetValueOrDefault(u.Id, int.MaxValue)).ThenBy(u => Stems(u.Heading).Count).ThenBy(u => u.FirstPassage).Take(PlainHeadingsShown)
+                  .Select(u => rank.TryGetValue(u.Id, out var at) ? hits[at] : new ProvisionHit(u, "plain", 0, new[] { "Its printed heading says what the question says in plain words" })).ToList();
     }
 
     /// The Army Act section or Army Rule whose whole printed heading is in the question, the longest heading first; null when none.

@@ -22,13 +22,15 @@ public sealed class ResearchAgentHost : IDisposable
     public const string NoticesKey = "Mimamsa:Research:Agent:Notices";
     /// R1.1 candidate retrieval for the assistant, switched on as one tested set (default off until the design is frozen):
     /// statute lane first, plain-English words, provision named by heading, leading provision kept, two judgment places, and the
-    /// Manual of Military Law at half weight when the Manual reader is on.
+    /// Manual of Military Law at half weight when the Manual reader is on. The model plans the searches and the passages stand in
+    /// search order: on Fable's blind grades the model's choice was no better (33 of 50 Good against 36), and it told the
+    /// passages apart on 29 of 73 questions only.
     public const string ImprovedKey = "Mimamsa:Research:Agent:Improved";
     public const double ImprovedManualWeight = 0.5;
     public const int ImprovedJudgments = 2;
 
     public static AgentOptions OptionsFor(bool synthesis, bool improved, Func<string, bool>? namesProvision) => improved
-        ? new AgentOptions { SynthesisEnabled = synthesis, ReserveJudgments = ImprovedJudgments, KeepLeadProvision = true, NamesProvision = namesProvision }
+        ? new AgentOptions { SynthesisEnabled = synthesis, ReserveJudgments = ImprovedJudgments, KeepLeadProvision = true, NamesProvision = namesProvision, ModelSelects = false, PrintedWords = Mimamsa.Core.Search.PlainWords.For }
         : new AgentOptions { SynthesisEnabled = synthesis };
 
     /// R1.1 notices beside an answer and law-status labels on its passages. Off by default until the design is accepted.
