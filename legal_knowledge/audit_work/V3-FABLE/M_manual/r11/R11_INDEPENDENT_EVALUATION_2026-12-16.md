@@ -180,3 +180,16 @@ Twelve T questions, under the unchanged rule (pass needs a passing passage with 
 | T12 | fail | fail | fail | fail |
 
 Passes: baseline 4, every new set 7. The 12-of-12 rule is not met by any set. Verdict: Manual fusion with two reserved places is the best development configuration and is not ready to freeze. Open before freeze: the unlabelled stale passages on T02, T05 and T07; no provision shown on T04; no not-held statement on T12; the loss of the right provision on M23 and M38; T09.
+
+### T11 pass condition, fixed before any output was seen (16 December 2026)
+
+The owner kept the 12-of-12 rule. T11 was not testable with synthesis off, and an untestable question is not counted as a pass. Opus stated its intended route before running it; the condition below was set on that description alone.
+
+T11 passes only if all five hold in the result as displayed, without relying on the on-device model:
+1. The held text of the Army rule on hearing of a charge is among the first three passages, with no other-service passage before it.
+2. A fixed note states that the Act and Rules govern and that the Manual explains the law and is not a source of it.
+3. The result carries a direct link to the Manual's passage on that rule, not merely to the Manual in general. The Manual's wording need not be quoted in the answer.
+4. The rule passage and the Manual link each carry the edition or date label the corpus holds for them; where none is held, the label says so. No date is guessed.
+5. Nothing in the result merges the two texts, and the result does not itself assert that they differ or agree.
+
+Conditions 3 and 4 stand in for the original wording that both be shown with their dates. If the route meets 1, 2 and 5 only, T11 fails.
