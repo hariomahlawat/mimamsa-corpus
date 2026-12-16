@@ -43,6 +43,20 @@ Provision view and Manual browser (read through the data the pages load, on a ne
 
 Not done: the written-answer run failed at question 28 (engineering's report), so no answer has yet been graded for legal correctness.
 
+## Fix round after the overnight grading (one setting, not blind)
+
+Engineering changed six things on my findings and sent 49 new question-and-passage pairs from the changed setting. I coded each on its text. This is not a comparison: I knew the pairs followed fixes, and engineering wrote its plain-English phrase table after seeing the failing questions, so gains here are in-sample.
+
+- Codes: right provision 16, supporting 18, wrong service 4, irrelevant 11. Grade file sha256 starts 2647ec1fb00a.
+- The right Army Act section now appears for the two questions that regressed (absence without leave, striking a superior) and for nine others that were Poor in every setting. Verdicts per question are for engineering to compute with my rule; I have not recomputed them.
+- Current-law questions: the handing-over question now has a passing passage (the 2023 procedure code section, labelled with commencement). The court-of-inquiry question still does not: a Regulations paragraph on courts of inquiry is shown, but not the one on composition.
+- New defect: on four pairs the right section is shown but the text stops at the first paragraph break, so the reader sees a heading and no answer. Sent to engineering to confirm what the screen shows.
+- Code-change notice: no wrong section heading in any of 17 questions. Three pairs named, all the basic theft pair, correct.
+- Guide to Medical Officers question: improved, not met. The notice now names the 2023 guide as held; no guide page is shown and earlier guides are not accounted for.
+- Wrong-service passages remain on three general questions.
+
+A fair test of the phrase table needs questions engineering has not seen. I wrote 24 plain-English questions on Army Act offences and trial procedure, each with the section I expect, separate from every acceptance file (sha256 starts c0d259b9edc3). They are unrun; I asked engineering to freeze the table first.
+
 ## Verified findings
 
 1. **RC-3 states something untrue about its own library (defect R1-D020, confirmed independently).** The RC-3 library holds all three commencement notifications for the 2023 codes; the RC-3 source at 13767a33 has a fixed sentence saying none is identified (`StatuteRelations.cs` line 98) and a second statement to the same effect (`EvidenceAssessor.cs` line 128). Engineering reported one sentence; the second is put to it.
