@@ -181,7 +181,7 @@ public sealed partial class LegalIdentifierResolver
         var top = cands.Where(c => c.extra == best).Select(c => c.d).ToList();
         var titles = top.Select(d => NormTitle(InstrumentTitle(_docs[d]))).Distinct().ToList();
         if (titles.Count == 1)
-            return new InstrumentScope(ScopeKind.Scoped, top, _docs[top.OrderBy(d => PrimaryRank(_docs[d])).First()].Title ?? string.Join(" ", rawWords), aliases, expanded);
+            return new InstrumentScope(ScopeKind.Scoped, top, (_docs[top.OrderBy(d => PrimaryRank(_docs[d])).First()] is var one && ServiceRegulations.Is(one) ? ServiceRegulations.SetName(one.Title) : one.Title) ?? string.Join(" ", rawWords), aliases, expanded);
         return new InstrumentScope(ScopeKind.Ambiguous, Array.Empty<int>(), string.Join("; ", top.Select(d => _docs[d].Title).Distinct().Take(6)), aliases, expanded)
         { CandidateDocs = cands.OrderBy(c => c.extra).ThenBy(c => _docs[c.d].Title, StringComparer.OrdinalIgnoreCase).Select(c => c.d).ToList() };
     }

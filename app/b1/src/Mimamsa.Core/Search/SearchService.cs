@@ -960,6 +960,8 @@ public sealed partial class SearchService
                     int st = Identifiers.ProvisionStrength(_ix.Passages[p].Text, id.Base!, id.Sub, true);
                     if (st > 0) found.Add((p, st));
                 }
+            if (found.Count == 0 && scoped.Count > 0 && scoped.All(d => ServiceRegulations.Is(_ix.Docs[d])))
+                ctx.Chips.Add(new Chip("not_held", $"{label}: no text in the copy held here", "The number may be printed blank, be missing from this copy, or not exist. Check the issued Regulations."));
             foreach (var (p, st) in found.OrderByDescending(x => x.strength).ThenBy(x => x.p))
                 pinned.Add(new Hit(p, "identifier", 1e9 + st, new[] { st switch
                 {

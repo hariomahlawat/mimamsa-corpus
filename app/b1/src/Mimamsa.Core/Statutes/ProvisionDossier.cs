@@ -21,6 +21,8 @@ public sealed record ProvisionCitation(string DocId, int? Page, string? Quote, i
 
 public static partial class ProvisionDossier
 {
+    /// Kinds that change a provision. The others are editions of the same instrument, not another instrument.
+    public static bool IsChange(string kind) => Changing.Contains(kind);
     static readonly string[] Changing = ["amendment_words", "substitution", "insertion", "omission", "repeal", "repeal_with_savings"];
 
     /// What the reader must know about the held copy before relying on its wording: incomplete or unchecked completeness,

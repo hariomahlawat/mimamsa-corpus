@@ -60,7 +60,7 @@ export async function provisionPage(main, nav, docId, number, manualOn) {
         v.conflicting ? h("div.prov-flag", "The sources held here differ on this change. Compare them.") : null,
         ...v.savings.map((x) => h("div", "Savings: ", x)),
         v.pages.length ? h("div", "Read: ", ...v.pages.flatMap((x, i) => [i ? "; " : "", page(x)])) : null,
-        v.instrument_held ? null : h("div.muted", "The instrument itself is not in this library."))))
+        v.instrument_held ? null : h("div.muted", v.is_change ? "The instrument itself is not in this library." : "The text as first published is not in this library. The held text is a later compilation."))))
         : h("p", "No version of this provision is recorded."),
       h("p.muted", r.history_note)),
     manualBox,

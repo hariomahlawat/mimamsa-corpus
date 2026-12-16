@@ -87,6 +87,7 @@ public class ProvisionReferenceMatrixTests
         var units = new List<ProvisionUnit> { U(0, "para", "348"), U(1, "para", "700"), U(2, "s", "48"), U(3, "r", "22") };
         var structure = Enumerable.Range(0, 4).ToDictionary(i => i, i => new ProvisionStructure(i, docs[i].DocId, "split", 1, new SegmentationDiagnostics(1, 1, 1, 0, "1", null)));
         var resolver = new LegalIdentifierResolver(docs, docs.Select(x => Text.Tokenize(x.Title ?? "").Select(t => t.Term).ToHashSet()).ToList());
+        Assert.Equal("Regulations for the Army", resolver.ResolveInstrument(["Regulations", "for", "the", "Army"]).Text);      // the set, not one volume of it
         var got = ProvisionReferences.Resolve(query, resolver, new ProvisionCatalog(units, structure), _ => false).References.Single();
         Assert.True((number is null ? "unresolved" : "resolved") == got.State, got.Reason + ": " + got.Message);
         Assert.Equal(doc is null ? [] : new[] { doc }, got.Units.Select(u => u.DocId));

@@ -44,7 +44,7 @@ public static partial class Api
                 .OrderByDescending(x => x.d.IssueDate, StringComparer.Ordinal).ThenBy(x => x.d.DocId, StringComparer.Ordinal).ToList();
 
             var notHeld = s.Search.NotHeldInstruments(string.Join("\n", text)).Select(n => new { name = n, why = "Named in the text of this provision." })
-                .Concat(history.Where(h => !h.InstrumentHeld && h.Kind is not ("edition" or "commencement"))
+                .Concat(history.Where(h => !h.InstrumentHeld && ProvisionDossier.IsChange(h.Kind))
                     .Select(h => h.Instrument).Distinct().Select(n => new { name = n, why = "Recorded in the amendment history; no copy of it is in the library." })).ToList();
 
             return Json(new
@@ -56,7 +56,7 @@ public static partial class Api
                 prints_notes = u.HasNotes, regulations = u.Kind == ServiceRegulations.Kind,
                 history = history.Select(h => new
                 {
-                    kind = h.Kind, change = h.Change, instrument = h.Instrument, instrument_date = h.InstrumentDate, when = h.When, date_stated = h.DateStated,
+                    kind = h.Kind, is_change = ProvisionDossier.IsChange(h.Kind), change = h.Change, instrument = h.Instrument, instrument_date = h.InstrumentDate, when = h.When, date_stated = h.DateStated,
                     instrument_held = h.InstrumentHeld, conflicting = h.Conflicting, savings = h.Savings,
                     pages = h.HeldPages.Where(e => e.DocId is not null && Seen(e.DocId)).GroupBy(e => (e.DocId, e.Page)).Select(e => Page(e.Key.DocId!, e.Key.Page)),
                 }),

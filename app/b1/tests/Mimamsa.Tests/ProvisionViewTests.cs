@@ -38,6 +38,12 @@ public class ProvisionDossierTests
     }
 
     [Theory]
+    [InlineData("as_enacted", false)]            // the first edition of the same Act is not a missing instrument
+    [InlineData("edition", false)] [InlineData("commencement", false)]
+    [InlineData("omission", true)] [InlineData("substitution", true)]
+    public void OnlyAChangeNamesAnotherInstrument(string kind, bool change) => Assert.Equal(change, ProvisionDossier.IsChange(kind));
+
+    [Theory]
     [InlineData("COMPLETE", true, 0)]
     [InlineData("TRUNCATED_AT_SOURCE", true, 1)]
     [InlineData(null, true, 1)]                          // completeness never checked
