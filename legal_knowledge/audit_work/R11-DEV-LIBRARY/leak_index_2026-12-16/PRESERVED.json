@@ -1,0 +1,22 @@
+[
+ {
+  "from": "disclosure_index.json",
+  "preserved_as": "disclosure_index.2026-12-10-r3.json",
+  "sha256": "4060307374d8a23152ce44392e0c912c1a770c84687a88176ff7f176b4c94935"
+ },
+ {
+  "from": "fingerprints.json",
+  "preserved_as": "fingerprints.2026-12-10-r3.json",
+  "sha256": "aca231d82045bfa826ff56053e1bc72965db40ee72f4b5352e4d2d5ad7309353"
+ },
+ {
+  "from": "disclosure_index.manifest.json",
+  "preserved_as": "disclosure_index.manifest.2026-12-10-r3.json",
+  "sha256": "f1042dae91ad88620f365b1c5a485b0ec08bf372900b4b429ad5260113e05057"
+ },
+ {
+  "from": "fingerprints.manifest.json",
+  "preserved_as": "fingerprints.manifest.2026-12-10-r3.json",
+  "sha256": "25bfa9c58e2d5e8c50aeb7769ecf6d44b5f8fa50328d9bda4c607e83641c88fc"
+ }
+]
