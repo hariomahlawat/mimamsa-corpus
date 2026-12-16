@@ -204,7 +204,7 @@ public static partial class Api
                     @ref = e.Ref, doc_id = e.DocId, copy_sha256 = e.CopySha256, title = e.Title, page = e.Page, start = e.Start, end = e.End,
                     text = e.Text, role = e.Role.ToString().ToLowerInvariant(), kind = e.Kind.ToString().ToLowerInvariant(), doc_type = e.DocType, issue_date = e.IssueDate,
                     link = $"/d/{Uri.EscapeDataString(e.DocId)}?p={e.Page}&copy={e.CopySha256[..12]}",
-                    text_quality_flagged = flags.TryGetValue(e.Ref, out var f) && f.q, starts_mid_sentence = f.sm, ends_mid_sentence = f.em,
+                    text_quality_flagged = flags.TryGetValue(e.Ref, out var f) && f.q, starts_mid_sentence = f.sm, ends_mid_sentence = f.em, continues = e.Continues,
                     law_status = !host.NoticesEnabled ? null : LawStatusJson(s, e.DocId, e.Text, e.Page, e.Start, e.End),
                 }),
                 pack = ans.PackReference is null ? null : new { reference = ans.PackReference, sha256 = ans.PackSha256, policy = verifier.PolicyVersion },

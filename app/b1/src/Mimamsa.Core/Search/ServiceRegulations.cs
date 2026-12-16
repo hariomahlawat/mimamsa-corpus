@@ -120,7 +120,7 @@ public static partial class ServiceRegulations
             while (end > i + 1 && (lines[end - 1].Text.Trim().Length == 0 || OnlyNumbers().IsMatch(lines[end - 1].Text) || Viewer().IsMatch(lines[end - 1].Text))) end--;
             int from = lines[i].Start + (lines[i].Text.Length - lines[i].Text.TrimStart().Length), to = lines[end - 1].End;
             var body = text[from..to];
-            if (Regex.Replace(body, @"[\W\d]+", "").Length < 3) { blank.Add(N(run[o].Number)); continue; }
+            if (Regex.Replace(body, @"[\W\d]+", "") is var letters && (letters.Length < 3 || Regex.IsMatch(letters, "^bla[cn]k$", RegexOptions.IgnoreCase))) { blank.Add(N(run[o].Number)); continue; }
             var flat = Regex.Replace(body, @"\s+", " ").Trim();
             var h = HeadingOf().Match(flat);
             var head = h.Success ? h.Groups["h"].Value.Trim() : "";

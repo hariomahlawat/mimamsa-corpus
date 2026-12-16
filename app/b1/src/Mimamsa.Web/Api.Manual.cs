@@ -45,7 +45,7 @@ public static partial class Api
             {
                 notice = ManualNotice, id = u.Id, kind = u.Kind, group = u.Group, title = u.GroupTitle, number = u.Number, heading = u.Heading,
                 text = u.Text, notes = u.Notes, status = ManualStatus(u, omitted), edition = ManualEdition(u),
-                status_recorded = u.Kind != ManualUnit.Provision || u.StatuteStatus is not null || omitted.Contains(u.Id),
+                status_recorded = u.Kind != ManualUnit.Provision || u.StatuteStatus is not null || ManualStatus(u, omitted) is not null,
                 not_held = ArmyRegulations().IsMatch(u.Text + " " + u.Notes) ? s.Search.NotHeldInstruments("Regulations for the Army") : [], previous = Near(i - 1), next = Near(i + 1),
                 provisions = u.Refs.Select(k => ManualProvision(s, reader, k, omitted)).ToList(),
                 cited_by = u.Kind != ManualUnit.Provision ? null
@@ -97,7 +97,19 @@ public static partial class Api
 
     /// Keys of provisions printed as omitted in the held Act and Rules the caller may see. The Manual's own records carry no
     /// status for any rule, so without this an omitted rule's page would show no warning.
-    static HashSet<string> HeldOmitted(AppServices s) =>
+    static HeldStatus HeldOmitted(AppServices s) => new(OmittedKeys(s), AmendedKeys.GetValue(s.Generation, g =>
+        new[] { ("act-army-1950", "s", "s."), ("rules-army-rules-1954", "r", "r.") }.SelectMany(x =>
+        {
+            var code = Core.Graph.GraphIds.InstrumentCode(x.Item1);
+            return g.ProvisionVersions.Where(v => Core.Graph.GraphIds.CodeFromA4Family(v.Family) == code && ProvisionDossier.IsChange(v.VersionKind) && v.Provision.Trim().StartsWith(x.Item2 + ".", StringComparison.OrdinalIgnoreCase))
+                    .Select(v => x.Item3 + v.Provision.Trim()[(x.Item2.Length + 1)..]);
+        }).ToHashSet(StringComparer.OrdinalIgnoreCase)));
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Mimamsa.Core.Generation.GenerationStore, HashSet<string>> AmendedKeys = new();
+
+    /// What the held Act and Rules record about the provisions the Manual prints: omitted, or changed by an instrument.
+    sealed record HeldStatus(HashSet<string> Omitted, HashSet<string> Amended) { public bool Contains(string id) => Omitted.Contains(id); }
+
+    static HashSet<string> OmittedKeys(AppServices s) =>
         ProvisionsOf(s)?.Units.Where(x => x.Omitted && x.DocId is "act-army-1950" or "rules-army-rules-1954")
             .Where(x => s.VisibleDocument(x.DocId) is not null)
             .Select(x => (x.DocId == "act-army-1950" ? "s." : "r.") + x.Number).ToHashSet(StringComparer.OrdinalIgnoreCase) ?? [];
@@ -135,7 +147,7 @@ public static partial class Api
 
     /// The period the text reflects, from the latest instruments its notes cite (Fable e593c995: counts over the held text).
     static string ManualEdition(ManualUnit u) => u.Kind == ManualUnit.Provision
-        ? "Notes as at the 1990s. Later amendments and judgments are not covered."
+        ? "Notes as at the 1990s, judged from the latest instruments they cite. Later amendments and judgments are not covered."
         : "This commentary is older than the notes on the Act and Rules, and treats some provisions since omitted as current.";
 
     [System.Text.RegularExpressions.GeneratedRegex(@"\b(?:Regs?\.?|Regulations?)\s+(?:for\s+the\s+)?Army\b|\bArmy\s+Reg", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
@@ -152,9 +164,9 @@ public static partial class Api
     }
 
     /// Only a status that warns: "in force" is not repeated from the Manual's records as if it were verified.
-    static string? ManualStatus(ManualUnit u, HashSet<string> omitted) => u.Kind == ManualUnit.Provision && omitted.Contains(u.Id) ? "omitted" : u.StatuteStatus is "omitted" or "repealed" or "amended" ? u.StatuteStatus : null;
+    static string? ManualStatus(ManualUnit u, HeldStatus omitted) => u.Kind == ManualUnit.Provision && omitted.Contains(u.Id) ? "omitted" : u.StatuteStatus is "omitted" or "repealed" or "amended" ? u.StatuteStatus : u.Kind == ManualUnit.Provision && omitted.Amended.Contains(u.Id) ? "amended" : null;
 
-    static object ManualProvision(AppServices s, ManualReader reader, string key, HashSet<string> omitted)
+    static object ManualProvision(AppServices s, ManualReader reader, string key, HeldStatus omitted)
     {
         var rule = key.StartsWith("r.", StringComparison.Ordinal);
         var docId = rule ? "rules-army-rules-1954" : "act-army-1950"; var number = key[2..];

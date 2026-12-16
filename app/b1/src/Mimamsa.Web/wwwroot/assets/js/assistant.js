@@ -246,7 +246,8 @@ function item(e) {
     h("div.ask-item-head", h("span.mono.ref", e.ref), h("span.ask-title", { title: e.title }, e.title)),
     h("div.ask-meta", h("span", [typeLabel(e.doc_type) || e.doc_type, e.issue_date ? fmtDate(e.issue_date) : null].filter(Boolean).join(" · ")), h("span.mono", `p. ${e.page}`), ...flags),
     e.law_status ? h("p.ask-law-status", { role: "note" }, h("strong", e.law_status.label + ". "), e.law_status.text) : null,
-    h("blockquote.ask-text", (e.starts_mid_sentence ? "… " : "") + reflow(e.text) + (e.ends_mid_sentence ? " …" : "")));
+    h("blockquote.ask-text", (e.starts_mid_sentence ? "… " : "") + reflow(e.text) + (e.ends_mid_sentence ? " …" : "")),
+    e.continues ? h("p.muted.small.ask-continues", "This section may continue. Open it to read the rest.") : null);
   return li;
 }
 

@@ -125,6 +125,19 @@ public class ProvisionDossierTests
         Assert.Equal("Replaced: s.5: replaced", h.Change);            // notes to checkers are not shown
     }
 
+    [Theory]
+    [InlineData("75. [Old.] Omitted by Act 37 of 1992, s. 2 (w.e.f. 6-9-1992).", "6 September 1992")]
+    [InlineData("Omitted (w.e.f. 6-9-1992) and again (w.e.f. 7-9-1992).", null)]
+    [InlineData("Omitted (w.e.f. 31-2-1992).", null)]
+    [InlineData("Omitted.", null)]
+    public void APrintedDateIsGivenAsTheCompilations(string text, string? date)
+    {
+        Assert.Equal(date, ProvisionDossier.PrintedDate(text));
+        var h = ProvisionDossier.History([V("v1", "s.5", "omission", "NOT_STATED_PENDING_ADVICE")], "AA-1950", "s", "5");
+        var said = ProvisionDossier.Status(true, h, null, null, text).Text;
+        if (date is null) Assert.DoesNotContain("compilation prints", said); else Assert.Contains($"The held compilation prints {date} as the date.", said);
+    }
+
     [Fact] public void StatusNeverClaimsAProvisionIsInForce()
     {
         List<ProvisionChange> H(params string[] kinds) => ProvisionDossier.History(kinds.Select((k, i) => V($"v{i}", "s.5", k, "NOT_STATED_PENDING_ADVICE")), "AA-1950", "s", "5");

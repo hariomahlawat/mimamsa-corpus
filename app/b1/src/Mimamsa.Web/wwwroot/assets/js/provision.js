@@ -29,7 +29,7 @@ export async function provisionPage(main, nav, docId, number, manualOn) {
   catch (e) {
     if (!body.isConnected) return;
     live.pending = e?.status !== 404;
-    clear(body); add(body, h("h2", "Not available"), h("p", { role: "alert" }, e?.status === 404 ? "This provision was not found in the text held here." : "The provision could not be loaded. Try again."),
+    clear(body); add(body, h("h2", "Not available"), h("p", { role: "alert" }, e?.status === 404 ? (e.body?.state === "blank" ? e.body.notice : "This provision was not found in the text held here.") : "The provision could not be loaded. Try again."),
       h("p", to("/s", "Acts, Rules and Regulations")));
     return;
   }
@@ -60,7 +60,7 @@ export async function provisionPage(main, nav, docId, number, manualOn) {
         v.conflicting ? h("div.prov-flag", "The sources held here differ on this change. Compare them.") : null,
         ...v.savings.map((x) => h("div", "Savings: ", x)),
         v.pages.length ? h("div", "Read: ", ...v.pages.flatMap((x, i) => [i ? "; " : "", page(x)])) : null,
-        v.instrument_held ? null : h("div.muted", v.is_change ? "The instrument itself is not in this library." : "The text as first published is not in this library. The held text is a later compilation."))))
+        v.instrument_held ? null : h("div.muted", v.is_change ? "The instrument itself is not in this library." : "No page of the text as first published is linked to this provision here. The held text is a later compilation."))))
         : h("p", "No version of this provision is recorded."),
       h("p.muted", r.history_note)),
     manualBox,

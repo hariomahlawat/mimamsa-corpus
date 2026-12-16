@@ -38,6 +38,23 @@ public class V3SearchTests
         Assert.All(s.Provisions, p => Assert.Equal(p.End, p.NotesStart)); // Acts carry no NOTES field
     }
 
+    [Fact] public void TheLastSectionStopsAtTheFirstSchedule()
+    {
+        var s = ProvisionSegmenter.Segment(Doc("act-example", "act", null, ActText.Replace("THE SCHEDULE", "THE FIRST SCHEDULE")));
+        Assert.DoesNotContain("SCHEDULE", s.ProvisionText(s.Provisions[^1]));
+    }
+
+    // a ministry letter that puts rules into force: its list of addressees is numbered too, and its second appendix starts again
+    [Fact] public void AddresseesOfACoveringLetterAreNotRules()
+    {
+        const string rules = "Appendix I\n\n1. Title. These are the rules.\n\n2. Extent. They apply to all.\n\n3. Duty. A person is on duty when ordered.\n\n";
+        const string text = "To\n\nThe Chief\n\nThese rules shall apply.\n\nCopy to :-\n\n1. The Secretary\n\n2. The CGDA\n\n5. The PCDA\n\n" + rules + "Appendix II\n\n4. Guide. A different text.\n";
+        var s = ProvisionSegmenter.Segment(Doc("rules-letter", "rules", null, text));
+        Assert.Equal(new[] { "1", "2", "3" }, s.Provisions.Select(p => p.Number));
+        Assert.StartsWith("1. Title", s.ProvisionText(s.Provisions[0])); Assert.DoesNotContain("Appendix II", s.ProvisionText(s.Provisions[^1]));
+        Assert.Equal("4", ProvisionSegmenter.Segment(Doc("rules-plain", "rules", null, rules + "4. Guide. A different text.\n")).Provisions[^1].Number);   // no letter: unchanged
+    }
+
     // Gazette print: the section opens with its words and the heading stands in the margin, read at the foot of the page.
     static readonly string[] GazettePages =
     [

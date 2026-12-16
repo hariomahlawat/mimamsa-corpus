@@ -77,6 +77,27 @@ public class ResearchAgentTests
         Assert.True(Shown("period of limitation for trial", 45)!.Length <= 45);
     }
 
+    sealed class OnePage(string text, bool servable = true) : IClaimEvidenceSource
+    { public SourcePage? Page(string d, string c, int p) => (d, c, p) == ("act-x", ShaA, 1) ? new SourcePage(d, c, p, text, servable, true, "The X Act") : null; }
+
+    [Fact]
+    public void A_section_stored_in_several_passages_is_quoted_to_its_end()
+    {
+        const string head = "39. Absence without leave.—Any person who commits any of the following offences, that is to say,—\n\n";
+        const string rule = "(a) absents himself without leave; or\n\n(b) overstays leave,\n\nshall be liable to imprisonment for three years.";
+        const string page = head + rule + "\n\n40. Striking.—Any person who strikes another.";
+        var src = new OnePage(page);
+        ResearchAgent A(params Passage[] ps) => new((q, k) => ps, d => new AgentDoc("act-x", ShaA, "The X Act", "act", null), new ClaimVerifier(src, new IssuedPackRegistry()), null, null, src);
+        Passage P(string id, int s, int e) => new("act-x", id, 1, s, e, null, page[s..e]);
+        var first = P("p1", 0, head.Length); var second = P("p2", head.Length, head.Length + rule.Length); var last = P("p3", page.IndexOf("40."), page.Length);
+        var a = A(first, second, last).Ask(Ctx, "What is the offence of absence without leave, or of striking?");
+        Assert.Equal(new[] { head + rule, page[page.IndexOf("40.")..] }, a.Evidence.Select(e => e.Text));       // the second passage is inside the first quote
+        Assert.Equal(new[] { false, true }, a.Evidence.Select(e => e.Continues));                               // the page ends with section 40: it may go on
+        Assert.Equal((35, true), ResearchAgent.SectionEnd("1. Short.—One sentence stands here. Another sentence stands after it.", 0, 40));
+        Assert.Null(ResearchAgent.SectionEnd("Ends here. Another sentence.\n" + page, 0, 700));                  // body text before the heading
+        Assert.Equal((12 + head.Length + rule.Length, false), ResearchAgent.SectionEnd("OF ABSENCE\n\n" + page, 0, 700));   // a chapter title before it
+    }
+
     [Fact]
     public void Discovery_passages_keep_their_place_in_the_order()
     {
