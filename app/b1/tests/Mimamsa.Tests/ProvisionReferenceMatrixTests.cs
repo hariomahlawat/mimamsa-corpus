@@ -718,6 +718,15 @@ public class PassageNamingTests
 
     [Fact] public void PageListsAreShortened() => Assert.Equal("1, 20–22, 62", Mimamsa.Core.Statutes.Editions.Ranges(new[] { 1, 20, 21, 22, 62 }));
 
+    [Fact] public void TheManualsOmissionWarningsDoNotNeedTheAgentOrTheSearchIndex()
+    {
+        var ix = SearchIndex.Build(Syn.Gen);
+        IReadOnlyList<(string, string, string)> Items(SearchService s) => s.OmittedItems;
+        var shared = Items(new SearchService(ix, _ => false) { Provisions = ProvisionIndex.Build(ix) });
+        Assert.NotEmpty(shared);
+        Assert.Equal(shared, Items(new SearchService(ix, _ => false) { BrowseProvisions = ProvisionIndex.Build(ix, false) }));
+    }
+
     [Fact] public void NothingIsSaidWhenTheOmittingTextIsHidden() => Assert.Empty(Omitted.In("field punishment", _ => false));
 
     static Passage P(string id) => new(id, "p1", 1, 0, 1, null, "x");

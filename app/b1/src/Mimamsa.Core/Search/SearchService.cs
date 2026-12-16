@@ -353,7 +353,7 @@ public sealed partial class SearchService
     /// Omitted Army provisions a text mentions, from the held Act and Rules (built once; what the caller may see is checked each time).
     public IEnumerable<Statutes.OmittedMention> OmittedIn(string text, bool citations = true) =>
         LazyInitializer.EnsureInitialized(ref _omitted, () => new Statutes.OmittedSubjects(
-            ((Provisions ?? AgentProvisions)?.Units ?? []).Where(u => u.Omitted && (u.DocId is MimlArmyAct or MimlArmyRules)).Select(u => new Statutes.OmittedProvision(u.DocId, u.Number, u.Heading, u.StartPage)),
+            ((Provisions ?? AgentProvisions ?? BrowseProvisions)?.Units ?? []).Where(u => u.Omitted && (u.DocId is MimlArmyAct or MimlArmyRules)).Select(u => new Statutes.OmittedProvision(u.DocId, u.Number, u.Heading, u.StartPage)),
             _ix.Docs.Where(d => d.DocId is MimlArmyAct or MimlArmyRules).SelectMany(d => d.Pages.Values.Select(p => p.Text))))
         .In(text, d => !_docHidden(d), citations);
     public IReadOnlyList<(string How, string Subject, string Number)> OmittedItems { get { _ = OmittedIn("").Any(); return _omitted!.Items; } }
