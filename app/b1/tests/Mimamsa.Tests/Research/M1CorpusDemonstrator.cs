@@ -152,7 +152,8 @@ public class M1CorpusDemonstrator(ITestOutputHelper log)
             }
             if (a.Abstained) Assert.Empty(a.Evidence);
             var notHeld = search.NotHeldInstruments(q);   // as the web layer's not_held (Api.Agent)
-            results.Add(new { q, ms, not_held = notHeld, named_elsewhere = search.NamesOutsideStatutes(q), manual_compare = Mimamsa.Web.Api.ManualCompare(search, elig.Visible, manual, q), a.Queries, a.PlannedBy, a.SelectedBy, a.Abstained, a.SynthesisState, a.Synthesis, a.SynthesisDropped,
+            results.Add(new { q, ms, not_held = notHeld, editions = Mimamsa.Core.Statutes.Editions.For(q, a.Evidence.Select(e => e.DocId), g.Documents.Values.Where(d => elig.Visible(d.DocId) is not null)), editions_note = Mimamsa.Core.Statutes.EditionSet.Text,
+                              unread_pages = Mimamsa.Core.Statutes.Editions.Unread(a.Evidence.Select(e => e.DocId).Distinct().Select(elig.Visible).OfType<DocumentRecord>()), named_elsewhere = search.NamesOutsideStatutes(q), manual_compare = Mimamsa.Web.Api.ManualCompare(search, elig.Visible, manual, q), a.Queries, a.PlannedBy, a.SelectedBy, a.Abstained, a.SynthesisState, a.Synthesis, a.SynthesisDropped,
                               evidence = a.Evidence.Select(e => new { e.Ref, e.Kind, e.DocId, e.Title, e.Page, e.Role, e.DocType, e.IssueDate, e.Text,
                                   law_status = Mimamsa.Core.Statutes.LawStatus.ForPassage(e.DocId, e.Text, g.Relations, g.Documents, g.LaterDecisions, t => search.OmittedIn(t)) }),
                               a.CandidatesConsidered, a.QuotationsRejected, retrieved = retrieved.ToList(), a.Disclosures, a.TimingsMs });

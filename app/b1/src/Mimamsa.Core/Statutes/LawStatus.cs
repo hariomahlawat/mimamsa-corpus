@@ -7,7 +7,7 @@ using Mimamsa.Core.Generation;
 
 namespace Mimamsa.Core.Statutes;
 
-/// code: repealed | original_text | later_decision | names_replaced_code | mentions_omitted
+/// code: repealed | original_text | status_unsettled | later_decision | names_replaced_code | mentions_omitted
 public sealed record LawStatusLabel(string Code, string Label, string Text, RelationEvidence? Repeal, RelationEvidence? Savings);
 
 public static class LawStatus
@@ -36,6 +36,8 @@ public static class LawStatus
                                              IReadOnlyDictionary<string, LaterDecision> later, Func<string, IEnumerable<OmittedMention>> omitted)
     {
         if (For(docId, rel, docs) is { } own) return own;
+        if (docs.TryGetValue(docId, out var rec) && rec.DocType is not ("judgment" or "order") && rec.CorpusStatus == "unknown" && rec.CorpusStatusNote is { Length: > 0 } note)
+            return new LawStatusLabel("status_unsettled", "Status not settled", note, null, null);
         if (later.TryGetValue(docId, out var l))
             return new LawStatusLabel("later_decision", "Later decision to read", $"A later Supreme Court decision held here, {l.LaterTitle}" +
                 (l.LaterDate is { Length: >= 4 } ld ? $" ({ld[..4]})" : "") + $", is printed as recording this one: “{l.Printed}”. Read it before relying on this passage.",

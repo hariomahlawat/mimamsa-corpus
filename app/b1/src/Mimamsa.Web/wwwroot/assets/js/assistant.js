@@ -138,6 +138,21 @@ function notHeldNotice(r) {
     "No passage below comes from it, so none of them answers for it. Absence here does not mean the instrument does not exist.");
 }
 
+// rules known in several editions: each held one with its dates, each known one that is not held, none marked as governing
+function editionsNotice(r) {
+  if (!r.editions?.length) return null;
+  return h("div.notice.ask-editions", { role: "note" }, ...r.editions.map((s) => h("div", h("strong", `${s.name}: more than one edition. `), r.editions_note,
+    h("ul", ...s.held.map((e) => h("li", h("a", { href: `/d/${encodeURIComponent(e.docId)}` }, `${e.year} edition`), ": ",
+      [e.issueDate ? `issued ${fmtDate(e.issueDate)}` : "issue date not recorded", e.effectiveDate ? `stated to apply from ${fmtDate(e.effectiveDate)}` : null].filter(Boolean).join(", "))),
+      ...s.notHeld.map((y) => h("li", `${y} edition: not held in this library`))))));
+}
+
+function unreadNotice(r) {
+  if (!r.unread_pages?.length) return null;
+  return h("div.notice.ask-unread", { role: "note" }, h("strong", "Pages not searched. "), "The text of these pages is not available here, mostly because the scan could not be read reliably. An answer may lie on them: open the original.",
+    h("ul", ...r.unread_pages.map((u) => h("li", h("a", { href: `/d/${encodeURIComponent(u.docId)}` }, u.title), `: pages ${u.pages}`))));
+}
+
 // a scheme or rank the question names that no held Act, Rules or Regulations print, and where it is mentioned instead
 function namedElsewhere(r) {
   if (!r.named_elsewhere?.length) return null;
@@ -156,7 +171,7 @@ function manualCompare(c) {
 function answerView(r) {
   const out = h("div.ask-answer");
   add(out, notHeldNotice(r));
-  add(out, namedElsewhere(r), manualCompare(r.manual_compare));
+  add(out, editionsNotice(r), unreadNotice(r), namedElsewhere(r), manualCompare(r.manual_compare));
   if (r.abstained || !r.evidence?.length) {
     add(out, h("div.ask-note", { role: "status" }, h("h2", "No passage could be shown"), h("p", r.disclosures?.[0] || "Nothing matched closely enough."),
       r.queries?.length ? h("p", "Search the library instead: ", ...r.queries.flatMap((q, i) => [i ? " · " : "", h("button.linklike", { type: "button", onclick: () => ctx.searchFor(q) }, q)])) : null));

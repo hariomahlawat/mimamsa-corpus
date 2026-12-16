@@ -193,6 +193,9 @@ public static partial class Api
                 counts = new { candidates = ans.CandidatesConsidered, proposed = ans.QuotationsProposed, rejected = ans.QuotationsRejected },
                 disclosures, timings_ms = ans.TimingsMs,
                 not_held = s.Search.NotHeldInstruments(ans.Question),
+                editions = Mimamsa.Core.Statutes.Editions.For(ans.Question, evidence.Select(e => e.DocId), s.Generation.Documents.Values.Where(d => s.VisibleDocument(d.DocId) is not null)),
+                editions_note = Mimamsa.Core.Statutes.EditionSet.Text,
+                unread_pages = Mimamsa.Core.Statutes.Editions.Unread(evidence.Select(e => e.DocId).Distinct().Select(s.VisibleDocument).OfType<Mimamsa.Core.Generation.DocumentRecord>()),
                 named_elsewhere = s.Search.NamesOutsideStatutes(ans.Question),
                 manual_compare = ManualCompare(s.Search, s.VisibleDocument, Manual, ans.Question),
             });

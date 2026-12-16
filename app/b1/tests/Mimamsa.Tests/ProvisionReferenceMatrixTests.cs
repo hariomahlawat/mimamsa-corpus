@@ -495,6 +495,25 @@ public class PassageNamingTests
     public void MentionsOfOmittedProvisionsComeFromTheHeldText(string text, string numbers) =>
         Assert.Equal(numbers, string.Join(",", Omitted.In(text, _ => true).Select(m => m.Provision.Number)));
 
+    static DocumentRecord Doc(string id, string title, string? note) => new()
+    {
+        DocId = id, DocType = "rules", Title = title, CorpusStatusNote = note, CopySha = "x", Provenance = new(), StatusAxes = new(), Restriction = new(), FieldOrigin = new(),
+    };
+
+    [Theory]
+    [InlineData("Which entitlement rules apply?", "", true)]
+    [InlineData("Is the disability attributable?", "r2", true)]          // an edition is among the passages shown
+    [InlineData("Is the disability attributable?", "r9", false)]
+    public void KnownEditionsAreListedWithTheOnesNotHeld(string q, string shown, bool listed)
+    {
+        const string n = "Three editions are known (1982, 2008, 2023); which applies turns on the date of the case.";
+        var r = Mimamsa.Core.Statutes.Editions.For(q, new[] { shown }, new[] { Doc("r1", "Entitlement Rules for Awards, 2008", n), Doc("r2", "Entitlement Rules for Pension, 2023, with the Guide, 2023", n), Doc("r9", "Army Rules,1954", null) });
+        Assert.Equal(listed, r.Count == 1);
+        if (listed) { Assert.Equal("2023,2008", string.Join(",", r[0].Held.Select(h => h.Year))); Assert.Equal("1982", Assert.Single(r[0].NotHeld)); }
+    }
+
+    [Fact] public void PageListsAreShortened() => Assert.Equal("1, 20–22, 62", Mimamsa.Core.Statutes.Editions.Ranges(new[] { 1, 20, 21, 22, 62 }));
+
     [Fact] public void NothingIsSaidWhenTheOmittingTextIsHidden() => Assert.Empty(Omitted.In("field punishment", _ => false));
 
     static Passage P(string id) => new(id, "p1", 1, 0, 1, null, "x");
