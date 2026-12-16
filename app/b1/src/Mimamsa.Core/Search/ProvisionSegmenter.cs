@@ -246,7 +246,8 @@ public static partial class ProvisionSegmenter
                 for (int n = c.Num; n <= to; n++) spans.Add(new ProvisionSpan(n.ToString(), heading, omitted, c.Pos, end, notes, page));
             else spans.Add(new ProvisionSpan(c.Num + c.Sfx, heading, omitted, c.Pos, end, notes, page));
         }
-        if (d.DocType == "act" && GazetteSections(text, at => numbers[Math.Max(0, offsets.FindLastIndex(o => o <= at))]) is var (gz, unread) && gz.Count > spans.Count)
+        // a section inserted later (1A) shows a compilation, not the Gazette's first print, and the Gazette pass cannot read it
+        if (d.DocType == "act" && !spans.Any(x => char.IsLetter(x.Number[^1])) && GazetteSections(text, at => numbers[Math.Max(0, offsets.FindLastIndex(o => o <= at))]) is var (gz, unread) && gz.Count > spans.Count)
             return new SegmentedDocument(text, offsets, numbers, gz) { MarginHeadings = true, Unread = unread, Diagnostics = new(gz.Count, 1, gz.Count, 0, gz[^1].Number, null) };
         string? failure = spans.Count > 0 ? null : cands.Count == 0 ? "no_numbered_headings"
             : cands.All(c => c.Num > 3) ? "first_number_not_1_to_3" : "no_provision_accepted";

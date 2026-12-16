@@ -57,6 +57,10 @@ public class V3SearchTests
         Assert.DoesNotContain("SCHEDULE", s.ProvisionText(s.Provisions[4]));
         Assert.Equal(5, s.Provisions.Count);                                     // a numbered entry in the schedule is not a section
         Assert.Contains("in the margin", Mimamsa.Core.Statutes.ProvisionDossier.LayoutNotice(d));
+        // an inserted section the ordinary splitter reads is never given up for the Gazette split
+        var inserted = ProvisionSegmenter.Segment(Doc("act-gazette", "act", null, "THE GAZETTE OF INDIA\n\n1. Short title.—This Act may be called the Example Act.\n\n2[1A. Inserted provision.—The words of it.\n2. The second section.\n3. The third section.\n4. The fourth section.\n5. The fifth section.\n"));
+        Assert.Contains("1A", inserted.Provisions.Select(p => p.Number));
+        Assert.False(inserted.MarginHeadings);
         // a footnote carrying a section's number, printed before that section, is not taken for it
         var noted = ProvisionSegmenter.Segment(Doc("act-gazette", "act", null, GazettePages[0] + "\n2. Subs. by Act 1 of 2000, s. 2.\n3. The words \"and others\" omitted by Act 1 of 2000.\n", GazettePages[1], GazettePages[2]));
         Assert.Equal(s.Provisions.Select(p => (p.Number, p.StartPage)), noted.Provisions.Select(p => (p.Number, p.StartPage)));
